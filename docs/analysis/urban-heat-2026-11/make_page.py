@@ -130,7 +130,7 @@ def build():
     <div class="card pm-chart"><div id="uhScatter"></div></div>
     <div class="note" id="uhRead" data-t="skip"></div>
     <p class="uh-links"><a id="uhMap" href="index.html"><span class="ms-icon" aria-hidden="true">map</span>{t("Shade the barrios by this land measure on the map", "Sombrear los barrios por esta medida del terreno en el mapa")}</a></p>
-    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("This page states facts and draws no conclusions. Surface temperature is the temperature of the ground, roofs and pavement, not of the air people breathe. Two measures that rise together across barrios do not show that one causes the other: elevation, the coast and how built a barrio is move several of them at once. The survey figures of a small barrio can have wide margins of error.", "Esta página presenta hechos y no saca conclusiones. La temperatura de la superficie es la del suelo, los techos y el pavimento, no la del aire que se respira. Que dos medidas suban juntas entre barrios no muestra que una cause la otra: la altura, la costa y cuán construido está un barrio mueven varias a la vez. Las cifras de la encuesta de un barrio pequeño pueden tener márgenes de error amplios.")}</div>
+    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("Surface temperature is the temperature of the ground, roofs and pavement, not of the air people breathe. Two measures that rise together across barrios do not show that one causes the other: elevation, the coast and how built a barrio is move several of them at once. The survey figures of a small barrio can have wide margins of error.", "La temperatura de la superficie es la del suelo, los techos y el pavimento, no la del aire que se respira. Que dos medidas suban juntas entre barrios no muestra que una cause la otra: la altura, la costa y cuán construido está un barrio mueven varias a la vez. Las cifras de la encuesta de un barrio pequeño pueden tener márgenes de error amplios.")}</div>
   </section>
 
   <section class="block" id="barrios">
@@ -199,7 +199,7 @@ def build():
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Urban heat, PR Data Observatory, Snapshot 2026-10 (draft). Data: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) and U.S. Census Bureau.", "Foundation for Puerto Rico, Área de conocimiento: Calor urbano, Observatorio de Datos de PR, Snapshot 2026-10 (borrador). Datos: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) y Negociado del Censo de EE. UU.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=35"></script>
+<script src="js/core/knowledge.js?v=36"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/urban_heat.js?v=1"></script>

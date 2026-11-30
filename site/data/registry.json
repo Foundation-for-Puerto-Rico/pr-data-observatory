@@ -1,7 +1,7 @@
 {
  "built": "2026-11-30",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145443062,
+ "total_bytes": 145444136,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,12 +12,12 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 200,
-  "bytes": 145443062,
+  "bytes": 145444136,
   "records": 8936629,
   "fields": 2594,
   "values": 12915969,
   "items": 1199,
-  "vertices": 4047669,
+  "vertices": 4047725,
   "counted_files": 161,
   "documenting_items": 878,
   "first_published": "2026-10-01",
@@ -404,17 +404,17 @@
   },
   {
    "date": "2026-11-25",
-   "files": 200,
-   "bytes": 145447461,
-   "records": 8936629,
-   "fields": 2594,
-   "values": 12915969,
-   "items": 1199
+   "files": 199,
+   "bytes": 145269994,
+   "records": 8936550,
+   "fields": 2569,
+   "values": 12914036,
+   "items": 1174
   },
   {
    "date": "2026-11-30",
    "files": 200,
-   "bytes": 145443062,
+   "bytes": 145444136,
    "records": 8936629,
    "fields": 2594,
    "values": 12915969,
@@ -707,8 +707,8 @@
    "fields": 25,
    "values": 1933,
    "vertices": null,
-   "first_published": "2026-11-25",
-   "last_updated": "2026-11-25",
+   "first_published": "2026-11-30",
+   "last_updated": "2026-11-30",
    "versions": 1,
    "documented_by": 25,
    "review": {
@@ -1264,7 +1264,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-11-25",
+   "last_updated": "2026-11-30",
    "versions": 24,
    "documented_by": 0,
    "review": {
@@ -1329,7 +1329,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
+   "last_updated": "2026-11-30",
    "versions": 110,
    "documented_by": 1,
    "review": {
@@ -1363,8 +1363,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-11-30",
-   "versions": 9,
+   "last_updated": "2026-11-25",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1905,8 +1905,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5709547,
-   "gzip_bytes": 1250079,
+   "bytes": 5709505,
+   "gzip_bytes": 1250057,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2011,7 +2011,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
+   "last_updated": "2026-11-30",
    "versions": 29,
    "documented_by": 0,
    "review": {
@@ -2457,8 +2457,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 230668,
-   "gzip_bytes": 37150,
+   "bytes": 230626,
+   "gzip_bytes": 37130,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -2475,8 +2475,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-25",
-   "versions": 16,
+   "last_updated": "2026-11-30",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2598,7 +2598,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-11-30",
-   "versions": 181,
+   "versions": 180,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2660,7 +2660,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-11-25",
+   "last_updated": "2026-11-30",
    "versions": 130,
    "documented_by": 0,
    "review": {
@@ -2671,8 +2671,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1341841,
-   "gzip_bytes": 359201,
+   "bytes": 1341809,
+   "gzip_bytes": 359182,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -5705,7 +5705,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 96558,
-   "gzip_bytes": 18267,
+   "gzip_bytes": 18266,
    "loaded_by": [
     {
      "route": "map",
@@ -5720,7 +5720,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-24",
+   "built": "2026-11-30",
    "kind": "data",
    "records": 484,
    "fields": 36,
@@ -7674,7 +7674,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74643,
-   "gzip_bytes": 25732,
+   "gzip_bytes": 25731,
    "loaded_by": [],
    "title_es": "Transporte por barrio: paradas con horario vigente, otro servicio o nada",
    "domains": [
@@ -7690,8 +7690,8 @@
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-11-25",
-   "versions": 2,
+   "last_updated": "2026-11-30",
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "unstated",
@@ -7710,8 +7710,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 720615,
-   "gzip_bytes": 147623,
+   "bytes": 721805,
+   "gzip_bytes": 147788,
    "loaded_by": [
     {
      "route": "3d",
@@ -7730,10 +7730,10 @@
    "records": 169,
    "fields": 17,
    "values": 2313,
-   "vertices": 31338,
+   "vertices": 31394,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-24",
-   "versions": 14,
+   "last_updated": "2026-11-30",
+   "versions": 15,
    "documented_by": 14,
    "review": {
     "status": "unstated",
