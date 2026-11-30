@@ -9,7 +9,7 @@
   const tile = (href, ic, tint, title, text) => `<a class="ws-tile" href="${esc(href)}"><span class="ws-tile-ic ws-tint-${tint}">${icon(ic)}</span><span><b>${esc(title)}</b><i>${esc(text)}</i></span></a>`;
   const TINT = { '--fpr-blue': 'blue', '--fpr-green': 'green', '--fpr-yellow': 'yellow', '--fpr-red': 'red' };
   /** The address of the map with a ready-made view on it: its datasets in the engine's own link form (e=key.f for shaded, key.s for symbols) and its layers (l=). */
-  const viewHref = (v) => 'index.html#' + [v.show.length ? 'e=' + encodeURIComponent(v.show.map(([key, mode]) => key + '.' + (mode === 'symbol' ? 's' : 'f')).join(',')) : '', (v.on || []).length ? 'l=' + v.on.join(',') : ''].filter(Boolean).join('&');
+  const viewHref = (v) => 'index.html#' + [v.show.length ? 'e=' + encodeURIComponent(v.show.map(([key, mode, o]) => key + '.' + (mode === 'symbol' ? 's' : 'f') + (o && (o.norm || o.ramp) ? '.' + (o.norm || '') + (o.ramp ? '.' + o.ramp : '') : '')).join(',')) : '', (v.on || []).length ? 'l=' + v.on.join(',') : ''].filter(Boolean).join('&');
 
   function saved() {
     const all = read('twin.maps', {}), names = Object.keys(all).sort((a, b) => String(all[b].saved).localeCompare(String(all[a].saved))), last = read('twin.ws.last', '');
