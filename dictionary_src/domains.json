@@ -111,7 +111,58 @@
        "Where are the most coffee farms?"
       ]
      },
-     "presets": [],
+     "presets": [
+      {
+       "id": "farms",
+       "name": {
+        "es": "Fincas y ventas agrícolas",
+        "en": "Farms and farm sales"
+       },
+       "note": {
+        "es": "Sombreado: número de fincas en 2022. Círculos: ventas de productos agrícolas en dólares. Un municipio sin círculo tiene la cifra retenida por el USDA.",
+        "en": "Shading: number of farms in 2022. Circles: sales of farm products in dollars. A municipality with no circle has its figure withheld by USDA."
+       },
+       "show": [
+        [
+         "ag_farms",
+         "fill",
+         {
+          "ramp": "green"
+         }
+        ],
+        [
+         "ag_sales",
+         "symbol"
+        ]
+       ],
+       "on": []
+      },
+      {
+       "id": "coffee",
+       "name": {
+        "es": "Fincas de café y de plátanos",
+        "en": "Coffee and plantain farms"
+       },
+       "note": {
+        "es": "Sombreado: fincas que vendieron café en 2022. Círculos: fincas que vendieron plátanos. Son fincas, no cuerdas ni cosecha.",
+        "en": "Shading: farms that sold coffee in 2022. Circles: farms that sold plantains. These count farms, not land or harvest."
+       },
+       "show": [
+        [
+         "ag_coffee_farms",
+         "fill",
+         {
+          "ramp": "gold"
+         }
+        ],
+        [
+         "ag_plantain_farms",
+         "symbol"
+        ]
+       ],
+       "on": []
+      }
+     ],
      "status": "active",
      "system": false
     },

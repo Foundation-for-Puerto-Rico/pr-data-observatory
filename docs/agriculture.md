@@ -29,6 +29,12 @@ Puerto Rico in 2022: 7,602 farms, 494,481 cuerdas in farms, $703.3 million in sa
 Table 88 has 61 rows. The other 36 (the middle size and sales classes, total cropland, other pastureland, six more products, years on the farm, internet
 access, sales to retail markets) can be added with one line each in `VARS`; `python agriculture.py --rows` lists every row as the parser names it.
 
+## Ready-made views
+
+Two, shown after Economy's own: **Farms and farm sales** (shading: farms; circles: sales) and **Coffee and plantain farms** (shading: farms that sold coffee;
+circles: farms that sold plantains). With them Economy and its sub-topics have six views, so the cap for a topic with its sub-topics is six since
+30 November 2026 (`tests/test_catalog.py`); one topic or sub-topic still has at most four (`catalog.py`).
+
 ## Rules a reader must know
 
 - **Land is in cuerdas**, the unit of the census in Puerto Rico. One cuerda is about 0.97 acre or 0.39 hectare.
@@ -62,15 +68,13 @@ left empty and named, and the registrations (contract record, source, topic, Spa
 |---|---|
 | Build, cache and checks | `agriculture.py` (writes `site/data/agriculture_series.json`; cache in `cache/agriculture/`) |
 | On the map | `site/js/core/datasets.js` (`A.snapshotFile`, dictionary prefix `agriculture.`) |
-| Topic | `dictionary_src/domains.json` (`economy.agriculture`) |
+| Topic and its two ready-made views | `dictionary_src/domains.json` (`economy.agriculture`) |
 | Dictionary | `dictionary_src/entries/agriculture.json` (25 entries), `sources.json` (`usda_agcensus_pr`), `datasets.json` (`agriculture_series`), `groups.json` |
 | Spanish | `i18n_src/es/labels_economy.json`; the topic's name and description carry their Spanish in `domains.json` |
 | Tests | `tests/test_agriculture.py` |
 
 ## Not done
 
-- The topic has no ready-made view. A topic and its sub-topics have two to four between them (`tests/test_catalog.py`), and Economy already has four.
-  Two were written (farms and farm sales; coffee and plantain farms) and can replace others if the team prefers.
 - The dictionary entries are in English only (their names have Spanish through the labels). The Spanish of the labels and of the topic was written with
   Claude and needs a native speaker's review.
 - The 2018 census (the one before) is not read, so there is no change over time yet.

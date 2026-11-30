@@ -339,14 +339,16 @@ class ReadyMadeViews(unittest.TestCase):
             for v in self.built[k]:
                 self.assertTrue(v["sources"] and all(x in self.sources for x in v["sources"]), f"{k}.{v['id']}: its sources are named in the index")
 
-    def test_every_topic_has_two_to_four(self):
+    def test_every_topic_has_two_to_six(self):
         """Public money's three views were released on 2026-11-05 (HANDOFF decision 86: the project lead, with the Finance/Compliance approval of their wording). The visitor
-        economy's view is shown after the economy's (catalog.js viewsOf: a sub-topic after its topic), so tourism stays last."""
+        economy's view is shown after the economy's (catalog.js viewsOf: a sub-topic after its topic), so tourism stays last.
+        On 2026-11-30 the cap for a topic with its sub-topics went from four to six, for the two views of Economy > Agriculture (docs/agriculture.md); a topic
+        or sub-topic of its own still has at most four (catalog.py)."""
         for k, d in self.reg.items():
             if d["parent"] or d["system"]:
                 continue
             n = sum(len(x.get("presets", [])) for x in self.reg.values() if x["id"] == k or x["parent"] == k)
-            self.assertTrue(2 <= n <= 4, f"{k}: {n} views")
+            self.assertTrue(2 <= n <= 6, f"{k}: {n} views")
 
     def test_a_view_that_breaks_the_rules_stops_the_build(self):
         d = copy.deepcopy(self.reg["hazards"])
