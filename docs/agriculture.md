@@ -1,0 +1,77 @@
+# Agriculture: the 2022 Census of Agriculture by municipio
+
+Added 25 November 2026. The observatory had no agriculture data. This is its first: **25 datasets for the 78 municipalities and Puerto Rico**, in one 23 KB
+file, `site/data/agriculture_series.json`, built by `agriculture.py`. They are in the topic **Economy › Agriculture**, in the list of datasets of Tools ›
+Analysis (group "Economy · Agriculture"), in the Data page and in the data dictionary.
+
+## The source
+
+USDA National Agricultural Statistics Service, *2022 Census of Agriculture, Puerto Rico Island and Regional Data* (Volume 1, Geographic Area Series, Part 52,
+AC-22-A-52), issued July 2024:
+<https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/>.
+It is a US federal government work, in the public domain (17 U.S.C. 105). No key is needed. The census is taken every five years.
+
+The build reads the text edition of the whole volume (3 MB) and takes **Table 88, "Municipio Summary Highlights: 2022"**, the only table of the census
+that is published by municipio. Tables 20 to 81 give each crop's land and production by agricultural region, not by municipio, and are not read.
+
+## What is published
+
+| Group | Datasets |
+|---|---|
+| Farms and land | Farms; land in farms; average size of farm; farms of less than 10 cuerdas; farms of 100 cuerdas or more; harvested cropland; cropland used only for pasture |
+| Sales | Farm sales; sales per farm; crop sales; livestock, poultry and their products; farms with sales of $60,000 or more |
+| What farms sell (number of farms) | Coffee; plantains; bananas; fruits or coconuts; vegetables or melons; root crops or tubers; cattle or calves; milk or other dairy products; poultry or eggs |
+| Who runs the farms | Average age of the principal operator; principal operators aged 65 or over; principal operators who are women |
+| Marketing | Farms that sold food directly to consumers |
+
+Puerto Rico in 2022: 7,602 farms, 494,481 cuerdas in farms, $703.3 million in sales, average age of principal operators 60.3.
+
+Table 88 has 61 rows. The other 36 (the middle size and sales classes, total cropland, other pastureland, six more products, years on the farm, internet
+access, sales to retail markets) can be added with one line each in `VARS`; `python agriculture.py --rows` lists every row as the parser names it.
+
+## Rules a reader must know
+
+- **Land is in cuerdas**, the unit of the census in Puerto Rico. One cuerda is about 0.97 acre or 0.39 hectare.
+- **A withheld figure is not zero.** USDA prints `(D)` where a figure could identify a single farm. The file leaves that cell empty, the dataset says
+  "Withheld by USDA" for the place, and the map draws it as a place with no value. Eight of the 25 datasets have withheld cells (2 to 10 municipios each),
+  all of them land or sales figures. A dash in the table is a true zero.
+- **Puerto Rico's value is USDA's own figure**, not a sum of the municipios, so it includes what a municipio's figure withholds.
+- **A farm is counted in one municipio**: the one where the largest value of its products was raised, which is usually where most of its land is.
+- **"Farms that sold coffee" counts farms**, not land or pounds. A farm that sells several products is counted under each.
+- **A farm**, in this census, is a place from which $500 or more of agricultural products were produced and sold, or normally would have been sold, in 2022.
+- **Sales are not income.** They are the value of products sold, before expenses.
+- **Averages** (farm size, sales per farm, operator age) are published as USDA gives them and are not added up or offered as shares.
+
+## Build and checks
+
+```
+python agriculture.py             # build the file (downloads the volume only when cache/agriculture/ has none)
+python agriculture.py --refresh   # download again
+python agriculture.py --check     # no network: does the file match the cache? exit 1 when it does not
+python agriculture.py --rows      # every row of Table 88 as the parser reads it
+```
+
+`build.py` runs it after `nonprofits.py`. The parser stops the build when the table does not have eight pages, when a row has a different number of values
+than the page has columns, when a row is missing from a page, when a municipio has no column, or when a variable's row is not found. `tests/test_agriculture.py`
+checks the parser on a small table in USDA's layout and checks the published file: 79 columns, counts that add up to Puerto Rico's figure, withheld cells
+left empty and named, and the registrations (contract record, source, topic, Spanish labels, dictionary entries).
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Build, cache and checks | `agriculture.py` (writes `site/data/agriculture_series.json`; cache in `cache/agriculture/`) |
+| On the map | `site/js/core/datasets.js` (`A.snapshotFile`, dictionary prefix `agriculture.`) |
+| Topic | `dictionary_src/domains.json` (`economy.agriculture`) |
+| Dictionary | `dictionary_src/entries/agriculture.json` (25 entries), `sources.json` (`usda_agcensus_pr`), `datasets.json` (`agriculture_series`), `groups.json` |
+| Spanish | `i18n_src/es/labels_economy.json`; the topic's name and description carry their Spanish in `domains.json` |
+| Tests | `tests/test_agriculture.py` |
+
+## Not done
+
+- The topic has no ready-made view. A topic and its sub-topics have two to four between them (`tests/test_catalog.py`), and Economy already has four.
+  Two were written (farms and farm sales; coffee and plantain farms) and can replace others if the team prefers.
+- The dictionary entries are in English only (their names have Spanish through the labels). The Spanish of the labels and of the topic was written with
+  Claude and needs a native speaker's review.
+- The 2018 census (the one before) is not read, so there is no change over time yet.
+- The regional crop tables (land and production of coffee, plantains and the other crops by agricultural region) are not read.

@@ -78,6 +78,44 @@
       "status": "active", "system": false
     },
     {
+     "id": "economy.agriculture",
+     "parent": "economy",
+     "order": 22,
+     "name": {
+      "es": "Agricultura",
+      "en": "Agriculture"
+     },
+     "description": {
+      "es": "Fincas, terreno en fincas, ventas agrícolas, lo que venden las fincas y quién las opera, por municipio, del Censo de Agricultura del USDA.",
+      "en": "Farms, land in farms, farm sales, what farms sell and who runs them, for each municipality, from the USDA Census of Agriculture."
+     },
+     "icon": "agriculture",
+     "accent": "--fpr-green",
+     "headline": {
+      "variable": "agriculture.ag_farms",
+      "norm": "value",
+      "label": {
+       "es": "Fincas (Censo de Agricultura 2022)",
+       "en": "Farms (2022 Census of Agriculture)"
+      }
+     },
+     "examples": {
+      "es": [
+       "¿Dónde hay más fincas?",
+       "¿Qué municipio vende más productos agrícolas?",
+       "¿Dónde hay más fincas de café?"
+      ],
+      "en": [
+       "Where are the most farms?",
+       "Which municipality sells the most farm products?",
+       "Where are the most coffee farms?"
+      ]
+     },
+     "presets": [],
+     "status": "active",
+     "system": false
+    },
+    {
       "id": "public-money", "parent": null, "order": 30,
       "name": {"es": "Dinero público", "en": "Public money"},
       "description": {

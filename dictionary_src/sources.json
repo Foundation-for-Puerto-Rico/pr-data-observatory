@@ -4057,5 +4057,30 @@
    "date": "2026-11-24",
    "status": "link-works-licence-stated"
   }
+ },
+ "usda_agcensus_pr": {
+  "id": "usda_agcensus_pr",
+  "kind": "data",
+  "name": "USDA NASS — 2022 Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52)",
+  "publisher": "US Department of Agriculture, National Agricultural Statistics Service (NASS)",
+  "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/",
+  "more_links": [
+   {
+    "label": "The whole volume as text (the build reads Table 88 from it)",
+    "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt"
+   }
+  ],
+  "licence": "US federal government work, public domain (17 U.S.C. 105); the publication states no license",
+  "licence_class": "open",
+  "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "credit": "Source: USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico Island and Regional Data, Table 88",
+  "access": "The text edition of the volume (3 MB, no key). The build reads Table 88, Municipio Summary Highlights: 61 rows for Puerto Rico and the 78 municipios.",
+  "cadence": "The census is taken every five years; the 2022 volume was issued in July 2024. The observatory keeps the 2022 figures until the next census is published.",
+  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json).",
+  "terms_note": "USDA withholds a figure, marked (D), when publishing it could identify a single farm. Crop acreage and production are published by agricultural region, not by municipio.",
+  "verified": {
+   "date": "2026-11-25",
+   "status": "link-works"
+  }
  }
 }
