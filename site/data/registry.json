@@ -1,7 +1,7 @@
 {
  "built": "2026-11-30",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145271184,
+ "total_bytes": 145271068,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 199,
-  "bytes": 145271184,
+  "bytes": 145271068,
   "records": 8936550,
   "fields": 2569,
   "values": 12914036,
@@ -414,7 +414,7 @@
   {
    "date": "2026-11-30",
    "files": 199,
-   "bytes": 145271184,
+   "bytes": 145271068,
    "records": 8936550,
    "fields": 2569,
    "values": 12914036,
@@ -1144,7 +1144,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 30831,
-   "gzip_bytes": 9293,
+   "gzip_bytes": 9295,
    "loaded_by": [
     {
      "route": "map",
@@ -1178,8 +1178,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-11-25",
-   "versions": 277,
+   "last_updated": "2026-11-30",
+   "versions": 278,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1862,8 +1862,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5649337,
-   "gzip_bytes": 1243298,
+   "bytes": 5649295,
+   "gzip_bytes": 1243264,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -1873,7 +1873,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-25",
+   "built": "2026-11-30",
    "items": 1174,
    "kind": "documentation",
    "records": null,
@@ -1881,8 +1881,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-11-25",
-   "versions": 233,
+   "last_updated": "2026-11-30",
+   "versions": 234,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2414,8 +2414,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 230668,
-   "gzip_bytes": 37150,
+   "bytes": 230626,
+   "gzip_bytes": 37130,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -2432,8 +2432,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-25",
-   "versions": 16,
+   "last_updated": "2026-11-30",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2531,7 +2531,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 1933973,
-   "gzip_bytes": 432791,
+   "gzip_bytes": 432789,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2546,7 +2546,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-25",
+   "built": "2026-11-30",
    "items": 1174,
    "kind": "documentation",
    "records": null,
@@ -2581,7 +2581,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-25",
+   "built": "2026-11-30",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2610,7 +2610,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-25",
+   "built": "2026-11-30",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2628,8 +2628,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1323408,
-   "gzip_bytes": 356485,
+   "bytes": 1323376,
+   "gzip_bytes": 356470,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2644,15 +2644,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-25",
+   "built": "2026-11-30",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-11-25",
-   "versions": 32,
+   "last_updated": "2026-11-30",
+   "versions": 33,
    "documented_by": 0,
    "review": {
     "status": "none",
