@@ -500,6 +500,15 @@
     "upstream.json"
    ],
    "where": "local"
+  },
+  "health_conditions": {
+   "how": "python health_conditions.py --refresh (two Socrata reads from data.cdc.gov, about 15 MB; no key)",
+   "runs": [],
+   "files": [
+    "health_conditions.json"
+   ],
+   "where": "local",
+   "why": "A new survey year changes the page's headline figures, which a person reads before they are published."
   }
  },
  "sources": [
@@ -2048,6 +2057,28 @@
    "unit": "providers",
    "review": "human",
    "note": "A new full file every month. Rebuild by hand when the counts are worth renewing (python providers.py --refresh, about 1.1 GB)."
+  },
+  {
+   "id": "cdc_brfss",
+   "name": "CDC BRFSS prevalence data",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/dttw-5yxu.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    8,
+    9,
+    10
+   ],
+   "unit": "health_conditions",
+   "review": "human",
+   "note": "CDC adds a survey year once a year, usually in late summer; the dataset's update time also moves when CDC corrects rows."
   }
  ],
  "static": [

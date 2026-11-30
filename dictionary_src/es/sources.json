@@ -802,5 +802,17 @@
    "used_for": "64080f41",
    "terms_note": "b8c2c00e"
   }
+ },
+ "cdc_brfss": {
+  "access": "Dos conjuntos de datos públicos en data.cdc.gov, leídos mediante su API de Socrata sin clave: dttw-5yxu (prevalencia cruda, con la mediana de los estados que calculan los CDC, ubicación UW) y d2rk-yvas (prevalencia ajustada por edad, todos los estados). La compilación conserva las filas de Puerto Rico y la mediana de los 50 estados y DC.",
+  "cadence": "Un año de encuesta por año; los CDC lo añaden a ambos conjuntos en la segunda mitad del año siguiente.",
+  "used_for": "La parte de los adultos en Puerto Rico con cada condición crónica y factor de riesgo, de 2011 a 2025, en la página Condiciones de salud del Área de conocimiento (health_conditions.json).",
+  "terms_note": "Una encuesta telefónica a adultos en hogares: cada cifra tiene un intervalo de confianza, y las cifras de muy pocas respuestas se suprimen. Los datos públicos no tienen municipio para Puerto Rico.",
+  "_en": {
+   "access": "af6310a7",
+   "cadence": "cc0cdec2",
+   "used_for": "79b1fbd7",
+   "terms_note": "ca785da0"
+  }
  }
 }

@@ -14402,5 +14402,134 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "prevalence",
+  "term": "Prevalence",
+  "term_es": "Prevalencia",
+  "plain": "The share of a population that has a condition at a given time, such as the percent of adults who have diabetes this year. It counts everyone who has it, not only the new cases.",
+  "plain_es": "La parte de una población que tiene una condición en un momento dado, como el por ciento de adultos que tiene diabetes este año. Cuenta a todos los que la tienen, no solo los casos nuevos.",
+  "source": {
+   "name": "National Institute of Mental Health, What is prevalence?",
+   "url": "https://www.nimh.nih.gov/health/statistics/what-is-prevalence",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "prevalence"
+   ],
+   "es": [
+    "prevalencia"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "brfss",
+  "term": "BRFSS",
+  "term_es": "BRFSS",
+  "expansion": "Behavioral Risk Factor Surveillance System",
+  "expansion_es": "Sistema de Vigilancia de Factores de Riesgo del Comportamiento",
+  "plain": "The yearly telephone survey in which each state and territory, with CDC, asks adults about their health conditions, habits and care. In Puerto Rico the Department of Health carries it out.",
+  "plain_es": "La encuesta telefónica anual en la que cada estado y territorio, con los CDC, pregunta a los adultos sobre sus condiciones de salud, hábitos y cuidado médico. En Puerto Rico la realiza el Departamento de Salud.",
+  "source": {
+   "name": "CDC, About BRFSS",
+   "url": "https://www.cdc.gov/brfss/about/index.htm",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "BRFSS",
+    "Behavioral Risk Factor Surveillance System"
+   ],
+   "es": [
+    "BRFSS",
+    "Sistema de Vigilancia de Factores de Riesgo del Comportamiento"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "confidence-interval",
+  "term": "Confidence interval",
+  "term_es": "Intervalo de confianza",
+  "plain": "A range of values around a survey figure that describes its uncertainty: the true figure is likely inside it. With a 95% interval, 95 of 100 surveys done the same way would give a range that holds the true figure.",
+  "plain_es": "Un rango de valores alrededor de una cifra de encuesta que describe su incertidumbre: la cifra real probablemente está dentro. Con un intervalo de 95 %, 95 de cada 100 encuestas hechas igual darían un rango que contiene la cifra real.",
+  "source": {
+   "name": "US Census Bureau, A Basic Explanation of Confidence Intervals",
+   "url": "https://www.census.gov/programs-surveys/saipe/guidance/confidence-intervals.html",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "confidence interval",
+    "confidence intervals"
+   ],
+   "es": [
+    "intervalo de confianza",
+    "intervalos de confianza"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 3
+ },
+ {
+  "id": "chronic-condition",
+  "term": "Chronic condition",
+  "term_es": "Condición crónica",
+  "plain": "An illness that lasts a year or more and needs ongoing medical care or limits daily life, such as diabetes, heart disease, asthma or arthritis.",
+  "plain_es": "Una enfermedad que dura un año o más y requiere atención médica continua o limita la vida diaria, como la diabetes, las enfermedades del corazón, el asma o la artritis.",
+  "source": {
+   "name": "CDC, About Chronic Diseases",
+   "url": "https://www.cdc.gov/chronic-disease/about/index.html",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "chronic condition",
+    "chronic conditions",
+    "chronic disease",
+    "chronic diseases"
+   ],
+   "es": [
+    "condición crónica",
+    "condiciones crónicas",
+    "enfermedad crónica",
+    "enfermedades crónicas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "copd",
+  "term": "COPD",
+  "term_es": "EPOC",
+  "expansion": "Chronic obstructive pulmonary disease",
+  "expansion_es": "Enfermedad pulmonar obstructiva crónica",
+  "plain": "A group of lung diseases, among them emphysema and chronic bronchitis, that block airflow, make breathing hard and get worse over time.",
+  "plain_es": "Un grupo de enfermedades de los pulmones, entre ellas el enfisema y la bronquitis crónica, que bloquean el paso del aire, dificultan la respiración y empeoran con el tiempo.",
+  "source": {
+   "name": "CDC, About COPD",
+   "url": "https://www.cdc.gov/copd/about/index.html",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "COPD"
+   ],
+   "es": [
+    "EPOC"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
  }
 ]

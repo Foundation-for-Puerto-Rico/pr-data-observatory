@@ -1182,6 +1182,34 @@
           ]
         }
       }
+    },
+    "healthconditions": {
+      "file": "health-conditions.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "health_conditions",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "health_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
     }
   },
   "data_labels": [
