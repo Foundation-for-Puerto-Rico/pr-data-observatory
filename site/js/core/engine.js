@@ -64,7 +64,8 @@
       return E.cache[key] = classify.make(E.pool(L, current), { method: manual ? 'manual' : L.classes === 'manual' ? 'quantile' : L.classes, k, div: o.div, center: o.center, edges: manual });
     };
     E.ramp = (L) => palettes.ramp(L.ramp);
-    E.evaluate = (layers) => { const ev = {}; for (const L of layers) { const r = E.resolve(L.key), a = r.y == null ? null : E.calc(L, r.y); ev[L.id] = { ...r, a }; } return ev; };
+    /** With E.strictYears (the 2D map), a layer is drawn only at a year its dataset holds: at any other chosen year it has no values (`off`), never those of another year. */
+    E.evaluate = (layers) => { const ev = {}; for (const L of layers) { let r = E.resolve(L.key); if (E.strictYears && E.year != null && r.y !== E.year) r = { y: null, exact: false, off: true }; const a = r.y == null ? null : E.calc(L, r.y); ev[L.id] = { ...r, a }; } return ev; };
     /** The margins of error (90% confidence) of the values a layer shows, scaled like the values; null when the dataset has none or the layer is normalized. */
     E.moe = (L, y) => { const v = E.V[L.key]; const m = L.norm === 'value' && v.moe ? v.moe[y] : null; if (!m) return null; const f = v.unit === '$' && L.real ? E.cpiFactor(y) : 1; return f === 1 ? m : m.map(x => x == null ? null : x * f); };
 

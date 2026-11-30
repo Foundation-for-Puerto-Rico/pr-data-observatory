@@ -11,7 +11,7 @@
    Language: every visible text goes through T / Tn / Th (docs/i18n.md). The labels and groups that come from the data files stay English in EC.V and are translated where they are shown
    (T(v.label), T(v.group)); ids, the URL state and sorting never depend on the language. */
 
-const E = Core.engine.create();   // the shared layer engine (js/core, docs/engine.md): the datasets, the period each shows, normalization, classes, legend and pop-up text. This file is the tab's screen and its handlers.
+const E = Core.engine.create(); E.strictYears = true;   // the shared layer engine (js/core, docs/engine.md): the datasets, the period each shows, normalization, classes, legend and pop-up text. This file is the tab's screen and its handlers.
 const EC = { ready: false, loading: null, layers: [], seq: 0, selected: null, bench: { open: false, tab: 'inspect' }, charts: {}, trend: new Set(), centroids: [], panes: false };
 // the engine's state is read and written through EC, so the rest of this file reads as it always did
 ['V', 'extras', 'sources', 'notes', 'built', 'snapYear', 'cpi', 'cpiRef', 'cache', 'year', 'base'].forEach(k => Object.defineProperty(EC, k, { get: () => E[k], set: (v) => { E[k] = v; }, enumerable: true }));
