@@ -101,7 +101,7 @@ class Page(unittest.TestCase):
 
     def test_the_page_says_what_the_data_do_not_show_and_gives_no_opinion(self):
         self.assertIn("The last stage has no data.", self.html)
-        self.assertIn("gives no opinion on how the process should work", self.html)
+        self.assertNotIn("A page that explains", self.html)          # no note about the page itself (Francis, 2026-11-30)
         self.assertNotRegex(self.text, r"(?i)\b(should be reformed|must change|wasteful|corrupt|mismanag)")
 
     def test_the_other_pages_link_to_the_cycle(self):
