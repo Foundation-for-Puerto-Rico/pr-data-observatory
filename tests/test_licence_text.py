@@ -1,6 +1,6 @@
-"""A licence line shown to visitors says 'public domain' only where the data contract (dictionary_src/sources.json) says it.
+"""A license line shown to visitors says 'public domain' only where the data contract (dictionary_src/sources.json) says it.
 
-The pages show each source's licence from the data files (economy_series.json, housing_series.json, meta.json). The contract was written from the sources' own terms; the texts in the
+The pages show each source's license from the data files (economy_series.json, housing_series.json, meta.json). The contract was written from the sources' own terms; the texts in the
 builders were not, and two reviews of pull request 3 found lines that claimed more than the contract (USAspending, the Census Bureau's products, FEMA, the FAA). Add the source to
 the table below when a builder gets a new one: the test fails for a source it does not know, so that somebody decides what the contract says about it.
 
@@ -27,7 +27,7 @@ CONTRACT = {
     "environment_series.json": {"fema_nri": "fema_nri", "usgs_slope_failures": "usgs_slope_failures", "usfws_nwi": "usfws_nwi"},
     "hazard_series.json": {"census_cre": "census_cre", "usgs_comcat": "usgs_comcat"},
     "gateway_series.json": {"bts_t100": "bts_t100", "faa_enplanements": "faa_enplanements", "bts_ncfo": "bts_ncfo"},
-    "community_series.json": {"nps_nrhp": "nps_nrhp", "samhsa_nsumhss": "samhsa_nsumhss"},
+    "community_series.json": {"nps_nrhp": "nps_nrhp", "samhsa_nsumhss": "samhsa_nsumhss", "jp_comunidades_especiales": "jp_comunidades_especiales"},
     "facility_series.json": {"hud_public_housing": "hud_public_housing", "hud_lihtc": "hud_lihtc", "usgs_structures": "usgs_structures", "osm": "osm", "usac_erate": "usac_erate"},
     "nonprofit_series.json": {"irs_eo_bmf": "irs_eo_bmf", "census_zcta_county": "census_zcta_county"},
     "conditions_series.json": {k: k for k in ("epa_tri", "epa_frs", "epa_attains", "epa_greenbook", "epa_lmop", "hud_chas", "census_tiger_lines", "cms_provider_data", "hhs_hospital_capacity", "osm", "census_tiger")},
@@ -51,6 +51,7 @@ CONTRACT = {
     "school_conditions_series.json": {"urban_crdc": "urban_crdc", "urban_ccd": "urban_ccd"},
     "proficiency_series.json": {"urban_edfacts": "urban_edfacts", "urban_ccd": "urban_ccd"},
     "providers_series.json": {"cms_nppes": "cms_nppes", "census_zcta_county": "census_zcta_county"},
+    "netmig_age_series.json": {"census_pep": "census_pep", "un_wpp": "un_wpp"},
     "jobs_reach_series.json": {"bls_qcew": "bls_qcew", "overture": "overture", "osm": "osm", "census_tiger": "census_tiger"},
     "cutoff_series.json": {"osm": "osm", "fema_nfhl": "fema_nfhl", "fhwa_nbi": "fhwa_nbi", "census_tiger": "census_tiger"},
     "essentials_series.json": {"overture": "overture", "usac_erate": "usac_erate", "usgs_structures": "usgs_structures", "osm": "osm", "census_tiger": "census_tiger"},

@@ -22,9 +22,9 @@
    "Which places a percentage counts": "En qué conjunto de lugares se basa cada porcentaje municipal (los lugares turísticos para las proporciones de transporte colectivo y todos los listados de lugares para las proporciones del Plan de Uso de Terrenos) y por qué no se deben comparar directamente los dos conjuntos."
   },
   "_en": {
-   "summary": "379ee936",
+   "summary": "c9f37d5d",
    "groups.Tourism places counted": "8aeac937",
-   "groups.Tourism places relative to people and land": "31053d32",
+   "groups.Tourism places relative to people and land": "392f1242",
    "groups.Tourism places: categories": "abcf3f60",
    "groups.Tourism places: classification": "183cf6c2",
    "groups.Tourism places: how the data are made": "4204d0cc",
@@ -52,7 +52,8 @@
    "Population": "Cuántas personas viven en cada municipio y en Puerto Rico cada año desde 2010, cuánto ha cambiado esa cifra desde los censos de 2010 y 2020, y qué edad tienen las personas residentes (la proporción de 65 años o más y la mediana de edad, que es la edad que divide a las personas residentes en dos mitades).",
    "Residents exposed to hazards, protected land and transit": "Cuántas personas residentes viven dentro de una zona de riesgo de inundación de FEMA, en el área que inundaría un aumento del nivel del mar de 1 a 10 pies, dentro de un área protegida o a 400 m o menos de una parada de transporte colectivo, para cada municipio, barrio y sector censal, contadas a partir de los bloques del Censo 2020.",
    "Language": "La proporción de personas de 5 años o más que dicen hablar inglés menos que \"muy bien\", según estimados de la encuesta con márgenes de error, para municipios, barrios y sectores censales.",
-   "Daytime population": "Cuántas personas hay en cada municipio en un día de trabajo, cuánto suman o restan los viajes al trabajo a sus residentes, y la proporción de sus personas trabajadoras que trabajan en otro municipio: calculado con los flujos de viaje al trabajo de 2016-2020 del Negociado del Censo y el Censo 2020, con márgenes de error."
+   "Daytime population": "Cuántas personas hay en cada municipio en un día de trabajo, cuánto suman o restan los viajes al trabajo a sus residentes, y la proporción de sus personas trabajadoras que trabajan en otro municipio: calculado con los flujos de viaje al trabajo de 2016-2020 del Negociado del Censo y el Censo 2020, con márgenes de error.",
+   "Net migration by age": "Cuántas personas ganó o perdió cada municipio por la migración entre los censos de 2010 y 2020, por grupo de edad (estimados por el método residual)."
   },
   "_en": {
    "summary": "1612f96c",
@@ -62,7 +63,8 @@
    "groups.Population": "fac7e61c",
    "groups.Residents exposed to hazards, protected land and transit": "6f60d022",
    "groups.Language": "fd656d98",
-   "groups.Daytime population": "dd4db6cb"
+   "groups.Daytime population": "dd4db6cb",
+   "groups.Net migration by age": "9ff8ac81"
   }
  },
  "housing": {
@@ -144,10 +146,10 @@
   "_en": {
    "summary": "735eee80",
    "groups.Flood hazard zones (FEMA)": "37e09f8c",
-   "groups.Hurricanes and tropical storms": "964118f9",
+   "groups.Hurricanes and tropical storms": "31f8e71e",
    "groups.Sea level rise": "fee95562",
    "groups.Social Vulnerability Index (CDC/ATSDR)": "cbd7957f",
-   "groups.Facilities and roads in hazard zones": "10cf1792",
+   "groups.Facilities and roads in hazard zones": "a3faf355",
    "groups.Drought": "0a3855b4",
    "groups.Storm recovery": "ee49c461",
    "groups.Cut off from hospitals": "1d6a75f0"
@@ -205,7 +207,7 @@
    "groups.Real-time data": "6cf4e6c1",
    "groups.Ride-hailing": "485a8f2f",
    "groups.Road network": "7fcaf2f7",
-   "groups.Routes": "3a9bb2ca",
+   "groups.Routes": "5f6b9615",
    "groups.Service coverage and planning": "9a814da5",
    "groups.Stops, stations and terminals": "3d36c163",
    "groups.Timetable replay": "4b3fd6b5",
@@ -219,7 +221,7 @@
   "summary": "Esta área explica cómo el observatorio cuenta, reescala y compara sus cifras: desde cómo se cuentan los lugares y los empleos hasta cómo se colorean los mapas, cómo mide el planificador de rutas una ruta y cómo citar una cifra. Ayuda a responder qué cuenta una cifra, qué año cubre, qué tan segura es y cómo se calculó. Tenga en cuenta dos cosas: antes de comparar dos cifras, verifique el año o la ventana de la encuesta, el corte de datos y lo que se cuenta (por ejemplo, empleos por lugar de trabajo o personas por lugar de residencia); y lea las posiciones, los colores y las correlaciones como patrones, no como causas ni como resultados buenos o malos.",
   "groups": {
    "Build information": "Lo que registra el archivo de la compilación (meta.json): el nombre y la fecha del corte de datos, el recuadro del mapa, los créditos de las fuentes, y los ajustes y los datos de cada paso de la compilación (vivienda, uso de terrenos, barrios, transporte colectivo, vistas de tiempo) y de las categorías de lugares que la compilación dejó fuera.",
-   "Classes and colours": "Cómo un mapa coloreado agrupa los municipios en clases de color, por qué las clases fijas mantienen los colores comparables entre años, cómo las escalas de rojo y azul muestran la distancia a un valor central, cómo dos conjuntos de datos comparten un mapa y cómo se dibujan los círculos de tamaño variable.",
+   "Classes and colors": "Cómo un mapa coloreado agrupa los municipios en clases de color, por qué las clases fijas mantienen los colores comparables entre años, cómo las escalas de rojo y azul muestran la distancia a un valor central, cómo dos conjuntos de datos comparten un mapa y cómo se dibujan los círculos de tamaño variable.",
    "Dollars and prices": "Cómo la opción 'Ajustado por inflación' expresa los dólares de años distintos en dólares del año más reciente con un índice de precios de EE. UU., que es solo una aproximación para Puerto Rico.",
    "Ranking and comparing": "Cómo se determina la posición de un municipio, qué significa el valor del medio de los 78 municipios en la página de Vivienda y cómo el chat Preguntar al observatorio encuentra los mayores aumentos y descensos.",
    "Relationships between datasets": "Cómo mide el observatorio si dos conjuntos de datos se mueven juntos entre municipios (correlación), cómo encuentra los municipios que se alejan del patrón habitual y cómo el chat ordena los patrones más fuertes; nada de esto demuestra causa.",
@@ -234,16 +236,16 @@
    "Exposure series": "Cómo se elaboran los conteos de exposición (los bloques se cuentan completos según su punto interno), cómo se verificaron, cómo se calcula una proporción y qué no se incluye todavía."
   },
   "_en": {
-   "summary": "f1a0ad1e",
+   "summary": "46bdce7e",
    "groups.Build information": "f5bfbc9b",
-   "groups.Classes and colours": "3a07566e",
+   "groups.Classes and colors": "068fc793",
    "groups.Dollars and prices": "e9e01892",
    "groups.Ranking and comparing": "5b2b9a38",
    "groups.Relationships between datasets": "60603e97",
-   "groups.Rescaling a value": "729c0afd",
+   "groups.Rescaling a value": "71530f81",
    "groups.Snapshot counts": "a1ca1058",
    "groups.Survey tables": "f0be4241",
-   "groups.Time and vintages": "b71e839f",
+   "groups.Time and vintages": "bf511b22",
    "groups.Uncertainty": "9bf183ac",
    "groups.Using the observatory": "8244d963",
    "groups.Data inventory and wish list": "d6c0a264",
@@ -267,7 +269,7 @@
    "Search, links and downloads": "Los enlaces para compartir del mapa 2D, la pestaña Análisis, la vista 3D y la página de Vivienda, las descargas en CSV y GeoJSON, y el archivo de la ruta planificada."
   },
   "_en": {
-   "summary": "ad13b052",
+   "summary": "bdc488ff",
    "groups.2D map: Analysis tab": "1769aad9",
    "groups.2D map: Map layers tab": "d3962fb6",
    "groups.2D map: Municipality and Rankings tabs": "4dc6a163",

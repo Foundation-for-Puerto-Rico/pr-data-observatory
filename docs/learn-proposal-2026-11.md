@@ -1,8 +1,8 @@
 # Proposal: Learn, a section that teaches maps and spatial analysis with the observatory's own data and tools
 
-Date: 2026-11-14. Status: **approved by Francis on 2026-11-14 ("Approve, start step 1"): decision 106 (a) to (h) as proposed. Step 1 is being built on branch `learn/first-lessons`.** This pull request changes no page and builds no data.
+Date: 2026-11-14. Status: **approved by the project lead on 2026-11-14 ("Approve, start step 1"): decision 106 (a) to (h) as proposed. Step 1 is being built on branch `learn/first-lessons`.** This pull request changes no page and builds no data.
 
-**In one paragraph.** Francis asked on 2026-11-14 for an education section that teaches people about mapping, mapping tools and analysis, with visual explanations like a "Spatial data analysis in GIS" infographic he shared, and with the observatory's real data and tools as the examples. Checked against main (`023d38b`): the observatory already has what a course needs as examples (**25 map tools, 48 layers with a help text, 434 glossary terms**), but nothing that teaches the ideas behind them or the order in which to learn them. Of the nine concepts in the infographic, **seven have a real tool or layer to teach with; two (spatial interpolation, hot spots) have no tool of their own** and are taught with what exists. The proposal is a **Learn** page ("Aprende"): 17 short lessons in four parts. Each lesson has a diagram drawn for the observatory, a button that opens the live map on a real example, and its terms linked to the glossary. It is not a general GIS course: others teach that well, and the lessons link to them.
+**In one paragraph.** the project lead asked on 2026-11-14 for an education section that teaches people about mapping, mapping tools and analysis, with visual explanations like a "Spatial data analysis in GIS" infographic they shared, and with the observatory's real data and tools as the examples. Checked against main (`023d38b`): the observatory already has what a course needs as examples (**25 map tools, 48 layers with a help text, 434 glossary terms**), but nothing that teaches the ideas behind them or the order in which to learn them. Of the nine concepts in the infographic, **seven have a real tool or layer to teach with; two (spatial interpolation, hot spots) have no tool of their own** and are taught with what exists. The proposal is a **Learn** page ("Aprende"): 17 short lessons in four parts. Each lesson has a diagram drawn for the observatory, a button that opens the live map on a real example, and its terms linked to the glossary. It is not a general GIS course: others teach that well, and the lessons link to them.
 
 ![Preview of the Learn overview page: nine cards, each with a diagram, the GIS term and the observatory's own tools](analysis/learn-2026-11/preview.svg)
 
@@ -22,7 +22,7 @@ The preview (`docs/analysis/learn-2026-11/preview.svg`, drawn by `make_preview.p
 
 - **A general GIS textbook or a video course.** They exist, they are free, and they go out of date. The lessons link to them.
 - **Accounts, certificates or tracked quizzes.** The observatory has no accounts and stores nothing about a visitor.
-- **A copy of the shared infographic.** Its source and licence are unknown, and it has an error ("totalar."). It is the model for the layout only.
+- **A copy of the shared infographic.** Its source and license are unknown, and it has an error ("totalar."). It is the model for the layout only.
 
 ## 2. What was checked (2026-11-14, main `023d38b`)
 
@@ -48,7 +48,7 @@ The preview (`docs/analysis/learn-2026-11/preview.svg`, drawn by `make_preview.p
 |---|---|---|---|
 | Spatial data (vector and raster) | What is a map made of? | Fire and EMS stations (points), Transit routes (lines), Barrios (areas), Surface heat and Slope (grids) | Have it |
 | Attribute data | What does a shape know? | See the map as a table; the pop-up of a barrio or a municipio | Have it |
-| Topology | How do shapes relate? | Build my region (merges neighbours); tourism places inside a flood zone | Have it |
+| Topology | How do shapes relate? | Build my region (merges neighbors); tourism places inside a flood zone | Have it |
 | Descriptive analysis | How many, how much? | Count my points; Place › Rankings; Land-use analysis | Have it |
 | Overlay analysis | What overlaps? | Share of tourism places in a FEMA flood zone; Compare two maps; two shaded layers as one bivariate map; Composite index; Study areas | Have it |
 | Buffering and proximity | What is near? | Area around a point; 400 m walk radius around transit stops | Have it |
@@ -70,7 +70,7 @@ The preview (`docs/analysis/learn-2026-11/preview.svg`, drawn by `make_preview.p
 | A1 | Layers and shapes | Points, lines, areas and grids; vector and raster | Fire stations, Transit routes, Barrios, Surface heat |
 | A2 | What a shape knows | Attributes: the table behind the map | See the map as a table |
 | A3 | How shapes relate | Inside, touching, crossing | Build my region; places inside a flood zone |
-| A4 | Colours and classes | The same numbers drawn three ways: quantile, equal intervals, natural breaks | A dataset of the Analysis tab, with each method |
+| A4 | Colors and classes | The same numbers drawn three ways: quantile, equal intervals, natural breaks | A dataset of the Analysis tab, with each method |
 | A5 | Counts and rates | A count shows where people are; a rate shows something about the place | The same dataset as published and per 1,000 residents |
 | A6 | How old, how sure | The year of a figure, the margin of error, small numbers | A barrio estimate that the map flags |
 
@@ -91,7 +91,7 @@ The preview (`docs/analysis/learn-2026-11/preview.svg`, drawn by `make_preview.p
 |---|---|---|---|
 | C1 | The size of the area changes the answer | The same data by municipio, barrio and hexagon tell different stories (the modifiable areal unit problem) | A dataset published by municipio and by barrio |
 | C2 | Two patterns that match are not a cause | Correlation; what is true of an area is not true of each person in it (the ecological fallacy) | Two shaded layers as a bivariate map |
-| C3 | What a map leaves out, and why | Privacy and licences: counted, not drawn; suppression; withheld names | A layer that counts sites without drawing them |
+| C3 | What a map leaves out, and why | Privacy and licenses: counted, not drawn; suppression; withheld names | A layer that counts sites without drawing them |
 
 **Part D. Take it further (2)**
 
@@ -114,7 +114,7 @@ About 300 words in each language.
 
 ## 6. How the visuals are made
 
-- **Drawn for the observatory.** Each diagram is an SVG in the site's colours (`docs/palettes.md`), with its words in English and Spanish, a text alternative for screen readers, and a size that reads at 390 px and on paper.
+- **Drawn for the observatory.** Each diagram is an SVG in the site's colors (`docs/palettes.md`), with its words in English and Spanish, a text alternative for screen readers, and a size that reads at 390 px and on paper.
 - **An overview laid out like the infographic.** One card per lesson: diagram, question, GIS term, and the tools it uses.
 - **Three small demos where the idea needs movement:** switch the class method (A4), switch count and rate (A5), change the distance of a ring (B3). They reuse `core/classify.js`, `core/normalize.js` and `core/study.js` on published data. No new engine.
 - **Real numbers come from a script.** `learn.py` computes every figure a lesson quotes from the published data files and writes `site/data/learn.json`; a test fails when a lesson's figure is stale. No number is typed by hand.
@@ -148,19 +148,19 @@ Effort as in `docs/proposal-2026-10.md`: **S** under 1 day, **M** 2-4 days, **L*
 ## 8. What is not proposed, and why
 
 - **An interpolation tool (IDW, kriging).** Decision 93 (c) stands. Lesson B5 teaches why.
-- **A hot-spot tool.** A test such as Getis-Ord Gi* needs choices (the neighbourhood, the correction for many tests) that are easy to get wrong and hard to explain. If the lessons show a demand for it, it is proposed on its own, with its method written first.
+- **A hot-spot tool.** A test such as Getis-Ord Gi* needs choices (the neighborhood, the correction for many tests) that are easy to get wrong and hard to explain. If the lessons show a demand for it, it is proposed on its own, with its method written first.
 - **Lessons as Knowledge Area items.** The Knowledge Area holds FPR's research and program tools. A lesson is neither, so Learn has its own page and registry; the Knowledge home page links to it.
 - **Video, accounts, certificates, tracked quizzes** (section 1).
 
-## 9. Decisions for Francis (106)
+## 9. Decisions for the project lead (106)
 
 - **(a) Name and place.** "Learn" / "Aprende", its own page `learn.html`, and a fifth button in the top bar of every page (Map, 3D + Time, Knowledge, Data dictionary, Learn). The map's tabs (Explore, Place, Tools, About: decision 81) do not change. The other option is a group inside the Knowledge home page.
 - **(b) The lessons and the order.** The 17 lessons of section 4 and the five steps of section 7, with A1, B3 and A5 first.
 - **(c) The visuals.** Diagrams drawn for the observatory in the style of the preview. The shared infographic is the model for the layout and is not reused.
 - **(d) The two gaps.** Interpolation and hot spots are taught with what exists. No new tool now.
-- **(e) Publication.** The Spanish is published with each lesson and not held for Compliance: a lesson is teaching material, not grant work. To keep it so, no lesson uses as its example a dataset whose text is held (`i18n_src/held_for_review.json`). The page keeps the "In review" marker, the AI notice and `noindex` until Francis takes them off, as in decision 103.
+- **(e) Publication.** The Spanish is published with each lesson and not held for Compliance: a lesson is teaching material, not grant work. To keep it so, no lesson uses as its example a dataset whose text is held (`i18n_src/held_for_review.json`). The page keeps the "In review" marker, the AI notice and `noindex` until the project lead takes them off, as in decision 103.
 - **(f) Check yourself.** Two or three questions per lesson, answered on the page. Nothing is stored or sent.
 - **(g) What a lesson may say.** Methods and facts only. A lesson recommends no policy and judges no agency, and no example draws or names a private home (lesson C3 explains the rule).
 - **(h) Review before the marker goes.** A native Spanish reader on the team reads each lesson, and a person who teaches workshops reads the facilitator guide.
 
-**Approved by Francis on 2026-11-14 ("Approve, start step 1"): (a) to (h) as proposed.** Each step is its own pull request, merged only on Francis's word; step 1 next. Next free decision: 107.
+**Approved by the project lead on 2026-11-14 ("Approve, start step 1"): (a) to (h) as proposed.** Each step is its own pull request, merged only on the project lead's word; step 1 next. Next free decision: 107.

@@ -35,7 +35,7 @@ file's low-latency flag (100 ms or less). Geostationary and low-orbit satellite 
 
 Check against another copy of the same data (2026-11-10): for June 2025 the build counts 1,108,862 served locations in Puerto Rico; Esri's Living Atlas layer "FCC
 Broadband Data Collection December 2025", built from the same FCC files with the same BEAD tiers, gives 1,109,321 for six months before December 2025 (0.04% apart).
-Esri's copy is not used as a source because its licence is Esri's, not the public domain.
+Esri's copy is not used as a source because its license is Esri's, not the public domain.
 
 ## Results in the first build (2026-11-10)
 
@@ -51,7 +51,7 @@ The 2024 release has no geostationary satellite file for Puerto Rico; the locati
 
 ## The FCC account (done once)
 
-The public data API needs a free FCC account and an API token. Francis created them on 2026-11-10 (CORES username, no FRN needed: an FRN is only for filers), and the
+The public data API needs a free FCC account and an API token. The project lead created them on 2026-11-10 (CORES username, no FRN needed: an FRN is only for filers), and the
 two values are the repository secrets `FCC_BDC_USERNAME` (the CORES email) and `FCC_BDC_HASH` (the token from broadbandmap.fcc.gov > username > Manage API Access).
 They are never printed, written to the repository, the cache or the site. To renew the token: sign in at broadbandmap.fcc.gov, Manage API Access, generate a new token,
 and replace the secret `FCC_BDC_HASH` (Settings > Secrets and variables > Actions).
@@ -69,7 +69,7 @@ and replace the secret `FCC_BDC_HASH` (Settings > Secrets and variables > Action
 locations below 100/20 Mbps (or unserved, or with fiber), the municipios and barrios with the largest gaps, and each municipio's share in each year. It is
 written by `docs/analysis/broadband-2026-11/make_page.py`; rerun it and `python i18n.py` after a new release.
 
-## Privacy and licence
+## Privacy and license
 
 The FCC files are works of the US Government (no US copyright). The location list behind them (the Fabric) is licensed by CostQuest Associates and is not used: the
 public files carry each location's census block, and the observatory publishes no location id, address, coordinate or provider list, only counts and shares by area.

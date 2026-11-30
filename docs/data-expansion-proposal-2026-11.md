@@ -1,8 +1,8 @@
 # Proposal: more dimensions for the observatory (new sources, and layers computed from data it already holds)
 
-Date: 2026-11-14. Status: **approved by Francis on 2026-11-14 ("Approve, start step 1"): decision 107 (a) to (h) as proposed. Step 1 is being built on branch `data/people-movement`.** This pull request changes no page and publishes no data. It adds this document and 27 rows to the wanted-data list (`site/data/wanted.json`), and moves one row (`fdic`) from candidate to checked.
+Date: 2026-11-14. Status: **approved by the project lead on 2026-11-14 ("Approve, start step 1"): decision 107 (a) to (h) as proposed. Step 1 is being built on branch `data/people-movement`.** This pull request changes no page and publishes no data. It adds this document and 27 rows to the wanted-data list (`site/data/wanted.json`), and moves one row (`fdic`) from candidate to checked.
 
-**In one paragraph.** On 2026-11-14 Francis asked what data the observatory could add, as map layers and in the catalogue, to support multidimensional analysis of Puerto Rico. He then asked for layers that do not exist yet but can be computed from data the observatory already holds, "like in algebra when you get the value of X based on the other variables". This proposal answers both. Track A adds sources: seven were tested that day and returned Puerto Rico rows with no key, and ten are still to confirm. Track B adds nine computed layers that need no new source. The observatory has room: it holds 140 MB of data against a limit of 1,000 MB (13%).
+**In one paragraph.** On 2026-11-14 the project lead asked what data the observatory could add, as map layers and in the catalog, to support multidimensional analysis of Puerto Rico. They then asked for layers that do not exist yet but can be computed from data the observatory already holds, "like in algebra when you get the value of X based on the other variables". This proposal answers both. Track A adds sources: seven were tested that day and returned Puerto Rico rows with no key, and ten are still to confirm. Track B adds nine computed layers that need no new source. The observatory has room: it holds 140 MB of data against a limit of 1,000 MB (13%).
 
 ## What the observatory holds today (main, 2026-11-14)
 
@@ -41,7 +41,7 @@ Two limits cut across the domains:
 
 ### Tested on 2026-11-14 (no key; each returned Puerto Rico rows)
 
-One request was made to each source. The licence and terms of each still need the usual check before anything is collected.
+One request was made to each source. The license and terms of each still need the usual check before anything is collected.
 
 | Row | What it adds | Level | What the test returned |
 |---|---|---|---|
@@ -64,7 +64,7 @@ These rows were tested on 2026-10-05 or later and wait only for a decision to bu
 - Race and ethnicity (`acs-race-ethnicity`) and migration (`pr-migration`) from the ACS; population by age and sex each year (`pop-estimates`).
 - Storm surge by hurricane category (`storm-surge`).
 - Land cover each year (`landcover-annual`, `esa-worldcover`) and tree cover loss (`forest-loss`).
-- Head Start sites (`head-start`, licence not stated) and college data (`college-scorecard`).
+- Head Start sites (`head-start`, license not stated) and college data (`college-scorecard`).
 - Hotel occupancy by tourism region (`tourism-stats`) and cruise calls (`cruise`).
 
 ### Not confirmed (rows added as candidates)
@@ -80,7 +80,7 @@ These rows were tested on 2026-10-05 or later and wait only for a decision to bu
 
 ## Track B: layers computed from data the observatory already holds
 
-Francis's question was whether gaps can be filled the way algebra solves for X. They can, in three ways. The three differ in how far the result can be trusted, so each layer says which kind it is.
+The project lead's question was whether gaps can be filled the way algebra solves for X. They can, in three ways. The three differ in how far the result can be trusted, so each layer says which kind it is.
 
 | Kind | What it is | What it may claim |
 |---|---|---|
@@ -116,7 +116,7 @@ Many simple ratios need no new layer. The Analysis tab's "Show as" options alrea
 
 ## The steps, first visible result first
 
-Effort as in `docs/proposal-2026-10.md`: **S** under 1 day, **M** 2-4 days, **L** 1-2 weeks. Each step is its own pull request, merged only on Francis's word.
+Effort as in `docs/proposal-2026-10.md`: **S** under 1 day, **M** 2-4 days, **L** 1-2 weeks. Each step is its own pull request, merged only on the project lead's word.
 
 1. **People and movement (M). Shows on the site first.** ACS tables by municipio, barrio and tract, each with its margin of error: language and English ability, nutrition assistance (PAN), poverty by age, race and ethnicity, migration. Daytime population by municipio. All appear in Explore, the Analysis tab and the area profiles. What was built, and what the data did not allow, is in "Step 1 as built" below.
 2. **Vulnerability and walkability (S).** The Social Vulnerability Index by tract and the walkability index by block group.
@@ -128,7 +128,7 @@ Effort as in `docs/proposal-2026-10.md`: **S** under 1 day, **M** 2-4 days, **L*
 8. **Health providers by specialty (M).** Counts by municipio.
 9. **The hexagon grid (L), then the layers that build on it or on the road network:** residents who can be cut off (L), upstream of each reservoir (M), jobs within reach (S-M), net migration by age (M).
 
-The sources not yet confirmed are tested when Francis picks them in (g).
+The sources not yet confirmed are tested when the project lead picks them in (g).
 
 ### Step 1 as built (2026-11-14)
 
@@ -148,14 +148,14 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 
 ### Step 3 as built, first part (2026-11-16)
 
-- **Built: the flood area** (`facility_exposure.py`, `docs/facility-exposure.md`). Seven overlaid datasets by municipio: public facilities, public schools and their students, and kilometres of main road inside FEMA's 1% flood area. In Puerto Rico: 327 of 2,274 facilities (corrected; first published as 356 of 2,508), 96 schools with 27,178 students, and 596.3 km of main road.
+- **Built: the flood area** (`facility_exposure.py`, `docs/facility-exposure.md`). Seven overlaid datasets by municipio: public facilities, public schools and their students, and kilometers of main road inside FEMA's 1% flood area. In Puerto Rico: 327 of 2,274 facilities (corrected; first published as 356 of 2,508), 96 schools with 27,178 students, and 596.3 km of main road.
 - **Changed from the plan:** bridges are left out, because a bridge over a river stands in the flood area by design.
 - **Still to do in step 3:** sea level rise and landslide susceptibility, and the facility points with their flag on the map (public school points with them).
 
 ### Step 3 as built, second part (2026-11-16)
 
 - **Built: sea level rise and landslides** in the same file and group (renamed *Facilities and roads in hazard areas*): ten more overlaid datasets. NOAA's 3 ft area: 17 facilities (0.7%; first published as 19), 17.0 km of main road. USGS High or higher landslide susceptibility (main island): 26 facilities (1.2%; first published as 68), 474.3 km of main road (8.9%).
-- **Changed from the plan:** roads are read every 20 m for these two hazards (NOAA's coastline is too detailed to cut every road by it). A building's own cell reads low on the landslide map because buildings stand on levelled pads; the caveat says so, and roads are the better guide.
+- **Changed from the plan:** roads are read every 20 m for these two hazards (NOAA's coastline is too detailed to cut every road by it). A building's own cell reads low on the landslide map because buildings stand on leveled pads; the caveat says so, and roads are the better guide.
 - **Room made first:** the area profile reads `catalog_domains.json` (7 KB compressed) instead of the whole catalog index (42 KB), which now loads on first use.
 - **Still to do in step 3:** the facility points with their flag on the map, and public school points as a layer.
 
@@ -168,7 +168,7 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 
 - **Built: bank offices, deposits and home loans** (`credit.py`, `docs/credit.md`). Six yearly datasets by municipio: offices of FDIC-insured banks and their deposits (June 30, 2000-2026), and home loans made, home purchase loans, their amount and the denial share (HMDA, 2018-2025). Puerto Rico had 571 bank offices in 2006 and 260 in 2026; 14,269 home loans were made in 2025 and 18.5% of decided applications were denied.
 - **Changed from the plan:**
-  - **No office points.** Since 2023 the FDIC places about half the offices at the centre of their ZIP code (113 of 260 have a street-level location), so the observatory counts offices by municipio and draws none. Geocoding the addresses is left for step 6, which needs bank points.
+  - **No office points.** Since 2023 the FDIC places about half the offices at the center of their ZIP code (113 of 260 have a street-level location), so the observatory counts offices by municipio and draws none. Geocoding the addresses is left for step 6, which needs bank points.
   - **HMDA by municipio, not by census tract.** The rows describe single borrowers, and municipio counts with a floor of 10 keep them unidentifiable.
   - **Rent vouchers are not published.** HUD leaves out every tract with 10 or fewer voucher holders: the 176 tracts shown hold 5,841 of about 26,000 vouchers in use. The `hud-vouchers` row is blocked with the numbers.
 
@@ -206,9 +206,9 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 - **What it shows.** On the island, residents live 2.81 km by road from a supermarket on average, 2.24 km from a pharmacy and 4.58 km from a fire or EMS station. 16.0% live more than 5 km from a supermarket. Maricao, Comerío and Yabucoa are the farthest from a supermarket.
 - **Checks.** Most of OpenStreetMap's shops have an Overture shop within 300 m (76.0% of supermarkets, 87.1% of pharmacies, 84.1% of banks); the rest are added. Overture alone gives island figures within 0.15 km.
 - **Changed from the plan:**
-  - Banks come from Overture and OpenStreetMap, not FDIC: half of FDIC's offices sit at the centre of their ZIP code, and FDIC leaves out the cooperativas.
+  - Banks come from Overture and OpenStreetMap, not FDIC: half of FDIC's offices sit at the center of their ZIP code, and FDIC leaves out the cooperativas.
   - A distance to any food store was added: in small towns the only food stores either directory lists are colmados.
-  - The libraries are USAC's list, which also counts community and church libraries and technology centres, so the label says "a library".
+  - The libraries are USAC's list, which also counts community and church libraries and technology centers, so the label says "a library".
 - **Not done:** travel time and transit; the shops are not drawn.
 
 ### Step 7 as built, first part (2026-11-18)
@@ -217,7 +217,7 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 - **What it shows.** Bachelor's degrees fell from 20,459 to 14,779 (−28%); education degrees fell most (−57%); health and STEM held.
 - **Changed from the plan:**
   - Read straight from NCES's IPEDS files, not the Urban Institute's portal, which has no completions after 2021 for Puerto Rico.
-  - Counted where the college reports: NUC University reports all its campuses and online programmes from Bayamón (29.4% of the island's awards in 2023-24). Every definition says so.
+  - Counted where the college reports: NUC University reports all its campuses and online programs from Bayamón (29.4% of the island's awards in 2023-24). Every definition says so.
 - **Still to do in step 7:** school conditions from the Civil Rights Data Collection (2021-22) and reading and math proficiency (newest readable by school: 2017-18).
 
 ### Step 7 as built, second part (2026-11-18)
@@ -259,7 +259,7 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 - **Built: residents cut off from hospitals** (`cutoff.py`, `docs/cutoff.md`), by municipio and barrio: the share with no open road to a hospital when the roads in FEMA's 1% flood area close, when bridges in poor condition close, and both.
 - **What it shows.** 16.2% of residents (range 14.9% to 24.5%) in a worst case of floods; half of them live on dry streets. Bridges in poor condition alone cut off 0.1%.
 - **Checks.** 5 of the 8 WCRP communities whose plans say they are cut off come out cut off, against 16 of the other 67.
-- **Changed from the plan:** the test is a hospital, not the town centre (a town centre in the flood area is often itself cut off); expressways and sound bridges stay open; landslides are left out.
+- **Changed from the plan:** the test is a hospital, not the town center (a town center in the flood area is often itself cut off); expressways and sound bridges stay open; landslides are left out.
 
 ### Step 9 as built, fourth part (2026-11-23)
 
@@ -275,6 +275,13 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 - **Checks.** 95.9% of the workers in the commuting flows work in a municipio the model puts within 45 minutes of home.
 - **Changed from the plan:** QCEW has no jobs below the municipio, so they are spread over business places to start the search; only municipio figures are published.
 
+### Step 9 as built, sixth part (2026-11-24)
+
+- **Built: net migration by age** (`netmig_age.py`, `docs/net-migration-age.md`), by municipio, 2010-2020: the residual method on the two censuses with Puerto Rico's UN life table.
+- **What it shows.** The island lost 384,100 people aged 10 and over (-11.3% of expected); -28.1% of its people aged 20 to 29; a small gain at 65 and over.
+- **Checks.** Within 6.1% of the demographic balance of the two censuses.
+- **Changed from the plan:** census to census, not the yearly estimates (their age detail rests on the Census Bureau's own migration assumptions); the Census API needs a key, so the public CSV files are read. Step 9 is complete.
+
 ### Already planned under other decisions, not repeated here
 
 - Rooftop solar potential by barrio and power outages: decision 104 (energy), steps 5 and 6.
@@ -283,7 +290,7 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 
 ## Rules that apply to every step
 
-- Sources a script can read with no key. No data from the Contralor. Licence and terms confirmed before collecting.
+- Sources a script can read with no key. No data from the Contralor. License and terms confirmed before collecting.
 - The newest source, or one a script can refresh, over a static copy.
 - Private homes and sensitive sites are counted, never drawn or named.
 - Rows about single people, loans or households (`hmda`, `nppes`, `fema-housing-damage`) are published as counts and sums only, with a minimum count per cell.
@@ -291,7 +298,7 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 - Every technical term a reader sees gets a sourced definition in Spanish and English.
 - Each data step adds dictionary entries and profile figures. Measured on this branch (`budget.py`, 2026-11-14): the area profile's data is at 656.9 of 660 KB and its scripts at 120.1 of 122 KB; the dictionary page's data is at 727.5 of 760 KB; the map's scripts are at 190.2 of 250 KB. The area profile has the least room, so each step starts by measuring it and makes room if needed.
 
-## Decisions for Francis (decision 107)
+## Decisions for the project lead (decision 107)
 
 - **(a) The order of the steps.** Proposed: 1 to 9 as above.
 - **(b) The three kinds of computed layer and their labels** (calculated, overlaid, estimate), and the rule that an estimate is published only with a check and a range.
@@ -300,7 +307,7 @@ Building step 1 changed four things in the plan above. Each is a finding, not a 
 - **(e) Species records.** Proposed: use only the datasets under CC0 and CC BY, and leave the non-commercial ones out.
 - **(f) The hexagon grid** as the observatory's unit below barrio. Proposed: yes, after steps 1 to 8.
 - **(g) Which unconfirmed sources to test next.** Proposed: the ACS tables first (step 1 needs them), then flood insurance and rainfall.
-- **(h) Tsunami zones.** If no open copy is found, asking the Red Sísmica in writing is a request to an outside body. Nothing is sent without Francis's word.
+- **(h) Tsunami zones.** If no open copy is found, asking the Red Sísmica in writing is a request to an outside body. Nothing is sent without the project lead's word.
 
 ## Sources checked on 2026-11-14
 

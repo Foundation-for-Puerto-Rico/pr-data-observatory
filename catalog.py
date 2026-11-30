@@ -39,7 +39,7 @@ PARTS = {OUT_INDEX: ("index", "sources"), OUT_ES: ("words_es",), OUT_VIEWS: ("pr
 VERSION = 1
 GZ_LEVEL = 6   # an estimate of what a server sends; GitHub Pages compresses on the fly
 
-SERIES_FILES = {"housing_series.json": "housing", "economy_series.json": "economy", "health_series.json": "health", "population_series.json": "population", "commuting_series.json": "population", "svi_series.json": "hazards", "credit_series.json": "economy", "drought_series.json": "hazards", "storm_recovery_series.json": "hazards", "essentials_series.json": "communities", "cutoff_series.json": "hazards", "jobs_reach_series.json": "economy", "degrees_series.json": "education", "school_conditions_series.json": "education", "proficiency_series.json": "education", "providers_series.json": "health", "facility_exposure_series.json": "hazards", "education_series.json": "education", "medicare_series.json": "health", "care_series.json": "health", "infrastructure_series.json": "infrastructure", "bridges_series.json": "infrastructure", "traffic_series.json": "infrastructure", "crashes_series.json": "infrastructure", "environment_series.json": "environment", "hazard_series.json": "environment", "gateway_series.json": "infrastructure", "facility_series.json": "facilities", "community_series.json": "community", "nonprofit_series.json": "nonprofits", "conditions_series.json": "conditions", "landslide_series.json": "landslide", "heat_series.json": "heat", "vegetation_series.json": "vegetation", "buildings_series.json": "buildings", "fires_series.json": "fires", "night_heat_series.json": "night_heat", "climb_series.json": "climb", "slope_series.json": "slope", "nightlights_series.json": "nightlights", "broadband_series.json": "broadband", "energy_series.json": "energy", "wcrp_rvi_barrio.json": "wcrp", "labor_sex_series.json": "labor_sex"}
+SERIES_FILES = {"housing_series.json": "housing", "economy_series.json": "economy", "health_series.json": "health", "population_series.json": "population", "commuting_series.json": "population", "svi_series.json": "hazards", "credit_series.json": "economy", "drought_series.json": "hazards", "storm_recovery_series.json": "hazards", "essentials_series.json": "communities", "cutoff_series.json": "hazards", "jobs_reach_series.json": "economy", "netmig_age_series.json": "population", "degrees_series.json": "education", "school_conditions_series.json": "education", "proficiency_series.json": "education", "providers_series.json": "health", "facility_exposure_series.json": "hazards", "education_series.json": "education", "medicare_series.json": "health", "care_series.json": "health", "infrastructure_series.json": "infrastructure", "bridges_series.json": "infrastructure", "traffic_series.json": "infrastructure", "crashes_series.json": "infrastructure", "environment_series.json": "environment", "hazard_series.json": "environment", "gateway_series.json": "infrastructure", "facility_series.json": "facilities", "community_series.json": "community", "nonprofit_series.json": "nonprofits", "conditions_series.json": "conditions", "landslide_series.json": "landslide", "heat_series.json": "heat", "vegetation_series.json": "vegetation", "buildings_series.json": "buildings", "fires_series.json": "fires", "night_heat_series.json": "night_heat", "climb_series.json": "climb", "slope_series.json": "slope", "nightlights_series.json": "nightlights", "broadband_series.json": "broadband", "energy_series.json": "energy", "wcrp_rvi_barrio.json": "wcrp", "labor_sex_series.json": "labor_sex"}
 
 
 def load(p):
@@ -65,7 +65,7 @@ def check_island(spec, muni, who):
     if not fields:
         raise SystemExit(f"catalog: the island rule of {who} has no sum, ratio or wmean")
     for f in fields:
-        if not any(f in r for r in muni.values()):
+        if not any(f.partition(".")[0] in r and (not f.partition(".")[2] or isinstance(r[f.partition(".")[0]], dict)) for r in muni.values()):
             raise SystemExit(f"catalog: the island rule of {who} reads '{f}', which no municipality has in municipalities.json")
     if spec.get("unit", "") not in ("", "$", "%"):
         raise SystemExit(f"catalog: the island rule of {who} has the unit '{spec['unit']}'; use '', '$' or '%'")
@@ -73,15 +73,25 @@ def check_island(spec, muni, who):
         raise SystemExit(f"catalog: the island rule of {who} needs 'd' (decimals) as a whole number of 0 or more")
 
 
+def field_value(row, f):
+    """A municipal field; "a.b" reads key b of the object a (missing = 0), and an object field (the areas of landuse_km2) reads as the sum of its values."""
+    head, _, key = f.partition(".")
+    v = row.get(head)
+    if isinstance(v, dict):
+        return v.get(key) or 0 if key else sum(x or 0 for x in v.values())
+    return v
+
+
 def island_value(spec, muni):
-    """The Puerto Rico figure of a municipal snapshot field, by the rule in the registry: {"sum": f} | {"ratio": {num, den, scale}} | {"wmean": {field, weight}}."""
+    """The Puerto Rico figure of a municipal snapshot field, by the rule in the registry: {"sum": f} | {"ratio": {num, den, scale}} | {"wmean": {field, weight}}.
+    In a ratio, "a.b" reads key b of an object field and an object field reads as the sum of its values (landuse_km2.protected / landuse_km2)."""
     rows = list(muni.values())
     if "sum" in spec:
         return sum(r.get(spec["sum"]) or 0 for r in rows)
     if "ratio" in spec:
         r = spec["ratio"]
-        den = sum(x.get(r["den"]) or 0 for x in rows)
-        return sum(x.get(r["num"]) or 0 for x in rows) / den * r.get("scale", 1) if den else None
+        den = sum(field_value(x, r["den"]) or 0 for x in rows)
+        return sum(field_value(x, r["num"]) or 0 for x in rows) / den * r.get("scale", 1) if den else None
     if "wmean" in spec:
         w = spec["wmean"]
         pairs = [(x.get(w["field"]), x.get(w["weight"])) for x in rows if x.get(w["field"]) is not None and x.get(w["weight"])]
@@ -209,7 +219,7 @@ def search_norm(s):
 
 
 def es_words(text):
-    """The words of an entry's Spanish summary (plain_es), for the Catalog search of a Spanish page: normalised as the page does, each once, in order, leaving out
+    """The words of an entry's Spanish summary (plain_es), for the Catalog search of a Spanish page: normalized as the page does, each once, in order, leaving out
     words of one or two letters and common little words. None when the entry has no Spanish summary."""
     words = [w for w in re.findall(r"[a-z0-9]+", search_norm(text)) if len(w) > 2 and w not in ES_STOP]
     return " ".join(dict.fromkeys(words)) or None
@@ -295,7 +305,7 @@ def presets(d, srcs, sources):
     out = []
     for p in ps:
         ramps = set(re.findall(r"^\s+(\w+): \[", (ROOT / "site" / "js" / "core" / "palettes.js").read_text(encoding="utf-8").split("const RAMPS = {")[1].split("};")[0], re.M))
-        opt = lambda s: s[2] if len(s) > 2 else {}   # {norm, ramp}: the scale (checked against the engine in tests/presets.test.js) and the colour ramp (core/palettes.js RAMPS)
+        opt = lambda s: s[2] if len(s) > 2 else {}   # {norm, ramp}: the scale (checked against the engine in tests/presets.test.js) and the color ramp (core/palettes.js RAMPS)
         bad = [s[0] for s in p["show"] if ("econ", s[0]) not in srcs or s[1] not in ("fill", "symbol") or not isinstance(opt(s), dict) or set(opt(s)) - {"norm", "ramp"} or opt(s).get("ramp", "blue") not in ramps] + [k for k in p["on"] if k not in keys]
         if bad or sum(s[1] == "fill" for s in p["show"]) > 2 or not (p["show"] or p["on"]) or not all(p["name"].get(l) and p["note"].get(l) for l in ("en", "es")):
             raise SystemExit(f"catalog: ready-made view {d['id']}.{p['id']}: unknown or misused {bad}, more than two shaded layers, nothing to show, or a name or note missing a language")

@@ -1,7 +1,7 @@
 # Where a new route or connection is most needed (phase 5, first version), 2026-11
 
 Phase 5 of [the transit analysis plan](../../transit-network-analysis-plan-2026-10.md): a ranked list of barrios and of places between routes to look at
-first, with the reasons behind each, for FPR's review. Open data only, nothing requested from operators, no key. Asked for by Maite Barragan on
+first, with the reasons behind each, for FPR's review. Open data only, nothing requested from operators, no key. Asked for by a colleague on
 2026-11-10; prepared with Claude (AI).
 
 **This is a planning aid, not a demand forecast or an engineering study.** It is not on the public site. A public recommendation of new routes or
@@ -32,7 +32,7 @@ It brings together the parts of phases 2 to 4 that open data allow, at the barri
    car-free households times that share, which assumes they are spread like everyone else.
 4. **Priority.** Half the percentile of need × gap (how intense), half the percentile of car-free households without useful service (how
    many). The list is sorted by it.
-5. **What the gap points to,** read from where the unserved residents live (their weighted centre):
+5. **What the gap points to,** read from where the unserved residents live (their weighted center):
    - **More frequency:** 20 points or more of residents are near a current stop that has less than a bus every 30 minutes.
    - **Extension or feeder:** a stop with a bus every 30 minutes is within 1.5 km. The line names it and its routes.
    - **New service:** neither of the above.
@@ -58,7 +58,7 @@ It brings together the parts of phases 2 to 4 that open data allow, at the barri
   the 25** have no known timetable. There the first step is to learn what runs: the gap may be in the data, not in the service.
 - Route pairs whose lines cross or come closer than 250 m without a pair of stops within 250 m are left out of the connection candidates by
   design (`transit_needs.py`, the 250 m rule); such crossings may still be good places for a new shared stop.
-- **Where the timetables are current, the most common gap is frequency, not coverage.** The town centres of Manatí, Coamo, Utuado and Humacao,
+- **Where the timetables are current, the most common gap is frequency, not coverage.** The town centers of Manatí, Coamo, Utuado and Humacao,
   and Monacillo (San Juan), have stops near most residents but less than a bus every 30 minutes. Pájaros (Bayamón), the two Medianías (Loíza),
   Quebrada Negrito (Trujillo Alto) and Bajura Adentro (Manatí) have almost no current stop near.
 - **The connection places are in the metro area.** Most are ATI routes and San Juan's municipal routes that run 400 to 700 m apart and never
@@ -67,14 +67,14 @@ It brings together the parts of phases 2 to 4 that open data allow, at the barri
 
 ## Limits to state with every result
 
-- **Públicos are in no timetable.** They are a large part of transit in Puerto Rico, especially in the town centres that top this list. "No
+- **Públicos are in no timetable.** They are a large part of transit in Puerto Rico, especially in the town centers that top this list. "No
   useful service" means none in the published timetables.
 - **Timetables are not service delivered.** They are what operators publish, not what ran.
 - **Distances are straight lines.** This is how the site's `stop_*` measures work. The walking measures (`walk_*`, along mapped roads) would give
   less coverage, and the road file has no footpaths.
 - **The ACS has margins of error.** Small barrios swing, which is why only barrios with 500 residents or more are ranked and the no-vehicle
   share carries a reliability flag. The window is 2020-2024.
-- **No ridership or origin-destination data.** Phase 4's requests are not made (Maite, 2026-10-09: open data only for now). Need is
+- **No ridership or origin-destination data.** Phase 4's requests are not made (a colleague, 2026-10-09: open data only for now). Need is
   measured by proxies.
 - **Phase 3 is only partly built.** Timed transfers (the wait between an arrival and the next departure) and journey times from the hubs are
   not computed, and the hubs are FPR's to choose (the plan's decision 3).

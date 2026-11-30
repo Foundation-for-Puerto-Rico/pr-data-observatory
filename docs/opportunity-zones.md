@@ -1,6 +1,6 @@
 # Opportunity Zones 2.0
 
-HANDOFF decision 103 (2026-11-13). Francis asked for a Knowledge Area page and a map layer that show "las 178 áreas de Puerto Rico designadas bajo Opportunity Zones 2.0". This settles option 3 of `PUBLIC_MONEY_V2_PLAN_2026-10-30.md` (decision 71 (f) left Opportunity Zones out "until plan decision 3 is settled"): the nominations are over and the designations are final, so the layer shows the designated zones and the page shows the eligible tracts beside them.
+HANDOFF decision 103 (2026-11-13). The project lead asked for a Knowledge Area page and a map layer that show "las 178 áreas de Puerto Rico designadas bajo Opportunity Zones 2.0". This settles option 3 of `PUBLIC_MONEY_V2_PLAN_2026-10-30.md` (decision 71 (f) left Opportunity Zones out "until plan decision 3 is settled"): the nominations are over and the designations are final, so the layer shows the designated zones and the page shows the eligible tracts beside them.
 
 ## What the program is
 
@@ -48,7 +48,7 @@ One more check, run while building (not in the build): the law's test applied to
 
 ## The map layer
 
-`oz` (Layers > Economy, `l=oz`), in the shared list `site/js/core/facilities.js` as an area layer (`area: { prop: 'c', breaks: [2], colors, labels, title }`): purple `#5e3c99` for zones not rural, orange `#e66101` for rural zones, a pair that colour-blind readers tell apart. `labels` and `title` are new keys of the area kind: the classes' names when they are kinds, not ranges; `tip(k, p)` gives the 2D map's hover text of any area layer. The 2D map and the 3D view draw it with no code of their own. The eligible tracts that were not designated are only on the page, so the map does not read as a second kind of zone.
+`oz` (Layers > Economy, `l=oz`), in the shared list `site/js/core/facilities.js` as an area layer (`area: { prop: 'c', breaks: [2], colors, labels, title }`): purple `#5e3c99` for zones not rural, orange `#e66101` for rural zones, a pair that color-blind readers tell apart. `labels` and `title` are new keys of the area kind: the classes' names when they are kinds, not ranges; `tip(k, p)` gives the 2D map's hover text of any area layer. The 2D map and the 3D view draw it with no code of their own. The eligible tracts that were not designated are only on the page, so the map does not read as a second kind of zone.
 
 The layer adds a group **Economy** (icon `work`) to both menus, after Reference and before Housing (the order of `dictionary_src/domains.json`).
 

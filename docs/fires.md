@@ -22,13 +22,13 @@ The data come in two parts:
 | Complete years, 2019 to 2025 | FIRMS's yearly country files, `data/country/viirs-jpss1/<year>/viirs-jpss1_<year>_Puerto_Rico.csv` (standard processing; NOAA-20's files start on 2018-04-01, so 2019 is the first complete year) | none |
 | The last 12 months | The FIRMS area API for the box -67.95, 17.85, -65.2, 18.55, in 5-day windows (the API accepts 1 to 5 days): `VIIRS_NOAA20_SP` up to the last date it reaches, `VIIRS_NOAA20_NRT` after | FPR's MAP_KEY, only as the GitHub Actions secret `FIRMS_MAP_KEY` |
 
-The key is read from the environment and goes only into request addresses. It is never printed, cached or published. Francis set the secret himself on 2026-11-10.
+The key is read from the environment and goes only into request addresses. It is never printed, cached or published. The project lead set the secret himself on 2026-11-10.
 
 ## How it is made
 
 - **Which detections count.** In the yearly files, a detection counts when FIRMS's type is 0 (presumed vegetation fire) and its confidence is nominal or high. Low confidence is left out, and so are types 2 (static land source: industry, a power plant) and 3 (offshore).
 - **Near-real-time rows have no type.** A detection within 400 m of any place the yearly files mark as type 2 is left out.
-- **Places.** A detection belongs to the municipio of the barrio whose outline holds its pixel's centre, or of the nearest barrio within about 500 m. Farther ones, at sea, are left out.
+- **Places.** A detection belongs to the municipio of the barrio whose outline holds its pixel's center, or of the nearest barrio within about 500 m. Farther ones, at sea, are left out.
 - **Per 100 km².** Detections divided by the Census land area, times 100.
 
 ## The figures (build of 2026-11-10)

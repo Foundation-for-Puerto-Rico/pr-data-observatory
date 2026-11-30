@@ -468,6 +468,14 @@
    ],
    "where": "local"
   },
+  "netmig_age": {
+   "how": "python netmig_age.py --refresh (reads three Census Bureau CSV files, under 1 MB, and the UN's life tables, about 160 MB streamed and filtered to Puerto Rico)",
+   "runs": [],
+   "files": [
+    "netmig_age_series.json"
+   ],
+   "where": "local"
+  },
   "jobs_reach": {
    "how": "python jobs_reach.py --refresh (reads the Census Bureau's commuting flows, about 6 MB; needs scipy and the Overture places of cache/essentials; about 20 minutes)",
    "runs": [],
@@ -708,7 +716,7 @@
    "hot_months": [],
    "unit": "health",
    "review": "human",
-   "note": "HRSA remakes the files daily; their size is the only steady sign of a change. Licence under review (decision 19)."
+   "note": "HRSA remakes the files daily; their size is the only steady sign of a change. License under review (decision 19)."
   },
   {
    "id": "hrsa_sites",
@@ -904,7 +912,7 @@
    ],
    "unit": "police",
    "review": "human",
-   "note": "Licence still to confirm (decision 24)."
+   "note": "License still to confirm (decision 24)."
   },
   {
    "id": "urban_ccd",
@@ -1739,7 +1747,7 @@
    ],
    "unit": "spending",
    "review": "human",
-   "note": "Public spending (decision 77): a proposed budget each spring and the approved one at the end of June. The check reads the newest budget folder linked from the home page; the rebuild reads every data sheet. The function crosswalk is a draft until Francis reviews it."
+   "note": "Public spending (decision 77): a proposed budget each spring and the approved one at the end of June. The check reads the newest budget folder linked from the home page; the rebuild reads every data sheet. The function crosswalk is a draft until the project lead reviews it."
   },
   {
    "id": "jp_pica",
@@ -2044,6 +2052,10 @@
  ],
  "static": [
   {
+   "id": "un_wpp",
+   "why": "A revision every two years (the next in 2026); the estimate of net migration by age uses its life table for 2010-2019, which a new revision barely moves. Rebuild by hand: python netmig_age.py --refresh."
+  },
+  {
    "id": "usda_ssurgo",
    "why": "Rebuilt by hand: NRCS releases SSURGO once a year (October); run python soils.py --refresh and check the layer."
   },
@@ -2057,7 +2069,7 @@
   },
   {
    "id": "usgs_3dep_13",
-   "why": "USGS replaces a 3DEP tile only when new lidar arrives (the Puerto Rico tiles: 2026-07-22). climb.py and slope.py take the newest tile listed in USGS's catalogue whenever cache/dem/tiles.json is cleared; the climb figures themselves follow the transit stops nightly (refresh_network.py), and the slope figures and image are rebuilt by hand (python slope.py) when USGS replaces a tile."
+   "why": "USGS replaces a 3DEP tile only when new lidar arrives (the Puerto Rico tiles: 2026-07-22). climb.py and slope.py take the newest tile listed in USGS's catalog whenever cache/dem/tiles.json is cleared; the climb figures themselves follow the transit stops nightly (refresh_network.py), and the slope figures and image are rebuilt by hand (python slope.py) when USGS replaces a tile."
   },
   {
    "id": "census_cartographic",

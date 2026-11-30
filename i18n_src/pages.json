@@ -25,7 +25,9 @@
         "labels_conditions",
         "labels_community",
         "activelayers",
-        "osmtoggle"
+        "osmtoggle",
+        "regionfilter",
+        "workspace"
       ],
       "scripts": [
         "common.js",
@@ -37,6 +39,7 @@
         "core/legend.js",
         "core/stack.js",
         "core/activelayers.js",
+        "core/regionfilter.js",
         "icons.js",
         "access.js",
         "roads.js",
@@ -46,7 +49,8 @@
         "econ_shell.js",
         "chat.js",
         "chatboot.js",
-        "catalog.js"
+        "catalog.js",
+        "ws_map.js"
       ],
       "modules": {
         "economy": {
@@ -186,13 +190,6 @@
             "core/glossary.js"
           ]
         },
-        "about": {
-          "scopes": [],
-          "scripts": [],
-          "html": [
-            "tab-about"
-          ]
-        },
         "osminspect": {
           "scopes": [
             "osminspect"
@@ -234,7 +231,9 @@
         "labels_places",
         "chat",
         "activelayers",
-        "osmtoggle"
+        "osmtoggle",
+        "regionfilter",
+        "workspace"
       ],
       "scripts": [
         "common.js",
@@ -243,6 +242,7 @@
         "core/classify.js",
         "core/legend.js",
         "core/activelayers.js",
+        "core/regionfilter.js",
         "icons.js",
         "access.js",
         "roads.js",
@@ -253,7 +253,8 @@
         "supply3d.js",
         "chatboot.js",
         "chat.js",
-        "ask3d.js"
+        "ask3d.js",
+        "ws_mode3d.js"
       ],
       "modules": {
         "facilities": {
@@ -290,7 +291,10 @@
             "soil3d.js"
           ]
         }
-      }
+      },
+      "pick": [
+        "workspace"
+      ]
     },
     "housing": {
       "file": "housing.html",
@@ -1010,6 +1014,159 @@
         "common.js",
         "core/knowledge.js",
         "transit_reach_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "explore": {
+      "file": "explore.html",
+      "scopes": [
+        "common",
+        "workspace_pages",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "knowledge_items.js",
+        "ws_explore.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "data": {
+      "file": "data.html",
+      "scopes": [
+        "common",
+        "workspace_pages",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "ws_data.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        },
+        "catalog": {
+          "scopes": [
+            "catalog",
+            "labels_places",
+            "labels_economy",
+            "labels_exposure",
+            "labels_health",
+            "labels_housing",
+            "labels_population",
+            "labels_education",
+            "labels_infrastructure",
+            "labels_environment",
+            "labels_facilities",
+            "labels_wcrp",
+            "labels_conditions",
+            "labels_community"
+          ],
+          "scripts": []
+        }
+      }
+    },
+    "workflows": {
+      "file": "workflows.html",
+      "scopes": [
+        "common",
+        "workspace_pages",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "ws_flows.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "about": {
+      "file": "about.html",
+      "scopes": [
+        "common",
+        "about_page",
+        "workspace",
+        "map",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "ws_about.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "workspace",
+        "map",
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "terms": {
+      "file": "terms.html",
+      "scopes": [
+        "common",
+        "about_page",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
         "chatboot.js"
       ],
       "pick": [
@@ -1958,6 +2115,25 @@
     },
     {
       "file": "jobs_reach_series.json",
+      "paths": [
+        "vars[].group"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "netmig_age_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].unit"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "netmig_age_series.json",
       "paths": [
         "vars[].group"
       ],

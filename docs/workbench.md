@@ -33,17 +33,17 @@ The tab takes up to eight visible layers, each as the map shows it (year, rescal
   - Pearson measures a straight-line pattern.
   - Spearman is Pearson on the ranks; tied values share the mean of their ranks.
 - **Small pairs:** fewer than 3 municipalities gives no r.
-- **Colours:** the cells use the diverging palette at the cut points ±0.1 and ±0.5.
+- **Colors:** the cells use the diverging palette at the cut points ±0.1 and ±0.5.
 - **Reading the result:** the "pattern, not cause" note stays above the table.
 
 ## Small multiples and the swipe view
 
 **By year:** one map for each of the last 12 years with values of one layer.
 
-- The classes come from every year together, the same rule as "Hold classes fixed across years". A colour therefore means the same in each map.
+- The classes come from every year together, the same rule as "Hold classes fixed across years". A color therefore means the same in each map.
 - The Puerto Rico value is under each map.
 
-**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colours are not comparable between maps.
+**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps.
 
 **Swipe view:** two layers on one SVG; the second is clipped at the divider.
 
@@ -52,7 +52,7 @@ The tab takes up to eight visible layers, each as the map shows it (year, rescal
 
 ## Composite builder
 
-A person picks 2 to 12 datasets, a direction for each (higher is better or worse), a weight from 0.1 to 100 and one scale. A new input starts with no direction ("Choose…"): nothing is assumed about what is better, and "Put on the map" stays off until each input has one (Francis, 2026-10-15).
+A person picks 2 to 12 datasets, a direction for each (higher is better or worse), a weight from 0.1 to 100 and one scale. A new input starts with no direction ("Choose…"): nothing is assumed about what is better, and "Put on the map" stays off until each input has one (the project lead, 2026-10-15).
 
 1. **Read each input** as a shaded map starts it: counts per 1,000 residents, dollar totals per resident, the rest as published. The year is the one the year control picks; with "Latest", each input's latest year.
 2. **Put each input on the chosen scale** across the 78 municipios:

@@ -41,6 +41,13 @@ class IslandRules(unittest.TestCase):
     def test_weighted_mean_skips_municipalities_without_a_value_or_weight(self):
         self.assertAlmostEqual(catalog.island_value({"wmean": {"field": "x", "weight": "w"}}, self.MUNI), (50 * 100 + 10 * 300) / 400)
 
+    def test_ratio_reads_a_key_of_an_object_field_and_the_sum_of_the_object(self):
+        muni = {"A": {"lu": {"p": 30, "u": 70}}, "B": {"lu": {"p": 10, "u": 290}}, "C": {"lu": None}}
+        self.assertAlmostEqual(catalog.island_value({"ratio": {"num": "lu.p", "den": "lu", "scale": 100}}, muni), 10.0)   # (30+10)/(100+300)
+        catalog.check_island({"ratio": {"num": "lu.p", "den": "lu"}}, muni, "x.y")
+        with self.assertRaises(SystemExit):
+            catalog.check_island({"ratio": {"num": "nope.p", "den": "lu"}}, muni, "x.y")
+
     def test_zero_denominator_gives_none(self):
         self.assertIsNone(catalog.island_value({"ratio": {"num": "n", "den": "zero"}}, self.MUNI))
         self.assertIsNone(catalog.island_value({"wmean": {"field": "x", "weight": "zero"}}, self.MUNI))
@@ -174,7 +181,7 @@ class PublishedCatalog(unittest.TestCase):
             self.assertTrue(d["name"]["es"] and d["name"]["en"] and d["description"]["es"] and d["description"]["en"], d["id"])
 
     def test_headline_series_figures_equal_the_last_puerto_rico_value_of_the_file(self):
-        files = {f: load(DATA / f) for f in ("housing_series.json", "economy_series.json", "health_series.json", "community_series.json", "broadband_series.json", "infrastructure_series.json")}
+        files = {f: load(DATA / f) for f in ("housing_series.json", "economy_series.json", "health_series.json", "community_series.json", "broadband_series.json", "infrastructure_series.json", "buildings_series.json")}
         n = 0
         for d in self.cat["domains"]:
             h = d["headline"]
@@ -202,9 +209,8 @@ class PublishedCatalog(unittest.TestCase):
     def test_headline_snapshot_figures_are_recomputed_independently(self):
         rows = list(self.muni.values())
         by_id = {d["id"]: d for d in self.cat["domains"]}
-        hz = by_id["hazards"]["headline"]
-        self.assertAlmostEqual(hz["value"], round(sum(r["in_sfha"] for r in rows) / sum(r["assets"] for r in rows) * 100, 1))
-        self.assertEqual(by_id["environment.land"]["headline"]["value"], sum(r["in_protected"] for r in rows))
+        lu = [r.get("landuse_km2") or {} for r in rows]   # Land since 2026-11-17: the island's share of specially protected rural land in the 2015 plan, not tourism places
+        self.assertEqual(by_id["environment.land"]["headline"]["value"], round(sum(x.get("protected", 0) for x in lu) / sum(sum(x.values()) for x in lu) * 100, 1))
         self.assertEqual(by_id["economy.visitor-economy"]["headline"]["value"], sum(r["assets"] for r in rows))
         mb = by_id["infrastructure.mobility"]["headline"]
         w = sum(r["population_2020"] for r in rows)
@@ -231,7 +237,7 @@ class PublishedCatalog(unittest.TestCase):
         adapters = (ROOT / "site" / "js" / "core" / "adapters.js").read_text(encoding="utf-8")
         layer_keys = set(re.findall(r"(\w+): '(?:ly\w+|walkRings)'", app))
         series = set()
-        for f in ("housing_series.json", "economy_series.json", "health_series.json", "population_series.json", "commuting_series.json", "svi_series.json", "facility_exposure_series.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "essentials_series.json", "cutoff_series.json", "jobs_reach_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "education_series.json", "labor_sex_series.json", "nightlights_series.json", "broadband_series.json", "energy_series.json", "traffic_series.json", "crashes_series.json", "heat_series.json", "vegetation_series.json", "buildings_series.json", "fires_series.json", "night_heat_series.json", "climb_series.json", "slope_series.json", "medicare_series.json", "care_series.json", "bridges_series.json", "infrastructure_series.json", "environment_series.json", "hazard_series.json", "gateway_series.json", "facility_series.json", "community_series.json", "nonprofit_series.json", "conditions_series.json", "landslide_series.json", "wcrp_rvi_barrio.json"):
+        for f in ("housing_series.json", "economy_series.json", "health_series.json", "population_series.json", "commuting_series.json", "svi_series.json", "facility_exposure_series.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "essentials_series.json", "cutoff_series.json", "jobs_reach_series.json", "netmig_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "education_series.json", "labor_sex_series.json", "nightlights_series.json", "broadband_series.json", "energy_series.json", "traffic_series.json", "crashes_series.json", "heat_series.json", "vegetation_series.json", "buildings_series.json", "fires_series.json", "night_heat_series.json", "climb_series.json", "slope_series.json", "medicare_series.json", "care_series.json", "bridges_series.json", "infrastructure_series.json", "environment_series.json", "hazard_series.json", "gateway_series.json", "facility_series.json", "community_series.json", "nonprofit_series.json", "conditions_series.json", "landslide_series.json", "wcrp_rvi_barrio.json"):
             series |= {v["key"] for v in load(DATA / f)["vars"]}
         series |= {f"exp_{k}_{m}" for k in load(DATA / "exposure_municipio.json")["vars"] for m in ("pop", "hu")}   # the exposure series: datasets the layer engine builds from exposure_municipio.json (site/js/core/adapters.js)
         snap = set(re.findall(r"^    \{ key: '(\w+)'", adapters[adapters.index("const SNAPSHOT_FIELDS"):adapters.index("const SNAPSHOT_SOURCES")], re.M))   # one-period datasets from municipalities.json
@@ -256,7 +262,7 @@ class PublishedCatalog(unittest.TestCase):
                 self.assertIn(h["map"][1], series, h["variable"])
 
     def test_every_old_shading_measure_opens_a_dataset(self):
-        """s= links of the retired "Shade municipalities by" menu (app.js SHADE_DS): every measure is mapped, to a dataset the engine has, with a normalisation it allows."""
+        """s= links of the retired "Shade municipalities by" menu (app.js SHADE_DS): every measure is mapped, to a dataset the engine has, with a normalization it allows."""
         app = (ROOT / "site" / "js" / "app.js").read_text(encoding="utf-8")
         adapters = (ROOT / "site" / "js" / "core" / "adapters.js").read_text(encoding="utf-8")
         shade = catalog.shade_datasets()
@@ -333,7 +339,7 @@ class ReadyMadeViews(unittest.TestCase):
                 self.assertTrue(v["sources"] and all(x in self.sources for x in v["sources"]), f"{k}.{v['id']}: its sources are named in the index")
 
     def test_every_topic_has_two_to_four(self):
-        """Public money's three views were released on 2026-11-05 (HANDOFF decision 86: Francis, with the Finance/Compliance approval of their wording). The visitor
+        """Public money's three views were released on 2026-11-05 (HANDOFF decision 86: the project lead, with the Finance/Compliance approval of their wording). The visitor
         economy's view is shown after the economy's (catalog.js viewsOf: a sub-topic after its topic), so tourism stays last."""
         for k, d in self.reg.items():
             if d["parent"] or d["system"]:
