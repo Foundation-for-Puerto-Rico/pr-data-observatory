@@ -103,11 +103,12 @@ test('each layer names the period it really shows, by the engine rule', () => {
   const ECON = { api: { meta: (k) => V[k], state: () => ({ year, layers: [] }), years: () => [2014, 2015, 2016, 2019, 2020, 2021, 2024, 2025, 2026], places: () => [] } };
   const ctx = load('site/js/ws_map.js', { windowProps: { ECON, Core: { time } }, ECON, Core: { time } });
   const P = ctx.window.Workspace.period;
-  assert.deepStrictEqual({ ...P('acs') }, { text: '2020–2024 (latest at or before 2026)', kind: 'before' }, 'a 2020–2024 survey estimate is never called a 2026 observation');
+  assert.deepStrictEqual({ ...P('acs') }, { text: 'no data for 2026, not drawn', kind: 'none' }, 'a 2020–2024 survey estimate is never called a 2026 observation: at 2026 it is not drawn');
   assert.deepStrictEqual({ ...P('flood') }, { text: 'snapshot 2026', kind: 'fixed' });
   year = 2019; assert.deepStrictEqual({ ...P('acs') }, { text: '2015–2019', kind: 'exact' });
-  assert.deepStrictEqual({ ...P('jobs') }, { text: '2016 (latest at or before 2019)', kind: 'before' }, 'no value is made up for 2017 to 2019');
-  assert.deepStrictEqual({ ...P('late') }, { text: 'first data 2020', kind: 'early' });
+  assert.deepStrictEqual({ ...P('jobs') }, { text: 'no data for 2019, not drawn', kind: 'none' }, 'no value is made up or carried over for 2017 to 2019');
+  assert.deepStrictEqual({ ...P('flood') }, { text: 'no data for 2019, not drawn', kind: 'none' }, 'a one-year dataset is drawn at its year only');
+  assert.deepStrictEqual({ ...P('late') }, { text: 'no data for 2019, not drawn', kind: 'none' }, 'a dataset that starts later is not drawn before its first year');
   year = null; assert.deepStrictEqual({ ...P('jobs') }, { text: '2025', kind: 'exact' }, 'Latest: each dataset shows its own last period');
 });
 
@@ -180,9 +181,12 @@ test('2026-11-25: Insights, the 2D / 3D switch, About and the terms', () => {
 
 test('the timeline offers only the years the datasets on the map hold', () => {
   const s = read('site/js/ws_map.js');
-  assert.match(s, /years = tlYears\(\); ready = years\.length > 0;/, 'the years come from the visible layers, not from every year of the engine');
+  assert.match(s, /years = tlYears\(\); ready = years\.length > 0; TL\.sig = tlSig\(\);/, 'the years come from the visible layers, not from every year of the engine');
   assert.doesNotMatch(s, /years = a\.years\(\)/, 'no year is offered that no dataset on the map has');
   assert.match(s, /r\.disabled = !many;/, 'one year: the slider does not move');
   assert.match(s, /T\('\{year\} only', \{ year: y \}\)/, 'and the label says so');
-  assert.match(s, /if \(ready && y != null && !years\.includes\(y\)\)/, 'a year the map no longer has is replaced');
+  assert.match(s, /else if \(ready && y != null && !years\.includes\(y\)\)/, 'a year the map no longer has is replaced');
+  assert.match(read('site/js/core/engine.js'), /if \(E\.strictYears && E\.year != null && r\.y !== E\.year\) r = \{ y: null, exact: false, off: true \};/, 'a layer is drawn only at a year its dataset holds');
+  assert.match(read('site/js/economy.js'), /E\.strictYears = true;/, 'on the 2D map');
+  assert.match(s, /if \(ready && sh\.length && \(y == null \? tlLatest\(\) != null : !sh\.includes\(y\)\)\) a\.setYear\(tlLatest\(\)\);/, 'new datasets: the map goes to the latest year they share');
 });

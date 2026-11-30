@@ -141,3 +141,10 @@ and nothing changed. It now offers only the years the visible datasets hold (`tl
 a series gives each of its years. With one year, the slider and its buttons are off and the label reads "2022 only". A year the map no longer has (its
 dataset was removed or hidden) becomes the nearest year at or before it. Each layer still names its own period beside the slider: a one-year dataset
 shown with a series keeps its own year and says so ("snapshot 2022"); nothing is redrawn under another year.
+
+**A dataset is drawn only at a year it holds (same day).** On the 2D map (`E.strictYears`, set in `economy.js`, read by `E.evaluate` in `core/engine.js`) a layer
+has no values at a year its dataset does not have: it is not drawn, its chip beside the slider reads "no data for 2015, not drawn", and Insights shows no
+figures for it. Nothing is carried over from an earlier year and a one-year dataset is not kept under other years. When the datasets on the map change,
+the map goes to the latest year they all hold (2022 for the farm figures beside a series that runs to 2024); "Latest" goes to that same year. Comparing
+different years of different datasets is a separate function and is not built. The 3D page, the profiles and the chat keep the engine's older rule
+(the latest period at or before the year).

@@ -30,6 +30,7 @@
     const v = meta(key); if (!v || !window.Core || !Core.time) return null;
     const y = state().year, r = Core.time.resolve(v, y), lab = Core.time.label(v, r.y);
     if (r.y == null) return { text: T('no data'), kind: 'none' };
+    if (y != null && r.y !== y) return { text: T('no data for {year}, not drawn', { year: y }), kind: 'none' };   // drawn only at a year the dataset holds (E.strictYears)
     if (Core.time.isFixed(v)) return { text: T('snapshot {year}', { year: lab }), kind: 'fixed' };
     if (r.exact) return { text: lab, kind: 'exact' };
     if (r.early) return { text: T('first data {year}', { year: lab }), kind: 'early' };
@@ -46,14 +47,31 @@
     state().layers.filter(l => l.visible !== false).forEach(l => { const v = meta(l.key); if (v && v.ys) v.ys.forEach(y => { if (from == null || y >= from || v.ys.length === 1) s.add(y); }); });
     return [...s].sort((p, q) => p - q);
   }
+  /** The years every visible dataset on the map holds. */
+  function tlShared() {
+    const sets = state().layers.filter(l => l.visible !== false).map(l => meta(l.key)).filter(v => v && v.ys && v.ys.length).map(v => new Set(v.ys));
+    return years.filter(y => sets.every(s => s.has(y)));
+  }
+  /** What "Latest" means on this map: null (the engine's latest) when every dataset ends in the same year; otherwise the latest year they all hold, or with
+   *  no such year the last year of the timeline. A year, so that no dataset is drawn at a latest year of its own that the label does not say. */
+  function tlLatest() {
+    const last = state().layers.filter(l => l.visible !== false).map(l => meta(l.key)).filter(v => v && v.ys && v.ys.length).map(v => v.ys[v.ys.length - 1]);
+    if (new Set(last).size <= 1) return null;
+    const sh = tlShared(); return sh.length ? sh[sh.length - 1] : maxYear();
+  }
+  const tlSig = () => tlYears().join() + '|' + state().layers.filter(l => l.visible !== false).map(l => l.key).join();   // the datasets shown and their years: when either changes the timeline is built again
   function tlBuild() {
     const a = engine(); if (!a) return;
-    years = tlYears(); ready = years.length > 0;
+    years = tlYears(); ready = years.length > 0; TL.sig = tlSig();
     const many = years.length > 1, r = el('wtRange'); r.min = 0; r.max = Math.max(0, years.length - 1); r.step = 1; r.disabled = !many;
     ['wtPrev', 'wtNext', 'wtPlay', 'wtLatest', 'wtSpeed'].forEach(id => { el(id).disabled = !many; });
-    // a year the map no longer has (its dataset was removed or hidden) becomes the nearest year at or before it that the map does have
-    const y = state().year;
-    if (ready && y != null && !years.includes(y)) { const at = years.filter(x => x <= y).pop(); a.setYear(at == null || at === maxYear() ? null : at); }
+    // The datasets changed. Each is drawn only at a year it holds, so the map goes to a year they all hold when the chosen one is not such a year: the
+    // latest they share (2022 for the 2022 farm figures beside a series that runs to 2024). With no shared year, a year the map no longer has becomes the
+    // nearest one at or before it.
+    const y = state().year, sh = tlShared();
+    if (ready && sh.length && (y == null ? tlLatest() != null : !sh.includes(y))) a.setYear(tlLatest());
+    else if (ready && y == null && tlLatest() != null) a.setYear(tlLatest());
+    else if (ready && y != null && !years.includes(y)) { const at = years.filter(x => x <= y).pop(); a.setYear(at == null ? years[0] : at); }
     tlTicks(); tlSync();
   }
   /** Ticks under the slider: one for each year the datasets on the map have, a label on as many as fit. */
@@ -78,7 +96,7 @@
     else if (!moving.length) box.innerHTML = `<span class="wt-hint">${html(T('No dataset on the map yet. The timeline sets the year of every dataset you add.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
     else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
       + (one ? `<span class="wt-hint">${html(T('The data on the map has one year, so the timeline stays on it.'))}</span>` : '')
-      + (moving.some(l => { const p = period(l.key); return p && p.kind === 'before'; }) ? `<span class="wt-hint">${html(T('A layer with no data for the chosen year shows its latest earlier period. Nothing is estimated between years.'))}</span>` : '');
+      + (moving.some(l => { const p = period(l.key); return p && p.kind === 'none'; }) ? `<span class="wt-hint">${html(T('A dataset is drawn only at a year it has data for. Nothing is carried over or estimated between years.'))}</span>` : '');
     const c = el('wtChoose'); if (c) c.onclick = () => { if (typeof showTab === 'function') showTab('economy'); };
     tlModes();
   }
@@ -119,7 +137,7 @@
     const r = el('wtRange');
     r.addEventListener('input', () => tlSet(+r.value));
     el('wtPrev').onclick = () => tlStep(-1); el('wtNext').onclick = () => tlStep(1);
-    el('wtPlay').onclick = tlPlay; el('wtLatest').onclick = () => tlSet(null);
+    el('wtPlay').onclick = tlPlay; el('wtLatest').onclick = () => { const y = tlLatest(); tlSet(y == null ? null : years.indexOf(y)); };
     el('wtSpeed').onchange = () => { store.set('twin.ws.speed', el('wtSpeed').value); if (TL.timer) { tlStop(); tlPlay(); } };
     const sp = store.get('twin.ws.speed', null); if (sp && [...el('wtSpeed').options].some(o => o.value === String(sp))) el('wtSpeed').value = String(sp);
     if (reduced()) el('wtSpeed').value = '2000';
@@ -139,6 +157,7 @@
   /** The values of the widgets' dataset for the year of the timeline: { v: [per municipio], pr: Puerto Rico's own published value, year, names }. */
   function read(L, year) {
     const a = engine(), r = a.values(L.key, { year: year === undefined ? state().year : year, norm: L.norm || 'value', real: !!L.real }); if (!r) return null;
+    if (year === undefined && state().year != null && r.year !== state().year) return null;   // the figures follow the map: no values of another year under the chosen one
     const names = places(), n = names.length, pr = r.values.length > n - 1 ? r.values[n - 1] : null;   // the engine's rows end with Puerto Rico
     return { v: r.values.slice(0, n - 1), pr, year: r.year, names: names.slice(0, n - 1) };
   }
@@ -341,7 +360,7 @@
 
   // ── When something changes ───────────────────────────────────────────────────
   let queued = false;
-  function onChange() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; if (engine() && tlYears().join() !== years.join()) tlBuild(); else if (ready) { tlTicks(); tlSync(); } else tlSync(); widgets(); track(); keep(); }); }
+  function onChange() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; if (engine() && tlSig() !== TL.sig) tlBuild(); else if (ready) { tlTicks(); tlSync(); } else tlSync(); widgets(); track(); keep(); }); }
   // the map as it is, for Explore's "Continue where you left off" and for Data's "Add to my map" (the address is written 250 ms after a change)
   let kt = 0; function keep() { clearTimeout(kt); kt = setTimeout(() => store.set('twin.ws.last', location.hash), 600); }
   function start() {
