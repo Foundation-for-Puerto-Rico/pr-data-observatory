@@ -1,7 +1,7 @@
 {
- "built": "2026-11-29",
+ "built": "2026-11-30",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145269994,
+ "total_bytes": 145271184,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,16 +12,16 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 199,
-  "bytes": 145269994,
+  "bytes": 145271184,
   "records": 8936550,
   "fields": 2569,
   "values": 12914036,
   "items": 1174,
-  "vertices": 4047669,
+  "vertices": 4047725,
   "counted_files": 160,
   "documenting_items": 853,
   "first_published": "2026-10-01",
-  "last_updated": "2026-11-29"
+  "last_updated": "2026-11-30"
  },
  "history": [
   {
@@ -406,6 +406,15 @@
    "date": "2026-11-25",
    "files": 199,
    "bytes": 145269994,
+   "records": 8936550,
+   "fields": 2569,
+   "values": 12914036,
+   "items": 1174
+  },
+  {
+   "date": "2026-11-30",
+   "files": 199,
+   "bytes": 145271184,
    "records": 8936550,
    "fields": 2569,
    "values": 12914036,
@@ -5653,7 +5662,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 96558,
-   "gzip_bytes": 18267,
+   "gzip_bytes": 18266,
    "loaded_by": [
     {
      "route": "map",
@@ -5668,7 +5677,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-24",
+   "built": "2026-11-30",
    "kind": "data",
    "records": 484,
    "fields": 36,
@@ -7622,7 +7631,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74643,
-   "gzip_bytes": 25734,
+   "gzip_bytes": 25731,
    "loaded_by": [],
    "title_es": "Transporte por barrio: paradas con horario vigente, otro servicio o nada",
    "domains": [
@@ -7638,8 +7647,8 @@
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-11-29",
-   "versions": 6,
+   "last_updated": "2026-11-30",
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "unstated",
@@ -7658,8 +7667,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 720615,
-   "gzip_bytes": 147623,
+   "bytes": 721805,
+   "gzip_bytes": 147788,
    "loaded_by": [
     {
      "route": "3d",
@@ -7678,10 +7687,10 @@
    "records": 169,
    "fields": 17,
    "values": 2313,
-   "vertices": 31338,
+   "vertices": 31394,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-24",
-   "versions": 14,
+   "last_updated": "2026-11-30",
+   "versions": 15,
    "documented_by": 14,
    "review": {
     "status": "unstated",
