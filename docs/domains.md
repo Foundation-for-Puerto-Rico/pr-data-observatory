@@ -8,23 +8,25 @@ A domain is a field of information (housing, education and so on). The set is op
 
 | Domain | Id | Status | Entries (primary) | Entries (any tag, with sub-domains) | Files (any tag, with sub-domains) |
 |---|---|---|---:|---:|---:|
-| Population and households / Población y hogares | `population` | active | 39 | 121 | 32 |
-| Economy / Economía | `economy` | active | 108 | 271 | 23 |
+| Population and households / Población y hogares | `population` | active | 51 | 145 | 38 |
+| Economy / Economía | `economy` | active | 120 | 332 | 36 |
 | &nbsp;&nbsp;&nbsp;Visitor economy / Economía del visitante | `economy.visitor-economy` | active | 120 | 139 | 7 |
-| Public money / Dinero público | `public-money` | active | 46 | 53 | 9 |
-| Housing / Vivienda | `housing` | active | 79 | 110 | 20 |
-| Health / Salud | `health` | partial | 32 | 57 | 17 |
-| Education / Educación | `education` | partial | 13 | 21 | 12 |
-| Environment and climate / Ambiente y clima | `environment` | active | 21 | 118 | 30 |
-| &nbsp;&nbsp;&nbsp;Land and protected areas / Suelo y áreas protegidas | `environment.land` | active | 68 | 89 | 13 |
-| Hazards / Riesgos | `hazards` | active | 56 | 102 | 24 |
-| Infrastructure and mobility / Infraestructura y movilidad | `infrastructure` | partial | 28 | 258 | 43 |
-| &nbsp;&nbsp;&nbsp;Mobility and transit / Movilidad y transporte | `infrastructure.mobility` | active | 167 | 220 | 24 |
-| Communities / Comunidades | `communities` | partial | 28 | 28 | 8 |
-| Observatory system / Sistema del observatorio | `system` | active (system) | 0 | 254 | 44 |
+| &nbsp;&nbsp;&nbsp;Agriculture / Agricultura | `economy.agriculture` | active | 25 | 25 | 1 |
+| Public money / Dinero público | `public-money` | active | 53 | 62 | 18 |
+| Housing / Vivienda | `housing` | active | 80 | 121 | 27 |
+| Health / Salud | `health` | partial | 39 | 86 | 26 |
+| Education / Educación | `education` | partial | 31 | 57 | 17 |
+| Environment and climate / Ambiente y clima | `environment` | active | 26 | 146 | 46 |
+| &nbsp;&nbsp;&nbsp;Land and protected areas / Suelo y áreas protegidas | `environment.land` | active | 73 | 98 | 19 |
+| Hazards / Riesgos | `hazards` | active | 89 | 150 | 48 |
+| Infrastructure and mobility / Infraestructura y movilidad | `infrastructure` | partial | 39 | 334 | 73 |
+| &nbsp;&nbsp;&nbsp;Mobility and transit / Movilidad y transporte | `infrastructure.mobility` | active | 187 | 252 | 40 |
+| &nbsp;&nbsp;&nbsp;Energy / Energía | `infrastructure.energy` | active | 12 | 15 | 8 |
+| Communities / Comunidades | `communities` | partial | 37 | 39 | 12 |
+| Observatory system / Sistema del observatorio | `system` | active (system) | 0 | 255 | 47 |
 | &nbsp;&nbsp;&nbsp;Reference geography / Geografía de referencia | `system.geography` | active (system) | 33 | 40 | 6 |
-| &nbsp;&nbsp;&nbsp;Methods and documentation / Métodos y documentación | `system.docs` | active (system) | 82 | 101 | 37 |
-| &nbsp;&nbsp;&nbsp;Observatory tools / Herramientas del observatorio | `system.tools` | active (system) | 101 | 117 | 1 |
+| &nbsp;&nbsp;&nbsp;Methods and documentation / Métodos y documentación | `system.docs` | active (system) | 82 | 101 | 40 |
+| &nbsp;&nbsp;&nbsp;Observatory tools / Herramientas del observatorio | `system.tools` | active (system) | 102 | 118 | 1 |
 
 ## Descriptions
 
@@ -55,6 +57,15 @@ A domain is a field of information (housing, education and so on). The set is op
 - Example questions: "Where is the most lodging?"; "How many attractions are there in each municipality?"
 - Ready-made views: Tourism economy
 
+### Agriculture / Agricultura (`economy.agriculture`)
+
+- EN: Farms, land in farms, farm sales, what farms sell and who runs them, for each municipality, from the USDA Census of Agriculture.
+- ES: Fincas, terreno en fincas, ventas agrícolas, lo que venden las fincas y quién las opera, por municipio, del Censo de Agricultura del USDA.
+- Icon: `agriculture`; accent token: `--fpr-green`; status: active
+- Headline indicator: `agriculture.ag_farms`
+- Example questions: "Where are the most farms?"; "Which municipality sells the most farm products?"; "Where are the most coffee farms?"
+- Ready-made views: Farms and farm sales; Coffee and plantain farms
+
 ### Public money / Dinero público (`public-money`)
 
 - EN: Federal contracts, grants, loans and direct payments, and disaster recovery money, by place and year.
@@ -77,7 +88,7 @@ A domain is a field of information (housing, education and so on). The set is op
 - EN: Health and care: hospitals and clinics, access to services, coverage and health conditions.
 - ES: Salud y cuidado de la salud: hospitales y clínicas, acceso a servicios, cobertura y condiciones de salud.
 - Icon: `health_and_safety`; accent token: `--fpr-red`; status: partial
-- Headline indicator: `health.hc_sites`
+- Headline indicator: `health.hpsa_pc_short`
 - Example questions: "Which municipalities have no health center site?"; "Where is the shortage of primary care physicians greatest?"
 - Ready-made views: Access to primary care; Distance to a hospital; Health insurance
 
@@ -103,7 +114,7 @@ A domain is a field of information (housing, education and so on). The set is op
 - EN: Land and how it is protected or used: protected areas, the 2015 land-use plan and zoning.
 - ES: El suelo y su protección o uso: áreas protegidas, el plan de uso de terrenos de 2015 y la calificación.
 - Icon: `terrain`; accent token: `--fpr-green`; status: active
-- Headline indicator: `municipalities.in_protected`
+- Headline indicator: `municipalities.protected_land_pct`
 - Example questions: "What share of each municipality is protected land?"
 
 ### Hazards / Riesgos (`hazards`)
@@ -111,17 +122,18 @@ A domain is a field of information (housing, education and so on). The set is op
 - EN: What could harm people and property: flood zones, sea level rise, storm tracks and the places exposed to them.
 - ES: Lo que puede dañar a las personas y los bienes: zonas inundables, aumento del nivel del mar, trayectorias de tormentas y los lugares expuestos.
 - Icon: `flood`; accent token: `--fpr-green`; status: active
-- Headline indicator: `municipalities.sfha_pct`
+- Headline indicator: `buildings.bld_sfha_pct`
 - Example questions: "Which municipalities have the most land in a flood zone?"; "Which hurricanes passed near the island?"
-- Ready-made views: Flood and sea level; Who lives in a flood zone; Landslides
+- Ready-made views: Flood and sea level; Who lives in a flood zone; Who lives where storm surge reaches; Landslides
 
 ### Infrastructure and mobility / Infraestructura y movilidad (`infrastructure`)
 
 - EN: The networks and facilities a place depends on: transit and roads, water, power, communications and public facilities such as shelters and fire stations.
 - ES: Las redes e instalaciones de las que depende un lugar: transporte y carreteras, agua, energía, comunicaciones e instalaciones públicas como refugios y estaciones de bomberos.
 - Icon: `construction`; accent token: `--fpr-green`; status: partial
+- Headline indicator: `broadband.bb_served_pct`
 - Example questions: "What share of residents live near a transit stop?"
-- Ready-made views: Transit coverage; Fire and police stations; Bridges and drinking water
+- Ready-made views: Where broadband is needed; Transit coverage; Fire and police stations; Bridges and drinking water
 
 ### Mobility and transit / Movilidad y transporte (`infrastructure.mobility`)
 
@@ -131,12 +143,20 @@ A domain is a field of information (housing, education and so on). The set is op
 - Headline indicator: `municipalities.pop_walk_active_pct`
 - Example questions: "Where do people live far from a stop?"; "Which routes serve Ponce?"
 
+### Energy / Energía (`infrastructure.energy`)
+
+- EN: How electricity is made and used: power plants, the grid, rooftop solar and batteries, the reliability of service and its cost.
+- ES: Cómo se produce y se usa la electricidad: las plantas de energía, la red eléctrica, la energía solar en techos y las baterías, la confiabilidad del servicio y su costo.
+- Icon: `bolt`; accent token: `--fpr-green`; status: active
+- Headline indicator: `infrastructure.power_renewable_mw`
+- Example questions: "Where are the power plants?"; "How much renewable capacity is there in each municipality?"
+
 ### Communities / Comunidades (`communities`)
 
 - EN: Communities and their places: the Comunidades Especiales, the communities of the WCRP program and their vulnerability, city halls and historic places.
 - ES: Las comunidades y sus lugares: las Comunidades Especiales, las comunidades del programa WCRP y su vulnerabilidad, las alcaldías y los lugares históricos.
 - Icon: `diversity_3`; accent token: `--fpr-blue`; status: partial
-- Headline indicator: `community.nrhp_places`
+- Headline indicator: `community.ce_n`
 - Example questions: "Where are the Comunidades Especiales?"; "Which municipalities have the most historic places?"
 - Ready-made views: WCRP vulnerability; Comunidades Especiales
 

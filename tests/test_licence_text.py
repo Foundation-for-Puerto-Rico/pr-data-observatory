@@ -30,6 +30,7 @@ CONTRACT = {
     "community_series.json": {"nps_nrhp": "nps_nrhp", "samhsa_nsumhss": "samhsa_nsumhss", "jp_comunidades_especiales": "jp_comunidades_especiales"},
     "facility_series.json": {"hud_public_housing": "hud_public_housing", "hud_lihtc": "hud_lihtc", "usgs_structures": "usgs_structures", "osm": "osm", "usac_erate": "usac_erate"},
     "nonprofit_series.json": {"irs_eo_bmf": "irs_eo_bmf", "census_zcta_county": "census_zcta_county"},
+    "agriculture_series.json": {"usda_agcensus_pr": "usda_agcensus_pr"},
     "conditions_series.json": {k: k for k in ("epa_tri", "epa_frs", "epa_attains", "epa_greenbook", "epa_lmop", "hud_chas", "census_tiger_lines", "cms_provider_data", "hhs_hospital_capacity", "osm", "census_tiger")},
     "landslide_series.json": {"usgs_landslide_map": "usgs_landslide_map", "census_tiger": "census_tiger"},
     "heat_series.json": {"usgs_landsat_c2_st": "usgs_landsat_c2_st", "census_tiger": "census_tiger"},

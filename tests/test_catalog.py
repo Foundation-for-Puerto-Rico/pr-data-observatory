@@ -181,7 +181,7 @@ class PublishedCatalog(unittest.TestCase):
             self.assertTrue(d["name"]["es"] and d["name"]["en"] and d["description"]["es"] and d["description"]["en"], d["id"])
 
     def test_headline_series_figures_equal_the_last_puerto_rico_value_of_the_file(self):
-        files = {f: load(DATA / f) for f in ("housing_series.json", "economy_series.json", "health_series.json", "community_series.json", "broadband_series.json", "infrastructure_series.json", "buildings_series.json")}
+        files = {f: load(DATA / f) for f in ("housing_series.json", "economy_series.json", "health_series.json", "community_series.json", "broadband_series.json", "infrastructure_series.json", "buildings_series.json", "agriculture_series.json")}
         n = 0
         for d in self.cat["domains"]:
             h = d["headline"]
@@ -237,7 +237,7 @@ class PublishedCatalog(unittest.TestCase):
         adapters = (ROOT / "site" / "js" / "core" / "adapters.js").read_text(encoding="utf-8")
         layer_keys = set(re.findall(r"(\w+): '(?:ly\w+|walkRings)'", app))
         series = set()
-        for f in ("housing_series.json", "economy_series.json", "health_series.json", "population_series.json", "commuting_series.json", "svi_series.json", "facility_exposure_series.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "essentials_series.json", "cutoff_series.json", "jobs_reach_series.json", "netmig_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "education_series.json", "labor_sex_series.json", "nightlights_series.json", "broadband_series.json", "energy_series.json", "traffic_series.json", "crashes_series.json", "heat_series.json", "vegetation_series.json", "buildings_series.json", "fires_series.json", "night_heat_series.json", "climb_series.json", "slope_series.json", "medicare_series.json", "care_series.json", "bridges_series.json", "infrastructure_series.json", "environment_series.json", "hazard_series.json", "gateway_series.json", "facility_series.json", "community_series.json", "nonprofit_series.json", "conditions_series.json", "landslide_series.json", "wcrp_rvi_barrio.json"):
+        for f in ("housing_series.json", "economy_series.json", "health_series.json", "population_series.json", "commuting_series.json", "svi_series.json", "facility_exposure_series.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "essentials_series.json", "cutoff_series.json", "jobs_reach_series.json", "netmig_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "education_series.json", "labor_sex_series.json", "nightlights_series.json", "broadband_series.json", "energy_series.json", "traffic_series.json", "crashes_series.json", "heat_series.json", "vegetation_series.json", "buildings_series.json", "fires_series.json", "night_heat_series.json", "climb_series.json", "slope_series.json", "medicare_series.json", "care_series.json", "bridges_series.json", "infrastructure_series.json", "environment_series.json", "hazard_series.json", "gateway_series.json", "facility_series.json", "community_series.json", "nonprofit_series.json", "agriculture_series.json", "conditions_series.json", "landslide_series.json", "wcrp_rvi_barrio.json"):
             series |= {v["key"] for v in load(DATA / f)["vars"]}
         series |= {f"exp_{k}_{m}" for k in load(DATA / "exposure_municipio.json")["vars"] for m in ("pop", "hu")}   # the exposure series: datasets the layer engine builds from exposure_municipio.json (site/js/core/adapters.js)
         snap = set(re.findall(r"^    \{ key: '(\w+)'", adapters[adapters.index("const SNAPSHOT_FIELDS"):adapters.index("const SNAPSHOT_SOURCES")], re.M))   # one-period datasets from municipalities.json
@@ -313,8 +313,9 @@ class PublishedCatalog(unittest.TestCase):
         compressed). On 2026-11-13 the index reached 40.0 KB compressed with the road deaths entries (decision 105, step 3), so its compressed budget is 48 KB:
         room for about two hundred more entries. On 2026-11-16 the index reached 256 KB raw (42.7 KB compressed) with the public schools layer (decision 107,
         step 3), so its raw budget is 288 KB; what a visitor downloads is the compressed size. On 2026-11-18 the Spanish words reached 40.1 KB compressed with the
-        degrees entries (decision 107, step 7), so their compressed budget is 44 KB. Both load on first use of the catalog's search, not with the map."""
-        for name, raw_kb, gz_kb in (("catalog_index.json", 288, 48), ("catalog_es.json", 160, 44)):
+        degrees entries (decision 107, step 7), so their compressed budget is 44 KB. On 2026-11-30 the index reached 48.1 KB compressed with the 25 agriculture entries
+        (docs/agriculture.md), so its compressed budget is 52 KB. Both load on first use of the catalog's search, not with the map."""
+        for name, raw_kb, gz_kb in (("catalog_index.json", 288, 52), ("catalog_es.json", 160, 44)):
             raw = (DATA / name).read_bytes()
             self.assertLessEqual(len(raw), raw_kb * 1024, name)
             self.assertLessEqual(len(gzip.compress(raw, 6)), gz_kb * 1024, name)
@@ -338,14 +339,16 @@ class ReadyMadeViews(unittest.TestCase):
             for v in self.built[k]:
                 self.assertTrue(v["sources"] and all(x in self.sources for x in v["sources"]), f"{k}.{v['id']}: its sources are named in the index")
 
-    def test_every_topic_has_two_to_four(self):
+    def test_every_topic_has_two_to_six(self):
         """Public money's three views were released on 2026-11-05 (HANDOFF decision 86: the project lead, with the Finance/Compliance approval of their wording). The visitor
-        economy's view is shown after the economy's (catalog.js viewsOf: a sub-topic after its topic), so tourism stays last."""
+        economy's view is shown after the economy's (catalog.js viewsOf: a sub-topic after its topic), so tourism stays last.
+        On 2026-11-30 the cap for a topic with its sub-topics went from four to six, for the two views of Economy > Agriculture (docs/agriculture.md); a topic
+        or sub-topic of its own still has at most four (catalog.py)."""
         for k, d in self.reg.items():
             if d["parent"] or d["system"]:
                 continue
             n = sum(len(x.get("presets", [])) for x in self.reg.values() if x["id"] == k or x["parent"] == k)
-            self.assertTrue(2 <= n <= 4, f"{k}: {n} views")
+            self.assertTrue(2 <= n <= 6, f"{k}: {n} views")
 
     def test_a_view_that_breaks_the_rules_stops_the_build(self):
         d = copy.deepcopy(self.reg["hazards"])

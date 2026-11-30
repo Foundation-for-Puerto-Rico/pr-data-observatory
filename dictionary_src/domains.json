@@ -78,6 +78,95 @@
       "status": "active", "system": false
     },
     {
+     "id": "economy.agriculture",
+     "parent": "economy",
+     "order": 22,
+     "name": {
+      "es": "Agricultura",
+      "en": "Agriculture"
+     },
+     "description": {
+      "es": "Fincas, terreno en fincas, ventas agrícolas, lo que venden las fincas y quién las opera, por municipio, del Censo de Agricultura del USDA.",
+      "en": "Farms, land in farms, farm sales, what farms sell and who runs them, for each municipality, from the USDA Census of Agriculture."
+     },
+     "icon": "agriculture",
+     "accent": "--fpr-green",
+     "headline": {
+      "variable": "agriculture.ag_farms",
+      "norm": "value",
+      "label": {
+       "es": "Fincas (Censo de Agricultura 2022)",
+       "en": "Farms (2022 Census of Agriculture)"
+      }
+     },
+     "examples": {
+      "es": [
+       "¿Dónde hay más fincas?",
+       "¿Qué municipio vende más productos agrícolas?",
+       "¿Dónde hay más fincas de café?"
+      ],
+      "en": [
+       "Where are the most farms?",
+       "Which municipality sells the most farm products?",
+       "Where are the most coffee farms?"
+      ]
+     },
+     "presets": [
+      {
+       "id": "farms",
+       "name": {
+        "es": "Fincas y ventas agrícolas",
+        "en": "Farms and farm sales"
+       },
+       "note": {
+        "es": "Sombreado: número de fincas en 2022. Círculos: ventas de productos agrícolas en dólares. Un municipio sin círculo tiene la cifra retenida por el USDA.",
+        "en": "Shading: number of farms in 2022. Circles: sales of farm products in dollars. A municipality with no circle has its figure withheld by USDA."
+       },
+       "show": [
+        [
+         "ag_farms",
+         "fill",
+         {
+          "ramp": "green"
+         }
+        ],
+        [
+         "ag_sales",
+         "symbol"
+        ]
+       ],
+       "on": []
+      },
+      {
+       "id": "coffee",
+       "name": {
+        "es": "Fincas de café y de plátanos",
+        "en": "Coffee and plantain farms"
+       },
+       "note": {
+        "es": "Sombreado: fincas que vendieron café en 2022. Círculos: fincas que vendieron plátanos. Son fincas, no cuerdas ni cosecha.",
+        "en": "Shading: farms that sold coffee in 2022. Circles: farms that sold plantains. These count farms, not land or harvest."
+       },
+       "show": [
+        [
+         "ag_coffee_farms",
+         "fill",
+         {
+          "ramp": "gold"
+         }
+        ],
+        [
+         "ag_plantain_farms",
+         "symbol"
+        ]
+       ],
+       "on": []
+      }
+     ],
+     "status": "active",
+     "system": false
+    },
+    {
       "id": "public-money", "parent": null, "order": 30,
       "name": {"es": "Dinero público", "en": "Public money"},
       "description": {
