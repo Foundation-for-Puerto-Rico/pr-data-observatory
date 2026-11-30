@@ -38,34 +38,46 @@
 
   // ── The timeline ─────────────────────────────────────────────────────────────
   const TL = { timer: null, raf: 0, want: null, pending: false };
+  /** The years the timeline offers: only the years the visible datasets on the map hold (a one-year dataset gives its one year), from the engine's first year, as the engine's
+   *  own list. A map of 2022 farm figures offers 2022 and nothing else; with a 2016 dataset beside it, 2016 and 2022. No year is offered that no dataset has. */
+  function tlYears() {
+    const a = engine(), s = new Set(); if (!a) return [];
+    const from = a.years()[0];
+    state().layers.filter(l => l.visible !== false).forEach(l => { const v = meta(l.key); if (v && v.ys) v.ys.forEach(y => { if (from == null || y >= from || v.ys.length === 1) s.add(y); }); });
+    return [...s].sort((p, q) => p - q);
+  }
   function tlBuild() {
     const a = engine(); if (!a) return;
-    years = a.years(); ready = years.length > 0;
-    const r = el('wtRange'); r.min = 0; r.max = Math.max(0, years.length - 1); r.step = 1; r.disabled = !ready;
-    ['wtPrev', 'wtNext', 'wtPlay', 'wtLatest', 'wtSpeed'].forEach(id => { el(id).disabled = !ready; });
+    years = tlYears(); ready = years.length > 0;
+    const many = years.length > 1, r = el('wtRange'); r.min = 0; r.max = Math.max(0, years.length - 1); r.step = 1; r.disabled = !many;
+    ['wtPrev', 'wtNext', 'wtPlay', 'wtLatest', 'wtSpeed'].forEach(id => { el(id).disabled = !many; });
+    // a year the map no longer has (its dataset was removed or hidden) becomes the nearest year at or before it that the map does have
+    const y = state().year;
+    if (ready && y != null && !years.includes(y)) { const at = years.filter(x => x <= y).pop(); a.setYear(at == null || at === maxYear() ? null : at); }
     tlTicks(); tlSync();
   }
-  /** Ticks under the slider: one for each year the data has, a label on as many as fit. A year no layer on the map has data for is drawn lighter. */
+  /** Ticks under the slider: one for each year the datasets on the map have, a label on as many as fit. */
   function tlTicks() {
     const box = el('wtTicks'); if (!ready) { box.innerHTML = ''; return; }
     const w = box.clientWidth || 600, n = years.length, every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(w / 46))));
-    const have = new Set(); state().layers.forEach(l => { const v = meta(l.key); if (v && v.ys && !Core.time.isFixed(v)) v.ys.forEach(y => have.add(y)); });
-    box.innerHTML = years.map((y, i) => { const lab = i === n - 1 || (i % every === 0 && n - 1 - i >= every * 0.6); return `<i class="${have.size && !have.has(y) ? 'none' : ''}${lab ? ' lab' : ''}" style="left:${n > 1 ? (i / (n - 1) * 100).toFixed(3) : 50}%">${lab ? `<b>${y}</b>` : ''}</i>`; }).join('');
+    box.innerHTML = years.map((y, i) => { const lab = i === n - 1 || (i % every === 0 && n - 1 - i >= every * 0.6); return `<i class="${lab ? 'lab' : ''}" style="left:${n > 1 ? (i / (n - 1) * 100).toFixed(3) : 50}%">${lab ? `<b>${y}</b>` : ''}</i>`; }).join('');
   }
   /** Bring the control in line with the engine's year (it can change from the chat, a link, the legend's "Match periods" or a saved map). */
   function tlSync() {
     const st = state(), latest = st.year == null, y = shownYear(), r = el('wtRange');
     if (ready) { const i = Math.max(0, years.indexOf(y) < 0 ? years.findIndex(x => x >= y) : years.indexOf(y)); if (!TL.pending) r.value = i < 0 ? years.length - 1 : i; }
-    const text = !ready ? T('Timeline') : latest ? T('Latest ({year})', { year: y }) : String(y);
+    const one = ready && years.length === 1;
+    const text = !ready ? T('Timeline') : one ? T('{year} only', { year: y }) : latest ? T('Latest ({year})', { year: y }) : String(y);
     el('wtLabel').textContent = text;
-    r.setAttribute('aria-valuetext', ready ? (latest ? T('Latest available, {year}', { year: y }) : String(y)) : T('No dataset with years on the map'));
+    r.setAttribute('aria-valuetext', ready ? (one ? T('{year} only: the data on the map has one year', { year: y }) : latest ? T('Latest available, {year}', { year: y }) : String(y)) : T('No dataset with years on the map'));
     el('wtLatest').setAttribute('aria-pressed', String(ready && latest));
-    el('wtPrev').disabled = !ready || y <= minYear(); el('wtNext').disabled = !ready || (y >= maxYear() && !latest ? true : y >= maxYear());
+    el('wtPrev').disabled = !ready || one || y <= minYear(); el('wtNext').disabled = !ready || one || y >= maxYear();
     // each layer's real period: a 2020–2024 survey estimate is never called a 2026 observation
     const moving = st.layers.filter(l => l.visible !== false), box = el('wtLayers');
     if (!engine()) box.innerHTML = `<span class="wt-hint">${html(T('Put a dataset on the map to use the timeline.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
     else if (!moving.length) box.innerHTML = `<span class="wt-hint">${html(T('No dataset on the map yet. The timeline sets the year of every dataset you add.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
     else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
+      + (one ? `<span class="wt-hint">${html(T('The data on the map has one year, so the timeline stays on it.'))}</span>` : '')
       + (moving.some(l => { const p = period(l.key); return p && p.kind === 'before'; }) ? `<span class="wt-hint">${html(T('A layer with no data for the chosen year shows its latest earlier period. Nothing is estimated between years.'))}</span>` : '');
     const c = el('wtChoose'); if (c) c.onclick = () => { if (typeof showTab === 'function') showTab('economy'); };
     tlModes();
@@ -329,7 +341,7 @@
 
   // ── When something changes ───────────────────────────────────────────────────
   let queued = false;
-  function onChange() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; if (engine() && !years.length) tlBuild(); else if (ready) { tlTicks(); tlSync(); } else tlSync(); widgets(); track(); keep(); }); }
+  function onChange() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; if (engine() && tlYears().join() !== years.join()) tlBuild(); else if (ready) { tlTicks(); tlSync(); } else tlSync(); widgets(); track(); keep(); }); }
   // the map as it is, for Explore's "Continue where you left off" and for Data's "Add to my map" (the address is written 250 ms after a change)
   let kt = 0; function keep() { clearTimeout(kt); kt = setTimeout(() => store.set('twin.ws.last', location.hash), 600); }
   function start() {

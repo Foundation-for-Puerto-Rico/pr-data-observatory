@@ -133,3 +133,11 @@ Older parts of this file and of `docs/workspace-feature-parity.md` use the earli
 **Not built: accounts.** The site has no login. A tutorial that opens after a person's first login waits for accounts; until then the tutorial is opened from About.
 
 **Not renamed.** The data dictionary's own texts and the older documents still say "Explore" in a few places for the map's first tab.
+
+## The timeline offers only the years on the map (30 November 2026)
+
+The slider used to offer every year of the engine (2010 to the latest), whatever was on the map, so a map of 2022 farm figures could be "moved" to 2015
+and nothing changed. It now offers only the years the visible datasets hold (`tlYears()` in `site/js/ws_map.js`): a one-year dataset gives its one year,
+a series gives each of its years. With one year, the slider and its buttons are off and the label reads "2022 only". A year the map no longer has (its
+dataset was removed or hidden) becomes the nearest year at or before it. Each layer still names its own period beside the slider: a one-year dataset
+shown with a series keeps its own year and says so ("snapshot 2022"); nothing is redrawn under another year.

@@ -90,7 +90,7 @@ test('the map has the timeline, named for a screen reader, and loads the workspa
 test('the timeline takes its years from the engine: none is written in the script', () => {
   const s = read('site/js/ws_map.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
   assert.doesNotMatch(s, /\b(?:19\d\d|20[1-9]\d)\b/, 'no year is written in the code: the bounds, the ticks and the labels all come from the data');
-  assert.match(s, /years = a\.years\(\)/, 'the steps are ECON.api.years()');
+  assert.match(s, /years = tlYears\(\)/, 'the steps are the years of the datasets on the map, never before the first of ECON.api.years()');
   assert.match(s, /a\.setYear\(y\)/, 'a move sets the engine\'s own year (ey= in the address)');
   assert.match(s, /TL\.raf = requestAnimationFrame/, 'rapid moves are applied once per frame; the last one wins');
   assert.match(s, /Math\.max\(reduced\(\) \? 2000 : 0/, 'reduced motion: never faster than one step in two seconds');
@@ -176,4 +176,13 @@ test('2026-11-25: Insights, the 2D / 3D switch, About and the terms', () => {
   for (const bad of [/arbitrat/i, /indemnif/i, /governing law/i, /\bcookies?\b/i]) assert.doesNotMatch(terms.replace(/<nav[\s\S]*?<\/nav>/, ''), bad, String(bad));
   for (const page of [map, about, terms]) assert.doesNotMatch(page, /log ?in|sign ?in/i, 'no login in this release');
   assert.match(read('site/explore.html'), /<title>Map Gallery · PR Data Observatory<\/title>[\s\S]*<h1>Map Gallery<\/h1>/);
+});
+
+test('the timeline offers only the years the datasets on the map hold', () => {
+  const s = read('site/js/ws_map.js');
+  assert.match(s, /years = tlYears\(\); ready = years\.length > 0;/, 'the years come from the visible layers, not from every year of the engine');
+  assert.doesNotMatch(s, /years = a\.years\(\)/, 'no year is offered that no dataset on the map has');
+  assert.match(s, /r\.disabled = !many;/, 'one year: the slider does not move');
+  assert.match(s, /T\('\{year\} only', \{ year: y \}\)/, 'and the label says so');
+  assert.match(s, /if \(ready && y != null && !years\.includes\(y\)\)/, 'a year the map no longer has is replaced');
 });
