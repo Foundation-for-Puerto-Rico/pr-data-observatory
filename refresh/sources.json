@@ -2052,6 +2052,10 @@
  ],
  "static": [
   {
+   "id": "usda_agcensus_pr_2012",
+   "why": "A past census (2012, with 2007 beside it): the volume does not change."
+  },
+  {
    "id": "usda_agcensus_pr",
    "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh."
   },

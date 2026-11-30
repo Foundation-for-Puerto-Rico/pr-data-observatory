@@ -39,12 +39,10 @@
 
   // ── The timeline ─────────────────────────────────────────────────────────────
   const TL = { timer: null, raf: 0, want: null, pending: false };
-  /** The years the timeline offers: only the years the visible datasets on the map hold (a one-year dataset gives its one year), from the engine's first year, as the engine's
-   *  own list. A map of 2022 farm figures offers 2022 and nothing else; with a 2016 dataset beside it, 2016 and 2022. No year is offered that no dataset has. */
+  /** The years the timeline offers: only the years the visible datasets on the map hold (a one-year dataset gives its one year). A map of 2022 farm figures offers 2022 and nothing else; farms, which have three census years, offer 2007, 2012 and 2022. No year is offered that no dataset has. */
   function tlYears() {
     const a = engine(), s = new Set(); if (!a) return [];
-    const from = a.years()[0];
-    state().layers.filter(l => l.visible !== false).forEach(l => { const v = meta(l.key); if (v && v.ys) v.ys.forEach(y => { if (from == null || y >= from || v.ys.length === 1) s.add(y); }); });
+    state().layers.filter(l => l.visible !== false).forEach(l => { const v = meta(l.key); if (v && v.ys) v.ys.forEach(y => s.add(y)); });   // every year a dataset holds, the 2007 farm census too
     return [...s].sort((p, q) => p - q);
   }
   /** The years every visible dataset on the map holds. */

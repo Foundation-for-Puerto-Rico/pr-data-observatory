@@ -22,10 +22,19 @@ What a cell can hold. A number; "-" (zero); "(D)" (withheld by USDA so that no s
 Units. Land is in cuerdas, the unit of the census in Puerto Rico (1 cuerda is about 0.97 acre or 0.39 hectare). Money is in US dollars of 2022.
 
 Only what Table 88 gives is published. Acreage and production of each crop are published by agricultural region, not by municipio, and are not read here.
+
+Earlier censuses. Twelve of the figures (farms, land, size of farm, cropland, pasture, sales) also have 2012 and 2007, read from the municipio tables of
+the 2012 volume (Tables 22, 23, 30 and 36, each "2012 and 2007"), a PDF read with pdftotext -table (xpdf or Poppler, as economy_series.py needs):
+  https://www.nass.usda.gov/sites/default/files/AgCensus/archive/files/2012-Puerto-Rico-prv1-1.pdf
+The 2018 census has no municipio figures: after a low response USDA published it by agricultural region only (its text, "Data comparability"), so the
+series is 2007, 2012, 2022. The farm definition ($500 of products) is the same in the three. Dollars are those of each census year. The average size of
+farm is not in the 2012 municipio tables and is worked out here (land divided by farms). The other thirteen figures (farms by product sold, operators,
+direct sales) have 2022 only: the 2012 tables that hold them count different things or are laid out as Table 88 is not.
 """
 
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from datetime import date
@@ -42,6 +51,9 @@ URL = "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/
 PAGE = "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/"
 UA = {"User-Agent": "Mozilla/5.0 (pr-data-observatory open-data build; Foundation for Puerto Rico)"}
 YEAR = 2022
+URL12 = "https://www.nass.usda.gov/sites/default/files/AgCensus/archive/files/2012-Puerto-Rico-prv1-1.pdf"
+PAGE12 = "https://www.nass.usda.gov/AgCensus/archive/census_parts/2012-puerto-rico/index.html"
+OLD_YEARS = (2012, 2007)   # the two columns of each item in the 2012 volume, in this order
 TITLE = "Table 88.  Municipio Summary Highlights:  2022"
 UNITS = ("number", "cuerdas", "dollars", "farms")
 G = "Economy · Agriculture"
@@ -49,7 +61,10 @@ log = hs.log
 
 SOURCES = {"usda_agcensus_pr": {"name": "USDA NASS — 2022 Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52), Table 88", "url": PAGE,
                                 "license": "US federal government work, public domain (17 U.S.C. 105)",
-                                "note": "Farms, land in farms, sales, farms by product sold and principal operators for each municipio. USDA withholds a figure, shown as (D), when it could identify one farm."}}
+                                "note": "Farms, land in farms, sales, farms by product sold and principal operators for each municipio. USDA withholds a figure, shown as (D), when it could identify one farm."},
+           "usda_agcensus_pr_2012": {"name": "USDA NASS — 2012 Census of Agriculture, Puerto Rico Island and Municipio Data (Volume 1, Part 52), Tables 22, 23, 30 and 36", "url": PAGE12,
+                                     "license": "US federal government work, public domain (17 U.S.C. 105)",
+                                     "note": "The 2012 and 2007 figures of farms, land in farms, size of farm, cropland, pasture and sales for each municipio. The 2018 census was not published by municipio."}}
 
 WITHHELD = " USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero."
 FARM = "A farm, for this census, is a place from which $500 or more of agricultural products were produced and sold, or normally would have been sold, during 2022 (the definition of this census for Puerto Rico)."
@@ -106,6 +121,105 @@ VARS = [
     ("ag_direct_sales", "Farms that sold food directly to consumers", "", 0, "count", "FARM CHARACTERISTICS|Food sold directly to -|Consumers|",
      "Farms that sold food directly to the people who eat it in 2022: at a farmers' market, a roadside stand, on the farm or by delivery.", {}),
 ]
+
+
+# The twelve figures the 2012 volume also has: (table, column set, index of the 2012 column; the 2007 column is the next). Several are added up
+# (100 cuerdas or more is three size classes); "avg" is worked out, land divided by farms.
+OLD = {"ag_farms": [("22", 0, 0)], "ag_land": [("22", 0, 2)], "ag_avg_size": "avg", "ag_small_farms": [("23", 0, 4)], "ag_large_farms": [("23", 1, 8), ("23", 2, 0), ("23", 2, 4)], "ag_harvested": [("22", 0, 6)], "ag_pasture": [("22", 0, 10)], "ag_sales": [("36", 0, 2)], "ag_sales_per_farm": [("36", 0, 4)], "ag_sales_crops": [("36", 0, 6)], "ag_sales_livestock": [("36", 2, 6)], "ag_farms_60k": [("30", 0, 4)]}
+OLD_HEAD = {("22", 0): "Used only for pasture or grazing", ("23", 0): "10 to 19 cuerdas", ("23", 1): "20 to 49 cuerdas", ("23", 2): "175 to 259 cuerdas", ("30", 0): "Total", ("36", 0): "Pineapples", ("36", 2): "Cattle and calves"}
+ROW12 = re.compile(r"^\s{0,3}([A-Z][A-Za-z\u00c0-\u00ff .]*?)\s*\.{3,}\s*(.*)$")
+
+
+def get12(refresh=False, offline=False):
+    """The 2012 volume as text, a page after the other (pdftotext -table keeps each row of a table on one line). The text is kept in the cache beside the PDF."""
+    pdf, txt = CACHE / "prv1_2012.pdf", CACHE / "prv1_2012.table.txt"
+    if txt.exists() and not refresh:
+        return txt.read_bytes().decode("latin-1")
+    if offline:
+        raise SystemExit(f"{txt} is missing: run python agriculture.py with a connection")
+    if not pdf.exists() or refresh:
+        r = requests.get(URL12, headers=UA, timeout=600)
+        r.raise_for_status()
+        if not r.content.startswith(b"%PDF"):
+            raise SystemExit("the file USDA returned for the 2012 volume is not a PDF: nothing was written")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        pdf.write_bytes(r.content)
+        log(f"downloaded {pdf.name}: {len(r.content) / 1e6:.1f} MB")
+    try:
+        out = subprocess.run(["pdftotext", "-table", "-enc", "Latin1", str(pdf), "-"], capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SystemExit(f"pdftotext is needed to read the 2012 volume (xpdf or Poppler): {e}")
+    txt.write_bytes(out)
+    return out.decode("latin-1")
+
+
+def tables12(text):
+    """The municipio tables of the 2012 volume as {(table, column set): {"head": text of the header, "rows": {place: [cells]}}}. A table runs over several
+    pages, each with all 79 places and another set of columns: a set starts on the page whose first row is Puerto Rico."""
+    out, count = {}, {}
+    for page in text.split("\f"):
+        m = re.search(r"^\s*Table (\d+)\.", page, re.M)
+        if not m or m.group(1) not in ("22", "23", "30", "36"):
+            continue
+        t, lines = m.group(1), [l for l in page.split("\n") if l.strip()]
+        rows = [(norm(r.group(1)), r.group(2).split()) for r in map(ROW12.match, lines) if r]
+        if not rows:
+            continue
+        if rows[0][0] == "puertorico":
+            count[t] = count.get(t, -1) + 1
+            head = []
+            for l in lines:
+                if ROW12.match(l):
+                    break
+                head.append(l)
+            out[(t, count[t])] = {"head": " ".join(" ".join(head).split()), "rows": {}}
+        if t not in count:
+            raise SystemExit(f"2012 volume, Table {t}: a page of rows comes before the page that starts with Puerto Rico")
+        cur = out[(t, count[t])]["rows"]
+        for name, cells in rows:
+            if name in cur:
+                raise SystemExit(f"2012 volume, Table {t}: {name} is there twice in one set of columns")
+            cur[name] = [cell(c) for c in cells]
+    return out
+
+
+def old_years(names):
+    """{key: {2012: column, 2007: column}} for the twelve figures, in the order of `names` and Puerto Rico last, with every check that the text was read right."""
+    def column(text):
+        T = tables12(text)
+        want = [norm(n) for n in names] + ["puertorico"]
+        for (t, k), word in OLD_HEAD.items():
+            if (t, k) not in T or word not in T[(t, k)]["head"]:
+                raise SystemExit(f"2012 volume, Table {t}, column set {k + 1}: the header no longer names {word!r}")
+            rows = T[(t, k)]["rows"]
+            if len(rows) != 79 or any(n not in rows for n in want) or len({len(c) for c in rows.values()}) != 1:
+                raise SystemExit(f"2012 volume, Table {t}, column set {k + 1}: not one row of the same length for Puerto Rico and each of the 78 municipios")
+        return lambda t, k, j: [T[(t, k)]["rows"][n][j] for n in want]
+    return column
+
+
+def old_series(names, refresh=False, offline=False):
+    col = old_years(names)(get12(refresh, offline))
+    out = {}
+    for key, spec in OLD.items():
+        if spec == "avg":
+            continue
+        out[key] = {}
+        for d, year in enumerate(OLD_YEARS):
+            parts = [col(t, k, j + d) for t, k, j in spec]
+            vals = [None if any(p[i] is None for p in parts) else sum(p[i] for p in parts) for i in range(len(parts[0]))]
+            if vals[-1] is None:
+                raise SystemExit(f"{key} {year}: Puerto Rico's own figure is withheld")
+            shown = [v for v in vals[:-1] if v is not None]
+            if key != "ag_sales_per_farm" and (sum(shown) > vals[-1] * 1.002 + 40 or (len(shown) == 78 and abs(sum(shown) - vals[-1]) > vals[-1] * 0.002 + 40)):
+                raise SystemExit(f"{key} {year}: the municipios add up to {sum(shown):,} and Puerto Rico is {vals[-1]:,}: the table was not read right")
+            out[key][year] = vals
+    for year in OLD_YEARS:   # the same total is printed in several tables: they must agree
+        f, f36 = out["ag_farms"][year], col("36", 0, OLD_YEARS.index(year))
+        if f != f36 or f != col("23", 0, OLD_YEARS.index(year)) or f != col("30", 0, OLD_YEARS.index(year)):
+            raise SystemExit(f"{year}: the number of farms differs between Tables 22, 23, 30 and 36 of the 2012 volume")
+    out["ag_avg_size"] = {y: [None if l is None else round(l / f, 1) if f else 0 for f, l in zip(out["ag_farms"][y], out["ag_land"][y])] for y in OLD_YEARS}
+    return out
 
 
 def get(refresh=False, offline=False):
@@ -218,6 +332,7 @@ def compute(refresh=False, offline=False):
             raise SystemExit(f"Table 88 has no column for {n}")
         order.append(at[norm(n)])
     order.append(0)   # Puerto Rico's own published figure, last
+    old = old_series(names, refresh, offline)
     vs, withheld = [], {}
     for key, label, unit, d, typ, rid, definition, extra in VARS:
         if rid not in rows:
@@ -225,17 +340,25 @@ def compute(refresh=False, offline=False):
         col = [rows[rid][j] for j in order]
         if col[-1] is None:
             raise SystemExit(f"{key}: Puerto Rico's own figure is withheld")
-        n = sum(x is None for x in col[:-1])
+        years = {**{str(y): c for y, c in sorted(old.get(key, {}).items())}, str(YEAR): col}
+        n = sum(x is None for c in years.values() for x in c[:-1])
         if n:
             withheld[key] = n
-        vs.append({"key": key, "group": G, "label": label, "unit": unit, "d": d, "type": typ, "sources": ["usda_agcensus_pr"], "ref": "USDA NASS, 2022 Census of Agriculture, Puerto Rico, Table 88",
+        if key in old:
+            definition = definition.replace("in dollars of 2022", "in dollars of the census year (not adjusted for inflation)").replace(" in 2022", " in the census year").replace(" during 2022", " during the census year") \
+                + (" The 2012 and 2007 figures are worked out here, land in farms divided by farms; the 2022 figure is the one USDA publishes." if OLD[key] == "avg" else "") \
+                + " Census years: 2007, 2012 and 2022. The 2018 census was not published by municipio."
+        vs.append({"key": key, "group": G, "label": label, "unit": unit, "d": d, "type": typ, "sources": ["usda_agcensus_pr"] + (["usda_agcensus_pr_2012"] if key in old else []),
+                   "ref": "USDA NASS, 2022 Census of Agriculture, Puerto Rico, Table 88" + ("; 2012 Census of Agriculture, Puerto Rico, Tables 22, 23, 30 and 36 (2012 and 2007)" if key in old else ""),
                    "definition": definition + (WITHHELD if n else ""), "family": "agriculture", "counted": False, "classes": "jenks", "noPerHU": True,
-                   **({"noValue": "Withheld by USDA"} if n else {}), **({"noShare": True} if extra.get("noSum") else {}), "years": {str(YEAR): col}})
+                   **({"noValue": "Withheld by USDA"} if n else {}), **({"noShare": True} if extra.get("noSum") else {}),
+                   **({} if key in old else {"static": True, "time": {"type": "snapshot", "asOf": str(YEAR)}}), "years": years})
     farms = rows["FARMS AND LAND IN FARMS||Farms|number"]
-    notes = {"table": "Table 88. Municipio Summary Highlights: 2022", "rows_in_table": len(rows), "variables": len(vs), "municipios": len(ids), "farms": farms[0],
+    notes = {"table": "Table 88. Municipio Summary Highlights: 2022", "earlier_years": {"years": sorted(OLD_YEARS), "variables": sorted(old), "from": "2012 Census of Agriculture, Puerto Rico, Tables 22, 23, 30 and 36",
+                                                                                         "not_2018": "The 2018 census was published by agricultural region only, not by municipio."}, "rows_in_table": len(rows), "variables": len(vs), "municipios": len(ids), "farms": farms[0],
              "farms_in_the_78_municipios": sum(farms[1:]), "withheld_cells": withheld,
              "note": "Puerto Rico's value is the figure USDA publishes for Puerto Rico, not a sum of the municipios, so it also holds what a municipio's figure withholds. Land is in cuerdas (1 cuerda is about 0.97 acre). A farm and all its land are counted in one municipio: the one where the largest value of its products was raised, which is usually where most of its land is."}
-    return {"as_of": str(YEAR), "years": [YEAR], "geo": {"ids": ids + ["72"], "names": names + ["Puerto Rico"]}, "vars": vs, "sources": SOURCES, "notes": notes}
+    return {"as_of": str(YEAR), "years": sorted(OLD_YEARS) + [YEAR], "geo": {"ids": ids + ["72"], "names": names + ["Puerto Rico"]}, "vars": vs, "sources": SOURCES, "notes": notes}
 
 
 def build(refresh=False, check=False):

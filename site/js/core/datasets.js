@@ -60,7 +60,7 @@
     if (d.hazard) A.seriesFile(E, d.hazard, { dict: 'environment.', group: 'Environment · ' });   // community resilience (Census CRE) and earthquakes (USGS ComCat) every year (docs/environment.md)
     if (d.gateways) A.seriesFile(E, d.gateways, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // BTS T-100, FAA, ferry census; docs/infrastructure.md
     if (d.facilities) A.snapshotFile(E, d.facilities, { dict: 'facilities.' });   // HUD, USGS, OpenStreetMap, USAC; docs/facilities.md
-    if (d.agriculture) A.snapshotFile(E, d.agriculture, { dict: 'agriculture.' });   // farms, land, sales and operators (USDA 2022 Census of Agriculture, Table 88; docs/agriculture.md)
+    if (d.agriculture) A.seriesFile(E, d.agriculture, { dict: 'agriculture.' });   // farms, land and sales in 2007, 2012 and 2022; farms by product and operators in 2022, which say in the file that they are one-year (USDA Census of Agriculture; docs/agriculture.md)
     if (d.nonprofits) A.snapshotFile(E, d.nonprofits, { dict: 'nonprofits.' });   // tax-exempt organizations by NTEE major group (IRS EO BMF; docs/facilities.md)
     if (d.conditions) A.snapshotFile(E, d.conditions, { dict: 'conditions.' });   // EPA, HUD CHAS, TIGER, drive time; barrio file; docs/conditions.md
     if (d.community) A.snapshotFile(E, d.community, { dict: 'community.' });   // historic places (NPS), treatment facilities (SAMHSA) (docs/community.md)

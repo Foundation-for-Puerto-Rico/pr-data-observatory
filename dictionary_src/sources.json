@@ -4082,5 +4082,30 @@
    "date": "2026-11-25",
    "status": "link-works"
   }
+ },
+ "usda_agcensus_pr_2012": {
+  "id": "usda_agcensus_pr_2012",
+  "kind": "data",
+  "name": "USDA NASS — 2012 Census of Agriculture, Puerto Rico Island and Municipio Data (Volume 1, Part 52)",
+  "publisher": "US Department of Agriculture, National Agricultural Statistics Service (NASS)",
+  "url": "https://www.nass.usda.gov/AgCensus/archive/census_parts/2012-puerto-rico/index.html",
+  "more_links": [
+   {
+    "label": "The whole volume as a PDF (the build reads Tables 22, 23, 30 and 36 from it)",
+    "url": "https://www.nass.usda.gov/sites/default/files/AgCensus/archive/files/2012-Puerto-Rico-prv1-1.pdf"
+   }
+  ],
+  "licence": "US federal government work, public domain (17 U.S.C. 105); the publication states no license",
+  "licence_class": "open",
+  "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "credit": "Source: USDA National Agricultural Statistics Service, 2012 Census of Agriculture, Puerto Rico Island and Municipio Data, Tables 22, 23, 30 and 36",
+  "access": "The volume as a PDF (24 MB, no key), read with pdftotext. Its municipio tables give 2012 and 2007 side by side for Puerto Rico and the 78 municipios.",
+  "cadence": "A past census: it does not change. The 2018 census that followed was published by agricultural region only, not by municipio.",
+  "used_for": "The 2012 and 2007 figures of farms, land in farms, size of farm, harvested cropland, pasture and sales in each municipio (agriculture_series.json).",
+  "terms_note": "USDA withholds a figure, marked (D), when publishing it could identify a single farm. Dollars are those of each census year.",
+  "verified": {
+   "date": "2026-11-30",
+   "status": "link-works"
+  }
  }
 }
