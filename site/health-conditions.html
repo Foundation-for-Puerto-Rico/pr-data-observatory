@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/health_conditions.css?v=1">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=65" data-page="healthconditions"></script>
+<script src="js/i18n.js?v=66" data-page="healthconditions"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -39,7 +39,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="healthconditions"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">Now</a><a href="#all">All conditions</a><a href="#trend">Over time</a><a href="#who">Who</a><a href="#deaths">Deaths</a><a href="#causes">Causes of death</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#now">Now</a><a href="#all">All conditions</a><a href="#trend">Over time</a><a href="#who">Who</a><a href="#deaths">Deaths</a><a href="#causes">Causes of death</a><a href="#cancer">Cancer</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -104,6 +104,18 @@
     <div class="note"><b>Small numbers.</b> The file of deaths has one row for each person. The observatory reads it and publishes counts only: no count under 10, and no rate that rests on fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.</div>
   </section>
 
+  <section class="block" id="cancer">
+    <h2><span class="ms-icon" aria-hidden="true">monitor_heart</span>6 · Cancer by type</h2>
+    <p class="pm-p">The new cases of each type of cancer found in a year and the deaths from it, for every 100,000 residents of Puerto Rico, beside the United States. Five-year averages, age-adjusted, from the National Cancer Institute's State Cancer Profiles. The bar is Puerto Rico; the vertical mark is the United States.</p>
+    <div class="pm-controls" id="caControls" data-t="skip"></div>
+    <p class="pm-p" id="caRead" data-t="skip" aria-live="polite"></p>
+    <div class="card pm-tablebox" id="caTable" data-t="skip"></div>
+    <p class="hc-key" id="caKey" data-t="skip"></p>
+    <div class="note caution"><b>How to read the cancer figures.</b> These figures are for Puerto Rico as a whole: the source gives none for a municipio. A new case is counted when the cancer is found, so a type that is looked for more, with screening tests, shows more cases. The United States figures do not include Puerto Rico. The trend is the source's reading of the last five years of its series.</div>
+    <p class="pm-small">For figures by municipio and more detail, see the Puerto Rico Central Cancer Registry, which collects the cases.</p>
+    <p class="pm-small"><a href="https://rcpr.org/" rel="noopener">rcpr.org</a></p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>The survey.</b> The Behavioral Risk Factor Surveillance System (BRFSS) asks adults aged 18 and over, by telephone, about their health. Each state and territory runs its own every year with CDC; in Puerto Rico the Department of Health does. People living in institutions, such as nursing homes, are not surveyed.</div>
@@ -111,14 +123,18 @@
     <div class="note"><b>The median US state.</b> Half of the 50 states and the District of Columbia have a higher share and half a lower one. For the figures as surveyed it is CDC's own median; for the age-adjusted figures the observatory takes the median of CDC's state values. Age-adjusted figures use the 2000 US standard population.</div>
     <div class="note"><b>The death rates.</b> Section 4 uses CDC's Interactive Atlas of Heart Disease and Stroke: deaths of residents by the underlying cause on the death certificate (heart disease, ICD-10 codes I00 to I09, I11, I13 and I20 to I51; stroke, I60 to I69), from the National Vital Statistics System. Each rate is for adults aged 35 and over, averaged over three years and age-adjusted to the 2000 US standard population. Municipio rates are smoothed with a Local Empirical Bayes method; Puerto Rico's and the United States' are not. CDC publishes no period ending in 2022.</div>
     <div class="note"><b>The deaths by cause.</b> Section 5 counts the deaths of residents in 2017 to 2021 from the Registro Demográfico's file of registered deaths, published by the Instituto de Estadísticas de Puerto Rico, by the cause groups of the National Center for Health Statistics' list of leading causes (ICD-10). The rate divides the deaths of each five-year age group by the Census Bureau's population of that group over the same years and weights it by the 2000 US standard population. The Registro Demográfico calls the file preliminary; 2022 is not used, because the public file ends in November 2022. As a check, the heart disease rate of ages 35 and over computed this way for Puerto Rico is 203.2 per 100,000, against 205.2 in CDC's data of section 4 for the same years.</div>
+    <div class="note"><b>The cancer figures.</b> Section 6 uses State Cancer Profiles, of the National Cancer Institute and CDC. New cases come from the Puerto Rico Central Cancer Registry through CDC's National Program of Cancer Registries; deaths come from the National Vital Statistics System. Rates are five-year averages, age-adjusted to the 2000 US standard population, with a 95% confidence interval. The source asks that the data be used for statistical reporting only, with no attempt to identify a person.</div>
     <div class="note"><b>What the figures leave out.</b> The survey gives no figure for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.</div>
   </section>
 
   <section class="block" id="sources">
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
     <div class="note"><b>Centers for Disease Control and Prevention (CDC).</b> Behavioral Risk Factor Surveillance System: Prevalence Data and Age-Adjusted Prevalence Data, 2011 to present (data.cdc.gov). US Government work, public domain. Puerto Rico's survey is carried out by the Puerto Rico Department of Health.</div>
-    <div class="note"><b>Data and method.</b> The data file is data/health_conditions.json (health_conditions.py), rebuilt when CDC publishes a new survey year. The method is in docs/health-conditions.md of the project repository.</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Health conditions in Puerto Rico, PR Data Observatory, Snapshot 2026-11 (draft). Data: CDC, Behavioral Risk Factor Surveillance System.</div>
+    <div class="note"><b>CDC, Interactive Atlas of Heart Disease and Stroke.</b> Heart Disease Mortality and Stroke Mortality Data Among US Adults (35+) by State/Territory and County, 3-year averages (data.cdc.gov), for section 4. US Government work. Deaths from the National Vital Statistics System.</div>
+    <div class="note"><b>Registro Demográfico de Puerto Rico.</b> Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), license CC BY, for section 5; counted by the observatory, with the US Census Bureau's population estimates by age.</div>
+    <div class="note"><b>National Cancer Institute and CDC, State Cancer Profiles.</b> Incidence and death rate tables (statecancerprofiles.cancer.gov), for section 6. US Government work, for statistical use. Cases from the Puerto Rico Central Cancer Registry through CDC's National Program of Cancer Registries.</div>
+    <div class="note"><b>Data and method.</b> The data files are data/health_conditions.json, data/heart_stroke_series.json, data/deaths_cause_series.json and data/cancer_types.json. The methods are in docs/health-conditions.md, docs/heart-stroke-deaths.md, docs/deaths-by-cause.md and docs/cancer-by-type.md of the project repository.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Health conditions in Puerto Rico, PR Data Observatory, Snapshot 2026-12 (draft). Data: CDC; Registro Demográfico de Puerto Rico; National Cancer Institute; US Census Bureau.</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v=37"></script>
@@ -127,6 +143,7 @@
 <script src="js/health_page.js?v=1"></script>
 <script src="js/health_deaths.js?v=2"></script>
 <script src="js/health_causes.js?v=1"></script>
+<script src="js/health_cancer.js?v=1"></script>
 <script src="js/chatboot.js?v=64"></script>
 </body>
 </html>
