@@ -44,10 +44,10 @@
   function render() {
     const n = D.geo.ids.length - 1, I = D.notes.island, all = I.all, top = island(D), max = top[0].deaths;
     $('#dcIsland').innerHTML = `<table class="pm-table hc-table"><caption>${esc(T('Puerto Rico, {w}: deaths by cause', { w: span() }))}</caption>
-      <thead><tr><th scope="col">${esc(T('Cause of death'))}</th><th scope="col" class="num">${esc(T('Deaths in five years'))}</th><th scope="col"><span class="sr-only">${esc(T('Chart'))}</span></th><th scope="col" class="num">${esc(T('Of every 100 deaths'))}</th><th scope="col" class="num">${esc(T('Per 100,000 a year, age-adjusted'))}</th></tr></thead>
+      <thead><tr><th scope="col">${esc(T('Cause of death'))}</th><th scope="col" class="num">${esc(T('Deaths in five years'))}</th><th scope="col" class="hc-barcell"><span class="sr-only">${esc(T('Chart'))}</span></th><th scope="col" class="num">${esc(T('Of every 100 deaths'))}</th><th scope="col" class="num">${esc(T('Per 100,000 a year, age-adjusted'))}</th></tr></thead>
       <tbody>${top.map(r => `<tr class="${r.key === S.cause ? 'sel' : ''}"><th scope="row"><button type="button" class="hc-pick" data-k="${r.key}">${esc(name(r.key))}</button></th><td class="num">${fmt(r.deaths, 0)}</td>
         <td class="hc-barcell"><span class="hc-bar" aria-hidden="true"><i style="width:${(r.deaths / max * 100).toFixed(1)}%"></i></span></td><td class="num">${fmt(r.share)}</td><td class="num">${fmt(r.rate)}</td></tr>`).join('')}
-      <tr class="hd-pr${S.cause === 'all' ? ' sel' : ''}"><th scope="row"><button type="button" class="hc-pick" data-k="all">${esc(T('All causes'))}</button></th><td class="num">${fmt(all.deaths, 0)}</td><td></td><td class="num">${fmt(100, 0)}</td><td class="num">${fmt(all.rate)}</td></tr></tbody></table>`;
+      <tr class="hd-pr${S.cause === 'all' ? ' sel' : ''}"><th scope="row"><button type="button" class="hc-pick" data-k="all">${esc(T('All causes'))}</button></th><td class="num">${fmt(all.deaths, 0)}</td><td class="hc-barcell"></td><td class="num">${fmt(100, 0)}</td><td class="num">${fmt(all.rate)}</td></tr></tbody></table>`;
     $('#dcIsland').querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => { S.cause = b.dataset.k; $('#dcCause').value = S.cause; render(); }; });
 
     const R = rows(D, S.cause, ['rate', -1]), rate = new Map(R.map(r => [r.id, r])), cuts = HD.quintiles(R.map(r => r.rate)), cause = T(OF[S.cause]);
@@ -56,6 +56,7 @@
       const r = rate.get(p.id) || {}, k = HD.classOf(r.rate, cuts);
       return `<path d="${p.d}" class="${k < 0 ? 'hd-na' : 'hd-c' + k}"><title>${esc(k < 0 ? T('{name}: fewer than {n} deaths, no rate', { name: r.name || p.id, n: D.notes.rate_floor }) : T('{name}: {v} per 100,000 ({d} deaths)', { name: r.name, v: fmt(r.rate), d: fmt(r.deaths, 0) }))}</title></path>`;
     }).join('')}</g></svg>`;
+    HD.tapTip($('#dcMap'));
     const lab = cuts.length ? [T('under {a}', { a: fmt(cuts[0]) }), ...cuts.slice(0, -1).map((c, i) => T('{a} to under {b}', { a: fmt(c), b: fmt(cuts[i + 1]) })), T('{a} or more', { a: fmt(cuts[3]) })] : [];
     const none = R.filter(r => r.rate == null).length;
     $('#dcLegend').innerHTML = `<span>${esc(T('Deaths per 100,000 a year'))}:</span>` + lab.map((l, i) => `<span><i class="hd-c${i}"></i>${esc(l)}</span>`).join('')
