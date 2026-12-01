@@ -105,6 +105,7 @@ import degrees
 import school_conditions
 import proficiency
 import providers
+import heart_stroke
 import small_area
 import registry
 import budget
@@ -750,6 +751,7 @@ def main():
     degrees.build()   # degrees awarded by level and field, IPEDS (docs/degrees.md)
     school_conditions.build()   # school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
     proficiency.build()   # META-PR results by municipio, EDFacts (docs/proficiency.md)
+    heart_stroke.build()   # deaths from heart disease and stroke by municipio, CDC's 3-year rates (from cache/heart_stroke; docs/heart-stroke-deaths.md)
     providers.build()   # health care providers by type, NPPES (docs/providers.md)
     svi.build(args.refresh)   # CDC/ATSDR Social Vulnerability Index 2022 for the municipios and the census tracts (docs/svi.md)
     facility_exposure.build(args.refresh)   # public facilities, students and main roads inside FEMA's 1% flood area, by municipio (needs flood.geojson, the facility layers and traffic_roads.geojson; docs/facility-exposure.md)

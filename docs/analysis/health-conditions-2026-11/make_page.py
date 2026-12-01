@@ -5,7 +5,8 @@
 
 The page follows the site's language rule (docs/i18n.md) and the pattern of the Reservoirs page: every string is written once, as an (English, Spanish)
 pair. The figures are the script's (js/health_page.js reads the data file), so a new survey year needs no new page. HANDOFF decision 114, step 1: the share
-of adults in Puerto Rico with each chronic condition, from CDC's BRFSS, for the island as a whole. Prepared with Claude (AI) for FPR, 2026-11-30.
+of adults in Puerto Rico with each chronic condition, from CDC's BRFSS, for the island as a whole. Step 2 (2026-12-01) adds section 4, deaths from heart
+disease and stroke by municipio (site/js/health_deaths.js reads data/heart_stroke_series.json, made by heart_stroke.py). Prepared with Claude (AI) for FPR.
 """
 import html
 import json
@@ -84,6 +85,20 @@ JS = [
     ("{name}: the figures of the chart", "{name}: las cifras de la gráfica"), ("Range (95%)", "Rango (95 %)"),
     ("Median US state, age-adjusted", "Estado mediano de EE. UU., ajustado por edad"), ("People who gave this answer", "Personas que dieron esta respuesta"),
     ("{name}: share of adults in each group, {y}", "{name}: parte de los adultos en cada grupo, {y}"),
+    # section 4: deaths from heart disease and stroke by municipio (js/health_deaths.js)
+    ("Heart disease", "Enfermedades del corazón"), ("Stroke", "Derrame cerebral"), ("Everyone", "Todos"),
+    ("adults", "adultos"), ("men", "hombres"), ("women", "mujeres"), ("heart disease", "enfermedades del corazón"), ("stroke", "derrame cerebral"),
+    ("Cause of death", "Causa de muerte"), ("Who", "Quiénes"), ("Three years", "Tres años"),
+    ("Map of the 78 municipios shaded by deaths from {cause} per 100,000 {who} aged 35 and over, {w}",
+     "Mapa de los 78 municipios coloreados según las muertes por {cause} por cada 100,000 {who} de 35 años o más, {w}"),
+    ("{name}: no rate", "{name}: sin tasa"), ("{name}: {v} per 100,000", "{name}: {v} por cada 100,000"),
+    ("under {a}", "menos de {a}"), ("{a} to under {b}", "de {a} a menos de {b}"), ("{a} or more", "{a} o más"),
+    ("Deaths per 100,000 a year", "Muertes por cada 100,000 al año"),
+    ("In {w}, {v} of every 100,000 {who} aged 35 and over in Puerto Rico died of {cause} each year, with the effect of age taken out. In the United States, {u}. Among the municipios the rate goes from {lo} ({lon}) to {hi} ({hin}).",
+     "En {w}, {v} de cada 100,000 {who} de 35 años o más en Puerto Rico murieron de {cause} cada año, sin el efecto de la edad. En Estados Unidos, {u}. Entre los municipios la tasa va de {lo} ({lon}) a {hi} ({hin})."),
+    ("In {w0}, Puerto Rico's rate was {v0}.", "En {w0}, la tasa de Puerto Rico fue {v0}."),
+    ("Deaths per 100,000 a year, {w}: select a heading to sort", "Muertes por cada 100,000 al año, {w}: seleccione un encabezado para ordenar"),
+    ("Municipio", "Municipio"), ("Change", "Cambio"), ("Puerto Rico (not smoothed)", "Puerto Rico (sin suavizar)"),
 ]
 for en, es in JS:
     t(en, es)
@@ -95,8 +110,8 @@ def build():
     n = len(D["indicators"])
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 63   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
-    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "monitor_heart", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view"})
+    I18N_V = 64   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "favorite", "monitor_heart", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view"})
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -139,7 +154,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="healthconditions"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#all">{t("All conditions", "Todas las condiciones")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#who">{t("Who", "Quiénes")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#all">{t("All conditions", "Todas las condiciones")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#who">{t("Who", "Quiénes")}</a><a href="#deaths">{t("Deaths", "Muertes")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -150,7 +165,7 @@ def build():
     <h1>{t("Health conditions in Puerto Rico: how many adults live with each one", "Condiciones de salud en Puerto Rico: cuántos adultos viven con cada una")}</h1>
     <p class="lede">{t(f"The share of adults in Puerto Rico who report each of {n} chronic conditions and risk factors, every year from {y0} to {y1}, beside the median US state. The figures come from the federal health survey that Puerto Rico's Department of Health carries out with the Centers for Disease Control and Prevention (CDC).", f"La parte de los adultos en Puerto Rico que informa cada una de {n} condiciones crónicas y factores de riesgo, cada año de {y0} a {y1}, junto al estado mediano de EE. UU. Las cifras vienen de la encuesta federal de salud que el Departamento de Salud de Puerto Rico realiza con los Centros para el Control y la Prevención de Enfermedades (CDC).")}</p>
     <p class="pm-p" id="hcNow" data-t="skip" aria-live="polite"></p>
-    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("These figures are for Puerto Rico as a whole. No open source gives them for each municipio, and the observatory does not estimate them. They come from a telephone survey of adults, so each share has a range the true figure is likely in, and they count what a doctor has told the person: illness nobody has diagnosed is not in them.", "Estas cifras son de Puerto Rico en conjunto. Ninguna fuente abierta las da para cada municipio, y el observatorio no las estima. Vienen de una encuesta telefónica a adultos, así que cada cifra tiene un rango donde probablemente está la cifra real, y cuentan lo que un médico le ha dicho a la persona: la enfermedad que nadie ha diagnosticado no está en ellas.")}</div>
+    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("The survey's figures, in sections 1 to 3, are for Puerto Rico as a whole. No open source gives them for each municipio, and the observatory does not estimate them. They come from a telephone survey of adults, so each share has a range the true figure is likely in, and they count what a doctor has told the person: illness nobody has diagnosed is not in them.", "Las cifras de la encuesta, en las secciones 1 a 3, son de Puerto Rico en conjunto. Ninguna fuente abierta las da para cada municipio, y el observatorio no las estima. Vienen de una encuesta telefónica a adultos, así que cada cifra tiene un rango donde probablemente está la cifra real, y cuentan lo que un médico le ha dicho a la persona: la enfermedad que nadie ha diagnosticado no está en ellas.")}</div>
   </section>
 
   <section class="block" id="all">
@@ -177,12 +192,26 @@ def build():
     <p class="pm-small">{t("A group with too few answers has no figure. The ranges are wider here than for Puerto Rico as a whole, because each group has fewer people in the survey. When the ranges of two groups overlap, the difference between them may be chance.", "Un grupo con muy pocas respuestas no tiene cifra. Los rangos son más anchos aquí que para Puerto Rico en conjunto, porque cada grupo tiene menos personas en la encuesta. Cuando los rangos de dos grupos se solapan, la diferencia entre ellos puede deberse al azar.")}</p>
   </section>
 
+  <section class="block" id="deaths">
+    <h2><span class="ms-icon" aria-hidden="true">favorite</span>{t("4 · Deaths from heart disease and stroke, by municipio", "4 · Muertes por enfermedades del corazón y derrame cerebral, por municipio")}</h2>
+    <p class="pm-p">{t("For deaths, CDC publishes a figure for each of the 78 municipios: the deaths from heart disease and from stroke each year for every 100,000 residents aged 35 and over, age-adjusted and averaged over three years.", "Para las muertes, los CDC publican una cifra para cada uno de los 78 municipios: las muertes por enfermedades del corazón y por derrame cerebral cada año por cada 100,000 residentes de 35 años o más, ajustadas por edad y promediadas en tres años.")}</p>
+    <div class="pm-controls" id="hdControls" data-t="skip"></div>
+    <p class="pm-p" id="hdRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="hdMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="hdLegend" data-t="skip"></p>
+    <p class="pm-small">{t("A color stands for the same rate in every three-year period, so the map can be compared across them. Point at or tap a municipio for its rate.", "Un color representa la misma tasa en cada período de tres años, así que el mapa se puede comparar entre ellos. Apunte o toque un municipio para ver su tasa.")}</p>
+    <p class="pm-small"><a id="hdOpen" href="index.html#e=hd_deaths.f">{t("Open it on the main map", "Abrirlo en el mapa principal")}</a></p>
+    <details class="hc-more"><summary>{t("See the 78 municipios as a table", "Ver los 78 municipios en una tabla")}</summary><div class="card pm-tablebox" id="hdTable" data-t="skip"></div></details>
+    <div class="note caution"><b>{t("How to read the rates.", "Cómo leer las tasas.")}</b> {t("The rate of a municipio is spatially smoothed by CDC: it borrows from the neighbouring municipios, which steadies the places with few deaths and makes neighbours look more alike. The figures count the underlying cause of death written on the death certificate, so a death certified with another cause, such as diabetes, is not counted here. The three-year periods overlap: compare periods three years apart.", "La tasa de un municipio está suavizada espacialmente por los CDC: toma información de los municipios vecinos, lo que estabiliza los lugares con pocas muertes y hace que los vecinos se parezcan más. Las cifras cuentan la causa básica de muerte escrita en el certificado de defunción, así que una muerte certificada con otra causa, como la diabetes, no se cuenta aquí. Los períodos de tres años se solapan: compare períodos separados por tres años.")}</div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The survey.", "La encuesta.")}</b> {t("The Behavioral Risk Factor Surveillance System (BRFSS) asks adults aged 18 and over, by telephone, about their health. Each state and territory runs its own every year with CDC; in Puerto Rico the Department of Health does. People living in institutions, such as nursing homes, are not surveyed.", "El Sistema de Vigilancia de Factores de Riesgo del Comportamiento (BRFSS) pregunta por teléfono a adultos de 18 años o más sobre su salud. Cada estado y territorio realiza la suya cada año con los CDC; en Puerto Rico la hace el Departamento de Salud. No se encuesta a las personas que viven en instituciones, como hogares de ancianos.")}</div>
     <div class="note"><b>{t("The share and its range.", "La parte y su rango.")}</b> {t("Each figure is the share of adults who gave the answer, weighted by CDC to represent all adults. The range is CDC's 95% confidence interval: the survey reaches a few thousand people, so the true share is likely inside it. A change from one year to the next that stays inside the range may be chance.", "Cada cifra es la parte de los adultos que dio la respuesta, ponderada por los CDC para representar a todos los adultos. El rango es el intervalo de confianza de 95 % de los CDC: la encuesta llega a unos miles de personas, así que la parte real probablemente está dentro de él. Un cambio de un año al siguiente que se queda dentro del rango puede ser casualidad.")}</div>
     <div class="note"><b>{t("The median US state.", "El estado mediano de EE. UU.")}</b> {t("Half of the 50 states and the District of Columbia have a higher share and half a lower one. For the figures as surveyed it is CDC's own median; for the age-adjusted figures the observatory takes the median of CDC's state values. Age-adjusted figures use the 2000 US standard population.", "La mitad de los 50 estados y el Distrito de Columbia tiene una parte más alta y la otra mitad una más baja. Para las cifras como en la encuesta es la mediana de los propios CDC; para las ajustadas por edad, el observatorio toma la mediana de los valores estatales de los CDC. Las cifras ajustadas por edad usan la población estándar de EE. UU. del año 2000.")}</div>
-    <div class="note"><b>{t("What the figures leave out.", "Lo que las cifras no cubren.")}</b> {t("No figure exists for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.", "No hay cifras para un municipio ni una región: los datos públicos de la encuesta no las tienen, y repartir las cifras de la isla entre los municipios dibujaría un patrón que nadie midió. La encuesta no cuenta la enfermedad sin diagnosticar ni a los menores, y no dice qué tan grave es una condición.")}</div>
+    <div class="note"><b>{t("The death rates.", "Las tasas de muertes.")}</b> {t("Section 4 uses CDC's Interactive Atlas of Heart Disease and Stroke: deaths of residents by the underlying cause on the death certificate (heart disease, ICD-10 codes I00 to I09, I11, I13 and I20 to I51; stroke, I60 to I69), from the National Vital Statistics System. Each rate is for adults aged 35 and over, averaged over three years and age-adjusted to the 2000 US standard population. Municipio rates are smoothed with a Local Empirical Bayes method; Puerto Rico's and the United States' are not. CDC publishes no period ending in 2022.", "La sección 4 usa el Atlas Interactivo de Enfermedades del Corazón y Derrame Cerebral de los CDC: muertes de residentes según la causa básica en el certificado de defunción (enfermedades del corazón, códigos CIE-10 I00 a I09, I11, I13 e I20 a I51; derrame cerebral, I60 a I69), del Sistema Nacional de Estadísticas Vitales. Cada tasa es de adultos de 35 años o más, promediada en tres años y ajustada por edad a la población estándar de EE. UU. del año 2000. Las tasas de los municipios se suavizan con un método bayesiano empírico local; las de Puerto Rico y Estados Unidos no. Los CDC no publican un período que termine en 2022.")}</div>
+    <div class="note"><b>{t("What the figures leave out.", "Lo que las cifras no cubren.")}</b> {t("The survey gives no figure for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.", "La encuesta no da cifras para un municipio ni una región: los datos públicos de la encuesta no las tienen, y repartir las cifras de la isla entre los municipios dibujaría un patrón que nadie midió. La encuesta no cuenta la enfermedad sin diagnosticar ni a los menores, y no dice qué tan grave es una condición.")}</div>
   </section>
 
   <section class="block" id="sources">
@@ -196,6 +225,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/health_page.js?v=1"></script>
+<script src="js/health_deaths.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

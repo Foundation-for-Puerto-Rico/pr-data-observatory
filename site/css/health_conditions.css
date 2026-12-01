@@ -33,3 +33,13 @@
 .hc-few { color:var(--color-text-muted); font-style:italic; }
 .hc-more > summary { cursor:pointer; font-weight:600; padding:6px 0; }
 @media (max-width: 560px) { .hc-barcell { display:none; } }
+/* Section 4: the map of the 78 municipios (js/health_deaths.js). Five classes on the site's blue ramp, lightest for the lowest rate. */
+.hd-map { padding:10px; }
+.hd-map svg { display:block; max-width:100%; height:auto; }
+.hd-map path { stroke:var(--color-surface); stroke-width:.8; }
+.hd-map path:hover { stroke:var(--color-text); stroke-width:1.6; }
+.hd-c0 { fill:var(--ramp-1); background:var(--ramp-1); } .hd-c1 { fill:var(--ramp-2); background:var(--ramp-2); } .hd-c2 { fill:var(--ramp-3); background:var(--ramp-3); }
+.hd-c3 { fill:var(--ramp-4); background:var(--ramp-4); } .hd-c4 { fill:var(--ramp-5); background:var(--ramp-5); }
+.hd-na { fill:var(--ws-n-line2); }
+.hd-legend i { border:1px solid var(--ws-n-line); }
+.hc-table tr.hd-pr > * { font-weight:700; border-bottom:2px solid var(--ws-n-line); }

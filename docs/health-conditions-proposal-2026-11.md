@@ -1,6 +1,6 @@
 # Health conditions in the observatory: what data exists and how to add it
 
-Proposal, 30 November 2026. Status: **approved by the project lead on 2026-11-30 ("Start step 1"): decision 114. Step 1, the Knowledge Area page Health conditions (`health-conditions.html`, `docs/health-conditions.md`), is built in this pull request; steps 2 to 5 start on the project lead's word.**
+Proposal, 30 November 2026. Status: **approved by the project lead on 2026-11-30 ("Start step 1"): decision 114. Step 1, the Knowledge Area page Health conditions (`health-conditions.html`, `docs/health-conditions.md`), was merged on 2026-12-01. Step 2, deaths from heart disease and stroke by municipio (`docs/heart-stroke-deaths.md`), was started on the project lead's word on 2026-12-01; it reads eight 3-year windows, not the four listed below, because CDC's catalog holds eight. Steps 3 to 5 start on the project lead's word.**
 
 ## Short answer
 

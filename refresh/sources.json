@@ -509,6 +509,15 @@
    ],
    "where": "local",
    "why": "A new survey year changes the page's headline figures, which a person reads before they are published."
+  },
+  "heart_stroke": {
+   "how": "python heart_stroke.py --refresh (finds CDC's datasets in data.cdc.gov's catalog and reads Puerto Rico's rows, under 1 MB; no key)",
+   "runs": [],
+   "files": [
+    "heart_stroke_series.json"
+   ],
+   "where": "local",
+   "why": "A new 3-year window changes the figures of the Health conditions page, which a person reads before they are published."
   }
  },
  "sources": [
@@ -2079,6 +2088,24 @@
    "unit": "health_conditions",
    "review": "human",
    "note": "CDC adds a survey year once a year, usually in late summer; the dataset's update time also moves when CDC corrects rows."
+  },
+  {
+   "id": "cdc_dhdsp",
+   "name": "CDC heart disease and stroke death rates by county",
+   "probe": {
+    "kind": "regex",
+    "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.cdc.gov&q=Heart%20Disease%20Mortality%20Data%20Among%20US%20Adults%20(35%2B)%20by%20State%2FTerritory%20and%20County&only=datasets&limit=30",
+    "pattern": "Heart Disease Mortality Data Among US Adults \\(35\\+\\) by State/Territory and County[^\"0-9]{1,10}(\\d{4}-\\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    6,
+    7,
+    8
+   ],
+   "unit": "heart_stroke",
+   "review": "human",
+   "note": "The newest 3-year window named in data.cdc.gov's catalog. CDC adds a window about once a year (2022-2024 came in July 2026) as a new dataset, which the rebuild finds by name."
   }
  ],
  "static": [
