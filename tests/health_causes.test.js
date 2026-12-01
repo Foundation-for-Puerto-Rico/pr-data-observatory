@@ -53,3 +53,23 @@ test('the page has the places the script fills and says how small numbers are tr
   assert.strictEqual(D.notes.floor, 10);
   assert.strictEqual(D.notes.rate_floor, 20);
 });
+
+test('on a phone the chart column is hidden whole: its heading and every cell carry the class the stylesheet hides, so no figure slides under another heading', () => {
+  const css = read('css/health_conditions.css');
+  assert.ok(/@media \(max-width: 560px\) \{ \.hc-barcell \{ display:none; \} \}/.test(css));
+  for (const f of ['js/health_page.js', 'js/health_causes.js', 'js/health_cancer.js']) {
+    const js = read(f);
+    assert.ok(/<th scope="col" class="hc-barcell"><span class="sr-only">/.test(js), f + ': the heading of the chart column');
+    assert.ok(!/<th scope="col"><span class="sr-only">\$\{esc\(T\('Chart'\)\)\}/.test(js), f + ': no chart heading without the class');
+    assert.ok(!/<td><\/td>/.test(js), f + ': no bare empty cell in place of a chart');
+  }
+});
+
+test('the maps answer a tap and can be read on a phone; "no rate" has its own color', () => {
+  const css = read('css/health_conditions.css'), deaths = read('js/health_deaths.js');
+  assert.strictEqual(typeof globalThis.HealthDeaths.tapTip, 'function');
+  assert.ok(/tapTip\(\$\('#hdMap'\)\)/.test(deaths) && /HD\.tapTip\(\$\('#dcMap'\)\)/.test(src), 'both maps');
+  assert.ok(/\.hd-map svg \{ width:620px; max-width:none; \}/.test(css) && /\.hd-map \{ overflow-x:auto; \}/.test(css));
+  assert.ok(/\.hd-tip \{/.test(css) && /path\.sel/.test(css));
+  assert.ok(!/\.hd-na \{ fill:var\(--ws-n-line2\)/.test(css), 'not the card\'s own line color');
+});

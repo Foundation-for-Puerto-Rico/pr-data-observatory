@@ -37,10 +37,15 @@
 .hd-map { padding:10px; }
 .hd-map svg { display:block; max-width:100%; height:auto; }
 .hd-map path { stroke:var(--color-surface); stroke-width:.8; }
-.hd-map path:hover { stroke:var(--color-text); stroke-width:1.6; }
+.hd-map path { cursor:pointer; }
+.hd-map path:hover, .hd-map path.sel { stroke:var(--color-text); stroke-width:1.6; }
+.hd-tip { margin:8px 2px 0; min-height:1.3em; font-size:13.5px; font-weight:600; color:var(--color-text); }
+/* On a phone the island would be 77 px tall: the map keeps a readable size and the card scrolls sideways. */
+@media (max-width: 560px) { .hd-map { overflow-x:auto; } .hd-map svg { width:620px; max-width:none; } }
 .hd-c0 { fill:var(--ramp-1); background:var(--ramp-1); } .hd-c1 { fill:var(--ramp-2); background:var(--ramp-2); } .hd-c2 { fill:var(--ramp-3); background:var(--ramp-3); }
 .hd-c3 { fill:var(--ramp-4); background:var(--ramp-4); } .hd-c4 { fill:var(--ramp-5); background:var(--ramp-5); }
-.hd-na { fill:var(--ws-n-line2); }
+/* No rate: a grey that stands apart from the card in both themes (the lightest class is a blue, the card is white or near black). */
+.hd-na { fill:#b9c0c9; background:#b9c0c9; fill:color-mix(in srgb, var(--color-text) 30%, var(--color-surface)); background:color-mix(in srgb, var(--color-text) 30%, var(--color-surface)); }
 .hd-legend i { border:1px solid var(--ws-n-line); }
 .hc-table tr.hd-pr > * { font-weight:700; border-bottom:2px solid var(--ws-n-line); }
 #dcControls { margin-top:12px; }

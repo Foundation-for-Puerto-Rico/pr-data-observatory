@@ -95,7 +95,7 @@
         <td class="num"><b>${fmt(x.pr)}%</b>${x.lo != null ? `<small>${esc(range(x.lo, x.hi))}</small>` : ''}</td><td class="hc-barcell">${bar(x)}</td>
         <td class="num">${x.us == null ? '—' : fmt(x.us) + '%'}</td><td class="num">${sgn(gap(x))}</td><td class="num">${x.year}</td></tr>`).join('')).join('');
     $('#hcAll').innerHTML = `<table class="pm-table hc-table"><caption class="sr-only">${esc(T('Share of adults with each condition, Puerto Rico and the median US state, latest year'))}</caption>
-      <thead><tr><th scope="col">${esc(T('Condition or risk factor'))}</th><th scope="col" class="num">${esc(adj ? T('Puerto Rico, age-adjusted') : T('Puerto Rico (and its range)'))}</th><th scope="col"><span class="sr-only">${esc(T('Chart'))}</span></th>
+      <thead><tr><th scope="col">${esc(T('Condition or risk factor'))}</th><th scope="col" class="num">${esc(adj ? T('Puerto Rico, age-adjusted') : T('Puerto Rico (and its range)'))}</th><th scope="col" class="hc-barcell"><span class="sr-only">${esc(T('Chart'))}</span></th>
       <th scope="col" class="num">${esc(T('Median US state'))}</th><th scope="col" class="num">${esc(T('Difference (points)'))}</th><th scope="col" class="num">${esc(T('Year'))}</th></tr></thead><tbody>${body}</tbody></table>`;
     $('#hcAll').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => select(b.dataset.k, true));
     $('#hcAllKey').innerHTML = `<span><i class="hc-k-pr"></i>${esc(T('Puerto Rico'))}</span>${adj ? '' : `<span><i class="hc-k-ci"></i>${esc(T('Range the true share is likely in (95% confidence interval)'))}</span>`}<span><i class="hc-k-us"></i>${esc(T('Median US state'))}</span>`;
