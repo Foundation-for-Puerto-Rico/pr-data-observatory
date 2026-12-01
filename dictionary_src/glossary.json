@@ -14638,5 +14638,56 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 1
+ },
+ {
+  "id": "alzheimer-s-disease",
+  "term": "Alzheimer's disease",
+  "term_es": "Enfermedad de Alzheimer",
+  "plain": "The most common type of dementia: a brain disorder that develops gradually, begins with mild memory loss and cannot be undone.",
+  "plain_es": "El tipo más común de demencia: un trastorno del cerebro que avanza poco a poco, empieza con una pérdida leve de memoria y no se puede revertir.",
+  "source": {
+   "name": "CDC, About Alzheimer's",
+   "url": "https://www.cdc.gov/alzheimers-dementia/about/alzheimers.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "Alzheimer's disease",
+    "Alzheimer's"
+   ],
+   "es": [
+    "enfermedad de Alzheimer",
+    "Alzheimer"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "standard-population",
+  "term": "Standard population",
+  "term_es": "Población estándar",
+  "plain": "A fixed set of shares of people by age group, the same for every place, used to weight each place's death rates by age. With it, rates of places with older and younger residents can be compared. The observatory and CDC use the 2000 US standard population.",
+  "plain_es": "Un conjunto fijo de proporciones de personas por grupo de edad, igual para todos los lugares, que se usa para ponderar las tasas de muertes por edad de cada lugar. Con ella se pueden comparar las tasas de lugares con residentes más viejos y más jóvenes. El observatorio y los CDC usan la población estándar de EE. UU. del año 2000.",
+  "source": {
+   "name": "CDC, Atlas of Heart Disease and Stroke: Statistical Methods (age adjustment)",
+   "url": "https://www.cdc.gov/heart-disease-stroke-atlas/statistical-methods/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "standard population"
+   ],
+   "es": [
+    "población estándar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "deaths_cause.deaths_all_rate"
+  ]
  }
 ]

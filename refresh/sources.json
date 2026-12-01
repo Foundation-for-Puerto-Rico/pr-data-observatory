@@ -518,6 +518,15 @@
    ],
    "where": "local",
    "why": "A new 3-year window changes the figures of the Health conditions page, which a person reads before they are published."
+  },
+  "deaths_cause": {
+   "how": "python deaths_cause.py --refresh (two CSV files of death records, about 90 MB, and two Census Bureau population files; no key). The records stay in cache/deaths/: only counts are published.",
+   "runs": [],
+   "files": [
+    "deaths_cause_series.json"
+   ],
+   "where": "local",
+   "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
   }
  },
  "sources": [
@@ -2300,6 +2309,10 @@
   {
    "id": "cdc_svi",
    "why": "CDC publishes an edition every two years (2022 is the newest). Rebuilt by hand: change EDITION in svi.py, run python svi.py --refresh and read the notes on what changed."
+  },
+  {
+   "id": "pr_death_records",
+   "why": "The public file of registered deaths was last updated in January 2023 (deaths to November 2022). Look at datos.estadisticas.pr/dataset/defunciones-registradas by hand for a newer file; its server's certificate chain is incomplete, so the scheduled check cannot read it. Rebuild by hand: python deaths_cause.py --refresh."
   }
  ]
 }

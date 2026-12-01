@@ -86,12 +86,12 @@
  "census_pep": {
   "access": "Archivos CSV públicos en www2.census.gov, sin clave: PRM-EST2020.csv (totales) y PRM-EST2020-AGESEX.csv para 2010-2019 (Vintage 2020), y cc-est2025-agesex-72.csv para 2020-2025 (Vintage 2025). gii.py lee la fila de Puerto Rico del archivo de totales por estado más reciente (NST-EST2025-ALLDATA.csv) y la guarda en cache/gii/.",
   "cadence": "El Negociado del Censo publica una nueva edición (vintage) cada año (Vintage 2025 salió en junio de 2026) e indica que la edición más reciente sustituye los estimados anteriores para las mismas fechas. El observatorio lee la edición más reciente que tenga un archivo de Puerto Rico cuando FPR reconstruye los datos (un nuevo corte de datos).",
-  "used_for": "La población residente por municipio y la proporción de residentes de 65 años o más, de 2010 a 2025 en el corte de datos 2026-10 (housing_series.json), que se muestran en la página de Vivienda y en la pestaña Análisis; y la población de Puerto Rico, el denominador del estimado de FPR de la producción de electricidad por millón de habitantes (indicador 3.2.1 de la página del Índice Global de Innovación, gii_profile.json). También los conteos de los censos de 2010 y 2020 por municipio, edad y sexo, y los nacimientos y muertes de la isla de 2010 a 2020, para el estimado de migración neta por edad (netmig_age_series.json).",
+  "used_for": "La población residente por municipio y la proporción de residentes de 65 años o más, de 2010 a 2025 en el corte de datos 2026-10 (housing_series.json), que se muestran en la página de Vivienda y en la pestaña Análisis; y la población de Puerto Rico, el denominador del estimado de FPR de la producción de electricidad por millón de habitantes (indicador 3.2.1 de la página del Índice Global de Innovación, gii_profile.json). También los conteos de los censos de 2010 y 2020 por municipio, edad y sexo, y los nacimientos y muertes de la isla de 2010 a 2020, para el estimado de migración neta por edad (netmig_age_series.json). También la población por edad de cada municipio al 1 de julio de 2017 a 2021 (estimados intercensales y Vintage 2025), para las tasas de muertes por causa ajustadas por edad (deaths_cause_series.json).",
   "terms_note": "Los estimados corresponden al 1 de julio. Los valores de 2010 y 2020 son conteos censales del 1 de abril. Los estimados de 2011 a 2019 se basaron en el censo de 2010 y no se revisaron según el conteo de 2020, así que la serie da un salto en 2020. Las páginas del producto no indican ninguna licencia. La documentación de TIGER/Line del Negociado del Censo, que cubre un producto distinto, indica que la protección de derechos de autor no aplica a las obras del Gobierno de EE. UU. La página de citas del Negociado pide citarlo como fuente e indica que las conclusiones de cualquier análisis de los datos son responsabilidad exclusiva de quien lo realiza. El Negociado del Censo no respalda el uso que FPR hace de estos datos.",
   "_en": {
    "access": "15519a7c",
    "cadence": "9d59f17c",
-   "used_for": "b47c8985",
+   "used_for": "e254393c",
    "terms_note": "e9e72ba1"
   }
  },
@@ -825,6 +825,18 @@
    "cadence": "4b7bec39",
    "used_for": "c6bfa8b4",
    "terms_note": "28887b94"
+  }
+ },
+ "pr_death_records": {
+  "access": "Dos archivos CSV públicos en datos.estadisticas.pr, sin clave (2017-2019, y 2020 a noviembre de 2022). El sitio sirve su certificado sin el intermedio, así que la compilación recurre a curl, que lo verifica contra la lista del sistema operativo. Una fila por cada muerte: los archivos se leen en la máquina que compila y nunca se publican.",
+  "cadence": "Los archivos públicos se actualizaron por última vez en enero de 2023. El Registro Demográfico llama preliminares a los datos: una muerte puede registrarse meses después de ocurrida.",
+  "used_for": "El número de muertes y la tasa de muertes ajustada por edad por causa y municipio, de 2017 a 2021 (deaths_cause_series.json), en la pestaña Análisis, los perfiles y la página Condiciones de salud del Área de conocimiento.",
+  "terms_note": "Filas sobre personas individuales: el observatorio publica solo conteos, ninguno menor de 10, y ninguna tasa que descanse en menos de 20 muertes. No se usa 2022 (el archivo termina en noviembre y es preliminar).",
+  "_en": {
+   "access": "4ddd5f39",
+   "cadence": "da893201",
+   "used_for": "17fa5e6d",
+   "terms_note": "c84ffccf"
   }
  }
 }

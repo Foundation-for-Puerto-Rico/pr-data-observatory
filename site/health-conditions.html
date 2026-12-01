@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/health_conditions.css?v=1">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=64" data-page="healthconditions"></script>
+<script src="js/i18n.js?v=65" data-page="healthconditions"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -39,7 +39,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="healthconditions"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">Now</a><a href="#all">All conditions</a><a href="#trend">Over time</a><a href="#who">Who</a><a href="#deaths">Deaths</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#now">Now</a><a href="#all">All conditions</a><a href="#trend">Over time</a><a href="#who">Who</a><a href="#deaths">Deaths</a><a href="#causes">Causes of death</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -90,12 +90,27 @@
     <div class="note caution"><b>How to read the rates.</b> The rate of a municipio is spatially smoothed by CDC: it borrows from the neighbouring municipios, which steadies the places with few deaths and makes neighbours look more alike. The figures count the underlying cause of death written on the death certificate, so a death certified with another cause, such as diabetes, is not counted here. The three-year periods overlap: compare periods three years apart.</div>
   </section>
 
+  <section class="block" id="causes">
+    <h2><span class="ms-icon" aria-hidden="true">table_view</span>5 · What people die of, by municipio</h2>
+    <p class="pm-p">The residents of each municipio who died in the five years 2017 to 2021, by the cause on the death certificate, counted from the Registro Demográfico's file of registered deaths. The rate takes out the effect of age, so municipios with older and younger residents can be compared.</p>
+    <div class="card pm-tablebox" id="dcIsland" data-t="skip"></div>
+    <div class="pm-controls" id="dcControls" data-t="skip"></div>
+    <p class="pm-p" id="dcRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="dcMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="dcLegend" data-t="skip"></p>
+    <p class="pm-small"><a id="dcOpen" href="index.html#e=deaths_diabetes_rate.f">Open it on the main map</a></p>
+    <details class="hc-more"><summary>See the 78 municipios as a table</summary><div class="card pm-tablebox" id="dcTable" data-t="skip"></div></details>
+    <div class="note caution"><b>How to read the causes.</b> Each death is counted under one cause, the underlying cause of death on the certificate. In Puerto Rico diabetes is written as the underlying cause of about one death in ten, which lowers the counts of the causes it leads to, such as heart disease. These rates are not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. The five years include 2017, the year of Hurricane María, and 2020 and 2021, the years of COVID-19.</div>
+    <div class="note"><b>Small numbers.</b> The file of deaths has one row for each person. The observatory reads it and publishes counts only: no count under 10, and no rate that rests on fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.</div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>The survey.</b> The Behavioral Risk Factor Surveillance System (BRFSS) asks adults aged 18 and over, by telephone, about their health. Each state and territory runs its own every year with CDC; in Puerto Rico the Department of Health does. People living in institutions, such as nursing homes, are not surveyed.</div>
     <div class="note"><b>The share and its range.</b> Each figure is the share of adults who gave the answer, weighted by CDC to represent all adults. The range is CDC's 95% confidence interval: the survey reaches a few thousand people, so the true share is likely inside it. A change from one year to the next that stays inside the range may be chance.</div>
     <div class="note"><b>The median US state.</b> Half of the 50 states and the District of Columbia have a higher share and half a lower one. For the figures as surveyed it is CDC's own median; for the age-adjusted figures the observatory takes the median of CDC's state values. Age-adjusted figures use the 2000 US standard population.</div>
     <div class="note"><b>The death rates.</b> Section 4 uses CDC's Interactive Atlas of Heart Disease and Stroke: deaths of residents by the underlying cause on the death certificate (heart disease, ICD-10 codes I00 to I09, I11, I13 and I20 to I51; stroke, I60 to I69), from the National Vital Statistics System. Each rate is for adults aged 35 and over, averaged over three years and age-adjusted to the 2000 US standard population. Municipio rates are smoothed with a Local Empirical Bayes method; Puerto Rico's and the United States' are not. CDC publishes no period ending in 2022.</div>
+    <div class="note"><b>The deaths by cause.</b> Section 5 counts the deaths of residents in 2017 to 2021 from the Registro Demográfico's file of registered deaths, published by the Instituto de Estadísticas de Puerto Rico, by the cause groups of the National Center for Health Statistics' list of leading causes (ICD-10). The rate divides the deaths of each five-year age group by the Census Bureau's population of that group over the same years and weights it by the 2000 US standard population. The Registro Demográfico calls the file preliminary; 2022 is not used, because the public file ends in November 2022. As a check, the heart disease rate of ages 35 and over computed this way for Puerto Rico is 203.2 per 100,000, against 205.2 in CDC's data of section 4 for the same years.</div>
     <div class="note"><b>What the figures leave out.</b> The survey gives no figure for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.</div>
   </section>
 
@@ -110,7 +125,8 @@
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/health_page.js?v=1"></script>
-<script src="js/health_deaths.js?v=1"></script>
-<script src="js/chatboot.js?v=63"></script>
+<script src="js/health_deaths.js?v=2"></script>
+<script src="js/health_causes.js?v=1"></script>
+<script src="js/chatboot.js?v=64"></script>
 </body>
 </html>
