@@ -4169,5 +4169,38 @@
    "date": "2026-12-01",
    "status": "link-works-licence-stated"
   }
+ },
+ "nci_scp": {
+  "id": "nci_scp",
+  "kind": "data",
+  "name": "National Cancer Institute and CDC — State Cancer Profiles",
+  "publisher": "National Cancer Institute (NCI) and Centers for Disease Control and Prevention (CDC)",
+  "url": "https://statecancerprofiles.cancer.gov/",
+  "more_links": [
+   {
+    "label": "Data use restrictions",
+    "url": "https://statecancerprofiles.cancer.gov/help/data-use.html"
+   },
+   {
+    "label": "Suppression of small numbers",
+    "url": "https://statecancerprofiles.cancer.gov/suppressed.html"
+   },
+   {
+    "label": "Puerto Rico Central Cancer Registry",
+    "url": "https://rcpr.org/"
+   }
+  ],
+  "licence": "US Government work; the site's data use restrictions allow statistical reporting and analysis only and bar any attempt to identify a person",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://statecancerprofiles.cancer.gov/help/data-use.html",
+  "credit": "Source: State Cancer Profiles, National Cancer Institute and Centers for Disease Control and Prevention. Incidence: Puerto Rico Central Cancer Registry, through CDC's National Program of Cancer Registries. Deaths: National Vital Statistics System",
+  "access": "The site's incidence and death rate tables for Puerto Rico in CSV, no key: one request for each type of cancer, sex and measure (about 125 small requests, half a second apart). A query the site cannot serve returns its form, which the build treats as an error.",
+  "cadence": "Once a year, with a new five-year period.",
+  "used_for": "New cases and deaths by type of cancer and sex, Puerto Rico and the United States, on the Knowledge Area page Health conditions (cancer_types.json).",
+  "terms_note": "For statistical reporting and analysis only. The source suppresses any figure from fewer than 16 cases or deaths. It has no figures by municipio; the Puerto Rico Central Cancer Registry does, and is linked, not copied.",
+  "verified": {
+   "date": "2026-12-01",
+   "status": "link-works-licence-stated"
+  }
  }
 }

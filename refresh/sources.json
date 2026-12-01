@@ -527,6 +527,15 @@
    ],
    "where": "local",
    "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
+  },
+  "cancer_types": {
+   "how": "python cancer_types.py --refresh (about 125 small CSV tables from statecancerprofiles.cancer.gov, half a second apart; no key)",
+   "runs": [],
+   "files": [
+    "cancer_types.json"
+   ],
+   "where": "local",
+   "why": "A new five-year period changes the figures of the Health conditions page, which a person reads before they are published."
   }
  },
  "sources": [
@@ -2115,6 +2124,24 @@
    "unit": "heart_stroke",
    "review": "human",
    "note": "The newest 3-year window named in data.cdc.gov's catalog. CDC adds a window about once a year (2022-2024 came in July 2026) as a new dataset, which the rebuild finds by name."
+  },
+  {
+   "id": "nci_scp",
+   "name": "NCI State Cancer Profiles",
+   "probe": {
+    "kind": "regex",
+    "url": "https://statecancerprofiles.cancer.gov/incidencerates/index.php?stateFIPS=72&areatype=county&cancer=001&race=00&sex=0&age=001&stage=999&year=0&type=incd&sortVariableName=rate&sortOrder=default&output=1",
+    "pattern": "All Cancer Sites \\(All Stages\\^\\), (\\d{4}-\\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    5,
+    6,
+    7
+   ],
+   "unit": "cancer_types",
+   "review": "human",
+   "note": "The five-year period named in Puerto Rico's incidence table. The site moves to a new period once a year."
   }
  ],
  "static": [
