@@ -284,6 +284,20 @@ class Rebuilt(unittest.TestCase):
         self.assertIn("$1,000,000 for fiscal years that begin on or after October 1, 2024", self.page)
         self.assertNotIn(">Accepted late<", self.page)
 
+    def test_the_matched_reductions_were_checked_and_the_page_gives_the_result(self):
+        mc = json.loads((ROOT / "docs" / "analysis" / "unused-funds-2026-11" / "moves_check.json").read_text(encoding="utf-8"))
+        tb = json.loads((ROOT / "site" / "data" / "taken_back.json").read_text(encoding="utf-8"))["read_counts"]
+        self.assertEqual((mc["pairs"], mc["usd"]), (tb["moves"], tb["moved"]))
+        self.assertLessEqual(mc["same_recipient"], mc["checked"])
+        self.assertLessEqual(mc["checked_usd"], mc["usd"])
+        self.assertEqual(set(mc) & {"recipient", "recipients", "awards", "uei"}, set(), "counts only")
+        self.assertIn(f"the page checked the {mc['checked']} largest", self.page)
+        self.assertIn(f"The remaining {mc['pairs'] - mc['checked']} were not checked", self.page)
+        for here in (">Filed late<", "By type of compliance requirement", ">Municipio governments<", ">Other local bodies<", "How late is measured."):
+            self.assertIn(here, self.page, here)
+        self.assertNotIn("of the program, audit years from", self.page)
+        self.assertNotIn("number of findings, audit years from", self.page)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -44,10 +44,33 @@ class Rules(unittest.TestCase):
             self.assertLessEqual(sum(len(i) + 1 for i in c), A.MAX_ADDRESS + len(ids[0]) + 1)
         self.assertEqual(A.chunks([]), [])
 
-    def test_months_to_acceptance(self):
-        self.assertAlmostEqual(A.months_late({"fy_end_date": "2023-06-30", "fac_accepted_date": "2024-03-31"}), 9.0, delta=0.1)
-        self.assertIsNone(A.months_late({"fy_end_date": None, "fac_accepted_date": "2024-03-31"}))
-        self.assertIsNone(A.months_late({"fy_end_date": "2023-06-30", "fac_accepted_date": "not a date"}))
+    def test_months_to_filing(self):
+        self.assertAlmostEqual(A.months_to_filing({"fy_end_date": "2023-06-30", "fac_accepted_date": "2024-03-31"}), 9.0, delta=0.1)
+        self.assertAlmostEqual(A.months_to_filing({"fy_end_date": "2023-06-30", "submitted_date": "2024-02-29", "fac_accepted_date": "2024-03-31"}), 8.0, delta=0.1)   # the day of submission comes first
+        self.assertIsNone(A.months_to_filing({"fy_end_date": None, "fac_accepted_date": "2024-03-31"}))
+        self.assertIsNone(A.months_to_filing({"fy_end_date": "2023-06-30", "fac_accepted_date": "not a date"}))
+
+    def test_late_is_after_nine_months_with_the_months_added_during_covid(self):
+        """Review of 2026-12-01: the due date of 2 CFR 200.512(a)(1) with OMB M-20-26 and M-21-20; a due date on a weekend moves to Monday."""
+        late = lambda end, got: A.filed_late({"fy_end_date": end, "submitted_date": got})
+        self.assertEqual(A.due({"fy_end_date": "2022-06-30", "submitted_date": "2023-03-31"}).isoformat(), "2023-03-31")
+        self.assertFalse(late("2022-06-30", "2023-03-31"))
+        self.assertTrue(late("2022-06-30", "2023-04-01"))
+        self.assertEqual(A.due({"fy_end_date": "2022-09-30", "submitted_date": "2023-07-03"}).isoformat(), "2023-06-30")
+        self.assertEqual(A.due({"fy_end_date": "2023-12-31", "submitted_date": "2024-09-30"}).isoformat(), "2024-09-30")
+        self.assertEqual(A.due({"fy_end_date": "2022-12-31", "submitted_date": "2023-10-02"}).isoformat(), "2023-10-02", "September 30, 2023 was a Saturday")
+        # M-20-26: due 2020-03-31 gets six months more, due 2020-09-30 gets three
+        self.assertEqual(A.due({"fy_end_date": "2019-06-30", "submitted_date": "2020-09-30"}).isoformat(), "2020-09-30")
+        self.assertFalse(late("2019-06-30", "2020-09-30"))
+        self.assertTrue(late("2019-06-30", "2020-10-01"))
+        self.assertEqual(A.due({"fy_end_date": "2019-12-31", "submitted_date": "2020-12-31"}).isoformat(), "2020-12-31")
+        # M-21-20: fiscal years ended through 2021-06-30 and not yet filed on 2021-03-19 get six months more
+        self.assertEqual(A.due({"fy_end_date": "2020-06-30", "submitted_date": "2021-09-30"}).isoformat(), "2021-09-30")
+        self.assertEqual(A.due({"fy_end_date": "2021-06-30", "submitted_date": "2022-09-30"}).isoformat(), "2022-09-30")
+        self.assertEqual(A.due({"fy_end_date": "2021-09-30", "submitted_date": "2022-09-30"}).isoformat(), "2022-06-30", "after June 30, 2021: no more time")
+        self.assertEqual(A.due({"fy_end_date": "2020-06-30", "submitted_date": "2021-03-10"}).isoformat(), "2021-03-31", "filed before the memorandum: the nine months")
+        self.assertIsNone(A.filed_late({"fy_end_date": None, "submitted_date": "2021-03-10"}))
+        self.assertEqual(A.add_months(A.date(2023, 5, 31), 9).isoformat(), "2024-02-29")
 
     def test_summarise_counts_a_finding_once_in_each_program_and_agency_it_touches(self):
         audits = [{"report_id": "r1", "audit_year": "2023", "auditee_name": "X", "entity_type": "local", "fy_end_date": "2023-06-30", "total_amount_expended": 1000, "fac_accepted_date": "2024-06-30"},
@@ -116,7 +139,28 @@ class Published(unittest.TestCase):
     def test_programs_add_up_to_at_least_the_findings_that_name_a_program(self):
         d = self.d
         self.assertGreaterEqual(sum(r[3] for r in d["listings"]), sum(r[1] for r in d["agencies"]))
-        self.assertGreater(sum(r[3] for r in d["listings"]), 0.9 * d["totals"]["tally"][0], "most findings name a program: the award lines were read for every audit")
+        done = sum(r[3] for r in d["by_year"] if r[0] <= d["kinds_years"][1])
+        self.assertGreater(sum(r[3] for r in d["listings"]), 0.9 * done, "most findings name a program: the award lines were read for every audit")
+
+    def test_the_review_of_december_2026(self):
+        d = self.d
+        done = [r for r in d["by_year"] if r[0] <= d["kinds_years"][1]]
+        n = sum(r[3] for r in done)
+        # municipio governments apart from the other local bodies; at most one audit a year for each of the 78
+        self.assertIn("municipio", d["kinds"])
+        self.assertIn("local", d["kinds"])
+        self.assertLessEqual(d["kinds"]["municipio"]["audits"], 78 * len(done))
+        # the agencies, the programs and the requirements leave out the years still arriving
+        for row in d["agencies"]:
+            self.assertLessEqual(row[1], n)
+        self.assertLessEqual(max(r[3] for r in d["listings"]), n)
+        # every finding has at least one type of requirement, and a finding can have several
+        self.assertGreaterEqual(sum(r[2] for r in d["requirements"]), n)
+        self.assertLess(sum(r[2] for r in d["requirements"]), 1.3 * n)
+        self.assertEqual({r[0] for r in d["requirements"]} - set(A.REQUIREMENTS), set())
+        self.assertEqual(d["columns"]["by_year"][7], "audits filed late")
+        for r in d["by_year"]:
+            self.assertLessEqual(r[7], r[1])
 
     def test_the_municipio_governments_are_the_78_and_are_keyed_by_code(self):
         m = self.d["municipio_governments"]

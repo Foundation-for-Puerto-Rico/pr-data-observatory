@@ -1,7 +1,7 @@
 {
  "built": "2026-12-01",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145832160,
+ "total_bytes": 145832474,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 204,
-  "bytes": 145832160,
+  "bytes": 145832474,
   "records": 8937377,
   "fields": 2707,
   "values": 12925004,
@@ -423,7 +423,7 @@
   {
    "date": "2026-12-01",
    "files": 204,
-   "bytes": 145832160,
+   "bytes": 145832474,
    "records": 8937377,
    "fields": 2707,
    "values": 12925004,
@@ -764,8 +764,8 @@
   {
    "file": "audit_findings.json",
    "title": "Single audit findings of bodies in Puerto Rico, and the findings that repeat, by year, kind of body and federal program (Federal Audit Clearinghouse)",
-   "bytes": 34079,
-   "gzip_bytes": 9149,
+   "bytes": 34393,
+   "gzip_bytes": 9492,
    "loaded_by": [],
    "title_es": "Hallazgos de las auditorías únicas de entidades de Puerto Rico, y los hallazgos que se repiten, por año, clase de entidad y programa federal (Federal Audit Clearinghouse)",
    "domains": [
@@ -775,15 +775,15 @@
    "tier": "small",
    "geography": "island",
    "time": "period",
-   "built": "2026-11-18",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 8,
    "fields": 10,
    "values": 80,
    "vertices": null,
    "first_published": "2026-11-18",
-   "last_updated": "2026-11-19",
-   "versions": 3,
+   "last_updated": "2026-12-01",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "open",
@@ -1265,7 +1265,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-01",
-   "versions": 290,
+   "versions": 291,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -7216,7 +7216,7 @@
    "file": "spending_municipio.json",
    "title": "Public money in each municipio's territory: capital plan, disaster recovery subawards, FEMA Public Assistance and federal awards (one file per page view)",
    "bytes": 33621,
-   "gzip_bytes": 8385,
+   "gzip_bytes": 8387,
    "loaded_by": [],
    "title_es": "Dinero público en el territorio de cada municipio: plan de mejoras capitales, subadjudicaciones de recuperación, Asistencia Pública de FEMA y adjudicaciones federales (un archivo para la vista)",
    "domains": [
@@ -7226,7 +7226,7 @@
    "tier": "small",
    "geography": "municipio",
    "time": "snapshot",
-   "built": "2026-11-18",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 78,
    "fields": 13,
