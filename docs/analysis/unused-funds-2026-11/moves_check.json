@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "read": "2026-12-01",
+ "source": "USAspending.gov: award and transactions of each grant of a pair",
+ "window_days": 31,
+ "pairs": 184,
+ "usd": 337522850,
+ "same_day": 94,
+ "apart_pairs": 101,
+ "apart_usd": 271873647,
+ "checked": 25,
+ "checked_usd": 271375185,
+ "same_recipient": 22,
+ "same_recipient_usd": 257610361,
+ "rule": "a pair is confirmed when USAspending gives both grants the same recipient identifier; the names of the two transactions were read and are not kept",
+ "no recipient": "no recipient, grant number or description is written to this file"
+}

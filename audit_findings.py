@@ -27,7 +27,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import requests
@@ -42,12 +42,23 @@ CACHE = ROOT / "cache" / "spending" / "fac"
 OUT = ROOT / "site" / "data" / "audit_findings.json"
 API = "https://api.fac.gov"
 FIRST_YEAR = 2019
-DEADLINE_MONTHS = 9   # a single audit is due nine months after the fiscal year ends (2 CFR 200.512)
-GENERAL = "report_id,audit_year,auditee_name,entity_type,fy_end_date,total_amount_expended,fac_accepted_date"   # the name is read to make the request stable, and is never published
+DEADLINE_MONTHS = 9   # a single audit is due nine months after the fiscal year ends, or 30 days after the body receives the auditor's report if that is earlier (2 CFR 200.512(a)(1))
+GENERAL = "report_id,audit_year,auditee_name,entity_type,fy_end_date,total_amount_expended,fac_accepted_date,submitted_date"   # the name is read to make the request stable, and is never published
+# More time during COVID-19, in months added to the nine (review of 2026-12-01). OMB M-20-26 (2020-06-18), item 2: audits whose normal due date fell from
+# 2020-03-30 to 2020-06-30 had up to six more months, and from 2020-07-31 to 2020-09-30 up to three. OMB M-21-20 (2021-03-19), appendix 3, item IX: audits of
+# fiscal years that ended through 2021-06-30 and were not yet filed on the day of the memorandum had six more months.
+M2026 = ((date(2020, 3, 30), date(2020, 6, 30), 6), (date(2020, 7, 31), date(2020, 9, 30), 3))
+M2120_FYE, M2120_DAY, M2120_MONTHS = date(2021, 6, 30), date(2021, 3, 19), 6
+# The types of compliance requirement of the Compliance Supplement (2 CFR part 200, appendix XI); the source gives each finding one or more letters.
+REQUIREMENTS = {"A": "Activities allowed or unallowed", "B": "Allowable costs and cost principles", "C": "Cash management", "E": "Eligibility",
+                "F": "Equipment and real property management", "G": "Matching, level of effort and earmarking", "H": "Period of performance",
+                "I": "Procurement, suspension and debarment", "J": "Program income", "L": "Reporting", "M": "Subrecipient monitoring",
+                "N": "Special tests and provisions", "P": "Other"}
 FINDINGS = "report_id,award_reference,reference_number,is_repeat_finding,is_questioned_costs,is_material_weakness,is_significant_deficiency,is_modified_opinion,type_requirement"
 AWARDS = "report_id,award_reference,federal_agency_prefix,federal_award_extension,federal_program_name,amount_expended,findings_count"
 MAX_ADDRESS = 7200   # the service refuses longer addresses, so the audits are asked for in chunks
-KINDS = {"state": "state", "local": "local", "non-profit": "nonprofit", "higher-ed": "higher_ed", "tribal": "other", "unknown": "other"}
+KINDS = {"state": "state", "local": "local",   # a local body that is a municipio's own government is counted apart, as "municipio" (kind_of)
+         "non-profit": "nonprofit", "higher-ed": "higher_ed", "tribal": "other", "unknown": "other"}
 TERMS = "US Government work, public domain (Federal Audit Clearinghouse)"
 # the federal agency of an assistance listing, by the first two digits of the listing: the full names USAspending uses, so the page's sections agree
 AGENCY = {**{pre: name for name, pre in federal_outlays.AGENCY.items()}, "42": "Library of Congress", "45": "National Endowment for the Humanities",
@@ -124,20 +135,60 @@ def load(refresh=False, check=False):
     return index, audits, found, lines
 
 
-def months_late(a):
-    """Months from the end of the audited fiscal year to the day the Clearinghouse accepted the audit, or None."""
+def add_months(d, n):
+    """The same day n months later; the last day of that month when d is the last day of its month (a fiscal year that ends on June 30 is due on
+    March 31) or when the month has no such day."""
+    y, m = divmod(d.month - 1 + n, 12)
+    y, m = d.year + y, m + 1
+    last = (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)).day
+    month_end = (d + timedelta(days=1)).month != d.month
+    return date(y, m, last if month_end else min(d.day, last))
+
+
+def day_of(a, field):
     try:
-        end, acc = date.fromisoformat(a["fy_end_date"]), date.fromisoformat(a["fac_accepted_date"])
-    except (TypeError, ValueError):
+        return date.fromisoformat(a[field])
+    except (KeyError, TypeError, ValueError):
         return None
-    return (acc - end).days / 30.44
+
+
+def filed(a):
+    """The day the body filed the audit: the day it was submitted, or the day the Clearinghouse accepted it when the record has no day of submission."""
+    return day_of(a, "submitted_date") or day_of(a, "fac_accepted_date")
+
+
+def due(a):
+    """The day the audit was due under the nine months of 2 CFR 200.512(a)(1), with the months OMB added during COVID-19, moved to Monday when it falls on a
+    weekend. The other limit of the rule, 30 days after the body receives the auditor's report, cannot be applied: the source has no such day."""
+    end, sub_day = day_of(a, "fy_end_date"), filed(a)
+    if not end:
+        return None
+    normal = add_months(end, DEADLINE_MONTHS)
+    extra = next((m for lo, hi, m in M2026 if lo <= normal <= hi), 0)
+    if not extra and end <= M2120_FYE and (sub_day is None or sub_day > M2120_DAY):
+        extra = M2120_MONTHS
+    d = add_months(end, DEADLINE_MONTHS + extra)
+    return d + timedelta(days={5: 2, 6: 1}.get(d.weekday(), 0))
+
+
+def months_to_filing(a):
+    """Months from the end of the audited fiscal year to the day the audit was filed, or None."""
+    end, got = day_of(a, "fy_end_date"), filed(a)
+    return (got - end).days / 30.44 if end and got else None
+
+
+def filed_late(a):
+    """Whether the audit was filed after the day it was due (due), or None when a date is missing."""
+    d, got = due(a), filed(a)
+    return got > d if d and got else None
 
 
 def findings_of(found):
     """{(audit, reference number): {repeat, material, questioned, lines}}: one finding however many award lines it touches."""
     out = {}
     for f in found:
-        s = out.setdefault((f["report_id"], f["reference_number"]), {"repeat": False, "material": False, "questioned": False, "lines": set()})
+        s = out.setdefault((f["report_id"], f["reference_number"]), {"repeat": False, "material": False, "questioned": False, "lines": set(), "req": set()})
+        s["req"] |= {c for c in (f.get("type_requirement") or "") if c in REQUIREMENTS}
         s["repeat"] |= f["is_repeat_finding"] == "Y"
         s["material"] |= f["is_material_weakness"] == "Y"
         s["questioned"] |= f["is_questioned_costs"] == "Y"
@@ -191,20 +242,32 @@ def summarise(index, audits, found, lines):
         ya = [a for a in audits if int(a["audit_year"]) == y]
         ids = {a["report_id"] for a in ya}
         fs = {k: s for k, s in seen.items() if k[0] in ids}
-        late = [m for m in (months_late(a) for a in ya) if m is not None]
-        by_year.append([y, len(ya), len({k[0] for k in fs}), *tally(fs.values()), sum(1 for m in late if m > DEADLINE_MONTHS), round(statistics.median(late), 1) if late else None,
+        took = [m for m in (months_to_filing(a) for a in ya) if m is not None]
+        by_year.append([y, len(ya), len({k[0] for k in fs}), *tally(fs.values()), sum(1 for a in ya if filed_late(a)), round(statistics.median(took), 1) if took else None,
                         round(sum(a["total_amount_expended"] or 0 for a in ya))])
-    done = int(index["read"][:4]) - 2   # the latest audit year whose audits have mostly arrived; later years are left out of the tally by kind
+    done = int(index["read"][:4]) - 2   # the latest audit year whose audits have mostly arrived; later years are left out of every tally but the one by year
+    known = muni_names.municipios()
+    by_name = {economy_series.fac_name_key(n): g for n, g in known.items()}
+
+    def kind_of(a):
+        """The kind of body the source records; a local body whose name is a municipio's own government is a municipio (review of 2026-12-01)."""
+        k = KINDS.get(a["entity_type"], "other")
+        return "municipio" if k == "local" and economy_series.fac_municipio(a["auditee_name"], by_name) else k
+
     kinds = {}
     for k, s in seen.items():
         if int(by_id[k[0]]["audit_year"]) <= done:
-            kinds.setdefault(KINDS.get(by_id[k[0]]["entity_type"], "other"), []).append(s)
+            kinds.setdefault(kind_of(by_id[k[0]]), []).append(s)
     kind_audits = {}
     for a in audits:
         if int(a["audit_year"]) <= done:
-            kind_audits[KINDS.get(a["entity_type"], "other")] = kind_audits.get(KINDS.get(a["entity_type"], "other"), 0) + 1
-    progs, ags, names = {}, {}, {}
+            kind_audits[kind_of(a)] = kind_audits.get(kind_of(a), 0) + 1
+    progs, ags, names, reqs = {}, {}, {}, {}
     for k, s in seen.items():
+        if int(by_id[k[0]]["audit_year"]) > done:   # the years still arriving are in the table by year only
+            continue
+        for c in s["req"]:
+            reqs.setdefault(c, []).append(s)
         touched, touched_ag = set(), set()
         for ref in sorted(s["lines"]):
             x = line.get((k[0], ref))
@@ -226,12 +289,19 @@ def summarise(index, audits, found, lines):
             "source": "Federal Audit Clearinghouse (api.fac.gov): the single audits filed by bodies in Puerto Rico, their findings and the award lines with a finding",
             "terms": TERMS,
             "rule": {"finding": "one finding for each audit and reference number, however many award lines it touches", "repeat": "marked by the auditor as also reported in the audit before",
-                     "deadline_months": DEADLINE_MONTHS, "programs": "a finding counts once in each program it touches, so programs add up to more than findings"},
-            "columns": {"by_year": ["audit year", "audits", "audits with a finding", "findings", "repeated", "material weakness", "questioned costs", "audits accepted after the deadline", "median months to acceptance", "federal dollars spent"],
+                     "deadline_months": DEADLINE_MONTHS,
+                     "filed": "the day the audit was submitted, or the day the Clearinghouse accepted it when the record has no day of submission",
+                     "late": "filed after nine months from the end of the fiscal year, plus the months OMB added during COVID-19 (M-20-26: six months for normal due dates from 2020-03-30 to 2020-06-30, three from 2020-07-31 to 2020-09-30; M-21-20: six months for fiscal years ended through 2021-06-30 and not yet filed on 2021-03-19); a due date on a weekend moves to Monday; the limit of 30 days after the auditor's report is received is not applied, the source has no such day",
+                     "complete_years": "the tallies by kind of body, agency, program and requirement cover audit years up to the latest one whose audits have mostly arrived",
+                     "requirements": "a finding counts once in each type of compliance requirement the auditor gave it, so the types add up to more than the findings",
+                     "programs": "a finding counts once in each program it touches, so programs add up to more than findings"},
+            "columns": {"by_year": ["audit year", "audits", "audits with a finding", "findings", "repeated", "material weakness", "questioned costs", "audits filed late", "median months to filing", "federal dollars spent"],
                         "tally": ["findings", "repeated", "material weakness", "questioned costs"]},
             "totals": {"audits": len(audits), "audits_with_findings": len({k[0] for k in seen}), "tally": tally(seen.values()), "programs": len(progs)},
             "by_year": by_year,
-            "kinds_years": [years[0], done], "kinds": {k: {"audits": kind_audits.get(k, 0), "tally": tally(v)} for k, v in sorted(kinds.items())},
+            "kinds_years": [years[0], done],
+            "requirements": sorted(([c, REQUIREMENTS[c], *tally(v)] for c, v in reqs.items()), key=lambda r: (-r[2], r[0])),
+            "kinds": {k: {"audits": kind_audits.get(k, 0), "tally": tally(v)} for k, v in sorted(kinds.items())},
             "agencies": sorted(([name, *tally(v)] for name, v in ags.items()), key=lambda r: (-r[1], r[0])),
             "listings": sorted(([c, title(c), agency(c.split(".")[0]), *tally(v)] for c, v in progs.items()), key=lambda r: (-r[3], r[0]))}
 
