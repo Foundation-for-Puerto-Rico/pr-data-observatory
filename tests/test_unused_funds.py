@@ -248,6 +248,9 @@ class Rebuilt(unittest.TestCase):
         hero = self.page[:self.page.index('id="agencies"')]
         self.assertIn("The page builds no indicator from these balances", hero)
         self.assertIn('href="#rebuilt"', hero)
+        # a note translates only when its text stands alone beside the bold label: a link in the same element left it in English (found live, 2026-12-01)
+        note = re.search(r'<div class="note caution"><b>What a closer look showed\.</b>(.*?)</div>', hero, re.S).group(1)
+        self.assertNotIn("<a ", note)
         self.assertIn("What it would take to know its real status:", sec)
         self.assertEqual(sec.count("What it would take to know its real status:"), 5)
 
