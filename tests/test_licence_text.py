@@ -58,6 +58,7 @@ CONTRACT = {
     "essentials_series.json": {"overture": "overture", "usac_erate": "usac_erate", "usgs_structures": "usgs_structures", "osm": "osm", "census_tiger": "census_tiger"},
     "facility_exposure_series.json": {"fema_nfhl": "fema_nfhl", "noaa_slr": "noaa_slr", "usgs_landslide_map": "usgs_landslide_map", "fx_layers": "fpr_twin"},
     "opportunity_zones.json": {"treasury_oz": "treasury_oz", "census_tiger": "census_tiger", "census_cartographic": "census_cartographic"},
+    "health_conditions.json": {"cdc_brfss": "cdc_brfss"},
     "inflation.json": {"dtrh": "dtrh_cpi", "dtrh_csv": "dtrh_cpi", "bls": "bls_cpi", "cleveland": "frbc_inflation_expectations", "spf": "frbp_spf", "acs": "acs1"},
     "meta.json": {"overture": "overture", "fema": "fema_nfhl", "padus": "padus", "census": "census_tiger", "census_shore": "census_tiger", "noaa_slr": "noaa_slr", "osm": "osm", "ati_gtfs": "ati_gtfs",
                   "osm_transport": "osm", "faa_airports": "faa_airports", "uber": "uber", "muni_gtfs": "muni_gtfs", "ntd": "ntd", "osm_routes": "osm", "census_blocks": "census_tiger", "hurdat2": "nhc_hurdat2",

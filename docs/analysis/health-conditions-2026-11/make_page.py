@@ -1,0 +1,217 @@
+"""Writes the Knowledge Area page "Health conditions" (site/health-conditions.html) and its Spanish (i18n_src/es/health_conditions.json).
+
+  python docs/analysis/health-conditions-2026-11/make_page.py   read site/data/health_conditions.json (python health_conditions.py makes it); write the page
+                                                                 and the Spanish of the page and of site/js/health_page.js. Then run python i18n.py.
+
+The page follows the site's language rule (docs/i18n.md) and the pattern of the Reservoirs page: every string is written once, as an (English, Spanish)
+pair. The figures are the script's (js/health_page.js reads the data file), so a new survey year needs no new page. HANDOFF decision 114, step 1: the share
+of adults in Puerto Rico with each chronic condition, from CDC's BRFSS, for the island as a whole. Prepared with Claude (AI) for FPR, 2026-11-30.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+ES = {}
+
+
+def t(en, es):
+    key = " ".join(en.split())
+    if key in ES and ES[key] != " ".join(es.split()):
+        raise SystemExit(f"two Spanish texts for {key!r}")
+    ES[key] = " ".join(es.split())
+    return html.escape(key, quote=False)
+
+
+JS = [
+    ("The data could not be loaded ({error}). Check your connection and reload.", "No se pudieron cargar los datos ({error}). Verifique su conexión y vuelva a cargar la página."),
+    # the indicators
+    ("High blood pressure", "Presión alta"), ("High cholesterol", "Colesterol alto"), ("Diabetes", "Diabetes"), ("Arthritis", "Artritis"), ("Depression", "Depresión"),
+    ("Asthma (current)", "Asma (actual)"), ("COPD (chronic lung disease)", "EPOC (enfermedad pulmonar crónica)"), ("Coronary heart disease or angina", "Enfermedad coronaria o angina"),
+    ("Heart attack (ever)", "Ataque al corazón (alguna vez)"), ("Stroke (ever)", "Derrame cerebral (alguna vez)"), ("Kidney disease", "Enfermedad de los riñones"),
+    ("Fair or poor health (self-rated)", "Salud regular o mala (según la propia persona)"), ("Obesity", "Obesidad"), ("No exercise in the past month", "Sin ejercicio en el último mes"),
+    ("Smokes now", "Fuma actualmente"),
+    ("Adults who say a health professional has told them they have high blood pressure. Asked in odd years only.",
+     "Adultos que dicen que un profesional de la salud les ha dicho que tienen la presión alta. Se pregunta solo en años impares."),
+    ("Adults who have had their cholesterol checked and were told it was high. Asked in odd years only.",
+     "Adultos que se han medido el colesterol y a quienes les dijeron que lo tenían alto. Se pregunta solo en años impares."),
+    ("Adults who say a doctor has told them they have diabetes. Diabetes only during pregnancy and prediabetes are not counted.",
+     "Adultos que dicen que un médico les ha dicho que tienen diabetes. No se cuentan la diabetes solo durante el embarazo ni la prediabetes."),
+    ("Adults who say a health professional has told them they have some form of arthritis, rheumatoid arthritis, gout, lupus or fibromyalgia.",
+     "Adultos que dicen que un profesional de la salud les ha dicho que tienen algún tipo de artritis, artritis reumatoide, gota, lupus o fibromialgia."),
+    ("Adults who say a health professional has ever told them they have a form of depression.",
+     "Adultos que dicen que un profesional de la salud les ha dicho alguna vez que tienen algún tipo de depresión."),
+    ("Adults who were told they have asthma and say they still have it.", "Adultos a quienes les dijeron que tienen asma y que dicen que todavía la tienen."),
+    ("Adults who say a health professional has told them they have COPD (chronic obstructive pulmonary disease), emphysema or chronic bronchitis.",
+     "Adultos que dicen que un profesional de la salud les ha dicho que tienen EPOC (enfermedad pulmonar obstructiva crónica), enfisema o bronquitis crónica."),
+    ("Adults who say a health professional has told them they had angina or coronary heart disease.",
+     "Adultos que dicen que un profesional de la salud les ha dicho que tuvieron angina o enfermedad coronaria."),
+    ("Adults who say a health professional has told them they had a heart attack.", "Adultos que dicen que un profesional de la salud les ha dicho que tuvieron un ataque al corazón."),
+    ("Adults who say a health professional has told them they had a stroke.", "Adultos que dicen que un profesional de la salud les ha dicho que tuvieron un derrame cerebral."),
+    ("Adults who say a health professional has told them they have kidney disease, not counting kidney stones, bladder infection or incontinence.",
+     "Adultos que dicen que un profesional de la salud les ha dicho que tienen una enfermedad de los riñones, sin contar piedras en los riñones, infección de la vejiga ni incontinencia."),
+    ("Adults who rate their own general health as fair or poor, the two lowest of five answers.",
+     "Adultos que califican su propia salud general como regular o mala, las dos respuestas más bajas de cinco."),
+    ("Adults whose body mass index, from the height and weight they report, is 30 or more.",
+     "Adultos cuyo índice de masa corporal, según la estatura y el peso que informan, es de 30 o más."),
+    ("Adults who say they did no physical activity or exercise outside their job in the past month.",
+     "Adultos que dicen que no hicieron actividad física ni ejercicio fuera de su trabajo en el último mes."),
+    ("Adults who have smoked at least 100 cigarettes in their life and smoke now, every day or some days.",
+     "Adultos que han fumado al menos 100 cigarrillos en su vida y fuman ahora, todos los días o algunos días."),
+    # groups
+    ("Chronic conditions", "Condiciones crónicas"), ("General health", "Salud general"), ("Risk factors", "Factores de riesgo"),
+    ("By sex", "Por sexo"), ("By age", "Por edad"), ("By household income a year", "Por ingreso anual del hogar"), ("By education", "Por educación"),
+    ("Less than high school", "Menos de escuela superior"), ("High school or equivalent", "Escuela superior o equivalente"), ("Some college or technical school", "Algo de universidad o escuela técnica"),
+    ("College graduate", "Graduado de universidad"), ("Women", "Mujeres"), ("Men", "Hombres"), ("65 or older", "65 años o más"), ("Less than $15,000", "Menos de $15,000"),
+    ("Too few answers to report", "Muy pocas respuestas para informar"),
+    # the table and the chart
+    ("{a} to {b}", "{a} a {b}"),
+    ("In {y}, {a}% of adults in Puerto Rico said they have high blood pressure and {b}% diabetes. {c}% rate their own health as fair or poor; in the median US state, {d}% do.",
+     "En {y}, el {a} % de los adultos en Puerto Rico dijo tener la presión alta y el {b} % diabetes. El {c} % califica su propia salud como regular o mala; en el estado mediano de EE. UU., el {d} %."),
+    ("Share of adults with each condition, Puerto Rico and the median US state, latest year", "Parte de los adultos con cada condición, Puerto Rico y el estado mediano de EE. UU., año más reciente"),
+    ("Condition or risk factor", "Condición o factor de riesgo"), ("Puerto Rico, age-adjusted", "Puerto Rico, ajustado por edad"), ("Puerto Rico (and its range)", "Puerto Rico (y su rango)"),
+    ("Chart", "Gráfica"), ("Median US state", "Estado mediano de EE. UU."), ("Difference (points)", "Diferencia (puntos)"), ("Year", "Año"), ("Puerto Rico", "Puerto Rico"),
+    ("Range the true share is likely in (95% confidence interval)", "Rango donde probablemente está la parte real (intervalo de confianza de 95 %)"),
+    ("{name}: share of adults, {a} to {b}", "{name}: parte de los adultos, {a} a {b}"),
+    ("{name}: share of adults in Puerto Rico and in the median US state by year", "{name}: parte de los adultos en Puerto Rico y en el estado mediano de EE. UU. por año"),
+    ("Median US state, {y}: {v}%", "Estado mediano de EE. UU., {y}: {v} %"), ("Puerto Rico, {y}: {v}%", "Puerto Rico, {y}: {v} %"),
+    ("Age-adjusted, {y1}: Puerto Rico {v}%, the median US state {u}%. In {y0}, Puerto Rico had {v0}%.",
+     "Ajustado por edad, {y1}: Puerto Rico {v} %, el estado mediano de EE. UU. {u} %. En {y0}, Puerto Rico tenía {v0} %."),
+    ("In {y1}: {v}% of adults in Puerto Rico (likely between {lo}% and {hi}%), against {u}% in the median US state. In {y0}, Puerto Rico had {v0}%.",
+     "En {y1}: el {v} % de los adultos en Puerto Rico (probablemente entre {lo} % y {hi} %), frente al {u} % en el estado mediano de EE. UU. En {y0}, Puerto Rico tenía {v0} %."),
+    ("{name}: the figures of the chart", "{name}: las cifras de la gráfica"), ("Range (95%)", "Rango (95 %)"),
+    ("Median US state, age-adjusted", "Estado mediano de EE. UU., ajustado por edad"), ("People who gave this answer", "Personas que dieron esta respuesta"),
+    ("{name}: share of adults in each group, {y}", "{name}: parte de los adultos en cada grupo, {y}"),
+]
+for en, es in JS:
+    t(en, es)
+
+
+def build():
+    D = json.loads((ROOT / "site" / "data" / "health_conditions.json").read_text(encoding="utf-8"))
+    y0, y1 = D["notes"]["years"]
+    n = len(D["indicators"])
+    heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
+    ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
+    I18N_V = 63   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "monitor_heart", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view"})
+
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t("Knowledge Area · Health conditions", "Área de conocimiento · Condiciones de salud")}</title>
+<meta name="description" content="{t("The share of adults in Puerto Rico with diabetes, high blood pressure, asthma, heart disease and other chronic conditions, every year since 2011, by age, sex, income and education, beside the median US state, from CDC's health survey.", "La parte de los adultos en Puerto Rico con diabetes, presión alta, asma, enfermedades del corazón y otras condiciones crónicas, cada año desde 2011, por edad, sexo, ingreso y educación, junto al estado mediano de EE. UU., según la encuesta de salud de los CDC.")}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names={",".join(icons)}&display=block">
+<link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
+<link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
+<link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
+<link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
+<link rel="stylesheet" href="css/health_conditions.css?v=1">
+<link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
+<link rel="stylesheet" href="css/ws.css?v=2">
+<script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="healthconditions"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">{t("Skip to the content", "Ir al contenido")}</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="{t("PR Data Observatory home", "Inicio del Observatorio de Datos de PR")}"><img src="img/fpr-logo.png" alt="{t("Foundation for Puerto Rico. PR Data Observatory home", "Foundation for Puerto Rico. Inicio del Observatorio de Datos de PR")}"></a>
+  <div class="brand"><b>{t("Knowledge Area · Health conditions", "Área de conocimiento · Condiciones de salud")}</b><span>{t("How many adults in Puerto Rico live with each chronic condition", "Cuántos adultos en Puerto Rico viven con cada condición crónica")}</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="{t("Views", "Vistas")}">
+    <a class="btn" href="index.html" title="{t("Map: every layer and tool, in 2D or 3D", "Mapa: todas las capas y herramientas, en 2D o 3D")}"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">{t("Map", "Mapa")}</span></a>
+    <a class="btn" href="explore.html" title="{t("Map Gallery: ready-made maps, topics and your saved maps", "Galería de mapas: mapas preparados, temas y sus mapas guardados")}"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">{t("Map Gallery", "Galería de mapas")}</span></a>
+    <a class="btn" href="data.html" title="{t("Data: every dataset, map layer and set of places", "Datos: todos los conjuntos de datos, capas del mapa y grupos de lugares")}"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">{t("Data", "Datos")}</span></a>
+    <a class="btn" href="workflows.html" title="{t("Workflows: steps that turn data into a result on the map", "Flujos de trabajo: pasos que convierten datos en un resultado en el mapa")}"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">{t("Workflows", "Flujos")}</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="{t("Knowledge: FPR studies, analyses and tools", "Conocimiento: estudios, análisis y herramientas de FPR")}"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">{t("Knowledge", "Conocimiento")}</span></a>
+    <a class="btn" href="dictionary.html" title="{t("Data Dictionary: meanings, sources, licenses, how to cite", "Diccionario de datos: significados, fuentes, licencias y cómo citar")}"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">{t("Data Dictionary", "Diccionario de datos")}</span></a>
+    <a class="btn" href="learn.html" title="{t("Learn: short lessons about maps and spatial analysis", "Aprende: lecciones cortas sobre mapas y análisis espacial")}"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">{t("Learn", "Aprende")}</span></a>
+    <a class="btn" href="about.html" title="{t("About: this initiative, how to use the Observatory, terms", "Acerca de: esta iniciativa, cómo usar el Observatorio y los términos")}"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">{t("About", "Acerca de")}</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
+  <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="healthconditions"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#all">{t("All conditions", "Todas las condiciones")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#who">{t("Who", "Quiénes")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">{t("Knowledge Area · Health", "Área de conocimiento · Salud")}</div>
+    <h1>{t("Health conditions in Puerto Rico: how many adults live with each one", "Condiciones de salud en Puerto Rico: cuántos adultos viven con cada una")}</h1>
+    <p class="lede">{t(f"The share of adults in Puerto Rico who report each of {n} chronic conditions and risk factors, every year from {y0} to {y1}, beside the median US state. The figures come from the federal health survey that Puerto Rico's Department of Health carries out with the Centers for Disease Control and Prevention (CDC).", f"La parte de los adultos en Puerto Rico que informa cada una de {n} condiciones crónicas y factores de riesgo, cada año de {y0} a {y1}, junto al estado mediano de EE. UU. Las cifras vienen de la encuesta federal de salud que el Departamento de Salud de Puerto Rico realiza con los Centros para el Control y la Prevención de Enfermedades (CDC).")}</p>
+    <p class="pm-p" id="hcNow" data-t="skip" aria-live="polite"></p>
+    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("These figures are for Puerto Rico as a whole. No open source gives them for each municipio, and the observatory does not estimate them. They come from a telephone survey of adults, so each share has a range the true figure is likely in, and they count what a doctor has told the person: illness nobody has diagnosed is not in them.", "Estas cifras son de Puerto Rico en conjunto. Ninguna fuente abierta las da para cada municipio, y el observatorio no las estima. Vienen de una encuesta telefónica a adultos, así que cada cifra tiene un rango donde probablemente está la cifra real, y cuentan lo que un médico le ha dicho a la persona: la enfermedad que nadie ha diagnosticado no está en ellas.")}</div>
+  </section>
+
+  <section class="block" id="all">
+    <h2><span class="ms-icon" aria-hidden="true">monitor_heart</span>{t("1 · All conditions, side by side", "1 · Todas las condiciones, lado a lado")}</h2>
+    <p class="pm-p">{t("The share of adults with each condition in its latest year. The bar is Puerto Rico; the vertical mark is the median US state. Select a condition to see it over time and by group below.", "La parte de los adultos con cada condición en su año más reciente. La barra es Puerto Rico; la marca vertical es el estado mediano de EE. UU. Seleccione una condición para verla en el tiempo y por grupo abajo.")}</p>
+    <div class="pm-controls"><label>{t("Figures", "Cifras")} <select id="hcBasis"><option value="crude">{t("As surveyed", "Como en la encuesta")}</option><option value="adj">{t("Age-adjusted (to compare with the states)", "Ajustadas por edad (para comparar con los estados)")}</option></select></label></div>
+    <div class="card pm-tablebox" id="hcAll" data-t="skip"></div>
+    <p class="hc-key" id="hcAllKey" data-t="skip"></p>
+    <p class="pm-small">{t("Puerto Rico's adults are older than those of most states, and most chronic conditions grow with age. The age-adjusted figures show what each share would be if Puerto Rico and the states had the same ages.", "Los adultos de Puerto Rico son mayores que los de la mayoría de los estados, y casi todas las condiciones crónicas aumentan con la edad. Las cifras ajustadas por edad muestran cuál sería cada parte si Puerto Rico y los estados tuvieran las mismas edades.")}</p>
+  </section>
+
+  <section class="block" id="trend">
+    <h2><span class="ms-icon" aria-hidden="true">show_chart</span>{t("2 · One condition over time", "2 · Una condición en el tiempo")}</h2>
+    <div class="pm-controls"><label>{t("Condition", "Condición")} <select id="hcSel"></select></label></div>
+    <div class="card pm-chart" id="hcTrend" data-t="skip"></div>
+    <p class="pm-p" id="hcRead" data-t="skip" aria-live="polite"></p>
+    <details class="hc-more"><summary>{t("See the figures as a table", "Ver las cifras en una tabla")}</summary><div class="card pm-tablebox" id="hcTrendTable" data-t="skip"></div></details>
+  </section>
+
+  <section class="block" id="who">
+    <h2><span class="ms-icon" aria-hidden="true">groups</span>{t("3 · Who is affected", "3 · A quiénes afecta")}</h2>
+    <p class="pm-p" id="hcWhoTitle" data-t="skip"></p>
+    <div class="hc-whos" id="hcWho" data-t="skip"></div>
+    <p class="pm-small">{t("A group with too few answers has no figure. The ranges are wider here than for Puerto Rico as a whole, because each group has fewer people in the survey. When the ranges of two groups overlap, the difference between them may be chance.", "Un grupo con muy pocas respuestas no tiene cifra. Los rangos son más anchos aquí que para Puerto Rico en conjunto, porque cada grupo tiene menos personas en la encuesta. Cuando los rangos de dos grupos se solapan, la diferencia entre ellos puede deberse al azar.")}</p>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
+    <div class="note"><b>{t("The survey.", "La encuesta.")}</b> {t("The Behavioral Risk Factor Surveillance System (BRFSS) asks adults aged 18 and over, by telephone, about their health. Each state and territory runs its own every year with CDC; in Puerto Rico the Department of Health does. People living in institutions, such as nursing homes, are not surveyed.", "El Sistema de Vigilancia de Factores de Riesgo del Comportamiento (BRFSS) pregunta por teléfono a adultos de 18 años o más sobre su salud. Cada estado y territorio realiza la suya cada año con los CDC; en Puerto Rico la hace el Departamento de Salud. No se encuesta a las personas que viven en instituciones, como hogares de ancianos.")}</div>
+    <div class="note"><b>{t("The share and its range.", "La parte y su rango.")}</b> {t("Each figure is the share of adults who gave the answer, weighted by CDC to represent all adults. The range is CDC's 95% confidence interval: the survey reaches a few thousand people, so the true share is likely inside it. A change from one year to the next that stays inside the range may be chance.", "Cada cifra es la parte de los adultos que dio la respuesta, ponderada por los CDC para representar a todos los adultos. El rango es el intervalo de confianza de 95 % de los CDC: la encuesta llega a unos miles de personas, así que la parte real probablemente está dentro de él. Un cambio de un año al siguiente que se queda dentro del rango puede ser casualidad.")}</div>
+    <div class="note"><b>{t("The median US state.", "El estado mediano de EE. UU.")}</b> {t("Half of the 50 states and the District of Columbia have a higher share and half a lower one. For the figures as surveyed it is CDC's own median; for the age-adjusted figures the observatory takes the median of CDC's state values. Age-adjusted figures use the 2000 US standard population.", "La mitad de los 50 estados y el Distrito de Columbia tiene una parte más alta y la otra mitad una más baja. Para las cifras como en la encuesta es la mediana de los propios CDC; para las ajustadas por edad, el observatorio toma la mediana de los valores estatales de los CDC. Las cifras ajustadas por edad usan la población estándar de EE. UU. del año 2000.")}</div>
+    <div class="note"><b>{t("What the figures leave out.", "Lo que las cifras no cubren.")}</b> {t("No figure exists for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.", "No hay cifras para un municipio ni una región: los datos públicos de la encuesta no las tienen, y repartir las cifras de la isla entre los municipios dibujaría un patrón que nadie midió. La encuesta no cuenta la enfermedad sin diagnosticar ni a los menores, y no dice qué tan grave es una condición.")}</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
+    <div class="note"><b>{t("Centers for Disease Control and Prevention (CDC).", "Centros para el Control y la Prevención de Enfermedades (CDC).")}</b> {t("Behavioral Risk Factor Surveillance System: Prevalence Data and Age-Adjusted Prevalence Data, 2011 to present (data.cdc.gov). US Government work, public domain. Puerto Rico's survey is carried out by the Puerto Rico Department of Health.", "Sistema de Vigilancia de Factores de Riesgo del Comportamiento: datos de prevalencia y de prevalencia ajustada por edad, de 2011 al presente (data.cdc.gov). Obra del Gobierno de EE. UU., dominio público. La encuesta de Puerto Rico la realiza el Departamento de Salud de Puerto Rico.")}</div>
+    <div class="note"><b>{t("Data and method.", "Datos y método.")}</b> {t("The data file is data/health_conditions.json (health_conditions.py), rebuilt when CDC publishes a new survey year. The method is in docs/health-conditions.md of the project repository.", "El archivo de datos es data/health_conditions.json (health_conditions.py), que se prepara de nuevo cuando los CDC publican un nuevo año de la encuesta. El método está en docs/health-conditions.md del repositorio del proyecto.")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Health conditions in Puerto Rico, PR Data Observatory, Snapshot 2026-11 (draft). Data: CDC, Behavioral Risk Factor Surveillance System.", "Foundation for Puerto Rico, Área de conocimiento: Condiciones de salud en Puerto Rico, Observatorio de Datos de PR, Edición 2026-11 (borrador). Datos: CDC, Sistema de Vigilancia de Factores de Riesgo del Comportamiento.")}</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/common.js?v={ver("js/common.js")}"></script>
+<script src="js/health_page.js?v=1"></script>
+<script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
+</body>
+</html>
+"""
+    for m in re.finditer(r"<b>([^<]*)</b> ([^<]*)</(?:div|p)>", page):
+        lead, body = " ".join(html.unescape(m.group(1)).split()), " ".join(html.unescape(m.group(2)).split())
+        key = " ".join(f"<b>{m.group(1)}</b> {m.group(2)}".split())
+        ES[key] = f"<b>{html.escape(ES[lead], quote=False)}</b> {html.escape(ES[body], quote=False)}"
+        ES.pop(lead, None)
+        ES.pop(body, None)
+    (ROOT / "site" / "health-conditions.html").write_text(page, encoding="utf-8", newline="\n")
+    es = {"_about": "The Health conditions page of the Knowledge Area (health-conditions.html) and site/js/health_page.js. Written by docs/analysis/health-conditions-2026-11/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es.update(ES)
+    (ROOT / "i18n_src" / "es" / "health_conditions.json").write_text(json.dumps(es, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote site/health-conditions.html and i18n_src/es/health_conditions.json ({len(ES)} strings)")
+
+
+if __name__ == "__main__":
+    build()

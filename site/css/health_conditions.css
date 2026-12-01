@@ -1,0 +1,35 @@
+/* The Health conditions page (health-conditions.html, Knowledge Area): what it adds to public_money.css and urban_heat.css.
+   Puerto Rico is the site's blue; the survey's interval is a lighter band; the median US state is a tick in the text colour or a dashed grey line. Every colour is a theme variable, so the page reads in the light and the dark theme. */
+.hc-table th[scope="row"] { text-align:left; font-weight:400; }
+.hc-table td.num small { display:block; font-size:11.5px; color:var(--color-text-muted); font-weight:400; }
+.hc-table tr.hc-kind th { background:var(--ws-n-paper); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--color-text-muted); }
+.hc-table tr.sel > * { background:rgba(60,140,190,.16); background:color-mix(in srgb, var(--ramp-4) 16%, transparent); }
+.hc-table tr.sel .hc-pick { font-weight:700; color:var(--color-text); }
+.hc-pick { font:inherit; background:none; border:0; padding:0; color:var(--ramp-5); text-align:left; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.hc-pick:hover, .hc-pick:focus-visible { color:var(--color-text); }
+.hc-barcell { width:38%; min-width:120px; }
+.hc-bar { position:relative; display:block; height:14px; background:var(--ws-n-line2); border-radius:3px; }
+.hc-bar i { position:absolute; left:0; top:0; bottom:0; background:var(--ramp-4); border-radius:3px; }
+.hc-bar em { position:absolute; top:5px; height:4px; background:var(--ramp-5); opacity:.55; border-radius:2px; }
+.hc-bar b { position:absolute; top:-3px; bottom:-3px; width:3px; margin-left:-1px; background:var(--color-text); border-radius:1px; }
+.hc-key { display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 0; font-size:12.5px; color:var(--color-text-muted); }
+.hc-key span { display:inline-flex; align-items:center; gap:6px; }
+.hc-key i { display:inline-block; width:18px; height:10px; border-radius:2px; }
+.hc-k-pr { background:var(--ramp-4); }
+.hc-k-ci { background:var(--ramp-5); opacity:.3; }
+.hc-k-us { background:var(--color-text); width:4px !important; height:14px !important; }
+.hc-key i.hc-k-ul { height:0; border-top:2px dashed var(--color-text-muted); border-radius:0; }
+.hc-h3 { margin:0 0 6px; font-size:15px; }
+#hcTrend svg { width:100%; height:auto; display:block; }
+.hc-grid { stroke:var(--ws-n-line2); stroke-width:1; }
+.hc-band { fill:var(--ramp-4); opacity:.22; }
+.hc-pr { fill:none; stroke:var(--ramp-5); stroke-width:2.5; }
+.hc-prdot { fill:var(--ramp-5); }
+.hc-us { fill:none; stroke:var(--color-text-muted); stroke-width:2; stroke-dasharray:5 4; }
+.hc-usdot { fill:var(--color-text-muted); }
+.hc-whos { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; }
+.hc-who { padding:0; margin:0; overflow:auto; }
+.hc-who caption { text-align:left; font-weight:600; padding:8px 10px 4px; }
+.hc-few { color:var(--color-text-muted); font-style:italic; }
+.hc-more > summary { cursor:pointer; font-weight:600; padding:6px 0; }
+@media (max-width: 560px) { .hc-barcell { display:none; } }

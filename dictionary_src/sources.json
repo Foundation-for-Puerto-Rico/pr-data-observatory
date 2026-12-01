@@ -4082,5 +4082,34 @@
    "date": "2026-11-25",
    "status": "link-works"
   }
+ },
+ "cdc_brfss": {
+  "id": "cdc_brfss",
+  "kind": "data",
+  "name": "CDC — Behavioral Risk Factor Surveillance System (BRFSS), prevalence data",
+  "publisher": "Centers for Disease Control and Prevention (CDC)",
+  "url": "https://www.cdc.gov/brfss/",
+  "more_links": [
+   {
+    "label": "BRFSS Prevalence Data, 2011 to present (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/dttw-5yxu"
+   },
+   {
+    "label": "BRFSS Age-Adjusted Prevalence Data, 2011 to present (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/d2rk-yvas"
+   }
+  ],
+  "licence": "US Government work; data.cdc.gov marks the datasets Public Domain",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, Behavioral Risk Factor Surveillance System; Puerto Rico's survey is carried out by the Puerto Rico Department of Health",
+  "access": "Two public datasets on data.cdc.gov read through its Socrata API with no key: dttw-5yxu (crude prevalence, with CDC's median of the states, location UW) and d2rk-yvas (age-adjusted prevalence, every state). The build keeps Puerto Rico's rows and the median of the 50 states and DC.",
+  "cadence": "One survey year a year; CDC adds it to both datasets in the second half of the next year.",
+  "used_for": "The share of adults in Puerto Rico with each chronic condition and risk factor, 2011 to 2025, on the Knowledge Area page Health conditions (health_conditions.json).",
+  "terms_note": "A telephone survey of adults in households: every share has a confidence interval, and shares from too few respondents are suppressed. The public data has no municipio for Puerto Rico.",
+  "verified": {
+   "date": "2026-11-30",
+   "status": "link-works-licence-stated"
+  }
  }
 }

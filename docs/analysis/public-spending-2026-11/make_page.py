@@ -371,7 +371,7 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_back,bar_chart,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,diversity_3,download,explore,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,map,menu_book,payments,pie_chart,price_change,rocket_launch,route,school,send,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_back,bar_chart,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,diversity_3,download,explore,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,map,menu_book,monitor_heart,payments,pie_chart,price_change,rocket_launch,route,school,send,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_spending.css?v=16">
@@ -660,7 +660,7 @@ def build():
         "Foundation for Puerto Rico, Área de conocimiento: Gasto público, Observatorio de Datos de PR, Snapshot 2026-11. Datos: Oficina de Gerencia y Presupuesto y Junta de Planificación, Gobierno de Puerto Rico; USAspending.gov.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=36"></script>
+<script src="js/core/knowledge.js?v=37"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/public_spending.js?v=27"></script>
