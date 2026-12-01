@@ -42,7 +42,22 @@
     const path = (g) => rings(g).map(p => p.map(r => { let last = '', s = ''; r.forEach(c => { const q = pt(c).join(','); if (q !== last) { s += (s ? 'L' : 'M') + q; last = q; } }); return s + 'Z'; }).join('')).join('');
     return { W, H, paths: geo.features.map(f => ({ id: f.properties.GEOID, d: path(f.geometry) })) };
   }
-  root.HealthDeaths = { quintiles, classOf, pick, cutsOf, rows, projectGeo };
+  /** A map that answers a tap: a line under the map says what the municipio's own title says (a title shows on a pointer, not on a finger), and the
+      municipio is outlined. `box` is the element that holds the map's svg; the line is added to it. */
+  function tapTip(box) {
+    const tip = doc.createElement('p');
+    tip.className = 'hd-tip'; tip.setAttribute('aria-live', 'polite'); tip.dataset.t = 'skip';
+    box.appendChild(tip);
+    box.onclick = (e) => {
+      const p = e.target.closest && e.target.closest('path');
+      if (!p || !box.contains(p)) return;
+      box.querySelectorAll('path.sel').forEach(x => x.classList.remove('sel'));
+      p.classList.add('sel'); p.parentNode.appendChild(p);   // drawn last, so its outline is not covered by its neighbours
+      const t = p.querySelector('title');
+      tip.textContent = t ? t.textContent : '';
+    };
+  }
+  root.HealthDeaths = { quintiles, classOf, pick, cutsOf, rows, projectGeo, tapTip };
   if (!doc || !$('#hdMap')) return;
 
   const win = (y) => D.notes.windows[y].replace('-', '–');
@@ -75,6 +90,7 @@
       const i = at.get(p.id), x = i == null ? null : now[i], k = classOf(x, cuts);
       return `<path d="${p.d}" class="${k < 0 ? 'hd-na' : 'hd-c' + k}"><title>${esc(k < 0 ? T('{name}: no rate', { name: D.geo.names[i] || p.id }) : T('{name}: {v} per 100,000', { name: D.geo.names[i], v: fmt(x) }))}</title></path>`;
     }).join('')}</g></svg>`;
+    tapTip($('#hdMap'));
     const lab = cuts.length ? [T('under {a}', { a: fmt(cuts[0]) }), ...cuts.slice(0, -1).map((c, i) => T('{a} to under {b}', { a: fmt(c), b: fmt(cuts[i + 1]) })), T('{a} or more', { a: fmt(cuts[3]) })] : [];
     $('#hdLegend').innerHTML = `<span>${esc(T('Deaths per 100,000 a year'))}:</span>` + lab.map((l, i) => `<span><i class="hd-c${i}"></i>${esc(l)}</span>`).join('');
     const R = rows(D, v, y, y0, ['v', -1]).filter(r => r.v != null), hi = R[0], lo = R[R.length - 1];

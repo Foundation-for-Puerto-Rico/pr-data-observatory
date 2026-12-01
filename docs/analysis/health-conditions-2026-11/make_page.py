@@ -139,7 +139,7 @@ def build():
     n = len(D["indicators"])
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 66   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 67   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "favorite", "monitor_heart", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view"})
 
     page = f"""<!doctype html>
@@ -158,7 +158,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=1">
+<link rel="stylesheet" href="css/health_conditions.css?v=2">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="healthconditions"></script>
@@ -228,7 +228,7 @@ def build():
     <p class="pm-p" id="hdRead" data-t="skip" aria-live="polite"></p>
     <div class="card hd-map" id="hdMap" data-t="skip"></div>
     <p class="hc-key hd-legend" id="hdLegend" data-t="skip"></p>
-    <p class="pm-small">{t("A color stands for the same rate in every three-year period, so the map can be compared across them. Point at or tap a municipio for its rate.", "Un color representa la misma tasa en cada período de tres años, así que el mapa se puede comparar entre ellos. Apunte o toque un municipio para ver su tasa.")}</p>
+    <p class="pm-small">{t("A color stands for the same rate in every three-year period, so the map can be compared across them. Point at or tap a municipio for its rate. On a phone, slide the map sideways.", "Un color representa la misma tasa en cada período de tres años, así que el mapa se puede comparar entre ellos. Apunte o toque un municipio para ver su tasa. En un teléfono, deslice el mapa hacia los lados.")}</p>
     <p class="pm-small"><a id="hdOpen" href="index.html#e=hd_deaths.f">{t("Open it on the main map", "Abrirlo en el mapa principal")}</a></p>
     <details class="hc-more"><summary>{t("See the 78 municipios as a table", "Ver los 78 municipios en una tabla")}</summary><div class="card pm-tablebox" id="hdTable" data-t="skip"></div></details>
     <div class="note caution"><b>{t("How to read the rates.", "Cómo leer las tasas.")}</b> {t("The rate of a municipio is spatially smoothed by CDC: it borrows from the neighbouring municipios, which steadies the places with few deaths and makes neighbours look more alike. The figures count the underlying cause of death written on the death certificate, so a death certified with another cause, such as diabetes, is not counted here. The three-year periods overlap: compare periods three years apart.", "La tasa de un municipio está suavizada espacialmente por los CDC: toma información de los municipios vecinos, lo que estabiliza los lugares con pocas muertes y hace que los vecinos se parezcan más. Las cifras cuentan la causa básica de muerte escrita en el certificado de defunción, así que una muerte certificada con otra causa, como la diabetes, no se cuenta aquí. Los períodos de tres años se solapan: compare períodos separados por tres años.")}</div>
@@ -284,10 +284,10 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/health_page.js?v=1"></script>
-<script src="js/health_deaths.js?v=2"></script>
-<script src="js/health_causes.js?v=1"></script>
-<script src="js/health_cancer.js?v=1"></script>
+<script src="js/health_page.js?v=2"></script>
+<script src="js/health_deaths.js?v=3"></script>
+<script src="js/health_causes.js?v=2"></script>
+<script src="js/health_cancer.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

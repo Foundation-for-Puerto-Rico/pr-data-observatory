@@ -50,7 +50,7 @@
       : 'In {w}, {n} residents of Puerto Rico a year died of cancer: {v} for every 100,000, with the effect of age taken out. In the United States, {u}.',
     { w: period(S.kind), n: fmt(all.count, 0), v: fmt(all.rate), u: fmt(all.us) });
     $('#caTable').innerHTML = `<table class="pm-table hc-table"><caption class="sr-only">${esc(T(inc ? 'New cases of cancer by type, Puerto Rico and the United States' : 'Deaths from cancer by type, Puerto Rico and the United States'))}</caption>
-      <thead><tr><th scope="col">${esc(T('Type of cancer'))}</th><th scope="col" class="num">${esc(T('Puerto Rico, per 100,000 (and its range)'))}</th><th scope="col"><span class="sr-only">${esc(T('Chart'))}</span></th>
+      <thead><tr><th scope="col">${esc(T('Type of cancer'))}</th><th scope="col" class="num">${esc(T('Puerto Rico, per 100,000 (and its range)'))}</th><th scope="col" class="hc-barcell"><span class="sr-only">${esc(T('Chart'))}</span></th>
       <th scope="col" class="num">${esc(T('United States'))}</th><th scope="col" class="num">${esc(T(inc ? 'Cases a year' : 'Deaths a year'))}</th><th scope="col">${esc(T('Recent trend'))}</th></tr></thead>
       <tbody>${R.map(r => `<tr${r.key === 'all' ? ' class="hd-pr"' : ''}><th scope="row">${esc(T(r.name.replace(' (women)', '')) + who(r))}</th>
         ${r.rate == null ? `<td colspan="2" class="hc-few">${esc(T('Too few to report'))}</td>` : `<td class="num"><b>${fmt(r.rate)}</b><small>${esc(T('{a} to {b}', { a: fmt(r.lo), b: fmt(r.hi) }))}</small></td>
