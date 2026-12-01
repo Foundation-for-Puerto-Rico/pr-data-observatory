@@ -32,7 +32,17 @@
     const [k, dir] = sort;
     return out.sort((p, q) => (k === 'name' ? p.name.localeCompare(q.name, 'es') : ((p[k] ?? -Infinity) - (q[k] ?? -Infinity))) * dir || p.name.localeCompare(q.name, 'es'));
   }
-  root.HealthDeaths = { quintiles, classOf, pick, cutsOf, rows };
+  /** The outlines of a GeoJSON of municipios as SVG paths, 900 units wide: { W, H, paths: [{ id, d }] }. Also used by js/health_causes.js. */
+  function projectGeo(geo) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const rings = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
+    geo.features.forEach(f => rings(f.geometry).forEach(p => p.forEach(r => r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }))));
+    const k = Math.cos(18.2 * Math.PI / 180), W = 900, sc = W / ((x1 - x0) * k), H = Math.ceil((y1 - y0) * sc);
+    const pt = ([x, y]) => [((x - x0) * k * sc).toFixed(1), ((y1 - y) * sc).toFixed(1)];
+    const path = (g) => rings(g).map(p => p.map(r => { let last = '', s = ''; r.forEach(c => { const q = pt(c).join(','); if (q !== last) { s += (s ? 'L' : 'M') + q; last = q; } }); return s + 'Z'; }).join('')).join('');
+    return { W, H, paths: geo.features.map(f => ({ id: f.properties.GEOID, d: path(f.geometry) })) };
+  }
+  root.HealthDeaths = { quintiles, classOf, pick, cutsOf, rows, projectGeo };
   if (!doc || !$('#hdMap')) return;
 
   const win = (y) => D.notes.windows[y].replace('-', '–');
@@ -53,15 +63,7 @@
     $('#hdYear').onchange = (e) => { S.year = e.target.value; render(); };
   }
 
-  function project() {
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    const rings = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
-    GEO.features.forEach(f => rings(f.geometry).forEach(p => p.forEach(r => r.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }))));
-    const k = Math.cos(18.2 * Math.PI / 180), W = 900, sc = W / ((x1 - x0) * k), H = Math.ceil((y1 - y0) * sc);
-    const pt = ([x, y]) => [((x - x0) * k * sc).toFixed(1), ((y1 - y) * sc).toFixed(1)];
-    const path = (g) => rings(g).map(p => p.map(r => { let last = '', s = ''; r.forEach(c => { const q = pt(c).join(','); if (q !== last) { s += (s ? 'L' : 'M') + q; last = q; } }); return s + 'Z'; }).join('')).join('');
-    PROJ = { W, H, paths: GEO.features.map(f => ({ id: f.properties.GEOID, d: path(f.geometry) })) };
-  }
+  function project() { PROJ = projectGeo(GEO); }
 
   function render() {
     if (!PROJ) project();

@@ -1,7 +1,7 @@
 {
  "built": "2026-12-01",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145602947,
+ "total_bytes": 145802380,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,15 +11,15 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 202,
-  "bytes": 145602947,
-  "records": 8937278,
-  "fields": 2616,
-  "values": 12922538,
-  "items": 1205,
+  "files": 203,
+  "bytes": 145802380,
+  "records": 8937357,
+  "fields": 2632,
+  "values": 12923759,
+  "items": 1221,
   "vertices": 4047669,
-  "counted_files": 163,
-  "documenting_items": 884,
+  "counted_files": 164,
+  "documenting_items": 900,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-01"
  },
@@ -422,12 +422,12 @@
   },
   {
    "date": "2026-12-01",
-   "files": 202,
-   "bytes": 145602947,
-   "records": 8937278,
-   "fields": 2616,
-   "values": 12922538,
-   "items": 1205
+   "files": 203,
+   "bytes": 145802380,
+   "records": 8937357,
+   "fields": 2632,
+   "values": 12923759,
+   "items": 1221
   }
  ],
  "domain_names": {
@@ -1195,8 +1195,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 32226,
-   "gzip_bytes": 9643,
+   "bytes": 32278,
+   "gzip_bytes": 9662,
    "loaded_by": [
     {
      "route": "map",
@@ -1250,8 +1250,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 31832,
-   "gzip_bytes": 7937,
+   "bytes": 32334,
+   "gzip_bytes": 8007,
    "loaded_by": [
     {
      "route": "profile",
@@ -1274,7 +1274,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-01",
-   "versions": 25,
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1284,8 +1284,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 161932,
-   "gzip_bytes": 41683,
+   "bytes": 163730,
+   "gzip_bytes": 41913,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1296,7 +1296,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1084,
+   "items": 1100,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1304,7 +1304,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-01",
-   "versions": 97,
+   "versions": 98,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1314,8 +1314,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 294615,
-   "gzip_bytes": 49595,
+   "bytes": 299864,
+   "gzip_bytes": 50244,
    "loaded_by": [
     {
      "route": "data",
@@ -1331,7 +1331,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1205,
+   "items": 1221,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1339,7 +1339,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-01",
-   "versions": 112,
+   "versions": 113,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1874,6 +1874,49 @@
    }
   },
   {
+   "file": "deaths_cause_series.json",
+   "title": "Deaths by cause by municipio, 2017-2021: number and age-adjusted rate (death records of the Registro Demográfico)",
+   "bytes": 28262,
+   "gzip_bytes": 5757,
+   "loaded_by": [
+    {
+     "route": "healthconditions",
+     "when": "later"
+    }
+   ],
+   "title_es": "Muertes por causa por municipio, 2017-2021: número y tasa ajustada por edad (registros de defunción del Registro Demográfico)",
+   "domains": [
+    "health"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "period",
+   "datasets": 16,
+   "years": [
+    2021,
+    2021
+   ],
+   "built": "2026-12-01",
+   "kind": "data",
+   "records": 79,
+   "fields": 16,
+   "values": 1221,
+   "vertices": null,
+   "first_published": "2026-12-01",
+   "last_updated": "2026-12-01",
+   "versions": 1,
+   "documented_by": 16,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "deaths_all",
+    "n": 16
+   }
+  },
+  {
    "file": "degrees_series.json",
    "title": "Degrees and certificates awarded by colleges, by level and broad field, by municipio",
    "bytes": 35844,
@@ -1914,8 +1957,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5749720,
-   "gzip_bytes": 1257611,
+   "bytes": 5818299,
+   "gzip_bytes": 1263137,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -1926,7 +1969,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-01",
-   "items": 1205,
+   "items": 1221,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1934,7 +1977,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-01",
-   "versions": 238,
+   "versions": 239,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2234,8 +2277,8 @@
   {
    "file": "dictionary_detail_health.json",
    "title": "Data dictionary page: the full entries of the Health domain, read when one is opened",
-   "bytes": 127193,
-   "gzip_bytes": 20502,
+   "bytes": 180089,
+   "gzip_bytes": 23418,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Salud, que se leen al abrir una",
    "domains": [
@@ -2245,7 +2288,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 45,
+   "items": 61,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2253,7 +2296,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-01",
-   "versions": 7,
+   "versions": 8,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2524,8 +2567,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 721619,
-   "gzip_bytes": 216057,
+   "bytes": 722012,
+   "gzip_bytes": 216171,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -2543,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-01",
-   "versions": 118,
+   "versions": 119,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2554,7 +2597,7 @@
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
    "bytes": 60244,
-   "gzip_bytes": 18937,
+   "gzip_bytes": 18938,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -2572,7 +2615,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-01",
-   "versions": 64,
+   "versions": 65,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2582,8 +2625,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 1972116,
-   "gzip_bytes": 439836,
+   "bytes": 1990057,
+   "gzip_bytes": 442222,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2599,7 +2642,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-01",
-   "items": 1205,
+   "items": 1221,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2607,7 +2650,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-01",
-   "versions": 183,
+   "versions": 184,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2617,8 +2660,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 429995,
-   "gzip_bytes": 119628,
+   "bytes": 431558,
+   "gzip_bytes": 120114,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2641,7 +2684,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-01",
-   "versions": 82,
+   "versions": 83,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2670,7 +2713,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-01",
-   "versions": 132,
+   "versions": 133,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2680,8 +2723,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1349739,
-   "gzip_bytes": 360346,
+   "bytes": 1368706,
+   "gzip_bytes": 362303,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2704,7 +2747,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-01",
-   "versions": 36,
+   "versions": 37,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3924,10 +3967,38 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 200495,
-   "gzip_bytes": 67910,
+   "bytes": 201258,
+   "gzip_bytes": 68157,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-10-19",
+   "last_updated": "2026-12-01",
+   "versions": 87,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
+   "file": "glossary_defs_es.json",
+   "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
+   "bytes": 217713,
+   "gzip_bytes": 75237,
+   "loaded_by": [],
+   "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
     "system.docs"
    ],
@@ -3950,38 +4021,10 @@
    }
   },
   {
-   "file": "glossary_defs_es.json",
-   "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 216843,
-   "gzip_bytes": 74967,
-   "loaded_by": [],
-   "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
-   "domains": [
-    "system.docs"
-   ],
-   "licence_class": "own",
-   "tier": "small",
-   "geography": "none",
-   "time": "snapshot",
-   "kind": "documentation",
-   "records": null,
-   "fields": null,
-   "values": null,
-   "vertices": null,
-   "first_published": "2026-10-19",
-   "last_updated": "2026-12-01",
-   "versions": 85,
-   "documented_by": 0,
-   "review": {
-    "status": "none",
-    "flags": []
-   }
-  },
-  {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 27449,
-   "gzip_bytes": 8725,
+   "bytes": 27569,
+   "gzip_bytes": 8758,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -3998,7 +4041,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-01",
-   "versions": 83,
+   "versions": 84,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4008,8 +4051,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 28290,
-   "gzip_bytes": 10055,
+   "bytes": 28413,
+   "gzip_bytes": 10085,
    "loaded_by": [
     {
      "route": "map",
@@ -4143,7 +4186,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-01",
-   "versions": 82,
+   "versions": 83,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -8224,8 +8267,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 187364,
-   "gzip_bytes": 55460,
+   "bytes": 188719,
+   "gzip_bytes": 55901,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -8235,7 +8278,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "items": 166,
+   "items": 167,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -8243,7 +8286,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-01",
-   "versions": 69,
+   "versions": 70,
    "documented_by": 3,
    "review": {
     "status": "none",
