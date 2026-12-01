@@ -2083,6 +2083,10 @@
  ],
  "static": [
   {
+   "id": "usda_agcensus_pr",
+   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh."
+  },
+  {
    "id": "un_wpp",
    "why": "A revision every two years (the next in 2026); the estimate of net migration by age uses its life table for 2010-2019, which a new revision barely moves. Rebuild by hand: python netmig_age.py --refresh."
   },

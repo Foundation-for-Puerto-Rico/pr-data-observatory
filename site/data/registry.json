@@ -1,7 +1,7 @@
 {
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145310654,
+ "total_bytes": 145485683,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,17 +11,17 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 200,
-  "bytes": 145310654,
-  "records": 8936565,
-  "fields": 2585,
-  "values": 12916785,
-  "items": 1174,
-  "vertices": 4047725,
-  "counted_files": 161,
-  "documenting_items": 853,
+  "files": 201,
+  "bytes": 145485683,
+  "records": 8936648,
+  "fields": 2610,
+  "values": 12918756,
+  "items": 1199,
+  "vertices": 4047669,
+  "counted_files": 162,
+  "documenting_items": 878,
   "first_published": "2026-10-01",
-  "last_updated": "2026-11-30"
+  "last_updated": "2026-12-01"
  },
  "history": [
   {
@@ -419,6 +419,15 @@
    "fields": 2585,
    "values": 12916785,
    "items": 1174
+  },
+  {
+   "date": "2026-12-01",
+   "files": 201,
+   "bytes": 145485683,
+   "records": 8936648,
+   "fields": 2610,
+   "values": 12918756,
+   "items": 1199
   }
  ],
  "domain_names": {
@@ -433,6 +442,10 @@
   "economy.visitor-economy": {
    "es": "Economía del visitante",
    "en": "Visitor economy"
+  },
+  "economy.agriculture": {
+   "es": "Agricultura",
+   "en": "Agriculture"
   },
   "public-money": {
    "es": "Dinero público",
@@ -675,6 +688,45 @@
    "map": {
     "e": "acs_disability_pct",
     "n": 40
+   }
+  },
+  {
+   "file": "agriculture_series.json",
+   "title": "Farms, land in farms, sales and farm operators by municipio (USDA 2022 Census of Agriculture)",
+   "bytes": 23372,
+   "gzip_bytes": 7097,
+   "loaded_by": [],
+   "title_es": "Fincas, terreno en fincas, ventas y operadores de fincas por municipio (Censo de Agricultura 2022 del USDA)",
+   "domains": [
+    "economy.agriculture",
+    "economy"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "snapshot",
+   "datasets": 25,
+   "years": [
+    2022,
+    2022
+   ],
+   "built": "2026-11-25",
+   "kind": "data",
+   "records": 79,
+   "fields": 25,
+   "values": 1933,
+   "vertices": null,
+   "first_published": "2026-12-01",
+   "last_updated": "2026-12-01",
+   "versions": 1,
+   "documented_by": 25,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "ag_operator_age",
+    "n": 25
    }
   },
   {
@@ -1143,8 +1195,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 30985,
-   "gzip_bytes": 9345,
+   "bytes": 32173,
+   "gzip_bytes": 9627,
    "loaded_by": [
     {
      "route": "map",
@@ -1178,8 +1230,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-11-30",
-   "versions": 281,
+   "last_updated": "2026-12-01",
+   "versions": 282,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1198,8 +1250,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 30919,
-   "gzip_bytes": 7752,
+   "bytes": 31662,
+   "gzip_bytes": 7907,
    "loaded_by": [
     {
      "route": "profile",
@@ -1221,8 +1273,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-11-24",
-   "versions": 23,
+   "last_updated": "2026-12-01",
+   "versions": 24,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1262,8 +1314,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 284747,
-   "gzip_bytes": 47911,
+   "bytes": 292470,
+   "gzip_bytes": 49248,
    "loaded_by": [
     {
      "route": "data",
@@ -1279,15 +1331,15 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1174,
+   "items": 1199,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
-   "versions": 109,
+   "last_updated": "2026-12-01",
+   "versions": 110,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1297,8 +1349,8 @@
   {
    "file": "catalog_views.json",
    "title": "Catalog: the ready-made views of each topic",
-   "bytes": 13970,
-   "gzip_bytes": 4516,
+   "bytes": 14990,
+   "gzip_bytes": 4856,
    "loaded_by": [
     {
      "route": "explore",
@@ -1320,8 +1372,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-11-25",
-   "versions": 7,
+   "last_updated": "2026-12-01",
+   "versions": 8,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1862,8 +1914,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5656089,
-   "gzip_bytes": 1245448,
+   "bytes": 5717232,
+   "gzip_bytes": 1252537,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -1873,16 +1925,16 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
-   "items": 1174,
+   "built": "2026-12-01",
+   "items": 1199,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-11-30",
-   "versions": 235,
+   "last_updated": "2026-12-01",
+   "versions": 236,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1950,8 +2002,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 828217,
-   "gzip_bytes": 163496,
+   "bytes": 871002,
+   "gzip_bytes": 167732,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -1961,15 +2013,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 240,
+   "items": 265,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
-   "versions": 28,
+   "last_updated": "2026-12-01",
+   "versions": 29,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2472,8 +2524,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 720895,
-   "gzip_bytes": 215801,
+   "bytes": 721253,
+   "gzip_bytes": 215943,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -2490,8 +2542,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-30",
-   "versions": 116,
+   "last_updated": "2026-12-01",
+   "versions": 117,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2501,8 +2553,8 @@
   {
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
-   "bytes": 60244,
-   "gzip_bytes": 18935,
+   "bytes": 59329,
+   "gzip_bytes": 18677,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -2512,15 +2564,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 197,
+   "items": 196,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-11-30",
-   "versions": 62,
+   "last_updated": "2026-12-01",
+   "versions": 63,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2530,8 +2582,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 1939789,
-   "gzip_bytes": 434633,
+   "bytes": 1960321,
+   "gzip_bytes": 437419,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2546,16 +2598,16 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
-   "items": 1174,
+   "built": "2026-12-01",
+   "items": 1199,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-30",
-   "versions": 180,
+   "last_updated": "2026-12-01",
+   "versions": 181,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2565,8 +2617,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 428772,
-   "gzip_bytes": 119247,
+   "bytes": 428344,
+   "gzip_bytes": 119119,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2581,15 +2633,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-11-30",
-   "versions": 80,
+   "last_updated": "2026-12-01",
+   "versions": 81,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2600,7 +2652,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 84,
-   "gzip_bytes": 93,
+   "gzip_bytes": 94,
    "loaded_by": [],
    "title_es": "Diccionario de datos: cifras para la pestaña Info",
    "domains": [
@@ -2610,15 +2662,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-11-30",
-   "versions": 130,
+   "last_updated": "2026-12-01",
+   "versions": 131,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2628,8 +2680,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1323402,
-   "gzip_bytes": 356481,
+   "bytes": 1341835,
+   "gzip_bytes": 359192,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2644,15 +2696,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-11-30",
-   "versions": 34,
+   "last_updated": "2026-12-01",
+   "versions": 35,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2815,8 +2867,8 @@
   {
    "file": "energy.json",
    "title": "Energy in Puerto Rico (Knowledge Area data)",
-   "bytes": 34234,
-   "gzip_bytes": 13620,
+   "bytes": 34499,
+   "gzip_bytes": 13718,
    "loaded_by": [
     {
      "route": "energy",
@@ -2833,15 +2885,15 @@
    "tier": "small",
    "geography": "municipio",
    "time": "period",
-   "built": "2026-11-14",
+   "built": "2026-12-01",
    "kind": "data",
-   "records": 442,
+   "records": 446,
    "fields": 25,
-   "values": 3158,
+   "values": 3196,
    "vertices": null,
    "first_published": "2026-11-14",
-   "last_updated": "2026-11-24",
-   "versions": 2,
+   "last_updated": "2026-12-01",
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2861,7 +2913,7 @@
    "file": "energy_barrio.json",
    "title": "Households paying $250 or more a month for electricity, by barrio (ACS 5-year B25132)",
    "bytes": 64661,
-   "gzip_bytes": 22188,
+   "gzip_bytes": 22187,
    "loaded_by": [],
    "title_es": "Hogares que pagan $250 o más al mes de electricidad, por barrio (ACS quinquenal B25132)",
    "domains": [
@@ -2877,7 +2929,7 @@
     2021,
     2024
    ],
-   "built": "2026-11-14",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 3604,
    "fields": 4,
@@ -2900,7 +2952,7 @@
    "file": "energy_series.json",
    "title": "Energy by municipio: home and business batteries, electricity sales, smart meters (LUMA) and households paying $250 or more a month for electricity (ACS)",
    "bytes": 19732,
-   "gzip_bytes": 7697,
+   "gzip_bytes": 7696,
    "loaded_by": [],
    "title_es": "Energía por municipio: baterías en hogares y negocios, ventas de electricidad, contadores inteligentes (LUMA) y hogares que pagan $250 o más al mes de electricidad (ACS)",
    "domains": [
@@ -2916,7 +2968,7 @@
     2021,
     2026
    ],
-   "built": "2026-11-14",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 474,
    "fields": 8,
@@ -5700,7 +5752,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 96558,
-   "gzip_bytes": 18266,
+   "gzip_bytes": 18264,
    "loaded_by": [
     {
      "route": "map",
@@ -5715,7 +5767,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 484,
    "fields": 36,
@@ -7669,7 +7721,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74643,
-   "gzip_bytes": 25731,
+   "gzip_bytes": 25732,
    "loaded_by": [],
    "title_es": "Transporte por barrio: paradas con horario vigente, otro servicio o nada",
    "domains": [
@@ -7685,8 +7737,8 @@
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-11-30",
-   "versions": 7,
+   "last_updated": "2026-12-01",
+   "versions": 8,
    "documented_by": 0,
    "review": {
     "status": "unstated",
@@ -7705,8 +7757,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 721805,
-   "gzip_bytes": 147788,
+   "bytes": 720615,
+   "gzip_bytes": 147623,
    "loaded_by": [
     {
      "route": "3d",
@@ -7725,10 +7777,10 @@
    "records": 169,
    "fields": 17,
    "values": 2313,
-   "vertices": 31394,
+   "vertices": 31338,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-30",
-   "versions": 15,
+   "last_updated": "2026-12-01",
+   "versions": 16,
    "documented_by": 14,
    "review": {
     "status": "unstated",

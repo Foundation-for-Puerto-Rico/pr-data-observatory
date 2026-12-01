@@ -1,0 +1,1471 @@
+[
+ {
+  "id": "agriculture.ag_farms",
+  "ask": {
+   "en": [
+    "farms",
+    "number of farms",
+    "agriculture"
+   ],
+   "es": [
+    "fincas",
+    "numero de fincas",
+    "agricultura"
+   ]
+  },
+  "name": "Farms",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms each municipality had in 2022.",
+  "definition": "Farms in the municipio in 2022. A farm, for this census, is a place from which $500 or more of agricultural products were produced and sold, or normally would have been sold, during 2022 (the definition of this census for Puerto Rico). A farm and all its land are counted in one municipio: the one where the largest value of its products was raised, which is usually where most of its land is.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS AND LAND IN FARMS /  / Farms / number",
+  "how_to_read": "Puerto Rico: 7,602. The highest are Adjuntas (638), Lares (530), Utuado (423). 1 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_land",
+   "agriculture.ag_sales"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms",
+     "href": "index.html#e=ag_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_land",
+  "ask": {
+   "en": [
+    "land in farms",
+    "farmland"
+   ],
+   "es": [
+    "terreno en fincas",
+    "terreno agricola",
+    "cuerdas en fincas"
+   ]
+  },
+  "name": "Land in farms (cuerdas)",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How much land the farms of each municipality hold, in cuerdas.",
+  "definition": "All the land of the municipio's farms in 2022, in cuerdas (1 cuerda is about 0.97 acre or 0.39 hectare): cropland, pasture, woodland and the land under buildings and roads. Land a farm rents out is not counted. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "cuerdas",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS AND LAND IN FARMS /  / Land in farms / cuerdas",
+  "how_to_read": "Puerto Rico: 494,481. The highest are Lajas (27,598), Cabo Rojo (26,239), Arecibo (24,286). 1 municipalities have none. USDA withholds the figure for 2 municipalities (Ceiba, Fajardo): they show no value, which is not zero.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_land"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: land in farms (cuerdas)",
+     "href": "index.html#e=ag_land.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_avg_size",
+  "ask": {
+   "en": [
+    "average farm size",
+    "size of farms"
+   ],
+   "es": [
+    "tamano promedio de las fincas",
+    "tamano de las fincas"
+   ]
+  },
+  "name": "Average size of farm (cuerdas)",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "The average size of a farm in each municipality, in cuerdas.",
+  "definition": "Land in farms divided by the number of farms, as USDA publishes it, in cuerdas. A few very large farms raise the average: most farms are smaller than it. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "cuerdas per farm",
+  "value_type": "ratio",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS AND LAND IN FARMS /  / Average size of farm / cuerdas",
+  "how_to_read": "Puerto Rico: 65.0. The highest are Dorado (281.5), Río Grande (236.2), Guaynabo (226.8). USDA withholds the figure for 2 municipalities (Ceiba, Fajardo): they show no value, which is not zero. It is an average, so it is not added up across municipalities.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_avg_size"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: average size of farm (cuerdas)",
+     "href": "index.html#e=ag_avg_size.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_small_farms",
+  "ask": {
+   "en": [
+    "small farms"
+   ],
+   "es": [
+    "fincas pequenas"
+   ]
+  },
+  "name": "Farms of less than 10 cuerdas",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality have less than 10 cuerdas.",
+  "definition": "Farms with less than 10 cuerdas of land in 2022 (under about 9.7 acres).",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS AND LAND IN FARMS / Farms by size: / Less than 10 cuerdas / ",
+  "how_to_read": "Puerto Rico: 2,258. The highest are Adjuntas (286), Lares (184), Jayuya (127). 4 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_small_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms of less than 10 cuerdas",
+     "href": "index.html#e=ag_small_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_large_farms",
+  "ask": {
+   "en": [
+    "large farms"
+   ],
+   "es": [
+    "fincas grandes"
+   ]
+  },
+  "name": "Farms of 100 cuerdas or more",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality have 100 cuerdas or more.",
+  "definition": "Farms with 100 cuerdas of land or more in 2022 (about 97 acres or more).",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS AND LAND IN FARMS / Farms by size: / 100 cuerdas or more / ",
+  "how_to_read": "Puerto Rico: 1,165. The highest are Arecibo (63), Lajas (55), Cabo Rojo (45). 6 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_large_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms of 100 cuerdas or more",
+     "href": "index.html#e=ag_large_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_harvested",
+  "ask": {
+   "en": [
+    "harvested cropland",
+    "cropland"
+   ],
+   "es": [
+    "terreno cosechado",
+    "cuerdas cosechadas"
+   ]
+  },
+  "name": "Harvested cropland (cuerdas)",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How much cropland was harvested in each municipality in 2022, in cuerdas.",
+  "definition": "Land from which a crop was harvested in 2022, in cuerdas, including land in fruit trees, coffee and plantains. Land used only for pasture is not counted. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "cuerdas",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: LAND IN FARMS ACCORDING TO USE /  / Harvested cropland / cuerdas",
+  "how_to_read": "Puerto Rico: 107,139. The highest are Lajas (9,042), Santa Isabel (8,625), Cabo Rojo (7,841). 1 municipalities have none. USDA withholds the figure for 10 municipalities (Bayamón, Cataño, Cayey, Ceiba, Fajardo, Loíza, Naguabo, Toa Alta, Toa Baja, Vieques): they show no value, which is not zero.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_harvested"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: harvested cropland (cuerdas)",
+     "href": "index.html#e=ag_harvested.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_pasture",
+  "ask": {
+   "en": [
+    "pasture",
+    "grazing land"
+   ],
+   "es": [
+    "pastos",
+    "terreno de pastoreo"
+   ]
+  },
+  "name": "Cropland used only for pasture or grazing (cuerdas)",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How much cropland was used only for pasture or grazing, in cuerdas.",
+  "definition": "Cropland that was used only for pasture or grazing in 2022, in cuerdas. Other pastureland and rangeland is a separate line of the census and is not counted here. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "cuerdas",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: LAND IN FARMS ACCORDING TO USE /  / Cropland used only for pasture or grazing / cuerdas",
+  "how_to_read": "Puerto Rico: 162,316. The highest are Lajas (12,657), Arecibo (10,494), Hatillo (7,927). 3 municipalities have none. USDA withholds the figure for 7 municipalities (Barceloneta, Ceiba, Dorado, Fajardo, Gurabo, Peñuelas, Salinas): they show no value, which is not zero.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_pasture"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: cropland used only for pasture or grazing (cuerdas)",
+     "href": "index.html#e=ag_pasture.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_sales",
+  "ask": {
+   "en": [
+    "farm sales",
+    "agricultural sales",
+    "value of farm products"
+   ],
+   "es": [
+    "ventas agricolas",
+    "ventas de las fincas",
+    "valor de los productos agricolas"
+   ]
+  },
+  "name": "Farm sales (market value of products sold)",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "The dollar value of everything the farms of each municipality sold in 2022.",
+  "definition": "The value of all agricultural products the municipio's farms sold in 2022, before taxes and production expenses, in dollars of 2022. It is sales, not profit or income. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: MARKET VALUE OF AGRICULTURAL PRODUCTS SOLD /  / Total sales / dollars",
+  "how_to_read": "Puerto Rico: $703,255,498. The highest are Santa Isabel ($55,501,030), Arecibo ($54,623,506), Salinas ($45,932,095). USDA withholds the figure for 2 municipalities (Ceiba, Fajardo): they show no value, which is not zero.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Sales are before expenses and taxes: they are not profit or farm income.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_sales"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farm sales (market value of products sold)",
+     "href": "index.html#e=ag_sales.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_sales_per_farm",
+  "ask": {
+   "en": [
+    "sales per farm"
+   ],
+   "es": [
+    "ventas por finca"
+   ]
+  },
+  "name": "Farm sales per farm",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "Farm sales divided by the number of farms, in dollars.",
+  "definition": "Sales divided by the number of farms, as USDA publishes it, in dollars of 2022. A few large farms raise the average: most farms sell less than it. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "$ per farm",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: MARKET VALUE OF AGRICULTURAL PRODUCTS SOLD /  / Average per farm / dollars",
+  "how_to_read": "Puerto Rico: $92,509. The highest are Salinas ($805,826), Santa Isabel ($645,361), Dorado ($616,768). USDA withholds the figure for 2 municipalities (Ceiba, Fajardo): they show no value, which is not zero. It is an average, so it is not added up across municipalities.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Sales are before expenses and taxes: they are not profit or farm income.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_sales_per_farm"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farm sales per farm",
+     "href": "index.html#e=ag_sales_per_farm.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_sales_crops",
+  "ask": {
+   "en": [
+    "crop sales"
+   ],
+   "es": [
+    "ventas de cosechas",
+    "ventas de cultivos"
+   ]
+  },
+  "name": "Crop sales",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "The dollar value of the crops the farms of each municipality sold in 2022.",
+  "definition": "The value of the crops the municipio's farms sold in 2022, including nursery and greenhouse crops, in dollars of 2022. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: MARKET VALUE OF AGRICULTURAL PRODUCTS SOLD /  / Crops / dollars",
+  "how_to_read": "Puerto Rico: $353,469,422. The highest are Santa Isabel ($48,659,378), Salinas ($37,829,094), Juana Díaz ($29,578,479). USDA withholds the figure for 9 municipalities (Bayamón, Ceiba, Comerío, Dorado, Fajardo, Guaynabo, Orocovis, Trujillo Alto, Vega Alta): they show no value, which is not zero.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Sales are before expenses and taxes: they are not profit or farm income.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_sales_crops"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: crop sales",
+     "href": "index.html#e=ag_sales_crops.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_sales_livestock",
+  "ask": {
+   "en": [
+    "livestock sales",
+    "milk and livestock sales"
+   ],
+   "es": [
+    "ventas de ganado",
+    "ventas de ganado y leche"
+   ]
+  },
+  "name": "Livestock, poultry and their products: sales",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "The dollar value of the livestock, poultry, milk and eggs the farms of each municipality sold in 2022.",
+  "definition": "The value of the livestock, poultry, milk, eggs and other animal products the municipio's farms sold in 2022, in dollars of 2022. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: MARKET VALUE OF AGRICULTURAL PRODUCTS SOLD /  / Livestock, poultry, and their products / dollars",
+  "how_to_read": "Puerto Rico: $349,786,076. The highest are Arecibo ($38,116,110), Hatillo ($33,446,142), Cidra ($26,645,797). USDA withholds the figure for 8 municipalities (Bayamón, Comerío, Dorado, Fajardo, Guaynabo, Orocovis, Trujillo Alto, Vega Alta): they show no value, which is not zero.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Sales are before expenses and taxes: they are not profit or farm income.",
+   "A withheld figure protects a single farm from being identified; Puerto Rico's total still includes it."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_sales_livestock"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: livestock, poultry and their products: sales",
+     "href": "index.html#e=ag_sales_livestock.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_farms_60k",
+  "ask": {
+   "en": [
+    "farms with high sales",
+    "commercial farms"
+   ],
+   "es": [
+    "fincas con ventas altas",
+    "fincas comerciales"
+   ]
+  },
+  "name": "Farms with sales of $60,000 or more",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold $60,000 or more in 2022.",
+  "definition": "Farms that sold $60,000 or more of agricultural products in 2022, the highest sales class of the table.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS BY MARKET VALUE OF AGRICULTURAL PRODUCTS SOLD / Farms by value of sales: / $60,000 or more / ",
+  "how_to_read": "Puerto Rico: 1,261. The highest are Arecibo (70), Barranquitas (70), Hatillo (68). 5 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_farms_60k"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms with sales of $60,000 or more",
+     "href": "index.html#e=ag_farms_60k.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_coffee_farms",
+  "ask": {
+   "en": [
+    "coffee farms",
+    "coffee"
+   ],
+   "es": [
+    "fincas de cafe",
+    "cafe"
+   ]
+  },
+  "name": "Farms that sold coffee",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold coffee in 2022.",
+  "definition": "Farms that sold coffee in 2022. It counts farms, not cuerdas or pounds: USDA publishes the amount of coffee by agricultural region only.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Coffee / ",
+  "how_to_read": "Puerto Rico: 2,449. The highest are Adjuntas (508), Lares (344), Utuado (261). 32 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_coffee_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold coffee",
+     "href": "index.html#e=ag_coffee_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_plantain_farms",
+  "ask": {
+   "en": [
+    "plantain farms",
+    "plantains"
+   ],
+   "es": [
+    "fincas de platanos",
+    "platanos"
+   ]
+  },
+  "name": "Farms that sold plantains",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold plantains in 2022.",
+  "definition": "Farms that sold plantains in 2022. It counts farms, not cuerdas or the amount harvested.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Plantains / ",
+  "how_to_read": "Puerto Rico: 1,978. The highest are Adjuntas (194), Lares (160), Utuado (138). 7 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_plantain_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold plantains",
+     "href": "index.html#e=ag_plantain_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_banana_farms",
+  "ask": {
+   "en": [
+    "banana farms",
+    "bananas"
+   ],
+   "es": [
+    "fincas de guineos",
+    "guineos"
+   ]
+  },
+  "name": "Farms that sold bananas",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold bananas in 2022.",
+  "definition": "Farms that sold bananas in 2022. It counts farms, not cuerdas or the amount harvested.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Bananas / ",
+  "how_to_read": "Puerto Rico: 1,149. The highest are Lares (174), Adjuntas (150), Maricao (90). 22 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_banana_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold bananas",
+     "href": "index.html#e=ag_banana_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_fruit_farms",
+  "ask": {
+   "en": [
+    "fruit farms"
+   ],
+   "es": [
+    "fincas de frutas",
+    "frutas y cocos"
+   ]
+  },
+  "name": "Farms that sold fruits or coconuts",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold fruits or coconuts in 2022.",
+  "definition": "Farms that sold fruits or coconuts in 2022 (oranges, mangoes, avocados, papayas and the like). Plantains, bananas and pineapples are separate lines of the census.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Fruits and coconuts / ",
+  "how_to_read": "Puerto Rico: 1,270. The highest are Adjuntas (181), Lares (116), Las Marías (102). 11 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_fruit_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold fruits or coconuts",
+     "href": "index.html#e=ag_fruit_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_vegetable_farms",
+  "ask": {
+   "en": [
+    "vegetable farms",
+    "vegetables"
+   ],
+   "es": [
+    "fincas de hortalizas",
+    "hortalizas",
+    "vegetales"
+   ]
+  },
+  "name": "Farms that sold vegetables or melons",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold vegetables or melons in 2022.",
+  "definition": "Farms that sold vegetables or melons in 2022, including crops grown in water without soil (hydroponic).",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Vegetables and melons, including hydroponic crops / ",
+  "how_to_read": "Puerto Rico: 934. The highest are Barranquitas (71), Lares (48), San Sebastián (36). 8 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_vegetable_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold vegetables or melons",
+     "href": "index.html#e=ag_vegetable_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_root_farms",
+  "ask": {
+   "en": [
+    "root crop farms",
+    "root crops",
+    "tubers"
+   ],
+   "es": [
+    "fincas de viandas",
+    "viandas",
+    "farinaceos"
+   ]
+  },
+  "name": "Farms that sold root crops or tubers",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold root crops such as yams, taniers or cassava in 2022.",
+  "definition": "Farms that sold root crops or tubers in 2022: yams, taniers, cassava, sweet potatoes and the like.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Root crops or tubers / ",
+  "how_to_read": "Puerto Rico: 857. The highest are Barranquitas (83), San Sebastián (81), Orocovis (74). 20 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_root_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold root crops or tubers",
+     "href": "index.html#e=ag_root_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_cattle_farms",
+  "ask": {
+   "en": [
+    "cattle farms",
+    "cattle"
+   ],
+   "es": [
+    "fincas de ganado",
+    "ganado vacuno"
+   ]
+  },
+  "name": "Farms that sold cattle or calves",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold cattle or calves in 2022.",
+  "definition": "Farms that sold cattle or calves in 2022.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Cattle and calves / ",
+  "how_to_read": "Puerto Rico: 1,574. The highest are Camuy (118), Hatillo (88), San Sebastián (87). 4 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_cattle_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold cattle or calves",
+     "href": "index.html#e=ag_cattle_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_dairy_farms",
+  "ask": {
+   "en": [
+    "dairy farms",
+    "milk farms"
+   ],
+   "es": [
+    "vaquerias",
+    "fincas de leche",
+    "lecherias"
+   ]
+  },
+  "name": "Farms that sold milk or other dairy products",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold milk or other dairy products in 2022.",
+  "definition": "Farms that sold milk or other dairy products from cows in 2022.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Milk and other dairy products from cows / ",
+  "how_to_read": "Puerto Rico: 315. The highest are Hatillo (45), Arecibo (38), Camuy (38). 38 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_dairy_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold milk or other dairy products",
+     "href": "index.html#e=ag_dairy_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_poultry_farms",
+  "ask": {
+   "en": [
+    "poultry farms",
+    "egg farms"
+   ],
+   "es": [
+    "fincas avicolas",
+    "fincas de pollos",
+    "huevos"
+   ]
+  },
+  "name": "Farms that sold poultry or eggs",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold poultry or eggs in 2022.",
+  "definition": "Farms that sold poultry or poultry products, such as eggs, in 2022.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARMS WITH AGRICULTURAL PRODUCTS SOLD /  / Poultry and poultry products / ",
+  "how_to_read": "Puerto Rico: 301. The highest are Jayuya (22), Utuado (17), Lares (15). 30 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next.",
+   "It counts farms that sold the product, not the land planted or the amount produced. USDA publishes those amounts by agricultural region, not by municipality. A farm that sells several products is counted under each."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_poultry_farms"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold poultry or eggs",
+     "href": "index.html#e=ag_poultry_farms.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_operator_age",
+  "ask": {
+   "en": [
+    "age of farmers",
+    "average age of farm operators"
+   ],
+   "es": [
+    "edad de los agricultores",
+    "edad promedio de los agricultores"
+   ]
+  },
+  "name": "Average age of the principal farm operator (years)",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "The average age of the people who run the farms of each municipality.",
+  "definition": "The average age of principal operators, as USDA publishes it. The principal operator is the person who has the final say in decisions about the farm; each farm has one.",
+  "unit": "years",
+  "value_type": "ratio",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: CHARACTERISTICS OF PRINCIPAL OPERATORS / Age group: / Average age / ",
+  "how_to_read": "Puerto Rico: 60.3. The highest are Toa Baja (69.7), Peñuelas (69.3), Fajardo (66.3). It is an average, so it is not added up across municipalities.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_operator_age"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: average age of the principal farm operator (years)",
+     "href": "index.html#e=ag_operator_age.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_operator_65",
+  "ask": {
+   "en": [
+    "older farmers",
+    "farmers 65 and over"
+   ],
+   "es": [
+    "agricultores de 65 anos o mas",
+    "agricultores mayores"
+   ]
+  },
+  "name": "Principal farm operators aged 65 or over",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality are run by someone aged 65 or older.",
+  "definition": "Farms whose principal operator was 65 or older in 2022. The principal operator is the person who has the final say in decisions about the farm; each farm has one.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: CHARACTERISTICS OF PRINCIPAL OPERATORS / Age group: / 65 years and over / ",
+  "how_to_read": "Puerto Rico: 3,173. The highest are Adjuntas (303), Utuado (216), Lares (193). 2 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_operator_65"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: principal farm operators aged 65 or over",
+     "href": "index.html#e=ag_operator_65.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_operator_female",
+  "ask": {
+   "en": [
+    "women farmers",
+    "female farm operators"
+   ],
+   "es": [
+    "agricultoras",
+    "mujeres agricultoras",
+    "fincas operadas por mujeres"
+   ]
+  },
+  "name": "Principal farm operators who are women",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality are run by a woman.",
+  "definition": "Farms whose principal operator was a woman in 2022. Women who run a farm with someone else and are not its principal operator are not counted.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: CHARACTERISTICS OF PRINCIPAL OPERATORS / Sex: / Female / ",
+  "how_to_read": "Puerto Rico: 944. The highest are Lares (80), Adjuntas (67), Utuado (56). 13 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_operator_female"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: principal farm operators who are women",
+     "href": "index.html#e=ag_operator_female.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ },
+ {
+  "id": "agriculture.ag_direct_sales",
+  "ask": {
+   "en": [
+    "farms selling directly to consumers",
+    "direct sales"
+   ],
+   "es": [
+    "venta directa al consumidor",
+    "fincas que venden directo"
+   ]
+  },
+  "name": "Farms that sold food directly to consumers",
+  "domain": "economy.agriculture",
+  "domains": [
+   "economy.agriculture",
+   "economy"
+  ],
+  "group": "Agriculture",
+  "kind": "variable",
+  "plain": "How many farms in each municipality sold food straight to the people who eat it.",
+  "definition": "Farms that sold food directly to the people who eat it in 2022: at a farmers' market, a roadside stand, on the farm or by delivery.",
+  "unit": "farms",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024."
+  },
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "sources": [
+   "usda_agcensus_pr"
+  ],
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Table 88, row: FARM CHARACTERISTICS / Food sold directly to - / Consumers / ",
+  "how_to_read": "Puerto Rico: 1,678. The highest are Lares (115), Adjuntas (112), San Sebastián (97). 5 municipalities have none.",
+  "caveats": [
+   "The census is taken every five years: these are 2022 figures, and the next census will replace them.",
+   "A farm and all its land are counted in one municipality, the one where most of the value of its products was raised, even when its land crosses a boundary.",
+   "Many municipalities have fewer than 50 farms, so a count can change a lot from one census to the next."
+  ],
+  "see_also": [
+   "agriculture.ag_farms"
+  ],
+  "where": {
+   "files": [
+    "agriculture_series.json:ag_direct_sales"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab: farms that sold food directly to consumers",
+     "href": "index.html#e=ag_direct_sales.f"
+    }
+   ]
+  },
+  "added": "2026-11-25"
+ }
+]

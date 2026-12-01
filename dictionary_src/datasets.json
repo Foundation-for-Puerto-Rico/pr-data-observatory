@@ -4181,6 +4181,36 @@
    "review": []
   },
   {
+   "id": "agriculture_series",
+   "file": "agriculture_series.json",
+   "title": {
+    "en": "Farms, land in farms, sales and farm operators by municipio (USDA 2022 Census of Agriculture)",
+    "es": "Fincas, terreno en fincas, ventas y operadores de fincas por municipio (Censo de Agricultura 2022 del USDA)"
+   },
+   "domains": [
+    "economy.agriculture",
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2022,
+    "last": 2022
+   },
+   "sources": [
+    "usda_agcensus_pr"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-11",
+   "note": "25 figures for each municipio and Puerto Rico from Table 88 (Municipio Summary Highlights) of the 2022 Census of Agriculture for Puerto Rico, the only table of the census published by municipio: farms, land in farms, harvested cropland, pasture, sales, farms by product sold, and principal operators. Land is in cuerdas. USDA withholds a figure, marked (D), when it could identify one farm: the file leaves it empty, never zero. Puerto Rico's value is USDA's own figure, not a sum. Acreage and production of each crop are published by agricultural region only and are not in the file. The census is taken every five years. Built by agriculture.py.",
+   "review": []
+  },
+  {
    "id": "conditions_series",
    "file": "conditions_series.json",
    "title": {
