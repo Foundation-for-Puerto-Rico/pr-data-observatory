@@ -5,6 +5,7 @@ The code is `health_conditions.py`, the tests are `tests/test_health_conditions.
 The plan it belongs to is `docs/health-conditions-proposal-2026-11.md`.
 Since step 2 (2026-12-01) the page also has section 4, deaths from heart disease and stroke by municipio: see `docs/heart-stroke-deaths.md`.
 Since step 3 (2026-12-01) it has section 5, deaths by cause by municipio in 2017 to 2021: see `docs/deaths-by-cause.md`.
+Since step 4 (2026-12-01) it has section 6, cancer by type for the island: see `docs/cancer-by-type.md`.
 
 **Puerto Rico as a whole only.** The survey's public data has no municipio, and the observatory models none: CDC's small-area model (PLACES) leaves Puerto Rico out (0 rows on 2026-11-30), and spreading the island's figure over the municipios would draw a pattern nobody measured.
 

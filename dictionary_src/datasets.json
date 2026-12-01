@@ -6324,6 +6324,34 @@
    "note": "The data of the Knowledge Area page health-conditions.html, which loads it (health_conditions.py; HANDOFF decision 114, step 1; docs/health-conditions.md). For each indicator: Puerto Rico's crude share of adults by year with CDC's 95% confidence interval and the number of respondents who gave the answer, the median of the 50 states and DC, the age-adjusted shares of both, and the latest year's shares by sex, age, household income and education. A share CDC suppresses stays empty. Puerto Rico as a whole: the survey's public data has no municipio."
   },
   {
+   "id": "cancer_types",
+   "file": "cancer_types.json",
+   "title": {
+    "en": "Cancer by type in Puerto Rico: new cases (2019-2023) and deaths (2020-2024) per 100,000, by sex, with the United States (NCI State Cancer Profiles)",
+    "es": "Cáncer por tipo en Puerto Rico: casos nuevos (2019-2023) y muertes (2020-2024) por cada 100,000, por sexo, con Estados Unidos (Perfiles Estatales de Cáncer del NCI)"
+   },
+   "domains": [
+    "health"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2019,
+    "last": 2024
+   },
+   "sources": [
+    "nci_scp"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of section 6 of the Knowledge Area page health-conditions.html (cancer_types.py; HANDOFF decision 114, step 4; docs/cancer-by-type.md). For 20 types of cancer and each sex: the age-adjusted rate of new cases and of deaths with its 95% confidence interval, the average number a year and the source's recent trend, for Puerto Rico and the United States (whose figures do not include Puerto Rico). Five-year averages. A figure the source suppresses stays empty. Puerto Rico as a whole: the source has no municipio figures."
+  },
+  {
    "id": "heart_stroke_series",
    "file": "heart_stroke_series.json",
    "title": {

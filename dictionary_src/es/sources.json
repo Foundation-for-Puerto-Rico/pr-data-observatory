@@ -838,5 +838,17 @@
    "used_for": "17fa5e6d",
    "terms_note": "c84ffccf"
   }
+ },
+ "nci_scp": {
+  "access": "Las tablas de tasas de incidencia y de muertes del sitio para Puerto Rico en CSV, sin clave: una solicitud por cada tipo de cáncer, sexo y medida (unas 125 solicitudes pequeñas, separadas por medio segundo). Una consulta que el sitio no puede servir devuelve su formulario, y la compilación lo trata como un error.",
+  "cadence": "Una vez al año, con un período nuevo de cinco años.",
+  "used_for": "Casos nuevos y muertes por tipo de cáncer y sexo, Puerto Rico y Estados Unidos, en la página Condiciones de salud del Área de conocimiento (cancer_types.json).",
+  "terms_note": "Solo para informes y análisis estadísticos. La fuente suprime cualquier cifra de menos de 16 casos o muertes. No tiene cifras por municipio; el Registro Central de Cáncer de Puerto Rico sí, y se enlaza, no se copia.",
+  "_en": {
+   "access": "7a98e3f4",
+   "cadence": "637d071b",
+   "used_for": "7445bae3",
+   "terms_note": "ece98523"
+  }
  }
 }
