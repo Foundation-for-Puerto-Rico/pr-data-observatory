@@ -1,7 +1,7 @@
 {
  "built": "2026-12-01",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145445832,
+ "total_bytes": 145446097,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 200,
-  "bytes": 145445832,
-  "records": 8936629,
+  "bytes": 145446097,
+  "records": 8936633,
   "fields": 2594,
-  "values": 12915969,
+  "values": 12916007,
   "items": 1199,
   "vertices": 4047669,
   "counted_files": 161,
@@ -423,10 +423,10 @@
   {
    "date": "2026-12-01",
    "files": 200,
-   "bytes": 145445832,
-   "records": 8936629,
+   "bytes": 145446097,
+   "records": 8936633,
    "fields": 2594,
-   "values": 12915969,
+   "values": 12916007,
    "items": 1199
   }
  ],
@@ -1196,7 +1196,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 32019,
-   "gzip_bytes": 9580,
+   "gzip_bytes": 9581,
    "loaded_by": [
     {
      "route": "map",
@@ -1230,8 +1230,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-11-30",
-   "versions": 280,
+   "last_updated": "2026-12-01",
+   "versions": 281,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1915,7 +1915,7 @@
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
    "bytes": 5710438,
-   "gzip_bytes": 1250318,
+   "gzip_bytes": 1250315,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -1925,7 +1925,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "items": 1199,
    "kind": "documentation",
    "records": null,
@@ -2583,7 +2583,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 1954505,
-   "gzip_bytes": 435548,
+   "gzip_bytes": 435549,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2598,7 +2598,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "items": 1199,
    "kind": "documentation",
    "records": null,
@@ -2633,7 +2633,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2662,7 +2662,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2696,7 +2696,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-30",
+   "built": "2026-12-01",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2867,8 +2867,8 @@
   {
    "file": "energy.json",
    "title": "Energy in Puerto Rico (Knowledge Area data)",
-   "bytes": 34234,
-   "gzip_bytes": 13620,
+   "bytes": 34499,
+   "gzip_bytes": 13718,
    "loaded_by": [
     {
      "route": "energy",
@@ -2885,15 +2885,15 @@
    "tier": "small",
    "geography": "municipio",
    "time": "period",
-   "built": "2026-11-14",
+   "built": "2026-12-01",
    "kind": "data",
-   "records": 442,
+   "records": 446,
    "fields": 25,
-   "values": 3158,
+   "values": 3196,
    "vertices": null,
    "first_published": "2026-11-14",
-   "last_updated": "2026-11-24",
-   "versions": 2,
+   "last_updated": "2026-12-01",
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2913,7 +2913,7 @@
    "file": "energy_barrio.json",
    "title": "Households paying $250 or more a month for electricity, by barrio (ACS 5-year B25132)",
    "bytes": 64661,
-   "gzip_bytes": 22188,
+   "gzip_bytes": 22187,
    "loaded_by": [],
    "title_es": "Hogares que pagan $250 o más al mes de electricidad, por barrio (ACS quinquenal B25132)",
    "domains": [
@@ -2929,7 +2929,7 @@
     2021,
     2024
    ],
-   "built": "2026-11-14",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 3604,
    "fields": 4,
@@ -2952,7 +2952,7 @@
    "file": "energy_series.json",
    "title": "Energy by municipio: home and business batteries, electricity sales, smart meters (LUMA) and households paying $250 or more a month for electricity (ACS)",
    "bytes": 19732,
-   "gzip_bytes": 7697,
+   "gzip_bytes": 7696,
    "loaded_by": [],
    "title_es": "Energía por municipio: baterías en hogares y negocios, ventas de electricidad, contadores inteligentes (LUMA) y hogares que pagan $250 o más al mes de electricidad (ACS)",
    "domains": [
@@ -2968,7 +2968,7 @@
     2021,
     2026
    ],
-   "built": "2026-11-14",
+   "built": "2026-12-01",
    "kind": "data",
    "records": 474,
    "fields": 8,
