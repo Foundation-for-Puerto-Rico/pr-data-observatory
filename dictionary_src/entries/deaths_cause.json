@@ -1,0 +1,987 @@
+[
+  {
+    "id": "deaths_cause.deaths_all",
+    "ask": {
+      "en": [
+        "deaths",
+        "death rate",
+        "mortality",
+        "how many people die"
+      ],
+      "es": [
+        "muertes",
+        "tasa de mortalidad",
+        "mortalidad",
+        "defunciones"
+      ]
+    },
+    "name": "Deaths, all causes, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of any cause in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 154,103 deaths in five years. Most: San Juan (18,184), Bayamón (9,597), Carolina (7,410). 78 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_all_rate"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_all"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, all causes, 2017-2021 (number)",
+          "href": "index.html#e=deaths_all.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_all_rate",
+    "ask": {
+      "en": [
+        "deaths rate"
+      ],
+      "es": [
+        "tasa de muertes"
+      ]
+    },
+    "name": "Deaths, all causes, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of any cause a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 627.3 per 100,000 a year. Highest: Guánica (809.4), Vieques (804.8), Yauco (734.2). Lowest: Rincón (540.3), Adjuntas (558.3), Barranquitas (565.6). 78 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_all"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_all_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, all causes, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_all_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_heart",
+    "ask": {
+      "en": [
+        "heart disease deaths 2017-2021"
+      ],
+      "es": [
+        "muertes del corazón 2017-2021"
+      ]
+    },
+    "name": "Deaths, heart disease, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of heart disease in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of heart disease in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 I00 to I09, I11, I13 and I20 to I51. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 27,254 deaths in five years, 17.7% of all deaths. Most: San Juan (3,206), Bayamón (1,635), Ponce (1,582). 78 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_heart_rate",
+      "heart_stroke.hd_deaths"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_heart"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, heart disease, 2017-2021 (number)",
+          "href": "index.html#e=deaths_heart.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_heart_rate",
+    "ask": {
+      "en": [
+        "heart disease deaths 2017-2021 rate"
+      ],
+      "es": [
+        "tasa de muertes del corazón 2017-2021"
+      ]
+    },
+    "name": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of heart disease each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of heart disease a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 I00 to I09, I11, I13 and I20 to I51. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 105.2 per 100,000 a year. Highest: Culebra (216.7), Guánica (149.6), Yauco (144.3). Lowest: Barranquitas (65.6), Naranjito (82.0), Yabucoa (82.5). 78 of the 78 municipios have a rate. Check against CDC: the heart disease rate of ages 35 and over computed here for the island is 203.2 per 100,000, against 205.2 in CDC's own data for the same years (-1.0%); over the 78 municipios the two correlate at 0.71 (CDC smooths its municipio rates; these are not smoothed).",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_heart",
+      "heart_stroke.hd_deaths"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_heart_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_heart_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_cancer",
+    "ask": {
+      "en": [
+        "cancer deaths",
+        "cancer mortality",
+        "deaths from cancer"
+      ],
+      "es": [
+        "muertes por cáncer",
+        "mortalidad por cáncer"
+      ]
+    },
+    "name": "Deaths, cancer, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of cancer in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of cancer in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 C00 to C97. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 25,824 deaths in five years, 16.8% of all deaths. Most: San Juan (2,883), Bayamón (1,527), Carolina (1,317). 78 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_cancer_rate"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_cancer"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, cancer, 2017-2021 (number)",
+          "href": "index.html#e=deaths_cancer.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_cancer_rate",
+    "ask": {
+      "en": [
+        "cancer deaths rate"
+      ],
+      "es": [
+        "tasa de muertes por cáncer"
+      ]
+    },
+    "name": "Deaths, cancer, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of cancer each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of cancer a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 C00 to C97. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 100.8 per 100,000 a year. Highest: Vieques (136.2), Guánica (128.3), Peñuelas (120.7). Lowest: Florida (77.0), Luquillo (86.6), Lares (87.0). 77 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_cancer"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_cancer_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, cancer, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_cancer_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_diabetes",
+    "ask": {
+      "en": [
+        "diabetes deaths",
+        "diabetes mortality",
+        "deaths from diabetes"
+      ],
+      "es": [
+        "muertes por diabetes",
+        "mortalidad por diabetes"
+      ]
+    },
+    "name": "Deaths, diabetes, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of diabetes in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of diabetes in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 E10 to E14. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 15,786 deaths in five years, 10.2% of all deaths. Most: San Juan (1,596), Bayamón (945), Carolina (716). 76 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_diabetes_rate"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_diabetes"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, diabetes, 2017-2021 (number)",
+          "href": "index.html#e=deaths_diabetes.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_diabetes_rate",
+    "ask": {
+      "en": [
+        "diabetes deaths rate"
+      ],
+      "es": [
+        "tasa de muertes por diabetes"
+      ]
+    },
+    "name": "Deaths, diabetes, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of diabetes each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of diabetes a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 E10 to E14. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 60.9 per 100,000 a year. Highest: Guánica (103.5), Ceiba (94.4), Yauco (85.6). Lowest: Cayey (36.3), Jayuya (44.5), Barceloneta (45.0). 76 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_diabetes"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_diabetes_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, diabetes, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_diabetes_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_alzheimer",
+    "ask": {
+      "en": [
+        "alzheimer deaths",
+        "alzheimer's deaths",
+        "deaths from alzheimer"
+      ],
+      "es": [
+        "muertes por alzheimer",
+        "mortalidad por alzheimer"
+      ]
+    },
+    "name": "Deaths, Alzheimer's disease, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of Alzheimer's disease in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of Alzheimer's disease in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 G30. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 12,304 deaths in five years, 8.0% of all deaths. Most: San Juan (1,644), Bayamón (790), Carolina (626). 76 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_alzheimer_rate"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_alzheimer"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, Alzheimer's disease, 2017-2021 (number)",
+          "href": "index.html#e=deaths_alzheimer.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_alzheimer_rate",
+    "ask": {
+      "en": [
+        "alzheimer deaths rate"
+      ],
+      "es": [
+        "tasa de muertes por alzheimer"
+      ]
+    },
+    "name": "Deaths, Alzheimer's disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of Alzheimer's disease each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of Alzheimer's disease a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 G30. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 46.0 per 100,000 a year. Highest: Guayanilla (66.1), Yauco (63.3), Guánica (61.1). Lowest: Rincón (23.7), Cataño (31.5), Adjuntas (31.9). 75 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_alzheimer"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_alzheimer_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, Alzheimer's disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_alzheimer_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_stroke",
+    "ask": {
+      "en": [
+        "stroke deaths 2017-2021"
+      ],
+      "es": [
+        "muertes por derrame 2017-2021"
+      ]
+    },
+    "name": "Deaths, stroke, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of stroke in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of stroke in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 I60 to I69. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 6,092 deaths in five years, 4.0% of all deaths. Most: San Juan (713), Bayamón (412), Ponce (317). 76 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_stroke_rate",
+      "heart_stroke.stroke_deaths"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_stroke"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, stroke, 2017-2021 (number)",
+          "href": "index.html#e=deaths_stroke.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_stroke_rate",
+    "ask": {
+      "en": [
+        "stroke deaths 2017-2021 rate"
+      ],
+      "es": [
+        "tasa de muertes por derrame 2017-2021"
+      ]
+    },
+    "name": "Deaths, stroke, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of stroke each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of stroke a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 I60 to I69. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 23.4 per 100,000 a year. Highest: Guayama (39.7), Arroyo (38.0), Vieques (37.8). Lowest: Isabela (14.7), Las Piedras (14.7), Añasco (15.0). 74 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_stroke",
+      "heart_stroke.stroke_deaths"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_stroke_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, stroke, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_stroke_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_lung",
+    "ask": {
+      "en": [
+        "chronic lung disease deaths",
+        "copd deaths",
+        "respiratory deaths"
+      ],
+      "es": [
+        "muertes por enfermedad pulmonar",
+        "muertes por epoc",
+        "muertes respiratorias"
+      ]
+    },
+    "name": "Deaths, chronic lower respiratory diseases, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of chronic lower respiratory diseases in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of chronic lower respiratory diseases in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 J40 to J47. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 5,618 deaths in five years, 3.6% of all deaths. Most: San Juan (535), Bayamón (403), Arecibo (284). 76 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_lung_rate"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_lung"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, chronic lower respiratory diseases, 2017-2021 (number)",
+          "href": "index.html#e=deaths_lung.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_lung_rate",
+    "ask": {
+      "en": [
+        "chronic lung disease deaths rate"
+      ],
+      "es": [
+        "tasa de muertes por enfermedad pulmonar"
+      ]
+    },
+    "name": "Deaths, chronic lower respiratory diseases, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of chronic lower respiratory diseases each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of chronic lower respiratory diseases a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 J40 to J47. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 21.2 per 100,000 a year. Highest: Jayuya (47.7), Lares (45.5), Utuado (39.0). Lowest: Gurabo (11.9), Carolina (12.6), Lajas (12.9). 68 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_lung"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_lung_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, chronic lower respiratory diseases, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_lung_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_kidney",
+    "ask": {
+      "en": [
+        "kidney disease deaths",
+        "deaths from kidney disease"
+      ],
+      "es": [
+        "muertes por enfermedad de los riñones",
+        "muertes renales"
+      ]
+    },
+    "name": "Deaths, kidney disease, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of kidney disease in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of kidney disease in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 N00 to N07, N17 to N19 and N25 to N27. The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 4,548 deaths in five years, 3.0% of all deaths. Most: San Juan (488), Bayamón (271), Ponce (198). 76 of the 78 municipios have a count.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19)."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_kidney_rate"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_kidney"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, kidney disease, 2017-2021 (number)",
+          "href": "index.html#e=deaths_kidney.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "deaths_cause.deaths_kidney_rate",
+    "ask": {
+      "en": [
+        "kidney disease deaths rate"
+      ],
+      "es": [
+        "tasa de muertes por enfermedad de los riñones"
+      ]
+    },
+    "name": "Deaths, kidney disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths by cause",
+    "kind": "variable",
+    "plain": "How many residents died of kidney disease each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of kidney disease a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 N00 to N07, N17 to N19 and N25 to N27. The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "deaths_cause.py reads the Registro Demográfico's file of registered deaths on the building machine and counts, for each municipio of residence, the deaths of 2017 to 2021 by underlying cause (the ICD-10 groups of NCHS's list of leading causes) and five-year age group. People who lived outside Puerto Rico are left out (1,445 deaths); a death with no municipio (37) counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years (1 July of each year) and weights the result by the 2000 US standard population (direct method). The 14 deaths with no age are in the counts and not in the rates. Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (deaths_cause.py)",
+    "how_to_read": "Puerto Rico: 17.6 per 100,000 a year. Highest: Guánica (31.2), Camuy (26.1), Arroyo (23.9). Lowest: Isabela (9.7), Hormigueros (11.5), Barranquitas (12.3). 65 of the 78 municipios have a rate.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted under one cause, the underlying cause on the certificate. In Puerto Rico diabetes is written as the underlying cause of 10.2% of deaths, which lowers the counts of the causes it leads to, such as heart disease. 1.8% of the deaths have an ill-defined cause (ICD-10 chapter R).",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late. The public file was last updated in January 2023, and 2022 is not used. The five years include 2017 (Hurricane María) and 2020-2021 (COVID-19).",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "deaths_cause.deaths_kidney"
+    ],
+    "where": {
+      "files": [
+        "deaths_cause_series.json:deaths_kidney_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths by cause, 2017-2021): Deaths, kidney disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_kidney_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 5",
+          "href": "health-conditions.html#causes"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  }
+]

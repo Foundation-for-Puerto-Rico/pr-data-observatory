@@ -99,6 +99,23 @@ JS = [
     ("In {w0}, Puerto Rico's rate was {v0}.", "En {w0}, la tasa de Puerto Rico fue {v0}."),
     ("Deaths per 100,000 a year, {w}: select a heading to sort", "Muertes por cada 100,000 al año, {w}: seleccione un encabezado para ordenar"),
     ("Municipio", "Municipio"), ("Change", "Cambio"), ("Puerto Rico (not smoothed)", "Puerto Rico (sin suavizar)"),
+    # section 5: deaths by cause by municipio, 2017-2021 (js/health_causes.js)
+    ("cancer", "cáncer"), ("diabetes", "diabetes"), ("Alzheimer's", "la enfermedad de Alzheimer"), ("chronic lower respiratory diseases", "enfermedades crónicas de las vías respiratorias inferiores"),
+    ("kidney disease", "enfermedades de los riñones"), ("all causes", "todas las causas"),
+    ("All causes", "Todas las causas"), ("Cancer", "Cáncer"), ("Alzheimer's disease", "Enfermedad de Alzheimer"),
+    ("Chronic lower respiratory diseases", "Enfermedades crónicas de las vías respiratorias inferiores"),
+    ("Puerto Rico, {w}: deaths by cause", "Puerto Rico, {w}: muertes por causa"), ("Deaths in five years", "Muertes en cinco años"), ("Of every 100 deaths", "De cada 100 muertes"),
+    ("Per 100,000 a year, age-adjusted", "Por cada 100,000 al año, ajustada por edad"),
+    ("Map of the 78 municipios shaded by deaths from {cause} per 100,000 residents a year, age-adjusted, {w}",
+     "Mapa de los 78 municipios coloreados según las muertes por {cause} por cada 100,000 residentes al año, ajustadas por edad, {w}"),
+    ("{name}: fewer than {n} deaths, no rate", "{name}: menos de {n} muertes, sin tasa"), ("{name}: {v} per 100,000 ({d} deaths)", "{name}: {v} por cada 100,000 ({d} muertes)"),
+    ("fewer than {n} deaths: no rate", "menos de {n} muertes: sin tasa"), ("fewer than {n}", "menos de {n}"),
+    ("In {w}, {d} residents of Puerto Rico died: {v} a year for every 100,000, with the effect of age taken out.",
+     "En {w} murieron {d} residentes de Puerto Rico: {v} al año por cada 100,000, sin el efecto de la edad."),
+    ("In {w}, {d} residents of Puerto Rico died of {cause}, {s} of every 100 deaths: {v} a year for every 100,000, with the effect of age taken out.",
+     "En {w}, {d} residentes de Puerto Rico murieron de {cause}, {s} de cada 100 muertes: {v} al año por cada 100,000, sin el efecto de la edad."),
+    ("Among the municipios with a rate, it goes from {lo} ({lon}) to {hi} ({hin}).", "Entre los municipios con tasa, va de {lo} ({lon}) a {hi} ({hin})."),
+    ("{cause}, {w}: select a heading to sort", "{cause}, {w}: seleccione un encabezado para ordenar"),
 ]
 for en, es in JS:
     t(en, es)
@@ -110,7 +127,7 @@ def build():
     n = len(D["indicators"])
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 64   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 65   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "favorite", "monitor_heart", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view"})
 
     page = f"""<!doctype html>
@@ -154,7 +171,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="healthconditions"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#all">{t("All conditions", "Todas las condiciones")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#who">{t("Who", "Quiénes")}</a><a href="#deaths">{t("Deaths", "Muertes")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#all">{t("All conditions", "Todas las condiciones")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#who">{t("Who", "Quiénes")}</a><a href="#deaths">{t("Deaths", "Muertes")}</a><a href="#causes">{t("Causes of death", "Causas de muerte")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -205,12 +222,27 @@ def build():
     <div class="note caution"><b>{t("How to read the rates.", "Cómo leer las tasas.")}</b> {t("The rate of a municipio is spatially smoothed by CDC: it borrows from the neighbouring municipios, which steadies the places with few deaths and makes neighbours look more alike. The figures count the underlying cause of death written on the death certificate, so a death certified with another cause, such as diabetes, is not counted here. The three-year periods overlap: compare periods three years apart.", "La tasa de un municipio está suavizada espacialmente por los CDC: toma información de los municipios vecinos, lo que estabiliza los lugares con pocas muertes y hace que los vecinos se parezcan más. Las cifras cuentan la causa básica de muerte escrita en el certificado de defunción, así que una muerte certificada con otra causa, como la diabetes, no se cuenta aquí. Los períodos de tres años se solapan: compare períodos separados por tres años.")}</div>
   </section>
 
+  <section class="block" id="causes">
+    <h2><span class="ms-icon" aria-hidden="true">table_view</span>{t("5 · What people die of, by municipio", "5 · De qué muere la gente, por municipio")}</h2>
+    <p class="pm-p">{t("The residents of each municipio who died in the five years 2017 to 2021, by the cause on the death certificate, counted from the Registro Demográfico's file of registered deaths. The rate takes out the effect of age, so municipios with older and younger residents can be compared.", "Los residentes de cada municipio que murieron en los cinco años de 2017 a 2021, según la causa en el certificado de defunción, contados a partir del archivo de defunciones registradas del Registro Demográfico. La tasa quita el efecto de la edad, así que se pueden comparar municipios con residentes más viejos y más jóvenes.")}</p>
+    <div class="card pm-tablebox" id="dcIsland" data-t="skip"></div>
+    <div class="pm-controls" id="dcControls" data-t="skip"></div>
+    <p class="pm-p" id="dcRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="dcMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="dcLegend" data-t="skip"></p>
+    <p class="pm-small"><a id="dcOpen" href="index.html#e=deaths_diabetes_rate.f">{t("Open it on the main map", "Abrirlo en el mapa principal")}</a></p>
+    <details class="hc-more"><summary>{t("See the 78 municipios as a table", "Ver los 78 municipios en una tabla")}</summary><div class="card pm-tablebox" id="dcTable" data-t="skip"></div></details>
+    <div class="note caution"><b>{t("How to read the causes.", "Cómo leer las causas.")}</b> {t("Each death is counted under one cause, the underlying cause of death on the certificate. In Puerto Rico diabetes is written as the underlying cause of about one death in ten, which lowers the counts of the causes it leads to, such as heart disease. These rates are not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. The five years include 2017, the year of Hurricane María, and 2020 and 2021, the years of COVID-19.", "Cada muerte se cuenta bajo una sola causa, la causa básica de muerte en el certificado. En Puerto Rico la diabetes aparece como causa básica de cerca de una de cada diez muertes, lo que reduce los conteos de las causas a las que lleva, como las enfermedades del corazón. Estas tasas no están suavizadas: en un municipio pequeño, unas pocas muertes de más o de menos mueven la tasa, aun en cinco años. Los cinco años incluyen 2017, el año del huracán María, y 2020 y 2021, los años del COVID-19.")}</div>
+    <div class="note"><b>{t("Small numbers.", "Números pequeños.")}</b> {t("The file of deaths has one row for each person. The observatory reads it and publishes counts only: no count under 10, and no rate that rests on fewer than 20 deaths. When one municipio alone is under 10 for a cause, a second one is withheld too, so that Puerto Rico's total does not give the small count away.", "El archivo de defunciones tiene una fila por cada persona. El observatorio lo lee y publica solo conteos: ningún conteo menor de 10, y ninguna tasa que descanse en menos de 20 muertes. Cuando un solo municipio está por debajo de 10 en una causa, se retiene también un segundo, para que el total de Puerto Rico no revele el conteo pequeño.")}</div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The survey.", "La encuesta.")}</b> {t("The Behavioral Risk Factor Surveillance System (BRFSS) asks adults aged 18 and over, by telephone, about their health. Each state and territory runs its own every year with CDC; in Puerto Rico the Department of Health does. People living in institutions, such as nursing homes, are not surveyed.", "El Sistema de Vigilancia de Factores de Riesgo del Comportamiento (BRFSS) pregunta por teléfono a adultos de 18 años o más sobre su salud. Cada estado y territorio realiza la suya cada año con los CDC; en Puerto Rico la hace el Departamento de Salud. No se encuesta a las personas que viven en instituciones, como hogares de ancianos.")}</div>
     <div class="note"><b>{t("The share and its range.", "La parte y su rango.")}</b> {t("Each figure is the share of adults who gave the answer, weighted by CDC to represent all adults. The range is CDC's 95% confidence interval: the survey reaches a few thousand people, so the true share is likely inside it. A change from one year to the next that stays inside the range may be chance.", "Cada cifra es la parte de los adultos que dio la respuesta, ponderada por los CDC para representar a todos los adultos. El rango es el intervalo de confianza de 95 % de los CDC: la encuesta llega a unos miles de personas, así que la parte real probablemente está dentro de él. Un cambio de un año al siguiente que se queda dentro del rango puede ser casualidad.")}</div>
     <div class="note"><b>{t("The median US state.", "El estado mediano de EE. UU.")}</b> {t("Half of the 50 states and the District of Columbia have a higher share and half a lower one. For the figures as surveyed it is CDC's own median; for the age-adjusted figures the observatory takes the median of CDC's state values. Age-adjusted figures use the 2000 US standard population.", "La mitad de los 50 estados y el Distrito de Columbia tiene una parte más alta y la otra mitad una más baja. Para las cifras como en la encuesta es la mediana de los propios CDC; para las ajustadas por edad, el observatorio toma la mediana de los valores estatales de los CDC. Las cifras ajustadas por edad usan la población estándar de EE. UU. del año 2000.")}</div>
     <div class="note"><b>{t("The death rates.", "Las tasas de muertes.")}</b> {t("Section 4 uses CDC's Interactive Atlas of Heart Disease and Stroke: deaths of residents by the underlying cause on the death certificate (heart disease, ICD-10 codes I00 to I09, I11, I13 and I20 to I51; stroke, I60 to I69), from the National Vital Statistics System. Each rate is for adults aged 35 and over, averaged over three years and age-adjusted to the 2000 US standard population. Municipio rates are smoothed with a Local Empirical Bayes method; Puerto Rico's and the United States' are not. CDC publishes no period ending in 2022.", "La sección 4 usa el Atlas Interactivo de Enfermedades del Corazón y Derrame Cerebral de los CDC: muertes de residentes según la causa básica en el certificado de defunción (enfermedades del corazón, códigos CIE-10 I00 a I09, I11, I13 e I20 a I51; derrame cerebral, I60 a I69), del Sistema Nacional de Estadísticas Vitales. Cada tasa es de adultos de 35 años o más, promediada en tres años y ajustada por edad a la población estándar de EE. UU. del año 2000. Las tasas de los municipios se suavizan con un método bayesiano empírico local; las de Puerto Rico y Estados Unidos no. Los CDC no publican un período que termine en 2022.")}</div>
+    <div class="note"><b>{t("The deaths by cause.", "Las muertes por causa.")}</b> {t("Section 5 counts the deaths of residents in 2017 to 2021 from the Registro Demográfico's file of registered deaths, published by the Instituto de Estadísticas de Puerto Rico, by the cause groups of the National Center for Health Statistics' list of leading causes (ICD-10). The rate divides the deaths of each five-year age group by the Census Bureau's population of that group over the same years and weights it by the 2000 US standard population. The Registro Demográfico calls the file preliminary; 2022 is not used, because the public file ends in November 2022. As a check, the heart disease rate of ages 35 and over computed this way for Puerto Rico is 203.2 per 100,000, against 205.2 in CDC's data of section 4 for the same years.", "La sección 5 cuenta las muertes de residentes de 2017 a 2021 a partir del archivo de defunciones registradas del Registro Demográfico, publicado por el Instituto de Estadísticas de Puerto Rico, según los grupos de causas de la lista de causas principales del Centro Nacional de Estadísticas de Salud (CIE-10). La tasa divide las muertes de cada grupo de edad de cinco años entre la población de ese grupo según la Oficina del Censo en los mismos años y la pondera con la población estándar de EE. UU. del año 2000. El Registro Demográfico llama preliminar al archivo; no se usa 2022, porque el archivo público termina en noviembre de 2022. Como comprobación, la tasa de enfermedades del corazón de 35 años o más calculada así para Puerto Rico es 203.2 por cada 100,000, frente a 205.2 en los datos de los CDC de la sección 4 para los mismos años.")}</div>
     <div class="note"><b>{t("What the figures leave out.", "Lo que las cifras no cubren.")}</b> {t("The survey gives no figure for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.", "La encuesta no da cifras para un municipio ni una región: los datos públicos de la encuesta no las tienen, y repartir las cifras de la isla entre los municipios dibujaría un patrón que nadie midió. La encuesta no cuenta la enfermedad sin diagnosticar ni a los menores, y no dice qué tan grave es una condición.")}</div>
   </section>
 
@@ -225,7 +257,8 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/health_page.js?v=1"></script>
-<script src="js/health_deaths.js?v=1"></script>
+<script src="js/health_deaths.js?v=2"></script>
+<script src="js/health_causes.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

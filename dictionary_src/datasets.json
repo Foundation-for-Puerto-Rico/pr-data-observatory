@@ -6354,6 +6354,37 @@
    "note": "6 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 2; heart_stroke.py): age-adjusted deaths from heart disease and from stroke for each 100,000 adults aged 35 and over, for both sexes, men and women, in 8 3-year windows labeled by their last year (2016 is 2014-2016; 2024 is 2022-2024; CDC publishes no window ending in 2022). Municipio rates are CDC's spatially smoothed rates; Puerto Rico's is not smoothed. notes.nation holds the US rates for the page. docs/heart-stroke-deaths.md."
   },
   {
+   "id": "deaths_cause_series",
+   "file": "deaths_cause_series.json",
+   "title": {
+    "en": "Deaths by cause by municipio, 2017-2021: number and age-adjusted rate (death records of the Registro Demográfico)",
+    "es": "Muertes por causa por municipio, 2017-2021: número y tasa ajustada por edad (registros de defunción del Registro Demográfico)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2021,
+    "last": 2021,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "pr_death_records",
+    "census_pep"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "16 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 3; deaths_cause.py): for all causes and seven chronic causes, the number of residents who died in 2017 to 2021 and the deaths a year per 100,000, age-adjusted to the 2000 US standard population. Counted from a file with one row for each person, which stays on the building machine: no count under 10 is published (and a second municipio is withheld when one alone is under it), and no rate from fewer than 20 deaths. Labelled 2021, the end of the five years. docs/deaths-by-cause.md."
+  },
+  {
    "id": "reservoir_history",
    "file": "reservoir_history.json",
    "title": {
