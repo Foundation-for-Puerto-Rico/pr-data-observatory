@@ -68,6 +68,21 @@ question ─► typos (short questions) ─► chParse (rules, as before) ─►
 
 To add a topic: add a row to `RAW` with words in both languages and datasets that exist (`tests/ask.test.js` fails on a dataset or layer that does not), then add cases to `tests/ask_dev.json` and run `node tests/ask_dev.js --fail`, `node tests/chat_answer_replay.js` and `node --test tests/ask.test.js`. Prefer a general word to a phrase of one question. A new dataset is askable by its own name the day it is registered (item 14); a concept only adds the words people use for it.
 
+### Health questions (decision 114, step 5; 2026-12-01)
+
+Until this step the lexicon had one concept, `disease`, that answered every health word with "the observatory has no data on disease, births or deaths by municipio". Steps 1 to 4 of decision 114 made that false, so the concept is split by what the observatory now holds:
+
+- **Deaths are data.** `mortality` ("mortalidad", "causes of death", "¿de qué muere la gente?") shows the deaths by cause of 2017 to 2021, all causes first.
+- **A condition by municipio is an approximation.** `diabetes`, `cancer`, `heart_disease`, `stroke`, `alzheimer`, `kidney_disease` and `lung_disease` show the deaths from that cause and say so: no open source says how many people live with the condition in each municipio. Heart disease and stroke use CDC's rates first.
+- **A condition with no deaths series is not shaded.** `chronic` (asthma, obesity, high blood pressure, cholesterol, arthritis, a bare "enfermedades") answers that no source gives it by municipio and that the island has the figure.
+- **Still missing**: `disease` keeps dengue, COVID-19, vaccination, HIV, births and life expectancy.
+
+**A button to the page.** A concept may carry `page: { href, es, en }`. `chDecorate` adds it as a link under the answer, once, for the concepts the answer used as an approximation or as missing. The health concepts point to the section of `health-conditions.html` that holds the island's figures (`HEALTH_PAGE` in `ask.js`): the survey's shares, the deaths by cause, or cancer by type. The chat quotes no island figure itself, so a new survey year needs no change here.
+
+All the new concepts are in `ALARM`: a typo is never corrected into a disease or a death.
+
+Tests: a case in `tests/ask_review.test.js` ("health (decision 114)") and nine cases in `tests/ask_dev.json`. In both, "diabetes" moved from "not available" to a labeled approximation.
+
 ### Measured
 
 **Development set** (`tests/ask_dev.json`, 247 questions written for this work: Spanish 189, English 48, mixed 10; multi-topic, place, rankings, comparisons, trends, layers, vague, missing data, typos, one word, questions about the data, sensitive, 3D, barrios). `node tests/ask_dev.js [--base main]`, 1.4 s, in CI through `tests/ask.test.js`.
