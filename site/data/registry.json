@@ -1,7 +1,7 @@
 {
  "built": "2026-12-01",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145801416,
+ "total_bytes": 145802380,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 203,
-  "bytes": 145801416,
-  "records": 8937359,
+  "bytes": 145802380,
+  "records": 8937357,
   "fields": 2632,
-  "values": 12923769,
+  "values": 12923759,
   "items": 1221,
   "vertices": 4047669,
   "counted_files": 164,
@@ -423,10 +423,10 @@
   {
    "date": "2026-12-01",
    "files": 203,
-   "bytes": 145801416,
-   "records": 8937359,
+   "bytes": 145802380,
+   "records": 8937357,
    "fields": 2632,
-   "values": 12923769,
+   "values": 12923759,
    "items": 1221
   }
  ],
@@ -1231,7 +1231,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-01",
-   "versions": 285,
+   "versions": 286,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -7569,8 +7569,8 @@
   {
    "file": "taken_back.json",
    "title": "Federal grant money taken back in Puerto Rico: net reduction of each grant, by federal agency and program (USAspending)",
-   "bytes": 49356,
-   "gzip_bytes": 14208,
+   "bytes": 49775,
+   "gzip_bytes": 14391,
    "loaded_by": [],
    "title_es": "Dinero de subvenciones federales retirado en Puerto Rico: reducción neta de cada subvención, por agencia federal y programa (USAspending)",
    "domains": [
@@ -7582,13 +7582,13 @@
    "time": "period",
    "built": "2026-11-18",
    "kind": "data",
-   "records": 422,
+   "records": 421,
    "fields": 5,
-   "values": 2110,
+   "values": 2105,
    "vertices": null,
    "first_published": "2026-11-18",
-   "last_updated": "2026-11-25",
-   "versions": 3,
+   "last_updated": "2026-12-01",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "open",
@@ -8080,8 +8080,8 @@
   {
    "file": "unused_funds.json",
    "title": "Federal grants in Puerto Rico that ended with an unpaid balance, by federal agency and program (USAspending)",
-   "bytes": 28607,
-   "gzip_bytes": 9312,
+   "bytes": 29152,
+   "gzip_bytes": 9516,
    "loaded_by": [],
    "title_es": "Subvenciones federales en Puerto Rico que vencieron con un saldo sin pagar, por agencia federal y programa (USAspending)",
    "domains": [
@@ -8093,13 +8093,13 @@
    "time": "period",
    "built": "2026-11-19",
    "kind": "data",
-   "records": 219,
+   "records": 218,
    "fields": 5,
-   "values": 1095,
+   "values": 1090,
    "vertices": null,
    "first_published": "2026-11-18",
-   "last_updated": "2026-11-25",
-   "versions": 3,
+   "last_updated": "2026-12-01",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "open",

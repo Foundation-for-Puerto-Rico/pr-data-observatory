@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/money_cycle.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=69" data-page="moneycycle"></script>
+<script src="js/i18n.js?v=68" data-page="moneycycle"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -68,10 +68,11 @@
       <li class="mc-step"><span class="ms-icon" aria-hidden="true">assignment</span><div><b>Assignment</b><p>Each agency receives its share of the certified budget for the fiscal year, by fund and by concept of expense.</p><small>Office of Management and Budget</small></div></li>
       <li class="mc-step"><span class="ms-icon" aria-hidden="true">contract</span><div><b>Obligation</b><p>The agency commits the money: it signs a contract, places an order or hires. From here the government owes the money to someone.</p><small>The agency; purchases go through the General Services Administration</small></div></li>
       <li class="mc-step"><span class="ms-icon" aria-hidden="true">construction</span><div><b>Execution</b><p>The work is done or the service is given.</p><small>The agency and its contractors</small></div></li>
-      <li class="mc-step"><span class="ms-icon" aria-hidden="true">payments</span><div><b>Spending</b><p>The Treasury pays the bill. Only now is the money spent.</p><small>Department of the Treasury (Hacienda)</small></div></li>
-      <li class="mc-step mc-gap"><span class="ms-icon" aria-hidden="true">verified</span><div><b>In service</b><p>People use what was paid for: the school is open, the clinic sees patients.</p><small>No one reports it in open data</small></div></li>
+      <li class="mc-step"><span class="ms-icon" aria-hidden="true">payments</span><div><b>Spending</b><p>The bill is recorded as an expense and the Treasury pays it. The charge to the budget, the entry in the accounts and the payment in cash do not always fall on the same day.</p><small>Department of the Treasury (Hacienda)</small></div></li>
+      <li class="mc-step mc-gap"><span class="ms-icon" aria-hidden="true">verified</span><div><b>In service</b><p>People use what was paid for: the school is open, the clinic sees patients.</p><small>The sources used here do not let it be checked</small></div></li>
     </ol>
-    <div class="note caution"><b>Three words that are not the same.</b> Approved is what an agency may spend. Obligated is what it has committed by contract. Spent is what has been paid. A year can end with money approved and never obligated, or obligated and not yet paid.</div>
+    <div class="note caution"><b>Three words that are not the same.</b> Approved is what an agency may spend. Obligated is what it has committed by contract. Spent is what has been charged as used. A year can end with money approved and never obligated, or obligated and not yet paid.</div>
+    <div class="note"><b>Spent, on these pages.</b> On Budget and public spending, spent is what each agency reports to the Office of Management and Budget as its budget used in the year. It is not necessarily the cash the Treasury has paid. For federal money, paid out is the cash the federal Treasury sent to the recipient, which is not the same as what the recipient has spent.</div>
   </section>
 
   <section class="block" id="who">
@@ -92,16 +93,19 @@
 
   <section class="block" id="federal">
     <h2><span class="ms-icon" aria-hidden="true">account_balance</span>3 · The federal side</h2>
-    <p class="pm-p">Federal money follows its own path, and it meets the Commonwealth's in the middle. A federal grant is obligated twice: once by the federal agency, when it awards the grant, and again by the recipient here, when it signs the contracts that use it.</p>
+    <p class="pm-p">Federal money follows its own path, and it meets the Commonwealth's in the middle. A federal grant is committed in two separate records. The federal agency records an obligation in the federal budget when it awards the grant. The recipient here records its own commitments (the rule calls them financial obligations) when it signs the contracts, orders and subawards that use the grant. Each record has its own controls, and neither one shows the other.</p>
     <ol class="mc-path mc-fed">
       <li class="mc-fstep"><div><b>Appropriation</b><p>Congress sets aside money for a program.</p></div></li>
       <li class="mc-fstep"><div><b>Award</b><p>A federal agency awards a grant to a recipient in Puerto Rico. For the federal government the money is now obligated.</p></div></li>
       <li class="mc-fstep"><div><b>The recipient commits it</b><p>The recipient, usually a Commonwealth agency, must still buy, contract or pass the money on. A grant can be fully awarded and not yet committed here.</p></div></li>
-      <li class="mc-fstep"><div><b>Outlay</b><p>The federal Treasury pays the recipient, often as a refund of what it already spent.</p></div></li>
-      <li class="mc-fstep"><div><b>End of the period of performance</b><p>The time to do the work ends. The recipient has 120 days to pay its bills and report.</p></div></li>
-      <li class="mc-fstep"><div><b>Closeout</b><p>The federal agency closes the grant. What was not used is taken off the grant (a de-obligation).</p></div></li>
+      <li class="mc-fstep"><div><b>Subaward</b><p>The recipient often passes part of the grant to a municipio or a nonprofit organization, which does the work. That body is a subrecipient, and it answers to the recipient, not to the federal agency. This is where most municipios enter the path.</p></div></li>
+      <li class="mc-fstep"><div><b>Outlay</b><p>The federal Treasury pays the recipient. Often it is a reimbursement: the recipient gives the service or pays the bill with its own money and then asks for it. Some programs pay in advance. Either way, the day of the federal payment is not the day the service was given.</p></div></li>
+      <li class="mc-fstep"><div><b>End of the period of performance</b><p>The time to do the work ends. It is not the day the grant closes, and it is not the day money is lost: some programs keep their money available after it.</p></div></li>
+      <li class="mc-fstep"><div><b>Time to pay the bills</b><p>The recipient has 120 days to pay what it already committed and to send its final reports; a subrecipient has 90 days to report to the recipient. For grants made before November 12, 2020 the recipient had 90 days. The federal agency can give more time.</p></div></li>
+      <li class="mc-fstep"><div><b>Closeout</b><p>The federal agency settles the accounts and closes the grant; the rule asks it to try to do so within a year. At closeout it can lower the grant by what was not used (a de-obligation). A de-obligation can also come earlier, for an adjustment, a change in the work, a correction or a termination, and adjustments can still be made after closeout.</p></div></li>
     </ol>
-    <div class="note"><b>Why this matters for the numbers.</b> The federal record (USAspending) shows the award and the outlays. It does not show the second obligation, the one made here, so it cannot say how much of a grant is already under contract.</div>
+    <div class="note"><b>Why this matters for the numbers.</b> The federal record (USAspending) shows the award and the outlays. It does not show the recipient's own commitments, so it cannot say how much of a grant is already under contract. And an outlay is what the federal Treasury paid, not what the recipient has spent: with reimbursement, the spending comes first.</div>
+    <p class="pm-p"><a href="public-spending.html#recovery">See federal money passed on to municipios, on Budget and public spending</a></p>
   </section>
 
   <section class="block" id="calendars">
@@ -118,7 +122,7 @@
   <section class="block" id="pace">
     <h2><span class="ms-icon" aria-hidden="true">compare_arrows</span>5 · Services and works move at different speeds</h2>
     <div class="mc-two">
-      <div class="card mc-kind"><h3>A service</h3><p>Money for a service, such as child care or job training, is paid as the service is given. Payment and delivery go together, month by month. If little has been paid late in the grant, little has been delivered.</p></div>
+      <div class="card mc-kind"><h3>A service</h3><p>Money for a service, such as child care or job training, is spent as the service is given, month by month. The federal payment can come later: the recipient usually pays first and asks for the money after, and the request, the report or the processing can run late. Little paid out late in a grant is a reason to ask. It does not show that little was delivered.</p></div>
       <div class="card mc-kind"><h3>A work</h3><p>Money for a bridge, a school or a dredging is committed years before the work is finished. It is normal for a large work to show little paid for a long time, and to be in service long after the last payment.</p></div>
     </div>
     <p class="pm-p">So the same share paid out means different things. Read it next to the kind of program before drawing a conclusion.</p>
@@ -135,12 +139,12 @@
         <tr><td>A Commonwealth agency designs a project, the repair of a community center, and applies.</td><td><span class="mc-none">Not in open data</span></td></tr>
         <tr><td>The federal agency awards the grant. For the federal government the money is obligated.</td><td><a href="public-spending.html#federal">Budget and public spending, section 5</a></td></tr>
         <tr><td>The agency's Commonwealth budget for the year counts the federal money among its funds.</td><td><a href="public-spending.html#funds">Budget and public spending, section 2</a></td></tr>
-        <tr><td>The agency signs a contract with a builder. This is the second obligation, the one made here.</td><td><span class="mc-none">Not in the federal record, and not on these pages</span></td></tr>
+        <tr><td>The agency signs a contract with a builder. This is the recipient's own commitment, in its own record.</td><td><span class="mc-none">Not in the federal record, and not on these pages</span></td></tr>
         <tr><td>The builder works and sends its bills. The agency pays them and asks the federal Treasury for the money back.</td><td><span class="mc-none">Not in open data until the federal payment is made</span></td></tr>
         <tr><td>The federal Treasury pays the agency. This is an outlay.</td><td><a href="public-spending.html#federal">Budget and public spending, section 5</a></td></tr>
-        <tr><td>The time to do the work ends. What has not been paid out by then shows as a balance.</td><td><a href="unused-funds.html#now">Federal grants, sections 1 to 3</a></td></tr>
+        <tr><td>The time to do the work ends. What has not been paid out by then shows as a balance, though the agency still has time to pay its last bills and ask for the money.</td><td><a href="unused-funds.html#now">Federal grants, sections 1 to 3</a></td></tr>
         <tr><td>The federal agency closes the grant and takes off what was not used.</td><td><a href="unused-funds.html#taken">Federal grants, section 5</a></td></tr>
-        <tr><td>The community center opens and people use it.</td><td><span class="mc-none">No open source records it</span></td></tr>
+        <tr><td>The community center opens and people use it.</td><td><span class="mc-none">The sources used here do not record it</span></td></tr>
       </tbody>
     </table></div>
     <p class="pm-p">Count the steps that no page can show: the design, the contract signed here, the bills, and the day the center opens. The figures on the other pages are the steps in between.</p>
@@ -148,8 +152,8 @@
 
   <section class="block" id="gap">
     <h2><span class="ms-icon" aria-hidden="true">help</span>7 · What open data do not show</h2>
-    <div class="note caution"><b>The last stage has no data.</b> No open source records whether what was paid for is in service: whether the school opened, the clinic sees patients or the office is in use. Paid is the last stage the data reach. A project can be fully paid and not yet serve anyone.</div>
-    <div class="note"><b>Also missing.</b> The second obligation of federal money, made by the recipient here. Spending as it happens: the Commonwealth's figures of what was spent are what agencies report at the end of a year. And the reasons: why money was not committed, or why an amount was lowered.</div>
+    <div class="note caution"><b>The last stage has no data.</b> The sources the observatory uses do not let anyone check, in a systematic way, whether what was paid for is in service: whether the school opened, the clinic sees patients or the office is in use. Paid is the last stage the data reach. A project can be fully paid and not yet serve anyone.</div>
+    <div class="note"><b>Also missing.</b> The commitments of federal money that the recipient makes here, in its own record. Spending as it happens: the Commonwealth's figures of what was spent are what agencies report at the end of a year. And the reasons: why money was not committed, or why an amount was lowered.</div>
   </section>
 
   <section class="block" id="confused">
@@ -158,7 +162,7 @@
     <div class="mc-two">
       <div class="card mc-kind mc-not"><h3>Approved is not spent</h3><p>A budget gives permission to spend up to an amount. It does not say the money was used. The permission ends with the fiscal year: in the General Fund, money of an earlier year cannot be used unless the certified budget says so. Special funds are different: their income of earlier years can be used, under the rules of each fund.</p></div>
       <div class="card mc-kind mc-not"><h3>Obligated is not paid</h3><p>A signed contract commits the money. The payment comes later, as the work is done and billed.</p></div>
-      <div class="card mc-kind mc-not"><h3>Paid is not in service</h3><p>The last bill can be paid before anyone uses what was built. No open source records the opening day.</p></div>
+      <div class="card mc-kind mc-not"><h3>Paid is not in service</h3><p>The last bill can be paid before anyone uses what was built. The sources the observatory uses do not record the opening day.</p></div>
       <div class="card mc-kind mc-not"><h3>A balance is not money lost</h3><p>A balance says an amount had not been paid out on the day the record was read. It does not say why, and it does not say the money is gone.</p></div>
       <div class="card mc-kind mc-not"><h3>A reduction is not a payment sent back</h3><p>A reduction lowers the amount a federal agency had committed. It is a change to money not yet paid out, and the record does not give the reason.</p></div>
       <div class="card mc-kind mc-not"><h3>An audit finding is not a verdict</h3><p>A finding says the auditor saw a rule or a control that was not followed. It can be a late report or a missing record. It does not judge intent.</p></div>
@@ -173,7 +177,7 @@
       <li><b>Which stage is it in?</b><p>Approved, obligated, paid or closed. Compare only figures of the same stage.</p></li>
       <li><b>Whose fiscal year is it?</b><p>July to June for the Commonwealth, October to September for the federal government.</p></li>
       <li><b>Who reports it, and when was it read?</b><p>An agency, the Treasury, a federal record or an auditor. Records change after the day they are read.</p></li>
-      <li><b>Is it a service or a work?</b><p>A service is paid as it is given. A work is paid over years.</p></li>
+      <li><b>Is it a service or a work?</b><p>A service is given month by month; a work takes years. In both, the federal payment can come after the work is done.</p></li>
       <li><b>What does it leave out?</b><p>The contracts signed here, whether the result is in use, and the reasons.</p></li>
     </ol>
   </section>
@@ -212,7 +216,7 @@
     <details class="card mc-check"><summary>A report says an agency has 90 percent of its budget approved and 40 percent spent with two months left in the year. What can you say, and what can you not?</summary><p>You can say that less than half of what was approved had been paid. You cannot say how much is under contract, because obligated sits between the two and the figure does not give it. You also cannot say why.</p></details>
     <details class="card mc-check"><summary>A federal grant for a bridge shows a small share paid out three years after the award. Is that a problem?</summary><p>The figure alone does not say. A work is paid over years, so a small share is normal early on. You would need the period of performance and the contracts signed here, and the federal record does not show the contracts.</p></details>
     <details class="card mc-check"><summary>Someone compares the Commonwealth's fiscal year 2027 with the federal fiscal year 2027. What is wrong?</summary><p>They do not cover the same months. The Commonwealth's year ends in June and the federal one in September.</p></details>
-    <details class="card mc-check"><summary>A school repair is fully paid. Is the school open?</summary><p>The data cannot say. Paid is the last stage open data reach. In service is the stage no open source records.</p></details>
+    <details class="card mc-check"><summary>A school repair is fully paid. Is the school open?</summary><p>The data cannot say. Paid is the last stage these data reach. In service is the stage the sources used here do not let anyone check in a systematic way.</p></details>
   </section>
 
   <section class="block" id="sources">
@@ -229,7 +233,7 @@
     <p class="pm-small mc-src" data-t="skip"><a href="https://docs.pr.gov/files/OGP/website_Federales/Local_Guidance/Law-of-the-PR-General-Services-Administration.pdf" target="_blank" rel="noopener">https://docs.pr.gov/files/OGP/website_Federales/Local_Guidance/Law-of-the-PR-General-Services-Administration.pdf</a></p>
     <div class="note"><b>US Government Accountability Office, A Glossary of Terms Used in the Federal Budget Process (GAO-05-734SP).</b> Appropriation, obligation, de-obligation and outlay.</div>
     <p class="pm-small mc-src" data-t="skip"><a href="https://www.gao.gov/products/gao-05-734sp" target="_blank" rel="noopener">https://www.gao.gov/products/gao-05-734sp</a></p>
-    <div class="note"><b>Code of Federal Regulations, 2 CFR 200.1 and 200.344.</b> Period of performance and closeout: the 120 days to pay and report, and the agency's effort to close a grant within a year.</div>
+    <div class="note"><b>Code of Federal Regulations, 2 CFR 200.1, 200.305 and 200.344.</b> Financial obligations of the recipient, subaward and subrecipient; payment in advance and by reimbursement; period of performance and closeout: the 120 days of the recipient and the 90 days of a subrecipient to pay and report, and the agency's effort to close a grant within a year.</div>
     <p class="pm-small mc-src" data-t="skip"><a href="https://www.ecfr.gov/current/title-2/section-200.344" target="_blank" rel="noopener">https://www.ecfr.gov/current/title-2/section-200.344</a></p>
     <div class="note"><b>Code of Federal Regulations, 2 CFR 200.516.</b> What an auditor must report as an audit finding.</div>
     <p class="pm-small mc-src" data-t="skip"><a href="https://www.ecfr.gov/current/title-2/section-200.516" target="_blank" rel="noopener">https://www.ecfr.gov/current/title-2/section-200.516</a></p>

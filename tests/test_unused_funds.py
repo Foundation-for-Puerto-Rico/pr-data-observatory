@@ -244,8 +244,13 @@ class Rebuilt(unittest.TestCase):
             for y in x["paid_by_year"]:
                 if y[2]:
                     self.assertIn(f">{y[2] / 1e6:,.1f}<", sec)
-        self.assertIn("the page builds no indicator from these balances", sec)
-        self.assertIn('href="#rebuilt"', self.page[:self.page.index('id="rebuilt"')])
+        # the conclusion of the five grants opens the page (review of 2026-12-01): it is in the hero, before the figures of section 1
+        hero = self.page[:self.page.index('id="agencies"')]
+        self.assertIn("The page builds no indicator from these balances", hero)
+        self.assertIn('href="#rebuilt"', hero)
+        self.assertIn("What it would take to know its real status:", sec)
+        self.assertEqual(sec.count("What it would take to know its real status:"), 5)
+
         low = re.sub(r"<[^>]+>", " ", sec).lower()
         for word in ("returned", "lost", "at risk", "wasted", "failed", "unused"):
             self.assertNotIn(word, low)
@@ -253,6 +258,28 @@ class Rebuilt(unittest.TestCase):
         for k, v in es.items():
             if "rebuilt" in k or "on record:" in k or "The record shows payments" in k:
                 self.assertNotEqual(k, v)
+
+    def test_the_share_in_the_lead_paragraph_is_the_balance_over_the_amount_committed(self):
+        """The lead paragraph once said 2% for 32%: a later loop reused the variable. The share is computed here from the data file."""
+        d = json.loads((ROOT / "site" / "data" / "unused_funds.json").read_text(encoding="utf-8"))["totals"]
+        share = round(100 * d["with_balance_unpaid"] / d["with_balance_obligated"])
+        lede = re.search(r'<p class="lede">(.*?)</p>', self.page, re.S).group(1)
+        self.assertIn(f"billion committed to them ({share}%)", lede)
+        self.assertGreater(share, 10)
+
+    def test_the_review_of_december_2026(self):
+        d = json.loads((ROOT / "site" / "data" / "unused_funds.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["apart"]["chip"]["listings"], ["93.767"])   # CHIP apart, as Medicaid
+        self.assertNotIn("93.767", [r[0] for r in d["listings"]])
+        tb = json.loads((ROOT / "site" / "data" / "taken_back.json").read_text(encoding="utf-8"))
+        self.assertEqual(tb["apart"]["reallocated"]["listings"][0][0], "10.557")   # WIC: recovered and reallocated each year by rule
+        self.assertNotIn("10.557", [r[0] for r in tb["listings"]])
+        self.assertEqual([r[0] for r in tb["apart"]["federal"]["listings"]], ["81.254"])   # the federal row is the Department of Energy alone, and the page says so
+        self.assertIn("This row holds only that program", self.page)
+        self.assertNotIn("the less likely its balance will still be paid", self.page)
+        self.assertIn("is a sign, not a confirmation", self.page)
+        self.assertIn("$1,000,000 for fiscal years that begin on or after October 1, 2024", self.page)
+        self.assertNotIn(">Accepted late<", self.page)
 
 
 if __name__ == "__main__":
