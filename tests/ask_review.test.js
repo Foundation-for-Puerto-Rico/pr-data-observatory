@@ -49,18 +49,48 @@ test('stop words and the other language: "estas zonas", "911 calls", "what is th
 
 test('a dataset shown in place of what was asked says so (and the request goes on the wishlist); weak stand-ins are "not available" with the nearest data', async () => {
   const APPROX = /aproximaci[oó]n|approximation/i;
-  for (const [q, lang] of [['air quality', 'en'], ['drug use', 'en'], ['valores de tasación del CRIM', 'es'], ['youth unemployment', 'en'], ['CDT en Ponce', 'es'], ['apagones de luz', 'es'], ['unemployment by month', 'en'], ['computer access', 'en']]) {
+  for (const [q, lang] of [['air quality', 'en'], ['drug use', 'en'], ['valores de tasación del CRIM', 'es'], ['youth unemployment', 'en'], ['CDT en Ponce', 'es'], ['apagones de luz', 'es'], ['unemployment by month', 'en'], ['computer access', 'en'], ['diabetes', 'es'], ['cancer', 'en'], ['enfermedades del corazón', 'es'], ['stroke', 'en'], ['alzheimer', 'es']]) {
     const o = await ask(q, lang); assert.ok(APPROX.test(o.text), q + ': ' + o.text.slice(0, 200)); assert.ok(shows(o).length, q + ': something on the map');
   }
   { const o = await ask('storm surge', 'en'); assert.ok(!o.data.includes('nri_eal_hurricane'), 'storm surge is not wind loss'); assert.ok(o.data.includes('exp_surge_cat3_pop'), 'storm surge: NOAA\'s surge maps (exposure series)'); assert.ok(!APPROX.test(o.text), 'storm surge: no longer an approximation'); }
   { const o = await ask('marejada ciclónica', 'es'); assert.ok(o.data.includes('exp_surge_cat3_pop'), 'marejada ciclónica: the surge maps'); }
   { const o = await ask('internet speed', 'en'); assert.ok(o.data.some(k => k.startsWith('bb_')), 'internet speed: the FCC speed tiers (broadband_series.json), not the survey stand-in'); assert.ok(!APPROX.test(o.text), 'internet speed: no longer an approximation'); }
-  for (const [q, lang] of [['electricity price', 'en'], ['ocupación hotelera', 'es'], ['building permits', 'en'], ['diabetes', 'es'], ['farmacias en Ponce', 'es'], ['salario mínimo', 'es']]) {
+  for (const [q, lang] of [['electricity price', 'en'], ['ocupación hotelera', 'es'], ['building permits', 'en'], ['asma', 'es'], ['obesity', 'en'], ['dengue', 'es'], ['farmacias en Ponce', 'es'], ['salario mínimo', 'es']]) {
     const o = await ask(q, lang); assert.strictEqual(o.intent, 'nodata', q); assert.ok(/m[aá]s cercano|nearest/i.test(o.text), q + ': the nearest data');
     assert.ok(!o.data.length, q + ': no stand-in shaded');
   }
   assert.strictEqual((await ask('farmacias en Ponce')).select, 'Ponce', 'the place is still selected');
   const e = envOf('en'); await e.answer('electricity price'); assert.ok(e.chat.chWish().some(x => x.q === 'electricity price'), 'on the wishlist');
+});
+
+test('health (decision 114): deaths by municipio answer what the observatory holds, and a button leads to the island\'s figures on the Health conditions page', async () => {
+  const page = (o) => o.actions.filter(l => /Condiciones de salud|Health conditions|Cáncer por tipo|Cancer by type|De qué muere|What people die of|Muertes por corazón|Heart and stroke deaths/.test(l));
+  for (const [q, lang, key] of [['diabetes', 'es', 'deaths_diabetes_rate'], ['¿cuántas personas tienen diabetes en Ponce?', 'es', 'deaths_diabetes_rate'], ['cancer', 'en', 'deaths_cancer_rate'],
+    ['heart disease', 'en', 'hd_deaths'], ['derrame cerebral', 'es', 'stroke_deaths'], ['kidney disease', 'en', 'deaths_kidney_rate'], ['EPOC', 'es', 'deaths_lung_rate']]) {
+    const o = await ask(q, lang);
+    assert.ok(o.data.includes(key), q + ': ' + o.data.join(','));
+    assert.ok(/aproximaci[oó]n|approximation/i.test(o.text), q + ': labeled as an approximation');
+    assert.ok(/ninguna fuente abierta|no open source/i.test(o.text), q + ': says no source gives the number of people by municipio');
+    assert.strictEqual(page(o).length, 1, q + ': one button to the page (' + o.actions.join(' | ') + ')');
+  }
+  for (const [q, lang] of [['mortalidad', 'es'], ['causes of death', 'en'], ['¿de qué muere la gente?', 'es']]) {
+    const o = await ask(q, lang);
+    assert.ok(o.data.some(k => k.startsWith('deaths_all')), q + ': ' + o.data.join(','));
+    assert.ok(!/aproximaci[oó]n|approximation/i.test(o.text), q + ': the deaths are the data asked for');
+  }
+  for (const [q, lang] of [['asma', 'es'], ['high blood pressure', 'en'], ['obesidad', 'es']]) {
+    const o = await ask(q, lang);
+    assert.strictEqual(o.intent, 'nodata', q);
+    assert.ok(!o.data.length, q + ': nothing shaded in its place');
+    assert.ok(/Puerto Rico en conjunto|Puerto Rico as a whole/.test(o.text), q + ': says the island has the figure');
+    assert.strictEqual(page(o).length, 1, q + ': the button to the page');
+  }
+  const d = await ask('dengue', 'es');
+  assert.strictEqual(d.intent, 'nodata');
+  assert.strictEqual(page(d).length, 0, 'dengue is not on the page');
+  for (const q of ['muertes en la carretera', 'asesinatos']) { const o = await ask(q, 'es'); assert.ok(!o.data.some(k => k.startsWith('deaths_')), q + ': not the deaths by cause (' + o.data.join(',') + ')'); }
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'site', 'health-conditions.html'), 'utf8');
+  for (const id of ['all', 'deaths', 'causes', 'cancer']) assert.ok(src.includes(`id="${id}"`), 'the page has the section #' + id);
 });
 
 test('barrio estimates: unreliable ones are marked, and the first ones that are not distinguishable from the first say so', async () => {
