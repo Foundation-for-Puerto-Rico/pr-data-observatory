@@ -14531,5 +14531,112 @@
   "case_sensitive": true,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "spatial-smoothing",
+  "term": "Spatial smoothing",
+  "term_es": "Suavizado espacial",
+  "plain": "A way to steady the rate of a place with few people or few events by borrowing information from the neighbouring places. The rate is more reliable and less its own: neighbours look more alike.",
+  "plain_es": "Una forma de estabilizar la tasa de un lugar con poca gente o pocos eventos tomando información de los lugares vecinos. La tasa es más confiable y menos propia: los vecinos se parecen más.",
+  "source": {
+   "name": "CDC, Atlas of Heart Disease and Stroke: Statistical Methods (spatial smoothing)",
+   "url": "https://www.cdc.gov/heart-disease-stroke-atlas/statistical-methods/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "spatial smoothing",
+    "spatially smoothed",
+    "smoothed rate",
+    "smoothed rates"
+   ],
+   "es": [
+    "suavizado espacial",
+    "suavizada espacialmente",
+    "suavizadas espacialmente",
+    "tasa suavizada",
+    "tasas suavizadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "heart_stroke.hd_deaths"
+  ]
+ },
+ {
+  "id": "underlying-cause-of-death",
+  "term": "Underlying cause of death",
+  "term_es": "Causa básica de muerte",
+  "plain": "The disease or injury that started the chain of events leading to a death, as written on the death certificate. Each death has one, and death statistics by cause count it.",
+  "plain_es": "La enfermedad o lesión que inició la cadena de eventos que llevó a la muerte, según el certificado de defunción. Cada muerte tiene una, y las estadísticas de muertes por causa la cuentan.",
+  "source": {
+   "name": "CDC WONDER, Underlying Cause of Death (the World Health Organization's definition)",
+   "url": "https://wonder.cdc.gov/wonder/help/ucd.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "underlying cause of death",
+    "underlying cause"
+   ],
+   "es": [
+    "causa básica de muerte",
+    "causa básica"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "stroke",
+  "term": "Stroke",
+  "term_es": "Derrame cerebral",
+  "expansion_es": "Accidente cerebrovascular",
+  "plain": "Damage to part of the brain when something blocks its blood supply or a blood vessel in the brain bursts.",
+  "plain_es": "Daño a una parte del cerebro cuando algo bloquea el paso de la sangre hacia ella o cuando un vaso sanguíneo del cerebro se rompe.",
+  "source": {
+   "name": "CDC, About Stroke",
+   "url": "https://www.cdc.gov/stroke/about/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "stroke"
+   ],
+   "es": [
+    "derrame cerebral",
+    "accidente cerebrovascular"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "heart-disease",
+  "term": "Heart disease",
+  "term_es": "Enfermedades del corazón",
+  "plain": "Several kinds of heart conditions. The most common is coronary artery disease, which reduces the flow of blood to the heart and can cause a heart attack.",
+  "plain_es": "Varios tipos de condiciones del corazón. La más común es la enfermedad de las arterias coronarias, que reduce el paso de la sangre al corazón y puede causar un ataque al corazón.",
+  "source": {
+   "name": "CDC, About Heart Disease",
+   "url": "https://www.cdc.gov/heart-disease/about/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "heart disease"
+   ],
+   "es": [
+    "enfermedades del corazón",
+    "enfermedad del corazón"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
  }
 ]

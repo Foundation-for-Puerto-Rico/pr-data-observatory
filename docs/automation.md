@@ -172,6 +172,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | US Drought Monitor, Puerto Rico | every 7 days | — | automatic | when the checks pass |
 | CMS NPPES monthly full file | every 30 days | — | by hand (local) | after a person reviews it |
 | CDC BRFSS prevalence data | every 30 days | Aug, Sep, Oct | by hand (local) | after a person reviews it |
+| CDC heart disease and stroke death rates by county | every 30 days | Jun, Jul, Aug | by hand (local) | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.

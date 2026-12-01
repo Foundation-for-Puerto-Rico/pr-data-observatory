@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,grid_on,grid_view,groups,home_work,hourglass_bottom,info,light_mode,lightbulb,map,menu_book,monitor_heart,open_in_new,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,favorite,grid_on,grid_view,groups,home_work,hourglass_bottom,info,light_mode,lightbulb,map,menu_book,monitor_heart,open_in_new,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=65">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/health_conditions.css?v=1">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=63" data-page="healthconditions"></script>
+<script src="js/i18n.js?v=64" data-page="healthconditions"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -39,7 +39,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="healthconditions"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">Now</a><a href="#all">All conditions</a><a href="#trend">Over time</a><a href="#who">Who</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#now">Now</a><a href="#all">All conditions</a><a href="#trend">Over time</a><a href="#who">Who</a><a href="#deaths">Deaths</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -50,7 +50,7 @@
     <h1>Health conditions in Puerto Rico: how many adults live with each one</h1>
     <p class="lede">The share of adults in Puerto Rico who report each of 15 chronic conditions and risk factors, every year from 2011 to 2025, beside the median US state. The figures come from the federal health survey that Puerto Rico's Department of Health carries out with the Centers for Disease Control and Prevention (CDC).</p>
     <p class="pm-p" id="hcNow" data-t="skip" aria-live="polite"></p>
-    <div class="note caution"><b>Read with care.</b> These figures are for Puerto Rico as a whole. No open source gives them for each municipio, and the observatory does not estimate them. They come from a telephone survey of adults, so each share has a range the true figure is likely in, and they count what a doctor has told the person: illness nobody has diagnosed is not in them.</div>
+    <div class="note caution"><b>Read with care.</b> The survey's figures, in sections 1 to 3, are for Puerto Rico as a whole. No open source gives them for each municipio, and the observatory does not estimate them. They come from a telephone survey of adults, so each share has a range the true figure is likely in, and they count what a doctor has told the person: illness nobody has diagnosed is not in them.</div>
   </section>
 
   <section class="block" id="all">
@@ -77,12 +77,26 @@
     <p class="pm-small">A group with too few answers has no figure. The ranges are wider here than for Puerto Rico as a whole, because each group has fewer people in the survey. When the ranges of two groups overlap, the difference between them may be chance.</p>
   </section>
 
+  <section class="block" id="deaths">
+    <h2><span class="ms-icon" aria-hidden="true">favorite</span>4 · Deaths from heart disease and stroke, by municipio</h2>
+    <p class="pm-p">For deaths, CDC publishes a figure for each of the 78 municipios: the deaths from heart disease and from stroke each year for every 100,000 residents aged 35 and over, age-adjusted and averaged over three years.</p>
+    <div class="pm-controls" id="hdControls" data-t="skip"></div>
+    <p class="pm-p" id="hdRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="hdMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="hdLegend" data-t="skip"></p>
+    <p class="pm-small">A color stands for the same rate in every three-year period, so the map can be compared across them. Point at or tap a municipio for its rate.</p>
+    <p class="pm-small"><a id="hdOpen" href="index.html#e=hd_deaths.f">Open it on the main map</a></p>
+    <details class="hc-more"><summary>See the 78 municipios as a table</summary><div class="card pm-tablebox" id="hdTable" data-t="skip"></div></details>
+    <div class="note caution"><b>How to read the rates.</b> The rate of a municipio is spatially smoothed by CDC: it borrows from the neighbouring municipios, which steadies the places with few deaths and makes neighbours look more alike. The figures count the underlying cause of death written on the death certificate, so a death certified with another cause, such as diabetes, is not counted here. The three-year periods overlap: compare periods three years apart.</div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>The survey.</b> The Behavioral Risk Factor Surveillance System (BRFSS) asks adults aged 18 and over, by telephone, about their health. Each state and territory runs its own every year with CDC; in Puerto Rico the Department of Health does. People living in institutions, such as nursing homes, are not surveyed.</div>
     <div class="note"><b>The share and its range.</b> Each figure is the share of adults who gave the answer, weighted by CDC to represent all adults. The range is CDC's 95% confidence interval: the survey reaches a few thousand people, so the true share is likely inside it. A change from one year to the next that stays inside the range may be chance.</div>
     <div class="note"><b>The median US state.</b> Half of the 50 states and the District of Columbia have a higher share and half a lower one. For the figures as surveyed it is CDC's own median; for the age-adjusted figures the observatory takes the median of CDC's state values. Age-adjusted figures use the 2000 US standard population.</div>
-    <div class="note"><b>What the figures leave out.</b> No figure exists for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.</div>
+    <div class="note"><b>The death rates.</b> Section 4 uses CDC's Interactive Atlas of Heart Disease and Stroke: deaths of residents by the underlying cause on the death certificate (heart disease, ICD-10 codes I00 to I09, I11, I13 and I20 to I51; stroke, I60 to I69), from the National Vital Statistics System. Each rate is for adults aged 35 and over, averaged over three years and age-adjusted to the 2000 US standard population. Municipio rates are smoothed with a Local Empirical Bayes method; Puerto Rico's and the United States' are not. CDC publishes no period ending in 2022.</div>
+    <div class="note"><b>What the figures leave out.</b> The survey gives no figure for a municipio or a region: the survey's public data has none, and spreading the island's figures over municipios would draw a pattern nobody measured. The survey does not count undiagnosed illness or children, and does not say how severe a condition is.</div>
   </section>
 
   <section class="block" id="sources">
@@ -96,6 +110,7 @@
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/health_page.js?v=1"></script>
-<script src="js/chatboot.js?v=62"></script>
+<script src="js/health_deaths.js?v=1"></script>
+<script src="js/chatboot.js?v=63"></script>
 </body>
 </html>

@@ -6324,6 +6324,36 @@
    "note": "The data of the Knowledge Area page health-conditions.html, which loads it (health_conditions.py; HANDOFF decision 114, step 1; docs/health-conditions.md). For each indicator: Puerto Rico's crude share of adults by year with CDC's 95% confidence interval and the number of respondents who gave the answer, the median of the 50 states and DC, the age-adjusted shares of both, and the latest year's shares by sex, age, household income and education. A share CDC suppresses stays empty. Puerto Rico as a whole: the survey's public data has no municipio."
   },
   {
+   "id": "heart_stroke_series",
+   "file": "heart_stroke_series.json",
+   "title": {
+    "en": "Deaths from heart disease and stroke per 100,000 adults aged 35 and over, by municipio (CDC, 3-year averages)",
+    "es": "Muertes por enfermedades del corazón y derrame cerebral por cada 100,000 adultos de 35 años o más, por municipio (CDC, promedios de 3 años)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2016,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "cdc_dhdsp"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "6 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 2; heart_stroke.py): age-adjusted deaths from heart disease and from stroke for each 100,000 adults aged 35 and over, for both sexes, men and women, in 8 3-year windows labeled by their last year (2016 is 2014-2016; 2024 is 2022-2024; CDC publishes no window ending in 2022). Municipio rates are CDC's spatially smoothed rates; Puerto Rico's is not smoothed. notes.nation holds the US rates for the page. docs/heart-stroke-deaths.md."
+  },
+  {
    "id": "reservoir_history",
    "file": "reservoir_history.json",
    "title": {
