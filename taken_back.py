@@ -42,11 +42,13 @@ MOVE_DAYS = 31
 APART = {
     "estimates": {"why": "Programs that pay a share of whatever the costs turn out to be: each grant is an estimate that is lowered or raised to the actual costs",
                   "listings": ["93.778", "93.767", "93.658", "93.659", "93.563", "10.553", "10.555", "10.558", "10.559", "10.542"]},
+    "reallocated": {"why": "WIC: under its rule (7 CFR 246.16(a)(5) and (e)) the federal government recovers each year the money a State agency did not use and reallocates it to other State agencies, so a reduction is part of how the program works; the record does not say this of each reduction",
+                    "listings": ["10.557"]},
     "highways": {"why": "Highway project agreements: money released when a project closes goes back to the highway balance of Puerto Rico and can be used on another project",
                  "listings": ["20.205"]},
     "disaster": {"why": "Disaster programs, whose projects are re-versioned many times; FEMA Public Assistance is counted by project on the Public spending page",
                  "listings": ["97.036", "97.039", "97.050", "14.228"]},
-    "federal": {"why": "Money the federal government withdrew by its own decision in 2025: the Department of Energy redirected the solar funds of the Puerto Rico Energy Resilience Fund, and the Environmental Protection Agency terminated Solar for All and canceled the Community Change Grants",
+    "federal": {"why": "Money the federal government withdrew by its own decision in 2025: the Department of Energy redirected the solar funds of the Puerto Rico Energy Resilience Fund. The programs the Environmental Protection Agency ended in 2025 (Solar for All, Community Change Grants) are listed too, but the record read shows no reduction on them: their amounts appear as balances in unused_funds.json",
                 "listings": ["81.254", "66.959", "66.616"]},
 }
 log = hs.log
