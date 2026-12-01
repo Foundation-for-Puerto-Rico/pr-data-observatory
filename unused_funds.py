@@ -46,10 +46,14 @@ UA = hs.UA
 FIRST_YEAR = 2020
 FIELDS = ["Award ID", "Award Amount", "Total Outlays", "CFDA Number", "End Date", "Awarding Agency", "Start Date"]   # no recipient field: recipients are not read
 EXCLUDE = {"97.036": "FEMA Public Assistance: USAspending's awards do not follow the projects; counted by project stage from OpenFEMA"}
-# Programs shown in their own lines and never added to the others, each for a reason that holds for the whole program (review of 2026-11-19).
+# Programs shown in their own lines and never added to the others, each for a reason that holds for the whole program (review of 2026-11-19;
+# CHIP added after the review of 2026-12-01, on what the award rebuilt one by one showed).
 APART = {
     "medicaid": {"why": "Medicaid: its ended awards show billions unpaid, more likely a gap in what USAspending reports as paid than money not paid",
                  "listings": ["93.778"]},
+    "chip": {"why": "The Children's Health Insurance Program pays a share of actual costs, as Medicaid does, so each award is an estimate settled afterwards; in the award rebuilt one by one "
+                    "(docs/analysis/unused-funds-2026-11/rebuild_awards.py) USAspending has no payment for the award's own fiscal years: the payments on record begin after its period",
+             "listings": ["93.767"]},
     "carryover": {"why": "A program whose money stays available without a deadline: a State or territory may carry unspent TANF funds forward to later years (42 U.S.C. 604(e)), so a balance after the end date is not money left behind",
                   "listings": ["93.558"]},
     "federal": {"why": "Programs the federal government ended: the Environmental Protection Agency terminated Solar for All on 2025-08-07 and canceled the Community Change Grants in 2025, so their balances are a federal decision, not unspent money",

@@ -36,7 +36,8 @@ API = "https://api.usaspending.gov/api/v2/"
 YEARS = range(2020, 2025)
 PAGES = 3      # the 300 largest grants of each signing year are enough to find the largest balances
 N = 5
-LEFT_OUT = set(U.EXCLUDE) | {c for v in U.APART.values() for c in v["listings"]}
+APART_AFTER = {"93.767"}   # set apart on 2026-12-01 because of what this rebuild showed: it stays among the grants rebuilt
+LEFT_OUT = (set(U.EXCLUDE) | {c for v in U.APART.values() for c in v["listings"]}) - APART_AFTER
 
 
 def call(path, body, name, offline):

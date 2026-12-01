@@ -117,6 +117,14 @@ class Page(unittest.TestCase):
         same = [k for k, v in es.items() if k != "_about" and v == k]
         self.assertEqual(same, [], "every string has Spanish")
 
+    def test_the_review_of_december_2026(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for gone in ("little has been delivered", "as a refund", "is obligated twice", "Only now is the money spent", "No one reports it in open data", "A service is paid as it is given"):
+            self.assertNotIn(gone, page, gone)
+        for here in ("it is a reimbursement", "Some programs pay in advance", "a subrecipient has 90 days", "is a subrecipient", "It is not the day the grant closes", "A de-obligation can also come earlier",
+                     "It is not necessarily the cash the Treasury has paid", "do not let anyone check, in a systematic way"):
+            self.assertIn(here, page, here)
+
 
 if __name__ == "__main__":
     unittest.main()
