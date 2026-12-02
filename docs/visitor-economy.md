@@ -81,20 +81,37 @@ Run it after the model's final monthly run (the 10th). The model also runs on th
 
 ## Connecting the refresh
 
-Until the steps below are done, a staff member runs the script each month. To make the refresh automatic:
+The automatic refresh is the unit `visitor_economy` of `refresh/sources.json`. The daily freshness check (`freshness.yml`) counts a new month for the source
+`fpr_vep` on the 11th, the day after the model's final monthly run, and starts `rebuild.yml` with that unit. The rebuild runs `python visitor_economy.py`; if
+the data changed, it opens a pull request that waits for a person (`review: "human"`), because a new month changes the headline figures. To run it at any
+time: **Actions**, **Rebuild a data source**, **Run workflow**, unit `visitor_economy`.
 
-1. **An identity for the refresh.** An app registration (service principal) in FPR's Microsoft Entra tenant, with no other permissions.
-2. **Fabric tenant settings** (a Fabric administrator): allow service principals to use Fabric and Power BI APIs, and allow the "Dataset Execute Queries REST
-   API", for a security group that holds that identity.
-3. **Access to the results only.** Share two semantic models with the identity (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS".
-   Do not add it to the workspace, and do not share "Hotel Pricing Model": it holds the hotel rate tables. The room inventory the page shows
-   (`gold_prtc_hotels`) is exposed in "VEP Final Output Model" for this reason. Because
-   the model is Direct Lake, bind it to a fixed-identity connection so the identity needs no access to the lakehouse.
-4. **Secrets in this repository** (GitHub Actions): `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID`, `FABRIC_CLIENT_SECRET`, and the variables `FABRIC_WORKSPACE_ID`,
-   `FABRIC_DATASET_ID` and `FABRIC_DATASET_AIR_ID`.
-5. **The schedule.** Move the source `fpr_vep` in `refresh/sources.json` from `static` to a unit with `where: "ci"`, add the unit to `rebuild.yml`, and pass the
-   secrets to that unit only. The pull request the refresh opens waits for a person (`review: "human"`): a new month changes the headline figures.
-6. **The capacity.** The Fabric capacity must be running when the refresh runs. If it is paused, the script keeps the old file and the page does not change.
+What it needs, and where each part stands (2026-12-02):
+
+1. **An identity for the refresh.** Done: an app registration (service principal) in FPR's Microsoft Entra tenant, with no other permissions. Its secret
+   is kept in FPR's Azure Key Vault and expires on 2027-12-02; renew it before then and update the GitHub secret.
+2. **Fabric tenant settings** (a Fabric administrator). Pending: allow service principals to use Fabric and Power BI public APIs, and allow the "Dataset
+   Execute Queries REST API", for the security group that holds the identity. Until then the identity signs in, but every query answers 404.
+3. **Access to the results only.** Share two semantic models with that group (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS". Do not
+   add it to the workspace, and do not share "Hotel Pricing Model": it holds the hotel rate tables. The room inventory the page shows (`gold_prtc_hotels`)
+   is exposed in "VEP Final Output Model" for this reason. If a query fails because the models are Direct Lake, bind them to a fixed-identity connection
+   so the identity needs no access to the lakehouse (this changes the live models: the workspace owner decides).
+4. **Secrets and variables in this repository** (**Settings**, **Secrets and variables**, **Actions**). Pending, a repository admin:
+   - Secrets: `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID`, `FABRIC_CLIENT_SECRET` (the value from the Key Vault; never in a file or a commit).
+   - Variables: `FABRIC_WORKSPACE_ID`, `FABRIC_DATASET_ID` ("VEP Final Output Model") and, optional, `FABRIC_DATASET_AIR_ID` ("Passenger Data - BTS").
+     Without the optional one, the air file is left as it is.
+
+   `rebuild.yml` passes them to this unit only.
+5. **The schedule.** Done: `fpr_vep` is checked daily and turns with the month on the 11th (`probe` `calendar`, `from_day` 11). The Tourism Company's room
+   inventory (`prtc_room_inventory`) follows it.
+6. **The capacity.** The Fabric capacity must be running when the refresh runs.
+
+When Fabric cannot be read (no secrets yet, the tenant settings off, the capacity paused), the script keeps the published files and exits 0, so the page
+never goes blank. On GitHub Actions it says why as a warning on the run and in its summary, and the rebuild ends with "Nothing to publish". A 401, 403 or
+404 from Fabric adds a hint about steps 2 and 3.
+
+The first run after steps 2 and 4: start the rebuild by hand and read its summary. If it publishes, review the pull request against the model's "VE Output"
+report.
 
 ## Reading the figures
 

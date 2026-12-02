@@ -203,7 +203,9 @@ def probe(src, http, today=None, last=None):
         if p["rule"] == "quarter":
             return f"{today.year}-Q{(today.month - 1) // 3 + 1}"
         if p["rule"] == "month":   # a monthly rebuild of a source that changes every day (reservoir levels)
-            return f"{today.year}-{today.month:02d}"
+            # "from_day": the month turns on that day, not on the 1st (FPR's VEP model has its final monthly run on the 10th, so it reads from the 11th)
+            m = today if today.day >= p.get("from_day", 1) else today.replace(day=1) - timedelta(days=1)
+            return f"{m.year}-{m.month:02d}"
         if p["rule"] == "summer":   # the last complete summer (June to September), complete once October has begun: the window of surface heat, vegetation and night heat (heat.py, vegetation.py, ecostress.py)
             return f"summer-{today.year if today.month >= 10 else today.year - 1}"
         if p["rule"] == "fiscal-year-final":   # a federal fiscal year (October to September) counts as final from 15 November
@@ -353,7 +355,8 @@ def doc_table(schedule):
     L = ["| Source | Checked | Daily in | Rebuilt | Merged |", "|---|---|---|---|---|"]
     for s in schedule["sources"]:
         u = schedule["units"][s["unit"]]
-        every = "with the schools" if s["probe"]["kind"] == "follows" else ("daily" if s["every_days"] == 1 else f"every {s['every_days']} days")
+        every = (f"with {s['probe'].get('with', 'the schools')}" if s["probe"]["kind"] == "follows"
+                 else ("daily" if s["every_days"] == 1 else f"every {s['every_days']} days"))
         hot = "all year" if len(s["hot_months"]) == 12 else ", ".join(names[m] for m in s["hot_months"]) or "—"
         rebuilt = where[u["where"]] + (" after a code edit" if s.get("code_edit") else "")
         merged = "when the checks pass" if s["review"] == "auto" and u["where"] in ("ci", "nightly") and not s.get("code_edit") else "after a person reviews it"

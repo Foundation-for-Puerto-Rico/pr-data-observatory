@@ -225,6 +225,40 @@ class Limits(unittest.TestCase):
             self.assertEqual(V.main([]), 0)
         self.assertEqual(FILE.read_bytes(), before)
 
+    def test_on_github_actions_a_kept_file_is_a_warning_in_the_run(self):
+        import tempfile, io, contextlib
+        with tempfile.TemporaryDirectory() as d:
+            summary = os.path.join(d, "summary.md")
+            env = {"GITHUB_ACTIONS": "true", "GITHUB_STEP_SUMMARY": summary}
+            out = io.StringIO()
+            with mock.patch.dict(os.environ, env, clear=True), contextlib.redirect_stdout(out):
+                V.tell("Fabric not read (visitor_economy: HTTP Error 404: Not Found); keeping visitor_economy.json")
+                V.tell("Fabric not read (sign-in failed: HTTP Error 401: Unauthorized); keeping visitor_economy.json")
+                V.tell("air arrivals not read (FABRIC_DATASET_AIR_ID is not set); keeping visitor_air.json", "notice")
+            lines = out.getvalue().splitlines()
+            self.assertTrue(lines[1].startswith("::warning title=Visitor economy::") and "tenant settings" in lines[1], "a 404 points to the Fabric settings")
+            self.assertNotIn("tenant settings", lines[3], "a refused sign-in is the secret, not the tenant")
+            self.assertTrue(lines[5].startswith("::notice "))
+            self.assertIn("HTTP Error 404", open(summary, encoding="utf-8").read())
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {}, clear=True), contextlib.redirect_stdout(out):
+            V.tell("Fabric not read (x); keeping visitor_economy.json")
+        self.assertNotIn("::", out.getvalue(), "no annotations outside GitHub Actions")
+
+    def test_the_refresh_passes_the_fabric_secrets_to_this_unit_only(self):
+        wf = (ROOT / ".github" / "workflows" / "rebuild.yml").read_text(encoding="utf-8")
+        for k in ("FABRIC_TENANT_ID", "FABRIC_CLIENT_ID", "FABRIC_CLIENT_SECRET"):
+            self.assertIn("%s: ${{ inputs.unit == 'visitor_economy' && secrets.%s || '' }}" % (k, k), wf)
+        for k in ("FABRIC_WORKSPACE_ID", "FABRIC_DATASET_ID", "FABRIC_DATASET_AIR_ID"):
+            self.assertIn("%s: ${{ inputs.unit == 'visitor_economy' && vars.%s || '' }}" % (k, k), wf)
+        self.assertNotIn("FABRIC_DATASET_LODGING_ID", wf, "the refresh never reads Hotel Pricing Model, which holds the rate tables")
+        sched = json.loads((ROOT / "refresh" / "sources.json").read_text(encoding="utf-8"))
+        unit = sched["units"]["visitor_economy"]
+        self.assertEqual(unit["runs"], ["python visitor_economy.py"])
+        self.assertIn("read", unit["ignore"], "the day of the run is not a change of the data")
+        vep = next(s for s in sched["sources"] if s["id"] == "fpr_vep")
+        self.assertEqual((vep["unit"], vep["review"]), ("visitor_economy", "human"), "a new month changes the headline figures")
+
     def test_no_workspace_id_in_the_script(self):
         src = (ROOT / "visitor_economy.py").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", src), "no workspace or dataset id in the public repository")
