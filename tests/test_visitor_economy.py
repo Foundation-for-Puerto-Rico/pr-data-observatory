@@ -205,6 +205,7 @@ class Limits(unittest.TestCase):
         for t in V.ALLOWED:
             self.assertFalse(t.startswith(("bronze_", "silver_", "fact_", "dim_", "map_")), t)
         self.assertEqual(sorted(V.QUERIES), ["air_arrivals", "endorsed_lodging"], "the two public sources read from other models, each with one fixed query")
+        self.assertEqual(V.QUERIES["endorsed_lodging"][0], "FABRIC_DATASET_ID", "the room inventory comes from VEP Final Output Model, never from Hotel Pricing Model")
         for env, dax in V.QUERIES.values():
             for word in ("rate", "CARRIER", "xotelo", "address"):
                 self.assertNotIn(word, dax, "no airline, rate or address is asked for")
