@@ -536,6 +536,22 @@
    ],
    "where": "local",
    "why": "A new five-year period changes the figures of the Health conditions page, which a person reads before they are published."
+  },
+  "visitor_economy": {
+   "how": "python visitor_economy.py (needs the service principal FABRIC_TENANT_ID, FABRIC_CLIENT_ID and FABRIC_CLIENT_SECRET and the variables FABRIC_WORKSPACE_ID, FABRIC_DATASET_ID and, optional, FABRIC_DATASET_AIR_ID; docs/visitor-economy.md, 'Connecting the refresh'). If Fabric cannot be read, it keeps the files and the run says why.",
+   "runs": [
+    "python visitor_economy.py"
+   ],
+   "files": [
+    "visitor_economy.json",
+    "visitor_air.json",
+    "visitor_lodging.json"
+   ],
+   "where": "ci",
+   "ignore": [
+    "read"
+   ],
+   "why_ignore": "read is the day the script ran, not a date of the data."
   }
  },
  "sources": [
@@ -2142,6 +2158,34 @@
    "unit": "cancer_types",
    "review": "human",
    "note": "The five-year period named in Puerto Rico's incidence table. The site moves to a new period once a year."
+  },
+  {
+   "id": "fpr_vep",
+   "name": "FPR Visitor Economy Performance model (Microsoft Fabric)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "month",
+    "from_day": 11
+   },
+   "every_days": 1,
+   "hot_months": [],
+   "unit": "visitor_economy",
+   "review": "human",
+   "note": "FPR's own model, behind a sign-in: no public address to probe, so the check turns with the month on the 11th, the day after the model's final monthly run. The rebuild signs in with a service principal (docs/visitor-economy.md, 'Connecting the refresh'); until Fabric lets it query the models, or while the capacity is paused, the run keeps the published files and says why. A new month changes the headline figures, so a person reviews it."
+  },
+  {
+   "id": "prtc_room_inventory",
+   "name": "Puerto Rico Tourism Company room inventory (through FPR's VEP model)",
+   "probe": {
+    "kind": "follows",
+    "source": "fpr_vep",
+    "with": "the VEP model"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "visitor_economy",
+   "review": "human",
+   "note": "Read with the VEP model, which keeps a copy of the Tourism Company's PDF (table gold_prtc_hotels); it is rebuilt with fpr_vep."
   }
  ],
  "static": [
@@ -2340,14 +2384,6 @@
   {
    "id": "pr_death_records",
    "why": "The public file of registered deaths was last updated in January 2023 (deaths to November 2022). Look at datos.estadisticas.pr/dataset/defunciones-registradas by hand for a newer file; its server's certificate chain is incomplete, so the scheduled check cannot read it. Rebuild by hand: python deaths_cause.py --refresh."
-  },
-  {
-   "id": "fpr_vep",
-   "why": "FPR's own model in Microsoft Fabric, behind a sign-in: no public address to probe. Until the refresh has a service principal (docs/visitor-economy.md, 'Connecting the refresh'), a staff member signed in to the Fabric CLI runs python visitor_economy.py after the model's final run on the 10th of each month."
-  },
-  {
-   "id": "prtc_room_inventory",
-   "why": "Read through FPR's model in Microsoft Fabric, which keeps a copy of the Tourism Company's PDF (docs/visitor-economy.md): it is refreshed with python visitor_economy.py, like fpr_vep."
   }
  ]
 }

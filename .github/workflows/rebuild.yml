@@ -10,7 +10,7 @@ on:
       unit:
         description: "What to rebuild"
         type: choice
-        options: [medicare, infrastructure, environment, health, gateways, facilities, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, broadband, spending, oz, transit_links, traffic, crashes, energy, inventories, credit, drought]
+        options: [medicare, infrastructure, environment, health, gateways, facilities, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, broadband, spending, oz, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy]
       sources:
         description: "The sources with a new release, comma-separated (they decide whether a person must review)"
         type: string
@@ -110,6 +110,16 @@ jobs:
           FIRMS_MAP_KEY: ${{ inputs.unit == 'fires' && secrets.FIRMS_MAP_KEY || '' }}   # HANDOFF decision 91: NASA FIRMS's MAP_KEY, for the last 12 months of fire detections (docs/fires.md)
           FCC_BDC_USERNAME: ${{ inputs.unit == 'broadband' && secrets.FCC_BDC_USERNAME || '' }}   # HANDOFF decision 94: FPR's FCC account, for the broadband build only (docs/broadband.md)
           FCC_BDC_HASH: ${{ inputs.unit == 'broadband' && secrets.FCC_BDC_HASH || '' }}
+          # FPR's VEP model in Microsoft Fabric, for the visitor economy build only (docs/visitor-economy.md, 'Connecting the refresh'): the service principal
+          # of the refresh as three secrets, and the workspace and semantic model ids as repository variables. Without them, or while Fabric refuses the
+          # identity, visitor_economy.py keeps the published files, warns in the run, and the rebuild finds nothing to publish. An unset FABRIC_DATASET_AIR_ID
+          # ("Passenger Data - BTS") leaves the air file as it is.
+          FABRIC_TENANT_ID: ${{ inputs.unit == 'visitor_economy' && secrets.FABRIC_TENANT_ID || '' }}
+          FABRIC_CLIENT_ID: ${{ inputs.unit == 'visitor_economy' && secrets.FABRIC_CLIENT_ID || '' }}
+          FABRIC_CLIENT_SECRET: ${{ inputs.unit == 'visitor_economy' && secrets.FABRIC_CLIENT_SECRET || '' }}
+          FABRIC_WORKSPACE_ID: ${{ inputs.unit == 'visitor_economy' && vars.FABRIC_WORKSPACE_ID || '' }}
+          FABRIC_DATASET_ID: ${{ inputs.unit == 'visitor_economy' && vars.FABRIC_DATASET_ID || '' }}
+          FABRIC_DATASET_AIR_ID: ${{ inputs.unit == 'visitor_economy' && vars.FABRIC_DATASET_AIR_ID || '' }}
         run: |
           python - <<'PY' > .rebuild.sh
           import json, os

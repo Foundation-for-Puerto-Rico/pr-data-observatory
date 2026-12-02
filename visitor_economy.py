@@ -244,6 +244,24 @@ def make_reader():
     return read
 
 
+def tell(msg, level='warning'):
+    """Print why Fabric was not read; on GitHub Actions also as an annotation
+    and in the run summary, so a refresh that kept the old files says so."""
+    print('visitor_economy: ' + msg)
+    if not os.environ.get('GITHUB_ACTIONS'):
+        return
+    if 'sign-in failed' not in msg and re.search(r'HTTP Error 40[134]', msg):
+        msg += (' (Fabric refused the identity: are the tenant settings for '
+                'service principals and the Execute Queries REST API on for '
+                'its group, and does the group have Read and Build on the '
+                'semantic model? docs/visitor-economy.md)')
+    print('::%s title=Visitor economy::%s' % (level, msg))
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        with open(summary, 'a', encoding='utf-8') as f:
+            f.write('Visitor economy: %s\n\n' % msg)
+
+
 # ---------- shaping ----------
 
 def num(txt):
@@ -560,8 +578,8 @@ def main(argv=None):
         read = make_reader()
         out = build(read, args.include_held)
     except Unreachable as e:
-        print('visitor_economy: Fabric not read (%s); keeping %s'
-              % (e, os.path.basename(args.out)))
+        tell('Fabric not read (%s); keeping %s'
+             % (e, os.path.basename(args.out)))
         return 0
     check(out)
     write(args.out, out)
@@ -574,8 +592,9 @@ def main(argv=None):
             try:
                 extra = make(read)
             except Unreachable as e:
-                print('visitor_economy: %s not read (%s); keeping %s'
-                      % (name, e, os.path.basename(path)))
+                tell('%s not read (%s); keeping %s'
+                     % (name, e, os.path.basename(path)),
+                     'notice' if 'is not set' in str(e) else 'warning')
                 continue
             test(extra)
             write(path, extra)
