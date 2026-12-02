@@ -2344,6 +2344,10 @@
   {
    "id": "fpr_vep",
    "why": "FPR's own model in Microsoft Fabric, behind a sign-in: no public address to probe. Until the refresh has a service principal (docs/visitor-economy.md, 'Connecting the refresh'), a staff member signed in to the Fabric CLI runs python visitor_economy.py after the model's final run on the 10th of each month."
+  },
+  {
+   "id": "prtc_room_inventory",
+   "why": "Read through FPR's model in Microsoft Fabric, which keeps a copy of the Tourism Company's PDF (docs/visitor-economy.md): it is refreshed with python visitor_economy.py, like fpr_vep."
   }
  ]
 }

@@ -3,9 +3,11 @@
      the year's four headline figures,
      1 visitors and their spending by year, with the projection and its growth rates,
      2 one year by where visitors stay,
-     3 the East region,
-     4 the jobs the spending supports,
-     5 the contribution to GDP and GNI, only when the data file carries it (the model team holds it back).
+     3 what one visitor spends on in a day,
+     4 the East region,
+     5 the jobs the spending supports,
+     8 the contribution to GDP and GNI, only when the data file carries it (the model team holds it back).
+   Sections 6 (arriving by air) and 7 (places to stay) are js/visitor_places.js.
    Every figure is the model's: the page adds only shares, changes from the year before and the projection the model defines. */
 (function (root) {
   'use strict';
@@ -85,7 +87,7 @@
     seg('#veGv', T('Visitors grow each year by'), D.trend.growth_visitors.map(r => [r, pct(r, 0)]), S.gv, (v) => { S.gv = +v; renderTrend(); });
     seg('#veGs', T('Spending grows each year by'), D.trend.growth_spend.map(r => [r, pct(r, 0)]), S.gs, (v) => { S.gs = +v; renderTrend(); });
   }
-  function render() { renderTiles(); renderTrend(); renderStay(); renderRegion(); renderJobs(); renderGdp(); }
+  function render() { renderTiles(); renderTrend(); renderStay(); renderSpend(); renderRegion(); renderJobs(); renderGdp(); }
 
   /* ---- headline tiles ---- */
   function spark(series, mark) {
@@ -184,7 +186,22 @@
     $('#veMatrixNote').textContent = +y > A.years[0] ? T('The small figure under each value is the change from {y}.', { y: +y - 1 }) : '';
   }
 
-  /* ---- 3 the East region ---- */
+  /* ---- 3 what one visitor spends on in a day ---- */
+  function renderSpend() {
+    const Sp = D.spend, box = $('#veSpend');
+    if (!Sp || !box) return;
+    const k = Sp.years.length - 1, y = Sp.years[k], p = k ? Sp.years[k - 1] : null, tot = Sp.total[k];
+    const rows = Sp.categories.map(c => ({ name: c.name, v: c.daily[k], w: k ? c.daily[k - 1] : null })).sort((a, b) => b.v - a.v), top = Math.max(...rows.map(r => Math.max(r.v, r.w || 0)));
+    $('#veSpendTitle').innerHTML = esc(T('One day of one visitor, {y}', { y })) + badge(kindOf(D.annual, String(y)));
+    $('#veSpendRead').textContent = T('In {y} a visitor who stays overnight spends {t} a day. The three largest parts are {a} ({av}), {b} ({bv}) and {c} ({cv}).',
+      { y, t: '$' + nf(tot), a: T(rows[0].name).toLowerCase(), av: '$' + nf(rows[0].v), b: T(rows[1].name).toLowerCase(), bv: '$' + nf(rows[1].v), c: T(rows[2].name).toLowerCase(), cv: '$' + nf(rows[2].v) });
+    box.innerHTML = `<table class="pm-table ve-jobs"><caption class="sr-only">${esc(T('Spending per visitor per day by category, {y}', { y }))}</caption><thead><tr><th scope="col">${esc(T('What the money goes to'))}</th><th scope="col" class="num">${esc(T('Dollars a day, {y}', { y }))}</th><th scope="col"><span class="sr-only">${esc(T('Chart'))}</span></th><th scope="col" class="num">${esc(T('Of every 100 dollars'))}</th>${p ? `<th scope="col" class="num">${esc(T('Dollars a day, {y}', { y: p }))}</th><th scope="col" class="num">${esc(T('Change'))}</th>` : ''}</tr></thead><tbody>${
+      rows.map(r => `<tr><th scope="row">${esc(T(r.name))}</th><td class="num"><b>$${nf(r.v, 2)}</b></td><td class="barc"><span class="hb" data-tip="${esc(`<b>${T(r.name)}</b><span>${y}<i>$${nf(r.v, 2)}</i></span>${p ? `<span>${p}<i>$${nf(r.w, 2)}</i></span>` : ''}`)}"><span><i class="ve-ci" style="width:${(r.v / top * 100).toFixed(1)}%"></i>${p && r.w != null ? `<em style="left:${(r.w / top * 100).toFixed(1)}%"></em>` : ''}</span></span></td><td class="num">${nf(r.v / tot * 100)}</td>${p ? `<td class="num">$${nf(r.w, 2)}</td><td class="num">${signed(change(r.w, r.v))}</td>` : ''}</tr>`).join('')}
+      </tbody><tfoot><tr><th scope="row">${esc(T('Total'))}</th><td class="num"><b>$${nf(tot, 2)}</b></td><td></td><td class="num">100</td>${p ? `<td class="num">$${nf(Sp.total[k - 1], 2)}</td><td class="num">${signed(change(Sp.total[k - 1], tot))}</td>` : ''}</tr></tfoot></table>`;
+    $('#veSpendKey').innerHTML = `<span class="ve-ci"><i></i>${esc(String(y))}</span>${p ? `<span><i class="ve-mark"></i>${esc(String(p))}</span>` : ''}`;
+  }
+
+  /* ---- 4 the East region ---- */
   function renderRegion() {
     const Rg = D.region, A = D.annual, y = S.year, v = Rg.values[y] || {}, w = Rg.values[String(+y - 1)] || {}, tot = (o, m) => (o[m] || {}).TOTAL, p = String(+y - 1);
     const island = (A.values[y].visitor_spend_total || {}).TOTAL, share = tot(v, 'visitor_spend_total') / island, shareP = A.values[p] ? tot(w, 'visitor_spend_total') / A.values[p].visitor_spend_total.TOTAL : null;
@@ -200,7 +217,7 @@
     $('#veRegMatrix').innerHTML = matrix(Rg, y, T('The model by lodging type, East region, {y}', { y }));
   }
 
-  /* ---- 4 jobs ---- */
+  /* ---- 5 jobs ---- */
   function renderJobs() {
     const J = D.jobs, s = J.summary, yr = D.annual.years[D.annual.years.length - 1], k = 1, pj = (a) => change(a[0], a[1]);
     $('#veJobsTitle').innerHTML = esc(T('Jobs supported, {y}', { y: yr })) + badge(true);
@@ -224,7 +241,7 @@
     $('#veMultTable').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc(T('Workers supported with suppliers and workers\' spending counted'))}</caption><thead><tr><th scope="col">${esc(T('What is counted'))}</th><th scope="col">${esc(T('Estimate'))}</th><th scope="col" class="num">${esc(T('Multiplier'))}</th><th scope="col" class="num">${esc(T('Workers'))}</th></tr></thead><tbody>${J.multipliers.map(m => `<tr><th scope="row">${esc(T(lab[m.type] || m.type))}</th><td>${esc(T(m.case))}</td><td class="num">${nf(m.x, 2)}</td><td class="num">${nf(m.jobs)}</td></tr>`).join('')}</tbody></table>`;
   }
 
-  /* ---- 5 GDP and GNI: drawn only when the data file has the section ---- */
+  /* ---- 8 GDP and GNI: drawn only when the data file has the section ---- */
   function renderGdp() {
     const G = D.gdp_gni, sec = $('#gdp'), link = doc.querySelector('.toc a[href="#gdp"]');
     if (!sec) return;

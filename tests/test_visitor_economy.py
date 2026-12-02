@@ -47,6 +47,26 @@ def fake(table):
                 {"line_order": 3, "line_item": "Contribution to GNI (range)", "value_prev": 3.9e9, "value_last": 4.3e9, "prev_txt": "$3.9B - $7.1B", "last_txt": "$4.3B - $7.3B"}]
     if table == "gdp_gni_table":
         return [{"sort_order": 1, "lodging_type": "Hotels (Endorsed)", "direct_spend_txt": "$2,739M", "gdp_range_txt": "$2,029M", "gni_range_txt": "$1,246M - $2,029M", "old_gdp_txt": "$4,573M"}]
+    if table == "spend_output_composition":
+        return [{"category": "Lodging", "category_order": 1, "daily_2025": 70.915, "daily_2026": 70.339, "share_2026": 0.5, "daily_2026_txt": "$70"},
+                {"category": "Food and Beverages", "category_order": 2, "daily_2025": 61.6, "daily_2026": 52.878, "share_2026": 0.5, "daily_2026_txt": "$53"},
+                {"category": "Total daily spend", "category_order": 11, "daily_2025": 132.516, "daily_2026": 123.217, "share_2026": 1.0, "daily_2026_txt": "$123"}]
+    if table == "air_arrivals":
+        rows = []
+        for y in (2024, 2025):
+            for m in range(1, 13):
+                ym = "%d-%02d-01T00:00:00" % (y, m)
+                rows += [{"YM": ym, "DEST": "SJU", "ORIGIN": "MCO", "ORIGIN_STATE_ABR": "FL", "pax": 150000.0, "seats": 180000.0},
+                         {"YM": ym, "DEST": "SJU", "ORIGIN": "MAD", "ORIGIN_STATE_ABR": None, "pax": 9000.0, "seats": 10000.0},
+                         {"YM": ym, "DEST": "SJU", "ORIGIN": "XYZ", "ORIGIN_STATE_ABR": "TX", "pax": 20.0, "seats": 50.0},
+                         {"YM": ym, "DEST": "SJU", "ORIGIN": "QQQ", "ORIGIN_STATE_ABR": "TX", "pax": 0.0, "seats": 90.0},
+                         {"YM": ym, "DEST": "VQS", "ORIGIN": "SJU", "ORIGIN_STATE_ABR": "PR", "pax": 300.0, "seats": 400.0},
+                         {"YM": ym, "DEST": "VQS", "ORIGIN": "SIG", "ORIGIN_STATE_ABR": "PR", "pax": 100.0, "seats": 200.0},
+                         {"YM": ym, "DEST": "PR1", "ORIGIN": "MCO", "ORIGIN_STATE_ABR": "FL", "pax": 5.0, "seats": 9.0}]
+        return rows
+    if table == "endorsed_lodging":
+        return [{"name": " Hotel Uno ", "kind": "Hotel", "municipality": "Rincon", "region": "West", "rooms": 120, "snapshot": "202512"},
+                {"name": "Parador Dos", "kind": "Parador", "municipality": "San Juan", "region": "Metro", "rooms": None, "snapshot": "202512"}]
     raise AssertionError("read a table outside the list: " + table)
 
 
@@ -89,6 +109,7 @@ class Shaping(unittest.TestCase):
         self.assertEqual([c["name"] for c in out["jobs"]["categories"]], ["Food & Beverage"], "the total row is not a category")
         self.assertEqual(out["jobs"]["categories"][0]["spend"], [1714000000, 1513000000])
         V.check(out)
+        self.assertEqual(out["spend"]["years"], [2025, 2026])
 
     def test_a_file_with_the_held_section_cannot_pass_as_the_public_one(self):
         out = V.build(fake, include_held=True)
@@ -105,6 +126,68 @@ class Shaping(unittest.TestCase):
             V.check(out)
 
 
+class Additions(unittest.TestCase):
+    def test_spending_by_category_follows_the_years_the_model_names(self):
+        sp = V.spend_by_category(fake("spend_output_composition"))
+        self.assertEqual(sp["years"], [2025, 2026])
+        self.assertEqual(sp["categories"], [{"name": "Lodging", "daily": [70.92, 70.34]}, {"name": "Food and Beverages", "daily": [61.6, 52.88]}])
+        self.assertEqual(sp["total"], [132.52, 123.22])
+        out = V.build(fake)
+        self.assertEqual(out["spend"], sp)
+        out["spend"]["categories"][0]["daily"][1] = 1.0
+        with self.assertRaises(ValueError):
+            V.check(out)
+
+    def test_air_arrivals_by_month_airport_and_origin(self):
+        a = V.build_air(fake)
+        self.assertEqual((a["months"][0], a["months"][-1], len(a["months"])), ("2024-01", "2025-12", 24))
+        self.assertEqual(a["airports"], ["SJU", "VQS"], "a destination that is not an airport of the list is left out")
+        self.assertEqual(sorted(a["arrivals"]["SJU"]), ["MAD", "MCO", "OTHER"], "an origin under the floor is added into OTHER; one with no passengers is not listed")
+        self.assertEqual(a["arrivals"]["SJU"]["OTHER"][0], [0, 20])
+        self.assertEqual(a["arrivals"]["SJU"]["MCO"][-1], [23, 150000])
+        self.assertEqual(a["arrivals"]["VQS"], {"PR": [[m, 400] for m in range(24)]}, "origins inside Puerto Rico are added together")
+        self.assertEqual(a["state"], {"MCO": "FL"})
+        self.assertEqual(a["seats"]["SJU"][0], 190050, "seats count every flight that carried passengers")
+        V.check_air(a)
+        a["arrivals"]["SJU"]["MCO"][-1][1] = 5
+        with self.assertRaises(ValueError):
+            V.check_air(a)
+
+    def test_lodging_lists(self):
+        muni = V.municipio_namer()
+        self.assertEqual(muni("Rincon"), ("72117", "Rincón"))
+        self.assertEqual(muni("SAN JUAN")[0], "72127")
+        with self.assertRaises(ValueError):
+            muni("Puerto Rico")
+        L = V.build_lodging(fake, muni)
+        self.assertEqual(L["snapshot"], "2025-12")
+        self.assertEqual(L["endorsed"], [{"n": "Hotel Uno", "k": "Hotel", "g": "72117", "m": "Rincón", "rooms": 120}, {"n": "Parador Dos", "k": "Parador", "g": "72127", "m": "San Juan", "rooms": 0}])
+        self.assertEqual(len(L["non_endorsed"]), len(V.read_non_endorsed()))
+        self.assertTrue(all(set(r) == {"n", "g", "m"} for r in L["non_endorsed"]), "name and municipio only: no address, no room count")
+        self.assertEqual([r["n"] for r in L["non_endorsed"] if not r["g"]], ["Hotel Villas del Abey"], "the one place whose municipio the list does not state")
+
+    def test_the_non_endorsed_file_has_names_and_municipios_only(self):
+        head = (ROOT / "visitor_lodging_non_endorsed.csv").read_text(encoding="utf-8").splitlines()[0]
+        self.assertEqual(head, "name,municipality")
+
+    def test_the_published_companion_files(self):
+        a = json.loads((ROOT / "site" / "data" / "visitor_air.json").read_text(encoding="utf-8"))
+        V.check_air(a)
+        self.assertNotIn("carrier", json.dumps(a).lower(), "the airline is summed away")
+        L = json.loads((ROOT / "site" / "data" / "visitor_lodging.json").read_text(encoding="utf-8"))
+        V.check_lodging(L)
+        text = json.dumps(L).lower()
+        for word in ("address", "calle", "rate", "xotelo"):
+            self.assertNotIn('"%s"' % word, text)
+        self.assertTrue(all("rooms" not in r for r in L["non_endorsed"]))
+
+    def test_a_fixed_query_needs_its_model_id(self):
+        with mock.patch.dict(os.environ, {"FABRIC_WORKSPACE_ID": "w", "FABRIC_DATASET_ID": "d"}, clear=True), mock.patch("shutil.which", return_value="fab"):
+            read = V.make_reader()
+            with self.assertRaises(V.Unreachable):
+                read("air_arrivals")
+
+
 class Limits(unittest.TestCase):
     def test_only_result_tables_can_be_read(self):
         inputs = ("fact_hotel_rates_raw", "fact_hotel_rates_monthly", "bronze_hotel_rates", "silver_dpr_demand", "silver_str_data", "gold_str_monthly", "dim_prtc_hotels",
@@ -113,6 +196,10 @@ class Limits(unittest.TestCase):
             self.assertNotIn(t, V.ALLOWED, t)
         for t in V.ALLOWED:
             self.assertFalse(t.startswith(("bronze_", "silver_", "fact_", "dim_", "map_")), t)
+        self.assertEqual(sorted(V.QUERIES), ["air_arrivals", "endorsed_lodging"], "the two public sources read from other models, each with one fixed query")
+        for env, dax in V.QUERIES.values():
+            for word in ("rate", "CARRIER", "xotelo", "address"):
+                self.assertNotIn(word, dax, "no airline, rate or address is asked for")
         for tables in V.HELD.values():
             for t in tables:
                 self.assertIn(t, V.ALLOWED)

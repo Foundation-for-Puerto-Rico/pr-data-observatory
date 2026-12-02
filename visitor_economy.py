@@ -5,6 +5,17 @@ Microsoft Fabric and writes ``site/data/visitor_economy.json``. The model is
 refreshed every month in Fabric; this script copies only its final,
 island-level and region-level results.
 
+Two more files come from the same workspace, both from public sources the
+model keeps up to date:
+
+``site/data/visitor_air.json``      passengers arriving by air, by month,
+    Puerto Rico airport and origin airport (US Bureau of Transportation
+    Statistics, T-100 segment data; the airline is summed away).
+``site/data/visitor_lodging.json``  the Puerto Rico Tourism Company's room
+    inventory (endorsed lodging: name, kind, municipio, rooms) and FPR's
+    list of non-endorsed lodging (``visitor_lodging_non_endorsed.csv``:
+    name and municipio; the model has no room count for them).
+
 What it reads, and what it never reads
 --------------------------------------
 Only the tables named in ``ALLOWED`` and, for each, only the columns named
@@ -27,6 +38,9 @@ How it signs in
 2. Or the Fabric CLI (``fab``), already signed in (a person's computer).
 ``FABRIC_WORKSPACE_ID`` and ``FABRIC_DATASET_ID`` name the workspace and the
 semantic model "VEP Final Output Model"; they are not kept in this file.
+``FABRIC_DATASET_AIR_ID`` ("Passenger Data - BTS") and
+``FABRIC_DATASET_LODGING_ID`` ("Hotel Pricing Model") are optional: without
+one, its file is left as it is.
 
 If Fabric cannot be reached (no sign-in, capacity paused), the script keeps
 the file it already has and exits 0, so a refresh never blanks the page.
@@ -34,6 +48,7 @@ the file it already has and exits 0, so a refresh never blanks the page.
 Usage: ``python visitor_economy.py [--include-held] [--out PATH]``
 """
 import argparse
+import csv
 import datetime
 import json
 import os
@@ -46,8 +61,13 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                   'site', 'data', 'visitor_economy.json')
+import muni_names
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, 'site', 'data', 'visitor_economy.json')
+OUT_AIR = os.path.join(ROOT, 'site', 'data', 'visitor_air.json')
+OUT_LODGING = os.path.join(ROOT, 'site', 'data', 'visitor_lodging.json')
+NON_ENDORSED = os.path.join(ROOT, 'visitor_lodging_non_endorsed.csv')
 API = 'https://api.powerbi.com/v1.0/myorg'
 
 # table -> columns read. Nothing outside this list is ever queried.
@@ -73,7 +93,35 @@ ALLOWED = {
                             'value_last', 'prev_txt', 'last_txt'],
     'gdp_gni_table': ['sort_order', 'lodging_type', 'direct_spend_txt',
                       'gdp_range_txt', 'gni_range_txt', 'old_gdp_txt'],
+    # daily spending by category: the year columns are named daily_<year>,
+    # so the whole (11-row) table is read and only those columns are kept
+    'spend_output_composition': None,
 }
+# Tables of two other semantic models of the workspace, each read with one
+# fixed query. Both hold public data. name -> (environment variable with the
+# model's id, DAX query)
+QUERIES = {
+    # BTS T-100 segments that land in Puerto Rico, summed over airlines
+    'air_arrivals': ('FABRIC_DATASET_AIR_ID', """EVALUATE SUMMARIZECOLUMNS(
+ t_t100d_segment_silver[YM], t_t100d_segment_silver[DEST],
+ t_t100d_segment_silver[ORIGIN], t_t100d_segment_silver[ORIGIN_STATE_ABR],
+ FILTER(ALL(t_t100d_segment_silver[DEST_STATE_ABR]),
+        t_t100d_segment_silver[DEST_STATE_ABR] = "PR"),
+ FILTER(ALL(t_t100d_segment_silver[YEAR]),
+        t_t100d_segment_silver[YEAR] >= 2014),
+ "pax", SUM(t_t100d_segment_silver[PASSENGERS]),
+ "seats", SUM(t_t100d_segment_silver[SEATS]))"""),
+    # the Tourism Company's room inventory, as the model keeps it
+    'endorsed_lodging': ('FABRIC_DATASET_LODGING_ID', """EVALUATE SELECTCOLUMNS(
+ gold_prtc_hotels, "name", gold_prtc_hotels[hotel_name],
+ "kind", gold_prtc_hotels[category],
+ "municipality", gold_prtc_hotels[municipality],
+ "region", gold_prtc_hotels[region],
+ "rooms", gold_prtc_hotels[endorsed_rooms],
+ "snapshot", gold_prtc_hotels[snapshot_month])"""),
+}
+AIRPORTS = ['SJU', 'BQN', 'PSE', 'VQS', 'CPX', 'SIG', 'JRV', 'MAZ']
+AIR_FLOOR = 0.005   # an origin under 0.5% of an airport's arrivals is "OTHER"
 # sections the model team marks "not for external use" -> their tables
 HELD = {'gdp_gni': ['gdp_gni_summary_txt', 'gdp_gni_table']}
 
@@ -140,7 +188,6 @@ def make_reader():
     if not (ws and ds):
         raise Unreachable('FABRIC_WORKSPACE_ID and FABRIC_DATASET_ID are '
                           'not set')
-    path = 'groups/%s/datasets/%s/executeQueries' % (ws, ds)
     token = _token()
     fab = shutil.which('fab')
     if not token and not fab:
@@ -148,13 +195,23 @@ def make_reader():
                           'Fabric CLI')
 
     def read(table):
-        if table not in ALLOWED:
+        path = 'groups/%s/datasets/%s/executeQueries' % (ws, ds)
+        if table in QUERIES:
+            other = os.environ.get(QUERIES[table][0])
+            if not other:
+                raise Unreachable('%s is not set' % QUERIES[table][0])
+            path = 'groups/%s/datasets/%s/executeQueries' % (ws, other)
+            dax = QUERIES[table][1]
+        elif table not in ALLOWED:
             raise ValueError('table not in the allowed list: %s' % table)
-        cols = ', '.join('"%s", \'%s\'[%s]' % (c, table, c)
-                         for c in ALLOWED[table])
+        elif ALLOWED[table] is None:
+            dax = "EVALUATE '%s'" % table
+        else:
+            cols = ', '.join('"%s", \'%s\'[%s]' % (c, table, c)
+                             for c in ALLOWED[table])
+            dax = "EVALUATE SELECTCOLUMNS('%s', %s)" % (table, cols)
         body = json.dumps({
-            'queries': [{'query': "EVALUATE SELECTCOLUMNS('%s', %s)"
-                                  % (table, cols)}],
+            'queries': [{'query': dax}],
             'serializerSettings': {'includeNulls': True}})
         if token:
             req = urllib.request.Request(
@@ -306,6 +363,7 @@ def build(read, include_held=False):
             for r in sorted(read('job_impact_multipliers_txt'),
                             key=lambda r: r['sort_order'])],
     }
+    out['spend'] = spend_by_category(read('spend_output_composition'))
     if include_held:
         g = {}
         for r in read('gdp_gni_summary_txt'):
@@ -330,6 +388,137 @@ def build(read, include_held=False):
     return out
 
 
+def spend_by_category(rows):
+    """What one visitor spends in a day, by category, for the years the
+    model gives: {years, categories: [{name, daily: [..]}], total: [..]}."""
+    years = sorted({int(m.group(1)) for r in rows for k in r
+                    for m in [re.match(r'daily_(\d{4})$', k)] if m})
+    cats, total = [], None
+    for r in sorted(rows, key=lambda r: r['category_order']):
+        daily = [None if r.get('daily_%d' % y) is None
+                 else round(r['daily_%d' % y], 2) for y in years]
+        if r['category'].lower().startswith('total'):
+            total = daily
+        else:
+            cats.append({'name': r['category'], 'daily': daily})
+    return {'years': years, 'categories': cats, 'total': total}
+
+
+def build_air(read):
+    """Passengers landing at each Puerto Rico airport by month and origin
+    airport. An origin with under AIR_FLOOR of an airport's passengers is
+    added into "OTHER"; origins inside Puerto Rico are added into "PR"
+    (flights within the island, not arrivals to it)."""
+    rows = [r for r in read('air_arrivals')
+            if r['DEST'] in AIRPORTS and r['pax']]
+    months = sorted({r['YM'][:7] for r in rows})
+    mi = {m: i for i, m in enumerate(months)}
+    tot, dest_tot, state = {}, {}, {}
+    for r in rows:
+        k = (r['DEST'], r['ORIGIN'])
+        tot[k] = tot.get(k, 0) + r['pax']
+        dest_tot[r['DEST']] = dest_tot.get(r['DEST'], 0) + r['pax']
+        state[r['ORIGIN']] = r['ORIGIN_STATE_ABR']
+    series, seats = {}, {}
+    for r in rows:
+        d, o, m = r['DEST'], r['ORIGIN'], mi[r['YM'][:7]]
+        s = seats.setdefault(d, [0] * len(months))
+        s[m] += int(r['seats'] or 0)
+        if state[o] == 'PR':
+            key = 'PR'
+        elif tot[(d, o)] < AIR_FLOOR * dest_tot[d]:
+            key = 'OTHER'
+        else:
+            key = o
+        cell = series.setdefault(d, {}).setdefault(key, {})
+        cell[m] = cell.get(m, 0) + int(r['pax'])
+    return {
+        'source': 'US Bureau of Transportation Statistics, T-100 segment '
+                  'data, as kept in FPR\'s Visitor Economy Performance model',
+        'read': datetime.date.today().isoformat(),
+        'months': months,
+        'airports': [a for a in AIRPORTS if a in series],
+        'state': {o: state[o] for d in sorted(series) for o in sorted(series[d])
+                  if state.get(o)},
+        'arrivals': {d: {o: [list(x) for x in sorted(c.items())]
+                         for o, c in sorted(series[d].items())}
+                     for d in AIRPORTS if d in series},
+        'seats': {d: seats[d] for d in AIRPORTS if d in seats},
+    }
+
+
+def check_air(out):
+    if len(out['months']) < 24 or 'SJU' not in out['arrivals']:
+        raise ValueError('air arrivals are too short')
+    last = len(out['months']) - 1
+    sju = sum(v for c in out['arrivals']['SJU'].values()
+              for m, v in c if m == last)
+    if sju < 100000:
+        raise ValueError('San Juan has too few passengers in %s: %s'
+                         % (out['months'][-1], sju))
+
+
+def read_non_endorsed(path=NON_ENDORSED):
+    with open(path, encoding='utf-8', newline='') as f:
+        return [{'n': r['name'].strip(), 'm': r['municipality'].strip()}
+                for r in csv.DictReader(f)]
+
+
+def build_lodging(read, muni):
+    """The endorsed inventory and the non-endorsed list. muni(name) gives
+    the municipio's geoid and its name as the observatory writes it."""
+    rows = read('endorsed_lodging')
+    endorsed = sorted(({'n': r['name'].strip(), 'k': r['kind'],
+                        'g': muni(r['municipality'])[0],
+                        'm': muni(r['municipality'])[1],
+                        'rooms': int(r['rooms'] or 0)} for r in rows),
+                      key=lambda r: (r['m'], r['n']))
+    snap = max(str(r['snapshot']) for r in rows)
+    non = []
+    for r in read_non_endorsed():
+        try:
+            g, m = muni(r['m'])
+        except ValueError:      # the list gives no municipio for it
+            g, m = None, ''
+        non.append({'n': r['n'], 'g': g, 'm': m})
+    non.sort(key=lambda r: (r['m'] or '~', r['n']))
+    return {
+        'source': 'Puerto Rico Tourism Company, room inventory (endorsed '
+                  'lodging); Foundation for Puerto Rico (non-endorsed list)',
+        'read': datetime.date.today().isoformat(),
+        'snapshot': '%s-%s' % (snap[:4], snap[4:6]),
+        'endorsed': endorsed,
+        'non_endorsed': non,
+    }
+
+
+def check_lodging(out):
+    if len(out['endorsed']) < 100 or len(out['non_endorsed']) < 50:
+        raise ValueError('a lodging list is too short')
+    if sum(r['rooms'] for r in out['endorsed']) < 10000:
+        raise ValueError('too few endorsed rooms')
+    if any('rooms' in r for r in out['non_endorsed']):
+        raise ValueError('the non-endorsed list carries no room count')
+    if sum(1 for r in out['non_endorsed'] if not r['g']) > 5:
+        raise ValueError('too many non-endorsed lodgings without a municipio')
+
+
+def municipio_namer():
+    """name as a source writes it -> (geoid, the observatory's name)."""
+    cw = json.load(open(muni_names.CROSSWALK, encoding='utf-8'))
+    names = {}
+    for u in cw['units']['municipio']:
+        r = dict(zip(cw['fields'], u))
+        names[r['id']] = r['name_es']
+
+    def muni(name):
+        g = muni_names.municipio_id(name)
+        if g not in names:
+            raise ValueError('unknown municipio: %r' % name)
+        return g, names[g]
+    return muni
+
+
 def check(out):
     """Refuse a result that would put a broken page on the site."""
     a = out['annual']
@@ -343,8 +532,21 @@ def check(out):
         raise ValueError('trend series is too short')
     if not out['jobs']['categories'] or 'total' not in out['jobs']['summary']:
         raise ValueError('job tables are empty')
+    sp = out.get('spend')
+    if sp:
+        for k in range(len(sp['years'])):
+            parts = sum(c['daily'][k] or 0 for c in sp['categories'])
+            if abs(parts - sp['total'][k]) > 0.01 * sp['total'][k]:
+                raise ValueError('spending categories do not add to the '
+                                 'total: %s vs %s' % (parts, sp['total'][k]))
     if out['held'] and 'gdp_gni' in out:
         raise ValueError('a held section is in the output')
+
+
+def write(path, obj):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+        f.write('\n')
 
 
 def main(argv=None):
@@ -354,15 +556,30 @@ def main(argv=None):
     ap.add_argument('--out', default=OUT)
     args = ap.parse_args(argv)
     try:
-        out = build(make_reader(), args.include_held)
+        read = make_reader()
+        out = build(read, args.include_held)
     except Unreachable as e:
         print('visitor_economy: Fabric not read (%s); keeping %s'
               % (e, os.path.basename(args.out)))
         return 0
     check(out)
-    with open(args.out, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-        f.write('\n')
+    write(args.out, out)
+    if args.out == OUT:           # the two companion files, public build only
+        for name, path, make, test in (
+                ('air arrivals', OUT_AIR, build_air, check_air),
+                ('lodging', OUT_LODGING,
+                 lambda r: build_lodging(r, municipio_namer()),
+                 check_lodging)):
+            try:
+                extra = make(read)
+            except Unreachable as e:
+                print('visitor_economy: %s not read (%s); keeping %s'
+                      % (name, e, os.path.basename(path)))
+                continue
+            test(extra)
+            write(path, extra)
+            print('visitor_economy: wrote %s (%d bytes)'
+                  % (os.path.basename(path), os.path.getsize(path)))
     print('visitor_economy: wrote %s (%d bytes), years %s, held %s'
           % (args.out, os.path.getsize(args.out), out['annual']['years'],
              out['held'] or 'none'))

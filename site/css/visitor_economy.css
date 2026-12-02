@@ -95,7 +95,12 @@ html[data-theme=dark] .ve-seg button[aria-pressed="true"] { color:#0e1216; }
 .ve-jobs td.barc { min-width:150px; width:24%; }
 .ve-jobs td.num { white-space:nowrap; }
 .ve-jobs .hb { display:flex; align-items:center; gap:8px; }
-.ve-jobs .hb span { flex:1; height:12px; background:var(--ws-n-line2); border-radius:0 4px 4px 0; }
+.ve-jobs .hb span { position:relative; flex:1; height:12px; background:var(--ws-n-line2); border-radius:0 4px 4px 0; }
+.ve-jobs .hb em { position:absolute; top:-3px; bottom:-3px; width:3px; margin-left:-1px; background:var(--color-text); border-radius:1px; }
+.ve-key i.ve-mark { width:3px; height:14px; border-radius:1px; background:var(--color-text); }
+.ve-jobs tfoot th, .ve-jobs tfoot td { font-weight:700; border-top:2px solid var(--ws-n-line); }
+.ve-find { font:inherit; font-size:13px; padding:5px 9px; border-radius:6px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:var(--ws-n-ink); min-height:30px; min-width:min(260px, 100%); }
+#vaOrigins, #vlMuni, #vlList { max-height:440px; }
 .ve-jobs .hb i { display:block; height:100%; border-radius:0 4px 4px 0; background:var(--c); }
 .ve-jobs .hb b { flex:none; width:48px; text-align:right; font-variant-numeric:tabular-nums; }
 .ve-range svg { display:block; width:100%; max-width:760px; height:auto; }

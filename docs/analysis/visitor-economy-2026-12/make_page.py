@@ -5,7 +5,8 @@
 The page follows the site's language rule (docs/i18n.md) and the pattern of the Health conditions page: every string is written once, as an (English, Spanish)
 pair. The figures are the script's (js/visitor_economy.js reads data/visitor_economy.json, which visitor_economy.py copies from the result tables of FPR's
 Visitor Economy Performance model in Microsoft Fabric), so a monthly refresh of the model needs no new page. HANDOFF decision 116. The page has the tabs of the
-model's "VE Output" report without its two notes tabs: VE Annual, VE Annual by Region, Visitors & Spend Trend, Job Impact, and GDP and GNI. The GDP and GNI
+model's "VE Output" report without its two notes tabs: VE Annual, VE Annual by Region, Visitors & Spend Trend, Job Impact, and GDP and GNI. Francis added three things on
+2026-12-02: daily spending by category, air passengers by month, airport and origin, and lodging by municipio with the list (js/visitor_places.js). The GDP and GNI
 section stays hidden until the data file carries it: the model team marks that tab "not for external use". Prepared with Claude (AI) for FPR.
 """
 import html
@@ -89,6 +90,31 @@ JS = [
     ("Spending, contribution to GDP and to GNI by lodging type", "Gasto y aportación al PIB y al PNB por tipo de alojamiento"), ("Spending by", "Gasto de"), ("Of it, GDP", "De ese gasto, PIB"),
     ("Hotels (Endorsed)", "Hoteles (endosados)"), ("Small Local Inns (Non-endorsed)", "Hospederías locales pequeñas (no endosadas)"), ("Short-Term Rentals", "Alquileres a corto plazo"),
     ("Visiting Friends and Relatives", "Visitas a familiares y amigos"), ("In-Transit Cruise Passengers", "Pasajeros de crucero en tránsito"), ("Local resident spend (blended)", "Gasto de residentes (combinado)"),
+    # 3 what one visitor spends on in a day
+    ("One day of one visitor, {y}", "Un día de un visitante, {y}"),
+    ("In {y} a visitor who stays overnight spends {t} a day. The three largest parts are {a} ({av}), {b} ({bv}) and {c} ({cv}).",
+     "En {y} un visitante que pernocta gasta {t} al día. Las tres partes más grandes son {a} ({av}), {b} ({bv}) y {c} ({cv})."),
+    ("Spending per visitor per day by category, {y}", "Gasto por visitante por día según la categoría, {y}"), ("What the money goes to", "A qué va el dinero"),
+    ("Dollars a day, {y}", "Dólares al día, {y}"), ("Chart", "Gráfica"), ("Of every 100 dollars", "De cada 100 dólares"), ("Change", "Cambio"),
+    ("Food and Beverages", "Alimentos y bebidas"), ("Tourism Experiences and Services", "Experiencias y servicios turísticos"), ("Retail and Shopping", "Tiendas y compras"),
+    ("Gambling and Casinos", "Juegos de azar y casinos"), ("Performances, Events and Weddings", "Espectáculos, eventos y bodas"), ("Business and Education", "Negocios y educación"),
+    ("Essentials and Basic Needs", "Artículos de primera necesidad"),
+    # 6 arriving by air (js/visitor_places.js)
+    ("All of Puerto Rico", "Todo Puerto Rico"), ("{a} to {b}", "{a} a {b}"), ("Passengers arriving, 12 months", "Pasajeros que llegaron, 12 meses"), ("from the 12 months before", "frente a los 12 meses anteriores"),
+    ("In {m}", "En {m}"), ("from {m}", "desde {m}"), ("Seats filled, 12 months", "Asientos ocupados, 12 meses"), ("passengers for every 100 seats flown in", "pasajeros por cada 100 asientos que llegaron"),
+    ("Passengers arriving by air each month, {a} to {b}", "Pasajeros que llegan por aire cada mes, de {a} a {b}"), ("Passengers", "Pasajeros"),
+    ("Other airports", "Otros aeropuertos"), ("Other airports in Puerto Rico", "Otros aeropuertos de Puerto Rico"),
+    ("Passengers arriving by origin airport, {span}", "Pasajeros que llegan según el aeropuerto de origen, {span}"), ("Coming from", "Llegan desde"), ("Share of the passengers", "Parte de los pasajeros"),
+    ("Change from the 12 months before", "Cambio frente a los 12 meses anteriores"),
+    # 7 places to stay (js/visitor_places.js)
+    ("Endorsed places to stay", "Hospederías endosadas"), ("in {n} municipios", "en {n} municipios"), ("Endorsed rooms", "Habitaciones endosadas"), ("inventory of {m}", "inventario de {m}"),
+    ("Non-endorsed places to stay", "Hospederías no endosadas"), ("Municipios with a place on either list", "Municipios con una hospedería en alguna de las listas"), ("of 78", "de 78"),
+    ("Endorsed places", "Hospederías endosadas"), ("Non-endorsed places", "Hospederías no endosadas"),
+    ("Places to stay by municipio: select a heading to sort", "Hospederías por municipio: seleccione un encabezado para ordenar"), ("Municipio", "Municipio"),
+    ("{n} places to stay", "{n} hospederías"), ("Places to stay: name, municipio, kind and rooms", "Hospederías: nombre, municipio, clase y habitaciones"),
+    ("Name", "Nombre"), ("List", "Lista"), ("Rooms", "Habitaciones"), ("Not stated", "No se indica"), ("Endorsed", "Endosada"), ("Non-endorsed", "No endosada"),
+    ("Hotel", "Hotel"), ("Parador", "Parador"), ("Guest House", "Casa de huéspedes"), ("Bed and Breakfast", "Alojamiento y desayuno"), ("Condo-Hotel", "Condohotel"), ("Hostel", "Hostal"), ("Resort", "Complejo turístico"),
+    ("Villa Turística", "Villa turística"), ("Alternative Lodging", "Alojamiento alternativo"), ("Posada", "Posada"), ("Timeshare", "Tiempo compartido"),
 ]
 for en, es in JS:
     t(en, es)
@@ -99,8 +125,8 @@ def build():
     y0, y1 = D["annual"]["years"][0], D["annual"]["years"][-1]
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 68   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
-    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance"})
+    I18N_V = 69   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance", "payments", "flight_land", "location_city"})
     title = t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")
 
     page = f"""<!doctype html>
@@ -120,7 +146,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=2">
-<link rel="stylesheet" href="css/visitor_economy.css?v=1">
+<link rel="stylesheet" href="css/visitor_economy.css?v=2">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -145,7 +171,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="visitoreconomy"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#stay">{t("Where they stay", "Dónde se alojan")}</a><a href="#east">{t("East region", "Región Este")}</a><a href="#jobs">{t("Jobs", "Empleos")}</a><a href="#gdp" hidden>{t("GDP and GNI", "PIB y PNB")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#stay">{t("Where they stay", "Dónde se alojan")}</a><a href="#spend">{t("A day's spending", "El gasto de un día")}</a><a href="#east">{t("East region", "Región Este")}</a><a href="#jobs">{t("Jobs", "Empleos")}</a><a href="#air">{t("By air", "Por aire")}</a><a href="#lodging">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#gdp" hidden>{t("GDP and GNI", "PIB y PNB")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -186,8 +212,18 @@ def build():
     <p class="pm-small">{t("A dash means the model has no figure there: cruise passengers and day visitors have no lodging nights or room rate, and a rate has no total.", "Una raya significa que el modelo no tiene cifra ahí: los pasajeros de crucero y los visitantes de un día no tienen noches de alojamiento ni tarifa, y una tarifa no tiene total.")}</p>
   </section>
 
+  <section class="block" id="spend">
+    <h2><span class="ms-icon" aria-hidden="true">payments</span>{t("3 · What a visitor spends on in a day", "3 · En qué gasta un visitante en un día")}</h2>
+    <p class="pm-p">{t("The average day of a visitor who stays overnight, split by what the money goes to. It is an average over all the groups of section 2, weighted by their nights.", "El día promedio de un visitante que pernocta, dividido según a qué va el dinero. Es un promedio de todos los grupos de la sección 2, ponderado por sus noches.")}</p>
+    <h3 class="ve-h3" id="veSpendTitle" data-t="skip"></h3>
+    <p class="pm-p" id="veSpendRead" data-t="skip" aria-live="polite"></p>
+    <div class="card pm-tablebox" id="veSpend" data-t="skip"></div>
+    <p class="ve-key" id="veSpendKey" data-t="skip"></p>
+    <div class="note caution"><b>{t("How to read the categories.", "Cómo leer las categorías.")}</b> {t("The model prices a basket of things visitors buy, such as a restaurant meal, a tour or a taxi ride, and how likely a visitor is to buy each one. Some prices are observed each month and the others are carried from the year before with inflation, so a change from one year to the next mixes real price changes with a change of method.", "El modelo le pone precio a una canasta de cosas que compran los visitantes, como una comida en restaurante, una excursión o un viaje en taxi, y a la probabilidad de que un visitante compre cada una. Algunos precios se observan cada mes y los demás se traen del año anterior con la inflación, así que un cambio de un año al siguiente mezcla cambios reales de precio con un cambio de método.")}</div>
+  </section>
+
   <section class="block" id="east">
-    <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>{t("3 · The East region", "3 · La región Este")}</h2>
+    <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>{t("4 · The East region", "4 · La región Este")}</h2>
     <p class="pm-p">{t("The same figures for the East, the 15 municipios of the Eastern Region, the only region the model covers so far. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.", "Las mismas cifras para el Este, los 15 municipios de la Región Este, la única región que el modelo cubre hasta ahora. Tiene sus propios insumos: la parte del Este en las habitaciones y en los alquileres a corto plazo, estadías de hotel más cortas, y visitantes que llegan por el día y duermen en otra parte de la isla.")}</p>
     <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
     <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
@@ -201,7 +237,7 @@ def build():
   </section>
 
   <section class="block" id="jobs">
-    <h2><span class="ms-icon" aria-hidden="true">work</span>{t("4 · The jobs that spending supports", "4 · Los empleos que ese gasto sostiene")}</h2>
+    <h2><span class="ms-icon" aria-hidden="true">work</span>{t("5 · The jobs that spending supports", "5 · Los empleos que ese gasto sostiene")}</h2>
     <p class="pm-p">{t("Each thing visitors spend on is matched to an industry. The spending, divided by that industry's sales for each worker in Puerto Rico, gives the workers it supports. The count is of people on a payroll, full-time and part-time.", "Cada cosa en la que gastan los visitantes se asocia con una industria. El gasto, dividido entre las ventas por trabajador de esa industria en Puerto Rico, da los trabajadores que sostiene. Se cuentan las personas en nómina, a tiempo completo y a tiempo parcial.")}</p>
     <h3 class="ve-h3" id="veJobsTitle" data-t="skip"></h3>
     <div class="ve-tiles" id="veJobTiles" data-t="skip"></div>
@@ -213,8 +249,32 @@ def build():
     <div class="note caution"><b>{t("How to read the jobs.", "Cómo leer los empleos.")}</b> {t("This is an estimate, not a count of workers. The Census covers businesses with employees, so self-employed people and contractors, such as many drivers, guides, musicians and rental hosts, are left out: the result is a floor. Jobs supported by residents' spending are held at an earlier estimate that is under review.", "Esto es un estimado, no un conteo de trabajadores. El Censo cubre los negocios con empleados, así que las personas que trabajan por cuenta propia y los contratistas, como muchos choferes, guías, músicos y anfitriones de alquileres, quedan fuera: el resultado es un mínimo. Los empleos que sostiene el gasto de los residentes se mantienen en un estimado anterior que está en revisión.")}</div>
   </section>
 
+  <section class="block" id="air">
+    <h2><span class="ms-icon" aria-hidden="true">flight_land</span>{t("6 · Arriving by air", "6 · Llegadas por aire")}</h2>
+    <p class="pm-p">{t("Passengers who land in Puerto Rico each month, by the airport where they land and the airport they come from. Airlines report these figures to the US Bureau of Transportation Statistics. They count every passenger on a flight: visitors, and residents coming home.", "Los pasajeros que aterrizan en Puerto Rico cada mes, según el aeropuerto donde aterrizan y el aeropuerto del que vienen. Las aerolíneas informan estas cifras a la Oficina de Estadísticas de Transporte de EE. UU. Cuentan a todos los pasajeros de un vuelo: visitantes y residentes que regresan a casa.")}</p>
+    <div class="pm-controls"><label>{t("Airport", "Aeropuerto")} <select id="vaAirport"></select></label></div>
+    <div class="ve-tiles" id="vaTiles" data-t="skip"></div>
+    <div class="card pm-chart ve-chart"><h3 class="ve-h3">{t("Passengers arriving each month", "Pasajeros que llegan cada mes")}</h3><div id="vaChart" data-t="skip"></div></div>
+    <h3 class="ve-h3" style="margin-top:14px"><span>{t("Where they come from", "De dónde vienen")}</span> · <span id="vaSpan" data-t="skip"></span></h3>
+    <div class="card pm-tablebox" id="vaOrigins" data-t="skip"></div>
+    <div class="note caution"><b>{t("How to read the arrivals.", "Cómo leer las llegadas.")}</b> {t("The origin is the airport of the last flight, not where the trip began: a traveler from Denver who changes planes in Miami counts as coming from Miami. For all of Puerto Rico, flights between airports of the island are left out. An origin with less than 0.5% of an airport's passengers is counted in Other airports. The latest months can rise as airlines file late reports.", "El origen es el aeropuerto del último vuelo, no donde empezó el viaje: una persona que viaja desde Denver y cambia de avión en Miami cuenta como llegada desde Miami. Para todo Puerto Rico se dejan fuera los vuelos entre aeropuertos de la isla. Un origen con menos del 0.5 % de los pasajeros de un aeropuerto se cuenta en Otros aeropuertos. Los meses más recientes pueden subir cuando las aerolíneas entregan informes tardíos.")}</div>
+  </section>
+
+  <section class="block" id="lodging">
+    <h2><span class="ms-icon" aria-hidden="true">location_city</span>{t("7 · Places to stay", "7 · Hospederías")}</h2>
+    <p class="pm-p">{t("Two lists of hotels, paradores, guest houses and similar lodging. Endorsed lodging is the Puerto Rico Tourism Company's room inventory, with the rooms of each place. Non-endorsed lodging is a list Foundation for Puerto Rico keeps of hotels and inns outside that inventory; it has no room counts. Short-term rentals are in neither list.", "Dos listas de hoteles, paradores, casas de huéspedes y hospederías similares. Las hospederías endosadas son el inventario de habitaciones de la Compañía de Turismo de Puerto Rico, con las habitaciones de cada lugar. Las no endosadas son una lista que mantiene Foundation for Puerto Rico de hoteles y hospederías fuera de ese inventario; no tiene conteo de habitaciones. Los alquileres a corto plazo no están en ninguna de las dos listas.")}</p>
+    <div class="ve-tiles" id="vlTiles" data-t="skip"></div>
+    <div class="card ve-card"><h3>{t("The ten municipios with the most endorsed rooms", "Los diez municipios con más habitaciones endosadas")}</h3><p class="pm-small">{t("Rooms, and each municipio's part of all endorsed rooms.", "Habitaciones, y la parte de cada municipio en todas las habitaciones endosadas.")}</p><div id="vlTop" data-t="skip"></div></div>
+    <h3 class="ve-h3" style="margin-top:14px">{t("By municipio", "Por municipio")}</h3>
+    <div class="card pm-tablebox" id="vlMuni" data-t="skip"></div>
+    <h3 class="ve-h3" style="margin-top:14px">{t("The list", "La lista")}</h3>
+    <div class="pm-controls"><label>{t("Find a name or a municipio", "Busque un nombre o un municipio")} <input class="ve-find" id="vlQ" type="search" autocomplete="off"></label><label>{t("Show", "Mostrar")} <select id="vlWhich"><option value="all">{t("Both lists", "Las dos listas")}</option><option value="end">{t("Endorsed only", "Solo endosadas")}</option><option value="non">{t("Non-endorsed only", "Solo no endosadas")}</option></select></label><span id="vlCount" data-t="skip" aria-live="polite"></span></div>
+    <div class="card pm-tablebox" id="vlList" data-t="skip"></div>
+    <div class="note caution"><b>{t("How to read the lists.", "Cómo leer las listas.")}</b> {t("The endorsed inventory is the Tourism Company's, as of the month shown. The non-endorsed list is not a census: it holds the places the model follows, and a municipio with none on it may still have lodging. One place on it has no municipio stated.", "El inventario endosado es el de la Compañía de Turismo, al mes indicado. La lista de no endosadas no es un censo: contiene los lugares que el modelo sigue, y un municipio que no tiene ninguno en ella puede tener hospederías. Un lugar de la lista no indica municipio.")}</div>
+  </section>
+
   <section class="block" id="gdp" hidden>
-    <h2><span class="ms-icon" aria-hidden="true">account_balance</span>{t("5 · Contribution to GDP and GNI", "5 · Aportación al PIB y al PNB")}</h2>
+    <h2><span class="ms-icon" aria-hidden="true">account_balance</span>{t("8 · Contribution to GDP and GNI", "8 · Aportación al PIB y al PNB")}</h2>
     <p class="pm-p">{t("Of what visitors and residents spend, the part that becomes income produced in Puerto Rico (GDP) and the part that stays with its residents (GNI). GNI is a range, because no source says who owns each business.", "De lo que gastan los visitantes y los residentes, la parte que se convierte en ingreso producido en Puerto Rico (PIB) y la parte que se queda con sus residentes (PNB). El PNB es un rango, porque ninguna fuente dice quién es dueño de cada negocio.")}</p>
     <div class="ve-tiles" id="veGdpTiles" data-t="skip"></div>
     <div class="card pm-tablebox" id="veGdp" data-t="skip"></div>
@@ -224,7 +284,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("From nights to visitors to spending.", "De noches a visitantes y a gasto.")}</b> {t("For each group the model takes the nights sold or booked, turns them into visitors with the people per room and the length of stay, and multiplies the visitor nights by the spending per visitor per day. Lodging spending is the room rate with fees and taxes, shared among the people in the room.", "Para cada grupo, el modelo toma las noches vendidas o reservadas, las convierte en visitantes con las personas por habitación y la duración de la estadía, y multiplica las noches de visitantes por el gasto por visitante por día. El gasto en alojamiento es la tarifa de la habitación con cargos e impuestos, repartida entre las personas de la habitación.")}</div>
     <div class="note"><b>{t("The current year.", "El año en curso.")}</b> {t("The months already measured are used as they are. For the months still to come, the model takes the same months of the year before and raises them by 3%. Cruise passengers, stays with family or friends and nightly fees use the previous year's figures until new ones arrive. Each monthly update replaces estimated months with measured ones.", "Los meses ya medidos se usan como están. Para los meses que faltan, el modelo toma los mismos meses del año anterior y los aumenta en 3 %. Los pasajeros de crucero, las estadías con familiares o amigos y los cargos por noche usan las cifras del año anterior hasta que lleguen nuevas. Cada actualización mensual reemplaza meses estimados por meses medidos.")}</div>
-    <div class="note"><b>{t("What is published here.", "Lo que se publica aquí.")}</b> {t("Only the model's results: totals for Puerto Rico and for the East by year and by group. The inputs stay with FPR: the rates of each hotel, the rental market figures and the hotel demand files are licensed or collected under terms that do not allow republishing them, so none of them is on this site.", "Solo los resultados del modelo: totales de Puerto Rico y del Este por año y por grupo. Los insumos se quedan en FPR: las tarifas de cada hotel, las cifras del mercado de alquileres y los archivos de demanda hotelera tienen licencia o se recogen bajo términos que no permiten volver a publicarlos, así que ninguno está en este sitio.")}</div>
+    <div class="note"><b>{t("What is published here.", "Lo que se publica aquí.")}</b> {t("The model's results: totals for Puerto Rico and for the East by year and by group. Two public sources the model reads are shown as well: air passengers, and the Tourism Company's room inventory. The other inputs stay with FPR: the rates of each hotel, the rental market figures and the hotel demand files are licensed or collected under terms that do not allow republishing them, so none of them is on this site.", "Los resultados del modelo: totales de Puerto Rico y del Este por año y por grupo. También se muestran dos fuentes públicas que el modelo lee: los pasajeros aéreos y el inventario de habitaciones de la Compañía de Turismo. Los demás insumos se quedan en FPR: las tarifas de cada hotel, las cifras del mercado de alquileres y los archivos de demanda hotelera tienen licencia o se recogen bajo términos que no permiten volver a publicarlos, así que ninguno está en este sitio.")}</div>
     <div class="note"><b>{t("Endorsed and non-endorsed lodging.", "Hospederías endosadas y no endosadas.")}</b> {t("Endorsed lodging is in the Puerto Rico Tourism Company's room inventory: hotels, paradores, guest houses and similar properties. Non-endorsed lodging is small inns and hotels outside that list.", "Las hospederías endosadas están en el inventario de habitaciones de la Compañía de Turismo de Puerto Rico: hoteles, paradores, casas de huéspedes y propiedades similares. Las no endosadas son hospederías y hoteles pequeños fuera de esa lista.")}</div>
   </section>
 
@@ -232,14 +292,17 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
     <div class="note"><b>{t("Foundation for Puerto Rico, Visitor Economy Performance model.", "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante.")}</b> {t("Results by year and lodging type, read from the model every month. The results are FPR's own work and are published under the site's terms.", "Resultados por año y tipo de alojamiento, leídos del modelo cada mes. Los resultados son trabajo propio de FPR y se publican bajo los términos del sitio.")}</div>
     <div class="note"><b>{t("What the model reads.", "Lo que lee el modelo.")}</b> {t("Hotel demand and rates from Discover Puerto Rico; short-term rental demand from AirDNA through Discover Puerto Rico; advertised room rates collected for FPR; the Puerto Rico Tourism Company's room inventory; air passengers from the US Bureau of Transportation Statistics; sales, payroll and workers by industry from the US Census Bureau's 2022 Economic Census of Island Areas; and, up to 2023, visitor spending from Tourism Economics.", "Demanda y tarifas hoteleras de Discover Puerto Rico; demanda de alquileres a corto plazo de AirDNA mediante Discover Puerto Rico; tarifas de habitación anunciadas, recogidas para FPR; el inventario de habitaciones de la Compañía de Turismo de Puerto Rico; pasajeros aéreos de la Oficina de Estadísticas de Transporte de EE. UU.; ventas, nómina y trabajadores por industria del Censo Económico de las Áreas Insulares de 2022, de la Oficina del Censo de EE. UU.; y, hasta 2023, el gasto de los visitantes de Tourism Economics.")}</div>
-    <div class="note"><b>{t("Data and method.", "Datos y método.")}</b> {t("The data file is data/visitor_economy.json. How it is read from the model, and what is left out, is in docs/visitor-economy.md of the project repository.", "El archivo de datos es data/visitor_economy.json. Cómo se lee del modelo, y qué se deja fuera, está en docs/visitor-economy.md del repositorio del proyecto.")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12 (draft). Data: FPR Visitor Economy Performance model.", "Foundation for Puerto Rico, Área de conocimiento: La economía del visitante en Puerto Rico, Observatorio de Datos de PR, Edición 2026-12 (borrador). Datos: modelo de Desempeño de la Economía del Visitante de FPR.")}</div>
+    <div class="note"><b>{t("US Bureau of Transportation Statistics.", "Oficina de Estadísticas de Transporte de EE. UU.")}</b> {t("Air Carrier Statistics (Form 41 Traffic), T-100 segment data, for section 6: passengers and seats by month, origin and destination airport. US Government work, public domain.", "Estadísticas de transportistas aéreos (Formulario 41, tráfico), datos de segmentos T-100, para la sección 6: pasajeros y asientos por mes y por aeropuerto de origen y de destino. Obra del Gobierno de EE. UU., dominio público.")}</div>
+    <div class="note"><b>{t("Puerto Rico Tourism Company.", "Compañía de Turismo de Puerto Rico.")}</b> {t("Room inventory of endorsed lodging (tourism.pr.gov), for section 7. The Tourism Company states no license for it; the names, municipios and room counts are shown with credit to it.", "Inventario de habitaciones de hospederías endosadas (tourism.pr.gov), para la sección 7. La Compañía de Turismo no indica una licencia; los nombres, municipios y conteos de habitaciones se muestran dándole crédito.")}</div>
+    <div class="note"><b>{t("Data and method.", "Datos y método.")}</b> {t("The data files are data/visitor_economy.json, data/visitor_air.json and data/visitor_lodging.json. How they are read from the model, and what is left out, is in docs/visitor-economy.md of the project repository.", "Los archivos de datos son data/visitor_economy.json, data/visitor_air.json y data/visitor_lodging.json. Cómo se leen del modelo, y qué se deja fuera, está en docs/visitor-economy.md del repositorio del proyecto.")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12 (draft). Data: FPR Visitor Economy Performance model; US Bureau of Transportation Statistics; Puerto Rico Tourism Company.", "Foundation for Puerto Rico, Área de conocimiento: La economía del visitante en Puerto Rico, Observatorio de Datos de PR, Edición 2026-12 (borrador). Datos: modelo de Desempeño de la Economía del Visitante de FPR; Oficina de Estadísticas de Transporte de EE. UU.; Compañía de Turismo de Puerto Rico.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=1"></script>
+<script src="js/visitor_economy.js?v=2"></script>
+<script src="js/visitor_places.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

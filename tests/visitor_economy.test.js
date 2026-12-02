@@ -6,7 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const SITE = path.join(__dirname, '..', 'site');
 require(path.join(SITE, 'js', 'visitor_economy.js'));
-const V = globalThis.VisitorEconomy;
+require(path.join(SITE, 'js', 'visitor_places.js'));
+const V = globalThis.VisitorEconomy, P = globalThis.VisitorPlaces;
 const D = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_economy.json'), 'utf8'));
 const html = fs.readFileSync(path.join(SITE, 'visitor-economy.html'), 'utf8');
 
@@ -52,8 +53,41 @@ test('the data file: lodging types add to the total, and every group and figure 
   assert.strictEqual(D.trend.base[0], D.annual.years[D.annual.years.length - 1], 'the projection starts at the latest year of the model');
 });
 
+test('air arrivals: one airport, all airports, and twelve months', () => {
+  const A = { months: Array.from({ length: 14 }, (_, i) => 'm' + i), airports: ['SJU', 'VQS'],
+    arrivals: { SJU: { MCO: [[0, 10], [13, 30]], OTHER: [[13, 5]] }, VQS: { PR: [[13, 7]], STX: [[13, 2]] } }, seats: { SJU: new Array(14).fill(1), VQS: new Array(14).fill(1) } };
+  assert.deepStrictEqual(P.arrivals(A, 'SJU').total[13], 35);
+  assert.deepStrictEqual(Object.keys(P.arrivals(A, 'VQS').by), ['PR', 'STX']);
+  const all = P.arrivals(A, 'ALL');
+  assert.strictEqual(all.total[13], 37, 'flights within Puerto Rico are not arrivals to the island');
+  assert.ok(!('PR' in all.by));
+  assert.strictEqual(P.year12([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5], 12), 16);
+  assert.strictEqual(P.year12([1, 2, 3], 2), null);
+  const air = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_air.json'), 'utf8'));
+  for (const a of air.airports) assert.ok(P.AIRPORT[a], a);
+  for (const o of new Set(air.airports.flatMap(a => Object.keys(air.arrivals[a])))) assert.ok(o === 'OTHER' || o === 'PR' || P.CITY[o], 'no name for the origin ' + o);
+  const n = air.months.length - 1, t = P.arrivals(air, 'ALL').total;
+  assert.ok(P.year12(t, n) > 3e6, 'more than three million passengers land in a year');
+});
+
+test('places to stay by municipio', () => {
+  const L = { endorsed: [{ n: 'a', g: '1', m: 'Uno', rooms: 10 }, { n: 'b', g: '1', m: 'Uno', rooms: 5 }, { n: 'c', g: '2', m: 'Dos', rooms: 40 }], non_endorsed: [{ n: 'd', g: '1', m: 'Uno' }, { n: 'e', g: '3', m: 'Tres' }, { n: 'f', g: null, m: '' }] };
+  assert.deepStrictEqual(P.byMunicipio(L), [{ g: '2', m: 'Dos', e: 1, rooms: 40, n: 0 }, { g: '1', m: 'Uno', e: 2, rooms: 15, n: 1 }, { g: '3', m: 'Tres', e: 0, rooms: 0, n: 1 }]);
+  const lod = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_lodging.json'), 'utf8'));
+  const M = P.byMunicipio(lod);
+  assert.strictEqual(M.reduce((s, r) => s + r.rooms, 0), lod.endorsed.reduce((s, r) => s + r.rooms, 0));
+  assert.strictEqual(M.reduce((s, r) => s + r.n, 0), lod.non_endorsed.filter(r => r.g).length);
+  assert.ok(M.every(r => /^72\d{3}$/.test(r.g)));
+});
+
+test('daily spending by category adds to its total', () => {
+  const sp = D.spend, k = sp.years.length - 1;
+  assert.ok(Math.abs(sp.categories.reduce((s, c) => s + c.daily[k], 0) - sp.total[k]) < 0.01 * sp.total[k]);
+  assert.ok(Math.abs(sp.total[k] - V.daily(D.annual, String(sp.years[k]))) < 1, 'the same figure as the headline tile');
+});
+
 test('the page: its containers, and the held section stays hidden', () => {
-  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp'])
+  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veSpendKey', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: hidden until the data file carries it');
   assert.match(html, /<a href="#gdp" hidden>/);
