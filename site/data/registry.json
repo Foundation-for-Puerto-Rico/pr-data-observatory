@@ -1,7 +1,7 @@
 {
- "built": "2026-12-01",
+ "built": "2026-12-02",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145832474,
+ "total_bytes": 145832477,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 204,
-  "bytes": 145832474,
+  "bytes": 145832477,
   "records": 8937377,
   "fields": 2707,
   "values": 12925004,
@@ -21,7 +21,7 @@
   "counted_files": 165,
   "documenting_items": 900,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-01"
+  "last_updated": "2026-12-02"
  },
  "history": [
   {
@@ -424,6 +424,15 @@
    "date": "2026-12-01",
    "files": 204,
    "bytes": 145832474,
+   "records": 8937377,
+   "fields": 2707,
+   "values": 12925004,
+   "items": 1221
+  },
+  {
+   "date": "2026-12-02",
+   "files": 204,
+   "bytes": 145832477,
    "records": 8937377,
    "fields": 2707,
    "values": 12925004,
@@ -5323,7 +5332,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 13339,
-   "gzip_bytes": 4449,
+   "gzip_bytes": 4451,
    "loaded_by": [
     {
      "route": "map",
@@ -5360,8 +5369,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-23",
-   "versions": 17,
+   "last_updated": "2026-12-02",
+   "versions": 18,
    "documented_by": 24,
    "review": {
     "status": "none",
@@ -5371,7 +5380,7 @@
   {
    "file": "municipalities.json",
    "title": "Municipality statistics (tourism, exposure, transit, housing indicators)",
-   "bytes": 165383,
+   "bytes": 165384,
    "gzip_bytes": 22800,
    "loaded_by": [
     {
@@ -5412,8 +5421,8 @@
    "values": 7340,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-23",
-   "versions": 15,
+   "last_updated": "2026-12-02",
+   "versions": 16,
    "documented_by": 94,
    "review": {
     "status": "unstated",
@@ -5875,8 +5884,8 @@
   {
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
-   "bytes": 96558,
-   "gzip_bytes": 18264,
+   "bytes": 96560,
+   "gzip_bytes": 18267,
    "loaded_by": [
     {
      "route": "map",
@@ -5891,15 +5900,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-01",
+   "built": "2026-12-02",
    "kind": "data",
    "records": 484,
    "fields": 36,
    "values": 3386,
    "vertices": 362,
    "first_published": "2026-10-02",
-   "last_updated": "2026-11-24",
-   "versions": 9,
+   "last_updated": "2026-12-02",
+   "versions": 10,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -7861,8 +7870,8 @@
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-01",
-   "versions": 8,
+   "last_updated": "2026-12-02",
+   "versions": 9,
    "documented_by": 0,
    "review": {
     "status": "unstated",
