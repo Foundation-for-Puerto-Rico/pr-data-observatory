@@ -188,7 +188,7 @@ def build():
 
   <section class="block" id="east">
     <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>{t("3 · The East region", "3 · La región Este")}</h2>
-    <p class="pm-p">{t("The same figures for the East, the only region the model covers so far. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.", "Las mismas cifras para el Este, la única región que el modelo cubre hasta ahora. Tiene sus propios insumos: la parte del Este en las habitaciones y en los alquileres a corto plazo, estadías de hotel más cortas, y visitantes que llegan por el día y duermen en otra parte de la isla.")}</p>
+    <p class="pm-p">{t("The same figures for the East, the 15 municipios of the Eastern Region, the only region the model covers so far. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.", "Las mismas cifras para el Este, los 15 municipios de la Región Este, la única región que el modelo cubre hasta ahora. Tiene sus propios insumos: la parte del Este en las habitaciones y en los alquileres a corto plazo, estadías de hotel más cortas, y visitantes que llegan por el día y duermen en otra parte de la isla.")}</p>
     <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
     <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
     <div class="ve-grid2">
@@ -197,6 +197,7 @@ def build():
     </div>
     <details class="hc-more"><summary>{t("See all the figures of the East", "Ver todas las cifras del Este")}</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
     <div class="note caution"><b>{t("How to read the East.", "Cómo leer el Este.")}</b> {t("Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group.", "Los visitantes de un día cuentan en los visitantes y en el gasto del Este, pero no en sus noches. Las noches con familiares o amigos y el número de visitantes de un día se mantienen como estimados, no como medidas. El año más reciente ajusta el año anterior del Este según el cambio de la isla en cada grupo.")}</div>
+    <p class="pm-small"><a href="profile.html?region=ersv">{t("Open the regional profile of the East: its 15 municipios", "Abrir el perfil regional del Este: sus 15 municipios")}</a></p>
   </section>
 
   <section class="block" id="jobs">
