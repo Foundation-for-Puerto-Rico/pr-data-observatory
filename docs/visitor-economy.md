@@ -22,7 +22,7 @@ Francis added three things on 2026-12-02, and asked that nothing else of the mod
 |---|---|---|---|
 | Daily spending by category | 3 · What a visitor spends on in a day | `spend_output_composition` (a result table of the same model) | `visitor_economy.json` (`spend`) |
 | Air passengers by month, airport and origin | 6 · Arriving by air | `t_t100d_segment_silver` of the model "Passenger Data - BTS", summed by month, Puerto Rico airport and origin airport | `visitor_air.json` |
-| Endorsed lodging by municipio, with the list | 7 · Places to stay | `gold_prtc_hotels` of the model "Hotel Pricing Model" (the Tourism Company's room inventory) | `visitor_lodging.json` (`endorsed`) |
+| Endorsed lodging by municipio, with the list | 7 · Places to stay | `gold_prtc_hotels` of the model "VEP Final Output Model" (the Tourism Company's room inventory; until 2026-12 it was read from "Hotel Pricing Model") | `visitor_lodging.json` (`endorsed`) |
 | Non-endorsed lodging by municipio, with the list | 7 · Places to stay | `visitor_lodging_non_endorsed.csv` in this repository | `visitor_lodging.json` (`non_endorsed`) |
 
 - **Air passengers** are public data (US Bureau of Transportation Statistics, T-100 segments). The airline is summed away. An origin with under 0.5% of an
@@ -68,7 +68,6 @@ Model", not the workspace, so the inputs are out of its reach even if this scrip
 set FABRIC_WORKSPACE_ID=<id of the workspace VEP Model>
 set FABRIC_DATASET_ID=<id of the semantic model VEP Final Output Model>
 set FABRIC_DATASET_AIR_ID=<id of the semantic model Passenger Data - BTS>
-set FABRIC_DATASET_LODGING_ID=<id of the semantic model Hotel Pricing Model>
 python visitor_economy.py
 python docs/analysis/visitor-economy-2026-12/make_page.py
 python i18n.py
