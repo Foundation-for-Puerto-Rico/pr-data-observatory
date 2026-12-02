@@ -71,6 +71,11 @@ class Shaping(unittest.TestCase):
         self.assertEqual(c["values"]["2025"]["adr"], {"HOTEL_END": 280.24})
         self.assertNotIn("a_new_metric", c["values"]["2025"], "a metric the page does not know is not published by accident")
 
+    def test_cube_adds_the_rows_of_one_cell_as_the_report_does(self):
+        base = {"model_year": 2026, "data_type": "projected", "category_code": "CRUISE", "metric": "unique_visitors"}
+        c = V.cube([dict(base, value=0.0), dict(base, value=1390000.0), dict(base, category_code="STR", value=10.0), dict(base, category_code="STR", value=5.0)])
+        self.assertEqual(c["values"]["2026"]["unique_visitors"], {"CRUISE": 1390000, "STR": 15})
+
     def test_build_leaves_the_held_section_out(self):
         seen = []
         out = V.build(lambda t: (seen.append(t), fake(t))[1])

@@ -229,9 +229,10 @@ def _val(metric, v):
 def cube(rows):
     """Rows of (year, category, metric, value) -> {years, kind, values}.
 
-    A zero that stands for "not modelled" (a category with no nights, for
-    example cruise passengers) is kept out, so a page never shows 0 for a
-    figure the model does not make."""
+    A zero that stands for "not modelled" (a category with no lodging
+    nights, for example cruise passengers) is kept out, so a page never
+    shows 0 for a figure the model does not make. Rows of the same cell are
+    added, as the report does."""
     years = sorted({int(r['model_year']) for r in rows})
     kind = {}
     values = {}
@@ -240,10 +241,12 @@ def cube(rows):
         if c not in CATEGORIES or m not in METRICS:
             continue
         kind[y] = r['data_type']
-        v = _val(m, r['value'])
-        if not v:
+        if not r['value']:
             continue
-        values.setdefault(y, {}).setdefault(m, {})[c] = v
+        cell = values.setdefault(y, {}).setdefault(m, {})
+        # the report adds the rows of a cell (its measure is a SUM), and the
+        # model can hold two rows for one: a zero and the value
+        cell[c] = _val(m, cell.get(c, 0) + r['value'])
     cats = [c for c in CATEGORIES
             if any(c in mv for yv in values.values() for mv in yv.values())]
     return {'years': years, 'kind': kind, 'categories': cats,
