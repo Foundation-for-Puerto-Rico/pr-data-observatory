@@ -39,12 +39,10 @@ How it signs in
 2. Or the Fabric CLI (``fab``), already signed in (a person's computer).
 ``FABRIC_WORKSPACE_ID`` and ``FABRIC_DATASET_ID`` name the workspace and the
 semantic model "VEP Final Output Model"; they are not kept in this file.
-``FABRIC_DATASET_AIR_ID`` ("Passenger Data - BTS") and
-``FABRIC_DATASET_LODGING_ID`` ("Hotel Pricing Model") are optional: without
-one, its file is left as it is. The automatic refresh does not set
-``FABRIC_DATASET_LODGING_ID``: that model also holds hotel rate tables, so its
-identity has no access to it, and a staff member refreshes the room inventory
-with their own Fabric CLI sign-in.
+``FABRIC_DATASET_AIR_ID`` ("Passenger Data - BTS") is optional: without it,
+the air file is left as it is. The room inventory is read from "VEP Final
+Output Model" too, so the refresh needs no access to "Hotel Pricing Model",
+which also holds the hotel rate tables.
 
 If Fabric cannot be reached (no sign-in, capacity paused), the script keeps
 the file it already has and exits 0, so a refresh never blanks the page.
@@ -101,8 +99,8 @@ ALLOWED = {
     # so the whole (11-row) table is read and only those columns are kept
     'spend_output_composition': None,
 }
-# Tables of two other semantic models of the workspace, each read with one
-# fixed query. Both hold public data. name -> (environment variable with the
+# Two public sources, each read with one fixed query from the semantic model
+# that the environment variable names. Both hold public data. name -> (environment variable with the
 # model's id, DAX query)
 QUERIES = {
     # BTS T-100 segments that land in Puerto Rico, summed over airlines
@@ -115,8 +113,9 @@ QUERIES = {
         t_t100d_segment_silver[YEAR] >= 2014),
  "pax", SUM(t_t100d_segment_silver[PASSENGERS]),
  "seats", SUM(t_t100d_segment_silver[SEATS]))"""),
-    # the Tourism Company's room inventory, as the model keeps it
-    'endorsed_lodging': ('FABRIC_DATASET_LODGING_ID', """EVALUATE SELECTCOLUMNS(
+    # the Tourism Company's room inventory, as the model keeps it; exposed in
+    # "VEP Final Output Model", so the refresh never needs "Hotel Pricing Model"
+    'endorsed_lodging': ('FABRIC_DATASET_ID', """EVALUATE SELECTCOLUMNS(
  gold_prtc_hotels, "name", gold_prtc_hotels[hotel_name],
  "kind", gold_prtc_hotels[category],
  "municipality", gold_prtc_hotels[municipality],

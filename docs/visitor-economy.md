@@ -22,7 +22,7 @@ Francis added three things on 2026-12-02, and asked that nothing else of the mod
 |---|---|---|---|
 | Daily spending by category | 3 · What a visitor spends on in a day | `spend_output_composition` (a result table of the same model) | `visitor_economy.json` (`spend`) |
 | Air passengers by month, airport and origin | 6 · Arriving by air | `t_t100d_segment_silver` of the model "Passenger Data - BTS", summed by month, Puerto Rico airport and origin airport | `visitor_air.json` |
-| Endorsed lodging by municipio, with the list | 7 · Places to stay | `gold_prtc_hotels` of the model "Hotel Pricing Model" (the Tourism Company's room inventory) | `visitor_lodging.json` (`endorsed`) |
+| Endorsed lodging by municipio, with the list | 7 · Places to stay | `gold_prtc_hotels` of the model "VEP Final Output Model" (the Tourism Company's room inventory; until 2026-12 it was read from "Hotel Pricing Model") | `visitor_lodging.json` (`endorsed`) |
 | Non-endorsed lodging by municipio, with the list | 7 · Places to stay | `visitor_lodging_non_endorsed.csv` in this repository | `visitor_lodging.json` (`non_endorsed`) |
 
 - **Air passengers** are public data (US Bureau of Transportation Statistics, T-100 segments). The airline is summed away. An origin with under 0.5% of an
@@ -68,7 +68,6 @@ Model", not the workspace, so the inputs are out of its reach even if this scrip
 set FABRIC_WORKSPACE_ID=<id of the workspace VEP Model>
 set FABRIC_DATASET_ID=<id of the semantic model VEP Final Output Model>
 set FABRIC_DATASET_AIR_ID=<id of the semantic model Passenger Data - BTS>
-set FABRIC_DATASET_LODGING_ID=<id of the semantic model Hotel Pricing Model>   (a staff member's run only; see below)
 python visitor_economy.py
 python docs/analysis/visitor-economy-2026-12/make_page.py
 python i18n.py
@@ -77,9 +76,6 @@ python i18n.py
 The script signs in with a service principal when `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID` and `FABRIC_CLIENT_SECRET` are set; otherwise with the Fabric CLI
 (`fab auth login`) of the person running it. It sends one DAX query per table to the Power BI REST API (`executeQueries`). If Fabric cannot be reached, it keeps
 the file it has and exits 0.
-
-`FABRIC_DATASET_LODGING_ID` is set only when a staff member runs the script with their own Fabric CLI sign-in, to refresh the room inventory in
-`visitor_lodging.json`. The automatic refresh does not set it, because its identity has no access to the Hotel Pricing Model.
 
 Run it after the model's final monthly run (the 10th). The model also runs on the 1st (automatic inputs) and mid-month (air passengers).
 
@@ -91,13 +87,11 @@ Until the steps below are done, a staff member runs the script each month. To ma
 2. **Fabric tenant settings** (a Fabric administrator): allow service principals to use Fabric and Power BI APIs, and allow the "Dataset Execute Queries REST
    API", for a security group that holds that identity.
 3. **Access to the results only.** Share two semantic models with the identity (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS".
-   Do not add it to the workspace. Do not share "Hotel Pricing Model": besides the room inventory (`gold_prtc_hotels`) it holds the hotel rate tables, and
-   Build would let the identity query them. The automatic refresh therefore leaves `visitor_lodging.json` as it is; a staff member refreshes it with the
-   Fabric CLI when the Tourism Company publishes a new inventory (see "Running it"). Because the models are Direct Lake, bind them to a fixed-identity
-   connection if the identity cannot read them through the lakehouse.
+   Do not add it to the workspace, and do not share "Hotel Pricing Model": it holds the hotel rate tables. The room inventory the page shows
+   (`gold_prtc_hotels`) is exposed in "VEP Final Output Model" for this reason. Because
+   the model is Direct Lake, bind it to a fixed-identity connection so the identity needs no access to the lakehouse.
 4. **Secrets in this repository** (GitHub Actions): `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID`, `FABRIC_CLIENT_SECRET`, and the variables `FABRIC_WORKSPACE_ID`,
-   `FABRIC_DATASET_ID` and `FABRIC_DATASET_AIR_ID`. Do not set `FABRIC_DATASET_LODGING_ID` in GitHub: without it the script keeps
-   `visitor_lodging.json` and the identity never needs the Hotel Pricing Model.
+   `FABRIC_DATASET_ID` and `FABRIC_DATASET_AIR_ID`.
 5. **The schedule.** Move the source `fpr_vep` in `refresh/sources.json` from `static` to a unit with `where: "ci"`, add the unit to `rebuild.yml`, and pass the
    secrets to that unit only. The pull request the refresh opens waits for a person (`review: "human"`): a new month changes the headline figures.
 6. **The capacity.** The Fabric capacity must be running when the refresh runs. If it is paused, the script keeps the old file and the page does not change.
