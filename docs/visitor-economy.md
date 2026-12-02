@@ -14,7 +14,7 @@ The page has the tabs of the model's report "VE Output", without its two notes t
 | Visitors & Spend Trend | 1 · Visitors and spending over time | `visitor_arrivals_spend_trend`, `growth_option_visitors`, `growth_option_spend` |
 | VE Annual by Region | 3 · The East region | `ve_region_yoy` |
 | Job Impact | 4 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt` |
-| GDP and GNI | 8 · Contribution to GDP and GNI (held) | `gdp_gni_summary_txt`, `gdp_gni_table` |
+| GDP and GNI | 8 · Contribution to GDP and GNI | `gdp_gni_summary_txt`, `gdp_gni_table` |
 
 Francis added three things on 2026-12-02, and asked that nothing else of the model be shown:
 
@@ -48,8 +48,8 @@ The rule: **results are published; inputs are not.**
 - **Not published: the model's inputs.** Advertised room rates by hotel (collected through the Xotelo API), short-term rental figures (AirDNA, received through
   Discover Puerto Rico), hotel demand files (Discover Puerto Rico) and price observations. Their terms do not allow republishing, and FPR decided that visitors
   to the observatory see them only inside the model's totals.
-- **Held: GDP and GNI.** The model team marks that tab "not for external use". The script does not read its tables unless `--include-held` is given, and that
-  flag is for a local preview. The page keeps the section hidden when the file does not carry it.
+- **GDP and GNI: published since 2026-12-02.** The model's report marked that tab "not for external use"; the model team cleared it that day. The hold is
+  still built in: a section named in `HELD` is not read unless `--include-held` is given, and the page hides a section the file does not carry.
 
 How the rule is enforced:
 

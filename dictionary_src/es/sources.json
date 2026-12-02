@@ -854,13 +854,13 @@
  "fpr_vep": {
   "access": "El modelo de Desempeño de la Economía del Visitante de FPR corre en un espacio de trabajo de Microsoft Fabric que solo el personal de FPR puede abrir. visitor_economy.py inicia sesión (una entidad de servicio en la actualización, o la CLI de Fabric de una persona del personal) y lee diez tablas de resultados del modelo semántico 'VEP Final Output Model', las que alimentan el informe 'VE Output'. Lee solo las tablas y columnas de su lista permitida: totales por año y tipo de alojamiento. Nunca lee los insumos del modelo.",
   "cadence": "El modelo se actualiza cada mes en Fabric: una corrida automática el día 1 y una final el día 10, cuando están los archivos de demanda del mes. El año en curso es una proyección hasta que se midan sus doce meses.",
-  "used_for": "La página Economía del visitante del Área de conocimiento: visitantes, noches de visitantes, tarifas, gasto por día y en el año por tipo de alojamiento, para Puerto Rico y para la región Este; la tendencia anual con su proyección; el gasto diario por categoría; los empleos que el gasto sostiene (visitor_economy.json); y la lista de hospederías no endosadas de FPR (visitor_lodging.json). A través del modelo se leen sus copias de dos fuentes públicas: los pasajeros aéreos (visitor_air.json) y el inventario de habitaciones de la Compañía de Turismo.",
-  "terms_note": "Los resultados son estimados propios de FPR y se publican. Los insumos no: los archivos de demanda hotelera y de alquileres a corto plazo de Discover Puerto Rico (las cifras de alquileres son de AirDNA), las tarifas de habitación anunciadas que se recogen mediante la API de Xotelo y las observaciones de precios se quedan en Fabric, porque sus términos no permiten volver a publicarlos. El equipo del modelo marca los resultados de PIB y PNB como 'no para uso externo'; el programa los deja fuera.",
+  "used_for": "La página Economía del visitante del Área de conocimiento: visitantes, noches de visitantes, tarifas, gasto por día y en el año por tipo de alojamiento, para Puerto Rico y para la región Este; la tendencia anual con su proyección; el gasto diario por categoría; los empleos que el gasto sostiene y la aportación al PIB y al PNB (visitor_economy.json); y la lista de hospederías no endosadas de FPR (visitor_lodging.json). A través del modelo se leen sus copias de dos fuentes públicas: los pasajeros aéreos (visitor_air.json) y el inventario de habitaciones de la Compañía de Turismo.",
+  "terms_note": "Los resultados son estimados propios de FPR y se publican. Los insumos no: los archivos de demanda hotelera y de alquileres a corto plazo de Discover Puerto Rico (las cifras de alquileres son de AirDNA), las tarifas de habitación anunciadas que se recogen mediante la API de Xotelo y las observaciones de precios se quedan en Fabric, porque sus términos no permiten volver a publicarlos. Los resultados de PIB y PNB estuvieron marcados como 'no para uso externo' hasta que el equipo del modelo los autorizó el 2026-12-02.",
   "_en": {
    "access": "5ee9b616",
    "cadence": "1fafa2cc",
-   "used_for": "a9f97153",
-   "terms_note": "bbb1320b"
+   "used_for": "0c400d45",
+   "terms_note": "f91486fa"
   }
  },
  "prtc_room_inventory": {

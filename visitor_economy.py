@@ -29,7 +29,8 @@ Sections held back
 ------------------
 ``HELD`` lists the sections the model team marks "not for external use".
 They are left out of the file unless ``--include-held`` is given, and that
-flag is for a local preview only.
+flag is for a local preview only. It is empty since 2026-12-02, when the
+model team cleared the GDP and GNI results for publication.
 
 How it signs in
 ---------------
@@ -123,7 +124,7 @@ QUERIES = {
 AIRPORTS = ['SJU', 'BQN', 'PSE', 'VQS', 'CPX', 'SIG', 'JRV', 'MAZ']
 AIR_FLOOR = 0.005   # an origin under 0.5% of an airport's arrivals is "OTHER"
 # sections the model team marks "not for external use" -> their tables
-HELD = {'gdp_gni': ['gdp_gni_summary_txt', 'gdp_gni_table']}
+HELD = {}   # was {'gdp_gni': ['gdp_gni_summary_txt', 'gdp_gni_table']} until the model team cleared it (2026-12-02)
 
 CATEGORIES = ['HOTEL_END', 'HOTEL_NEND', 'STR', 'VFR', 'CRUISE', 'DAY',
               'TOTAL']
@@ -364,7 +365,7 @@ def build(read, include_held=False):
                             key=lambda r: r['sort_order'])],
     }
     out['spend'] = spend_by_category(read('spend_output_composition'))
-    if include_held:
+    if 'gdp_gni' not in held:
         g = {}
         for r in read('gdp_gni_summary_txt'):
             k = GDP_KEYS.get(r['line_item'])

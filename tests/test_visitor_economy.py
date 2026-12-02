@@ -96,9 +96,10 @@ class Shaping(unittest.TestCase):
         c = V.cube([dict(base, value=0.0), dict(base, value=1390000.0), dict(base, category_code="STR", value=10.0), dict(base, category_code="STR", value=5.0)])
         self.assertEqual(c["values"]["2026"]["unique_visitors"], {"CRUISE": 1390000, "STR": 15})
 
-    def test_build_leaves_the_held_section_out(self):
+    def test_build_leaves_a_held_section_out(self):
         seen = []
-        out = V.build(lambda t: (seen.append(t), fake(t))[1])
+        with mock.patch.object(V, "HELD", {"gdp_gni": ["gdp_gni_summary_txt", "gdp_gni_table"]}):
+            out = V.build(lambda t: (seen.append(t), fake(t))[1])
         self.assertEqual(out["held"], ["gdp_gni"])
         self.assertNotIn("gdp_gni", out)
         self.assertFalse(set(seen) & {"gdp_gni_summary_txt", "gdp_gni_table"}, "the held tables are not even read")
@@ -110,6 +111,13 @@ class Shaping(unittest.TestCase):
         self.assertEqual(out["jobs"]["categories"][0]["spend"], [1714000000, 1513000000])
         V.check(out)
         self.assertEqual(out["spend"]["years"], [2025, 2026])
+
+    def test_gdp_and_gni_are_published_since_the_model_team_cleared_them(self):
+        self.assertEqual(V.HELD, {}, "cleared on 2026-12-02")
+        out = V.build(fake)
+        self.assertEqual(out["held"], [])
+        self.assertEqual(out["gdp_gni"]["by_type"][0]["gni"], [1246000000, 2029000000])
+        V.check(out)
 
     def test_a_file_with_the_held_section_cannot_pass_as_the_public_one(self):
         out = V.build(fake, include_held=True)
@@ -225,8 +233,8 @@ class Published(unittest.TestCase):
     def test_the_published_file(self):
         d = json.loads(FILE.read_text(encoding="utf-8"))
         V.check(d)
-        self.assertEqual(d["held"], ["gdp_gni"])
-        self.assertNotIn("gdp_gni", d)
+        self.assertEqual(d["held"], [])
+        self.assertIn("gdp_gni", d)
         self.assertLess(FILE.stat().st_size, 20000, "results only: a few hundred figures")
         text = FILE.read_text(encoding="utf-8").lower()
         for word in ("xotelo", "airdna", "hotel_name", "prtc_hotel_id", "rapidapi"):

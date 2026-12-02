@@ -86,13 +86,14 @@ test('daily spending by category adds to its total', () => {
   assert.ok(Math.abs(sp.total[k] - V.daily(D.annual, String(sp.years[k]))) < 1, 'the same figure as the headline tile');
 });
 
-test('the page: its containers, and the held section stays hidden', () => {
+test('the page: its containers, and GDP and GNI shown from the data', () => {
   for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veSpendKey', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
     assert.match(html, new RegExp(`id="${id}"`), id);
-  assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: hidden until the data file carries it');
+  assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: the script shows the section when the data file carries it');
   assert.match(html, /<a href="#gdp" hidden>/);
-  assert.deepStrictEqual(D.held, ['gdp_gni']);
-  assert.ok(!('gdp_gni' in D));
+  assert.deepStrictEqual(D.held, [], 'the model team cleared GDP and GNI on 2026-12-02');
+  assert.ok(D.gdp_gni.summary.gdp[1] > 1e9 && D.gdp_gni.summary.gni[1][0] <= D.gdp_gni.summary.gni[1][1]);
+  for (const r of D.gdp_gni.by_type) assert.ok(r.gdp <= r.spend && r.gni[1] <= r.gdp + 1, r.name);
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.doesNotMatch(html, /Xotelo|RapidAPI/i, 'the page names no collection service');
 });
