@@ -6915,6 +6915,34 @@
    "published": "2026-11",
    "review": [],
    "note": "Six variables for the 78 municipios and Puerto Rico (geo.ids, the last is 72): crash_deaths, crash_fatal, crash_walk_bike and crash_moto for 2020-2024; crash_rate_5y and crash_per_vkm for 2020-2024 (under the year 2024). Counts only: no crash's place, date or time. 2024 is NHTSA's first release. Island totals since 2015 in notes.island. Built by crashes.py; docs/road-safety.md."
+  },
+  {
+   "id": "visitor_economy",
+   "file": "visitor_economy.json",
+   "title": {
+    "en": "Visitor economy of Puerto Rico: visitors, nights, spending and jobs supported by lodging type, 2024 to 2026, with the yearly trend from 2014 (FPR VEP model)",
+    "es": "Economía del visitante de Puerto Rico: visitantes, noches, gasto y empleos sostenidos por tipo de alojamiento, de 2024 a 2026, con la tendencia anual desde 2014 (modelo VEP de FPR)"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2014,
+    "last": 2026
+   },
+   "sources": [
+    "fpr_vep"
+   ],
+   "licence_class": "own",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page visitor-economy.html, which loads it (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Results of FPR's Visitor Economy Performance model, read from Microsoft Fabric: for each year and lodging type (hotels and endorsed lodging, non-endorsed lodging, short-term rentals, stays with family or friends, cruise passengers), visitors, nights, rates, spending per visitor per day and spending in the year, for Puerto Rico and for the East region; overnight visitors and spending by year from 2014 with the growth rates of the projection; and the workers supported by what visitors spend on. Estimates, with the latest year a projection. Only results: no input of the model is in the file, and the GDP and GNI results are held back."
   }
  ]
 }

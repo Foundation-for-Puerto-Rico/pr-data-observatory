@@ -2340,6 +2340,10 @@
   {
    "id": "pr_death_records",
    "why": "The public file of registered deaths was last updated in January 2023 (deaths to November 2022). Look at datos.estadisticas.pr/dataset/defunciones-registradas by hand for a newer file; its server's certificate chain is incomplete, so the scheduled check cannot read it. Rebuild by hand: python deaths_cause.py --refresh."
+  },
+  {
+   "id": "fpr_vep",
+   "why": "FPR's own model in Microsoft Fabric, behind a sign-in: no public address to probe. Until the refresh has a service principal (docs/visitor-economy.md, 'Connecting the refresh'), a staff member signed in to the Fabric CLI runs python visitor_economy.py after the model's final run on the 10th of each month."
   }
  ]
 }

@@ -1,0 +1,370 @@
+"""Visitor economy performance: the published outputs of FPR's VEP model.
+
+Reads the tables behind the "VE Output" report of the VEP Model workspace in
+Microsoft Fabric and writes ``site/data/visitor_economy.json``. The model is
+refreshed every month in Fabric; this script copies only its final,
+island-level and region-level results.
+
+What it reads, and what it never reads
+--------------------------------------
+Only the tables named in ``ALLOWED`` and, for each, only the columns named
+there. Each is a result table of the model (3 to 163 rows): totals by year
+and lodging type, not records. The model's inputs stay in Fabric: nightly
+rates by hotel (Xotelo API), short-term rental figures (AirDNA), hotel
+demand files (Discover Puerto Rico) and price observations are never
+queried here, so they cannot reach this repository.
+
+Sections held back
+------------------
+``HELD`` lists the sections the model team marks "not for external use".
+They are left out of the file unless ``--include-held`` is given, and that
+flag is for a local preview only.
+
+How it signs in
+---------------
+1. A service principal, from the environment: ``FABRIC_TENANT_ID``,
+   ``FABRIC_CLIENT_ID``, ``FABRIC_CLIENT_SECRET`` (the nightly refresh).
+2. Or the Fabric CLI (``fab``), already signed in (a person's computer).
+``FABRIC_WORKSPACE_ID`` and ``FABRIC_DATASET_ID`` name the workspace and the
+semantic model "VEP Final Output Model"; they are not kept in this file.
+
+If Fabric cannot be reached (no sign-in, capacity paused), the script keeps
+the file it already has and exits 0, so a refresh never blanks the page.
+
+Usage: ``python visitor_economy.py [--include-held] [--out PATH]``
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                   'site', 'data', 'visitor_economy.json')
+API = 'https://api.powerbi.com/v1.0/myorg'
+
+# table -> columns read. Nothing outside this list is ever queried.
+ALLOWED = {
+    'lodging_model_yoy': ['model_year', 'data_type', 'category_code',
+                          'metric', 'value'],
+    've_region_yoy': ['region', 'model_year', 'data_type', 'category_code',
+                      'metric', 'value'],
+    'visitor_arrivals_spend_trend': ['year', 'overnight_visitors',
+                                     'visitor_spend', 'data_type'],
+    'growth_option_spend': ['rate', 'sort_order'],
+    'growth_option_visitors': ['rate', 'sort_order'],
+    'job_impact_summary_txt': ['line_order', 'line_item', 'value_prev',
+                               'value_last'],
+    'job_impact_table': ['category_order', 'job_category',
+                         'bls_occupation_group', 'labor_share_txt',
+                         'annual_wage_with_benefits_txt', 'spend_prev_txt',
+                         'spend_last_txt', 'jobs_prev_txt', 'jobs_last_txt'],
+    'job_impact_multipliers_txt': ['sort_order', 'multiplier_type',
+                                   'scenario', 'multiplier_txt',
+                                   'total_jobs_txt'],
+    'gdp_gni_summary_txt': ['line_order', 'line_item', 'value_prev',
+                            'value_last', 'prev_txt', 'last_txt'],
+    'gdp_gni_table': ['sort_order', 'lodging_type', 'direct_spend_txt',
+                      'gdp_range_txt', 'gni_range_txt', 'old_gdp_txt'],
+}
+# sections the model team marks "not for external use" -> their tables
+HELD = {'gdp_gni': ['gdp_gni_summary_txt', 'gdp_gni_table']}
+
+CATEGORIES = ['HOTEL_END', 'HOTEL_NEND', 'STR', 'VFR', 'CRUISE', 'DAY',
+              'TOTAL']
+METRICS = ['lodging_demand_nights', 'unique_visitors',
+           'total_unique_visitor_nights', 'adr', 'addon_fee_pct',
+           'adr_adjusted', 'lodging_daily_spend', 'non_lodging_daily_spend',
+           'total_daily_spend', 'visitor_spend_total']
+MONEY2 = {'adr', 'adr_adjusted', 'lodging_daily_spend',
+          'non_lodging_daily_spend', 'total_daily_spend'}
+JOB_KEYS = {
+    'Visitor spend (model)': 'spend',
+    'Jobs from visitor spending': 'visitor',
+    'Jobs from local spending': 'local',
+    'Total job impact (estimate)': 'total',
+    'Visitor-spending jobs per $1B of spend': 'per_billion',
+}
+GDP_KEYS = {
+    'Total economic impact': 'output',
+    'Contribution to GDP': 'gdp',
+    'Share of Puerto Rico GDP': 'gdp_share',
+    'Puerto Rico GDP, 2025 (latest published, FRED)': 'pr_gdp',
+    'Puerto Rico GNI, 2025 (latest published, FRED)': 'pr_gni',
+}
+
+
+class Unreachable(Exception):
+    """Fabric could not be read; the caller keeps the file it has."""
+
+
+# ---------- sign-in and query ----------
+
+def _token():
+    tenant = os.environ.get('FABRIC_TENANT_ID')
+    client = os.environ.get('FABRIC_CLIENT_ID')
+    secret = os.environ.get('FABRIC_CLIENT_SECRET')
+    if not (tenant and client and secret):
+        return None
+    body = urllib.parse.urlencode({
+        'grant_type': 'client_credentials', 'client_id': client,
+        'client_secret': secret,
+        'scope': 'https://analysis.windows.net/powerbi/api/.default',
+    }).encode()
+    url = 'https://login.microsoftonline.com/%s/oauth2/v2.0/token' % tenant
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, body),
+                                    timeout=60) as r:
+            return json.load(r)['access_token']
+    except (urllib.error.URLError, KeyError, ValueError) as e:
+        raise Unreachable('sign-in failed: %s' % e)
+
+
+def _rows(payload):
+    rows = payload['results'][0]['tables'][0].get('rows', [])
+    return [{k.split('[')[-1].rstrip(']'): v for k, v in r.items()}
+            for r in rows]
+
+
+def make_reader():
+    """Return read(table) -> list of dicts, limited to ALLOWED."""
+    ws = os.environ.get('FABRIC_WORKSPACE_ID')
+    ds = os.environ.get('FABRIC_DATASET_ID')
+    if not (ws and ds):
+        raise Unreachable('FABRIC_WORKSPACE_ID and FABRIC_DATASET_ID are '
+                          'not set')
+    path = 'groups/%s/datasets/%s/executeQueries' % (ws, ds)
+    token = _token()
+    fab = shutil.which('fab')
+    if not token and not fab:
+        raise Unreachable('no service principal in the environment and no '
+                          'Fabric CLI')
+
+    def read(table):
+        if table not in ALLOWED:
+            raise ValueError('table not in the allowed list: %s' % table)
+        cols = ', '.join('"%s", \'%s\'[%s]' % (c, table, c)
+                         for c in ALLOWED[table])
+        body = json.dumps({
+            'queries': [{'query': "EVALUATE SELECTCOLUMNS('%s', %s)"
+                                  % (table, cols)}],
+            'serializerSettings': {'includeNulls': True}})
+        if token:
+            req = urllib.request.Request(
+                API + '/' + path, body.encode(),
+                {'Authorization': 'Bearer ' + token,
+                 'Content-Type': 'application/json'})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return _rows(json.load(r))
+            except (urllib.error.URLError, KeyError, ValueError) as e:
+                raise Unreachable('%s: %s' % (table, e))
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False,
+                                         encoding='utf-8') as f:
+            f.write(body)
+        try:
+            p = subprocess.run(
+                [fab, 'api', '-A', 'powerbi', '-X', 'post', path, '-i',
+                 f.name], capture_output=True, text=True, encoding='utf-8')
+        finally:
+            os.unlink(f.name)
+        try:
+            d = json.loads(p.stdout)
+            if d.get('status_code') != 200:
+                raise ValueError(json.dumps(d.get('text'))[:300])
+            return _rows(d['text'])
+        except (ValueError, KeyError, TypeError) as e:
+            raise Unreachable('%s: %s' % (table, e))
+
+    return read
+
+
+# ---------- shaping ----------
+
+def num(txt):
+    """'$1,966M' -> 1966000000, '14,793' -> 14793, '22.0%' -> 0.22,
+    '1.40x' -> 1.4, '' -> None."""
+    if txt is None:
+        return None
+    s = str(txt).strip().replace(',', '').replace('$', '')
+    if not s:
+        return None
+    mult = 1.0
+    if s.endswith('%'):
+        s, mult = s[:-1], 0.01
+    elif s.endswith('x'):
+        s = s[:-1]
+    elif s.endswith('B'):
+        s, mult = s[:-1], 1e9
+    elif s.endswith('M'):
+        s, mult = s[:-1], 1e6
+    v = float(s) * mult
+    return round(v, 4) if abs(v) < 1000 else int(round(v))
+
+
+def rng(txt):
+    """'$1,246M - $2,029M' -> [1246000000, 2029000000]; one value -> twice."""
+    parts = [p for p in re.split(r'\s+-\s+', str(txt or '').strip()) if p]
+    vals = [num(p) for p in parts]
+    return [vals[0], vals[-1]] if vals else None
+
+
+def _val(metric, v):
+    if v is None:
+        return None
+    if metric == 'addon_fee_pct':
+        return round(v, 4)
+    if metric in MONEY2:
+        return round(v, 2)
+    return int(round(v))
+
+
+def cube(rows):
+    """Rows of (year, category, metric, value) -> {years, kind, values}.
+
+    A zero that stands for "not modelled" (a category with no nights, for
+    example cruise passengers) is kept out, so a page never shows 0 for a
+    figure the model does not make."""
+    years = sorted({int(r['model_year']) for r in rows})
+    kind = {}
+    values = {}
+    for r in rows:
+        y, c, m = str(int(r['model_year'])), r['category_code'], r['metric']
+        if c not in CATEGORIES or m not in METRICS:
+            continue
+        kind[y] = r['data_type']
+        v = _val(m, r['value'])
+        if not v:
+            continue
+        values.setdefault(y, {}).setdefault(m, {})[c] = v
+    cats = [c for c in CATEGORIES
+            if any(c in mv for yv in values.values() for mv in yv.values())]
+    return {'years': years, 'kind': kind, 'categories': cats,
+            'values': values}
+
+
+def build(read, include_held=False):
+    held = [] if include_held else sorted(HELD)
+    out = {
+        'source': 'Foundation for Puerto Rico, Visitor Economy Performance '
+                  '(VEP) model',
+        'read': datetime.date.today().isoformat(),
+        'held': held,
+    }
+    out['annual'] = cube(read('lodging_model_yoy'))
+    reg = read('ve_region_yoy')
+    out['region'] = dict(cube(reg), name=sorted({r['region'] for r in reg}))
+    trend = sorted(read('visitor_arrivals_spend_trend'),
+                   key=lambda r: r['year'])
+    out['trend'] = {
+        'actual': [[int(r['year']), int(round(r['overnight_visitors'])),
+                    int(round(r['visitor_spend']))]
+                   for r in trend if r['data_type'] == 'Actual'],
+        'base': next(([int(r['year']), int(round(r['overnight_visitors'])),
+                       int(round(r['visitor_spend']))]
+                      for r in trend if r['data_type'] == 'Projection'), None),
+        'to': max(int(r['year']) for r in trend),
+        'growth_visitors': [r['rate'] for r in sorted(
+            read('growth_option_visitors'), key=lambda r: r['sort_order'])],
+        'growth_spend': [r['rate'] for r in sorted(
+            read('growth_option_spend'), key=lambda r: r['sort_order'])],
+    }
+    summ = {}
+    for r in read('job_impact_summary_txt'):
+        k = JOB_KEYS.get(r['line_item'])
+        if k:
+            summ[k] = [int(round(r['value_prev'])), int(round(r['value_last']))]
+    cats = []
+    for r in sorted(read('job_impact_table'),
+                    key=lambda r: r['category_order']):
+        if not r['bls_occupation_group']:
+            continue                      # the total row; summ carries it
+        cats.append({
+            'name': r['job_category'],
+            'industries': r['bls_occupation_group'],
+            'labor_share': num(r['labor_share_txt']),
+            'sales_per_worker': num(r['annual_wage_with_benefits_txt']),
+            'spend': [num(r['spend_prev_txt']), num(r['spend_last_txt'])],
+            'jobs': [num(r['jobs_prev_txt']), num(r['jobs_last_txt'])],
+        })
+    out['jobs'] = {
+        'summary': summ,
+        'categories': cats,
+        'multipliers': [
+            {'type': r['multiplier_type'], 'case': r['scenario'],
+             'x': num(r['multiplier_txt']), 'jobs': num(r['total_jobs_txt'])}
+            for r in sorted(read('job_impact_multipliers_txt'),
+                            key=lambda r: r['sort_order'])],
+    }
+    if include_held:
+        g = {}
+        for r in read('gdp_gni_summary_txt'):
+            k = GDP_KEYS.get(r['line_item'])
+            if k:
+                g[k] = [r['value_prev'], r['value_last']]
+            elif r['line_item'].startswith('Contribution to GNI'):
+                g['gni'] = [rng(r['prev_txt']), rng(r['last_txt'])]
+            elif r['line_item'] == 'Share of Puerto Rico GNI':
+                g['gni_share'] = [rng(r['prev_txt']), rng(r['last_txt'])]
+        out['gdp_gni'] = {
+            'summary': g,
+            'by_type': [
+                {'name': r['lodging_type'],
+                 'spend': num(r['direct_spend_txt']),
+                 'gdp': num(r['gdp_range_txt']),
+                 'gni': rng(r['gni_range_txt']),
+                 'output': num(r['old_gdp_txt'])}
+                for r in sorted(read('gdp_gni_table'),
+                                key=lambda r: r['sort_order'])],
+        }
+    return out
+
+
+def check(out):
+    """Refuse a result that would put a broken page on the site."""
+    a = out['annual']
+    last = str(a['years'][-1])
+    spend = a['values'][last]['visitor_spend_total']
+    parts = sum(v for k, v in spend.items() if k != 'TOTAL')
+    if abs(parts - spend['TOTAL']) > 0.005 * spend['TOTAL']:
+        raise ValueError('lodging types do not add to the total: %s vs %s'
+                         % (parts, spend['TOTAL']))
+    if len(out['trend']['actual']) < 5 or not out['trend']['base']:
+        raise ValueError('trend series is too short')
+    if not out['jobs']['categories'] or 'total' not in out['jobs']['summary']:
+        raise ValueError('job tables are empty')
+    if out['held'] and 'gdp_gni' in out:
+        raise ValueError('a held section is in the output')
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--include-held', action='store_true',
+                    help='local preview only: also write the held sections')
+    ap.add_argument('--out', default=OUT)
+    args = ap.parse_args(argv)
+    try:
+        out = build(make_reader(), args.include_held)
+    except Unreachable as e:
+        print('visitor_economy: Fabric not read (%s); keeping %s'
+              % (e, os.path.basename(args.out)))
+        return 0
+    check(out)
+    with open(args.out, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+        f.write('\n')
+    print('visitor_economy: wrote %s (%d bytes), years %s, held %s'
+          % (args.out, os.path.getsize(args.out), out['annual']['years'],
+             out['held'] or 'none'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1213,6 +1213,34 @@
           ]
         }
       }
+    },
+    "visitoreconomy": {
+      "file": "visitor-economy.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "visitor_economy",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "visitor_economy.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
     }
   },
   "data_labels": [

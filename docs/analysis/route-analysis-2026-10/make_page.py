@@ -155,7 +155,7 @@ def main():
     title = t("Knowledge Area · Public transit route profile: crossings at high-volume intersections", "Área de conocimiento · Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular")
     desc = ("An exploratory, comparative analysis of the bus routes of the ATI and of the municipal systems of the San Juan metro area and "
             "eastern Puerto Rico: service, route, peak-hour intersections, connections and nearby residents.")
-    icons = "account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,map,menu_book,monitor_heart,payments,price_change,rocket_launch,route,school,send,thermostat,view_in_ar,warning,water,wifi,woman,work"
+    icons = "account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,payments,price_change,rocket_launch,route,school,send,thermostat,view_in_ar,warning,water,wifi,woman,work"
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -366,7 +366,7 @@ def main():
         "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, <i>Área de conocimiento: Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular</i>, Observatorio de Datos de PR, Corte 2026-10 (borrador).")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=37"></script>
+<script src="js/core/knowledge.js?v=38"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/route_analysis.js?v=7"></script>

@@ -18,7 +18,7 @@ ES = {}
 MONTHS_EN = "January February March April May June July August September October November December".split()
 MONTHS_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 ICONS = ("account_tree,dark_mode,explore,grid_view,light_mode,"   # the rail and the light/dark switch (css/ws.css)
-         "account_balance,bar_chart,bolt,calculate,chat_bubble,close,commute,delete,diversity_3,download,elderly,family_restroom,home_work,hourglass_bottom,info,lightbulb,map,menu_book,"
+         "account_balance,bar_chart,bolt,calculate,chat_bubble,close,commute,delete,diversity_3,download,elderly,family_restroom,home_work,hourglass_bottom,info,lightbulb,luggage,map,menu_book,"
          "monitor_heart,payments,pie_chart,price_change,query_stats,restart_alt,rocket_launch,route,savings,school,send,show_chart,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work")
 
 
@@ -277,7 +277,7 @@ def build():
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Inflation, PR Data Observatory, {men(lpr)} data (draft). Data: DTRH, US Bureau of Labor Statistics, Federal Reserve Banks of Cleveland and Philadelphia, U.S. Census Bureau.", f"Foundation for Puerto Rico, Área de conocimiento: Inflación, Observatorio de Datos de PR, datos de {mes(lpr)} (borrador). Datos: DTRH, Negociado de Estadísticas Laborales de EE. UU., Reservas Federales de Cleveland y Filadelfia, Negociado del Censo de EE. UU.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=37"></script>
+<script src="js/core/knowledge.js?v=38"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/inflation.js?v=2"></script>
