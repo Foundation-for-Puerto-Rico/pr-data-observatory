@@ -41,7 +41,10 @@ How it signs in
 semantic model "VEP Final Output Model"; they are not kept in this file.
 ``FABRIC_DATASET_AIR_ID`` ("Passenger Data - BTS") and
 ``FABRIC_DATASET_LODGING_ID`` ("Hotel Pricing Model") are optional: without
-one, its file is left as it is.
+one, its file is left as it is. The automatic refresh does not set
+``FABRIC_DATASET_LODGING_ID``: that model also holds hotel rate tables, so its
+identity has no access to it, and a staff member refreshes the room inventory
+with their own Fabric CLI sign-in.
 
 If Fabric cannot be reached (no sign-in, capacity paused), the script keeps
 the file it already has and exits 0, so a refresh never blanks the page.
