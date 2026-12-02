@@ -14712,5 +14712,59 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "overnight-visitor",
+  "term": "Overnight visitor",
+  "term_es": "Visitante que pernocta",
+  "plain": "A visitor whose trip includes at least one night at the place visited. Tourism statistics also call this person a tourist. A visitor who leaves the same day is a same-day visitor.",
+  "plain_es": "Un visitante cuyo viaje incluye al menos una noche en el lugar que visita. Las estadísticas de turismo también le llaman turista. Un visitante que se va el mismo día es un visitante de un día.",
+  "source": {
+   "name": "UN Tourism, Glossary of tourism terms (International Recommendations for Tourism Statistics 2008, 2.13)",
+   "url": "https://www.unwto.org/glossary-tourism-terms",
+   "checked": "2026-12-02"
+  },
+  "match": {
+   "en": [
+    "overnight visitor",
+    "overnight visitors",
+    "visitors who stay at least one night",
+    "visitor who stays overnight"
+   ],
+   "es": [
+    "visitante que pernocta",
+    "visitantes que pernoctan",
+    "visitantes que pernoctaron"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "day-visitor",
+  "term": "Day visitor",
+  "term_es": "Visitante de un día",
+  "plain": "A visitor whose trip does not include a night at the place visited: for example, a cruise passenger in port for the day, or someone who comes to a region for the day and sleeps elsewhere. Tourism statistics call this person a same-day visitor or excursionist.",
+  "plain_es": "Un visitante cuyo viaje no incluye una noche en el lugar que visita: por ejemplo, un pasajero de crucero que pasa el día en el puerto, o alguien que llega a una región por el día y duerme en otro lugar. Las estadísticas de turismo le llaman visitante del día o excursionista.",
+  "source": {
+   "name": "UN Tourism, Glossary of tourism terms (International Recommendations for Tourism Statistics 2008, 2.13)",
+   "url": "https://www.unwto.org/glossary-tourism-terms",
+   "checked": "2026-12-02"
+  },
+  "match": {
+   "en": [
+    "day visitor",
+    "day visitors",
+    "same-day visitor"
+   ],
+   "es": [
+    "visitante de un día",
+    "visitantes de un día"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

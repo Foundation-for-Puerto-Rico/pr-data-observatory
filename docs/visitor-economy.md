@@ -1,0 +1,110 @@
+# Visitor economy: the results of FPR's VEP model
+
+The Knowledge Area page `visitor-economy.html` shows the results of Foundation for Puerto Rico's Visitor Economy Performance (VEP) model. The model runs in
+Microsoft Fabric and is refreshed every month. `visitor_economy.py` copies its results into `site/data/visitor_economy.json`; the page reads that file.
+HANDOFF decision 116.
+
+## What the page shows
+
+The page has the tabs of the model's report "VE Output", without its two notes tabs.
+
+| Report tab | Page section | Result tables read |
+|---|---|---|
+| VE Annual | Headline figures; 2 · Where visitors stay | `lodging_model_yoy` |
+| Visitors & Spend Trend | 1 · Visitors and spending over time | `visitor_arrivals_spend_trend`, `growth_option_visitors`, `growth_option_spend` |
+| VE Annual by Region | 3 · The East region | `ve_region_yoy` |
+| Job Impact | 4 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt` |
+| GDP and GNI | 8 · Contribution to GDP and GNI | `gdp_gni_summary_txt`, `gdp_gni_table` |
+
+Francis added three things on 2026-12-02, and asked that nothing else of the model be shown:
+
+| Addition | Page section | Read from | File |
+|---|---|---|---|
+| Daily spending by category | 3 · What a visitor spends on in a day | `spend_output_composition` (a result table of the same model) | `visitor_economy.json` (`spend`) |
+| Air passengers by month, airport and origin | 6 · Arriving by air | `t_t100d_segment_silver` of the model "Passenger Data - BTS", summed by month, Puerto Rico airport and origin airport | `visitor_air.json` |
+| Endorsed lodging by municipio, with the list | 7 · Places to stay | `gold_prtc_hotels` of the model "Hotel Pricing Model" (the Tourism Company's room inventory) | `visitor_lodging.json` (`endorsed`) |
+| Non-endorsed lodging by municipio, with the list | 7 · Places to stay | `visitor_lodging_non_endorsed.csv` in this repository | `visitor_lodging.json` (`non_endorsed`) |
+
+- **Air passengers** are public data (US Bureau of Transportation Statistics, T-100 segments). The airline is summed away. An origin with under 0.5% of an
+  airport's passengers is added into `OTHER`; origins inside Puerto Rico are added into `PR` and left out of the island's total. The origin is the airport of
+  the last flight, not where the trip began, and every passenger counts, visitor or resident.
+- **Endorsed lodging** is the Tourism Company's published room inventory: name, kind, municipio and rooms. No license is stated for it (`unstated`).
+- **Non-endorsed lodging** is FPR's own list, typed into a notebook of the model (table `dim_non_endorsed_hotels`, which no semantic model exposes). The file
+  in this repository was copied from that table on 2026-12-02 with the name and the municipio only. **Its room counts are not published:** in the model they
+  follow a mechanical pattern (24, 31, 38, 20, 27, 34, 41, 23...), so they are placeholders, not counts. One place ("Hotel Villas del Abey") has no municipio
+  in the list and is shown without one. To refresh the file, copy the table again, or add the table to the semantic model and read it there.
+
+The page adds only arithmetic the reader can check: each group's share, the change from the year before, spending per overnight visitor per day (the year's
+spending without cruise passengers and day visitors, divided by visitor nights), and the projection the model defines (the current year grown by one of the
+model's growth rates).
+
+## What is published, and what is not
+
+The rule: **results are published; inputs are not.**
+
+- **Published.** Totals by year and lodging type for Puerto Rico and for the East region, the yearly trend, and the workers supported by spending category.
+  These are FPR's own estimates: a few hundred figures. Two public sources the model keeps are published too (air passengers; the Tourism Company's room
+  inventory), and FPR's list of non-endorsed lodging by name and municipio. No rate, price, rental listing, airline or address is in any file.
+- **Not published: the model's inputs.** Advertised room rates by hotel (collected through the Xotelo API), short-term rental figures (AirDNA, received through
+  Discover Puerto Rico), hotel demand files (Discover Puerto Rico) and price observations. Their terms do not allow republishing, and FPR decided that visitors
+  to the observatory see them only inside the model's totals.
+- **GDP and GNI: published since 2026-12-02.** The model's report marked that tab "not for external use"; the model team cleared it that day. The hold is
+  still built in: a section named in `HELD` is not read unless `--include-held` is given, and the page hides a section the file does not carry.
+
+How the rule is enforced:
+
+1. `visitor_economy.py` holds an allowed list (`ALLOWED`): eleven result tables and, for each, the columns it may read, plus two fixed queries (`QUERIES`) for the two public sources. Its reader refuses anything else.
+2. It keeps only the lodging types and figures it knows (`CATEGORIES`, `METRICS`), so a new column in the model is not published by accident.
+3. `check()` refuses a file where the lodging types do not add to the total, where the series are empty, or where a held section is present.
+4. `tests/test_visitor_economy.py` checks the allowed list against the names of the input tables, checks the published file for input field names, and checks
+   that no workspace or dataset id is in the script.
+
+A stronger separation, recommended (see "Connecting the refresh"): the identity that the refresh uses can read only the semantic model "VEP Final Output
+Model", not the workspace, so the inputs are out of its reach even if this script were changed.
+
+## Running it
+
+```
+set FABRIC_WORKSPACE_ID=<id of the workspace VEP Model>
+set FABRIC_DATASET_ID=<id of the semantic model VEP Final Output Model>
+set FABRIC_DATASET_AIR_ID=<id of the semantic model Passenger Data - BTS>
+set FABRIC_DATASET_LODGING_ID=<id of the semantic model Hotel Pricing Model>
+python visitor_economy.py
+python docs/analysis/visitor-economy-2026-12/make_page.py
+python i18n.py
+```
+
+The script signs in with a service principal when `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID` and `FABRIC_CLIENT_SECRET` are set; otherwise with the Fabric CLI
+(`fab auth login`) of the person running it. It sends one DAX query per table to the Power BI REST API (`executeQueries`). If Fabric cannot be reached, it keeps
+the file it has and exits 0.
+
+Run it after the model's final monthly run (the 10th). The model also runs on the 1st (automatic inputs) and mid-month (air passengers).
+
+## Connecting the refresh
+
+Until the steps below are done, a staff member runs the script each month. To make the refresh automatic:
+
+1. **An identity for the refresh.** An app registration (service principal) in FPR's Microsoft Entra tenant, with no other permissions.
+2. **Fabric tenant settings** (a Fabric administrator): allow service principals to use Fabric and Power BI APIs, and allow the "Dataset Execute Queries REST
+   API", for a security group that holds that identity.
+3. **Access to the results only.** Share three semantic models with the identity (Read and Build): "VEP Final Output Model", "Passenger Data - BTS" and
+   "Hotel Pricing Model". Do not add it to the workspace. The Hotel Pricing Model also holds rate tables, which the script never asks for; a model with the
+   room inventory alone would keep them out of the identity's reach. Because
+   the model is Direct Lake, bind it to a fixed-identity connection so the identity needs no access to the lakehouse.
+4. **Secrets in this repository** (GitHub Actions): `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID`, `FABRIC_CLIENT_SECRET`, and the variables `FABRIC_WORKSPACE_ID`,
+   `FABRIC_DATASET_ID`, `FABRIC_DATASET_AIR_ID` and `FABRIC_DATASET_LODGING_ID`.
+5. **The schedule.** Move the source `fpr_vep` in `refresh/sources.json` from `static` to a unit with `where: "ci"`, add the unit to `rebuild.yml`, and pass the
+   secrets to that unit only. The pull request the refresh opens waits for a person (`review: "human"`): a new month changes the headline figures.
+6. **The capacity.** The Fabric capacity must be running when the refresh runs. If it is paused, the script keeps the old file and the page does not change.
+
+## Reading the figures
+
+- Estimates, not counts. The model starts from measured nights and rates and adds assumptions (people per room, length of stay, spending per day).
+- The latest year is a projection until its twelve months are measured: measured months, then the same months of the year before raised by 3%.
+- Up to 2023 the trend uses earlier estimates (spending from Tourism Economics). From 2024 it uses the model, which also counts stays with family or friends
+  and short-term rentals. Part of the rise between 2023 and 2024 is the change of method.
+- The total of visitors and of visitor nights counts visitors who stay at least one night. Cruise passengers have their own column and are in the spending
+  total.
+- Jobs are workers on a payroll, from sales per worker in the 2022 Economic Census of Island Areas. Self-employed people and contractors are not counted. Jobs
+  supported by residents' spending are held at an earlier estimate.
+- The East region is the only region the model covers. Its latest year scales the East's previous year by the island's change for each lodging type.

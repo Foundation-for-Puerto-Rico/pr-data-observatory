@@ -35,7 +35,7 @@ TIMELINES = ["snapshot", "annual", "five-year window", "decennial", "event-based
 REQUIRED = ["id", "name", "domain", "domains", "group", "kind", "plain", "definition", "unit", "value_type", "geography", "coverage", "method", "sources", "where", "added"]
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
 FILEREF_RE = re.compile(r"^[A-Za-z0-9_.\-/]+:(\*|\S.*)$")
-FILE_LEVEL = {"buildings_gap.pmtiles", "operators.json", "trips.json", "trips_sa.json", "trips_su.json", "population_blocks.json", "gazetteer.json", "roads.bin",
+FILE_LEVEL = {"buildings_gap.pmtiles", "visitor_economy.json", "visitor_air.json", "visitor_lodging.json", "operators.json", "trips.json", "trips_sa.json", "trips_su.json", "population_blocks.json", "gazetteer.json", "roads.bin",
               "housing.json", "meta.json", "registry.json", "wanted.json", "catalog.json", "catalog_index.json", "catalog_domains.json", "facility_hazards.json", "catalog_es.json", "catalog_views.json", "geo/crosswalk.json", "transit_supply.json", "population_age.json", "women_labor.json", "nightlights_monthly.json", "inflation.json", "health_conditions.json", "cancer_types.json"}   # documented as whole files (file:*), or field by field if an author prefers
 SKIP_FILES = {"dictionary.json", "dictionary_summary.json"}   # and the files of the dictionary page made from dictionary.json (is_page_file), and the highlighter's (GLOSSARY_FILES)
 

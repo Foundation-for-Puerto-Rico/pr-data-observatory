@@ -82,7 +82,7 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,diversity_3,download,explore,grid_on,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,map,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,diversity_3,download,explore,grid_on,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
@@ -199,7 +199,7 @@ def build():
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Urban heat, PR Data Observatory, Snapshot 2026-10 (draft). Data: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) and U.S. Census Bureau.", "Foundation for Puerto Rico, Área de conocimiento: Calor urbano, Observatorio de Datos de PR, Snapshot 2026-10 (borrador). Datos: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) y Negociado del Censo de EE. UU.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=37"></script>
+<script src="js/core/knowledge.js?v=38"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/urban_heat.js?v=1"></script>
