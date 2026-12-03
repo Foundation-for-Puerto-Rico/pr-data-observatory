@@ -46,11 +46,11 @@ STAGES = [
      ("The work is done or the service is given.", "Se hace la obra o se da el servicio."),
      ("The agency and its contractors", "La agencia y sus contratistas")),
     ("payments", ("Spending", "Gasto"),
-     ("The Treasury pays the bill. Only now is the money spent.", "Hacienda paga la cuenta. Solo ahora el dinero está gastado."),
+     ("The bill is recorded as an expense and the Treasury pays it. The charge to the budget, the entry in the accounts and the payment in cash do not always fall on the same day.", "La cuenta se registra como gasto y Hacienda la paga. El cargo al presupuesto, el registro en la contabilidad y el pago en efectivo no siempre caen el mismo día."),
      ("Department of the Treasury (Hacienda)", "Departamento de Hacienda")),
     ("verified", ("In service", "En servicio"),
      ("People use what was paid for: the school is open, the clinic sees patients.", "La gente usa lo que se pagó: la escuela está abierta, la clínica atiende pacientes."),
-     ("No one reports it in open data", "Nadie lo informa en datos abiertos")),
+     ("The sources used here do not let it be checked", "Las fuentes que se usan aquí no permiten verificarlo")),
 ]
 
 # The federal side: (name, what happens).
@@ -58,9 +58,11 @@ FEDERAL = [
     (("Appropriation", "Asignación del Congreso"), ("Congress sets aside money for a program.", "El Congreso separa dinero para un programa.")),
     (("Award", "Adjudicación"), ("A federal agency awards a grant to a recipient in Puerto Rico. For the federal government the money is now obligated.", "Una agencia federal adjudica una subvención a un receptor en Puerto Rico. Para el gobierno federal el dinero ya está obligado.")),
     (("The recipient commits it", "El receptor lo compromete"), ("The recipient, usually a Commonwealth agency, must still buy, contract or pass the money on. A grant can be fully awarded and not yet committed here.", "El receptor, casi siempre una agencia del Gobierno de Puerto Rico, todavía tiene que comprar, contratar o pasar el dinero a otros. Una subvención puede estar adjudicada por completo y todavía no comprometida aquí.")),
-    (("Outlay", "Desembolso"), ("The federal Treasury pays the recipient, often as a refund of what it already spent.", "El Tesoro federal le paga al receptor, muchas veces como reembolso de lo que ya gastó.")),
-    (("End of the period of performance", "Fin del período de ejecución"), ("The time to do the work ends. The recipient has 120 days to pay its bills and report.", "Termina el tiempo para hacer el trabajo. El receptor tiene 120 días para pagar sus cuentas e informar.")),
-    (("Closeout", "Cierre"), ("The federal agency closes the grant. What was not used is taken off the grant (a de-obligation).", "La agencia federal cierra la subvención. Lo que no se usó se le quita a la subvención (una desobligación).")),
+    (("Subaward", "Subadjudicación"), ("The recipient often passes part of the grant to a municipio or a nonprofit organization, which does the work. That body is a subrecipient, and it answers to the recipient, not to the federal agency. This is where most municipios enter the path.", "El receptor muchas veces le pasa parte de la subvención a un municipio o a una organización sin fines de lucro, que hace el trabajo. Esa entidad es un subreceptor, y le responde al receptor, no a la agencia federal. Aquí es donde la mayoría de los municipios entran en el camino.")),
+    (("Outlay", "Desembolso"), ("The federal Treasury pays the recipient. Often it is a reimbursement: the recipient gives the service or pays the bill with its own money and then asks for it. Some programs pay in advance. Either way, the day of the federal payment is not the day the service was given.", "El Tesoro federal le paga al receptor. Muchas veces es un reembolso: el receptor da el servicio o paga la cuenta con su propio dinero y después lo pide. Algunos programas pagan por adelantado. De cualquier modo, el día del pago federal no es el día en que se dio el servicio.")),
+    (("End of the period of performance", "Fin del período de ejecución"), ("The time to do the work ends. It is not the day the grant closes, and it is not the day money is lost: some programs keep their money available after it.", "Termina el tiempo para hacer el trabajo. No es el día en que cierra la subvención, y no es el día en que se pierde el dinero: algunos programas mantienen su dinero disponible después.")),
+    (("Time to pay the bills", "Tiempo para pagar las cuentas"), ("The recipient has 120 days to pay what it already committed and to send its final reports; a subrecipient has 90 days to report to the recipient. For grants made before November 12, 2020 the recipient had 90 days. The federal agency can give more time.", "El receptor tiene 120 días para pagar lo que ya comprometió y enviar sus informes finales; un subreceptor tiene 90 días para informarle al receptor. En las subvenciones otorgadas antes del 12 de noviembre de 2020 el receptor tenía 90 días. La agencia federal puede dar más tiempo.")),
+    (("Closeout", "Cierre"), ("The federal agency settles the accounts and closes the grant; the rule asks it to try to do so within a year. At closeout it can lower the grant by what was not used (a de-obligation). A de-obligation can also come earlier, for an adjustment, a change in the work, a correction or a termination, and adjustments can still be made after closeout.", "La agencia federal liquida las cuentas y cierra la subvención; la regla le pide que procure hacerlo dentro de un año. En el cierre puede bajar la subvención por lo que no se usó (una desobligación). Una desobligación también puede ocurrir antes, por un ajuste, un cambio en el trabajo, una corrección o una terminación, y todavía se pueden hacer ajustes después del cierre.")),
 ]
 
 # (page, href, what it shows, stage).
@@ -93,18 +95,18 @@ EXAMPLE = [
      ("Budget and public spending, section 5", "Presupuesto y gasto público, sección 5"), "public-spending.html#federal"),
     (("The agency's Commonwealth budget for the year counts the federal money among its funds.", "El presupuesto estatal de la agencia para el año cuenta el dinero federal entre sus fondos."),
      ("Budget and public spending, section 2", "Presupuesto y gasto público, sección 2"), "public-spending.html#funds"),
-    (("The agency signs a contract with a builder. This is the second obligation, the one made here.", "La agencia firma un contrato con un constructor. Esta es la segunda obligación, la que se hace aquí."),
+    (("The agency signs a contract with a builder. This is the recipient's own commitment, in its own record.", "La agencia firma un contrato con un constructor. Este es el compromiso propio del receptor, en su propio registro."),
      ("Not in the federal record, and not on these pages", "No está en el registro federal ni en estas páginas"), None),
     (("The builder works and sends its bills. The agency pays them and asks the federal Treasury for the money back.", "El constructor trabaja y envía sus facturas. La agencia las paga y le pide al Tesoro federal que le devuelva ese dinero."),
      ("Not in open data until the federal payment is made", "No está en datos abiertos hasta que se hace el pago federal"), None),
     (("The federal Treasury pays the agency. This is an outlay.", "El Tesoro federal le paga a la agencia. Esto es un desembolso."),
      ("Budget and public spending, section 5", "Presupuesto y gasto público, sección 5"), "public-spending.html#federal"),
-    (("The time to do the work ends. What has not been paid out by then shows as a balance.", "Termina el tiempo para hacer el trabajo. Lo que no se ha desembolsado para entonces aparece como un saldo."),
+    (("The time to do the work ends. What has not been paid out by then shows as a balance, though the agency still has time to pay its last bills and ask for the money.", "Termina el tiempo para hacer el trabajo. Lo que no se ha desembolsado para entonces aparece como un saldo, aunque a la agencia todavía le queda tiempo para pagar sus últimas cuentas y pedir el dinero."),
      ("Federal grants, sections 1 to 3", "Subvenciones federales, secciones 1 a 3"), "unused-funds.html#now"),
     (("The federal agency closes the grant and takes off what was not used.", "La agencia federal cierra la subvención y le quita lo que no se usó."),
      ("Federal grants, section 5", "Subvenciones federales, sección 5"), "unused-funds.html#taken"),
     (("The community center opens and people use it.", "El centro comunitario abre y la gente lo usa."),
-     ("No open source records it", "Ninguna fuente abierta lo registra"), None),
+     ("The sources used here do not record it", "Las fuentes que se usan aquí no lo registran"), None),
 ]
 
 # Pairs that are often read as the same thing: (what is not what, why).
@@ -114,7 +116,7 @@ CONFUSED = [
     (("Obligated is not paid", "Obligado no es pagado"),
      ("A signed contract commits the money. The payment comes later, as the work is done and billed.", "Un contrato firmado compromete el dinero. El pago llega después, según se hace y se factura el trabajo.")),
     (("Paid is not in service", "Pagado no es en servicio"),
-     ("The last bill can be paid before anyone uses what was built. No open source records the opening day.", "La última factura puede pagarse antes de que alguien use lo que se construyó. Ninguna fuente abierta registra el día en que abre.")),
+     ("The last bill can be paid before anyone uses what was built. The sources the observatory uses do not record the opening day.", "La última factura puede pagarse antes de que alguien use lo que se construyó. Las fuentes que usa el observatorio no registran el día en que abre.")),
     (("A balance is not money lost", "Un saldo no es dinero perdido"),
      ("A balance says an amount had not been paid out on the day the record was read. It does not say why, and it does not say the money is gone.", "Un saldo dice que un monto no se había desembolsado el día en que se leyó el registro. No dice por qué, y no dice que el dinero ya no está.")),
     (("A reduction is not a payment sent back", "Una reducción no es un pago devuelto"),
@@ -134,7 +136,7 @@ QUESTIONS = [
     (("Who reports it, and when was it read?", "¿Quién la informa, y cuándo se leyó?"),
      ("An agency, the Treasury, a federal record or an auditor. Records change after the day they are read.", "Una agencia, Hacienda, un registro federal o un auditor. Los registros cambian después del día en que se leen.")),
     (("Is it a service or a work?", "¿Es un servicio o una obra?"),
-     ("A service is paid as it is given. A work is paid over years.", "Un servicio se paga mientras se da. Una obra se paga a lo largo de años.")),
+     ("A service is given month by month; a work takes years. In both, the federal payment can come after the work is done.", "Un servicio se da mes a mes; una obra toma años. En los dos, el pago federal puede llegar después de hecho el trabajo.")),
     (("What does it leave out?", "¿Qué deja fuera?"),
      ("The contracts signed here, whether the result is in use, and the reasons.", "Los contratos firmados aquí, si el resultado está en uso, y las razones.")),
 ]
@@ -173,8 +175,8 @@ CHECK = [
       "No cubren los mismos meses. El año del Gobierno de Puerto Rico termina en junio y el federal en septiembre.")),
     (("A school repair is fully paid. Is the school open?",
       "La reparación de una escuela está pagada por completo. ¿Está abierta la escuela?"),
-     ("The data cannot say. Paid is the last stage open data reach. In service is the stage no open source records.",
-      "Los datos no lo pueden decir. Pagado es la última etapa a la que llegan los datos abiertos. En servicio es la etapa que ninguna fuente abierta registra.")),
+     ("The data cannot say. Paid is the last stage these data reach. In service is the stage the sources used here do not let anyone check in a systematic way.",
+      "Los datos no lo pueden decir. Pagado es la última etapa a la que llegan estos datos. En servicio es la etapa que las fuentes que se usan aquí no permiten verificar de forma sistemática.")),
 ]
 
 # Every statement of the page rests on one of these: (name, what it supports, address).
@@ -197,8 +199,8 @@ SOURCES = [
     (("US Government Accountability Office, A Glossary of Terms Used in the Federal Budget Process (GAO-05-734SP).", "Oficina de Rendición de Cuentas del Gobierno de EE. UU., A Glossary of Terms Used in the Federal Budget Process (GAO-05-734SP)."),
      ("Appropriation, obligation, de-obligation and outlay.", "Asignación, obligación, desobligación y desembolso."),
      "https://www.gao.gov/products/gao-05-734sp"),
-    (("Code of Federal Regulations, 2 CFR 200.1 and 200.344.", "Código de Regulaciones Federales, 2 CFR 200.1 y 200.344."),
-     ("Period of performance and closeout: the 120 days to pay and report, and the agency's effort to close a grant within a year.", "Período de ejecución y cierre: los 120 días para pagar e informar, y el esfuerzo de la agencia por cerrar una subvención dentro de un año."),
+    (("Code of Federal Regulations, 2 CFR 200.1, 200.305 and 200.344.", "Código de Regulaciones Federales, 2 CFR 200.1, 200.305 y 200.344."),
+     ("Financial obligations of the recipient, subaward and subrecipient; payment in advance and by reimbursement; period of performance and closeout: the 120 days of the recipient and the 90 days of a subrecipient to pay and report, and the agency's effort to close a grant within a year.", "Obligaciones financieras del receptor, subadjudicación y subreceptor; pago por adelantado y por reembolso; período de ejecución y cierre: los 120 días del receptor y los 90 días de un subreceptor para pagar e informar, y el esfuerzo de la agencia por cerrar una subvención dentro de un año."),
      "https://www.ecfr.gov/current/title-2/section-200.344"),
     (("Code of Federal Regulations, 2 CFR 200.516.", "Código de Regulaciones Federales, 2 CFR 200.516."),
      ("What an auditor must report as an audit finding.", "Lo que un auditor tiene que informar como hallazgo de auditoría."),
@@ -299,7 +301,8 @@ def build():
     <ol class="mc-path">
 {steps}
     </ol>
-    <div class="note caution"><b>{t("Three words that are not the same.", "Tres palabras que no son lo mismo.")}</b> {t("Approved is what an agency may spend. Obligated is what it has committed by contract. Spent is what has been paid. A year can end with money approved and never obligated, or obligated and not yet paid.", "Aprobado es lo que una agencia puede gastar. Obligado es lo que ha comprometido por contrato. Gastado es lo que se ha pagado. Un año puede terminar con dinero aprobado que nunca se obligó, u obligado que todavía no se ha pagado.")}</div>
+    <div class="note caution"><b>{t("Three words that are not the same.", "Tres palabras que no son lo mismo.")}</b> {t("Approved is what an agency may spend. Obligated is what it has committed by contract. Spent is what has been charged as used. A year can end with money approved and never obligated, or obligated and not yet paid.", "Aprobado es lo que una agencia puede gastar. Obligado es lo que ha comprometido por contrato. Gastado es lo que se ha cargado como usado. Un año puede terminar con dinero aprobado que nunca se obligó, u obligado que todavía no se ha pagado.")}</div>
+    <div class="note"><b>{t("Spent, on these pages.", "Gastado, en estas páginas.")}</b> {t("On Budget and public spending, spent is what each agency reports to the Office of Management and Budget as its budget used in the year. It is not necessarily the cash the Treasury has paid. For federal money, paid out is the cash the federal Treasury sent to the recipient, which is not the same as what the recipient has spent.", "En Presupuesto y gasto público, gastado es lo que cada agencia le informa a la Oficina de Gerencia y Presupuesto como su presupuesto usado en el año. No es necesariamente el efectivo que Hacienda ha pagado. En el dinero federal, desembolsado es el efectivo que el Tesoro federal le envió al receptor, que no es lo mismo que lo que el receptor ha gastado.")}</div>
   </section>
 
   <section class="block" id="who">
@@ -320,11 +323,12 @@ def build():
 
   <section class="block" id="federal">
     <h2><span class="ms-icon" aria-hidden="true">account_balance</span>{t("3 · The federal side", "3 · El lado federal")}</h2>
-    <p class="pm-p">{t("Federal money follows its own path, and it meets the Commonwealth's in the middle. A federal grant is obligated twice: once by the federal agency, when it awards the grant, and again by the recipient here, when it signs the contracts that use it.", "El dinero federal sigue su propio camino, y se encuentra con el del Gobierno de Puerto Rico a mitad de camino. Una subvención federal se obliga dos veces: una vez por la agencia federal, cuando la adjudica, y otra por el receptor aquí, cuando firma los contratos que la usan.")}</p>
+    <p class="pm-p">{t("Federal money follows its own path, and it meets the Commonwealth's in the middle. A federal grant is committed in two separate records. The federal agency records an obligation in the federal budget when it awards the grant. The recipient here records its own commitments (the rule calls them financial obligations) when it signs the contracts, orders and subawards that use the grant. Each record has its own controls, and neither one shows the other.", "El dinero federal sigue su propio camino, y se encuentra con el del Gobierno de Puerto Rico a mitad de camino. Una subvención federal se compromete en dos registros separados. La agencia federal registra una obligación en el presupuesto federal cuando adjudica la subvención. El receptor aquí registra sus propios compromisos (la regla los llama obligaciones financieras) cuando firma los contratos, las órdenes y las subadjudicaciones que usan la subvención. Cada registro tiene sus propios controles, y ninguno muestra el otro.")}</p>
     <ol class="mc-path mc-fed">
 {fed}
     </ol>
-    <div class="note"><b>{t("Why this matters for the numbers.", "Por qué importa para los números.")}</b> {t("The federal record (USAspending) shows the award and the outlays. It does not show the second obligation, the one made here, so it cannot say how much of a grant is already under contract.", "El registro federal (USAspending) muestra la adjudicación y los desembolsos. No muestra la segunda obligación, la que se hace aquí, así que no puede decir cuánto de una subvención ya está bajo contrato.")}</div>
+    <div class="note"><b>{t("Why this matters for the numbers.", "Por qué importa para los números.")}</b> {t("The federal record (USAspending) shows the award and the outlays. It does not show the recipient's own commitments, so it cannot say how much of a grant is already under contract. And an outlay is what the federal Treasury paid, not what the recipient has spent: with reimbursement, the spending comes first.", "El registro federal (USAspending) muestra la adjudicación y los desembolsos. No muestra los compromisos propios del receptor, así que no puede decir cuánto de una subvención ya está bajo contrato. Y un desembolso es lo que pagó el Tesoro federal, no lo que el receptor ha gastado: con el reembolso, el gasto viene primero.")}</div>
+    <p class="pm-p"><a href="public-spending.html#recovery">{t("See federal money passed on to municipios, on Budget and public spending", "Vea el dinero federal que se pasa a los municipios, en Presupuesto y gasto público")}</a></p>
   </section>
 
   <section class="block" id="calendars">
@@ -341,7 +345,7 @@ def build():
   <section class="block" id="pace">
     <h2><span class="ms-icon" aria-hidden="true">compare_arrows</span>{t("5 · Services and works move at different speeds", "5 · Los servicios y las obras van a velocidades distintas")}</h2>
     <div class="mc-two">
-      <div class="card mc-kind"><h3>{t("A service", "Un servicio")}</h3><p>{t("Money for a service, such as child care or job training, is paid as the service is given. Payment and delivery go together, month by month. If little has been paid late in the grant, little has been delivered.", "El dinero para un servicio, como el cuido de niños o el adiestramiento para empleo, se paga mientras se da el servicio. El pago y la entrega van juntos, mes a mes. Si se ha pagado poco al final de la subvención, se ha entregado poco.")}</p></div>
+      <div class="card mc-kind"><h3>{t("A service", "Un servicio")}</h3><p>{t("Money for a service, such as child care or job training, is spent as the service is given, month by month. The federal payment can come later: the recipient usually pays first and asks for the money after, and the request, the report or the processing can run late. Little paid out late in a grant is a reason to ask. It does not show that little was delivered.", "El dinero para un servicio, como el cuido de niños o el adiestramiento para empleo, se gasta mientras se da el servicio, mes a mes. El pago federal puede llegar después: el receptor casi siempre paga primero y pide el dinero después, y la petición, el informe o el trámite se pueden atrasar. Poco desembolsado al final de una subvención es una razón para preguntar. No demuestra que se entregó poco.")}</p></div>
       <div class="card mc-kind"><h3>{t("A work", "Una obra")}</h3><p>{t("Money for a bridge, a school or a dredging is committed years before the work is finished. It is normal for a large work to show little paid for a long time, and to be in service long after the last payment.", "El dinero para un puente, una escuela o un dragado se compromete años antes de que termine la obra. Es normal que una obra grande muestre poco pagado por mucho tiempo, y que entre en servicio mucho después del último pago.")}</p></div>
     </div>
     <p class="pm-p">{t("So the same share paid out means different things. Read it next to the kind of program before drawing a conclusion.", "Por eso la misma proporción desembolsada significa cosas distintas. Léala junto a la clase de programa antes de sacar una conclusión.")}</p>
@@ -362,8 +366,8 @@ def build():
 
   <section class="block" id="gap">
     <h2><span class="ms-icon" aria-hidden="true">help</span>{t("7 · What open data do not show", "7 · Lo que los datos abiertos no muestran")}</h2>
-    <div class="note caution"><b>{t("The last stage has no data.", "La última etapa no tiene datos.")}</b> {t("No open source records whether what was paid for is in service: whether the school opened, the clinic sees patients or the office is in use. Paid is the last stage the data reach. A project can be fully paid and not yet serve anyone.", "Ninguna fuente abierta registra si lo que se pagó está en servicio: si la escuela abrió, si la clínica atiende pacientes o si la oficina está en uso. Pagado es la última etapa a la que llegan los datos. Un proyecto puede estar pagado por completo y todavía no servirle a nadie.")}</div>
-    <div class="note"><b>{t("Also missing.", "También falta.")}</b> {t("The second obligation of federal money, made by the recipient here. Spending as it happens: the Commonwealth's figures of what was spent are what agencies report at the end of a year. And the reasons: why money was not committed, or why an amount was lowered.", "La segunda obligación del dinero federal, la que hace el receptor aquí. El gasto mientras ocurre: las cifras de lo gastado del Gobierno de Puerto Rico son lo que informan las agencias al final de un año. Y las razones: por qué no se comprometió un dinero, o por qué se bajó un monto.")}</div>
+    <div class="note caution"><b>{t("The last stage has no data.", "La última etapa no tiene datos.")}</b> {t("The sources the observatory uses do not let anyone check, in a systematic way, whether what was paid for is in service: whether the school opened, the clinic sees patients or the office is in use. Paid is the last stage the data reach. A project can be fully paid and not yet serve anyone.", "Las fuentes que usa el observatorio no permiten verificar, de forma sistemática, si lo que se pagó está en servicio: si la escuela abrió, si la clínica atiende pacientes o si la oficina está en uso. Pagado es la última etapa a la que llegan los datos. Un proyecto puede estar pagado por completo y todavía no servirle a nadie.")}</div>
+    <div class="note"><b>{t("Also missing.", "También falta.")}</b> {t("The commitments of federal money that the recipient makes here, in its own record. Spending as it happens: the Commonwealth's figures of what was spent are what agencies report at the end of a year. And the reasons: why money was not committed, or why an amount was lowered.", "Los compromisos de dinero federal que hace el receptor aquí, en su propio registro. El gasto mientras ocurre: las cifras de lo gastado del Gobierno de Puerto Rico son lo que informan las agencias al final de un año. Y las razones: por qué no se comprometió un dinero, o por qué se bajó un monto.")}</div>
   </section>
 
   <section class="block" id="confused">

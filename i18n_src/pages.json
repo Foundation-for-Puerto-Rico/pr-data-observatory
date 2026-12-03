@@ -1030,6 +1030,35 @@
         }
       }
     },
+    "reach": {
+      "file": "reach-15.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "reach15",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "reach15.js",
+        "reach15_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [
@@ -1167,6 +1196,66 @@
       ],
       "scripts": [
         "common.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "healthconditions": {
+      "file": "health-conditions.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "health_conditions",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "health_page.js",
+        "health_deaths.js",
+        "health_causes.js",
+        "health_cancer.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "visitoreconomy": {
+      "file": "visitor-economy.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "visitor_economy",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "visitor_economy.js",
+        "visitor_places.js",
         "chatboot.js"
       ],
       "pick": [
@@ -2145,6 +2234,45 @@
     },
     {
       "file": "netmig_age_series.json",
+      "paths": [
+        "vars[].group"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "heart_stroke_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].unit"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "heart_stroke_series.json",
+      "paths": [
+        "vars[].group"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "deaths_cause_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "deaths_cause_series.json",
       "paths": [
         "vars[].group"
       ],

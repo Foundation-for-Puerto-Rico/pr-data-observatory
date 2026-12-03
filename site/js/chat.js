@@ -1048,8 +1048,8 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=15') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=20').catch(() => null) : null]));
-    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=15');
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=17') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=20').catch(() => null) : null]));
+    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=17');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)
     const idx = typeof S !== 'undefined' && S.catalog ? withIndex(S.catalog).catch(() => null) : null;
@@ -1326,6 +1326,7 @@ function chDecorate(out, st) {
   if (fresh.length) out.html += fresh.map(x => `<p class="ch-note">${x}</p>`).join('');
   out.actions = out.actions || [];
   if (st.intent !== 'nodata' && !chMapless()) [...new Set(miss.flatMap(c => c.related || []))].forEach(id => out.actions.push({ label: chLayerName(id, st.lang), run: () => chLayersOn([id]) }));   // the nearest layers to what is missing, as buttons
+  [...prox, ...miss].filter(c => c.page && !out.actions.some(x => x.href === c.page.href)).forEach(c => out.actions.push({ href: c.page.href, label: c.page[es ? 'es' : 'en'] }));   // the page that holds the island's figures for what was asked (decision 114)
   if (rel) out.actions.unshift({ label: es ? 'Ver la relación (dispersión)' : 'See the relation (scatter)', run: () => api.show({ layers: rel.map(k => ({ key: k, mode: 'fill', norm: chNormFor(k) })), context: st.ctx, bench: 'scatter' }), primary: true });
   const noMap = (st.sens || []).some(x => ['crisis', 'nearMe', 'nearMeTx'].includes(x.kind || x));   // a crisis or "near me": the reply and its lines, never a map
   if (shown && !noMap && st.view !== '3d' && !out.actions.some(x => /3D/.test(x.label))) out.actions.push({ href: '3d.html' + chSearch() + '#ask=' + encodeURIComponent(String(st.q).slice(0, 400)), label: A ? A.ON3D[es ? 'es' : 'en'] : '3D' });   // the same question on the 3D view (ask3d.js reads #ask=)

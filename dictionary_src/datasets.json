@@ -6290,6 +6290,123 @@
    "review": []
   },
   {
+   "id": "health_conditions",
+   "file": "health_conditions.json",
+   "title": {
+    "en": "Health conditions of adults in Puerto Rico: the share with each of 15 chronic conditions and risk factors, 2011 to 2025, with the median US state (CDC BRFSS)",
+    "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con el estado mediano de EE. UU. (CDC BRFSS)"
+   },
+   "domains": [
+    "health"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2011,
+    "last": 2025
+   },
+   "sources": [
+    "cdc_brfss"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-11",
+   "note": "The data of the Knowledge Area page health-conditions.html, which loads it (health_conditions.py; HANDOFF decision 114, step 1; docs/health-conditions.md). For each indicator: Puerto Rico's crude share of adults by year with CDC's 95% confidence interval and the number of respondents who gave the answer, the median of the 50 states and DC, the age-adjusted shares of both, and the latest year's shares by sex, age, household income and education. A share CDC suppresses stays empty. Puerto Rico as a whole: the survey's public data has no municipio."
+  },
+  {
+   "id": "cancer_types",
+   "file": "cancer_types.json",
+   "title": {
+    "en": "Cancer by type in Puerto Rico: new cases (2019-2023) and deaths (2020-2024) per 100,000, by sex, with the United States (NCI State Cancer Profiles)",
+    "es": "Cáncer por tipo en Puerto Rico: casos nuevos (2019-2023) y muertes (2020-2024) por cada 100,000, por sexo, con Estados Unidos (Perfiles Estatales de Cáncer del NCI)"
+   },
+   "domains": [
+    "health"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2019,
+    "last": 2024
+   },
+   "sources": [
+    "nci_scp"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of section 6 of the Knowledge Area page health-conditions.html (cancer_types.py; HANDOFF decision 114, step 4; docs/cancer-by-type.md). For 20 types of cancer and each sex: the age-adjusted rate of new cases and of deaths with its 95% confidence interval, the average number a year and the source's recent trend, for Puerto Rico and the United States (whose figures do not include Puerto Rico). Five-year averages. A figure the source suppresses stays empty. Puerto Rico as a whole: the source has no municipio figures."
+  },
+  {
+   "id": "heart_stroke_series",
+   "file": "heart_stroke_series.json",
+   "title": {
+    "en": "Deaths from heart disease and stroke per 100,000 adults aged 35 and over, by municipio (CDC, 3-year averages)",
+    "es": "Muertes por enfermedades del corazón y derrame cerebral por cada 100,000 adultos de 35 años o más, por municipio (CDC, promedios de 3 años)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2016,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "cdc_dhdsp"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "6 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 2; heart_stroke.py): age-adjusted deaths from heart disease and from stroke for each 100,000 adults aged 35 and over, for both sexes, men and women, in 8 3-year windows labeled by their last year (2016 is 2014-2016; 2024 is 2022-2024; CDC publishes no window ending in 2022). Municipio rates are CDC's spatially smoothed rates; Puerto Rico's is not smoothed. notes.nation holds the US rates for the page. docs/heart-stroke-deaths.md."
+  },
+  {
+   "id": "deaths_cause_series",
+   "file": "deaths_cause_series.json",
+   "title": {
+    "en": "Deaths by cause by municipio, 2017-2021: number and age-adjusted rate (death records of the Registro Demográfico)",
+    "es": "Muertes por causa por municipio, 2017-2021: número y tasa ajustada por edad (registros de defunción del Registro Demográfico)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2021,
+    "last": 2021,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "pr_death_records",
+    "census_pep"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "16 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 3; deaths_cause.py): for all causes and seven chronic causes, the number of residents who died in 2017 to 2021 and the deaths a year per 100,000, age-adjusted to the 2000 US standard population. Counted from a file with one row for each person, which stays on the building machine: no count under 10 is published (and a second municipio is withheld when one alone is under it), and no rate from fewer than 20 deaths. Labelled 2021, the end of the five years. docs/deaths-by-cause.md."
+  },
+  {
    "id": "reservoir_history",
    "file": "reservoir_history.json",
    "title": {
@@ -6476,6 +6593,37 @@
    "published": "2026-11",
    "review": [],
    "note": "The data of the Knowledge Area page transit-reach.html. barrios: the 901 barrios (barrio_fields: geoid, name, municipio GEOID, cls 3 a stop with a current timetable / 2 only a stop whose timetable has ended, a stop mapped in OpenStreetMap or a público route of the 2020 list / 1 nothing on file, passes (a route with a current timetable crosses the barrio with no stop), the counts of current, expired and OpenStreetMap stops and of público routes, 2020 residents, residents within 400 m of a current stop (exposure_barrio.json), households, the percent of households with no vehicle and its margin (ACS 2020-2024, B25044), low (fewer than 500 residents or a margin as large as the estimate)); municipios: barrios and residents by class, the municipal system's timetable (current, expired, none: reports to the NTD with no timetable); pr: the totals; lines: Tren Urbano and the ferries for the map. A timetable is current when its GTFS feed ends on or after as_of. Built by transit_reach.py from files in site/data; rebuilt with the nightly transit refresh."
+  },
+  {
+   "id": "reach15",
+   "file": "reach15.json",
+   "title": {
+    "en": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
+    "es": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable y el área metropolitana de San Juan"
+   },
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "none"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "ati_gtfs",
+    "muni_gtfs",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "daily",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page reach-15.html. The trips of ATI and of every municipal system whose GTFS feed ends on or after as_of, cut to the hops that leave between 17:00 and 17:15 on a typical weekday (the Wednesday of each feed, as trips.json): stops [lng, lat]; connections [from stop, to stop, departure and arrival in seconds from 17:00, trip]; footpaths between stops within 250 m (straight line x 1.25 at 4.8 km/h); operators with their trips in the window; systems: the municipal system of each metro municipio (current, ended, none, or null) and its trips in the window; area: the ten metro municipios where ATI's buses or Tren Urbano stop (San Juan, Bayamón, Carolina, Guaynabo, Cataño, Trujillo Alto, Toa Baja, Loíza, Canóvanas, Caguas), their bounding box and joined outline (simplified about 85 m). The page computes the reach in the browser on roads.bin. Built by reach15.py from trips.json, transport.json, operators.json and municipios.geojson; rebuilt with the nightly transit refresh, written only when the content changes."
   },
   {
    "id": "simulated_links",
@@ -6792,6 +6940,90 @@
    "published": "2026-11",
    "review": [],
    "note": "Six variables for the 78 municipios and Puerto Rico (geo.ids, the last is 72): crash_deaths, crash_fatal, crash_walk_bike and crash_moto for 2020-2024; crash_rate_5y and crash_per_vkm for 2020-2024 (under the year 2024). Counts only: no crash's place, date or time. 2024 is NHTSA's first release. Island totals since 2015 in notes.island. Built by crashes.py; docs/road-safety.md."
+  },
+  {
+   "id": "visitor_economy",
+   "file": "visitor_economy.json",
+   "title": {
+    "en": "Visitor economy of Puerto Rico: visitors, nights, spending and jobs supported by lodging type, 2024 to 2026, with the yearly trend from 2014 (FPR VEP model)",
+    "es": "Economía del visitante de Puerto Rico: visitantes, noches, gasto y empleos sostenidos por tipo de alojamiento, de 2024 a 2026, con la tendencia anual desde 2014 (modelo VEP de FPR)"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2014,
+    "last": 2026
+   },
+   "sources": [
+    "fpr_vep"
+   ],
+   "licence_class": "own",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page visitor-economy.html, which loads it (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Results of FPR's Visitor Economy Performance model, read from Microsoft Fabric: for each year and lodging type (hotels and endorsed lodging, non-endorsed lodging, short-term rentals, stays with family or friends, cruise passengers), visitors, nights, rates, spending per visitor per day and spending in the year, for Puerto Rico and for the East region; overnight visitors and spending by year from 2014 with the growth rates of the projection; and the workers supported by what visitors spend on. Estimates, with the latest year a projection. Also the contribution to GDP and to GNI by lodging type, cleared by the model team on 2026-12-02. Only results: no input of the model is in the file."
+  },
+  {
+   "id": "visitor_air",
+   "file": "visitor_air.json",
+   "title": {
+    "en": "Air passengers arriving in Puerto Rico by month, airport and origin airport, 2014 to 2026 (BTS T-100)",
+    "es": "Pasajeros aéreos que llegan a Puerto Rico por mes, aeropuerto y aeropuerto de origen, de 2014 a 2026 (BTS T-100)"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2014,
+    "last": 2026
+   },
+   "sources": [
+    "bts_t100",
+    "fpr_vep"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Section 6 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Passengers and seats of the flights that land at eight Puerto Rico airports, by month and origin airport, from the T-100 segment data the US Bureau of Transportation Statistics collects from airlines, as FPR's Visitor Economy Performance model keeps it. The airline is summed away. An origin with under 0.5% of an airport's passengers is added into OTHER; origins inside Puerto Rico are added into PR. Every passenger is counted, visitor or resident."
+  },
+  {
+   "id": "visitor_lodging",
+   "file": "visitor_lodging.json",
+   "title": {
+    "en": "Places to stay in Puerto Rico: the Tourism Company's endorsed lodging with its rooms, and FPR's list of non-endorsed lodging, by municipio",
+    "es": "Hospederías en Puerto Rico: las hospederías endosadas por la Compañía de Turismo con sus habitaciones, y la lista de hospederías no endosadas de FPR, por municipio"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "prtc_room_inventory",
+    "fpr_vep"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Section 7 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Endorsed lodging: the Puerto Rico Tourism Company's room inventory as FPR's model keeps it (name, kind, municipio, rooms). Non-endorsed lodging: FPR's own list of hotels and inns outside that inventory (visitor_lodging_non_endorsed.csv: name and municipio; the room counts of that list in the model are placeholders and are not published). No address, no point, no rate. Short-term rentals are in neither list."
   }
  ]
 }

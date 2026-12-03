@@ -14402,5 +14402,369 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "prevalence",
+  "term": "Prevalence",
+  "term_es": "Prevalencia",
+  "plain": "The share of a population that has a condition at a given time, such as the percent of adults who have diabetes this year. It counts everyone who has it, not only the new cases.",
+  "plain_es": "La parte de una población que tiene una condición en un momento dado, como el por ciento de adultos que tiene diabetes este año. Cuenta a todos los que la tienen, no solo los casos nuevos.",
+  "source": {
+   "name": "National Institute of Mental Health, What is prevalence?",
+   "url": "https://www.nimh.nih.gov/health/statistics/what-is-prevalence",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "prevalence"
+   ],
+   "es": [
+    "prevalencia"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "brfss",
+  "term": "BRFSS",
+  "term_es": "BRFSS",
+  "expansion": "Behavioral Risk Factor Surveillance System",
+  "expansion_es": "Sistema de Vigilancia de Factores de Riesgo del Comportamiento",
+  "plain": "The yearly telephone survey in which each state and territory, with CDC, asks adults about their health conditions, habits and care. In Puerto Rico the Department of Health carries it out.",
+  "plain_es": "La encuesta telefónica anual en la que cada estado y territorio, con los CDC, pregunta a los adultos sobre sus condiciones de salud, hábitos y cuidado médico. En Puerto Rico la realiza el Departamento de Salud.",
+  "source": {
+   "name": "CDC, About BRFSS",
+   "url": "https://www.cdc.gov/brfss/about/index.htm",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "BRFSS",
+    "Behavioral Risk Factor Surveillance System"
+   ],
+   "es": [
+    "BRFSS",
+    "Sistema de Vigilancia de Factores de Riesgo del Comportamiento"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "confidence-interval",
+  "term": "Confidence interval",
+  "term_es": "Intervalo de confianza",
+  "plain": "A range of values around a survey figure that describes its uncertainty: the true figure is likely inside it. With a 95% interval, 95 of 100 surveys done the same way would give a range that holds the true figure.",
+  "plain_es": "Un rango de valores alrededor de una cifra de encuesta que describe su incertidumbre: la cifra real probablemente está dentro. Con un intervalo de 95 %, 95 de cada 100 encuestas hechas igual darían un rango que contiene la cifra real.",
+  "source": {
+   "name": "US Census Bureau, A Basic Explanation of Confidence Intervals",
+   "url": "https://www.census.gov/programs-surveys/saipe/guidance/confidence-intervals.html",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "confidence interval",
+    "confidence intervals"
+   ],
+   "es": [
+    "intervalo de confianza",
+    "intervalos de confianza"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 3
+ },
+ {
+  "id": "chronic-condition",
+  "term": "Chronic condition",
+  "term_es": "Condición crónica",
+  "plain": "An illness that lasts a year or more and needs ongoing medical care or limits daily life, such as diabetes, heart disease, asthma or arthritis.",
+  "plain_es": "Una enfermedad que dura un año o más y requiere atención médica continua o limita la vida diaria, como la diabetes, las enfermedades del corazón, el asma o la artritis.",
+  "source": {
+   "name": "CDC, About Chronic Diseases",
+   "url": "https://www.cdc.gov/chronic-disease/about/index.html",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "chronic condition",
+    "chronic conditions",
+    "chronic disease",
+    "chronic diseases"
+   ],
+   "es": [
+    "condición crónica",
+    "condiciones crónicas",
+    "enfermedad crónica",
+    "enfermedades crónicas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "copd",
+  "term": "COPD",
+  "term_es": "EPOC",
+  "expansion": "Chronic obstructive pulmonary disease",
+  "expansion_es": "Enfermedad pulmonar obstructiva crónica",
+  "plain": "A group of lung diseases, among them emphysema and chronic bronchitis, that block airflow, make breathing hard and get worse over time.",
+  "plain_es": "Un grupo de enfermedades de los pulmones, entre ellas el enfisema y la bronquitis crónica, que bloquean el paso del aire, dificultan la respiración y empeoran con el tiempo.",
+  "source": {
+   "name": "CDC, About COPD",
+   "url": "https://www.cdc.gov/copd/about/index.html",
+   "checked": "2026-11-30"
+  },
+  "match": {
+   "en": [
+    "COPD"
+   ],
+   "es": [
+    "EPOC"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "spatial-smoothing",
+  "term": "Spatial smoothing",
+  "term_es": "Suavizado espacial",
+  "plain": "A way to steady the rate of a place with few people or few events by borrowing information from the neighbouring places. The rate is more reliable and less its own: neighbours look more alike.",
+  "plain_es": "Una forma de estabilizar la tasa de un lugar con poca gente o pocos eventos tomando información de los lugares vecinos. La tasa es más confiable y menos propia: los vecinos se parecen más.",
+  "source": {
+   "name": "CDC, Atlas of Heart Disease and Stroke: Statistical Methods (spatial smoothing)",
+   "url": "https://www.cdc.gov/heart-disease-stroke-atlas/statistical-methods/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "spatial smoothing",
+    "spatially smoothed",
+    "smoothed rate",
+    "smoothed rates"
+   ],
+   "es": [
+    "suavizado espacial",
+    "suavizada espacialmente",
+    "suavizadas espacialmente",
+    "tasa suavizada",
+    "tasas suavizadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "heart_stroke.hd_deaths"
+  ]
+ },
+ {
+  "id": "underlying-cause-of-death",
+  "term": "Underlying cause of death",
+  "term_es": "Causa básica de muerte",
+  "plain": "The disease or injury that started the chain of events leading to a death, as written on the death certificate. Each death has one, and death statistics by cause count it.",
+  "plain_es": "La enfermedad o lesión que inició la cadena de eventos que llevó a la muerte, según el certificado de defunción. Cada muerte tiene una, y las estadísticas de muertes por causa la cuentan.",
+  "source": {
+   "name": "CDC WONDER, Underlying Cause of Death (the World Health Organization's definition)",
+   "url": "https://wonder.cdc.gov/wonder/help/ucd.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "underlying cause of death",
+    "underlying cause"
+   ],
+   "es": [
+    "causa básica de muerte",
+    "causa básica"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "stroke",
+  "term": "Stroke",
+  "term_es": "Derrame cerebral",
+  "expansion_es": "Accidente cerebrovascular",
+  "plain": "Damage to part of the brain when something blocks its blood supply or a blood vessel in the brain bursts.",
+  "plain_es": "Daño a una parte del cerebro cuando algo bloquea el paso de la sangre hacia ella o cuando un vaso sanguíneo del cerebro se rompe.",
+  "source": {
+   "name": "CDC, About Stroke",
+   "url": "https://www.cdc.gov/stroke/about/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "stroke"
+   ],
+   "es": [
+    "derrame cerebral",
+    "accidente cerebrovascular"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "heart-disease",
+  "term": "Heart disease",
+  "term_es": "Enfermedades del corazón",
+  "plain": "Several kinds of heart conditions. The most common is coronary artery disease, which reduces the flow of blood to the heart and can cause a heart attack.",
+  "plain_es": "Varios tipos de condiciones del corazón. La más común es la enfermedad de las arterias coronarias, que reduce el paso de la sangre al corazón y puede causar un ataque al corazón.",
+  "source": {
+   "name": "CDC, About Heart Disease",
+   "url": "https://www.cdc.gov/heart-disease/about/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "heart disease"
+   ],
+   "es": [
+    "enfermedades del corazón",
+    "enfermedad del corazón"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "alzheimer-s-disease",
+  "term": "Alzheimer's disease",
+  "term_es": "Enfermedad de Alzheimer",
+  "plain": "The most common type of dementia: a brain disorder that develops gradually, begins with mild memory loss and cannot be undone.",
+  "plain_es": "El tipo más común de demencia: un trastorno del cerebro que avanza poco a poco, empieza con una pérdida leve de memoria y no se puede revertir.",
+  "source": {
+   "name": "CDC, About Alzheimer's",
+   "url": "https://www.cdc.gov/alzheimers-dementia/about/alzheimers.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "Alzheimer's disease",
+    "Alzheimer's"
+   ],
+   "es": [
+    "enfermedad de Alzheimer",
+    "Alzheimer"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "standard-population",
+  "term": "Standard population",
+  "term_es": "Población estándar",
+  "plain": "A fixed set of shares of people by age group, the same for every place, used to weight each place's death rates by age. With it, rates of places with older and younger residents can be compared. The observatory and CDC use the 2000 US standard population.",
+  "plain_es": "Un conjunto fijo de proporciones de personas por grupo de edad, igual para todos los lugares, que se usa para ponderar las tasas de muertes por edad de cada lugar. Con ella se pueden comparar las tasas de lugares con residentes más viejos y más jóvenes. El observatorio y los CDC usan la población estándar de EE. UU. del año 2000.",
+  "source": {
+   "name": "CDC, Atlas of Heart Disease and Stroke: Statistical Methods (age adjustment)",
+   "url": "https://www.cdc.gov/heart-disease-stroke-atlas/statistical-methods/index.html",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "standard population"
+   ],
+   "es": [
+    "población estándar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "deaths_cause.deaths_all_rate"
+  ]
+ },
+ {
+  "id": "incidence",
+  "term": "Incidence",
+  "term_es": "Incidencia",
+  "plain": "The number of new cases of a disease diagnosed in a year. An incidence rate gives it for every 100,000 people. It counts new cases, not everyone who is living with the disease.",
+  "plain_es": "El número de casos nuevos de una enfermedad que se diagnostican en un año. Una tasa de incidencia lo da por cada 100,000 personas. Cuenta los casos nuevos, no a todas las personas que viven con la enfermedad.",
+  "source": {
+   "name": "National Cancer Institute, Dictionary of Cancer Terms: incidence",
+   "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/incidence",
+   "checked": "2026-12-01"
+  },
+  "match": {
+   "en": [
+    "incidence"
+   ],
+   "es": [
+    "incidencia"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "overnight-visitor",
+  "term": "Overnight visitor",
+  "term_es": "Visitante que pernocta",
+  "plain": "A visitor whose trip includes at least one night at the place visited. Tourism statistics also call this person a tourist. A visitor who leaves the same day is a same-day visitor.",
+  "plain_es": "Un visitante cuyo viaje incluye al menos una noche en el lugar que visita. Las estadísticas de turismo también le llaman turista. Un visitante que se va el mismo día es un visitante de un día.",
+  "source": {
+   "name": "UN Tourism, Glossary of tourism terms (International Recommendations for Tourism Statistics 2008, 2.13)",
+   "url": "https://www.unwto.org/glossary-tourism-terms",
+   "checked": "2026-12-02"
+  },
+  "match": {
+   "en": [
+    "overnight visitor",
+    "overnight visitors",
+    "visitors who stay at least one night",
+    "visitor who stays overnight"
+   ],
+   "es": [
+    "visitante que pernocta",
+    "visitantes que pernoctan",
+    "visitantes que pernoctaron"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "day-visitor",
+  "term": "Day visitor",
+  "term_es": "Visitante de un día",
+  "plain": "A visitor whose trip does not include a night at the place visited: for example, a cruise passenger in port for the day, or someone who comes to a region for the day and sleeps elsewhere. Tourism statistics call this person a same-day visitor or excursionist.",
+  "plain_es": "Un visitante cuyo viaje no incluye una noche en el lugar que visita: por ejemplo, un pasajero de crucero que pasa el día en el puerto, o alguien que llega a una región por el día y duerme en otro lugar. Las estadísticas de turismo le llaman visitante del día o excursionista.",
+  "source": {
+   "name": "UN Tourism, Glossary of tourism terms (International Recommendations for Tourism Statistics 2008, 2.13)",
+   "url": "https://www.unwto.org/glossary-tourism-terms",
+   "checked": "2026-12-02"
+  },
+  "match": {
+   "en": [
+    "day visitor",
+    "day visitors",
+    "same-day visitor"
+   ],
+   "es": [
+    "visitante de un día",
+    "visitantes de un día"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

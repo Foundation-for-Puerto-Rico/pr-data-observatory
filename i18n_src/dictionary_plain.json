@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-11-24, 23 rows are 'candidate', 47 'checked', 31 'blocked', 63 'live' and 0 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-11-24, 23 filas están en \"Candidato\", 47 en \"Verificado\", 31 en \"Bloqueado\", 63 en \"En vivo\" y 0 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-01, 22 rows are 'candidate', 47 'checked', 32 'blocked', 67 'live' and 0 'building'.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-01, 22 filas están en \"Candidato\", 47 en \"Verificado\", 32 en \"Bloqueado\", 67 en \"En vivo\" y 0 en \"En construcción\"."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -2513,8 +2513,8 @@
   "es": "La página de Vivienda reproduce tablas clave del estudio de 2023 \"El estado de la vivienda en Puerto Rico\", de Foundation for Puerto Rico (FPR), tal como se publicaron. También agrega datos actualizados de los 78 municipios, de 2010 a 2025 en el corte de datos de 2026-10. Estos datos provienen de los estimados de población del Negociado del Censo, hasta 2025; de los periodos de la Encuesta sobre la Comunidad (ACS), hasta 2020-2024; y de las cifras de asistencia de vivienda de FEMA (Agencia Federal para el Manejo de Emergencias)."
  },
  "layers.knowledge_area": {
-  "en": "The Knowledge Area gathers Foundation for Puerto Rico's research and program tools, a home page that lists them all and a header on each page with an 'All areas' menu: Housing, WCRP, Route analysis, Global Innovation Index, Women in the labor force, How public money moves, FEMA disaster funding and need, Budget and public spending, Federal grants: balances, reductions and audit findings, Urban heat, Inflation, Reservoirs, Broadband gaps, Energy, Opportunity Zones 2.0 and Connections between municipios. WCRP, Route analysis, Global Innovation Index, FEMA disaster funding and need, Budget and public spending, Federal grants: balances, reductions and audit findings, Urban heat, Inflation, Reservoirs, Broadband gaps, Energy and Connections between municipios keep a small 'In review' marker in the menu and on their page, with a notice at the top, because their content may still change.",
-  "es": "El Área de conocimiento reúne las investigaciones y herramientas de programas de Foundation for Puerto Rico, una página de inicio que las lista todas y un encabezado en cada página con un menú \"Todas las áreas\": Vivienda, WCRP, Análisis de ruta, Índice Global de Innovación, Mujeres en la fuerza laboral, Cómo se mueve el dinero público, Fondos de FEMA por desastres y necesidad, Presupuesto y gasto público, Subvenciones federales: saldos, reducciones y hallazgos de auditoría, Calor urbano, Inflación, Embalses, Dónde falta banda ancha, Energía, Zonas de Oportunidad 2.0 y Conexiones entre municipios. WCRP, Análisis de ruta, Índice Global de Innovación, Fondos de FEMA por desastres y necesidad, Presupuesto y gasto público, Subvenciones federales: saldos, reducciones y hallazgos de auditoría, Calor urbano, Inflación, Embalses, Dónde falta banda ancha, Energía y Conexiones entre municipios conservan una pequeña marca \"En revisión\" en el menú y en su página, con un aviso arriba, porque su contenido aún puede cambiar."
+  "en": "The Knowledge Area gathers Foundation for Puerto Rico's research and program tools, a home page that lists them all and a header on each page with an 'All areas' menu: Housing, WCRP, Route analysis, Global Innovation Index, Women in the labor force, How public money moves, FEMA disaster funding and need, Budget and public spending, Federal grants: balances, reductions and audit findings, Urban heat, Inflation, Reservoirs, Broadband gaps, Energy, Opportunity Zones 2.0, Health conditions and Connections between municipios. WCRP, Route analysis, Global Innovation Index, FEMA disaster funding and need, Budget and public spending, Federal grants: balances, reductions and audit findings, Urban heat, Inflation, Reservoirs, Broadband gaps, Energy, Health conditions and Connections between municipios keep a small 'In review' marker in the menu and on their page, with a notice at the top, because their content may still change.",
+  "es": "El Área de conocimiento reúne las investigaciones y herramientas de programas de Foundation for Puerto Rico, una página de inicio que las lista todas y un encabezado en cada página con un menú \"Todas las áreas\": Vivienda, WCRP, Análisis de ruta, Índice Global de Innovación, Mujeres en la fuerza laboral, Cómo se mueve el dinero público, Fondos de FEMA por desastres y necesidad, Presupuesto y gasto público, Subvenciones federales: saldos, reducciones y hallazgos de auditoría, Calor urbano, Inflación, Embalses, Dónde falta banda ancha, Energía, Zonas de Oportunidad 2.0, Condiciones de salud y Conexiones entre municipios. WCRP, Análisis de ruta, Índice Global de Innovación, Fondos de FEMA por desastres y necesidad, Presupuesto y gasto público, Subvenciones federales: saldos, reducciones y hallazgos de auditoría, Calor urbano, Inflación, Embalses, Dónde falta banda ancha, Energía y Conexiones entre municipios conservan una pequeña marca \"En revisión\" en el menú y en su página, con un aviso arriba, porque su contenido aún puede cambiar."
  },
  "layers.housing_year_bar": {
   "en": "The year bar at the top of the Housing page moves every map, chart and table to the chosen year. 'Change measured from' sets the base year for the change maps.",
@@ -4315,5 +4315,93 @@
  "netmig_age.netmig_10_plus": {
   "en": "How many people aged 10 and over each municipio gained or lost to migration between 2010 and 2020, net.",
   "es": "Cuántas personas de 10 años o más ganó o perdió cada municipio por la migración entre 2010 y 2020, en neto."
+ },
+ "heart_stroke.hd_deaths": {
+  "en": "How many adults aged 35 and over die of heart disease each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+  "es": "Cuántos adultos de 35 años o más mueren de enfermedades del corazón cada año por cada 100,000 que viven en el municipio, sin el efecto de la edad (promedio de 3 años)."
+ },
+ "heart_stroke.hd_deaths_m": {
+  "en": "How many men aged 35 and over die of heart disease each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+  "es": "Cuántos hombres de 35 años o más mueren de enfermedades del corazón cada año por cada 100,000 que viven en el municipio, sin el efecto de la edad (promedio de 3 años)."
+ },
+ "heart_stroke.hd_deaths_f": {
+  "en": "How many women aged 35 and over die of heart disease each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+  "es": "Cuántos mujeres de 35 años o más mueren de enfermedades del corazón cada año por cada 100,000 que viven en el municipio, sin el efecto de la edad (promedio de 3 años)."
+ },
+ "heart_stroke.stroke_deaths": {
+  "en": "How many adults aged 35 and over die of stroke each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+  "es": "Cuántos adultos de 35 años o más mueren de derrame cerebral cada año por cada 100,000 que viven en el municipio, sin el efecto de la edad (promedio de 3 años)."
+ },
+ "heart_stroke.stroke_deaths_m": {
+  "en": "How many men aged 35 and over die of stroke each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+  "es": "Cuántos hombres de 35 años o más mueren de derrame cerebral cada año por cada 100,000 que viven en el municipio, sin el efecto de la edad (promedio de 3 años)."
+ },
+ "heart_stroke.stroke_deaths_f": {
+  "en": "How many women aged 35 and over die of stroke each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+  "es": "Cuántos mujeres de 35 años o más mueren de derrame cerebral cada año por cada 100,000 que viven en el municipio, sin el efecto de la edad (promedio de 3 años)."
+ },
+ "deaths_cause.deaths_all": {
+  "en": "How many residents of each municipio died in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_all_rate": {
+  "en": "How many residents died each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_heart": {
+  "en": "How many residents of each municipio died of heart disease in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de enfermedades del corazón en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_heart_rate": {
+  "en": "How many residents died of heart disease each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de enfermedades del corazón cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_cancer": {
+  "en": "How many residents of each municipio died of cancer in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de cáncer en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_cancer_rate": {
+  "en": "How many residents died of cancer each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de cáncer cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_diabetes": {
+  "en": "How many residents of each municipio died of diabetes in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de diabetes en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_diabetes_rate": {
+  "en": "How many residents died of diabetes each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de diabetes cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_alzheimer": {
+  "en": "How many residents of each municipio died of Alzheimer's disease in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de enfermedad de Alzheimer en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_alzheimer_rate": {
+  "en": "How many residents died of Alzheimer's disease each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de enfermedad de Alzheimer cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_stroke": {
+  "en": "How many residents of each municipio died of stroke in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de derrame cerebral en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_stroke_rate": {
+  "en": "How many residents died of stroke each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de derrame cerebral cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_lung": {
+  "en": "How many residents of each municipio died of chronic lower respiratory diseases in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de enfermedades crónicas de las vías respiratorias inferiores en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_lung_rate": {
+  "en": "How many residents died of chronic lower respiratory diseases each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de enfermedades crónicas de las vías respiratorias inferiores cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "deaths_cause.deaths_kidney": {
+  "en": "How many residents of each municipio died of kidney disease in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron de enfermedades de los riñones en los cinco años de 2017 a 2021."
+ },
+ "deaths_cause.deaths_kidney_rate": {
+  "en": "How many residents died of kidney disease each year for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron de enfermedades de los riñones cada año por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
  }
 }

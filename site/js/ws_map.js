@@ -4,7 +4,7 @@
 
      the project bar   the map's name, Undo and Redo, Copy link, Save and My maps (kept in this browser only)
      the timeline      one slider for the year of every dataset on the map; each layer says the period it really shows
-     the Insights      key figure, over time, spread, by region, highest and lowest, for one dataset on the map, with filters that say what they count
+     the Insights      key figure, over time, highest and lowest, how the municipios compare (median, average, histogram), by region, for one dataset on the map, with filters that say what they count
      the grip          drag the top edge of the workbench to resize it
 
    The engine loads on first use (js/econ_shell.js), so the timeline and the widgets wait for it: until a dataset is on the map they say what to do.
@@ -230,6 +230,13 @@
     const ys = (v.ys || []).filter(y => !years.length || y >= years[0]), pts = Core.time.isFixed(v) ? [] : ys.map(y => { const dy = read(L, y); if (!dy || dy.year !== y) return null; const h = !fc && dy.pr != null ? dy.pr : aggregate(L, dy, passing(dy)).v; return h == null ? null : [y, h]; }).filter(Boolean);
     out.push(card('time', T('Over time'), pts.length > 1 ? `<div class="ws-chartbox" id="wsLine">${line(pts, d.year, f)}</div>` : `<p class="ws-none">${html(Core.time.isFixed(v) ? T('This dataset is a snapshot: it has one period and does not change with the timeline.') : T('This dataset has one period.'))}</p>`,
       pts.length > 1 ? (fc ? T('The filtered figure in each period. Click a point to move the timeline. Missing periods are left as gaps.') : T('Puerto Rico in each period. Click a point to move the timeline. Missing periods are left as gaps.')) + (v.time && v.time.type === 'window' ? ' ' + T('Each point is a five-year survey window named by its last year; windows that overlap share most of their answers.') : '') : ''));
+    // highest and lowest
+    const ranked = idx.filter(i => d.v[i] != null && isFinite(d.v[i])).sort((p, q) => d.v[q] - d.v[p]);
+    if (ranked.length) {
+      const pick = ranked.length > 10 ? [...ranked.slice(0, 5), null, ...ranked.slice(-5)] : ranked;
+      out.push(card('rank', T('Highest and lowest'), `<ol class="ws-rank">${pick.map(i => i == null ? '<li class="gap" aria-hidden="true">…</li>' : `<li><button type="button" data-place="${html(d.names[i])}"><span class="n">${ranked.indexOf(i) + 1}</span><span class="nm">${html(d.names[i])}</span><span class="v">${html(f(d.v[i]))}</span></button></li>`).join('')}</ol>`,
+        T('Ranked among the {n} municipios counted. A rank says where a place stands, not whether that is good. Click a place to open it on the map.', { n: ranked.length })));
+    }
     // spread
     const base = passing(d, 'range'), vals = base.map(i => d.v[i]).filter(x => x != null && isFinite(x));
     if (vals.length > 2) {
@@ -237,7 +244,9 @@
       vals.forEach(x => { bins[Math.min(nb - 1, Math.floor((x - lo) / step))].n++; });
       if (W.range) bins.forEach(b => { b.on = b.hi >= W.range[0] && b.lo <= W.range[1]; });
       W.bins = bins;
-      out.push(card('hist', T('Spread of values'), `<div class="ws-chartbox" id="wsHist">${histogram(bins, f)}</div>`, T('How many municipios fall in each range. Drag across the bars to keep a range; the other figures then count only those municipios.')));
+      const so = [...vals].sort((p, q) => p - q), mid = so.length % 2 ? so[(so.length - 1) / 2] : (so[so.length / 2 - 1] + so[so.length / 2]) / 2, avg = vals.reduce((t, x) => t + x, 0) / vals.length;
+      out.push(card('hist', T('How the municipios compare'), `<div class="ws-sub">${html(T('Median (the middle municipio)'))}: <b>${html(f(mid))}</b> · ${html(T('Average of the municipios'))}: <b>${html(f(avg))}</b></div><div class="ws-chartbox" id="wsHist">${histogram(bins, f)}</div>`,
+        T('Each bar counts the municipios in that range: a tall bar means many with similar values. In the average each municipio weighs the same, so it is not the Puerto Rico figure. Drag across the bars to keep a range.')));
     }
     // by region
     const regs = {};
@@ -247,13 +256,6 @@
       const rows = rk.map(r => ({ r, a: aggregate(L, d, regs[r].filter(i => !W.range || (d.v[i] != null && d.v[i] >= W.range[0] && d.v[i] <= W.range[1]))) })), mx = Math.max(...rows.map(x => Math.abs(x.a.v || 0))) || 1;
       out.push(card('region', T('By tourism region'), `<div class="ws-bars">${rows.map(x => `<button type="button" class="ws-bar${W.regions.size && !W.regions.has(x.r) ? ' off' : ''}${W.regions.has(x.r) ? ' on' : ''}" data-region="${html(x.r)}" aria-pressed="${W.regions.has(x.r)}"><span class="bl"><b>${html(x.r)}</b><em>${html(f(x.a.v))}</em></span><span class="tr"><i style="width:${Math.max(2, Math.abs(x.a.v || 0) / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`,
         T('Each bar is worked out from the municipios of the region ({how}). Click a region to filter.', { how: (v.type === 'count' || v.type === 'total$') && (L.norm || 'value') === 'value' ? T('their sum') : T('the median of their values') })));
-    }
-    // highest and lowest
-    const ranked = idx.filter(i => d.v[i] != null && isFinite(d.v[i])).sort((p, q) => d.v[q] - d.v[p]);
-    if (ranked.length) {
-      const pick = ranked.length > 10 ? [...ranked.slice(0, 5), null, ...ranked.slice(-5)] : ranked;
-      out.push(card('rank', T('Highest and lowest'), `<ol class="ws-rank">${pick.map(i => i == null ? '<li class="gap" aria-hidden="true">…</li>' : `<li><button type="button" data-place="${html(d.names[i])}"><span class="n">${ranked.indexOf(i) + 1}</span><span class="nm">${html(d.names[i])}</span><span class="v">${html(f(d.v[i]))}</span></button></li>`).join('')}</ol>`,
-        T('Ranked among the {n} municipios counted. A rank says where a place stands, not whether that is good. Click a place to open it on the map.', { n: ranked.length })));
     }
     body.innerHTML = `<div class="ws-about"><b>${html(T(v.label))}</b><span>${html(per ? per.text : '')}</span><button type="button" class="linklike" id="wsInfo">${icon('info')}${html(T('What it means, source and cautions'))}</button></div>` + out.join('');
     wireWidgets(L, d);

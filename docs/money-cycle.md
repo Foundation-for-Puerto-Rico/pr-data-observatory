@@ -44,3 +44,15 @@ The Knowledge Area page `site/money-cycle.html` ("How public money moves" / "Có
 ## OGP's Manual of the Budget Process (2026-11-23)
 
 The stages "Request" and "Approval" follow the order of OGP's manual (https://gestion-presupuestaria.ogp.pr.gov/): the Board approves the Governor's proposal or sends it back before the Legislature sees it, and certifies the budget after the Governor signs. "Approved is not spent" gives the manual's rule on money of earlier fiscal years. The manual is in `SOURCES`. More in `docs/spending.md`.
+
+## Review of 2026-12-01
+
+- **A service.** The page no longer says that little paid late in a grant means little delivered. Most grants pay by reimbursement, so the federal payment trails the service. The fourth question says the same.
+- **Reimbursement, not refund**, and some programs pay in advance (2 CFR 200.305).
+- **Two records, not one grant obligated twice.** The federal obligation and the recipient's own financial obligations (2 CFR 200.1) are separate records with their own controls. An outlay is what the federal Treasury paid, not what the recipient spent.
+- **The subrecipient** has its own step: where municipios and nonprofit organizations enter.
+- **Three periods.** The period of performance, the time to pay the bills (120 days for the recipient, 90 for a subrecipient; 90 for the recipient before 2020-11-12; extendable) and the closeout (2 CFR 200.344). The end date is not the day the grant closes or the day money is lost.
+- **De-obligations** can come during the grant, at closeout or after (2 CFR 200.340, 200.344(f), 200.345).
+- **Spent.** The stage no longer says "only now is the money spent". A note says what spent means on Budget and public spending (what agencies report to OGP) and what paid out means for federal money.
+- **In service.** The page says the sources the observatory uses do not let it be checked in a systematic way, not that no one reports it.
+

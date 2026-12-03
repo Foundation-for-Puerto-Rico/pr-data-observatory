@@ -39,12 +39,12 @@ A reviewer with long experience in federal funds read both pages. Their main poi
 
 | | Grants | Dollars |
 |---|---|---|
-| Began FY2020 to FY2026 | 7,197 | $38.47 B obligated |
-| Ended more than a year before | 3,257 | $17.32 B obligated |
-| ... with a balance not yet paid out | 564 | $1.21 B of $3.77 B |
+| Began FY2020 to FY2026 | 7,191 | $37.88 B obligated |
+| Ended more than a year before | 3,253 | $16.82 B obligated |
+| ... with a balance not yet paid out | 562 | $1.05 B of $3.51 B |
 | ... with no payment on record (apart) | 79 | $71.2 M obligated |
-| Apart: Medicaid / TANF / ended by the federal government | 18 / 6 / 4 | $5.13 B / $0.32 B / $0.21 B |
-| Net reductions, main figures | 2,533 | $2.03 B in 422 programs |
+| Apart: Medicaid / CHIP / TANF / ended by the federal government | 18 / 2 / 6 / 4 | $5.13 B / $0.16 B / $0.32 B / $0.21 B |
+| Net reductions, main figures | 2,509 | $1.71 B in 421 programs |
 | Net reductions apart: federal decisions of 2025 | 4 | $0.37 B |
 
 **On the Budget and public spending page**
@@ -222,6 +222,34 @@ A program is apart only for a reason that holds for the whole program. The workf
 - USAspending publishes no closing date, no approved extension and no decision of the federal agency.
 - So a balance after the end date tells where to ask. The page builds no indicator from these balances and says so beside the five.
 
-**Open question, not on the page.** $665 M of the $1.21 B of balances of step 1 (55%) is in grants that began in fiscal years 2020 and 2021: 332 of the 564 grants. The one grant rebuilt from fiscal year 2020 has no payment on record before fiscal year 2022. One grant is not enough to say the same of the other 331; counting the first year with a payment for every grant of those two years would settle it (one call per grant).
+**Open question, not on the page** (figures of 2026-11-20, before CHIP was set apart). $665 M of the $1.21 B of balances of step 1 (55%) is in grants that began in fiscal years 2020 and 2021: 332 of the 564 grants. The one grant rebuilt from fiscal year 2020 has no payment on record before fiscal year 2022. One grant is not enough to say the same of the other 331; counting the first year with a payment for every grant of those two years would settle it (one call per grant).
 
 Tests: class `Rebuilt` in `tests/test_unused_funds.py`.
+
+## Review of 2026-12-01
+
+A review of the page found one error and several limits. What changed:
+
+- **The share in the lead paragraph was wrong.** It said 2% where the figures gave 32%: the loop that writes the five grants reused the variable. Fixed, with a test that computes the share from the data file.
+- **CHIP is shown apart** (`APART["chip"]` in `unused_funds.py`), as Medicaid is: it pays a share of actual costs, and in the grant rebuilt the record has no payment for the grant's own years. The main figures are now 562 grants and $1.05 B of $3.51 B. The five grants rebuilt stay the same five (`APART_AFTER` in `rebuild_awards.py`).
+- **WIOA carries a note** in section 2 (‡): in the grant rebuilt, the payments on record stop two years before the grant ended.
+- **The conclusion of the five grants opens the page.** The lead paragraph says the figure is what the record shows, not what is still available.
+- **How the five were chosen is said as it was done.** The rule orders by the balance of one grant among the 300 largest grants signed in each year, so it does not follow the order of section 2, and it has no floor for the share unpaid: the Education Stabilization Fund grant is 97% paid. Each grant now says what it would take to know its real status.
+- **Section 3** no longer says that an older balance is less likely to be paid.
+- **Reductions.** The row of federal decisions holds only the Department of Energy's program; the programs the Environmental Protection Agency ended show no reduction in the record and appear as balances. **WIC is shown apart** (`APART["reallocated"]` in `taken_back.py`): 7 CFR 246.16(a)(5) and (e) have the federal government recover and reallocate unused money every year. The main figure is now 2,509 grants and $1.71 B. The 184 reductions matched by an equal increase are said to be a sign, not a confirmation, and have their own note in section 5.
+- **Audits.** The $1,000,000 threshold for fiscal years that begin on or after 2024-10-01 (2 CFR 200.501; 89 FR 30046) is stated, with a note on comparing years. "Accepted late" is now "Accepted after nine months", with what it does not measure: the due date of 2 CFR 200.512(a) (the earlier of nine months or 30 days after the report is received), the day of filing, and the COVID-19 extensions (OMB M-20-17, M-20-26, M-21-20).
+- **"Began" and "signed".** A grant began on the start date of its period of performance; the search works by the day each action was signed. The method says both.
+
+### Second part: the audits and the matched reductions (2026-12-01)
+
+The Clearinghouse was read again on 2026-12-01 with one more field, the day of submission.
+
+- **Late.** `audit_findings.py` now computes the day each audit was due (`due`): nine months after the fiscal year ends (2 CFR 200.512(a)(1)), plus the months OMB added during COVID-19 (M-20-26: six months for normal due dates from 2020-03-30 to 2020-06-30, three from 2020-07-31 to 2020-09-30; M-21-20: six months for fiscal years ended through 2021-06-30 and not yet filed on 2021-03-19), moved to Monday on a weekend. An audit is late when it was filed after that day. Audit years 2019 to 2024: 641 of 1,908 audits filed late (34%); the old measure, accepted more than nine months after the year ended, gave 1,044. In this source the day of submission equals the day of acceptance in every one of the 2,192 audits, so reading the day of submission changed nothing: the whole difference is the extensions. Two limits stay: the rule's other due date (30 days after the body receives the auditor's report) cannot be applied, and extensions given to one body are not in the source.
+- **Years still arriving.** The tables by agency, program and requirement now cover the same years as the table by kind of body (2019 to 2024).
+- **Municipio governments apart.** A local body whose name is a municipio's own government (`economy_series.fac_municipio`, the rule of the "My municipio" section) is a `municipio`: 451 audits, 418 findings, 47% repeated. The other local bodies: 334 audits, 561 findings, 59% repeated.
+- **Findings by type of compliance requirement** (`requirements` in the file; the letters of the Compliance Supplement, 2 CFR part 200, appendix XI). A finding counts once in each type the auditor gave it. The most common is reporting (645 findings).
+- **The matched reductions were checked** (`moves_check.py`, `moves_check.json`). Of the 184 pairs ($337.5 M), the 25 largest hold 80% of the dollars. In 22 of them (95% of the dollars checked) USAspending gives both grants the same recipient, and the transactions carry the same program into a new grant (a new program year, or "spend forward"). In the other 3 the recipient is not the same on record. 101 pairs ($271.9 M, 81%) are in programs already shown apart, so the choice changes the main figure by $65.6 M at most. The file keeps counts only.
+
+Tests: `test_late_is_after_nine_months_with_the_months_added_during_covid` and `test_the_review_of_december_2026` in `tests/test_audit_findings.py`; `test_the_matched_reductions_were_checked_and_the_page_gives_the_result` in `tests/test_unused_funds.py`.
+
+The page budget for scripts went from 36 to 39 KB: the Spanish of the new text.

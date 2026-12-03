@@ -1,0 +1,384 @@
+[
+  {
+    "id": "heart_stroke.hd_deaths",
+    "ask": {
+      "en": [
+        "heart disease deaths",
+        "heart disease mortality",
+        "deaths from heart disease"
+      ],
+      "es": [
+        "muertes por enfermedades del corazón",
+        "mortalidad por enfermedades del corazón",
+        "muertes del corazón",
+        "muertes cardíacas"
+      ]
+    },
+    "name": "Heart disease deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths from heart disease and stroke",
+    "kind": "variable",
+    "plain": "How many adults aged 35 and over die of heart disease each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+    "definition": "Deaths from heart disease a year for each 100,000 adults aged 35 and over who live in the municipio, averaged over three years and age-adjusted to the 2000 US standard population, so that places with older and younger residents can be compared. The year shown is the last of the three (2024 is 2022 to 2024); CDC labels the same window by its middle year. Deaths are counted by the underlying cause on the death certificate (ICD-10 codes I00 to I09, I11, I13 and I20 to I51), for residents, from the National Vital Statistics System. The rate of a municipio is CDC's spatially smoothed rate: it borrows from the neighbouring municipios, which steadies the places with few deaths and softens real differences between neighbours. The Puerto Rico figure is CDC's rate for the island and is not smoothed. A rate depends on how the cause of death is written on the certificate. CDC publishes no window ending in 2022.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "3-year windows labeled by their last year, 2014-2016 to 2022-2024; none ends in 2022. CDC adds a window about once a year."
+    },
+    "method": "heart_stroke.py finds CDC's datasets for each cause and 3-year window in data.cdc.gov's catalog and reads Puerto Rico's rows: the 78 municipios and the island, for both sexes, men and women. It changes no figure. CDC counts the deaths of residents by the underlying cause on the death certificate, averages three years, age-adjusts the rate to the 2000 US standard population and, for counties and municipios, smooths it with a Local Empirical Bayes method that borrows from the neighbouring areas. The window is labeled by its last year.",
+    "sources": [
+      "cdc_dhdsp"
+    ],
+    "source_detail": "CDC, Interactive Atlas of Heart Disease and Stroke: mortality data among US adults (35+) by county, 3-year averages (National Vital Statistics System)",
+    "how_to_read": "In 2022-2024 (shown as 2024): Puerto Rico 197.2 per 100,000; the United States 315.3. Highest: Lajas (266.3), Villalba (264.3), Guánica (260.7). Lowest: Barranquitas (138.8), Cayey (161.3), Maunabo (166.8). In 2014-2016, Puerto Rico had 217.1.",
+    "caveats": [
+      "A municipio's rate is smoothed: it is pulled towards its neighbours', so two neighbouring municipios look more alike than their own deaths would show, and a small municipio's rate says as much about its area as about itself.",
+      "A rate depends on how the cause of death is written on the certificate: a death certified with another underlying cause, such as diabetes, is not counted here.",
+      "Windows overlap: 2023 (2021 to 2023) and 2024 (2022 to 2024) share two years, so compare windows three years apart. CDC publishes no window ending in 2022.",
+      "Puerto Rico's own rate is not smoothed, so it is not the average of the municipios' rates."
+    ],
+    "see_also": [
+      "heart_stroke.hd_deaths_m",
+      "heart_stroke.hd_deaths_f",
+      "heart_stroke.stroke_deaths"
+    ],
+    "where": {
+      "files": [
+        "heart_stroke_series.json:hd_deaths"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths from heart disease and stroke): Heart disease deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+          "href": "index.html#e=hd_deaths.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 4",
+          "href": "health-conditions.html#deaths"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "heart_stroke.hd_deaths_m",
+    "ask": {
+      "en": [
+        "heart disease deaths men"
+      ],
+      "es": [
+        "muertes por enfermedades del corazón hombres"
+      ]
+    },
+    "name": "Heart disease deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths from heart disease and stroke",
+    "kind": "variable",
+    "plain": "How many men aged 35 and over die of heart disease each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+    "definition": "Deaths from heart disease a year for each 100,000 men aged 35 and over who live in the municipio, averaged over three years and age-adjusted to the 2000 US standard population, so that places with older and younger residents can be compared. The year shown is the last of the three (2024 is 2022 to 2024); CDC labels the same window by its middle year. Deaths are counted by the underlying cause on the death certificate (ICD-10 codes I00 to I09, I11, I13 and I20 to I51), for residents, from the National Vital Statistics System. The rate of a municipio is CDC's spatially smoothed rate: it borrows from the neighbouring municipios, which steadies the places with few deaths and softens real differences between neighbours. The Puerto Rico figure is CDC's rate for the island and is not smoothed. A rate depends on how the cause of death is written on the certificate. CDC publishes no window ending in 2022.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "3-year windows labeled by their last year, 2014-2016 to 2022-2024; none ends in 2022. CDC adds a window about once a year."
+    },
+    "method": "heart_stroke.py finds CDC's datasets for each cause and 3-year window in data.cdc.gov's catalog and reads Puerto Rico's rows: the 78 municipios and the island, for both sexes, men and women. It changes no figure. CDC counts the deaths of residents by the underlying cause on the death certificate, averages three years, age-adjusts the rate to the 2000 US standard population and, for counties and municipios, smooths it with a Local Empirical Bayes method that borrows from the neighbouring areas. The window is labeled by its last year.",
+    "sources": [
+      "cdc_dhdsp"
+    ],
+    "source_detail": "CDC, Interactive Atlas of Heart Disease and Stroke: mortality data among US adults (35+) by county, 3-year averages (National Vital Statistics System)",
+    "how_to_read": "In 2022-2024 (shown as 2024): Puerto Rico 262.6 per 100,000; the United States 398.8. Highest: Villalba (378.6), Guánica (368.3), Florida (360.2). Lowest: Barranquitas (188.2), Cayey (193.2), Yabucoa (204.1). In 2014-2016, Puerto Rico had 279.5.",
+    "caveats": [
+      "A municipio's rate is smoothed: it is pulled towards its neighbours', so two neighbouring municipios look more alike than their own deaths would show, and a small municipio's rate says as much about its area as about itself.",
+      "A rate depends on how the cause of death is written on the certificate: a death certified with another underlying cause, such as diabetes, is not counted here.",
+      "Windows overlap: 2023 (2021 to 2023) and 2024 (2022 to 2024) share two years, so compare windows three years apart. CDC publishes no window ending in 2022.",
+      "Puerto Rico's own rate is not smoothed, so it is not the average of the municipios' rates."
+    ],
+    "see_also": [
+      "heart_stroke.hd_deaths",
+      "heart_stroke.hd_deaths_f",
+      "heart_stroke.stroke_deaths"
+    ],
+    "where": {
+      "files": [
+        "heart_stroke_series.json:hd_deaths_m"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths from heart disease and stroke): Heart disease deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+          "href": "index.html#e=hd_deaths_m.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 4",
+          "href": "health-conditions.html#deaths"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "heart_stroke.hd_deaths_f",
+    "ask": {
+      "en": [
+        "heart disease deaths women"
+      ],
+      "es": [
+        "muertes por enfermedades del corazón mujeres"
+      ]
+    },
+    "name": "Heart disease deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths from heart disease and stroke",
+    "kind": "variable",
+    "plain": "How many women aged 35 and over die of heart disease each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+    "definition": "Deaths from heart disease a year for each 100,000 women aged 35 and over who live in the municipio, averaged over three years and age-adjusted to the 2000 US standard population, so that places with older and younger residents can be compared. The year shown is the last of the three (2024 is 2022 to 2024); CDC labels the same window by its middle year. Deaths are counted by the underlying cause on the death certificate (ICD-10 codes I00 to I09, I11, I13 and I20 to I51), for residents, from the National Vital Statistics System. The rate of a municipio is CDC's spatially smoothed rate: it borrows from the neighbouring municipios, which steadies the places with few deaths and softens real differences between neighbours. The Puerto Rico figure is CDC's rate for the island and is not smoothed. A rate depends on how the cause of death is written on the certificate. CDC publishes no window ending in 2022.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "3-year windows labeled by their last year, 2014-2016 to 2022-2024; none ends in 2022. CDC adds a window about once a year."
+    },
+    "method": "heart_stroke.py finds CDC's datasets for each cause and 3-year window in data.cdc.gov's catalog and reads Puerto Rico's rows: the 78 municipios and the island, for both sexes, men and women. It changes no figure. CDC counts the deaths of residents by the underlying cause on the death certificate, averages three years, age-adjusts the rate to the 2000 US standard population and, for counties and municipios, smooths it with a Local Empirical Bayes method that borrows from the neighbouring areas. The window is labeled by its last year.",
+    "sources": [
+      "cdc_dhdsp"
+    ],
+    "source_detail": "CDC, Interactive Atlas of Heart Disease and Stroke: mortality data among US adults (35+) by county, 3-year averages (National Vital Statistics System)",
+    "how_to_read": "In 2022-2024 (shown as 2024): Puerto Rico 145.6 per 100,000; the United States 246.1. Highest: Hormigueros (195.5), Lajas (195.3), Cabo Rojo (192.6). Lowest: Barranquitas (118.0), Maunabo (121.1), Humacao (125.5). In 2014-2016, Puerto Rico had 168.5.",
+    "caveats": [
+      "A municipio's rate is smoothed: it is pulled towards its neighbours', so two neighbouring municipios look more alike than their own deaths would show, and a small municipio's rate says as much about its area as about itself.",
+      "A rate depends on how the cause of death is written on the certificate: a death certified with another underlying cause, such as diabetes, is not counted here.",
+      "Windows overlap: 2023 (2021 to 2023) and 2024 (2022 to 2024) share two years, so compare windows three years apart. CDC publishes no window ending in 2022.",
+      "Puerto Rico's own rate is not smoothed, so it is not the average of the municipios' rates."
+    ],
+    "see_also": [
+      "heart_stroke.hd_deaths",
+      "heart_stroke.hd_deaths_m",
+      "heart_stroke.stroke_deaths"
+    ],
+    "where": {
+      "files": [
+        "heart_stroke_series.json:hd_deaths_f"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths from heart disease and stroke): Heart disease deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+          "href": "index.html#e=hd_deaths_f.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 4",
+          "href": "health-conditions.html#deaths"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "heart_stroke.stroke_deaths",
+    "ask": {
+      "en": [
+        "stroke deaths",
+        "stroke mortality",
+        "deaths from stroke"
+      ],
+      "es": [
+        "muertes por derrame cerebral",
+        "mortalidad por derrame cerebral",
+        "muertes por derrame",
+        "accidente cerebrovascular"
+      ]
+    },
+    "name": "Stroke deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths from heart disease and stroke",
+    "kind": "variable",
+    "plain": "How many adults aged 35 and over die of stroke each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+    "definition": "Deaths from stroke a year for each 100,000 adults aged 35 and over who live in the municipio, averaged over three years and age-adjusted to the 2000 US standard population, so that places with older and younger residents can be compared. The year shown is the last of the three (2024 is 2022 to 2024); CDC labels the same window by its middle year. Deaths are counted by the underlying cause on the death certificate (ICD-10 codes I60 to I69), for residents, from the National Vital Statistics System. The rate of a municipio is CDC's spatially smoothed rate: it borrows from the neighbouring municipios, which steadies the places with few deaths and softens real differences between neighbours. The Puerto Rico figure is CDC's rate for the island and is not smoothed. A rate depends on how the cause of death is written on the certificate. CDC publishes no window ending in 2022.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "3-year windows labeled by their last year, 2014-2016 to 2022-2024; none ends in 2022. CDC adds a window about once a year."
+    },
+    "method": "heart_stroke.py finds CDC's datasets for each cause and 3-year window in data.cdc.gov's catalog and reads Puerto Rico's rows: the 78 municipios and the island, for both sexes, men and women. It changes no figure. CDC counts the deaths of residents by the underlying cause on the death certificate, averages three years, age-adjusts the rate to the 2000 US standard population and, for counties and municipios, smooths it with a Local Empirical Bayes method that borrows from the neighbouring areas. The window is labeled by its last year.",
+    "sources": [
+      "cdc_dhdsp"
+    ],
+    "source_detail": "CDC, Interactive Atlas of Heart Disease and Stroke: mortality data among US adults (35+) by county, 3-year averages (National Vital Statistics System)",
+    "how_to_read": "In 2022-2024 (shown as 2024): Puerto Rico 39.8 per 100,000; the United States 75.9. Highest: Guánica (48.6), Canóvanas (47.5), Yauco (46.7). Lowest: Rincón (27.1), Quebradillas (32.5), Camuy (32.6). In 2014-2016, Puerto Rico had 52.8.",
+    "caveats": [
+      "A municipio's rate is smoothed: it is pulled towards its neighbours', so two neighbouring municipios look more alike than their own deaths would show, and a small municipio's rate says as much about its area as about itself.",
+      "A rate depends on how the cause of death is written on the certificate: a death certified with another underlying cause, such as diabetes, is not counted here.",
+      "Windows overlap: 2023 (2021 to 2023) and 2024 (2022 to 2024) share two years, so compare windows three years apart. CDC publishes no window ending in 2022.",
+      "Puerto Rico's own rate is not smoothed, so it is not the average of the municipios' rates."
+    ],
+    "see_also": [
+      "heart_stroke.hd_deaths",
+      "heart_stroke.hd_deaths_m",
+      "heart_stroke.hd_deaths_f"
+    ],
+    "where": {
+      "files": [
+        "heart_stroke_series.json:stroke_deaths"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths from heart disease and stroke): Stroke deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+          "href": "index.html#e=stroke_deaths.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 4",
+          "href": "health-conditions.html#deaths"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "heart_stroke.stroke_deaths_m",
+    "ask": {
+      "en": [
+        "stroke deaths men"
+      ],
+      "es": [
+        "muertes por derrame cerebral hombres"
+      ]
+    },
+    "name": "Stroke deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths from heart disease and stroke",
+    "kind": "variable",
+    "plain": "How many men aged 35 and over die of stroke each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+    "definition": "Deaths from stroke a year for each 100,000 men aged 35 and over who live in the municipio, averaged over three years and age-adjusted to the 2000 US standard population, so that places with older and younger residents can be compared. The year shown is the last of the three (2024 is 2022 to 2024); CDC labels the same window by its middle year. Deaths are counted by the underlying cause on the death certificate (ICD-10 codes I60 to I69), for residents, from the National Vital Statistics System. The rate of a municipio is CDC's spatially smoothed rate: it borrows from the neighbouring municipios, which steadies the places with few deaths and softens real differences between neighbours. The Puerto Rico figure is CDC's rate for the island and is not smoothed. A rate depends on how the cause of death is written on the certificate. CDC publishes no window ending in 2022.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "3-year windows labeled by their last year, 2014-2016 to 2022-2024; none ends in 2022. CDC adds a window about once a year."
+    },
+    "method": "heart_stroke.py finds CDC's datasets for each cause and 3-year window in data.cdc.gov's catalog and reads Puerto Rico's rows: the 78 municipios and the island, for both sexes, men and women. It changes no figure. CDC counts the deaths of residents by the underlying cause on the death certificate, averages three years, age-adjusts the rate to the 2000 US standard population and, for counties and municipios, smooths it with a Local Empirical Bayes method that borrows from the neighbouring areas. The window is labeled by its last year.",
+    "sources": [
+      "cdc_dhdsp"
+    ],
+    "source_detail": "CDC, Interactive Atlas of Heart Disease and Stroke: mortality data among US adults (35+) by county, 3-year averages (National Vital Statistics System)",
+    "how_to_read": "In 2022-2024 (shown as 2024): Puerto Rico 45.1 per 100,000; the United States 77.0. Highest: Guánica (58.5), Villalba (55.5), San Germán (55.1). Lowest: Guayama (31.1), Luquillo (32.3), Cayey (32.8). In 2014-2016, Puerto Rico had 61.0.",
+    "caveats": [
+      "A municipio's rate is smoothed: it is pulled towards its neighbours', so two neighbouring municipios look more alike than their own deaths would show, and a small municipio's rate says as much about its area as about itself.",
+      "A rate depends on how the cause of death is written on the certificate: a death certified with another underlying cause, such as diabetes, is not counted here.",
+      "Windows overlap: 2023 (2021 to 2023) and 2024 (2022 to 2024) share two years, so compare windows three years apart. CDC publishes no window ending in 2022.",
+      "Puerto Rico's own rate is not smoothed, so it is not the average of the municipios' rates."
+    ],
+    "see_also": [
+      "heart_stroke.hd_deaths",
+      "heart_stroke.hd_deaths_m",
+      "heart_stroke.hd_deaths_f"
+    ],
+    "where": {
+      "files": [
+        "heart_stroke_series.json:stroke_deaths_m"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths from heart disease and stroke): Stroke deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+          "href": "index.html#e=stroke_deaths_m.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 4",
+          "href": "health-conditions.html#deaths"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  },
+  {
+    "id": "heart_stroke.stroke_deaths_f",
+    "ask": {
+      "en": [
+        "stroke deaths women"
+      ],
+      "es": [
+        "muertes por derrame cerebral mujeres"
+      ]
+    },
+    "name": "Stroke deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Deaths from heart disease and stroke",
+    "kind": "variable",
+    "plain": "How many women aged 35 and over die of stroke each year for every 100,000 who live in the municipio, with the effect of age taken out (3-year average).",
+    "definition": "Deaths from stroke a year for each 100,000 women aged 35 and over who live in the municipio, averaged over three years and age-adjusted to the 2000 US standard population, so that places with older and younger residents can be compared. The year shown is the last of the three (2024 is 2022 to 2024); CDC labels the same window by its middle year. Deaths are counted by the underlying cause on the death certificate (ICD-10 codes I60 to I69), for residents, from the National Vital Statistics System. The rate of a municipio is CDC's spatially smoothed rate: it borrows from the neighbouring municipios, which steadies the places with few deaths and softens real differences between neighbours. The Puerto Rico figure is CDC's rate for the island and is not smoothed. A rate depends on how the cause of death is written on the certificate. CDC publishes no window ending in 2022.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "3-year windows labeled by their last year, 2014-2016 to 2022-2024; none ends in 2022. CDC adds a window about once a year."
+    },
+    "method": "heart_stroke.py finds CDC's datasets for each cause and 3-year window in data.cdc.gov's catalog and reads Puerto Rico's rows: the 78 municipios and the island, for both sexes, men and women. It changes no figure. CDC counts the deaths of residents by the underlying cause on the death certificate, averages three years, age-adjusts the rate to the 2000 US standard population and, for counties and municipios, smooths it with a Local Empirical Bayes method that borrows from the neighbouring areas. The window is labeled by its last year.",
+    "sources": [
+      "cdc_dhdsp"
+    ],
+    "source_detail": "CDC, Interactive Atlas of Heart Disease and Stroke: mortality data among US adults (35+) by county, 3-year averages (National Vital Statistics System)",
+    "how_to_read": "In 2022-2024 (shown as 2024): Puerto Rico 35.2 per 100,000; the United States 73.8. Highest: Canóvanas (49.3), Corozal (46.0), Arroyo (44.8). Lowest: Loíza (26.1), Rincón (28.4), Añasco (28.7). In 2014-2016, Puerto Rico had 46.2.",
+    "caveats": [
+      "A municipio's rate is smoothed: it is pulled towards its neighbours', so two neighbouring municipios look more alike than their own deaths would show, and a small municipio's rate says as much about its area as about itself.",
+      "A rate depends on how the cause of death is written on the certificate: a death certified with another underlying cause, such as diabetes, is not counted here.",
+      "Windows overlap: 2023 (2021 to 2023) and 2024 (2022 to 2024) share two years, so compare windows three years apart. CDC publishes no window ending in 2022.",
+      "Puerto Rico's own rate is not smoothed, so it is not the average of the municipios' rates."
+    ],
+    "see_also": [
+      "heart_stroke.hd_deaths",
+      "heart_stroke.hd_deaths_m",
+      "heart_stroke.hd_deaths_f"
+    ],
+    "where": {
+      "files": [
+        "heart_stroke_series.json:stroke_deaths_f"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Deaths from heart disease and stroke): Stroke deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+          "href": "index.html#e=stroke_deaths_f.f"
+        },
+        {
+          "label": "Knowledge Area: Health conditions, section 4",
+          "href": "health-conditions.html#deaths"
+        }
+      ]
+    },
+    "added": "2026-12-01"
+  }
+]

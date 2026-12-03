@@ -388,6 +388,7 @@ function stack(cfg) {
   }
   return { layers, evals: E.evaluate(layers) };
 }
+const noSubLine = (h) => h.replace(/ (?:Shaded|Symbols) · .*? arrow_upward/g, ' arrow_upward');   // 2026-12-03: the card's line under the name (mode · scale · period) moved to its tooltip; the legend and the Insights show them
 const configs = JSON.parse(fs.readFileSync(path.join(__dirname, 'browser', 'economy_configs.json'), 'utf8'));
 test('engine: the legend, the layer cards, the colors and the symbols of 26 layer stacks are what the Economy tab drew', () => {
   for (const cfg of configs) {
@@ -395,7 +396,7 @@ test('engine: the legend, the layer cards, the colors and the symbols of 26 laye
     assert.deepStrictEqual(layers.map(l => ({ key: l.key, mode: l.mode })), g.applied.map(a => ({ key: a.key, mode: a.mode })), `${cfg.id}: layers`);
     assert.strictEqual(E.encode(layers), g.encode, `${cfg.id}: link`);
     assert.strictEqual(noWindow(flat(stripRel(stackLegend.blocks(E, layers, evals, false).join('')))), g.legend, `${cfg.id}: legend`);
-    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), g.cards, `${cfg.id}: layer cards`);
+    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), noSubLine(g.cards), `${cfg.id}: layer cards`);
     const fills = layers.filter(l => l.mode === 'fill' && l.visible && evals[l.id] && evals[l.id].a);
     if (g.fills) { assert.ok(fills.length, `${cfg.id}: a shaded layer`); assert.deepStrictEqual(E.fillColors(fills, evals), g.fills, `${cfg.id}: colors`); assert.strictEqual(fills[0].opacity, g.opacity); }
     else assert.strictEqual(fills.length, 0, `${cfg.id}: no shaded layer`);
@@ -1048,7 +1049,7 @@ test('the Economy tab and the area profiles load the datasets of js/core/dataset
   assert.match(src('profile.js'), /Core\.datasets\.fetchFiles\(getJson, FIRST\)/, 'the profile fetches the files of its first field first (tests/profile_first.test.js)');
   assert.match(src('profile.js'), /Core\.datasets\.apply\(X, \{ \.\.\.P\.docs, \.\.\.rest\.docs \}, P\.muni, P\.year\)/, 'then every file, in the order of datasets.js');
   const ds = src('core/datasets.js'), applyBody = ds.slice(ds.indexOf('function apply('), ds.indexOf('async function load('));
-  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
+  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
   for (const f of datasets.FILES) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'data', f.file)), f.file);
 });
 test('dictionary: the numbers it gives for the Economy tab (datasets, yearly series, one-year datasets, groups, margins of error) are the tab\'s', () => {
@@ -1250,6 +1251,27 @@ test('net migration by age: six rates and a count by municipio, shaded as they a
   const pr = (k) => X.series({ key: k }, y).values.slice(-1)[0];
   assert.ok(pr('netmig_20_29_pct') < pr('netmig_65_plus_pct'), 'the island lost more of its young adults than of its elders');
   assert.strictEqual(X.V.netmig_10_plus_pct.dictId, 'netmig_age.netmig_10_plus_pct');
+});
+test('deaths from heart disease and stroke: six rates by municipio, shaded as they are, men above women', { skip: !haveData('heart_stroke_series.json') }, () => {
+  const X = realEngine(), doc = readData('heart_stroke_series.json'), y = doc.notes.latest;
+  adapters.seriesFile(X, doc, { dict: 'heart_stroke.', group: '' });
+  assert.strictEqual(doc.vars.length, 6);
+  for (const v of doc.vars) assert.ok(/per 100,000 aged 35 and over \(age-adjusted, 3-year average\)$/.test(v.label), v.key + ': the basis in its name');
+  assert.strictEqual(normalize.defaultNorm(X.V.hd_deaths, 'fill'), 'value', 'a rate is shaded as it is');
+  const pr = (k) => X.series({ key: k }, y).values.slice(-1)[0];
+  assert.ok(pr('hd_deaths_m') > pr('hd_deaths') && pr('hd_deaths') > pr('hd_deaths_f'), 'the rate of both sexes lies between the men\'s and the women\'s');
+  assert.ok(pr('stroke_deaths') < pr('hd_deaths'));
+  assert.strictEqual(X.V.stroke_deaths.dictId, 'heart_stroke.stroke_deaths');
+});
+test('deaths by cause: a count and a rate for eight causes, no count under 10, the causes below all causes', { skip: !haveData('deaths_cause_series.json') }, () => {
+  const X = realEngine(), doc = readData('deaths_cause_series.json'), y = doc.notes.label;
+  adapters.seriesFile(X, doc, { dict: 'deaths_cause.', group: '' });
+  assert.strictEqual(doc.vars.length, 16);
+  for (const v of doc.vars) for (const x of v.years[y]) assert.ok(x == null || x >= (v.type === 'count' ? doc.notes.floor : 0), v.key);
+  assert.strictEqual(normalize.defaultNorm(X.V.deaths_all_rate, 'fill'), 'value', 'a rate is shaded as it is');
+  const pr = (k) => X.series({ key: k }, y).values.slice(-1)[0];
+  for (const c of ['heart', 'cancer', 'diabetes', 'alzheimer', 'stroke', 'lung', 'kidney']) assert.ok(pr('deaths_' + c) < pr('deaths_all') && pr('deaths_' + c + '_rate') < pr('deaths_all_rate'), c);
+  assert.strictEqual(X.V.deaths_diabetes_rate.dictId, 'deaths_cause.deaths_diabetes_rate');
 });
 test('levelTable on the real tract and barrio files: a row for each area, three columns for each window, the marks as the rule gives them', { skip: !haveData('population_series.json', 'acs_tract.json', 'acs_barrio.json') }, () => {
   const X = realEngine(); adapters.seriesFile(X, readData('population_series.json'), { dict: 'population.', group: 'Population · ' });

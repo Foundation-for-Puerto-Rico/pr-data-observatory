@@ -500,6 +500,58 @@
     "upstream.json"
    ],
    "where": "local"
+  },
+  "health_conditions": {
+   "how": "python health_conditions.py --refresh (two Socrata reads from data.cdc.gov, about 15 MB; no key)",
+   "runs": [],
+   "files": [
+    "health_conditions.json"
+   ],
+   "where": "local",
+   "why": "A new survey year changes the page's headline figures, which a person reads before they are published."
+  },
+  "heart_stroke": {
+   "how": "python heart_stroke.py --refresh (finds CDC's datasets in data.cdc.gov's catalog and reads Puerto Rico's rows, under 1 MB; no key)",
+   "runs": [],
+   "files": [
+    "heart_stroke_series.json"
+   ],
+   "where": "local",
+   "why": "A new 3-year window changes the figures of the Health conditions page, which a person reads before they are published."
+  },
+  "deaths_cause": {
+   "how": "python deaths_cause.py --refresh (two CSV files of death records, about 90 MB, and two Census Bureau population files; no key). The records stay in cache/deaths/: only counts are published.",
+   "runs": [],
+   "files": [
+    "deaths_cause_series.json"
+   ],
+   "where": "local",
+   "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
+  },
+  "cancer_types": {
+   "how": "python cancer_types.py --refresh (about 125 small CSV tables from statecancerprofiles.cancer.gov, half a second apart; no key)",
+   "runs": [],
+   "files": [
+    "cancer_types.json"
+   ],
+   "where": "local",
+   "why": "A new five-year period changes the figures of the Health conditions page, which a person reads before they are published."
+  },
+  "visitor_economy": {
+   "how": "python visitor_economy.py (needs the service principal FABRIC_TENANT_ID, FABRIC_CLIENT_ID and FABRIC_CLIENT_SECRET and the variables FABRIC_WORKSPACE_ID, FABRIC_DATASET_ID and, optional, FABRIC_DATASET_AIR_ID; docs/visitor-economy.md, 'Connecting the refresh'). If Fabric cannot be read, it keeps the files and the run says why.",
+   "runs": [
+    "python visitor_economy.py"
+   ],
+   "files": [
+    "visitor_economy.json",
+    "visitor_air.json",
+    "visitor_lodging.json"
+   ],
+   "where": "ci",
+   "ignore": [
+    "read"
+   ],
+   "why_ignore": "read is the day the script ran, not a date of the data."
   }
  },
  "sources": [
@@ -2048,6 +2100,92 @@
    "unit": "providers",
    "review": "human",
    "note": "A new full file every month. Rebuild by hand when the counts are worth renewing (python providers.py --refresh, about 1.1 GB)."
+  },
+  {
+   "id": "cdc_brfss",
+   "name": "CDC BRFSS prevalence data",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/dttw-5yxu.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    8,
+    9,
+    10
+   ],
+   "unit": "health_conditions",
+   "review": "human",
+   "note": "CDC adds a survey year once a year, usually in late summer; the dataset's update time also moves when CDC corrects rows."
+  },
+  {
+   "id": "cdc_dhdsp",
+   "name": "CDC heart disease and stroke death rates by county",
+   "probe": {
+    "kind": "regex",
+    "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.cdc.gov&q=Heart%20Disease%20Mortality%20Data%20Among%20US%20Adults%20(35%2B)%20by%20State%2FTerritory%20and%20County&only=datasets&limit=30",
+    "pattern": "Heart Disease Mortality Data Among US Adults \\(35\\+\\) by State/Territory and County[^\"0-9]{1,10}(\\d{4}-\\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    6,
+    7,
+    8
+   ],
+   "unit": "heart_stroke",
+   "review": "human",
+   "note": "The newest 3-year window named in data.cdc.gov's catalog. CDC adds a window about once a year (2022-2024 came in July 2026) as a new dataset, which the rebuild finds by name."
+  },
+  {
+   "id": "nci_scp",
+   "name": "NCI State Cancer Profiles",
+   "probe": {
+    "kind": "regex",
+    "url": "https://statecancerprofiles.cancer.gov/incidencerates/index.php?stateFIPS=72&areatype=county&cancer=001&race=00&sex=0&age=001&stage=999&year=0&type=incd&sortVariableName=rate&sortOrder=default&output=1",
+    "pattern": "All Cancer Sites \\(All Stages\\^\\), (\\d{4}-\\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    5,
+    6,
+    7
+   ],
+   "unit": "cancer_types",
+   "review": "human",
+   "note": "The five-year period named in Puerto Rico's incidence table. The site moves to a new period once a year."
+  },
+  {
+   "id": "fpr_vep",
+   "name": "FPR Visitor Economy Performance model (Microsoft Fabric)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "month",
+    "from_day": 11
+   },
+   "every_days": 1,
+   "hot_months": [],
+   "unit": "visitor_economy",
+   "review": "human",
+   "note": "FPR's own model, behind a sign-in: no public address to probe, so the check turns with the month on the 11th, the day after the model's final monthly run. The rebuild signs in with a service principal (docs/visitor-economy.md, 'Connecting the refresh'); until Fabric lets it query the models, or while the capacity is paused, the run keeps the published files and says why. A new month changes the headline figures, so a person reviews it."
+  },
+  {
+   "id": "prtc_room_inventory",
+   "name": "Puerto Rico Tourism Company room inventory (through FPR's VEP model)",
+   "probe": {
+    "kind": "follows",
+    "source": "fpr_vep",
+    "with": "the VEP model"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "visitor_economy",
+   "review": "human",
+   "note": "Read with the VEP model, which keeps a copy of the Tourism Company's PDF (table gold_prtc_hotels); it is rebuilt with fpr_vep."
   }
  ],
  "static": [
@@ -2246,6 +2384,10 @@
   {
    "id": "cdc_svi",
    "why": "CDC publishes an edition every two years (2022 is the newest). Rebuilt by hand: change EDITION in svi.py, run python svi.py --refresh and read the notes on what changed."
+  },
+  {
+   "id": "pr_death_records",
+   "why": "The public file of registered deaths was last updated in January 2023 (deaths to November 2022). Look at datos.estadisticas.pr/dataset/defunciones-registradas by hand for a newer file; its server's certificate chain is incomplete, so the scheduled check cannot read it. Rebuild by hand: python deaths_cause.py --refresh."
   }
  ]
 }

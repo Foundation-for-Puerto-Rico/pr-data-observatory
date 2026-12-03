@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Area · 15 minutes from here</title>
+<meta name="description" content="From any point of the San Juan metro area, the streets you can reach in 15 minutes on a weekday at 5:00 p.m. walking, by public transit, by e-scooter, by bicycle and by car.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,bolt,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,grid_on,grid_view,history,home_work,hourglass_bottom,info,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,open_in_new,park,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<link rel="stylesheet" href="css/twin.css?v=65">
+<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/public_money.css?v=2">
+<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/reach15.css?v=1">
+<link rel="stylesheet" href="css/ws.css?v=2">
+<script src="js/i18n.js?v=70" data-page="reach"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand" data-gloss="off"><b>Knowledge Area · 15 minutes from here</b><span>How far six ways of moving reach in the San Juan metro area</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="On this page">
+  <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="reach"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#reach">Map</a><a href="#limits">Limits</a><a href="#method">How it is computed</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">Knowledge Area · Infrastructure</div>
+    <h1>The same point, 15 minutes, six ways to get around</h1>
+    <p class="lede">Select a point in the San Juan metro area. The chart shows the square kilometers of streets reached in 15 minutes on a typical weekday at 5:00 p.m., and how many times that is what walking reaches. The map draws each area as it grows, from the smallest to the largest.</p>
+    <div class="note caution"><b>Estimates borrowed from Vienna.</b> No Puerto Rico source was found for the speed of a bicycle or an e-scooter, or for how much rush hour slows a car. Those three use the values of the Vienna map that inspired this page: bicycle 14.5 km/h, e-scooter 12 km/h, and a car at 0.55 of its free-flow speed. They are marked with an asterisk and a striped bar. Read them as estimates, not as measurements of San Juan.</div>
+  </section>
+
+  <section class="block" id="reach">
+    <div class="rc-grid">
+      <div>
+        <div id="rcMap" role="application" aria-label="Map of the San Juan metro area: select a starting point. The areas reached are drawn and grow from 0 to 15 minutes, one way of moving at a time."></div>
+        <div class="rc-now" id="rcNow" aria-live="off" data-t="skip"></div>
+        <div class="rc-anim"><button class="pm-btn" id="rcPlay" type="button" data-t="skip"></button><button class="pm-btn" id="rcReplay" type="button">Replay</button></div>
+      </div>
+      <div>
+        <div class="rc-ctl"><label for="rcRush">Rush-hour factor of the car (estimate)</label><input id="rcRush" type="range" min="0.3" max="1" step="0.05" value="0.55"><output id="rcRushOut" for="rcRush">0.55</output></div>
+        <p class="pm-small" id="rcStatus" role="status">Loading the road network and the timetable…</p>
+        <div id="rcChart" aria-live="polite" data-t="skip"></div>
+        <p class="pm-small" id="rcWindow" data-t="skip"></p>
+        <p class="pm-small">* Speed borrowed from Vienna (see the note above). The striped purple bar is a theoretical limit: a car on empty streets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="limits">
+    <h2><span class="ms-icon" aria-hidden="true">warning</span>Limits</h2>
+    <div class="note"><b>The metro area.</b> A starting point can be any place in San Juan, Bayamón, Carolina, Guaynabo, Cataño, Trujillo Alto, Toa Baja, Loíza, Canóvanas and Caguas: the 10 municipios where the ATI's buses or the Tren Urbano stop, without the island ferry terminals. It is the area the public timetable serves, narrower than the Census Bureau's San Juan-Bayamón-Caguas metropolitan area, most of which no timetabled route reaches. A trip can end outside it.</div>
+    <div class="note"><b>Public transit.</b> The planned timetables of ATI (AMA buses, Tren Urbano and the Cataño ferry: 130 trips in the window) and the municipal system of Guaynabo, for the trips that leave between 5:00 and 5:15 p.m. on a typical weekday. The timetables of San Juan and Bayamón are current but add no trip that leaves between 5:00 and 5:15 p.m. (a timetable that lists only a terminal, or service that ends before 5:00). The timetables of Canóvanas and Caguas have ended, so their buses are left out. Carolina, Cataño and Toa Baja report a bus system to the National Transit Database but publish no timetable. Públicos are not included: they publish no timetable. Delays are not counted.</div>
+    <div class="note"><b>The car.</b> Free-flow speeds by type of road, and at rush hour those speeds times the factor you choose. TomTom publishes no figures for San Juan, so the starting value, 0.55, is Vienna's ratio (16.5 ÷ 29.2 km/h). Parking, traffic lights and stops are not counted.</div>
+    <div class="note"><b>Walking and the streets.</b> The road network of OpenStreetMap has no sidewalks, paths or stairs, so walking is an estimate. Hills are not counted.</div>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>How it is computed</h2>
+    <div class="note"><b>Speeds and rules.</b> Walking at 4.8 km/h in both directions of every street. A bicycle, an e-scooter and a car keep to one-way streets. Walking, a bicycle and an e-scooter do not use expressways. A car does not use busways.</div>
+    <div class="note"><b>Public transit.</b> Door to door: walk to a stop, wait, ride, change (up to 250 m in a straight line between stops) and walk at the end. Every hop of every trip that leaves in the window is scanned in order of departure.</div>
+    <div class="note"><b>The area.</b> Squares of 25 m within 50 m of a stretch of street reached, or less when less time is left to walk off the street. The figure is the street area within reach, not the land area.</div>
+    <div class="note"><b>The timetable follows the feeds.</b> Every night the Observatory reads the ATI and municipal timetables again; when they change, the window of this page is rebuilt from them (reach15.py), and a timetable that ends leaves the page that day. This text describes the timetables current on December 2, 2026.</div>
+    <div class="note"><b>More detail.</b> The code is reach15.py, js/reach15.js and js/reach15_page.js in the project repository, and the data file has an entry in the data dictionary (search for '15-minute reach'). The idea comes from Milan Janosov's map of Vienna.</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
+    <div class="note"><b>Timetables.</b> Autoridad de Transporte Integrado (ATI), GTFS feed; the municipal systems' GTFS feeds published through the National RTAP portal.</div>
+    <div class="note"><b>Streets.</b> OpenStreetMap contributors, ODbL (the road network of the Observatory, roads.bin).</div>
+    <div class="note"><b>Speeds.</b> Bicycle, e-scooter and the rush-hour factor: the values of Milan Janosov's map of Vienna. The free-flow speeds by type of road are the Observatory's planning speeds (roads.py).</div>
+    <div class="note"><b>Data files.</b> data/reach15.json (reach15.py) and data/roads.bin (roads.py).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: 15 minutes from here, PR Data Observatory, timetables as of December 2, 2026. Data: ATI; municipal transit systems; OpenStreetMap.</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v=39"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script src="js/common.js?v=20"></script>
+<script src="js/roads.js?v=1"></script>
+<script src="js/reach15.js?v=1"></script>
+<script src="js/reach15_page.js?v=2"></script>
+<script src="js/chatboot.js?v=65"></script>
+</body>
+</html>

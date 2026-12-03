@@ -317,7 +317,7 @@
   "credit": "Source: US Census Bureau, Population Estimates Program (Vintage 2020 for 2010-2019, Vintage 2025 for 2020-2025)",
   "access": "Public CSV files on www2.census.gov, no key: PRM-EST2020.csv (totals) and PRM-EST2020-AGESEX.csv for 2010-2019 (Vintage 2020), and cc-est2025-agesex-72.csv for 2020-2025 (Vintage 2025). gii.py reads Puerto Rico's row of the newest state totals file (NST-EST2025-ALLDATA.csv) and keeps it in cache/gii/.",
   "cadence": "The Census Bureau issues a new vintage every year (Vintage 2025 appeared in June 2026) and says the latest vintage replaces earlier estimates for the same dates. The observatory reads the newest vintage that has a Puerto Rico file when FPR rebuilds the data (a new snapshot).",
-  "used_for": "Resident population by municipality and the share of residents aged 65 and over, 2010 to 2025 in the 2026-10 snapshot (housing_series.json), shown on the Housing page and the Analysis tab; and Puerto Rico's population, the denominator of the FPR estimate of electricity output per million people (indicator 3.2.1 of the Global Innovation Index page, gii_profile.json). Also the 2010 and 2020 census counts by municipio, age and sex (the census bases of PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72) and the island's births and deaths 2010-2020, for the estimate of net migration by age (netmig_age_series.json).",
+  "used_for": "Resident population by municipality and the share of residents aged 65 and over, 2010 to 2025 in the 2026-10 snapshot (housing_series.json), shown on the Housing page and the Analysis tab; and Puerto Rico's population, the denominator of the FPR estimate of electricity output per million people (indicator 3.2.1 of the Global Innovation Index page, gii_profile.json). Also the 2010 and 2020 census counts by municipio, age and sex (the census bases of PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72) and the island's births and deaths 2010-2020, for the estimate of net migration by age (netmig_age_series.json). Also the population by age of each municipio on 1 July 2017 to 2021 (intercensal estimates cc-est2020int-agesex-72 and Vintage 2025), for the age-adjusted death rates by cause (deaths_cause_series.json).",
   "terms_note": "Estimates are for July 1. The 2010 and 2020 values are census counts for April 1. Estimates for 2011 to 2019 were built on the 2010 census and were not revised to the 2020 count, so the series jumps at 2020. The product pages state no license. The Census Bureau's TIGER/Line documentation, which covers a different product, says copyright protection is not available for works of the US Government. The Bureau's citation page asks users to cite it as the source and says conclusions drawn from any analysis of the data are the sole responsibility of the performing party. FPR's use of these data is not endorsed by the Census Bureau.",
   "verified": {
    "date": "2026-10-03",
@@ -4106,6 +4106,171 @@
   "verified": {
    "date": "2026-11-30",
    "status": "link-works"
+  }
+ },
+ "cdc_brfss": {
+  "id": "cdc_brfss",
+  "kind": "data",
+  "name": "CDC — Behavioral Risk Factor Surveillance System (BRFSS), prevalence data",
+  "publisher": "Centers for Disease Control and Prevention (CDC)",
+  "url": "https://www.cdc.gov/brfss/",
+  "more_links": [
+   {
+    "label": "BRFSS Prevalence Data, 2011 to present (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/dttw-5yxu"
+   },
+   {
+    "label": "BRFSS Age-Adjusted Prevalence Data, 2011 to present (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/d2rk-yvas"
+   }
+  ],
+  "licence": "US Government work; data.cdc.gov marks the datasets Public Domain",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, Behavioral Risk Factor Surveillance System; Puerto Rico's survey is carried out by the Puerto Rico Department of Health",
+  "access": "Two public datasets on data.cdc.gov read through its Socrata API with no key: dttw-5yxu (crude prevalence, with CDC's median of the states, location UW) and d2rk-yvas (age-adjusted prevalence, every state). The build keeps Puerto Rico's rows and the median of the 50 states and DC.",
+  "cadence": "One survey year a year; CDC adds it to both datasets in the second half of the next year.",
+  "used_for": "The share of adults in Puerto Rico with each chronic condition and risk factor, 2011 to 2025, on the Knowledge Area page Health conditions (health_conditions.json).",
+  "terms_note": "A telephone survey of adults in households: every share has a confidence interval, and shares from too few respondents are suppressed. The public data has no municipio for Puerto Rico.",
+  "verified": {
+   "date": "2026-11-30",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "cdc_dhdsp": {
+  "id": "cdc_dhdsp",
+  "kind": "data",
+  "name": "CDC — Heart disease and stroke mortality by county (Interactive Atlas of Heart Disease and Stroke)",
+  "publisher": "Centers for Disease Control and Prevention (CDC), Division for Heart Disease and Stroke Prevention",
+  "url": "https://www.cdc.gov/heart-disease-stroke-atlas/about/index.html",
+  "more_links": [
+   {
+    "label": "Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, 2022-2024 (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/mri7-5jtw"
+   },
+   {
+    "label": "Stroke Mortality Data Among US Adults (35+) by State/Territory and County, 2022-2024 (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/y5ii-knwc"
+   },
+   {
+    "label": "Statistical methods of the Atlas (age adjustment, spatial smoothing, suppression)",
+    "url": "https://www.cdc.gov/heart-disease-stroke-atlas/statistical-methods/index.html"
+   }
+  ],
+  "licence": "US Government work; data.cdc.gov marks some of the older windows with an Open Data Commons licence that asks for attribution",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, Interactive Atlas of Heart Disease and Stroke; deaths from the National Vital Statistics System",
+  "access": "One public dataset on data.cdc.gov for each cause and 3-year window, read through its Socrata API with no key. The build finds the datasets by name in the site's catalog and keeps Puerto Rico's rows and the nation's.",
+  "cadence": "A new 3-year window about once a year, as a new dataset; the window 2022-2024 was published in July 2026.",
+  "used_for": "Deaths from heart disease and from stroke per 100,000 adults aged 35 and over, by municipio and sex, windows ending 2016 to 2024 (heart_stroke_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions.",
+  "terms_note": "Municipio rates are spatially smoothed by CDC (each borrows from its neighbours). Rates by race and ethnicity exist in the datasets and are not read.",
+  "verified": {
+   "date": "2026-12-01",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "pr_death_records": {
+  "id": "pr_death_records",
+  "kind": "data",
+  "name": "Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths)",
+  "publisher": "Registro Demográfico, Departamento de Salud de Puerto Rico; published by the Instituto de Estadísticas de Puerto Rico",
+  "url": "https://datos.estadisticas.pr/dataset/defunciones-registradas",
+  "more_links": [
+   {
+    "label": "Fields of the death record files (PDF)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/b2598c84-1447-4934-a40d-78cd8a3aad4f/download/listado-de-campos-en-archivos-de-registros-de-defunciones.pdf"
+   }
+  ],
+  "licence": "CC BY (Creative Commons Attribution), as stated on the dataset's page",
+  "licence_class": "open-with-conditions",
+  "licence_url": "http://www.opendefinition.org/licenses/cc-by",
+  "credit": "Source: Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (CC BY); counted by the PR Data Observatory",
+  "access": "Two public CSV files on datos.estadisticas.pr, no key (2017-2019, and 2020 to November 2022). The site serves its certificate without the intermediate one, so the build falls back to curl, which checks it against the operating system's list. One row for each death: the files are read on the building machine and never published.",
+  "cadence": "The public files were last updated in January 2023. The Registro Demográfico calls the data preliminary: a death can be registered months after it happens.",
+  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions.",
+  "terms_note": "Rows about individual people: the observatory publishes counts only, none under 10, and no rate from fewer than 20 deaths. 2022 is not used (the file ends in November and is preliminary).",
+  "verified": {
+   "date": "2026-12-01",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "nci_scp": {
+  "id": "nci_scp",
+  "kind": "data",
+  "name": "National Cancer Institute and CDC — State Cancer Profiles",
+  "publisher": "National Cancer Institute (NCI) and Centers for Disease Control and Prevention (CDC)",
+  "url": "https://statecancerprofiles.cancer.gov/",
+  "more_links": [
+   {
+    "label": "Data use restrictions",
+    "url": "https://statecancerprofiles.cancer.gov/help/data-use.html"
+   },
+   {
+    "label": "Suppression of small numbers",
+    "url": "https://statecancerprofiles.cancer.gov/suppressed.html"
+   },
+   {
+    "label": "Puerto Rico Central Cancer Registry",
+    "url": "https://rcpr.org/"
+   }
+  ],
+  "licence": "US Government work; the site's data use restrictions allow statistical reporting and analysis only and bar any attempt to identify a person",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://statecancerprofiles.cancer.gov/help/data-use.html",
+  "credit": "Source: State Cancer Profiles, National Cancer Institute and Centers for Disease Control and Prevention. Incidence: Puerto Rico Central Cancer Registry, through CDC's National Program of Cancer Registries. Deaths: National Vital Statistics System",
+  "access": "The site's incidence and death rate tables for Puerto Rico in CSV, no key: one request for each type of cancer, sex and measure (about 125 small requests, half a second apart). A query the site cannot serve returns its form, which the build treats as an error.",
+  "cadence": "Once a year, with a new five-year period.",
+  "used_for": "New cases and deaths by type of cancer and sex, Puerto Rico and the United States, on the Knowledge Area page Health conditions (cancer_types.json).",
+  "terms_note": "For statistical reporting and analysis only. The source suppresses any figure from fewer than 16 cases or deaths. It has no figures by municipio; the Puerto Rico Central Cancer Registry does, and is linked, not copied.",
+  "verified": {
+   "date": "2026-12-01",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "fpr_vep": {
+  "id": "fpr_vep",
+  "kind": "data",
+  "name": "FPR — Visitor Economy Performance (VEP) model, results",
+  "publisher": "Foundation for Puerto Rico",
+  "url": "https://foundationforpuertorico.org/",
+  "more_links": [],
+  "licence": "FPR work; no license stated",
+  "licence_class": "own",
+  "licence_url": "https://foundationforpuertorico.org/",
+  "credit": "Source: Foundation for Puerto Rico, Visitor Economy Performance model",
+  "access": "FPR's Visitor Economy Performance model runs in a Microsoft Fabric workspace that only FPR staff can open. visitor_economy.py signs in (a service principal in the refresh, or a staff member's Fabric CLI) and reads ten result tables of the semantic model 'VEP Final Output Model', the ones behind the report 'VE Output'. It reads only the tables and columns in its allowed list: totals by year and lodging type. It never reads the model's inputs.",
+  "cadence": "The model is refreshed every month in Fabric: an automatic run on the 1st and a final run on the 10th, when the month's demand files are in. The current year is a projection until its twelve months are measured.",
+  "used_for": "The Knowledge Area page Visitor economy: visitors, visitor nights, rates, spending per day and in the year by lodging type, for Puerto Rico and for the East region; the yearly trend with its projection; daily spending by category; the jobs the spending supports and the contribution to GDP and GNI (visitor_economy.json); and FPR's list of non-endorsed lodging (visitor_lodging.json). The model's copies of two public sources are read through it: air passengers (visitor_air.json) and the Tourism Company's room inventory.",
+  "terms_note": "The results are FPR's own estimates and are published. The inputs are not: hotel demand and short-term rental files from Discover Puerto Rico (the rental figures are AirDNA's), advertised room rates collected through the Xotelo API, and price observations stay in Fabric, because their terms do not allow republishing. The GDP and GNI results were marked 'not for external use' until the model team cleared them on 2026-12-02.",
+  "verified": {
+   "date": "2026-12-02",
+   "status": "verified"
+  }
+ },
+ "prtc_room_inventory": {
+  "id": "prtc_room_inventory",
+  "kind": "data",
+  "name": "Puerto Rico Tourism Company — room inventory of endorsed lodging",
+  "publisher": "Puerto Rico Tourism Company (Compañía de Turismo de Puerto Rico)",
+  "url": "https://tourism.pr.gov/",
+  "more_links": [
+   {
+    "label": "Room inventory (PDF)",
+    "url": "https://tourism.pr.gov/wp-content/uploads/2025/05/room-inventory.pdf"
+   }
+  ],
+  "licence": "No license stated",
+  "licence_class": "unstated",
+  "licence_url": "https://tourism.pr.gov/",
+  "credit": "Source: Puerto Rico Tourism Company, room inventory of endorsed lodging",
+  "access": "The Tourism Company publishes the room inventory of endorsed lodging as a PDF on tourism.pr.gov. FPR's Visitor Economy Performance model reads it into a table (name, kind, region, municipio, rooms), and visitor_economy.py reads that table from the model in Microsoft Fabric.",
+  "cadence": "The Tourism Company replaces the PDF from time to time; the model keeps the month of its copy (snapshot).",
+  "used_for": "Section 7 of the Knowledge Area page Visitor economy: endorsed lodging and rooms by municipio, and the list (visitor_lodging.json).",
+  "terms_note": "No license is stated for the inventory. It lists businesses that the Tourism Company endorses, by name; the observatory shows the name, kind, municipio and rooms with credit to the Tourism Company, and no address or contact.",
+  "verified": {
+   "date": "2026-12-02",
+   "status": "link-works-licence-unclear"
   }
  }
 }
