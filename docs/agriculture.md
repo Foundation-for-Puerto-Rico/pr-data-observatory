@@ -29,6 +29,30 @@ Puerto Rico in 2022: 7,602 farms, 494,481 cuerdas in farms, $703.3 million in sa
 Table 88 has 61 rows. The other 36 (the middle size and sales classes, total cropland, other pastureland, six more products, years on the farm, internet
 access, sales to retail markets) can be added with one line each in `VARS`; `python agriculture.py --rows` lists every row as the parser names it.
 
+## Census years: 2007, 2012 and 2022 (added 30 November 2026)
+
+Twelve of the 25 datasets have three census years: **farms, land in farms, average size of farm, farms of less than 10 cuerdas, farms of 100 cuerdas or
+more, harvested cropland, cropland used only for pasture, farm sales, sales per farm, crop sales, livestock sales, and farms with sales of $60,000 or
+more**. Puerto Rico had 15,745 farms in 2007, 13,159 in 2012 and 7,602 in 2022.
+
+- **Where 2012 and 2007 come from.** The 2012 volume (*Puerto Rico Island and Municipio Data*, AC-12-A-52), whose municipio tables print 2012 and 2007
+  side by side: Tables 22 (land use), 23 (size of farm), 30 (value of sales) and 36 (market value of products sold). It is a PDF (24 MB):
+  <https://www.nass.usda.gov/sites/default/files/AgCensus/archive/files/2012-Puerto-Rico-prv1-1.pdf>. The build reads it with `pdftotext -table`
+  (xpdf or Poppler, which `economy_series.py` already needs) and keeps the text in `cache/agriculture/prv1_2012.table.txt`.
+- **There is no 2018.** After a low response to the 2018 census, taken after Hurricane María, USDA published it by agricultural region only ("Data
+  comparability" in that volume). The gap between 2012 and 2022 is ten years, and the fall in farms across it is not a steady trend.
+- **The same farm.** The three censuses count a place with $500 or more of agricultural products as a farm.
+- **Dollars are those of each census year**, not adjusted for inflation. The map's "real dollars" switch applies as for any dataset in dollars.
+- **Average size of farm** is not in the 2012 municipio tables: for 2012 and 2007 it is land in farms divided by farms, worked out here. The 2022 figure is USDA's.
+- **100 cuerdas or more** is three size classes of Table 23 added up (100 to 174, 175 to 259, 260 or more).
+- **Per resident.** The observatory's population starts in 2010, so a 2007 figure seen per resident is divided by the 2010 population.
+- **The other thirteen datasets have 2022 only** (farms by product sold, principal operators, direct sales). The 2012 volume counts farms that *harvested*
+  a crop, not farms that *sold* it, and lays out operators in another form; they were not matched. In the file each says it is one-year (`static`, `time`).
+- **Checks that stop the build:** each column set of a table must still name its header, have one row of the same length for Puerto Rico and each of the
+  78 municipios, add up to Puerto Rico's figure where nothing is withheld (and never exceed it), and give the same number of farms in the four tables.
+
+On the map the time slider offers 2007, 2012 and 2022 for these twelve, and a dataset is drawn only at a year it has (`docs/workspace.md`).
+
 ## Ready-made views
 
 Two, shown after Economy's own: **Farms and farm sales** (shading: farms; circles: sales) and **Coffee and plantain farms** (shading: farms that sold coffee;
@@ -77,5 +101,5 @@ left empty and named, and the registrations (contract record, source, topic, Spa
 
 - The dictionary entries are in English only (their names have Spanish through the labels). The Spanish of the labels and of the topic was written with
   Claude and needs a native speaker's review.
-- The 2018 census (the one before) is not read, so there is no change over time yet.
+- Thirteen datasets have 2022 only (see "Census years"). The 2007 volume would add 2002 to the twelve that have a series; it is not read.
 - The regional crop tables (land and production of coffee, plantains and the other crops by agricultural region) are not read.
