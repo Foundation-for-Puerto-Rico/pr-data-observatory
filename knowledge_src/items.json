@@ -83,6 +83,13 @@
       "datasets": ["urban_heat", "heat_barrio", "night_heat_barrio"], "related": [], "reviewer": []
     },
     {
+      "id": "landslides", "label": { "en": "Hurricane María landslides", "es": "Deslizamientos del huracán María" }, "icon": "landslide", "page": "landslides-maria.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Hurricane María landslides", "es": "Deslizamientos del huracán María" },
+      "kind": "analysis", "domains": ["hazards", "environment"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "How many landslides Hurricane María caused per km² in each barrio, beside the slope, the rain, the river flow and the soil, with a model of how each one goes with them.", "es": "Cuántos deslizamientos causó el huracán María por km² en cada barrio, junto a la pendiente, la lluvia, el caudal y el suelo, con un modelo de cómo cada uno va con ellos." },
+      "datasets": ["landslides_maria", "landslide_barrio", "soils", "rain_gauges"], "related": ["urbanheat"], "reviewer": []
+    },
+    {
       "id": "inflation", "label": { "en": "Inflation", "es": "Inflación" }, "icon": "price_change", "page": "inflation.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Inflation in Puerto Rico and the United States", "es": "La inflación en Puerto Rico y en Estados Unidos" },
       "kind": "analysis", "domains": ["economy"], "audience": "public", "updated": "2026-11", "cite": "#sources",

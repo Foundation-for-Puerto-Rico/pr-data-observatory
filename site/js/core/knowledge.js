@@ -19,6 +19,7 @@
     { id: 'publicspending', label: { en: 'Budget and public spending', es: 'Presupuesto y gasto público' }, icon: 'account_balance', page: 'public-spending.html', status: 'published', ai: true, reviewer: ['leadership'], updated: '2026-11', domain: 'public-money' },
     { id: 'unusedfunds', label: { en: 'Balances, reductions and findings', es: 'Saldos, reducciones y hallazgos' }, icon: 'hourglass_bottom', page: 'unused-funds.html', status: 'published', review: true, ai: true, reviewer: ['compliance'], updated: '2026-11', domain: 'public-money' },
     { id: 'urbanheat', label: { en: 'Urban heat', es: 'Calor urbano' }, icon: 'thermostat', page: 'urban-heat.html', status: 'published', review: true, ai: true, updated: '2026-10', domain: 'environment' },
+    { id: 'landslides', label: { en: 'Hurricane María landslides', es: 'Deslizamientos del huracán María' }, icon: 'landslide', page: 'landslides-maria.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'hazards' },
     { id: 'inflation', label: { en: 'Inflation', es: 'Inflación' }, icon: 'price_change', page: 'inflation.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'economy' },
     { id: 'healthconditions', label: { en: 'Health conditions', es: 'Condiciones de salud' }, icon: 'monitor_heart', page: 'health-conditions.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'health' },
     { id: 'reservoirs', label: { en: 'Reservoirs', es: 'Embalses' }, icon: 'water', page: 'reservoirs.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure' },
@@ -28,7 +29,7 @@
     { id: 'tlinks', label: { en: 'Connections between municipios', es: 'Conexiones entre municipios' }, icon: 'commute', page: 'transit-links.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure' },
     { id: 'treach', label: { en: 'Transit, barrio by barrio', es: 'Transporte colectivo, barrio por barrio' }, icon: 'directions_bus', page: 'transit-reach.html', status: 'published', review: true, ai: true, reviewer: ['leadership', 'compliance'], updated: '2026-11', domain: 'infrastructure' },
   ];
-  const TOPICS = { communities: { es: 'Comunidades', en: 'Communities' }, economy: { es: 'Economía', en: 'Economy' }, environment: { es: 'Ambiente y clima', en: 'Environment and climate' }, health: { es: 'Salud', en: 'Health' }, housing: { es: 'Vivienda', en: 'Housing' }, infrastructure: { es: 'Infraestructura y movilidad', en: 'Infrastructure and mobility' }, 'public-money': { es: 'Dinero público', en: 'Public money' } };
+  const TOPICS = { communities: { es: 'Comunidades', en: 'Communities' }, economy: { es: 'Economía', en: 'Economy' }, environment: { es: 'Ambiente y clima', en: 'Environment and climate' }, hazards: { es: 'Riesgos', en: 'Hazards' }, health: { es: 'Salud', en: 'Health' }, housing: { es: 'Vivienda', en: 'Housing' }, infrastructure: { es: 'Infraestructura y movilidad', en: 'Infrastructure and mobility' }, 'public-money': { es: 'Dinero público', en: 'Public money' } };
   const REVIEWER_NAMES = { compliance: { en: 'Compliance', es: 'Cumplimiento' }, leadership: { en: 'leadership', es: 'la dirección' } };
   // </knowledge:areas>
   const STATUSES = ['published', 'in_review', 'hidden'];

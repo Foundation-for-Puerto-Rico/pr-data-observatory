@@ -1,7 +1,7 @@
 {
  "built": "2026-12-02",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145832477,
+ "total_bytes": 146043819,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 204,
-  "bytes": 145832477,
-  "records": 8937377,
-  "fields": 2707,
-  "values": 12925004,
+  "files": 205,
+  "bytes": 146043819,
+  "records": 8938282,
+  "fields": 2724,
+  "values": 12935728,
   "items": 1221,
   "vertices": 4047669,
-  "counted_files": 165,
+  "counted_files": 166,
   "documenting_items": 900,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-02"
@@ -431,11 +431,11 @@
   },
   {
    "date": "2026-12-02",
-   "files": 204,
-   "bytes": 145832477,
-   "records": 8937377,
-   "fields": 2707,
-   "values": 12925004,
+   "files": 205,
+   "bytes": 146043819,
+   "records": 8938282,
+   "fields": 2724,
+   "values": 12935728,
    "items": 1221
   }
  ],
@@ -817,6 +817,10 @@
     {
      "route": "broadband",
      "when": "later"
+    },
+    {
+     "route": "landslides",
+     "when": "first"
     }
    ],
    "title_es": "Límites de los barrios (Censo 2020)",
@@ -1238,8 +1242,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 32323,
-   "gzip_bytes": 9685,
+   "bytes": 32511,
+   "gzip_bytes": 9743,
    "loaded_by": [
     {
      "route": "map",
@@ -1273,8 +1277,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-01",
-   "versions": 291,
+   "last_updated": "2026-12-02",
+   "versions": 293,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2000,8 +2004,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5821892,
-   "gzip_bytes": 1264191,
+   "bytes": 5853525,
+   "gzip_bytes": 1269353,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2011,7 +2015,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-01",
+   "built": "2026-12-02",
    "items": 1221,
    "kind": "documentation",
    "records": null,
@@ -2019,8 +2023,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-01",
-   "versions": 240,
+   "last_updated": "2026-12-02",
+   "versions": 241,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2669,7 +2673,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 1992778,
-   "gzip_bytes": 442954,
+   "gzip_bytes": 442951,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2684,7 +2688,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-01",
+   "built": "2026-12-02",
    "items": 1221,
    "kind": "documentation",
    "records": null,
@@ -2719,7 +2723,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-01",
+   "built": "2026-12-02",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2748,7 +2752,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-01",
+   "built": "2026-12-02",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2782,7 +2786,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-01",
+   "built": "2026-12-02",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -4198,6 +4202,10 @@
      "when": "later"
     },
     {
+     "route": "landslides",
+     "when": "later"
+    },
+    {
      "route": "inflation",
      "when": "later"
     },
@@ -5131,6 +5139,40 @@
    "map": {
     "e": "ls_land_high_pct",
     "n": 9
+   }
+  },
+  {
+   "file": "landslides_maria.json",
+   "title": "Hurricane María landslides by barrio: landslides per km², slope, rain, soil and a log model's expected value, 901 barrios (USGS, USDA NRCS)",
+   "bytes": 179521,
+   "gzip_bytes": 47627,
+   "loaded_by": [
+    {
+     "route": "landslides",
+     "when": "first"
+    }
+   ],
+   "title_es": "Deslizamientos del huracán María por barrio: deslizamientos por km², pendiente, lluvia, suelo y el valor esperado de un modelo log, 901 barrios (USGS, USDA NRCS)",
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "barrio",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 905,
+   "fields": 17,
+   "values": 10724,
+   "vertices": null,
+   "first_published": "2026-12-02",
+   "last_updated": "2026-12-02",
+   "versions": 2,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {
