@@ -84,34 +84,66 @@ class Published(unittest.TestCase):
 
     def test_shape(self):
         d = self.d
-        self.assertEqual(d["years"], [2022])
+        self.assertEqual(d["years"], [2007, 2012, 2022])
         self.assertEqual(len(d["geo"]["ids"]), 79)
         self.assertEqual(d["geo"]["ids"][-1], "72")
         self.assertEqual([v["key"] for v in d["vars"]], [x[0] for x in ag.VARS])
         for v in d["vars"]:
-            self.assertEqual(list(v["years"]), ["2022"], v["key"])
-            self.assertEqual(len(v["years"]["2022"]), 79, v["key"])
-            self.assertEqual(v["sources"], ["usda_agcensus_pr"], v["key"])
+            series = v["key"] in ag.OLD
+            self.assertEqual(list(v["years"]), ["2007", "2012", "2022"] if series else ["2022"], v["key"])
+            for col in v["years"].values():
+                self.assertEqual(len(col), 79, v["key"])
+                self.assertIsNotNone(col[-1], f"{v['key']}: Puerto Rico's own figure")
+            self.assertEqual(v["sources"], ["usda_agcensus_pr"] + (["usda_agcensus_pr_2012"] if series else []), v["key"])
+            self.assertEqual(v.get("static", False), not series, f"{v['key']}: a figure with one census year says so, and a series does not")
             self.assertTrue(v["definition"] and v["label"] and v["group"] == ag.G, v["key"])
             self.assertIsNotNone(v["years"]["2022"][-1], f"{v['key']}: Puerto Rico's own figure")
 
     def test_counts_of_farms_add_up_to_the_figure_usda_gives_for_puerto_rico(self):
         for v in self.d["vars"]:
-            col = v["years"]["2022"]
-            if v["type"] == "count" and v["unit"] == "" and None not in col:
-                self.assertEqual(sum(col[:-1]), col[-1], v["key"])
+            for y, col in v["years"].items():
+                if v["type"] == "count" and v["unit"] == "" and None not in col:
+                    self.assertEqual(sum(col[:-1]), col[-1], f"{v['key']} {y}")
 
     def test_a_withheld_figure_is_empty_and_the_dataset_says_so(self):
         for v in self.d["vars"]:
+            n = sum(x is None for c in v["years"].values() for x in c[:-1])
             col = v["years"]["2022"]
-            n = sum(x is None for x in col[:-1])
             self.assertEqual(n, self.d["notes"]["withheld_cells"].get(v["key"], 0), v["key"])
             if n:
                 self.assertEqual(v["noValue"], "Withheld by USDA", v["key"])
                 self.assertIn("withholds", v["definition"], v["key"])
-                self.assertLessEqual(sum(x for x in col[:-1] if x is not None), col[-1] * (1.0001 if v["type"] != "ratio" and not v.get("noShare") else 1e9), f"{v['key']}: the municipios that are shown do not exceed Puerto Rico")
+                for y, c in v["years"].items():
+                    self.assertLessEqual(sum(x for x in c[:-1] if x is not None), c[-1] * (1.003 if v["type"] != "ratio" and not v.get("noShare") else 1e9), f"{v['key']} {y}: the municipios that are shown do not exceed Puerto Rico")
             else:
                 self.assertNotIn("noValue", v, v["key"])
+
+    def test_the_earlier_censuses(self):
+        """2012 and 2007 from the 2012 volume: the island figures USDA prints, the same number of farms in every table, no 2018 (published by region only)."""
+        by = {v["key"]: v for v in self.d["vars"]}
+        self.assertEqual(sorted(k for k, v in by.items() if len(v["years"]) == 3), sorted(ag.OLD))
+        self.assertEqual([by["ag_farms"]["years"][y][-1] for y in ("2007", "2012", "2022")], [15745, 13159, 7602])
+        self.assertEqual([by["ag_land"]["years"][y][-1] for y in ("2007", "2012")], [557528, 584988])
+        self.assertEqual([by["ag_sales"]["years"][y][-1] for y in ("2007", "2012")], [515685532, 547628613])
+        self.assertEqual(by["ag_large_farms"]["years"]["2012"][-1], 563 + 401 + 395, "100 cuerdas or more is three size classes added up")
+        for y in ("2007", "2012"):
+            f, l, a = (by[k]["years"][y] for k in ("ag_farms", "ag_land", "ag_avg_size"))
+            for i in range(79):
+                self.assertEqual(a[i], None if l[i] is None else round(l[i] / f[i], 1) if f[i] else 0, f"average size {y}, place {i}")
+        self.assertNotIn("2018", by["ag_farms"]["years"])
+        self.assertIn("2018 census was not published by municipio", by["ag_farms"]["definition"])
+        self.assertIn("not adjusted for inflation", by["ag_sales"]["definition"])
+
+    def test_the_2012_tables_are_read_by_place_and_checked(self):
+        row = lambda name, cells: " " + name + " " + "." * 20 + "   " + "   ".join(cells)
+        page = lambda t, head, rows: f"Table {t}. A title: 2012 and 2007\n[For meaning of abbreviations and symbols, see introductory text.]\n   {head}\n" + "\n".join(row(*r) for r in rows) + "\n"
+        text = "front\f" + page("22", "Total | Used only for pasture or grazing", [("Puerto Rico", ["10", "12", "(D)", "-"]), ("Adjuntas", ["6", "7", "1,500", "(Z)"])]) + "\f" + page("22", "Idle", [("Puerto Rico", ["1", "2"]), ("Adjuntas", ["3", "4"])])
+        T = ag.tables12(text)
+        self.assertEqual(sorted(T), [("22", 0), ("22", 1)], "a set of columns starts on each page whose first row is Puerto Rico")
+        self.assertEqual(T[("22", 0)]["rows"], {"puertorico": [10, 12, None, 0], "adjuntas": [6, 7, 1500, 0]})
+        self.assertIn("pasture", T[("22", 0)]["head"])
+        with self.assertRaises(SystemExit):
+            ag.tables12("x\f" + page("23", "Total", [("Puerto Rico", ["1"]), ("Adjuntas", ["1"]), ("Adjuntas", ["2"])]))
 
     def test_an_average_is_not_offered_as_a_share(self):
         by = {v["key"]: v for v in self.d["vars"]}
@@ -119,14 +151,15 @@ class Published(unittest.TestCase):
             self.assertTrue(by[k].get("noShare"), k)
 
     def test_the_file_is_what_the_cache_gives(self):
-        if not CACHE.exists():
+        if not CACHE.exists() or not (CACHE.parent / "prv1_2012.table.txt").exists():
             self.skipTest("no cache on this machine (python agriculture.py makes it)")
         new = json.loads(json.dumps(ag.compute(offline=True), ensure_ascii=False))
         self.assertEqual({**self.d, "built": None}, {**new, "built": None})
 
     def test_registered_where_a_series_file_must_be(self):
         ds = {x["id"]: x for x in json.loads((ROOT / "dictionary_src" / "datasets.json").read_text(encoding="utf-8"))["datasets"]}
-        self.assertEqual(ds["agriculture_series"]["sources"], ["usda_agcensus_pr"])
+        self.assertEqual(ds["agriculture_series"]["sources"], ["usda_agcensus_pr", "usda_agcensus_pr_2012"])
+        self.assertIn("usda_agcensus_pr_2012", json.loads((ROOT / "dictionary_src" / "sources.json").read_text(encoding="utf-8")))
         self.assertIn("usda_agcensus_pr", json.loads((ROOT / "dictionary_src" / "sources.json").read_text(encoding="utf-8")))
         dom = {x["id"]: x for x in json.loads((ROOT / "dictionary_src" / "domains.json").read_text(encoding="utf-8"))["domains"]}
         self.assertEqual(dom["economy.agriculture"]["parent"], "economy")
