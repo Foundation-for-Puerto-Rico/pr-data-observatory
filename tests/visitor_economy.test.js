@@ -35,6 +35,26 @@ test('change, shares and the projection', () => {
   assert.deepStrictEqual(V.shares(cube, '2026', 'm', { CRUISE: 1 }).map(r => [r[0], r[2]]), [['A', 0.75], ['B', 0.25]]);
   assert.strictEqual(V.daily(cube, '2026'), 100, 'spending without cruise passengers, over visitor nights');
   assert.deepStrictEqual(V.niceTop(6.6e6), { top: 8e6, step: 2e6 });
+  assert.deepStrictEqual(V.axis(13.4e6), { top: 14e6, step: 2e6 }, 'the scales of the report: 0M to 14M');
+  assert.deepStrictEqual(V.axis(11.45e9), { top: 12e9, step: 2e9 }, 'and $0B to $12B');
+  const c = V.curve([[0, 0], [10, 10], [20, 5], [30, 5]]);
+  assert.strictEqual(c.length, 3, 'one piece for each pair of neighbours');
+  assert.strictEqual(c[1].m, 'M10.0,10.0');
+  assert.match(c[1].c, /^C13\.3,10\.0 16\.7,5\.0 20\.0,5\.0$/, 'flat at a peak and into a flat stretch: the line never overshoots a point');
+});
+
+test('section 1 is the chart of the report of the model, word for word', () => {
+  // Report "1. VE Output", page "Visitors & Spend Trend" (vep-fabric-model). The words were reviewed there: change them here only when the report changes.
+  const words = ['PR Visitor Economy - Overnight Visitor Arrivals & Spend',
+    'Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2004-2025 with Projections through 2030',
+    'Non-Resident Overnight Visitors', 'Non-Resident Overnight Visitors (Projection)', 'Non-Resident Visitor Spending', 'Non-Resident Visitor Spending (Projection)',
+    'Dashed line and light bars are projections. 2024 and 2025 are from the VEP lodging model. 2026 combines actual demand months with projected months and the observed 2026 spend prices. From 2027 the projection grows the 2026 value by the growth rates selected above (visitors and spend). The three options for each are shown side by side on the Growth Scenarios page. 2014 to 2023 are from the Excel model (spend from Tourism Economics).'];
+  for (const w of words) assert.ok(html.includes('>' + w.replace(/&/g, '&amp;') + '<'), w);
+  const js = fs.readFileSync(path.join(SITE, 'js', 'visitor_economy.js'), 'utf8');
+  for (const w of ['Overnight Visitor Arrivals (Millions)', 'Non-Resident Visitor Spend ($Billions)', 'Visitor spend growth a year, {a} to {b}', 'Overnight visitor growth a year, {a} to {b}'])
+    assert.ok(js.includes(`T('${w}'`), w);
+  assert.ok(html.indexOf('id="veGs"') < html.indexOf('id="veGv"'), 'spend growth first, as in the report');
+  assert.ok(html.indexOf('id="veGv"') < html.indexOf('class="ve-foot"'), 'the note says "the growth rates selected above"');
 });
 
 test('the data file: lodging types add to the total, and every group and figure has a name', () => {

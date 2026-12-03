@@ -28,7 +28,46 @@ html[data-theme=dark] .ve-seg button[aria-pressed="true"] { color:#0e1216; }
 .ve-seg button:focus-visible { outline:2px solid var(--color-accent); outline-offset:-2px; }
 .ve-ctl { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
 
-/* the trend: two small charts on one time axis */
+/* 1 the trend: the chart of the model's report, one chart with two scales. Its two colours are the report's and belong to this chart only:
+   blue bars for visitors (left scale), a rust line for spending (right scale). Lighter bars and the dashed line are the projection. */
+:root { --vt-bar:#2a7697; --vt-barp:#8fcae8; --vt-edge:#205d7b; --vt-inbar:#fff; --vt-line:#a8501f; }
+html[data-theme=dark] { --vt-bar:#5fafda; --vt-barp:#5fafda; --vt-edge:#8fcae8; --vt-inbar:#0e1216; --vt-line:#f0a070; }
+.ve-trend { padding:18px 16px 14px; }
+.ve-trend > h3 { margin:0; text-align:center; font-size:19px; line-height:1.25; color:var(--vt-edge); }
+.ve-trend > .sub { margin:4px 0 6px; text-align:center; font-size:13.5px; color:var(--color-text-muted); }
+.ve-trend svg { max-width:none; }
+.vt-band { fill:var(--vt-barp); fill-opacity:.1; }
+.vt-grid { stroke:var(--ws-n-line2); stroke-width:1; }
+.vt-base { stroke:var(--color-text-muted); stroke-width:1; }
+.vt-bar { fill:var(--vt-bar); }
+.vt-bar.proj { fill:var(--vt-barp); fill-opacity:.66; stroke:var(--vt-edge); stroke-width:1.2; }
+html[data-theme=dark] .vt-bar.proj { fill-opacity:.2; }
+.vt-bl { font-size:12px; font-weight:700; fill:var(--vt-inbar); font-variant-numeric:tabular-nums; }
+.vt-bl.proj, .vt-bl.out { fill:var(--ws-n-ink); }
+.vt-ln { fill:none; stroke:var(--vt-line); stroke-width:2.6; stroke-linecap:round; }
+.vt-ln.proj { stroke-dasharray:2 7; }
+.vt-pt { fill:var(--vt-line); stroke:var(--color-surface); stroke-width:2; }
+.vt-ll { font-size:12px; font-weight:600; fill:var(--ws-n-ink); font-variant-numeric:tabular-nums; paint-order:stroke; stroke:var(--color-surface); stroke-width:3.5px; stroke-linejoin:round; }
+.vt-tick, .vt-year { font-size:12px; font-variant-numeric:tabular-nums; }
+.vt-year { fill:var(--ws-n-ink); }
+.vt-tick.vis, .vt-axis.vis { fill:var(--vt-edge); } .vt-tick.sp, .vt-axis.sp { fill:var(--vt-line); }
+.vt-axis { font-size:12.5px; font-weight:600; }
+.vt-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 20px; margin:4px 0 0; padding:0; list-style:none; font-size:13px; }
+.vt-legend li { display:inline-flex; align-items:center; gap:7px; }
+.vt-legend i { flex:none; display:inline-block; box-sizing:border-box; }
+.vt-legend i.b { width:13px; height:13px; border-radius:3px; background:var(--vt-bar); }
+.vt-legend i.b.p { background:color-mix(in srgb, var(--vt-barp) 66%, transparent); border:1.2px solid var(--vt-edge); }
+html[data-theme=dark] .vt-legend i.b.p { background:color-mix(in srgb, var(--vt-barp) 20%, transparent); }
+.vt-legend i.l { width:26px; height:0; border-top:3px solid var(--vt-line); border-radius:2px; }
+.vt-legend i.l.p { border-top-style:dotted; }
+.ve-slicers { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px 28px; margin:16px 0 0; }
+.ve-slicers .ve-ctl { display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+.ve-slicers .ve-ctl > span:first-child { font-size:13.5px; font-weight:700; }
+.ve-slicers .ve-seg { display:flex; border-radius:8px; }
+.ve-slicers .ve-seg button { flex:1; min-height:38px; font-size:14px; }
+.ve-foot { margin:14px auto 0; max-width:1000px; text-align:center; font-size:12.5px; font-style:italic; color:var(--color-text-muted); }
+
+/* charts on a time axis (arrivals by air) */
 .ve-chart { position:relative; }
 .ve-chart svg { display:block; width:100%; max-width:900px; height:auto; margin:0 auto; }
 .ve-chart .grid { stroke:var(--ws-n-line2); stroke-width:1; }
