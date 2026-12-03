@@ -117,7 +117,12 @@
   // the base map (js/core/basemap.js: OpenFreeMap vector tiles under the map's layers), after the page is ready, as on the WCRP maps (docs/basemap.md)
   function basemap(map) {
     const s = doc.createElement('script'); s.src = 'js/core/basemap.js?v=8';
-    s.onload = () => { try { Core.basemap.leaflet(map); } catch (e) { map.getContainer().dataset.basemap = 'off'; } };
+    s.onload = () => {
+      let h = null;
+      try { h = Core.basemap.leaflet(map); } catch (e) { map.getContainer().dataset.basemap = 'off'; return; }
+      // the base map follows the light and dark theme (js/i18n.js fires "themechange"), as in ws_map.js; this page offers no style of its own to keep
+      doc.addEventListener('themechange', () => { try { if (h && h.set) h.set(Core.basemap.defaultOf('2d')); } catch (e) { /* the map keeps its style */ } });
+    };
     s.onerror = () => { map.getContainer().dataset.basemap = 'off'; };
     doc.body.appendChild(s);
   }

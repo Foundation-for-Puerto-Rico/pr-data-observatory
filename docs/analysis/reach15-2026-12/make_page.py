@@ -198,7 +198,7 @@ def build():
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/roads.js?v=1"></script>
 <script src="js/reach15.js?v=1"></script>
-<script src="js/reach15_page.js?v=1"></script>
+<script src="js/reach15_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
