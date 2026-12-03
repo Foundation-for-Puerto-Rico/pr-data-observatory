@@ -39,20 +39,20 @@ JS = [
     ("Rate with fees and taxes", "Tarifa con cargos e impuestos"), ("Spending on lodging, per visitor per day", "Gasto en alojamiento, por visitante por día"),
     ("Other spending, per visitor per day", "Otros gastos, por visitante por día"), ("Total spending, per visitor per day", "Gasto total, por visitante por día"), ("Visitor spending", "Gasto de los visitantes"),
     # tiles and controls
-    ("projection", "proyección"), ("Year", "Año"), ("Visitors grow each year by", "Los visitantes crecen cada año"), ("Spending grows each year by", "El gasto crece cada año"),
+    ("projection", "proyección"), ("Year", "Año"),
+    # 1 the trend: the words of the model's report (page "Visitors & Spend Trend"), reviewed word for word. Change them only when the report changes.
+    ("Visitor spend growth a year, {a} to {b}", "Crecimiento anual del gasto de los visitantes, {a} a {b}"), ("Overnight visitor growth a year, {a} to {b}", "Crecimiento anual de los visitantes que pernoctan, {a} a {b}"),
+    ("Overnight Visitor Arrivals (Millions)", "Llegadas de visitantes que pernoctan (millones)"), ("Non-Resident Visitor Spend ($Billions)", "Gasto de los visitantes no residentes (miles de millones de $)"),
+    ("Actual", "Real"),
     ("from {y}", "desde {y}"), ("Puerto Rico, {y}", "Puerto Rico, {y}"), ("Overnight visitors (non-residents)", "Visitantes que pernoctan (no residentes)"),
     ("Spending per overnight visitor per day", "Gasto por visitante que pernocta, por día"),
     ("In {y}, {n} overnight visitors, with cruise passengers, spent {s} in Puerto Rico. The group that spent the most: {c}, with {a} of every 100 dollars.",
      "En {y}, {n} visitantes que pernoctaron, junto a los pasajeros de crucero, gastaron {s} en Puerto Rico. El grupo que más gastó: {c}, con {a} de cada 100 dólares."),
     ("The year is a projection: part of it is measured and the rest is estimated.", "El año es una proyección: una parte está medida y el resto es un estimado."),
-    # 1 trend
     ("Visitors", "Visitantes"), ("Spending", "Gasto"),
-    ("Overnight visitors and visitor spending in Puerto Rico by year, {a} to {b}, with the projection from {p}", "Visitantes que pernoctan y gasto de los visitantes en Puerto Rico por año, de {a} a {b}, con la proyección desde {p}"),
-    ("FPR model from {y}", "Modelo de FPR desde {y}"), ("pandemic", "pandemia"),
     ("With visitors growing {gv} a year and spending {gs} a year after {y0}, {y1} would have {v} visitors and {s} in spending. In {y0} the model has {v0} and {s0}.",
      "Si los visitantes crecen {gv} al año y el gasto {gs} al año después de {y0}, {y1} tendría {v} visitantes y {s} en gasto. En {y0} el modelo tiene {v0} y {s0}."),
-    ("Overnight visitors and visitor spending by year", "Visitantes que pernoctan y gasto de los visitantes por año"), ("Kind", "Clase"), ("Projection", "Proyección"),
-    ("Earlier estimate", "Estimado anterior"), ("FPR model", "Modelo de FPR"),
+    ("Kind", "Clase"), ("Projection", "Proyección"),
     # 2 by lodging type
     ("Lodging", "Alojamiento"), ("Everything else", "Todo lo demás"), ("Figure", "Cifra"), ("Who spends, {y}", "Quiénes gastan, {y}"),
     ("The model by lodging type, Puerto Rico, {y}", "El modelo por tipo de alojamiento, Puerto Rico, {y}"), ("The small figure under each value is the change from {y}.", "La cifra pequeña bajo cada valor es el cambio desde {y}."),
@@ -125,7 +125,7 @@ def build():
     y0, y1 = D["annual"]["years"][0], D["annual"]["years"][-1]
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 69   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 70   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance", "payments", "flight_land", "location_city"})
     title = t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")
 
@@ -146,7 +146,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=2">
-<link rel="stylesheet" href="css/visitor_economy.css?v=2">
+<link rel="stylesheet" href="css/visitor_economy.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -190,10 +190,15 @@ def build():
 
   <section class="block" id="trend">
     <h2><span class="ms-icon" aria-hidden="true">show_chart</span>{t("1 · Visitors and spending over time", "1 · Visitantes y gasto en el tiempo")}</h2>
-    <p class="pm-p">{t("Visitors who stay at least one night, and what all visitors spend, by year. Solid bars and the solid line are past years. Lighter bars and the dashed line are the projection: the current year, then that year grown by the rates you choose.", "Los visitantes que se quedan al menos una noche, y lo que gastan todos los visitantes, por año. Las barras sólidas y la línea continua son años pasados. Las barras más claras y la línea de rayas son la proyección: el año en curso y, después, ese año con el crecimiento que usted escoja.")}</p>
-    <div class="pm-controls"><span id="veGv" data-t="skip"></span><span id="veGs" data-t="skip"></span></div>
-    <div class="card pm-chart ve-chart"><div id="veTrend" data-t="skip"></div></div>
-    <p class="pm-p" id="veTrendRead" data-t="skip" aria-live="polite"></p>
+    <div class="card pm-chart ve-chart ve-trend">
+      <h3>{t("PR Visitor Economy - Overnight Visitor Arrivals & Spend", "Economía del visitante de PR - Llegadas de visitantes que pernoctan y gasto")}</h3>
+      <p class="sub">{t("Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2004-2025 with Projections through 2030", "Visitantes no residentes que pernoctan y gasto de los visitantes no residentes de 2004 a 2025, con proyecciones hasta 2030")}</p>
+      <div id="veTrend" data-t="skip"></div>
+      <ul class="vt-legend"><li><i class="b"></i><span>{t("Non-Resident Overnight Visitors", "Visitantes no residentes que pernoctan")}</span></li><li><i class="b p"></i><span>{t("Non-Resident Overnight Visitors (Projection)", "Visitantes no residentes que pernoctan (proyección)")}</span></li><li><i class="l"></i><span>{t("Non-Resident Visitor Spending", "Gasto de los visitantes no residentes")}</span></li><li><i class="l p"></i><span>{t("Non-Resident Visitor Spending (Projection)", "Gasto de los visitantes no residentes (proyección)")}</span></li></ul>
+      <div class="ve-slicers"><div id="veGs" data-t="skip"></div><div id="veGv" data-t="skip"></div></div>
+      <p class="ve-foot">{t("Dashed line and light bars are projections. 2024 and 2025 are from the VEP lodging model. 2026 combines actual demand months with projected months and the observed 2026 spend prices. From 2027 the projection grows the 2026 value by the growth rates selected above (visitors and spend). The three options for each are shown side by side on the Growth Scenarios page. 2014 to 2023 are from the Excel model (spend from Tourism Economics).", "La línea de rayas y las barras claras son proyecciones. 2024 y 2025 vienen del modelo de alojamiento del VEP. 2026 combina meses de demanda reales con meses proyectados y los precios de gasto observados en 2026. Desde 2027 la proyección aumenta el valor de 2026 según las tasas de crecimiento seleccionadas arriba (visitantes y gasto). Las tres opciones de cada una se muestran una al lado de la otra en la página Growth Scenarios. De 2014 a 2023 vienen del modelo en Excel (gasto de Tourism Economics).")}</p>
+    </div>
+    <p class="sr-only" id="veTrendRead" data-t="skip" aria-live="polite"></p>
     <details class="hc-more"><summary>{t("See the figures as a table", "Ver las cifras en una tabla")}</summary><div class="card pm-tablebox" id="veTrendTable" data-t="skip"></div></details>
     <div class="note caution"><b>{t("Two methods in one series.", "Dos métodos en una misma serie.")}</b> {t("Up to 2023 the figures are earlier estimates, with spending from Tourism Economics. From 2024 they come from FPR's model, which also counts visitors who stay with family or friends and in short-term rentals. Part of the rise between 2023 and 2024 is the change of method.", "Hasta 2023 las cifras son estimados anteriores, con el gasto de Tourism Economics. Desde 2024 vienen del modelo de FPR, que también cuenta a los visitantes que se quedan con familiares o amigos y en alquileres a corto plazo. Parte del aumento entre 2023 y 2024 es el cambio de método.")}</div>
   </section>
@@ -301,7 +306,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=2"></script>
+<script src="js/visitor_economy.js?v=3"></script>
 <script src="js/visitor_places.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>

@@ -117,6 +117,10 @@ report.
 
 - Estimates, not counts. The model starts from measured nights and rates and adds assumptions (people per room, length of stay, spending per day).
 - The latest year is a projection until its twelve months are measured: measured months, then the same months of the year before raised by 3%.
+- Section 1 is the chart of the report page "Visitors & Spend Trend", with the report's own words: title, subtitle, the two scale titles, the four legend names,
+  the titles of the two growth selectors and the note under them. The model team reviewed those words, so the page copies them and only draws the chart with
+  more care (`tests/visitor_economy.test.js` holds the words). When the report's words change, change them in `make_page.py` and in the test. The Spanish is this
+  repository's translation of them.
 - Up to 2023 the trend uses earlier estimates (spending from Tourism Economics). From 2024 it uses the model, which also counts stays with family or friends
   and short-term rentals. Part of the rise between 2023 and 2024 is the change of method.
 - The total of visitors and of visitor nights counts visitors who stay at least one night. Cruise passengers have their own column and are in the spending

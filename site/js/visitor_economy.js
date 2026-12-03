@@ -1,7 +1,7 @@
 /* Visitor economy page of the Knowledge Area (visitor-economy.html; HANDOFF decision 116).
    Reads data/visitor_economy.json (visitor_economy.py: the result tables of FPR's Visitor Economy Performance model, read from Microsoft Fabric) and draws
      the year's four headline figures,
-     1 visitors and their spending by year, with the projection and its growth rates,
+     1 visitors and their spending by year, with the projection and its growth rates: the chart of the model's report, with the report's words,
      2 one year by where visitors stay,
      3 what one visitor spends on in a day,
      4 the East region,
@@ -60,7 +60,25 @@
     const p = Math.pow(10, Math.floor(Math.log10(max || 1))), f = max / p, step = f <= 2 ? 0.5 * p : f <= 5 ? p : 2 * p;
     return { top: Math.ceil(max / step) * step, step };
   }
-  root.VisitorEconomy = { compact, change, pct, signed, project, shares, daily, niceTop, CAT, METRIC };
+  /** A round axis that covers max in at most n steps of 1, 2, 2.5 or 5 times a power of ten: axis(13.4e6) -> { top: 14e6, step: 2e6 }. */
+  function axis(max, n = 7) {
+    const raw = (max || 1) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(k => k * p).find(s => s >= raw * (1 - 1e-9));
+    return { top: Math.ceil(max / step - 1e-9) * step, step };
+  }
+  /** A smooth line through points that never rises above or falls below them between two points (monotone cubic).
+      [[x, y], ...] -> one piece for each pair of neighbours: { m: 'Mx,y' (its start), c: 'C...' (the curve to the next point) }. */
+  function curve(pts) {
+    const n = pts.length, f = (v) => v.toFixed(1), dx = [], sl = [], m = [];
+    for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; sl[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+    for (let i = 0; i < n; i++) {
+      m[i] = i === 0 ? sl[0] : i === n - 1 ? sl[n - 2] : sl[i - 1] * sl[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / sl[i - 1] + (dx[i] + 2 * dx[i - 1]) / sl[i]);
+    }
+    return pts.slice(0, -1).map((p, i) => {
+      const q = pts[i + 1], h = dx[i] / 3;
+      return { m: 'M' + f(p[0]) + ',' + f(p[1]), c: `C${f(p[0] + h)},${f(p[1] + m[i] * h)} ${f(q[0] - h)},${f(q[1] - m[i + 1] * h)} ${f(q[0])},${f(q[1])}` };
+    });
+  }
+  root.VisitorEconomy = { compact, change, pct, signed, project, shares, daily, niceTop, axis, curve, CAT, METRIC };
   if (!doc || !$('#veTiles')) return;
 
   let D, S = { year: null, gv: 0.04, gs: 0.05 };
@@ -84,8 +102,9 @@
   function controls() {
     const yrs = D.annual.years.map(y => [y, y + (kindOf(D.annual, y) ? ' · ' + esc(T('projection')) : '')]);
     seg('#veYear', T('Year'), yrs, S.year, (v) => { S.year = v; render(); });
-    seg('#veGv', T('Visitors grow each year by'), D.trend.growth_visitors.map(r => [r, pct(r, 0)]), S.gv, (v) => { S.gv = +v; renderTrend(); });
-    seg('#veGs', T('Spending grows each year by'), D.trend.growth_spend.map(r => [r, pct(r, 0)]), S.gs, (v) => { S.gs = +v; renderTrend(); });
+    const span = { a: D.trend.base[0] + 1, b: D.trend.to };   // the report's two selectors, with their titles
+    seg('#veGs', T('Visitor spend growth a year, {a} to {b}', span), D.trend.growth_spend.map(r => [r, pct(r, 0)]), S.gs, (v) => { S.gs = +v; renderTrend(); });
+    seg('#veGv', T('Overnight visitor growth a year, {a} to {b}', span), D.trend.growth_visitors.map(r => [r, pct(r, 0)]), S.gv, (v) => { S.gv = +v; renderTrend(); });
   }
   function render() { renderTiles(); renderTrend(); renderStay(); renderSpend(); renderRegion(); renderJobs(); renderGdp(); }
 
@@ -113,38 +132,46 @@
       { y, n: compact(tot(v, 'unique_visitors')), s: compact(tot(v, 'visitor_spend_total'), true), a: nf(s[0][2] * 100), c: T(CAT[s[0][0]]).toLowerCase() }) + (kindOf(A, y) ? ' ' + T('The year is a projection: part of it is measured and the rest is estimated.') : '');
   }
 
-  /* ---- 1 the trend: two charts, one time axis ---- */
+  /* ---- 1 the trend: the chart of the model's report (page "Visitors & Spend Trend"), with the report's words ---- */
   function renderTrend() {
     const tr = D.trend, base = tr.base, act = tr.actual;
     const pv = project(base[0], base[1], S.gv, tr.to), ps = project(base[0], base[2], S.gs, tr.to);
     const rows = act.map(r => ({ y: r[0], v: r[1], s: r[2], p: false })).concat([{ y: base[0], v: base[1], s: base[2], p: true }], pv.map((r, i) => ({ y: r[0], v: r[1], s: ps[i][1], p: true })));
-    const W = 760, L = 54, R = 16, H1 = 190, H2 = 190, G = 44, T0 = 26, n = rows.length, cw = (W - L - R) / n;
-    const maxV = Math.max(...D.trend.growth_visitors.map(g => base[1] * Math.pow(1 + g, tr.to - base[0]))), maxS = Math.max(...D.trend.growth_spend.map(g => base[2] * Math.pow(1 + g, tr.to - base[0])));
-    const av = niceTop(maxV), as = niceTop(maxS);   // the axes fit the highest growth option, so they do not jump when a rate is chosen
-    const x = (i) => L + cw * (i + .5), y1 = (v) => T0 + H1 * (1 - v / av.top), top2 = T0 + H1 + G, y2 = (v) => top2 + H2 * (1 - v / as.top);
+    const W = 900, L = 66, R = 70, T0 = 30, H = 340, n = rows.length, cw = (W - L - R) / n, floor = T0 + H, kA = act.length - 1;
+    const maxV = Math.max(...tr.growth_visitors.map(g => base[1] * Math.pow(1 + g, tr.to - base[0]))), maxS = Math.max(...tr.growth_spend.map(g => base[2] * Math.pow(1 + g, tr.to - base[0])));
+    const av = axis(maxV * 1.8), as = axis(maxS);   // the axes fit the highest growth option, so they do not jump when a rate is chosen; the bars keep the lower half, under the line, as in the report
+    const x = (i) => L + cw * (i + .5), yv = (v) => T0 + H * (1 - v / av.top), ys = (v) => T0 + H * (1 - v / as.top);
     const ticks = (a) => { const o = []; for (let t = 0; t <= a.top + 1e-6; t += a.step) o.push(t); return o; };
-    const bw = Math.min(26, cw * .62), lineOf = (rs) => rs.map(r => x(rows.indexOf(r)).toFixed(1) + ',' + y2(r.s).toFixed(1)).join(' ');
-    const actual = rows.filter(r => !r.p), proj = [actual[actual.length - 1]].concat(rows.filter(r => r.p));
-    const bar = (r, i) => { const yy = y1(r.v), h = T0 + H1 - yy, rr = Math.min(4, h); return `<path class="bar${r.p ? ' proj' : ''}" d="M${(x(i) - bw / 2).toFixed(1)},${T0 + H1}v${-(h - rr).toFixed(1)}q0,${-rr},${rr},${-rr}h${(bw - 2 * rr).toFixed(1)}q${rr},0,${rr},${rr}v${(h - rr).toFixed(1)}z"/>`; };
-    const k20 = rows.findIndex(r => r.y === 2020), kM = rows.findIndex(r => r.y === 2024);
-    const tip = (r) => `<b>${r.y}${r.p ? ' · ' + T('projection') : ''}</b><span>${T('Visitors')}<i>${nf(r.v)}</i></span><span>${T('Spending')}<i>${compact(r.s, true)}</i></span>`;
-    $('#veTrend').innerHTML = `<svg viewBox="0 0 ${W} ${T0 + H1 + G + H2 + 30}" role="img" aria-label="${esc(T('Overnight visitors and visitor spending in Puerto Rico by year, {a} to {b}, with the projection from {p}', { a: rows[0].y, b: tr.to, p: base[0] }))}">
-      <text class="ttl" x="${L}" y="14">${esc(T('Overnight visitors (non-residents)'))}</text><text class="ttl" x="${L}" y="${top2 - 12}">${esc(T('Visitor spending'))}</text>
-      ${ticks(av).map(t => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y1(t)}" y2="${y1(t)}"/><text class="tick" x="${L - 6}" y="${y1(t) + 4}" text-anchor="end">${t ? compact(t) : '0'}</text>`).join('')}
-      ${ticks(as).map(t => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y2(t)}" y2="${y2(t)}"/><text class="tick" x="${L - 6}" y="${y2(t) + 4}" text-anchor="end">${t ? '$' + nf(t / 1e9, 0) + ' B' : '0'}</text>`).join('')}
-      ${kM < 0 ? '' : `<line class="annl" x1="${L + cw * kM}" x2="${L + cw * kM}" y1="${T0 - 6}" y2="${top2 + H2}"/><text class="ann" x="${L + cw * kM + 5}" y="${T0 + 4}">${esc(T('FPR model from {y}', { y: 2024 }))}</text>`}
-      ${k20 < 1 ? '' : `<text class="ann" x="${x(k20)}" y="${y1(Math.max(rows[k20 - 1].v, rows[k20 + 1].v)) - 8}" text-anchor="middle">${esc(T('pandemic'))}</text>`}
-      ${rows.map(bar).join('')}<line class="base" x1="${L}" x2="${W - R}" y1="${T0 + H1}" y2="${T0 + H1}"/><line class="base" x1="${L}" x2="${W - R}" y1="${top2 + H2}" y2="${top2 + H2}"/>
-      <polyline class="ln" points="${lineOf(actual)}"/><polyline class="ln proj" points="${lineOf(proj)}"/>
-      ${rows.map((r, i) => `<circle class="pt${r.p ? ' proj' : ''}" cx="${x(i).toFixed(1)}" cy="${y2(r.s).toFixed(1)}" r="4"/>`).join('')}
-      ${rows.map((r, i) => i % 2 && n > 12 ? '' : `<text class="tick" x="${x(i).toFixed(1)}" y="${top2 + H2 + 18}" text-anchor="middle">${r.y}</text>`).join('')}
-      ${rows.map((r, i) => `<rect class="hit" tabindex="0" x="${(L + cw * i).toFixed(1)}" y="${T0}" width="${cw.toFixed(1)}" height="${H1 + G + H2}" data-tip="${esc(tip(r))}"><title>${r.y}: ${nf(r.v)}; ${compact(r.s, true)}</title></rect>`).join('')}
+    const mil = (v, d) => nf(v / 1e6, d) + 'M', bil = (v, d) => '$' + nf(v / 1e9, d) + 'B', dec = (a, u) => a.step % u ? 1 : 0;
+    const bw = Math.min(34, cw * .68);
+    const bar = (r, i) => {
+      const yy = yv(r.v), h = floor - yy, rr = Math.min(4, h), inside = h >= 24;
+      return `<path class="vt-bar${r.p ? ' proj' : ''}" d="M${(x(i) - bw / 2).toFixed(1)},${floor}v${-(h - rr).toFixed(1)}q0,${-rr},${rr},${-rr}h${(bw - 2 * rr).toFixed(1)}q${rr},0,${rr},${rr}v${(h - rr).toFixed(1)}z"/>` +
+        `<text class="vt-bl${r.p ? ' proj' : ''}${inside ? '' : ' out'}" x="${x(i).toFixed(1)}" y="${(inside ? yy + 16 : yy - 5).toFixed(1)}" text-anchor="middle">${mil(r.v, 1)}</text>`;
+    };
+    const segs = curve(rows.map((r, i) => [x(i), ys(r.s)])), path = (a) => a.length ? a[0].m + a.map(s => s.c).join('') : '';
+    const name = { v: T('Non-Resident Overnight Visitors'), vp: T('Non-Resident Overnight Visitors (Projection)'), s: T('Non-Resident Visitor Spending'), sp: T('Non-Resident Visitor Spending (Projection)') };
+    const tip = (r) => `<b>${r.y}</b><span>${r.p ? name.vp : name.v}<i>${nf(r.v)}</i></span><span>${r.p ? name.sp : name.s}<i>${compact(r.s, true)}</i></span>`;
+    const kP = rows.findIndex(r => r.p), mid = T0 + H / 2;
+    const dip = (i) => i > 0 && i < n - 1 && rows[i].s < rows[i - 1].s * .8 && rows[i].s < rows[i + 1].s * .8;   // a sharp low point: its label goes under it, clear of the line
+    $('#veTrend').innerHTML = `<svg viewBox="0 0 ${W} ${floor + 34}" role="img" aria-label="${esc(T('PR Visitor Economy - Overnight Visitor Arrivals & Spend') + '. ' + T('Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2004-2025 with Projections through 2030'))}">
+      <rect class="vt-band" x="${(L + cw * kP).toFixed(1)}" y="${T0 - 14}" width="${(cw * (n - kP)).toFixed(1)}" height="${H + 14}" rx="6"/>
+      ${ticks(av).map(t => `<line class="vt-grid" x1="${L}" x2="${W - R}" y1="${yv(t).toFixed(1)}" y2="${yv(t).toFixed(1)}"/><text class="vt-tick vis" x="${L - 8}" y="${(yv(t) + 4).toFixed(1)}" text-anchor="end">${mil(t, dec(av, 1e6))}</text>`).join('')}
+      ${ticks(as).map(t => `<text class="vt-tick sp" x="${W - R + 8}" y="${(ys(t) + 4).toFixed(1)}">${bil(t, dec(as, 1e9))}</text>`).join('')}
+      <text class="vt-axis vis" transform="translate(15 ${mid}) rotate(-90)" text-anchor="middle">${esc(T('Overnight Visitor Arrivals (Millions)'))}</text>
+      <text class="vt-axis sp" transform="translate(${W - 10} ${mid}) rotate(-90)" text-anchor="middle">${esc(T('Non-Resident Visitor Spend ($Billions)'))}</text>
+      ${rows.map(bar).join('')}<line class="vt-base" x1="${L}" x2="${W - R}" y1="${floor}" y2="${floor}"/>
+      <path class="vt-ln" d="${path(segs.slice(0, kA))}"/><path class="vt-ln proj" d="${path(segs.slice(kA))}"/>
+      ${rows.map((r, i) => `<circle class="vt-pt" cx="${x(i).toFixed(1)}" cy="${ys(r.s).toFixed(1)}" r="4.5"/><text class="vt-ll" x="${x(i).toFixed(1)}" y="${(ys(r.s) + (dip(i) ? 21 : -11)).toFixed(1)}" text-anchor="middle">${bil(r.s, 1)}</text>`).join('')}
+      ${rows.map((r, i) => `<text class="vt-year" x="${x(i).toFixed(1)}" y="${floor + 20}" text-anchor="middle">${r.y}</text>`).join('')}
+      ${rows.map((r, i) => `<rect class="hit" tabindex="0" x="${(L + cw * i).toFixed(1)}" y="${T0 - 14}" width="${cw.toFixed(1)}" height="${H + 14}" data-tip="${esc(tip(r))}"><title>${r.y}: ${nf(r.v)}; ${compact(r.s, true)}</title></rect>`).join('')}
     </svg>`;
+    if (!S.seen) { S.seen = true; const box = $('#veTrend'); box.scrollLeft = box.scrollWidth; }   // on a narrow screen the chart scrolls sideways: it opens on the present and the projection
     const last = rows[n - 1], b = rows.find(r => r.y === base[0]);
     $('#veTrendRead').textContent = T('With visitors growing {gv} a year and spending {gs} a year after {y0}, {y1} would have {v} visitors and {s} in spending. In {y0} the model has {v0} and {s0}.',
       { gv: pct(S.gv, 0), gs: pct(S.gs, 0), y0: base[0], y1: last.y, v: compact(last.v), s: compact(last.s, true), v0: compact(b.v), s0: compact(b.s, true) });
-    $('#veTrendTable').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc(T('Overnight visitors and visitor spending by year'))}</caption><thead><tr><th scope="col">${esc(T('Year'))}</th><th scope="col" class="num">${esc(T('Overnight visitors (non-residents)'))}</th><th scope="col" class="num">${esc(T('Visitor spending'))}</th><th scope="col">${esc(T('Kind'))}</th></tr></thead><tbody>${
-      rows.map(r => `<tr><th scope="row">${r.y}</th><td class="num">${nf(r.v)}</td><td class="num">$${nf(r.s)}</td><td>${esc(r.p ? T('Projection') : r.y < 2024 ? T('Earlier estimate') : T('FPR model'))}</td></tr>`).join('')}</tbody></table>`;
+    $('#veTrendTable').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc(T('PR Visitor Economy - Overnight Visitor Arrivals & Spend'))}</caption><thead><tr><th scope="col">${esc(T('Year'))}</th><th scope="col" class="num">${esc(name.v)}</th><th scope="col" class="num">${esc(name.s)}</th><th scope="col">${esc(T('Kind'))}</th></tr></thead><tbody>${
+      rows.map(r => `<tr><th scope="row">${r.y}</th><td class="num">${nf(r.v)}</td><td class="num">$${nf(r.s)}</td><td>${esc(r.p ? T('Projection') : T('Actual'))}</td></tr>`).join('')}</tbody></table>`;
   }
 
   /* ---- 2 one year, by where visitors stay ---- */
