@@ -161,7 +161,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=2">
-<link rel="stylesheet" href="css/visitor_economy.css?v=4">
+<link rel="stylesheet" href="css/visitor_economy.css?v=5">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -342,7 +342,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=4"></script>
+<script src="js/visitor_economy.js?v=5"></script>
 <script src="js/visitor_places.js?v=1"></script>
 <script src="js/visitor_regions.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
