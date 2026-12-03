@@ -388,6 +388,7 @@ function stack(cfg) {
   }
   return { layers, evals: E.evaluate(layers) };
 }
+const noSubLine = (h) => h.replace(/ (?:Shaded|Symbols) · .*? arrow_upward/g, ' arrow_upward');   // 2026-12-03: the card's line under the name (mode · scale · period) moved to its tooltip; the legend and the Insights show them
 const configs = JSON.parse(fs.readFileSync(path.join(__dirname, 'browser', 'economy_configs.json'), 'utf8'));
 test('engine: the legend, the layer cards, the colors and the symbols of 26 layer stacks are what the Economy tab drew', () => {
   for (const cfg of configs) {
@@ -395,7 +396,7 @@ test('engine: the legend, the layer cards, the colors and the symbols of 26 laye
     assert.deepStrictEqual(layers.map(l => ({ key: l.key, mode: l.mode })), g.applied.map(a => ({ key: a.key, mode: a.mode })), `${cfg.id}: layers`);
     assert.strictEqual(E.encode(layers), g.encode, `${cfg.id}: link`);
     assert.strictEqual(noWindow(flat(stripRel(stackLegend.blocks(E, layers, evals, false).join('')))), g.legend, `${cfg.id}: legend`);
-    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), g.cards, `${cfg.id}: layer cards`);
+    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), noSubLine(g.cards), `${cfg.id}: layer cards`);
     const fills = layers.filter(l => l.mode === 'fill' && l.visible && evals[l.id] && evals[l.id].a);
     if (g.fills) { assert.ok(fills.length, `${cfg.id}: a shaded layer`); assert.deepStrictEqual(E.fillColors(fills, evals), g.fills, `${cfg.id}: colors`); assert.strictEqual(fills[0].opacity, g.opacity); }
     else assert.strictEqual(fills.length, 0, `${cfg.id}: no shaded layer`);
