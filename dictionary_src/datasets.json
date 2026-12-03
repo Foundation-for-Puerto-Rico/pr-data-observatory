@@ -4195,19 +4195,13 @@
     "level": "municipio",
     "key": "geo.ids"
    },
-   "time": {
-    "type": "snapshot",
-    "first": 2022,
-    "last": 2022
-   },
-   "sources": [
-    "usda_agcensus_pr"
-   ],
+   "time": {"type": "point", "first": 2007, "last": 2022, "years_path": "years"},
+   "sources": ["usda_agcensus_pr", "usda_agcensus_pr_2012"],
    "licence_class": "open",
    "cadence": "static",
    "tier": "small",
    "published": "2026-11",
-   "note": "25 figures for each municipio and Puerto Rico from Table 88 (Municipio Summary Highlights) of the 2022 Census of Agriculture for Puerto Rico, the only table of the census published by municipio: farms, land in farms, harvested cropland, pasture, sales, farms by product sold, and principal operators. Land is in cuerdas. USDA withholds a figure, marked (D), when it could identify one farm: the file leaves it empty, never zero. Puerto Rico's value is USDA's own figure, not a sum. Acreage and production of each crop are published by agricultural region only and are not in the file. The census is taken every five years. Built by agriculture.py.",
+   "note": "25 figures for each municipio and Puerto Rico from Table 88 (Municipio Summary Highlights) of the 2022 Census of Agriculture for Puerto Rico, the only table of the census published by municipio: farms, land in farms, harvested cropland, pasture, sales, farms by product sold, and principal operators. Land is in cuerdas. USDA withholds a figure, marked (D), when it could identify one farm: the file leaves it empty, never zero. Puerto Rico's value is USDA's own figure, not a sum. Acreage and production of each crop are published by agricultural region only and are not in the file. Twelve of the figures (farms, land, size of farm, cropland, pasture, sales) also have 2012 and 2007, from Tables 22, 23, 30 and 36 of the 2012 volume; the other thirteen have 2022 only. There is no 2018: that census was published by agricultural region only. Dollars are those of each census year. The census is taken every five years. Built by agriculture.py.",
    "review": []
   },
   {
