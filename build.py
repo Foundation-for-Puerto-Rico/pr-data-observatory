@@ -79,6 +79,7 @@ import crashes
 import transport_inventories
 import transit_links
 import transit_reach
+import reach15
 import river_gauges
 import groundwater
 import rain_gauges
@@ -760,6 +761,7 @@ def main():
     svi.build(args.refresh)   # CDC/ATSDR Social Vulnerability Index 2022 for the municipios and the census tracts (docs/svi.md)
     facility_exposure.build(args.refresh)   # public facilities, students and main roads inside FEMA's 1% flood area, by municipio (needs flood.geojson, the facility layers and traffic_roads.geojson; docs/facility-exposure.md)
     exposure.build(refresh=args.refresh)   # residents and housing units exposed to flood, sea level rise and protected land and near transit, by municipio, barrio and tract (needs flood.geojson, protected.geojson, transport.json, operators.json and the crosswalk, all written above)
+    reach15.main([])   # the 5:00 to 5:15 p.m. weekday timetable and the metro outline of reach-15.html (needs trips.json, transport.json, operators.json and municipios.geojson)
     transit_reach.main([])   # the class of each barrio by the transit inside it, for transit-reach.html (needs exposure_barrio.json, written above, and acs_barrio.json, transport.json, operators.json, transit_routes.geojson and publicos.geojson)
     watersheds.build(args.refresh)   # subwatersheds, streams and the catchments of What drains here (USGS WBD and NHDPlus HR; docs/watersheds.md)
     upstream.build()   # what lies upstream of each reservoir and river gauge, from catchments.geojson and cache/upstream (python upstream.py --refresh fills it; docs/upstream.md)

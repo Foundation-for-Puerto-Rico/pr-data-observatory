@@ -10,6 +10,7 @@ and registry.py last, which moves the last-updated date of every file whose cont
 and rewrites registry.json only when something other than the date changed (docs/data-management.md).
 It also recomputes the six transit families of the exposure series (exposure_municipio.json, exposure_barrio.json, exposure_tract.json: residents and housing units within
 400 m of a stop), from the same stops and timetable end dates, writing only what changed. A failure there never stops the transit refresh.
+It rewrites reach15.json (reach15.py: the 5:00 to 5:15 p.m. weekday timetable of reach-15.html) from the same trips, when it changed.
 It writes transit_supply.json (supply.py: scheduled service by stop pattern, route and stop, hour by hour) on every run, when it changed.
 Everything else (places, flood, land use, housing, barrios, OSM stops, airports) is left as the last full build wrote it.
 Run a full `build.py` for those. Nothing is written when no feed changed, so the nightly job commits only real changes.
@@ -67,6 +68,17 @@ def refresh_reach():
         transit_reach.main([])
     except BaseException as e:
         print(f"  transit by barrio not refreshed: {type(e).__name__}: {e}")
+
+
+def refresh_reach15():
+    """reach15.json (reach-15.html): the 5:00 to 5:15 p.m. weekday timetable of the current feeds, cut from trips.json, transport.json and operators.json.
+    It follows the timetable end dates too, so it runs on every night; it writes only when the content changed. Like the files above it must never stop
+    the transit refresh."""
+    try:
+        import reach15
+        reach15.main([])
+    except BaseException as e:
+        print(f"  15-minute reach timetable not refreshed: {type(e).__name__}: {e}")
 
 
 def refresh_climb():
@@ -147,6 +159,7 @@ def main():
         access.apply_files(OUT, date.today())   # still recomputed: it writes only when a value changed
         refresh_exposure()                      # residents and housing units near a stop, in the exposure files, only when a value changed
         refresh_reach()                         # transit_reach.json: the class of each barrio, written only when it changed
+        refresh_reach15()                       # reach15.json: a timetable that ends leaves the 15-minute window that day (written only when it changed)
         catalog.apply()                         # the Overview headline of residents near a stop follows municipalities.json
         supply.apply(OUT)                       # transit_supply.json: whether each timetable is current changes with the date, so it is recomputed (written only when it changed)
         registry.apply()                        # the ledger and registry.json, last: only the files whose content changed get a new last-updated date
@@ -185,6 +198,7 @@ def main():
     access.apply_files(OUT, date.today())   # place_access.json, the access fields of municipalities.json and meta.json, the transit_* fields of places.json
     refresh_exposure()                      # the transit families of the three exposure files
     refresh_reach()                         # transit_reach.json: the class of each barrio, after the exposure files
+    refresh_reach15()                       # reach15.json: the 5:00 to 5:15 p.m. weekday timetable of the 15-minute reach page, from the trips written above
     refresh_climb()                         # the climb on the walk to a current stop (climb.py), after the walkers above
     catalog.apply()                         # catalog.json: the headline figure of residents near a stop and the file weights, only when something changed
     supply.apply(OUT)                       # transit_supply.json: service by stop pattern, route and stop, hour by hour

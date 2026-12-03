@@ -1,0 +1,19 @@
+/* The page "15 minutes from here" (reach-15.html, js/reach15_page.js). */
+.rc-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:20px; align-items:start; }
+@media (max-width: 860px) { .rc-grid { grid-template-columns:minmax(0, 1fr); } }
+#rcMap { position:relative; isolation:isolate; z-index:0; height:480px; border-radius:8px; border:1px solid var(--color-border); background:#eef0f2; }
+.rc-now { display:flex; justify-content:space-between; gap:8px; font-size:15px; margin:8px 0 0; min-height:1.6em; font-variant-numeric:tabular-nums; }
+.rc-now b { font-weight:600; } .rc-now span { color:var(--color-text-muted); }
+.rc-anim { display:flex; gap:8px; margin-top:8px; }
+.rc-ctl { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--color-text-muted); margin:4px 0 12px; flex-wrap:wrap; }
+.rc-ctl input { flex:1; min-width:140px; }
+.rc-ctl output { font-variant-numeric:tabular-nums; min-width:2.5em; }
+.rc-warn { color:#8a5a00; }
+.rc-row { display:grid; grid-template-columns:150px minmax(0, 1fr); align-items:center; gap:10px; margin:9px 0; font-size:14px; }
+.rc-row b { font-weight:600; } .rc-row small { display:block; color:var(--color-text-muted); font-size:12px; line-height:1.35; }
+.rc-key { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:0; }
+.rc-track { display:flex; align-items:center; gap:8px; min-width:0; }
+.rc-bar { height:22px; border-radius:0 4px 4px 0; background:var(--c); min-width:2px; flex:none; }
+.rc-bar.rc-borrowed { background:repeating-linear-gradient(90deg, var(--c) 0 10px, color-mix(in srgb, var(--c) 70%, #fff) 10px 12px); }
+.rc-bar.rc-theory { background:repeating-linear-gradient(45deg, var(--c) 0 5px, transparent 5px 8px); border:1px solid var(--c); box-sizing:border-box; }
+.rc-val { white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--color-text-muted); }
