@@ -209,10 +209,10 @@
   "catalog.json": {
    "first_published": "2026-10-06",
    "last_updated": "2026-12-03",
-   "versions": 300,
+   "versions": 303,
    "kind": "documentation",
-   "hash": "ja78916b3a498ae5f",
-   "bytes": 32833,
+   "hash": "j9c3bb7933596884b",
+   "bytes": 32880,
    "records": null,
    "fields": null,
    "values": null,
@@ -441,11 +441,11 @@
   },
   "dictionary.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-02",
-   "versions": 246,
+   "last_updated": "2026-12-03",
+   "versions": 247,
    "kind": "documentation",
-   "hash": "jcf9b98b533998c7b",
-   "bytes": 5830410,
+   "hash": "j48c362b51dcc2f86",
+   "bytes": 5830649,
    "records": null,
    "fields": null,
    "values": null,
@@ -740,11 +740,11 @@
   },
   "dictionary_list.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-02",
-   "versions": 189,
+   "last_updated": "2026-12-03",
+   "versions": 190,
    "kind": "documentation",
-   "hash": "j73e345bf1e0839af",
-   "bytes": 1998306,
+   "hash": "j4c371d6c2bd2fba5",
+   "bytes": 1998408,
    "records": null,
    "fields": null,
    "values": null,
@@ -753,11 +753,11 @@
   },
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-02",
-   "versions": 87,
+   "last_updated": "2026-12-03",
+   "versions": 88,
    "kind": "documentation",
-   "hash": "jb79c5ba263b0bf03",
-   "bytes": 435239,
+   "hash": "jcc5a5594e26bb882",
+   "bytes": 435351,
    "records": null,
    "fields": null,
    "values": null,
@@ -2452,6 +2452,18 @@
    "values": 1080,
    "vertices": null
   },
+  "visitor_regions.json": {
+   "first_published": "2026-12-03",
+   "last_updated": "2026-12-03",
+   "versions": 2,
+   "kind": "data",
+   "hash": "j0b62ba27cfdc2068",
+   "bytes": 36620,
+   "records": 673,
+   "fields": 5,
+   "values": 3365,
+   "vertices": null
+  },
   "wanted.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-01",
@@ -2952,6 +2964,15 @@
    "records": 8947145,
    "fields": 2729,
    "values": 12961663,
+   "items": 1221
+  },
+  {
+   "date": "2026-12-03",
+   "files": 209,
+   "bytes": 146058194,
+   "records": 8947818,
+   "fields": 2734,
+   "values": 12965028,
    "items": 1221
   }
  ]

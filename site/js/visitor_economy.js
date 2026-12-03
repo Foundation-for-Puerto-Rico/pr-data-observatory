@@ -4,7 +4,7 @@
      1 visitors and their spending by year, with the projection and its growth rates: the chart of the model's report, with the report's words,
      2 one year by where visitors stay,
      3 what one visitor spends on in a day,
-     4 the East region,
+     4 the East study (the seven tourism regions of the same section are js/visitor_regions.js),
      5 the jobs the spending supports,
      8 the contribution to GDP and GNI, only when the data file carries it (the model team holds it back).
    Sections 6 (arriving by air) and 7 (places to stay) are js/visitor_places.js.
@@ -86,6 +86,8 @@
   const kindOf = (cube, y) => cube.kind[y] === 'projected';
   const badge = (on) => on ? `<span class="ve-badge">${esc(T('projection'))}</span>` : '';
   const delta = (v) => v == null ? '' : `<b class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${signed(v)}</b>`;
+  /* for js/visitor_regions.js: the charts it shares with sections 2 and 4, and the year chosen (it also hears the event 've:year') */
+  Object.assign(root.VisitorEconomy, { ui: { split, tile, matrix, badge }, year: () => S.year });
 
   fetchJson('data/visitor_economy.json').then((d) => {
     D = d; S.year = String(d.annual.years[d.annual.years.length - 1]);
@@ -101,7 +103,7 @@
   }
   function controls() {
     const yrs = D.annual.years.map(y => [y, y + (kindOf(D.annual, y) ? ' · ' + esc(T('projection')) : '')]);
-    seg('#veYear', T('Year'), yrs, S.year, (v) => { S.year = v; render(); });
+    seg('#veYear', T('Year'), yrs, S.year, (v) => { S.year = v; render(); doc.dispatchEvent(new root.CustomEvent('ve:year', { detail: v })); });
     const span = { a: D.trend.base[0] + 1, b: D.trend.to };   // the report's two selectors, with their titles
     seg('#veGs', T('Visitor spend growth a year, {a} to {b}', span), D.trend.growth_spend.map(r => [r, pct(r, 0)]), S.gs, (v) => { S.gs = +v; renderTrend(); });
     seg('#veGv', T('Overnight visitor growth a year, {a} to {b}', span), D.trend.growth_visitors.map(r => [r, pct(r, 0)]), S.gv, (v) => { S.gv = +v; renderTrend(); });
