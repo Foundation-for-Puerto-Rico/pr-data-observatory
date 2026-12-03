@@ -1058,6 +1058,35 @@
         }
       }
     },
+    "reach": {
+      "file": "reach-15.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "reach15",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "reach15.js",
+        "reach15_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [
@@ -1226,6 +1255,35 @@
         "health_deaths.js",
         "health_causes.js",
         "health_cancer.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "visitoreconomy": {
+      "file": "visitor-economy.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "visitor_economy",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "visitor_economy.js",
+        "visitor_places.js",
         "chatboot.js"
       ],
       "pick": [

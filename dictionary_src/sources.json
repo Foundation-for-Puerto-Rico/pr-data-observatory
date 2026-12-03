@@ -4202,5 +4202,50 @@
    "date": "2026-12-01",
    "status": "link-works-licence-stated"
   }
+ },
+ "fpr_vep": {
+  "id": "fpr_vep",
+  "kind": "data",
+  "name": "FPR — Visitor Economy Performance (VEP) model, results",
+  "publisher": "Foundation for Puerto Rico",
+  "url": "https://foundationforpuertorico.org/",
+  "more_links": [],
+  "licence": "FPR work; no license stated",
+  "licence_class": "own",
+  "licence_url": "https://foundationforpuertorico.org/",
+  "credit": "Source: Foundation for Puerto Rico, Visitor Economy Performance model",
+  "access": "FPR's Visitor Economy Performance model runs in a Microsoft Fabric workspace that only FPR staff can open. visitor_economy.py signs in (a service principal in the refresh, or a staff member's Fabric CLI) and reads ten result tables of the semantic model 'VEP Final Output Model', the ones behind the report 'VE Output'. It reads only the tables and columns in its allowed list: totals by year and lodging type. It never reads the model's inputs.",
+  "cadence": "The model is refreshed every month in Fabric: an automatic run on the 1st and a final run on the 10th, when the month's demand files are in. The current year is a projection until its twelve months are measured.",
+  "used_for": "The Knowledge Area page Visitor economy: visitors, visitor nights, rates, spending per day and in the year by lodging type, for Puerto Rico and for the East region; the yearly trend with its projection; daily spending by category; the jobs the spending supports and the contribution to GDP and GNI (visitor_economy.json); and FPR's list of non-endorsed lodging (visitor_lodging.json). The model's copies of two public sources are read through it: air passengers (visitor_air.json) and the Tourism Company's room inventory.",
+  "terms_note": "The results are FPR's own estimates and are published. The inputs are not: hotel demand and short-term rental files from Discover Puerto Rico (the rental figures are AirDNA's), advertised room rates collected through the Xotelo API, and price observations stay in Fabric, because their terms do not allow republishing. The GDP and GNI results were marked 'not for external use' until the model team cleared them on 2026-12-02.",
+  "verified": {
+   "date": "2026-12-02",
+   "status": "verified"
+  }
+ },
+ "prtc_room_inventory": {
+  "id": "prtc_room_inventory",
+  "kind": "data",
+  "name": "Puerto Rico Tourism Company — room inventory of endorsed lodging",
+  "publisher": "Puerto Rico Tourism Company (Compañía de Turismo de Puerto Rico)",
+  "url": "https://tourism.pr.gov/",
+  "more_links": [
+   {
+    "label": "Room inventory (PDF)",
+    "url": "https://tourism.pr.gov/wp-content/uploads/2025/05/room-inventory.pdf"
+   }
+  ],
+  "licence": "No license stated",
+  "licence_class": "unstated",
+  "licence_url": "https://tourism.pr.gov/",
+  "credit": "Source: Puerto Rico Tourism Company, room inventory of endorsed lodging",
+  "access": "The Tourism Company publishes the room inventory of endorsed lodging as a PDF on tourism.pr.gov. FPR's Visitor Economy Performance model reads it into a table (name, kind, region, municipio, rooms), and visitor_economy.py reads that table from the model in Microsoft Fabric.",
+  "cadence": "The Tourism Company replaces the PDF from time to time; the model keeps the month of its copy (snapshot).",
+  "used_for": "Section 7 of the Knowledge Area page Visitor economy: endorsed lodging and rooms by municipio, and the list (visitor_lodging.json).",
+  "terms_note": "No license is stated for the inventory. It lists businesses that the Tourism Company endorses, by name; the observatory shows the name, kind, municipio and rooms with credit to the Tourism Company, and no address or contact.",
+  "verified": {
+   "date": "2026-12-02",
+   "status": "link-works-licence-unclear"
+  }
  }
 }

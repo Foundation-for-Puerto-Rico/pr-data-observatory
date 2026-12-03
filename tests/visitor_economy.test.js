@@ -1,0 +1,99 @@
+// The Visitor economy page (visitor-economy.html, js/visitor_economy.js): its arithmetic, and that the page and the data agree.
+//   node --test tests/visitor_economy.test.js
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const SITE = path.join(__dirname, '..', 'site');
+require(path.join(SITE, 'js', 'visitor_economy.js'));
+require(path.join(SITE, 'js', 'visitor_places.js'));
+const V = globalThis.VisitorEconomy, P = globalThis.VisitorPlaces;
+const D = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_economy.json'), 'utf8'));
+const html = fs.readFileSync(path.join(SITE, 'visitor-economy.html'), 'utf8');
+
+test('compact figures', () => {
+  assert.strictEqual(V.compact(7816819723, true), '$7.82 B');
+  assert.strictEqual(V.compact(410543631, true), '$411 M');
+  assert.strictEqual(V.compact(5655095), '5.66 M');
+  assert.strictEqual(V.compact(27951231), '28.0 M');
+  assert.strictEqual(V.compact(312292), '312 K');
+  assert.strictEqual(V.compact(499.17, true), '$499.17');
+  assert.strictEqual(V.compact(null), '—');
+});
+
+test('change, shares and the projection', () => {
+  assert.ok(Math.abs(V.change(100, 103) - 0.03) < 1e-12);
+  assert.strictEqual(V.change(0, 5), null);
+  assert.strictEqual(V.change(null, 5), null);
+  assert.strictEqual(V.signed(0.032), '+3.2%');
+  assert.strictEqual(V.signed(-0.015), '−1.5%');
+  const p = V.project(2026, 100, 0.1, 2028);
+  assert.deepStrictEqual(p.map(r => r[0]), [2027, 2028]);
+  assert.ok(Math.abs(p[1][1] - 121) < 1e-9);
+  const cube = { categories: ['A', 'B', 'CRUISE', 'TOTAL'], values: { 2026: { m: { A: 60, B: 20, CRUISE: 20, TOTAL: 80 }, visitor_spend_total: { A: 900, CRUISE: 100, TOTAL: 1000 }, total_unique_visitor_nights: { TOTAL: 9 } } } };
+  assert.deepStrictEqual(V.shares(cube, '2026', 'm').map(r => [r[0], r[2]]), [['A', 0.6], ['B', 0.2], ['CRUISE', 0.2]], 'shares are of the groups shown, which add to 1');
+  assert.deepStrictEqual(V.shares(cube, '2026', 'm', { CRUISE: 1 }).map(r => [r[0], r[2]]), [['A', 0.75], ['B', 0.25]]);
+  assert.strictEqual(V.daily(cube, '2026'), 100, 'spending without cruise passengers, over visitor nights');
+  assert.deepStrictEqual(V.niceTop(6.6e6), { top: 8e6, step: 2e6 });
+});
+
+test('the data file: lodging types add to the total, and every group and figure has a name', () => {
+  const known = new Set(V.METRIC.flatMap(g => g[1].map(m => m[0])));
+  for (const cube of [D.annual, D.region]) {
+    for (const y of cube.years) {
+      const s = cube.values[y].visitor_spend_total, parts = Object.keys(s).filter(k => k !== 'TOTAL').reduce((a, k) => a + s[k], 0);
+      assert.ok(Math.abs(parts - s.TOTAL) <= 0.005 * s.TOTAL, `${y}: ${parts} vs ${s.TOTAL}`);
+      const sh = V.shares(cube, String(y), 'visitor_spend_total').reduce((a, r) => a + r[2], 0);
+      assert.ok(Math.abs(sh - 1) < 1e-9);
+      for (const m of Object.keys(cube.values[y])) assert.ok(known.has(m), m);
+    }
+    for (const c of cube.categories) assert.ok(V.CAT[c], c);
+  }
+  assert.ok(D.trend.growth_visitors.length && D.trend.growth_spend.length);
+  assert.strictEqual(D.trend.base[0], D.annual.years[D.annual.years.length - 1], 'the projection starts at the latest year of the model');
+});
+
+test('air arrivals: one airport, all airports, and twelve months', () => {
+  const A = { months: Array.from({ length: 14 }, (_, i) => 'm' + i), airports: ['SJU', 'VQS'],
+    arrivals: { SJU: { MCO: [[0, 10], [13, 30]], OTHER: [[13, 5]] }, VQS: { PR: [[13, 7]], STX: [[13, 2]] } }, seats: { SJU: new Array(14).fill(1), VQS: new Array(14).fill(1) } };
+  assert.deepStrictEqual(P.arrivals(A, 'SJU').total[13], 35);
+  assert.deepStrictEqual(Object.keys(P.arrivals(A, 'VQS').by), ['PR', 'STX']);
+  const all = P.arrivals(A, 'ALL');
+  assert.strictEqual(all.total[13], 37, 'flights within Puerto Rico are not arrivals to the island');
+  assert.ok(!('PR' in all.by));
+  assert.strictEqual(P.year12([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5], 12), 16);
+  assert.strictEqual(P.year12([1, 2, 3], 2), null);
+  const air = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_air.json'), 'utf8'));
+  for (const a of air.airports) assert.ok(P.AIRPORT[a], a);
+  for (const o of new Set(air.airports.flatMap(a => Object.keys(air.arrivals[a])))) assert.ok(o === 'OTHER' || o === 'PR' || P.CITY[o], 'no name for the origin ' + o);
+  const n = air.months.length - 1, t = P.arrivals(air, 'ALL').total;
+  assert.ok(P.year12(t, n) > 3e6, 'more than three million passengers land in a year');
+});
+
+test('places to stay by municipio', () => {
+  const L = { endorsed: [{ n: 'a', g: '1', m: 'Uno', rooms: 10 }, { n: 'b', g: '1', m: 'Uno', rooms: 5 }, { n: 'c', g: '2', m: 'Dos', rooms: 40 }], non_endorsed: [{ n: 'd', g: '1', m: 'Uno' }, { n: 'e', g: '3', m: 'Tres' }, { n: 'f', g: null, m: '' }] };
+  assert.deepStrictEqual(P.byMunicipio(L), [{ g: '2', m: 'Dos', e: 1, rooms: 40, n: 0 }, { g: '1', m: 'Uno', e: 2, rooms: 15, n: 1 }, { g: '3', m: 'Tres', e: 0, rooms: 0, n: 1 }]);
+  const lod = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_lodging.json'), 'utf8'));
+  const M = P.byMunicipio(lod);
+  assert.strictEqual(M.reduce((s, r) => s + r.rooms, 0), lod.endorsed.reduce((s, r) => s + r.rooms, 0));
+  assert.strictEqual(M.reduce((s, r) => s + r.n, 0), lod.non_endorsed.filter(r => r.g).length);
+  assert.ok(M.every(r => /^72\d{3}$/.test(r.g)));
+});
+
+test('daily spending by category adds to its total', () => {
+  const sp = D.spend, k = sp.years.length - 1;
+  assert.ok(Math.abs(sp.categories.reduce((s, c) => s + c.daily[k], 0) - sp.total[k]) < 0.01 * sp.total[k]);
+  assert.ok(Math.abs(sp.total[k] - V.daily(D.annual, String(sp.years[k]))) < 1, 'the same figure as the headline tile');
+});
+
+test('the page: its containers, and GDP and GNI shown from the data', () => {
+  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veSpendKey', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: the script shows the section when the data file carries it');
+  assert.match(html, /<a href="#gdp" hidden>/);
+  assert.deepStrictEqual(D.held, [], 'the model team cleared GDP and GNI on 2026-12-02');
+  assert.ok(D.gdp_gni.summary.gdp[1] > 1e9 && D.gdp_gni.summary.gni[1][0] <= D.gdp_gni.summary.gni[1][1]);
+  for (const r of D.gdp_gni.by_type) assert.ok(r.gdp <= r.spend && r.gni[1] <= r.gdp + 1, r.name);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /Xotelo|RapidAPI/i, 'the page names no collection service');
+});

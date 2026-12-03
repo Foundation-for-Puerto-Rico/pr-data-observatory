@@ -533,6 +533,19 @@ def a_treach(name, doc, t):
         rows([dict(zip(cols, r)) for r in doc.get(table) or []], t, table)
 
 
+def a_reach15(name, doc, t):
+    """reach15.json (reach15.py): one record for each hop of the timetable window (from and to stop, departure, arrival, trip), each stop (a vertex) and each
+    footpath between two stops. The operators and the metro systems are summaries of these hops; the metro outline is a drawing aid."""
+    for c in doc.get("connections") or []:
+        t.row("connections", dict(zip(("from", "to", "dep", "arr", "trip"), c)))
+    t.geometry = True
+    for s in doc.get("stops") or []:
+        t.row("stops", {"stop": 1})
+        t.vertices += 1
+    for f in doc.get("footpaths") or []:
+        t.row("footpaths", dict(zip(("a", "b", "seconds"), f)))
+
+
 def a_energy(name, doc, t):
     """energy.json (energy_series.py): one record for each month since 2010 (production by source, rooftop solar, the RPS share), one for each municipio
     (batteries, sales, smart meters), one for each LUMA commercial district, one for each month of SAIDI and of the price. Totals and the flood figures are
@@ -555,14 +568,14 @@ SERIES = {"acs_barrio.json", "acs_blockgroup.json", "acs_tract.json", "bridges_s
           "conditions_series.json", "economy_series.json", "education_series.json", "environment_series.json", "facility_series.json", "gateway_series.json",
           "hazard_series.json", "health_series.json", "housing_series.json", "infrastructure_series.json", "infrastructure_barrio.json", "energy_series.json", "energy_barrio.json", "labor_sex_series.json", "landslide_barrio.json", "landslide_series.json", "heat_barrio.json", "heat_series.json", "vegetation_barrio.json", "vegetation_series.json", "buildings_barrio.json", "buildings_series.json", "fires_series.json", "night_heat_barrio.json", "night_heat_series.json", "climb_barrio.json", "climb_series.json", "slope_barrio.json", "slope_series.json", "nightlights_barrio.json", "nightlights_series.json", "broadband_barrio.json", "broadband_series.json",
           "medicare_series.json", "nonprofit_series.json", "agriculture_series.json", "population_age.json", "population_series.json", "commuting_series.json", "svi_series.json", "svi_tract.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "storm_recovery_barrio.json", "essentials_series.json", "essentials_barrio.json", "cutoff_series.json", "cutoff_barrio.json", "jobs_reach_series.json", "netmig_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "heart_stroke_series.json", "deaths_cause_series.json", "facility_exposure_series.json", "wcrp_rvi_barrio.json"}
-SPECIAL = {"places.json": a_places, "health_conditions.json": lambda n, d, t: rows(d["indicators"], t, "indicators"), "cancer_types.json": lambda n, d, t: rows(d["types"], t, "types of cancer"), "upstream.json": lambda n, d, t: rows(d["sites"], t, "sites"), "facility_hazards.json": lambda n, d, t: rows([{"layer": k, "point": p, "hz": c} for k, m in d["layers"].items() for p, c in m.items()], t, "flagged points"), "transport.json": lambda n, d, t: rows(d, t, "stops"), "hurricanes.json": a_hurricanes,
+SPECIAL = {"places.json": a_places, "visitor_air.json": lambda n, d, t: rows([{"airport": a, "origin": o, "month": m, "passengers": v} for a, x in d["arrivals"].items() for o, c in x.items() for m, v in c], t, "airport, origin and month"), "visitor_lodging.json": lambda n, d, t: rows(d["endorsed"] + d["non_endorsed"], t, "places to stay"), "visitor_economy.json": lambda n, d, t: rows([{"year": y, "metric": m, "group": c, "value": v} for cube in (d["annual"], d["region"]) for y, ms in cube["values"].items() for m, cs in ms.items() for c, v in cs.items()], t, "figures of the model"), "health_conditions.json": lambda n, d, t: rows(d["indicators"], t, "indicators"), "cancer_types.json": lambda n, d, t: rows(d["types"], t, "types of cancer"), "upstream.json": lambda n, d, t: rows(d["sites"], t, "sites"), "facility_hazards.json": lambda n, d, t: rows([{"layer": k, "point": p, "hz": c} for k, m in d["layers"].items() for p, c in m.items()], t, "flagged points"), "transport.json": lambda n, d, t: rows(d, t, "stops"), "hurricanes.json": a_hurricanes,
            "municipalities.json": lambda n, d, t: keyed_rows(d, t, "municipios"), "population_blocks.json": a_population_blocks,
            "transit_supply.json": a_transit_supply, "trips.json": a_trips, "trips_sa.json": a_trips, "trips_su.json": a_trips, "operators.json": a_operators,
            "geo/crosswalk.json": a_crosswalk, "housing.json": a_housing, "landuse_summary.json": a_landuse_summary, "place_access.json": a_place_access,
            "wcrp_social.json": a_wcrp_social, "wcrp_rvi_inputs.json": a_columns, "exposure_municipio.json": a_columns, "exposure_barrio.json": a_columns,
            "exposure_tract.json": a_columns, "route_compare.json": a_route_compare, "gii_profile.json": a_gii_profile,
            "gii_changes.json": a_gii_changes, "women_labor.json": a_women_labor, "geo/regions.json": a_regions,
-           "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
+           "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 
 

@@ -97,6 +97,13 @@
       "datasets": ["inflation"], "related": ["women", "gii"], "reviewer": []
     },
     {
+      "id": "visitoreconomy", "label": { "en": "Visitor economy", "es": "Economía del visitante" }, "icon": "luggage", "page": "visitor-economy.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Puerto Rico's visitor economy", "es": "La economía del visitante en Puerto Rico" },
+      "kind": "analysis", "domains": ["economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "How many visitors come to Puerto Rico, where they stay, what they spend in a day and in a year, and the jobs that spending supports, for the island and for the East region. Also the passengers arriving by air each month by airport and origin, and the places to stay by municipio. From Foundation for Puerto Rico's Visitor Economy Performance model, updated every month.", "es": "Cuántos visitantes llegan a Puerto Rico, dónde se alojan, cuánto gastan en un día y en un año, y los empleos que ese gasto sostiene, para la isla y para la región Este. También los pasajeros que llegan por aire cada mes según el aeropuerto y el origen, y las hospederías por municipio. Del modelo de Desempeño de la Economía del Visitante de Foundation for Puerto Rico, que se actualiza cada mes." },
+      "datasets": ["visitor_economy", "visitor_air", "visitor_lodging"], "related": ["inflation", "women"], "reviewer": []
+    },
+    {
       "id": "healthconditions", "label": { "en": "Health conditions", "es": "Condiciones de salud" }, "icon": "monitor_heart", "page": "health-conditions.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Health conditions in Puerto Rico", "es": "Condiciones de salud en Puerto Rico" },
       "kind": "analysis", "domains": ["health"], "audience": "public", "updated": "2026-12", "cite": "#sources",
@@ -144,6 +151,13 @@
       "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-11", "cite": "#sources",
       "summary": { "en": "Which of the 901 barrios have a bus, train or ferry stop with a current timetable, which have only público routes, ended timetables or stops mapped by volunteers, and which have nothing on file, with the barrios a route crosses with no stop, the residents and the households with no vehicle.", "es": "Cuáles de los 901 barrios tienen una parada de guagua, tren o lancha con horario vigente, cuáles solo tienen rutas de públicos, horarios vencidos o paradas cartografiadas por voluntarios y cuáles no tienen nada en las listas, con los barrios que una ruta cruza sin parada, los residentes y los hogares sin vehículo." },
       "datasets": ["transit_reach", "barrios", "publicos"], "related": ["tlinks", "routes"], "reviewer": ["leadership", "compliance"]
+    },
+    {
+      "id": "reach", "label": { "en": "15 minutes from here", "es": "A 15 minutos de aquí" }, "icon": "timer", "page": "reach-15.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "The same point, 15 minutes, six ways to get around", "es": "El mismo punto, 15 minutos, seis maneras de moverse" },
+      "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "From any point of the San Juan metro area, the streets reached in 15 minutes on a weekday at 5:00 p.m. walking, by public transit (the current ATI and municipal timetables), by e-scooter, by bicycle and by car. The bicycle, e-scooter and rush-hour speeds are estimates borrowed from Vienna.", "es": "Desde cualquier punto del área metropolitana de San Juan, las calles que se alcanzan en 15 minutos un día laborable a las 5:00 p. m. a pie, en transporte colectivo (los horarios vigentes de la ATI y de los municipios), en e-scooter, en bicicleta y en carro. Las velocidades de bicicleta, e-scooter y hora pico son estimados tomados de Viena." },
+      "datasets": ["reach15", "roads"], "related": ["treach", "tlinks"], "reviewer": ["leadership"]
     }
   ]
 }

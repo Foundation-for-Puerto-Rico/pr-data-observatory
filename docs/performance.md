@@ -129,7 +129,7 @@ The map's startup scripts were at 249.1 of their 250 KB and `catalog.json` at 20
 
 The area profile's Spanish bundle is smaller too (50.0 to 43.6 KB): it shared the scopes whose strings moved. The 3D view, Housing and the dictionary change by 0.2 to 0.5 KB (`common.js`, `i18n.js`, the dictionary's text about these files).
 
-**Size tests** (`tests/test_catalog.py`): `catalog.json` at most 32 KB (10 KB compressed) and with no index; `catalog_index.json` at most 256 KB (40 KB compressed); `catalog_es.json` at most 160 KB (44 KB compressed since 2026-11-18, when the degrees entries took it to 40.1 KB). Each has room for a few hundred more entries.
+**Size tests** (`tests/test_catalog.py`): `catalog.json` at most 34 KB (10 KB compressed) and with no index (32 KB until 2026-12-02, when the 15-minute reach page and its data file took it to 32.1 KB); `catalog_index.json` at most 256 KB (40 KB compressed); `catalog_es.json` at most 160 KB (44 KB compressed since 2026-11-18, when the degrees entries took it to 40.1 KB). Each has room for a few hundred more entries.
 
 **Slow 4G** (`throttle.js`, two runs each, pages in Spanish):
 

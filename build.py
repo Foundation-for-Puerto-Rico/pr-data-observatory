@@ -51,6 +51,7 @@ import women_labor
 import public_money_need
 import inflation
 import health_conditions
+import visitor_economy
 import cancer_types
 import ogp_budget
 import pica
@@ -78,6 +79,7 @@ import crashes
 import transport_inventories
 import transit_links
 import transit_reach
+import reach15
 import river_gauges
 import groundwater
 import rain_gauges
@@ -759,6 +761,7 @@ def main():
     svi.build(args.refresh)   # CDC/ATSDR Social Vulnerability Index 2022 for the municipios and the census tracts (docs/svi.md)
     facility_exposure.build(args.refresh)   # public facilities, students and main roads inside FEMA's 1% flood area, by municipio (needs flood.geojson, the facility layers and traffic_roads.geojson; docs/facility-exposure.md)
     exposure.build(refresh=args.refresh)   # residents and housing units exposed to flood, sea level rise and protected land and near transit, by municipio, barrio and tract (needs flood.geojson, protected.geojson, transport.json, operators.json and the crosswalk, all written above)
+    reach15.main([])   # the 5:00 to 5:15 p.m. weekday timetable and the metro outline of reach-15.html (needs trips.json, transport.json, operators.json and municipios.geojson)
     transit_reach.main([])   # the class of each barrio by the transit inside it, for transit-reach.html (needs exposure_barrio.json, written above, and acs_barrio.json, transport.json, operators.json, transit_routes.geojson and publicos.geojson)
     watersheds.build(args.refresh)   # subwatersheds, streams and the catchments of What drains here (USGS WBD and NHDPlus HR; docs/watersheds.md)
     upstream.build()   # what lies upstream of each reservoir and river gauge, from catchments.geojson and cache/upstream (python upstream.py --refresh fills it; docs/upstream.md)
@@ -807,6 +810,7 @@ def main():
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
+    visitor_economy.main([])   # results of FPR's Visitor Economy Performance model, read from Microsoft Fabric; keeps the file it has when there is no sign-in (docs/visitor-economy.md)
     inflation.write(args.refresh)   # consumer prices in Puerto Rico (DTRH) and the US (BLS), the five-year projection and its backtest, household income (ACS 1-year), Social Security adjustments (inflation.json, the Knowledge Area page's file; decision 95)
     small_area.build(args.refresh)       # the Population domain's municipal series and the survey estimates for barrios, census tracts and block groups (needs the crosswalk written by geo.build above; docs/small-area.md)
     _, dict_problems, _ = dictionary.build()   # data dictionary page; warns about published fields no entry documents
