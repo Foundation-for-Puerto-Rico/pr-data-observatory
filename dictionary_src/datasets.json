@@ -6970,6 +6970,36 @@
    "note": "The data of the Knowledge Area page visitor-economy.html, which loads it (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Results of FPR's Visitor Economy Performance model, read from Microsoft Fabric: for each year and lodging type (hotels and endorsed lodging, non-endorsed lodging, short-term rentals, stays with family or friends, cruise passengers), visitors, nights, rates, spending per visitor per day and spending in the year, for Puerto Rico and for the East region; overnight visitors and spending by year from 2014 with the growth rates of the projection; and the workers supported by what visitors spend on. Estimates, with the latest year a projection. Also the contribution to GDP and to GNI by lodging type, cleared by the model team on 2026-12-02. Only results: no input of the model is in the file."
   },
   {
+   "id": "visitor_regions",
+   "file": "visitor_regions.json",
+   "title": {
+    "en": "Puerto Rico's visitor economy by tourism region: visitors, nights and spending by lodging type, 2024 to 2026 (FPR model, first estimate)",
+    "es": "La economía del visitante de Puerto Rico por región turística: visitantes, noches y gasto por tipo de alojamiento, de 2024 a 2026 (modelo de FPR, primer estimado)"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "region",
+    "key": "ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2024,
+    "last": 2026,
+    "years_path": "years"
+   },
+   "sources": [
+    "fpr_vep",
+    "acs5"
+   ],
+   "licence_class": "own",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Section 4 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 117; docs/visitor-economy.md). A first estimate by FPR's Visitor Economy Performance model (notebook 16_ve_regions, table ve_regions_yoy): the island's figures of each lodging type split among the seven tourism regions by one measure of each region's size. Endorsed hotels follow the region's endorsed rooms and non-endorsed lodging its non-endorsed rooms; short-term rentals follow a proxy (seasonal housing units, ACS 2020-2024) and stays with family or friends another (residents, ACS 2020-2024); cruise passengers are all placed in the Metro region; day visitors between regions are not estimated. Every region uses the island's averages (length of stay, people per room, part of non-resident guests, spending per day), so the regions add up to Puerto Rico and visitor_economy.py refuses a file where they do not. The file also carries each region's part of the island by lodging type, its municipios and its outline for the page's map. No input of the model is in the file: no room count of any place."
+  },
+  {
    "id": "visitor_air",
    "file": "visitor_air.json",
    "title": {

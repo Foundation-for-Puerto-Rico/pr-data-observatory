@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="css/public_money.css?v=2">
 <link rel="stylesheet" href="css/urban_heat.css?v=3">
 <link rel="stylesheet" href="css/health_conditions.css?v=2">
-<link rel="stylesheet" href="css/visitor_economy.css?v=3">
+<link rel="stylesheet" href="css/visitor_economy.css?v=4">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=70" data-page="visitoreconomy"></script>
+<script src="js/i18n.js?v=71" data-page="visitoreconomy"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -40,7 +40,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="visitoreconomy"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">Now</a><a href="#trend">Over time</a><a href="#stay">Where they stay</a><a href="#spend">A day's spending</a><a href="#east">East region</a><a href="#jobs">Jobs</a><a href="#air">By air</a><a href="#lodging">Places to stay</a><a href="#gdp" hidden>GDP and GNI</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#now">Now</a><a href="#trend">Over time</a><a href="#stay">Where they stay</a><a href="#spend">A day's spending</a><a href="#regions">By region</a><a href="#jobs">Jobs</a><a href="#air">By air</a><a href="#lodging">Places to stay</a><a href="#gdp" hidden>GDP and GNI</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -96,18 +96,38 @@
     <div class="note caution"><b>How to read the categories.</b> The model prices a basket of things visitors buy, such as a restaurant meal, a tour or a taxi ride, and how likely a visitor is to buy each one. Some prices are observed each month and the others are carried from the year before with inflation, so a change from one year to the next mixes real price changes with a change of method.</div>
   </section>
 
-  <section class="block" id="east">
-    <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>4 · The East region</h2>
-    <p class="pm-p">The same figures for the East, the 15 municipios of the Eastern Region, the only region the model covers so far. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
-    <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
-    <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
-    <div class="ve-grid2">
-      <div class="card ve-card"><h3>Who spends in the East</h3><p class="pm-small">Each group's part of the visitor spending in the East.</p><div id="veRegSplit" data-t="skip"></div></div>
-      <div class="card ve-card"><h3>The East's part of the island, by group</h3><p class="pm-small">Of what each group spends in Puerto Rico, the part spent in the East.</p><div id="veRegShare" data-t="skip"></div></div>
+  <section class="block" id="regions">
+    <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>4 · By tourism region</h2>
+    <p class="pm-p">Puerto Rico's figures, split among the seven tourism regions of the Puerto Rico Tourism Company. For each group of visitors, a region gets a part of the island's figure: its part of the endorsed rooms for hotel guests, its part of the non-endorsed rooms for guests of small inns and, until better data exist, a proxy for short-term rentals and for stays with family or friends. Select a region on the map or in the list to see its profile.</p>
+    <div class="pm-controls" id="vrStat" data-t="skip"></div>
+    <div class="vr-top">
+      <div class="card ve-card vr-map"><h3 id="vrMapTitle" data-t="skip"></h3><div id="vrMap" data-t="skip"></div><p class="vr-legend" id="vrLegend" data-t="skip"></p></div>
+      <div class="card ve-card"><h3>The seven regions, largest first</h3><p class="pm-small">Select a region to see its profile below.</p><div class="vr-rank" id="vrRank" data-t="skip"></div></div>
     </div>
-    <details class="hc-more"><summary>See all the figures of the East</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
-    <div class="note caution"><b>How to read the East.</b> Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group.</div>
-    <p class="pm-small"><a href="profile.html?region=ersv">Open the regional profile of the East: its 15 municipios</a></p>
+    <h3 class="ve-h3 vr-h" id="vrTitle" data-t="skip" aria-live="polite"></h3>
+    <p class="pm-small" id="vrMunis" data-t="skip"></p>
+    <div class="ve-tiles vr-tiles" id="vrTiles" data-t="skip"></div>
+    <div class="card ve-card"><h3>Who spends in the region</h3><p class="pm-small">Each group's part of the visitor spending in the region.</p><div id="vrSplit" data-t="skip"></div></div>
+    <h3 class="ve-h3" style="margin-top:16px">What the estimate rests on</h3>
+    <p class="pm-small">For each group: what it spends in the region, the region's part of what that group spends in Puerto Rico, and the measure the model splits the island's figure by. A proxy takes the place of data that do not exist yet by region.</p>
+    <div class="card pm-tablebox" id="vrBasis" data-t="skip"></div>
+    <details class="hc-more"><summary>See all the figures of the region</summary><div class="card pm-tablebox" id="vrMatrix" data-t="skip"></div></details>
+    <details class="hc-more"><summary>See the seven regions side by side</summary><div class="card pm-tablebox" id="vrAll" data-t="skip"></div></details>
+    <div class="note caution"><b>How to read the regions.</b> This is a first estimate. Every region uses the island's averages: the nights of a stay, the people in a room, the part of the guests who do not live in Puerto Rico and the spending per day of each group. So the average stay and the spending per day differ between regions only because each region has a different mix of groups. The seven regions add up to the figures of Puerto Rico.</div>
+    <div class="note"><b>What the regional figures still lack.</b> Rental nights by municipio. Where visitors who stay with family or friends sleep. Visitors who spend the day in one region and sleep in another. The length of stay, the room rates and the part of non-resident guests of each region. Cruise passengers by port. When one of these arrives, it replaces a proxy or an island average, and the figures of every region change.</div>
+    <details class="hc-more vr-east" id="east"><summary>The East study: the East with its own inputs</summary>
+      <p class="pm-p">A separate study of the East, the 15 municipios of the Eastern Region, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
+      <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
+      <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
+      <div class="ve-grid2">
+        <div class="card ve-card"><h3>Who spends in the East</h3><p class="pm-small">Each group's part of the visitor spending in the East.</p><div id="veRegSplit" data-t="skip"></div></div>
+        <div class="card ve-card"><h3>The East's part of the island, by group</h3><p class="pm-small">Of what each group spends in Puerto Rico, the part spent in the East.</p><div id="veRegShare" data-t="skip"></div></div>
+      </div>
+      <details class="hc-more"><summary>See all the figures of the East</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
+      <div class="note caution"><b>How to read the East.</b> Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group.</div>
+      <p class="pm-small"><a href="profile.html?region=ersv">Open the regional profile of the East: its 15 municipios</a></p>
+      <div class="note"><b>Why the East has two sets of figures.</b> The study gives the East its own length of stay and its own part of non-resident guests, and it counts day visitors. The estimate by region uses the island's averages for every region, so that the regions add up to Puerto Rico, and has no day visitors. Visitor spending is close in the two. The number of visitors is not.</div>
+    </details>
   </section>
 
   <section class="block" id="jobs">
@@ -158,7 +178,7 @@
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>From nights to visitors to spending.</b> For each group the model takes the nights sold or booked, turns them into visitors with the people per room and the length of stay, and multiplies the visitor nights by the spending per visitor per day. Lodging spending is the room rate with fees and taxes, shared among the people in the room.</div>
     <div class="note"><b>The current year.</b> The months already measured are used as they are. For the months still to come, the model takes the same months of the year before and raises them by 3%. Cruise passengers, stays with family or friends and nightly fees use the previous year's figures until new ones arrive. Each monthly update replaces estimated months with measured ones.</div>
-    <div class="note"><b>What is published here.</b> The model's results: totals for Puerto Rico and for the East by year and by group. Two public sources the model reads are shown as well: air passengers, and the Tourism Company's room inventory. The other inputs stay with FPR: the rates of each hotel, the rental market figures and the hotel demand files are licensed or collected under terms that do not allow republishing them, so none of them is on this site.</div>
+    <div class="note"><b>What is published here.</b> The model's results: totals for Puerto Rico, for each tourism region and for the East study, by year and by group. Two public sources the model reads are shown as well: air passengers, and the Tourism Company's room inventory. The other inputs stay with FPR: the rates of each hotel, the rental market figures and the hotel demand files are licensed or collected under terms that do not allow republishing them, so none of them is on this site.</div>
     <div class="note"><b>Endorsed and non-endorsed lodging.</b> Endorsed lodging is in the Puerto Rico Tourism Company's room inventory: hotels, paradores, guest houses and similar properties. Non-endorsed lodging is small inns and hotels outside that list.</div>
   </section>
 
@@ -168,15 +188,17 @@
     <div class="note"><b>What the model reads.</b> Hotel demand and rates from Discover Puerto Rico; short-term rental demand from AirDNA through Discover Puerto Rico; advertised room rates collected for FPR; the Puerto Rico Tourism Company's room inventory; air passengers from the US Bureau of Transportation Statistics; sales, payroll and workers by industry from the US Census Bureau's 2022 Economic Census of Island Areas; and, up to 2023, visitor spending from Tourism Economics.</div>
     <div class="note"><b>US Bureau of Transportation Statistics.</b> Air Carrier Statistics (Form 41 Traffic), T-100 segment data, for section 6: passengers and seats by month, origin and destination airport. US Government work, public domain.</div>
     <div class="note"><b>Puerto Rico Tourism Company.</b> Room inventory of endorsed lodging (tourism.pr.gov), for section 7. The Tourism Company states no license for it; the names, municipios and room counts are shown with credit to it.</div>
-    <div class="note"><b>Data and method.</b> The data files are data/visitor_economy.json, data/visitor_air.json and data/visitor_lodging.json. How they are read from the model, and what is left out, is in docs/visitor-economy.md of the project repository.</div>
+    <div class="note"><b>US Census Bureau.</b> American Community Survey, 5-year estimates for 2020 to 2024: seasonal housing units and residents by municipio. The model uses them in section 4 as proxies to split short-term rentals and stays with family or friends among the regions. US Government work, public domain.</div>
+    <div class="note"><b>Data and method.</b> The data files are data/visitor_economy.json, data/visitor_regions.json, data/visitor_air.json and data/visitor_lodging.json. How they are read from the model, and what is left out, is in docs/visitor-economy.md of the project repository.</div>
     <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12 (draft). Data: FPR Visitor Economy Performance model; US Bureau of Transportation Statistics; Puerto Rico Tourism Company.</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v=39"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
-<script src="js/visitor_economy.js?v=3"></script>
+<script src="js/visitor_economy.js?v=4"></script>
 <script src="js/visitor_places.js?v=1"></script>
+<script src="js/visitor_regions.js?v=1"></script>
 <script src="js/chatboot.js?v=65"></script>
 </body>
 </html>

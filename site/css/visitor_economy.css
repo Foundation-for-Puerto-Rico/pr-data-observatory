@@ -128,7 +128,43 @@ html[data-theme=dark] .vt-legend i.b.p { background:color-mix(in srgb, var(--vt-
 .ve-matrix td.tot, .ve-matrix th.tot { font-weight:700; border-left:2px solid var(--ws-n-line); }
 .ve-matrix td.na { color:var(--color-text-muted); }
 
-#veMatrix, #veRegMatrix, #veJobs { max-height:none; }
+#veMatrix, #veRegMatrix, #veJobs, #vrBasis, #vrMatrix, #vrAll { max-height:none; }
+/* 4 by tourism region: the map, the regions in order, and what each part of the estimate rests on. The map's shades are the site's blue ramp, light to dark. */
+.vr-top { display:grid; grid-template-columns:minmax(0, 3fr) minmax(270px, 2fr); gap:12px; align-items:start; margin:10px 0 18px; }
+.vr-map svg { display:block; width:100%; height:auto; }
+.vr-reg { stroke:var(--color-surface); stroke-width:3; stroke-linejoin:round; cursor:pointer; outline:none; }
+.vr-reg:hover { filter:brightness(.93); }
+.vr-reg:focus-visible { stroke:var(--color-text); stroke-width:6; }
+.vr-sel { fill:none; stroke:var(--color-text); stroke-width:7; stroke-linejoin:round; pointer-events:none; }
+.vr-lab { font-size:36px; fill:#1d2433; pointer-events:none; paint-order:stroke; stroke:rgba(255,255,255,.85); stroke-width:10px; stroke-linejoin:round; font-variant-numeric:tabular-nums; }
+.vr-lab .n { font-weight:700; }
+.vr-legend { display:flex; align-items:center; justify-content:center; gap:8px; margin:8px 0 0; font-size:12.5px; color:var(--color-text-muted); font-variant-numeric:tabular-nums; }
+.vr-legend .sw { display:inline-flex; border-radius:3px; overflow:hidden; }
+.vr-legend .sw i { display:block; width:26px; height:10px; }
+.vr-rank { display:flex; flex-direction:column; gap:3px; }
+.vr-row { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:3px 10px; align-items:baseline; width:100%; text-align:left; font:inherit; font-size:13.5px; padding:7px 10px; border:1px solid transparent; border-radius:8px; background:none; color:var(--ws-n-ink); cursor:pointer; min-height:44px; }
+.vr-row:hover { background:var(--ws-n-paper); }
+.vr-row[aria-pressed="true"] { border-color:var(--color-text); background:var(--ws-n-paper); font-weight:600; }
+.vr-row:focus-visible { outline:2px solid var(--color-accent); outline-offset:1px; }
+.vr-row .n { min-width:0; }
+.vr-row .n i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px; border:1px solid var(--ws-n-line); }
+.vr-row .x { font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+.vr-row .x small { font-weight:400; font-size:12.5px; color:var(--color-text-muted); margin-left:8px; }
+.vr-row .t { grid-column:1 / -1; height:5px; border-radius:3px; background:var(--ws-n-line2); }
+.vr-row .t i { display:block; height:100%; border-radius:3px; background:var(--ve-ink); }
+.vr-h { margin-top:6px; font-size:17px; }
+.vr-tiles { grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+.vr-chip { display:inline-block; font-size:12px; font-weight:600; padding:2px 9px; border-radius:999px; border:1px solid var(--ws-n-line); white-space:nowrap; color:var(--ws-n-ink); }
+.vr-chip.m { background:color-mix(in srgb, var(--ve-3) 20%, transparent); border-color:var(--ve-3); }
+.vr-chip.p { background:color-mix(in srgb, var(--ve-4) 22%, transparent); border-color:var(--ve-4); border-style:dashed; }
+.vr-chip.a { background:color-mix(in srgb, var(--ve-2) 16%, transparent); border-color:var(--ve-2); border-style:dashed; }
+.vr-chip.x { border-style:dotted; border-color:var(--color-text-muted); color:var(--color-text-muted); }
+.vr-basis td { vertical-align:middle; } .vr-basis td.na { color:var(--color-text-muted); }
+.vr-basis td:nth-child(4) { min-width:220px; font-size:13px; }
+.vr-all th[scope="row"] { font-weight:400; min-width:180px; } .vr-all td.num { white-space:nowrap; }
+.vr-all tr.sel > * { background:color-mix(in srgb, var(--ramp-4) 14%, transparent); font-weight:600; }
+.vr-all tfoot th, .vr-all tfoot td { font-weight:700; border-top:2px solid var(--ws-n-line); }
+details.vr-east { margin-top:14px; } details.vr-east > summary { font-weight:600; }
 /* jobs */
 .ve-jobs th[scope="row"] { font-weight:600; min-width:170px; }
 .ve-jobs td.barc { min-width:150px; width:24%; }
@@ -149,6 +185,7 @@ html[data-theme=dark] .vt-legend i.b.p { background:color-mix(in srgb, var(--vt-
 .ve-range .lab { font-size:13px; fill:var(--ws-n-ink); }
 .ve-range .val { font-size:12px; fill:var(--ws-n-ink); font-weight:600; }
 .ve-range .tick { font-size:12px; fill:var(--color-text-muted); }
+@media (max-width: 760px) { .vr-top { grid-template-columns:minmax(0, 1fr); } .vr-lab { display:none; } }
 @media (max-width: 640px) {
   .ve-rows { grid-template-columns:minmax(0, 1fr) auto; }
   .ve-rows .t { grid-column:1 / -1; order:3; }

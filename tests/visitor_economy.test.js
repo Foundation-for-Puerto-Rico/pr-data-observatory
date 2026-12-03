@@ -7,7 +7,8 @@ const path = require('node:path');
 const SITE = path.join(__dirname, '..', 'site');
 require(path.join(SITE, 'js', 'visitor_economy.js'));
 require(path.join(SITE, 'js', 'visitor_places.js'));
-const V = globalThis.VisitorEconomy, P = globalThis.VisitorPlaces;
+require(path.join(SITE, 'js', 'visitor_regions.js'));
+const V = globalThis.VisitorEconomy, P = globalThis.VisitorPlaces, G = globalThis.VisitorRegions;
 const D = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_economy.json'), 'utf8'));
 const html = fs.readFileSync(path.join(SITE, 'visitor-economy.html'), 'utf8');
 
@@ -106,7 +107,42 @@ test('daily spending by category adds to its total', () => {
   assert.ok(Math.abs(sp.total[k] - V.daily(D.annual, String(sp.years[k]))) < 1, 'the same figure as the headline tile');
 });
 
+test('regions: statistics, order, shades and the island they add up to', () => {
+  const mk = (sp, cruise, vis, n) => ({ 2026: { visitor_spend_total: { HOTEL_END: sp - cruise, CRUISE: cruise, TOTAL: sp }, unique_visitors: { TOTAL: vis }, total_unique_visitor_nights: { TOTAL: n } } });
+  const R = { categories: ['HOTEL_END', 'CRUISE', 'TOTAL'], kind: { 2026: 'projected' }, regions: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], values: { a: mk(700, 100, 60, 300), b: mk(200, 0, 30, 100), c: mk(100, 0, 10, 100) } };
+  assert.strictEqual(G.stat(R, 'a', '2026', 'spend'), 700);
+  assert.strictEqual(G.stat(R, 'a', '2026', 'stay'), 5, 'visitor nights over visitors');
+  assert.strictEqual(G.stat(R, 'a', '2026', 'day'), 2, 'spending without cruise passengers, over visitor nights');
+  assert.strictEqual(G.stat(R, 'a', '2025', 'spend'), null);
+  assert.strictEqual(G.island(R, '2026', 'spend'), 1000);
+  assert.strictEqual(G.island(R, '2026', 'stay'), 5, 'the ratio of the sums, not the average of the regions');
+  assert.strictEqual(G.island(R, '2026', 'day'), 900 / 500);
+  const rk = G.ranked(R, '2026', 'spend');
+  assert.deepStrictEqual(rk.map(r => [r.id, r.share, r.cls]), [['a', 0.7, 5], ['b', 0.2, 1], ['c', 0.1, 0]], 'an amount: shares of the island, and a scale that starts at zero');
+  const rs = G.ranked(R, '2026', 'stay');
+  assert.deepStrictEqual(rs.map(r => [r.id, r.share, r.cls]), [['c', null, 5], ['a', null, 1], ['b', null, 0]], 'a ratio: no share, and a scale from the lowest region');
+  assert.deepStrictEqual(G.parts(R, 'a', '2026'), [['HOTEL_END', 600 / 900, 600], ['CRUISE', 1, 100]]);
+});
+
+test('the regional file: seven regions that add up to Puerto Rico, each with what its estimate rests on', () => {
+  const R = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'visitor_regions.json'), 'utf8'));
+  assert.strictEqual(R.regions.length, 7);
+  for (const y of R.years) {
+    for (const [key, metric] of [['spend', 'visitor_spend_total'], ['visitors', 'unique_visitors'], ['nights', 'total_unique_visitor_nights']])
+      assert.ok(Math.abs(G.island(R, String(y), key) - D.annual.values[y][metric].TOTAL) <= 10, `${y} ${key}: the regions add up to the island`);
+    assert.ok(Math.abs(G.island(R, String(y), 'day') - V.daily(D.annual, String(y))) < 0.01, 'the same spending per day as the headline tile');
+    assert.strictEqual(G.ranked(R, String(y), 'spend').reduce((s, r) => s + r.share, 0).toFixed(6), '1.000000');
+  }
+  for (const c of R.categories) if (c !== 'TOTAL') assert.ok(G.BASIS[c] && V.CAT[c], c + ': a group on the page says what its split rests on');
+  const cruise = G.parts(R, 'reg-capital', String(R.years[0])).find(p => p[0] === 'CRUISE');
+  assert.strictEqual(cruise[1], 1, 'cruise passengers are all placed in the Metro region');
+  for (const r of R.regions) assert.ok(r.d && r.at.length === 2 && r.municipios.length && r.plain && r.name, r.id);
+});
+
 test('the page: its containers, and GDP and GNI shown from the data', () => {
+  for (const id of ['regions', 'vrStat', 'vrMapTitle', 'vrMap', 'vrLegend', 'vrRank', 'vrTitle', 'vrMunis', 'vrTiles', 'vrSplit', 'vrBasis', 'vrMatrix', 'vrAll', 'east'])
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  assert.match(html, /<script src="js\/visitor_regions\.js\?v=\d+"><\/script>/);
   for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veSpendKey', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: the script shows the section when the data file carries it');
