@@ -178,10 +178,8 @@
 
   /* ---- 2 one year, by where visitors stay ---- */
   function split(cube, year, metric, money, skip) {
-    const s = shares(cube, year, metric, skip);
-    return `<div class="ve-split" role="img" aria-label="${esc(s.map(r => T(CAT[r[0]]) + ' ' + pct(r[2], 0)).join(', '))}">${s.map(([c, v, sh]) =>
-      `<span class="ve-c${COLOR[c]}${COLOR[c] === 4 || COLOR[c] === 3 || COLOR[c] === 5 ? ' dk' : ''}" style="flex:${Math.max(sh, .004).toFixed(4)}" data-tip="${esc(`<b>${T(CAT[c])}</b><span>${compact(v, money)}<i>${pct(sh)}</i></span>`)}">${sh >= .07 ? pct(sh, 0) : ''}</span>`).join('')}</div>
-      <ul class="ve-legend">${s.map(([c, v, sh]) => `<li class="ve-c${COLOR[c]}"><i></i><span>${esc(T(CAT[c]))}</span><b>${compact(v, money)} · ${pct(sh, 0)}</b></li>`).join('')}</ul>`;
+    const s = shares(cube, year, metric, skip), top = Math.max(...s.map(r => r[2] || 0)) || 1;
+    return `<ul class="ve-shares">${s.map(([c, v, sh]) => `<li class="ve-c${COLOR[c]}"><span class="n">${esc(T(CAT[c]))}</span><span class="t" aria-hidden="true"><i style="width:${Math.max(sh / top * 100, .6).toFixed(1)}%"></i></span><span class="x">${compact(v, money)}</span><b>${pct(sh, 0)}</b></li>`).join('')}</ul>`;
   }
   function dailyRows(cube, year) {
     const v = cube.values[year] || {}, tot = v.total_daily_spend || {}, lod = v.lodging_daily_spend || {}, oth = v.non_lodging_daily_spend || {};
