@@ -1030,6 +1030,35 @@
         }
       }
     },
+    "reach": {
+      "file": "reach-15.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "reach15",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "reach15.js",
+        "reach15_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [

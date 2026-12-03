@@ -6601,6 +6601,37 @@
    "note": "The data of the Knowledge Area page transit-reach.html. barrios: the 901 barrios (barrio_fields: geoid, name, municipio GEOID, cls 3 a stop with a current timetable / 2 only a stop whose timetable has ended, a stop mapped in OpenStreetMap or a público route of the 2020 list / 1 nothing on file, passes (a route with a current timetable crosses the barrio with no stop), the counts of current, expired and OpenStreetMap stops and of público routes, 2020 residents, residents within 400 m of a current stop (exposure_barrio.json), households, the percent of households with no vehicle and its margin (ACS 2020-2024, B25044), low (fewer than 500 residents or a margin as large as the estimate)); municipios: barrios and residents by class, the municipal system's timetable (current, expired, none: reports to the NTD with no timetable); pr: the totals; lines: Tren Urbano and the ferries for the map. A timetable is current when its GTFS feed ends on or after as_of. Built by transit_reach.py from files in site/data; rebuilt with the nightly transit refresh."
   },
   {
+   "id": "reach15",
+   "file": "reach15.json",
+   "title": {
+    "en": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
+    "es": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable y el área metropolitana de San Juan"
+   },
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "none"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "ati_gtfs",
+    "muni_gtfs",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "daily",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page reach-15.html. The trips of ATI and of every municipal system whose GTFS feed ends on or after as_of, cut to the hops that leave between 17:00 and 17:15 on a typical weekday (the Wednesday of each feed, as trips.json): stops [lng, lat]; connections [from stop, to stop, departure and arrival in seconds from 17:00, trip]; footpaths between stops within 250 m (straight line x 1.25 at 4.8 km/h); operators with their trips in the window; systems: the municipal system of each metro municipio (current, ended, none, or null) and its trips in the window; area: the ten metro municipios where ATI's buses or Tren Urbano stop (San Juan, Bayamón, Carolina, Guaynabo, Cataño, Trujillo Alto, Toa Baja, Loíza, Canóvanas, Caguas), their bounding box and joined outline (simplified about 85 m). The page computes the reach in the browser on roads.bin. Built by reach15.py from trips.json, transport.json, operators.json and municipios.geojson; rebuilt with the nightly transit refresh, written only when the content changes."
+  },
+  {
    "id": "simulated_links",
    "file": "simulated_links.geojson",
    "title": {

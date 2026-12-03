@@ -1,22 +1,26 @@
-/* San Juan reach prototype: the street area reached in a time budget from one point, by mode, on roads.bin (site/js/roads.js).
-   Used by index.html and check.js. Each mode is a Dijkstra over the road graph in seconds; public transport is walk + the ATI timetable (connection scan)
-   + walk. Area = 25 m cells within OFF_M of a reached stretch of road, or less when less time is left (a walk off the road). Speeds are assumptions: see MODES. */
+/* The 15-minute reach page (reach-15.html): the street area reached in a time budget from one point, by mode, on roads.bin (site/js/roads.js).
+   Used by reach15_page.js and tests/reach15.test.js. Each mode is a Dijkstra over the road graph in seconds; public transport is walk + the timetable of
+   data/reach15.json (reach15.py: ATI and the municipal systems with a current feed; connection scan) + walk. Area = 25 m cells within OFF_M of a reached
+   stretch of road, or less when less time is left (a walk off the road). Speeds are assumptions: see MODES. Labels are English; the page passes them through T(). */
 (function (root) {
   'use strict';
   const KMH = (k) => k / 3.6;
+  const TK = (t) => t;   // translated where it is shown, with T()
   const ROAD_KMH = [90, 55, 75, 45, 55, 40, 48, 35, 40, 30, 35, 25, 12, 12, 40];   // roads.py SPEED_KMH: free-flow planning speeds by class
   const NO_MOTORWAY = (c) => c === 0 || c === 1;
   const BUSWAY = 14;
   const P = { SNAP_M: 300, OFF_M: 50, CELL_M: 25, STEP_M: 20, WALK_MS: KMH(4.8) };
 
-  // id, legend, meters-per-second of an edge class (null: not allowed), follows one-way rules
+  // The speeds borrowed from the Vienna map (bike, e-scooter, the rush-hour factor): no Puerto Rico source was found. The page labels them as estimates.
+  const SPEED = { bike: 14.5, scooter: 12, rush: 0.55 };
+  // id, label, meters-per-second of an edge class (null: not allowed), follows one-way rules
   const MODES = [
-    { id: 'walk', es: 'A pie', note: '4.8 km/h', color: '#7cc3e8', ms: (c) => NO_MOTORWAY(c) ? null : P.WALK_MS, oneway: false },
-    { id: 'transit', es: 'Transporte público', note: 'horario ATI', color: '#3fa7a0', transit: true },
-    { id: 'car_rush', es: 'Carro, hora pico', note: 'libre × factor', color: '#e0664f', ms: (c, o) => c === BUSWAY ? null : KMH(ROAD_KMH[c]) * o.rush, oneway: true },
-    { id: 'scooter', es: 'E-scooter', note: '12 km/h', color: '#e8c33f', ms: (c) => NO_MOTORWAY(c) ? null : KMH(12), oneway: true },
-    { id: 'bike', es: 'Bicicleta', note: '14.5 km/h', color: '#5fb052', ms: (c) => NO_MOTORWAY(c) ? null : KMH(14.5), oneway: true },
-    { id: 'car_free', es: 'Carro, calles vacías', note: 'velocidad libre', color: '#9a7fd1', ms: (c) => c === BUSWAY ? null : KMH(ROAD_KMH[c]), oneway: true, theory: true },
+    { id: 'walk', label: TK('Walking'), color: '#7cc3e8', ms: (c) => NO_MOTORWAY(c) ? null : P.WALK_MS, oneway: false },
+    { id: 'transit', label: TK('Public transit'), color: '#3fa7a0', transit: true },
+    { id: 'car_rush', label: TK('Car, rush hour'), color: '#e0664f', ms: (c, o) => c === BUSWAY ? null : KMH(ROAD_KMH[c]) * o.rush, oneway: true, borrowed: true },
+    { id: 'scooter', label: TK('E-scooter'), color: '#e8c33f', ms: (c) => NO_MOTORWAY(c) ? null : KMH(SPEED.scooter), oneway: true, borrowed: true },
+    { id: 'bike', label: TK('Bicycle'), color: '#5fb052', ms: (c) => NO_MOTORWAY(c) ? null : KMH(SPEED.bike), oneway: true, borrowed: true },
+    { id: 'car_free', label: TK('Car, empty streets'), color: '#9a7fd1', ms: (c) => c === BUSWAY ? null : KMH(ROAD_KMH[c]), oneway: true, theory: true },
   ];
 
   // adjacency of a mode: node -> (neighbor, edge, seconds), kept per graph and mode
@@ -121,6 +125,17 @@
       return { node: near ? s.u : s.v, walk: (s.dist + (near ? a : s.len - a)) / P.WALK_MS }; });
   }
 
-  const api = { MODES, P, reachAll, stopNodes };
+  /** Whether (lng, lat) lies inside the area of reach15.json (its outline: a MultiPolygon's coordinates; even-odd over every ring). */
+  function inArea(area, lng, lat) {
+    const [w, s, e, n] = area.bbox; if (lng < w || lng > e || lat < s || lat > n) return false;
+    let inside = false;
+    for (const poly of area.outline) for (const ring of poly) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  const api = { MODES, P, SPEED, reachAll, stopNodes, inArea };
   if (typeof module !== 'undefined') module.exports = api; else root.Reach = api;
 })(typeof window !== 'undefined' ? window : globalThis);

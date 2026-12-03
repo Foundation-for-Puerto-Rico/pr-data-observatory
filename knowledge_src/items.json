@@ -144,6 +144,13 @@
       "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-11", "cite": "#sources",
       "summary": { "en": "Which of the 901 barrios have a bus, train or ferry stop with a current timetable, which have only público routes, ended timetables or stops mapped by volunteers, and which have nothing on file, with the barrios a route crosses with no stop, the residents and the households with no vehicle.", "es": "Cuáles de los 901 barrios tienen una parada de guagua, tren o lancha con horario vigente, cuáles solo tienen rutas de públicos, horarios vencidos o paradas cartografiadas por voluntarios y cuáles no tienen nada en las listas, con los barrios que una ruta cruza sin parada, los residentes y los hogares sin vehículo." },
       "datasets": ["transit_reach", "barrios", "publicos"], "related": ["tlinks", "routes"], "reviewer": ["leadership", "compliance"]
+    },
+    {
+      "id": "reach", "label": { "en": "15 minutes from here", "es": "A 15 minutos de aquí" }, "icon": "timer", "page": "reach-15.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "The same point, 15 minutes, six ways to get around", "es": "El mismo punto, 15 minutos, seis maneras de moverse" },
+      "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "From any point of the San Juan metro area, the streets reached in 15 minutes on a weekday at 5:00 p.m. walking, by public transit (the current ATI and municipal timetables), by e-scooter, by bicycle and by car. The bicycle, e-scooter and rush-hour speeds are estimates borrowed from Vienna.", "es": "Desde cualquier punto del área metropolitana de San Juan, las calles que se alcanzan en 15 minutos un día laborable a las 5:00 p. m. a pie, en transporte colectivo (los horarios vigentes de la ATI y de los municipios), en e-scooter, en bicicleta y en carro. Las velocidades de bicicleta, e-scooter y hora pico son estimados tomados de Viena." },
+      "datasets": ["reach15", "roads"], "related": ["treach", "tlinks"], "reviewer": ["leadership"]
     }
   ]
 }

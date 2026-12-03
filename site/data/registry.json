@@ -1,7 +1,7 @@
 {
  "built": "2026-12-02",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 145956000,
+ "total_bytes": 146021074,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 207,
-  "bytes": 145956000,
-  "records": 8944072,
-  "fields": 2720,
-  "values": 12951824,
+  "files": 208,
+  "bytes": 146021074,
+  "records": 8947145,
+  "fields": 2729,
+  "values": 12961663,
   "items": 1221,
-  "vertices": 4047669,
-  "counted_files": 168,
+  "vertices": 4048588,
+  "counted_files": 169,
   "documenting_items": 900,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-02"
@@ -431,11 +431,11 @@
   },
   {
    "date": "2026-12-02",
-   "files": 207,
-   "bytes": 145956000,
-   "records": 8944072,
-   "fields": 2720,
-   "values": 12951824,
+   "files": 208,
+   "bytes": 146021074,
+   "records": 8947145,
+   "fields": 2729,
+   "values": 12961663,
    "items": 1221
   }
  ],
@@ -1238,8 +1238,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 32686,
-   "gzip_bytes": 9745,
+   "bytes": 32833,
+   "gzip_bytes": 9793,
    "loaded_by": [
     {
      "route": "map",
@@ -1274,7 +1274,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-02",
-   "versions": 297,
+   "versions": 299,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2000,8 +2000,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5830341,
-   "gzip_bytes": 1266942,
+   "bytes": 5830410,
+   "gzip_bytes": 1266964,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2020,7 +2020,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-02",
-   "versions": 245,
+   "versions": 246,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4163,6 +4163,10 @@
     },
     {
      "route": "tlinks",
+     "when": "later"
+    },
+    {
+     "route": "reach",
      "when": "later"
     },
     {
@@ -6610,6 +6614,48 @@
    }
   },
   {
+   "file": "reach15.json",
+   "title": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
+   "bytes": 64858,
+   "gzip_bytes": 21361,
+   "loaded_by": [
+    {
+     "route": "reach",
+     "when": "first"
+    }
+   ],
+   "title_es": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable y el área metropolitana de San Juan",
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "point",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 3073,
+   "fields": 9,
+   "values": 9839,
+   "vertices": 919,
+   "first_published": "2026-12-02",
+   "last_updated": "2026-12-02",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "unstated",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "muni_gtfs",
+      "en": "municipal GTFS feeds",
+      "es": "GTFS municipales"
+     }
+    ]
+   }
+  },
+  {
    "file": "reservoir_history.json",
    "title": "Reservoir levels: history (USGS)",
    "bytes": 261324,
@@ -6715,7 +6761,12 @@
    "title": "Road network for routing (OpenStreetMap)",
    "bytes": 6409964,
    "gzip_bytes": 3495068,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "reach",
+     "when": "first"
+    }
+   ],
    "title_es": "Red de carreteras para rutas (OpenStreetMap)",
    "domains": [
     "infrastructure.mobility"
