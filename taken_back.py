@@ -48,9 +48,15 @@ APART = {
                  "listings": ["20.205"]},
     "disaster": {"why": "Disaster programs, whose projects are re-versioned many times; FEMA Public Assistance is counted by project on the Public spending page",
                  "listings": ["97.036", "97.039", "97.050", "14.228"]},
-    "federal": {"why": "Money the federal government withdrew by its own decision in 2025: the Department of Energy redirected the solar funds of the Puerto Rico Energy Resilience Fund. The programs the Environmental Protection Agency ended in 2025 (Solar for All, Community Change Grants) are listed too, but the record read shows no reduction on them: their amounts appear as balances in unused_funds.json",
+    "federal": {"why": "Money the federal government withdrew by its own decision in 2025: the Department of Energy redirected the solar funds of the Puerto Rico Energy Resilience Fund; and the reductions recorded from 2025-03-24 on the epidemiology and laboratory capacity and immunization grants, after the Department of Health and Human Services ended its COVID-era public health grants (FEDERAL_AFTER). The programs the Environmental Protection Agency ended in 2025 (Solar for All, Community Change Grants) are listed too, but the record read shows no reduction on them: their amounts appear as balances in unused_funds.json",
                 "listings": ["81.254", "66.959", "66.616"]},
 }
+# A federal decision that reached only part of a program's life (review of 2026-12-04). On or about 2025-03-24 the Department of Health and Human Services
+# ended its COVID-era public health grants to the States and territories, among them the Epidemiology and Laboratory Capacity cooperative agreement and the
+# immunization grants (preliminary injunction of 2025-05-16 in Colorado v. HHS, D.R.I. 1:25-cv-00121, which covers the plaintiff States only; Puerto Rico is
+# not one of them, and its Department of Health said in March 2025 that it received the notice). For an award of these listings, the part of its net
+# reduction recorded on or after that day is counted with the federal decisions, and the part recorded before stays in the main figures.
+FEDERAL_AFTER = {"93.323": "2025-03-24", "93.268": "2025-03-24"}
 log = hs.log
 
 
@@ -159,7 +165,8 @@ def drop_moves(rows):
 
 def awards(rows):
     """(awards read, one record for each award with a net reduction of at least MIN_USD): [listing, listing name, agency, net reduction, fiscal
-    year of its last negative transaction, whether the award carries more than one listing]. An award's listing is the one with most money
+    year of its last negative transaction, whether the award carries more than one listing, the group it is shown apart in by a rule on dates or None].
+    An award of FEDERAL_AFTER can give two records: the part lowered on or after the federal decision, and the part lowered before. An award's listing is the one with most money
     obligated to it."""
     by = {}
     for r in rows:
@@ -179,7 +186,16 @@ def awards(rows):
         code = max(sorted(up), key=lambda c: (up[c], sum(1 for r in tx if r[3] == c)))
         name = next((r[4] for r in tx if r[3] == code and r[4]), "")
         last = max(r[1] for r in tx if r[2] < 0)
-        out.append([code, name, tx[0][5] or "Not stated", net, fiscal_year(last), len(up) > 1])
+        cut = FEDERAL_AFTER.get(code)
+        if cut and last >= cut:
+            before = net_reduction([days[d] for d in sorted(days) if d < cut])
+            early = [r[1] for r in tx if r[2] < 0 and r[1] < cut]
+            if net - before >= MIN_USD:
+                out.append([code, name, tx[0][5] or "Not stated", net - before, fiscal_year(last), len(up) > 1, "federal"])
+            if before >= MIN_USD and early:
+                out.append([code, name, tx[0][5] or "Not stated", before, fiscal_year(max(early)), len(up) > 1, None])
+            continue
+        out.append([code, name, tx[0][5] or "Not stated", net, fiscal_year(last), len(up) > 1, None])
     return len(by), out
 
 
@@ -201,7 +217,8 @@ def build(refresh=False, check=False):
     kept, pairs, moved = drop_moves(rows)
     n_awards, recs = awards(kept)
     apart_of = {c: g for g, v in APART.items() for c in v["listings"]}
-    main = [r for r in recs if r[0] not in apart_of]
+    where = lambda r: r[6] or apart_of.get(r[0])   # the group a record is shown apart in, or None
+    main = [r for r in recs if not where(r)]
     nm = unused_funds.lookup_names({r[0] for r in recs if r[0]}, unused_funds.names(), offline=check)
     names_of = {}
     for r in recs:
@@ -212,7 +229,7 @@ def build(refresh=False, check=False):
     years = list(range(FIRST_YEAR, index["last_year"] + 1))
     apart = {}
     for g, v in APART.items():
-        rs = [r for r in recs if apart_of.get(r[0]) == g]
+        rs = [r for r in recs if where(r) == g]
         gl = group(rs, lambda r: r[0])
         apart[g] = {"why": v["why"], "awards": len(rs), "net": round(sum(r[3] for r in rs)),
                     "listings": sorted(([c, names_of.get(c, ""), e[0], round(e[1])] for c, e in gl.items()), key=lambda x: (-x[3], x[0]))}
@@ -221,7 +238,8 @@ def build(refresh=False, check=False):
            "terms": unused_funds.TERMS,
            "rule": {"measure": "net reduction of each award over the period: the highest level its obligation reached minus its final level", "min_usd": MIN_USD,
                     "moves": f"a reduction matched by an equal increase on another award of the same listing and agency within {MOVE_DAYS} days is a move, not a reduction",
-                    "year": "federal fiscal year of the award's last negative transaction"},
+                    "year": "federal fiscal year of the award's last negative transaction",
+                    "federal_after": {"listings": FEDERAL_AFTER, "rule": "for an award of these listings, the part of its net reduction recorded on or after the date is in apart.federal; the part recorded before stays in the main figures, in the fiscal year of its last reduction before that date"}},
            "read_counts": {"transactions": len(rows), "negative": sum(1 for r in rows if r[2] < 0), "gross_negative": round(-sum(r[2] for r in rows if r[2] < 0)),
                            "awards": n_awards, "moves": pairs, "moved": round(moved)},
            "totals": {"awards": len(main), "net": round(sum(r[3] for r in main)), "listings": len({r[0] for r in main}), "agencies": len(ag),
