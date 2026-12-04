@@ -1,6 +1,6 @@
 # Optional accounts, My maps and Administration
 
-**State (4 Dec 2026):** built on the branch `feat/accounts-personal-maps`. Not merged, not deployed, no cloud resource created.
+**State (4 Dec 2026):** built on the branch `feat/accounts-personal-maps` and tested against a free development project. Not merged, not deployed to the public site, no paid resource created.
 The public site ships with accounts **switched off** (`site/js/account_config.js` is empty), so merging this branch changes nothing
 a visitor can see until FPR creates an account service and fills in two public values. See [What is verified](#what-is-verified-and-what-is-not).
 
@@ -125,7 +125,20 @@ chrome --headless=new --remote-debugging-port=9334 --user-data-dir=<scratch fold
 CDP_PORT=9334 node tests/accounts/ui_states.cjs <folder for screenshots>
 ```
 
-### 3. The full local service (needs a container runtime)
+### 3. The checks against a real service
+
+With `OBS_URL`, `OBS_KEY` (publishable), `OBS_SERVICE_KEY` and `SUPABASE_DB_PASSWORD` of a **development** project in the environment,
+the site preview and a headless Chrome running as in step 2, and `account_config.local.js` pointing at the same project:
+
+```
+node tests/accounts/journeys.mjs                      # the service, as signed-in people (names the test owner)
+CDP_PORT=9334 node tests/accounts/ui_journeys.cjs <folder for screenshots>
+CDP_PORT=9334 node tests/accounts/ui_admin.cjs <folder for screenshots>
+```
+
+They create and delete test accounts. Never point them at the public project.
+
+### 3b. A local service instead (needs a container runtime)
 
 `supabase start` runs the real sign-in service, database, storage, a local mail catcher and the functions. It needs Docker
 Desktop, Rancher Desktop or Podman. **This laptop has none, and installing one needs administrator rights**, so this step has not
@@ -150,7 +163,7 @@ first owner in the SQL editor at http://127.0.0.1:54323: `select private.bootstr
 
 1. Create a Supabase project in FPR's organization. Region: East US, close to the site.
 2. `npx supabase link --project-ref <ref>`, `npx supabase db push` (applies the migration; does not run `seed.sql`),
-   `npx supabase config push` (applies `config.toml`), `npx supabase functions deploy admin account`.
+   `npx supabase config push` (applies `config.toml`; on a free project it refuses the email templates and the session lengths), `npx supabase functions deploy admin account`.
 3. In the dashboard: set **Site URL** and **Redirect URLs** to the public site address; set **custom SMTP** (FPR's sender; the
    password is typed there and nowhere else); confirm the four email templates and that TOTP is on and the *before user created*
    hook points to `public.hook_before_user_created`.
@@ -176,27 +189,46 @@ project removes the factor in the dashboard. This is why two owners are recommen
 
 ## What is verified and what is not
 
-**Verified on this laptop**
+**Verified on a laptop, with no account service**
 
-- The database layer, on a real Postgres 17: 24 tests covering privacy between people, save exactly once, conflict detection, role
-  and status locked against the person, administrator checks with and without the second step, suspension of open sessions, the
-  last owner, the append-only log, trash, file rules, limits, settings, closed registration, the invitation limit, server-only
-  functions, account deletion, ending sessions and the first-owner step. Supabase's own roles and `auth`/`storage` schemas are
-  imitated by `tests/accounts/supabase_standin.sql` for these tests.
-- The browser, signed out: 39 checks. With accounts off, no button, no library download, Save works as before. With an account
-  service named but unreachable, the map loads as usual, the sign-in dialog explains the failure and never claims a code was sent,
-  cancelling leaves the map untouched, the three new pages show a sign-in gate and nothing private, in English and Spanish, at
-  desktop and phone width.
+- The database layer, on a real Postgres 17: 24 tests (`tests/accounts/db.test.mjs`). Supabase's own roles and `auth`/`storage`
+  schemas are imitated by `tests/accounts/supabase_standin.sql` for these tests.
+- The browser, signed out: 39 checks (`ui_states.cjs`). With accounts off, no button, no library download, Save works as before.
+  With an account service named but unreachable, the map loads as usual, the sign-in dialog explains the failure and never claims
+  a code was sent, cancelling leaves the map untouched, and the three new pages show a sign-in gate and nothing private.
 - Every account text has Spanish (417 texts), by script.
 
-**Written but not run, because it needs the real service** (step 3 or 4 above)
+**Verified against a real Supabase project** (a free development project, 4 Dec 2026; see below)
 
-- Sign-in with a real code, the emails, token renewal, the second step with a real authenticator app.
-- The signed-in screens end to end: saving to the account from the map, autosave, the conflict dialog, My maps, Account &
-  settings, Administration.
-- The two server functions (Deno). They were not executed or type-checked here.
-- File upload rules against real Supabase Storage, and the *before user created* hook being called by the real sign-in service.
-- `service_end_sessions` deleting from `auth.sessions` under the hosted project's database permissions.
+- The migration applies cleanly to a hosted project, and the two server functions deploy and run.
+- The service, as ordinary signed-in people (`journeys.mjs`, 54 checks): a one-time code gives a session, works once, and a wrong
+  one is refused; a new account is an ordinary user whatever its sign-up data says; save once, autosave revisions, conflict
+  refusal; the same person on a second sign-in finds their map; another person cannot read, change, copy or trash it; file
+  upload, download, links, type and size rules on real Storage; the first-owner step; the authenticator app (set-up, wrong code,
+  right code); administrator functions refused without it; suspension of an open session; the last owner; closed registration
+  refusing a public sign-up; the server functions refusing people without the right, calls without a sign-in and calls from
+  another website; ending sessions; an owner deleting an account; a person deleting their own account, with profile, maps, file
+  records and stored files gone and nobody else's touched; the activity log, including refused attempts; the scheduled clean-up.
+- The signed-in screens in a real browser (`ui_journeys.cjs`, 24 checks): Save → Save to my account → sign in over the map →
+  saved without leaving the page, with the map unchanged; autosave; the conflict notice and "keep mine as a separate map";
+  My maps with thumbnails, rename and trash; a second device at phone width in Spanish; opening a saved map restores it;
+  Account & settings; Administration refused to an ordinary user; sign out leaves nothing of the account in the browser.
+- Administration in a real browser (`ui_admin.cjs`, 12 checks): the authenticator set-up is asked before any data is shown;
+  Overview with real counts; Users; Maps & storage without map content; Activity log; Settings; Spanish.
+
+In the browser tests one step is replaced: the email. Test addresses receive no mail, so the request that would send the code is
+answered locally and the code is read from the sign-in service with the developer's key. The code is then checked by the real
+service. **No real email has been sent or read**, so the emails' wording and delivery are not verified.
+
+**Not verified**
+
+- The emails: delivery, the code appearing in the message, the Spanish and English versions (see the free-plan limits below).
+- Changing an email address, "Sign out everywhere else", "Download everything", and the administrator actions that go through
+  dialogs (suspend, change role, set a limit, invite, reset an authenticator app) **as clicks in the browser**. The same actions
+  are verified at the service.
+- An invitation that is actually delivered. On the free plan the invitation fails, and the failure is reported and logged.
+- Session length (30 days, 7 days idle): a paid-plan setting, not applied to the development project.
+- Screen readers and keyboard-only use were designed for, and not tested with assistive software.
 
 **Not built**
 
@@ -204,6 +236,28 @@ project removes the factor in the dashboard. This is why two owners are recommen
   rules for files exist and are tested, the upload screen does not.
 - Opening maps from the retired experiment (`fprws.maps`). My maps recognizes them and says they cannot be opened here.
 - Out of scope by the brief: sharing or publishing account maps, teams, billing, social login.
+
+## The development project
+
+A free Supabase project, `pr-data-observatory-dev` (ref `bzkvnyaxfvscvvoybmxb`, East US), created on 4 Dec 2026 under a personal
+login for testing only. It holds test accounts (`obs-test-…@example.org`) and nothing else. The public site is not connected to it:
+only a local preview with the git-ignored `site/js/account_config.local.js` is. Its keys and database password are kept outside
+the repository. It can be deleted at any time; everything that defines it is in `supabase/`. One test owner
+(`obs-test-owner@example.org`) stays in it, because the service never allows zero owners.
+
+What the free plan showed, which matters for the production decision:
+
+- **Email templates cannot be changed** on a free project that uses Supabase's built-in sender. The default email carries a
+  link and not our 6-digit code, in English only. Our bilingual code emails need **custom SMTP** (FPR's own sender), on any plan.
+- **Session length settings need the Pro plan.** On Free, sessions do not expire on a schedule.
+- The built-in sender delivers only to members of the Supabase project, two emails an hour.
+- An account created with the service key (as in the dashboard) is not asked the "registration closed" question; the public
+  sign-up path is. That is the intended line: the service key is an administrator.
+
+**For production:** create the project under an FPR-owned Supabase organization with at least two FPR owners, on the Pro plan,
+with FPR's SMTP sender. FPR's email filtering delayed Supabase's own sign-in emails by more than 10 minutes during this work; ask
+IT to allow the sender that will carry the Observatory's codes before staff use accounts. A code lasts one hour, so a delay does
+not lock anyone out, but it would feel broken.
 
 ## Design notes
 

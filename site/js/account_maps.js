@@ -67,7 +67,9 @@
   function keepLocal() { if (M.id) A.store.set(PEND + M.id, { hash: location.hash, filters: filters(), name: WS().maps.name(), base: M.revision, at: Date.now() }); }
   function changed() {
     if (!M.id || M.status === 'loading' || M.status === 'conflict') return;
-    const s = sigNow(); if (s === M.sig) return;
+    const s = sigNow(); if (s === M.sig) { M.seen = s; return; }
+    if (s === M.seen && M.status !== 'saved') return;   // the same unsaved edit as at the last look: the countdown to save it is already running
+    M.seen = s;
     keepLocal();
     if (M.status !== 'locked') set(M.status === 'offline' || M.status === 'error' ? M.status : 'dirty');
     clearTimeout(M.timer); M.timer = setTimeout(() => save(false), WAIT);

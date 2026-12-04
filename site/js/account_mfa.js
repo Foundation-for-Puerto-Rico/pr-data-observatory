@@ -64,7 +64,10 @@
   }
   /** Runs fn; when the database answers that the second step is missing or too old, asks for it and runs fn once more. */
   async function withStep(fn, why) {
-    try { return await fn(); } catch (e) { const f = A.fault(e); if (f.kind !== 'mfa_required' && f.kind !== 'reauthentication_required') throw f; if (!(await challenge(f.kind === 'reauthentication_required' ? t('This change is sensitive. Type a new code from your authenticator app to confirm it is you.') : why))) { const c = new Error('cancelled'); c.kind = 'cancelled'; throw c; } return fn(); }
+    try { return await fn(); } catch (e) { const f = A.fault(e); if (f.kind !== 'mfa_required' && f.kind !== 'reauthentication_required') throw f; if (!(await window.AccountMfa.challenge(f.kind === 'reauthentication_required' ? t('This change is sensitive. Type a new code from your authenticator app to confirm it is you.') : why))) { const c = new Error('cancelled'); c.kind = 'cancelled'; throw c; } return fn(); }
   }
-  window.AccountMfa = { status, challenge, enroll, withStep };
+  // One dialog at a time: a page that asks twice (its first load and the sign-in event arrive together) gets the answer of the one that is open.
+  let open = null;
+  const once = (f) => (why) => open || (open = Promise.resolve(f(why)).finally(() => { open = null; }));
+  window.AccountMfa = { status, challenge: once(challenge), enroll: once(enroll), withStep };
 })();

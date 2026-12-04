@@ -415,7 +415,7 @@ window.ACCOUNT_ES = Object.assign(window.ACCOUNT_ES || {}, {
   '{n} maps downloaded.': 'Se descargaron {n} mapas.',
   '{n} uploaded files': '{n} archivos subidos',
   '{n}-digit code': 'Código de {n} dígitos',
-  '{o} owners': '{o} propietarios',
+  'Owners: {o}': 'Propietarios: {o}',
   '{used} of {limit} used': '{used} de {limit} usados',
   '“Sign out everywhere else” ends your sessions in other browsers and devices. This one stays signed in. Another device can keep working for up to an hour before it is asked to sign in again.': '«Cerrar sesión en los demás dispositivos» termina sus sesiones en otros navegadores y dispositivos. Este se queda con la sesión iniciada. Otro dispositivo puede seguir funcionando hasta una hora antes de que se le pida iniciar sesión otra vez.',
   '“{name}” is in the trash. It stays there for {n} days.': '«{name}» está en la papelera. Se queda allí {n} días.',
