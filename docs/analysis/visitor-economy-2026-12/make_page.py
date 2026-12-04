@@ -140,7 +140,7 @@ def build():
     y0, y1 = D["annual"]["years"][0], D["annual"]["years"][-1]
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 71   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 72   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance", "payments", "flight_land", "location_city"})
     title = t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")
 
@@ -223,7 +223,7 @@ def build():
     <p class="pm-p">{t("The model follows five groups of visitors by where they sleep. A hotel guest and a visitor staying with family spend very different amounts, so the mix of groups matters as much as the number of visitors.", "El modelo sigue a cinco grupos de visitantes según dónde duermen. Un huésped de hotel y un visitante que se queda con su familia gastan cantidades muy distintas, así que la mezcla de grupos importa tanto como el número de visitantes.")}</p>
     <div class="ve-grid2">
       <div class="card ve-card"><h3 id="veStayTitle" data-t="skip"></h3><p class="pm-small">{t("Each group's part of all visitor spending in the year.", "La parte de cada grupo en todo el gasto de los visitantes del año.")}</p><div id="veSplit" data-t="skip"></div></div>
-      <div class="card ve-card"><h3>{t("Who comes", "Quiénes llegan")}</h3><p class="pm-small">{t("Each group's part of the visitors who stay at least one night.", "La parte de cada grupo entre los visitantes que se quedan al menos una noche.")}</p><div id="veSplitV" data-t="skip"></div></div>
+      <div class="card ve-card"><h3>{t("Where non-resident visitors stay", "Dónde se alojan los visitantes no residentes")}</h3><p class="pm-small">{t("Each group's part of the visitors who stay at least one night.", "La parte de cada grupo entre los visitantes que se quedan al menos una noche.")}</p><div id="veSplitV" data-t="skip"></div></div>
     </div>
     <div class="card ve-card" style="margin-top:12px"><h3>{t("What one visitor spends in a day", "Lo que gasta un visitante en un día")}</h3><p class="pm-small">{t("Dollars per visitor per day: the lodging, shared among the people in the room, and everything else, such as food, transport, tours and shopping.", "Dólares por visitante por día: el alojamiento, repartido entre las personas de la habitación, y todo lo demás, como comida, transporte, excursiones y compras.")}</p><div id="veDaily" data-t="skip"></div></div>
     <h3 class="ve-h3" style="margin-top:16px">{t("All the figures of the model", "Todas las cifras del modelo")}</h3>
