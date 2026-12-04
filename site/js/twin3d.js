@@ -59,7 +59,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const VIEWS = { sj: { center: [-66.09, 18.44], zoom: 12.6, pitch: 62, bearing: -20 }, yunque: { center: [-65.79, 18.3], zoom: 11.5, pitch: 68, bearing: 30 }, ponce: { center: [-66.61, 18.0], zoom: 12.5, pitch: 60, bearing: 10 }, island: { center: [-66.45, 18.2], zoom: isMobile() ? 6.6 : 8.4, pitch: isMobile() ? 35 : 50, bearing: -8 } };
 
 const S = { meta: {}, places: null, muni: {}, muniFc: null, flood: null, prot: null, routes: null, transport: null, trips: null, storms: null,
-  cats: new Set(Object.keys(CATEGORY_META)), clock: 25200, playing: false, speed: 60, mode: 'day', stormYear: null, stormPlaying: false, pickNoCard: false };
+  cats: new Set(Object.keys(CATEGORY_META)), clock: 25200, playing: false, speed: 60, mode: 'day', st: null, stormSpan: null, stormF: 0, stormPlaying: false, pickNoCard: false };
 
 // A blocked CDN would otherwise leave the loader spinning forever.
 function failLoader(msg) {
@@ -629,32 +629,100 @@ function tripsLayer() {
 const stormText = (s) => s.cat_near_pr ? Th('<b>{name} {year}</b><br>Category {cat} near PR · peak {wind} kt · closest {dist} km', { name: stormName(s), year: s.year, cat: s.cat_near_pr, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) })
   : Th('<b>{name} {year}</b><br>Tropical storm near PR · peak {wind} kt · closest {dist} km', { name: stormName(s), year: s.year, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) });
 let stormCache = { key: '', data: [], pts: [] };
+// Which storms: one state, S.st = { range, year, y0, y1 } (js/core/stormtime.js), written only by setStorm. range false (the default): the storms recorded in
+// S.st.year and no other; range true: the period the visitor chose in the Time tab. Until 2026-12-04 the time bar drew the ten years up to its year, so the
+// bar said 2019 over Maria's track of 2017. The time bar, the Time tab, the list, the note, the map and the address are all written from S.st (syncStorms).
+const ST = Core.stormtime;
+const stormMinCat = () => +$('#stormCat').value;
 function stormsLayers() {
-  if (!S.storms || !$('#lyStorms').checked) return [];
-  const y0 = +$('#stormY0').value, y1 = +$('#stormY1').value, minCat = +$('#stormCat').value;
-  const key = [y0, y1, minCat, S.stormYear == null ? '' : Math.round(S.stormYear * 4)].join('|');
+  if (!S.storms || !S.st || !$('#lyStorms').checked) return [];
+  const minCat = stormMinCat(), key = [S.st.range, S.st.year, S.st.y0, S.st.y1, minCat].join('|');
   if (key !== stormCache.key) {
-    let d = S.storms.filter(s => s.year >= y0 && s.year <= y1 && (s.cat_near_pr ?? 0) >= minCat);
-    if (S.stormYear != null) d = d.filter(s => s.year <= S.stormYear && s.year >= S.stormYear - 10);
+    const d = ST.shown(S.storms, S.st, minCat);
     stormCache = { key, data: d, pts: d.flatMap(s => s.track.filter(p => p[3]).map(p => ({ ...s, p }))) };
-    $('#stormCount').textContent = `(${d.length})`;
-    renderStormList(d);
   }
   const data = stormCache.data;
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
-  const recent = (s) => S.stormYear == null ? 1 : Math.max(.15, 1 - (S.stormYear - s.year) / 10);
   return [
-    new deck.PathLayer({ id: 'storm-paths', data, getPath: s => s.track.map(p => [p[0], p[1]]), getColor: s => [...rgb(CAT_COLORS[s.cat_near_pr ?? 0]), Math.round(220 * recent(s))], getWidth: s => 1.5 + (s.cat_near_pr || 0), widthUnits: 'pixels', widthMinPixels: 1.5, capRounded: true, jointRounded: true, pickable: true,
+    new deck.PathLayer({ id: 'storm-paths', data, getPath: s => s.track.map(p => [p[0], p[1]]), getColor: s => [...rgb(CAT_COLORS[s.cat_near_pr ?? 0]), 220], getWidth: s => 1.5 + (s.cat_near_pr || 0), widthUnits: 'pixels', widthMinPixels: 1.5, capRounded: true, jointRounded: true, pickable: true,
       onHover: ({ object, x, y }) => tip(object ? stormText(object) : null, x, y) }),   // a click shows the same text in a card (the click dispatcher)
-    new deck.ScatterplotLayer({ id: 'storm-pts', data: stormCache.pts, getPosition: d => [d.p[0], d.p[1]], getRadius: d => 1500 + (d.p[3] || 0) * 60, getFillColor: d => [...rgb(CAT_COLORS[d.p[3] >= 137 ? 5 : d.p[3] >= 113 ? 4 : d.p[3] >= 96 ? 3 : d.p[3] >= 83 ? 2 : d.p[3] >= 64 ? 1 : 0]), Math.round(150 * recent(d))], radiusMinPixels: 1.5, radiusMaxPixels: 12, stroked: false }),
+    new deck.ScatterplotLayer({ id: 'storm-pts', data: stormCache.pts, getPosition: d => [d.p[0], d.p[1]], getRadius: d => 1500 + (d.p[3] || 0) * 60, getFillColor: d => [...rgb(CAT_COLORS[d.p[3] >= 137 ? 5 : d.p[3] >= 113 ? 4 : d.p[3] >= 96 ? 3 : d.p[3] >= 83 ? 2 : d.p[3] >= 64 ? 1 : 0]), 150], radiusMinPixels: 1.5, radiusMaxPixels: 12, stroked: false }),
   ];
 }
 function renderDeck() { if (overlay) overlay.setProps({ layers: [...(window.Supply ? Supply.layers() : []), tripsLayer(), ...stormsLayers()].filter(Boolean) }); }   // service layers (supply3d.js) under the vehicles
+/** The one writer of S.st: the state, then everything that shows it, then the address. quiet: while the years play (the address is written when they stop). */
+function setStorm(next, o = {}) {
+  S.st = next; syncStorms(); renderDeck();
+  if (!o.quiet) writeState();
+}
+/** A storm picked by name (the list; window.Storms.select for a search or the chat): the time bar goes to the storm's own year, the layer comes on and the
+ *  camera frames its track. Pointing at a track changes nothing: only a pick does. */
+function selectStorm(s) {
+  if (!s || !S.st) return false;
+  S.stormPlaying = false;
+  if (!$('#lyStorms').checked) { $('#lyStorms').checked = true; $('#lyStorms').dispatchEvent(new Event('change', { bubbles: true })); }
+  if (stormMinCat() > (s.cat_near_pr ?? 0)) $('#stormCat').value = '0';   // a storm weaker than the filter: the filter opens, or the pick would show nothing
+  S.st = ST.pick(S.st, s);
+  if (S.mode !== 'storms') setMode('storms'); else { syncStorms(); renderDeck(); }
+  setPlayIcons(); writeState();
+  const lons = s.track.map(p => p[0]), lats = s.track.map(p => p[1]);
+  map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 60, pitch: 30, duration: reducedMotion ? 0 : 1500 });
+  return true;
+}
+/** By id, or by name and year ("Maria", 2017); a name alone takes its strongest storm near Puerto Rico. */
+function findStorm(q, year) {
+  if (!S.storms || !q) return null;
+  const n = norm(String(q)), c = S.storms.filter(s => s.id === q || (norm(s.name) === n && (year == null || s.year === +year)));
+  return c.sort((a, b) => (b.cat_near_pr || 0) - (a.cat_near_pr || 0) || (b.wind_near_pr || 0) - (a.wind_near_pr || 0) || b.year - a.year)[0] || null;
+}
+window.Storms = { select: (q, year) => selectStorm(findStorm(q, year)), find: findStorm, get state() { return S.st ? { ...S.st, mode: S.mode, shown: stormsNow().map(s => s.id) } : null; } };
+const stormsNow = () => (S.storms && S.st ? ST.shown(S.storms, S.st, stormMinCat()) : []);
+/** What the period has, in words: the storms shown, or that it has none (and how many the strength filter leaves out). Never another year's storms. */
+function stormSummary(d) {
+  const per = ST.period(S.st), h = ST.hidden(S.storms, S.st, stormMinCat());
+  if (d.length) return Tn(d.length, '{n} storm recorded for {period} within 250 km of Puerto Rico.', '{n} storms recorded for {period} within 250 km of Puerto Rico.', { n: d.length, period: per });
+  if (h) return T('No storms of the chosen strength recorded for {period} within 250 km of Puerto Rico.', { period: per }) + ' ' + Tn(h, '{n} weaker storm is left out by the minimum category.', '{n} weaker storms are left out by the minimum category.', { n: h });
+  return T('No storms recorded for {period} within 250 km of Puerto Rico.', { period: per });
+}
+/** Everything that shows S.st, written from it: the Time tab's choice, sliders, count, note and list; the time bar in its storm mode; the note above the bar;
+ *  and a storm's card or tooltip left open from another period, which closes. */
+function syncStorms() {
+  if (!S.st || !S.storms) return;
+  const st = S.st, on = $('#lyStorms').checked, d = stormsNow(), per = ST.period(st), sum = stormSummary(d);
+  document.querySelectorAll('#stormSeg button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.st === 'range') === st.range)));
+  $('#stormYearCtl').hidden = st.range; $('#stormRangeCtl').hidden = !st.range;
+  $('#stormYear').value = st.year; $('#stormYearOne').textContent = st.year; $('#stormYear').setAttribute('aria-valuetext', T('Year {year}', { year: st.year }));
+  $('#stormY0').value = st.y0; $('#stormY1').value = st.y1; $('#stormYearVal').textContent = `${st.y0} – ${st.y1}`;
+  $('#stormCount').textContent = `(${d.length})`;
+  if ($('#stormNote').textContent !== sum) $('#stormNote').textContent = sum;
+  $('#stormNote').setAttribute('aria-live', S.stormPlaying ? 'off' : 'polite');   // not a sentence a year while the years play
+  renderStormList(d);
+  const r = $('#tbRange');
+  if (S.mode === 'storms') {
+    r.disabled = st.range; r.value = st.year;   // a range is not one point of the bar: its label says the whole period
+    r.title = st.range ? T('A range of years is shown. Choose "Selected year only" in the Time tab to move year by year.') : '';
+    $('#tbLabel').textContent = d.length ? T('Storms: {period}', { period: per }) : T('Storms: {period} · none recorded', { period: per });
+    tbSync();
+  }
+  // Above the bar: the storms' period while the bar is on another clock (its label is then the transit's hour or the sea level's year), and a period with none
+  const badge = $('#stormBadge'), say = !on ? '' : !d.length ? sum : S.mode !== 'storms' ? T('Storm tracks shown: {period}', { period: per }) : '';
+  if (badge.textContent !== say) badge.textContent = say;
+  badge.hidden = !say;
+  const open = pop && pop.isOpen() && pop.getElement().querySelector('[data-storm]');
+  if (open && !(on && d.some(s => s.id === open.dataset.storm))) pop.remove();
+  const key = [on, per, st.range, stormMinCat()].join('|');
+  if (key !== syncStorms.key) { syncStorms.key = key; tip(null); }
+}
 function renderStormList(data) {
   const el = $('#stormList'); if (!el) return;
-  const top = [...data].sort((a, b) => (b.cat_near_pr || 0) - (a.cat_near_pr || 0) || (b.wind_near_pr || 0) - (a.wind_near_pr || 0) || b.year - a.year).slice(0, 25);
-  el.innerHTML = `<h3 class="sec">${esc(T('Strongest in window'))}</h3>` + top.map(s => `<button type="button" class="storm" data-id="${esc(s.id)}" aria-label="${esc(T('Show {name} {year} on the map', { name: stormName(s), year: s.year }))}"><span class="cat" style="background:${STORM_BADGE[s.cat_near_pr ?? 0][0]};color:${STORM_BADGE[s.cat_near_pr ?? 0][1]}">${s.cat_near_pr ? 'C' + s.cat_near_pr : esc(T('TS'))}</span><div>${esc(stormName(s))} <small>${esc(T('{year} · peak {wind} kt near PR · closest {dist} km', { year: s.year, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) }))}</small></div><span class="ms-icon" aria-hidden="true" style="color:#666">chevron_right</span></button>`).join('');
-  el.querySelectorAll('.storm').forEach(d => d.onclick = () => { const s = S.storms.find(x => x.id === d.dataset.id); if (!s) return; const lons = s.track.map(p => p[0]), lats = s.track.map(p => p[1]); map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 60, pitch: 30, duration: reducedMotion ? 0 : 1500 }); });
+  const strongest = (a, b) => (b.cat_near_pr || 0) - (a.cat_near_pr || 0) || (b.wind_near_pr || 0) - (a.wind_near_pr || 0) || b.year - a.year;
+  const row = (s) => `<button type="button" class="storm" data-id="${esc(s.id)}"${!S.st.range && s.year === S.st.year ? ' aria-current="true"' : ''} aria-label="${esc(T('Show {name} {year} on the map', { name: stormName(s), year: s.year }))}"><span class="cat" style="background:${STORM_BADGE[s.cat_near_pr ?? 0][0]};color:${STORM_BADGE[s.cat_near_pr ?? 0][1]}">${s.cat_near_pr ? 'C' + s.cat_near_pr : esc(T('TS'))}</span><div>${esc(stormName(s))} <small>${esc(T('{year} · peak {wind} kt near PR · closest {dist} km', { year: s.year, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) }))}</small></div><span class="ms-icon" aria-hidden="true" style="color:#666">chevron_right</span></button>`;
+  const per = ST.period(S.st), mine = [...data].sort(strongest).slice(0, 25);
+  // A range: its strongest. One year: its storms, then the strongest of the whole record, each a way to that storm's year.
+  let html = mine.length ? `<h3 class="sec">${esc(S.st.range ? T('Strongest in {period}', { period: per }) : T('Recorded in {year}', { year: S.st.year }))}</h3>` + mine.map(row).join('') : '';   // none: the note above the list says so
+  if (!S.st.range) html += `<h3 class="sec">${esc(T('Strongest on record'))}</h3><div class="note">${esc(T('Pick a storm to go to its year.'))}</div>` + ST.shown(S.storms, { range: true, y0: S.stormSpan.first, y1: S.stormSpan.last }, stormMinCat()).sort(strongest).slice(0, 25).map(row).join('');
+  el.innerHTML = html;
+  el.querySelectorAll('.storm').forEach(d => d.onclick = () => selectStorm(S.storms.find(x => x.id === d.dataset.id)));
 }
 
 // ── Time control ───────────────────────────────────────────────────────────
@@ -668,7 +736,13 @@ function tickBody(t) {
     const dt = Math.min(.25, (t - lastT) / 1000);   // a background tab must not jump the clock by hours
     if (S.mode === 'day' && S.playing) { S.clock = (S.clock + dt * S.speed) % 86400; syncClock(); renderDeck(); }
     if (S.mode === 'year' && S.yearPlaying) { S.yearF = (S.yearF ?? +$('#year').value) + dt * 12; const y = Math.min(2150, S.yearF); $('#year').value = Math.round(y / 5) * 5; $('#year').dispatchEvent(new Event('input')); if (y >= 2150) { S.yearPlaying = false; setPlayIcons(); } }
-    if (S.mode === 'storms' && S.stormPlaying) { S.stormYear = Math.min(+$('#stormY1').value, (S.stormYear ?? +$('#stormY0').value) + dt * 4); if (S.stormYear >= +$('#stormY1').value) { S.stormPlaying = false; setPlayIcons(); } syncStormYear(); renderDeck(); }
+    if (S.mode === 'storms' && S.stormPlaying && S.st) {   // two years a second, each year's storms alone; the last year of the record ends it
+      const last = S.stormSpan.last; S.stormF = Math.min(last, S.stormF + dt * 2);
+      const y = Math.floor(S.stormF), end = S.stormF >= last;
+      if (end) S.stormPlaying = false;
+      if (y !== S.st.year || end) setStorm(ST.toYear(S.st, y), { quiet: !end });
+      if (end) setPlayIcons();
+    }
   }
 }
 function syncClock() { const h = Math.floor(S.clock / 3600), m = Math.floor(S.clock % 3600 / 60); const label = `${pad2(h)}:${pad2(m)}`; $('#clockVal').textContent = label; $('#clock').value = S.clock; if (S.mode === 'day') { $('#tbRange').value = S.clock; $('#tbLabel').textContent = window.Supply ? Supply.dayLabel(label) : T('{time} · weekday transit', { time: label }); } const minute = Math.floor(S.clock / 60); if (window.Supply) Supply.onClock();
@@ -678,26 +752,35 @@ function tbSync() { const r = $('#tbRange'); if (r) r.setAttribute('aria-valuete
 function syncStormYears(h) {
   if (!h || !h.length) return;
   const first = Math.min(...h.map(s => s.year)), last = Math.max(...h.map(s => s.year));
-  ['stormY0', 'stormY1'].forEach(id => { $('#' + id).min = first; $('#' + id).max = last; });
-  $('#stormY0').value = first; $('#stormY1').value = last;
-  $('#stormYearVal').textContent = `${first} – ${last}`;
+  ['stormY0', 'stormY1', 'stormYear'].forEach(id => { $('#' + id).min = first; $('#' + id).max = last; });
   const t = $('#stormTitle'); if (t) t.textContent = T('Hurricanes {first}–{last}', { first, last });
+  S.stormSpan = { first, last };
+  S.st = ST.start(IN, S.stormSpan);   // the address's year or range; without one, the record's last year alone
+  if (S.mode === 'storms') setMode('storms'); else syncStorms();
+  writeState();
 }
-function syncStormYear() { const y = Math.round(S.stormYear ?? +$('#stormY1').value); if (S.mode === 'storms') { $('#tbRange').value = y; $('#tbLabel').textContent = T('{year} · storms, trailing 10 years', { year: y }); tbSync(); } }
+const seaLabel = () => T('Sea level in {year} · {scenario} projection', { year: $('#year').value, scenario: SCENARIOS[$('#scenario').value].label });
 function setPlayIcons() { $('#tbPlay .ms-icon').textContent = (S.mode === 'day' ? S.playing : S.mode === 'storms' ? S.stormPlaying : S.yearPlaying) ? 'pause' : 'play_arrow'; $('#playTrips').innerHTML = `${icon(S.playing ? 'pause' : 'play_arrow', { size: 16 })}${esc(S.playing ? T('Pause') : T('Play'))}`; $('#playStorms').innerHTML = `${icon(S.stormPlaying ? 'pause' : 'play_arrow', { size: 16 })}${esc(S.stormPlaying ? T('Pause') : T('Play through the years'))}`; }
 function setMode(mode) {
   S.mode = mode; document.querySelectorAll('.tb-modes button').forEach(b => { b.classList.toggle('active', b.dataset.mode === mode); b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
   if (mode !== 'year') S.yearPlaying = false;
   if (mode !== 'year' && S.slrAuto) { S.slrAuto = false; $('#lySlr').checked = false; setSlr(false); }
-  const r = $('#tbRange');
+  const r = $('#tbRange'); r.disabled = false; r.title = '';
+  if (mode !== 'storms') S.stormPlaying = false;
   if (mode === 'day') { r.min = 0; r.max = 86399; r.step = 60; syncClock(); }
-  if (mode === 'year') { r.min = 2020; r.max = 2150; r.step = 5; r.value = $('#year').value; $('#tbLabel').textContent = T('{year} · {scenario} sea level', { year: $('#year').value, scenario: SCENARIOS[$('#scenario').value].label }); if (!$('#lySlr').checked) { $('#lySlr').checked = true; S.slrAuto = true; setSlr(true); } tbSync(); }
-  if (mode === 'storms') { r.min = +$('#stormY0').value; r.max = +$('#stormY1').value; r.step = 1; S.stormYear = S.stormYear ?? +$('#stormY1').value; syncStormYear(); if (!$('#lyStorms').checked) { $('#lyStorms').checked = true; } renderDeck(); }
+  if (mode === 'year') { r.min = 2020; r.max = 2150; r.step = 5; r.value = $('#year').value; $('#tbLabel').textContent = seaLabel(); if (!$('#lySlr').checked) { $('#lySlr').checked = true; S.slrAuto = true; setSlr(true); } tbSync(); }
+  if (mode === 'storms') { r.min = +$('#stormYear').min; r.max = +$('#stormYear').max; r.step = 1; if (!$('#lyStorms').checked) { $('#lyStorms').checked = true; } if (!S.st) $('#tbLabel').textContent = T('Storms'); }
+  syncStorms(); renderDeck();   // the storms' period shows on the bar in its storm mode, above it on another clock
   setPlayIcons();
   refreshFolds();   // the year and storm modes switch layers on from the time bar
   if (typeof tbFoldApply === 'function') tbFoldApply();
+  writeState();   // the bar's clock is in the address (tm=); nothing is written before the view has applied the address it opened on
 }
-function togglePlay() { if (S.mode === 'day') S.playing = !S.playing; else if (S.mode === 'year') { if (+$('#year').value >= 2150) { $('#year').value = 2020; $('#year').dispatchEvent(new Event('input')); } S.yearPlaying = !S.yearPlaying; S.yearF = +$('#year').value; } else if (S.mode === 'storms') { if (S.stormYear >= +$('#stormY1').value) S.stormYear = +$('#stormY0').value; S.stormPlaying = !S.stormPlaying; } setPlayIcons(); }
+function togglePlay() { if (S.mode === 'day') S.playing = !S.playing; else if (S.mode === 'year') { if (+$('#year').value >= 2150) { $('#year').value = 2020; $('#year').dispatchEvent(new Event('input')); } S.yearPlaying = !S.yearPlaying; S.yearF = +$('#year').value; } else if (S.mode === 'storms' && S.st) {
+    // Playing goes year by year: from a range, it starts at the range's first year; from the record's last year, at its first.
+    if (!S.stormPlaying) { const from = S.st.range ? S.st.y0 : S.st.year >= S.stormSpan.last ? S.stormSpan.first : S.st.year; S.stormF = from; S.stormPlaying = true; setStorm(ST.toYear(S.st, from), { quiet: true }); }
+    else { S.stormPlaying = false; syncStorms(); writeState(); }
+  } setPlayIcons(); }
 
 // ── One click, one answer (docs/layers.md, "Clicks") ─────────────────────────
 // The same, whichever layer was switched on first, and as on the 2D map:
@@ -725,7 +808,7 @@ async function noCardAt(pt) {
 }
 function deckCard(i) {   // [where, html] for a deck.gl object, or null
   if (!i || !i.object) return null;
-  if (i.layer.id === 'storm-paths') return [i.coordinate, `<div class="pop"><div class="meta">${stormText(i.object)}</div></div>`];   // what pointing at it shows
+  if (i.layer.id === 'storm-paths') return [i.coordinate, `<div class="pop" data-storm="${esc(i.object.id)}"><div class="meta">${stormText(i.object)}</div></div>`];   // what pointing at it shows
   return window.Supply ? Supply.card(i) : null;
 }
 let pop = null;
@@ -1095,9 +1178,9 @@ document.querySelectorAll('#daySeg button').forEach(b => b.onclick = () => suppl
 ['lySupRoutes', 'lySupStops', 'supExpired'].forEach(id => { $('#' + id).onchange = e => { if (window.Supply) return; supplyLoad().then(() => e.target.dispatchEvent(new Event('change'))).catch(() => { e.target.checked = !e.target.checked; refreshFolds(); }); }; });
 function onTabShown(name) { if (name === 'time' || name === 'route') supplyLoad().catch(() => {}); }   // common.js showTab calls it
 $('#lySlr').onchange = e => { S.slrAuto = false; setSlr(e.target.checked); };
-$('#lyTrips').onchange = renderDeck; $('#lyStorms').onchange = renderDeck; $('#stormCat').onchange = renderDeck;
-$('#year').oninput = e => { $('#yearVal').textContent = e.target.value; const ft = currentFeet(); if ($('#lySlr').checked && ft !== slrLayerFt) setSlr(true); if (S.mode === 'year') { $('#tbRange').value = e.target.value; $('#tbLabel').textContent = T('{year} · {scenario} sea level', { year: e.target.value, scenario: SCENARIOS[$('#scenario').value].label }); } };
-$('#scenario').onchange = () => { const ft = currentFeet(); if ($('#lySlr').checked && ft !== slrLayerFt) setSlr(true); if (S.mode === 'year') $('#tbLabel').textContent = T('{year} · {scenario} sea level', { year: $('#year').value, scenario: SCENARIOS[$('#scenario').value].label }); };
+$('#lyTrips').onchange = renderDeck; $('#lyStorms').onchange = () => { syncStorms(); renderDeck(); }; $('#stormCat').onchange = () => { syncStorms(); renderDeck(); };
+$('#year').oninput = e => { $('#yearVal').textContent = e.target.value; const ft = currentFeet(); if ($('#lySlr').checked && ft !== slrLayerFt) setSlr(true); if (S.mode === 'year') { $('#tbRange').value = e.target.value; $('#tbLabel').textContent = seaLabel(); } };
+$('#scenario').onchange = () => { const ft = currentFeet(); if ($('#lySlr').checked && ft !== slrLayerFt) setSlr(true); if (S.mode === 'year') $('#tbLabel').textContent = seaLabel(); };
 $('#clock').oninput = e => { S.clock = +e.target.value; syncClock(); renderDeck(); };
 $('#exag').addEventListener('input', e => e.target.setAttribute('aria-valuetext', T('{n} times exaggeration', { n: (+e.target.value).toFixed(1) })));
 // The light on the relief (terrain and climate plan, step 4): the hillshade's light comes from a compass direction tied to the map, so it stays put as the view turns
@@ -1109,8 +1192,11 @@ $('#speed').onchange = e => S.speed = +e.target.value;
 $('#playTrips').onclick = () => { if (S.mode !== 'day') setMode('day'); togglePlay(); };
 $('#playStorms').onclick = () => { if (S.mode !== 'storms') setMode('storms'); togglePlay(); };
 $('#tbPlay').onclick = togglePlay;
-$('#tbRange').oninput = e => { const v = +e.target.value; if (S.mode === 'day') { S.clock = v; syncClock(); renderDeck(); } else if (S.mode === 'year') { $('#year').value = v; $('#year').dispatchEvent(new Event('input')); } else { S.stormYear = v; syncStormYear(); renderDeck(); } };
-['stormY0', 'stormY1'].forEach(id => $('#' + id).oninput = () => { let a = +$('#stormY0').value, b = +$('#stormY1').value; if (a > b) { if (id === 'stormY0') $('#stormY1').value = a; else $('#stormY0').value = b; } $('#stormYearVal').textContent = `${$('#stormY0').value} – ${$('#stormY1').value}`; if (S.mode === 'storms') { $('#tbRange').min = $('#stormY0').value; $('#tbRange').max = $('#stormY1').value; } S.stormYear = null; renderDeck(); });
+$('#tbRange').oninput = e => { const v = +e.target.value; if (S.mode === 'day') { S.clock = v; syncClock(); renderDeck(); } else if (S.mode === 'year') { $('#year').value = v; $('#year').dispatchEvent(new Event('input')); } else if (S.st) { S.stormPlaying = false; setPlayIcons(); setStorm(ST.toYear(S.st, v)); } };
+// The Time tab's storm controls. Each writes the one state (setStorm); the bar, the list and the map follow from it.
+$('#stormYear').oninput = e => { if (!S.st) return; S.stormPlaying = false; setPlayIcons(); setStorm(ST.toYear(S.st, +e.target.value)); };
+['stormY0', 'stormY1'].forEach(id => $('#' + id).oninput = () => { if (!S.st) return; let a = +$('#stormY0').value, b = +$('#stormY1').value; if (a > b) { if (id === 'stormY0') b = a; else a = b; } S.stormPlaying = false; setPlayIcons(); setStorm(ST.toRange(S.st, a, b, S.stormSpan)); });
+document.querySelectorAll('#stormSeg button').forEach(b => b.onclick = () => { if (!S.st) return; S.stormPlaying = false; setPlayIcons(); setStorm(b.dataset.st === 'range' ? ST.toRange(S.st, S.st.y0, S.st.y1, S.stormSpan) : ST.toYear(S.st, S.st.year)); });
 
 // The address and the 2D link (js/core/viewstate.js, docs/view-state.md): the camera (c= with the zoom in the 2D map's units, b=, p=), the layers, the columns'
 // measure once changed here, the route, the base map and the municipality whose card is open; what this view does not use stays as it came. replaceState,
@@ -1130,6 +1216,9 @@ function writeNow() {
       l: V.layerTokens('3d', id => !!(el(id) && el(id).checked), id => !!(el(id) && el(id).defaultChecked)),
       r: (typeof Plan !== 'undefined' && Plan.encode()) || null, bm: BM.chosen ? BM.name : null,
       rg: RF.id || null,   // the region filter of Reference (decision 113)
+      tm: S.mode === 'day' ? null : S.mode,   // the time bar's clock, when it is not the day of transit
+      fy: S.mode === 'year' || $('#lySlr').checked ? String($('#year').value) : null,   // the sea level's year
+      ...(S.st ? ST.keys(S.st, $('#lyStorms').checked || S.mode === 'storms') : {}),   // the storms' year, and their range when one was chosen; as they came until the storms load
     };
     if (VS.measure) {   // the columns, once changed here: a measure of the 2D shading (s=), or the Economy datasets (e=, ey=), or nothing
       const any = $('#lyCols').checked && metricKey === '__any', one = $('#lyCols').checked && metricKey && metricKey !== '__any';
@@ -1165,6 +1254,9 @@ function applyState() {
     if (cols) { Object.assign(ENG, { fromAddress: true, h: cols.h, c: cols.c, y: IN.ey, ho: cols.hNorm ? { norm: cols.hNorm } : {}, co: cols.cNorm ? { norm: cols.cNorm } : {} }); $('#metric').value = '__any'; }
     else if (one) $('#metric').value = IN.s;
     if (cols || one) { $('#lyCols').checked = true; $('#lyCols').dispatchEvent(new Event('change')); }
+    // The time bar: the sea level's year, then the clock the bar was on. The storms' year and range are read when the storms load (syncStormYears).
+    if (IN.fy != null) { $('#year').value = IN.fy; $('#year').dispatchEvent(new Event('input')); }
+    if (IN.tm) setMode(IN.tm);
     const f = IN.muni && S.muniFc && S.muniFc.features.find(x => norm(x.properties.municipality) === norm(IN.muni));
     if (f) {
       const b = [[180, 90], [-180, -90]], walk = (a) => { if (typeof a[0] === 'number') { b[0][0] = Math.min(b[0][0], a[0]); b[0][1] = Math.min(b[0][1], a[1]); b[1][0] = Math.max(b[1][0], a[0]); b[1][1] = Math.max(b[1][1], a[1]); } else a.forEach(walk); };

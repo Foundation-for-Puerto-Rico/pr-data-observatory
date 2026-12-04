@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,add,add_location_alt,airlines,arrow_back,arrow_downward,arrow_upward,attractions,bakery_dining,bar_chart,beach_access,bed,bolt,cancel,chat_bubble,check_circle,chevron_right,church,close,commute,cyclone,dark_mode,delete,directions_boat,directions_bus,directions_car,download,ev_station,explore,flight,flood,forest,foundation,grid_view,groups,health_and_safety,help,hiking,holiday_village,home,home_work,hotel,house,info,keyboard,keyboard_arrow_down,keyboard_arrow_up,landscape,layers,light_mode,lightbulb,local_bar,local_cafe,local_hospital,local_taxi,location_city,map,menu,menu_book,museum,my_location,night_shelter,nightlife,open_in_new,palette,park,pause,place,play_arrow,pool,public,remove,restaurant,rotate_left,rotate_right,route,sailing,schedule,school,search,send,shield,skip_next,storefront,subway,swap_vert,table_view,terrain,theater_comedy,timer,tour,train,transfer_within_a_station,tune,verified,view_in_ar,visibility,visibility_off,warning,water,waves,wine_bar,work&display=block" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,add,add_location_alt,airlines,arrow_back,arrow_downward,arrow_upward,attractions,bakery_dining,bar_chart,beach_access,bed,bolt,cancel,chat_bubble,check_circle,chevron_right,church,close,commute,cyclone,dark_mode,delete,directions_boat,directions_bus,directions_car,download,ev_station,explore,flight,flood,forest,foundation,grid_view,groups,health_and_safety,help,hiking,holiday_village,home,home_work,hotel,house,info,keyboard,keyboard_arrow_down,keyboard_arrow_up,landscape,layers,light_mode,lightbulb,local_bar,local_cafe,local_hospital,local_taxi,location_city,map,menu,menu_book,museum,my_location,night_shelter,nightlife,open_in_new,palette,park,pause,place,play_arrow,pool,public,remove,restaurant,rotate_left,rotate_right,route,sailing,schedule,school,search,send,shield,skip_next,storefront,subway,swap_vert,table_view,terrain,theater_comedy,timer,tour,train,transfer_within_a_station,tune,verified,view_in_ar,warning,water,waves,wine_bar,work&display=block"></noscript>
 <link rel="stylesheet" href="css/twin.css?v=65">
-<link rel="stylesheet" href="css/twin3d.css?v=19">
+<link rel="stylesheet" href="css/twin3d.css?v=20">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=73" data-page="threed"></script>
@@ -220,8 +220,11 @@
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">cyclone</span><span id="stormTitle">Hurricanes 1851–2025</span></h2>
     <div class="layer"><label><input type="checkbox" id="lyStorms"><span class="sw" style="background:#B82415"></span>Storm tracks within 250 km <small id="stormCount"></small></label><button type="button" class="help-btn" data-help="storms" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button></div>
-    <div class="ctrl"><label>Year window <b id="stormYearVal">1851 – 2025</b></label><div class="dual" role="group" aria-label="Storm year window"><input type="range" id="stormY0" aria-label="First year" min="1851" max="2025" value="1851"><input type="range" id="stormY1" aria-label="Last year" min="1851" max="2025" value="2025"></div></div>
-    <div class="ctrl"><label for="stormCat">Minimum category near PR</label><select id="stormCat"><option value="0">All (incl. tropical storms)</option><option value="1">Hurricane (Cat 1+)</option><option value="3" selected>Major (Cat 3+)</option><option value="4">Cat 4+</option></select></div>
+    <div class="ctrl"><span class="lbl" id="stormSegLbl">Storms to show</span><div class="day-seg" id="stormSeg" role="group" aria-labelledby="stormSegLbl"><button type="button" data-st="year" aria-pressed="true">Selected year only</button><button type="button" data-st="range" aria-pressed="false">A range of years</button></div></div>
+    <div class="ctrl" id="stormYearCtl"><label for="stormYear">Year <b id="stormYearOne">2025</b></label><input type="range" id="stormYear" min="1851" max="2025" step="1" value="2025"></div>
+    <div class="ctrl" id="stormRangeCtl" hidden><label>Range of years <b id="stormYearVal">1851 – 2025</b></label><div class="dual" role="group" aria-label="Range of storm years"><input type="range" id="stormY0" aria-label="First year" min="1851" max="2025" value="1851"><input type="range" id="stormY1" aria-label="Last year" min="1851" max="2025" value="2025"></div></div>
+    <div class="note" id="stormNote" role="status" aria-live="polite"></div>
+    <div class="ctrl"><label for="stormCat">Minimum category near PR</label><select id="stormCat"><option value="0" selected>All (incl. tropical storms)</option><option value="1">Hurricane (Cat 1+)</option><option value="3">Major (Cat 3+)</option><option value="4">Cat 4+</option></select></div>
     <div class="btn-row"><button class="btn primary" id="playStorms"><span class="ms-icon" aria-hidden="true">play_arrow</span>Play through the years</button></div>
     <div id="stormList"></div>
   </section>
@@ -252,7 +255,7 @@
     <h2 class="sec">How to use it</h2>
     <ul class="about-list">
       <li><b>Move around.</b> Drag to pan, right-drag (or Ctrl-drag) to rotate and tilt, scroll to zoom. The buttons at the right do the same, and a help button lists the keyboard shortcuts.</li>
-      <li><b>Pick a clock.</b> The time bar at the bottom switches between a day of transit, sea level by year and storms; the Time tab explains each. Press play to animate it.</li>
+      <li><b>Pick a clock.</b> The time bar at the bottom switches between a day of transit, projected sea level by year and the storms recorded in a year; the Time tab explains each. Press play to animate it.</li>
       <li><b>Turn layers on and off</b> on the Layers tab: flood zones, municipality columns, transit and more.</li>
       <li><b>Plan a route.</b> On the Route tab, name a start, an end and any stops (or choose them on the map). The camera can fly along it.</li>
       <li><b>See it in 2D</b> with the Map button for layers, economy data and the chat, and the <a href="housing.html">Housing page</a> for the 2023 State of Housing study.</li>
@@ -265,11 +268,12 @@
 </aside>
 
 <main id="map" aria-label="3D map of Puerto Rico"><div class="map-toast" id="toast" role="status" aria-live="polite"><span class="ms-icon" aria-hidden="true">info</span><span id="toastText"></span></div></main>
+<div class="storm-badge" id="stormBadge" hidden></div>
 <div class="timebar" id="timebar" role="region" aria-label="Time controls">
   <button type="button" class="icon-btn" id="tbPlay" aria-label="Play or pause" title="Play / pause"><span class="ms-icon" aria-hidden="true">play_arrow</span></button>
   <div class="tb-label" id="tbLabel" aria-live="off">07:00 · weekday transit</div>
   <input type="range" id="tbRange" aria-label="Time" min="0" max="86399" step="60" value="25200">
-  <div class="tb-modes" role="group" aria-label="What the time bar controls"><button type="button" class="active" aria-pressed="true" data-mode="day">Day</button><button type="button" aria-pressed="false" data-mode="year">Years</button><button type="button" aria-pressed="false" data-mode="storms">Storms</button></div>
+  <div class="tb-modes" role="group" aria-label="What the time bar controls"><button type="button" class="active" aria-pressed="true" data-mode="day">Day</button><button type="button" aria-pressed="false" data-mode="year">Sea level</button><button type="button" aria-pressed="false" data-mode="storms">Storms</button></div>
   <button type="button" class="icon-btn tb-fold" id="tbFold" aria-expanded="true" aria-label="Fold the time bar" title="Fold the time bar"><span class="ms-icon" aria-hidden="true">keyboard_arrow_down</span></button>
 </div>
 <div class="nav-help" id="navHelp" role="dialog" aria-label="Map controls" hidden>
@@ -294,7 +298,8 @@
 <script src="js/core/classify.js?v=2"></script>
 <script src="js/core/legend.js?v=3"></script>
 <script src="js/core/activelayers.js?v=10"></script>
-<script src="js/core/viewstate.js?v=25"></script>
+<script src="js/core/viewstate.js?v=26"></script>
+<script src="js/core/stormtime.js?v=1"></script>
 <script src="js/core/basemap.js?v=8"></script>
 <script src="js/icons.js?v=4"></script>
 <script src="js/access.js?v=8"></script>
@@ -302,7 +307,7 @@
 <script src="js/plan.js?v=10"></script>
 <script src="js/plan_route.js?v=2"></script>
 <script src="js/core/cleanview.js?v=1"></script>
-<script src="js/twin3d.js?v=138"></script>
+<script src="js/twin3d.js?v=139"></script>
 <script src="js/ws_mode3d.js?v=1"></script>
 <script src="js/chatboot.js?v=68"></script>
 <script src="js/ask3d.js?v=13"></script>
