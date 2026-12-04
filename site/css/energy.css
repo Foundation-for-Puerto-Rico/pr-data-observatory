@@ -3,3 +3,12 @@
 #enMix .tick, #enRooftop .tick, #enSaidi .tick, #enPrice .tick { font-size:12px; fill:var(--ws-n-muted); }
 .en-list { margin:6px 0 10px 20px; padding:0; font-size:14px; }
 .en-list li { margin:2px 0; }
+#enSaidiFy svg, #enSaidiOne svg { display:block; max-width:100%; height:auto; }
+#enSaidiFy .tick, #enSaidiOne .tick { font-size:12px; fill:#5b6475; }
+.en-toggle { display:inline-flex; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden; margin:4px 0 8px; }
+.en-toggle button { border:0; background:#fff; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
+.en-toggle button[aria-pressed="true"] { background:#4a1486; color:#fff; }
+.en-rel tbody tr[data-d] { cursor:pointer; }
+.en-rel tbody tr[data-d]:hover, .en-rel tbody tr[data-d]:focus-visible { background:#F4F2FA; outline:none; }
+.en-rel tbody tr.en-sel { background:#ECE8F6; }
+.en-east { display:inline-block; margin-left:4px; padding:0 6px; border-radius:8px; background:var(--tint-blue-bg); color:var(--tint-blue-fg); font-size:11px; font-weight:600; }

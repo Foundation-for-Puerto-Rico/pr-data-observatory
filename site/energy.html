@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,battery_charging_full,bolt,cable,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,eco,explore,flight,flood,grid_on,grid_view,history,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,location_on,luggage,map,menu_book,monitor_heart,open_in_new,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,signal_cellular_alt_2_bar,signal_cellular_off,solar_power,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,battery_charging_full,bolt,cable,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,eco,explore,flight,flood,grid_on,grid_view,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,location_city,location_on,luggage,map,menu_book,monitor_heart,open_in_new,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,signal_cellular_alt_2_bar,signal_cellular_off,solar_power,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=65">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
@@ -48,7 +48,7 @@
   <section class="hero" id="now">
     <div class="eyebrow">Knowledge Area · Energy</div>
     <h1>Energy in Puerto Rico</h1>
-    <p class="lede">In 2025, 92.5% of Puerto Rico's electricity came from oil, natural gas and coal. Renewables were 7.5% of production, and more than half of that was rooftop solar sent to the grid (4.8%); the renewable plants alone gave 2.8%. Rooftop systems now add up to 1,622 MW, 4.1 times the 398 MW of renewable power plants, and homes and businesses have 189,459 batteries.</p>
+    <p class="lede">In 2025, 92.5% of Puerto Rico's electricity came from oil, natural gas and coal. Renewables were 7.5% of production, and more than half of that was rooftop solar sent to the grid (4.8%); the renewable plants alone gave 2.8%. Rooftop systems now add up to 1,666 MW, 4.2 times the 398 MW of renewable power plants, and homes and businesses have 189,459 batteries.</p>
     <div id="enNow" aria-live="polite"></div>
     <div class="note caution"><b>Read with care.</b> Rooftop solar that a home uses itself is not counted as production anywhere: the production figures include only what rooftop systems send to the grid. Capacity (MW) is what equipment is built to produce, not what it produces.</div>
   </section>
@@ -81,7 +81,14 @@
     <p class="pm-p">SAIDI is the average number of minutes each customer is without power. LUMA's monthly figure counts outages of the transmission and distribution system it runs; outages caused by a lack of generation are not in it.</p>
     <div class="card" id="enSaidi" data-t="skip"></div>
     <p class="pm-small" id="enSaidiNote" data-t="skip"></p>
+    <p class="pm-p" id="enSaidiMore" data-t="skip"></p>
+    <h3 class="bb-h3">Each fiscal year, month by month</h3>
+    <p class="pm-p">Puerto Rico's fiscal year (FY) runs from July to June and is named by the year it ends: FY 2026 is July 2025 to June 2026. Each line adds up the months from July, so where a line ends is the year's total. SAIFI is the number of interruptions per customer.</p>
+    <div class="en-toggle" id="enSaidiFyM" role="group" aria-label="Measure"><button type="button" data-k="td" aria-pressed="true">Minutes without power (SAIDI)</button><button type="button" data-k="saifi" aria-pressed="false">Interruptions (SAIFI)</button></div>
+    <div class="card" id="enSaidiFy" data-t="skip"></div>
+    <p class="pm-small" id="enSaidiFyNote" data-t="skip"></p>
     <div class="card pm-tablebox bb-tablebox" id="enSaidiD" data-t="skip"></div>
+    <div class="card" id="enSaidiOne" data-t="skip"></div>
   </section>
 
   <section class="block" id="price">
@@ -108,7 +115,7 @@
 
   <section class="block" id="sources">
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Data sources and licenses</h2>
-    <div class="note"><b>LUMA Energy, filed with the Puerto Rico Energy Bureau.</b> Distributed generation data, Exhibit 2 (case NEPR-MI-2019-0016), monthly from 2010 to June 2026; monthly metrics workbook (case NEPR-MI-2019-0007), monthly from June 2021 to September 2026. Public filings; no license is stated.</div>
+    <div class="note"><b>LUMA Energy, filed with the Puerto Rico Energy Bureau.</b> Distributed generation data, Exhibit 2 (case NEPR-MI-2019-0016), monthly from 2010 to September 2026; monthly metrics workbook (case NEPR-MI-2019-0007), monthly from June 2021 to September 2026. Public filings; no license is stated.</div>
     <div class="note"><b>US Energy Information Administration (EIA).</b> Form EIA-860M (power plants, September 2026), Form EIA-861M (residential revenue and sales) and Form EIA-861 (reliability, 2025). US Government data, public domain.</div>
     <div class="note"><b>FEMA, OpenStreetMap and the Census Bureau.</b> FEMA's National Flood Hazard Layer; transmission lines © OpenStreetMap contributors (ODbL); 2020 Census residents and housing units.</div>
     <div class="note"><b>Laws.</b> Act 17-2019 (Puerto Rico Energy Public Policy Act) and Act 1-2025, which removed the 2025 and 2040 renewable targets, kept 100% for 2050 and moved the end of coal to December 31, 2032.</div>

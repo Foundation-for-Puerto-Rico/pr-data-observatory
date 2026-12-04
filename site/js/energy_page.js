@@ -4,7 +4,8 @@
      - where electricity comes from, every year since 2010, with rooftop exports apart, against the law's target;
      - rooftop solar every month since 2010 against the renewable plants, and batteries since 2021;
      - batteries, electricity use and smart meters by municipio; rooftop solar by LUMA district;
-     - reliability (SAIDI) every month and by district; the residential price against the United States;
+     - reliability: SAIDI every month, SAIFI and CAIDI, each fiscal year added up from July, and by district (one district against the grid);
+       the residential price against the United States;
      - the transmission lines and plants inside FEMA's flood hazard areas.
    Totals by month, municipio or district only: no customer, address or installation (the sources hold none). Every visible string goes through T(): its
    Spanish is in i18n_src/es/energy.json, written by docs/analysis/energy-2026-11/make_page.py. */
@@ -21,7 +22,8 @@
   const FUEL = { oil: ['#E69F00', 'Oil'], gas: ['#CC79A7', 'Natural gas'], coal: ['#3a3a3a', 'Coal'], hydro: ['#009E73', 'Hydroelectric'], solar: ['#F0E442', 'Solar plants'],
     wind: ['#56B4E9', 'Wind'], landfill: ['#D55E00', 'Landfill gas'], dg: ['#9c7a00', 'Rooftop solar sent to the grid'] };
   const RENEW = ['hydro', 'solar', 'wind', 'landfill'];
-  const S = { sortM: ['bess100', -1], sortD: ['mw', -1], sortR: ['saidi', -1] };
+  const S = { sortM: ['bess100', -1], sortD: ['mw', -1], sortR: ['saidi', -1], fy: 'td', district: 'Humacao' };
+  const EAST = ['Canóvanas', 'Fajardo', 'Humacao'];   // the three districts of FPR's Eastern Region baseline
   let D = null;
 
   // ── Figures (pure: tests/energy_page.test.js) ──
@@ -38,6 +40,14 @@
   /** Sum of the last n months of a series (null when a month is missing). */
   function lastSum(arr, n = 12) { const a = arr.slice(-n); return a.length === n && a.every(v => v != null) ? a.reduce((p, q) => p + q, 0) : null; }
   const lastOf = (arr) => { for (let i = arr.length - 1; i >= 0; i--) if (arr[i] != null) return [arr[i], i]; return [null, -1]; };
+  /** The fiscal year (July to June) a month belongs to, named by the year it ends; the month's place in it (0 = July … 11 = June). */
+  const fy = (m) => +m.slice(0, 4) + (+m.slice(5, 7) >= 7 ? 1 : 0), fyIdx = (m) => (+m.slice(5, 7) + 5) % 12;
+  /** Each fiscal year that has its July: the running total of a monthly series from July (null after the last month with a value). */
+  function fiscalYears(months, values) {
+    const out = {};
+    months.forEach((m, i) => { const y = fy(m); (out[y] = out[y] || Array(12).fill(null))[fyIdx(m)] = values[i]; });
+    return Object.keys(out).map(Number).filter(y => out[y][0] != null).map(y => { let run = 0; return { y, cum: out[y].map(v => v == null ? null : (run += v)) }; });
+  }
 
   // ── Page ──
   if (doc && $('#enNow')) fetchJson('data/energy.json').then(d => { D = d; start(); }, (e) => {
@@ -142,10 +152,54 @@
     $('#enSaidi').innerHTML = lineChart(s.months, [{ values: s.td, color: '#4a1486', label: T('SAIDI, transmission and distribution (minutes)') }, { values: s.dist, color: '#a39fc9', label: T('Of it, distribution'), dash: true }], { label, h: 260 });
     $('#enSaidiNote').textContent = T('In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting every event, generation shortfalls included, EIA\'s figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.', {
       m: MON(s.months[s.months.length - 1]), v: fmt(sum), h: fmt(sum / 60, 1), a: fmt(e.saidi_all), ah: fmt(e.saidi_all / 60, 1), f: fmt(e.saifi_all, 1) });
-    const rows = Object.entries(s.districts).map(([name, v]) => ({ name, saidi: lastSum(v) })); sortRows(rows, S.sortR);
-    $('#enSaidiD').innerHTML = `<table class="pm-table bb-table"><caption>${escH(T('SAIDI by LUMA technical district, minutes in the 12 months to {m}', { m: MON(s.months[s.months.length - 1]) }))}</caption><thead><tr>${th('name', T('District'), S.sortR)}${th('saidi', T('Minutes without power per customer'), S.sortR)}</tr></thead>
-      <tbody>${rows.map(r => `<tr><th scope="row">${escH(r.name)}</th><td>${fmt(r.saidi)}</td></tr>`).join('')}</tbody></table>`;
+    // how many outages, how long each, and where they started (the same 12 months)
+    const f12 = lastSum(s.saifi), d12 = lastSum(s.dist), t12 = lastSum(s.trans);
+    $('#enSaidiMore').textContent = T('In the same 12 months the average customer had {f} interruptions, about {c} minutes each (CAIDI). {d} of the minutes without power started in distribution, the lines along the streets, and {t} in transmission or a substation.', {
+      f: fmt(f12, 1), c: fmt(f12 ? sum / f12 : null), d: pct(d12 / sum * 100, 0), t: pct(t12 / sum * 100, 0) });
+    const rows = Object.entries(s.districts).map(([name, v]) => {
+      const f = lastSum(s.saifi_districts[name] || []), prev = lastSum(v.slice(0, -12));
+      return { name, saidi: lastSum(v), change: prev == null ? null : lastSum(v) - prev, saifi: f, caidi: f ? lastSum(v) / f : null };
+    }); sortRows(rows, S.sortR);
+    $('#enSaidiD').innerHTML = `<table class="pm-table bb-table en-rel"><caption>${escH(T('Reliability by LUMA technical district in the 12 months to {m}. Select a heading to sort, or a district to see it month by month below. East marks the three districts of the Eastern Region.', { m: MON(s.months[s.months.length - 1]) }))}</caption><thead><tr>${th('name', T('District'), S.sortR)}${th('saidi', T('Minutes without power per customer'), S.sortR)}${th('change', T('Change from the 12 months before, minutes'), S.sortR)}${th('saifi', T('Interruptions per customer'), S.sortR)}${th('caidi', T('Minutes per interruption'), S.sortR)}</tr></thead>
+      <tbody>${rows.map(r => `<tr data-d="${escH(r.name)}" tabindex="0"${r.name === S.district ? ' class="en-sel"' : ''}><th scope="row">${escH(r.name)}${EAST.includes(r.name) ? ` <span class="en-east">${escH(T('East'))}</span>` : ''}</th><td>${fmt(r.saidi)}</td><td>${r.change == null ? '—' : (r.change > 0 ? '+' : r.change < 0 ? '−' : '') + fmt(Math.abs(r.change))}</td><td>${fmt(r.saifi, 1)}</td><td>${fmt(r.caidi)}</td></tr>`).join('')}</tbody></table>`;
     bindSort($('#enSaidiD'), 'sortR', drawSaidi);
+    $('#enSaidiD').querySelectorAll('tr[data-d]').forEach(tr => { const go = () => { S.district = tr.dataset.d; drawSaidi(); }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+    drawSaidiOne();
+    drawSaidiFy();
+  }
+  // one district, the last 36 months, against the whole grid
+  function drawSaidiOne() {
+    const s = D.saidi, n = Math.min(36, s.months.length), months = s.months.slice(-n), name = S.district;
+    const label = T('Line chart: minutes without power per customer each month in the {name} district and in the whole grid, {a} to {b}.', { name, a: MON(months[0]), b: MON(months[n - 1]) });
+    $('#enSaidiOne').innerHTML = `<h3 class="bb-h3">${escH(T('{name}, month by month', { name }))}</h3>` + lineChart(months, [{ values: s.districts[name].slice(-n), color: '#4a1486', label: T('{name} district (minutes)', { name }) }, { values: s.td.slice(-n), color: '#8c8c8c', label: T('The whole grid (minutes)'), dash: true }], { label, h: 240 });
+  }
+  // each fiscal year added up from July, minutes or interruptions
+  function drawSaidiFy() {
+    const s = D.saidi, key = S.fy, vals = key === 'td' ? s.td : s.saifi, years = fiscalYears(s.months, vals), cur = fy(s.months[s.months.length - 1]);
+    $('#enSaidiFyM').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.k === key)); b.onclick = () => { S.fy = b.dataset.k; drawSaidiFy(); }; });
+    const W = 900, H = 280, L = 56, R = 80, Tp = 12, B = 34, hi = Math.max(...years.flatMap(x => x.cum.filter(v => v != null))) * 1.08;
+    const X = (i) => L + i / 11 * (W - L - R), Y = (v) => Tp + (1 - v / hi) * (H - Tp - B), d = key === 'td' ? 0 : 1;
+    const step = key === 'td' ? (hi > 1500 ? 500 : 250) : (hi > 6 ? 2 : 1);
+    let s2 = '';
+    for (let v = 0; v <= hi; v += step) s2 += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e6ec"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="tick">${escH(fmt(v))}</text>`;
+    ['07', '08', '09', '10', '11', '12', '01', '02', '03', '04', '05', '06'].forEach((m, i) => { s2 += `<text x="${X(i)}" y="${H - B + 16}" text-anchor="middle" class="tick">${escH(new Date(Date.UTC(2000, +m - 1, 15)).toLocaleDateString(loc(), { month: 'short', timeZone: 'UTC' }))}</text>`; });
+    const labs = [];
+    years.forEach(x => {
+      let p = '', pen = false; x.cum.forEach((v, i) => { if (v == null) { pen = false; return; } p += `${pen ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; });
+      const on = x.y === cur, li = x.cum.reduce((a, v, i) => v == null ? a : i, -1);
+      s2 += `<path d="${p}" fill="none" stroke="${on ? '#4a1486' : '#bdb9dc'}" stroke-width="${on ? 3 : 1.6}"><title>${escH(T('{fy}: {v}', { fy: T('FY {y}', { y: x.y }), v: fmt(x.cum[li], d) }))}</title></path>`;
+      labs.push({ li, at: Y(x.cum[li]) + 4, y: x.y, on });
+    });
+    for (const li of new Set(labs.map(l => l.li))) { const g = labs.filter(l => l.li === li).sort((a, b) => a.at - b.at); for (let k = 1; k < g.length; k++) g[k].at = Math.max(g[k].at, g[k - 1].at + 13); }
+    labs.forEach(l => { s2 += `<text x="${X(l.li) + 6}" y="${l.at.toFixed(1)}" class="tick"${l.on ? ' font-weight="700" fill="#4a1486"' : ''}>${escH(T('FY {y}', { y: l.y }))}</text>`; });
+    const what = key === 'td' ? T('minutes without power per customer') : T('interruptions per customer');
+    const label = T('Line chart: {what}, added up month by month from July, one line for each fiscal year since {y}; the darkest is the current fiscal year.', { what, y: years[0].y });
+    $('#enSaidiFy').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${escH(label)}">${s2}</svg>`;
+    const n = fyIdx(s.months[s.months.length - 1]) + 1, now = years.find(x => x.y === cur), past = years.filter(x => x.y < cur && x.cum[n - 1] != null);
+    const avg = past.reduce((a, x) => a + x.cum[n - 1], 0) / past.length, whole = years.filter(x => x.cum[11] != null);
+    $('#enSaidiFyNote').textContent = T('Fiscal year (FY) {y} so far, July to {m}: {v} {what}; the same months averaged {a} in FY {p0} to {p1}. Whole fiscal years: {list}.', {
+      y: cur, m: MON(s.months[s.months.length - 1]), v: fmt(now.cum[n - 1], d), what, a: fmt(avg, d), p0: past[0].y, p1: past[past.length - 1].y,
+      list: whole.map(x => T('FY {y}', { y: x.y }) + ' ' + fmt(x.cum[11], d)).join('; ') });
   }
   // 6 · price
   function drawPrice() {
@@ -161,5 +215,5 @@
     $('#enHazPlants').innerHTML = `<p class="pm-p">${escH(T('{n} of the {all} plants with an operating generator ({mw} of {allmw} MW) stand inside the 1% flood area. The largest:', { n: x.plants_sfha, all: x.plants, mw: fmt(x.plants_sfha_mw), allmw: fmt(x.plants_mw) }))}</p><ul class="en-list">${x.plants_sfha_list.map(([n, m, mw]) => `<li>${escH(T('{name}, {muni}: {mw} MW', { name: n, muni: m, mw: fmt(mw, 1) }))}</li>`).join('')}</ul>`;
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { shares, muniRows, lastSum };
+  if (typeof module === 'object' && module.exports) module.exports = { shares, muniRows, lastSum, fy, fyIdx, fiscalYears };
 })(typeof window !== 'undefined' ? window : globalThis);

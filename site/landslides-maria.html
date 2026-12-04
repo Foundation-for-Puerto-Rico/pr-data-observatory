@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Area · Hurricane María landslides</title>
+<meta name="description" content="How many landslides Hurricane María caused per km² in each barrio, beside the slope, the rain, the river flow and the soil, with a statistical model that measures how each one goes with the landslides.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bar_chart,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css" integrity="sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg" crossorigin="anonymous">
+<link rel="stylesheet" href="css/twin.css?v=65">
+<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/public_money.css?v=2">
+<link rel="stylesheet" href="css/landslides.css?v=1">
+<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/ws.css?v=2">
+<script src="js/i18n.js?v=63" data-page="landslides"></script>
+</head>
+<body class="research">
+<a class="skip" href="#question">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand"><b>Knowledge Area · Hurricane María landslides</b><span>Soil, rain and slope, by barrio</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="On this page">
+  <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="landslides"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#question">The question</a><a href="#maps">Map</a><a href="#association">Association</a><a href="#data">Landslides by each measure</a><a href="#conclusions">Conclusions</a><a href="#method">Method</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="question">
+    <div class="eyebrow">Knowledge Area · Hazards</div>
+    <h1>Hurricane María landslides: soil, rain and slope, by barrio</h1>
+    <p class="lede">Hurricane María (September 2017) caused more than 71,000 landslides in Puerto Rico. This page shows, barrio by barrio, how many landslides there were per square kilometer (km²). It also shows how much that number goes with the slope of the land, the rain, the flow of the rivers and the type of soil.</p>
+    <p class="ls-question"><b>The question:</b> how much does the number of landslides in an event like María go with the type of soil, the rain and the slope?</p>
+    <div class="ls-yours"><b>The analyst's text · summary for the reader.</b> Two or three sentences that answer the question.</div>
+    <div class="note caution"><b>Read with care.</b> The page shows what goes together, not what causes what. It is a single extreme event, and the rain is the yearly average, not the rain that fell during María.</div>
+  </section>
+
+  <section class="block" id="maps">
+    <h2><span class="ms-icon" aria-hidden="true">map</span>1 · The map</h2>
+    <p class="pm-p">Pick a view. In <b>3D</b>, the height of each barrio is its number of María landslides per km².</p>
+    <div class="pm-controls">
+      <span class="ls-seg" role="group" aria-label="Map">
+        <button type="button" id="lsSide" aria-pressed="true">What happened and the susceptibility</button>
+        <button type="button" id="lsExp" aria-pressed="false">More or less than expected</button>
+      </span>
+      <span class="ls-seg" role="group" aria-label="View">
+        <button type="button" id="ls2d" aria-pressed="true"><span class="ms-icon" aria-hidden="true">map</span>2D</button>
+        <button type="button" id="ls3d" aria-pressed="false"><span class="ms-icon" aria-hidden="true">view_in_ar</span>3D</button>
+      </span>
+      <span class="ls-seg" role="group" aria-label="Island or region">
+        <button type="button" id="lsIsland" aria-pressed="true">The whole island</button>
+        <button type="button" id="lsEast" aria-pressed="false">Eastern Region</button>
+      </span>
+    </div>
+    <p class="pm-p" id="lsWhat" data-t="skip"></p>
+    <div class="ls-maps" id="lsMaps">
+      <div class="card" style="padding:8px"><h3 class="ls-map-t" id="lsT1" data-t="skip"></h3><div id="lsMap" class="ls-map" role="img" aria-label="Map of the barrios of Puerto Rico"></div><div class="ls-leg" id="lsLeg" data-t="skip"></div></div>
+      <div class="card" style="padding:8px" id="lsBox2" hidden><h3 class="ls-map-t">Susceptibility: where the ground is prone to slide (USGS prediction)</h3><div id="lsMap2" class="ls-map" role="img" aria-label="Map of susceptibility by barrio"></div><div class="ls-leg" id="lsLeg2" data-t="skip"></div></div>
+    </div>
+    <p class="pm-small">Tap a barrio to see its values. In 3D, drag with the right button (or with two fingers) to turn. <b>Gray: no data.</b> The USGS did not study the landslides of Vieques, Culebra or Mona, so those islands have no data on either map. That does not mean there were no landslides there.</p>
+    <p class="pm-small" id="lsEastNote" hidden><b>Eastern Region:</b> the 15 municipios of FPR's Eastern Region Strategic Vision (Canóvanas, Ceiba, Culebra, Fajardo, Humacao, Juncos, Las Piedras, Loíza, Luquillo, Maunabo, Naguabo, Río Grande, San Lorenzo, Vieques and Yabucoa). The dark line marks the region. In 2D, the rest of the island looks lighter. What is expected in each barrio comes from the calculation with the whole island. In the view "More or less than expected", 12 urban barrios with no soil data are also gray.</p>
+  </section>
+
+  <section class="block" id="association">
+    <h2><span class="ms-icon" aria-hidden="true">bar_chart</span>2 · The association of each measure</h2>
+    <div class="ls-explain">
+      <h3>What does "association" mean?</h3>
+      <p>A measure is associated with the landslides when the barrios that have more of it also tend to have more landslides per km² (or fewer).</p>
+      <p>To make the comparison fair, the analysis compares barrios that are alike in everything else. For example, for the slope it compares barrios with the same rain, the same river flow and the same soils. So each card shows what changes with a single measure.</p>
+      <h3>How to read the percentage</h3>
+      <p>Each card compares two similar barrios: one with more of that measure and one with less. The percentage says how many more (+ sign) or fewer (− sign) landslides per km² the first one tends to have.</p>
+      <table class="ls-table">
+        <thead><tr><th>If the card says</th><th>It means</th><th>If the other barrio had 10 landslides per km², this one would have about</th></tr></thead>
+        <tbody>
+          <tr><td>+100%</td><td>double</td><td class="num">20</td></tr>
+          <tr><td>+50%</td><td>half again as many</td><td class="num">15</td></tr>
+          <tr><td>+10%</td><td>a little more</td><td class="num">11</td></tr>
+          <tr><td>−10%</td><td>a little less</td><td class="num">9</td></tr>
+          <tr><td>−50%</td><td>half</td><td class="num">5</td></tr>
+        </tbody>
+      </table>
+      <p><b>The margin</b> gives the two numbers between which the real percentage most likely lies.</p>
+      <h3>What it does not say</h3>
+      <ul>
+        <li>That the measure <b>causes</b> the landslides. It only says that they go together.</li>
+        <li>How large or harmful the landslides were. It only counts how many there were per km².</li>
+        <li>What would happen in another hurricane. It is a single event, María.</li>
+      </ul>
+    </div>
+    <p class="pm-p">These are the four measures that gave the same result in the four checks of the calculation.</p>
+    <details class="ls-fold"><summary>How was the calculation checked?</summary>
+      <p class="pm-small" style="margin-top:8px">To make sure the result does not depend on a single way of doing the sum, it was repeated in four ways:</p>
+      <ul class="pm-small">
+        <li>working out the margin without assuming that all barrios vary alike;</li>
+        <li>grouping the barrios that take their rain from the same rain gauge;</li>
+        <li>leaving out the most extreme barrios;</li>
+        <li>with a method that gives less weight to unusual values.</li>
+      </ul>
+      <p class="pm-small">A measure stays on the cards only if, in all four checks, it kept pointing the same way (more or fewer landslides) and its margin did not include zero.</p>
+    </details>
+    <p class="ls-p">Each card compares two barrios alike in everything but one measure. Barrio A had 10 landslides per km² (an example). In barrio B's bar, grey is the same as A and red is the extra.</p>
+    <div class="ls-cards" id="lsCards" data-t="skip"></div>
+  </section>
+
+  <section class="block" id="data">
+    <h2><span class="ms-icon" aria-hidden="true">scatter_plot</span>3 · Landslides by each measure</h2>
+    <p class="pm-p">These charts show the data as they are, <b>one measure at a time</b>. Unlike the cards, they do not compare barrios that are alike in everything else: a barrio with a lot of slope may also have a lot of rain, and the chart cannot separate the two. That is why they may not fully match the cards.</p>
+    <div class="card pm-chart ls-chart" style="padding:12px 14px"><h3>Landslides per km², by the soil order that covers most of the barrio</h3>
+      <p><b>How to read:</b> each barrio goes into the group of the soil that covers most of it. The bar gives how many landslides there were per km² of that group: the longer, the more landslides per km². On the right is how many barrios the group has. The groups with few barrios (spodosols with 1, histosols with 4 and aridisols with 6) say little: with so few barrios, a single one can change the number a lot.</p><div id="lsOrders"></div></div>
+    <div class="ls-two">
+      <div class="card pm-chart ls-chart" style="padding:12px 14px"><h3>Landslides per km² and slope</h3><p><b>How to read:</b> each dot is a barrio. To the right, more slope; up, more landslides per km². If the dots rise from left to right, the slope and the landslides rise together.</p><div id="lsSlope"></div></div>
+      <div class="card pm-chart ls-chart" style="padding:12px 14px"><h3>Landslides per km² and yearly rain</h3><p><b>How to read:</b> each dot is a barrio. To the right, more yearly average rain; up, more landslides per km². The dots form columns because many barrios take their rain from the same rain gauge (46 in all).</p><div id="lsRain"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="conclusions">
+    <h2><span class="ms-icon" aria-hidden="true">lightbulb</span>4 · Conclusions</h2>
+    <div class="ls-explain">
+      <p>The slope and the type of soil kept their association with the Hurricane María landslides in every check. Association means that they go together, not that one causes the other, and it is a single event.</p>
+      <p><b>The slope.</b> Comparing barrios alike in everything else, the one with more slope had 92% more landslides per km². In the scatter plot, landslides tend to rise as the mean slope reaches 40–50%.</p>
+      <p><b>The soil.</b> Barrios with more ultisols, instead of inceptisols, had 69% more landslides per km², even with the same slope. The 200 barrios where ultisols dominate had the highest rate: 20.15 per km². Low permeability (9% more) and alfisols (13% fewer) also passed every check.</p>
+      <p><b>Why these measures?</b> Of 16 measures of rain, river flow, slope and soils, these four are the ones with a clear association with the landslides: they always pointed the same way in the four checks. The others did not. That does not mean they do not matter, only that, with these data, their association is not clear.</p>
+      <p><b>For the communities.</b> Barrios with steep slopes and soils like ultisols may be more exposed to landslides. The Soils and Land use (PUT 2015) layers on the map show where they come together. The next step is to cross them with population and housing data and review mitigation measures.</p>
+      <p><b>The rain.</b> Barrios with more mean yearly rain (2011–2025, not María's) tend to have more landslides per km². When similar barrios are compared, it is associated only in part.</p>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
+    <div class="note"><b>Unit.</b> <span id="lsN"></span> barrios of the main island with every value. Vieques, Culebra and Mona have no landslide inventory, and 12 urban barrios have no soil data.</div>
+    <div class="note"><b>Model.</b> Linear regression of log(1 + landslides per km²) on 16 standardized measures: slope, yearly rain, peak river flow, 4 permeability classes and 9 soil orders (as a share of the barrio's land). The change in % is (e<sup>coefficient</sup> − 1) × 100.</div>
+    <div class="note"><b>Checks.</b> A measure "holds" if its sign and its significance (p &lt; 0.05) hold with robust errors (HC3), with errors clustered by rain gauge (46), without the influential barrios (Cook's distance) and with robust regression (lmrob).</div>
+    <div class="ls-yours"><b>The analyst's text · fit of the model.</b> Adjusted R² and the AIC/BIC comparison with and without the soil orders.</div>
+    <details class="ls-fold"><summary>Check of the model (residuals)</summary>
+      <p class="pm-small" style="margin-top:8px">The <b>residual</b> of a barrio is the difference between what happened and what the model expects (on the log scale). It is what colors the map in the view "More or less than expected". These two charts are for checking whether the model is adequate.</p>
+      <div class="ls-two" style="margin-top:8px">
+        <div class="ls-chart"><h3>Q-Q plot of the residuals</h3><p><b>How to read:</b> if the residuals follow a normal distribution, the dots fall on the red line. If the ends move away from the line, there are barrios with more (above) or fewer (below) landslides than a normal distribution would expect.</p><div id="lsQQ"></div></div>
+        <div class="ls-chart"><h3>Residuals against fitted values</h3><p><b>How to read:</b> each dot is a barrio. The ideal is an even cloud around the red line (0), with no funnel shape (opening to one side) and no curve. Dots above the line: more than expected; below: fewer.</p><div id="lsRes"></div></div>
+      </div>
+    </details>
+    <div class="note"><b>Limits.</b> A single extreme event. The rain is the yearly average of 46 rain gauges, not the rain of María, and many barrios share the same value. These are associations, not causes. The USGS susceptibility map is not used as a measure because it was made from the same landslide inventory.</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources</h2>
+    <div class="note"><b>Landslides.</b> USGS, map of slope-failure locations in Puerto Rico after Hurricane María (Hughes and others, 2019), 71,431 landslides; copy kept at UPRM. Public domain.</div>
+    <div class="note"><b>Susceptibility.</b> USGS, map depicting susceptibility to landslides triggered by intense rainfall, Puerto Rico (Hughes and Schulz, 2020). Public domain.</div>
+    <div class="note"><b>Soils, permeability and slope.</b> USDA NRCS, Soil Survey Geographic Database (SSURGO). The slope is the representative slope of each soil map unit, weighted by area.</div>
+    <div class="note"><b>Rain and river flow.</b> Daily history of the USGS rain gauges and river stations used by the observatory's "Rainfall" and "River flow" layers, from 2011 to 2025 (for some rain gauges, from 2016). Each barrio takes the nearest station.</div>
+    <div class="note"><b>Data and method.</b> The data file is data/landslides_maria.json, written by docs/analysis/landslides-maria-2026-11/make_data.py from the analysis tables in that folder.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Hurricane María landslides, PR Data Observatory (draft). Data: USGS and USDA NRCS.</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v=40"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js" integrity="sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY" crossorigin="anonymous"></script>
+<script src="js/common.js?v=20"></script>
+<script src="js/landslides.js?v=1"></script>
+<script src="js/chatboot.js?v=65"></script>
+</body>
+</html>
