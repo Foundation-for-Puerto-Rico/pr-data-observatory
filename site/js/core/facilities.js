@@ -430,7 +430,8 @@
   }
   const areaKeep = (k, p, d) => { const e = areaEvent(k, d); return e == null || p.e === e; };   // Leaflet's filter
   const areaFilter = (k, d) => { const e = areaEvent(k, d); return e == null ? null : ['==', ['get', 'e'], e]; };   // MapLibre's
-  const quakeLabel = (e) => T(e.a ? TK('Magnitude {m}, {date} (rebuilt from history)') : TK('Magnitude {m}, {date}'), { m: num(e.m, 1), date: e.t });
+  const oldQuake = (e) => !!e.a && e.t < '1950';   // the Atlas rebuilt these from historical reports; its newer maps use recordings
+  const quakeLabel = (e) => T(oldQuake(e) ? TK('Magnitude {m}, {date} (rebuilt from history)') : TK('Magnitude {m}, {date}'), { m: num(e.m, 1), date: e.t });
   function areaSpec(k) { const a = LAYERS[k].area; return a && a.measures ? a.measures[a.pick || 0] : a; }
   function areaClass(k, v) { const a = areaSpec(k); if (!a || v == null || !isFinite(+v)) return -1; let i = 0; while (i < a.breaks.length && +v >= a.breaks[i]) i++; return i; }
   // the look of a line layer: one color and width, or by class and by a number (line: { prop, colors, labels, width: { prop, max, lo, hi }, dash, weight, opacity });
@@ -658,7 +659,7 @@
     return `<div class="pop"><h4>${ic('shaking')}${esc(T(p.c >= 9 ? TK('Intensity IX or more') : TK('Intensity {r}'), { r: ROMAN[p.c] || p.c }))}</h4>`
       + (a.felt[i] ? meta(T(a.felt[i])) : '')
       + meta(T('Earthquake of magnitude {m} on {date}', { m: num(e.m, 1), date: e.t || '—' }))
-      + meta(T(e.a ? TK('Rebuilt by USGS from historical reports and a model (ShakeMap Atlas)') : TK('Estimated by USGS from recordings and a model')))
+      + meta(T(oldQuake(e) ? TK('Rebuilt by USGS from historical reports and a model (ShakeMap Atlas)') : e.a ? TK('Rebuilt by USGS from recordings and a model (ShakeMap Atlas)') : TK('Estimated by USGS from recordings and a model')))
       + `<div class="meta"><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(p.e)}/shakemap/intensity" target="_blank" rel="noopener">${esc(T('The ShakeMap at USGS'))}</a></div>`
       + `<div class="src">${esc(T(LAYERS.shaking.source))}</div></div>`;
   }

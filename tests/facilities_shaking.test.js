@@ -5,7 +5,7 @@ const assert = require('node:assert');
 
 const F = require('../site/js/core/facilities.js');
 const doc = () => ({ vintage: '2020-07-03', notes: { events: 3, default: 'pr2020007007' },
-  events: [{ id: 'pr2020185017', m: 5.3, t: '2020-07-03', mx: 6, a: 0 }, { id: 'pr2020007007', m: 6.4, t: '2020-01-07', mx: 8, a: 0 }, { id: 'iscgem913306', m: 7.1, t: '1918-10-11', mx: 9, a: 1 }],
+  events: [{ id: 'pr2020185017', m: 5.3, t: '2020-07-03', mx: 6, a: 1 }, { id: 'pr2020007007', m: 6.4, t: '2020-01-07', mx: 8, a: 0 }, { id: 'iscgem913306', m: 7.1, t: '1918-10-11', mx: 9, a: 1 }],
   features: [{ properties: { e: 'pr2020007007', c: 4 } }, { properties: { e: 'pr2020007007', c: 8 } }, { properties: { e: 'iscgem913306', c: 9 } }] });
 
 test('the first choice is the file\'s default; the picker chooses another; other layers keep every feature', () => {
@@ -34,6 +34,7 @@ test('the legend: a picker of earthquakes, the default selected, the rebuilt one
   assert.strictEqual((leg.match(/<option /g) || []).length, 3);
   assert.match(leg, /<option value="1" selected>Magnitude 6\.4, 2020-01-07<\/option>/);
   assert.match(leg, /Magnitude 7\.1, 1918-10-11 \(rebuilt from history\)/);
+  assert.match(leg, />Magnitude 5\.3, 2020-07-03<\/option>/, 'a newer Atlas map is not rebuilt from history');
   assert.match(leg, /data-fac-measure="shaking"/);
   assert.strictEqual((leg.match(/<i style/g) || []).length, 6);
   assert.match(leg, /IX or more, violent/);
@@ -49,7 +50,8 @@ test('the pop-up, the tooltip and the note', () => {
   assert.match(h, /href="https:\/\/earthquake\.usgs\.gov\/earthquakes\/eventpage\/pr2020007007\/shakemap\/intensity"/);
   const old = F.popup('shaking', { e: 'iscgem913306', c: 9 }, d);
   assert.match(old, /Intensity IX or more/);
-  assert.match(old, /ShakeMap Atlas/);
+  assert.match(old, /from historical reports and a model \(ShakeMap Atlas\)/);
+  assert.match(F.popup('shaking', { e: 'pr2020185017', c: 6 }, d), /from recordings and a model \(ShakeMap Atlas\)/);
   assert.strictEqual(F.tip('shaking', { e: 'pr2020007007', c: 6 }), 'Intensity VI');
   assert.strictEqual(F.noteText('shaking', d, ''), '3 earthquakes of magnitude 5 or more with a ShakeMap, 1918 to 2020; intensity IV and above.');
   assert.ok(F.HELP_TEXT.fac_shaking && /not a forecast/.test(F.HELP_TEXT.fac_shaking[1]));

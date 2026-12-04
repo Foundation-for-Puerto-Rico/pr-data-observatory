@@ -39,7 +39,7 @@ Bands below IV are left out. IX and above form one band. Each band is simplified
 - 2D: Leaflet redraws the layer through its `filter` (`areaKeep`).
 - 3D: MapLibre sets a layer filter (`areaFilter`).
 
-The colors are USGS's own for intensity IV to IX, the scale readers know from its maps. The pop-up gives the intensity and the words for it (from light to violent), the earthquake, whether the map is estimated or rebuilt from history, and a link to the ShakeMap at USGS.
+The colors are USGS's own for intensity IV to IX, the scale readers know from its maps. The pop-up gives the intensity and the words for it (from light to violent), the earthquake, whether USGS estimated the map from recordings or rebuilt it in its Atlas (from recordings, or from historical reports for 1918, 1920 and 1943), and a link to the ShakeMap at USGS.
 
 ## Checks
 
@@ -50,7 +50,7 @@ The colors are USGS's own for intensity IV to IX, the scale readers know from it
 ## Limits
 
 - Intensity is an estimate from seismic stations, people's reports and a model, more certain near stations.
-- The 1918, 1920 and 1943 maps are rebuilt from history.
+- The 1918, 1920 and 1943 maps are rebuilt from history. USGS's Atlas also holds newer maps (most of the 2020 ones), rebuilt from recordings; the pop-up says which.
 - Intensity below IV is not drawn.
 - A past earthquake's shaking is not a forecast.
 - PAGER loss estimates and Did You Feel It? reports are not used (decision 121).
