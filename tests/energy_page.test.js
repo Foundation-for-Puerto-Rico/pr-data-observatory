@@ -34,6 +34,24 @@ test('the municipio rows: 78, batteries per 100 housing units and MWh per reside
   assert.strictEqual(d.municipios.bess.reduce((a, b) => a + b, 0) > 150000, true);
 });
 
+test('a fiscal year runs July to June, is named by the year it ends, and adds up from July', () => {
+  assert.deepStrictEqual(['2025-07', '2026-06', '2026-07'].map(E.fy), [2026, 2026, 2027]);
+  assert.deepStrictEqual(['2025-07', '2025-12', '2026-01', '2026-06'].map(E.fyIdx), [0, 5, 6, 11]);
+  const y = E.fiscalYears(['2025-06', '2025-07', '2025-08', '2025-09'], [9, 1, 2, 3]);
+  assert.deepStrictEqual(y.map(x => x.y), [2026], 'a year without its July (FY 2025 here) is left out');
+  assert.deepStrictEqual(y[0].cum.slice(0, 4), [1, 3, 6, null]);
+});
+
+test('reliability: SAIFI for the grid and the 16 districts, and distribution plus transmission make the total', () => {
+  const s = d.saidi, n = s.months.length;
+  assert.strictEqual(s.saifi.length, n);
+  assert.deepStrictEqual(Object.keys(s.saifi_districts).sort(), Object.keys(s.districts).sort());
+  for (const v of Object.values(s.saifi_districts)) assert.strictEqual(v.length, n);
+  s.months.forEach((m, i) => { if (s.td[i] != null && s.dist[i] != null && s.trans[i] != null) assert.ok(Math.abs(s.dist[i] + s.trans[i] - s.td[i]) <= 0.15, m); });
+  const cur = E.fiscalYears(s.months, s.td);
+  for (const x of cur) if (x.cum[11] != null) assert.ok(x.cum[11] > 600 && x.cum[11] < 3000, `FY ${x.y}: ${x.cum[11]} minutes`);
+});
+
 test('the last-12-months sum needs every month', () => {
   assert.strictEqual(E.lastSum([1, 2, 3], 3), 6);
   assert.strictEqual(E.lastSum([1, null, 3], 3), null);

@@ -1,7 +1,7 @@
 {
  "built": "2026-12-04",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 146390586,
+ "total_bytes": 146396998,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 211,
-  "bytes": 146390586,
+  "bytes": 146396998,
   "records": 8949118,
   "fields": 2755,
   "values": 12978551,
@@ -450,7 +450,7 @@
   {
    "date": "2026-12-04",
    "files": 211,
-   "bytes": 146390586,
+   "bytes": 146396998,
    "records": 8949118,
    "fields": 2755,
    "values": 12978551,
@@ -1261,7 +1261,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 33159,
-   "gzip_bytes": 9919,
+   "gzip_bytes": 9916,
    "loaded_by": [
     {
      "route": "map",
@@ -1296,7 +1296,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-04",
-   "versions": 311,
+   "versions": 313,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2022,8 +2022,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5899842,
-   "gzip_bytes": 1277366,
+   "bytes": 5899958,
+   "gzip_bytes": 1277392,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2042,7 +2042,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-04",
-   "versions": 253,
+   "versions": 254,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2458,8 +2458,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 546366,
-   "gzip_bytes": 134069,
+   "bytes": 546482,
+   "gzip_bytes": 134106,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -2476,8 +2476,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
-   "versions": 40,
+   "last_updated": "2026-12-04",
+   "versions": 41,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2788,8 +2788,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1377436,
-   "gzip_bytes": 364065,
+   "bytes": 1377484,
+   "gzip_bytes": 364090,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2812,7 +2812,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-04",
-   "versions": 40,
+   "versions": 41,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2975,8 +2975,8 @@
   {
    "file": "energy.json",
    "title": "Energy in Puerto Rico (Knowledge Area data)",
-   "bytes": 34499,
-   "gzip_bytes": 13718,
+   "bytes": 40631,
+   "gzip_bytes": 15832,
    "loaded_by": [
     {
      "route": "energy",
@@ -3000,8 +3000,8 @@
    "values": 3196,
    "vertices": null,
    "first_published": "2026-11-14",
-   "last_updated": "2026-12-01",
-   "versions": 3,
+   "last_updated": "2026-12-04",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "unstated",

@@ -56,8 +56,22 @@ JS = [   # the strings of site/js/energy_page.js
     ("SAIDI, transmission and distribution (minutes)", "SAIDI, transmisión y distribución (minutos)"), ("Of it, distribution", "De ello, distribución"),
     ("In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting every event, generation shortfalls included, EIA's figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.",
      "En los 12 meses hasta {m}, el cliente promedio estuvo sin servicio {v} minutos ({h} horas) por interrupciones de transmisión y distribución. Contando todos los eventos, incluidas las faltas de generación, la cifra de la EIA para 2025 es de {a} minutos ({ah} horas) y {f} interrupciones por cliente."),
-    ("SAIDI by LUMA technical district, minutes in the 12 months to {m}", "SAIDI por distrito técnico de LUMA, minutos en los 12 meses hasta {m}"),
     ("Minutes without power per customer", "Minutos sin servicio por cliente"),
+    ("In the same 12 months the average customer had {f} interruptions, about {c} minutes each (CAIDI). {d} of the minutes without power started in distribution, the lines along the streets, and {t} in transmission or a substation.",
+     "En los mismos 12 meses el cliente promedio tuvo {f} interrupciones, de unos {c} minutos cada una (CAIDI). El {d} de los minutos sin servicio empezó en la distribución, las líneas en las calles, y el {t} en la transmisión o en una subestación."),
+    ("Reliability by LUMA technical district in the 12 months to {m}. Select a heading to sort, or a district to see it month by month below. East marks the three districts of the Eastern Region.",
+     "Confiabilidad por distrito técnico de LUMA en los 12 meses hasta {m}. Seleccione un encabezado para ordenar, o un distrito para verlo mes a mes abajo. «Este» marca los tres distritos de la Región Este."),
+    ("Change from the 12 months before, minutes", "Cambio frente a los 12 meses anteriores, minutos"), ("Interruptions per customer", "Interrupciones por cliente"),
+    ("Minutes per interruption", "Minutos por interrupción"), ("East", "Este"),
+    ("Line chart: minutes without power per customer each month in the {name} district and in the whole grid, {a} to {b}.",
+     "Gráfico de líneas: minutos sin servicio por cliente cada mes en el distrito de {name} y en toda la red, de {a} a {b}."),
+    ("{name}, month by month", "{name}, mes a mes"), ("{name} district (minutes)", "Distrito de {name} (minutos)"), ("The whole grid (minutes)", "Toda la red (minutos)"),
+    ("{fy}: {v}", "{fy}: {v}"), ("FY {y}", "AF {y}"),
+    ("minutes without power per customer", "minutos sin servicio por cliente"), ("interruptions per customer", "interrupciones por cliente"),
+    ("Line chart: {what}, added up month by month from July, one line for each fiscal year since {y}; the darkest is the current fiscal year.",
+     "Gráfico de líneas: {what}, sumados mes a mes desde julio, una línea por cada año fiscal desde {y}; la más oscura es el año fiscal en curso."),
+    ("Fiscal year (FY) {y} so far, July to {m}: {v} {what}; the same months averaged {a} in FY {p0} to {p1}. Whole fiscal years: {list}.",
+     "Año fiscal (AF) {y} hasta ahora, de julio a {m}: {v} {what}; los mismos meses promediaron {a} en los AF {p0} a {p1}. Años fiscales completos: {list}."),
     ("Line chart: average residential price of electricity in Puerto Rico and the United States, every month from {a} to {b}: {pr} and {us} cents per kWh in the last month.",
      "Gráfico de líneas: el precio residencial promedio de la electricidad en Puerto Rico y en Estados Unidos, cada mes de {a} a {b}: {pr} y {us} centavos por kWh en el último mes."),
     ("Puerto Rico (the utility)", "Puerto Rico (la empresa eléctrica)"), ("United States", "Estados Unidos"),
@@ -100,6 +114,7 @@ def build():
     km38 = D["lines_km"]["38"]
     heat = (ROOT / "site" / "broadband.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
+    I18N_V = 63   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "bolt", "solar_power", "battery_charging_full", "eco", "payments", "flood", "show_chart",
                                                                                                "table_view", "info", "menu_book", "location_city", "map"})
     mixes = ", ".join
@@ -122,7 +137,7 @@ def build():
 <link rel="stylesheet" href="css/energy.css?v=2">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="energy"></script>
+<script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="energy"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">{t("Skip to the content", "Ir al contenido")}</a>
@@ -187,7 +202,14 @@ def build():
     <p class="pm-p">{t("SAIDI is the average number of minutes each customer is without power. LUMA's monthly figure counts outages of the transmission and distribution system it runs; outages caused by a lack of generation are not in it.", "El SAIDI es el promedio de minutos que cada cliente está sin servicio. La cifra mensual de LUMA cuenta las interrupciones del sistema de transmisión y distribución que opera; las interrupciones causadas por falta de generación no están incluidas.")}</p>
     <div class="card" id="enSaidi" data-t="skip"></div>
     <p class="pm-small" id="enSaidiNote" data-t="skip"></p>
+    <p class="pm-p" id="enSaidiMore" data-t="skip"></p>
+    <h3 class="bb-h3">{t("Each fiscal year, month by month", "Cada año fiscal, mes a mes")}</h3>
+    <p class="pm-p">{t("Puerto Rico's fiscal year (FY) runs from July to June and is named by the year it ends: FY 2026 is July 2025 to June 2026. Each line adds up the months from July, so where a line ends is the year's total. SAIFI is the number of interruptions per customer.", "El año fiscal (AF) de Puerto Rico va de julio a junio y lleva el nombre del año en que termina: el AF 2026 es de julio de 2025 a junio de 2026. Cada línea suma los meses desde julio, así que donde termina una línea está el total del año. El SAIFI es el número de interrupciones por cliente.")}</p>
+    <div class="en-toggle" id="enSaidiFyM" role="group" aria-label="{t("Measure", "Medida")}"><button type="button" data-k="td" aria-pressed="true">{t("Minutes without power (SAIDI)", "Minutos sin servicio (SAIDI)")}</button><button type="button" data-k="saifi" aria-pressed="false">{t("Interruptions (SAIFI)", "Interrupciones (SAIFI)")}</button></div>
+    <div class="card" id="enSaidiFy" data-t="skip"></div>
+    <p class="pm-small" id="enSaidiFyNote" data-t="skip"></p>
     <div class="card pm-tablebox bb-tablebox" id="enSaidiD" data-t="skip"></div>
+    <div class="card" id="enSaidiOne" data-t="skip"></div>
   </section>
 
   <section class="block" id="price">
