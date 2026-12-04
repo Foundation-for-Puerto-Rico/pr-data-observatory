@@ -4195,8 +4195,16 @@
     "level": "municipio",
     "key": "geo.ids"
    },
-   "time": {"type": "point", "first": 2007, "last": 2022, "years_path": "years"},
-   "sources": ["usda_agcensus_pr", "usda_agcensus_pr_2012"],
+   "time": {
+    "type": "point",
+    "first": 2007,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "usda_agcensus_pr",
+    "usda_agcensus_pr_2012"
+   ],
    "licence_class": "open",
    "cadence": "static",
    "tier": "small",
@@ -6405,6 +6413,37 @@
    "review": [],
    "tier": "small",
    "note": "16 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 3; deaths_cause.py): for all causes and seven chronic causes, the number of residents who died in 2017 to 2021 and the deaths a year per 100,000, age-adjusted to the 2000 US standard population. Counted from a file with one row for each person, which stays on the building machine: no count under 10 is published (and a second municipio is withheld when one alone is under it), and no rate from fewer than 20 deaths. Labelled 2021, the end of the five years. docs/deaths-by-cause.md."
+  },
+  {
+   "id": "turnout_series",
+   "file": "turnout_series.json",
+   "title": {
+    "en": "Election turnout by municipio: registered voters, ballots and turnout in the general elections of 2016, 2020 and 2024 (Comisión Estatal de Elecciones)",
+    "es": "Participación electoral por municipio: electores inscritos, papeletas y participación en las elecciones generales de 2016, 2020 y 2024 (Comisión Estatal de Elecciones)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2016,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "domains": [
+    "communities"
+   ],
+   "sources": [
+    "cee_results",
+    "census_pep"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "4 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 119; turnout.py): registered voters, ballots cast for governor, turnout of registered voters, and ballots for each 100 residents aged 18 and over, in the general elections of 2016, 2020 and 2024. From the general canvass of the Comisión Estatal de Elecciones. The votes of parties and candidates are in the source and are not read. docs/turnout.md."
   },
   {
    "id": "reservoir_history",

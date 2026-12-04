@@ -14766,5 +14766,87 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "voter-turnout",
+  "term": "Voter turnout",
+  "term_es": "Participación electoral",
+  "plain": "The ballots cast in an election as a share of the registered voters. Puerto Rico's election commission states it this way: total ballots divided by registered voters.",
+  "plain_es": "Las papeletas echadas en una elección como parte de los electores inscritos. La Comisión Estatal de Elecciones la da así: total de papeletas entre electores inscritos.",
+  "source": {
+   "name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024 (Participación)",
+   "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "voter turnout",
+    "election turnout",
+    "turnout"
+   ],
+   "es": [
+    "participación electoral"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "turnout.turnout_pct"
+  ]
+ },
+ {
+  "id": "voter-registration",
+  "term": "Voter registration",
+  "term_es": "Inscripción electoral",
+  "plain": "The act of qualifying to vote by enrolling on an official list of voters. A registered voter is a person on that list.",
+  "plain_es": "El acto de cualificar para votar al inscribirse en una lista oficial de electores. Un elector inscrito es una persona que está en esa lista.",
+  "source": {
+   "name": "US Census Bureau, About Voting and Registration",
+   "url": "https://www.census.gov/topics/public-sector/voting/about.html",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "voter registration",
+    "registered voters",
+    "registered voter"
+   ],
+   "es": [
+    "inscripción electoral",
+    "electores inscritos",
+    "elector inscrito"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "voting-age-population",
+  "term": "Voting-age population",
+  "term_es": "Población en edad de votar",
+  "plain": "The residents aged 18 and over. It includes people who cannot register or vote, such as people who are not citizens, so a rate over it is lower than the share of eligible people who voted.",
+  "plain_es": "Los residentes de 18 años o más. Incluye a personas que no pueden inscribirse ni votar, como quienes no son ciudadanos, así que una tasa sobre ella es más baja que la parte de las personas elegibles que votaron.",
+  "source": {
+   "name": "US Census Bureau, About Voting and Registration",
+   "url": "https://www.census.gov/topics/public-sector/voting/about.html",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "voting-age population",
+    "voting age population"
+   ],
+   "es": [
+    "población en edad de votar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "turnout.ballots_per_adult_pct"
+  ]
  }
 ]
