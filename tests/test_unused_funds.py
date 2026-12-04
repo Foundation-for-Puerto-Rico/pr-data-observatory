@@ -290,6 +290,17 @@ class Rebuilt(unittest.TestCase):
             self.assertNotIn(gone, spanish, gone)
         self.assertIn("Not paid out, share of obligated", self.page)
         self.assertIn("Frequent is not the same as serious", self.page)
+        # a Spanish sentence names the requirements in Spanish (found live on 2026-12-04: they were in English)
+        for k, v in es.items():
+            if k.startswith("Every finding names the rule"):
+                self.assertIn("Informes es el más común", v)
+                self.assertIn("se concentran en costos permitidos", v)
+                self.assertNotIn("Reporting", v)
+                self.assertNotIn("Allowable", v)
+        # the dictionary's own titles of the two datasets use the same words (they show in the foot of the page)
+        ds = (ROOT / "dictionary_src" / "datasets.json").read_text(encoding="utf-8")
+        for gone in ("vencieron con un saldo", "saldo sin pagar", "an unpaid balance"):
+            self.assertNotIn(gone, ds, gone)
         self.assertNotIn("the less likely its balance will still be paid", self.page)
         self.assertIn("is a sign, not a confirmation", self.page)
         self.assertIn("$1,000,000 for fiscal years that begin on or after October 1, 2024", self.page)

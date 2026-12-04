@@ -8,7 +8,7 @@
   ],
   "group": "Public spending (Gasto Público)",
   "kind": "table",
-  "plain": "How much the federal government lowered, for good, the money it had committed to grants for work in Puerto Rico since federal fiscal year 2019, by federal agency and by program. The data do not say why an amount was lowered: an administrative adjustment, an adjustment to actual cost, a federal cancellation or money not committed in time all look the same.",
+  "plain": "How much the federal government lowered, for good, the money it had obligated to grants for work in Puerto Rico since federal fiscal year 2019, by federal agency and by program. The data do not say why an amount was lowered: an administrative adjustment, an adjustment to actual cost, a federal cancellation or money not obligated in time all look the same.",
   "definition": "taken_back.json holds, for the grants with place of performance Puerto Rico that have a transaction in USAspending.gov from federal fiscal year 2019, the count and the dollars of the grants whose obligation ended the period below the highest level it reached in the period (the net reduction), by awarding federal agency, by assistance listing and by the fiscal year of the grant's last reduction. Programs paid by actual cost, highway projects and disaster programs are kept apart.",
   "unit": "US dollars (not adjusted for inflation) and counts of grants",
   "value_type": "level",
@@ -24,7 +24,7 @@
   "cautions": [
    "A net reduction is not proof that money was lost or that anyone did something wrong: it can be money left unused when a grant closed, a recapture, a program the federal government ended early, or a correction. The data do not say which.",
    "Programs paid by actual cost (Medicaid and others), highway projects and disaster programs are kept apart: their reductions are part of how they work. Never add them to the other programs.",
-   "Never add these figures to the grants that ended with an unpaid balance: the grants overlap and the years differ.",
+   "Never add these figures to the grants that ended with a balance not paid out: the grants overlap and the years differ.",
    "The agency is the federal agency that awarded the grant, not the body in Puerto Rico that received it. No recipient is in the file.",
    "Federal grant content: its Compliance review is open (HANDOFF decisions 21 and 110)."
   ],
