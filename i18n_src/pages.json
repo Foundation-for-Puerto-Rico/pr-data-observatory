@@ -1059,6 +1059,34 @@
         }
       }
     },
+    "airtravel": {
+      "file": "air-travel.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "air_travel",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "air_travel_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [

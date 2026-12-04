@@ -561,6 +561,17 @@
    ],
    "where": "local",
    "why": "A general election every four years: a person adds the new canvass to EVENTS in turnout.py and reads the figures before they are published."
+  },
+  "air_travel": {
+   "how": "python air_travel.py --refresh (one form post a year to TranStats, the last two years again; about 40 to 80 KB a year; no key)",
+   "runs": [],
+   "files": [
+    "air_travel.json",
+    "air_routes.json",
+    "air_airports.json"
+   ],
+   "where": "local",
+   "why": "The download is a form on TranStats, not tried from GitHub's servers; a person reads the new month's figures before they are published."
   }
  },
  "sources": [
@@ -2195,6 +2206,20 @@
    "unit": "visitor_economy",
    "review": "human",
    "note": "Read with the VEP model, which keeps a copy of the Tourism Company's PDF (table gold_prtc_hotels); it is rebuilt with fpr_vep."
+  },
+  {
+   "id": "bts_t100_segment",
+   "name": "BTS T-100 Segment (All Carriers)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FMG&QO_fu146_anzr=Nv4%20Pn44vr45",
+    "pattern": "Latest Available Data:\\s*([A-Za-z]+ \\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "air_travel",
+   "review": "human",
+   "note": "A new month about three months after it ends. Rebuild by hand: python air_travel.py --refresh."
   }
  ],
  "static": [

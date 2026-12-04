@@ -1,0 +1,22 @@
+/* The Air travel page (air-travel.html, Knowledge Area): what it adds to public_money.css and health_conditions.css.
+   Arriving is the site's blue, leaving a warm orange, flights within Puerto Rico a muted grey; seats a pale bar behind the passengers.
+   Every colour is a theme variable where one exists, so the page reads in the light and the dark theme. */
+#atTrend svg, #atNet svg, #atSeats svg, #atCargo svg { width:100%; height:auto; display:block; }
+.at-in { fill:none; stroke:var(--ramp-5); stroke-width:2.2; }
+.at-out { fill:none; stroke:#d9822b; stroke-width:2.2; }
+.at-isl { fill:none; stroke:var(--color-text-muted); stroke-width:1.6; stroke-dasharray:4 3; }
+rect.at-in { fill:var(--ramp-5); stroke:none; }
+rect.at-out { fill:#d9822b; stroke:none; }
+rect.at-seat { fill:var(--ramp-2); stroke:none; }
+rect.at-net { fill:var(--ramp-5); stroke:none; }
+rect.at-net.neg { fill:#d9822b; }
+.at-zero { stroke:var(--color-text-muted); stroke-width:1; }
+.hc-key i.at-in-k { background:var(--ramp-5); }
+.hc-key i.at-out-k { background:#d9822b; }
+.hc-key i.at-isl-k { height:0; border-top:2px dashed var(--color-text-muted); border-radius:0; }
+.hc-key i.at-seat-k { background:var(--ramp-2); }
+.hc-key i.at-net-k { background:linear-gradient(90deg, var(--ramp-5) 50%, #d9822b 50%); }
+.at-routes th[scope="row"] { white-space:normal; }
+.at-code { color:var(--color-text-muted); font-size:11.5px; }
+#atNet, #atSeats, #atCargo, #atTrend { padding:10px; }
+@media (max-width: 560px) { .at-routes td:nth-child(2):not(.num) { display:none; } .at-routes th:nth-child(2):not(.num) { display:none; } }

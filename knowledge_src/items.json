@@ -151,6 +151,13 @@
       "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "From any point of the San Juan metro area, the streets reached in 15 minutes on a weekday at 5:00 p.m. walking, by public transit (the current ATI and municipal timetables), by e-scooter, by bicycle and by car. The bicycle, e-scooter and rush-hour speeds are estimates borrowed from Vienna.", "es": "Desde cualquier punto del área metropolitana de San Juan, las calles que se alcanzan en 15 minutos un día laborable a las 5:00 p. m. a pie, en transporte colectivo (los horarios vigentes de la ATI y de los municipios), en e-scooter, en bicicleta y en carro. Las velocidades de bicicleta, e-scooter y hora pico son estimados tomados de Viena." },
       "datasets": ["reach15", "roads"], "related": ["treach", "tlinks"], "reviewer": ["leadership"]
+    },
+    {
+      "id": "airtravel", "label": { "en": "Air travel", "es": "Viajes en avión" }, "icon": "flight", "page": "air-travel.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Air travel to and from Puerto Rico", "es": "Viajes en avión hacia y desde Puerto Rico" },
+      "kind": "analysis", "domains": ["infrastructure", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Passengers arriving and leaving by air every month since 1990, for Puerto Rico and each airport; every route each year and where it goes; seats and how full the flights are; and freight and mail. From the airlines' reports to the US Bureau of Transportation Statistics.", "es": "Los pasajeros que llegan y salen en avión cada mes desde 1990, para Puerto Rico y cada aeropuerto; cada ruta de cada año y a dónde va; los asientos y cuán llenos van los vuelos; y la carga y el correo. De los informes de las aerolíneas al Negociado de Estadísticas de Transportación de EE. UU." },
+      "datasets": ["air_travel", "air_routes"], "related": ["visitoreconomy", "tlinks"], "reviewer": []
     }
   ]
 }

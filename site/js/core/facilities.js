@@ -179,10 +179,12 @@
   // every reservoir's latest reading in one request (keyless; made by the visitor's browser), at most once every ten minutes; on failure the file's levels stand
   // GAUGE[k]: the USGS parameter the layer reads live and what turns its unit into the file's (reservoirs: meters already; rivers: cubic feet per second to m³/s; groundwater: feet below the ground to meters)
   // more: the other readings some gauges of the layer report, each asked only for the gauges that have it in the file ([parameter, the file's key, the factor])
-  const GAUGE = { reservoirs: { code: '72376', k: 1 }, rivers: { code: '00060', k: 0.0283168, more: [['00065', 'stage', 0.3048], ['00010', 'temp', 1]] }, groundwater: { code: '72019', k: 0.3048 }, rain: { code: '00045', k: 25.4, sum: true } };   // sum: no single reading means much, so liveRain adds them up
+  const GAUGE = { reservoirs: { code: '72376', k: 1 }, rivers: { code: '00060', k: 0.0283168, more: [['00065', 'stage', 0.3048], ['00010', 'temp', 1]] }, groundwater: { code: '72019', k: 0.3048 }, rain: { code: '00045', k: 25.4, sum: true }, airports: { file: 'data/air_airports.json' } };   // sum: no single reading means much, so liveRain adds them up; file: not a gauge, a small file read when the layer is shown (the airports' passengers of the last 12 months, air_travel.py, decision 120)
+  let AIR = null;   // data/air_airports.json once read: { from, latest, airports: { FAA code: [in, out, within Puerto Rico, in and out the 12 months before] } }
   async function live(k, d) {
     const g = GAUGE[k];
     if (!g || (d.liveAt && Date.now() - d.liveAt < 6e5)) return;
+    if (g.file) { if (!AIR) try { const r = await fetch(g.file); if (r.ok) AIR = await r.json(); } catch { /* the pop-up goes without the passengers */ } d.liveAt = Date.now(); return; }
     if (g.sum) return liveRain(d, g);
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = ctl && setTimeout(() => ctl.abort(), 10000);
     const read = async (code, feats) => {   // {gauge: its latest reading of the parameter}
@@ -539,7 +541,17 @@
       + `<div class="meta">${esc(T('FAA identifier: {id}', { id: p.faa }))}</div>`
       + `<div class="meta">${esc(T(p.use === 'public' ? TK('Open to public use') : TK('Private use')))} · ${esc(T(OWNED[p.own] || OWNED.other))}</div>`
       + (p.elev != null ? `<div class="meta">${esc(T('{f} feet above sea level', { f: num(p.elev) }))}</div>` : '') + (p.tower ? `<div class="meta">${esc(T('Control tower'))}</div>` : '')
-      + `<div class="src">${esc(T(LAYERS.airports.source, { date: d.vintage || '—' }))}</div></div>`;
+      + airPax(p.faa) + `<div class="src">${esc(T(LAYERS.airports.source, { date: d.vintage || '—' }))}</div></div>`;
+  }
+  // The airline passengers of the last 12 months (BTS T-100, air_travel.py), when the file has the airport; a link to the Air travel page
+  function airPax(id) {
+    const r = AIR && AIR.airports[id];
+    if (!r) return '';
+    const mo = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 15).toLocaleDateString(root.I18N && root.I18N.lang === 'es' ? 'es-PR' : 'en-US', { month: 'short', year: 'numeric' });
+    return `<div class="meta"><b>${esc(T('Airline passengers, {a} to {b}', { a: mo(AIR.from), b: mo(AIR.latest) }))}</b></div>`
+      + (r[0] + r[1] ? `<div class="meta">${esc(T('{i} arriving from and {o} leaving for outside Puerto Rico', { i: num(r[0]), o: num(r[1]) }))}</div>` : '')
+      + (r[2] ? `<div class="meta">${esc(T('{n} arriving on flights within Puerto Rico', { n: num(r[2]) }))}</div>` : '')
+      + `<div class="meta"><a href="air-travel.html">${esc(T('Air travel, month by month'))}</a></div><div class="src">${esc(T('Passengers: BTS, T-100 Segment'))}</div>`;
   }
   function ferryPopup(p, d) {
     return `<div class="pop"><h4>${ic('ferries')}${esc(p.name)}</h4><div class="meta">${esc(T(p.type))}</div>`

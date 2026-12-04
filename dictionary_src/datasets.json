@@ -6326,6 +6326,96 @@
    "note": "The data of the Knowledge Area page health-conditions.html, which loads it (health_conditions.py; HANDOFF decision 114, step 1; docs/health-conditions.md). For each indicator: Puerto Rico's crude share of adults by year with CDC's 95% confidence interval and the number of respondents who gave the answer, the median of the 50 states and DC, the age-adjusted shares of both, and the latest year's shares by sex, age, household income and education. A share CDC suppresses stays empty. Puerto Rico as a whole: the survey's public data has no municipio."
   },
   {
+   "id": "air_travel",
+   "file": "air_travel.json",
+   "title": {
+    "en": "Air travel to and from Puerto Rico by airport and month, 1990 to 2026: passengers arriving and leaving, seats, flights, freight and mail (BTS T-100)",
+    "es": "Viajes en avión hacia y desde Puerto Rico por aeropuerto y mes, de 1990 a 2026: pasajeros que llegan y salen, asientos, vuelos, carga y correo (BTS T-100)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "airports[].code"
+   },
+   "time": {
+    "type": "period",
+    "first": 1990,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure",
+    "economy"
+   ],
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page air-travel.html, which loads it (air_travel.py; HANDOFF decision 120; docs/air-travel.md). From BTS's T-100 Segment (All Carriers): for Puerto Rico as a whole (ALL), by month from 1990-01 to 2026-08, passengers arriving from and leaving for airports outside Puerto Rico, seats and flights both ways, freight and mail in pounds both ways, and the passengers of flights within Puerto Rico; for each of its airports, the passengers arriving, leaving and within. Passengers are counted on each non-stop segment. No airline is named."
+  },
+  {
+   "id": "air_routes",
+   "file": "air_routes.json",
+   "title": {
+    "en": "Air routes of Puerto Rico by year, 1990 to 2026: passengers both ways, seats, flights and the number of airlines on each route (BTS T-100)",
+    "es": "Rutas aéreas de Puerto Rico por año, de 1990 a 2026: pasajeros en ambas direcciones, asientos, vuelos y número de aerolíneas de cada ruta (BTS T-100)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "routes"
+   },
+   "time": {
+    "type": "period",
+    "first": 1990,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure",
+    "economy"
+   ],
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The routes of the Knowledge Area page air-travel.html, which loads it after the page is ready (air_travel.py; HANDOFF decision 120). For each Puerto Rico airport and each airport outside Puerto Rico with passengers between them in a year: passengers arriving and leaving, seats and flights both ways, and how many airlines carried passengers (no airline is named). places gives each outside airport's city, its US state or country, and a region. Routes with cargo only are left out; their freight is in air_travel.json."
+  },
+  {
+   "id": "air_airports",
+   "file": "air_airports.json",
+   "title": {
+    "en": "Airline passengers of each Puerto Rico airport in the last 12 months, for the map's airports layer (BTS T-100)",
+    "es": "Pasajeros de aerolíneas de cada aeropuerto de Puerto Rico en los últimos 12 meses, para la capa de aeropuertos del mapa (BTS T-100)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "airports (FAA code)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2025,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure",
+    "economy"
+   ],
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The pop-up of the map's airports layer reads it the first time the layer is shown, in 2D and 3D (air_travel.py; HANDOFF decision 120). For each airport with airline passengers in the last 12 months, keyed by FAA code as the layer is (BTS's JRV is the FAA's RVR, Ceiba): passengers arriving from and leaving for outside Puerto Rico, passengers arriving on flights within Puerto Rico, and the arrivals and departures of the 12 months before. from and latest give the months."
+  },
+  {
    "id": "cancer_types",
    "file": "cancer_types.json",
    "title": {
