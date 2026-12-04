@@ -692,7 +692,7 @@ function setMode(mode) {
   const r = $('#tbRange');
   if (mode === 'day') { r.min = 0; r.max = 86399; r.step = 60; syncClock(); }
   if (mode === 'year') { r.min = 2020; r.max = 2150; r.step = 5; r.value = $('#year').value; $('#tbLabel').textContent = T('{year} · {scenario} sea level', { year: $('#year').value, scenario: SCENARIOS[$('#scenario').value].label }); if (!$('#lySlr').checked) { $('#lySlr').checked = true; S.slrAuto = true; setSlr(true); } tbSync(); }
-  if (mode === 'storms') { r.min = +$('#stormY0').value; r.max = +$('#stormY1').value; r.step = 1; S.stormYear = S.stormYear ?? +$('#stormY1').value; syncStormYear(); if (!$('#lyStorms').checked) { $('#lyStorms').checked = true; } renderDeck(); }
+  if (mode === 'storms') { r.min = +$('#stormY0').value; r.max = +$('#stormY1').value; r.step = 1; S.stormYear = S.stormYear ?? +$('#stormY1').value; syncStormYear(); if (!$('#lyStorms').checked) { $('#lyStorms').checked = true; } renderDeck(); showStormArea(); }
   setPlayIcons();
   refreshFolds();   // the year and storm modes switch layers on from the time bar
   if (typeof tbFoldApply === 'function') tbFoldApply();
@@ -894,6 +894,9 @@ function featureBounds(geom) {   // [[west, south], [east, north]]
   return [[w, s], [e, n]];
 }
 const camMs = () => reducedMotion ? 0 : 2200;
+// Storms mode: zoom out to the widest view the map allows (its maxBounds), so the tracks around the island show; never zooms in
+const STORM_BOX = [[-69.3, 16.9], [-63.7, 19.5]];
+function showStormArea() { const b = map.getBounds(); if (b.getWest() <= STORM_BOX[0][0] && b.getSouth() <= STORM_BOX[0][1] && b.getEast() >= STORM_BOX[1][0] && b.getNorth() >= STORM_BOX[1][1]) return; map.fitBounds(STORM_BOX, { padding: { top: 60, bottom: 100, left: 30, right: 30 }, pitch: Math.min(map.getPitch(), 30), bearing: map.getBearing(), duration: camMs(), essential: false }); }
 function flyToPoint(lng, lat, zoom) { map.flyTo({ center: [lng, lat], zoom, pitch: Math.max(map.getPitch(), 50), bearing: map.getBearing(), duration: camMs(), essential: false }); }
 function fitTo(bounds, opts = {}) { map.fitBounds(bounds, { padding: 70, maxZoom: 16, pitch: Math.max(map.getPitch(), 45), duration: camMs(), essential: false, ...opts }); }
 function showSearchMarker(r, html) {
