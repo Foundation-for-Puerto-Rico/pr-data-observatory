@@ -118,12 +118,11 @@ def pr_value(field, munis, names):
     if not rows or any(v is None or isinstance(v, bool) or not isinstance(v, (int, float)) for v in vals):
         return None
     w = POOL.get(field) or ("access_n" if field.startswith("acc_") else None)
-    if w is None:
-        if field.endswith("_pct") or any(isinstance(v, float) and v != int(v) for v in vals):
-            return None  # a share or average with no known weight
-        return sum(vals)
+    if w is None:  # only whole counts are summed; a share, median or average with no known weight has no total
+        return sum(vals) if not field.endswith("_pct") and all(isinstance(v, int) for v in vals) else None
     ws = [weight(m, w) or 0 for m in rows]
-    return round(sum(v * x for v, x in zip(vals, ws)) / sum(ws), 2 if field == "assets_per_1000_residents" else 1) if sum(ws) else None
+    places = max(len(repr(float(v)).split(".")[1].rstrip("0")) for v in vals)  # as many decimals as the municipio values
+    return round(sum(v * x for v, x in zip(vals, ws)) / sum(ws), places) if sum(ws) else None
 
 
 @lru_cache(maxsize=None)
