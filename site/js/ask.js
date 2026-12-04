@@ -108,8 +108,8 @@
     'nutritional obrera occupation oceano padilla pagada pagados paints pajilla palmar palomas panell papeles parana pardas pardos pares parquet paseos pasillos pastor pavimentado pavimentar penones ' +
     'pequenas personales pezuela piensa pilones planillas pointy policiales policy polluters ponche prados preciso precisos prints programado propia proyectados puerca puerco qualify quemaos recorralos recortados ' +
     'rectas refuse refuses relied rellenados reproduction rescale resiliency restate rinon rivera rivero roofers router sabalos seguida segura senala sports stones stopping suites tariff tariffs ' +
-    'terminacion terminalfl terminan terminar terminated termination toledo topics traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vegano vencen ' +
-    'vender ventaja viales writes writing yaguez').split(' '));
+    'terminacion terminadas terminalfl terminan terminar terminated termination toledo topics traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vegano ' +
+    'vencen vender ventaja viales writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────

@@ -240,7 +240,7 @@ class Rebuilt(unittest.TestCase):
         sec = self.page[self.page.index('id="rebuilt"'):self.page.index('id="limits"')]
         self.assertEqual(sec.count('class="card uf-rb"'), 5)
         for x in self.doc["grants"]:
-            self.assertIn(f"Committed: ${x['obligated'] / 1e6:,.1f} million. Paid out on record: ${x['paid'] / 1e6:,.1f} million", sec)
+            self.assertIn(f"Obligated: ${x['obligated'] / 1e6:,.1f} million. Paid out on record: ${x['paid'] / 1e6:,.1f} million", sec)
             for y in x["paid_by_year"]:
                 if y[2]:
                     self.assertIn(f">{y[2] / 1e6:,.1f}<", sec)
@@ -267,7 +267,7 @@ class Rebuilt(unittest.TestCase):
         d = json.loads((ROOT / "site" / "data" / "unused_funds.json").read_text(encoding="utf-8"))["totals"]
         share = round(100 * d["with_balance_unpaid"] / d["with_balance_obligated"])
         lede = re.search(r'<p class="lede">(.*?)</p>', self.page, re.S).group(1)
-        self.assertIn(f"billion committed to them ({share}%)", lede)
+        self.assertIn(f"billion obligated to them ({share}%)", lede)
         self.assertGreater(share, 10)
 
     def test_the_review_of_december_2026(self):
@@ -277,8 +277,19 @@ class Rebuilt(unittest.TestCase):
         tb = json.loads((ROOT / "site" / "data" / "taken_back.json").read_text(encoding="utf-8"))
         self.assertEqual(tb["apart"]["reallocated"]["listings"][0][0], "10.557")   # WIC: recovered and reallocated each year by rule
         self.assertNotIn("10.557", [r[0] for r in tb["listings"]])
-        self.assertEqual([r[0] for r in tb["apart"]["federal"]["listings"]], ["81.254"])   # the federal row is the Department of Energy alone, and the page says so
-        self.assertIn("This row holds only that program", self.page)
+        # the federal row: the Department of Energy, and from the review of 2026-12-04 the public health grants lowered after March 2025
+        self.assertEqual(sorted(r[0] for r in tb["apart"]["federal"]["listings"]), ["81.254", "93.268", "93.323"])
+        self.assertIn("Two decisions of 2025.", self.page)
+        self.assertIn("Puerto Rico was not one of them", self.page)
+        # the words of the review of 2026-12-04: obligated and not paid out for the federal side
+        for gone in ("amount committed", "unpaid balance", ">Unpaid (", "Committed: $"):
+            self.assertNotIn(gone, self.page, gone)
+        es = json.loads((ROOT / "i18n_src" / "es" / "unused_funds.json").read_text(encoding="utf-8"))
+        spanish = " ".join(v for k, v in es.items() if k != "_about" and isinstance(v, str))
+        for gone in ("vencid", "vencieron", "sin pagar", "receptor", "monto comprometido"):
+            self.assertNotIn(gone, spanish, gone)
+        self.assertIn("Not paid out, share of obligated", self.page)
+        self.assertIn("Frequent is not the same as serious", self.page)
         self.assertNotIn("the less likely its balance will still be paid", self.page)
         self.assertIn("is a sign, not a confirmation", self.page)
         self.assertIn("$1,000,000 for fiscal years that begin on or after October 1, 2024", self.page)

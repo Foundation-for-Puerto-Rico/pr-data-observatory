@@ -56,3 +56,11 @@ The stages "Request" and "Approval" follow the order of OGP's manual (https://ge
 - **Spent.** The stage no longer says "only now is the money spent". A note says what spent means on Budget and public spending (what agencies report to OGP) and what paid out means for federal money.
 - **In service.** The page says the sources the observatory uses do not let it be checked in a systematic way, not that no one reports it.
 
+## Review of 2026-12-04
+
+- "A reduction is not a payment sent back": the federal agency had *obligated* the amount; a reduction is almost always a change to money not yet paid out, and it can follow costs that were paid and later not allowed.
+- In the example, the agency asks the federal Treasury to reimburse it.
+- In the table of section 10, amounts lowered after the award are at "any time after the award", not at closeout.
+- "A federal grant is recorded twice, in two separate records" replaces "is committed in two separate records": "commitment" is the recipient's word.
+- Spanish: "recipiente" and "subrecipiente"; grants "terminaron", not "vencieron".
+
