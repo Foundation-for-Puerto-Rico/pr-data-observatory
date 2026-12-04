@@ -44,10 +44,21 @@ async def main():
 
         hits = await call("search_datasets", query="pobreza")
         assert any(h["id"] == "housing.poverty_pct" and h["has_values"] for h in hits), hits
+        assert not any(h["id"] == "municipalities.poverty_pct" for h in hits), hits  # the copy with no values is left out
+        assert all(h["name_es"] for h in hits), hits
 
         v = await call("get_values", dataset="housing.poverty_pct", year=2024)
         assert v["year"] == 2024 and len(v["rows"]) == 78 and v["rows"][0]["rank"] == 1
         assert v["rows"][0]["value"] >= v["rows"][1]["value"]
+        assert v["sources"] and all(s["url"] for s in v["sources"]), v["sources"]  # falls back to the catalog's ACS 5-year
+        alias = await call("get_values", dataset="municipalities.poverty_pct", year=2024)
+        assert alias["key"] == "poverty_pct", alias["key"]
+
+        tp = await call("get_trend", dataset="housing.poverty_pct", municipio="San Juan")
+        assert tp["sources"] and tp["sources"][0]["url"], tp["sources"]
+
+        nri = await call("search_datasets", query="nri_eal_coastal_flood")
+        assert nri and nri[0]["name_es"], nri
 
         t = await call("get_trend", dataset="qcew_jobs", municipio="mayaguez")  # accents optional
         assert t["municipio"] == "Mayagüez" and len(t["series"]) > 5
@@ -55,11 +66,23 @@ async def main():
         f = await call("get_values", dataset="exposure.pop_flood", municipios=["San Juan"])
         assert f["rows"][0]["municipio"] == "San Juan" and f["rows"][0]["value"] > 0
 
+        assert f["unit"] == "residents" and f["puerto_rico"] > f["rows"][0]["value"], f  # counts summed
+
         per = await call("get_values", dataset="municipalities.assets_per_1000_residents")
         assert per["label"].endswith("per 1,000 residents"), per["label"]
+        assert per["key"] == "assets_per_1000_residents" and per["unit"] and per["puerto_rico"], per
+
+        sfha = await call("get_values", dataset="municipalities.sfha_pct")
+        assert sfha["unit"].startswith("%") and 0 < sfha["puerto_rico"] < 100, sfha  # a share pooled over tourism places
 
         p = await call("municipality_profile", municipio="Loíza", domain="health")
         assert p["datasets"] and all(d["domain"].startswith("health") for d in p["datasets"])
+
+        g = await call("municipality_profile", municipio="Guánica")
+        assert all(d["unit"] and d["domain"] and d["id"] for d in g["datasets"]), [d for d in g["datasets"] if not (d["unit"] and d["domain"])]
+        assert not any("." in d["key"] for d in g["datasets"]), [d["key"] for d in g["datasets"] if "." in d["key"]]
+        snap = {d["key"]: d for d in g["datasets"]}
+        assert all(snap[k]["puerto_rico"] is not None for k in ("sfha_pct", "transit_pct", "protected_land_pct", "exp_flood_sfha_hu", "tourism_places")), snap
 
         d = await call("describe_dataset", dataset="population.acs_veteran_pct")
         assert d["plain"] and d["sources"] and d["dictionary_url"].endswith("#population.acs_veteran_pct")
