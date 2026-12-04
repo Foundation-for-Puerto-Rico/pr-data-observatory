@@ -499,7 +499,10 @@ function chLabelList() {
   const sig = api.datasets().length + '/' + I18N.lang;
   if (sig !== CH_LABEL_SIG) {
     CH_LABEL_SIG = sig; CH_LABEL_LIST = [];
-    for (const d of api.datasets()) if (/^acs_/.test(d.key)) for (const s of new Set([d.label, T(d.label)])) { const full = norm(s); for (const x of new Set([full, full.split(',')[0]])) if (x.length >= 12) CH_LABEL_LIST.push([x, d.key]); }
+    for (const d of api.datasets()) for (const s of new Set([d.label, T(d.label)])) {   // a dataset named in full is that dataset, not the topics its words also name ("federal money spent by the municipio government" is not federal awards and government jobs)
+      const full = norm(s), acs = /^acs_/.test(d.key);   // other datasets: the whole name only, and only a long one, so a short name never takes an ordinary phrase
+      for (const x of new Set(acs ? [full, full.split(',')[0]] : [full])) if (x.length >= (acs ? 12 : 16)) CH_LABEL_LIST.push([x, d.key]);
+    }
     CH_LABEL_LIST.sort((p, q) => q[0].length - p[0].length);
   }
   return CH_LABEL_LIST;
@@ -560,7 +563,7 @@ function chAskPhrases(w) {
 }
 function chConcepts(n) {
   let w = n; const hits = [];
-  for (const [lab, key] of chLabelList()) { const i = w.indexOf(lab); if (i < 0 || /[a-z0-9]/.test(w[i - 1] || ' ') || /[a-z0-9]/.test(w[i + lab.length] || ' ')) continue; hits.push({ key, pos: i, end: i + lab.length }); w = w.slice(0, i) + ' '.repeat(lab.length) + w.slice(i + lab.length); }
+  for (const [lab, key] of chLabelList()) { const i = w.indexOf(lab); if (i < 0 || /[a-z0-9]/.test(w[i - 1] || ' ') || /[a-z0-9]/.test(w[i + lab.length] || ' ')) continue; hits.push({ key, pos: i, end: i + lab.length, named: true }); w = w.slice(0, i) + ' '.repeat(lab.length) + w.slice(i + lab.length); }
   { const a = chAskPhrases(w); hits.push(...a.hits); w = a.w; }   // a dataset's own multi-word phrase first (plan item 14)
   for (let [re, val] of CONCEPTS) {
     if ((typeof val === 'string' && (val.startsWith('jobs_naics') || ['tourism_jobs', 'accommodation_jobs', 'food_service_jobs', 'qcew_private_jobs'].includes(val))) || re.source.includes('government')) re = JOBWORDS(re);   // "tourism jobs", "jobs in retail": the word jobs belongs to the industry
@@ -587,7 +590,7 @@ function chConcepts(n) {
     else last.add(t.key);   // the elderly population: both datasets (main had them), the group's own first
   }
   const keys = all.filter(k => !absorbed.has(k));
-  return { keys: keys.sort((a, b) => last.has(a) - last.has(b)), rest: w, dropped, related: qs.relPairs.length > 0, relPairs: qs.relPairs };
+  return { keys: keys.sort((a, b) => last.has(a) - last.has(b)), rest: w, dropped, related: qs.relPairs.length > 0, relPairs: qs.relPairs, named: hits.filter(h => h.named).map(h => [h.pos, h.end]) };
 }
 // the notes under an answer
 const CH_MANY = /\b(most|how many|more(?! than)|cuantos|cuantas|mas(?! (?:alt|baj|elev|grand|peque|buen|mal|cerc|lej)\w*))\b/;   // "where do most veterans live": a count is asked for ("más alto" is not)
@@ -643,9 +646,9 @@ function chIntent(n, st) {
   return 'unknown';
 }
 function chParse(q) {
-  const n = norm(q).replace(/[¿¡]/g, '').replace(/\s+/g, ' '), qq = q.normalize('NFC').trim().replace(/[¿¡]/g, '').replace(/\s+/g, ' '), lang = chLang(q, CH.lastLang || CH.ui), { places, rest: r1 } = chPlaces(n), { keys: k0, rest, dropped, related, relPairs } = chConcepts(r1), api = chApi(), keys = api ? k0.filter(k => api.meta(k)) : k0, years = chYears(n);   // a dataset the page did not load (an optional file failed) is not offered   // Spanish questions open with ¿: the patterns below match the words, so drop the marks
+  const n = norm(q).replace(/[¿¡]/g, '').replace(/\s+/g, ' '), qq = q.normalize('NFC').trim().replace(/[¿¡]/g, '').replace(/\s+/g, ' '), lang = chLang(q, CH.lastLang || CH.ui), { places, rest: r1 } = chPlaces(n), { keys: k0, rest, dropped, related, relPairs, named } = chConcepts(r1), api = chApi(), keys = api ? k0.filter(k => api.meta(k)) : k0, years = chYears(n);   // a dataset the page did not load (an optional file failed) is not offered   // Spanish questions open with ¿: the patterns below match the words, so drop the marks
   const num = n.match(/\btop (\d{1,2})\b|\b(\d{1,2}) (?:highest|lowest|most|least)\b|\blos (\d{1,2})\b/);
-  const st = { q, n, lang, places, keys, years, rest, n_top: num ? Math.min(15, +(num[1] || num[2] || num[3])) : 5, dir: /\b(lowest|least|bottom|fewest|smallest|menor\w*|mas baj\w*|menos|minim\w*)\b/.test(rest) ? 'asc' : 'desc', related, relPairs, dropped: dropped.map(d => ({ key: d.key, text: ((qq.length === n.length ? qq.slice(d.pos, d.end) : d.text) || d.text).trim() })), ctx: [...CH_CONTEXT.filter(([re]) => re.test(n)).map(c => c[1])] };
+  const st = { q, n, lang, places, keys, years, rest, named: named || [], n_top: num ? Math.min(15, +(num[1] || num[2] || num[3])) : 5, dir: /\b(lowest|least|bottom|fewest|smallest|menor\w*|mas baj\w*|menos|minim\w*)\b/.test(rest) ? 'asc' : 'desc', related, relPairs, dropped: dropped.map(d => ({ key: d.key, text: ((qq.length === n.length ? qq.slice(d.pos, d.end) : d.text) || d.text).trim() })), ctx: [...CH_CONTEXT.filter(([re]) => re.test(n)).map(c => c[1])] };
   if (st.keys.some(k => /^(?:transit_stops|pop_walk|pop_served|exp_stop_|exp_walk_)/.test(k)) && !st.ctx.includes('lyStops')) st.ctx.push('lyStops');   // what the stops data count, on the map with them (PR #8)
   if (!st.keys.length && CH.ctx.keys.length && (/\b(it|this|that|them|these|those|esto|eso|ese|esa|esos)\b/.test(n) || /^(where|how|which|donde|como|cual)/.test(n))) { st.keys = CH.ctx.keys.slice(0, 2); st.fromCtx = true; }
   st.intent = chIntent(n, st);
@@ -1116,7 +1119,7 @@ function chRefine(st, { A, ix }) {
   }
   if (CH_OFF_ALL.test(n)) { st.intent = 'clear'; st.keys = []; return st; }   // "quita todas las capas", "turn off all layers"
   if (u.time.since) st.since = u.time.since; if (u.time.until) st.until = u.time.until;
-  for (const h of u.layers) if (okLayer(h.id) && !st.layersAsked.includes(h.id)) st.layersAsked.push(h.id);
+  for (const h of u.layers) if (okLayer(h.id) && !st.layersAsked.includes(h.id) && !(st.named || []).some(([a, b]) => h.a >= a && h.b <= b)) st.layersAsked.push(h.id);   // words inside a dataset named in full are that name ("gobierno municipal" in "Fondos federales gastados por el gobierno municipal" is not the city halls)
   if (u.explain && (u.explain.glossary || u.explain.layer) && !st.places.length) { st.intent = 'explain'; st.explain = u.explain; return st; }
   if (u.explain && u.explain.strong && st.keys.length) st.intent = 'sources';
   if (u.fresh && st.keys.length) st.intent = 'sources';
