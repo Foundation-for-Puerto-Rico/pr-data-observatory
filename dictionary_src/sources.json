@@ -317,7 +317,7 @@
   "credit": "Source: US Census Bureau, Population Estimates Program (Vintage 2020 for 2010-2019, Vintage 2025 for 2020-2025)",
   "access": "Public CSV files on www2.census.gov, no key: PRM-EST2020.csv (totals) and PRM-EST2020-AGESEX.csv for 2010-2019 (Vintage 2020), and cc-est2025-agesex-72.csv for 2020-2025 (Vintage 2025). gii.py reads Puerto Rico's row of the newest state totals file (NST-EST2025-ALLDATA.csv) and keeps it in cache/gii/.",
   "cadence": "The Census Bureau issues a new vintage every year (Vintage 2025 appeared in June 2026) and says the latest vintage replaces earlier estimates for the same dates. The observatory reads the newest vintage that has a Puerto Rico file when FPR rebuilds the data (a new snapshot).",
-  "used_for": "Resident population by municipality and the share of residents aged 65 and over, 2010 to 2025 in the 2026-10 snapshot (housing_series.json), shown on the Housing page and the Analysis tab; and Puerto Rico's population, the denominator of the FPR estimate of electricity output per million people (indicator 3.2.1 of the Global Innovation Index page, gii_profile.json). Also the 2010 and 2020 census counts by municipio, age and sex (the census bases of PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72) and the island's births and deaths 2010-2020, for the estimate of net migration by age (netmig_age_series.json). Also the population by age of each municipio on 1 July 2017 to 2021 (intercensal estimates cc-est2020int-agesex-72 and Vintage 2025), for the age-adjusted death rates by cause (deaths_cause_series.json).",
+  "used_for": "Resident population by municipality and the share of residents aged 65 and over, 2010 to 2025 in the 2026-10 snapshot (housing_series.json), shown on the Housing page and the Analysis tab; and Puerto Rico's population, the denominator of the FPR estimate of electricity output per million people (indicator 3.2.1 of the Global Innovation Index page, gii_profile.json). Also the 2010 and 2020 census counts by municipio, age and sex (the census bases of PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72) and the island's births and deaths 2010-2020, for the estimate of net migration by age (netmig_age_series.json). Also the population by age of each municipio on 1 July 2017 to 2021 (intercensal estimates cc-est2020int-agesex-72 and Vintage 2025), for the age-adjusted death rates by cause (deaths_cause_series.json). Also the population aged 18 and over of each municipio on 1 July 2016, 2020 and 2024, for the ballots for each 100 adults (turnout_series.json).",
   "terms_note": "Estimates are for July 1. The 2010 and 2020 values are census counts for April 1. Estimates for 2011 to 2019 were built on the 2010 census and were not revised to the 2020 count, so the series jumps at 2020. The product pages state no license. The Census Bureau's TIGER/Line documentation, which covers a different product, says copyright protection is not available for works of the US Government. The Bureau's citation page asks users to cite it as the source and says conclusions drawn from any analysis of the data are the sole responsibility of the performing party. FPR's use of these data is not endorsed by the Census Bureau.",
   "verified": {
    "date": "2026-10-03",
@@ -4270,6 +4270,39 @@
   "terms_note": "No license is stated for the inventory. It lists businesses that the Tourism Company endorses, by name; the observatory shows the name, kind, municipio and rooms with credit to the Tourism Company, and no address or contact.",
   "verified": {
    "date": "2026-12-02",
+   "status": "link-works-licence-unclear"
+  }
+ },
+ "cee_results": {
+  "id": "cee_results",
+  "kind": "data",
+  "name": "Comisión Estatal de Elecciones de Puerto Rico — results of the general elections (Escrutinio General)",
+  "publisher": "Comisión Estatal de Elecciones de Puerto Rico (CEE)",
+  "url": "https://www.ceepur.org/",
+  "more_links": [
+   {
+    "label": "General canvass 2024",
+    "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html"
+   },
+   {
+    "label": "General canvass 2020",
+    "url": "https://elecciones2020.ceepur.org/Escrutinio_General_93/index.html"
+   },
+   {
+    "label": "General canvass 2016",
+    "url": "https://elecciones2016.ceepur.org/Escrutinio_General_77/index.html"
+   }
+  ],
+  "licence": "Public record of the Government of Puerto Rico; no license stated on the results sites",
+  "licence_class": "unstated",
+  "licence_url": "",
+  "credit": "Source: Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General of the general elections of 2016, 2020 and 2024",
+  "access": "One XML file for Puerto Rico and one for each municipio, for the governor's ballot, on the results site of each election; no key. The sites of 2016 and 2020 are read at the Azure addresses their ceepur.org names point to, because the certificates of those two names have expired.",
+  "cadence": "A general election every four years; the canvass is final once certified.",
+  "used_for": "Registered voters, ballots and turnout by municipio in the general elections of 2016 to 2024 (turnout_series.json), in the Analysis tab and the profiles.",
+  "terms_note": "The files also hold the votes of each party and candidate. The observatory reads and publishes turnout and registration only (decision 119).",
+  "verified": {
+   "date": "2026-12-04",
    "status": "link-works-licence-unclear"
   }
  }

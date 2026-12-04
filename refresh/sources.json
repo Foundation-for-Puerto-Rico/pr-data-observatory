@@ -552,6 +552,15 @@
     "read"
    ],
    "why_ignore": "read is the day the script ran, not a date of the data."
+  },
+  "turnout": {
+   "how": "python turnout.py --refresh (79 small XML files for each general election from the election commission's results sites, and two Census Bureau population files; no key)",
+   "runs": [],
+   "files": [
+    "turnout_series.json"
+   ],
+   "where": "local",
+   "why": "A general election every four years: a person adds the new canvass to EVENTS in turnout.py and reads the figures before they are published."
   }
  },
  "sources": [
@@ -2388,6 +2397,10 @@
   {
    "id": "pr_death_records",
    "why": "The public file of registered deaths was last updated in January 2023 (deaths to November 2022). Look at datos.estadisticas.pr/dataset/defunciones-registradas by hand for a newer file; its server's certificate chain is incomplete, so the scheduled check cannot read it. Rebuild by hand: python deaths_cause.py --refresh."
+  },
+  {
+   "id": "cee_results",
+   "why": "The general canvass of an election does not change once it is certified. The next general election is in November 2028: add its canvass to EVENTS in turnout.py and run python turnout.py --refresh."
   }
  ]
 }
