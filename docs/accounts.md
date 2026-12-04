@@ -219,11 +219,11 @@ project removes the factor in the dashboard. This is why two owners are recommen
 
 In the browser tests one step is replaced: the email. Test addresses receive no mail, so the request that would send the code is
 answered locally and the code is read from the sign-in service with the developer's key. The code is then checked by the real
-service. **No real email has been sent or read**, so the emails' wording and delivery are not verified.
+service. Real code emails were tested separately, by hand (see *How the emails are sent*).
 
 **Not verified**
 
-- The emails: delivery, the code appearing in the message, the Spanish and English versions (see the free-plan limits below).
+- Invitation and address-change emails, and a line-by-line review of the delivered code emails in both languages.
 - Changing an email address, "Sign out everywhere else", "Download everything", and the administrator actions that go through
   dialogs (suspend, change role, set a limit, invite, reset an authenticator app) **as clicks in the browser**. The same actions
   are verified at the service.
@@ -261,7 +261,9 @@ What the free plan showed, which matters for the production decision:
 checks no code; it accepts only requests signed by the sign-in service. This works on the free plan and needs no SMTP login and no
 DNS change. On the development project the hook is on, and `OBS_MAIL_ALLOW=@foundationpr.org` limits recipients to FPR addresses,
 so a test cannot write to a stranger. Verified on 4 Dec 2026: the function refuses an unsigned call, and the sign-in service
-reaches it and is refused for an address outside the allow-list. A delivered email had not been read when this was written.
+reaches it and is refused for an address outside the allow-list; two real code emails (one requested in English, one in Spanish)
+were delivered to an FPR inbox and both codes were accepted by the service, each once only. The wording of the delivered emails
+was not reviewed line by line, and invitation and address-change emails have not been sent.
 The templates in `supabase/templates/` serve the local mail catcher only.
 
 **For production:** create the project under an FPR-owned Supabase organization with at least two FPR owners, on the Pro plan,
