@@ -65,10 +65,10 @@
  },
  "hazards.storm_selection": {
   "name": "Cómo se seleccionan las tormentas cerca de Puerto Rico",
-  "how_to_read": "Los 250 km se miden desde un punto, no desde la costa. En las líneas de los puntos cardinales que pasan por ese punto, el círculo llega a unos 160 km más allá de la costa este, 175 km más allá de la costa oeste y 220 km más allá de las costas norte y sur. Una tormenta de la lista puede no haber tocado tierra nunca.",
+  "how_to_read": "Los 250 km se miden desde la costa, así que toda tormenta de la lista pasó a 250 km o menos de donde vive gente. La mayoría nunca tocó tierra: 31 de las 207 cruzaron tierra en la reconstrucción de datos de 2026-12.",
   "_en": {
    "name": "6588ec2a",
-   "how_to_read": "2727aa2b"
+   "how_to_read": "1253065c"
   }
  },
  "hazards.storm_id": {
@@ -97,34 +97,34 @@
  },
  "hazards.storm_max_wind": {
   "name": "Viento máximo de toda la tormenta (max_wind)",
-  "how_to_read": "Compárelo con wind_near_pr. Si los dos son distintos, la tormenta fue más fuerte en otro lugar. En el corte de datos 2026-10, Dorian (2019) alcanzó 160 nudos lejos de la isla, pero su viento más alto a 250 km o menos fue de 75 nudos.",
+  "how_to_read": "Compárelo con wind_near_pr. Si los dos difieren, la tormenta fue más fuerte en otro lugar. En la reconstrucción de datos de 2026-12, Dorian (2019) llegó a 160 nudos lejos de la isla, pero tenía 70 nudos en su paso más cercano, a 15 km de tierra.",
   "_en": {
    "name": "80574ff5",
-   "how_to_read": "505c2f3b"
+   "how_to_read": "b5c6f020"
   }
  },
  "hazards.storm_wind_near_pr": {
-  "name": "Viento máximo cerca de Puerto Rico (wind_near_pr)",
-  "how_to_read": "Es el viento propio de la tormenta en una posición cerca de la isla. No es un viento medido en tierra ni en un pueblo.",
+  "name": "Viento en el paso más cercano a Puerto Rico (wind_near_pr)",
+  "how_to_read": "Es el viento de la propia tormenta cuando pasó más cerca de la isla. No es un viento medido en tierra ni en un pueblo.",
   "_en": {
-   "name": "22ac66b2",
-   "how_to_read": "ade78002"
+   "name": "93410817",
+   "how_to_read": "1f5c5f4b"
   }
  },
  "hazards.storm_cat_near_pr": {
-  "name": "Categoría Saffir-Simpson cerca de Puerto Rico (cat_near_pr)",
-  "how_to_read": "Úsela para comparar cuán fuertes fueron las tormentas mientras estaban cerca de la isla. No es la categoría al tocar tierra.",
+  "name": "Categoría Saffir-Simpson en el paso más cercano (cat_near_pr)",
+  "how_to_read": "Úselo para comparar cuán fuertes eran las tormentas cuando pasaron más cerca de la isla. Para una tormenta que cruzó tierra, es la categoría al tocar tierra.",
   "_en": {
-   "name": "52007c37",
-   "how_to_read": "681edc3a"
+   "name": "955644b5",
+   "how_to_read": "2aefb57f"
   }
  },
  "hazards.storm_min_dist_km": {
-  "name": "Paso más cercano al centro de Puerto Rico (min_dist_km)",
-  "how_to_read": "Un valor pequeño significa que la tormenta pasó cerca del medio de la isla. Un valor de 100 km todavía puede significar que alguna costa estuvo cerca de la tormenta, porque la isla grande mide unos 180 km de largo de oeste a este.",
+  "name": "Paso más cercano a tierra (min_dist_km)",
+  "how_to_read": "0 significa que el centro de la tormenta cruzó tierra. Un valor pequeño significa que el centro pasó cerca de una costa. Es la distancia al centro de la tormenta, no al borde de sus vientos, que pueden llegar mucho más lejos.",
   "_en": {
-   "name": "38bf98a8",
-   "how_to_read": "cd8c28d2"
+   "name": "e1fb2424",
+   "how_to_read": "5fde5d35"
   }
  },
  "hazards.storm_track": {
@@ -145,18 +145,18 @@
  },
  "hazards.storm_layer": {
   "name": "Trayectorias de huracanes (capa del mapa, vista 3D)",
-  "how_to_read": "Las líneas más gruesas indican una tormenta más fuerte cerca de la isla. El color sigue la categoría: gris 0, azul 1, verde 2, anaranjado 3, rojo 4, rojo oscuro 5. Una línea puede extenderse mucho más allá de Puerto Rico, porque se dibuja toda la trayectoria. Al activar la capa, muestra solo las tormentas de categoría 3 o más (29 de las 157 en el corte de datos 2026-10). Elija Todas (incl. tormentas tropicales) para ver todas las tormentas del archivo.",
+  "how_to_read": "Las líneas más gruesas indican una tormenta más fuerte cuando pasó más cerca de la isla. El color sigue la categoría: gris 0, azul 1, verde 2, anaranjado 3, rojo 4, rojo oscuro 5. Una línea puede extenderse mucho más allá de Puerto Rico, porque se dibuja toda la trayectoria. Al encender la capa, muestra solo las tormentas de categoría 3 o más (32 de las 207 en la reconstrucción de datos de 2026-12). Escoja Todas (incl. tormentas tropicales) para ver todas las tormentas del archivo.",
   "_en": {
    "name": "09531fa1",
-   "how_to_read": "86cad428"
+   "how_to_read": "58fdd97b"
   }
  },
  "hazards.storm_limits": {
   "name": "Límites de los datos de huracanes (mejores trayectorias de HURDAT2)",
-  "how_to_read": "Use los datos para ver qué tormentas pasaron cerca de la isla y cuán fuertes eran mientras estaban cerca. No los use para decir cuánto daño causó una tormenta.",
+  "how_to_read": "Use los datos para ver qué tormentas pasaron cerca de la isla y cuán fuertes eran en su paso más cercano. No los use para decir cuánto daño hizo una tormenta.",
   "_en": {
    "name": "51c3572d",
-   "how_to_read": "545638ca"
+   "how_to_read": "ca3e7025"
   }
  },
  "land.padus_unit_name": {
