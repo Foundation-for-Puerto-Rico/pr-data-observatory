@@ -125,6 +125,18 @@ class Page(unittest.TestCase):
                      "It is not necessarily the cash the Treasury has paid", "do not let anyone check, in a systematic way"):
             self.assertIn(here, page, here)
 
+    def test_the_review_of_4_december_2026(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for gone in ("had committed", "for the money back", "is committed in two separate records"):
+            self.assertNotIn(gone, page, gone)
+        for here in ("had obligated. It is almost always a change to money not yet paid out", "to reimburse it", "Any time after the award"):
+            self.assertIn(here, page, here)
+        es = json.loads((ROOT / "i18n_src" / "es" / "money_cycle.json").read_text(encoding="utf-8"))
+        spanish = " ".join(v for k, v in es.items() if k != "_about" and isinstance(v, str))
+        for gone in ("receptor", "vencieron", "devuelva ese dinero"):
+            self.assertNotIn(gone, spanish, gone)
+        self.assertIn("subrecipiente", spanish)
+
 
 if __name__ == "__main__":
     unittest.main()

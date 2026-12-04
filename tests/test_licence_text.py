@@ -51,6 +51,7 @@ CONTRACT = {
     "degrees_series.json": {"nces_ipeds": "nces_ipeds"},
     "school_conditions_series.json": {"urban_crdc": "urban_crdc", "urban_ccd": "urban_ccd"},
     "proficiency_series.json": {"urban_edfacts": "urban_edfacts", "urban_ccd": "urban_ccd"},
+    "turnout_series.json": {"cee_results": "cee_results", "census_pep": "census_pep"},
     "deaths_cause_series.json": {"pr_death_records": "pr_death_records", "census_pep": "census_pep"},
     "heart_stroke_series.json": {"cdc_dhdsp": "cdc_dhdsp"},
     "providers_series.json": {"cms_nppes": "cms_nppes", "census_zcta_county": "census_zcta_county"},

@@ -67,14 +67,62 @@ def fold(s: str) -> str:
 
 
 @lru_cache(maxsize=None)
+def dictionary():
+    """Data dictionary entries by catalog id (unit, domain, ...)."""
+    return {e["id"]: e for e in load("dictionary_list.json")["entries"]}
+
+
+@lru_cache(maxsize=None)
 def catalog():
-    """Catalog rows as dicts, with the Spanish name added."""
+    """Catalog rows as dicts, with the Spanish name added.
+
+    Where the dictionary has no Spanish name yet, name_es is the English name and
+    name_lang is "en", as on the dictionary page."""
     idx = load("catalog_index.json")["index"]
     es = load("dictionary_list_es.json").get("names", {})
     rows = [dict(zip(idx["fields"], r)) for r in idx["rows"]]
     for r in rows:
-        r["name_es"] = es.get(r["id"])
+        r["name_es"] = es.get(r["id"]) or r["name"]
+        r["name_lang"] = "es" if es.get(r["id"]) else "en"
     return rows
+
+
+def econ_key(r):
+    """The series key of a catalog row shaded on the map's economy layer, or None."""
+    return r["map"][1] if r["map"] and r["map"][0] == "econ" else None
+
+
+# Weights that pool a municipio snapshot share into a Puerto Rico value: field -> weight field
+# (a share of tourism places, of residents, of land). A field that is not here and holds counts is summed.
+POOL = {
+    "sfha_pct": "assets", "transit_pct": "assets",
+    "assets_per_1000_residents": "population_2020", "assets_per_km2": "land_km2",
+    "pop_served_pct": "population_2020", "pop_served_active_pct": "population_2020",
+    "pop_walk_pct": "population_2020", "pop_walk_active_pct": "population_2020",
+    "protected_land_pct": "landuse_km2", "urban_pct": "landuse_km2",
+}
+NO_TOTAL = {"gross_rent_change_pct", "uber_listed"}  # a change in medians and a yes/no: no Puerto Rico value to compute
+
+
+def weight(m, w):
+    x = m.get(w)
+    return sum(x.values()) if isinstance(x, dict) else x
+
+
+def pr_value(field, munis, names):
+    """A Puerto Rico value for one municipalities.json field: counts summed, shares pooled; None when it can't be computed."""
+    if field in NO_TOTAL:
+        return None
+    rows = [munis.get(n) for n in names if n in munis]
+    vals = [m.get(field) for m in rows]
+    if not rows or any(v is None or isinstance(v, bool) or not isinstance(v, (int, float)) for v in vals):
+        return None
+    w = POOL.get(field) or ("access_n" if field.startswith("acc_") else None)
+    if w is None:  # only whole counts are summed; a share, median or average with no known weight has no total
+        return sum(vals) if not field.endswith("_pct") and all(isinstance(v, int) for v in vals) else None
+    ws = [weight(m, w) or 0 for m in rows]
+    places = max(len(repr(float(v)).split(".")[1].rstrip("0")) for v in vals)  # as many decimals as the municipio values
+    return round(sum(v * x for v, x in zip(vals, ws)) / sum(ws), places) if sum(ws) else None
 
 
 @lru_cache(maxsize=None)
@@ -99,28 +147,69 @@ def series():
             continue
         key, field = r["map"][1], r["id"].split(".", 1)[1]
         year = str(r["years"][1]) if r["years"] else "2020"
-        var = {"key": key, "label": r["name"], "unit": "", "sources": r["sources"] or [], "years": {}}
+        var = {"key": key, "id": r["id"], "map_key": key, "label": r["name"], "unit": "", "sources": r["sources"] or [], "years": {}}
         if r["id"].startswith("municipalities.") and any(field in m for m in munis.values()):
-            var["years"][year] = [munis.get(n, {}).get(field) for n in geo["names"]]
-            out.setdefault(key, (var, geo, "municipalities.json"))
-            out[r["id"]] = (var, geo, "municipalities.json")  # several ids share one map key (count, per 1,000, per km²)
+            var["years"][year] = [munis.get(n, {}).get(field) if g != PR_ID else pr_value(field, munis, geo["names"])
+                                  for g, n in zip(geo["ids"], geo["names"])]
+            if key not in out:
+                out[key] = (var, geo, "municipalities.json")
+            else:  # several ids share one map key (count, per 1,000, per km²): the others go by their field name
+                var["key"] = field if field not in out else r["id"]
+                out[var["key"]] = (var, geo, "municipalities.json")
+            out[r["id"]] = out[var["key"]]
         elif key.startswith("exp_"):
             name, measure = key[4:].rsplit("_", 1)
             vals = expo["vars"].get(name, {}).get(measure)
             if vals:
                 var["years"]["2020"] = [vals[exp_at[g]] if g in exp_at else None for g in geo["ids"]]
+                if PR_ID in geo["ids"]:
+                    var["years"]["2020"][geo["ids"].index(PR_ID)] = sum(vals)  # counts of residents or housing units
                 out[key] = (var, geo, "exposure_municipio.json")
+    # Fill what a series file leaves out from the catalog and the dictionary: the catalog id,
+    # domain, sources and unit (in English and Spanish).
+    dic, labels_es = dictionary(), load("dictionary_list_es.json").get("labels", {})
+    row_of = {}
+    for r in catalog():
+        k = econ_key(r)
+        if k:
+            row_of.setdefault(k, r)
+        row_of.setdefault(r["id"], r)
+    for v, _geo, _file in {id(e[0]): e for e in out.values()}.values():
+        r = row_of.get(v.get("id") or v["key"])
+        if r is None:
+            continue
+        v["id"], v["domain"] = r["id"], r["domain"]
+        v["catalog_sources"] = r["sources"] or []
+        if not v.get("unit"):
+            v["unit"] = (dic.get(r["id"]) or {}).get("unit") or ""
+        v["unit_es"] = labels_es.get(v["unit"], v["unit"])
     return out
+
+
+@lru_cache(maxsize=None)
+def aliases():
+    """Municipio snapshot ids with no values -> the id of a series with values that holds the same measure
+    ("municipalities.poverty_pct" -> "housing.poverty_pct"). Map layers ("layers.*") keep their own rows."""
+    s, rows = series(), catalog()
+    by_field = {}
+    for r in rows:
+        if econ_key(r) in s or r["id"] in s:
+            by_field.setdefault(r["id"].split(".", 1)[-1], r["id"])
+            by_field.setdefault(econ_key(r) or r["id"], r["id"])
+    return {r["id"]: by_field[f] for r in rows
+            if r["id"].startswith("municipalities.") and not (econ_key(r) in s or r["id"] in s)
+            and (f := r["id"].split(".", 1)[-1]) in by_field}
 
 
 def resolve(dataset: str):
     """Finds a series by its catalog id ("population.acs_veteran_pct") or its key ("acs_veteran_pct")."""
     s = series()
+    dataset = aliases().get(dataset, dataset)
     if dataset in s:
         return s[dataset][0]["key"], s[dataset]
     for r in catalog():
-        if r["id"] == dataset and r["map"] and r["map"][0] == "econ" and r["map"][1] in s:
-            return r["map"][1], s[r["map"][1]]
+        if r["id"] == dataset and econ_key(r) in s:
+            return s[econ_key(r)][0]["key"], s[econ_key(r)]
     raise ToolError(f"No values for '{dataset}'. Use search_datasets and pick a result with has_values=true.")
 
 
@@ -146,13 +235,21 @@ def at(table, year, i):
     return row[i] if row and i < len(row) else None
 
 
-def sources_of(v, file):
-    own, cat = load(file).get("sources") or {}, load("catalog_index.json").get("sources", {})
+def source_cards(ids, own=None):
+    """Name, URL and licence of each source id, from a series file's own list or the dictionary's."""
+    own, dic, cat = own or {}, load("dictionary_list.json").get("sources", {}), load("catalog_index.json").get("sources", {})
     out = []
-    for k in v.get("sources", []):
-        s = own.get(k) or cat.get(k) or {}
-        out.append({"name": s.get("name", k), "url": s.get("url"), "license": s.get("license") or s.get("licence_class")})
+    for k in ids or []:
+        s = own.get(k) or dic.get(k) or cat.get(k) or {}
+        out.append({"id": k, "name": s.get("name", k), "url": s.get("url"),
+                    "license": s.get("license") or s.get("licence") or s.get("licence_class")})
     return out
+
+
+def sources_of(v, file):
+    """The sources of a series: its own where they resolve to a link, else its catalog row's."""
+    own = [s for s in source_cards(v.get("sources"), load(file).get("sources")) if s["url"]]
+    return own or source_cards(v.get("catalog_sources"))
 
 
 def link(keys=(), municipio=None, year=None):
@@ -190,19 +287,20 @@ def search_datasets(query: str, domain: str | None = None, limit: int = 25) -> l
     describe_dataset explains them and map_link shows them.
     """
     words = fold(query).split()
-    s = series()
+    s, alias = series(), aliases()
     hits = []
     for r in catalog():
+        if r["id"] in alias:  # a copy with no values of a dataset that has them: list only that one
+            continue
         if domain and r["domain"] != domain and domain not in (r["domains"] or []):
             continue
         ask = r.get("ask") or {}
         text = fold(" ".join([r["id"], r["name"], r["name_es"] or "", *ask.get("en", []), *ask.get("es", [])]))
         score = sum(w in text for w in words)
         if score:
-            key = r["map"][1] if r["map"] and r["map"][0] == "econ" else None
-            hits.append((score, {"id": r["id"], "name_es": r["name_es"], "name_en": r["name"], "domain": r["domain"],
-                                 "levels": r["levels"], "years": r["years"], "licence": r["licence"],
-                                 "has_values": key in s}))
+            hits.append((score, {"id": r["id"], "name_es": r["name_es"], "name_en": r["name"], "name_lang": r["name_lang"],
+                                 "domain": r["domain"], "levels": r["levels"], "years": r["years"], "licence": r["licence"],
+                                 "has_values": econ_key(r) in s or r["id"] in s}))
     hits.sort(key=lambda h: -h[0])
     return [h[1] for h in hits[:limit]]
 
@@ -215,16 +313,21 @@ def describe_dataset(dataset: str) -> dict:
         dataset: a catalog id from search_datasets ("housing.median_rent").
     """
     row = next((r for r in catalog() if r["id"] == dataset), None)
+    if row and row["id"] in aliases():
+        row = next(r for r in catalog() if r["id"] == aliases()[row["id"]])
     if not row:
         raise ToolError(f"Unknown dataset '{dataset}'. Use search_datasets.")
     file = f"dictionary_detail_{row['domain'].split('.')[0]}"
-    entry = {**load(f"{file}.json")["entries"].get(dataset, {}), **load(f"{file}_es.json")["entries"].get(dataset, {})}
+    entry = {**load(f"{file}.json")["entries"].get(row["id"], {}), **load(f"{file}_es.json")["entries"].get(row["id"], {})}
     keep = ("plain", "definition", "method", "value_type", "how_to_read", "caveats", "values", "geography", "source_detail")
     out = {k: v for k, v in entry.items() if k.removesuffix("_es") in keep}  # Spanish text where the dictionary has it
-    out.update(id=dataset, name_en=row["name"], name_es=row["name_es"], domain=row["domain"],
-               levels=row["levels"], licence=row["licence"], dictionary_url=f"{SITE}/dictionary.html#{dataset}")
-    src = load("catalog_index.json").get("sources", {})
-    out["sources"] = [{"id": s, **src.get(s, {})} for s in row["sources"] or []]
+    unit = (dictionary().get(row["id"]) or {}).get("unit")
+    out.update(id=row["id"], name_en=row["name"], name_es=row["name_es"], name_lang=row["name_lang"], domain=row["domain"],
+               unit=unit, unit_es=load("dictionary_list_es.json").get("labels", {}).get(unit, unit),
+               levels=row["levels"], licence=row["licence"], dictionary_url=f"{SITE}/dictionary.html#{row['id']}")
+    if row["id"] != dataset:
+        out["alias_of"] = row["id"]
+    out["sources"] = source_cards(row["sources"])
     return out
 
 
@@ -250,11 +353,12 @@ def get_values(dataset: str, year: int | None = None, municipios: list[str] | No
         rows = [r for r in rows if fold(r["municipio"]) in want]
         ranked = [r for r in ranked if fold(r["municipio"]) in want]
     pr = geo["ids"].index(PR_ID) if PR_ID in geo["ids"] else None
-    return {"key": key, "label": v["label"], "unit": v.get("unit", ""), "type": v.get("type"), "year": int(y),
+    return {"key": key, "id": v.get("id"), "label": v["label"], "unit": v.get("unit", ""), "unit_es": v.get("unit_es"),
+            "type": v.get("type"), "year": int(y),
             "years_available": [int(x) for x in years], "definition": v.get("definition"),
             "puerto_rico": vals[pr] if pr is not None else None,
             "rows": ranked + [r for r in rows if r["value"] is None],
-            "sources": sources_of(v, file), "map_link": link([key], year=y)}
+            "sources": sources_of(v, file), "map_link": link([v.get("map_key", key)], year=y)}
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -269,12 +373,13 @@ def get_trend(dataset: str, municipio: str) -> dict:
     i = muni_index(geo, municipio)
     pr = geo["ids"].index(PR_ID) if PR_ID in geo["ids"] else None
     moe = v.get("moe")
-    return {"key": key, "label": v["label"], "unit": v.get("unit", ""), "municipio": geo["names"][i],
+    return {"key": key, "id": v.get("id"), "label": v["label"], "unit": v.get("unit", ""), "unit_es": v.get("unit_es"),
+            "municipio": geo["names"][i],
             "series": [{"year": int(y), "value": at(v["years"], y, i),
                         **({"moe90": at(moe, y, i)} if moe else {}),
                         "puerto_rico": at(v["years"], y, pr) if pr is not None else None}
                        for y in sorted(v["years"], key=int)],
-            "sources": sources_of(v, file), "map_link": link([key], geo["names"][i])}
+            "sources": sources_of(v, file), "map_link": link([v.get("map_key", key)], geo["names"][i])}
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -285,13 +390,12 @@ def municipality_profile(municipio: str, domain: str | None = None) -> dict:
         municipio: municipio name (accents optional).
         domain: optional domain id from list_domains to narrow the profile ("health").
     """
-    domain_of = {r["map"][1]: r["domain"] for r in catalog() if r["map"] and r["map"][0] == "econ"}
     out, name, seen = [], None, set()
     for key, (v, geo, _file) in series().items():
         if id(v) in seen:
             continue
         seen.add(id(v))
-        d = domain_of.get(key, "")
+        key, d = v["key"], v.get("domain", "")
         if domain and d != domain and not d.startswith(domain + "."):
             continue
         i = muni_index(geo, municipio)
@@ -302,7 +406,8 @@ def municipality_profile(municipio: str, domain: str | None = None) -> dict:
             continue
         pr = geo["ids"].index(PR_ID) if PR_ID in geo["ids"] else None
         others = [x for j, x in enumerate(v["years"][y]) if x is not None and geo["ids"][j] != PR_ID]
-        out.append({"key": key, "label": v["label"], "domain": d, "unit": v.get("unit", ""), "year": int(y),
+        out.append({"key": key, "id": v.get("id"), "label": v["label"], "domain": d, "unit": v.get("unit", ""),
+                    "unit_es": v.get("unit_es"), "year": int(y),
                     "value": val, "rank": 1 + sum(x > val for x in others), "of": len(others),
                     "puerto_rico": at(v["years"], y, pr) if pr is not None else None})
     if name is None:
@@ -319,7 +424,7 @@ def map_link(datasets: list[str] | None = None, municipio: str | None = None, ye
         municipio: optional municipio to select.
         year: optional year; latest when left out.
     """
-    return link([resolve(d)[0] for d in (datasets or [])[:2]], municipio, year)
+    return link([(lambda k, e: e[0].get("map_key", k))(*resolve(d)) for d in (datasets or [])[:2]], municipio, year)
 
 
 if __name__ == "__main__":

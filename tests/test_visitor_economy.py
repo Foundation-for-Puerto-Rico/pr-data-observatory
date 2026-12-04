@@ -27,6 +27,19 @@ def fake(table):
             rows.append(dict(base, category_code="HOTEL_END", metric="adr", value=280.239))
             rows.append(dict(base, category_code="HOTEL_END", metric="a_new_metric", value=5.0))
         return rows
+    if table == "ve_regions_yoy":
+        # two regions that add up to the island above: 60% and 40% of each lodging type
+        rows = []
+        for y, kind, a, b in ((2025, "actual", 600.0, 400.0), (2026, "projected", 660.0, 440.0)):
+            for rid, name, s in (("reg-capital", "Metro", 0.6), ("reg-mar", "Porta del Este (East)", 0.4)):
+                base = {"region_id": rid, "region": name, "model_year": y, "data_type": kind}
+                for c, v in (("HOTEL_END", a), ("STR", b), ("TOTAL", a + b)):
+                    rows.append(dict(base, category_code=c, metric="visitor_spend_total", value=v * s))
+                for c in ("HOTEL_END", "HOTEL_NEND", "STR", "VFR"):
+                    rows.append(dict(base, category_code=c, metric="allocation_share", value=s))
+                rows.append(dict(base, category_code="HOTEL_END", metric="allocation_driver_value", value=1234.0))
+                rows.append(dict(base, category_code="HOTEL_END", metric="total_daily_spend", value=499.168))
+        return rows
     if table == "visitor_arrivals_spend_trend":
         return [{"year": y, "overnight_visitors": 100.0 + y, "visitor_spend": 1e6 + y, "data_type": "Actual"} for y in range(2019, 2026)] + \
                [{"year": y, "overnight_visitors": 3000.0, "visitor_spend": 2e6, "data_type": "Projection"} for y in (2026, 2027)]
@@ -173,6 +186,55 @@ class Additions(unittest.TestCase):
         self.assertEqual(len(L["non_endorsed"]), len(V.read_non_endorsed()))
         self.assertTrue(all(set(r) == {"n", "g", "m"} for r in L["non_endorsed"]), "name and municipio only: no address, no room count")
         self.assertEqual([r["n"] for r in L["non_endorsed"] if not r["g"]], ["Hotel Villas del Abey"], "the one place whose municipio the list does not state")
+
+    PLACES = {"frame": [10, 5], "regions": {g: {"name": g, "municipios": ["A"], "d": "M0 0l1 0 0 1z", "at": [0, 0]} for g in V.REGION_PLAIN}}
+
+    def test_regions_are_shaped_and_must_add_up_to_the_island(self):
+        island = V.build(fake)["annual"]
+        with mock.patch.dict(V.REGION_PLAIN, clear=True, values={"reg-capital": "Metro", "reg-mar": "East"}):
+            R = V.build_regions(fake("ve_regions_yoy"), self.PLACES)
+            self.assertEqual([r["id"] for r in R["regions"]], ["reg-capital", "reg-mar"])
+            self.assertEqual(R["regions"][1]["plain"], "East")
+            self.assertEqual((R["years"], R["kind"]), ([2025, 2026], {"2025": "actual", "2026": "projected"}))
+            self.assertEqual(R["values"]["reg-mar"]["2026"]["visitor_spend_total"], {"HOTEL_END": 264, "STR": 176, "TOTAL": 440})
+            self.assertEqual(R["values"]["reg-mar"]["2026"]["total_daily_spend"], {"HOTEL_END": 499.17})
+            self.assertEqual(R["share"]["reg-mar"], {"HOTEL_END": 0.4, "HOTEL_NEND": 0.4, "STR": 0.4, "VFR": 0.4})
+            self.assertNotIn("allocation_driver_value", json.dumps(R), "the measure a region is split by (its rooms) stays in the model: only its share is published")
+            V.check_regions(R, island)
+            R["values"]["reg-mar"]["2026"]["visitor_spend_total"]["TOTAL"] = 400
+            with self.assertRaisesRegex(ValueError, "do not add up to the island"):
+                V.check_regions(R, island)
+        with self.assertRaisesRegex(ValueError, "not known"):
+            V.build_regions([dict(fake("ve_regions_yoy")[0], region_id="reg-nueva")], self.PLACES)
+
+    def test_the_published_regions_add_up_to_the_published_island(self):
+        R = json.loads((ROOT / "site" / "data" / "visitor_regions.json").read_text(encoding="utf-8"))
+        island = json.loads(FILE.read_text(encoding="utf-8"))["annual"]
+        V.check_regions(R, island)
+        self.assertEqual(len(R["regions"]), 7)
+        self.assertEqual(sum(len(r["municipios"]) for r in R["regions"]), 78, "every municipio is in one tourism region")
+        for y in R["years"]:
+            got = sum(R["values"][r["id"]][str(y)]["visitor_spend_total"]["TOTAL"] for r in R["regions"])
+            self.assertLessEqual(abs(got - island["values"][str(y)]["visitor_spend_total"]["TOTAL"]), 10, "the seven regions add up to Puerto Rico's visitor spending")
+        text = json.dumps(R).lower()
+        for word in ("driver", "room_count", "rooms", "adr", "xotelo", "airdna"):
+            self.assertNotIn(word, text, "no input of the model, and no room count of any place")
+        for r in R["regions"]:
+            self.assertRegex(r["d"], r"^[Mlz0-9 -]+$", "the outline is a plain path of whole numbers")
+
+    def test_region_outlines_come_from_the_municipio_outlines(self):
+        try:
+            import shapely  # noqa: F401
+        except ImportError:
+            self.skipTest("shapely is not installed")
+        P = V.region_places()
+        self.assertEqual(sorted(P["regions"]), sorted(V.REGION_PLAIN))
+        w, h = P["frame"]
+        for g, r in P["regions"].items():
+            self.assertTrue(0 <= r["at"][0] <= w and 0 <= r["at"][1] <= h, g)
+        self.assertEqual(sum(len(r["municipios"]) for r in P["regions"].values()), 78)
+        self.assertEqual(P["regions"]["reg-mar"]["name"], "Porta del Mar")
+        self.assertGreaterEqual(P["regions"]["reg-mar"]["d"].count("M"), 3, "the East has Vieques and Culebra")
 
     def test_the_non_endorsed_file_has_names_and_municipios_only(self):
         head = (ROOT / "visitor_lodging_non_endorsed.csv").read_text(encoding="utf-8").splitlines()[0]

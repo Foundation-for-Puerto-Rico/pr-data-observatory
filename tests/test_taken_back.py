@@ -110,9 +110,23 @@ class Published(unittest.TestCase):
     def test_the_programs_apart_are_in_no_breakdown(self):
         apart = {c for v in B.APART.values() for c in v["listings"]}
         self.assertFalse({r[0] for r in self.d["listings"]} & apart)
+        dated = set(B.FEDERAL_AFTER)   # these two programs are in both: the part lowered after the federal decision is apart, the earlier part is not
         for g, v in self.d["apart"].items():
-            self.assertTrue({l[0] for l in v["listings"]} <= set(B.APART[g]["listings"]), g)
+            allowed = set(B.APART[g]["listings"]) | (dated if g == "federal" else set())
+            self.assertTrue({l[0] for l in v["listings"]} <= allowed, g)
             self.assertEqual(sum(l[2] for l in v["listings"]), v["awards"], g)
+
+    def test_a_dated_federal_decision_splits_an_award(self):
+        """Review of 2026-12-04: for the listings of FEDERAL_AFTER, what an award lost on or after the date is counted with the federal decisions."""
+        rows = [["A", "2023-11-17", 100.0e6, "93.323", "ELC", "HHS"], ["A", "2023-12-01", -30.0e6, "93.323", "ELC", "HHS"], ["A", "2025-06-10", -12.0e6, "93.323", "ELC", "HHS"],
+                ["B", "2024-01-05", 50.0e6, "93.600", "HEAD START", "HHS"], ["B", "2025-06-10", -5.0e6, "93.600", "HEAD START", "HHS"]]
+        n, recs = B.awards(rows)
+        self.assertEqual(n, 2)
+        got = sorted((r[0], round(r[3]), r[4], r[6]) for r in recs)
+        self.assertEqual(got, [("93.323", 12000000, 2025, "federal"), ("93.323", 30000000, 2024, None), ("93.600", 5000000, 2025, None)])
+        fed = {l[0]: l[3] for l in self.d["apart"]["federal"]["listings"]}
+        self.assertIn("81.254", fed)
+        self.assertEqual(sum(fed.values()), self.d["apart"]["federal"]["net"])
 
     def test_net_is_far_below_gross(self):
         d = self.d

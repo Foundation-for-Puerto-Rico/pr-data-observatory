@@ -5,6 +5,11 @@ Microsoft Fabric and writes ``site/data/visitor_economy.json``. The model is
 refreshed every month in Fabric; this script copies only its final,
 island-level and region-level results.
 
+``site/data/visitor_regions.json`` is the model's estimate for each tourism
+region (table ``ve_regions_yoy``, written by the model's notebook
+``16_ve_regions``; HANDOFF decision 117). The script refuses it unless the
+regions add up to the island's figures.
+
 Two more files come from the same workspace, both from public sources the
 model keeps up to date:
 
@@ -47,7 +52,11 @@ which also holds the hotel rate tables.
 If Fabric cannot be reached (no sign-in, capacity paused), the script keeps
 the file it already has and exits 0, so a refresh never blanks the page.
 
-Usage: ``python visitor_economy.py [--include-held] [--out PATH]``
+Until the model's semantic model carries ``ve_regions_yoy``, the regional
+file is built from the rows the notebook's calculation gives when it is run
+outside Fabric: ``--regions-rows PATH`` (a JSON list of the table's rows).
+
+Usage: ``python visitor_economy.py [--include-held] [--out PATH] [--regions-rows PATH]``
 """
 import argparse
 import csv
@@ -69,6 +78,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'site', 'data', 'visitor_economy.json')
 OUT_AIR = os.path.join(ROOT, 'site', 'data', 'visitor_air.json')
 OUT_LODGING = os.path.join(ROOT, 'site', 'data', 'visitor_lodging.json')
+OUT_REGIONS = os.path.join(ROOT, 'site', 'data', 'visitor_regions.json')
 NON_ENDORSED = os.path.join(ROOT, 'visitor_lodging_non_endorsed.csv')
 API = 'https://api.powerbi.com/v1.0/myorg'
 
@@ -78,6 +88,9 @@ ALLOWED = {
                           'metric', 'value'],
     've_region_yoy': ['region', 'model_year', 'data_type', 'category_code',
                       'metric', 'value'],
+    # every tourism region, split from the island model (notebook 16_ve_regions)
+    've_regions_yoy': ['region_id', 'region', 'model_year', 'data_type',
+                       'category_code', 'metric', 'value'],
     'visitor_arrivals_spend_trend': ['year', 'overnight_visitors',
                                      'visitor_spend', 'data_type'],
     'growth_option_spend': ['rate', 'sort_order'],
@@ -136,6 +149,19 @@ METRICS = ['lodging_demand_nights', 'unique_visitors',
            'total_daily_spend', 'visitor_spend_total']
 MONEY2 = {'adr', 'adr_adjusted', 'lodging_daily_spend',
           'non_lodging_daily_spend', 'total_daily_spend'}
+# the regional table: figures kept, the ones that must add up to the island,
+# and a plain word for each region (the page writes it before the region's name)
+REGION_METRICS = ['lodging_demand_nights', 'unique_visitors',
+                  'total_unique_visitor_nights', 'lodging_daily_spend',
+                  'non_lodging_daily_spend', 'total_daily_spend',
+                  'visitor_spend_total']
+REGION_ADDS = ['unique_visitors', 'total_unique_visitor_nights',
+               'visitor_spend_total']
+REGION_PLAIN = {'reg-capital': 'Metro', 'reg-mar': 'East',
+                'reg-atlantico': 'North', 'reg-caribe': 'South',
+                'reg-cordillera': 'Central', 'reg-sol-norte': 'West, north',
+                'reg-sol-sur': 'West, south'}
+REGION_TYPES = ['HOTEL_END', 'HOTEL_NEND', 'STR', 'VFR']
 JOB_KEYS = {
     'Visitor spend (model)': 'spend',
     'Jobs from visitor spending': 'visitor',
@@ -513,6 +539,138 @@ def build_lodging(read, muni):
     }
 
 
+def build_regions(rows, places):
+    """The regional table -> one cube per region.
+
+    rows: rows of ve_regions_yoy. places: region_places(), the observatory's
+    name, municipios and outline of each region.
+    values[region][year][metric][category]; share[region][lodging type] is
+    the region's part of the island for that lodging type (the allocation)."""
+    cats = [c for c in CATEGORIES if c != 'DAY']
+    ids = [g for g in REGION_PLAIN if any(r['region_id'] == g for r in rows)]
+    unknown = sorted({r['region_id'] for r in rows} - set(REGION_PLAIN))
+    if unknown:
+        raise ValueError('regions not known to the page: %s' % unknown)
+    kind, values, share = {}, {g: {} for g in ids}, {g: {} for g in ids}
+    for r in rows:
+        if r['value'] is None or r['category_code'] not in cats:
+            continue
+        y, g, c, m = str(int(r['model_year'])), r['region_id'], r['category_code'], r['metric']
+        kind[y] = r['data_type']
+        if m == 'allocation_share' and c in REGION_TYPES:
+            share[g][c] = round(r['value'], 4)
+        if m not in REGION_METRICS:
+            continue
+        v = r['value']
+        v = round(v, 2) if m in MONEY2 else int(round(v))
+        values[g].setdefault(y, {}).setdefault(m, {})[c] = v
+    return {
+        'source': 'Foundation for Puerto Rico, Visitor Economy Performance '
+                  '(VEP) model, estimate by tourism region',
+        'read': datetime.date.today().isoformat(),
+        'years': sorted(int(y) for y in kind),
+        'kind': kind,
+        'ids': ids,   # the observatory's region ids: the data contract joins on them
+        'frame': places['frame'],
+        'regions': [dict({'id': g, 'plain': REGION_PLAIN[g]}, **places['regions'][g])
+                    for g in ids],
+        'categories': [c for c in cats if any(
+            c in mv for g in ids for yv in values[g].values()
+            for mv in yv.values())],
+        'values': values,
+        'share': share,
+    }
+
+
+def check_regions(out, annual):
+    """Refuse a regional file whose regions do not add up to the island."""
+    if len(out['regions']) != len(REGION_PLAIN):
+        raise ValueError('regions: %d of %d' % (len(out['regions']), len(REGION_PLAIN)))
+    for y in out['years']:
+        isl = annual['values'].get(str(y))
+        if not isl:
+            raise ValueError('regions: the island file has no year %s' % y)
+        for m in REGION_ADDS:
+            for c, want in isl.get(m, {}).items():
+                if c == 'DAY':
+                    continue
+                got = sum(out['values'][r['id']].get(str(y), {}).get(m, {}).get(c, 0)
+                          for r in out['regions'])
+                # the file rounds each region to a whole number: seven
+                # regions can be off by a few units, never by a share
+                if abs(got - want) > max(10, 2e-6 * abs(want)):
+                    raise ValueError('regions do not add up to the island: '
+                                     '%s %s %s: %s vs %s' % (y, m, c, got, want))
+    for g, s in out['share'].items():
+        if sorted(s) != sorted(REGION_TYPES):
+            raise ValueError('regions: %s lacks a share' % g)
+    for c in REGION_TYPES:
+        tot = sum(s[c] for s in out['share'].values())
+        if abs(tot - 1) > 0.001:
+            raise ValueError('regions: shares of %s add to %s' % (c, tot))
+
+
+def region_places(width=900, grid=2):
+    """The seven tourism regions as the observatory defines them
+    (site/data/geo/regions.json), each with its name, its municipios and its
+    outline for the page's map.
+
+    The outline is the municipio outlines of the site (municipios.geojson)
+    joined by region, on a flat drawing ``width`` units wide, east-west
+    distances shortened by cos(18.2 degrees) as on the other maps of the
+    Knowledge Area. Corners are whole numbers on a grid of 1/``grid`` unit,
+    so two regions that share a border share its corners. ``d`` is an SVG
+    path in grid units; ``at`` is a point inside the largest piece, for a
+    label. Mona and Desecheo are not drawn. -> {'frame': [w, h], 'regions': {id: {name, municipios, d, at}}}"""
+    import math
+
+    import shapely
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    data = os.path.join(ROOT, 'site', 'data')
+    doc = json.load(open(os.path.join(data, 'geo', 'regions.json'), encoding='utf-8'))
+    geo = json.load(open(os.path.join(data, 'municipios.geojson'), encoding='utf-8'))
+    shp = {f['properties']['GEOID']: shape(f['geometry']) for f in geo['features']}
+    # Mona and Desecheo (Mayagüez; no residents) lie far to the west: left
+    # out, the island fills the drawing
+    shp = {i: unary_union([p for p in getattr(g, 'geoms', [g]) if p.centroid.x > -67.4])
+           for i, g in shp.items()}
+    x0, y0, x1, y1 = unary_union(list(shp.values())).bounds
+    k = math.cos(math.radians(18.2))
+    sc = width * grid / ((x1 - x0) * k)
+
+    def flat(c):
+        out = c.copy()
+        out[:, 0] = (c[:, 0] - x0) * k * sc
+        out[:, 1] = (y1 - c[:, 1]) * sc
+        return out
+
+    def path(ring):
+        pts = [(int(round(x)), int(round(y))) for x, y in ring.coords][:-1]
+        d, (px, py) = 'M%d %d' % pts[0] + 'l', pts[0]
+        for x, y in pts[1:]:
+            d += ('' if d[-1] == 'l' else ' ') + '%d %d' % (x - px, y - py)
+            px, py = x, y
+        return d.replace(' -', '-') + 'z'
+
+    out = {}
+    for r in doc['regions']:
+        if r['kind'] != 'tourism':
+            continue
+        g = shapely.set_precision(unary_union(
+            [shapely.set_precision(shapely.transform(shp[i], flat), 1) for i in r['ids']]), 1)
+        polys = sorted(getattr(g, 'geoms', [g]), key=lambda p: -p.area)
+        keep = [p for p in polys if p.area >= 6 * grid * grid]   # islets under 6 square units are not drawn
+        big = keep[0]
+        at = big.centroid if big.contains(big.centroid) else big.representative_point()
+        out[r['id']] = {
+            'name': r['name']['es'], 'municipios': r['names'],
+            'd': ''.join(path(p.exterior) + ''.join(
+                path(h) for h in p.interiors if shapely.Polygon(h).area >= 6 * grid * grid) for p in keep),
+            'at': [int(round(at.x)), int(round(at.y))]}
+    return {'frame': [width * grid, int(math.ceil((y1 - y0) * sc))], 'regions': out}
+
+
 def check_lodging(out):
     if len(out['endorsed']) < 100 or len(out['non_endorsed']) < 50:
         raise ValueError('a lodging list is too short')
@@ -575,7 +733,19 @@ def main(argv=None):
     ap.add_argument('--include-held', action='store_true',
                     help='local preview only: also write the held sections')
     ap.add_argument('--out', default=OUT)
+    ap.add_argument('--regions-rows', help='rows of ve_regions_yoy in a JSON '
+                    'file: write only the regional file from them, and check '
+                    'it against the island file already here')
     args = ap.parse_args(argv)
+    if args.regions_rows:
+        rows = json.load(open(args.regions_rows, encoding='utf-8'))
+        reg = build_regions(rows, region_places())
+        check_regions(reg, json.load(open(OUT, encoding='utf-8'))['annual'])
+        write(OUT_REGIONS, reg)
+        print('visitor_economy: wrote %s (%d bytes) from %s'
+              % (os.path.basename(OUT_REGIONS), os.path.getsize(OUT_REGIONS),
+                 args.regions_rows))
+        return 0
     try:
         read = make_reader()
         out = build(read, args.include_held)
@@ -585,8 +755,11 @@ def main(argv=None):
         return 0
     check(out)
     write(args.out, out)
-    if args.out == OUT:           # the two companion files, public build only
+    if args.out == OUT:           # the companion files, public build only
         for name, path, make, test in (
+                ('regions', OUT_REGIONS,
+                 lambda r: build_regions(r('ve_regions_yoy'), region_places()),
+                 lambda x: check_regions(x, out['annual'])),
                 ('air arrivals', OUT_AIR, build_air, check_air),
                 ('lodging', OUT_LODGING,
                  lambda r: build_lodging(r, municipio_namer()),

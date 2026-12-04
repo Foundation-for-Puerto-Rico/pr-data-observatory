@@ -253,3 +253,17 @@ The Clearinghouse was read again on 2026-12-01 with one more field, the day of s
 Tests: `test_late_is_after_nine_months_with_the_months_added_during_covid` and `test_the_review_of_december_2026` in `tests/test_audit_findings.py`; `test_the_matched_reductions_were_checked_and_the_page_gives_the_result` in `tests/test_unused_funds.py`.
 
 The page budget for scripts went from 36 to 39 KB: the Spanish of the new text.
+
+## Review of 2026-12-04
+
+A second review, of the page after the changes above.
+
+- **Federal decisions of 2025 in the reductions.** The review asked whether the reductions of two programs fall on two decisions of March 2025. The dates were read from the transactions:
+  - *Public health grants.* On or about 2025-03-24 the Department of Health and Human Services ended its COVID-era public health grants (order of 2025-05-16 in Colorado v. HHS, D.R.I. 1:25-cv-00121; the injunction covers the plaintiff States only, and Puerto Rico is not one). The record shows reductions on the epidemiology and laboratory grant (93.323) on 2025-06-10 and 2025-06-18 and on the immunization grant (93.268) on 2025-06-24: $34.4 M, three months after the decision. `FEDERAL_AFTER` in `taken_back.py` moves the part of those awards' net reduction recorded on or after 2025-03-24 to the federal row; the part recorded before stays (most of the epidemiology grant's reduction is of November 2023). The record gives no reason for a reduction, so this is a placement by program and date, and the page says so.
+  - *Education Stabilization Fund.* Not moved: its reductions do not fall on the decision. Of the program's net reductions, the largest was recorded on 2021-05-17 and the next on 2026-08-26; none is of March to May 2025. The withdrawal of the late-liquidation extensions (letter of 2025-03-28) was reversed for every State and territory on 2025-06-26.
+  - The federal row is now 6 grants and $399.5 M; the main figure is 2,508 grants and $1.68 B; fiscal year 2025 is $376.1 M.
+- **By year.** The note says that a grant's whole net reduction is counted in the year of its last reduction, so a year's total is not the amount lowered in that year.
+- **The Education Stabilization Fund grant rebuilt.** Its text gives the reason for the payments after the end date: the extensions of the time to pay, withdrawn on 2025-03-28 and given back on 2025-06-26 (the Secretary's two letters; CRS IF12978).
+- **Share not paid out.** The tables of sections 1 and 2 have a column with the balance as a share of what was obligated, and section 2 says that ordering by amount puts large programs first.
+- **Findings by requirement.** The note adds that frequent is not serious: where the questioned costs gather.
+- **Words.** For the federal side the page says "obligated" and "not paid out" ("obligado", "sin desembolsar"); "commit" is left for the recipient. In Spanish a grant whose period ended is "terminada", not "vencida", and the body that receives a grant is the "recipiente" ("subrecipiente"), the words used in Puerto Rico. The glossary follows.

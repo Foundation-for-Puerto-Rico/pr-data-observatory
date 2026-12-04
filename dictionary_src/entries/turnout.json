@@ -1,0 +1,254 @@
+[
+  {
+    "id": "turnout.turnout_pct",
+    "ask": {
+      "en": [
+        "turnout",
+        "voter turnout",
+        "election turnout",
+        "who votes",
+        "participation in elections"
+      ],
+      "es": [
+        "participación electoral",
+        "participación en las elecciones",
+        "cuánta gente vota",
+        "votantes"
+      ]
+    },
+    "name": "Election turnout, governor's ballot (% of registered voters)",
+    "domain": "communities",
+    "domains": [
+      "communities"
+    ],
+    "group": "Election turnout",
+    "kind": "variable",
+    "plain": "Of every 100 registered voters of the municipio, how many cast a ballot for governor in the general election.",
+    "definition": "Ballots cast for governor for each 100 registered voters of the municipio, in a general election. From the general canvass of the Comisión Estatal de Elecciones for the governor's ballot, in the general elections of 2016, 2020 and 2024. The commission counts as registered the voters on its list in the voting places that reported. That list shrank far more than the adult population between these elections, so the turnout of registered voters also moves when the list changes. The observatory publishes turnout and registration only, and no vote of a party or candidate. It is a share of registered voters, not of the residents old enough to vote: a place where few people register shows a high rate with few voters.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "event-based",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "The general elections of 2016, 2020 and 2024; the next is in November 2028."
+    },
+    "method": "turnout.py reads, from the general canvass of each general election on the Comisión Estatal de Elecciones' results site, the file of the governor's ballot for Puerto Rico and for each municipio, and keeps three figures: the registered voters in the voting places that reported, the total ballots and the turnout the commission states. It recomputes the turnout from the two counts and stops if it differs from the commission's. The votes of parties and candidates are not read. The ballots for each 100 adults divide the ballots by the Census Bureau's population aged 18 and over on 1 July of the election year.",
+    "sources": [
+      "cee_results"
+    ],
+    "source_detail": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General of each general election: governor's ballot, by municipio",
+    "how_to_read": "Puerto Rico: 55.4% in 2016, 55.0% in 2020, 64.6% in 2024. In 2024, highest: Maricao (77.5%), Maunabo (76.1%), Guayanilla (72.5%). Lowest: Fajardo (56.5%), Loíza (57.9%), Cataño (59.0%).",
+    "caveats": [
+      "The number of registered voters fell from 2,867,557 in 2016 to 1,987,317 in 2024, while the residents aged 18 and over went from 2,781,530 to 2,732,139: the change is in the list, not in the population. The commission's own note says its participation figures refer to active voters. In 2016 the list held 103.1 registered voters for each 100 adults; in 2024, 72.7.",
+      "So the turnout of registered voters rose from 55.4% to 64.6% while the ballots fell from 1,589,991 to 1,283,402. To compare elections, use the ballots for each 100 adults: 57.2 in 2016, 47.5 in 2020 and 47.0 in 2024.",
+      "A voter is counted where they are registered, which is not always where they live now: in a small municipio the ballots can come close to, or pass, the number of adult residents.",
+      "The governor's ballot of the general election only. Primaries, plebiscites and special elections are not included. No vote of a party or candidate is published."
+    ],
+    "see_also": [
+      "turnout.ballots_per_adult_pct",
+      "turnout.voters_registered",
+      "turnout.ballots_cast"
+    ],
+    "where": {
+      "files": [
+        "turnout_series.json:turnout_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Communities · Election turnout): Election turnout, governor's ballot (% of registered voters)",
+          "href": "index.html#e=turnout_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-04"
+  },
+  {
+    "id": "turnout.ballots_per_adult_pct",
+    "ask": {
+      "en": [
+        "ballots per adult",
+        "turnout of adults",
+        "voting rate"
+      ],
+      "es": [
+        "papeletas por adulto",
+        "participación de los adultos",
+        "tasa de votación"
+      ]
+    },
+    "name": "Ballots cast for governor for each 100 residents aged 18 and over",
+    "domain": "communities",
+    "domains": [
+      "communities"
+    ],
+    "group": "Election turnout",
+    "kind": "variable",
+    "plain": "For every 100 residents aged 18 and over, how many ballots for governor were cast in the municipio. It does not depend on the voter list.",
+    "definition": "Ballots cast for governor in a general election for each 100 residents of the municipio aged 18 and over (the Census Bureau's estimate for 1 July of the election year). Unlike the turnout of registered voters, it does not move when the voter list changes, so it is the rate to compare one election with another. Residents aged 18 and over include people who cannot vote, and a voter can be registered in a municipio where they no longer live, so it is not the share of eligible people who voted. From the general canvass of the Comisión Estatal de Elecciones for the governor's ballot, in the general elections of 2016, 2020 and 2024. The commission counts as registered the voters on its list in the voting places that reported. That list shrank far more than the adult population between these elections, so the turnout of registered voters also moves when the list changes. The observatory publishes turnout and registration only, and no vote of a party or candidate.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "event-based",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "The general elections of 2016, 2020 and 2024; the next is in November 2028."
+    },
+    "method": "turnout.py reads, from the general canvass of each general election on the Comisión Estatal de Elecciones' results site, the file of the governor's ballot for Puerto Rico and for each municipio, and keeps three figures: the registered voters in the voting places that reported, the total ballots and the turnout the commission states. It recomputes the turnout from the two counts and stops if it differs from the commission's. The votes of parties and candidates are not read. The ballots for each 100 adults divide the ballots by the Census Bureau's population aged 18 and over on 1 July of the election year.",
+    "sources": [
+      "cee_results",
+      "census_pep"
+    ],
+    "source_detail": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General of each general election: governor's ballot, by municipio; US Census Bureau, population aged 18 and over on 1 July of the election year",
+    "how_to_read": "Puerto Rico: 57.2% in 2016, 47.5% in 2020, 47.0% in 2024. In 2024, highest: Maricao (94.1%), Culebra (74.0%), Villalba (70.8%). Lowest: Fajardo (37.3%), Carolina (39.7%), Canóvanas (41.3%).",
+    "caveats": [
+      "The number of registered voters fell from 2,867,557 in 2016 to 1,987,317 in 2024, while the residents aged 18 and over went from 2,781,530 to 2,732,139: the change is in the list, not in the population. The commission's own note says its participation figures refer to active voters. In 2016 the list held 103.1 registered voters for each 100 adults; in 2024, 72.7.",
+      "So the turnout of registered voters rose from 55.4% to 64.6% while the ballots fell from 1,589,991 to 1,283,402. To compare elections, use the ballots for each 100 adults: 57.2 in 2016, 47.5 in 2020 and 47.0 in 2024.",
+      "A voter is counted where they are registered, which is not always where they live now: in a small municipio the ballots can come close to, or pass, the number of adult residents.",
+      "The governor's ballot of the general election only. Primaries, plebiscites and special elections are not included. No vote of a party or candidate is published."
+    ],
+    "see_also": [
+      "turnout.turnout_pct",
+      "turnout.voters_registered",
+      "turnout.ballots_cast"
+    ],
+    "where": {
+      "files": [
+        "turnout_series.json:ballots_per_adult_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Communities · Election turnout): Ballots cast for governor for each 100 residents aged 18 and over",
+          "href": "index.html#e=ballots_per_adult_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-04"
+  },
+  {
+    "id": "turnout.voters_registered",
+    "ask": {
+      "en": [
+        "registered voters",
+        "voter registration",
+        "voters"
+      ],
+      "es": [
+        "electores inscritos",
+        "inscritos",
+        "electores"
+      ]
+    },
+    "name": "Registered voters (general election)",
+    "domain": "communities",
+    "domains": [
+      "communities"
+    ],
+    "group": "Election turnout",
+    "kind": "variable",
+    "plain": "How many voters were registered in the municipio for the general election.",
+    "definition": "Registered voters of the municipio in the voting places that reported, in a general election. From the general canvass of the Comisión Estatal de Elecciones for the governor's ballot, in the general elections of 2016, 2020 and 2024. The commission counts as registered the voters on its list in the voting places that reported. That list shrank far more than the adult population between these elections, so the turnout of registered voters also moves when the list changes. The observatory publishes turnout and registration only, and no vote of a party or candidate.",
+    "unit": "voters",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "event-based",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "The general elections of 2016, 2020 and 2024; the next is in November 2028."
+    },
+    "method": "turnout.py reads, from the general canvass of each general election on the Comisión Estatal de Elecciones' results site, the file of the governor's ballot for Puerto Rico and for each municipio, and keeps three figures: the registered voters in the voting places that reported, the total ballots and the turnout the commission states. It recomputes the turnout from the two counts and stops if it differs from the commission's. The votes of parties and candidates are not read. The ballots for each 100 adults divide the ballots by the Census Bureau's population aged 18 and over on 1 July of the election year.",
+    "sources": [
+      "cee_results"
+    ],
+    "source_detail": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General of each general election: governor's ballot, by municipio",
+    "how_to_read": "Puerto Rico: 2,867,557 in 2016, 2,355,894 in 2020, 1,987,317 in 2024. In 2024, most: San Juan (193,738), Bayamón (105,258), Carolina (84,926).",
+    "caveats": [
+      "The number of registered voters fell from 2,867,557 in 2016 to 1,987,317 in 2024, while the residents aged 18 and over went from 2,781,530 to 2,732,139: the change is in the list, not in the population. The commission's own note says its participation figures refer to active voters. In 2016 the list held 103.1 registered voters for each 100 adults; in 2024, 72.7.",
+      "So the turnout of registered voters rose from 55.4% to 64.6% while the ballots fell from 1,589,991 to 1,283,402. To compare elections, use the ballots for each 100 adults: 57.2 in 2016, 47.5 in 2020 and 47.0 in 2024.",
+      "A voter is counted where they are registered, which is not always where they live now: in a small municipio the ballots can come close to, or pass, the number of adult residents.",
+      "The governor's ballot of the general election only. Primaries, plebiscites and special elections are not included. No vote of a party or candidate is published."
+    ],
+    "see_also": [
+      "turnout.turnout_pct",
+      "turnout.ballots_per_adult_pct",
+      "turnout.ballots_cast"
+    ],
+    "where": {
+      "files": [
+        "turnout_series.json:voters_registered"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Communities · Election turnout): Registered voters (general election)",
+          "href": "index.html#e=voters_registered.f"
+        }
+      ]
+    },
+    "added": "2026-12-04"
+  },
+  {
+    "id": "turnout.ballots_cast",
+    "ask": {
+      "en": [
+        "ballots cast",
+        "votes cast",
+        "how many people voted"
+      ],
+      "es": [
+        "papeletas",
+        "votos emitidos",
+        "cuántas personas votaron"
+      ]
+    },
+    "name": "Ballots cast for governor (general election)",
+    "domain": "communities",
+    "domains": [
+      "communities"
+    ],
+    "group": "Election turnout",
+    "kind": "variable",
+    "plain": "How many ballots for governor were counted in the municipio in the general election.",
+    "definition": "Total ballots for governor counted in the municipio in a general election, with blank and void ballots. From the general canvass of the Comisión Estatal de Elecciones for the governor's ballot, in the general elections of 2016, 2020 and 2024. The commission counts as registered the voters on its list in the voting places that reported. That list shrank far more than the adult population between these elections, so the turnout of registered voters also moves when the list changes. The observatory publishes turnout and registration only, and no vote of a party or candidate.",
+    "unit": "ballots",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "event-based",
+      "first": 2016,
+      "last": 2024,
+      "frequency": "The general elections of 2016, 2020 and 2024; the next is in November 2028."
+    },
+    "method": "turnout.py reads, from the general canvass of each general election on the Comisión Estatal de Elecciones' results site, the file of the governor's ballot for Puerto Rico and for each municipio, and keeps three figures: the registered voters in the voting places that reported, the total ballots and the turnout the commission states. It recomputes the turnout from the two counts and stops if it differs from the commission's. The votes of parties and candidates are not read. The ballots for each 100 adults divide the ballots by the Census Bureau's population aged 18 and over on 1 July of the election year.",
+    "sources": [
+      "cee_results"
+    ],
+    "source_detail": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General of each general election: governor's ballot, by municipio",
+    "how_to_read": "Puerto Rico: 1,589,991 in 2016, 1,296,169 in 2020, 1,283,402 in 2024. In 2024, most: San Juan (122,892), Bayamón (67,026), Carolina (51,336).",
+    "caveats": [
+      "The number of registered voters fell from 2,867,557 in 2016 to 1,987,317 in 2024, while the residents aged 18 and over went from 2,781,530 to 2,732,139: the change is in the list, not in the population. The commission's own note says its participation figures refer to active voters. In 2016 the list held 103.1 registered voters for each 100 adults; in 2024, 72.7.",
+      "So the turnout of registered voters rose from 55.4% to 64.6% while the ballots fell from 1,589,991 to 1,283,402. To compare elections, use the ballots for each 100 adults: 57.2 in 2016, 47.5 in 2020 and 47.0 in 2024.",
+      "A voter is counted where they are registered, which is not always where they live now: in a small municipio the ballots can come close to, or pass, the number of adult residents.",
+      "The governor's ballot of the general election only. Primaries, plebiscites and special elections are not included. No vote of a party or candidate is published."
+    ],
+    "see_also": [
+      "turnout.turnout_pct",
+      "turnout.ballots_per_adult_pct",
+      "turnout.voters_registered"
+    ],
+    "where": {
+      "files": [
+        "turnout_series.json:ballots_cast"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Communities · Election turnout): Ballots cast for governor (general election)",
+          "href": "index.html#e=ballots_cast.f"
+        }
+      ]
+    },
+    "added": "2026-12-04"
+  }
+]

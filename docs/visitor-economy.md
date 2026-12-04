@@ -12,7 +12,8 @@ The page has the tabs of the model's report "VE Output", without its two notes t
 |---|---|---|
 | VE Annual | Headline figures; 2 · Where visitors stay | `lodging_model_yoy` |
 | Visitors & Spend Trend | 1 · Visitors and spending over time | `visitor_arrivals_spend_trend`, `growth_option_visitors`, `growth_option_spend` |
-| VE Annual by Region | 3 · The East region | `ve_region_yoy` |
+| (no report page yet) | 4 · By tourism region | `ve_regions_yoy` (notebook `16_ve_regions`) → `visitor_regions.json` |
+| VE Annual by Region | 4 · By tourism region, "The East study" | `ve_region_yoy` |
 | Job Impact | 4 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt` |
 | GDP and GNI | 8 · Contribution to GDP and GNI | `gdp_gni_summary_txt`, `gdp_gni_table` |
 
@@ -117,6 +118,13 @@ report.
 
 - Estimates, not counts. The model starts from measured nights and rates and adds assumptions (people per room, length of stay, spending per day).
 - The latest year is a projection until its twelve months are measured: measured months, then the same months of the year before raised by 3%.
+- Section 1 is the chart of the report page "Visitors & Spend Trend", with the report's own words: title, subtitle, the two scale titles, the four legend names,
+  the titles of the two growth selectors and the note under them. The model team reviewed those words, so the page copies them and only draws the chart with
+  more care (`tests/visitor_economy.test.js` holds the words). When the report's words change, change them in `make_page.py` and in the test. The Spanish is this
+  repository's translation of them.
+- Section 4 is a first estimate by tourism region (HANDOFF decision 117). The model's notebook `16_ve_regions` splits the island's figures of each lodging type
+  among the seven tourism regions by one measure of each region's size, and writes the table `ve_regions_yoy`. Every region uses the island's averages, so the
+  regions add up to Puerto Rico: `check_regions` refuses a file where they do not. See "The regional estimate" below.
 - Up to 2023 the trend uses earlier estimates (spending from Tourism Economics). From 2024 it uses the model, which also counts stays with family or friends
   and short-term rentals. Part of the rise between 2023 and 2024 is the change of method.
 - The total of visitors and of visitor nights counts visitors who stay at least one night. Cruise passengers have their own column and are in the spending
@@ -124,3 +132,27 @@ report.
 - Jobs are workers on a payroll, from sales per worker in the 2022 Economic Census of Island Areas. Self-employed people and contractors are not counted. Jobs
   supported by residents' spending are held at an earlier estimate.
 - The East region is the only region the model covers. Its latest year scales the East's previous year by the island's change for each lodging type.
+
+## The regional estimate
+
+Francis asked on 2026-12-02 for a profile of each tourism region, built the way the East study was built (lodging demand drives the result), with the island's
+averages standing in for regional data until those are found. The page shows what is missing so it can be looked for.
+
+| Group | Split among the regions by | Basis |
+|---|---|---|
+| Hotels and endorsed lodging | Endorsed rooms (`gold_prtc_hotels`, latest inventory) | Model data |
+| Non-endorsed lodging | Rooms of the non-endorsed places (`dim_non_endorsed_hotels`) | Model data |
+| Short-term rentals | Seasonal housing units, ACS 2020-2024 | Proxy |
+| With family or friends | Residents, ACS 2020-2024 | Proxy |
+| Cruise passengers in transit | All in the Metro region | Assumption |
+| Day visitors from other regions | Not estimated | Missing |
+
+- **What is published.** `visitor_regions.json`: for each region, year and lodging type, visitors, lodging nights, visitor nights, spending per day and spending in
+  the year; each region's share of the island by lodging type; its municipios; and its outline for the map (the municipio outlines of the site joined by region,
+  without Mona and Desecheo). The measure behind a share (a region's rooms) is not published, and no room count of any place.
+- **How the file is made.** `python visitor_economy.py` reads `ve_regions_yoy` with the other tables. Until the semantic model carries that table, run the
+  notebook's calculation outside Fabric and pass its rows: `python visitor_economy.py --regions-rows rows.json`. The outline needs `shapely`.
+- **Still missing by region.** Rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
+  room rates and the part of non-resident guests; cruise passengers by port. Each one replaces a proxy or an island average.
+- **The East has two sets of figures.** The East study (`ve_region_yoy`) has its own length of stay and non-resident share and counts day visitors. The regional
+  estimate uses the island's averages. Spending is close in both; visitors are not. The page keeps the study inside section 4.
