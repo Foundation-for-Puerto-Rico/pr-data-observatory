@@ -161,6 +161,9 @@ a.acct-title:hover { text-decoration: underline; }
 .acct-tbl .is-num { text-align: right; font-variant-numeric: tabular-nums; }
 .acct-tbl td.is-wrap { white-space: normal; min-width: 220px; color: var(--ws-ink-2); }
 .acct-device { border-top: 1px solid var(--ws-line); padding-top: 24px; margin-top: 40px; }
+/* The explanation and the empty note read a step larger here than the small print elsewhere (two classes outrank ws.css, loaded later). */
+.acct-device .ws-muted, .acct-device .ws-none { font-size: 14px; line-height: 1.55; }
+.acct-device .ws-muted { max-width: 78ch; }
 .acct-dev { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .acct-dev label { display: flex; gap: 10px; align-items: center; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--ws-line); border-radius: 8px; background: var(--ws-surface); cursor: pointer; }
 .acct-dev input { width: 18px; height: 18px; flex: none; }
