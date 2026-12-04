@@ -379,6 +379,7 @@
     });
     if (engine()) { tlBuild(); onChange(); }
   }
-  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync }, widgets, filters: W, history: H, period, _test: { aggregate, median } };
+  /* maps: what js/account_maps.js needs to save this map to an account (docs/accounts.md): the device dialog, the address of the moment, the name in the bar */
+  window.Workspace = { start, maps: { dialog: mapsDialog, here, list: maps, key: MAPS, name: (n) => { if (n !== undefined) { H.name = n || ''; store.set('twin.ws.name', H.name); bar(); } return H.name; } }, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync }, widgets, filters: W, history: H, period, _test: { aggregate, median } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -182,7 +182,7 @@ def build():
 <link rel="stylesheet" href="css/women_labor.css?v=5">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=61" data-page="women"></script>
+<script src="js/i18n.js?v=62" data-page="women"></script>
 </head>
 <body class="research">
 <a class="skip" href="#region">{t("Skip to the content", "Ir al contenido")}</a>

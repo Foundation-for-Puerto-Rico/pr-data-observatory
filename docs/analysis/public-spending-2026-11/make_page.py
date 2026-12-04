@@ -377,7 +377,7 @@ def build():
 <link rel="stylesheet" href="css/public_spending.css?v=16">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=66" data-page="publicspending"></script>
+<script src="js/i18n.js?v=67" data-page="publicspending"></script>
 </head>
 <body class="research">
 <a class="skip" href="#budget">{T("Skip to the content", "Saltar al contenido")}</a>

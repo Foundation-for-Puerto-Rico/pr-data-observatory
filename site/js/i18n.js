@@ -270,6 +270,10 @@
   if (I.lang !== 'en' && page) document.write('<script src="' + bundleUrl(page) + '"><\/script>');
   // Each page also calls I18N.apply() from an inline script just before its page scripts, so static text is translated before it is painted;
   // this is the safety net (apply is safe to repeat).
-  document.addEventListener('DOMContentLoaded', () => { I.apply(); I.mount(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    I.apply(); I.mount();
+    // Optional accounts (js/account.js, docs/accounts.md): the Sign in button of the top bar. It adds nothing to a page until js/account_config.js names an account service.
+    if (!window.Account && me && document.querySelector('header.topbar')) { const s = document.createElement('script'); s.src = new URL('account.js', me.src).href + (v ? v[0] : ''); document.head.appendChild(s); }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 

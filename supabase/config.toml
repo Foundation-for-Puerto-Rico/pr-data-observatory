@@ -1,0 +1,111 @@
+# Local development settings for the account service (docs/accounts.md). Used by `supabase start`.
+# This file holds no secret. A hosted project is configured in the Supabase dashboard (or with `supabase config push`) to the same
+# values; docs/accounts.md lists them. Secrets (SMTP password, service key, OBS_CRON_SECRET) go in the project's secret store only.
+project_id = "pr-data-observatory"
+
+[api]
+port = 54321
+# "private" is deliberately absent: the helper functions there are never reachable through the API.
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+port = 54323
+
+# Local mail catcher: every email the service "sends" on this machine lands here and goes nowhere else. http://127.0.0.1:54324
+[local_smtp]
+port = 54324
+
+[storage]
+file_size_limit = "5MiB"
+
+# The private bucket for imported files. The migration creates it too; both say the same, so a hosted project is right either way.
+[storage.buckets.map-files]
+public = false
+file_size_limit = "5MiB"
+allowed_mime_types = ["application/json", "application/geo+json", "text/csv"]
+
+[auth]
+# The address of the site preview: python -m http.server 8152 --bind 127.0.0.1 --directory site
+site_url = "http://127.0.0.1:8152"
+additional_redirect_urls = ["http://127.0.0.1:8152/my-maps.html", "http://127.0.0.1:8152/account.html", "http://localhost:8152/my-maps.html", "http://localhost:8152/account.html"]
+# Sign-in tokens last one hour: the longest an ended session or a deleted account keeps a working token. Suspension does not wait
+# for it; the database checks the account's status on every request.
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true                 # closing registration is done by the hook below, from the Administration setting
+enable_anonymous_sign_ins = false
+minimum_password_length = 12         # passwords are not offered; this only keeps the default from being weak
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true        # an address change is confirmed from the old and the new address
+enable_confirmations = true          # a new address is proved by the emailed code before an account exists
+secure_password_change = true
+max_frequency = "60s"                # one code per address per minute (the site shows the same countdown)
+otp_length = 6
+otp_expiry = 3600                    # a code works once, for one hour
+
+# The same message for a first sign-in ("confirmation") and a later one ("magic_link"), so the email never says which it is.
+[auth.email.template.magic_link]
+subject = "PR Data Observatory: your sign-in code · su código"
+content_path = "./supabase/templates/code.html"
+
+[auth.email.template.confirmation]
+subject = "PR Data Observatory: your sign-in code · su código"
+content_path = "./supabase/templates/code.html"
+
+[auth.email.template.invite]
+subject = "Invitation to the PR Data Observatory · Invitación"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.email_change]
+subject = "PR Data Observatory: confirm your new email · confirme su correo"
+content_path = "./supabase/templates/email_change.html"
+
+[auth.rate_limit]
+email_sent = 30                      # emails an hour for the whole project; raise with the SMTP provider's allowance
+token_verifications = 30             # code attempts per 5 minutes per network address
+sign_in_sign_ups = 30
+token_refresh = 150
+
+[auth.sessions]
+timebox = "720h"                     # sign in again at least every 30 days
+inactivity_timeout = "168h"          # and after 7 days without use
+
+# The second step for administrators and owners: an authenticator app. Phone messages are not used.
+[auth.mfa]
+max_enrolled_factors = 3
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.mfa.phone]
+enroll_enabled = false
+verify_enabled = false
+
+# Asked before any account is created: with registration closed in Administration, only invited addresses pass.
+[auth.hook.before_user_created]
+enabled = true
+uri = "pg-functions://postgres/public/hook_before_user_created"
+
+[auth.sms]
+enable_signup = false
+
+[edge_runtime]
+enabled = true
+policy = "oneshot"
+
+# Both functions check the caller's sign-in token themselves (they need the person, not only a valid token), so the gateway check
+# is left on as a second lock for "admin" and off for "account", whose scheduled clean-up arrives with a secret instead of a person.
+[functions.admin]
+verify_jwt = true
+
+[functions.account]
+verify_jwt = false

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account &amp; settings · PR Data Observatory</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,add,block,check_circle,cloud_off,cloud_upload,content_copy,dark_mode,dashboard,database,delete,delete_forever,devices,download,edit,error,explore,grid_view,group,help,history,hourglass_empty,info,light_mode,lightbulb,lock,logout,map,menu_book,more_vert,open_in_new,pending,person_add,person_search,phonelink_erase,play_circle,restore_from_trash,schedule,school,search,search_off,shield,tune,upload_file,verified,view_list,warning,wifi_off&display=block">
+<link rel="stylesheet" href="css/twin.css?v=65">
+<link rel="stylesheet" href="css/account.css?v=1" id="acctCss">
+<link rel="stylesheet" href="css/ws.css?v=2">
+<script src="js/i18n.js?v=60" data-page="account"></script>
+</head>
+<body class="research ws-page acct-page">
+<noscript><div style="padding:16px;background:#FFE9A8;color:#5A3500">This page needs JavaScript.</div></noscript>
+<a class="skip" href="#acctMain">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand"><b>Account &amp; settings</b><span>Your profile, preferences and data</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<!-- Everything below the top bar is drawn by the page's script once it knows whether a person is signed in (docs/accounts.md). Its texts are in js/account_es.js. -->
+<main class="ws-wrap acct-wrap" id="acctMain" translate="no" data-t="skip"><div class="acct-gate"><p role="status">Loading…</p></div></main>
+
+<script>I18N.apply();</script>
+<script src="js/common.js?v=20"></script>
+<script src="js/account.js?v=1"></script>
+<script src="js/account_mfa.js?v=1"></script>
+<script src="js/account_page.js?v=1"></script>
+</body>
+</html>

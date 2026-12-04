@@ -148,7 +148,7 @@ def build():
 <link rel="stylesheet" href="css/inflation.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=74" data-page="inflation"></script>
+<script src="js/i18n.js?v=75" data-page="inflation"></script>
 </head>
 <body class="research">
 <a class="skip" href="#headline">{t("Skip to the content", "Ir al contenido")}</a>

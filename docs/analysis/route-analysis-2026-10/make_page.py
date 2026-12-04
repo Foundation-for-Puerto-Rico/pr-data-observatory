@@ -174,7 +174,7 @@ def main():
 <link rel="stylesheet" href="css/route_analysis.css?v=6">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=70" data-page="routes"></script>
+<script src="js/i18n.js?v=71" data-page="routes"></script>
 </head>
 <body class="research">
 <a class="skip" href="#about">Skip to the content</a>

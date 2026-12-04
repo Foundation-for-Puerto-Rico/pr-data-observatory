@@ -89,7 +89,7 @@ def build():
 <link rel="stylesheet" href="css/urban_heat.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=63" data-page="urbanheat"></script>
+<script src="js/i18n.js?v=64" data-page="urbanheat"></script>
 </head>
 <body class="research">
 <a class="skip" href="#compare">{t("Skip to the content", "Ir al contenido")}</a>

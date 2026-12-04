@@ -1271,6 +1271,69 @@
           ]
         }
       }
+    },
+    "mymaps": {
+      "file": "my-maps.html",
+      "scopes": [
+        "common",
+        "workspace_pages",
+        "account_pages"
+      ],
+      "scripts": [
+        "common.js"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "account": {
+      "file": "account.html",
+      "scopes": [
+        "common",
+        "workspace_pages",
+        "account_pages"
+      ],
+      "scripts": [
+        "common.js"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "admin": {
+      "file": "admin.html",
+      "scopes": [
+        "common",
+        "workspace_pages",
+        "account_pages"
+      ],
+      "scripts": [
+        "common.js"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
     }
   },
   "data_labels": [

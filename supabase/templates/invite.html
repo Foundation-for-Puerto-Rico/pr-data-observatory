@@ -1,0 +1,18 @@
+<!-- Sent by the sign-in service. The language comes from the choice the person made on the site (user data "language"). -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1b2430;max-width:520px;margin:0 auto;padding:24px">
+{{ if eq (printf "%v" .Data.language) "es" }}
+<h1 style="font-size:20px">Tiene una invitación al PR Data Observatory</h1>
+<p>Foundation for Puerto Rico le invitó a crear una cuenta. La cuenta es opcional: mantiene sus mapas privados y permite abrirlos en otro dispositivo.</p>
+<p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6f9c;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Aceptar la invitación</a></p>
+<p>El enlace sirve una sola vez. Después iniciará sesión con un código enviado a esta dirección; no hay contraseña.</p>
+<p>Si no esperaba este mensaje, ignore este correo.</p>
+<p style="color:#5b6673;font-size:13px">PR Data Observatory · Foundation for Puerto Rico. Nunca pedimos este código por teléfono, chat ni correo.</p>
+{{ else }}
+<h1 style="font-size:20px">You are invited to the PR Data Observatory</h1>
+<p>Foundation for Puerto Rico invited you to create an account. An account is optional: it keeps your maps private and lets you open them on another device.</p>
+<p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6f9c;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Accept the invitation</a></p>
+<p>The link works once. After that you sign in with a code sent to this address; there is no password.</p>
+<p>If you were not expecting this, ignore this email.</p>
+<p style="color:#5b6673;font-size:13px">PR Data Observatory · Foundation for Puerto Rico. We never ask for this code by phone, chat or email.</p>
+{{ end }}
+</div>

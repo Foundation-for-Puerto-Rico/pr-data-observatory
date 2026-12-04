@@ -11,3 +11,11 @@ build.log
 # A base-map provider key, if one is ever needed (site/js/core/basemap.js, docs/basemap.md): never committed
 site/js/basemap.local.js
 connector/data/
+
+# Accounts (docs/accounts.md): test dependencies and local, uncommitted settings
+tests/accounts/node_modules/
+site/js/account_config.local.js
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/functions/.env

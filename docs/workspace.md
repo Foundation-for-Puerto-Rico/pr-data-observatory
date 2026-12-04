@@ -80,7 +80,7 @@ A filter in the widgets changes the widgets only, and the panel says so.
 | `twin.ws.right`, `twin.ws.bench`, `twin.ws.closed`, `twin.ws.speed`, `twin.ws.name` | The widgets panel, the workbench height, folded widgets, playback speed, the map's name |
 | `twin.flows` | Saved workflows |
 
-Nothing is sent anywhere. There are no accounts. A saved map is its address, so it holds no data.
+Nothing in this table is sent anywhere. A saved map is its address, so it holds no data. An optional account can also keep maps privately on an account service, under keys that start with `obs.`; see [accounts.md](accounts.md). No page needs an account.
 
 ## How new data appears
 
@@ -130,7 +130,7 @@ Older parts of this file and of `docs/workspace-feature-parity.md` use the earli
 
 **The terms.** `terms.html` is a draft for FPR and legal review, marked as a draft on the page and kept out of search engines (`noindex`). The About page links to it with the sentence "By using the PR Data Observatory, you agree to its Terms & Conditions." There is no pop-up and no checkbox.
 
-**Not built: accounts.** The site has no login. A tutorial that opens after a person's first login waits for accounts; until then the tutorial is opened from About.
+**Accounts are optional and off until configured.** See [accounts.md](accounts.md). A tutorial that opens after a person's first sign-in is not built; the tutorial is opened from About.
 
 **Not renamed.** The data dictionary's own texts and the older documents still say "Explore" in a few places for the map's first tab.
 

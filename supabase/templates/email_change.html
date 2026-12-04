@@ -1,0 +1,16 @@
+<!-- Sent by the sign-in service. The language comes from the choice the person made on the site (user data "language"). -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1b2430;max-width:520px;margin:0 auto;padding:24px">
+{{ if eq (printf "%v" .Data.language) "es" }}
+<h1 style="font-size:20px">Confirme su nueva dirección de correo</h1>
+<p>Alguien pidió cambiar la dirección de una cuenta del PR Data Observatory de {{ .Email }} a {{ .NewEmail }}.</p>
+<p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6f9c;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Confirmar el cambio</a></p>
+<p>El cambio se aplica cuando se abran los enlaces enviados a las dos direcciones. Si usted no lo pidió, ignore este correo y nada cambia.</p>
+<p style="color:#5b6673;font-size:13px">PR Data Observatory · Foundation for Puerto Rico. Nunca pedimos este código por teléfono, chat ni correo.</p>
+{{ else }}
+<h1 style="font-size:20px">Confirm your new email address</h1>
+<p>Someone asked to change the address of a PR Data Observatory account from {{ .Email }} to {{ .NewEmail }}.</p>
+<p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6f9c;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Confirm the change</a></p>
+<p>The change takes effect when the links sent to both addresses have been opened. If you did not ask for it, ignore this email and nothing changes.</p>
+<p style="color:#5b6673;font-size:13px">PR Data Observatory · Foundation for Puerto Rico. We never ask for this code by phone, chat or email.</p>
+{{ end }}
+</div>
