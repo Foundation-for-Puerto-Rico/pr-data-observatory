@@ -37,7 +37,7 @@
     const hv = Object.fromEntries(hous.vars.map(v => [v.key, v]));
     econ.vars.forEach(m => {
       const src = m.from === 'housing' ? hv[m.key] : m; if (!src || !src.years) return;
-      E.add({ ...m, years: src.years, moe: src.moe, basis: src.basis, ys: years(src.years), noShare: m.noShare || m.key === 'fed_loans', dictId: (m.from === 'housing' ? 'housing.' : 'economy.') + m.key, ...(/^jobs_naics_/.test(m.key) ? { withheld: true } : {}), ...(isWindow(m.sources) ? { time: WINDOW5 } : {}) });   // withheld: the source hides small cells (QCEW), so a blank is not a zero
+      E.add({ ...m, years: src.years, moe: src.moe, basis: src.basis, ys: years(src.years), noShare: m.noShare || m.key === 'fed_loans', prPartial: m.prPartial || m.family === 'fac', dictId: (m.from === 'housing' ? 'housing.' : 'economy.') + m.key, ...(/^jobs_naics_/.test(m.key) ? { withheld: true } : {}), ...(isWindow(m.sources) ? { time: WINDOW5 } : {}) });   // withheld: the source hides small cells (QCEW), so a blank is not a zero
     });
     const HS_SRC = { pop: ['pep'], census: ['hs_census'], acs: ['acs'], derived: ['acs', 'hs_derived'], fema: ['openfema'] };
     E.sources.hs_census = hous.sources.census; E.sources.hs_derived = hous.sources.derived;

@@ -1,7 +1,7 @@
 {
  "built": "2026-12-04",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 146731199,
+ "total_bytes": 146737415,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 214,
-  "bytes": 146731199,
+  "bytes": 146737415,
   "records": 8953861,
   "fields": 2772,
   "values": 13017559,
@@ -450,7 +450,7 @@
   {
    "date": "2026-12-04",
    "files": 214,
-   "bytes": 146731199,
+   "bytes": 146737415,
    "records": 8953861,
    "fields": 2772,
    "values": 13017559,
@@ -1361,7 +1361,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 33382,
-   "gzip_bytes": 9986,
+   "gzip_bytes": 9989,
    "loaded_by": [
     {
      "route": "map",
@@ -1396,7 +1396,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-04",
-   "versions": 316,
+   "versions": 317,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2122,8 +2122,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5906369,
-   "gzip_bytes": 1279606,
+   "bytes": 5908673,
+   "gzip_bytes": 1279733,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2142,7 +2142,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-04",
-   "versions": 256,
+   "versions": 257,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2674,8 +2674,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 230636,
-   "gzip_bytes": 37133,
+   "bytes": 232940,
+   "gzip_bytes": 37255,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -2693,7 +2693,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-04",
-   "versions": 18,
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2888,8 +2888,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1378334,
-   "gzip_bytes": 364348,
+   "bytes": 1379046,
+   "gzip_bytes": 364394,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2912,7 +2912,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-04",
-   "versions": 42,
+   "versions": 43,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2961,8 +2961,8 @@
   {
    "file": "economy_series.json",
    "title": "Economy and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, Police)",
-   "bytes": 754685,
-   "gzip_bytes": 254648,
+   "bytes": 755581,
+   "gzip_bytes": 254717,
    "loaded_by": [
     {
      "route": "profile",
@@ -2993,8 +2993,8 @@
    "values": 89995,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-11-25",
-   "versions": 15,
+   "last_updated": "2026-12-04",
+   "versions": 16,
    "documented_by": 91,
    "review": {
     "status": "open",
