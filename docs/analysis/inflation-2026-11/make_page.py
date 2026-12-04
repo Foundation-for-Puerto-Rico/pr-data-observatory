@@ -281,7 +281,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/inflation.js?v=2"></script>
-<script src="js/chatboot.js?v=70"></script>
+<script src="js/chatboot.js?v=71"></script>
 </body>
 </html>
 """

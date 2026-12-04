@@ -4330,5 +4330,33 @@
    "date": "2026-12-04",
    "status": "link-works-licence-stated"
   }
+ },
+ "usgs_shakemap": {
+  "id": "usgs_shakemap",
+  "kind": "data",
+  "name": "USGS — ShakeMap",
+  "publisher": "US Geological Survey (USGS) Earthquake Hazards Program",
+  "url": "https://earthquake.usgs.gov/data/shakemap/",
+  "more_links": [
+   {
+    "label": "The Modified Mercalli Intensity Scale",
+    "url": "https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale"
+   },
+   {
+    "label": "Event web service (for developers)",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
+   }
+  ],
+  "licence": "US federal government data (public domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: US Geological Survey, ShakeMap (ShakeMap Atlas for the 1918, 1920 and 1943 earthquakes)",
+  "access": "The event web service (no key) lists the earthquakes of magnitude 5 or more around Puerto Rico with a ShakeMap; for each, the build reads the preferred ShakeMap's intensity contours and grid and publishes the areas of each intensity from IV up (shakemap.geojson).",
+  "cadence": "A ShakeMap is made minutes after a strong earthquake and can be revised; the build reads the list again and any newer version when FPR rebuilds the data.",
+  "used_for": "The map's Shaking of the strongest earthquakes layer (shakemap.geojson, decision 121).",
+  "verified": {
+   "date": "2026-12-04",
+   "status": "link-works"
+  }
  }
 }

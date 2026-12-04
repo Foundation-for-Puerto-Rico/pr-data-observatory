@@ -252,7 +252,7 @@ def build():
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js" integrity="sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY" crossorigin="anonymous"></script>
 <script src="js/common.js?v=20"></script>
 <script src="js/landslides.js?v=1"></script>
-<script src="js/chatboot.js?v=70"></script>
+<script src="js/chatboot.js?v=71"></script>
 </body>
 </html>
 """

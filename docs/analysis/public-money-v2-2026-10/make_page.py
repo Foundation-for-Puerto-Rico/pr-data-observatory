@@ -227,7 +227,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/public_money.js?v=3"></script>
-<script src="js/chatboot.js?v=70"></script>
+<script src="js/chatboot.js?v=71"></script>
 </body>
 </html>
 """
