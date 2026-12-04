@@ -25,6 +25,7 @@ const PAGES = [
   { name: 'energy', path: '/energy.html?lang=es', ready: "!!document.querySelector('#enMunis tbody tr') && !!document.querySelector('#enMix svg rect')" },   // the municipio table and the mix chart are drawn (energy_page.js)
   { name: 'broadband', path: '/broadband.html?lang=es', ready: "!!document.querySelector('#bbMunis tbody tr') && document.querySelectorAll('#bbMap path').length > 800" },   // the municipio table and the barrio map are drawn (broadband_page.js)
   { name: 'urbanheat', path: '/urban-heat.html?lang=es', ready: "!!document.querySelector('#uhScatter circle') && !!document.querySelector('#uhTable tbody tr')" },   // the scatter and the barrio table are drawn (urban_heat.js)
+  { name: 'landslides', path: '/landslides-maria.html?lang=es', ready: "!!document.querySelector('#lsCards .ls-card') && !!document.querySelector('#lsSlope circle')" },   // the cards and the slope chart are drawn (landslides.js)
   { name: 'inflation', path: '/inflation.html?lang=es', ready: "!!document.querySelector('#inMain path') && !!document.querySelector('#inYearTable tbody tr')" },   // the headline chart and the table of years
   { name: 'dictionary', path: '/dictionary.html?lang=es', ready: "!!document.querySelector('#snapshotLabel') && document.querySelector('#snapshotLabel').textContent !== '—'" },
   { name: 'datamgmt', path: '/data-management.html?lang=es', ready: "performance.getEntriesByName('ready').length > 0" },   // the table, the growth chart and the counts are drawn (datamgmt.js)
