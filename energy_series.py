@@ -13,7 +13,8 @@ Sources, none needs a key (decision 104 (d): LUMA's filings are read on the Ener
   LUMA, Monthly metrics workbook "Resumen Metricas Master" (case NEPR-MI-2019-0007, monthly; the newest), sheet T&D, from June 2021: electricity sales,
       battery installations and their kWh, and the share of customers with smart meters, by municipio (LUMA splits San Juan into San Juan, Río Piedras and
       Santurce: added back together); rooftop solar MW and installations by LUMA's 34 commercial districts; SAIDI by month for the system (transmission
-      and distribution, and generation) and LUMA's 16 technical districts.
+      and distribution, and its distribution and transmission-substation parts) and LUMA's 16 technical districts; SAIFI by month for the system and
+      the same districts (interruptions per customer; CAIDI, minutes per interruption, is SAIDI / SAIFI on the page).
   EIA-861M, Sales to ultimate customers (US government data, public domain), every month since 2020: Puerto Rico's utility (number 15497) and the United
       States' residential revenue and sales, from which the average residential price in cents per kWh.
   The observatory's own files: power_plants.geojson (EIA-860M capacity by technology), power_lines.geojson (OpenStreetMap lines), flood.geojson (FEMA
@@ -299,6 +300,9 @@ def build(refresh=False, check=False):
     smonths = [m for m in mmonths if any(m in metric(by, "Monthly SAIDI (T&D)", a) for a in ["System"])]
     saidi = {"months": smonths, "td": [r(metric(by, "Monthly SAIDI (T&D)", "System").get(m), 1) for m in smonths],
              "dist": [r(metric(by, "Monthly SAIDI Distribution", "System").get(m), 1) for m in smonths],
+             "trans": [r(metric(by, "Monthly SAIDI Transmission Substation", "System").get(m), 1) for m in smonths],
+             "saifi": [r(metric(by, "Monthly SAIFI (T&D)", "System").get(m), 3) for m in smonths],
+             "saifi_districts": {a: [r(metric(by, "Monthly SAIFI (T&D)", a).get(m), 3) for m in smonths] for a in sorted(saidi_names)},
              "eia861_2025": {"saidi_all": 3547, "saifi_all": 17.17, "saidi_no_med": 2151, "saifi_no_med": 15.5, "note": "EIA-861 2025, Reliability, Puerto Rico's utility (15497): all events including major event days and generation shortfalls, and without major event days (IEEE 1366); read on 2026-11-13."},
              "districts": {a: [r(metric(by, "Monthly SAIDI (T&D)", a).get(m), 1) for m in smonths] for a in sorted(saidi_names)}}
 

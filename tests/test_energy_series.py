@@ -53,6 +53,7 @@ class File(unittest.TestCase):
             self.assertEqual(len(m[k]), 78, k)
         self.assertEqual(len(self.d["districts"]["rows"]), 34)
         self.assertEqual(len(self.d["saidi"]["districts"]), 16)
+        self.assertEqual(sorted(self.d["saidi"]["saifi_districts"]), sorted(self.d["saidi"]["districts"]))
 
     def test_exposure_is_part_of_the_whole(self):
         for kv, r in self.d["exposure"]["lines"].items():
