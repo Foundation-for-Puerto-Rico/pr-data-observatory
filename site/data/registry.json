@@ -1,7 +1,7 @@
 {
- "built": "2026-12-03",
+ "built": "2026-12-04",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 146108561,
+ "total_bytes": 146109879,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,16 +12,16 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 209,
-  "bytes": 146108561,
+  "bytes": 146109879,
   "records": 8947976,
   "fields": 2734,
   "values": 12966879,
   "items": 1221,
-  "vertices": 4048588,
+  "vertices": 4048650,
   "counted_files": 170,
   "documenting_items": 900,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-03"
+  "last_updated": "2026-12-04"
  },
  "history": [
   {
@@ -442,6 +442,15 @@
    "date": "2026-12-03",
    "files": 209,
    "bytes": 146108561,
+   "records": 8947976,
+   "fields": 2734,
+   "values": 12966879,
+   "items": 1221
+  },
+  {
+   "date": "2026-12-04",
+   "files": 209,
+   "bytes": 146109879,
    "records": 8947976,
    "fields": 2734,
    "values": 12966879,
@@ -5917,7 +5926,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-02",
+   "built": "2026-12-04",
    "kind": "data",
    "records": 484,
    "fields": 36,
@@ -7934,8 +7943,8 @@
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-03",
-   "versions": 10,
+   "last_updated": "2026-12-04",
+   "versions": 11,
    "documented_by": 0,
    "review": {
     "status": "unstated",
@@ -7954,8 +7963,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 720615,
-   "gzip_bytes": 147623,
+   "bytes": 721933,
+   "gzip_bytes": 147804,
    "loaded_by": [
     {
      "route": "3d",
@@ -7974,10 +7983,10 @@
    "records": 169,
    "fields": 17,
    "values": 2313,
-   "vertices": 31338,
+   "vertices": 31400,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-01",
-   "versions": 16,
+   "last_updated": "2026-12-04",
+   "versions": 17,
    "documented_by": 14,
    "review": {
     "status": "unstated",
