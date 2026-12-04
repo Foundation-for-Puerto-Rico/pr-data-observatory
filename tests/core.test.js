@@ -301,11 +301,10 @@ test('legend: sized symbols over a shaded layer are drawn as hollow rings, alone
   assert.ok(/background:none;border:2px solid/.test(html([fill, sym])), 'over shading: rings');
   assert.ok(!/background:none;border:2px solid/.test(html([sym])) && /background:#/.test(html([sym])), 'alone: filled');
 });
-test('legend: a histogram with the class breaks, and "Match periods" to the latest year every layer has (map review 2026-11-05)', () => {
+test('legend: no histogram (removed 2026-12-04: the spread of values is in Insights), and "Match periods" to the latest year every layer has (map review 2026-11-05)', () => {
   const X = realEngine(), lay = (key, mode, id) => ({ ...X.makeLayer(key, mode), id }), html = (ls) => stackLegend.blocks(X, ls, X.evaluate(ls)).join('');
   const pov = lay('poverty_pct', 'fill', 'p'), unemp = lay('laus_unemp_rate', 'fill', 'u');
-  const h = html([pov]), bars = (h.match(/<div class="el-hist"[^>]*>(.*?)<\/div>/) || [])[1] || '';
-  assert.strictEqual((bars.match(/<i /g) || []).length, 24, 'twenty-four bars'); assert.ok((bars.match(/<b /g) || []).length >= 2, 'the inner class breaks are marked');
+  assert.ok(!/el-hist/.test(html([pov])), 'the legend keeps the classes only');
   const common = X.V.poverty_pct.ys.filter(y => X.V.laus_unemp_rate.ys.includes(y)), cy = Math.max(...common);
   const m = /data-ecyear="(\d{4})"/.exec(html([pov, unemp]));
   assert.ok(m && +m[1] === cy, `the button offers ${cy}, the latest year both have`);
