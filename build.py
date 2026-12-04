@@ -51,6 +51,7 @@ import women_labor
 import public_money_need
 import inflation
 import health_conditions
+import air_travel
 import visitor_economy
 import cancer_types
 import ogp_budget
@@ -811,6 +812,7 @@ def main():
     public_money_need.main([])   # FEMA money of 2017-2025, HUD CDBG money and two measures of need by municipio (reads economy, housing, environment and hazard series and the two CDBG files; public_money_need.json is the Knowledge Area page's file)
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
+    air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
     visitor_economy.main([])   # results of FPR's Visitor Economy Performance model, read from Microsoft Fabric; keeps the file it has when there is no sign-in (docs/visitor-economy.md)
     inflation.write(args.refresh)   # consumer prices in Puerto Rico (DTRH) and the US (BLS), the five-year projection and its backtest, household income (ACS 1-year), Social Security adjustments (inflation.json, the Knowledge Area page's file; decision 95)

@@ -4305,5 +4305,30 @@
    "date": "2026-12-04",
    "status": "link-works-licence-unclear"
   }
+ },
+ "bts_t100_segment": {
+  "id": "bts_t100_segment",
+  "kind": "data",
+  "name": "BTS — T-100 Segment (All Carriers), Air Carrier Statistics (Form 41 Traffic)",
+  "publisher": "US Department of Transportation, Bureau of Transportation Statistics (BTS)",
+  "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+  "more_links": [
+   {
+    "label": "Download page of the table (TranStats)",
+    "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FMG&QO_fu146_anzr=Nv4%20Pn44vr45"
+   }
+  ],
+  "licence": "US Government work (no US copyright); cite BTS",
+  "licence_class": "open",
+  "licence_url": "https://www.bts.gov/policies",
+  "credit": "Source: US Bureau of Transportation Statistics, T-100 Segment (All Carriers)",
+  "access": "The TranStats download page is a form: one post a year, with the fields chosen and the filter Geography = Puerto Rico, returns a zip with a CSV of the rows whose origin or destination is in Puerto Rico. No key or account.",
+  "cadence": "Monthly; a month is published about three months after it ends, once the foreign airlines have reported. Airlines may correct earlier months.",
+  "used_for": "Passengers arriving and leaving, seats, flights, freight and mail of every non-stop flight into and out of Puerto Rico, by airport and month from 1990 and by route each year, on the Knowledge Area page Air travel (air_travel.json, air_routes.json).",
+  "terms_note": "Passengers are counted on each non-stop segment, so a connection counts twice. Small commuter airlines report from October 2002. No airline is named on the page (decision 120).",
+  "verified": {
+   "date": "2026-12-04",
+   "status": "link-works-licence-stated"
+  }
  }
 }
