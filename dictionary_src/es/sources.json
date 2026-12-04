@@ -886,5 +886,17 @@
    "used_for": "751653b3",
    "terms_note": "2548eb79"
   }
+ },
+ "bts_t100_segment": {
+  "access": "La página de descarga de TranStats es un formulario: un envío por año, con los campos escogidos y el filtro Geography = Puerto Rico, devuelve un zip con un CSV de las filas cuyo origen o destino está en Puerto Rico. Sin clave ni cuenta.",
+  "cadence": "Mensual; un mes se publica unos tres meses después de terminar, cuando las aerolíneas extranjeras ya informaron. Las aerolíneas pueden corregir meses anteriores.",
+  "used_for": "Los pasajeros que llegan y salen, los asientos, los vuelos, la carga y el correo de cada vuelo sin escalas hacia y desde Puerto Rico, por aeropuerto y mes desde 1990 y por ruta cada año, en la página Viajes en avión del Área de conocimiento (air_travel.json, air_routes.json).",
+  "terms_note": "Los pasajeros se cuentan en cada segmento sin escalas, así que una conexión cuenta dos veces. Las aerolíneas pequeñas de cercanías informan desde octubre de 2002. La página no nombra ninguna aerolínea (decisión 120).",
+  "_en": {
+   "access": "0a4d6f41",
+   "cadence": "2dbec6a7",
+   "used_for": "ddc2fe19",
+   "terms_note": "34cfcfed"
+  }
  }
 }

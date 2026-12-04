@@ -14848,5 +14848,79 @@
   "see_also": [
    "turnout.ballots_per_adult_pct"
   ]
+ },
+ {
+  "id": "load-factor",
+  "term": "Load factor",
+  "term_es": "Factor de ocupación",
+  "plain": "How full the flights are: the passenger-miles flown over the seat-miles offered. On one route it is the passengers over the seats.",
+  "plain_es": "Cuán llenos van los vuelos: las millas-pasajero voladas entre las millas-asiento ofrecidas. En una ruta, son los pasajeros entre los asientos.",
+  "source": {
+   "name": "US Bureau of Transportation Statistics, T-100 Segment (All Carriers), field descriptions (Load Factor)",
+   "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "load factor",
+    "seats filled"
+   ],
+   "es": [
+    "factor de ocupación",
+    "asientos ocupados"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "non-stop-segment",
+  "term": "Non-stop segment",
+  "term_es": "Segmento sin escalas",
+  "plain": "One take-off and one landing: a flight from one airport to the next with no stop between. A trip with a connection is two segments.",
+  "plain_es": "Un despegue y un aterrizaje: un vuelo de un aeropuerto al siguiente sin parada entre ellos. Un viaje con conexión son dos segmentos.",
+  "source": {
+   "name": "US Bureau of Transportation Statistics, T-100 Segment (All Carriers): non-stop segment data",
+   "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "non-stop segment",
+    "nonstop segment",
+    "non-stop flight"
+   ],
+   "es": [
+    "segmento sin escalas",
+    "vuelo sin escalas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "t-100",
+  "term": "T-100",
+  "term_es": "T-100",
+  "plain": "The monthly traffic report every U.S. airline, and every foreign airline that flies to the United States, files with the US Department of Transportation: passengers, seats, flights, freight and mail on each route.",
+  "plain_es": "El informe mensual de tráfico que cada aerolínea de EE. UU., y cada aerolínea extranjera que vuela a Estados Unidos, presenta al Departamento de Transportación de EE. UU.: pasajeros, asientos, vuelos, carga y correo en cada ruta.",
+  "source": {
+   "name": "US Bureau of Transportation Statistics, T-100 Segment (All Carriers)",
+   "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "T-100"
+   ],
+   "es": [
+    "T-100"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
  }
 ]
