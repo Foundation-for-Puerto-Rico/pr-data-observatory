@@ -31,7 +31,6 @@ from pathlib import Path
 
 import numpy as np
 import requests
-from scipy.interpolate import RegularGridInterpolator
 from shapely.geometry import box, mapping, shape
 from shapely.ops import polygonize, unary_union
 
@@ -126,9 +125,29 @@ def contours(eid, sm, offline=False):
     return {L: unary_union(v) for L, v in lv.items()}
 
 
+def grid_value(y, x, g):
+    """Bilinear interpolation on the regular grid g[y, x] (numpy only: the build and the tests have no scipy). Points outside take the nearest edge."""
+    y, x, g = np.asarray(y, float), np.asarray(x, float), np.asarray(g, float)
+    if y[0] > y[-1]:
+        y, g = y[::-1], g[::-1]
+    if x[0] > x[-1]:
+        x, g = x[::-1], g[:, ::-1]
+
+    def at(pts):
+        out = []
+        for py, px in pts:
+            i = int(np.clip(np.searchsorted(y, py) - 1, 0, len(y) - 2))
+            j = int(np.clip(np.searchsorted(x, px) - 1, 0, len(x) - 2))
+            ty = min(max((py - y[i]) / (y[i + 1] - y[i]), 0.0), 1.0)
+            tx = min(max((px - x[j]) / (x[j + 1] - x[j]), 0.0), 1.0)
+            out.append((1 - ty) * ((1 - tx) * g[i, j] + tx * g[i, j + 1]) + ty * ((1 - tx) * g[i + 1, j] + tx * g[i + 1, j + 1]))
+        return np.array(out)
+    return at
+
+
 def bands(y, x, g, lv):
     """{intensity: polygon} from the contours and the grid (the module's docstring)."""
-    fi = RegularGridInterpolator((y, x), g, bounds_error=False, fill_value=None)
+    fi = grid_value(y, x, g)
     edge = box(float(x.min()), float(y.min()), float(x.max()), float(y.max()))
     out = {}
     for poly in polygonize(unary_union([edge.boundary] + list(lv.values()))):
