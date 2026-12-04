@@ -14922,5 +14922,78 @@
   "case_sensitive": true,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "magnitude",
+  "term": "Magnitude",
+  "term_es": "Magnitud",
+  "plain": "A number for the size of an earthquake, from the motion seismographs record. Each whole step is about ten times the motion; it is one number for the earthquake, not the shaking at a place.",
+  "plain_es": "Un número para el tamaño de un sismo, a partir del movimiento que registran los sismógrafos. Cada paso entero es unas diez veces el movimiento; es un número para el sismo, no la sacudida en un lugar.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Magnitude)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "magnitude"
+   ],
+   "es": [
+    "magnitud"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "epicenter",
+  "term": "Epicenter",
+  "term_es": "Epicentro",
+  "plain": "The point on the earth's surface right above the place underground where an earthquake begins.",
+  "plain_es": "El punto de la superficie de la Tierra justo encima del lugar bajo tierra donde comienza un sismo.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Epicenter)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "epicenter",
+    "epicenters"
+   ],
+   "es": [
+    "epicentro",
+    "epicentros"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "focal-depth",
+  "term": "Focal depth",
+  "term_es": "Profundidad focal",
+  "plain": "How deep below the surface an earthquake begins (its hypocenter), in kilometers. A deeper earthquake is usually felt less at the surface.",
+  "plain_es": "A qué profundidad bajo la superficie comienza un sismo (su hipocentro), en kilómetros. Un sismo más profundo suele sentirse menos en la superficie.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Focal depth)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "focal depth",
+    "km deep"
+   ],
+   "es": [
+    "profundidad focal",
+    "km de profundidad"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

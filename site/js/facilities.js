@@ -11,6 +11,7 @@ const Facilities = (() => {
     const L0 = F.LAYERS[k];
     if (!st.layers[k]) {
       const d = st.docs[k] || (st.docs[k] = await getJson('data/' + L0.file, T(L0.label)));
+      if (F.GAUGE[k] && F.GAUGE[k].first && !st.layers[k]) await F.live(k, d);   // a layer whose live part adds points (the earthquakes of the last 30 days): read before it is drawn
       if (L0.hazards && k !== 'schools') { st.hz = st.hz || await getJson('data/' + F.HZ_FILE, T('Hazard areas of the facilities')).catch(() => null); F.attachHazards(k, d, st.hz); }   // each point's hazard flags, for its pop-up (facility_exposure.py)
       if (!st.layers[k]) {
         st.renderer = st.renderer || window.L.canvas({ pane: 'facilities' });
@@ -28,7 +29,7 @@ const Facilities = (() => {
     }
     const on = sw(k).checked; if (on) st.layers[k].addTo(map);
     F.noteEl(k, document).hidden = !on;
-    if (on && F.GAUGE[k]) F.live(k, st.docs[k]).then(() => { F.noteEl(k, document).textContent = F.noteText(k, st.docs[k], T('Home tab')); });   // the latest USGS readings, each time the layer is switched on (at most every 10 minutes)
+    if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, st.docs[k]).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]); });   // the latest USGS readings, each time the layer is switched on (at most every 10 minutes); the legend stays
   }
   function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; }
 

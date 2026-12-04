@@ -19,6 +19,7 @@ const Facilities3D = (() => {
   async function show(k) {
     const L0 = F.LAYERS[k], id = 'fac-' + k;
     const d = docs[k] || (docs[k] = await Data.json('data/' + L0.file));
+    if (F.GAUGE[k] && F.GAUGE[k].first && !map.getSource(id)) await F.live(k, d);   // a layer whose live part adds points (the earthquakes of the last 30 days): read before its source is made
     if (L0.hazards && k !== 'schools') { hz = hz || await Data.json('data/' + F.HZ_FILE).catch(() => null); F.attachHazards(k, d, hz); }   // each point's hazard flags, before the source is made, so a click carries them
     if (!map.getSource(id)) {
       if (L0.sized) for (const f of d.features) { const z = F.sizedStyle(k, f.properties); Object.assign(f.properties, { _r: z.r, _c: z.color, _p: z.planned ? 1 : 0 }); }   // drawing values, added once to the loaded copy
@@ -43,7 +44,7 @@ const Facilities3D = (() => {
     const on = sw(k).checked;
     map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     F.noteEl(k, document).hidden = !on;
-    if (on && F.GAUGE[k]) F.live(k, d).then(() => { F.noteEl(k, document).textContent = F.noteText(k, d, T('Columns by municipality → Any dataset')); });   // the latest USGS readings, as on the 2D map
+    if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, d).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, d, T('Columns by municipality → Any dataset'))) + F.legendHtml(k, d); });   // the latest USGS readings, as on the 2D map; the legend stays
   }
   function hide(k) { if (map.getLayer('fac-' + k)) map.setLayoutProperty('fac-' + k, 'visibility', 'none'); const el = document.getElementById('facNote-' + k); if (el) el.hidden = true; }
   F.addHelp(HELP);   // the help buttons of these layers (twin3d.js loads this script on the first click of one)

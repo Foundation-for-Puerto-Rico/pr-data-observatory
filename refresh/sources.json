@@ -39,13 +39,15 @@
    "where": "ci"
   },
   "environment": {
-   "how": "python environment_series.py --refresh",
+   "how": "python environment_series.py --refresh; python earthquakes.py --refresh",
    "runs": [
-    "python environment_series.py --refresh"
+    "python environment_series.py --refresh",
+    "python earthquakes.py --refresh"
    ],
    "files": [
     "environment_series.json",
-    "hazard_series.json"
+    "hazard_series.json",
+    "earthquakes.geojson"
    ],
    "where": "ci",
    "ignore": [
