@@ -37,20 +37,12 @@
     const nameA = T(E.V[A.key].label), nameB = T(E.V[B.key].label), BIV = palettes.BIVARIATE;
     return `<div class="el-block"><div class="el-t">${esc(T('Two datasets together'))} <small>(${esc(A.classes === 'quantile' && B.classes === 'quantile' ? T('terciles of each') : T('three classes of each'))})</small></div><div class="el-biv"><div class="biv-grid" role="img" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${[2, 1, 0].map(r => [0, 1, 2].map(c => `<i style="background:${BIV[r][c]}"></i>`).join('')).join('')}</div><div class="biv-axes"><span><b>→</b> ${esc(nameA)} <small>${esc(T('{chip}; low {low}, high {high}', { chip: E.chip(A, ea), low: cut(ba, A, 0), high: cut(ba, A, 2) }))}</small></span><span><b>↑</b> ${esc(nameB)} <small>${esc(T('{chip}; low {low}, high {high}', { chip: E.chip(B, eb), low: cut(bb, B, 0), high: cut(bb, B, 2) }))}</small></span></div></div>${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
   }
-  /** A small histogram of the values with the class breaks marked: how many places sit near a break (map review 2026-11-05). */
-  function hist(b, vals) {
-    const v = vals.filter(x => x != null && isFinite(x)); if (v.length < 10 || !b.edges) return '';
-    const lo = Math.min(...v), hi = Math.max(...v), N = 24, c = new Array(N).fill(0); if (hi <= lo) return '';
-    v.forEach(x => c[Math.min(N - 1, Math.floor((x - lo) / (hi - lo) * N))]++);
-    const mx = Math.max(...c), cuts = b.edges.slice(1, -1).filter(x => x > lo && x < hi);
-    return `<div class="el-hist" role="img" aria-label="${esc(T('How the values spread, with the class breaks'))}">${c.map(n => `<i style="height:${Math.round(n / mx * 100)}%"></i>`).join('')}${cuts.map(x => `<b style="left:${Math.round((x - lo) / (hi - lo) * 100)}%"></b>`).join('')}</div>`;
-  }
   function single(E, L, e) {
     const b = E.breaks(L, e.y), cols = b.div ? palettes.DIVERGING : E.ramp(L), vals = e.a.slice(0, E.geo.pr), n = counts(b, vals);
     const labels = b.div ? divLabels(E, L, b) : cols.map((_, i) => classify.single(b, i) ? E.fmt(L, b.edges[i], true) : T('{from} to {to}', { from: E.fmt(L, b.edges[i], true), to: E.fmt(L, b.edges[i + 1], true) }));   // a class of one value (the zeros of a count, the barrios outside every non-attainment area) is named, not "0 to 0"
     const rows = cols.map((col, i) => [col, labels[i], n[i]]);
     const nod = vals.filter(x => x == null).length;
-    return `<div class="el-block"><div class="el-t">${esc(E.title(L, e.y))} <small>${esc(E.chip(L, e))}</small></div>${flat(E, e)}${hist(b, vals)}${rows.filter((r, i) => (r[2] || !b.div) && !classify.hidden(b, i)).map(r => `<div class="row"><span class="sw" style="background:${r[0]}"></span>${esc(r[1])}<small>${r[2]}</small></div>`).join('')}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T(E.V[L.key].noValue || 'No data'))}<small>${nod}</small></div>` : ''}${reliable(E, L, e)}</div>`;
+    return `<div class="el-block"><div class="el-t">${esc(E.title(L, e.y))} <small>${esc(E.chip(L, e))}</small></div>${flat(E, e)}${rows.filter((r, i) => (r[2] || !b.div) && !classify.hidden(b, i)).map(r => `<div class="row"><span class="sw" style="background:${r[0]}"></span>${esc(r[1])}<small>${r[2]}</small></div>`).join('')}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T(E.V[L.key].noValue || 'No data'))}<small>${nod}</small></div>` : ''}${reliable(E, L, e)}</div>`;
   }
   function symbols(E, L, e, small, ring) {   // ring: drawn as hollow rings, over a shaded layer (economy.js)
     const s = E.symbols(L, e, small), neg = s.sign;
