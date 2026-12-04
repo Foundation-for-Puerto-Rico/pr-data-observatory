@@ -95,6 +95,14 @@ verify_enabled = false
 enabled = true
 uri = "pg-functions://postgres/public/hook_before_user_created"
 
+# Who sends the emails. Off here: on a developer's machine the local mail catcher receives them, written from supabase/templates.
+# A hosted project turns this on and points it at its own "send-email" function, which sends from FPR's automated sender in the
+# person's language (docs/accounts.md). The secret is made in the dashboard (Authentication > Hooks) and kept in the secret store.
+[auth.hook.send_email]
+enabled = false
+uri = "http://host.docker.internal:54321/functions/v1/send-email"
+secrets = "env(SEND_EMAIL_HOOK_SECRET)"
+
 [auth.sms]
 enabled = false
 
@@ -108,4 +116,8 @@ policy = "oneshot"
 verify_jwt = true
 
 [functions.account]
+verify_jwt = false
+
+# Called by the sign-in service, not by a person: it proves itself with the hook's signature, which the function checks.
+[functions.send-email]
 verify_jwt = false

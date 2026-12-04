@@ -39,7 +39,8 @@ added to the map page only when accounts are configured, and they talk to the ex
 | Sign-in library, served from the site itself | `site/vendor/supabase/supabase.min.js` (supabase-js 2.120.0) |
 | Database: tables, rules, functions | `supabase/migrations/20261204000001_accounts.sql` |
 | Server functions with the privileged key | `supabase/functions/admin`, `supabase/functions/account` |
-| Service settings and emails (English and Spanish) | `supabase/config.toml`, `supabase/templates/` |
+| Service settings | `supabase/config.toml` |
+| Emails, English and Spanish, sent from FPR's automated sender | `supabase/functions/send-email` (hosted), `supabase/templates/` (local mail catcher) |
 
 **The provider is Supabase** (sign-in, Postgres, private file storage, server functions). The site itself stays static on Azure
 Static Web Apps. No code of ours makes codes, stores passwords or signs sessions; Supabase Auth does.
@@ -254,8 +255,18 @@ What the free plan showed, which matters for the production decision:
 - An account created with the service key (as in the dashboard) is not asked the "registration closed" question; the public
   sign-up path is. That is the intended line: the service key is an administrator.
 
+**How the emails are sent.** The sign-in service's *Send Email hook* hands each code and its recipient to our server function
+`supabase/functions/send-email`, which writes the message in the person's language and sends it from FPR's automated sender
+(`no-reply@foundationpr.org`) through Microsoft Graph, using the existing FPR-AI-Mailer app registration. The function makes and
+checks no code; it accepts only requests signed by the sign-in service. This works on the free plan and needs no SMTP login and no
+DNS change. On the development project the hook is on, and `OBS_MAIL_ALLOW=@foundationpr.org` limits recipients to FPR addresses,
+so a test cannot write to a stranger. Verified on 4 Dec 2026: the function refuses an unsigned call, and the sign-in service
+reaches it and is refused for an address outside the allow-list. A delivered email had not been read when this was written.
+The templates in `supabase/templates/` serve the local mail catcher only.
+
 **For production:** create the project under an FPR-owned Supabase organization with at least two FPR owners, on the Pro plan,
-with FPR's SMTP sender. FPR's email filtering delayed Supabase's own sign-in emails by more than 10 minutes during this work; ask
+with the same email hook and the mailer app's secret in that project's secret store (ask IT whether the app can send only as the
+automated sender; if it can send as any mailbox, restrict it first). FPR's email filtering delayed Supabase's own sign-in emails by more than 10 minutes during this work; ask
 IT to allow the sender that will carry the Observatory's codes before staff use accounts. A code lasts one hour, so a delay does
 not lock anyone out, but it would feel broken.
 
