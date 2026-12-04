@@ -1614,7 +1614,7 @@
     "group": "Build information",
     "kind": "table",
     "plain": "Facts for the time views: the number of weekday trips, which weekday the timetable stands for, and how many Atlantic storms passed near Puerto Rico (from 1851 through 2025 in the 2026-10 snapshot).",
-    "definition": "trips is the weekday trip count at the last full build. trips_day is the label of the timetable day used. The weekday timetable uses each feed's Wednesday service or, if a feed has none, the first of Tuesday, Thursday, Monday or Friday that it serves. storms_near_pr counts Atlantic tropical cyclones whose track came within 250 km of a point at the center of the island (18.22, -66.45). major_hurricanes_near_pr counts those whose strongest wind near Puerto Rico was category 3 or higher on the Saffir-Simpson scale. storm_years gives the first and last year in the list.",
+    "definition": "trips is the weekday trip count at the last full build. trips_day is the label of the timetable day used. The weekday timetable uses each feed's Wednesday service or, if a feed has none, the first of Tuesday, Thursday, Monday or Friday that it serves. storms_near_pr counts Atlantic tropical cyclones whose track came within 250 km of the coast of the main island, Vieques or Culebra. major_hurricanes_near_pr counts those that were category 3 or higher on the Saffir-Simpson scale at their closest approach to land. storm_years gives the first and last year in the list.",
     "unit": "Counts, text and years",
     "value_type": "text",
     "geography": "Puerto Rico and its surrounding waters",

@@ -617,36 +617,36 @@
   "es": "La vista 3D escoge una capa de NOAA (Administración Nacional Oceánica y Atmosférica) a partir de un año y un escenario. Lee el aumento del nivel del mar del escenario en metros para ese año, lo convierte a pies, lo redondea a un pie entero y lo mantiene entre 1 y 10."
  },
  "hazards.storm_selection": {
-  "en": "The observatory keeps every Atlantic storm from 1851 to 2025 that had a recorded position within 250 km (155 miles) of the center of Puerto Rico. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-10 snapshot that is 157 storms.",
-  "es": "El observatorio conserva toda tormenta del Atlántico de 1851 a 2025 que tuvo una posición registrada a 250 km (155 millas) o menos del centro de Puerto Rico. Las tormentas provienen de la Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica). En el corte de datos de 2026-10 son 157 tormentas."
+  "en": "The observatory keeps every Atlantic storm from 1851 to 2025 whose track passed within 250 km (155 miles) of the coast of Puerto Rico's main island, Vieques or Culebra. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-12 rebuild that is 207 storms.",
+  "es": "El observatorio conserva toda tormenta del Atlántico de 1851 a 2025 cuya trayectoria pasó a 250 km (155 millas) o menos de la costa de la isla grande de Puerto Rico, Vieques o Culebra. Las tormentas provienen de la Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica). En la reconstrucción de datos de 2026-12 son 207 tormentas."
  },
  "hazards.storm_id": {
   "en": "The unique code that the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA) gives each storm: AL for the Atlantic, the storm's number in that year, and the year. AL152017 is Atlantic storm number 15 of 2017.",
   "es": "El código único que la Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica) asigna a cada tormenta: AL por el Atlántico, el número de la tormenta en ese año y el año. AL152017 es la tormenta del Atlántico número 15 de 2017."
  },
  "hazards.storm_name": {
-  "en": "The name that the US National Oceanic and Atmospheric Administration (NOAA) gave the storm in its Hurricane Database, 2nd generation (HURDAT2), or Unnamed. In the 2026-10 snapshot, 85 of the 157 storms are Unnamed, the last one from 1981.",
-  "es": "El nombre que NOAA (Administración Nacional Oceánica y Atmosférica) le dio a la tormenta en su Base de Datos de Huracanes, 2.ª generación (HURDAT2), o \"Sin nombre\" (Unnamed). En el corte de datos de 2026-10, 85 de las 157 tormentas no tienen nombre; la última es de 1981."
+  "en": "The name that the US National Oceanic and Atmospheric Administration (NOAA) gave the storm in its Hurricane Database, 2nd generation (HURDAT2), or Unnamed. In the 2026-12 rebuild, 108 of the 207 storms are Unnamed, the last one from 2003.",
+  "es": "El nombre que NOAA (Administración Nacional Oceánica y Atmosférica) le dio a la tormenta en su Base de Datos de Huracanes, 2.ª generación (HURDAT2), o \"Sin nombre\" (Unnamed). En la reconstrucción de datos de 2026-12, 108 de las 207 tormentas no tienen nombre; la última es de 2003."
  },
  "hazards.storm_year": {
-  "en": "The year in the storm's identifier. In the 2026-10 snapshot it runs from 1851 to 2025.",
-  "es": "El año que aparece en el identificador de la tormenta. En el corte de datos de 2026-10 va de 1851 a 2025."
+  "en": "The year in the storm's identifier. In the 2026-12 rebuild it runs from 1851 to 2025.",
+  "es": "El año que aparece en el identificador de la tormenta. En la reconstrucción de datos de 2026-12 va de 1851 a 2025."
  },
  "hazards.storm_max_wind": {
   "en": "The best estimate by the US National Oceanic and Atmospheric Administration (NOAA) of the storm's highest sustained wind anywhere along its whole track, in knots. It is not the wind that reached Puerto Rico.",
   "es": "El mejor estimado de NOAA (Administración Nacional Oceánica y Atmosférica) del viento sostenido más alto de la tormenta en cualquier punto de toda su trayectoria, en nudos. No es el viento que llegó a Puerto Rico."
  },
  "hazards.storm_wind_near_pr": {
-  "en": "The highest sustained wind of the storm, in knots, among its best-track positions within 250 km of the center of Puerto Rico.",
-  "es": "El viento sostenido más alto de la tormenta, en nudos, entre sus posiciones de mejor trayectoria a 250 km o menos del centro de Puerto Rico."
+  "en": "The storm's sustained wind, in knots, when its track came closest to the land of Puerto Rico, Vieques or Culebra.",
+  "es": "El viento sostenido de la tormenta, en nudos, cuando su trayectoria pasó más cerca de tierra en Puerto Rico, Vieques o Culebra."
  },
  "hazards.storm_cat_near_pr": {
-  "en": "The storm's hurricane category, 1 to 5, based on its peak wind while within 250 km of the center of Puerto Rico. 0 means below hurricane strength.",
-  "es": "La categoría de huracán de la tormenta, de 1 a 5, según su viento máximo mientras estuvo a 250 km o menos del centro de Puerto Rico. 0 significa que no llegó a fuerza de huracán."
+  "en": "The storm's hurricane category, 1 to 5, when its track came closest to the land of Puerto Rico, Vieques or Culebra. 0 means below hurricane strength.",
+  "es": "La categoría de huracán de la tormenta, de 1 a 5, cuando su trayectoria pasó más cerca de tierra en Puerto Rico, Vieques o Culebra. 0 significa que no llegó a fuerza de huracán."
  },
  "hazards.storm_min_dist_km": {
-  "en": "How close the storm's nearest recorded position came to the center of Puerto Rico, in kilometers. It is never more than 250.",
-  "es": "Cuán cerca del centro de Puerto Rico llegó la posición registrada más cercana de la tormenta, en kilómetros. Nunca es más de 250."
+  "en": "How close the storm's track came to the coast of Puerto Rico's main island, Vieques or Culebra, in kilometers. 0 means it crossed land. It is never more than 250.",
+  "es": "Cuán cerca de la costa de la isla grande de Puerto Rico, Vieques o Culebra pasó la trayectoria de la tormenta, en kilómetros. 0 significa que cruzó tierra. Nunca es más de 250."
  },
  "hazards.storm_track": {
   "en": "The list of best-track positions of the storm, from its first record to its last. Each point has longitude, latitude, time, wind in knots and a status code.",
@@ -657,8 +657,8 @@
   "es": "La escala que clasifica los huracanes por su viento sostenido, de la categoría 1 a la 5. El observatorio agrega la categoría 0 para las tormentas que no llegan a fuerza de huracán."
  },
  "hazards.storm_layer": {
-  "en": "A 3D map layer that draws the path of storms near Puerto Rico since 1851, colored by category near the island. At first it shows only category 3 and higher; you can filter by years and strength and play it through time.",
-  "es": "Una capa del mapa 3D que traza la ruta de las tormentas cerca de Puerto Rico desde 1851, con colores según su categoría cerca de la isla. Al principio muestra solo la categoría 3 o más; se puede filtrar por años y por fuerza, y reproducir en el tiempo."
+  "en": "A 3D map layer that draws the path of storms near Puerto Rico since 1851, colored by their category when closest to the island. At first it shows only category 3 and higher; you can filter by years and strength and play it through time.",
+  "es": "Una capa del mapa 3D que traza la ruta de las tormentas cerca de Puerto Rico desde 1851, con colores según su categoría cuando pasaron más cerca de la isla. Al principio muestra solo la categoría 3 o más; se puede filtrar por años y por fuerza, y reproducir en el tiempo."
  },
  "hazards.storm_limits": {
   "en": "The Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA) is a best-track record. It is revised after each season, shows the storm's own wind and position, and says nothing about rain, surge, damage or deaths.",

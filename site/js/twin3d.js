@@ -12,7 +12,7 @@ const HELP = {
   flood: [T('Flood zones'), T('Special Flood Hazard Areas (1% annual chance) in blue, 0.2% annual chance in light blue, from the National Flood Hazard Layer. Draped on the terrain.')],
   slr: [T('Sea level rise'), T('NOAA Sea Level Rise Viewer inundation tiles, streamed live. The Time tab turns a year and a NOAA 2022 scenario into the nearest whole foot (1–10 ft). Indicative, not a forecast.')],
   trips: [T('Scheduled vehicles'), T('Every scheduled weekday trip in the ATI and municipal GTFS feeds replayed against the clock: positions are interpolated between consecutive stops using the timetable, so they show where vehicles are scheduled to be, not real-time locations.')],
-  storms: [T('Hurricane tracks'), T('NOAA HURDAT2 best tracks for every Atlantic cyclone since 1851 that passed within 250 km of Puerto Rico. Color is the Saffir-Simpson category of the peak wind while near the island; the filter uses the same value.')],
+  storms: [T('Hurricane tracks'), T('NOAA HURDAT2 best tracks for every Atlantic cyclone since 1851 whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra. Color is the Saffir-Simpson category at the closest approach of the storm to land; the filter uses the same value.')],
   // the layers the 2D map has too: the same texts as its help (help.js), but the boundaries, which have columns here instead of shading
   muni: [T('Municipal boundaries'), T('2020 Census boundaries of the 78 municipios, off when the view opens. Click a municipality for its summary; Columns by municipality compares a measure across them.')],
   barrios: [T('Barrios'), T('Sub-municipal districts (the US Census Bureau calls them county subdivisions). Dashed outlines; click inside one for its tourism places, flood exposure and transit access. Boundaries are the 2020 Census subdivisions.')],
@@ -626,8 +626,9 @@ function tripsLayer() {
     widthMinPixels: 3, widthMaxPixels: 7, capRounded: true, jointRounded: true, trailLength: 420, currentTime: S.clock, fadeTrail: true, opacity: .95, shadowEnabled: false,
     pickable: !!S.pickNoCard });   // no card; pickable only for the click dispatcher's own query (noCardAt)
 }
-const stormText = (s) => s.cat_near_pr ? Th('<b>{name} {year}</b><br>Category {cat} near PR · peak {wind} kt · closest {dist} km', { name: stormName(s), year: s.year, cat: s.cat_near_pr, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) })
-  : Th('<b>{name} {year}</b><br>Tropical storm near PR · peak {wind} kt · closest {dist} km', { name: stormName(s), year: s.year, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) });
+const stormWhere = (s) => s.min_dist_km === 0 ? T('crossed land') : T('{dist} km from land', { dist: fmt(s.min_dist_km) });   // min_dist_km: the track line to the nearest coast of the main island, Vieques or Culebra (timeseries.py)
+const stormText = (s) => s.cat_near_pr ? Th('<b>{name} {year}</b><br>Category {cat} at its closest · {wind} kt · {where}', { name: stormName(s), year: s.year, cat: s.cat_near_pr, wind: s.wind_near_pr || '—', where: stormWhere(s) })   // wind and category at the closest approach, not the peak within 250 km
+  : Th('<b>{name} {year}</b><br>Below hurricane strength at its closest · {wind} kt · {where}', { name: stormName(s), year: s.year, wind: s.wind_near_pr || '—', where: stormWhere(s) });
 let stormCache = { key: '', data: [], pts: [] };
 function stormsLayers() {
   if (!S.storms || !$('#lyStorms').checked) return [];
@@ -653,7 +654,7 @@ function renderDeck() { if (overlay) overlay.setProps({ layers: [...(window.Supp
 function renderStormList(data) {
   const el = $('#stormList'); if (!el) return;
   const top = [...data].sort((a, b) => (b.cat_near_pr || 0) - (a.cat_near_pr || 0) || (b.wind_near_pr || 0) - (a.wind_near_pr || 0) || b.year - a.year).slice(0, 25);
-  el.innerHTML = `<h3 class="sec">${esc(T('Strongest in window'))}</h3>` + top.map(s => `<button type="button" class="storm" data-id="${esc(s.id)}" aria-label="${esc(T('Show {name} {year} on the map', { name: stormName(s), year: s.year }))}"><span class="cat" style="background:${STORM_BADGE[s.cat_near_pr ?? 0][0]};color:${STORM_BADGE[s.cat_near_pr ?? 0][1]}">${s.cat_near_pr ? 'C' + s.cat_near_pr : esc(T('TS'))}</span><div>${esc(stormName(s))} <small>${esc(T('{year} · peak {wind} kt near PR · closest {dist} km', { year: s.year, wind: s.wind_near_pr || '—', dist: fmt(s.min_dist_km) }))}</small></div><span class="ms-icon" aria-hidden="true" style="color:#666">chevron_right</span></button>`).join('');
+  el.innerHTML = `<h3 class="sec">${esc(T('Strongest in window'))}</h3>` + top.map(s => `<button type="button" class="storm" data-id="${esc(s.id)}" aria-label="${esc(T('Show {name} {year} on the map', { name: stormName(s), year: s.year }))}"><span class="cat" style="background:${STORM_BADGE[s.cat_near_pr ?? 0][0]};color:${STORM_BADGE[s.cat_near_pr ?? 0][1]}">${s.cat_near_pr ? 'C' + s.cat_near_pr : esc(T('TS'))}</span><div>${esc(stormName(s))} <small>${esc(T('{year} · {wind} kt at its closest · {where}', { year: s.year, wind: s.wind_near_pr || '—', where: stormWhere(s) }))}</small></div><span class="ms-icon" aria-hidden="true" style="color:#666">chevron_right</span></button>`).join('');
   el.querySelectorAll('.storm').forEach(d => d.onclick = () => { const s = S.storms.find(x => x.id === d.dataset.id); if (!s) return; const lons = s.track.map(p => p[0]), lats = s.track.map(p => p[1]); map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 60, pitch: 30, duration: reducedMotion ? 0 : 1500 }); });
 }
 
