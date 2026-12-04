@@ -1285,6 +1285,20 @@
    "note": "A new whole year exists every 1 January (a new year: reviewed); the rebuild re-reads the last two years."
   },
   {
+   "id": "noaa_storm_events",
+   "name": "NOAA Storm Events Database",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+    "pattern": "StormEvents_details-ftp_v1\\.0_d(\\d{4}_c\\d{8})\\.csv\\.gz"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "environment",
+   "review": "human",
+   "note": "The newest year and its compile date; NOAA recompiles about monthly, about three months behind. A new whole year appears once its December is in (about April)."
+  },
+  {
    "id": "noaa_slr",
    "name": "NOAA sea level rise",
    "probe": {

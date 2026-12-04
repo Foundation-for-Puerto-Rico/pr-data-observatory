@@ -14922,5 +14922,30 @@
   "case_sensitive": true,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "forecast-zone",
+  "term": "Forecast zone",
+  "term_es": "Zona de pronóstico",
+  "plain": "An area the National Weather Service forecasts for as one, made of parts of counties (in Puerto Rico, of municipios) with similar weather, such as the coast or the interior. Puerto Rico has about a dozen.",
+  "plain_es": "Un área para la que el Servicio Nacional de Meteorología pronostica como una sola, hecha de partes de condados (en Puerto Rico, de municipios) con un tiempo parecido, como la costa o el interior. Puerto Rico tiene alrededor de una docena.",
+  "source": {
+   "name": "National Weather Service, NWS Public Forecast Zones",
+   "url": "https://www.weather.gov/gis/PublicZones",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "forecast zone",
+    "forecast zones"
+   ],
+   "es": [
+    "zona de pronóstico",
+    "zonas de pronóstico"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

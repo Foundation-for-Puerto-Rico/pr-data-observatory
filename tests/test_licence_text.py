@@ -25,7 +25,7 @@ CONTRACT = {
     "traffic_series.json": {"fhwa_hpms": "fhwa_hpms"},
     "crashes_series.json": {"nhtsa_fars": "nhtsa_fars", "census_pep": "census_pep", "fhwa_hpms": "fhwa_hpms"},
     "environment_series.json": {"fema_nri": "fema_nri", "usgs_slope_failures": "usgs_slope_failures", "usfws_nwi": "usfws_nwi"},
-    "hazard_series.json": {"census_cre": "census_cre", "usgs_comcat": "usgs_comcat"},
+    "hazard_series.json": {"census_cre": "census_cre", "usgs_comcat": "usgs_comcat", "noaa_storm_events": "noaa_storm_events"},
     "gateway_series.json": {"bts_t100": "bts_t100", "faa_enplanements": "faa_enplanements", "bts_ncfo": "bts_ncfo"},
     "community_series.json": {"nps_nrhp": "nps_nrhp", "samhsa_nsumhss": "samhsa_nsumhss", "jp_comunidades_especiales": "jp_comunidades_especiales"},
     "facility_series.json": {"hud_public_housing": "hud_public_housing", "hud_lihtc": "hud_lihtc", "usgs_structures": "usgs_structures", "osm": "osm", "usac_erate": "usac_erate"},

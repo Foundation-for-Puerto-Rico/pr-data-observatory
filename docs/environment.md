@@ -3,7 +3,7 @@
 `environment_series.py` writes two files for the 78 municipios and Puerto Rico, on the Economy tab under "Environment":
 
 - `site/data/environment_series.json`: one snapshot. It has natural hazard loss (7 datasets), landslides (2) and wetlands (3). Each dataset carries its source's year: 2025 for the National Risk Index, 2017 for the landslides and 1983 for the wetlands (the year of the photographs behind almost all of the wetland area).
-- `site/data/hazard_series.json`: one value a year. It has community resilience, 2019 and 2021 to 2024, with margins (3 datasets), and earthquakes, 2000 to 2025 (2).
+- `site/data/hazard_series.json`: one value a year. It has community resilience, 2019 and 2021 to 2024, with margins (3 datasets), earthquakes, 2000 to 2025 (2), and storm events, 1996 to 2025 (2).
 
 Plan: `docs/proposal-2026-10.md` (J row 11, D5). All five sources are US federal data (public domain), and none needs a key.
 
@@ -62,6 +62,21 @@ The source is USGS's catalog, one request a year for magnitude 2.5 or more in a 
 - **Reading:** a count of events, not of damage. The catalog records more small earthquakes in later years as the seismic network grew.
 
 2000 to 2025: 16,845 of the 24,260 earthquakes in the box are placed. 2020 had 6,297 (the southwest sequence, strongest 6.4), most in Guánica (2,980) and Guayanilla (1,701).
+
+## Storm events (NOAA Storm Events Database)
+
+The source is NOAA's Storm Events Database: the National Weather Service's record of floods, flash floods, heavy rain, wind, heat and other weather that did harm or was notable. `storm_events.py` reads one bulk file a year (no key) and keeps the Puerto Rico rows in `cache/stormevents` (decision 121).
+
+- **Series:** `storm_events` counts rows of every type. `storm_floods` counts floods and flash floods only.
+- **Placing:** a row of type C names a municipio by its FIPS code; it counts there and for Puerto Rico. A row of type Z names one of the National Weather Service's forecast zones (heat, tropical storms, rip currents, coastal floods and surf), which span several municipios; it counts for Puerto Rico only. So the municipios do not add up to Puerto Rico's value.
+- **Years:** whole years from 1996. The database runs about three months behind, so a year is added once its December is in. A refresh reads the last three years again when NOAA has recompiled them; the CI cache keeps the older years.
+- **Reading:** a row is one event in one place, not a separate storm: one storm can make rows in many municipios, and the way storms are recorded has changed over the years.
+- **Not published:**
+  - Property damage. It is the weather service's estimate at the time and too uneven to compare: María's (2017) is split in equal parts among municipios (about $750 million each, $2.5 billion in Toa Baja), Georges's (1998) is recorded for the island only, and Fiona's (2022) adds up to $4.3 million.
+  - Debris flows as a series of their own. None are recorded from 2013 to 2018, María's year included.
+  - Deaths, injuries and the narratives.
+
+1996 to 2025: 6,477 rows for Puerto Rico, 4,570 of them naming a municipio. San Juan has the most (503 rows, 430 of them floods). 2024 had the most rows (746).
 
 ## Privacy
 

@@ -3869,8 +3869,8 @@
    "id": "hazard_series",
    "file": "hazard_series.json",
    "title": {
-    "en": "Community resilience (2019-2024) and earthquakes (2000-2025), by municipio (Census CRE, USGS ComCat)",
-    "es": "Resiliencia comunitaria (2019-2024) y terremotos (2000-2025), por municipio (Censo CRE, USGS ComCat)"
+    "en": "Community resilience (2019-2024), earthquakes (2000-2025) and storm events (1996-2025), by municipio (Census CRE, USGS ComCat, NOAA Storm Events)",
+    "es": "Resiliencia comunitaria (2019-2024), terremotos (2000-2025) y eventos de tormenta (1996-2025), por municipio (Censo CRE, USGS ComCat, NOAA Storm Events)"
    },
    "domains": [
     "hazards",
@@ -3882,19 +3882,20 @@
    },
    "time": {
     "type": "period",
-    "first": 2000,
+    "first": 1996,
     "last": 2025,
     "years_path": "years"
    },
    "sources": [
     "census_cre",
-    "usgs_comcat"
+    "usgs_comcat",
+    "noaa_storm_events"
    ],
    "licence_class": "open",
    "cadence": "annual",
    "tier": "small",
    "published": "2026-10",
-   "note": "The shares of residents with no, one or two, and three or more risk factors, with margins (Census Bureau, 2019 and 2021 on; no 2020 release), and earthquakes of magnitude 2.5 or more and 4.0 or more each year, each placed once in the municipio that holds its epicenter or is nearest offshore (within 25 km of the coast). Built by environment_series.py; docs/environment.md.",
+   "note": "The shares of residents with no, one or two, and three or more risk factors, with margins (Census Bureau, 2019 and 2021 on; no 2020 release), and earthquakes of magnitude 2.5 or more and 4.0 or more each year, each placed once in the municipio that holds its epicenter or is nearest offshore (within 25 km of the coast). Storm events and floods recorded each year from 1996 in the rows of NOAA's Storm Events Database that name the municipio (storm_events.py, decision 121). Built by environment_series.py; docs/environment.md.",
    "review": []
   },
   {
