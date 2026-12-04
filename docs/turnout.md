@@ -1,4 +1,4 @@
-# Election turnout by municipio (decision 118)
+# Election turnout by municipio (decision 119)
 
 Built 2026-12-04 (row `cee-election-turnout` of the wanted-data list). For every municipio and the general elections of 2016, 2020, 2024: registered voters, ballots cast for governor, turnout of registered voters, and ballots for each 100 residents aged 18 and over.
 The code is `turnout.py`, the tests are `tests/test_turnout.py` and a test in `tests/core.test.js`, and the file is `site/data/turnout_series.json` (4 series). It shows in the Analysis tab of the map (group "Communities · Election turnout") and in the area profiles.

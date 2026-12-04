@@ -1,5 +1,5 @@
 """Election turnout by municipio for the PR Data Observatory: registered voters, ballots cast and turnout in the general elections of 2016, 2020 and 2024.
-HANDOFF decision 118; docs/turnout.md.
+HANDOFF decision 119; docs/turnout.md.
 
     python turnout.py --refresh   # read the election commission's result files into cache/turnout/, then build
     python turnout.py             # build site/data/turnout_series.json from the cache (no network)
@@ -10,7 +10,7 @@ governor's ballot, one XML file for Puerto Rico and one for each municipio (79 s
 Azure addresses that their ceepur.org names point to: the certificates of those two names have expired, and the Azure names carry a valid one. No check is
 switched off.
 What is kept, and nothing else: the registered voters, the total ballots and the turnout the CEE states. The files also hold the votes of each party and
-candidate. The build does not read them into the cache and the observatory does not publish them (decision 118: turnout and registration only).
+candidate. The build does not read them into the cache and the observatory does not publish them (decision 119: turnout and registration only).
 Also read: the US Census Bureau's population aged 18 and over of each municipio on 1 July of the election year (intercensal estimates for 2016, Vintage
 2025 for 2020 and 2024).
 What is published, for the 78 municipios and Puerto Rico and each election year: registered voters, ballots cast for governor, turnout (ballots for each
@@ -180,7 +180,7 @@ def assemble(raw, ids, names):
          "family": "turnout", "counted": True, "noPerHU": True, "years": bal},
     ]
     notes = {"read": raw["read"], "elections": years, "island": island, "pages": {str(y): EVENTS[y][1] for y in years if y in EVENTS},
-             "ballot": "governor", "not_read": "votes by party and candidate (decision 118)",
+             "ballot": "governor", "not_read": "votes by party and candidate (decision 119)",
              "registered": "registered voters in the voting places that reported; the commission's own note says its participation figures refer to active voters"}
     return {"as_of": raw["read"], "years": years, "geo": {"ids": list(ids), "names": list(names)}, "vars": vars_, "sources": SOURCES, "notes": notes}
 

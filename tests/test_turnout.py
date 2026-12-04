@@ -1,4 +1,4 @@
-"""Tests for turnout.py (election turnout by municipio, general elections of 2016 to 2024, Comisión Estatal de Elecciones; decision 118; docs/turnout.md)."""
+"""Tests for turnout.py (election turnout by municipio, general elections of 2016 to 2024, Comisión Estatal de Elecciones; decision 119; docs/turnout.md)."""
 import json
 import sys
 import unittest
@@ -117,7 +117,7 @@ class Published(unittest.TestCase):
         for word in ("pnp", "ppd", "pip", "partido nuevo", "partido popular", "proyecto dignidad", "victoria ciudadana", "<votes>"):
             self.assertNotIn(word, low)
         self.assertEqual(low.count("candidate"), low.count("party or candidate") + low.count("party and candidate"), "the word candidate appears only where the file says none is published")
-        self.assertEqual(self.d["notes"]["not_read"], "votes by party and candidate (decision 118)")
+        self.assertEqual(self.d["notes"]["not_read"], "votes by party and candidate (decision 119)")
 
     def test_the_figures_the_docs_quote(self):
         i = self.d["notes"]["island"]
