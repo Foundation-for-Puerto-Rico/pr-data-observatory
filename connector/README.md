@@ -16,6 +16,10 @@ This connector lets Claude read the PR Data Observatory's data. You can then ask
 
 It covers 352 per-municipio datasets: all the `*_series.json` files, the municipio snapshot fields (flood, transit access, tourism places) and the census-block exposure counts. It doesn't read barrio, census tract or point data yet, including the WCRP RVI. `search_datasets` still finds those datasets, and `describe_dataset` explains them.
 
+Every value result carries a unit (in English and Spanish), a domain, the catalog id and sources with a link. Where a series file has no sources, or none with a link, the connector uses the catalog's. Where the dictionary has no Spanish name yet, `name_es` repeats the English name and `name_lang` is `en`. A municipio snapshot field that only copies a series (such as `municipalities.poverty_pct`) is left out of `search_datasets`, and the other tools read the series instead.
+
+The snapshot fields and exposure counts have no Puerto Rico row in their files, so the connector computes one: counts are summed, and shares are pooled with their own denominator (tourism places, 2020 residents or classified land area). Changes in medians and yes/no fields have no Puerto Rico value.
+
 ## Use it on your computer (Claude Desktop or Claude Code)
 
 The only requirement is [uv](https://docs.astral.sh/uv/). It installs the `mcp` package the first time the connector runs.
