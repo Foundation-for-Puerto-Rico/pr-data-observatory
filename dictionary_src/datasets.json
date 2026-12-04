@@ -3675,6 +3675,38 @@
    "review": []
   },
   {
+   "id": "landslides_maria",
+   "file": "landslides_maria.json",
+   "title": {
+    "en": "Hurricane María landslides by barrio: landslides per km², slope, rain, soil and a log model's expected value, 901 barrios (USGS, USDA NRCS)",
+    "es": "Deslizamientos del huracán María por barrio: deslizamientos por km², pendiente, lluvia, suelo y el valor esperado de un modelo log, 901 barrios (USGS, USDA NRCS)"
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "geography": {
+    "level": "barrio",
+    "key": "ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usgs_slope_failures",
+    "usgs_landslide_map",
+    "usda_ssurgo",
+    "usgs_water",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page landslides-maria.html, which loads it (docs/analysis/landslides-maria-2026-11/make_data.py). For each of the 901 barrios (barrios, keyed by GEOID): the landslides mapped after Hurricane María, in all and per km² of mapped land; the mean slope and the share of the land in each soil order (USDA NRCS SSURGO); the mean yearly rain of the nearest USGS rain gauge; the share of the land in high landslide susceptibility or more (USGS); and the fitted value and residual of the analyst's log model. Also the four measures the analyst kept, with their change in % and 95% interval (kept), landslides per km² by dominant soil order (by_order) and the Eastern Region's outline (east).",
+   "review": []
+  },
+  {
    "id": "medicare_series",
    "file": "medicare_series.json",
    "title": {

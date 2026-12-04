@@ -771,6 +771,34 @@
         }
       }
     },
+    "landslides": {
+      "file": "landslides-maria.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "landslides",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "landslides.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "inflation": {
       "file": "inflation.html",
       "scopes": [
