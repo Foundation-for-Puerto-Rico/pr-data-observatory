@@ -73,8 +73,9 @@ read keeps the counts of the version before (the backfill of 2026-10-19 needed n
   `ledger.py` and `registry.py` (first_published moving, every build an update, stamps hashed, empty text a value, coordinates as values, two history rows on a
   day, an empty area-period a record, a returning file dated anew, the build date compared, a clearance hiding an open review, the roads header misread) were
   each caught by `tests/test_ledger.py`.
-- **Not yet checked: the figures themselves.** These checks count and validate; none compares a value with what its source publishes. A proposal to add that
-  (facts from the source, consistency checks, a monthly spot check) is `docs/data-audit-proposal-2026-12.md` (decision 122).
+- **Data checks** (decision 122, step 1, 2026-12-05; section 10): nine consistency rules over every series the map loads, on every pull request, with the
+  flags a person reviewed. They compare the figures with each other and with the rules of their sources, not with what each publisher states: facts from the
+  source are step 2 of `docs/data-audit-proposal-2026-12.md`.
 
 ### The crude count and this one
 
@@ -218,4 +219,47 @@ python ledger.py --count places.json --fields
 python -m unittest tests.test_ledger tests.test_workflows
 node --test tests/datamgmt.test.js
 node tests/browser/datamgmt_page.js http://127.0.0.1:8041 <shots folder>     (a headless Chrome on CDP_PORT and serve_gzip.js; es and en, 1400 and 390 px)
+node tests/data_checks.js --check   every flag of the data checks is explained and data_checks.json is current (section 10)
+node --test tests/data_checks.test.js
 ```
+
+## 10. Data checks
+
+Decision 122, step 1 (approved by the project lead on 2026-12-05; the proposal is `docs/data-audit-proposal-2026-12.md`). On the page: the section "Data checks"
+(`#checks`), after the table of files.
+
+| Piece | What it does |
+|---|---|
+| `tests/data_checks.js` | Loads every series the map's engine loads (`site/js/core/datasets.js`: 615 on 2026-12-05, the 78 municipios and Puerto Rico, every year) and applies the rules below. `node tests/data_checks.js` writes `site/data/data_checks.json`; `--check` fails when a flag is not explained, an explanation matches no flag, or the file is not current; `--list` prints every flag with what was found. |
+| `dictionary_src/audit_exceptions.json` | The flags a person reviewed: rule, dataset, periods (`"all"` when the reason is a rule of the source or of the method), status (`explained`, or `to_fix` for a difference from the source that a later change corrects), the reason and what was checked, in English and Spanish, and the date. |
+| `site/data/data_checks.json` | What the page shows: each rule with its result, and each flag with its label in both languages, its dictionary entry, periods, reason, what was checked and status. It holds no values, so a refresh that raises no new flag leaves it as it is; `changed` is the date the results last changed. Contract record `data_checks` (`system.docs`). |
+| `site/js/datachecks.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `checks` (`i18n_src/es/datachecks.json`); route `datamgmt` lists it under `deferred` (6 KB) and the file under `later`. |
+| `tests/data_checks.test.js` | Runs the check on the published data; tests each rule on a small engine, the matching of explanations, the page's helpers, and that the fixes of the first run stay fixed. Part of `node --test tests/*.test.js`, so every pull request runs it. |
+
+**Rules.** (1) For a count with a value in every municipio, the municipios add up to Puerto Rico within 0.5% (not where the source withholds small figures).
+(2) Counts are not negative. (3) Percentages of a whole are between 0 and 100 (changes and differences are left out). (4) Every value is a number or blank.
+(5) Years are from 1800 to the year of the build. (6) A year with municipio values has a Puerto Rico value, unless the dataset has none by design (`noIsland`)
+or the source withholds it. (7) No year has the values of the year before in all 79 places (when 20 or more municipios are not zero). (8) No count in a
+municipio changes five times or more from one year to the next (when it is 100 or more in one of them). (9) A figure named as a highest value, a median, an
+average or a rate is not typed as a count or a total, which the map adds up across places.
+
+**When a check fails.** A new flag fails the pull request. Fix the data, or add the flag to `audit_exceptions.json` with what was compared with the source,
+then run `node tests/data_checks.js` and commit `data_checks.json`. A refresh by the automatic pull requests that raises a new flag fails the same way and
+waits for a person. A flag is a candidate, not an error: most are right.
+
+**First run (2026-12-05).** 106 flags in 41 datasets on main, each compared with its source or its definition.
+
+- **Fixed in the same change.** Electricity sales: LUMA's "Total" line for January 2022 says 1,493.8 GWh, while its 78 municipio lines and its sales by
+  customer class both give 1,245.3; Puerto Rico's 2022 sales were 15,935.8 GWh and are 15,687.6, the sum of the municipios, which is now the rule for every
+  year (`energy_municipios.py`; `docs/energy.md`). The busiest road (`traffic_max_aadt`) is a highest value that was typed as a count, so the map shaded it
+  per 1,000 residents and an area added it up (the municipios add up to 3.45 million vehicles a day); it is now a level, shaded as published and averaged in
+  an area as a median is. Rent change and the Uber listing have no Puerto Rico value, but the map offered an index and a difference from it; they are now
+  `noIsland` (`adapters.js`). Rule 9 had flagged "Public libraries (USAC E-Rate)" for the program's name; it leaves "E-Rate" out.
+- **To fix in a later change.** Unemployed residents (`laus_unemployed`) are worked out as labor force times the rate, which BLS rounds to one decimal, not
+  read as BLS's own count; each figure can be off by up to about half a percent.
+- **Explained.** After the fixes, 100 flags in 36 datasets remain: 35 datasets explained and the one to fix. The trial's two copied years are real: the same 847 public schools were open in 2018 and 2019 (NCES CCD:
+  same school ids, 819 with a different enrollment), and the same 2,334 bridges were in the 2020 and 2021 inventories (FHWA NBI: 1,353 new inspection
+  dates). Jobs by industry and establishments agree with BLS QCEW, including its "Unknown or undefined" area; the jumps in degrees and college enrollment are
+  institutions that changed the municipio they report from (IPEDS); the agriculture jumps agree with USDA's tables; broadband swings follow the providers'
+  filings in each FCC release; the rest are rules that the definitions state (zone rows of NOAA's storm events, systems that serve several municipios).
+  Each reason, with what was checked, is on the page.

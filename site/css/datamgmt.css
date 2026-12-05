@@ -89,6 +89,17 @@ table.dm-wh td.rule { max-width: 520px; line-height: 1.5; }
   .filters select { max-width: 100%; }
   .dm-seg button { padding: 6px 10px; }
 }
+/* Data checks (datachecks.js) */
+.dc-status { margin: 0 0 12px; font-weight: 500; }
+#checks h3 { margin: 22px 0 8px; font-size: 16px; }
+table.dc-tbl { min-width: 760px; }
+table.dc-tbl td { line-height: 1.5; vertical-align: top; }
+table.dc-tbl tbody th[scope=row] { background: var(--color-surface); min-width: 170px; max-width: 230px; white-space: normal; vertical-align: top; }
+table.dc-tbl small { color: var(--color-text-muted); }
+table.dc-tbl td.dc-res { white-space: nowrap; }
+table.dc-flags { min-width: 1120px; }
+table.dc-flags td { max-width: 360px; }
+table.dc-flags td.dc-yrs { min-width: 110px; max-width: 190px; }   /* long runs of years wrap */
 @media print {
   .dm-seg, .dm-tip, .dm-toc { display: none !important; }
   .dm { padding-top: 0; }

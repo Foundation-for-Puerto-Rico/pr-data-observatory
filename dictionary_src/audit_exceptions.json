@@ -1,0 +1,252 @@
+{
+ "about": "The flags of the data checks (node tests/data_checks.js; decision 122; docs/data-management.md, \"Data checks\") that a person reviewed, each with its reason and what was checked, in English and Spanish. A flag listed here does not stop a change; a new flag does, until it is fixed or added here. periods: \"all\" when the reason holds for every period of the dataset (a rule of the source or of the method), or the periods reviewed (a year, or two years joined by a dash for a change between them). status: \"explained\" (the numbers are as the source gives them, for the reason stated) or \"to_fix\" (a difference from the source that a later change corrects). An entry that no longer matches a flag fails the check until it is removed.",
+ "exceptions": [
+  {
+   "rule": "adds_up", "key": "qcew_private_jobs", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "BLS counts some employers in an area called \"Unknown or undefined, Puerto Rico\": their jobs count in Puerto Rico's value and in no municipio.",
+              "es": "El BLS cuenta algunos patronos en un área llamada \"Desconocida o no definida, Puerto Rico\": sus empleos cuentan en el valor de Puerto Rico y en ningún municipio."},
+   "checked": {"en": "BLS QCEW, area 72999, 2025: 3,981 private-sector jobs, against a gap of 3,977.",
+               "es": "QCEW del BLS, área 72999, 2025: 3,981 empleos privados, frente a una diferencia de 3,977."}
+  },
+  {
+   "rule": "adds_up", "key": "qcew_estabs", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "BLS counts some establishments in an area called \"Unknown or undefined, Puerto Rico\": they count in Puerto Rico's value and in no municipio.",
+              "es": "El BLS cuenta algunos establecimientos en un área llamada \"Desconocida o no definida, Puerto Rico\": cuentan en el valor de Puerto Rico y en ningún municipio."},
+   "checked": {"en": "BLS QCEW, area 72999: 326 establishments in 2014, 435 in 2024 and 540 in 2025, against gaps of 318, 436 and 541.",
+               "es": "QCEW del BLS, área 72999: 326 establecimientos en 2014, 435 en 2024 y 540 en 2025, frente a diferencias de 318, 436 y 541."}
+  },
+  {
+   "rule": "adds_up", "key": "laus_unemployed", "periods": "all", "status": "to_fix", "date": "2026-12-05",
+   "reason": {"en": "The observatory works out unemployed residents as the labor force times the unemployment rate, which BLS publishes rounded to one decimal. Each figure can differ from BLS's own count of unemployed people by up to about half a percent, and the municipios from Puerto Rico's value by as much.",
+              "es": "El observatorio calcula los residentes desempleados como la fuerza laboral por la tasa de desempleo, que el BLS publica redondeada a un decimal. Cada cifra puede diferir hasta cerca de medio por ciento del conteo de desempleados del propio BLS, y los municipios del valor de Puerto Rico en la misma medida."},
+   "checked": {"en": "The build (economy_series.py) reads the rate and the labor force, not BLS's count of the unemployed. A later change reads BLS's count.",
+               "es": "La compilación (economy_series.py) lee la tasa y la fuerza laboral, no el conteo de desempleados del BLS. Un cambio posterior leerá el conteo del BLS."}
+  },
+  {
+   "rule": "adds_up", "key": "fx_road_slr_km", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Rounding. Each municipio is rounded to 0.1 km, and Puerto Rico's value rounds the unrounded total. Many municipios have a few meters of main road in the area, which show as 0.",
+              "es": "Redondeo. Cada municipio se redondea a 0.1 km y el valor de Puerto Rico redondea el total sin redondear. Muchos municipios tienen unos pocos metros de carretera principal en el área, que aparecen como 0."},
+   "checked": {"en": "The build (facility_exposure.py) adds the unrounded municipio values for Puerto Rico: 16.5 km of rounded values against 17.0 km.",
+               "es": "La compilación (facility_exposure.py) suma los valores sin redondear de los municipios para Puerto Rico: 16.5 km de valores redondeados frente a 17.0 km."}
+  },
+  {
+   "rule": "adds_up", "key": "hmda_loans", "periods": ["2018"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Some HMDA records give no municipio: they count in Puerto Rico's value only.",
+              "es": "Algunos registros de HMDA no indican municipio: cuentan solo en el valor de Puerto Rico."},
+   "checked": {"en": "The build (credit.py) counts every record for Puerto Rico and, for a municipio, only the records that give it; 206 records of 2018 give none.",
+               "es": "La compilación (credit.py) cuenta cada registro para Puerto Rico y, para un municipio, solo los registros que lo indican; 206 registros de 2018 no indican ninguno."}
+  },
+  {
+   "rule": "adds_up", "key": "hmda_purchase_loans", "periods": ["2018"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Some HMDA records give no municipio: they count in Puerto Rico's value only.",
+              "es": "Algunos registros de HMDA no indican municipio: cuentan solo en el valor de Puerto Rico."},
+   "checked": {"en": "The build (credit.py) counts every record for Puerto Rico and, for a municipio, only the records that give it; 206 records of 2018 give none.",
+               "es": "La compilación (credit.py) cuenta cada registro para Puerto Rico y, para un municipio, solo los registros que lo indican; 206 registros de 2018 no indican ninguno."}
+  },
+  {
+   "rule": "adds_up", "key": "crash_walk_bike", "periods": ["2020"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "NHTSA's file does not give the municipio of one crash: the person who died counts in Puerto Rico's value only.",
+              "es": "El archivo de NHTSA no indica el municipio de un choque: la persona que murió cuenta solo en el valor de Puerto Rico."},
+   "checked": {"en": "The build's notes (crashes.py): one death of 2020 with the county code 72 (municipio not given).",
+               "es": "Las notas de la compilación (crashes.py): una muerte de 2020 con el código de condado 72 (municipio no indicado)."}
+  },
+  {
+   "rule": "adds_up", "key": "water_systems", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A system that serves several municipios counts in each; Puerto Rico's value counts it once. The definition says so.",
+              "es": "Un sistema que sirve a varios municipios cuenta en cada uno; el valor de Puerto Rico lo cuenta una vez. La definición lo indica."},
+   "checked": {"en": "The dataset's definition, and EPA's list of the municipios each system serves.",
+               "es": "La definición del conjunto de datos y la lista de la EPA de los municipios a los que sirve cada sistema."}
+  },
+  {
+   "rule": "adds_up", "key": "water_priority", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A system that serves several municipios counts in each; Puerto Rico's value counts it once. The definition says so.",
+              "es": "Un sistema que sirve a varios municipios cuenta en cada uno; el valor de Puerto Rico lo cuenta una vez. La definición lo indica."},
+   "checked": {"en": "The dataset's definition, and EPA's list of the municipios each system serves.",
+               "es": "La definición del conjunto de datos y la lista de la EPA de los municipios a los que sirve cada sistema."}
+  },
+  {
+   "rule": "adds_up", "key": "water_nonprasa", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A system that serves several municipios counts in each; Puerto Rico's value counts it once. The definition says so.",
+              "es": "Un sistema que sirve a varios municipios cuenta en cada uno; el valor de Puerto Rico lo cuenta una vez. La definición lo indica."},
+   "checked": {"en": "The dataset's definition, and EPA's list of the municipios each system serves.",
+               "es": "La definición del conjunto de datos y la lista de la EPA de los municipios a los que sirve cada sistema."}
+  },
+  {
+   "rule": "adds_up", "key": "water_nonprasa_pop", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "The residents of a system that serves several municipios cannot be split among them: they count in Puerto Rico's value only. The definition says so.",
+              "es": "Los residentes de un sistema que sirve a varios municipios no se pueden repartir entre ellos: cuentan solo en el valor de Puerto Rico. La definición lo indica."},
+   "checked": {"en": "The dataset's definition.", "es": "La definición del conjunto de datos."}
+  },
+  {
+   "rule": "adds_up", "key": "storm_events", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "NOAA records some events for a National Weather Service forecast zone, not a municipio (heat, tropical storms, rip currents, coastal floods and surf). They count in Puerto Rico's value only. The definition says so.",
+              "es": "NOAA registra algunos eventos para una zona de pronóstico del Servicio Nacional de Meteorología, no para un municipio (calor, tormentas tropicales, corrientes de resaca, inundaciones costeras y marejada). Cuentan solo en el valor de Puerto Rico. La definición lo indica."},
+   "checked": {"en": "The dataset's definition and the build's count of zone rows each year (storm_events.py).",
+               "es": "La definición del conjunto de datos y el conteo de filas por zona de cada año en la compilación (storm_events.py)."}
+  },
+  {
+   "rule": "adds_up", "key": "storm_floods", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "NOAA records some floods for a National Weather Service forecast zone, not a municipio. They count in Puerto Rico's value only. The definition says so.",
+              "es": "NOAA registra algunas inundaciones para una zona de pronóstico del Servicio Nacional de Meteorología, no para un municipio. Cuentan solo en el valor de Puerto Rico. La definición lo indica."},
+   "checked": {"en": "The dataset's definition and the build's count of zone rows each year (storm_events.py).",
+               "es": "La definición del conjunto de datos y el conteo de filas por zona de cada año en la compilación (storm_events.py)."}
+  },
+  {
+   "rule": "adds_up", "key": "nrhp_places", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A listing with points in several municipios (a historic road, an irrigation system) counts in each; Puerto Rico's value counts it once. The definition says so.",
+              "es": "Un registro con puntos en varios municipios (una carretera histórica, un sistema de riego) cuenta en cada uno; el valor de Puerto Rico lo cuenta una vez. La definición lo indica."},
+   "checked": {"en": "The dataset's definition.", "es": "La definición del conjunto de datos."}
+  },
+  {
+   "rule": "not_negative", "key": "netmig_10_plus", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Net migration is negative where a municipio lost more people than it gained. It is a balance, not a count of people.",
+              "es": "La migración neta es negativa donde un municipio perdió más personas de las que ganó. Es un balance, no un conteo de personas."},
+   "checked": {"en": "The dataset's definition.", "es": "La definición del conjunto de datos."}
+  },
+  {
+   "rule": "share_range", "key": "storm_low_light_pct", "periods": ["2022"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "The figure is a share of the same month the year before, not of a whole: Culebra's darkest month after Fiona was 2% brighter than the year before (102%).",
+              "es": "La cifra es una proporción del mismo mes del año anterior, no de un total: el mes más oscuro de Culebra después de Fiona fue 2% más brillante que el año anterior (102%)."},
+   "checked": {"en": "The dataset's definition (100 means no drop).", "es": "La definición del conjunto de datos (100 significa que no bajó)."}
+  },
+  {
+   "rule": "copied_year", "key": "sch_open", "periods": ["2018-2019"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "The same 847 public schools were open in the 2018-19 and 2019-20 school years: 255 schools closed in 2018 and none in 2019.",
+              "es": "Las mismas 847 escuelas públicas estuvieron abiertas en los años escolares 2018-19 y 2019-20: 255 escuelas cerraron en 2018 y ninguna en 2019."},
+   "checked": {"en": "NCES Common Core of Data directory (Urban Institute Education Data Portal), 2018 and 2019: the same 847 school ids are open both years, and 819 of them report a different enrollment, so the year is not a copy.",
+               "es": "Directorio del Common Core of Data de NCES (Education Data Portal del Urban Institute), 2018 y 2019: los mismos 847 identificadores de escuela están abiertos ambos años, y 819 de ellos informan una matrícula distinta, así que el año no es una copia."}
+  },
+  {
+   "rule": "copied_year", "key": "bridges", "periods": ["2020-2021"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "No bridge was added to or removed from Puerto Rico's inventory between the 2020 and 2021 submissions: 2,334 bridges both years.",
+              "es": "No se añadió ni se quitó ningún puente del inventario de Puerto Rico entre las entregas de 2020 y 2021: 2,334 puentes ambos años."},
+   "checked": {"en": "FHWA National Bridge Inventory, files PR20 and PR21: the same 2,334 structure numbers, with 1,353 new inspection dates and changed condition ratings, so the 2021 file is a new submission.",
+               "es": "National Bridge Inventory de la FHWA, archivos PR20 y PR21: los mismos 2,334 números de estructura, con 1,353 fechas de inspección nuevas y calificaciones de condición cambiadas, así que el archivo de 2021 es una entrega nueva."}
+  },
+  {
+   "rule": "jumps", "key": "jobs_naics_11", "periods": ["2018-2019"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Few employers: one employer that opens, closes, moves or changes industry moves the whole figure. Isabela: 530 jobs in 2018, 88 in 2019.",
+              "es": "Pocos patronos: uno que abre, cierra, se muda o cambia de industria mueve toda la cifra. Isabela: 530 empleos en 2018, 88 en 2019."},
+   "checked": {"en": "BLS QCEW, Isabela (72071), private sector, NAICS 11: 530 and 88 jobs, the same as published.",
+               "es": "QCEW del BLS, Isabela (72071), sector privado, NAICS 11: 530 y 88 empleos, igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "jobs_naics_22", "periods": ["2020-2021"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Few employers: Caguas went from 3 private utility establishments with 13 jobs in 2020 to 5 with 227 in 2021.",
+              "es": "Pocos patronos: Caguas pasó de 3 establecimientos privados de utilidades con 13 empleos en 2020 a 5 con 227 en 2021."},
+   "checked": {"en": "BLS QCEW, Caguas (72025), private sector, NAICS 22: the same as published.",
+               "es": "QCEW del BLS, Caguas (72025), sector privado, NAICS 22: igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "jobs_naics_56", "periods": ["2016-2017", "2021-2022"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Few employers: Moca went from 46 to 248 jobs (2016 to 2017) and Hormigueros from 38 to 261 (2021 to 2022).",
+              "es": "Pocos patronos: Moca pasó de 46 a 248 empleos (2016 a 2017) y Hormigueros de 38 a 261 (2021 a 2022)."},
+   "checked": {"en": "BLS QCEW, Moca (72099) and Hormigueros (72067), private sector, NAICS 56: the same as published.",
+               "es": "QCEW del BLS, Moca (72099) y Hormigueros (72067), sector privado, NAICS 56: igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "jobs_naics_61", "periods": ["2018-2019"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Few employers: Gurabo went from 9 private educational establishments with 140 jobs in 2018 to 12 with 1,334 in 2019.",
+              "es": "Pocos patronos: Gurabo pasó de 9 establecimientos educativos privados con 140 empleos en 2018 a 12 con 1,334 en 2019."},
+   "checked": {"en": "BLS QCEW, Gurabo (72063), private sector, NAICS 61: the same as published.",
+               "es": "QCEW del BLS, Gurabo (72063), sector privado, NAICS 61: igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "fema_ia_households", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Each year with a value is a year with a disaster declaration, so one year compares with a different disaster: Irma and María in 2017, the earthquakes of 2020 in the south, Fiona in 2022.",
+              "es": "Cada año con valor es un año con una declaración de desastre, así que un año se compara con otro desastre: Irma y María en 2017, los terremotos de 2020 en el sur, Fiona en 2022."},
+   "checked": {"en": "The dataset's definition (households approved after a disaster declared that year).",
+               "es": "La definición del conjunto de datos (hogares aprobados después de un desastre declarado ese año)."}
+  },
+  {
+   "rule": "jumps", "key": "deg_total", "periods": ["2016-2017", "2019-2020"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Awards count where the college reports, and two colleges stopped reporting a campus apart: National University College in Río Grande (421 awards in 2016, none in 2017) and Instituto de Banca y Comercio in Guaynabo (4,966 in 2019, none in 2020).",
+              "es": "Los grados cuentan donde informa la institución, y dos instituciones dejaron de informar un recinto por separado: National University College en Río Grande (421 grados en 2016, ninguno en 2017) e Instituto de Banca y Comercio en Guaynabo (4,966 en 2019, ninguno en 2020)."},
+   "checked": {"en": "NCES IPEDS completions (C2016, C2017, C2019, C2020) and directories (HD) of the same years.",
+               "es": "Grados otorgados de IPEDS de NCES (C2016, C2017, C2019, C2020) y los directorios (HD) de los mismos años."}
+  },
+  {
+   "rule": "jumps", "key": "deg_associate", "periods": ["2016-2017"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Awards count where the college reports: National University College stopped reporting its Río Grande campus apart in 2017.",
+              "es": "Los grados cuentan donde informa la institución: National University College dejó de informar su recinto de Río Grande por separado en 2017."},
+   "checked": {"en": "NCES IPEDS completions and directories, 2016 and 2017.", "es": "Grados otorgados y directorios de IPEDS de NCES, 2016 y 2017."}
+  },
+  {
+   "rule": "jumps", "key": "he_enroll", "periods": ["2010-2011", "2011-2012", "2016-2017", "2018-2019"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Students count where the institution reports, and each jump is one institution: Instituto de Banca y Comercio moved from San Juan to Guaynabo in 2011 (20,876 students) and reported no fall enrollment there in 2019; Inter American University in Aguadilla was listed in Aguada until 2010; Century College moved from Isabela to San Juan in 2012; National University College stopped reporting Río Grande apart in 2017; Colegio Mayor de Tecnología in Arroyo grew from 7 to 136 students in 2019.",
+              "es": "Los estudiantes cuentan donde informa la institución, y cada salto es una institución: el Instituto de Banca y Comercio pasó de San Juan a Guaynabo en 2011 (20,876 estudiantes) y no informó matrícula de otoño allí en 2019; la Universidad Interamericana en Aguadilla figuraba en Aguada hasta 2010; Century College pasó de Isabela a San Juan en 2012; National University College dejó de informar Río Grande por separado en 2017; el Colegio Mayor de Tecnología en Arroyo pasó de 7 a 136 estudiantes en 2019."},
+   "checked": {"en": "NCES IPEDS directory and fall enrollment (Urban Institute Education Data Portal, and the IPEDS directories of 2016, 2019 and 2020), each pair of years, institution by institution.",
+               "es": "Directorio y matrícula de otoño de IPEDS de NCES (Education Data Portal del Urban Institute, y los directorios de IPEDS de 2016, 2019 y 2020), cada par de años, institución por institución."}
+  },
+  {
+   "rule": "jumps", "key": "bb_below100_n", "periods": ["2023-2024", "2024-2025", "2025-2026"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Availability is what providers report in each release, and their reports of licensed fixed wireless changed a lot: 427,648 rows of licensed-by-rule fixed wireless in June 2023, 651,492 in June 2024 and 237,613 in June 2025. A municipio a provider covers in one release and not in the next swings by hundreds of locations.",
+              "es": "La disponibilidad es lo que los proveedores informan en cada publicación, y sus informes de inalámbrico fijo con licencia cambiaron mucho: 427,648 filas de inalámbrico fijo con licencia por regla en junio de 2023, 651,492 en junio de 2024 y 237,613 en junio de 2025. Un municipio que un proveedor cubre en una publicación y no en la siguiente cambia por cientos de ubicaciones."},
+   "checked": {"en": "The build's summaries of the FCC block files of each release: the published municipio values equal the sums of their blocks.",
+               "es": "Los resúmenes de la compilación de los archivos por bloque de la FCC de cada publicación: los valores publicados por municipio son iguales a las sumas de sus bloques."}
+  },
+  {
+   "rule": "jumps", "key": "en_batteries", "periods": ["2022-2023"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Vieques went from 20 home and business batteries in December 2022 to 148 in December 2023, a steady rise month after month.",
+              "es": "Vieques pasó de 20 baterías en hogares y negocios en diciembre de 2022 a 148 en diciembre de 2023, un aumento constante mes a mes."},
+   "checked": {"en": "LUMA's monthly metrics workbook, battery installations in Vieques, June 2022 to March 2024.",
+               "es": "El libro de métricas mensuales de LUMA, instalaciones de baterías en Vieques, de junio de 2022 a marzo de 2024."}
+  },
+  {
+   "rule": "jumps", "key": "quakes_m25", "periods": ["2019-2020", "2020-2021"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "The earthquake sequence in the southwest, from late December 2019, with the magnitude 6.4 earthquake of 7 January 2020, and its decline in 2021.",
+              "es": "La secuencia de terremotos en el suroeste, desde finales de diciembre de 2019, con el terremoto de magnitud 6.4 del 7 de enero de 2020, y su descenso en 2021."},
+   "checked": {"en": "USGS earthquake catalog (ComCat), as the dataset's definition reads it.",
+               "es": "Catálogo de terremotos del USGS (ComCat), como lo lee la definición del conjunto de datos."}
+  },
+  {
+   "rule": "jumps", "key": "air_passengers", "periods": ["2019-2020"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "COVID-19: commercial flights at Ponce's airport stopped from April 2020 to the end of the year.",
+              "es": "COVID-19: los vuelos comerciales en el aeropuerto de Ponce se detuvieron desde abril de 2020 hasta el final del año."},
+   "checked": {"en": "BTS T-100, Ponce (PSE), month by month: no passengers from April to December 2020.",
+               "es": "T-100 del BTS, Ponce (PSE), mes a mes: ningún pasajero de abril a diciembre de 2020."}
+  },
+  {
+   "rule": "jumps", "key": "air_departures", "periods": ["2019-2020"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "COVID-19: commercial flights at Ponce's airport stopped from April 2020 to the end of the year.",
+              "es": "COVID-19: los vuelos comerciales en el aeropuerto de Ponce se detuvieron desde abril de 2020 hasta el final del año."},
+   "checked": {"en": "BTS T-100, Ponce (PSE), month by month: no passengers from April to December 2020.",
+               "es": "T-100 del BTS, Ponce (PSE), mes a mes: ningún pasajero de abril a diciembre de 2020."}
+  },
+  {
+   "rule": "jumps", "key": "ag_farms", "periods": ["2007-2012"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Census years are five and ten years apart, and a farm with all its land counts in one municipio. Humacao had 420 farms in 2007 and 43 in 2012.",
+              "es": "Los años de censo están a cinco y diez años de distancia, y una finca con toda su tierra cuenta en un solo municipio. Humacao tenía 420 fincas en 2007 y 43 en 2012."},
+   "checked": {"en": "USDA, 2012 Census of Agriculture, Puerto Rico, Table 22: the same as published.",
+               "es": "USDA, Censo Agrícola de 2012, Puerto Rico, Tabla 22: igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "ag_land", "periods": ["2007-2012", "2012-2022"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A farm with all its land counts in the one municipio where most of its products are raised, so one large farm moves thousands of cuerdas. Arroyo: 6,441 cuerdas in 2007, 718 in 2012; Vieques: 2,052 in 2012, 192 in 2022.",
+              "es": "Una finca con toda su tierra cuenta en el municipio donde se produce la mayor parte de sus productos, así que una finca grande mueve miles de cuerdas. Arroyo: 6,441 cuerdas en 2007, 718 en 2012; Vieques: 2,052 en 2012, 192 en 2022."},
+   "checked": {"en": "USDA, 2012 Census of Agriculture, Table 22, and 2022 Census of Agriculture, Table 88: the same as published.",
+               "es": "USDA, Censo Agrícola de 2012, Tabla 22, y Censo Agrícola de 2022, Tabla 88: igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "ag_small_farms", "periods": ["2007-2012", "2012-2022"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "Census years are five and ten years apart. Humacao had 348 farms of less than 10 cuerdas in 2007 and 7 in 2012.",
+              "es": "Los años de censo están a cinco y diez años de distancia. Humacao tenía 348 fincas de menos de 10 cuerdas en 2007 y 7 en 2012."},
+   "checked": {"en": "USDA, 2012 Census of Agriculture, Table 23, and 2022 Census of Agriculture, Table 88 (Lajas: 15 farms in 2022): the same as published.",
+               "es": "USDA, Censo Agrícola de 2012, Tabla 23, y Censo Agrícola de 2022, Tabla 88 (Lajas: 15 fincas en 2022): igual a lo publicado."}
+  },
+  {
+   "rule": "jumps", "key": "ag_harvested", "periods": ["2007-2012", "2012-2022"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A farm with all its land counts in one municipio, and census years are five and ten years apart, so harvested cropland moves by thousands of cuerdas where a few farms hold most of it.",
+              "es": "Una finca con toda su tierra cuenta en un solo municipio, y los años de censo están a cinco y diez años de distancia, así que la tierra cosechada cambia por miles de cuerdas donde unas pocas fincas tienen la mayor parte."},
+   "checked": {"en": "USDA, 2012 Census of Agriculture, Table 22 (Aguadilla: 254 cuerdas in 2007, 1,522 in 2012; Bayamón: 34 and 538): the same as published. The 2022 values were not compared again.",
+               "es": "USDA, Censo Agrícola de 2012, Tabla 22 (Aguadilla: 254 cuerdas en 2007, 1,522 en 2012; Bayamón: 34 y 538): igual a lo publicado. Los valores de 2022 no se compararon de nuevo."}
+  },
+  {
+   "rule": "jumps", "key": "ag_pasture", "periods": ["2007-2012", "2012-2022"], "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "A farm with all its land counts in one municipio, and census years are five and ten years apart, so pasture moves by thousands of cuerdas where a few farms hold most of it.",
+              "es": "Una finca con toda su tierra cuenta en un solo municipio, y los años de censo están a cinco y diez años de distancia, así que el pasto cambia por miles de cuerdas donde unas pocas fincas tienen la mayor parte."},
+   "checked": {"en": "USDA, 2012 Census of Agriculture, Table 22 (Bayamón: 243 cuerdas in 2007, 3,188 in 2012): the same as published. The 2022 values were not compared again.",
+               "es": "USDA, Censo Agrícola de 2012, Tabla 22 (Bayamón: 243 cuerdas en 2007, 3,188 en 2012): igual a lo publicado. Los valores de 2022 no se compararon de nuevo."}
+  }
+ ]
+}

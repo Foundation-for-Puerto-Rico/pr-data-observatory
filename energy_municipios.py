@@ -102,7 +102,6 @@ def build(refresh=False, check=False):
     sales = es.muni_series(by, "Monthly sales by Municipality", M, True)
     ami = es.muni_series(by, "Percent of customers on AMI", M, False)
     ami_pr = es.metric(by, "Percent of customers on AMI", "System")
-    sales_pr = es.metric(by, "Monthly sales by Municipality", "Total")
     years = sorted({int(m[:4]) for m in months})
     this = max(years)
 
@@ -124,7 +123,9 @@ def build(refresh=False, check=False):
     pct = lambda s, y: (end(s, y) * 100 if end(s, y) is not None else None)
     V_bess = yearly(bess, None, end, 0)
     V_kwh = yearly({g: {m: v / 1000 for m, v in s.items()} for g, s in kwh.items()}, None, end, 1)
-    V_sales = yearly(sales, sales_pr, full, 1)
+    # Puerto Rico adds up the municipios, not LUMA's "Total" line: in January 2022 that line says 1,493.8 GWh while its 78 municipio lines and its sales
+    # by customer class both give 1,245.3 (the data checks, decision 122; the other months of 2021-2026 agree within 4 GWh).
+    V_sales = yearly(sales, None, full, 1)
     V_ami = yearly(ami, ami_pr, pct, 1)
     last_m = max(m for s in bess.values() for m in s)
     note_end = f"December of each year; {this} is {datetime.date(int(last_m[:4]), int(last_m[5:]), 1).strftime('%B %Y')}"
