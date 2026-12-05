@@ -29,9 +29,67 @@ const Facilities = (() => {
     }
     const on = sw(k).checked; if (on) st.layers[k].addTo(map);
     F.noteEl(k, document).hidden = !on;
+    if (k === 'commute') cmRender();
     if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, st.docs[k]).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]); });   // the latest USGS readings, each time the layer is switched on (at most every 10 minutes); the legend stays
   }
-  function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; }
+  function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; if (k === 'commute') cmRender(); }
+
+  // ── Workers on the roads (commute_roads.py, decision 123): pick a municipio to see the roads its residents take to work (home) or its workers come in by
+  // (work), drawn instead of the island's lines; its file loads on the first pick. The tool sits under the layer and in the Analysis tab (#ecCommute).
+  const TK = (s) => s;
+  const CM = { id: '', side: 'home', doc: null, lines: null, outline: null, busy: false };
+  const cmOn = () => !!(sw('commute') && sw('commute').checked);
+  const cmNames = () => ((S.muniFc || {}).features || []).map(f => [f.properties.GEOID, f.properties.municipality]).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  function cmSummary() {
+    const d = CM.doc; if (!CM.id || !d) return CM.busy ? `<div class="meta">${esc(T('Loading…'))}</div>` : '';
+    const i = d.ids.indexOf(CM.id); if (i < 0) return '';
+    const nm = d.names[i], home = CM.side === 'home', list = (d[home ? 'to' : 'from'] || {})[CM.id] || [], top = Math.max(1, ...list.map(r => r[1]));
+    const head = home ? T('{n} of the {a} workers who live in {m} work in another municipio.', { n: fmt(d.work_elsewhere[i]), a: fmt(d.lives_here[i]), m: nm })
+      : T('{n} of the {a} people who work in {m} come from another municipio.', { n: fmt(d.come_from_elsewhere[i]), a: fmt(d.works_here[i]), m: nm });
+    const rows = list.map(([id, n]) => `<div style="display:grid;grid-template-columns:7.5em 1fr auto;gap:6px;align-items:center;font-size:12px"><span>${esc(d.names[d.ids.indexOf(id)] || id)}</span><span style="height:8px;border-radius:2px;background:#d7301f;width:${(100 * n / top).toFixed(1)}%"></span><span style="text-align:right">${esc(fmt(n))}</span></div>`).join('');
+    const L = (d[CM.side] || {})[CM.id] || { v: [] }, mx = Math.max(0, ...L.v);
+    return `<div style="margin-top:6px">${esc(head)}</div>` + (rows ? `<div class="meta" style="margin-top:4px">${esc(T(home ? TK('Where they work') : TK('Where they live')))}</div>${rows}` : '')
+      + (mx ? `<div class="meta" style="margin-top:4px">${esc(T(home ? TK('Lines: the roads they take, {f} workers or more; the widest carries about {m}.') : TK('Lines: the roads they come in by, {f} workers or more; the widest carries about {m}.'), { f: fmt(d.floor || 50), m: fmt(mx) }))}</div>` : '');
+  }
+  function cmTool() {
+    const sides = [['home', TK('Where its residents work')], ['work', TK('Where its workers live')]];
+    return `<div class="cm-tool" style="margin-top:6px"><label style="display:block">${esc(T('Pick a municipio'))} <select data-commute-muni><option value="">${esc(T('All of Puerto Rico'))}</option>${cmNames().map(([id, n]) => `<option value="${id}"${id === CM.id ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`
+      + (CM.id ? `<div role="group" aria-label="${esc(T('Which trips'))}" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${sides.map(([v, l]) => `<button type="button" class="chip" data-commute-side="${v}" aria-pressed="${CM.side === v}"${CM.side === v ? ' style="background:#1d2433;color:#fff"' : ''}>${esc(T(l))}</button>`).join('')}</div>` : '')
+      + `<div aria-live="polite">${cmSummary()}</div></div>`;
+  }
+  function cmDraw() {
+    if (CM.lines) { map.removeLayer(CM.lines); CM.lines = null; }
+    if (CM.outline) { map.removeLayer(CM.outline); CM.outline = null; }
+    const isl = st.layers.commute, on = cmOn();
+    if (!on || !CM.id || !CM.doc) { if (on && isl && !map.hasLayer(isl)) isl.addTo(map); return false; }
+    if (isl) map.removeLayer(isl);
+    const L = (CM.doc[CM.side] || {})[CM.id] || { v: [], g: [] }, mx = Math.max(1, ...L.v), Q = 1e4;
+    const order = L.v.map((v, j) => j).sort((a, b) => L.v[a] - L.v[b]);   // the widest last, on top
+    const lines = order.map(j => {
+      const g = L.g[j], pts = []; let x = g[0], y = g[1]; pts.push([17 + y / Q, -68 + x / Q]);
+      for (let i = 2; i < g.length; i += 2) { x += g[i]; y += g[i + 1]; pts.push([17 + y / Q, -68 + x / Q]); }
+      return window.L.polyline(pts, { renderer: st.renderer, pane: 'facilities', color: '#d7301f', weight: 1 + 7 * Math.sqrt(L.v[j] / mx), opacity: .85, bubblingMouseEvents: false })
+        .bindTooltip(esc(T('About {n} workers on their way to work', { n: fmt(L.v[j]) })), { sticky: true });
+    });
+    CM.lines = window.L.featureGroup(lines).addTo(map);
+    const f = ((S.muniFc || {}).features || []).find(x => x.properties.GEOID === CM.id);
+    if (f) CM.outline = window.L.geoJSON(f, { pane: 'facilities', interactive: false, style: { color: '#1d2433', weight: 2.5, opacity: 1, fill: false } }).addTo(map);
+    return true;
+  }
+  function cmRender(fit) {
+    const drawn = cmDraw(), html = cmOn() ? cmTool() : '';
+    const note = document.getElementById('facNote-commute');
+    if (note && st.docs.commute) note.innerHTML = esc(F.noteText('commute', st.docs.commute, T('Home tab'))) + (CM.id ? '' : F.legendHtml('commute', st.docs.commute)) + html;
+    const ec = document.getElementById('ecCommute'); if (ec) ec.innerHTML = html;
+    if (fit && drawn && CM.lines.getLayers().length) map.fitBounds(CM.lines.getBounds(), { padding: [20, 20], maxZoom: 12 });
+  }
+  async function cmPick(id) {
+    CM.id = id;
+    if (id && !CM.doc) { CM.busy = true; cmRender(); try { CM.doc = await getJson('data/commute_roads_municipios.json', T('Workers on the roads by municipio')); } finally { CM.busy = false; } }
+    cmRender(true);
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (t && t.matches && t.matches('[data-commute-muni]')) cmPick(t.value).catch(err => console.warn(err)); });
+  document.addEventListener('click', (e) => { const b = e.target && e.target.closest && e.target.closest('[data-commute-side]'); if (!b || b.dataset.commuteSide === CM.side) return; CM.side = b.dataset.commuteSide; cmRender(true); });
 
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): restyle the drawn layer and its legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !F.LAYERS[k].area) return;
@@ -41,5 +99,5 @@ const Facilities = (() => {
     if (st.docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]);
   });
   F.addHelp(HELP);   // the help buttons of these layers (app.js loads this script on the first click)
-  return { show, hide, LAYERS: F.LAYERS, TYPES: F.TYPES };
+  return { show, hide, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }) } };
 })();

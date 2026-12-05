@@ -51,9 +51,12 @@
         {"id": "poverty", "name": {"es": "Pobreza y desempleo", "en": "Poverty and unemployment"},
          "note": {"es": "Dos sombreados: personas bajo el nivel de pobreza y la tasa de desempleo. Círculos: residentes desempleados.", "en": "Two shadings: people below the poverty level and the unemployment rate. Circles: unemployed residents."},
          "show": [["poverty_pct", "fill"], ["laus_unemp_rate", "fill"], ["laus_unemployed", "symbol"]], "on": []},
-        {"id": "commuting", "name": {"es": "Centros de empleo y viaje al trabajo", "en": "Job centers and commuting"},
-         "note": {"es": "Dos sombreados: empleos por residente empleado y viajes al trabajo de 45 minutos o más. Círculos: empleos. Líneas: rutas de transporte colectivo.", "en": "Two shadings: jobs per employed resident and commutes of 45 minutes or more. Circles: jobs. Lines: transit routes."},
-         "show": [["jobs_per_employed_resident", "fill"], ["commute_45plus_pct", "fill"], ["qcew_jobs", "symbol"]], "on": ["routes"]}
+        {"id": "home_work", "name": {"es": "Hogar y trabajo", "en": "Home and work"},
+         "note": {"es": "Sombreado: cambio de población de día por el viaje al trabajo. Círculos: empleos. Líneas: trabajadores en las carreteras de camino al trabajo (estimado).", "en": "Shading: daytime change in population from commuting. Circles: jobs. Lines: workers on the roads on their way to work (estimate)."},
+         "show": [["daytime_change_pct", "fill"], ["qcew_jobs", "symbol"]], "on": ["commute"]},
+        {"id": "long_commutes", "name": {"es": "Viajes largos al trabajo y empleos al alcance", "en": "Long commutes and jobs within reach"},
+         "note": {"es": "Dos sombreados: viajes al trabajo de 45 minutos o más y empleos a 45 minutos en carro (estimado).", "en": "Two shadings: commutes of 45 minutes or more and jobs within 45 minutes by car (estimate)."},
+         "show": [["commute_45plus_pct", "fill"], ["jobs_reach_45", "fill"]], "on": []}
       ],
       "status": "active", "system": false
     },
