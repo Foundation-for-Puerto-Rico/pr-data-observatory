@@ -221,6 +221,9 @@ node --test tests/datamgmt.test.js
 node tests/browser/datamgmt_page.js http://127.0.0.1:8041 <shots folder>     (a headless Chrome on CDP_PORT and serve_gzip.js; es and en, 1400 and 390 px)
 node tests/data_checks.js --check   every flag of the data checks is explained and data_checks.json is current (section 10)
 node --test tests/data_checks.test.js
+node tests/facts.js --check          every fact from the source agrees with the published file (section 11; also run before publishing)
+node tests/facts.js --list           each fact, what the source says and what is published
+node --test tests/facts.test.js
 ```
 
 ## 10. Data checks
@@ -264,3 +267,40 @@ waits for a person. A flag is a candidate, not an error: most are right.
   institutions that changed the municipio they report from (IPEDS); the agriculture jumps agree with USDA's tables; broadband swings follow the providers'
   filings in each FCC release; the rest are rules that the definitions state (zone rows of NOAA's storm events, systems that serve several municipios).
   Each reason, with what was checked, is on the page.
+
+## 11. Facts from the source
+
+Decision 122, step 2. The consistency rules (section 10) compare figures with each other; a fact compares one figure with what its **publisher** states.
+On the page: the table "Facts from the source" in the section "Data checks".
+
+| Piece | What it does |
+|---|---|
+| `dictionary_src/facts.json` | One record per fact: where the published value is (`at`), the value the source states (`value`) or a range (`tol` with `min` and `max`, for a source that gives a bound), how close it must be (`tol`: `abs` or `rel`; exact by default), what the source says (English and Spanish), the source's name, link and place in it (`where`, both languages) and the date it was read. A fact on a file other than a series also has a label in both languages. |
+| `tests/facts.js` | Finds each published value and compares it. `at.series` is a dataset of the map's engine, by place (72 is Puerto Rico) and year; `at.file` is a file of `site/data`, with `list` (the array in it), `find` (the one item: two matches are a disagreement, never the first) and `field`. |
+| `tests/facts.test.js` | Every fact agrees; every fact has a source, link, date and both languages; every dataset has at least two facts (from different places or years), the storm layer facts from at least two storms. |
+| `data_checks.json`, `facts` | What the page shows: each fact, the published value and whether it agrees. |
+| `.github/workflows/pages.yml` | Runs `node tests/facts.js --check` before the site is uploaded: a fact that disagrees stops publishing. |
+
+**Rules for a fact.** It comes from the publisher's own page, table, report or file: never from the observatory's files and never from a third party. It
+records the link and the date it was read, so anyone can check it. Facts that test the method are preferred: a storm that crossed land and one that did
+not, the smallest municipio, a total that a revision can move (with the tolerance it needs, said in the fact's own words).
+
+**When a fact fails.** Decide whether the file or the fact is wrong. A wrong file is fixed like any data error, with a correction note. A fact that the
+publisher has revised is read again: new value, new date read.
+
+**First batch (2026-12-05), 36 facts, all agree.**
+
+- **Storms** (`hurricanes.json`): María, Georges and Fiona crossed Puerto Rico; Irma passed north of it. NOAA National Hurricane Center reports give
+  the wind and category at landfall or closest approach and each storm's peak (María 135 kt, category 4, peak 150; Georges 100 kt, category 3, peak 135;
+  Fiona 75 kt, peak 120; Irma category 5, eye about 50 n mi north of the northern shore, peak 155). Run on the storm file as it was before the fix of
+  2026-12-04 (PR #77), 8 of these 14 facts fail: María was category 5 at 26 km, Fiona 67 km from land. The method error would have stopped publishing.
+- **Population** (`population`): Puerto Rico 2010, 2020 and 2025, San Juan 2025 and Culebra 2024, from the Census Bureau's state and municipio estimate
+  files. San Juan's 2020 value is the estimates base (342,263), not the census count (342,259); the dataset's definition says so.
+- **Housing** (`census_housing_units`): Puerto Rico, San Juan and Vieques, 2020 census table H1.
+- **Jobs** (`qcew_jobs`, `qcew_estabs`): Puerto Rico and San Juan, BLS QCEW 2024 annual averages.
+- **Unemployment** (`laus_unemployed`, `laus_employed`): San Juan, Culebra and Ponce, BLS LAUS measures 04 and 05.
+- **Public money**: federal grants and all awards, fiscal years 2023 and 2024, USAspending (within 0.1%: USAspending revises past years); the state
+  budget approved for fiscal years 2025 and 2026, OGP's approved budget sheet for 2025-2026.
+
+Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
+the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
