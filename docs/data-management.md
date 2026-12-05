@@ -272,20 +272,27 @@ waits for a person. A flag is a candidate, not an error: most are right.
 
 ## 11. Facts from the source
 
-Decision 122, step 2. The consistency rules (section 10) compare figures with each other; a fact compares one figure with what its **publisher** states.
-On the page: the table "Facts from the source" in the section "Data checks".
+Decision 122, steps 2 and 4. The consistency rules (section 10) compare figures with each other; a fact compares one figure with what its **publisher** states.
+On the page: "Facts from the source" in the section "Data checks": the count by topic, the series no publisher states, and the list of every fact, which loads when it is opened.
 
 | Piece | What it does |
 |---|---|
-| `dictionary_src/facts.json` | One record per fact: where the published value is (`at`), the value the source states (`value`) or a range (`tol` with `min` and `max`, for a source that gives a bound), how close it must be (`tol`: `abs` or `rel`; exact by default), what the source says (English and Spanish), the source's name, link and place in it (`where`, both languages) and the date it was read. A fact on a file other than a series also has a label in both languages. |
+| `dictionary_src/facts.json` | `topics_done`: each finished topic and its date. `no_figure`: series no publisher states (the observatory's own estimates), with a label and the reason in both languages. `facts`: one record per fact: where the published value is (`at`), the value the source states (`value`) or a range (`tol` with `min` and `max`, for a source that gives a bound), how close it must be (`tol`: `abs` or `rel`; exact by default), what the source says (English and Spanish), the source's name, link and place in it (`where`, both languages) and the date it was read. A fact on a file other than a series also has a label in both languages. |
 | `tests/facts.js` | Finds each published value and compares it. `at.series` is a dataset of the map's engine, by place (72 is Puerto Rico) and year; `at.file` is a file of `site/data`, with `list` (the array in it), `find` (the one item: two matches are a disagreement, never the first) and `field`. |
-| `tests/facts.test.js` | Every fact agrees; every fact has a source, link, date and both languages; every dataset has at least two facts (from different places or years), the storm layer facts from at least two storms. |
-| `data_checks.json`, `facts` | What the page shows: each fact, the published value and whether it agrees. |
+| `tests/facts.js --topics` | For each topic (the top domains of `dictionary_src/domains.json`, a series by its dictionary entry's domain), the series the map loads, those with two facts or more, those on `no_figure`, and the date it was finished. `--check` also fails when a finished topic has a series with neither. |
+| `tests/facts.test.js` | Every fact agrees; every fact has a source, link, date and both languages; every dataset has at least two facts (from different places or years), the storm layer facts from at least two storms; a finished topic covers every series; every series belongs to one topic. |
+| `data_checks.json`, `facts` | What the page shows first: how many facts agree, and the count by topic with the series on `no_figure`. |
+| `data_facts.json` | Every fact with its topic, the published value and whether it agrees. Written by `node tests/data_checks.js`; the page reads it when its list of facts is opened (`routes.json`, `on_use`), so the list can grow topic by topic without weighing on the page. Contract record `data_facts` (`system.docs`). |
 | `.github/workflows/pages.yml` | Runs `node tests/facts.js --check` before the site is uploaded: a fact that disagrees stops publishing. |
 
 **Rules for a fact.** It comes from the publisher's own page, table, report or file: never from the observatory's files and never from a third party. It
 records the link and the date it was read, so anyone can check it. Facts that test the method are preferred: a storm that crossed land and one that did
 not, the smallest municipio, a total that a revision can move (with the tolerance it needs, said in the fact's own words).
+
+**A share or a change.** When the publisher states the counts but not the share or the change the observatory shows (a percentage of all people, a
+change since a census), the fact gives the publisher's counts and works the figure out from them, and says so in its own words. Where the observatory
+has a second way to get the same figure, the fact uses it: the share who speak English less than "very well" adds the "well", "not well" and "not at all"
+cells of every language, where the build subtracts "only English" and "very well" from the total.
 
 **When a fact fails.** Decide whether the file or the fact is wrong. A wrong file is fixed like any data error, with a correction note. A fact that the
 publisher has revised is read again: new value, new date read.
@@ -303,6 +310,18 @@ publisher has revised is read again: new value, new date read.
 - **Unemployment** (`laus_unemployed`, `laus_employed`): San Juan, Culebra and Ponce, BLS LAUS measures 04 and 05.
 - **Public money**: federal grants and all awards, fiscal years 2023 and 2024, USAspending (within 0.1%: USAspending revises past years); the state
   budget approved for fiscal years 2025 and 2026, OGP's approved budget sheet for 2025-2026.
+
+**Step 4, facts for every series the map loads, one topic per pull request** (in the order of the site's topics). A topic is finished when every
+series has two facts or more, from different places or years, or is on `no_figure` with the reason. Files that are not series (the storm tracks, the
+budget tables, the layers of places) get facts as their topic's pull request finds figures to compare.
+
+- **Population and households, finished 2026-12-05** (42 series: 35 with facts, 7 with no published figure; 68 facts, 104 in all). The ACS 2020-2024
+  tables B01003, B01001, B09001, B11001, B21001, B18101, B16004, B01002, B25003 and B25010, read from the Census Bureau's summary file by byte range
+  (the API now asks for a key) for Puerto Rico and one municipio each, a different one across the series: Adjuntas, Arecibo, Bayamón, Caguas, Culebra,
+  Guaynabo, Las Piedras, Maricao, Mayagüez, Ponce, San Juan, Vieques and Yauco. The Population Estimates (cc-est2025-agesex-72, PRM-EST2020,
+  NST-EST2025) for the share 65 and older and the change since each census. The daytime population, its change and the share who work in another
+  municipio from the Census Bureau's commuting flows table (ACS 2016-2020) and the 2020 census redistricting file (P1). All agree. On `no_figure`:
+  the seven net migration series by age, the observatory's cohort survival estimate (its own check is in `docs/net-migration-age.md`).
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.

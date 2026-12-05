@@ -1,7 +1,7 @@
 {
  "built": "2026-12-05",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 151416060,
+ "total_bytes": 151504793,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,8 +11,8 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 217,
-  "bytes": 151416060,
+  "files": 218,
+  "bytes": 151504793,
   "records": 8979205,
   "fields": 2783,
   "values": 13171078,
@@ -458,8 +458,8 @@
   },
   {
    "date": "2026-12-05",
-   "files": 217,
-   "bytes": 151416060,
+   "files": 218,
+   "bytes": 151504793,
    "records": 8979205,
    "fields": 2783,
    "values": 13171078,
@@ -1369,8 +1369,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 33521,
-   "gzip_bytes": 10041,
+   "bytes": 33565,
+   "gzip_bytes": 10055,
    "loaded_by": [
     {
      "route": "map",
@@ -1405,7 +1405,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-05",
-   "versions": 325,
+   "versions": 327,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2050,8 +2050,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 93374,
-   "gzip_bytes": 19717,
+   "bytes": 64659,
+   "gzip_bytes": 16333,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2073,7 +2073,35 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-05",
-   "versions": 5,
+   "versions": 7,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
+   "file": "data_facts.json",
+   "title": "Facts from the source: every figure compared with its publisher",
+   "bytes": 117329,
+   "gzip_bytes": 11989,
+   "loaded_by": [],
+   "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-12-05",
+   "last_updated": "2026-12-05",
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2164,8 +2192,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5927192,
-   "gzip_bytes": 1284756,
+   "bytes": 5927267,
+   "gzip_bytes": 1284771,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2184,7 +2212,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-05",
-   "versions": 264,
+   "versions": 265,
    "documented_by": 0,
    "review": {
     "status": "none",

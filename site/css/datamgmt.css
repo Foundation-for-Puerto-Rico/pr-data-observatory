@@ -111,3 +111,9 @@ table.dc-flags td.dc-yrs { min-width: 110px; max-width: 190px; }   /* long runs 
   .dm { padding-top: 0; }
   .dm-wrap { overflow: visible; box-shadow: none; }
 }
+/* Facts by topic (decision 122, step 4): the count by topic, the series no publisher states, and the list of every fact, opened on request */
+table.dc-topics { min-width: 640px; }
+table.dc-facts tr.dc-group th { background: var(--color-surface); border-top: 2px solid var(--color-border); font-weight: 700; text-align: left; }
+.dc-nofig { margin: 8px 0; font-size: 14px; line-height: 1.5; max-width: 80ch; }
+details.dc-more { margin: 12px 0 4px; }
+details.dc-more > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
