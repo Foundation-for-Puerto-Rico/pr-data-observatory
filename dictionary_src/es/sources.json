@@ -132,12 +132,12 @@
   }
  },
  "bls_laus": {
-  "access": "API de datos públicos del BLS, versión 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), sin clave, con solicitudes POST de promedios anuales: las series municipales LAUCN72xxx0000000003 (tasa de desempleo) y LAUCN72xxx0000000006 (fuerza laboral), y la serie de Puerto Rico LASST72. El BLS limita la versión de la API sin clave a 25 consultas al día.",
+  "access": "API de datos públicos del BLS, versión 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), sin clave, con solicitudes POST de promedios anuales: las series municipales LAUCN72xxx0000000003 (tasa de desempleo), LAUCN72xxx0000000004 (personas desempleadas), LAUCN72xxx0000000005 (personas con empleo) y LAUCN72xxx0000000006 (fuerza laboral), y las mismas cuatro series de Puerto Rico LASST72. El BLS limita la versión de la API sin clave a 25 consultas al día, así que una reconstrucción con la caché vacía toma dos días; las respuestas se guardan en caché.",
   "cadence": "El BLS publica LAUS cada mes y un promedio anual cuando termina el año. En el corte de datos 2026-10, el observatorio tiene los años 2010 a 2025, sin valor para 2020 porque el archivo del BLS no tiene promedio anual para ese año. El último año (2025) es preliminar. El observatorio vuelve a leer las series cuando FPR reconstruye los datos (un nuevo corte de datos).",
   "used_for": "Tasa de desempleo, fuerza laboral, y residentes con empleo y desempleados, por municipio y año (economy_series.json). El empleo de Puerto Rico (LAUST720000000000005, promedio anual de los 12 meses) en el estimado de FPR del indicador 6.2.1 de la página del Índice Global de Innovación (gii_profile.json).",
   "terms_note": "El BLS indica que todo lo que publica es de dominio público y pide citarlo como fuente. Los términos de la API del BLS exigen declarar que 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' (BLS.gov no puede garantizar los datos ni los análisis derivados de ellos después de que se obtienen de BLS.gov) y citar la fecha en que se obtuvieron los datos. El BLS describe los estimados de condado como elaborados a partir de datos de empleo y de reclamaciones, y ajustados a los totales estatales. FPR no encontró ninguna descripción del BLS sobre cómo se elaboran los estimados municipales de Puerto Rico. Los estimados de los municipios pequeños pueden variar mucho de un año a otro y pueden revisarse.",
   "_en": {
-   "access": "3cb79bca",
+   "access": "f4cbeedd",
    "cadence": "b89000bc",
    "used_for": "1078fc15",
    "terms_note": "b3d8f901"

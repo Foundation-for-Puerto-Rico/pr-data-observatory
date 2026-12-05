@@ -16,11 +16,11 @@
                "es": "QCEW del BLS, área 72999: 326 establecimientos en 2014, 435 en 2024 y 540 en 2025, frente a diferencias de 318, 436 y 541."}
   },
   {
-   "rule": "adds_up", "key": "laus_unemployed", "periods": "all", "status": "to_fix", "date": "2026-12-05",
-   "reason": {"en": "The observatory works out unemployed residents as the labor force times the unemployment rate, which BLS publishes rounded to one decimal. Each figure can differ from BLS's own count of unemployed people by up to about half a percent, and the municipios from Puerto Rico's value by as much.",
-              "es": "El observatorio calcula los residentes desempleados como la fuerza laboral por la tasa de desempleo, que el BLS publica redondeada a un decimal. Cada cifra puede diferir hasta cerca de medio por ciento del conteo de desempleados del propio BLS, y los municipios del valor de Puerto Rico en la misma medida."},
-   "checked": {"en": "The build (economy_series.py) reads the rate and the labor force, not BLS's count of the unemployed. A later change reads BLS's count.",
-               "es": "La compilación (economy_series.py) lee la tasa y la fuerza laboral, no el conteo de desempleados del BLS. Un cambio posterior leerá el conteo del BLS."}
+   "rule": "adds_up", "key": "laus_unemployed", "periods": "all", "status": "explained", "date": "2026-12-05",
+   "reason": {"en": "BLS estimates Puerto Rico's unemployed separately from the 78 municipios: the island series is seasonally adjusted and has no published annual average, so its value is the mean of twelve months, while the municipio series are not seasonally adjusted. BLS's own counts differ from their sum by up to 0.7%.",
+              "es": "El BLS estima los desempleados de Puerto Rico por separado de los 78 municipios: la serie de la isla está ajustada por estacionalidad y no tiene promedio anual publicado, así que su valor es el promedio de doce meses, mientras que las series municipales no están ajustadas por estacionalidad. Los conteos del propio BLS difieren de su suma hasta en 0.7%."},
+   "checked": {"en": "Read BLS measure 04 for every municipio (LAUCN72xxx0000000004) and the island (LASST720000000000004) on 2026-12-05; the published file now holds those counts. In 2013, 2015 and 2021 the municipios add up to 166,791, 134,143 and 92,840 and the island is 165,932, 134,945 and 93,500, BLS's own figures. Until this date the observatory worked the count out from the labor force and the rate (to fix, now fixed).",
+               "es": "Se leyó la medida 04 del BLS para cada municipio (LAUCN72xxx0000000004) y para la isla (LASST720000000000004) el 2026-12-05; el archivo publicado tiene ahora esos conteos. En 2013, 2015 y 2021 los municipios suman 166,791, 134,143 y 92,840, y la isla es 165,932, 134,945 y 93,500, las cifras del propio BLS. Hasta esa fecha el observatorio calculaba el conteo a partir de la fuerza laboral y la tasa (por corregir, ya corregido)."}
   },
   {
    "rule": "adds_up", "key": "fx_road_slr_km", "periods": "all", "status": "explained", "date": "2026-12-05",

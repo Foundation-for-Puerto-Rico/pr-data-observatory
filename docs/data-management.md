@@ -255,8 +255,9 @@ waits for a person. A flag is a candidate, not an error: most are right.
   per 1,000 residents and an area added it up (the municipios add up to 3.45 million vehicles a day); it is now a level, shaded as published and averaged in
   an area as a median is. Rent change and the Uber listing have no Puerto Rico value, but the map offered an index and a difference from it; they are now
   `noIsland` (`adapters.js`). Rule 9 had flagged "Public libraries (USAC E-Rate)" for the program's name; it leaves "E-Rate" out.
-- **To fix in a later change.** Unemployed residents (`laus_unemployed`) are worked out as labor force times the rate, which BLS rounds to one decimal, not
-  read as BLS's own count; each figure can be off by up to about half a percent.
+- **Fixed in a later change (2026-12-05).** Unemployed residents (`laus_unemployed`) were worked out as labor force times the rate, which BLS rounds to one
+  decimal; they are now BLS's own count (measure 04), and employed residents BLS's measure 05. The municipios still differ from the island by up to 0.7%:
+  BLS estimates the island separately (explained).
 - **Explained.** After the fixes, 100 flags in 36 datasets remain: 35 datasets explained and the one to fix. The trial's two copied years are real: the same 847 public schools were open in 2018 and 2019 (NCES CCD:
   same school ids, 819 with a different enrollment), and the same 2,334 bridges were in the 2020 and 2021 inventories (FHWA NBI: 1,353 new inspection
   dates). Jobs by industry and establishments agree with BLS QCEW, including its "Unknown or undefined" area; the jumps in degrees and college enrollment are
