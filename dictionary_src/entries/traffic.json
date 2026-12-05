@@ -460,7 +460,7 @@
   "definition": "commute_roads.geojson: one line per run of road with the same rounded figure and 100 workers or more, with v (workers on their way to work on a weekday, both directions added, two significant digits), lo and hi (the range of the two models) and c (class: 1 fewer than 500, 2 500-1,000, 3 1,000-2,500, 4 2,500-5,000, 5 5,000-10,000, 6 10,000 or more). commute_roads_municipios.json: for each municipio, the lines of its residents' trips (home) and of its workers' trips (work) with 50 workers or more, its four counts of workers and its eight largest flows each way.",
   "geography": "13,420 road lines for the island; for each of the 78 municipios, the lines of its own residents and workers",
   "coverage": {
-   "timeline": "window",
+   "timeline": "five-year window",
    "first": 2020,
    "last": 2020,
    "frequency": "The commuting flows of ACS 2016-2020 on the roads and business places of 2026 (refresh unit commute_roads)"
