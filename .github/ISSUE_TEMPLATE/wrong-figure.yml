@@ -1,0 +1,38 @@
+name: Report a wrong figure / Reportar una cifra incorrecta
+description: A figure on the PR Data Observatory that differs from its source. / Una cifra del Observatorio de Datos de PR que difiere de su fuente.
+title: "Wrong figure: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking a figure. A person compares it with its source and answers here. If it is wrong, it is fixed and added to the public list of corrections (Data management page, "Data checks").
+        **This report is public.** Do not include personal information.
+
+        Gracias por verificar una cifra. Una persona la compara con su fuente y contesta aquí. Si está mal, se corrige y se añade a la lista pública de correcciones (página Gestión de datos, "Verificaciones de datos").
+        **Este reporte es público.** No incluya información personal.
+  - type: input
+    id: page
+    attributes:
+      label: Page / Página
+      description: The address of the page or map view where you saw the figure. It is filled in when you come from the observatory. / La dirección de la página o vista del mapa donde vio la cifra. Se llena sola cuando viene del observatorio.
+    validations:
+      required: true
+  - type: textarea
+    id: figure
+    attributes:
+      label: What the observatory shows / Lo que muestra el observatorio
+      description: The figure, the place and the year or period. / La cifra, el lugar y el año o período.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What the source says / Lo que dice la fuente
+      description: The figure the source gives, with a link to the exact page, table or file if you have it. / La cifra que da la fuente, con un enlace a la página, tabla o archivo exacto si lo tiene.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / Algo más
+      description: Optional. / Opcional.

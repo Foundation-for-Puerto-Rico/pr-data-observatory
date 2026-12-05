@@ -22,6 +22,7 @@ if (typeof L === 'undefined' || !L.markerClusterGroup) {
 const PR_BOUNDS = [[17.86, -67.3], [18.52, -65.2]];
 const embedded = window.self !== window.top;   // inside an iframe the wheel must scroll the host page until the visitor clicks the map
 const map = L.map('map', { zoomControl: false, preferCanvas: true, scrollWheelZoom: !embedded, maxZoom: 19 });   // maxZoom: the zoom the old raster base map allowed (the clusters need one)
+map.on('popupopen', (e) => addReport(e.popup.getElement()));   // every pop-up ends with "Report a wrong figure" (decision 122, step 5)
 if (embedded) { map.on('focus', () => map.scrollWheelZoom.enable()); map.on('blur', () => map.scrollWheelZoom.disable()); }
 map.fitBounds(PR_BOUNDS, { animate: false });
 const viewKey = () => { const c = map.getCenter(); return c.lat.toFixed(4) + ',' + c.lng.toFixed(4) + ',' + map.getZoom(); };

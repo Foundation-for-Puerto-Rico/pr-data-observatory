@@ -46,7 +46,7 @@
     return `<section class="block ka-foot" id="kaFoot" data-t="skip"><h2><span class="ms-icon" aria-hidden="true">lightbulb</span>${esc(T('Related and data'))}</h2>` +
       (rel.length ? `<p class="ka-foot-h">${esc(T('Related'))}</p><ul class="ka-foot-list">${rel.map(r => `<li><a href="${esc(r.page)}"><span class="ms-icon" aria-hidden="true">${esc(r.icon)}</span>${esc(title(r))}</a></li>`).join('')}</ul>` : '') +
       (data.length ? `<p class="ka-foot-h">${esc(T('Data used on this page'))}</p><ul class="ka-foot-list">${data.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
-      `<p class="ka-foot-links"><a href="data-management.html">${esc(T('All published files, with their sources and licenses'))}</a>${it.cite ? `<a href="${esc(it.cite)}">${esc(T('How to cite this page'))}</a>` : ''}</p></section>`;
+      `<p class="ka-foot-links"><a href="data-management.html">${esc(T('All published files, with their sources and licenses'))}</a>${it.cite ? `<a href="${esc(it.cite)}">${esc(T('How to cite this page'))}</a>` : ''}${typeof reportLink === 'function' ? reportLink(title(a)) : ''}</p></section>`;
   }
 
   /** Puts the foot at the end of main.page (once) and fills any menu already open. */
