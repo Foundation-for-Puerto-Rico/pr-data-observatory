@@ -1,0 +1,67 @@
+[
+ {
+  "kind": "layer",
+  "value_type": "geometry",
+  "unit": "polygons (longitude and latitude, WGS 84)",
+  "added": "2026-12-04",
+  "id": "hazards.shaking_layer",
+  "name": "Shaking of the strongest earthquakes (map layer)",
+  "domain": "hazards",
+  "domains": [
+   "hazards"
+  ],
+  "group": "Earthquakes",
+  "plain": "How hard the ground shook in each place during the earthquakes of magnitude 5 or more around Puerto Rico that have a USGS ShakeMap, from 1918 to 2020: one earthquake at a time, by intensity.",
+  "definition": "shakemap.geojson: for each earthquake of magnitude 5 or more between 17.4 and 19.0 N and 68.4 and 64.9 W with a USGS ShakeMap (21 on 2026-12-04: 18 from 2010 to 2020, and the 1918, 1920 and 1943 earthquakes from the ShakeMap Atlas), the areas of each Modified Mercalli intensity from IV up. Each polygon has e (USGS's event id) and c (the intensity, 4 to 9; 9 is IX or more). The file's events list gives each earthquake's magnitude, date, strongest intensity and whether its map is from the Atlas.",
+  "geography": "Areas on land and offshore, one earthquake at a time",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 1918,
+   "last": 2020,
+   "frequency": "A ShakeMap is made minutes after a strong earthquake; the file is rebuilt with refresh unit environment."
+  },
+  "method": "shakemap.py reads the list of earthquakes with a ShakeMap from ComCat (no key) and, for each, the preferred ShakeMap's intensity contours and grid. The contours at 3.5, 4.5 ... 8.5 and the grid's edge are turned into polygons; a polygon between two contours takes the intensity between them, and one beside a single contour takes the side the grid's value is on. Bands are simplified to about 400 m.",
+  "sources": [
+   "usgs_shakemap"
+  ],
+  "source_detail": "ShakeMap products: cont_mmi.json (contours; cont_mi.json for ShakeMap 3) and coverage_mmi_medium_res.covjson (grid; grid.xml for ShakeMap 3)",
+  "how_to_read": "Switch the layer on in the Layers tab of the 2D map or the 3D view (Hazards), then choose an earthquake under it; the first is the magnitude 6.4 of January 7, 2020. Each color is an intensity of the Modified Mercalli scale, from IV (light) to IX or more (violent). Click a band for its intensity and a link to the ShakeMap at USGS.",
+  "caveats": [
+   "Intensity is an estimate from seismic stations, people's reports and a model; it is more certain near stations.",
+   "The 1918, 1920 and 1943 maps were rebuilt by USGS from historical accounts and a model (ShakeMap Atlas).",
+   "Intensity below IV is not drawn.",
+   "A past earthquake's shaking is not a forecast of the next one's."
+  ],
+  "see_also": [
+   "hazards.earthquakes_layer",
+   "environment.quakes_m4"
+  ],
+  "where": {
+   "files": [
+    "shakemap.geojson:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Shaking of the strongest earthquakes",
+     "href": "index.html#l=shaking"
+    },
+    {
+     "label": "3D view, Layers tab: Shaking of the strongest earthquakes",
+     "href": "3d.html"
+    }
+   ]
+  },
+  "ask": {
+   "en": [
+    "earthquake shaking",
+    "shakemap",
+    "shaking intensity"
+   ],
+   "es": [
+    "sacudida de los sismos",
+    "intensidad sísmica",
+    "shakemap"
+   ]
+  }
+ }
+]

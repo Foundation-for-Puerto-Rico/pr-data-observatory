@@ -69,6 +69,8 @@ import power_plants
 import power_lines
 import energy_series
 import energy_municipios
+import earthquakes
+import shakemap
 import environment_series
 import gateway_series
 import facilities
@@ -637,7 +639,7 @@ def main():
             p["hub_400m"] = True
     print("Time series")
     trips = trip_paths.trip_doc("weekday (typical Wednesday service)", net["trips"]["wk"], net["trip_paths"]["wk"])   # vehicles follow the route lines
-    storms = load_hurricanes(CACHE, args.refresh)
+    storms = load_hurricanes(CACHE, args.refresh, shore)   # distances to the land of every island (the shoreline outlines above)
     pop2010 = load_population_2010(CACHE, args.refresh)
     geoid_by_name = {}
     for ft in census["features"]:
@@ -779,6 +781,8 @@ def main():
     energy_series.build(args.refresh)   # the Energy in Puerto Rico page: LUMA filings at the Energy Bureau, EIA-861M, plants, lines and floods (docs/energy.md)
     energy_municipios.build(args.refresh)   # energy by municipio and barrio for Explore and the profiles: batteries, sales, smart meters (LUMA) and electricity bills (ACS B25132) (docs/energy.md)
     environment_series.build(args.refresh)    # hazard loss, resilience, landslides, wetlands and earthquakes by municipio (FEMA NRI, Census CRE, USGS, USFWS NWI; docs/environment.md)
+    earthquakes.build(args.refresh)    # every earthquake of magnitude 2.5 or more since 2000 as a map layer (USGS ComCat; the map adds the last 30 days live; docs/earthquakes.md)
+    shakemap.main(['--refresh'] if args.refresh else [])    # the shaking of the earthquakes of magnitude 5 or more with a ShakeMap, as a map layer (USGS ShakeMap; docs/shakemap.md)
     gateway_series.build(args.refresh)   # air and ferry passengers by municipio (BTS T-100, FAA, BTS ferry census; needs transport.json, written above; docs/infrastructure.md)
     facilities.build(tuple(facilities.FILES) if args.refresh else ())   # public housing (HUD), fire stations (USGS), police stations (OpenStreetMap) and public libraries (USAC): points and counts by municipio (needs municipios.geojson; docs/facilities.md)
     river_gauges.build(args.refresh)   # river flow (USGS Water Data): the stream gauges reporting now, their last 120 days and the usual flow of each week; the page reads the latest live (needs municipios.geojson; docs/facilities.md)

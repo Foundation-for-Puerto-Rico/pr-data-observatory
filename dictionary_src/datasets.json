@@ -6984,6 +6984,64 @@
    "note": "26 public stations open or temporarily unavailable on 2026-11-14: ports by level (DC fast, Level 2, Level 1), network, connectors, status, date last confirmed. Telephone and address not kept. Built by transport_inventories.py."
   },
   {
+   "id": "earthquakes",
+   "file": "earthquakes.geojson",
+   "title": {
+    "en": "Earthquakes of magnitude 2.5 or more around Puerto Rico since 2000 (USGS ComCat, map layer)",
+    "es": "Sismos de magnitud 2.5 o más alrededor de Puerto Rico desde 2000 (USGS ComCat, capa del mapa)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "id (USGS event id)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2000,
+    "last": 2026
+   },
+   "tier": "medium",
+   "domains": [
+    "hazards"
+   ],
+   "sources": [
+    "usgs_comcat"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The map's Earthquakes layer, 2D and 3D (earthquakes.py; HANDOFF decision 121). One point per earthquake of magnitude 2.5 or more since 2000 in the box of environment_series.py, from USGS's ComCat, which carries the Puerto Rico Seismic Network's locations. The map asks USGS for the last 30 days when the layer is switched on and adds them. mu: the municipio that holds the epicenter or, offshore, the nearest within 25 km, as hazard_series.json counts them."
+  },
+  {
+   "id": "shakemap",
+   "file": "shakemap.geojson",
+   "title": {
+    "en": "Shaking of the earthquakes of magnitude 5 or more around Puerto Rico (USGS ShakeMap, map layer)",
+    "es": "Sacudida de los sismos de magnitud 5 o más alrededor de Puerto Rico (USGS ShakeMap, capa del mapa)"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "e (USGS event id) and c (intensity)"
+   },
+   "time": {
+    "type": "event",
+    "first": 1918,
+    "last": 2020
+   },
+   "tier": "medium",
+   "domains": [
+    "hazards"
+   ],
+   "sources": [
+    "usgs_shakemap"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "note": "The map's Shaking layer, 2D and 3D (shakemap.py; HANDOFF decision 121). For each earthquake of magnitude 5 or more in the box of environment_series.py with a USGS ShakeMap (21 on 2026-12-04, 1918 to 2020), the areas of each Modified Mercalli intensity from IV up, built from the ShakeMap's contours and grid."
+  },
+  {
    "id": "publicos",
    "file": "publicos.geojson",
    "title": {

@@ -65,6 +65,8 @@
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
+      { id: 'lyQuakes', domain: 'hazards', key: 'quakes', en: 'Earthquakes', es: 'Sismos', src: 'USGS', views: B },
+      { id: 'lyShaking', domain: 'hazards', key: 'shaking', en: 'Shaking of the strongest earthquakes', es: 'Sacudida de los sismos más fuertes', src: 'USGS', views: B },
     ] },
     { id: 'infrastructure', en: 'Infrastructure and mobility', es: 'Infraestructura y movilidad', icon: 'commute', rows: [
       { head: { en: 'Communications', es: 'Comunicaciones' } },

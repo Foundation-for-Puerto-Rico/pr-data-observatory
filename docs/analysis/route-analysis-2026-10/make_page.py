@@ -370,7 +370,7 @@ def main():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/route_analysis.js?v=7"></script>
-<script src="js/chatboot.js?v=69"></script>
+<script src="js/chatboot.js?v=71"></script>
 </body>
 </html>
 """

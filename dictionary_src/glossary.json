@@ -14947,5 +14947,127 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "magnitude",
+  "term": "Magnitude",
+  "term_es": "Magnitud",
+  "plain": "A number for the size of an earthquake, from the motion seismographs record. Each whole step is about ten times the motion; it is one number for the earthquake, not the shaking at a place.",
+  "plain_es": "Un número para el tamaño de un sismo, a partir del movimiento que registran los sismógrafos. Cada paso entero es unas diez veces el movimiento; es un número para el sismo, no la sacudida en un lugar.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Magnitude)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "magnitude"
+   ],
+   "es": [
+    "magnitud"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "epicenter",
+  "term": "Epicenter",
+  "term_es": "Epicentro",
+  "plain": "The point on the earth's surface right above the place underground where an earthquake begins.",
+  "plain_es": "El punto de la superficie de la Tierra justo encima del lugar bajo tierra donde comienza un sismo.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Epicenter)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "epicenter",
+    "epicenters"
+   ],
+   "es": [
+    "epicentro",
+    "epicentros"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "focal-depth",
+  "term": "Focal depth",
+  "term_es": "Profundidad focal",
+  "plain": "How deep below the surface an earthquake begins (its hypocenter), in kilometers. A deeper earthquake is usually felt less at the surface.",
+  "plain_es": "A qué profundidad bajo la superficie comienza un sismo (su hipocentro), en kilómetros. Un sismo más profundo suele sentirse menos en la superficie.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Focal depth)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "focal depth",
+    "km deep"
+   ],
+   "es": [
+    "profundidad focal",
+    "km de profundidad"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "modified-mercalli-intensity",
+  "term": "Modified Mercalli Intensity",
+  "term_es": "Intensidad de Mercalli Modificada",
+  "plain": "A scale, in Roman numerals from I to XII, for how hard an earthquake shook one place, judged by its effects on people, buildings and the land. One earthquake has one magnitude but a different intensity in each place.",
+  "plain_es": "Una escala, en números romanos del I al XII, de qué tan fuerte sacudió un sismo un lugar, según sus efectos en las personas, los edificios y el terreno. Un sismo tiene una sola magnitud, pero una intensidad distinta en cada lugar.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, The Modified Mercalli Intensity Scale",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "Modified Mercalli",
+    "shaking intensity"
+   ],
+   "es": [
+    "Mercalli Modificada",
+    "intensidad de la sacudida"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "shakemap",
+  "term": "ShakeMap",
+  "term_es": "ShakeMap",
+  "plain": "USGS's map of the shaking of an earthquake, made minutes after it from seismic station recordings, people's reports and a model of how shaking fades with distance and changes with the ground.",
+  "plain_es": "El mapa del USGS de la sacudida de un sismo, hecho minutos después a partir de los registros de las estaciones sísmicas, los reportes de la gente y un modelo de cómo la sacudida se debilita con la distancia y cambia con el terreno.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, ShakeMap",
+   "url": "https://earthquake.usgs.gov/data/shakemap/",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "ShakeMap",
+    "ShakeMaps"
+   ],
+   "es": [
+    "ShakeMap"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
  }
 ]

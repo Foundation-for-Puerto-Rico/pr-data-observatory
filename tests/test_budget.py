@@ -136,7 +136,7 @@ class Routes(unittest.TestCase):
         html = (SITE / "3d.html").read_text(encoding="utf-8")
         js = (SITE / "js" / "twin3d.js").read_text(encoding="utf-8")
         files = re.findall(r"file: '([\w.]+)'", (SITE / "js" / "core" / "facilities.js").read_text(encoding="utf-8")) + ["barrios.geojson", "population_blocks.json"]
-        self.assertEqual(len(files), 28)   # public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9)
+        self.assertEqual(len(files), 30)   # public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121)
         start = js[js.index("async function start()"):]
         for f in files:
             self.assertIn(f, r["on_use"])
@@ -146,7 +146,7 @@ class Routes(unittest.TestCase):
             self.assertNotIn(s, html, "the facility layers' scripts load on first use")
             self.assertIn(f"addJs('js/{s}?v=", js)
         self.assertRegex(html, r'<input type="checkbox" id="lyMuni">', "Límites is off when the view opens, as on the 2D map (2026-11-13)")
-        for i in ("lyBarrios", "lyStops", "lyTaxi", "walkRings", "lyOz", "lyPubHousing", "lyLihtc", "lyReservoirs", "lyBroadband", "lyRivers", "lyGroundwater", "lyRain", "lyFire", "lyPolice", "lyTownhalls", "lyLibraries", "lySchools", "lyHistoric", "lyDumping", "lyFprRoutes", "lyPublicos", "lyLinks", "lyTraffic", "lyBridges", "lyAirports", "lyFerries", "lyEvCharge", "lyGaps", "lyXfer"):
+        for i in ("lyBarrios", "lyStops", "lyTaxi", "walkRings", "lyOz", "lyPubHousing", "lyLihtc", "lyReservoirs", "lyBroadband", "lyRivers", "lyGroundwater", "lyRain", "lyFire", "lyPolice", "lyTownhalls", "lyLibraries", "lySchools", "lyHistoric", "lyDumping", "lyFprRoutes", "lyPublicos", "lyLinks", "lyTraffic", "lyBridges", "lyAirports", "lyFerries", "lyEvCharge", "lyQuakes", "lyShaking", "lyGaps", "lyXfer"):
             self.assertRegex(html, rf'<input type="checkbox" id="{i}">', f"{i} starts switched off")
         for i in ("lyTerrain", "lyBuildings", "lyRoutes", "lyTrips"):
             self.assertRegex(html, rf'<input type="checkbox" id="{i}" checked>', f"{i} starts switched on")

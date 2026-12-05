@@ -6,12 +6,12 @@
    homes and haciendas, libraries whose point is in another town) is in each file's notes, never in its features.
 
      LAYERS[k]          { id (the switch), file, color, icon, label, source, attribution, line?, area? } for k in pubhousing, lihtc, fire, police, townhalls, libraries,
-                        historic, reservoirs, rivers, groundwater, rain, dumping, fprroutes, publicos, links, traffic, bridges, airports, ferries, evcharge, broadband, oz, plants, powerlines; line: the file holds lines (FPR's traced routes, the público routes of the 2020 list, the simulated connections between municipios), drawn as lines, not circles, in one color or by class and width (lineStyle);
+                        historic, reservoirs, rivers, groundwater, rain, dumping, fprroutes, publicos, links, traffic, bridges, airports, ferries, evcharge, broadband, oz, plants, powerlines, quakes, shaking; line: the file holds lines (FPR's traced routes, the público routes of the 2020 list, the simulated connections between municipios), drawn as lines, not circles, in one color or by class and width (lineStyle);
                         area: the file holds polygons filled by one property in classes ({ prop, breaks, colors, labels?, title? }: broadband, the FCC's H3 hexagons;
                         oz, the Opportunity Zones 2.0, rural or not), with a legend; labels: the classes' names when they are kinds, not ranges of a number
                         sized: points whose circle AREA is in proportion to a number and whose color is a category ({ prop, cat, k, min, cats, colors, labels, sizes, unit, title,
                         hollow }: plants, EIA's power plants by MW and main technology; bridges, FHWA's bridges by daily traffic and condition; evcharge, the charging
-                        stations by ports); r instead of k: one radius for all (airports); hollow { prop, value, label, fill }: those features are drawn hollow, dashed in 2D
+                        stations by ports); r instead of k: one radius for all (airports); rOf(p): a radius of its own (quakes, by magnitude); dflt: the category of a feature without one; hollow { prop, value, label, fill }: those features are drawn hollow, dashed in 2D
                         (a planned plant, a closed bridge, a station temporarily unavailable)
      areaClass(k, v)    the class (0..colors.length - 1) of a value of an area layer, -1 when there is none; legendHtml(k, d): its legend (area and sized layers), under the layer's note
      sizedStyle(k, p)   a sized layer's circle for a feature: { r (px), color, planned }; both renderers draw it the same way
@@ -125,6 +125,21 @@
       line: { prop: 'kv', colors: { 230: '#4a1486', 115: '#7b6bb5', 38: '#a39fc9' }, widths: { 230: 3.4, 115: 2.2, 38: 1.3 }, order: ['230', '115', '38'], dashProp: 'cable', under: 'fac-plants',
         labels: { 230: TK('230 kV'), 115: TK('115 kV'), 38: TK('38 kV (about half mapped)') }, title: TK('Transmission lines by voltage') },
       source: TK('© OpenStreetMap contributors, ODbL: power lines and cables of 230, 115 and 38 kV, data of {date}, simplified to about 100 m'), attribution: TK('Transmission lines © OpenStreetMap contributors (ODbL)') },
+    quakes: { id: 'lyQuakes', file: 'earthquakes.geojson', color: '#d7191c', icon: 'earthquake', label: TK('Earthquakes'),
+      // earthquakes.py (decision 121): magnitude 2.5 or more since 2000; the last 30 days read live from USGS before the layer is drawn (GAUGE.quakes.first).
+      // Color by when, from ColorBrewer RdYlBu (red, orange, blue stay apart for color-blind readers); radius by magnitude, 1.5 px at 2.5 to about 14 px at 6.4
+      sized: { prop: 'm', cat: 'w', dflt: 'old', rOf: (p) => 1.5 + 2.2 * Math.pow(Math.max(0, (+p.m || 0) - 2.5), 1.25), cats: ['new', 'seq', 'old'], colors: { new: '#d7191c', seq: '#fdae61', old: '#4575b4' },
+        labels: { new: TK('In the last 30 days'), seq: TK('The 2019-2020 southwest sequence'), old: TK('Other years since 2000') }, sizes: [3, 4, 5, 6], unit: TK('magnitude, by circle size'),
+        title: TK('Earthquakes by when they happened; circle size by magnitude') },
+      source: TK('USGS ComCat earthquake catalog, with the locations of the Puerto Rico Seismic Network: magnitude 2.5 or more since 2000, to {date}'), attribution: TK('Earthquakes: USGS ComCat, Puerto Rico Seismic Network') },
+    shaking: { id: 'lyShaking', file: 'shakemap.geojson', color: '#ffc600', icon: 'earthquake', label: TK('Shaking of the strongest earthquakes'),
+      // shakemap.py (decision 121): USGS ShakeMap intensity in bands of the Modified Mercalli scale for each earthquake of magnitude 5 or more with a ShakeMap;
+      // area.events: the file holds several earthquakes (property e) and the legend's picker draws one (d.events; the first choice is d.notes.default).
+      // The colors are USGS's own for intensity IV to IX, the scale readers know from its maps.
+      area: { events: true, pick: null, prop: 'c', breaks: [5, 6, 7, 8, 9], colors: ['#80ffff', '#7cff90', '#ffff00', '#ffc600', '#ff9100', '#fd0000'],
+        labels: [TK('IV, light'), TK('V, moderate'), TK('VI, strong'), TK('VII, very strong'), TK('VIII, severe'), TK('IX or more, violent')], title: TK('Shaking intensity (Modified Mercalli)'),
+        felt: [TK('Light shaking'), TK('Moderate shaking'), TK('Strong shaking'), TK('Very strong shaking'), TK('Severe shaking'), TK('Violent shaking')] },
+      source: TK('USGS ShakeMap: the shaking estimated from recordings and a model; the 1918, 1920 and 1943 earthquakes from USGS\'s ShakeMap Atlas, rebuilt from historical reports'), attribution: TK('Shaking: USGS ShakeMap') },
   };
   const TYPES = [TK('Public housing development'), TK('Scattered-site public housing'), TK('Low-Income Housing Tax Credit project'),TK('Fire or EMS station'), TK('Municipal police'), TK('State police (Puerto Rico Police Bureau)'),
     TK('Police (agency not stated)'), TK('Main library'), TK('Library or branch'), TK('Library kiosk'), TK('Bookmobile'),
@@ -160,6 +175,8 @@
     fac_schools: [TK('Public schools'), TK('The public schools that were open in the newest school year of the National Center for Education Statistics\' directory (Common Core of Data), at the point NCES publishes, with their students and grades. The names are as NCES writes them, in capitals and without accents. The pop-up also says whether the school stands in FEMA\'s 1% flood area, in NOAA\'s 3 ft sea level rise area or on land the USGS rates highly susceptible to landslides: where the building stands, not that harm will come to it. Private schools are not in this directory.')],
     fac_airports: [TK('Airports and heliports'), TK('The airports open to the public and the heliports owned by a public body (hospitals, health centers, the water utility, the Army), as the Federal Aviation Administration lists them every 28 days. Dark blue: the three airports certificated for airline service (San Juan, Aguadilla and Ponce). Private airports, heliports and seaplane bases owned by private parties are counted in the note but not drawn or named: some are at private homes. The pop-up gives the FAA identifier, who owns and may use the facility, the elevation and whether it has a control tower.')],
     fac_ferries: [TK('Ferry routes and passengers'), TK('The ferry routes of Puerto Rico in the Bureau of Transportation Statistics\' National Census of Ferry Operators: San Juan to Cataño, and Ceiba to Vieques and to Culebra. The line is wider where more passengers travel; the count adds both directions over the census\'s data year (2024), so it shows a year of service, not today\'s timetable. The pop-up gives the passengers, vehicles, trips a year and the time of a crossing. The timetabled ferry trips of today are on the Transit routes layer.')],
+    fac_shaking: [TK('Shaking of the strongest earthquakes'), TK('How hard the ground shook in each place, for the earthquakes of magnitude 5 or more around Puerto Rico that have a USGS ShakeMap, from 1918. Choose an earthquake under the layer. The colors are the intensity on the Modified Mercalli scale, from IV (light: felt indoors by many, dishes rattle) to IX or more (violent: heavy damage). ShakeMap combines the recordings of seismic stations and people\'s reports with a model of how shaking fades with distance and changes with the ground, so a band is an estimate, more certain near stations. The 1918, 1920 and 1943 earthquakes are from USGS\'s ShakeMap Atlas, rebuilt from historical accounts and a model. Intensity below IV is not drawn. This is not a forecast of future shaking.')],
+    fac_quakes: [TK('Earthquakes'), TK('Every earthquake of magnitude 2.5 or more since 2000 within about 100 km of Puerto Rico, from the US Geological Survey\'s catalog, which carries the locations of the Puerto Rico Seismic Network. When you switch the layer on, your browser asks USGS for the earthquakes of the last 30 days (nothing you typed is sent), drawn in red. Orange: the southwest sequence of December 2019 to 2020, with the magnitude 6.4 of January 7, 2020. Each circle is the epicenter; a larger circle is a larger magnitude. Magnitude measures the size of the earthquake, not the shaking at a place: a deep or distant earthquake can be felt little. Most earthquakes of magnitude 2.5 to 3.5 are felt little or not at all. The pop-up gives the magnitude, the depth, the date and time, the municipio that holds the epicenter or, offshore, the nearest within 25 km, and a link to the event\'s page at USGS. Magnitudes and locations can be revised for days after an earthquake. This is not a warning: for alerts follow the Puerto Rico Seismic Network and the National Weather Service.')],
     fac_evcharge: [TK('Public EV charging stations'), TK('The public electric vehicle charging stations in the US Department of Energy\'s Alternative Fuels Data Center, which networks and owners update and the Department confirms. The area of each circle is in proportion to the charging ports; green: the station has DC fast charging, blue: Level 2 only (several hours for a full charge). A hollow circle is a station reported temporarily unavailable. Private chargers at homes and workplaces are not in this list. The Taxi stands and EV charging layer shows the chargers volunteers mapped in OpenStreetMap, which can differ.')],
   };
   const meta = (s) => `<div class="meta">${esc(s)}</div>`;
@@ -179,13 +196,15 @@
   // every reservoir's latest reading in one request (keyless; made by the visitor's browser), at most once every ten minutes; on failure the file's levels stand
   // GAUGE[k]: the USGS parameter the layer reads live and what turns its unit into the file's (reservoirs: meters already; rivers: cubic feet per second to m³/s; groundwater: feet below the ground to meters)
   // more: the other readings some gauges of the layer report, each asked only for the gauges that have it in the file ([parameter, the file's key, the factor])
-  const GAUGE = { reservoirs: { code: '72376', k: 1 }, rivers: { code: '00060', k: 0.0283168, more: [['00065', 'stage', 0.3048], ['00010', 'temp', 1]] }, groundwater: { code: '72019', k: 0.3048 }, rain: { code: '00045', k: 25.4, sum: true }, airports: { file: 'data/air_airports.json' } };   // sum: no single reading means much, so liveRain adds them up; file: not a gauge, a small file read when the layer is shown (the airports' passengers of the last 12 months, air_travel.py, decision 120)
+  const GAUGE = { reservoirs: { code: '72376', k: 1 }, rivers: { code: '00060', k: 0.0283168, more: [['00065', 'stage', 0.3048], ['00010', 'temp', 1]] }, groundwater: { code: '72019', k: 0.3048 }, rain: { code: '00045', k: 25.4, sum: true }, airports: { file: 'data/air_airports.json' }, quakes: { quakes: true, first: true } };   // sum: no single reading means much, so liveRain adds them up; file: not a gauge, a small file read when the layer is shown (the airports' passengers of the last 12 months, air_travel.py, decision 120);
+  // first: read before the layer is drawn, because it adds points (the earthquakes of the last 30 days, decision 121); the renderers then draw the file with them
   let AIR = null;   // data/air_airports.json once read: { from, latest, airports: { FAA code: [in, out, within Puerto Rico, in and out the 12 months before] } }
   async function live(k, d) {
     const g = GAUGE[k];
     if (!g || (d.liveAt && Date.now() - d.liveAt < 6e5)) return;
     if (g.file) { if (!AIR) try { const r = await fetch(g.file); if (r.ok) AIR = await r.json(); } catch { /* the pop-up goes without the passengers */ } d.liveAt = Date.now(); return; }
     if (g.sum) return liveRain(d, g);
+    if (g.quakes) return liveQuakes(d);
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = ctl && setTimeout(() => ctl.abort(), 10000);
     const read = async (code, feats) => {   // {gauge: its latest reading of the parameter}
       const r = await fetch(`${LIVE}?f=json&parameter_code=${code}&limit=200&skipGeometry=true&properties=monitoring_location_id,time,value&monitoring_location_id=${feats.map(f => f.properties.usgs).join(',')}`, ctl ? { signal: ctl.signal } : {});
@@ -231,6 +250,41 @@
         for (const f of j.features || []) { const x = f.properties, p = by[x.monitoring_location_id]; if (p && x.value != null && isFinite(+x.value)) (p.liveDays = p.liveDays || {})[String(x.time).slice(0, 10)] = +x.value * g.k; }
       } catch { /* the file's days stand */ }
     } catch { d.liveFailed = true; } finally { if (timer) clearTimeout(timer); }
+  }
+  // Earthquakes (earthquakes.py): the last 30 days of USGS's catalog in the box of the file, magnitude 2.5 or more, in one request (keyless; made by the visitor's
+  // browser; at most every ten minutes). A new event is added; one already in the file takes the catalog's newest magnitude and depth. Every event of the last
+  // 30 days, live or in the file, is marked new (w). On failure the file stands, and its last 30 days are still marked.
+  const QUAKES = 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&eventtype=earthquake&minmagnitude=2.5&minlatitude=17.4&maxlatitude=19&minlongitude=-68.4&maxlongitude=-64.9&orderby=time&limit=2000';
+  async function liveQuakes(d) {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = ctl && setTimeout(() => ctl.abort(), 10000);
+    const since = Date.now() - 30 * 864e5, r1 = (v) => Math.round(v * 10) / 10;
+    try {
+      const r = await fetch(`${QUAKES}&starttime=${new Date(since).toISOString().slice(0, 19)}`, ctl ? { signal: ctl.signal } : {});
+      if (!r.ok) throw new Error('USGS ' + r.status);
+      const by = new Map(d.features.map(f => [f.properties.id, f.properties]));
+      let added = 0;
+      for (const f of (await r.json()).features || []) {
+        const p = f.properties || {}, c = f.geometry && f.geometry.coordinates;
+        if (!c || p.mag == null || !isFinite(+p.mag)) continue;
+        const q = { m: r1(+p.mag), mt: p.magType || '', d: c[2] != null && isFinite(+c[2]) ? r1(+c[2]) : null, live: 1 };
+        const old = by.get(f.id);
+        if (old) Object.assign(old, q);
+        else { d.features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [Math.round(c[0] * 1e3) / 1e3, Math.round(c[1] * 1e3) / 1e3] }, properties: { id: f.id, ...q, t: new Date(p.time).toISOString().slice(0, 16) + 'Z', mu: null } }); added++; }
+      }
+      d.liveAt = Date.now(); d.liveFailed = false; d.liveAdded = added;
+    } catch { d.liveFailed = true; } finally { if (timer) clearTimeout(timer); }
+    for (const f of d.features) if (Date.parse(f.properties.t) >= since) f.properties.w = 'new';
+    d.features.sort((a, b) => b.properties.m - a.properties.m);   // largest first, drawn underneath
+  }
+  function quakePopup(p, d) {
+    const es = dep('text').lang() === 'es', at = new Date(p.t).toLocaleString(es ? 'es-PR' : 'en-US', { timeZone: 'America/Puerto_Rico', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    return `<div class="pop"><h4>${ic('quakes')}${esc(T('Magnitude {m} earthquake', { m: num(p.m, 1) }))}</h4>`
+      + meta(T('{t}, Puerto Rico time', { t: at }))
+      + (p.d != null ? meta(T('{d} km deep', { d: num(p.d, p.d < 10 ? 1 : 0) })) : '')
+      + meta(p.mu ? T('Municipio: {m}', { m: p.mu }) : p.live ? T('Read live from USGS: not placed in a municipio') : T('More than 25 km from the coast of any municipio'))
+      + (p.w === 'seq' ? meta(T('Part of the 2019-2020 southwest sequence')) : '')
+      + `<div class="meta"><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(T('The event at USGS'))}</a></div>`
+      + `<div class="src">${esc(T(LAYERS.quakes.source, { date: d.vintage || '—' }))}</div></div>`;
   }
   // three bands, at the 10th and 90th percentiles: a finer cut flagged centimeters where a reservoir is usually kept full (its middle half can be 10 cm wide)
   const usual = (lvl, q) => q.p10 == null ? null : lvl < q.p10 ? TK('Lower than usual for this time of year') : lvl <= q.p90 ? TK('Usual for this time of year') : TK('Higher than usual for this time of year');
@@ -368,6 +422,16 @@
 
   // ── Broadband gaps (broadband.py): an H3 hexagon's locations and shares; no address, no provider ──
   /** The measure an area layer is shaded by: its one `area`, or the one its picker chose (area.measures[area.pick], the hexagon grid). */
+  /** The earthquake an area layer with events draws (area.events, the shaking): the one the picker chose, else the file's first choice; null for other layers. */
+  function areaEvent(k, d) {
+    const a = LAYERS[k].area; if (!a || !a.events || !d || !d.events) return null;
+    const i = a.pick != null ? a.pick : Math.max(0, d.events.findIndex(e => e.id === (d.notes || {}).default));
+    return d.events[i] ? d.events[i].id : null;
+  }
+  const areaKeep = (k, p, d) => { const e = areaEvent(k, d); return e == null || p.e === e; };   // Leaflet's filter
+  const areaFilter = (k, d) => { const e = areaEvent(k, d); return e == null ? null : ['==', ['get', 'e'], e]; };   // MapLibre's
+  const oldQuake = (e) => !!e.a && e.t < '1950';   // the Atlas rebuilt these from historical reports; its newer maps use recordings
+  const quakeLabel = (e) => T(oldQuake(e) ? TK('Magnitude {m}, {date} (rebuilt from history)') : TK('Magnitude {m}, {date}'), { m: num(e.m, 1), date: e.t });
   function areaSpec(k) { const a = LAYERS[k].area; return a && a.measures ? a.measures[a.pick || 0] : a; }
   function areaClass(k, v) { const a = areaSpec(k); if (!a || v == null || !isFinite(+v)) return -1; let i = 0; while (i < a.breaks.length && +v >= a.breaks[i]) i++; return i; }
   // the look of a line layer: one color and width, or by class and by a number (line: { prop, colors, labels, width: { prop, max, lo, hi }, dash, weight, opacity });
@@ -382,15 +446,17 @@
     const l = LAYERS[k].line;
     if (l && l.colors) return `<div class="fac-legend" role="img" aria-label="${esc(T(l.title))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${(l.order || Object.keys(l.colors)).map(c => `<span style="white-space:nowrap"><i style="display:inline-block;width:16px;height:0;margin-right:4px;vertical-align:3px;border-top:${l.widths ? l.widths[c] : 3}px ${l.dash ? 'dashed' : 'solid'} ${l.colors[c]}"></i>${esc(T(l.labels[c]))}</span>`).join('')}</div>`;
     const a = areaSpec(k); if (!a) return '';
-    const ms = LAYERS[k].area.measures, pick = ms ? `<label style="display:block;margin-top:4px">${esc(T('Shade by'))} <select data-fac-measure="${k}">${ms.map((m, i) => `<option value="${i}"${i === (LAYERS[k].area.pick || 0) ? ' selected' : ''}>${esc(T(m.title))}</option>`).join('')}</select></label>` : '';
+    const ev = LAYERS[k].area.events && d && d.events, cur = ev ? areaEvent(k, d) : null;
+    const ms = LAYERS[k].area.measures, pick = ev ? `<label style="display:block;margin-top:4px">${esc(T('Earthquake shown'))} <select data-fac-measure="${k}">${d.events.map((e, i) => `<option value="${i}"${e.id === cur ? ' selected' : ''}>${esc(quakeLabel(e))}</option>`).join('')}</select></label>` : ms ? `<label style="display:block;margin-top:4px">${esc(T('Shade by'))} <select data-fac-measure="${k}">${ms.map((m, i) => `<option value="${i}"${i === (LAYERS[k].area.pick || 0) ? ' selected' : ''}>${esc(T(m.title))}</option>`).join('')}</select></label>` : '';
     const b = a.breaks, lab = a.labels ? a.labels.map(x => T(x)) : [T('below {a}%', { a: num(b[0]) }), ...b.slice(1).map((x, i) => T('{a}–{b}%', { a: num(b[i]), b: num(x) })), T('{a}% or more', { a: num(b[b.length - 1]) })];
     return pick + `<div class="fac-legend" role="img" aria-label="${esc(a.title ? T(a.title) : T('Share of locations below 100/20 Mbps'))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${a.colors.map((c, i) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #0002;background:${c}"></i>${esc(lab[i])}</span>`).join('')}</div>`;   // inline styles: the pages share twin.css
   }
   function sizedLegend(k, d) {   // the categories the file holds, in the layer's order; circles for a few sizes; the dashed circle of a planned plant
-    const s = LAYERS[k].sized, have = new Set(((d || {}).features || []).map(f => f.properties[s.cat])), cats = s.cats.filter(c => !d || have.has(c));
+    const s = LAYERS[k].sized, have = new Set(((d || {}).features || []).map(f => f.properties[s.cat] || s.dflt)), cats = s.cats.filter(c => !d || have.has(c));
+    const rad = (v) => s.rOf ? s.rOf({ [s.prop]: v }) : Math.max(s.min, s.k * Math.sqrt(v));   // the radius of a size in the legend, as on the map
     const sw = cats.map(c => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #424242;background:${s.colors[c]}"></i>${esc(T(s.labels[c]))}</span>`).join('');
-    const sizes = s.sizes || [], big = s.k * Math.sqrt(sizes[sizes.length - 1] || 0), H = Math.ceil(2 * big + 4);
-    let x = 2; const circ = sizes.map(v => { const r = Math.max(s.min, s.k * Math.sqrt(v)), cx = x + r; x += 2 * r + 34; return `<circle cx="${cx.toFixed(1)}" cy="${(H - 2 - r).toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="#616161"/><text x="${(cx + r + 3).toFixed(1)}" y="${H - 3}" font-size="10" fill="currentColor">${esc(num(v))}</text>`; }).join('');
+    const sizes = s.sizes || [], big = sizes.length ? rad(sizes[sizes.length - 1]) : 0, H = Math.ceil(2 * big + 4);
+    let x = 2; const circ = sizes.map(v => { const r = rad(v), cx = x + r; x += 2 * r + 34; return `<circle cx="${cx.toFixed(1)}" cy="${(H - 2 - r).toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="#616161"/><text x="${(cx + r + 3).toFixed(1)}" y="${H - 3}" font-size="10" fill="currentColor">${esc(num(v))}</text>`; }).join('');
     const h = s.hollow, pr = 6, dash = h ? `<svg width="${2 * pr + 4}" height="${2 * pr + 4}" style="vertical-align:middle" aria-hidden="true"><circle cx="${pr + 2}" cy="${pr + 2}" r="${pr}" fill="${h.fill}" fill-opacity=".25" stroke="#616161" stroke-width="1.5" stroke-dasharray="3 2"/></svg>` : '';
     const foot = [s.unit ? esc(T(s.unit)) : '', h ? `${dash} ${esc(T(h.label))}` : ''].filter(Boolean).join(' · ');
     return `<div class="fac-legend" role="img" aria-label="${esc(T(s.title))}" style="margin-top:4px"><div style="display:flex;flex-wrap:wrap;gap:2px 10px">${sw}</div>`
@@ -427,7 +493,7 @@
   // ── Power plants (power_plants.py): circle area in proportion to capacity, color by main technology; owners are never in the file ──
   const plantMw = (p) => p.mw || p.bat_mw || Object.values(p.plan || {}).reduce((a, b) => a + b, 0);   // a battery-only plant by its batteries, a planned one by what is planned
   // a sized layer's circle: the radius from the number (a plant's MW as plantMw counts it) or one radius (r), the color from the category; planned: drawn hollow (s.hollow)
-  function sizedStyle(k, p) { const s = LAYERS[k].sized, h = s.hollow; return { r: s.r || Math.max(s.min, s.k * Math.sqrt(k === 'plants' ? plantMw(p) : Math.max(0, +p[s.prop] || 0))), color: s.colors[p[s.cat]] || '#9e9e9e', planned: !!h && (p[h.prop] === h.value || (h.also || []).includes(p[h.prop])) }; }
+  function sizedStyle(k, p) { const s = LAYERS[k].sized, h = s.hollow; return { r: s.rOf ? s.rOf(p) : s.r || Math.max(s.min, s.k * Math.sqrt(k === 'plants' ? plantMw(p) : Math.max(0, +p[s.prop] || 0))), color: s.colors[p[s.cat]] || s.colors[s.dflt] || '#9e9e9e', planned: !!h && (p[h.prop] === h.value || (h.also || []).includes(p[h.prop])) }; }
   const techName = (c) => T(LAYERS.plants.sized.labels[c] || c);
   const monthYear = (ym) => !ym ? '—' : new Date(ym + '-15T12:00:00Z').toLocaleDateString(dep('text').lang() === 'es' ? 'es-PR' : 'en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
   const EIA_PLANT = 'https://www.eia.gov/electricity/data/browser/#/plant/';
@@ -453,6 +519,8 @@
     if (k === 'plants') return `${p.name} · ${T('{v} MW', { v: num(plantMw(p), 1) })}`;
     if (k === 'bridges') return p.type === 'Tunnel' ? p.name : `${p.name} · ${T(p.o === 'K' ? STATUS.K : COND[p.c] || TK('Condition not rated'))}`;
     if (k === 'airports') return p.name;
+    if (k === 'quakes') return T('Magnitude {m}, {date}', { m: num(p.m, 1), date: String(p.t).slice(0, 10) });
+    if (k === 'shaking') return p.c >= 9 ? T('Intensity IX or more') : T('Intensity {r}', { r: ROMAN[p.c] || p.c });
     if (k === 'evcharge') return `${p.name} · ${T(p.ports === 1 ? TK('{n} port') : TK('{n} ports'), { n: num(p.ports) })}`;
     if (k === 'powerlines') return T(p.cable ? '{kv} kV cable (underground or submarine)' : '{kv} kV transmission line', { kv: p.kv });
     if (k === 'traffic') return T('{r}: {n} vehicles a day', { r: p.r, n: num(p.a) });
@@ -585,13 +653,26 @@
     return !h ? html : at < 0 ? html.replace(/<\/div>$/, h + '</div>') : html.slice(0, at) + h + html.slice(at);
   };
   const popup = (k, p, d) => withHz(k, popup0(k, p, d), p);
-  const popup0 = (k, p, d) => k === 'hexgrid' ? hexPopup(p, d) : k === 'schools' ? schoolPopup(p, d) : k === 'bridges' ? bridgePopup(p, d) : k === 'airports' ? airportPopup(p, d) : k === 'ferries' ? ferryPopup(p, d) : k === 'evcharge' ? evPopup(p, d) : k === 'powerlines' ? linePopup(p, d) : k === 'traffic' ? trafPopup(p, d) : k === 'links' ? linkPopup(p, d) : k === 'publicos' ? pubPopup(p, d) : k === 'plants' ? plantPopup(p, d) : k === 'broadband' ? bbPopup(p, d) : k === 'oz' ? ozPopup(p, d) : k === 'reservoirs' ? resPopup(p, d) : k === 'rivers' ? rivPopup(p, d) : k === 'groundwater' ? gwPopup(p, d) : k === 'rain' ? rainPopup(p, d) : `<div class="pop"><h4>${ic(k)}${esc(k === 'dumping' && p.name ? T('Near {name}', { name: p.name }) : p.name || (LAYERS[k].line ? T(p.type) : T('No name recorded')))}</h4><div class="meta">${p.name || !LAYERS[k].line ? esc(T(p.type)) + ' · ' : ''}${esc(p.municipio)}</div>${p.listed ? `<div class="meta">${esc(T('Listed: {date}', { date: p.listed }))}</div>` : ''}${k === 'lihtc' && p.units ? `<div class="meta">${esc(T('{units} units, {li} low-income', { units: num(p.units), li: num(p.li_units || 0) }))}${p.year ? ' · ' + esc(T('placed in service {year}', { year: p.year })) : ''}</div>` : ''}${extra(k, p)}<div class="src">${esc(T(LAYERS[k].source, { date: d.vintage || '—' }))}</div></div>`;
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+  function shakePopup(p, d) {
+    const a = LAYERS.shaking.area, e = (d.events || []).find(x => x.id === p.e) || {}, i = areaClass('shaking', p.c);
+    return `<div class="pop"><h4>${ic('shaking')}${esc(T(p.c >= 9 ? TK('Intensity IX or more') : TK('Intensity {r}'), { r: ROMAN[p.c] || p.c }))}</h4>`
+      + (a.felt[i] ? meta(T(a.felt[i])) : '')
+      + meta(T('Earthquake of magnitude {m} on {date}', { m: num(e.m, 1), date: e.t || '—' }))
+      + meta(T(oldQuake(e) ? TK('Rebuilt by USGS from historical reports and a model (ShakeMap Atlas)') : e.a ? TK('Rebuilt by USGS from recordings and a model (ShakeMap Atlas)') : TK('Estimated by USGS from recordings and a model')))
+      + `<div class="meta"><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(p.e)}/shakemap/intensity" target="_blank" rel="noopener">${esc(T('The ShakeMap at USGS'))}</a></div>`
+      + `<div class="src">${esc(T(LAYERS.shaking.source))}</div></div>`;
+  }
+  const popup0 = (k, p, d) => k === 'quakes' ? quakePopup(p, d) : k === 'shaking' ? shakePopup(p, d) : k === 'hexgrid' ? hexPopup(p, d) : k === 'schools' ? schoolPopup(p, d) : k === 'bridges' ? bridgePopup(p, d) : k === 'airports' ? airportPopup(p, d) : k === 'ferries' ? ferryPopup(p, d) : k === 'evcharge' ? evPopup(p, d) : k === 'powerlines' ? linePopup(p, d) : k === 'traffic' ? trafPopup(p, d) : k === 'links' ? linkPopup(p, d) : k === 'publicos' ? pubPopup(p, d) : k === 'plants' ? plantPopup(p, d) : k === 'broadband' ? bbPopup(p, d) : k === 'oz' ? ozPopup(p, d) : k === 'reservoirs' ? resPopup(p, d) : k === 'rivers' ? rivPopup(p, d) : k === 'groundwater' ? gwPopup(p, d) : k === 'rain' ? rainPopup(p, d) : `<div class="pop"><h4>${ic(k)}${esc(k === 'dumping' && p.name ? T('Near {name}', { name: p.name }) : p.name || (LAYERS[k].line ? T(p.type) : T('No name recorded')))}</h4><div class="meta">${p.name || !LAYERS[k].line ? esc(T(p.type)) + ' · ' : ''}${esc(p.municipio)}</div>${p.listed ? `<div class="meta">${esc(T('Listed: {date}', { date: p.listed }))}</div>` : ''}${k === 'lihtc' && p.units ? `<div class="meta">${esc(T('{units} units, {li} low-income', { units: num(p.units), li: num(p.li_units || 0) }))}${p.year ? ' · ' + esc(T('placed in service {year}', { year: p.year })) : ''}</div>` : ''}${extra(k, p)}<div class="src">${esc(T(LAYERS[k].source, { date: d.vintage || '—' }))}</div></div>`;
 
   function noteText(k, d, where) {   // what is drawn, of how many; the counted places that are not drawn, and where the counts are (the 2D map's Economy tab; the 3D columns' datasets)
     if (k === 'reservoirs') return T(d.liveFailed ? TK('{n} reservoirs, {a} of them in AAA\'s daily report. The latest readings could not be loaded from USGS: the levels are those of {date}.') : d.liveAt ? TK('{n} reservoirs, {a} of them in AAA\'s daily report; latest USGS readings loaded {t}') : TK('{n} reservoirs, {a} of them in AAA\'s daily report. Loading the latest readings from USGS…'), { n: num(d.features.length), a: num((d.notes || {}).aaa_monitored || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });   // the reservoirs' note says whether the live readings came
     if (k === 'rivers') return T(d.liveFailed ? TK('{n} gauges on {r} rivers and streams. The latest readings could not be loaded from USGS: the flows are those of {date}.') : d.liveAt ? TK('{n} gauges on {r} rivers and streams; latest USGS readings loaded {t}') : TK('{n} gauges on {r} rivers and streams. Loading the latest readings from USGS…'), { n: num(d.features.length), r: num((d.notes || {}).rivers || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });
     if (k === 'groundwater') return T(d.liveFailed ? TK('{n} wells in {m} municipios. The latest readings could not be loaded from USGS: the depths are those of {date}.') : d.liveAt ? TK('{n} wells in {m} municipios; latest USGS readings loaded {t}') : TK('{n} wells in {m} municipios. Loading the latest readings from USGS…'), { n: num(d.features.length), m: num((d.notes || {}).municipios || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });
     if (k === 'rain') return T(d.liveFailed ? TK('{n} rain gauges in {m} municipios. The latest readings could not be loaded from USGS: the totals are those of {date}.') : d.liveAt ? TK('{n} rain gauges in {m} municipios; latest USGS readings loaded {t}') : TK('{n} rain gauges in {m} municipios. Loading the latest readings from USGS…'), { n: num(d.features.length), m: num((d.notes || {}).municipios || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });
+    if (k === 'quakes') { const n = num(d.features.length), r = num(d.features.filter(f => f.properties.w === 'new').length);
+      return T(d.liveFailed ? TK('{n} earthquakes of magnitude 2.5 or more since 2000, to {date}; {r} in the last 30 days. The newest could not be loaded from USGS.') : d.liveAt ? TK('{n} earthquakes of magnitude 2.5 or more since 2000; {r} in the last 30 days, read live from USGS {t}') : TK('{n} earthquakes of magnitude 2.5 or more since 2000. Loading the last 30 days from USGS…'), { n, r, date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' }); }
+    if (k === 'shaking') { const ev = d.events || [], ys = ev.map(e => e.t.slice(0, 4)).sort(); return T('{n} earthquakes of magnitude 5 or more with a ShakeMap, {a} to {b}; intensity IV and above.', { n: num(ev.length), a: ys[0] || '—', b: ys[ys.length - 1] || '—' }); }
     if (k === 'hexgrid') { const n = d.notes || {}; return T('{n} hexagons of 1 km² over the land. Every hexagon has the same area, so a count is a density; a census block is counted whole in one hexagon. Heat and greenness are the median of the hexagon\'s 60 m cells; slope is the mean of its 10 m cells.', { n: num(n.cells) }); }
     if (k === 'broadband') { const n = d.notes || {}; return T('{n} hexagons with 10 or more locations, as of {date}; {h} hexagons with fewer ({l} locations) are not drawn.', { n: num(n.hexes_drawn), date: n.as_of || '—', h: num(n.hexes_left_out), l: num(n.locations_left_out) }); }
     if (k === 'traffic') { const n = d.notes || {}, cy = n.count_years || []; return T('{n} stretches, {km} km of arterials and major collectors with a traffic count, data year {y}; the counts were taken from {a} to {b}.', { n: num(n.stretches), km: num(n.km), y: n.data_year || '—', a: cy[0] || '—', b: cy[1] || '—' }); }
@@ -622,5 +703,5 @@
   // the help buttons of these layers: the page loads this file on the first click of one (translated when shown, after the Spanish has arrived)
   function addHelp(HELP) { for (const [k, [t, b]] of Object.entries(HELP_TEXT)) Object.defineProperty(HELP, k, { get: () => [T(t), T(b)], enumerable: true, configurable: true }); }
 
-  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, legendHtml, tip, lineStyle, sizedStyle };
+  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, legendHtml, tip, lineStyle, sizedStyle };
 });

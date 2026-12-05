@@ -122,6 +122,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | USFWS wetlands | every 90 days | — | automatic | after a person reviews it |
 | USGS earthquakes | every 30 days | Jan | automatic | after a person reviews it |
 | NOAA Storm Events Database | every 30 days | — | automatic | after a person reviews it |
+| USGS ShakeMaps of the strongest earthquakes | every 30 days | — | automatic | after a person reviews it |
 | NOAA sea level rise | every 90 days | — | by hand (local) | after a person reviews it |
 | NOAA NHC storm surge maps (SLOSH MOM, Puerto Rico) | every 90 days | — | by hand (local) | after a person reviews it |
 | OpenStreetMap roads and places (Geofabrik) | every 30 days | — | by hand (local) | after a person reviews it |
