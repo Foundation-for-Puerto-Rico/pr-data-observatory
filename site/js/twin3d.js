@@ -738,6 +738,7 @@ function popup(lngLat, html, muni) {
   const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight, q = map.project(lngLat);
   pop = new maplibregl.Popup({ maxWidth: '340px', focusAfterOpen: false, ...(W < 700 ? { anchor: q.y < H / 2 ? 'top' : 'bottom' } : {}) }).setLngLat(lngLat).setHTML(html).addTo(map);
   const el = pop.getElement(), body = el.querySelector('.pop'), close = el.querySelector('.maplibregl-popup-close-button');
+  addReport(el);   // the card ends with "Report a wrong figure" (decision 122, step 5)
   if (body) body.scrollTop = 0;
   if (close) close.focus({ preventScroll: true });
   const p = pop; fitPop(); map.on('move', fitPop); p.on('close', () => { map.off('move', fitPop); if (VS.muni && p.muni === VS.muni) { VS.muni = null; writeState(); } });

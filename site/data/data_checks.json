@@ -1,5 +1,5 @@
 {
- "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value; and the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
+ "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value; the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-05",
  "series": 615,
  "places": 79,
@@ -2441,5 +2441,133 @@
     "cannot_tell": 0
    }
   ]
- }
+ },
+ "corrections": [
+  {
+   "date": "2026-12-04",
+   "doc": "hazards.storm_cat_near_pr",
+   "label": {
+    "en": "Hurricane tracks: category and distance near Puerto Rico",
+    "es": "Trayectorias de huracanes: categoría y distancia cerca de Puerto Rico"
+   },
+   "was": {
+    "en": "Distance was measured to one point in the middle of the main island, and the category was the strongest anywhere within 250 km of it. Marilyn (1995) showed category 3, closest 111 km.",
+    "es": "La distancia se medía hasta un punto en el centro de la isla grande, y la categoría era la más fuerte en cualquier lugar a 250 km de ese punto. Marilyn (1995) aparecía como categoría 3, a 111 km en su acercamiento mayor."
+   },
+   "now": {
+    "en": "Distance to the nearest land of the main island, Vieques or Culebra (0 when the track crosses land); wind and category at that closest approach. Marilyn: category 2, 14 km from Culebra.",
+    "es": "Distancia a la tierra más cercana de la isla grande, Vieques o Culebra (0 cuando la trayectoria cruza tierra); viento y categoría en ese acercamiento mayor. Marilyn: categoría 2, a 14 km de Culebra."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/77",
+   "found": {
+    "en": "Found by the project lead in the map's pop-up.",
+    "es": "Lo encontró la persona a cargo del proyecto en la ventana emergente del mapa."
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "doc": null,
+   "label": {
+    "en": "Federal money spent by the municipio government (Federal Audit Clearinghouse): per resident for Puerto Rico",
+    "es": "Fondos federales gastados por el gobierno municipal (Federal Audit Clearinghouse): por residente para Puerto Rico"
+   },
+   "was": {
+    "en": "Puerto Rico's figure per resident divided the audits filed by every resident of the island, though 13 of 78 audits for FY2025 were not yet filed: $472 for FY2025, $479 for FY2024.",
+    "es": "La cifra por residente de Puerto Rico dividía las auditorías presentadas entre todos los residentes de la isla, aunque 13 de 78 auditorías del año fiscal 2025 aún no se habían presentado: $472 en el año fiscal 2025 y $479 en el 2024."
+   },
+   "now": {
+    "en": "Divided by the residents of the municipios that filed: $514 for FY2025, $489 for FY2024.",
+    "es": "Se divide entre los residentes de los municipios que presentaron: $514 en el año fiscal 2025 y $489 en el 2024."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/76",
+   "found": {
+    "en": "Found while checking where the figure comes from, after a question to Ask the observatory.",
+    "es": "Se encontró al verificar de dónde viene la cifra, tras una pregunta a Preguntar al observatorio."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "doc": "energy.en_sales_gwh",
+   "label": {
+    "en": "Electricity sales: Puerto Rico, 2022",
+    "es": "Ventas de electricidad: Puerto Rico, 2022"
+   },
+   "was": {
+    "en": "15,935.8 GWh, from LUMA's total line, which for January 2022 says 1,493.8 GWh while its municipio lines and its sales by customer class give 1,245.3.",
+    "es": "15,935.8 GWh, de la línea de total de LUMA, que para enero de 2022 indica 1,493.8 GWh mientras sus líneas por municipio y sus ventas por clase de cliente dan 1,245.3."
+   },
+   "now": {
+    "en": "15,687.6 GWh, the sum of the municipios, which is now the rule for every year.",
+    "es": "15,687.6 GWh, la suma de los municipios, que es ahora la regla para todos los años."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/83",
+   "found": {
+    "en": "Found by the data checks (municipios add up to Puerto Rico).",
+    "es": "Lo encontraron las verificaciones de datos (los municipios suman el total de Puerto Rico)."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "doc": "economy.traffic_max_aadt",
+   "label": {
+    "en": "Busiest road, vehicles a day",
+    "es": "Carretera más transitada, vehículos al día"
+   },
+   "was": {
+    "en": "Typed as a count, so the map could show it per 1,000 residents and an area added it up (the municipios added up to 3.45 million vehicles a day).",
+    "es": "Estaba clasificada como un conteo, así que el mapa podía mostrarla por cada 1,000 residentes y un área la sumaba (los municipios sumaban 3.45 millones de vehículos al día)."
+   },
+   "now": {
+    "en": "A highest value: shaded as published and never added up.",
+    "es": "Un valor máximo: se colorea tal como se publica y nunca se suma."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/83",
+   "found": {
+    "en": "Found by the data checks (highest values are not added up).",
+    "es": "Lo encontraron las verificaciones de datos (los valores máximos no se suman)."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "doc": null,
+   "label": {
+    "en": "Rent change and Uber listings: comparison with Puerto Rico",
+    "es": "Cambio en el alquiler y anuncios de Uber: comparación con Puerto Rico"
+   },
+   "was": {
+    "en": "Neither has a Puerto Rico value, but the map offered an index and a difference from Puerto Rico.",
+    "es": "Ninguno tiene un valor para Puerto Rico, pero el mapa ofrecía un índice y una diferencia respecto a Puerto Rico."
+   },
+   "now": {
+    "en": "No index or difference from Puerto Rico for either.",
+    "es": "Ninguno ofrece índice ni diferencia respecto a Puerto Rico."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/83",
+   "found": {
+    "en": "Found by the data checks (Puerto Rico has a value).",
+    "es": "Lo encontraron las verificaciones de datos (Puerto Rico tiene un valor)."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "doc": "economy.laus_unemployed",
+   "label": {
+    "en": "Unemployed and employed residents (BLS)",
+    "es": "Residentes en desempleo y con empleo (BLS)"
+   },
+   "was": {
+    "en": "Worked out as labor force times the unemployment rate, which BLS rounds to one decimal: each count could differ from BLS's own by up to 0.05% of the labor force. Puerto Rico 2025: 68,810 unemployed.",
+    "es": "Se calculaban como la fuerza laboral por la tasa de desempleo, que el BLS redondea a un decimal: cada conteo podía diferir del propio del BLS hasta en 0.05% de la fuerza laboral. Puerto Rico 2025: 68,810 desempleados."
+   },
+   "now": {
+    "en": "BLS's own counts (measures 04 and 05) for every municipio and year. Puerto Rico 2025: 68,746 unemployed.",
+    "es": "Los conteos propios del BLS (medidas 04 y 05) para cada municipio y año. Puerto Rico 2025: 68,746 desempleados."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/84",
+   "found": {
+    "en": "Found by the data checks (municipios add up to Puerto Rico).",
+    "es": "Lo encontraron las verificaciones de datos (los municipios suman el total de Puerto Rico)."
+   }
+  }
+ ]
 }

@@ -337,3 +337,29 @@ wrong value without its report, a reviewed month with values left blank, and a r
 of corrections. Estimate (not measured): 30 to 45 minutes a month.
 
 **First month.** 2026-12, drawn 2026-12-05: 20 values from 17 sources, not yet reviewed.
+
+## 13. Reports and corrections
+
+Decision 122, step 5, decisions (d) and (e). The project lead chose (2026-12-05) that reports of a wrong figure go to the data audit, not to a mailbox:
+they are public GitHub issues of this repository, and the corrections they lead to are listed in the Data checks section.
+
+| Piece | What it does |
+|---|---|
+| `.github/ISSUE_TEMPLATE/wrong-figure.yml` | The form, in English and Spanish: the page, what the observatory shows, what the source says (with a link), anything else. The title starts with "Wrong figure:". It warns that the report is public. A GitHub account (free) is needed to send it. |
+| `site/js/common.js`, `reportLink()` and `addReport()` | The link "Report a wrong figure". It opens the form with the title (the figure's name) and the page's address filled in. `addReport` puts it at the end of every map pop-up, 2D (`app.js`, Leaflet's `popupopen`) and 3D (`twin3d.js`, `popup()`). |
+| `site/js/core/knowledge_more.js`, `foot()` | The link in the foot of every published Knowledge page, after "How to cite this page". |
+| `dictionary_src/corrections.json` | The public list: one entry per correction of a published figure or of how it is worked out, oldest first: the date it went live, the figure (linked to its dictionary entry when it has one), what it was, what it is now, how it was found and the pull request or issue that fixed it, in English and Spanish. |
+| `data_checks.json`, `corrections` | What the page shows, newest first. `node tests/data_checks.js --check` refuses an entry without a date, both languages or its change. |
+
+**When a report comes in.** A person compares the figure with its source and answers on the issue. Right figure: say where the source
+shows it and close the issue. Wrong figure: fix it in a pull request that links the issue, then add an entry to `corrections.json` in the same pull
+request, with the issue's link in "found" if it helps the reader and the pull request in "change". The spot check (section 12) and the facts (section 11)
+add their corrections the same way.
+
+No label is created for these issues: the title prefix finds them (the page links that search). A label needs the repository's owners.
+
+The Data checks section loads after the page is ready (`js/datachecks.js` and its Spanish module): with the reports and the corrections it is 6.3 KB compressed, so its budget (`dictionary_src/routes.json`, `deferred_kb`) went from 6 to 8 KB on 2026-12-05. The link's code in `common.js` put the Energy page 0.1 KB over its 37 KB of scripts; that budget went to 38 KB.
+
+**First entries (2026-12-04 and 2026-12-05):** the storm distance and category (PR #77), the Federal Audit Clearinghouse figure per resident for
+Puerto Rico (PR #76), the three fixes of the data checks (PR #83: Puerto Rico's electricity sales in 2022, the busiest road, rent change and Uber
+listings) and the BLS unemployed and employed counts (PR #84).

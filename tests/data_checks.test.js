@@ -97,3 +97,14 @@ test('the fixes the checks led to stay fixed', () => {
   const s = E.V.en_sales_gwh, y = s.years[2022], pr = E.geo.pr;
   assert.ok(Math.abs(y[pr] - y.slice(0, pr).reduce((a, v) => a + (v || 0), 0)) < 0.2, 'Puerto Rico’s electricity sales add up the municipios (LUMA’s January 2022 total line is wrong)');
 });
+
+test('the public list of corrections: dated, in both languages, with the change that fixed it, oldest first', () => {
+  const doc = DC.current();
+  assert.ok(Array.isArray(doc.corrections) && doc.corrections.length >= 1, 'data_checks.json carries the corrections');
+  assert.deepStrictEqual(DC.lintCorrections(doc.corrections), []);
+  const c = { date: '2026-12-04', label: { en: 'a', es: 'a' }, was: { en: 'b', es: 'b' }, now: { en: 'c', es: 'c' }, found: { en: 'd', es: 'd' }, change: 'https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/77' };
+  assert.deepStrictEqual(DC.lintCorrections([c]), []);
+  assert.ok(DC.lintCorrections([{ ...c, now: { en: 'c' } }]).some(p => /"now" in English and Spanish/.test(p)));
+  assert.ok(DC.lintCorrections([{ ...c, change: 'https://example.org/77' }]).some(p => /change/.test(p)));
+  assert.ok(DC.lintCorrections([c, { ...c, date: '2026-12-01' }]).some(p => /oldest first/.test(p)));
+});

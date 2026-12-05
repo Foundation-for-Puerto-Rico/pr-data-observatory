@@ -101,6 +101,9 @@ table.dc-flags { min-width: 1120px; }
 table.dc-flags td { max-width: 360px; }
 table.dc-facts { min-width: 1080px; }
 table.dc-spot { min-width: 900px; }
+table.dc-corr { min-width: 1000px; }
+table.dc-corr td { max-width: 320px; }
+#dcReport .report-link, #dcReport .dc-reports { margin-right: 16px; white-space: nowrap; }
 table.dc-facts td { max-width: 340px; }
 table.dc-flags td.dc-yrs { min-width: 110px; max-width: 190px; }   /* long runs of years wrap */
 @media print {
