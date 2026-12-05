@@ -106,6 +106,13 @@ class Published(unittest.TestCase):
             for g in L["g"][:50]:
                 for x, y in decode(g):
                     self.assertTrue(-67.95 < x < -65.2 and 17.85 < y < 18.55, (x, y))
+        for side in ("to", "from"):
+            L = m[side]["72127"]
+            self.assertEqual(len(L), C.TOP)
+            self.assertEqual([n for _, n in L], sorted((n for _, n in L), reverse=True))
+            self.assertNotIn("72127", [k for k, _ in L])
+        self.assertEqual(m["from"]["72127"][0][0], "72031", "Carolina sends San Juan the most workers")
+        self.assertLessEqual(sum(n for _, n in m["from"]["72127"]), m["come_from_elsewhere"][i])
         for g in m["home"]["72049"]["g"]:   # Culebra: no road leaves the island
             for x, y in decode(g):
                 self.assertTrue(x > -65.40, "Culebra's residents' roads stay on Culebra")

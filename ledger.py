@@ -256,7 +256,8 @@ def a_population_blocks(name, doc, t):
 
 def a_commute_roads_municipios(name, doc, t):
     """Commuters on the roads, by municipio (commute_roads.py): one record a municipio (its workers: living here, working here, leaving, coming in) and one
-    a line of its residents' (home) or its workers' (work) roads, with v the workers on it; a line's points, kept as steps, are vertices."""
+    a line of its residents' (home) or its workers' (work) roads, with v the workers on it, and one a flow of its largest flows each way (to, from); a line's points,
+    kept as steps, are vertices."""
     t.geometry = True
     cols = ("lives_here", "works_here", "work_elsewhere", "come_from_elsewhere")
     for i, m in enumerate(doc.get("ids") or []):
@@ -266,6 +267,9 @@ def a_commute_roads_municipios(name, doc, t):
             for v, g in zip(L.get("v") or [], L.get("g") or []):
                 t.vertices += len(g) // 2
                 t.row("lines", {"municipio": m, "side": side, "v": v})
+        for side in ("to", "from"):
+            for other, n in (doc.get(side) or {}).get(m) or []:
+                t.row("flows", {"municipio": m, "side": side, "other": other, "workers": n})
 
 
 def a_transit_supply(name, doc, t):

@@ -23,7 +23,7 @@ Published:
   site/data/commute_roads.geojson            every road stretch with at least FLOOR_ISLAND workers, as lines the map draws like the counted traffic
                                              (core/facilities.js): v the workers, lo and hi the range, c the class (CLASSES)
   site/data/commute_roads_municipios.json    for each municipio, loaded when one is picked: the roads its residents take to work ("home") and the roads its
-                                             workers take from home ("work"), FLOOR_MUNI workers or more; compact: v the workers of each line, g its points in
+                                             workers take from home ("work"), FLOOR_MUNI workers or more, and its TOP largest flows each way ("to", "from"); compact: v the workers of each line, g its points in
                                              1/10,000 of a degree from (-68, 17), each after the first as the step from the one before
 A line is a run of road pieces with the same rounded figure (two significant digits on the island's lines, nice() steps on a municipio's).
 
@@ -52,6 +52,7 @@ MIN_DEMAND = 0.2       # workers: a pair of cells with fewer is left out (they a
 FLOOR_ISLAND = 100     # workers: the island file keeps a stretch carrying at least this many
 FLOOR_MUNI = 50        # workers: the municipio file keeps a stretch carrying at least this many of a municipio's own
 SIMPLIFY = 0.0001      # degrees: lines are simplified to about 10 m
+TOP = 8                # the municipio file lists a municipio's eight largest flows each way
 CLASSES = [500, 1000, 2500, 5000, 10000]   # workers: the six classes of the island's lines (class 1 below 500, class 6 from 10,000)
 MODEL = ROOT / "cache" / "commute_roads" / "model.npz"   # the model's figures for every road piece, kept so the drawing can be redone without running it
 BATCH = 32
@@ -275,6 +276,12 @@ def layer(R, vals, floor):
 
 # ── build ────────────────────────────────────────────────────────────────────
 
+def top(flows, munis, m, side, n=TOP):
+    """The municipios a municipio's residents work in (side 0) or its workers live in (side 1), other than itself: [[id, workers], ...], most first."""
+    pairs = [((w, h)[side], v) for (h, w), v in flows.items() if (h, w)[side] == m and h != w and h in munis and w in munis and v > 0]
+    return [[k, int(round(v))] for k, v in sorted(pairs, key=lambda x: (-x[1], x[0]))[:n]]
+
+
 def island_features(R, vol, alt):
     """The island's lines as GeoJSON features for the map's line layers (core/facilities.js): v the workers (two significant digits), lo and hi the
     range (the central figure and the range model's, whichever is lower and higher), c the class of v (CLASSES)."""
@@ -343,12 +350,14 @@ def build(check_only=False, reuse=False):
     files = {OUT: {"type": "FeatureCollection", "vintage": "2016-2020", "years": [2020], "notes": notes, "features": feats},
              OUT_MUNI: {"about": ("For each municipio, loaded when it is picked on the map: the roads its residents take to work (home) and the roads its workers "
                                   "take from home (work), with at least " + str(FLOOR_MUNI) + " of them; v the workers of each line, g its points in 1/10,000 of a degree "
-                                  "from (-68, 17), each after the first as the step from the one before (commute_roads.py)."),
-                        "vintage": "2016-2020", "years": [2020], "ids": munis, "names": names,
+                                  "from (-68, 17), each after the first as the step from the one before; to and from: the " + str(TOP) + " municipios with the most of its residents "
+                                  "working there (to) or of its workers living there (from), [id, workers] (commute_roads.py)."),
+                        "vintage": "2016-2020", "years": [2020], "floor": FLOOR_MUNI, "ids": munis, "names": names,
                         "lives_here": [int(sum(n for (h, w), n in flows.items() if h == m and w in munis)) for m in munis],
                         "works_here": [int(sum(n for (h, w), n in flows.items() if w == m and h in munis)) for m in munis],
                         "work_elsewhere": [int(sum(n for (h, w), n in flows.items() if h == m and w != m and w in munis)) for m in munis],
                         "come_from_elsewhere": [int(sum(n for (h, w), n in flows.items() if w == m and h != m and h in munis)) for m in munis],
+                        "to": {m: top(flows, munis, m, 0) for m in munis}, "from": {m: top(flows, munis, m, 1) for m in munis},
                         "home": {m: layer(R, home[i], FLOOR_MUNI) for i, m in enumerate(munis)},
                         "work": {m: layer(R, work[i], FLOOR_MUNI) for i, m in enumerate(munis)}}}
     if check_only:
