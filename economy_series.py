@@ -754,8 +754,8 @@ CATALOG = [
     ("jobs_per_employed_resident", "Jobs and employers", "Jobs per employed resident", "", 2, "ratio", ["qcew", "acs"], "BLS QCEW jobs ÷ ACS employed residents", "Jobs located in the municipality divided by employed residents (ACS). Above 1 the municipality is a job center that draws commuters; well below 1 it is a bedroom community. Informal and self-employed work is in the denominator but not the numerator.", {}),
     ("laus_unemp_rate", "Labor force", "Unemployment rate (BLS)", "%", 1, "rate", ["laus"], "BLS LAUS, annual average", "Unemployed people as a share of the labor force, annual average. A Bureau estimate built from local administrative and survey data and controlled to state totals (not a direct count), so it is smoother than a survey of a small municipality could be. The file has no annual average for 2020, and the latest year is preliminary: small municipalities can swing from one year to the next (and be revised).", {}),
     ("laus_labor_force", "Labor force", "Labor force", "", 0, "count", ["laus"], "BLS LAUS, annual average", "Residents 16 and over who are working or looking for work, annual average.", {"family": "labor"}),
-    ("laus_employed", "Labor force", "Employed residents (BLS)", "", 0, "count", ["laus"], "BLS LAUS (derived)", "Labor force minus unemployed, from the BLS labor force and unemployment rate.", {"family": "labor"}),
-    ("laus_unemployed", "Labor force", "Unemployed residents (BLS)", "", 0, "count", ["laus"], "BLS LAUS (derived)", "Labor force times the unemployment rate.", {"family": "labor"}),
+    ("laus_employed", "Labor force", "Employed residents (BLS)", "", 0, "count", ["laus"], "BLS LAUS, annual average", "Residents 16 and over with a job, annual average: BLS's own employment count (measure 05).", {"family": "labor"}),
+    ("laus_unemployed", "Labor force", "Unemployed residents (BLS)", "", 0, "count", ["laus"], "BLS LAUS, annual average", "Residents 16 and over with no job who are looking for one, annual average: BLS's own unemployment count (measure 04).", {"family": "labor"}),
     ("tourism_jobs", "Industries", "Tourism-related jobs (arts, entertainment, recreation, accommodation, food)", "", 0, "count", ["qcew"], "BLS QCEW, NAICS 71 and 72", "Private jobs in arts, entertainment and recreation (NAICS 71) and accommodation and food services (72): the usual statistical stand-in for the visitor economy. Includes restaurants that serve residents as much as visitors. Where the Bureau withholds arts, entertainment and recreation for a small municipality, only accommodation and food are counted, so the figure is slightly low there.", {"family": "jobs"}),
     ("accommodation_jobs", "Industries", "Accommodation jobs (hotels, inns, rentals)", "", 0, "count", ["qcew"], "BLS QCEW, NAICS 721", "Private jobs in accommodation (NAICS 721).", {"family": "jobs"}),
     ("food_service_jobs", "Industries", "Food service jobs (restaurants, bars)", "", 0, "count", ["qcew"], "BLS QCEW, NAICS 722", "Private jobs in food services and drinking places (NAICS 722).", {"family": "jobs"}),
@@ -911,19 +911,19 @@ def build(refresh=False):
     ys = list(range(2010, date.today().year))
     series = []
     for g in geoids:
-        series += [f"LAUCN72{g[2:]}0000000003", f"LAUCN72{g[2:]}0000000006"]
-    series += ["LASST72" + "0" * 11 + "03", "LASST72" + "0" * 11 + "06"]
+        series += [f"LAUCN72{g[2:]}00000000{m}" for m in ("03", "04", "05", "06")]
+    series += ["LASST72" + "0" * 11 + m for m in ("03", "04", "05", "06")]   # rate, unemployed, employed, labor force: 26 keyless queries from an empty cache, so a first run takes two days
     log(f"  LAUS {ys[0]}-{ys[-1]}: {len(series)} series ...")
     laus = bls_all(series, ys[0], ys[-1], refresh)
     cpi = bls_all(["CUUR0000SA0"], 2000, ys[-1], refresh).get("CUUR0000SA0", {})   # back to 2000 so the FEMA declaration years 2001-2009 can be adjusted too
     for g in ids:
         code = "LASST72" + "0" * 11 if g == "72" else f"LAUCN72{g[2:]}00000000"
         for y, rate in laus.get(code + "03", {}).items():
-            lf = laus.get(code + "06", {}).get(y)
             setv("laus_unemp_rate", y, g, rate)
-            if lf:
-                setv("laus_labor_force", y, g, round(lf)); un = round(lf * rate / 100)
-                setv("laus_unemployed", y, g, un); setv("laus_employed", y, g, round(lf) - un)
+            for m, key in (("06", "laus_labor_force"), ("04", "laus_unemployed"), ("05", "laus_employed")):   # BLS's published counts, never labor force x rate (decision 122: the rate is rounded to one decimal)
+                v = laus.get(code + m, {}).get(y)
+                if v is not None:
+                    setv(key, y, g, round(v))
 
     # ACS
     for y in hs.ACS_YEARS:
