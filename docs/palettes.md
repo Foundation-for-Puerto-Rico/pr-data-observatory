@@ -17,6 +17,7 @@ Plan item 6 (2026-10-06). Every color that a data layer uses is defined once, in
 | `RAMPS.pinkteal` | `#F9C6DA #DBA1CE #A68BC6 #4F93B5 #0E7C86` | the Colors menu | as above: pink to turquoise |
 | `RAMPS.yelblue` | `#F7FEAE #B7E6A5 #46AEA0 #089099 #045275` | the Colors menu | as above: yellow to blue |
 | `DIVERGING` | `#B82415 #FF8270 #F2F2F2 #8FCAE8 #205D7B` | scales around a center: index, difference from Puerto Rico, change, location quotient; below in red, above in blue | red 700 and 300, off-white, blue 200 and 700 |
+| `DIVERGING_PUOR` | `#5E3C99 #B2ABD2 #F7F7F7 #FDB863 #E66101` | the same scales when the layer's color is purple (`diverging(ramp)`): below in purple, above in orange; the Home and work view uses it so the red road lines stay readable over the shading (decision 123) | ColorBrewer PuOr, five classes |
 | `BIVARIATE` | 3 × 3 grid from `#e8e8e8` through teal and purple to `#3b4994` | two shaded layers together | the common teal and purple bivariate scheme (not a brand color) |
 | `SYMBOLS` | `#B82415 #205D7B #B56D00 #47560F #2A2E2E` | the color of a layer of sized symbols; decreases in a symbol layer of changes | the 700 and 800 steps of red, blue, yellow and green, and charcoal |
 | `LINES` | `#2A2E2E #205D7B #B82415 #79901E #B56D00 #338CB3 #FF4D38 #A6BF33` | chart lines (the first is Puerto Rico) | charcoal and the 600 to 700 steps of the four hues, then the base colors |
@@ -48,6 +49,7 @@ python docs/analysis/palettes-2026-10/colour_vision.py        # prints the table
 | ramp red | 9.9 | 8.0 | 8.2 | 9.9 | classes 2 and 3 |
 | ramp gray | **1.5** | **1.5** | **1.5** | **1.5** | lightest class against the no-value gray |
 | diverging | 20.0 | 16.2 | 19.5 | 24.2 | classes 3 and 4 |
+| diverging purple-orange | 23.0 | 21.7 | 15.8 | 17.1 | classes 4 and 5 |
 | bivariate grid | 10.9 | **3.5** | 7.7 | 11.5 | cells `[0][1]` and `[0][2]` |
 | symbols | 20.5 | **3.4** | 10.5 | 12.1 | blue `#205D7B` and charcoal `#2A2E2E` |
 | lines | 14.4 | 7.6 | **2.9** | 13.2 | green `#79901E` and the lighter green `#A6BF33` |

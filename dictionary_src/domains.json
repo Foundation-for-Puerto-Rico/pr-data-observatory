@@ -27,7 +27,10 @@
          "show": [["pop_change_since_2020_pct", "fill"], ["population", "symbol"]], "on": []},
         {"id": "age", "name": {"es": "Residentes mayores y jóvenes", "en": "Older and younger residents"},
          "note": {"es": "Dos sombreados: personas de 65 años o más y menores de 18, cada uno como parte de toda la población.", "en": "Two shadings: people 65 and older, and people under 18, each as a share of all people."},
-         "show": [["acs_age65plus_pct", "fill"], ["acs_under18_pct", "fill"]], "on": []}
+         "show": [["acs_age65plus_pct", "fill"], ["acs_under18_pct", "fill"]], "on": []},
+        {"id": "home_work", "name": {"es": "Hogar y trabajo", "en": "Home and work"},
+         "note": {"es": "Sombreado: cambio de población de día por el viaje al trabajo, morado donde se vacía y anaranjado donde se llena. Círculos: empleos. Líneas: trabajadores en las carreteras de camino al trabajo (estimado).", "en": "Shading: daytime change in population from commuting, purple where it empties and orange where it fills. Circles: jobs. Lines: workers on the roads on their way to work (estimate)."},
+         "show": [["daytime_change_pct", "fill", {"ramp": "purple"}], ["qcew_jobs", "symbol"]], "on": ["commute"]}
       ],
       "status": "active", "system": false
     },
@@ -51,9 +54,6 @@
         {"id": "poverty", "name": {"es": "Pobreza y desempleo", "en": "Poverty and unemployment"},
          "note": {"es": "Dos sombreados: personas bajo el nivel de pobreza y la tasa de desempleo. Círculos: residentes desempleados.", "en": "Two shadings: people below the poverty level and the unemployment rate. Circles: unemployed residents."},
          "show": [["poverty_pct", "fill"], ["laus_unemp_rate", "fill"], ["laus_unemployed", "symbol"]], "on": []},
-        {"id": "home_work", "name": {"es": "Hogar y trabajo", "en": "Home and work"},
-         "note": {"es": "Sombreado: cambio de población de día por el viaje al trabajo. Círculos: empleos. Líneas: trabajadores en las carreteras de camino al trabajo (estimado).", "en": "Shading: daytime change in population from commuting. Circles: jobs. Lines: workers on the roads on their way to work (estimate)."},
-         "show": [["daytime_change_pct", "fill"], ["qcew_jobs", "symbol"]], "on": ["commute"]},
         {"id": "long_commutes", "name": {"es": "Viajes largos al trabajo y empleos al alcance", "en": "Long commutes and jobs within reach"},
          "note": {"es": "Dos sombreados: viajes al trabajo de 45 minutos o más y empleos a 45 minutos en carro (estimado).", "en": "Two shadings: commutes of 45 minutes or more and jobs within 45 minutes by car (estimate)."},
          "show": [["commute_45plus_pct", "fill"], ["jobs_reach_45", "fill"]], "on": []}

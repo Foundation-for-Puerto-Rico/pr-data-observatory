@@ -120,6 +120,8 @@ def pairs_of(p):
         out[f"ramp {name}"] = [(f"class {i + 1} and {i + 2}", ramp[i], ramp[i + 1]) for i in range(4)] + [("lightest and darkest", ramp[0], ramp[4]), ("lightest and the map background", ramp[0], p["NOVAL"])]
     d = p["DIVERGING"]
     out["diverging"] = [(f"class {i + 1} and {i + 2}", d[i], d[i + 1]) for i in range(4)] + [("the two ends", d[0], d[4])]
+    d = p["DIVERGING_PUOR"]
+    out["diverging purple-orange"] = [(f"class {i + 1} and {i + 2}", d[i], d[i + 1]) for i in range(4)] + [("the two ends", d[0], d[4])]
     g = p["BIVARIATE"]
     edge = []
     for r in range(3):

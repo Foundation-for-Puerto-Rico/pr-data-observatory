@@ -193,7 +193,7 @@ function ecSkeleton() {
     <h2 class="sec">${esc(T('Sources'))}</h2><div id="ecSources"></div>`;
 }
 function ecRenderPresets() {
-  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'symbol', {}]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}], ['laus_unemployed', 'symbol', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', {}], ['qcew_jobs', 'symbol', {}]], ['lyCommute']], [T('Long commutes and jobs within reach'), [['commute_45plus_pct', 'fill', {}], ['jobs_reach_45', 'fill', {}]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }], ['fema_pa_obligated', 'symbol', {}]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }], ['accommodation_jobs', 'symbol', {}]], ['lyPlaces']]];   // the visitor economy last, as everywhere
+  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'symbol', {}]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}], ['laus_unemployed', 'symbol', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', { ramp: 'purple' }], ['qcew_jobs', 'symbol', { color: Core.palettes.SYMBOLS[1] }]], ['lyCommute']], [T('Long commutes and jobs within reach'), [['commute_45plus_pct', 'fill', {}], ['jobs_reach_45', 'fill', {}]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }], ['fema_pa_obligated', 'symbol', {}]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }], ['accommodation_jobs', 'symbol', {}]], ['lyPlaces']]];   // the visitor economy last, as everywhere
   $('#ecPresets').innerHTML = P.map((p, i) => `<button type="button" class="chip" data-preset="${i}" style="background:#BDE0F2;color:#205D7B">${esc(p[0])}</button>`).join('');
   $('#ecPresets').onclick = e => { const b = e.target.closest('[data-preset]'); if (!b) return; const p = P[+b.dataset.preset]; ecIxApply(null); EC.layers = []; p[1].forEach(([k, m, o]) => { if (EC.V[k]) ecAdd(k, m, o); }); ecSetContext(p[2] || []); ecRender(); toast(Tn(EC.layers.length, '{name}: {n} layer. Click the map to see them all at a place.', '{name}: {n} layers. Click the map to see them all at a place.', { name: p[0] }), 5000); };
 }
@@ -337,7 +337,7 @@ function ecNeedChart(tab) {
 const WB_VIEWS = new Set(['scatter', 'trend', 'matrix', 'multiples', 'swipe', 'composite']);
 function ecWorkbenchLib() {
   if (EC.wbOk) return Promise.resolve();
-  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=1', CX_JS, 'js/workbench.js?v=2'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
+  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=1', CX_JS, 'js/workbench.js?v=3'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
 }
 function ecBenchLater(tab) {   // "Loading…" until the view's script is in, then the view; a message when it could not be loaded
   const body = $('#ebBody');

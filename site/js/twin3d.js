@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=5', 'core/reliability.js?v=4', 'core/engine.js?v=12', 'core/hexbin.js?v=1', 'core/adapters.js?v=16', 'core/datasets.js?v=33'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=13', 'core/hexbin.js?v=1', 'core/adapters.js?v=16', 'core/datasets.js?v=33'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -403,7 +403,7 @@ function engineDraw() {
   E.year = ENG.y;   // the period chips say "latest at or before" the year chosen
   const H = engineVec(ENG.h, ENG.ho), C = ENG.c ? engineVec(ENG.c, ENG.co) : H;
   if (!H || !C) { map.setLayoutProperty('muni-cols', 'visibility', 'none'); lg.innerHTML = `<div class="note">${esc(T('This dataset has no values for that year.'))}</div>`; return; }
-  const b = E.breaks(C.L, C.y), cols = b.div ? Core.palettes.DIVERGING : RAMP, at = new Map(E.geo.names.slice(0, E.geo.pr).map((n, i) => [n, i]));
+  const b = E.breaks(C.L, C.y), cols = b.div ? Core.palettes.diverging(C.L.ramp) : RAMP, at = new Map(E.geo.names.slice(0, E.geo.pr).map((n, i) => [n, i]));
   for (const f of S.muniFc.features) {
     const i = at.get(f.properties.municipality), h = i == null ? null : H.a[i], k = i == null ? -1 : Core.classify.classOf(b, C.a[i]);
     f.properties.__h = h == null || !isFinite(h) ? 0 : Math.abs(h);   // a negative value (a loss) stands as tall as a gain of the same size; the color tells them apart when it is the same dataset

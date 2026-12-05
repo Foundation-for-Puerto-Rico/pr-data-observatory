@@ -69,7 +69,11 @@ test('the municipio file: every municipio, lines on Puerto Rico, its largest flo
 test('the Analysis tab: Home and work replaces Job centers and commuting, with the commuters layer', () => {
   const ec = fs.readFileSync(path.join(site, 'js', 'economy.js'), 'utf8');
   assert.doesNotMatch(ec, /T\('Job centers and commuting'\)/);
-  assert.match(ec, /\[T\('Home and work'\), \[\['daytime_change_pct', 'fill', \{\}\][^\]]*\]\], \['lyCommute'\]\]/);
+  assert.match(ec, /\[T\('Home and work'\), \[\['daytime_change_pct', 'fill', \{ ramp: 'purple' \}\], \['qcew_jobs', 'symbol', \{ color: Core\.palettes\.SYMBOLS\[1\] \}\]\], \['lyCommute'\]\]/, 'purple to orange and blue circles, so the red road lines read over them');
+  const P = require(path.join(site, 'js', 'core', 'palettes.js'));
+  assert.deepStrictEqual(P.diverging('purple'), P.DIVERGING_PUOR); assert.deepStrictEqual(P.diverging('blue'), P.DIVERGING); assert.deepStrictEqual(P.diverging(undefined), P.DIVERGING);
+  const N = require(path.join(site, 'js', 'core', 'normalize.js'));
+  assert.deepStrictEqual([N.describe({ unit: '%', d: 1, diverging: true }, 'value').div, N.describe({ unit: '%', d: 1 }, 'value').div], [true, false], 'a series marked diverging is shaded around 0');
   assert.match(ec, /'lyCommute'\]\.forEach\(id =>/, 'a view without it turns it off');
   assert.match(ec, /<div id="ecCommute"><\/div>/, 'the municipio picker has a place in the tab');
 });
