@@ -223,6 +223,8 @@ node tests/data_checks.js --check   every flag of the data checks is explained a
 node --test tests/data_checks.test.js
 node tests/facts.js --check          every fact from the source agrees with the published file (section 11; also run before publishing)
 node tests/facts.js --list           each fact, what the source says and what is published
+node tests/spot_check.js draw YYYY-MM  draw a month of the spot check (section 12; once a month)
+node tests/spot_check.js --check     every month of the spot check is valid
 node --test tests/facts.test.js
 ```
 
@@ -304,3 +306,34 @@ publisher has revised is read again: new value, new date read.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
+
+## 12. Monthly spot check
+
+Decision 122, step 3. The rules (section 10) and the facts (section 11) cover what was chosen in advance; the spot check covers any published figure.
+On the page: the table "Monthly spot check" in the section "Data checks".
+
+| Piece | What it does |
+|---|---|
+| `tests/spot_check.js draw YYYY-MM` | Draws the month's 20 values and writes `dictionary_src/spot_checks/YYYY-MM.json`. A month is drawn once: the script refuses to draw over a file that exists. |
+| `dictionary_src/spot_checks/YYYY-MM.json` | The record of the month: the seed, the date drawn, each value (dataset, source, place, year, value) and, once reviewed, each result, the date reviewed and the reviewer's role. |
+| `tests/spot_check.test.js` | Every month file is valid; the draw is repeatable, never takes a series twice and gives only published values; over a year every source is drawn. |
+| `data_checks.json`, `spot` | What the page shows: the latest month, with labels, places and source links. |
+
+**The draw.** The seed is the month's digits (2026-12 gives 202612) and the generator is mulberry32 (`site/js/core/stats.js`, `prng`), so anyone can
+repeat a draw from the same files. The values come from the series the map loads, each with its dictionary entry's first source (596 series with a municipio or island value, 80
+sources, on 2026-12-05; the WCRP index is by barrio only and is not drawn). First, up to 8 sources not drawn in the 12 months before give one series each; then series are drawn at random, those the
+site features (the Data Catalog's headline figures and views) three times as often as the rest, no series twice. One value of each
+series is drawn evenly from every place and year that has one. With 80 sources and 8 a month, every source is drawn at least once a year. Every
+series once a year would need 596 values a year, against 240: the rotation is by source instead.
+
+**The review.** A staff member who did not build the dataset opens each source, finds the place and year and marks the value:
+
+- `right`: the source gives the same figure, or the figure the definition says follows from it;
+- `wrong`: it does not. Report it as an issue in the observatory's GitHub repository and put the issue's link in `issue`;
+- `cannot_tell`: the source does not show it (for example, a figure the observatory works out from two sources). Say why in `note`.
+
+Then fill in `reviewed` (the date) and `reviewer_role` in English and Spanish, never a name, and run `node tests/data_checks.js`. The check refuses a
+wrong value without its report, a reviewed month with values left blank, and a role that looks like a name. A wrong value fixed later goes to the list
+of corrections. Estimate (not measured): 30 to 45 minutes a month.
+
+**First month.** 2026-12, drawn 2026-12-05: 20 values from 17 sources, not yet reviewed.
