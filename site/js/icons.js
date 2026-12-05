@@ -201,5 +201,5 @@ const ICON_NAMES_USED = [...new Set([
   ...Object.values(TYPE_ICONS),
   ...Object.values(CATEGORY_META).map(m => m.icon),
   ...Object.values(STATUS_META).map(m => m.icon),
-  'place', 'open_in_new', 'download', 'table_view', 'flood', 'water', 'shield', 'commute', 'directions_bus', 'directions_boat', 'train', 'subway', 'flight', 'local_taxi', 'ev_station', 'airlines', 'transfer_within_a_station', 'layers', 'close', 'search', 'tune', 'warning', 'groups', 'location_city', 'waves', 'public', 'bar_chart', 'menu', 'chevron_right', 'arrow_back', 'help', 'verified',
+  'place', 'open_in_new', 'download', 'table_view', 'flood', 'water', 'shield', 'commute', 'directions_bus', 'directions_boat', 'train', 'subway', 'flight', 'local_taxi', 'ev_station', 'earthquake', 'airlines', 'transfer_within_a_station', 'layers', 'close', 'search', 'tune', 'warning', 'groups', 'location_city', 'waves', 'public', 'bar_chart', 'menu', 'chevron_right', 'arrow_back', 'help', 'verified',
 ])].sort();

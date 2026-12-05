@@ -2323,10 +2323,10 @@
   "licence": "US federal government data (public domain)",
   "licence_class": "open",
   "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
-  "credit": "Source: US Geological Survey, ComCat earthquake catalog, magnitude 2.5 or more around Puerto Rico, 2000-2025",
-  "access": "The event web service (no key), one request a year, magnitude 2.5 or more in a box around Puerto Rico. The build keeps each event's epicenter and magnitude in the local cache and publishes counts only.",
+  "credit": "Source: US Geological Survey, ComCat earthquake catalog, magnitude 2.5 or more around Puerto Rico, since 2000",
+  "access": "The event web service (no key), one request a year, magnitude 2.5 or more in a box around Puerto Rico. The build publishes each event's epicenter, magnitude, depth and time (earthquakes.geojson) and the counts by municipio; the map asks the same service for the last 30 days.",
   "cadence": "Live. The observatory counts whole years and renews the last two when FPR rebuilds the data.",
-  "used_for": "Earthquakes of magnitude 2.5 or more, and 4.0 or more, placed in each municipio every year (hazard_series.json: quakes_*).",
+  "used_for": "Earthquakes of magnitude 2.5 or more, and 4.0 or more, placed in each municipio every year (hazard_series.json: quakes_*), and the map's Earthquakes layer (earthquakes.geojson, decision 121).",
   "verified": {
    "date": "2026-10-14",
    "status": "link-works"

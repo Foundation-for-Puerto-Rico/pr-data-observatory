@@ -15,7 +15,7 @@ test('River flow is a layer of its own, with a switch, a file, a help text and a
   assert.strictEqual(L.id, 'lyRivers');
   assert.strictEqual(L.file, 'river_gauges.geojson');
   assert.ok(F.HELP_TEXT.fac_rivers && /None of this is a flood warning/.test(F.HELP_TEXT.fac_rivers[1]), 'the help says what the layer is not');
-  assert.deepStrictEqual(Object.keys(F.GAUGE).filter(k => !F.GAUGE[k].file), ['reservoirs', 'rivers', 'groundwater', 'rain'], 'the four layers that read USGS live');
+  assert.deepStrictEqual(Object.keys(F.GAUGE).filter(k => !F.GAUGE[k].file && !F.GAUGE[k].quakes), ['reservoirs', 'rivers', 'groundwater', 'rain'], 'the four layers that read USGS Water Data live');   // quakes: the earthquake catalog (decision 121, facilities_quakes.test.js)
   assert.strictEqual(F.GAUGE.airports.file, 'data/air_airports.json', 'the airports read the passengers of the last 12 months from a file, not USGS (decision 120)');
   assert.strictEqual(F.GAUGE.rivers.code, '00060');
   assert.ok(F.TYPES.includes('River gauge'), 'the type the file holds is translated');

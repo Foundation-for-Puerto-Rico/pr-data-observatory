@@ -139,7 +139,7 @@ test('the data groups are the same, in the same order, in both views; the visito
 
 test('the l= keys of the 2D map are the published ones, and the registry keys match them', () => {
   const app = read('site/js/app.js'), LAYER_KEYS = eval('(' + app.match(/const LAYER_KEYS = (\{[^}]*\});/)[1] + ')');
-  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'bridges', 'airports', 'ferries', 'evcharge', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer'], 'links to the map keep working');
+  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer'], 'links to the map keep working');
   LY.rows().filter(r => r.key).forEach(r => assert.strictEqual(LAYER_KEYS[r.key], r.id, r.key));
   LY.rows().filter(r => r.views.includes('2d') && /^ly|^walkRings$/.test(r.id)).forEach(r => assert.ok(r.key, `${r.id}: a 2D layer has its l= key`));
 });
