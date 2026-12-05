@@ -14,8 +14,8 @@
     "en": "For a count with a value in every municipio, the 78 values add up to Puerto Rico’s value, within 0.5%. Not applied where the source withholds small figures.",
     "es": "En un conteo con valor en cada municipio, los 78 valores suman el valor de Puerto Rico, con un margen de 0.5%. No se aplica donde la fuente oculta cifras pequeñas."
    },
-   "datasets": 14,
-   "explained": 14,
+   "datasets": 13,
+   "explained": 13,
    "to_fix": 0,
    "new": 0
   },
@@ -226,30 +226,6 @@
    "checked": {
     "en": "The build (credit.py) counts every record for Puerto Rico and, for a municipio, only the records that give it; 206 records of 2018 give none.",
     "es": "La compilación (credit.py) cuenta cada registro para Puerto Rico y, para un municipio, solo los registros que lo indican; 206 registros de 2018 no indican ninguno."
-   },
-   "date": "2026-12-05"
-  },
-  {
-   "rule": "adds_up",
-   "key": "laus_unemployed",
-   "label": {
-    "en": "Unemployed residents (BLS)",
-    "es": "Residentes en desempleo (BLS)"
-   },
-   "doc": "economy.laus_unemployed",
-   "periods": [
-    "2013",
-    "2015",
-    "2021"
-   ],
-   "status": "explained",
-   "reason": {
-    "en": "BLS estimates Puerto Rico's unemployed separately from the 78 municipios: the island series is seasonally adjusted and has no published annual average, so its value is the mean of twelve months, while the municipio series are not seasonally adjusted. BLS's own counts differ from their sum by up to 0.7%.",
-    "es": "El BLS estima los desempleados de Puerto Rico por separado de los 78 municipios: la serie de la isla está ajustada por estacionalidad y no tiene promedio anual publicado, así que su valor es el promedio de doce meses, mientras que las series municipales no están ajustadas por estacionalidad. Los conteos del propio BLS difieren de su suma hasta en 0.7%."
-   },
-   "checked": {
-    "en": "Read BLS measure 04 for every municipio (LAUCN72xxx0000000004) and the island (LASST720000000000004) on 2026-12-05; the published file now holds those counts. In 2013, 2015 and 2021 the municipios add up to 166,791, 134,143 and 92,840 and the island is 165,932, 134,945 and 93,500, BLS's own figures. Until this date the observatory worked the count out from the labor force and the rate (to fix, now fixed).",
-    "es": "Se leyó la medida 04 del BLS para cada municipio (LAUCN72xxx0000000004) y para la isla (LASST720000000000004) el 2026-12-05; el archivo publicado tiene ahora esos conteos. En 2013, 2015 y 2021 los municipios suman 166,791, 134,143 y 92,840, y la isla es 165,932, 134,945 y 93,500, las cifras del propio BLS. Hasta esa fecha el observatorio calculaba el conteo a partir de la fuerza laboral y la tasa (por corregir, ya corregido)."
    },
    "date": "2026-12-05"
   },
@@ -999,8 +975,8 @@
   }
  ],
  "facts": {
-  "facts": 104,
-  "agree": 104,
+  "facts": 304,
+  "agree": 304,
   "topics": [
    {
     "id": "population",
@@ -1020,9 +996,9 @@
      "en": "Economy"
     },
     "series": 127,
-    "facts": 4,
-    "no_figure": 0,
-    "done": null
+    "facts": 103,
+    "no_figure": 24,
+    "done": "2026-12-05"
    },
    {
     "id": "public-money",
@@ -1161,6 +1137,168 @@
     "why": {
      "en": "An estimate the observatory works out by the cohort survival method: the people of each age group in 2020 (the Census Bureau's April 2020 base, built from the census), minus the people ten years younger counted in the 2010 census who would still be alive by the UN's life tables for Puerto Rico. No publisher states the result. The method's own check compares the island's total with the Census Bureau's balance of births, deaths and population change for the decade.",
      "es": "Una estimación que hace el observatorio por el método de supervivencia de cohortes: las personas de cada grupo de edad en 2020 (la base de abril de 2020 del Negociado del Censo, hecha a partir del censo), menos las personas diez años más jóvenes contadas en el censo de 2010 que seguirían vivas según las tablas de vida de la ONU para Puerto Rico. Ninguna fuente publica el resultado. La verificación propia del método compara el total de la isla con el balance de nacimientos, muertes y cambio de población del Negociado del Censo para la década."
+    }
+   },
+   {
+    "label": {
+     "en": "Tourism places from Overture Maps (18 series)",
+     "es": "Lugares turísticos de Overture Maps (18 series)"
+    },
+    "series": [
+     "tourism_places",
+     "lodging_places",
+     "gastronomy_places",
+     "attractions_places",
+     "visitor_services_places",
+     "sfha_pct",
+     "in_sfha",
+     "in_protected",
+     "with_website",
+     "transit_pct",
+     "acc_walk400_pct",
+     "acc_wfreq400_pct",
+     "acc_walk800_pct",
+     "acc_cur400_pct",
+     "acc_freq400_pct",
+     "acc_sat400_pct",
+     "acc_sun400_pct",
+     "acc_paper_pct"
+    ],
+    "labels": [
+     {
+      "en": "Tourism places (all categories)",
+      "es": "Lugares turísticos (todas las categorías)"
+     },
+     {
+      "en": "Lodging listings (hotels, inns, rentals)",
+      "es": "Listados de alojamiento (hoteles, posadas, alquileres)"
+     },
+     {
+      "en": "Restaurant, bar and café listings",
+      "es": "Listados de restaurantes, bares y cafés"
+     },
+     {
+      "en": "Attraction listings",
+      "es": "Listados de atracciones"
+     },
+     {
+      "en": "Visitor service listings",
+      "es": "Listados de servicios al visitante"
+     },
+     {
+      "en": "% of places in flood hazard area",
+      "es": "% de lugares en zona de riesgo de inundación"
+     },
+     {
+      "en": "Places in flood hazard area",
+      "es": "Lugares en zona de riesgo de inundación"
+     },
+     {
+      "en": "Places inside protected areas",
+      "es": "Lugares dentro de áreas protegidas"
+     },
+     {
+      "en": "Places with a website",
+      "es": "Lugares con sitio web"
+     },
+     {
+      "en": "% of places within 400 m of any mapped stop",
+      "es": "% de lugares a 400 m o menos de cualquier parada mapeada"
+     },
+     {
+      "en": "% of places within a 400 m walk of a stop with a current timetable",
+      "es": "% de lugares a 400 m o menos a pie de una parada con horario vigente"
+     },
+     {
+      "en": "% of places within a 400 m walk of a frequent stop (20+ weekday departures)",
+      "es": "% de lugares a 400 m o menos a pie de una parada frecuente (20 o más salidas de lunes a viernes)"
+     },
+     {
+      "en": "% of places within an 800 m walk of a stop with a current timetable",
+      "es": "% de lugares a 800 m o menos a pie de una parada con horario vigente"
+     },
+     {
+      "en": "% of places within 400 m (straight line) of a stop with a current timetable",
+      "es": "% de lugares a 400 m o menos (en línea recta) de una parada con horario vigente"
+     },
+     {
+      "en": "% of places within 400 m (straight line) of a frequent stop (20+ weekday departures)",
+      "es": "% de lugares a 400 m o menos (en línea recta) de una parada frecuente (20 o más salidas de lunes a viernes)"
+     },
+     {
+      "en": "% of places within 400 m (straight line) of a stop with Saturday service",
+      "es": "% de lugares a 400 m o menos (en línea recta) de una parada con servicio los sábados"
+     },
+     {
+      "en": "% of places within 400 m (straight line) of a stop with Sunday service",
+      "es": "% de lugares a 400 m o menos (en línea recta) de una parada con servicio los domingos"
+     },
+     {
+      "en": "% of places near only an expired or unscheduled stop",
+      "es": "% de lugares cerca solo de una parada con horario vencido o sin horario"
+     }
+    ],
+    "why": {
+     "en": "Overture Maps publishes each place as a point with its categories and website, not counts by municipio. The counts, and the shares of places in a flood hazard area, inside a protected area or near a transit stop, are made by the observatory: it places each point in a municipio and lays it over the FEMA flood zones, the protected areas and the stops of the transit layer. No publisher states the result.",
+     "es": "Overture Maps publica cada lugar como un punto con sus categorías y su sitio web, no conteos por municipio. Los conteos, y las proporciones de lugares en zona de riesgo de inundación, dentro de un área protegida o cerca de una parada de transporte, los hace el observatorio: ubica cada punto en un municipio y lo superpone a las zonas de inundación de FEMA, las áreas protegidas y las paradas de la capa de transporte. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Jobs within reach by car (estimate; 4 series)",
+     "es": "Empleos al alcance en carro (estimación; 4 series)"
+    },
+    "series": [
+     "jobs_reach_30",
+     "jobs_reach_30_pct",
+     "jobs_reach_45",
+     "jobs_reach_45_pct"
+    ],
+    "labels": [
+     {
+      "en": "Jobs within 30 minutes by car (estimate)",
+      "es": "Empleos a 30 minutos en carro (estimado)"
+     },
+     {
+      "en": "Share of Puerto Rico's jobs within 30 minutes by car (estimate, %)",
+      "es": "Parte de los empleos de Puerto Rico a 30 minutos en carro (estimado, %)"
+     },
+     {
+      "en": "Jobs within 45 minutes by car (estimate)",
+      "es": "Empleos a 45 minutos en carro (estimado)"
+     },
+     {
+      "en": "Share of Puerto Rico's jobs within 45 minutes by car (estimate, %)",
+      "es": "Parte de los empleos de Puerto Rico a 45 minutos en carro (estimado, %)"
+     }
+    ],
+    "why": {
+     "en": "An estimate the observatory works out with a road model: the jobs of each municipio (BLS QCEW) spread over its business places, and the drive time from where residents live (2020 Census blocks) over the OpenStreetMap roads at planning speeds. No publisher states the result. The model's own check compares it with the Census Bureau's commuting flows for 2016-2020.",
+     "es": "Una estimación que hace el observatorio con un modelo de carreteras: los empleos de cada municipio (QCEW del BLS) repartidos entre sus lugares de negocio, y el tiempo en carro desde donde vive la gente (bloques del Censo 2020) por las carreteras de OpenStreetMap a velocidades de planificación. Ninguna fuente publica el resultado. La verificación propia del modelo lo compara con los flujos de viaje al trabajo del Negociado del Censo para 2016-2020."
+    }
+   },
+   {
+    "label": {
+     "en": "Night-time lights from NASA Black Marble (2 series)",
+     "es": "Luces nocturnas de NASA Black Marble (2 series)"
+    },
+    "series": [
+     "ntl_radiance",
+     "ntl_poor_pct"
+    ],
+    "labels": [
+     {
+      "en": "Night-time light, mean radiance (NASA Black Marble, nW/cm²/sr)",
+      "es": "Luz nocturna, radiancia media (NASA Black Marble, nW/cm²/sr)"
+     },
+     {
+      "en": "Night-time light, pixels of poor quality or gap-filled (%)",
+      "es": "Luz nocturna, píxeles de calidad baja o rellenados (%)"
+     }
+    ],
+    "why": {
+     "en": "NASA publishes the brightness of each pixel of about 460 m and a quality flag for it, each month, not a figure for a municipio. The mean brightness and the share of poor-quality pixels within each municipio's outline are worked out by the observatory from those pixels. No publisher states the result.",
+     "es": "La NASA publica el brillo de cada píxel de unos 460 m y una marca de calidad para él, cada mes, no una cifra por municipio. El brillo promedio y la proporción de píxeles de mala calidad dentro del contorno de cada municipio los calcula el observatorio a partir de esos píxeles. Ninguna fuente publica el resultado."
     }
    }
   ]
@@ -1709,6 +1847,27 @@
    "found": {
     "en": "Found by the data checks (municipios add up to Puerto Rico).",
     "es": "Lo encontraron las verificaciones de datos (los municipios suman el total de Puerto Rico)."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "doc": "economy.laus_unemp_rate",
+   "label": {
+    "en": "Unemployment rate and labor force (BLS), Puerto Rico",
+    "es": "Tasa de desempleo y fuerza laboral (BLS), Puerto Rico"
+   },
+   "was": {
+    "en": "Puerto Rico's four BLS figures were the mean of the twelve months of the seasonally adjusted island series, which has no annual average. 2025: rate 5.58%, labor force 1,232,410; 2021: rate 8.0%.",
+    "es": "Las cuatro cifras del BLS para Puerto Rico eran el promedio de los doce meses de la serie de la isla ajustada por estacionalidad, que no tiene promedio anual. 2025: tasa 5.58%, fuerza laboral 1,232,410; 2021: tasa 8.0%."
+   },
+   "now": {
+    "en": "BLS's own annual averages of the island series that is not seasonally adjusted (LAUST), as for the municipios. 2025: rate 5.6%, labor force 1,232,445; 2021: rate 7.9%.",
+    "es": "Los promedios anuales propios del BLS de la serie de la isla sin ajuste estacional (LAUST), como para los municipios. 2025: tasa 5.6%, fuerza laboral 1,232,445; 2021: tasa 7.9%."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/91",
+   "found": {
+    "en": "Found by comparing the published figures with the source's (facts from the source).",
+    "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."
    }
   }
  ]

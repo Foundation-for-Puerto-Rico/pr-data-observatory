@@ -122,7 +122,7 @@ def bls_batch(series, y0, y1, refresh=False):
     p = CACHE / "bls" / f"{tag}.json"
     if p.exists() and not refresh:
         return json.loads(p.read_text(encoding="utf-8"))
-    r = requests.post("https://api.bls.gov/publicAPI/v1/timeseries/data/", json={"seriesid": series, "startyear": str(y0), "endyear": str(y1), "annualaverage": True}, headers=UA, timeout=120)
+    r = requests.post("https://api.bls.gov/publicAPI/v2/timeseries/data/", json={"seriesid": series, "startyear": str(y0), "endyear": str(y1), "annualaverage": True}, headers=UA, timeout=120)   # v2: the keyless v1 API leaves out BLS's annual averages (M13)
     j = r.json()
     if j.get("status") != "REQUEST_SUCCEEDED":
         raise RuntimeError(f"BLS API: {j.get('status')} {j.get('message')}. The keyless API allows 25 queries a day; rerun tomorrow, the batches already fetched are cached.")
@@ -141,6 +141,13 @@ def bls_batch(series, y0, y1, refresh=False):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(res), encoding="utf-8")
     return res
+
+
+# Puerto Rico's own LAUS series: LAUST (not seasonally adjusted), whose annual average BLS publishes (M13). The seasonally adjusted LASST
+# series has no annual average, and the mean of its 12 months differs from BLS's figure (2025: 5.58% against BLS's 5.6%).
+ISLAND_LAUS = "LAUST72" + "0" * 11
+LAUS_MEASURES = ("03", "04", "05", "06")
+LAUS_KEYS = {"03": "laus_unemp_rate", "04": "laus_unemployed", "05": "laus_employed", "06": "laus_labor_force"}
 
 
 def bls_all(series, y0, y1, refresh=False):
@@ -912,12 +919,12 @@ def build(refresh=False):
     series = []
     for g in geoids:
         series += [f"LAUCN72{g[2:]}00000000{m}" for m in ("03", "04", "05", "06")]
-    series += ["LASST72" + "0" * 11 + m for m in ("03", "04", "05", "06")]   # rate, unemployed, employed, labor force: 26 keyless queries from an empty cache, so a first run takes two days
+    series += [ISLAND_LAUS + m for m in LAUS_MEASURES]   # rate, unemployed, employed, labor force: 26 keyless queries from an empty cache, so a first run takes two days
     log(f"  LAUS {ys[0]}-{ys[-1]}: {len(series)} series ...")
     laus = bls_all(series, ys[0], ys[-1], refresh)
     cpi = bls_all(["CUUR0000SA0"], 2000, ys[-1], refresh).get("CUUR0000SA0", {})   # back to 2000 so the FEMA declaration years 2001-2009 can be adjusted too
     for g in ids:
-        code = "LASST72" + "0" * 11 if g == "72" else f"LAUCN72{g[2:]}00000000"
+        code = ISLAND_LAUS if g == "72" else f"LAUCN72{g[2:]}00000000"
         for y, rate in laus.get(code + "03", {}).items():
             setv("laus_unemp_rate", y, g, rate)
             for m, key in (("06", "laus_labor_force"), ("04", "laus_unemployed"), ("05", "laus_employed")):   # BLS's published counts, never labor force x rate (decision 122: the rate is rounded to one decimal)
@@ -1096,6 +1103,22 @@ def merge_extras(extras, more):
             extras[k] = v
 
 
+def build_laus(refresh=False):
+    """Update only Puerto Rico's value in the four LAUS series, from BLS's published annual averages (four series, two keyless queries)."""
+    path = OUT / "economy_series.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    i = doc["geo"]["ids"].index("72")
+    laus = bls_all([ISLAND_LAUS + m for m in LAUS_MEASURES], 2010, date.today().year - 1, refresh)
+    by_key = {v["key"]: v for v in doc["vars"]}
+    for m, key in LAUS_KEYS.items():
+        for y, v in laus.get(ISLAND_LAUS + m, {}).items():
+            arr = by_key[key]["years"].get(str(y))
+            if arr is not None and v is not None:
+                arr[i] = v if m == "03" else round(v)
+                log(f"  {key} {y}: {arr[i]}")
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def replace_series(doc, vals, extras, notes):
     """Put the CATALOG datasets found in vals into doc (replacing them if present), keeping the order of the catalog; returns the new entries."""
     ids = doc["geo"]["ids"]
@@ -1115,4 +1138,4 @@ def replace_series(doc, vals, extras, notes):
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    (build_police if "--police" in sys.argv else build_fema if "--fema" in sys.argv else build_programs if "--programs" in sys.argv else build_fac if "--fac" in sys.argv else build_nmtc if "--nmtc" in sys.argv else build)("--refresh" in sys.argv)
+    (build_laus if "--laus" in sys.argv else build_police if "--police" in sys.argv else build_fema if "--fema" in sys.argv else build_programs if "--programs" in sys.argv else build_fac if "--fac" in sys.argv else build_nmtc if "--nmtc" in sys.argv else build)("--refresh" in sys.argv)
