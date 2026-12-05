@@ -68,11 +68,13 @@ read keeps the counts of the version before (the backfill of 2026-10-19 needed n
   windows, every one with a value), 76 fields (38 variables and their margins), 261,296 values. All four agree.
 - **By arithmetic.** `trips.json` 3,519 records = 3,297 trips + 222 paths; `transit_supply.json` 5,283 = (222 + 144 + 2,875 + 1) + (99 + 52 + 1,772 + 1) +
   (16 + 7 + 93 + 1); `operators.json` 488 = 44 operators + 78 municipios + 366 transfers; `geo/crosswalk.json` 6,580 = 4,523 units + 2,057 weights;
-  `hurricanes.json` 20,971 values = 157 storms × 7 + 6,624 fixes × 3; `population_age.json` 7,844 = 79 × 4 + 901 × 4 + 981 × 4.
+  `hurricanes.json` 27,168 values = 207 storms × 7 + 8,573 fixes × 3 (157 storms and 20,971 values before the storm distance fix of 2026-12-04); `population_age.json` 7,844 = 79 × 4 + 901 × 4 + 981 × 4.
 - **Unit tests** on small documents for every family, missing values, the content hash and the ledger rules; **mutants**: eleven deliberate errors in
   `ledger.py` and `registry.py` (first_published moving, every build an update, stamps hashed, empty text a value, coordinates as values, two history rows on a
   day, an empty area-period a record, a returning file dated anew, the build date compared, a clearance hiding an open review, the roads header misread) were
   each caught by `tests/test_ledger.py`.
+- **Not yet checked: the figures themselves.** These checks count and validate; none compares a value with what its source publishes. A proposal to add that
+  (facts from the source, consistency checks, a monthly spot check) is `docs/data-audit-proposal-2026-12.md` (decision 122).
 
 ### The crude count and this one
 
