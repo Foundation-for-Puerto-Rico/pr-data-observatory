@@ -1309,6 +1309,34 @@
         }
       }
     },
+    "substanceuse": {
+      "file": "substance-use.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "substance_use",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "substance_use_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "visitoreconomy": {
       "file": "visitor-economy.html",
       "scopes": [

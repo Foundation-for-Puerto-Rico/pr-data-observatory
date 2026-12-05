@@ -174,6 +174,8 @@ A source is checked daily during the months a release is expected, and otherwise
 | US Drought Monitor, Puerto Rico | every 7 days | — | automatic | when the checks pass |
 | CMS NPPES monthly full file | every 30 days | — | by hand (local) | after a person reviews it |
 | CDC BRFSS prevalence data | every 30 days | Aug, Sep, Oct | by hand (local) | after a person reviews it |
+| CDC provisional drug overdose death counts | every 30 days | all year | by hand (local) | after a person reviews it |
+| CDC U.S. Chronic Disease Indicators | every 60 days | — | by hand (local) | after a person reviews it |
 | CDC heart disease and stroke death rates by county | every 30 days | Jun, Jul, Aug | by hand (local) | after a person reviews it |
 | NCI State Cancer Profiles | every 30 days | May, Jun, Jul | by hand (local) | after a person reviews it |
 | FPR Visitor Economy Performance model (Microsoft Fabric) | daily | — | automatic | after a person reviews it |
