@@ -142,6 +142,8 @@
     const a = D.monthly.ALL, ins = full(byYear(D.months, a.in)), outs = full(byYear(D.months, a.out)), years = ins.map(r => r.year), net = ins.map((r, k) => r.value - outs[k].value);
     barChart($('#atNet'), tr('Passengers arriving minus passengers leaving, each full year, {a} to {b}', { a: years[0], b: years[years.length - 1] }), years,
       [{ cls: 'at-net', values: net, name: tr('Arriving minus leaving') }], (v) => (v > 0 ? '+' : '') + compact(v), tr('Arriving minus leaving by year'));
+    // the key: one colour for each sign of the bar (rect.at-net and rect.at-net.neg)
+    $('#atNet .hc-key').innerHTML = [['at-in-k', tr('More passengers arriving than leaving')], ['at-out-k', tr('More passengers leaving than arriving')]].map(([c, n]) => `<span><i class="${c}"></i>${esc_(n)}</span>`).join('');
     const neg = net.filter(v => v < 0).length, k = net.length - 1;
     $('#atNetRead').textContent = tr('In {n} of the {t} full years, more passengers left Puerto Rico by air than arrived. In {y}, the difference was {v}.', { n: neg, t: net.length, y: years[k], v: (net[k] > 0 ? '+' : '') + fmt(net[k]) });
   }

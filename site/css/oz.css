@@ -9,6 +9,7 @@
 .oz-map path { stroke:#ffffff; stroke-width:0.5; cursor:pointer; }
 .oz-map path:hover { stroke:#1d2433; stroke-width:1.2; }
 .oz-map path.on { stroke:#000000; stroke-width:2.2; }
+.oz-map path:focus-visible { stroke:#000000; stroke-width:3; outline-offset:1px; }
 .oz-legend { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:13px; }
 .oz-legend i { display:inline-block; width:16px; height:12px; margin-right:5px; vertical-align:-1px; border:1px solid var(--ws-n-line); }
 .oz-legend i.oz-none { background:repeating-linear-gradient(45deg, #f7f7f8 0 3px, #d3d6dc 3px 5px); }
