@@ -78,6 +78,13 @@
     <rect x="164" y="22" width="40" height="44" fill="#5FAFDA"/>
     <g stroke="#2A2E2E" stroke-width="2"><line x1="184" y1="4" x2="184" y2="48"/><line x1="178" y1="4" x2="190" y2="4"/><line x1="178" y1="48" x2="190" y2="48"/></g>
   </symbol>
+  <symbol id="lg-stack" viewBox="0 0 272 76">
+    <rect x="14" y="14" width="48" height="48" fill="#BDE0F2"/><rect x="14" y="38" width="24" height="24" fill="#205D7B"/>
+    <rect x="76" y="14" width="48" height="48" fill="none" stroke="#8C8E8E" stroke-width="1"/><circle cx="92" cy="30" r="9" fill="none" stroke="#2A2E2E" stroke-width="2"/><circle cx="111" cy="50" r="5" fill="none" stroke="#2A2E2E" stroke-width="2"/>
+    <rect x="138" y="14" width="48" height="48" fill="none" stroke="#8C8E8E" stroke-width="1"/><path d="M140 56 C156 50 162 28 184 20" fill="none" stroke="#d7301f" stroke-width="4"/>
+    <polygon points="196,32 206,38 196,44" fill="#8C8E8E"/>
+    <rect x="214" y="14" width="48" height="48" fill="#BDE0F2"/><rect x="214" y="38" width="24" height="24" fill="#205D7B"/><circle cx="230" cy="30" r="9" fill="none" stroke="#2A2E2E" stroke-width="2"/><circle cx="249" cy="50" r="5" fill="none" stroke="#2A2E2E" stroke-width="2"/><path d="M216 56 C232 50 238 28 260 20" fill="none" stroke="#d7301f" stroke-width="4"/>
+  </symbol>
   <symbol id="lg-areasize" viewBox="0 0 272 76">
     <rect x="40" y="10" width="56" height="56" fill="#5FAFDA" stroke="#205D7B" stroke-width="1.5"/>
     <polygon points="116,32 128,38 116,44" fill="#8C8E8E"/>
@@ -345,6 +352,35 @@
       <details class="ln-check"><summary>Why do municipios have narrower margins than barrios?</summary><p>A municipio has more people, so more homes answer the survey. More answers give a more precise estimate.</p></details>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://www.census.gov/programs-surveys/acs/library/handbooks/general.html" target="_blank" rel="noopener">Understanding and Using American Community Survey Data</a>, by the US Census Bureau.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-stack" data-lesson="stack">
+    <div class="eyebrow" data-gloss="off">Read a map · Layers together</div>
+    <h2><span class="ms-icon" aria-hidden="true">layers</span>Several layers at once</h2>
+    <div class="card ln-body">
+      <p class="ln-q">This map has colors, circles and lines. Which one answers my question?</p>
+      <p>A map can carry several datasets at once because each one uses a different mark. Read the legend one mark at a time, then put them together.</p>
+      <ul class="ln-list">
+        <li><b>Color</b> fills each municipio. One shaded dataset uses one color scale. Two datasets shaded together use a grid of nine colors: the legend says what each color holds, in words.</li>
+        <li><b>Circles</b> sit on each municipio, and their area grows with the value. Over shading they are drawn hollow, so they do not hide its colors.</li>
+        <li><b>Lines</b> follow roads or routes. Their width grows with what they carry, for example the workers on their way to work.</li>
+      </ul>
+
+      <h3>In the observatory</h3>
+      <p>The Analysis tab's view <b>Home and work</b> stacks three marks: the color says where a municipio fills or empties by day, the circles count its jobs, and the red lines are the roads its workers take (an estimate). With two marks or more, each legend block starts with the mark it explains. <b>Layer by layer</b>, at the top of the legend, shows the marks one at a time: first the color, then the circles, then the lines.</p>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="index.html#l=commute&amp;e=daytime_change_pct.f.value.blue.q.1.1.0.85.0,qcew_jobs.s.value.blue.q.1.1.0.75.0"><span class="ms-icon" aria-hidden="true">map</span>Home and work</a><a class="btn" href="index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,jobs_reach_45.f.value.green.q.1.1.0.85.0"><span class="ms-icon" aria-hidden="true">map</span>Two datasets together</a></p>
+      <p class="ln-small">Open the map's legend and choose Layer by layer. Under Workers on the roads, pick a municipio to see only its trips.</p>
+
+      <div class="note caution"><b>Watch out.</b> More layers are not more answers. Two or three marks is often the limit a reader can follow; past that, show the layers one at a time or make two maps side by side.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <details class="ln-check"><summary>A municipio is dark purple and has a large hollow circle. What does that say?</summary><p>Read each mark on its own legend block: the color gives the shaded dataset's class, and the circle's area gives the other dataset's value. Together they describe one place from two sides; they do not say that one causes the other.</p></details>
+      <details class="ln-check"><summary>Why are the circles hollow on a shaded map?</summary><p>So the color under them stays visible. A filled circle would cover the shading of a small municipio.</p></details>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://www.axismaps.com/guide/multivariate-vs-univariate" target="_blank" rel="noopener">Univariate maps versus multivariate maps</a>, in the Axis Maps cartography guide.</p>
     </div>
   </section>
 
