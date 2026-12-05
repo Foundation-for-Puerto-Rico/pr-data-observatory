@@ -401,7 +401,7 @@
   }
   // The lesson of the Learn page that teaches a term (js/learn_links.js, written by learn.py), asked for with the first definition; a pop-up opens without it
   // when it does not come.
-  const lessons = () => S.lessonsP || (S.lessonsP = new Promise((ok) => { if (root.LEARN_LINKS) return ok(); const s = doc.createElement('script'); s.src = 'js/learn_links.js?v=5'; s.onload = s.onerror = () => ok(); doc.body.appendChild(s); }));
+  const lessons = () => S.lessonsP || (S.lessonsP = new Promise((ok) => { if (root.LEARN_LINKS) return ok(); const s = doc.createElement('script'); s.src = 'js/learn_links.js?v=6'; s.onload = s.onerror = () => ok(); doc.body.appendChild(s); }));
   const lessonOf = (id) => { const l = root.LEARN_LINKS && root.LEARN_LINKS.terms[id]; return l ? [l[0], l[1][lang()] || l[1].en] : null; };
   const onDictionary = () => !!dictGlossary();
   const glossHref = (id) => (onDictionary() ? '' : 'dictionary.html') + '#g-' + id;
