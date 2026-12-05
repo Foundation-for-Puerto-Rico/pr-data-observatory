@@ -69,6 +69,17 @@ JS = [
     ("Too few answers to report", "Muy pocas respuestas para informar"),
     # the table and the chart
     ("{a} to {b}", "{a} a {b}"),
+    # out of every 100 adults (js/core/units.js; decision 124, step 1)
+    ("of 100", "de 100"), ("{who}: {n} of every 100 adults", "{who}: {n} de cada 100 adultos"),
+    ("{name}, {y}: out of every 100 adults", "{name}, {y}: de cada 100 adultos"),
+    ("Each figure stands for 1 in 100 adults (rounded to whole numbers).", "Cada figura representa a 1 de cada 100 adultos (redondeado a números enteros)."),
+    ("As surveyed in {y}: {v} of every 100 adults in Puerto Rico.", "Según la encuesta de {y}: {v} de cada 100 adultos en Puerto Rico."),
+    ("As surveyed in {y}: {v} of every 100 adults in Puerto Rico and {u} in the median US state. A difference of {p} percentage points: {p} more adults of every 100 in Puerto Rico.",
+     "Según la encuesta de {y}: {v} de cada 100 adultos en Puerto Rico y {u} en el estado mediano de EE. UU. Una diferencia de {p} puntos porcentuales: {p} adultos más de cada 100 en Puerto Rico."),
+    ("As surveyed in {y}: {v} of every 100 adults in Puerto Rico and {u} in the median US state. A difference of {p} percentage points: {p} fewer adults of every 100 in Puerto Rico.",
+     "Según la encuesta de {y}: {v} de cada 100 adultos en Puerto Rico y {u} en el estado mediano de EE. UU. Una diferencia de {p} puntos porcentuales: {p} adultos menos de cada 100 en Puerto Rico."),
+    ("As surveyed in {y}: {v} of every 100 adults in Puerto Rico and {u} in the median US state, the same share.",
+     "Según la encuesta de {y}: {v} de cada 100 adultos en Puerto Rico y {u} en el estado mediano de EE. UU., la misma parte."),
     ("In {y}, {a}% of adults in Puerto Rico said they have high blood pressure and {b}% diabetes. {c}% rate their own health as fair or poor; in the median US state, {d}% do.",
      "En {y}, el {a} % de los adultos en Puerto Rico dijo tener la presión alta y el {b} % diabetes. El {c} % califica su propia salud como regular o mala; en el estado mediano de EE. UU., el {d} %."),
     ("Share of adults with each condition, Puerto Rico and the median US state, latest year", "Parte de los adultos con cada condición, Puerto Rico y el estado mediano de EE. UU., año más reciente"),
@@ -139,7 +150,7 @@ def build():
     n = len(D["indicators"])
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 67   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 69   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "favorite", "monitor_heart", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view"})
 
     page = f"""<!doctype html>
@@ -158,7 +169,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=2">
+<link rel="stylesheet" href="css/health_conditions.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="healthconditions"></script>
@@ -209,6 +220,7 @@ def build():
   <section class="block" id="trend">
     <h2><span class="ms-icon" aria-hidden="true">show_chart</span>{t("2 · One condition over time", "2 · Una condición en el tiempo")}</h2>
     <div class="pm-controls"><label>{t("Condition", "Condición")} <select id="hcSel"></select></label></div>
+    <div class="card pm-chart hc-units" id="hcUnits" data-t="skip"></div>
     <div class="card pm-chart" id="hcTrend" data-t="skip"></div>
     <p class="pm-p" id="hcRead" data-t="skip" aria-live="polite"></p>
     <details class="hc-more"><summary>{t("See the figures as a table", "Ver las cifras en una tabla")}</summary><div class="card pm-tablebox" id="hcTrendTable" data-t="skip"></div></details>
@@ -284,10 +296,8 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/health_page.js?v=2"></script>
-<script src="js/health_deaths.js?v=3"></script>
-<script src="js/health_causes.js?v=2"></script>
-<script src="js/health_cancer.js?v=2"></script>
+<script src="js/core/units.js?v=1"></script>
+<script src="js/health_page.js?v=3"></script><!-- it adds health_deaths.js, health_causes.js and health_cancer.js (sections 4 to 6) once the page is ready -->
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

@@ -47,8 +47,9 @@ test('the page has the places the script fills and says how small numbers are tr
     assert.ok(page.includes(`id="${id}"`), id);
     assert.ok(src.includes(`'#${id}'`), id);
   }
-  assert.ok(/js\/health_causes\.js\?v=\d+/.test(page));
-  assert.ok(page.indexOf('js/health_deaths.js') < page.indexOf('js/health_causes.js'), 'the helpers load first');
+  const hp = read('js/health_page.js');
+  assert.ok(/'health_causes\.js\?v=\d+'/.test(hp) && !page.includes('js/health_causes.js'), 'health_page.js adds it once the page is ready');
+  assert.ok(hp.indexOf("'health_deaths.js") < hp.indexOf("'health_causes.js") && /s\.async = false/.test(hp), 'the helpers load first, in order');
   assert.ok(/no count under 10, and no rate that rests on fewer than 20 deaths/.test(page));
   assert.strictEqual(D.notes.floor, 10);
   assert.strictEqual(D.notes.rate_floor, 20);

@@ -1,7 +1,7 @@
 /* Health conditions page of the Knowledge Area (health-conditions.html; HANDOFF decision 114, step 1; docs/health-conditions.md).
    Reads data/health_conditions.json (health_conditions.py: CDC's BRFSS, Puerto Rico and the median US state) and draws
      1 every condition side by side for its latest year, as surveyed or age-adjusted,
-     2 one condition over time, with the survey's 95% interval,
+     2 one condition: out of every 100 adults in its latest year (js/core/units.js), and over time with the survey's 95% interval,
      3 the same condition by sex, age, income and education.
    Puerto Rico as a whole only: the survey's public data has no municipio. */
 (function (root) {
@@ -58,6 +58,9 @@
   }
   root.HealthPage = { latest, gap, axisMax, axisTicks, NAME, WHAT };
   if (!doc || !$('#hcAll')) return;
+  // Sections 4 to 6 load once the page is ready (routes.json "deferred"; made room for decision 124, step 1). Each starts on its own,
+  // in this order (health_causes.js needs health_deaths.js); raise a ?v= here when its file changes.
+  root.addEventListener('load', () => ['health_deaths.js?v=3', 'health_causes.js?v=2', 'health_cancer.js?v=2'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
 
   fetchJson('data/health_conditions.json').then((d) => { D = d; controls(); render(); }, (e) => {
     $('#hcAll').innerHTML = `<p class="pm-p">${esc(T('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`;
@@ -78,7 +81,20 @@
     S.key = key; $('#hcSel').value = key; root.history.replaceState(null, '', '#c=' + key); render();
     if (scroll) $('#trend').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function render() { renderNow(); renderAll(); renderTrend(); renderWho(); }
+  function render() { renderNow(); renderAll(); renderUnits(); renderTrend(); renderWho(); }
+
+  /** The chosen condition as surveyed, out of 100 adults: Puerto Rico and the median US state (js/core/units.js; decision 124, step 1). */
+  function renderUnits() {
+    const U = root.Core && root.Core.units, i = ind(), x = latest(D, i, 'crude'), name = T(NAME[i.key]);
+    if (!U || x.pr == null) { $('#hcUnits').innerHTML = ''; return; }
+    const one = (v, cls, who) => { const [n] = U.count([v]); return `<figure class="hc-u ${cls}"><figcaption><span>${esc(who)}</span><b>${n}</b> ${esc(T('of 100'))}</figcaption>${U.svg([n], 'person', T('{who}: {n} of every 100 adults', { who, n }))}</figure>`; };
+    const d = gap(x), p = { y: x.year, v: fmt(x.pr), u: fmt(x.us), p: fmt(Math.abs(d)) };
+    $('#hcUnits').innerHTML = `<h3 class="hc-h3">${esc(T('{name}, {y}: out of every 100 adults', { name, y: x.year }))}</h3>
+      <div class="hc-two">${one(x.pr, 'pr', T('Puerto Rico'))}${x.us == null ? '' : one(x.us, 'us', T('Median US state'))}</div>
+      <p class="hc-key"><span><i class="hc-k-f"></i>${esc(name)}</span><span>${esc(T('Each figure stands for 1 in 100 adults (rounded to whole numbers).'))}</span></p>
+      <p class="pm-p">${esc(T(d == null ? 'As surveyed in {y}: {v} of every 100 adults in Puerto Rico.' : d > 0 ? 'As surveyed in {y}: {v} of every 100 adults in Puerto Rico and {u} in the median US state. A difference of {p} percentage points: {p} more adults of every 100 in Puerto Rico.'
+        : d < 0 ? 'As surveyed in {y}: {v} of every 100 adults in Puerto Rico and {u} in the median US state. A difference of {p} percentage points: {p} fewer adults of every 100 in Puerto Rico.' : 'As surveyed in {y}: {v} of every 100 adults in Puerto Rico and {u} in the median US state, the same share.', p))}</p>`;
+  }
 
   function renderNow() {
     const one = (k) => latest(D, D.indicators.find(i => i.key === k), 'crude'), a = one('hypertension'), b = one('diabetes'), c = one('fair_poor');
