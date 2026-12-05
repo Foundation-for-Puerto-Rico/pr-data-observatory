@@ -1,6 +1,6 @@
 # Data audit: checking that the observatory's figures are right
 
-Proposal, 4 December 2026. Status: **waiting for the project lead (decision 122).** Nothing in this proposal changes a published figure.
+Proposal, 4 December 2026. Status: **approved by the project lead on 5 December 2026 (decision 122).** Step 1 is built: `docs/data-management.md`, section 10, and the "Data checks" section of the Data management page.
 
 ## Short answer
 

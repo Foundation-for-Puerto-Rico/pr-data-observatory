@@ -408,6 +408,14 @@
           "scripts": [
             "core/glossary.js"
           ]
+        },
+        "checks": {
+          "scopes": [
+            "datachecks"
+          ],
+          "scripts": [
+            "datachecks.js"
+          ]
         }
       }
     },

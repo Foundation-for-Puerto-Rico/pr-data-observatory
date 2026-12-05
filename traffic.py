@@ -197,7 +197,7 @@ V = [   # the series' variables: key, label, unit, decimals, type, definition
      "live elsewhere, so it is high where through traffic is heavy."),
     ("traffic_main_km", "Arterials and major collectors, km (HPMS)", "km", 1, "count",
      "The length of the municipio's main roads: freeways and expressways, principal and minor arterials and major collectors (functional classes 1 to 5), each road counted once."),
-    ("traffic_max_aadt", "Busiest road, vehicles a day (HPMS)", "vehicles a day", 0, "count",
+    ("traffic_max_aadt", "Busiest road, vehicles a day (HPMS)", "vehicles a day", 0, "level",   # a highest value, not a count: never added up across places (data checks, decision 122)
      "The highest annual average daily traffic on any section of the municipio's arterials and major collectors."),
     ("traffic_truck_pct", "Trucks, % of traffic on the main roads (HPMS)", "%", 1, "rate",
      "Single-unit and combination trucks as a share of all vehicles, in vehicle-kilometers, on the arterials and major collectors whose sections report trucks."),
