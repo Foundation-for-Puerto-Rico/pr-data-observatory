@@ -1,24 +1,24 @@
 {
  "built": "2026-12-05",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 151504793,
+ "total_bytes": 151556895,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.144,
+ "used_fraction": 0.145,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 218,
-  "bytes": 151504793,
-  "records": 8979205,
-  "fields": 2783,
-  "values": 13171078,
+  "files": 219,
+  "bytes": 151556895,
+  "records": 8979343,
+  "fields": 2784,
+  "values": 13171216,
   "items": 1229,
   "vertices": 4079404,
-  "counted_files": 177,
+  "counted_files": 178,
   "documenting_items": 908,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-05"
@@ -458,11 +458,11 @@
   },
   {
    "date": "2026-12-05",
-   "files": 218,
-   "bytes": 151504793,
-   "records": 8979205,
-   "fields": 2783,
-   "values": 13171078,
+   "files": 219,
+   "bytes": 151556895,
+   "records": 8979343,
+   "fields": 2784,
+   "values": 13171216,
    "items": 1229
   }
  ],
@@ -1369,8 +1369,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 33565,
-   "gzip_bytes": 10055,
+   "bytes": 33716,
+   "gzip_bytes": 10112,
    "loaded_by": [
     {
      "route": "map",
@@ -1405,7 +1405,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-05",
-   "versions": 327,
+   "versions": 330,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2192,8 +2192,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5927267,
-   "gzip_bytes": 1284771,
+   "bytes": 5937865,
+   "gzip_bytes": 1287897,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2212,7 +2212,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-05",
-   "versions": 265,
+   "versions": 267,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2802,8 +2802,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 722789,
-   "gzip_bytes": 216445,
+   "bytes": 722895,
+   "gzip_bytes": 216488,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -2820,8 +2820,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-04",
-   "versions": 124,
+   "last_updated": "2026-12-05",
+   "versions": 125,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2831,8 +2831,8 @@
   {
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
-   "bytes": 59329,
-   "gzip_bytes": 18678,
+   "bytes": 59171,
+   "gzip_bytes": 18618,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -2842,15 +2842,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 196,
+   "items": 195,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-04",
-   "versions": 68,
+   "last_updated": "2026-12-05",
+   "versions": 69,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2860,8 +2860,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2026242,
-   "gzip_bytes": 451443,
+   "bytes": 2034316,
+   "gzip_bytes": 453863,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2885,7 +2885,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-05",
-   "versions": 201,
+   "versions": 203,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2895,8 +2895,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 437855,
-   "gzip_bytes": 122164,
+   "bytes": 439782,
+   "gzip_bytes": 122676,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2919,7 +2919,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-05",
-   "versions": 95,
+   "versions": 96,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2947,8 +2947,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-04",
-   "versions": 143,
+   "last_updated": "2026-12-05",
+   "versions": 144,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2958,8 +2958,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1382408,
-   "gzip_bytes": 365497,
+   "bytes": 1382405,
+   "gzip_bytes": 365495,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2982,7 +2982,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-05",
-   "versions": 47,
+   "versions": 48,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4233,8 +4233,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 206680,
-   "gzip_bytes": 70085,
+   "bytes": 208788,
+   "gzip_bytes": 70911,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4250,8 +4250,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-04",
-   "versions": 94,
+   "last_updated": "2026-12-05",
+   "versions": 96,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4261,8 +4261,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 223494,
-   "gzip_bytes": 77330,
+   "bytes": 225871,
+   "gzip_bytes": 78257,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4278,8 +4278,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-04",
-   "versions": 94,
+   "last_updated": "2026-12-05",
+   "versions": 96,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4289,8 +4289,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 28540,
-   "gzip_bytes": 9032,
+   "bytes": 28920,
+   "gzip_bytes": 9141,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -4306,8 +4306,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-04",
-   "versions": 91,
+   "last_updated": "2026-12-05",
+   "versions": 93,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4317,8 +4317,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 29341,
-   "gzip_bytes": 10377,
+   "bytes": 29821,
+   "gzip_bytes": 10541,
    "loaded_by": [
     {
      "route": "map",
@@ -4421,6 +4421,10 @@
      "when": "later"
     },
     {
+     "route": "substanceuse",
+     "when": "later"
+    },
+    {
      "route": "visitoreconomy",
      "when": "later"
     },
@@ -4467,8 +4471,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-04",
-   "versions": 91,
+   "last_updated": "2026-12-05",
+   "versions": 93,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7885,6 +7889,40 @@
    }
   },
   {
+   "file": "substance_use.json",
+   "title": "Substance use in Puerto Rico: drug overdose deaths by month and drug, 2015 to 2026, with the United States (CDC), and drinking, vaping and smoking among adults (BRFSS) and high school students (YRBS)",
+   "bytes": 19672,
+   "gzip_bytes": 6229,
+   "loaded_by": [
+    {
+     "route": "substanceuse",
+     "when": "first"
+    }
+   ],
+   "title_es": "Uso de sustancias en Puerto Rico: muertes por sobredosis de drogas por mes y droga, de 2015 a 2026, con Estados Unidos (CDC), y bebida, vapeo y cigarrillo entre adultos (BRFSS) y estudiantes de escuela superior (YRBS)",
+   "domains": [
+    "health"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "island",
+   "time": "period",
+   "built": "2026-12-05",
+   "kind": "data",
+   "records": 138,
+   "fields": 1,
+   "values": 138,
+   "vertices": null,
+   "first_published": "2026-12-05",
+   "last_updated": "2026-12-05",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "svi_series.json",
    "title": "Social Vulnerability Index by municipio: the overall rank and three themes, ranked among the 78 municipios (CDC/ATSDR SVI 2022)",
    "bytes": 7708,
@@ -8849,8 +8887,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 192241,
-   "gzip_bytes": 56947,
+   "bytes": 198631,
+   "gzip_bytes": 58405,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -8860,15 +8898,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "items": 170,
+   "items": 177,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-04",
-   "versions": 75,
+   "last_updated": "2026-12-05",
+   "versions": 76,
    "documented_by": 3,
    "review": {
     "status": "none",

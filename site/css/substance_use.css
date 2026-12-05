@@ -1,0 +1,26 @@
+/* The Substance use page (substance-use.html, Knowledge Area): what it adds to public_money.css and health_conditions.css.
+   Puerto Rico is the site's blue, the comparison (United States or median state) a muted grey dashed line, the count reported so far a pale dashed blue;
+   the drugs take four colours told apart by hue and lightness. Every colour is a theme variable where one exists, so the page reads in both themes. */
+#suTrend svg, #suDrugs svg, #suAdultTrend svg { width:100%; height:auto; display:block; }
+#suTrend, #suDrugs, #suAdultTrend { padding:10px; }
+.su-pr { fill:none; stroke:var(--ramp-5); stroke-width:2.4; }
+.su-rep { fill:none; stroke:var(--ramp-3); stroke-width:1.8; stroke-dasharray:5 3; }
+.su-us { fill:none; stroke:var(--color-text-muted); stroke-width:1.8; stroke-dasharray:4 3; }
+.su-all { fill:none; stroke:var(--color-text-muted); stroke-width:1.6; }
+.su-syn { fill:none; stroke:#c0392b; stroke-width:2.4; }
+.su-coc { fill:none; stroke:#d9822b; stroke-width:2.2; }
+.su-rx { fill:none; stroke:var(--ramp-5); stroke-width:2; }
+.su-her { fill:none; stroke:#7b5ea7; stroke-width:2; }
+.su-pr-dot { fill:var(--ramp-5); } .su-us-dot { fill:var(--color-text-muted); } .su-rep-dot { fill:var(--ramp-3); } .su-all-dot { fill:var(--color-text-muted); }
+.su-syn-dot { fill:#c0392b; } .su-coc-dot { fill:#d9822b; } .su-rx-dot { fill:var(--ramp-5); } .su-her-dot { fill:#7b5ea7; }
+.hc-key i.su-pr-k { background:var(--ramp-5); }
+.hc-key i.su-rep-k { height:0; border-top:2px dashed var(--ramp-3); border-radius:0; }
+.hc-key i.su-us-k { height:0; border-top:2px dashed var(--color-text-muted); border-radius:0; }
+.hc-key i.su-all-k { background:var(--color-text-muted); }
+.hc-key i.su-syn-k { background:#c0392b; } .hc-key i.su-coc-k { background:#d9822b; } .hc-key i.su-rx-k { background:var(--ramp-5); } .hc-key i.su-her-k { background:#7b5ea7; }
+.su-youth caption { text-align:left; font-weight:600; padding:6px 8px; }
+@media (max-width: 560px) {
+  .su-youth th:nth-child(2), .su-youth td:nth-child(2), .su-youth th:nth-child(3), .su-youth td:nth-child(3) { display:none; }
+  .su-youth { font-size:.86em; } .su-youth th, .su-youth td { padding-left:4px; padding-right:4px; } .su-youth td small { display:block; white-space:normal; }
+  .su-drugtable th:nth-child(6), .su-drugtable td:nth-child(6), .su-drugtable th:nth-child(7), .su-drugtable td:nth-child(7) { display:none; }
+}

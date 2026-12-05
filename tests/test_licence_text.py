@@ -62,6 +62,7 @@ CONTRACT = {
     "facility_exposure_series.json": {"fema_nfhl": "fema_nfhl", "noaa_slr": "noaa_slr", "usgs_landslide_map": "usgs_landslide_map", "fx_layers": "fpr_twin"},
     "opportunity_zones.json": {"treasury_oz": "treasury_oz", "census_tiger": "census_tiger", "census_cartographic": "census_cartographic"},
     "health_conditions.json": {"cdc_brfss": "cdc_brfss"},
+    "substance_use.json": {"cdc_vsrr_overdose": "cdc_vsrr_overdose", "cdc_brfss": "cdc_brfss", "cdc_cdi": "cdc_cdi", "census_pep": "census_pep"},
     "air_travel.json": {"bts_t100_segment": "bts_t100_segment"},
     "air_routes.json": {"bts_t100_segment": "bts_t100_segment"},
     "air_airports.json": {"bts_t100_segment": "bts_t100_segment"},

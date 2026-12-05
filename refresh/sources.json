@@ -576,6 +576,15 @@
    ],
    "where": "local",
    "why": "The download is a form on TranStats, not tried from GitHub's servers; a person reads the new month's figures before they are published."
+  },
+  "substance_use": {
+   "how": "python substance_use.py --refresh (four Socrata reads from data.cdc.gov and two Census files, about 3 MB; no key)",
+   "runs": [],
+   "files": [
+    "substance_use.json"
+   ],
+   "where": "local",
+   "why": "A new month changes the page's headline figures, and CDC revises earlier months, which a person reads before they are published."
   }
  },
  "sources": [
@@ -2178,6 +2187,55 @@
    "unit": "health_conditions",
    "review": "human",
    "note": "CDC adds a survey year once a year, usually in late summer; the dataset's update time also moves when CDC corrects rows."
+  },
+  {
+   "id": "cdc_vsrr_overdose",
+   "name": "CDC provisional drug overdose death counts",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/xkb8-kh2a.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "unit": "substance_use",
+   "review": "human",
+   "note": "CDC adds a month every month, around the middle of the month, and revises the earlier ones."
+  },
+  {
+   "id": "cdc_cdi",
+   "name": "CDC U.S. Chronic Disease Indicators",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/hksd-2xuw.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 60,
+   "hot_months": [],
+   "unit": "substance_use",
+   "review": "human",
+   "note": "CDC refreshes the indicators about once a year; the youth survey is every two years."
   },
   {
    "id": "cdc_dhdsp",

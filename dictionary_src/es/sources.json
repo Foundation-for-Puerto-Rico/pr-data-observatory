@@ -815,6 +815,30 @@
    "terms_note": "ca785da0"
   }
  },
+ "cdc_vsrr_overdose": {
+  "access": "Un conjunto de datos público en data.cdc.gov (xkb8-kh2a), leído mediante su API de Socrata sin clave. La compilación conserva las filas de Puerto Rico y de Estados Unidos: el conteo de muertes en los 12 meses que terminan con cada mes, informado y estimado, para todas las sobredosis de drogas y por droga.",
+  "cadence": "Mensual; cada publicación añade un mes cerca de cuatro meses después de que termina y revisa los meses anteriores.",
+  "used_for": "Las muertes por sobredosis de drogas en Puerto Rico por mes y droga, junto a Estados Unidos, en la página Uso de sustancias del Área de conocimiento (substance_use.json).",
+  "terms_note": "Conteos provisionales: los meses más recientes son más bajos de lo que serán, y los CDC marcan los meses cuyos registros están incompletos. Las muertes se cuentan donde ocurrieron, no donde vivía la persona, y el conteo de Estados Unidos deja fuera a Puerto Rico. Sin municipio: la jurisdicción es el lugar más pequeño.",
+  "_en": {
+   "access": "ac95bad2",
+   "cadence": "f3e23980",
+   "used_for": "b080e2f7",
+   "terms_note": "5fe83a07"
+  }
+ },
+ "cdc_cdi": {
+  "access": "Un conjunto de datos público en data.cdc.gov (hksd-2xuw), leído mediante su API de Socrata sin clave. La compilación conserva la parte cruda de Puerto Rico y de Estados Unidos para cuatro preguntas de la Encuesta de Conductas de Riesgo en Jóvenes: uso de alcohol, bebida excesiva en una ocasión, uso de cigarrillos electrónicos y uso de cualquier tabaco entre estudiantes de escuela superior, en total y por sexo.",
+  "cadence": "Cada dos años para la encuesta de jóvenes; los CDC actualizan los indicadores cerca de una vez al año.",
+  "used_for": "La bebida, la bebida excesiva en una ocasión, el vapeo y el uso de tabaco entre estudiantes de escuela superior en Puerto Rico y Estados Unidos, de 2019 a 2023, en la página Uso de sustancias del Área de conocimiento (substance_use.json).",
+  "terms_note": "Una encuesta escolar a estudiantes de escuela superior: cada cifra tiene un intervalo de confianza. Puerto Rico en conjunto; sin municipio.",
+  "_en": {
+   "access": "4eb7c8ba",
+   "cadence": "e407cf15",
+   "used_for": "8dc317eb",
+   "terms_note": "63190b3b"
+  }
+ },
  "cdc_dhdsp": {
   "access": "Un conjunto de datos público en data.cdc.gov por cada causa y ventana de 3 años, leído mediante su API de Socrata sin clave. La compilación encuentra los conjuntos por su nombre en el catálogo del sitio y conserva las filas de Puerto Rico y las de la nación.",
   "cadence": "Una ventana nueva de 3 años cerca de una vez al año, como un conjunto de datos nuevo; la ventana 2022-2024 se publicó en julio de 2026.",
