@@ -261,8 +261,10 @@ waits for a person. A flag is a candidate, not an error: most are right.
   an area as a median is. Rent change and the Uber listing have no Puerto Rico value, but the map offered an index and a difference from it; they are now
   `noIsland` (`adapters.js`). Rule 9 had flagged "Public libraries (USAC E-Rate)" for the program's name; it leaves "E-Rate" out.
 - **Fixed in a later change (2026-12-05).** Unemployed residents (`laus_unemployed`) were worked out as labor force times the rate, which BLS rounds to one
-  decimal; they are now BLS's own count (measure 04), and employed residents BLS's measure 05. The municipios still differ from the island by up to 0.7%:
-  BLS estimates the island separately (explained).
+  decimal; they are now BLS's own count (measure 04), and employed residents BLS's measure 05. The municipios still differed from the island by up to 0.7%
+  because the island row was the mean of twelve months of the seasonally adjusted series (LASST72). The facts of step 4 found that this mean is not BLS's
+  island figure (2025: 5.58% against 5.6%); the island now reads BLS's annual averages of LAUST72, not seasonally adjusted like the municipios
+  (`economy_series.py --laus`), and the municipios add up to it within 11 people, so the flag is gone.
 - **Explained.** After the fixes, 100 flags in 36 datasets remain: 35 datasets explained and the one to fix. The trial's two copied years are real: the same 847 public schools were open in 2018 and 2019 (NCES CCD:
   same school ids, 819 with a different enrollment), and the same 2,334 bridges were in the 2020 and 2021 inventories (FHWA NBI: 1,353 new inspection
   dates). Jobs by industry and establishments agree with BLS QCEW, including its "Unknown or undefined" area; the jumps in degrees and college enrollment are
@@ -322,6 +324,15 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   NST-EST2025) for the share 65 and older and the change since each census. The daytime population, its change and the share who work in another
   municipio from the Census Bureau's commuting flows table (ACS 2016-2020) and the 2020 census redistricting file (P1). All agree. On `no_figure`:
   the seven net migration series by age, the observatory's cohort survival estimate (its own check is in `docs/net-migration-age.md`).
+- **Economy, finished 2026-12-05** (127 series: 103 with facts, 24 with no published figure; 200 facts, 304 in all). BLS QCEW's annual area files for
+  jobs, wages, pay, the 19 sectors, tourism jobs and the industry concentration index (worked out from the disclosed sectors), for Puerto Rico and 13
+  municipios. The ACS 2020-2024 summary file for income, poverty, work, commuting, PAN and women's work (B19013, B19301, B25119, B19083, B17001, B19001,
+  B23025, B24080, B08301, B08303, B22010, B23001). BLS LAUS annual averages (M13) from the BLS API, version 2. The FDIC API's own count of offices and sum
+  of deposits by municipio (Summary of Deposits). Table 88 of the 2022 Census of Agriculture, Puerto Rico and one municipio of its first page for each of
+  the 25 series. The IRS Exempt Organizations file of 2026-11-09: Puerto Rico's counts from every row, and one municipio each by the map's rule (city, then
+  the ZIP code's municipio in the Census ZCTA file). All agree once the island LAUS fix above is in. On `no_figure`: the 18 tourism place series (Overture
+  points laid over flood zones, protected areas and stops by the observatory), the four jobs-within-reach estimates and the two night-time light series
+  (NASA publishes pixels, not municipios).
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
