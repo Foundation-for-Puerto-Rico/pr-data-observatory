@@ -99,5 +99,6 @@ const Facilities = (() => {
     if (st.docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]);
   });
   F.addHelp(HELP);   // the help buttons of these layers (app.js loads this script on the first click)
-  return { show, hide, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }) } };
+  return { show, hide, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }),
+    tool: () => { const ec = document.getElementById('ecCommute'); if (ec) ec.innerHTML = cmOn() ? cmTool() : ''; } } };   // the Analysis tab draws its copy of the picker when its panel is built
 })();

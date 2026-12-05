@@ -219,16 +219,20 @@ function ecRenderBrowse() {
   $('#ecBrowse').innerHTML = r.html; $('#ecDsCount').textContent = `(${r.n})`;
 }
 function ecRenderContext() {
-  const items = [['lyMuni', T('Municipal boundaries')], ['lyBarrios', 'Barrios'], ['lyProt', T('Protected areas')], ['lyFlood', T('Flood zones')], ['lyRoutes', T('Transit routes')], ['lyStops', T('Transit stops')], ['lyCommute', T('Workers on the roads (estimate)')], ['lyPlaces', T('Tourism places')]];   // the Layers tab's names, in its order (js/core/layers.js)
+  const items = [['lyMuni', T('Municipal boundaries')], ['lyBarrios', 'Barrios'], ['lyProt', T('Protected areas')], ['lyFlood', T('Flood zones')], ['lyRoutes', T('Transit routes')], ['lyCommute', T('Workers on the roads (estimate)')], ['lyStops', T('Transit stops')], ['lyPlaces', T('Tourism places')]];   // the Layers tab's names, in its order (js/core/layers.js)
   $('#ecContext').innerHTML = items.map(([id, label]) => `<label class="ec-ctx"><input type="checkbox" data-proxy="${id}" ${$('#' + id) && $('#' + id).checked ? 'checked' : ''}> ${esc(label)}</label>`).join('');
   $('#ecContext').onchange = e => { const c = e.target.closest('[data-proxy]'); if (!c) return; const el = $('#' + c.dataset.proxy); if (el) { el.checked = c.checked; el.dispatchEvent(new Event('change')); } };
+  ecContextSync();
 }
 function ecSetContext(on) {   // exactly these context layers stay on (the municipality outline is left as it is), so a view is not buried under 2,000 place pins
   ['lyBarrios', 'lyFlood', 'lyProt', 'lyLanduse', 'lyRoutes', 'lyPlaces', 'lyCommute'].forEach(id => { const el = $('#' + id), want = on.includes(id); if (el && el.checked !== want) { el.checked = want; el.dispatchEvent(new Event('change')); } });
   ['lyStops', 'lyHubs', 'lyTaxi', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyOz', 'lyPowerLines', 'lyPlants', 'lyPubHousing', 'lyLihtc', 'lyReservoirs', 'lyBroadband', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric'].forEach(id => { const el = $('#' + id); if (el && on.includes(id) && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } });   // the point layers the chat names: switched on, never off, as on the 3D view (ask3d.js)
   ecContextSync();
 }
-function ecContextSync() { document.querySelectorAll('#ecContext [data-proxy]').forEach(c => { const el = $('#' + c.dataset.proxy); if (el) c.checked = el.checked; }); }
+function ecContextSync() {
+  document.querySelectorAll('#ecContext [data-proxy]').forEach(c => { const el = $('#' + c.dataset.proxy); if (el) c.checked = el.checked; });
+  if (typeof Facilities !== 'undefined' && Facilities.commute) Facilities.commute.tool();   // the workers-on-the-roads picker under the list (js/facilities.js), when that layer is on
+}
 function ecRenderSources() {
   const used = new Set(); Object.values(EC.V).forEach(v => (v.sources || []).forEach(s => used.add(s)));
   $('#ecSources').innerHTML = [...used].map(id => EC.sources[id]).filter(Boolean).map(s => `<div class="src"><b>${esc(s.name)}</b><span>${esc(s.license || '')}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>${(s.extra || []).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('');
