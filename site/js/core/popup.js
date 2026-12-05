@@ -5,7 +5,7 @@
      Popup.swatch(E, L)                    the little color mark in front of a layer's name
      Popup.spark(E, L, ev, i)              the trend of place i over the years, as a small line with the shown year marked
      Popup.inspect(E, layers, evals, i, compact, footer)   the table of every visible layer for place i (beside Puerto Rico and with the trend unless `compact`)
-     Popup.hover(E, layers, evals, i)      the hover card: one line for each visible layer
+     Popup.hover(E, layers, evals, i)      the hover card: one line for each visible layer, and with two shaded layers the place's color group in words
    Texts come from the language layer; a layer's name and group are English data shown with T(). */
 (function (name, root, factory) {
   const dep = (n) => (typeof module === 'object' && module.exports ? require('./' + n + '.js') : root.Core[n]);   // the other core modules, in Node or in a page
@@ -48,9 +48,15 @@
     return `<div class="ec-insp"><h4>${esc(name)}</h4>${rows ? `<table class="ec-tbl"><thead><tr><th scope="col">${esc(T('Layer'))}</th><th scope="col" class="num">${esc(name)}</th>${compact ? '' : `<th scope="col" class="num">Puerto Rico</th><th scope="col">${esc(T('Trend'))}<small class="th-sub">${esc(T('years shown; dot = chosen year'))}</small></th>`}</tr></thead><tbody>${rows}</tbody></table>${anyFlag ? `<div class="note rel-note">${esc(reliability.flagKey())}</div>` : ''}` : `<div class="note">${esc(T('No visible layers. Add a dataset from Home.'))}</div>`}${footer ? footer(i) : ''}</div>`;
   }
 
+  /** Two shaded layers together: the place's color group in words, under its name (core/stack.js reads the grid). */
+  function group(E, layers, evals, i) {
+    const f = layers.filter(l => l.visible && l.mode === 'fill' && evals[l.id] && evals[l.id].a); if (f.length < 2) return '';
+    const st = dep('stack'), x = st.bivCells(E, f[0], f[1], evals[f[0].id], evals[f[1].id])[i];
+    return x ? `<div class="eh-biv"><span class="sw" style="background:${dep('palettes').BIVARIATE[x[0]][x[1]]}"></span>${esc(st.bivWords(E, f[0], f[1], x[0], x[1]))}</div>` : '';
+  }
   function hover(E, layers, evals, i) {
     const rows = layers.filter(l => l.visible).map(L => { const r = value(E, L, evals[L.id], i); return `<div class="eh-row">${swatch(E, L)}<span>${esc(T(E.V[L.key].label))}</span><b${r.flagged || r.miss ? ` class="${[r.flagged ? 'unrel' : '', r.miss ? 'miss' : ''].filter(Boolean).join(' ')}"` : ''}>${esc(r.txt)}${r.flagged ? `<span class="sr-only"> (${esc(reliability.lessReliable())})</span>` : ''}</b></div>`; }).join('');
-    return `<b>${esc(E.geo.names[i])}</b>${rows}`;
+    return `<b>${esc(E.geo.names[i])}</b>${group(E, layers, evals, i)}${rows}`;
   }
 
   return { swatch, rank, value, spark, inspect, hover };
