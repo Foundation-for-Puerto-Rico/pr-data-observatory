@@ -39,15 +39,17 @@
    "where": "ci"
   },
   "environment": {
-   "how": "python environment_series.py --refresh; python earthquakes.py --refresh",
+   "how": "python environment_series.py --refresh; python earthquakes.py --refresh; python shakemap.py --refresh",
    "runs": [
     "python environment_series.py --refresh",
-    "python earthquakes.py --refresh"
+    "python earthquakes.py --refresh",
+    "python shakemap.py --refresh"
    ],
    "files": [
     "environment_series.json",
     "hazard_series.json",
-    "earthquakes.geojson"
+    "earthquakes.geojson",
+    "shakemap.geojson"
    ],
    "where": "ci",
    "ignore": [
@@ -1285,6 +1287,24 @@
    "unit": "environment",
    "review": "human",
    "note": "A new whole year exists every 1 January (a new year: reviewed); the rebuild re-reads the last two years."
+  },
+  {
+   "id": "usgs_shakemap",
+   "name": "USGS ShakeMaps of the strongest earthquakes",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=1900-01-01&minmagnitude=5&producttype=shakemap&minlatitude=17.4&maxlatitude=19.0&minlongitude=-68.4&maxlongitude=-64.9"
+    ],
+    "paths": [
+     "count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "environment",
+   "review": "human",
+   "note": "A new earthquake of magnitude 5 or more with a ShakeMap changes the count (21 on 2026-12-04); a revised ShakeMap is read at the next rebuild."
   },
   {
    "id": "noaa_slr",
