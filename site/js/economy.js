@@ -63,6 +63,7 @@ function ecAdd(key, mode, opts = {}) {
 const ecTitle = (L, y) => E.title(L, y);
 function ecEval() { EC.eval = E.evaluate(EC.layers); }   // each layer's year and values for this render
 function ecRender() {
+  ecStepDrop();   // Layer by layer: a changed stack ends it
   if (EC.ix) ecIxApply(EC.ix, false);   // the composite follows the year control: its inputs are read again
   ecEval(); ecRenderMap(); ecRenderLegend(); ecRenderLayers(); ecSyncBrowse(); ecRenderBench(); ecWriteHash();
   const n = EC.layers.length, s = $('#ecStatus'); if (s) s.textContent = n ? Tn(n, '{n} layer on the map', '{n} layers on the map') : T('No layers on the map');
@@ -135,10 +136,54 @@ function ecRenderLegend() {
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
   const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
-  box.innerHTML = parts.length ? `<button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
+  box.innerHTML = parts.length ? `<button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
   document.body.style.setProperty('--ec-stack', parts.length && !box.classList.contains('docked') ? (parseFloat(getComputedStyle(box).bottom) || 34) + box.offsetHeight + 8 + 'px' : '34px');   // where the map's own legend goes: above this one
   const t = $('#elToggle'); if (t) t.onclick = () => { EC.legendClosed = !EC.legendClosed; ecRenderLegend(); };
+}
+// "Layer by layer" (decision 123, step 5): a map read one mark at a time. The groups are the legend's blocks: the shading (one layer, or two together), each
+// layer of circles, then the line layers that are on; step i shows the first i groups. The layers as chosen come back with "Show all", at the last step, or
+// when the stack changes (a view, a dataset added or removed: ecStepDrop).
+function ecStepGroups() {
+  const vis = EC.layers.filter(l => l.visible && EC.eval[l.id] && EC.eval[l.id].a), g = [];
+  const fills = vis.filter(l => l.mode === 'fill'); if (fills.length) g.push({ mark: 'Color', ids: fills.map(l => l.id) });
+  vis.filter(l => l.mode === 'symbol').forEach(l => g.push({ mark: 'Circles', ids: [l.id] }));
+  const lines = EC_ROADS.map(k => window.Core && Core.facilities && Core.facilities.LAYERS[k]).filter(L => L && $('#' + L.id) && $('#' + L.id).checked).map(L => L.id);
+  if (lines.length) g.push({ mark: 'Lines', ids: [], lines });
+  return g;
+}
+function ecStepStart() {
+  const groups = ecStepGroups(); if (groups.length < 2) return;
+  EC.step = { at: 0, groups, vis: Object.fromEntries(EC.layers.map(l => [l.id, l.visible])), stack: EC.layers.map(l => l.id).join(',') };
+  ecStepGo(1);
+}
+function ecStepGo(at) {
+  const s = EC.step; if (!s) return;
+  if (at >= s.groups.length) return ecStepEnd();
+  s.at = Math.max(1, at);
+  const shown = new Set(s.groups.slice(0, s.at).flatMap(g => g.ids));
+  EC.layers.forEach(l => { if (l.id in s.vis) l.visible = s.vis[l.id] && shown.has(l.id); });
+  ecStepLines(new Set(s.groups.slice(0, s.at).flatMap(g => g.lines || [])), s.groups.flatMap(g => g.lines || []));
+  ecRender();
+}
+function ecStepEnd() {
+  const s = EC.step; if (!s) return; EC.step = null;
+  EC.layers.forEach(l => { if (l.id in s.vis) l.visible = s.vis[l.id]; });
+  const all = s.groups.flatMap(g => g.lines || []); ecStepLines(new Set(all), all);
+  ecRender();
+}
+function ecStepLines(on, all) { all.forEach(id => { const el = $('#' + id); if (el && el.checked !== on.has(id)) { el.checked = on.has(id); el.dispatchEvent(new Event('change')); } }); ecContextSync(); }
+function ecStepDrop() {   // the stack changed while stepping: the layers left get back their visibility, the lines come back, and stepping stops
+  const s = EC.step; if (!s || s.stack === EC.layers.map(l => l.id).join(',')) return;
+  EC.step = null; EC.layers.forEach(l => { if (l.id in s.vis) l.visible = s.vis[l.id]; });
+  const all = s.groups.flatMap(g => g.lines || []); ecStepLines(new Set(all), all);
+}
+function ecStepBar(blocks) {
+  const s = EC.step;
+  if (!s) return blocks >= 2 ? `<button type="button" class="linklike el-step" data-ecstep="start"><span class="ms-icon" aria-hidden="true">play_arrow</span>${esc(T('Layer by layer'))}</button>` : '';
+  const g = s.groups[s.at - 1], n = s.groups.length;
+  return `<div class="el-stepbar" role="group" aria-label="${esc(T('Layer by layer'))}"><div class="el-ch">${esc(T('Step {i} of {n}: {mark}', { i: s.at, n, mark: T(g.mark) }))}</div>`
+    + `<button type="button" class="chip" data-ecstep="back"${s.at <= 1 ? ' disabled' : ''}>${esc(T('Back'))}</button> <button type="button" class="chip" data-ecstep="next">${esc(T(s.at + 1 >= n ? 'Add the last layer' : 'Next layer'))}</button> <button type="button" class="linklike" data-ecstep="end">${esc(T('Show all'))}</button></div>`;
 }
 // the line layers of "Also show on the map" and the Layers tab that are on, as legend blocks: their classes, or, for the workers on the roads with a municipio picked, its roads
 const EC_ROADS = ['commute', 'traffic'];
@@ -488,7 +533,7 @@ function ecInfo(key) {
 }
 
 // ── URL state ────────────────────────────────────────────────────────────────
-const ecEncode = () => E.encode(EC.layers);
+const ecEncode = () => E.encode(EC.step ? EC.layers.map(l => ({ ...l, visible: l.id in EC.step.vis ? EC.step.vis[l.id] : l.visible })) : EC.layers);   // while stepping, the layers as chosen
 function ecWriteHash() { if (typeof writeHash === 'function') writeHash(); }
 function ecRestore(str, year, base) {
   EC.layers = [];
@@ -602,6 +647,7 @@ function econInit() {
   map.on('mouseout', () => { const h = $('#econHover'); if (h) h.classList.remove('show'); });
   map.on('click', e => { if (!ecClaims()) return; if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return; const f = featuresAt(S.muniFc, e.latlng, () => true, 1)[0]; if (f) ecSelect(EC.NM.indexOf(f.properties.municipality), e.latlng, false); });
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
+    const sp = e.target.closest('[data-ecstep]'); if (sp) { const v = sp.dataset.ecstep; v === 'start' ? ecStepStart() : v === 'end' ? ecStepEnd() : ecStepGo(EC.step ? EC.step.at + (v === 'next' ? 1 : -1) : 1); const k = $(`#econLegend [data-ecstep="${v}"]`) || $('#econLegend [data-ecstep]'); if (k) k.focus(); }
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };
   document.addEventListener('click', ecClick);

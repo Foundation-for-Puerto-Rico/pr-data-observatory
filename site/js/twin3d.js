@@ -1328,7 +1328,7 @@ async function start() {
 // text, as on the 2D map. The link map loads the first time a help button is pressed, never with the page.
 {
   let llP = null;
-  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=5').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=6').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
   document.addEventListener('click', (e) => {
     const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
     a.hidden = true;

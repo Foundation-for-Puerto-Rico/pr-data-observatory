@@ -212,6 +212,6 @@ window.addEventListener('load', function glossary() {
     const page = (document.querySelector('script[data-page]') || { dataset: {} }).dataset.page;
     if (READY_PAGES.includes(page) && !performance.getEntriesByName('ready').length && (glossary.r = (glossary.r || 0) + 1) < 240) return setTimeout(glossary, 500);
     if (netBusy && (glossary.n = (glossary.n || 0) + 1) < 60) return setTimeout(glossary, 500);
-    const s = document.createElement('script'); s.src = 'js/core/glossary.js?v=8'; document.body.appendChild(s);
+    const s = document.createElement('script'); s.src = 'js/core/glossary.js?v=9'; document.body.appendChild(s);
   }, { timeout: 2000 });
 });
