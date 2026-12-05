@@ -639,7 +639,7 @@ def main():
             p["hub_400m"] = True
     print("Time series")
     trips = trip_paths.trip_doc("weekday (typical Wednesday service)", net["trips"]["wk"], net["trip_paths"]["wk"])   # vehicles follow the route lines
-    storms = load_hurricanes(CACHE, args.refresh)
+    storms = load_hurricanes(CACHE, args.refresh, shore)   # distances to the land of every island (the shoreline outlines above)
     pop2010 = load_population_2010(CACHE, args.refresh)
     geoid_by_name = {}
     for ft in census["features"]:

@@ -1,7 +1,7 @@
 {
  "built": "2026-12-04",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 151213569,
+ "total_bytes": 151294101,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,12 +12,12 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 216,
-  "bytes": 151213569,
-  "records": 8978839,
+  "bytes": 151294101,
+  "records": 8978889,
   "fields": 2781,
-  "values": 13160141,
+  "values": 13166338,
   "items": 1227,
-  "vertices": 4077455,
+  "vertices": 4079404,
   "counted_files": 177,
   "documenting_items": 906,
   "first_published": "2026-10-01",
@@ -450,10 +450,10 @@
   {
    "date": "2026-12-04",
    "files": 216,
-   "bytes": 151213569,
-   "records": 8978839,
+   "bytes": 151294101,
+   "records": 8978889,
    "fields": 2781,
-   "values": 13160141,
+   "values": 13166338,
    "items": 1227
   }
  ],
@@ -1361,7 +1361,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 33476,
-   "gzip_bytes": 10022,
+   "gzip_bytes": 10027,
    "loaded_by": [
     {
      "route": "map",
@@ -1396,7 +1396,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-04",
-   "versions": 320,
+   "versions": 319,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1439,7 +1439,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-04",
-   "versions": 29,
+   "versions": 30,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1449,8 +1449,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 164447,
-   "gzip_bytes": 42157,
+   "bytes": 164537,
+   "gzip_bytes": 42177,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1469,7 +1469,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-04",
-   "versions": 101,
+   "versions": 102,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1479,8 +1479,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 302503,
-   "gzip_bytes": 50873,
+   "bytes": 302498,
+   "gzip_bytes": 50877,
    "loaded_by": [
     {
      "route": "data",
@@ -1504,7 +1504,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-04",
-   "versions": 118,
+   "versions": 119,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2122,8 +2122,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5919717,
-   "gzip_bytes": 1283259,
+   "bytes": 5921227,
+   "gzip_bytes": 1283636,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2384,8 +2384,8 @@
   {
    "file": "dictionary_detail_hazards.json",
    "title": "Data dictionary page: the full entries of the Hazards domain, read when one is opened",
-   "bytes": 250858,
-   "gzip_bytes": 47446,
+   "bytes": 252391,
+   "gzip_bytes": 47844,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Riesgos, que se leen al abrir una",
    "domains": [
@@ -2403,7 +2403,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-04",
-   "versions": 18,
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2413,8 +2413,8 @@
   {
    "file": "dictionary_detail_hazards_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Hazards domain, read when one is opened",
-   "bytes": 13442,
-   "gzip_bytes": 4145,
+   "bytes": 13415,
+   "gzip_bytes": 4116,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Riesgos, que se lee al abrir una",
    "domains": [
@@ -2432,7 +2432,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-04",
-   "versions": 8,
+   "versions": 9,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2732,8 +2732,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 722558,
-   "gzip_bytes": 216358,
+   "bytes": 722557,
+   "gzip_bytes": 216373,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -2751,7 +2751,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-04",
-   "versions": 122,
+   "versions": 123,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2790,8 +2790,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2022168,
-   "gzip_bytes": 450477,
+   "bytes": 2022313,
+   "gzip_bytes": 450515,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2825,8 +2825,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 438123,
-   "gzip_bytes": 122227,
+   "bytes": 438050,
+   "gzip_bytes": 122220,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2849,7 +2849,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-04",
-   "versions": 92,
+   "versions": 93,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2888,8 +2888,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1380289,
-   "gzip_bytes": 365024,
+   "bytes": 1381139,
+   "gzip_bytes": 365274,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2912,7 +2912,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-04",
-   "versions": 44,
+   "versions": 45,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4954,8 +4954,8 @@
   {
    "file": "hurricanes.json",
    "title": "Hurricane tracks",
-   "bytes": 258493,
-   "gzip_bytes": 55278,
+   "bytes": 335003,
+   "gzip_bytes": 71390,
    "loaded_by": [
     {
      "route": "3d",
@@ -4971,13 +4971,13 @@
    "geography": "none",
    "time": "event",
    "kind": "data",
-   "records": 157,
+   "records": 207,
    "fields": 8,
-   "values": 20971,
-   "vertices": 6624,
+   "values": 27168,
+   "vertices": 8573,
    "first_published": "2026-10-01",
-   "last_updated": "2026-10-06",
-   "versions": 2,
+   "last_updated": "2026-12-04",
+   "versions": 3,
    "documented_by": 8,
    "review": {
     "status": "none",
@@ -5535,7 +5535,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 13339,
-   "gzip_bytes": 4451,
+   "gzip_bytes": 4452,
    "loaded_by": [
     {
      "route": "map",
@@ -5572,8 +5572,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-02",
-   "versions": 18,
+   "last_updated": "2026-12-04",
+   "versions": 19,
    "documented_by": 24,
    "review": {
     "status": "none",
