@@ -803,5 +803,103 @@
       ]
     },
     "added": "2026-10-14"
+  },
+  {
+    "domain": "hazards",
+    "domains": [
+      "hazards"
+    ],
+    "group": "Storm events",
+    "kind": "variable",
+    "unit": "events",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "sources": [
+      "noaa_storm_events"
+    ],
+    "added": "2026-12-04",
+    "coverage": {
+      "timeline": "annual",
+      "first": 1996,
+      "last": 2025,
+      "frequency": "Whole calendar years; NOAA's database runs about three months behind, so the newest year is added once its December is in."
+    },
+    "method": "storm_events.py reads NOAA's bulk file of each year from 1996 and keeps the Puerto Rico rows. A row of type C names a municipio by its FIPS code and counts there and for Puerto Rico; a row of type Z names a National Weather Service forecast zone, which spans several municipios, and counts for Puerto Rico only.",
+    "id": "environment.storm_events",
+    "name": "Storm events recorded",
+    "ask": {"en": ["storm events", "storms", "severe weather"], "es": ["eventos de tormenta", "tormentas", "eventos de tiempo severo"]},
+    "plain": "How many storm events (floods, heavy rain, wind, heat and others) the National Weather Service recorded in each municipio every year.",
+    "definition": "Rows of NOAA's Storm Events Database, of every type, that name the municipio, by the year the event began. A row is one event in one place.",
+    "source_detail": "NCEI bulk files StormEvents_details-ftp_v1.0_d<year>, Puerto Rico rows: EVENT_TYPE, CZ_TYPE, CZ_FIPS, BEGIN_YEARMONTH",
+    "how_to_read": "Puerto Rico: 147 in 1998 (Georges), 222 in 2017 (María), 746 in 2024 and 440 in 2025.",
+    "caveats": [
+      "A record, not a separate storm: one storm can make rows in many municipios, and how many rows a storm makes has changed over the years.",
+      "Puerto Rico's value counts the forecast-zone rows too (heat, tropical storms, rip currents, coastal floods and surf), so the municipios do not add up to it.",
+      "Counts what the National Weather Service recorded, not every event that happened."
+    ],
+    "see_also": [
+      "environment.storm_floods",
+      "environment.quakes_m25"
+    ],
+    "where": {
+      "files": [
+        "hazard_series.json:storm_events"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab: storm events recorded",
+          "href": "index.html#e=storm_events.s"
+        }
+      ]
+    }
+  },
+  {
+    "domain": "hazards",
+    "domains": [
+      "hazards"
+    ],
+    "group": "Storm events",
+    "kind": "variable",
+    "unit": "events",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "sources": [
+      "noaa_storm_events"
+    ],
+    "added": "2026-12-04",
+    "coverage": {
+      "timeline": "annual",
+      "first": 1996,
+      "last": 2025,
+      "frequency": "Whole calendar years; NOAA's database runs about three months behind, so the newest year is added once its December is in."
+    },
+    "method": "storm_events.py reads NOAA's bulk file of each year from 1996 and keeps the Puerto Rico rows. A row of type C names a municipio by its FIPS code and counts there and for Puerto Rico; a row of type Z names a National Weather Service forecast zone, which spans several municipios, and counts for Puerto Rico only.",
+    "id": "environment.storm_floods",
+    "name": "Floods and flash floods recorded",
+    "ask": {"en": ["floods recorded", "flash floods", "flooding events"], "es": ["inundaciones registradas", "inundaciones repentinas", "eventos de inundación"]},
+    "plain": "How many floods and flash floods the National Weather Service recorded in each municipio every year.",
+    "definition": "Rows of NOAA's Storm Events Database of type Flood or Flash Flood that name the municipio, by the year the event began. Coastal floods are recorded by forecast zone and count for Puerto Rico only.",
+    "source_detail": "NCEI bulk files StormEvents_details-ftp_v1.0_d<year>, Puerto Rico rows of EVENT_TYPE Flood and Flash Flood",
+    "how_to_read": "Puerto Rico: 93 in 1998 (Georges), 165 in 2017 (María), 396 in 2024 and 251 in 2025.",
+    "caveats": [
+      "A record, not a separate storm: one storm can make rows in many municipios, and how many rows a storm makes has changed over the years.",
+      "Puerto Rico's value counts the forecast-zone rows too (heat, tropical storms, rip currents, coastal floods and surf), so the municipios do not add up to it.",
+      "Counts what the National Weather Service recorded, not every event that happened."
+    ],
+    "see_also": [
+      "environment.storm_events",
+      "environment.nri_eal_inland_flood"
+    ],
+    "where": {
+      "files": [
+        "hazard_series.json:storm_floods"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab: floods and flash floods recorded",
+          "href": "index.html#e=storm_floods.s"
+        }
+      ]
+    }
   }
 ]

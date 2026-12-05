@@ -4358,5 +4358,29 @@
    "date": "2026-12-04",
    "status": "link-works"
   }
+ },
+ "noaa_storm_events": {
+  "id": "noaa_storm_events",
+  "kind": "data",
+  "name": "NOAA NCEI — Storm Events Database",
+  "publisher": "NOAA National Centers for Environmental Information (NCEI), from the reports of the National Weather Service",
+  "url": "https://www.ncei.noaa.gov/access/storm-events-database/",
+  "more_links": [
+   {
+    "label": "Bulk files (CSV, one a year)",
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
+   }
+  ],
+  "licence": "US federal government data (public domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.ncei.noaa.gov/access/storm-events-database/",
+  "credit": "Source: NOAA National Centers for Environmental Information, Storm Events Database, Puerto Rico, 1996-2025",
+  "access": "The bulk files (no key), one gzip a year with every state; the build keeps the Puerto Rico rows and publishes counts by municipio and year. Deaths, injuries, damage estimates and the narratives are not published.",
+  "cadence": "NOAA compiles the database about three months behind and recompiles past years; the build reads any year whose file is newer and publishes whole years only.",
+  "used_for": "Storm events and floods recorded each year in each municipio (hazard_series.json: storm_events, storm_floods; decision 121).",
+  "verified": {
+   "date": "2026-12-04",
+   "status": "link-works"
+  }
  }
 }

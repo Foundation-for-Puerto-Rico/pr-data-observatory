@@ -51,6 +51,13 @@ jobs:
           path: cache/nightlights/summary
           key: nightlights-summary-${{ github.run_id }}
           restore-keys: nightlights-summary-
+      - name: Storm events' Puerto Rico rows by year (so a run reads only the last three years; storm_events.py)
+        if: inputs.unit == 'environment'
+        uses: actions/cache@v4
+        with:
+          path: cache/stormevents
+          key: stormevents-${{ github.run_id }}
+          restore-keys: stormevents-
       - name: Broadband's block summaries, census blocks and barrio placement (so a run downloads only a new June release)
         if: inputs.unit == 'broadband'
         uses: actions/cache@v4
