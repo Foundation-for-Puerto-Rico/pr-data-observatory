@@ -150,14 +150,15 @@ function results(E, found, exceptions, es) {
 }
 
 const today = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico (UTC-4, no daylight saving time)
-const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-management.md, "Data checks" and "Facts from the source"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value. "changed" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.';
+const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-management.md, "Data checks", "Facts from the source" and "Monthly spot check"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value; and the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js). "changed" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.';
 
 function build(root = ROOT) {
   const { E, year } = load(root);
   const found = flags(E, year);
   const exc = readJson(EXCEPTIONS).exceptions, es = spanishLabels(root);
   const FX = require(path.join(__dirname, 'facts.js')), checked = FX.check(E, root);   // step 2: facts from the source
-  const res = { ...results(E, found, exc, es), facts: FX.results(E, checked, es) };
+  const SC = require(path.join(__dirname, 'spot_check.js'));   // step 3: the monthly spot check
+  const res = { ...results(E, found, exc, es), facts: FX.results(E, checked, es), spot: SC.results(E, es, root) };
   return { E, found, exc, rev: review(found, exc), res, checked };
 }
 
@@ -177,6 +178,7 @@ function main(argv) {
     for (const f of rev.unexplained) P.push(`not explained: ${f.rule} ${f.key} ${f.period} (${f.detail})`);
     for (const s of rev.stale) P.push(`explanation to remove or correct in dictionary_src/audit_exceptions.json: ${s}`);
     for (const { f, v } of checked.filter(x => !x.ok)) P.push(`fact from the source disagrees: ${f.id} (node tests/facts.js --list; published ${v})`);
+    { const SC = require(path.join(__dirname, 'spot_check.js')); for (const m of SC.months(ROOT)) for (const p of SC.lint(JSON.parse(fs.readFileSync(path.join(ROOT, 'dictionary_src', 'spot_checks', `${m}.json`), 'utf8')), m)) P.push(`spot check: ${p}`); }
     if (!same(old, res)) P.push('site/data/data_checks.json is not current: run node tests/data_checks.js and commit what it writes');
     if (P.length) { console.error(`data checks: ${P.length} problem(s)\n  ` + P.join('\n  ') + '\nA new flag is fixed in the data, or explained in dictionary_src/audit_exceptions.json with what was checked (docs/data-management.md, "Data checks").'); return 1; }
     console.log(`data checks: ${res.series} series, ${found.length} flags, all explained; ${res.facts.facts} facts from the source, all agree; data_checks.json is current`);

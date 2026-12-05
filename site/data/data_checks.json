@@ -1,5 +1,5 @@
 {
- "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\" and \"Facts from the source\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value. \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
+ "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value; and the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-05",
  "series": 615,
  "places": 79,
@@ -2020,6 +2020,425 @@
      }
     },
     "read": "2026-12-05"
+   }
+  ]
+ },
+ "spot": {
+  "month": "2026-12",
+  "drawn": "2026-12-05",
+  "reviewed": null,
+  "reviewer_role": null,
+  "size": 20,
+  "list": [
+   {
+    "n": 1,
+    "key": "laus_unemployed",
+    "label": {
+     "en": "Unemployed residents (BLS)",
+     "es": "Residentes en desempleo (BLS)"
+    },
+    "doc": "economy.laus_unemployed",
+    "place": "Las Marías",
+    "year": 2013,
+    "value": 749,
+    "unit": "",
+    "source": {
+     "id": "bls_laus",
+     "name": "BLS — Local Area Unemployment Statistics (LAUS)",
+     "url": "https://www.bls.gov/lau/"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 2,
+    "key": "water_health_vio",
+    "label": {
+     "en": "Water systems with a health-based violation",
+     "es": "Sistemas de agua con una violación basada en la salud"
+    },
+    "doc": "infrastructure.water_health_vio",
+    "place": "Mayagüez",
+    "year": 2026,
+    "value": 0,
+    "unit": "",
+    "source": {
+     "id": "epa_echo_sdwa",
+     "name": "EPA ECHO — Safe Drinking Water Act, community water systems",
+     "url": "https://echo.epa.gov/facilities/facility-search?mediaSelected=sdwa"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 3,
+    "key": "hazwaste_large",
+    "label": {
+     "en": "Large generators of hazardous waste",
+     "es": "Grandes generadores de desperdicios peligrosos"
+    },
+    "doc": "infrastructure.hazwaste_large",
+    "place": "Culebra",
+    "year": 2026,
+    "value": 0,
+    "unit": "",
+    "source": {
+     "id": "epa_echo_rcra",
+     "name": "EPA ECHO — Hazardous waste handlers (RCRA)",
+     "url": "https://echo.epa.gov/facilities/facility-search?mediaSelected=rcra"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 4,
+    "key": "ballots_cast",
+    "label": {
+     "en": "Ballots cast for governor (general election)",
+     "es": "Papeletas para la gobernación (elección general)"
+    },
+    "doc": "turnout.ballots_cast",
+    "place": "Adjuntas",
+    "year": 2024,
+    "value": 8754,
+    "unit": "ballots",
+    "source": {
+     "id": "cee_results",
+     "name": "Comisión Estatal de Elecciones de Puerto Rico — results of the general elections (Escrutinio General)",
+     "url": "https://www.ceepur.org/"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 5,
+    "key": "epa_naa_lead_pct",
+    "label": {
+     "en": "Area in a lead non-attainment area (EPA Green Book, %)",
+     "es": "Área en una zona de incumplimiento de plomo (EPA Green Book, %)"
+    },
+    "doc": "conditions.epa_naa_lead_pct",
+    "place": "San Juan",
+    "year": 2026,
+    "value": 0,
+    "unit": "%",
+    "source": {
+     "id": "epa_greenbook",
+     "name": "EPA — Green Book, non-attainment areas (lead 2008, sulfur dioxide 2010)",
+     "url": "https://www.epa.gov/green-book"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 6,
+    "key": "nri_eal_coastal_flood",
+    "label": {
+     "en": "Expected annual loss from coastal flooding, $ a year",
+     "es": "Pérdida anual esperada por inundación costera, $ al año"
+    },
+    "doc": "environment.nri_eal_coastal_flood",
+    "place": "Cataño",
+    "year": 2025,
+    "value": 385087,
+    "unit": "$",
+    "source": {
+     "id": "fema_nri",
+     "name": "FEMA — National Risk Index, county table",
+     "url": "https://hazards.fema.gov/nri/"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 7,
+    "key": "wetland_km2",
+    "label": {
+     "en": "Wetlands, km²",
+     "es": "Humedales, km²"
+    },
+    "doc": "environment.wetland_km2",
+    "place": "Vieques",
+    "year": 1983,
+    "value": 10.76,
+    "unit": "km²",
+    "source": {
+     "id": "usfws_nwi",
+     "name": "US Fish and Wildlife Service — National Wetlands Inventory",
+     "url": "https://www.fws.gov/program/national-wetlands-inventory"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 8,
+    "key": "ag_sales",
+    "label": {
+     "en": "Farm sales (market value of products sold)",
+     "es": "Ventas de las fincas (valor en el mercado de los productos vendidos)"
+    },
+    "doc": "agriculture.ag_sales",
+    "place": "Las Marías",
+    "year": 2022,
+    "value": 3811663,
+    "unit": "$",
+    "source": {
+     "id": "usda_agcensus_pr",
+     "name": "USDA NASS — 2022 Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52)",
+     "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 9,
+    "key": "fema_ia_amount",
+    "label": {
+     "en": "FEMA Individual Assistance approved",
+     "es": "Asistencia Individual de FEMA aprobada"
+    },
+    "doc": "housing.fema_ia_amount",
+    "place": "Lares",
+    "year": 2004,
+    "value": 719911,
+    "unit": "$",
+    "source": {
+     "id": "openfema",
+     "name": "FEMA — OpenFEMA assistance and declarations data",
+     "url": "https://www.fema.gov/about/openfema/data-sets"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 10,
+    "key": "deaths_stroke",
+    "label": {
+     "en": "Deaths, stroke, 2017-2021 (number)",
+     "es": "Muertes, derrame cerebral, 2017-2021 (número)"
+    },
+    "doc": "deaths_cause.deaths_stroke",
+    "place": "Maunabo",
+    "year": 2021,
+    "value": 22,
+    "unit": "deaths",
+    "source": {
+     "id": "pr_death_records",
+     "name": "Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths)",
+     "url": "https://datos.estadisticas.pr/dataset/defunciones-registradas"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 11,
+    "key": "exp_slr_8ft_hu",
+    "label": {
+     "en": "Housing units: Inundated by 8 ft of sea level rise (connected to the ocean)",
+     "es": "Unidades de vivienda: En zonas inundadas con 8 pies de aumento del nivel del mar (conectadas al océano)"
+    },
+    "doc": "exposure.hu_slr",
+    "place": "San Lorenzo",
+    "year": 2026,
+    "value": 0,
+    "unit": "",
+    "source": {
+     "id": "census_tiger",
+     "name": "US Census Bureau — TIGERweb boundaries and counts",
+     "url": "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 12,
+    "key": "en_battery_mwh",
+    "label": {
+     "en": "Battery storage, MWh (homes and businesses)",
+     "es": "Almacenamiento en baterías, MWh (hogares y negocios)"
+    },
+    "doc": "energy.en_battery_mwh",
+    "place": "Arroyo",
+    "year": 2022,
+    "value": 4.6,
+    "unit": "MWh",
+    "source": {
+     "id": "luma_bureau",
+     "name": "LUMA Energy — filings with the Puerto Rico Energy Bureau (distributed generation data and monthly metrics)",
+     "url": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2019-0016"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 13,
+    "key": "exp_surge_deep_cat5_hu",
+    "label": {
+     "en": "Housing units: Under 3 ft or more of storm surge in a category 5 hurricane (near worst case, high tide)",
+     "es": "Unidades de vivienda: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 5 (casi el peor caso, marea alta)"
+    },
+    "doc": "exposure.hu_surge",
+    "place": "Loíza",
+    "year": 2026,
+    "value": 1072,
+    "unit": "",
+    "source": {
+     "id": "census_tiger",
+     "name": "US Census Bureau — TIGERweb boundaries and counts",
+     "url": "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 14,
+    "key": "epa_formal_action",
+    "label": {
+     "en": "Facilities with a formal environmental enforcement action",
+     "es": "Instalaciones con una acción formal de cumplimiento ambiental"
+    },
+    "doc": "infrastructure.epa_formal_action",
+    "place": "Aibonito",
+    "year": 2026,
+    "value": 4,
+    "unit": "",
+    "source": {
+     "id": "epa_echo_all",
+     "name": "EPA ECHO — Inspections and enforcement actions at regulated facilities",
+     "url": "https://echo.epa.gov/facilities/facility-search"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 15,
+    "key": "crime_violent",
+    "label": {
+     "en": "Violent Type I crimes (murder, rape, human trafficking, robbery, aggravated assault)",
+     "es": "Delitos Tipo I violentos (asesinato, violación, trata humana, robo, agresión agravada)"
+    },
+    "doc": "economy.crime_violent",
+    "place": "Dorado",
+    "year": 2022,
+    "value": 46,
+    "unit": "",
+    "source": {
+     "id": "ppr_type1",
+     "name": "Policía de Puerto Rico — Delitos Tipo I (Type I crimes), published by the Instituto de Estadísticas de Puerto Rico",
+     "url": "https://www.estadisticas.pr.gov/en-us/productos/delitos-tipo-i"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 16,
+    "key": "deaths_heart_rate",
+    "label": {
+     "en": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+     "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    },
+    "doc": "deaths_cause.deaths_heart_rate",
+    "place": "Camuy",
+    "year": 2021,
+    "value": 96.1,
+    "unit": "per 100,000",
+    "source": {
+     "id": "pr_death_records",
+     "name": "Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths)",
+     "url": "https://datos.estadisticas.pr/dataset/defunciones-registradas"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 17,
+    "key": "cut_bridge_pct",
+    "label": {
+     "en": "Residents cut off from hospitals by bridges in poor condition (estimate, %)",
+     "es": "Residentes incomunicados de los hospitales por puentes en malas condiciones (estimado, %)"
+    },
+    "doc": "cutoff.cut_bridge_pct",
+    "place": "San Germán",
+    "year": 2026,
+    "value": 0,
+    "unit": "%",
+    "source": {
+     "id": "osm",
+     "name": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 18,
+    "key": "exp_slr_2ft_pop",
+    "label": {
+     "en": "Residents: Inundated by 2 ft of sea level rise (connected to the ocean)",
+     "es": "Residentes: En zonas inundadas con 2 pies de aumento del nivel del mar (conectadas al océano)"
+    },
+    "doc": "exposure.pop_slr",
+    "place": "Ciales",
+    "year": 2026,
+    "value": 0,
+    "unit": "",
+    "source": {
+     "id": "census_tiger",
+     "name": "US Census Bureau — TIGERweb boundaries and counts",
+     "url": "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 19,
+    "key": "chas_severe_pct",
+    "label": {
+     "en": "Households with one or more severe housing problems (HUD CHAS, %)",
+     "es": "Hogares con uno o más problemas graves de vivienda (HUD CHAS, %)"
+    },
+    "doc": "conditions.chas_severe_pct",
+    "place": "Orocovis",
+    "year": 2020,
+    "value": 13.6,
+    "unit": "%",
+    "source": {
+     "id": "hud_chas",
+     "name": "HUD — Comprehensive Housing Affordability Strategy (CHAS) data by census tract",
+     "url": "https://hudgis-hud.opendata.arcgis.com/datasets/HUD::acs-5yr-chas-estimate-data-by-tract"
+    },
+    "result": null,
+    "issue": null
+   },
+   {
+    "n": 20,
+    "key": "traffic_main_km",
+    "label": {
+     "en": "Arterials and major collectors, km (HPMS)",
+     "es": "Arterias y colectoras principales, km (HPMS)"
+    },
+    "doc": "infrastructure.traffic_main_km",
+    "place": "Cayey",
+    "year": 2025,
+    "value": 119.7,
+    "unit": "km",
+    "source": {
+     "id": "fhwa_hpms",
+     "name": "FHWA — Highway Performance Monitoring System (HPMS)",
+     "url": "https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+    },
+    "result": null,
+    "issue": null
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-12",
+    "values": 20,
+    "reviewed": null,
+    "right": 0,
+    "wrong": 0,
+    "cannot_tell": 0
    }
   ]
  }

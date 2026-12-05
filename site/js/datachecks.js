@@ -11,12 +11,12 @@ const DataChecks = (() => {
     for (const y of years.map(Number).sort((a, b) => a - b)) { const r = runs[runs.length - 1]; if (r && y === r[1] + 1) r[1] = y; else runs.push([y, y]); }
     return [...runs.map(([a, b]) => a === b ? String(a) : `${a}–${b}`), ...pairs.map(p => p.replace('-', ' → '))].join(', ');
   }
-  /** A published value as the facts table shows it: dollars with a sign, knots and kilometers with their unit, counts whole. */
+  /** A published value as the facts and spot check tables show it: dollars with a sign, percentages, knots and kilometers with their unit. */
   function valueText(v, unit, f) {
     if (v == null) return '—';
-    const d = Number.isInteger(v) ? 0 : 2;
+    const d = Number.isInteger(v) ? 0 : Math.min(2, (String(v).split('.')[1] || '').length);
     if (unit === '$' || unit === 'USD') return '$' + f(v, d);
-    return f(v, d) + (unit === 'kt' || unit === 'km' ? ' ' + unit : '');
+    return f(v, d) + (unit === '%' ? '%' : unit === 'kt' || unit === 'km' ? ' ' + unit : '');
   }
   /** A rule's result: passed, or how many flagged datasets are explained, to fix and not yet reviewed. */
   function result(rule) {
@@ -56,6 +56,14 @@ else DataChecks.start = function () {
     $('#dcFacts').innerHTML = `<caption class="sr-only">${esc(T('Facts from the source'))}</caption><thead><tr><th scope="col">${esc(T('Dataset'))}</th><th scope="col">${esc(T('Place and year'))}</th><th scope="col">${esc(T('What the source says'))}</th><th scope="col">${esc(T('Published'))}</th><th scope="col">${esc(T('Result'))}</th><th scope="col">${esc(T('Source'))}</th></tr></thead>`
       + `<tbody>${fx.list.map(x => `<tr><th scope="row">${x.doc ? `<a href="dictionary.html#${encodeURIComponent(x.doc)}">${esc(pick(x.label))}</a>` : esc(pick(x.label))}</th><td>${x.place ? esc(`${x.place}, ${x.year}`) : '—'}</td><td>${esc(pick(x.says))}</td><td class="dc-res">${esc(DataChecks.valueText(x.published, x.unit, fmt))}</td><td>${okChip(x.ok)}</td><td>${src(x.source)}<br><small>${esc(T('Read {date}', { date: x.read }))}</small></td></tr>`).join('') || `<tr><td colspan="6">${esc(T('No facts yet.'))}</td></tr>`}</tbody>`;
     $('#dcFactsHead').hidden = !fx.facts;
+    const sp = dc.spot || { list: [] }, RES = { right: ['check_circle', 'cleared', T('Agrees')], wrong: ['error', 'open', T('Differs')], cannot_tell: ['help', 'unstated', T('Cannot tell from the source')] };
+    const spChip = (x) => { const r = RES[x.result]; if (!r) return esc(T('Not yet checked')); return `<span class="dm-st ${r[1]}"><span class="ms-icon" aria-hidden="true">${r[0]}</span>${esc(r[2])}</span>` + (x.issue ? `<br><small><a href="${esc(x.issue)}" rel="noopener">${esc(T('Report'))}</a></small>` : ''); };
+    const cnt = (r) => sp.list.filter(x => x.result === r).length;
+    $('#dcSpotLede').textContent = T('Each month a draw that anyone can repeat picks {n} published figures, and a person compares each with its source: right, wrong or cannot tell from the source. Figures the site features are drawn more often, and every source at least once a year. A wrong figure is reported and, once fixed, goes to the list of corrections.', { n: fmt(sp.size || 20) });
+    $('#dcSpotStatus').textContent = !sp.month ? '' : sp.reviewed ? T('{month}: drawn {drawn}, reviewed {reviewed} ({role}): {r} right, {w} wrong, {c} cannot tell from the source.', { month: sp.month, drawn: sp.drawn, reviewed: sp.reviewed, role: pick(sp.reviewer_role), r: fmt(cnt('right')), w: fmt(cnt('wrong')), c: fmt(cnt('cannot_tell')) }) : T('{month}: drawn {drawn}, not yet reviewed.', { month: sp.month, drawn: sp.drawn });
+    $('#dcSpot').innerHTML = `<caption class="sr-only">${esc(T('Monthly spot check'))}</caption><thead><tr><th scope="col">#</th><th scope="col">${esc(T('Dataset'))}</th><th scope="col">${esc(T('Place and year'))}</th><th scope="col">${esc(T('Published'))}</th><th scope="col">${esc(T('Source'))}</th><th scope="col">${esc(T('Result'))}</th></tr></thead>`
+      + `<tbody>${sp.list.map(x => `<tr><td>${x.n}</td><th scope="row">${x.doc ? `<a href="dictionary.html#${encodeURIComponent(x.doc)}">${esc(pick(x.label))}</a>` : esc(pick(x.label))}</th><td>${esc(`${x.place}, ${x.year}`)}</td><td class="dc-res">${esc(DataChecks.valueText(x.value, x.unit, fmt))}</td><td>${x.source.url ? `<a href="${esc(x.source.url)}" rel="noopener">${esc(x.source.name)}</a>` : esc(x.source.name)}</td><td>${spChip(x)}</td></tr>`).join('')}</tbody>`;
+    $('#dcSpotHead').hidden = !sp.month;
     $('#dcFlags').innerHTML = `<caption class="sr-only">${esc(T('Flags reviewed'))}</caption><thead><tr><th scope="col">${esc(T('Dataset'))}</th><th scope="col">${esc(T('Check'))}</th><th scope="col">${esc(T('Years'))}</th><th scope="col">${esc(T('Reason'))}</th><th scope="col">${esc(T('How it was checked'))}</th><th scope="col">${esc(T('Status'))}</th></tr></thead>`
       + `<tbody>${flags.map(f => `<tr><th scope="row">${ds(f)}</th><td>${esc(name[f.rule] || f.rule)}</td><td class="dc-yrs">${esc(DataChecks.periodsText(f.periods) || T('All'))}</td><td>${esc(pick(f.reason) || '—')}</td><td>${esc(pick(f.checked) || '—')}${f.date ? `<br><small>${esc(T('Reviewed {date}', { date: f.date }))}</small>` : ''}</td><td>${chip(f.status)}</td></tr>`).join('') || `<tr><td colspan="6">${esc(T('No flags.'))}</td></tr>`}</tbody>`;
     $('#dcFlagsHead').hidden = !flags.length;
