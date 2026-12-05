@@ -47,6 +47,7 @@ JS = [   # the strings of site/js/air_travel_page.js
     ("Arriving minus leaving", "Llegan menos salen"), ("Within Puerto Rico", "Dentro de Puerto Rico"), ("{y} (first {n} months)", "{y} (primeros {n} meses)"),
     ("Passengers arriving minus passengers leaving, each full year, {a} to {b}", "Pasajeros que llegan menos pasajeros que salen, cada año completo, de {a} a {b}"),
     ("Arriving minus leaving by year", "Llegan menos salen, por año"),
+    ("More passengers arriving than leaving", "Llegan más pasajeros de los que salen"), ("More passengers leaving than arriving", "Salen más pasajeros de los que llegan"),
     ("In {n} of the {t} full years, more passengers left Puerto Rico by air than arrived. In {y}, the difference was {v}.",
      "En {n} de los {t} años completos salieron de Puerto Rico en avión más pasajeros de los que llegaron. En {y}, la diferencia fue {v}."),
     ("Seats on flights to and from Puerto Rico, each full year", "Asientos en los vuelos hacia y desde Puerto Rico, cada año completo"), ("Seats", "Asientos"), ("Passengers", "Pasajeros"),
@@ -112,7 +113,7 @@ def build():
     y0 = D["months"][0][:4]
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 70   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 71   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "warning", "flight", "flight_land", "show_chart", "balance",
                                                                                               "public", "airline_seat_recline_normal", "inventory_2"})
@@ -134,7 +135,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=1">
-<link rel="stylesheet" href="css/air_travel.css?v=1">
+<link rel="stylesheet" href="css/air_travel.css?v=2">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="airtravel"></script>
 </head>
@@ -241,7 +242,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/air_travel_page.js?v=1"></script>
+<script src="js/air_travel_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

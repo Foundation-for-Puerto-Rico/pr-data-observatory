@@ -132,24 +132,24 @@
   }
  },
  "bls_laus": {
-  "access": "API de datos públicos del BLS, versión 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), sin clave, con solicitudes POST de promedios anuales: las series municipales LAUCN72xxx0000000003 (tasa de desempleo), LAUCN72xxx0000000004 (personas desempleadas), LAUCN72xxx0000000005 (personas con empleo) y LAUCN72xxx0000000006 (fuerza laboral), y las mismas cuatro series de Puerto Rico LASST72. El BLS limita la versión de la API sin clave a 25 consultas al día, así que una reconstrucción con la caché vacía toma dos días; las respuestas se guardan en caché.",
+  "access": "API de datos públicos del BLS, versión 2 (https://api.bls.gov/publicAPI/v2/timeseries/data/), sin clave, con solicitudes POST de promedios anuales: las series municipales LAUCN72xxx0000000003 (tasa de desempleo), LAUCN72xxx0000000004 (personas desempleadas), LAUCN72xxx0000000005 (personas con empleo) y LAUCN72xxx0000000006 (fuerza laboral), y las mismas cuatro series de Puerto Rico LAUST72 (sin ajuste estacional, como las series municipales). El BLS limita la versión de la API sin clave a 25 consultas al día, así que una reconstrucción con la caché vacía toma dos días; las respuestas se guardan en caché.",
   "cadence": "El BLS publica LAUS cada mes y un promedio anual cuando termina el año. En el corte de datos 2026-10, el observatorio tiene los años 2010 a 2025, sin valor para 2020 porque el archivo del BLS no tiene promedio anual para ese año. El último año (2025) es preliminar. El observatorio vuelve a leer las series cuando FPR reconstruye los datos (un nuevo corte de datos).",
   "used_for": "Tasa de desempleo, fuerza laboral, y residentes con empleo y desempleados, por municipio y año (economy_series.json). El empleo de Puerto Rico (LAUST720000000000005, promedio anual de los 12 meses) en el estimado de FPR del indicador 6.2.1 de la página del Índice Global de Innovación (gii_profile.json).",
   "terms_note": "El BLS indica que todo lo que publica es de dominio público y pide citarlo como fuente. Los términos de la API del BLS exigen declarar que 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' (BLS.gov no puede garantizar los datos ni los análisis derivados de ellos después de que se obtienen de BLS.gov) y citar la fecha en que se obtuvieron los datos. El BLS describe los estimados de condado como elaborados a partir de datos de empleo y de reclamaciones, y ajustados a los totales estatales. FPR no encontró ninguna descripción del BLS sobre cómo se elaboran los estimados municipales de Puerto Rico. Los estimados de los municipios pequeños pueden variar mucho de un año a otro y pueden revisarse.",
   "_en": {
-   "access": "f4cbeedd",
+   "access": "28f70923",
    "cadence": "b89000bc",
    "used_for": "1078fc15",
    "terms_note": "b3d8f901"
   }
  },
  "bls_cpi": {
-  "access": "API de datos públicos del BLS, versión 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), sin clave, una serie: CUUR0000SA0 (CPI-U, promedio de las ciudades de EE. UU., todos los artículos), promedios anuales desde 2000.",
+  "access": "API de datos públicos del BLS, versión 2 (https://api.bls.gov/publicAPI/v2/timeseries/data/), sin clave, una serie: CUUR0000SA0 (CPI-U, promedio de las ciudades de EE. UU., todos los artículos), promedios anuales desde 2000.",
   "cadence": "El BLS publica el CPI cada mes. En el corte de datos 2026-10, el observatorio tiene los promedios anuales de 2000 a 2025. Los vuelve a leer cuando FPR reconstruye los datos (un nuevo corte de datos).",
   "used_for": "Poner en una misma base los montos en dólares de años distintos. Cuando una persona marca 'ajustado por inflación' en una capa de dólares de la pestaña Análisis, los montos se expresan en dólares del año más reciente del CPI (2025 en el corte de datos 2026-10). La serie comienza en 2000, así que también se pueden ajustar los primeros años de declaración de FEMA (desde 2001).",
   "terms_note": "El BLS indica que todo lo que publica es de dominio público y pide citarlo como fuente. El índice cubre el promedio de las ciudades de EE. UU., no Puerto Rico, así que solo aproxima los cambios de precios en la isla. La base del índice es 1982-84 = 100. Los términos de la API del BLS exigen declarar que 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' (BLS.gov no puede garantizar los datos ni los análisis derivados de ellos después de que se obtienen de BLS.gov) y citar la fecha en que se obtuvieron los datos.",
   "_en": {
-   "access": "1bc1aebc",
+   "access": "16ee858a",
    "cadence": "bc469cd1",
    "used_for": "b8e6012d",
    "terms_note": "7dd5a6d4"

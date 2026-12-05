@@ -4,8 +4,9 @@
                                                                Spanish of the page and of site/js/landslides.js. Then run python i18n.py.
 
 Every string is written once, as an (English, Spanish) pair (the pattern of docs/analysis/urban-heat-2026-11/make_page.py). The Spanish is the analyst's,
-reviewed with her on the local draft (2026-11-25 to 2026-12-02); the English follows it. The yellow boxes hold the analyst's own text, still to be written:
-the page draws no conclusion of its own. Prepared with Claude (AI) for FPR, 2026-12-02.
+reviewed with her on the local draft (2026-11-25 to 2026-12-02); the English follows it. ANALYST below holds the analyst's own text (the summary for
+the reader and the fit of the model), still to be written: until a pair is there, the page shows no box for it and draws no conclusion of its own.
+Prepared with Claude (AI) for FPR, 2026-12-02.
 """
 import html
 import json
@@ -70,10 +71,26 @@ JS = [
 for en, es in JS:
     h(en, es) if "<" in en else t(en, es)
 
+# The analyst's own text, as an (English, Spanish) pair with markup, or None while it is not written. A box is drawn only for a pair that is there:
+# the public page never shows an empty placeholder.
+ANALYST = {
+    "summary": None,  # summary for the reader: two or three sentences that answer the question
+    "fit": None,  # fit of the model: adjusted R² and the AIC/BIC comparison with and without the soil orders
+}
+
+
+def yours(part):
+    """The analyst's box for one part of ANALYST, or nothing while that text is not written."""
+    pair = ANALYST[part]
+    return f'\n    <div class="ls-yours">{h(*pair)}</div>' if pair else ""
+
 
 def build():
     D = json.loads((ROOT / "site" / "data" / "landslides_maria.json").read_text(encoding="utf-8"))
     n = D["n_model"]
+    ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
+    ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)   # the shared files' ?v= as the site has them now (pattern of the Opportunity Zones page)
+    I18N_V = 64   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -88,13 +105,13 @@ def build():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bar_chart,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css" integrity="sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg" crossorigin="anonymous">
-<link rel="stylesheet" href="css/twin.css?v=65">
-<link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/public_money.css?v=2">
+<link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
+<link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
+<link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/landslides.css?v=1">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=63" data-page="landslides"></script>
+<script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="landslides"></script>
 </head>
 <body class="research">
 <a class="skip" href="#question">{t("Skip to the content", "Ir al contenido")}</a>
@@ -126,8 +143,7 @@ def build():
     <div class="eyebrow">{t("Knowledge Area · Hazards", "Área de conocimiento · Riesgos")}</div>
     <h1>{t("Hurricane María landslides: soil, rain and slope, by barrio", "Deslizamientos del huracán María: suelo, lluvia y pendiente, por barrio")}</h1>
     <p class="lede">{t("Hurricane María (September 2017) caused more than 71,000 landslides in Puerto Rico. This page shows, barrio by barrio, how many landslides there were per square kilometer (km²). It also shows how much that number goes with the slope of the land, the rain, the flow of the rivers and the type of soil.", "El huracán María (septiembre de 2017) causó más de 71,000 deslizamientos de tierra en Puerto Rico. Esta página muestra, barrio por barrio, cuántos deslizamientos hubo por kilómetro cuadrado (km²). También muestra cuánto se relaciona esa cantidad con la pendiente del terreno, la lluvia, el caudal de los ríos y el tipo de suelo.")}</p>
-    <p class="ls-question">{h("<b>The question:</b> how much does the number of landslides in an event like María go with the type of soil, the rain and the slope?", "<b>La pregunta:</b> ¿cuánto se asocia la cantidad de deslizamientos en un evento como María con el tipo de suelo, la lluvia y la pendiente?")}</p>
-    <div class="ls-yours">{h("<b>The analyst's text · summary for the reader.</b> Two or three sentences that answer the question.", "<b>Texto de la analista · resumen para el lector.</b> Dos o tres oraciones que contestan la pregunta.")}</div>
+    <p class="ls-question">{h("<b>The question:</b> how much does the number of landslides in an event like María go with the type of soil, the rain and the slope?", "<b>La pregunta:</b> ¿cuánto se asocia la cantidad de deslizamientos en un evento como María con el tipo de suelo, la lluvia y la pendiente?")}</p>{yours("summary")}
     <div class="note caution">{h("<b>Read with care.</b> The page shows what goes together, not what causes what. It is a single extreme event, and the rain is the yearly average, not the rain that fell during María.", "<b>Lea con cuidado.</b> La página muestra qué cosas van juntas, no qué las causa. Es un solo evento extremo, y la lluvia es el promedio del año, no la que cayó con María.")}</div>
   </section>
 
@@ -225,8 +241,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note">{h("<b>Unit.</b> <span id=\"lsN\"></span> barrios of the main island with every value. Vieques, Culebra and Mona have no landslide inventory, and 12 urban barrios have no soil data.", "<b>Unidad.</b> <span id=\"lsN\"></span> barrios de la isla grande con todos los datos. Vieques, Culebra y Mona no tienen inventario de deslizamientos, y 12 barrios urbanos no tienen datos de suelo.")}</div>
     <div class="note">{h("<b>Model.</b> Linear regression of log(1 + landslides per km²) on 16 standardized measures: slope, yearly rain, peak river flow, 4 permeability classes and 9 soil orders (as a share of the barrio's land). The change in % is (e<sup>coefficient</sup> − 1) × 100.", "<b>Modelo.</b> Regresión lineal de log(1 + deslizamientos por km²) con 16 medidas estandarizadas: pendiente, lluvia anual, caudal máximo, 4 categorías de permeabilidad y 9 órdenes de suelo (como % del área del barrio). El cambio en % se calcula como (e<sup>coeficiente</sup> − 1) × 100.")}</div>
-    <div class="note">{h("<b>Checks.</b> A measure \"holds\" if its sign and its significance (p &lt; 0.05) hold with robust errors (HC3), with errors clustered by rain gauge (46), without the influential barrios (Cook's distance) and with robust regression (lmrob).", "<b>Comprobación.</b> Una medida \"se mantiene\" si su signo y su significancia (p &lt; 0.05) se sostienen con errores robustos (HC3), con errores agrupados por pluviómetro (46), sin los barrios influyentes (distancia de Cook) y con regresión robusta (lmrob).")}</div>
-    <div class="ls-yours">{h("<b>The analyst's text · fit of the model.</b> Adjusted R² and the AIC/BIC comparison with and without the soil orders.", "<b>Texto de la analista · ajuste del modelo.</b> R² ajustado y la comparación AIC/BIC con y sin los órdenes de suelo.")}</div>
+    <div class="note">{h("<b>Checks.</b> A measure \"holds\" if its sign and its significance (p &lt; 0.05) hold with robust errors (HC3), with errors clustered by rain gauge (46), without the influential barrios (Cook's distance) and with robust regression (lmrob).", "<b>Comprobación.</b> Una medida \"se mantiene\" si su signo y su significancia (p &lt; 0.05) se sostienen con errores robustos (HC3), con errores agrupados por pluviómetro (46), sin los barrios influyentes (distancia de Cook) y con regresión robusta (lmrob).")}</div>{yours("fit")}
     <details class="ls-fold"><summary>{t("Check of the model (residuals)", "Revisión del modelo (residuos)")}</summary>
       <p class="pm-small" style="margin-top:8px">{h("The <b>residual</b> of a barrio is the difference between what happened and what the model expects (on the log scale). It is what colors the map in the view \"More or less than expected\". These two charts are for checking whether the model is adequate.", "El <b>residuo</b> de un barrio es la diferencia entre lo que pasó y lo que el modelo espera (en la escala log). Es lo mismo que colorea el mapa en la vista \"Más o menos de lo esperado\". Estas dos gráficas sirven para revisar si el modelo es adecuado.")}</p>
       <div class="ls-two" style="margin-top:8px">
@@ -247,12 +262,12 @@ def build():
     <div class="note">{h("<b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Hurricane María landslides, PR Data Observatory (draft). Data: USGS and USDA NRCS.", "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, Área de conocimiento: Deslizamientos del huracán María, PR Data Observatory (borrador). Datos: USGS y USDA NRCS.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=40"></script>
+<script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js" integrity="sha384-KKgyz2mG25bKJ1O2PyqTJPlAF8Kw2BpDmsLTNBXslICOBvhTAyF5F0XhLWF2ZovY" crossorigin="anonymous"></script>
-<script src="js/common.js?v=20"></script>
+<script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/landslides.js?v=1"></script>
-<script src="js/chatboot.js?v=71"></script>
+<script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
 """

@@ -107,7 +107,7 @@
     (opt.refs || []).forEach(r => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.v)}" y2="${Y(r.v)}" stroke="${r.color}" stroke-dasharray="5 4"/><text x="${W - R}" y="${Y(r.v) - 5}" text-anchor="end" class="tick" fill="${r.color}">${escH(r.label)}</text>`; });
     lines.forEach(l => { let d = '', pen = false; l.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; }); s += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="2.4"${l.dash ? ' stroke-dasharray="6 4"' : ''}/>`; });
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${escH(opt.label || '')}">${s}</svg>`
-      + `<div class="pm-legend bb-legend">${lines.map(l => `<span class="pm-keyrow"><i style="background:${l.color}"></i>${escH(l.label)}</span>`).join('')}</div>`;
+      + `<div class="pm-legend bb-legend">${lines.map(l => `<span class="pm-keyrow"><i${l.dash ? ' class="en-dash"' : ''} style="${l.dash ? 'color' : 'background'}:${l.color}"></i>${escH(l.label)}</span>`).join('')}</div>`;   // a dashed series has a dashed key
   }
 
   // 2 · rooftop solar and batteries

@@ -963,10 +963,1705 @@
    "says": {"en": "Approved budget for fiscal year 2025 (July 2024-June 2025), agencies of the fiscal plan, all funds: $33,280,985 thousand.", "es": "Presupuesto aprobado del año fiscal 2025 (julio de 2024 a junio de 2025), agencias del plan fiscal, todos los fondos: $33,280,985 miles."},
    "source": {"name": "Puerto Rico Office of Management and Budget (OGP), approved budget 2025-2026, agencies of the fiscal plan", "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/Sabana-Agencias-Integrantes-del-Plan-Fiscal-AF-2026.xlsx", "where": {"en": "total of the 2025 approved column", "es": "total de la columna aprobada de 2025"}},
    "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_private_jobs_pr_2025",
+   "at": {"series": "qcew_private_jobs", "place": "72", "year": 2025},
+   "value": 755110,
+   "says": {"en": "Puerto Rico, private ownership, all industries, 2025 annual average employment: 755,110.", "es": "Puerto Rico, propiedad privada, todas las industrias, empleo promedio anual de 2025: 755,110."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 10, annual_avg_emplvl", "es": "own_code 5, industry_code 10, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_private_jobs_ponce_2024",
+   "at": {"series": "qcew_private_jobs", "place": "72113", "year": 2024},
+   "value": 36660,
+   "says": {"en": "Ponce, private ownership, all industries, 2024 annual average employment: 36,660.", "es": "Ponce, propiedad privada, todas las industrias, empleo promedio anual de 2024: 36,660."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Ponce", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72113.csv", "where": {"en": "own_code 5, industry_code 10, annual_avg_emplvl", "es": "own_code 5, industry_code 10, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_gov_jobs_pr_2024",
+   "at": {"series": "qcew_gov_jobs", "place": "72", "year": 2024},
+   "value": 196444,
+   "says": {"en": "Puerto Rico, 2024 annual average employment: 947,908 at all employers, 751,464 at private ones; government: 947,908 - 751,464 = 196,444. The file states the two counts; the difference is worked out from them.", "es": "Puerto Rico, empleo promedio anual de 2024: 947,908 en todos los patronos, 751,464 en los privados; gobierno: 947,908 - 751,464 = 196,444. El archivo da los dos conteos; la diferencia se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "industry_code 10, annual_avg_emplvl: own_code 0 and own_code 5", "es": "industry_code 10, annual_avg_emplvl: own_code 0 y own_code 5"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_gov_jobs_culebra_2025",
+   "at": {"series": "qcew_gov_jobs", "place": "72049", "year": 2025},
+   "value": 230,
+   "says": {"en": "Culebra, 2025 annual average employment: 502 at all employers, 272 at private ones; government: 502 - 272 = 230. The file states the two counts; the difference is worked out from them.", "es": "Culebra, empleo promedio anual de 2025: 502 en todos los patronos, 272 en los privados; gobierno: 502 - 272 = 230. El archivo da los dos conteos; la diferencia se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Culebra", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72049.csv", "where": {"en": "industry_code 10, annual_avg_emplvl: own_code 0 and own_code 5", "es": "industry_code 10, annual_avg_emplvl: own_code 0 y own_code 5"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gov_job_share_pct_pr_2025",
+   "at": {"series": "gov_job_share_pct", "place": "72", "year": 2025},
+   "value": 20.31,
+   "tol": {"abs": 0.005},
+   "says": {"en": "Puerto Rico, 2025: 192,447 government jobs (947,557 in all minus 755,110 private) of 947,557: 20.31%. The file states the counts; the share is worked out from them.", "es": "Puerto Rico, 2025: 192,447 empleos de gobierno (947,557 en total menos 755,110 privados) de 947,557: 20.31%. El archivo da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "industry_code 10, annual_avg_emplvl: own_code 0 and own_code 5", "es": "industry_code 10, annual_avg_emplvl: own_code 0 y own_code 5"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gov_job_share_pct_mayaguez_2024",
+   "at": {"series": "gov_job_share_pct", "place": "72097", "year": 2024},
+   "value": 23.27,
+   "tol": {"abs": 0.005},
+   "says": {"en": "Mayagüez, 2024: 7,277 government jobs (31,268 in all minus 23,991 private) of 31,268: 23.27%. The file states the counts; the share is worked out from them.", "es": "Mayagüez, 2024: 7,277 empleos de gobierno (31,268 en total menos 23,991 privados) de 31,268: 23.27%. El archivo da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Mayagüez", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72097.csv", "where": {"en": "industry_code 10, annual_avg_emplvl: own_code 0 and own_code 5", "es": "industry_code 10, annual_avg_emplvl: own_code 0 y own_code 5"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_wages_pr_2025",
+   "at": {"series": "qcew_wages", "place": "72", "year": 2025},
+   "value": 34509218650,
+   "says": {"en": "Puerto Rico, all industries and ownerships, total wages paid in 2025: $34,509,218,650.", "es": "Puerto Rico, todas las industrias y propiedades, salarios totales pagados en 2025: $34,509,218,650."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 0, industry_code 10, total_annual_wages", "es": "own_code 0, industry_code 10, total_annual_wages"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_wages_caguas_2024",
+   "at": {"series": "qcew_wages", "place": "72025", "year": 2024},
+   "value": 1422066539,
+   "says": {"en": "Caguas, all industries and ownerships, total wages paid in 2024: $1,422,066,539.", "es": "Caguas, todas las industrias y propiedades, salarios totales pagados en 2024: $1,422,066,539."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Caguas", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72025.csv", "where": {"en": "own_code 0, industry_code 10, total_annual_wages", "es": "own_code 0, industry_code 10, total_annual_wages"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_avg_pay_pr_2024",
+   "at": {"series": "qcew_avg_pay", "place": "72", "year": 2024},
+   "value": 35285,
+   "says": {"en": "Puerto Rico, all industries and ownerships, average annual pay in 2024: $35,285.", "es": "Puerto Rico, todas las industrias y propiedades, paga promedio anual en 2024: $35,285."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 0, industry_code 10, avg_annual_pay", "es": "own_code 0, industry_code 10, avg_annual_pay"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "qcew_avg_pay_sanjuan_2025",
+   "at": {"series": "qcew_avg_pay", "place": "72127", "year": 2025},
+   "value": 44252,
+   "says": {"en": "San Juan, all industries and ownerships, average annual pay in 2025: $44,252.", "es": "San Juan, todas las industrias y propiedades, paga promedio anual en 2025: $44,252."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, San Juan", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72127.csv", "where": {"en": "own_code 0, industry_code 10, avg_annual_pay", "es": "own_code 0, industry_code 10, avg_annual_pay"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "tourism_jobs_pr_2025",
+   "at": {"series": "tourism_jobs", "place": "72", "year": 2025},
+   "value": 99477,
+   "says": {"en": "Puerto Rico, private ownership, 2025 annual average employment: arts, entertainment and recreation (NAICS 71) 6,189 and accommodation and food services (NAICS 72) 93,288: 99,477 in all.", "es": "Puerto Rico, propiedad privada, empleo promedio anual de 2025: artes, entretenimiento y recreación (NAICS 71) 6,189 y alojamiento y servicios de comida (NAICS 72) 93,288: 99,477 en total."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 71 and 72, annual_avg_emplvl", "es": "own_code 5, industry_code 71 y 72, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "tourism_jobs_guaynabo_2024",
+   "at": {"series": "tourism_jobs", "place": "72061", "year": 2024},
+   "value": 3867,
+   "says": {"en": "Guaynabo, private ownership, 2024 annual average employment: arts, entertainment and recreation (NAICS 71) 207 and accommodation and food services (NAICS 72) 3,660: 3,867 in all.", "es": "Guaynabo, propiedad privada, empleo promedio anual de 2024: artes, entretenimiento y recreación (NAICS 71) 207 y alojamiento y servicios de comida (NAICS 72) 3,660: 3,867 en total."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Guaynabo", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72061.csv", "where": {"en": "own_code 5, industry_code 71 and 72, annual_avg_emplvl", "es": "own_code 5, industry_code 71 y 72, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "accommodation_jobs_pr_2024",
+   "at": {"series": "accommodation_jobs", "place": "72", "year": 2024},
+   "value": 14434,
+   "says": {"en": "Puerto Rico, private ownership, accommodation (NAICS 721), 2024 annual average employment: 14,434.", "es": "Puerto Rico, propiedad privada, alojamiento (NAICS 721), empleo promedio anual de 2024: 14,434."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 721, annual_avg_emplvl", "es": "own_code 5, industry_code 721, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "accommodation_jobs_sanjuan_2025",
+   "at": {"series": "accommodation_jobs", "place": "72127", "year": 2025},
+   "value": 5030,
+   "says": {"en": "San Juan, private ownership, accommodation (NAICS 721), 2025 annual average employment: 5,030.", "es": "San Juan, propiedad privada, alojamiento (NAICS 721), empleo promedio anual de 2025: 5,030."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, San Juan", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72127.csv", "where": {"en": "own_code 5, industry_code 721, annual_avg_emplvl", "es": "own_code 5, industry_code 721, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "food_service_jobs_pr_2025",
+   "at": {"series": "food_service_jobs", "place": "72", "year": 2025},
+   "value": 78341,
+   "says": {"en": "Puerto Rico, private ownership, food services and drinking places (NAICS 722), 2025 annual average employment: 78,341.", "es": "Puerto Rico, propiedad privada, servicios de comida y bebida (NAICS 722), empleo promedio anual de 2025: 78,341."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 722, annual_avg_emplvl", "es": "own_code 5, industry_code 722, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "food_service_jobs_ponce_2025",
+   "at": {"series": "food_service_jobs", "place": "72113", "year": 2025},
+   "value": 4281,
+   "says": {"en": "Ponce, private ownership, food services and drinking places (NAICS 722), 2025 annual average employment: 4,281.", "es": "Ponce, propiedad privada, servicios de comida y bebida (NAICS 722), empleo promedio anual de 2025: 4,281."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Ponce", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72113.csv", "where": {"en": "own_code 5, industry_code 722, annual_avg_emplvl", "es": "own_code 5, industry_code 722, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_11_pr_2025",
+   "at": {"series": "jobs_naics_11", "place": "72", "year": 2025},
+   "value": 7602,
+   "says": {"en": "Puerto Rico, private ownership, Agriculture, forestry, fishing and hunting (NAICS 11), 2025 annual average employment: 7,602.", "es": "Puerto Rico, propiedad privada, NAICS 11, empleo promedio anual de 2025: 7,602."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 11, annual_avg_emplvl", "es": "own_code 5, industry_code 11, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_11_mayaguez_2024",
+   "at": {"series": "jobs_naics_11", "place": "72097", "year": 2024},
+   "value": 252,
+   "says": {"en": "Mayagüez, private ownership, Agriculture, forestry, fishing and hunting (NAICS 11), 2024 annual average employment: 252.", "es": "Mayagüez, propiedad privada, NAICS 11, empleo promedio anual de 2024: 252."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Mayagüez", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72097.csv", "where": {"en": "own_code 5, industry_code 11, annual_avg_emplvl", "es": "own_code 5, industry_code 11, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_21_pr_2024",
+   "at": {"series": "jobs_naics_21", "place": "72", "year": 2024},
+   "value": 639,
+   "says": {"en": "Puerto Rico, private ownership, Mining and quarrying (NAICS 21), 2024 annual average employment: 639.", "es": "Puerto Rico, propiedad privada, NAICS 21, empleo promedio anual de 2024: 639."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 21, annual_avg_emplvl", "es": "own_code 5, industry_code 21, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_21_ponce_2024",
+   "at": {"series": "jobs_naics_21", "place": "72113", "year": 2024},
+   "value": 26,
+   "says": {"en": "Ponce, private ownership, Mining and quarrying (NAICS 21), 2024 annual average employment: 26.", "es": "Ponce, propiedad privada, NAICS 21, empleo promedio anual de 2024: 26."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Ponce", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72113.csv", "where": {"en": "own_code 5, industry_code 21, annual_avg_emplvl", "es": "own_code 5, industry_code 21, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_22_pr_2024",
+   "at": {"series": "jobs_naics_22", "place": "72", "year": 2024},
+   "value": 3261,
+   "says": {"en": "Puerto Rico, private ownership, Utilities (NAICS 22), 2024 annual average employment: 3,261.", "es": "Puerto Rico, propiedad privada, NAICS 22, empleo promedio anual de 2024: 3,261."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 22, annual_avg_emplvl", "es": "own_code 5, industry_code 22, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_22_sanjuan_2025",
+   "at": {"series": "jobs_naics_22", "place": "72127", "year": 2025},
+   "value": 379,
+   "says": {"en": "San Juan, private ownership, Utilities (NAICS 22), 2025 annual average employment: 379.", "es": "San Juan, propiedad privada, NAICS 22, empleo promedio anual de 2025: 379."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, San Juan", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72127.csv", "where": {"en": "own_code 5, industry_code 22, annual_avg_emplvl", "es": "own_code 5, industry_code 22, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_23_adjuntas_2024",
+   "at": {"series": "jobs_naics_23", "place": "72001", "year": 2024},
+   "value": 56,
+   "says": {"en": "Adjuntas, private ownership, Construction (NAICS 23), 2024 annual average employment: 56.", "es": "Adjuntas, propiedad privada, NAICS 23, empleo promedio anual de 2024: 56."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Adjuntas", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72001.csv", "where": {"en": "own_code 5, industry_code 23, annual_avg_emplvl", "es": "own_code 5, industry_code 23, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_23_laspiedras_2025",
+   "at": {"series": "jobs_naics_23", "place": "72085", "year": 2025},
+   "value": 606,
+   "says": {"en": "Las Piedras, private ownership, Construction (NAICS 23), 2025 annual average employment: 606.", "es": "Las Piedras, propiedad privada, NAICS 23, empleo promedio anual de 2025: 606."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Las Piedras", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72085.csv", "where": {"en": "own_code 5, industry_code 23, annual_avg_emplvl", "es": "own_code 5, industry_code 23, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_42_pr_2024",
+   "at": {"series": "jobs_naics_42", "place": "72", "year": 2024},
+   "value": 33577,
+   "says": {"en": "Puerto Rico, private ownership, Wholesale trade (NAICS 42), 2024 annual average employment: 33,577.", "es": "Puerto Rico, propiedad privada, NAICS 42, empleo promedio anual de 2024: 33,577."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 42, annual_avg_emplvl", "es": "own_code 5, industry_code 42, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_42_sanjuan_2025",
+   "at": {"series": "jobs_naics_42", "place": "72127", "year": 2025},
+   "value": 7343,
+   "says": {"en": "San Juan, private ownership, Wholesale trade (NAICS 42), 2025 annual average employment: 7,343.", "es": "San Juan, propiedad privada, NAICS 42, empleo promedio anual de 2025: 7,343."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, San Juan", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72127.csv", "where": {"en": "own_code 5, industry_code 42, annual_avg_emplvl", "es": "own_code 5, industry_code 42, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_51_pr_2024",
+   "at": {"series": "jobs_naics_51", "place": "72", "year": 2024},
+   "value": 13897,
+   "says": {"en": "Puerto Rico, private ownership, Information (NAICS 51), 2024 annual average employment: 13,897.", "es": "Puerto Rico, propiedad privada, NAICS 51, empleo promedio anual de 2024: 13,897."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 51, annual_avg_emplvl", "es": "own_code 5, industry_code 51, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_51_bayamon_2024",
+   "at": {"series": "jobs_naics_51", "place": "72021", "year": 2024},
+   "value": 467,
+   "says": {"en": "Bayamón, private ownership, Information (NAICS 51), 2024 annual average employment: 467.", "es": "Bayamón, propiedad privada, NAICS 51, empleo promedio anual de 2024: 467."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Bayamón", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72021.csv", "where": {"en": "own_code 5, industry_code 51, annual_avg_emplvl", "es": "own_code 5, industry_code 51, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_52_caguas_2025",
+   "at": {"series": "jobs_naics_52", "place": "72025", "year": 2025},
+   "value": 850,
+   "says": {"en": "Caguas, private ownership, Finance and insurance (NAICS 52), 2025 annual average employment: 850.", "es": "Caguas, propiedad privada, NAICS 52, empleo promedio anual de 2025: 850."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Caguas", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72025.csv", "where": {"en": "own_code 5, industry_code 52, annual_avg_emplvl", "es": "own_code 5, industry_code 52, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_52_bayamon_2024",
+   "at": {"series": "jobs_naics_52", "place": "72021", "year": 2024},
+   "value": 849,
+   "says": {"en": "Bayamón, private ownership, Finance and insurance (NAICS 52), 2024 annual average employment: 849.", "es": "Bayamón, propiedad privada, NAICS 52, empleo promedio anual de 2024: 849."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Bayamón", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72021.csv", "where": {"en": "own_code 5, industry_code 52, annual_avg_emplvl", "es": "own_code 5, industry_code 52, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_53_arecibo_2024",
+   "at": {"series": "jobs_naics_53", "place": "72013", "year": 2024},
+   "value": 96,
+   "says": {"en": "Arecibo, private ownership, Real estate and rental and leasing (NAICS 53), 2024 annual average employment: 96.", "es": "Arecibo, propiedad privada, NAICS 53, empleo promedio anual de 2024: 96."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Arecibo", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72013.csv", "where": {"en": "own_code 5, industry_code 53, annual_avg_emplvl", "es": "own_code 5, industry_code 53, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_53_guaynabo_2025",
+   "at": {"series": "jobs_naics_53", "place": "72061", "year": 2025},
+   "value": 903,
+   "says": {"en": "Guaynabo, private ownership, Real estate and rental and leasing (NAICS 53), 2025 annual average employment: 903.", "es": "Guaynabo, propiedad privada, NAICS 53, empleo promedio anual de 2025: 903."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Guaynabo", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72061.csv", "where": {"en": "own_code 5, industry_code 53, annual_avg_emplvl", "es": "own_code 5, industry_code 53, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_54_adjuntas_2025",
+   "at": {"series": "jobs_naics_54", "place": "72001", "year": 2025},
+   "value": 12,
+   "says": {"en": "Adjuntas, private ownership, Professional, scientific and technical services (NAICS 54), 2025 annual average employment: 12.", "es": "Adjuntas, propiedad privada, NAICS 54, empleo promedio anual de 2025: 12."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Adjuntas", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72001.csv", "where": {"en": "own_code 5, industry_code 54, annual_avg_emplvl", "es": "own_code 5, industry_code 54, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_54_yauco_2024",
+   "at": {"series": "jobs_naics_54", "place": "72153", "year": 2024},
+   "value": 71,
+   "says": {"en": "Yauco, private ownership, Professional, scientific and technical services (NAICS 54), 2024 annual average employment: 71.", "es": "Yauco, propiedad privada, NAICS 54, empleo promedio anual de 2024: 71."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Yauco", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72153.csv", "where": {"en": "own_code 5, industry_code 54, annual_avg_emplvl", "es": "own_code 5, industry_code 54, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_55_pr_2025",
+   "at": {"series": "jobs_naics_55", "place": "72", "year": 2025},
+   "value": 18409,
+   "says": {"en": "Puerto Rico, private ownership, Management of companies (NAICS 55), 2025 annual average employment: 18,409.", "es": "Puerto Rico, propiedad privada, NAICS 55, empleo promedio anual de 2025: 18,409."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 55, annual_avg_emplvl", "es": "own_code 5, industry_code 55, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_55_sanjuan_2024",
+   "at": {"series": "jobs_naics_55", "place": "72127", "year": 2024},
+   "value": 12000,
+   "says": {"en": "San Juan, private ownership, Management of companies (NAICS 55), 2024 annual average employment: 12,000.", "es": "San Juan, propiedad privada, NAICS 55, empleo promedio anual de 2024: 12,000."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, San Juan", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72127.csv", "where": {"en": "own_code 5, industry_code 55, annual_avg_emplvl", "es": "own_code 5, industry_code 55, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_56_pr_2025",
+   "at": {"series": "jobs_naics_56", "place": "72", "year": 2025},
+   "value": 75235,
+   "says": {"en": "Puerto Rico, private ownership, Administrative, support and waste services (NAICS 56), 2025 annual average employment: 75,235.", "es": "Puerto Rico, propiedad privada, NAICS 56, empleo promedio anual de 2025: 75,235."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 56, annual_avg_emplvl", "es": "own_code 5, industry_code 56, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_56_sanjuan_2024",
+   "at": {"series": "jobs_naics_56", "place": "72127", "year": 2024},
+   "value": 26940,
+   "says": {"en": "San Juan, private ownership, Administrative, support and waste services (NAICS 56), 2024 annual average employment: 26,940.", "es": "San Juan, propiedad privada, NAICS 56, empleo promedio anual de 2024: 26,940."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, San Juan", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72127.csv", "where": {"en": "own_code 5, industry_code 56, annual_avg_emplvl", "es": "own_code 5, industry_code 56, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_61_caguas_2024",
+   "at": {"series": "jobs_naics_61", "place": "72025", "year": 2024},
+   "value": 1382,
+   "says": {"en": "Caguas, private ownership, Educational services (NAICS 61), 2024 annual average employment: 1,382.", "es": "Caguas, propiedad privada, NAICS 61, empleo promedio anual de 2024: 1,382."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Caguas", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72025.csv", "where": {"en": "own_code 5, industry_code 61, annual_avg_emplvl", "es": "own_code 5, industry_code 61, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_61_bayamon_2025",
+   "at": {"series": "jobs_naics_61", "place": "72021", "year": 2025},
+   "value": 2010,
+   "says": {"en": "Bayamón, private ownership, Educational services (NAICS 61), 2025 annual average employment: 2,010.", "es": "Bayamón, propiedad privada, NAICS 61, empleo promedio anual de 2025: 2,010."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Bayamón", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72021.csv", "where": {"en": "own_code 5, industry_code 61, annual_avg_emplvl", "es": "own_code 5, industry_code 61, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_62_arecibo_2025",
+   "at": {"series": "jobs_naics_62", "place": "72013", "year": 2025},
+   "value": 3307,
+   "says": {"en": "Arecibo, private ownership, Health care and social assistance (NAICS 62), 2025 annual average employment: 3,307.", "es": "Arecibo, propiedad privada, NAICS 62, empleo promedio anual de 2025: 3,307."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Arecibo", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72013.csv", "where": {"en": "own_code 5, industry_code 62, annual_avg_emplvl", "es": "own_code 5, industry_code 62, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_62_guaynabo_2024",
+   "at": {"series": "jobs_naics_62", "place": "72061", "year": 2024},
+   "value": 2394,
+   "says": {"en": "Guaynabo, private ownership, Health care and social assistance (NAICS 62), 2024 annual average employment: 2,394.", "es": "Guaynabo, propiedad privada, NAICS 62, empleo promedio anual de 2024: 2,394."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Guaynabo", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72061.csv", "where": {"en": "own_code 5, industry_code 62, annual_avg_emplvl", "es": "own_code 5, industry_code 62, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_71_yauco_2025",
+   "at": {"series": "jobs_naics_71", "place": "72153", "year": 2025},
+   "value": 29,
+   "says": {"en": "Yauco, private ownership, Arts, entertainment and recreation (NAICS 71), 2025 annual average employment: 29.", "es": "Yauco, propiedad privada, NAICS 71, empleo promedio anual de 2025: 29."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Yauco", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72153.csv", "where": {"en": "own_code 5, industry_code 71, annual_avg_emplvl", "es": "own_code 5, industry_code 71, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_71_vieques_2024",
+   "at": {"series": "jobs_naics_71", "place": "72147", "year": 2024},
+   "value": 23,
+   "says": {"en": "Vieques, private ownership, Arts, entertainment and recreation (NAICS 71), 2024 annual average employment: 23.", "es": "Vieques, propiedad privada, NAICS 71, empleo promedio anual de 2024: 23."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Vieques", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72147.csv", "where": {"en": "own_code 5, industry_code 71, annual_avg_emplvl", "es": "own_code 5, industry_code 71, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_72_culebra_2025",
+   "at": {"series": "jobs_naics_72", "place": "72049", "year": 2025},
+   "value": 109,
+   "says": {"en": "Culebra, private ownership, Accommodation and food services (NAICS 72), 2025 annual average employment: 109.", "es": "Culebra, propiedad privada, NAICS 72, empleo promedio anual de 2025: 109."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Culebra", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72049.csv", "where": {"en": "own_code 5, industry_code 72, annual_avg_emplvl", "es": "own_code 5, industry_code 72, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_72_maricao_2024",
+   "at": {"series": "jobs_naics_72", "place": "72093", "year": 2024},
+   "value": 34,
+   "says": {"en": "Maricao, private ownership, Accommodation and food services (NAICS 72), 2024 annual average employment: 34.", "es": "Maricao, propiedad privada, NAICS 72, empleo promedio anual de 2024: 34."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Maricao", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72093.csv", "where": {"en": "own_code 5, industry_code 72, annual_avg_emplvl", "es": "own_code 5, industry_code 72, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_81_pr_2024",
+   "at": {"series": "jobs_naics_81", "place": "72", "year": 2024},
+   "value": 16539,
+   "says": {"en": "Puerto Rico, private ownership, Other services (except public administration) (NAICS 81), 2024 annual average employment: 16,539.", "es": "Puerto Rico, propiedad privada, NAICS 81, empleo promedio anual de 2024: 16,539."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 5, industry_code 81, annual_avg_emplvl", "es": "own_code 5, industry_code 81, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_81_bayamon_2024",
+   "at": {"series": "jobs_naics_81", "place": "72021", "year": 2024},
+   "value": 1138,
+   "says": {"en": "Bayamón, private ownership, Other services (except public administration) (NAICS 81), 2024 annual average employment: 1,138.", "es": "Bayamón, propiedad privada, NAICS 81, empleo promedio anual de 2024: 1,138."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Bayamón", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72021.csv", "where": {"en": "own_code 5, industry_code 81, annual_avg_emplvl", "es": "own_code 5, industry_code 81, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_31_33_bayamon_2024",
+   "at": {"series": "jobs_naics_31_33", "place": "72021", "year": 2024},
+   "value": 2492,
+   "says": {"en": "Bayamón, private ownership, Manufacturing (NAICS 31-33), 2024 annual average employment: 2,492.", "es": "Bayamón, propiedad privada, NAICS 31-33, empleo promedio anual de 2024: 2,492."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Bayamón", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72021.csv", "where": {"en": "own_code 5, industry_code 31-33, annual_avg_emplvl", "es": "own_code 5, industry_code 31-33, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_31_33_mayaguez_2025",
+   "at": {"series": "jobs_naics_31_33", "place": "72097", "year": 2025},
+   "value": 1924,
+   "says": {"en": "Mayagüez, private ownership, Manufacturing (NAICS 31-33), 2025 annual average employment: 1,924.", "es": "Mayagüez, propiedad privada, NAICS 31-33, empleo promedio anual de 2025: 1,924."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Mayagüez", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72097.csv", "where": {"en": "own_code 5, industry_code 31-33, annual_avg_emplvl", "es": "own_code 5, industry_code 31-33, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_44_45_arecibo_2024",
+   "at": {"series": "jobs_naics_44_45", "place": "72013", "year": 2024},
+   "value": 2436,
+   "says": {"en": "Arecibo, private ownership, Retail trade (NAICS 44-45), 2024 annual average employment: 2,436.", "es": "Arecibo, propiedad privada, NAICS 44-45, empleo promedio anual de 2024: 2,436."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Arecibo", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72013.csv", "where": {"en": "own_code 5, industry_code 44-45, annual_avg_emplvl", "es": "own_code 5, industry_code 44-45, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_44_45_guaynabo_2025",
+   "at": {"series": "jobs_naics_44_45", "place": "72061", "year": 2025},
+   "value": 4798,
+   "says": {"en": "Guaynabo, private ownership, Retail trade (NAICS 44-45), 2025 annual average employment: 4,798.", "es": "Guaynabo, propiedad privada, NAICS 44-45, empleo promedio anual de 2025: 4,798."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Guaynabo", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72061.csv", "where": {"en": "own_code 5, industry_code 44-45, annual_avg_emplvl", "es": "own_code 5, industry_code 44-45, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_48_49_adjuntas_2025",
+   "at": {"series": "jobs_naics_48_49", "place": "72001", "year": 2025},
+   "value": 18,
+   "says": {"en": "Adjuntas, private ownership, Transportation and warehousing (NAICS 48-49), 2025 annual average employment: 18.", "es": "Adjuntas, propiedad privada, NAICS 48-49, empleo promedio anual de 2025: 18."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Adjuntas", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72001.csv", "where": {"en": "own_code 5, industry_code 48-49, annual_avg_emplvl", "es": "own_code 5, industry_code 48-49, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_naics_48_49_vieques_2025",
+   "at": {"series": "jobs_naics_48_49", "place": "72147", "year": 2025},
+   "value": 35,
+   "says": {"en": "Vieques, private ownership, Transportation and warehousing (NAICS 48-49), 2025 annual average employment: 35.", "es": "Vieques, propiedad privada, NAICS 48-49, empleo promedio anual de 2025: 35."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Vieques", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72147.csv", "where": {"en": "own_code 5, industry_code 48-49, annual_avg_emplvl", "es": "own_code 5, industry_code 48-49, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "industry_hhi_pr_2025",
+   "at": {"series": "industry_hhi", "place": "72", "year": 2025},
+   "value": 1004,
+   "says": {"en": "Puerto Rico, 2025: the 14 private sectors the BLS discloses and government (192,447 jobs: all ownerships minus private) hold 92% of 947,557 jobs; the sum of their squared shares times 10,000 is 1,004. The file states the job counts; the index is worked out from them.", "es": "Puerto Rico, 2025: los 14 sectores privados que el BLS publica y el gobierno (192,447 empleos: todas las propiedades menos la privada) tienen el 92% de 947,557 empleos; la suma de sus proporciones al cuadrado por 10,000 es 1,004. El archivo da los conteos de empleo; el índice se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual averages, Puerto Rico", "url": "https://data.bls.gov/cew/data/api/2025/a/area/72000.csv", "where": {"en": "own_code 5, the 2-digit NAICS sectors; own_code 0 and 5, industry_code 10; annual_avg_emplvl", "es": "own_code 5, los sectores NAICS de 2 dígitos; own_code 0 y 5, industry_code 10; annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "industry_hhi_ponce_2024",
+   "at": {"series": "industry_hhi", "place": "72113", "year": 2024},
+   "value": 1229,
+   "says": {"en": "Ponce, 2024: the 15 private sectors the BLS discloses and government (10,289 jobs: all ownerships minus private) hold 95% of 46,949 jobs; the sum of their squared shares times 10,000 is 1,229. The file states the job counts; the index is worked out from them.", "es": "Ponce, 2024: los 15 sectores privados que el BLS publica y el gobierno (10,289 empleos: todas las propiedades menos la privada) tienen el 95% de 46,949 empleos; la suma de sus proporciones al cuadrado por 10,000 es 1,229. El archivo da los conteos de empleo; el índice se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2024 annual averages, Ponce", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72113.csv", "where": {"en": "own_code 5, the 2-digit NAICS sectors; own_code 0 and 5, industry_code 10; annual_avg_emplvl", "es": "own_code 5, los sectores NAICS de 2 dígitos; own_code 0 y 5, industry_code 10; annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_hh_income_pr_2024",
+   "at": {"series": "median_hh_income", "place": "72", "year": 2024},
+   "value": 26297,
+   "says": {"en": "The ACS 2020-2024 gives the median household income in Puerto Rico: $26,297.", "es": "La ACS 2020-2024 da la mediana del ingreso del hogar en Puerto Rico: $26,297."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19013", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_hh_income_arecibo_2024",
+   "at": {"series": "median_hh_income", "place": "72013", "year": 2024},
+   "value": 23635,
+   "says": {"en": "The ACS 2020-2024 gives the median household income in Arecibo: $23,635.", "es": "La ACS 2020-2024 da la mediana del ingreso del hogar en Arecibo: $23,635."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19013", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat", "where": {"en": "row 0500000US72013 (Arecibo), cell 001", "es": "fila 0500000US72013 (Arecibo), celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "per_capita_income_pr_2024",
+   "at": {"series": "per_capita_income", "place": "72", "year": 2024},
+   "value": 17981,
+   "says": {"en": "The ACS 2020-2024 gives the per capita income in Puerto Rico: $17,981.", "es": "La ACS 2020-2024 da el ingreso per cápita en Puerto Rico: $17,981."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19301.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "per_capita_income_caguas_2024",
+   "at": {"series": "per_capita_income", "place": "72025", "year": 2024},
+   "value": 21862,
+   "says": {"en": "The ACS 2020-2024 gives the per capita income in Caguas: $21,862.", "es": "La ACS 2020-2024 da el ingreso per cápita en Caguas: $21,862."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19301.dat", "where": {"en": "row 0500000US72025 (Caguas), cell 001", "es": "fila 0500000US72025 (Caguas), celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_owner_income_pr_2024",
+   "at": {"series": "median_owner_income", "place": "72", "year": 2024},
+   "value": 32125,
+   "says": {"en": "The ACS 2020-2024 gives the median income of owner households in Puerto Rico: $32,125.", "es": "La ACS 2020-2024 da la mediana del ingreso de los hogares propietarios en Puerto Rico: $32,125."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25119", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25119.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 002", "es": "fila 0400000US72 (Puerto Rico), celda 002"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_owner_income_yauco_2024",
+   "at": {"series": "median_owner_income", "place": "72153", "year": 2024},
+   "value": 26844,
+   "says": {"en": "The ACS 2020-2024 gives the median income of owner households in Yauco: $26,844.", "es": "La ACS 2020-2024 da la mediana del ingreso de los hogares propietarios en Yauco: $26,844."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25119", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25119.dat", "where": {"en": "row 0500000US72153 (Yauco), cell 002", "es": "fila 0500000US72153 (Yauco), celda 002"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_renter_income_pr_2024",
+   "at": {"series": "median_renter_income", "place": "72", "year": 2024},
+   "value": 16881,
+   "says": {"en": "The ACS 2020-2024 gives the median income of renter households in Puerto Rico: $16,881.", "es": "La ACS 2020-2024 da la mediana del ingreso de los hogares inquilinos en Puerto Rico: $16,881."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25119", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25119.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 003", "es": "fila 0400000US72 (Puerto Rico), celda 003"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_renter_income_mayaguez_2024",
+   "at": {"series": "median_renter_income", "place": "72097", "year": 2024},
+   "value": 11254,
+   "says": {"en": "The ACS 2020-2024 gives the median income of renter households in Mayagüez: $11,254.", "es": "La ACS 2020-2024 da la mediana del ingreso de los hogares inquilinos en Mayagüez: $11,254."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25119", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25119.dat", "where": {"en": "row 0500000US72097 (Mayagüez), cell 003", "es": "fila 0500000US72097 (Mayagüez), celda 003"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gini_pr_2024",
+   "at": {"series": "gini", "place": "72", "year": 2024},
+   "value": 0.5428,
+   "says": {"en": "The ACS 2020-2024 gives the Gini index of household income in Puerto Rico: 0.5428.", "es": "La ACS 2020-2024 da el índice de Gini del ingreso del hogar en Puerto Rico: 0.5428."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19083", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19083.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 001"}},
+   "read": "2026-12-05",
+   "tol": {"abs": 0.0005}
+  },
+  {
+   "id": "gini_sanjuan_2024",
+   "at": {"series": "gini", "place": "72127", "year": 2024},
+   "value": 0.612,
+   "says": {"en": "The ACS 2020-2024 gives the Gini index of household income in San Juan: 0.6120.", "es": "La ACS 2020-2024 da el índice de Gini del ingreso del hogar en San Juan: 0.6120."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19083", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19083.dat", "where": {"en": "row 0500000US72127 (San Juan), cell 001", "es": "fila 0500000US72127 (San Juan), celda 001"}},
+   "read": "2026-12-05",
+   "tol": {"abs": 0.0005}
+  },
+  {
+   "id": "poverty_pct_pr_2024",
+   "at": {"series": "poverty_pct", "place": "72", "year": 2024},
+   "value": 40.53,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 1,299,426 people below the poverty level of 3,206,140 people whose poverty status is determined in Puerto Rico: 40.53%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 1,299,426 personas bajo el nivel de pobreza de 3,206,140 personas con estatus de pobreza determinado en Puerto Rico: 40.53%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B17001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 002; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 002; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "poverty_pct_ponce_2024",
+   "at": {"series": "poverty_pct", "place": "72113", "year": 2024},
+   "value": 49.68,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 64,375 people below the poverty level of 129,572 people whose poverty status is determined in Ponce: 49.68%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 64,375 personas bajo el nivel de pobreza de 129,572 personas con estatus de pobreza determinado en Ponce: 49.68%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B17001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat", "where": {"en": "row 0500000US72113 (Ponce), cell 002; of cell 001", "es": "fila 0500000US72113 (Ponce), celda 002; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hh_income_under_25k_pct_pr_2024",
+   "at": {"series": "hh_income_under_25k_pct", "place": "72", "year": 2024},
+   "value": 48.22,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 622,474 households with income under $25,000 of 1,290,866 households in Puerto Rico: 48.22%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 622,474 hogares con ingreso menor de $25,000 de 1,290,866 hogares en Puerto Rico: 48.22%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 002, 003, 004, 005; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celdas 002, 003, 004, 005; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hh_income_under_25k_pct_adjuntas_2024",
+   "at": {"series": "hh_income_under_25k_pct", "place": "72001", "year": 2024},
+   "value": 64.84,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 3,935 households with income under $25,000 of 6,069 households in Adjuntas: 64.84%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 3,935 hogares con ingreso menor de $25,000 de 6,069 hogares en Adjuntas: 64.84%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat", "where": {"en": "row 0500000US72001 (Adjuntas), cells 002, 003, 004, 005; of cell 001", "es": "fila 0500000US72001 (Adjuntas), celdas 002, 003, 004, 005; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hh_income_75k_plus_pct_pr_2024",
+   "at": {"series": "hh_income_75k_plus_pct", "place": "72", "year": 2024},
+   "value": 14.02,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 181,023 households with income of $75,000 or more of 1,290,866 households in Puerto Rico: 14.02%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 181,023 hogares con ingreso de $75,000 o más de 1,290,866 hogares en Puerto Rico: 14.02%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 013, 014, 015, 016, 017; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celdas 013, 014, 015, 016, 017; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hh_income_75k_plus_pct_guaynabo_2024",
+   "at": {"series": "hh_income_75k_plus_pct", "place": "72061", "year": 2024},
+   "value": 34.63,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 12,575 households with income of $75,000 or more of 36,309 households in Guaynabo: 34.63%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 12,575 hogares con ingreso de $75,000 o más de 36,309 hogares en Guaynabo: 34.63%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat", "where": {"en": "row 0500000US72061 (Guaynabo), cells 013, 014, 015, 016, 017; of cell 001", "es": "fila 0500000US72061 (Guaynabo), celdas 013, 014, 015, 016, 017; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "employment_rate_pct_pr_2024",
+   "at": {"series": "employment_rate_pct", "place": "72", "year": 2024},
+   "value": 41.27,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 1,150,831 employed civilians of 2,788,407 people 16 and older in Puerto Rico: 41.27%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 1,150,831 civiles con empleo de 2,788,407 personas de 16 años o más en Puerto Rico: 41.27%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23025", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 004; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 004; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "employment_rate_pct_bayamon_2024",
+   "at": {"series": "employment_rate_pct", "place": "72021", "year": 2024},
+   "value": 44.13,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 69,669 employed civilians of 157,877 people 16 and older in Bayamón: 44.13%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 69,669 civiles con empleo de 157,877 personas de 16 años o más en Bayamón: 44.13%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23025", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat", "where": {"en": "row 0500000US72021 (Bayamón), cell 004; of cell 001", "es": "fila 0500000US72021 (Bayamón), celda 004; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemployment_rate_pct_pr_2024",
+   "at": {"series": "unemployment_rate_pct", "place": "72", "year": 2024},
+   "value": 10.74,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 138,463 unemployed of 1,289,294 people in the civilian labor force in Puerto Rico: 10.74%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 138,463 desempleados de 1,289,294 personas en la fuerza laboral civil en Puerto Rico: 10.74%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23025", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 005; of cell 003", "es": "fila 0400000US72 (Puerto Rico), celda 005; de celda 003"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemployment_rate_pct_caguas_2024",
+   "at": {"series": "unemployment_rate_pct", "place": "72025", "year": 2024},
+   "value": 8.15,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 4,409 unemployed of 54,075 people in the civilian labor force in Caguas: 8.15%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 4,409 desempleados de 54,075 personas en la fuerza laboral civil en Caguas: 8.15%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23025", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat", "where": {"en": "row 0500000US72025 (Caguas), cell 005; of cell 003", "es": "fila 0500000US72025 (Caguas), celda 005; de celda 003"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "workers_16plus_pr_2024",
+   "at": {"series": "workers_16plus", "place": "72", "year": 2024},
+   "value": 1150831,
+   "says": {"en": "The ACS 2020-2024 gives the civilian employed people 16 and older in Puerto Rico: 1,150,831.", "es": "La ACS 2020-2024 da las personas civiles con empleo de 16 años o más en Puerto Rico: 1,150,831."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "workers_16plus_vieques_2024",
+   "at": {"series": "workers_16plus", "place": "72147", "year": 2024},
+   "value": 2868,
+   "says": {"en": "The ACS 2020-2024 gives the civilian employed people 16 and older in Vieques: 2,868.", "es": "La ACS 2020-2024 da las personas civiles con empleo de 16 años o más en Vieques: 2,868."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0500000US72147 (Vieques), cell 001", "es": "fila 0500000US72147 (Vieques), celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gov_worker_pct_pr_2024",
+   "at": {"series": "gov_worker_pct", "place": "72", "year": 2024},
+   "value": 18.41,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 211,911 who work for local, state or federal government of 1,150,831 employed people in Puerto Rico: 18.41%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 211,911 que trabajan para el gobierno municipal, estatal o federal de 1,150,831 personas con empleo en Puerto Rico: 18.41%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 007, 008, 009, 017, 018, 019; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celdas 007, 008, 009, 017, 018, 019; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gov_worker_pct_culebra_2024",
+   "at": {"series": "gov_worker_pct", "place": "72049", "year": 2024},
+   "value": 42.25,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 300 who work for local, state or federal government of 710 employed people in Culebra: 42.25%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 300 que trabajan para el gobierno municipal, estatal o federal de 710 personas con empleo en Culebra: 42.25%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0500000US72049 (Culebra), cells 007, 008, 009, 017, 018, 019; of cell 001", "es": "fila 0500000US72049 (Culebra), celdas 007, 008, 009, 017, 018, 019; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "self_employed_pct_pr_2024",
+   "at": {"series": "self_employed_pct", "place": "72", "year": 2024},
+   "value": 14.83,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 170,634 self-employed in their own business, incorporated or not of 1,150,831 employed people in Puerto Rico: 14.83%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 170,634 que trabajan por cuenta propia, con negocio incorporado o no de 1,150,831 personas con empleo en Puerto Rico: 14.83%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 005, 010, 015, 020; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celdas 005, 010, 015, 020; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "self_employed_pct_sanjuan_2024",
+   "at": {"series": "self_employed_pct", "place": "72127", "year": 2024},
+   "value": 20.93,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 27,960 self-employed in their own business, incorporated or not of 133,578 employed people in San Juan: 20.93%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 27,960 que trabajan por cuenta propia, con negocio incorporado o no de 133,578 personas con empleo en San Juan: 20.93%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0500000US72127 (San Juan), cells 005, 010, 015, 020; of cell 001", "es": "fila 0500000US72127 (San Juan), celdas 005, 010, 015, 020; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "nonprofit_worker_pct_pr_2024",
+   "at": {"series": "nonprofit_worker_pct", "place": "72", "year": 2024},
+   "value": 3.48,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 40,064 who work for private not-for-profit organizations of 1,150,831 employed people in Puerto Rico: 3.48%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 40,064 que trabajan para organizaciones privadas sin fines de lucro de 1,150,831 personas con empleo en Puerto Rico: 3.48%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 006, 016; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celdas 006, 016; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "nonprofit_worker_pct_trujilloalto_2024",
+   "at": {"series": "nonprofit_worker_pct", "place": "72139", "year": 2024},
+   "value": 3.64,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 1,069 who work for private not-for-profit organizations of 29,359 employed people in Trujillo Alto: 3.64%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 1,069 que trabajan para organizaciones privadas sin fines de lucro de 29,359 personas con empleo en Trujillo Alto: 3.64%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B24080", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat", "where": {"en": "row 0500000US72139 (Trujillo Alto), cells 006, 016; of cell 001", "es": "fila 0500000US72139 (Trujillo Alto), celdas 006, 016; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_drive_alone_pct_pr_2024",
+   "at": {"series": "commute_drive_alone_pct", "place": "72", "year": 2024},
+   "value": 82.58,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 924,436 workers who drive alone of 1,119,495 workers 16 and older in Puerto Rico: 82.58%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 924,436 trabajadores que conducen solos de 1,119,495 trabajadores de 16 años o más en Puerto Rico: 82.58%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 003; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 003; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_drive_alone_pct_laspiedras_2024",
+   "at": {"series": "commute_drive_alone_pct", "place": "72085", "year": 2024},
+   "value": 87.94,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 10,131 workers who drive alone of 11,520 workers 16 and older in Las Piedras: 87.94%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 10,131 trabajadores que conducen solos de 11,520 trabajadores de 16 años o más en Las Piedras: 87.94%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0500000US72085 (Las Piedras), cell 003; of cell 001", "es": "fila 0500000US72085 (Las Piedras), celda 003; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_transit_pct_pr_2024",
+   "at": {"series": "commute_transit_pct", "place": "72", "year": 2024},
+   "value": 0.88,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 9,860 workers who take public transportation (excluding taxicab) of 1,119,495 workers 16 and older in Puerto Rico: 0.88%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 9,860 trabajadores que usan transporte público (sin taxi) de 1,119,495 trabajadores de 16 años o más en Puerto Rico: 0.88%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 010; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 010; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_transit_pct_sanjuan_2024",
+   "at": {"series": "commute_transit_pct", "place": "72127", "year": 2024},
+   "value": 3.44,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 4,524 workers who take public transportation (excluding taxicab) of 131,593 workers 16 and older in San Juan: 3.44%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 4,524 trabajadores que usan transporte público (sin taxi) de 131,593 trabajadores de 16 años o más en San Juan: 3.44%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0500000US72127 (San Juan), cell 010; of cell 001", "es": "fila 0500000US72127 (San Juan), celda 010; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_walk_pct_pr_2024",
+   "at": {"series": "commute_walk_pct", "place": "72", "year": 2024},
+   "value": 2.36,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 26,369 workers who walk of 1,119,495 workers 16 and older in Puerto Rico: 2.36%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 26,369 trabajadores que caminan de 1,119,495 trabajadores de 16 años o más en Puerto Rico: 2.36%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 019; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 019; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_walk_pct_mayaguez_2024",
+   "at": {"series": "commute_walk_pct", "place": "72097", "year": 2024},
+   "value": 3.73,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 745 workers who walk of 19,982 workers 16 and older in Mayagüez: 3.73%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 745 trabajadores que caminan de 19,982 trabajadores de 16 años o más en Mayagüez: 3.73%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0500000US72097 (Mayagüez), cell 019; of cell 001", "es": "fila 0500000US72097 (Mayagüez), celda 019; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "work_from_home_pct_pr_2024",
+   "at": {"series": "work_from_home_pct", "place": "72", "year": 2024},
+   "value": 6.12,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 68,506 workers who work from home of 1,119,495 workers 16 and older in Puerto Rico: 6.12%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 68,506 trabajadores que trabajan desde la casa de 1,119,495 trabajadores de 16 años o más en Puerto Rico: 6.12%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 021; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 021; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "work_from_home_pct_guaynabo_2024",
+   "at": {"series": "work_from_home_pct", "place": "72061", "year": 2024},
+   "value": 9.5,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 3,530 workers who work from home of 37,175 workers 16 and older in Guaynabo: 9.50%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 3,530 trabajadores que trabajan desde la casa de 37,175 trabajadores de 16 años o más en Guaynabo: 9.50%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08301", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat", "where": {"en": "row 0500000US72061 (Guaynabo), cell 021; of cell 001", "es": "fila 0500000US72061 (Guaynabo), celda 021; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_45plus_pct_pr_2024",
+   "at": {"series": "commute_45plus_pct", "place": "72", "year": 2024},
+   "value": 18.73,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 196,813 workers whose trip takes 45 minutes or more of 1,050,989 workers who do not work at home in Puerto Rico: 18.73%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 196,813 trabajadores cuyo viaje toma 45 minutos o más de 1,050,989 trabajadores que no trabajan desde la casa en Puerto Rico: 18.73%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08303", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08303.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 011, 012, 013; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celdas 011, 012, 013; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "commute_45plus_pct_laspiedras_2024",
+   "at": {"series": "commute_45plus_pct", "place": "72085", "year": 2024},
+   "value": 22.48,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 2,577 workers whose trip takes 45 minutes or more of 11,464 workers who do not work at home in Las Piedras: 22.48%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 2,577 trabajadores cuyo viaje toma 45 minutos o más de 11,464 trabajadores que no trabajan desde la casa en Las Piedras: 22.48%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B08303", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08303.dat", "where": {"en": "row 0500000US72085 (Las Piedras), cells 011, 012, 013; of cell 001", "es": "fila 0500000US72085 (Las Piedras), celdas 011, 012, 013; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_pan_hh_pct_pr_2024",
+   "at": {"series": "acs_pan_hh_pct", "place": "72", "year": 2024},
+   "value": 47.36,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 611,411 households that received nutrition assistance (Food Stamps/SNAP in the table; the PAN in Puerto Rico) of 1,290,866 households in Puerto Rico: 47.36%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 611,411 hogares que recibieron asistencia nutricional (Food Stamps/SNAP en la tabla; el PAN en Puerto Rico) de 1,290,866 hogares en Puerto Rico: 47.36%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B22010", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b22010.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 002; of cell 001", "es": "fila 0400000US72 (Puerto Rico), celda 002; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_pan_hh_pct_ponce_2024",
+   "at": {"series": "acs_pan_hh_pct", "place": "72113", "year": 2024},
+   "value": 55.37,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 30,912 households that received nutrition assistance (Food Stamps/SNAP in the table; the PAN in Puerto Rico) of 55,830 households in Ponce: 55.37%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 30,912 hogares que recibieron asistencia nutricional (Food Stamps/SNAP en la tabla; el PAN en Puerto Rico) de 55,830 hogares en Ponce: 55.37%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B22010", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b22010.dat", "where": {"en": "row 0500000US72113 (Ponce), cell 002; of cell 001", "es": "fila 0500000US72113 (Ponce), celda 002; de celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_child_poverty_pct_pr_2024",
+   "at": {"series": "acs_child_poverty_pct", "place": "72", "year": 2024},
+   "value": 54.89,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 284,390 children under 18 below the poverty level of 518,150 children under 18 whose poverty status is determined in Puerto Rico: 54.89%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 284,390 niños menores de 18 años bajo el nivel de pobreza de 518,150 niños menores de 18 años con estatus de pobreza determinado en Puerto Rico: 54.89%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B17001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), 12 cells (004, 005, 006 … 023); of 24 cells (004, 005, 006 … 052)", "es": "fila 0400000US72 (Puerto Rico), 12 celdas (004, 005, 006 … 023); de 24 celdas (004, 005, 006 … 052)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_child_poverty_pct_yauco_2024",
+   "at": {"series": "acs_child_poverty_pct", "place": "72153", "year": 2024},
+   "value": 48.64,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 2,522 children under 18 below the poverty level of 5,185 children under 18 whose poverty status is determined in Yauco: 48.64%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 2,522 niños menores de 18 años bajo el nivel de pobreza de 5,185 niños menores de 18 años con estatus de pobreza determinado en Yauco: 48.64%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B17001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat", "where": {"en": "row 0500000US72153 (Yauco), 12 cells (004, 005, 006 … 023); of 24 cells (004, 005, 006 … 052)", "es": "fila 0500000US72153 (Yauco), 12 celdas (004, 005, 006 … 023); de 24 celdas (004, 005, 006 … 052)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_senior_poverty_pct_pr_2024",
+   "at": {"series": "acs_senior_poverty_pct", "place": "72", "year": 2024},
+   "value": 39.25,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 293,210 people 65 and older below the poverty level of 747,016 people 65 and older whose poverty status is determined in Puerto Rico: 39.25%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 293,210 personas de 65 años o más bajo el nivel de pobreza de 747,016 personas de 65 años o más con estatus de pobreza determinado en Puerto Rico: 39.25%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B17001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 015, 016, 029, 030; of cells 015, 016, 029, 030, 044, 045, 058, 059", "es": "fila 0400000US72 (Puerto Rico), celdas 015, 016, 029, 030; de celdas 015, 016, 029, 030, 044, 045, 058, 059"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_senior_poverty_pct_adjuntas_2024",
+   "at": {"series": "acs_senior_poverty_pct", "place": "72001", "year": 2024},
+   "value": 51.45,
+   "tol": {"abs": 0.005},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 2,099 people 65 and older below the poverty level of 4,080 people 65 and older whose poverty status is determined in Adjuntas: 51.45%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 2,099 personas de 65 años o más bajo el nivel de pobreza de 4,080 personas de 65 años o más con estatus de pobreza determinado en Adjuntas: 51.45%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B17001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat", "where": {"en": "row 0500000US72001 (Adjuntas), cells 015, 016, 029, 030; of cells 015, 016, 029, 030, 044, 045, 058, 059", "es": "fila 0500000US72001 (Adjuntas), celdas 015, 016, 029, 030; de celdas 015, 016, 029, 030, 044, 045, 058, 059"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "women_16plus_pr_2024",
+   "at": {"series": "women_16plus", "place": "72", "year": 2024},
+   "value": 1485977,
+   "says": {"en": "The ACS 2020-2024 gives the women 16 and older in Puerto Rico: 1,485,977.", "es": "La ACS 2020-2024 da las mujeres de 16 años o más en Puerto Rico: 1,485,977."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cell 088", "es": "fila 0400000US72 (Puerto Rico), celda 088"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "women_16plus_arecibo_2024",
+   "at": {"series": "women_16plus", "place": "72013", "year": 2024},
+   "value": 39584,
+   "says": {"en": "The ACS 2020-2024 gives the women 16 and older in Arecibo: 39,584.", "es": "La ACS 2020-2024 da las mujeres de 16 años o más en Arecibo: 39,584."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72013 (Arecibo), cell 088", "es": "fila 0500000US72013 (Arecibo), celda 088"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "women_in_lf_pr_2024",
+   "at": {"series": "women_in_lf", "place": "72", "year": 2024},
+   "value": 623031,
+   "says": {"en": "The ACS 2020-2024 gives the women 16 and older in the labor force (the sum of the age groups) in Puerto Rico: 623,031.", "es": "La ACS 2020-2024 da las mujeres de 16 años o más en la fuerza laboral (la suma de los grupos de edad) en Puerto Rico: 623,031."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), 13 cells (090, 097, 104 … 170)", "es": "fila 0400000US72 (Puerto Rico), 13 celdas (090, 097, 104 … 170)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "women_in_lf_yauco_2024",
+   "at": {"series": "women_in_lf", "place": "72153", "year": 2024},
+   "value": 5819,
+   "says": {"en": "The ACS 2020-2024 gives the women 16 and older in the labor force (the sum of the age groups) in Yauco: 5,819.", "es": "La ACS 2020-2024 da las mujeres de 16 años o más en la fuerza laboral (la suma de los grupos de edad) en Yauco: 5,819."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72153 (Yauco), 13 cells (090, 097, 104 … 170)", "es": "fila 0500000US72153 (Yauco), 13 celdas (090, 097, 104 … 170)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_women_pr_2024",
+   "at": {"series": "lfpr_women", "place": "72", "year": 2024},
+   "value": 41.9,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 623,031 women 16 and older in the labor force of 1,485,977 women 16 and older in Puerto Rico: 41.93%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 623,031 mujeres de 16 años o más en la fuerza laboral de 1,485,977 mujeres de 16 años o más en Puerto Rico: 41.93%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), 13 cells (090, 097, 104 … 170); of cell 088", "es": "fila 0400000US72 (Puerto Rico), 13 celdas (090, 097, 104 … 170); de celda 088"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_women_culebra_2024",
+   "at": {"series": "lfpr_women", "place": "72049", "year": 2024},
+   "value": 64,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 388 women 16 and older in the labor force of 606 women 16 and older in Culebra: 64.03%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 388 mujeres de 16 años o más en la fuerza laboral de 606 mujeres de 16 años o más en Culebra: 64.03%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72049 (Culebra), 13 cells (090, 097, 104 … 170); of cell 088", "es": "fila 0500000US72049 (Culebra), 13 celdas (090, 097, 104 … 170); de celda 088"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_men_pr_2024",
+   "at": {"series": "lfpr_men", "place": "72", "year": 2024},
+   "value": 51.4,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 669,900 men 16 and older in the labor force of 1,302,430 men 16 and older in Puerto Rico: 51.43%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 669,900 hombres de 16 años o más en la fuerza laboral de 1,302,430 hombres de 16 años o más en Puerto Rico: 51.43%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), 13 cells (004, 011, 018 … 084); of cell 002", "es": "fila 0400000US72 (Puerto Rico), 13 celdas (004, 011, 018 … 084); de celda 002"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_men_sanjuan_2024",
+   "at": {"series": "lfpr_men", "place": "72127", "year": 2024},
+   "value": 58.8,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 77,038 men 16 and older in the labor force of 131,020 men 16 and older in San Juan: 58.80%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 77,038 hombres de 16 años o más en la fuerza laboral de 131,020 hombres de 16 años o más en San Juan: 58.80%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72127 (San Juan), 13 cells (004, 011, 018 … 084); of cell 002", "es": "fila 0500000US72127 (San Juan), 13 celdas (004, 011, 018 … 084); de celda 002"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_women_prime_pr_2024",
+   "at": {"series": "lfpr_women_prime", "place": "72", "year": 2024},
+   "value": 69.9,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 444,932 women 25 to 54 in the labor force of 636,558 women 25 to 54 in Puerto Rico: 69.90%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 444,932 mujeres de 25 a 54 años en la fuerza laboral de 636,558 mujeres de 25 a 54 años en Puerto Rico: 69.90%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), cells 111, 118, 125, 132; of cells 110, 117, 124, 131", "es": "fila 0400000US72 (Puerto Rico), celdas 111, 118, 125, 132; de celdas 110, 117, 124, 131"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_women_prime_ponce_2024",
+   "at": {"series": "lfpr_women_prime", "place": "72113", "year": 2024},
+   "value": 65,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 15,432 women 25 to 54 in the labor force of 23,744 women 25 to 54 in Ponce: 64.99%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 15,432 mujeres de 25 a 54 años en la fuerza laboral de 23,744 mujeres de 25 a 54 años en Ponce: 64.99%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72113 (Ponce), cells 111, 118, 125, 132; of cells 110, 117, 124, 131", "es": "fila 0500000US72113 (Ponce), celdas 111, 118, 125, 132; de celdas 110, 117, 124, 131"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemp_women_pr_2024",
+   "at": {"series": "unemp_women", "place": "72", "year": 2024},
+   "value": 10.8,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 67,518 unemployed women 16 and older of 622,576 women 16 and older in the civilian labor force in Puerto Rico: 10.84%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 67,518 mujeres desempleadas de 16 años o más de 622,576 mujeres de 16 años o más en la fuerza laboral civil en Puerto Rico: 10.84%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico), 13 cells (094, 101, 108 … 172); of 13 cells (092, 099, 106 … 170)", "es": "fila 0400000US72 (Puerto Rico), 13 celdas (094, 101, 108 … 172); de 13 celdas (092, 099, 106 … 170)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemp_women_caguas_2024",
+   "at": {"series": "unemp_women", "place": "72025", "year": 2024},
+   "value": 9,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 gives 2,372 unemployed women 16 and older of 26,454 women 16 and older in the civilian labor force in Caguas: 8.97%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 da 2,372 mujeres desempleadas de 16 años o más de 26,454 mujeres de 16 años o más en la fuerza laboral civil en Caguas: 8.97%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72025 (Caguas), 13 cells (094, 101, 108 … 172); of 13 cells (092, 099, 106 … 170)", "es": "fila 0500000US72025 (Caguas), 13 celdas (094, 101, 108 … 172); de 13 celdas (092, 099, 106 … 170)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_gap_pr_2024",
+   "at": {"series": "lfpr_gap", "place": "72", "year": 2024},
+   "value": 9.5,
+   "tol": {"abs": 0.1},
+   "says": {"en": "The ACS 2020-2024 gives a labor force participation of 51.43% for men and 41.93% for women 16 and older in Puerto Rico: a gap of about 9.5 points. The survey states the counts; the rates and the gap are worked out from them (within 0.1 point, as each rate is rounded first).", "es": "La ACS 2020-2024 da una participación laboral de 51.43% para los hombres y 41.93% para las mujeres de 16 años o más en Puerto Rico: una brecha de cerca de 9.5 puntos. La encuesta da los conteos; las tasas y la brecha se calculan de ellos (con 0.1 punto de margen, porque cada tasa se redondea primero)."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0400000US72 (Puerto Rico): men cell 002 and the \"in labor force\" cell of each male age group; women cell 088 and the same cells 86 later", "es": "fila 0400000US72 (Puerto Rico): hombres celda 002 y la celda \"en la fuerza laboral\" de cada grupo de edad masculino; mujeres celda 088 y las mismas celdas 86 después"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lfpr_gap_mayaguez_2024",
+   "at": {"series": "lfpr_gap", "place": "72097", "year": 2024},
+   "value": 9.6,
+   "tol": {"abs": 0.1},
+   "says": {"en": "The ACS 2020-2024 gives a labor force participation of 46.94% for men and 37.30% for women 16 and older in Mayagüez: a gap of about 9.6 points. The survey states the counts; the rates and the gap are worked out from them (within 0.1 point, as each rate is rounded first).", "es": "La ACS 2020-2024 da una participación laboral de 46.94% para los hombres y 37.30% para las mujeres de 16 años o más en Mayagüez: una brecha de cerca de 9.6 puntos. La encuesta da los conteos; las tasas y la brecha se calculan de ellos (con 0.1 punto de margen, porque cada tasa se redondea primero)."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B23001", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat", "where": {"en": "row 0500000US72097 (Mayagüez): men cell 002 and the \"in labor force\" cell of each male age group; women cell 088 and the same cells 86 later", "es": "fila 0500000US72097 (Mayagüez): hombres celda 002 y la celda \"en la fuerza laboral\" de cada grupo de edad masculino; mujeres celda 088 y las mismas celdas 86 después"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_per_employed_resident_pr_2024",
+   "at": {"series": "jobs_per_employed_resident", "place": "72", "year": 2024},
+   "value": 0.824,
+   "tol": {"abs": 0.0005},
+   "says": {"en": "Puerto Rico: 947,908 jobs at its employers (BLS QCEW, 2024 annual average) and 1,150,831 employed residents (ACS 2020-2024): 0.824 jobs per employed resident. The two sources state the counts; the ratio is worked out from them.", "es": "Puerto Rico: 947,908 empleos en sus patronos (BLS QCEW, promedio anual de 2024) y 1,150,831 residentes con empleo (ACS 2020-2024): 0.824 empleos por residente con empleo. Las dos fuentes dan los conteos; la razón se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, QCEW 2024 annual averages, and US Census Bureau, ACS 2020-2024, table B24080", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "QCEW own_code 0, industry_code 10, annual_avg_emplvl; ACS https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat, row 0400000US72, cell 001", "es": "QCEW own_code 0, industry_code 10, annual_avg_emplvl; ACS https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat, fila 0400000US72, celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_per_employed_resident_ponce_2024",
+   "at": {"series": "jobs_per_employed_resident", "place": "72113", "year": 2024},
+   "value": 1.2,
+   "tol": {"abs": 0.0005},
+   "says": {"en": "Ponce: 46,949 jobs at its employers (BLS QCEW, 2024 annual average) and 39,132 employed residents (ACS 2020-2024): 1.200 jobs per employed resident. The two sources state the counts; the ratio is worked out from them.", "es": "Ponce: 46,949 empleos en sus patronos (BLS QCEW, promedio anual de 2024) y 39,132 residentes con empleo (ACS 2020-2024): 1.200 empleos por residente con empleo. Las dos fuentes dan los conteos; la razón se calcula de ellos."},
+   "source": {"name": "US Bureau of Labor Statistics, QCEW 2024 annual averages, and US Census Bureau, ACS 2020-2024, table B24080", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72113.csv", "where": {"en": "QCEW own_code 0, industry_code 10, annual_avg_emplvl; ACS https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat, row 0500000US72113, cell 001", "es": "QCEW own_code 0, industry_code 10, annual_avg_emplvl; ACS https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b24080.dat, fila 0500000US72113, celda 001"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "laus_unemp_rate_pr_2025",
+   "at": {"series": "laus_unemp_rate", "place": "72", "year": 2025},
+   "value": 5.6,
+   "says": {"en": "Puerto Rico, unemployment rate, 2025 annual average: 5.6%.", "es": "Puerto Rico, tasa de desempleo, promedio anual de 2025: 5.6%."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUST720000000000003", "url": "https://data.bls.gov/timeseries/LAUST720000000000003", "where": {"en": "2025, annual average (M13)", "es": "2025, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "laus_unemp_rate_sanjuan_2024",
+   "at": {"series": "laus_unemp_rate", "place": "72127", "year": 2024},
+   "value": 3.9,
+   "says": {"en": "San Juan Municipio, unemployment rate, 2024 annual average: 3.9%.", "es": "Municipio de San Juan, tasa de desempleo, promedio anual de 2024: 3.9%."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN721270000000003", "url": "https://data.bls.gov/timeseries/LAUCN721270000000003", "where": {"en": "2024, annual average (M13)", "es": "2024, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "laus_unemp_rate_ponce_2025",
+   "at": {"series": "laus_unemp_rate", "place": "72113", "year": 2025},
+   "value": 8.4,
+   "says": {"en": "Ponce Municipio, unemployment rate, 2025 annual average: 8.4%.", "es": "Municipio de Ponce, tasa de desempleo, promedio anual de 2025: 8.4%."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN721130000000003", "url": "https://data.bls.gov/timeseries/LAUCN721130000000003", "where": {"en": "2025, annual average (M13)", "es": "2025, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "laus_labor_force_pr_2024",
+   "at": {"series": "laus_labor_force", "place": "72", "year": 2024},
+   "value": 1221479,
+   "says": {"en": "Puerto Rico, labor force, 2024 annual average: 1,221,479.", "es": "Puerto Rico, fuerza laboral, promedio anual de 2024: 1,221,479."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUST720000000000006", "url": "https://data.bls.gov/timeseries/LAUST720000000000006", "where": {"en": "2024, annual average (M13)", "es": "2024, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "laus_labor_force_culebra_2025",
+   "at": {"series": "laus_labor_force", "place": "72049", "year": 2025},
+   "value": 1109,
+   "says": {"en": "Culebra Municipio, labor force, 2025 annual average: 1,109.", "es": "Municipio de Culebra, fuerza laboral, promedio anual de 2025: 1,109."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN720490000000006", "url": "https://data.bls.gov/timeseries/LAUCN720490000000006", "where": {"en": "2025, annual average (M13)", "es": "2025, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "bank_branches_pr_2025",
+   "at": {"series": "bank_branches", "place": "72", "year": 2025},
+   "value": 262,
+   "says": {"en": "Puerto Rico, offices of FDIC-insured banks on June 30, 2025: 262.", "es": "Puerto Rico, oficinas de bancos asegurados por la FDIC al 30 de junio de 2025: 262."},
+   "source": {"name": "Federal Deposit Insurance Corporation, Summary of Deposits, June 30, 2025, offices in Puerto Rico by county (municipio)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3APR%20AND%20YEAR%3A2025&agg_by=STCNTYBR&agg_sum_fields=DEPSUMBR&agg_limit=100&format=json", "where": {"en": "meta.total (offices whose state is PR)", "es": "meta.total (oficinas cuyo estado es PR)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "bank_branches_ponce_2024",
+   "at": {"series": "bank_branches", "place": "72113", "year": 2024},
+   "value": 15,
+   "says": {"en": "Ponce, offices of FDIC-insured banks on June 30, 2024: 15.", "es": "Ponce, oficinas de bancos asegurados por la FDIC al 30 de junio de 2024: 15."},
+   "source": {"name": "Federal Deposit Insurance Corporation, Summary of Deposits, June 30, 2024, offices in Puerto Rico by county (municipio)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3APR%20AND%20YEAR%3A2024&agg_by=STCNTYBR&agg_sum_fields=DEPSUMBR&agg_limit=100&format=json", "where": {"en": "STCNTYBR 72113, count", "es": "STCNTYBR 72113, count"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "bank_branches_caguas_2025",
+   "at": {"series": "bank_branches", "place": "72025", "year": 2025},
+   "value": 13,
+   "says": {"en": "Caguas, offices of FDIC-insured banks on June 30, 2025: 13.", "es": "Caguas, oficinas de bancos asegurados por la FDIC al 30 de junio de 2025: 13."},
+   "source": {"name": "Federal Deposit Insurance Corporation, Summary of Deposits, June 30, 2025, offices in Puerto Rico by county (municipio)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3APR%20AND%20YEAR%3A2025&agg_by=STCNTYBR&agg_sum_fields=DEPSUMBR&agg_limit=100&format=json", "where": {"en": "STCNTYBR 72025, count", "es": "STCNTYBR 72025, count"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "bank_deposits_sanjuan_2025",
+   "at": {"series": "bank_deposits", "place": "72127", "year": 2025},
+   "value": 55116840000,
+   "says": {"en": "San Juan, deposits in offices of FDIC-insured banks on June 30, 2025: 55,116,840 thousand dollars, or $55,116,840,000.", "es": "San Juan, depósitos en oficinas de bancos asegurados por la FDIC al 30 de junio de 2025: 55,116,840 miles de dólares, o $55,116,840,000."},
+   "source": {"name": "Federal Deposit Insurance Corporation, Summary of Deposits, June 30, 2025, offices in Puerto Rico by county (municipio)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3APR%20AND%20YEAR%3A2025&agg_by=STCNTYBR&agg_sum_fields=DEPSUMBR&agg_limit=100&format=json", "where": {"en": "STCNTYBR 72127, sum_DEPSUMBR (thousands of dollars)", "es": "STCNTYBR 72127, sum_DEPSUMBR (miles de dólares)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "bank_deposits_mayaguez_2024",
+   "at": {"series": "bank_deposits", "place": "72097", "year": 2024},
+   "value": 1609638000,
+   "says": {"en": "Mayagüez, deposits in offices of FDIC-insured banks on June 30, 2024: 1,609,638 thousand dollars, or $1,609,638,000.", "es": "Mayagüez, depósitos en oficinas de bancos asegurados por la FDIC al 30 de junio de 2024: 1,609,638 miles de dólares, o $1,609,638,000."},
+   "source": {"name": "Federal Deposit Insurance Corporation, Summary of Deposits, June 30, 2024, offices in Puerto Rico by county (municipio)", "url": "https://api.fdic.gov/banks/sod?filters=STALPBR%3APR%20AND%20YEAR%3A2024&agg_by=STCNTYBR&agg_sum_fields=DEPSUMBR&agg_limit=100&format=json", "where": {"en": "STCNTYBR 72097, sum_DEPSUMBR (thousands of dollars)", "es": "STCNTYBR 72097, sum_DEPSUMBR (miles de dólares)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_farms_pr_2022",
+   "at": {"series": "ag_farms", "place": "72", "year": 2022},
+   "value": 7602,
+   "says": {"en": "Puerto Rico, farms, 2022: 7,602.", "es": "Puerto Rico, fincas, 2022: 7,602."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Farms\", number, column Puerto Rico", "es": "Tabla 88, fila \"Farms\", number, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_farms_adjuntas_2022",
+   "at": {"series": "ag_farms", "place": "72001", "year": 2022},
+   "value": 638,
+   "says": {"en": "Adjuntas, farms, 2022: 638.", "es": "Adjuntas, fincas, 2022: 638."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Farms\", number, column Adjuntas", "es": "Tabla 88, fila \"Farms\", number, columna Adjuntas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_land_pr_2022",
+   "at": {"series": "ag_land", "place": "72", "year": 2022},
+   "value": 494481,
+   "says": {"en": "Puerto Rico, land in farms, cuerdas, 2022: 494,481.", "es": "Puerto Rico, tierra en fincas, cuerdas, 2022: 494,481."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Land in farms\", cuerdas, column Puerto Rico", "es": "Tabla 88, fila \"Land in farms\", cuerdas, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_land_aguada_2022",
+   "at": {"series": "ag_land", "place": "72003", "year": 2022},
+   "value": 2309,
+   "says": {"en": "Aguada, land in farms, cuerdas, 2022: 2,309.", "es": "Aguada, tierra en fincas, cuerdas, 2022: 2,309."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Land in farms\", cuerdas, column Aguada", "es": "Tabla 88, fila \"Land in farms\", cuerdas, columna Aguada"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_avg_size_pr_2022",
+   "at": {"series": "ag_avg_size", "place": "72", "year": 2022},
+   "value": 65,
+   "tol": {"abs": 0.05},
+   "says": {"en": "Puerto Rico, average size of farm, cuerdas, 2022: 65.0.", "es": "Puerto Rico, tamaño promedio de finca, cuerdas, 2022: 65.0."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Average size of farm\", cuerdas, column Puerto Rico", "es": "Tabla 88, fila \"Average size of farm\", cuerdas, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_avg_size_aguadilla_2022",
+   "at": {"series": "ag_avg_size", "place": "72005", "year": 2022},
+   "value": 67.9,
+   "tol": {"abs": 0.05},
+   "says": {"en": "Aguadilla, average size of farm, cuerdas, 2022: 67.9.", "es": "Aguadilla, tamaño promedio de finca, cuerdas, 2022: 67.9."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Average size of farm\", cuerdas, column Aguadilla", "es": "Tabla 88, fila \"Average size of farm\", cuerdas, columna Aguadilla"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_small_farms_pr_2022",
+   "at": {"series": "ag_small_farms", "place": "72", "year": 2022},
+   "value": 2258,
+   "says": {"en": "Puerto Rico, farms of less than 10 cuerdas, 2022: 2,258.", "es": "Puerto Rico, fincas de menos de 10 cuerdas, 2022: 2,258."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Less than 10 cuerdas\", column Puerto Rico", "es": "Tabla 88, fila \"Less than 10 cuerdas\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_small_farms_aguasbuenas_2022",
+   "at": {"series": "ag_small_farms", "place": "72007", "year": 2022},
+   "value": 20,
+   "says": {"en": "Aguas Buenas, farms of less than 10 cuerdas, 2022: 20.", "es": "Aguas Buenas, fincas de menos de 10 cuerdas, 2022: 20."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Less than 10 cuerdas\", column Aguas Buenas", "es": "Tabla 88, fila \"Less than 10 cuerdas\", columna Aguas Buenas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_large_farms_pr_2022",
+   "at": {"series": "ag_large_farms", "place": "72", "year": 2022},
+   "value": 1165,
+   "says": {"en": "Puerto Rico, farms of 100 cuerdas or more, 2022: 1,165.", "es": "Puerto Rico, fincas de 100 cuerdas o más, 2022: 1,165."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"100 cuerdas or more\", column Puerto Rico", "es": "Tabla 88, fila \"100 cuerdas or more\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_large_farms_aibonito_2022",
+   "at": {"series": "ag_large_farms", "place": "72009", "year": 2022},
+   "value": 6,
+   "says": {"en": "Aibonito, farms of 100 cuerdas or more, 2022: 6.", "es": "Aibonito, fincas de 100 cuerdas o más, 2022: 6."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"100 cuerdas or more\", column Aibonito", "es": "Tabla 88, fila \"100 cuerdas or more\", columna Aibonito"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_harvested_pr_2022",
+   "at": {"series": "ag_harvested", "place": "72", "year": 2022},
+   "value": 107139,
+   "says": {"en": "Puerto Rico, harvested cropland, cuerdas, 2022: 107,139.", "es": "Puerto Rico, tierra de cultivo cosechada, cuerdas, 2022: 107,139."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Harvested cropland\", cuerdas, column Puerto Rico", "es": "Tabla 88, fila \"Harvested cropland\", cuerdas, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_harvested_anasco_2022",
+   "at": {"series": "ag_harvested", "place": "72011", "year": 2022},
+   "value": 1165,
+   "says": {"en": "Añasco, harvested cropland, cuerdas, 2022: 1,165.", "es": "Añasco, tierra de cultivo cosechada, cuerdas, 2022: 1,165."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Harvested cropland\", cuerdas, column Añasco", "es": "Tabla 88, fila \"Harvested cropland\", cuerdas, columna Añasco"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_pasture_pr_2022",
+   "at": {"series": "ag_pasture", "place": "72", "year": 2022},
+   "value": 162316,
+   "says": {"en": "Puerto Rico, cropland used only for pasture or grazing, cuerdas, 2022: 162,316.", "es": "Puerto Rico, tierra de cultivo usada solo para pasto, cuerdas, 2022: 162,316."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Cropland used only for pasture or grazing\", cuerdas, column Puerto Rico", "es": "Tabla 88, fila \"Cropland used only for pasture or grazing\", cuerdas, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_pasture_arecibo_2022",
+   "at": {"series": "ag_pasture", "place": "72013", "year": 2022},
+   "value": 10494,
+   "says": {"en": "Arecibo, cropland used only for pasture or grazing, cuerdas, 2022: 10,494.", "es": "Arecibo, tierra de cultivo usada solo para pasto, cuerdas, 2022: 10,494."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Cropland used only for pasture or grazing\", cuerdas, column Arecibo", "es": "Tabla 88, fila \"Cropland used only for pasture or grazing\", cuerdas, columna Arecibo"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_pr_2022",
+   "at": {"series": "ag_sales", "place": "72", "year": 2022},
+   "value": 703255498,
+   "says": {"en": "Puerto Rico, total sales, dollars, 2022: 703,255,498.", "es": "Puerto Rico, ventas totales, dólares, 2022: 703,255,498."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Total sales\", dollars, column Puerto Rico", "es": "Tabla 88, fila \"Total sales\", dollars, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_adjuntas_2022",
+   "at": {"series": "ag_sales", "place": "72001", "year": 2022},
+   "value": 10753200,
+   "says": {"en": "Adjuntas, total sales, dollars, 2022: 10,753,200.", "es": "Adjuntas, ventas totales, dólares, 2022: 10,753,200."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Total sales\", dollars, column Adjuntas", "es": "Tabla 88, fila \"Total sales\", dollars, columna Adjuntas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_per_farm_pr_2022",
+   "at": {"series": "ag_sales_per_farm", "place": "72", "year": 2022},
+   "value": 92509,
+   "says": {"en": "Puerto Rico, sales, average per farm, dollars, 2022: 92,509.", "es": "Puerto Rico, ventas, promedio por finca, dólares, 2022: 92,509."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Average per farm\", dollars, column Puerto Rico", "es": "Tabla 88, fila \"Average per farm\", dollars, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_per_farm_aguada_2022",
+   "at": {"series": "ag_sales_per_farm", "place": "72003", "year": 2022},
+   "value": 38327,
+   "says": {"en": "Aguada, sales, average per farm, dollars, 2022: 38,327.", "es": "Aguada, ventas, promedio por finca, dólares, 2022: 38,327."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Average per farm\", dollars, column Aguada", "es": "Tabla 88, fila \"Average per farm\", dollars, columna Aguada"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_crops_pr_2022",
+   "at": {"series": "ag_sales_crops", "place": "72", "year": 2022},
+   "value": 353469422,
+   "says": {"en": "Puerto Rico, sales of crops, dollars, 2022: 353,469,422.", "es": "Puerto Rico, ventas de cosechas, dólares, 2022: 353,469,422."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Crops\", dollars, column Puerto Rico", "es": "Tabla 88, fila \"Crops\", dollars, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_crops_aguadilla_2022",
+   "at": {"series": "ag_sales_crops", "place": "72005", "year": 2022},
+   "value": 630581,
+   "says": {"en": "Aguadilla, sales of crops, dollars, 2022: 630,581.", "es": "Aguadilla, ventas de cosechas, dólares, 2022: 630,581."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Crops\", dollars, column Aguadilla", "es": "Tabla 88, fila \"Crops\", dollars, columna Aguadilla"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_livestock_pr_2022",
+   "at": {"series": "ag_sales_livestock", "place": "72", "year": 2022},
+   "value": 349786076,
+   "says": {"en": "Puerto Rico, sales of livestock, poultry and their products, dollars, 2022: 349,786,076.", "es": "Puerto Rico, ventas de ganado, aves y sus productos, dólares, 2022: 349,786,076."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Livestock, poultry, and their products\", dollars, column Puerto Rico", "es": "Tabla 88, fila \"Livestock, poultry, and their products\", dollars, columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_sales_livestock_aguasbuenas_2022",
+   "at": {"series": "ag_sales_livestock", "place": "72007", "year": 2022},
+   "value": 28667,
+   "says": {"en": "Aguas Buenas, sales of livestock, poultry and their products, dollars, 2022: 28,667.", "es": "Aguas Buenas, ventas de ganado, aves y sus productos, dólares, 2022: 28,667."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Livestock, poultry, and their products\", dollars, column Aguas Buenas", "es": "Tabla 88, fila \"Livestock, poultry, and their products\", dollars, columna Aguas Buenas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_farms_60k_pr_2022",
+   "at": {"series": "ag_farms_60k", "place": "72", "year": 2022},
+   "value": 1261,
+   "says": {"en": "Puerto Rico, farms with sales of $60,000 or more, 2022: 1,261.", "es": "Puerto Rico, fincas con ventas de $60,000 o más, 2022: 1,261."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"$60,000 or more\", column Puerto Rico", "es": "Tabla 88, fila \"$60,000 or more\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_farms_60k_aibonito_2022",
+   "at": {"series": "ag_farms_60k", "place": "72009", "year": 2022},
+   "value": 42,
+   "says": {"en": "Aibonito, farms with sales of $60,000 or more, 2022: 42.", "es": "Aibonito, fincas con ventas de $60,000 o más, 2022: 42."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"$60,000 or more\", column Aibonito", "es": "Tabla 88, fila \"$60,000 or more\", columna Aibonito"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_coffee_farms_pr_2022",
+   "at": {"series": "ag_coffee_farms", "place": "72", "year": 2022},
+   "value": 2449,
+   "says": {"en": "Puerto Rico, farms that sold coffee, 2022: 2,449.", "es": "Puerto Rico, fincas que vendieron café, 2022: 2,449."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Coffee\", column Puerto Rico", "es": "Tabla 88, fila \"Coffee\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_coffee_farms_anasco_2022",
+   "at": {"series": "ag_coffee_farms", "place": "72011", "year": 2022},
+   "value": 5,
+   "says": {"en": "Añasco, farms that sold coffee, 2022: 5.", "es": "Añasco, fincas que vendieron café, 2022: 5."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Coffee\", column Añasco", "es": "Tabla 88, fila \"Coffee\", columna Añasco"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_plantain_farms_pr_2022",
+   "at": {"series": "ag_plantain_farms", "place": "72", "year": 2022},
+   "value": 1978,
+   "says": {"en": "Puerto Rico, farms that sold plantains, 2022: 1,978.", "es": "Puerto Rico, fincas que vendieron plátanos, 2022: 1,978."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Plantains\", column Puerto Rico", "es": "Tabla 88, fila \"Plantains\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_plantain_farms_arecibo_2022",
+   "at": {"series": "ag_plantain_farms", "place": "72013", "year": 2022},
+   "value": 30,
+   "says": {"en": "Arecibo, farms that sold plantains, 2022: 30.", "es": "Arecibo, fincas que vendieron plátanos, 2022: 30."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Plantains\", column Arecibo", "es": "Tabla 88, fila \"Plantains\", columna Arecibo"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_banana_farms_pr_2022",
+   "at": {"series": "ag_banana_farms", "place": "72", "year": 2022},
+   "value": 1149,
+   "says": {"en": "Puerto Rico, farms that sold bananas, 2022: 1,149.", "es": "Puerto Rico, fincas que vendieron guineos, 2022: 1,149."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Bananas\", column Puerto Rico", "es": "Tabla 88, fila \"Bananas\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_banana_farms_adjuntas_2022",
+   "at": {"series": "ag_banana_farms", "place": "72001", "year": 2022},
+   "value": 150,
+   "says": {"en": "Adjuntas, farms that sold bananas, 2022: 150.", "es": "Adjuntas, fincas que vendieron guineos, 2022: 150."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Bananas\", column Adjuntas", "es": "Tabla 88, fila \"Bananas\", columna Adjuntas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_fruit_farms_pr_2022",
+   "at": {"series": "ag_fruit_farms", "place": "72", "year": 2022},
+   "value": 1270,
+   "says": {"en": "Puerto Rico, farms that sold fruits and coconuts, 2022: 1,270.", "es": "Puerto Rico, fincas que vendieron frutas y cocos, 2022: 1,270."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Fruits and coconuts\", column Puerto Rico", "es": "Tabla 88, fila \"Fruits and coconuts\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_fruit_farms_aguada_2022",
+   "at": {"series": "ag_fruit_farms", "place": "72003", "year": 2022},
+   "value": 18,
+   "says": {"en": "Aguada, farms that sold fruits and coconuts, 2022: 18.", "es": "Aguada, fincas que vendieron frutas y cocos, 2022: 18."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Fruits and coconuts\", column Aguada", "es": "Tabla 88, fila \"Fruits and coconuts\", columna Aguada"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_vegetable_farms_pr_2022",
+   "at": {"series": "ag_vegetable_farms", "place": "72", "year": 2022},
+   "value": 934,
+   "says": {"en": "Puerto Rico, farms that sold vegetables and melons, 2022: 934.", "es": "Puerto Rico, fincas que vendieron hortalizas y melones, 2022: 934."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Vegetables and melons, including hydroponic crops\", column Puerto Rico", "es": "Tabla 88, fila \"Vegetables and melons, including hydroponic crops\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_vegetable_farms_aguadilla_2022",
+   "at": {"series": "ag_vegetable_farms", "place": "72005", "year": 2022},
+   "value": 12,
+   "says": {"en": "Aguadilla, farms that sold vegetables and melons, 2022: 12.", "es": "Aguadilla, fincas que vendieron hortalizas y melones, 2022: 12."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Vegetables and melons, including hydroponic crops\", column Aguadilla", "es": "Tabla 88, fila \"Vegetables and melons, including hydroponic crops\", columna Aguadilla"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_root_farms_pr_2022",
+   "at": {"series": "ag_root_farms", "place": "72", "year": 2022},
+   "value": 857,
+   "says": {"en": "Puerto Rico, farms that sold root crops or tubers, 2022: 857.", "es": "Puerto Rico, fincas que vendieron raíces o tubérculos, 2022: 857."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Root crops or tubers\", column Puerto Rico", "es": "Tabla 88, fila \"Root crops or tubers\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_root_farms_aguasbuenas_2022",
+   "at": {"series": "ag_root_farms", "place": "72007", "year": 2022},
+   "value": 7,
+   "says": {"en": "Aguas Buenas, farms that sold root crops or tubers, 2022: 7.", "es": "Aguas Buenas, fincas que vendieron raíces o tubérculos, 2022: 7."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Root crops or tubers\", column Aguas Buenas", "es": "Tabla 88, fila \"Root crops or tubers\", columna Aguas Buenas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_cattle_farms_pr_2022",
+   "at": {"series": "ag_cattle_farms", "place": "72", "year": 2022},
+   "value": 1574,
+   "says": {"en": "Puerto Rico, farms that sold cattle and calves, 2022: 1,574.", "es": "Puerto Rico, fincas que vendieron ganado vacuno, 2022: 1,574."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Cattle and calves\", column Puerto Rico", "es": "Tabla 88, fila \"Cattle and calves\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_cattle_farms_aibonito_2022",
+   "at": {"series": "ag_cattle_farms", "place": "72009", "year": 2022},
+   "value": 11,
+   "says": {"en": "Aibonito, farms that sold cattle and calves, 2022: 11.", "es": "Aibonito, fincas que vendieron ganado vacuno, 2022: 11."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Cattle and calves\", column Aibonito", "es": "Tabla 88, fila \"Cattle and calves\", columna Aibonito"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_dairy_farms_pr_2022",
+   "at": {"series": "ag_dairy_farms", "place": "72", "year": 2022},
+   "value": 315,
+   "says": {"en": "Puerto Rico, farms that sold milk and other dairy products from cows, 2022: 315.", "es": "Puerto Rico, fincas que vendieron leche y otros productos lácteos de vaca, 2022: 315."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Milk and other dairy products from cows\", column Puerto Rico", "es": "Tabla 88, fila \"Milk and other dairy products from cows\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_dairy_farms_anasco_2022",
+   "at": {"series": "ag_dairy_farms", "place": "72011", "year": 2022},
+   "value": 0,
+   "says": {"en": "Añasco, farms that sold milk and other dairy products from cows, 2022: 0.", "es": "Añasco, fincas que vendieron leche y otros productos lácteos de vaca, 2022: 0."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Milk and other dairy products from cows\", column Añasco", "es": "Tabla 88, fila \"Milk and other dairy products from cows\", columna Añasco"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_poultry_farms_pr_2022",
+   "at": {"series": "ag_poultry_farms", "place": "72", "year": 2022},
+   "value": 301,
+   "says": {"en": "Puerto Rico, farms that sold poultry and poultry products, 2022: 301.", "es": "Puerto Rico, fincas que vendieron aves y productos avícolas, 2022: 301."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Poultry and poultry products\", column Puerto Rico", "es": "Tabla 88, fila \"Poultry and poultry products\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_poultry_farms_arecibo_2022",
+   "at": {"series": "ag_poultry_farms", "place": "72013", "year": 2022},
+   "value": 8,
+   "says": {"en": "Arecibo, farms that sold poultry and poultry products, 2022: 8.", "es": "Arecibo, fincas que vendieron aves y productos avícolas, 2022: 8."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Poultry and poultry products\", column Arecibo", "es": "Tabla 88, fila \"Poultry and poultry products\", columna Arecibo"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_operator_age_pr_2022",
+   "at": {"series": "ag_operator_age", "place": "72", "year": 2022},
+   "value": 60.3,
+   "tol": {"abs": 0.05},
+   "says": {"en": "Puerto Rico, average age of principal operators, 2022: 60.3.", "es": "Puerto Rico, edad promedio de los operadores principales, 2022: 60.3."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Average age\", column Puerto Rico", "es": "Tabla 88, fila \"Average age\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_operator_age_adjuntas_2022",
+   "at": {"series": "ag_operator_age", "place": "72001", "year": 2022},
+   "value": 64,
+   "tol": {"abs": 0.05},
+   "says": {"en": "Adjuntas, average age of principal operators, 2022: 64.0.", "es": "Adjuntas, edad promedio de los operadores principales, 2022: 64.0."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Average age\", column Adjuntas", "es": "Tabla 88, fila \"Average age\", columna Adjuntas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_operator_65_pr_2022",
+   "at": {"series": "ag_operator_65", "place": "72", "year": 2022},
+   "value": 3173,
+   "says": {"en": "Puerto Rico, principal operators 65 years and over, 2022: 3,173.", "es": "Puerto Rico, operadores principales de 65 años o más, 2022: 3,173."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"65 years and over\", column Puerto Rico", "es": "Tabla 88, fila \"65 years and over\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_operator_65_aguada_2022",
+   "at": {"series": "ag_operator_65", "place": "72003", "year": 2022},
+   "value": 9,
+   "says": {"en": "Aguada, principal operators 65 years and over, 2022: 9.", "es": "Aguada, operadores principales de 65 años o más, 2022: 9."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"65 years and over\", column Aguada", "es": "Tabla 88, fila \"65 years and over\", columna Aguada"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_operator_female_pr_2022",
+   "at": {"series": "ag_operator_female", "place": "72", "year": 2022},
+   "value": 944,
+   "says": {"en": "Puerto Rico, principal operators who are female, 2022: 944.", "es": "Puerto Rico, operadoras principales, 2022: 944."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Female\", column Puerto Rico", "es": "Tabla 88, fila \"Female\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_operator_female_aguadilla_2022",
+   "at": {"series": "ag_operator_female", "place": "72005", "year": 2022},
+   "value": 10,
+   "says": {"en": "Aguadilla, principal operators who are female, 2022: 10.", "es": "Aguadilla, operadoras principales, 2022: 10."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Female\", column Aguadilla", "es": "Tabla 88, fila \"Female\", columna Aguadilla"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_direct_sales_pr_2022",
+   "at": {"series": "ag_direct_sales", "place": "72", "year": 2022},
+   "value": 1678,
+   "says": {"en": "Puerto Rico, farms with food sold directly to consumers, 2022: 1,678.", "es": "Puerto Rico, fincas que vendieron alimentos directamente a consumidores, 2022: 1,678."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Consumers\", column Puerto Rico", "es": "Tabla 88, fila \"Consumers\", columna Puerto Rico"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ag_direct_sales_aguasbuenas_2022",
+   "at": {"series": "ag_direct_sales", "place": "72007", "year": 2022},
+   "value": 12,
+   "says": {"en": "Aguas Buenas, farms with food sold directly to consumers, 2022: 12.", "es": "Aguas Buenas, fincas que vendieron alimentos directamente a consumidores, 2022: 12."},
+   "source": {"name": "USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico (Volume 1, Part 52), Table 88, Municipio Summary Highlights", "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt", "where": {"en": "Table 88, row \"Consumers\", column Aguas Buenas", "es": "Tabla 88, fila \"Consumers\", columna Aguas Buenas"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_all_pr_2026",
+   "at": {"series": "npo_all", "place": "72", "year": 2026},
+   "value": 2607,
+   "says": {"en": "Puerto Rico, tax-exempt organizations, IRS file of November 9, 2026: 2,607. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones exentas, archivo del IRS del 9 de noviembre de 2026: 2,607. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR)", "es": "todas las filas (STATE PR)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_all_ponce_2026",
+   "at": {"series": "npo_all", "place": "72113", "year": 2026},
+   "value": 133,
+   "says": {"en": "Ponce, tax-exempt organizations, IRS file of November 9, 2026: 133 (104 whose CITY is Ponce, 29 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Ponce, organizaciones exentas, archivo del IRS del 9 de noviembre de 2026: 133 (104 cuya ciudad (CITY) es Ponce, 29 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_501c3_pr_2026",
+   "at": {"series": "npo_501c3", "place": "72", "year": 2026},
+   "value": 2447,
+   "says": {"en": "Puerto Rico, 501(c)(3) organizations (SUBSECTION 03), IRS file of November 9, 2026: 2,447. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones 501(c)(3) (SUBSECTION 03), archivo del IRS del 9 de noviembre de 2026: 2,447. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_501c3_mayaguez_2026",
+   "at": {"series": "npo_501c3", "place": "72097", "year": 2026},
+   "value": 65,
+   "says": {"en": "Mayagüez, 501(c)(3) organizations (SUBSECTION 03), IRS file of November 9, 2026: 65 (65 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Mayagüez, organizaciones 501(c)(3) (SUBSECTION 03), archivo del IRS del 9 de noviembre de 2026: 65 (65 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_arts_pr_2026",
+   "at": {"series": "npo_arts", "place": "72", "year": 2026},
+   "value": 237,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with A, IRS file of November 9, 2026: 237. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con A, archivo del IRS del 9 de noviembre de 2026: 237. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_arts_caguas_2026",
+   "at": {"series": "npo_arts", "place": "72025", "year": 2026},
+   "value": 6,
+   "says": {"en": "Caguas, organizations whose NTEE code starts with A, IRS file of November 9, 2026: 6 (6 whose CITY is Caguas, 0 whose ZIP code has most of its land in Caguas). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Caguas, organizaciones cuyo código NTEE empieza con A, archivo del IRS del 9 de noviembre de 2026: 6 (6 cuya ciudad (CITY) es Caguas, 0 cuyo código postal tiene la mayor parte de su tierra en Caguas). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_education_pr_2026",
+   "at": {"series": "npo_education", "place": "72", "year": 2026},
+   "value": 315,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with B, IRS file of November 9, 2026: 315. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con B, archivo del IRS del 9 de noviembre de 2026: 315. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_education_arecibo_2026",
+   "at": {"series": "npo_education", "place": "72013", "year": 2026},
+   "value": 7,
+   "says": {"en": "Arecibo, organizations whose NTEE code starts with B, IRS file of November 9, 2026: 7 (3 whose CITY is Arecibo, 4 whose ZIP code has most of its land in Arecibo). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Arecibo, organizaciones cuyo código NTEE empieza con B, archivo del IRS del 9 de noviembre de 2026: 7 (3 cuya ciudad (CITY) es Arecibo, 4 cuyo código postal tiene la mayor parte de su tierra en Arecibo). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_environment_pr_2026",
+   "at": {"series": "npo_environment", "place": "72", "year": 2026},
+   "value": 176,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with C or D, IRS file of November 9, 2026: 176. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con C o D, archivo del IRS del 9 de noviembre de 2026: 176. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_environment_culebra_2026",
+   "at": {"series": "npo_environment", "place": "72049", "year": 2026},
+   "value": 2,
+   "says": {"en": "Culebra, organizations whose NTEE code starts with C or D, IRS file of November 9, 2026: 2 (2 whose CITY is Culebra, 0 whose ZIP code has most of its land in Culebra). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Culebra, organizaciones cuyo código NTEE empieza con C o D, archivo del IRS del 9 de noviembre de 2026: 2 (2 cuya ciudad (CITY) es Culebra, 0 cuyo código postal tiene la mayor parte de su tierra en Culebra). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_health_pr_2026",
+   "at": {"series": "npo_health", "place": "72", "year": 2026},
+   "value": 198,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with E, F, G or H, IRS file of November 9, 2026: 198. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con E, F, G o H, archivo del IRS del 9 de noviembre de 2026: 198. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_health_ponce_2026",
+   "at": {"series": "npo_health", "place": "72113", "year": 2026},
+   "value": 16,
+   "says": {"en": "Ponce, organizations whose NTEE code starts with E, F, G or H, IRS file of November 9, 2026: 16 (11 whose CITY is Ponce, 5 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Ponce, organizaciones cuyo código NTEE empieza con E, F, G o H, archivo del IRS del 9 de noviembre de 2026: 16 (11 cuya ciudad (CITY) es Ponce, 5 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_human_pr_2026",
+   "at": {"series": "npo_human", "place": "72", "year": 2026},
+   "value": 611,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with I to P, IRS file of November 9, 2026: 611. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con I a P, archivo del IRS del 9 de noviembre de 2026: 611. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_human_mayaguez_2026",
+   "at": {"series": "npo_human", "place": "72097", "year": 2026},
+   "value": 18,
+   "says": {"en": "Mayagüez, organizations whose NTEE code starts with I to P, IRS file of November 9, 2026: 18 (18 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Mayagüez, organizaciones cuyo código NTEE empieza con I a P, archivo del IRS del 9 de noviembre de 2026: 18 (18 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_international_pr_2026",
+   "at": {"series": "npo_international", "place": "72", "year": 2026},
+   "value": 21,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with Q, IRS file of November 9, 2026: 21. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Q, archivo del IRS del 9 de noviembre de 2026: 21. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_international_caguas_2026",
+   "at": {"series": "npo_international", "place": "72025", "year": 2026},
+   "value": 2,
+   "says": {"en": "Caguas, organizations whose NTEE code starts with Q, IRS file of November 9, 2026: 2 (2 whose CITY is Caguas, 0 whose ZIP code has most of its land in Caguas). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Caguas, organizaciones cuyo código NTEE empieza con Q, archivo del IRS del 9 de noviembre de 2026: 2 (2 cuya ciudad (CITY) es Caguas, 0 cuyo código postal tiene la mayor parte de su tierra en Caguas). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_public_pr_2026",
+   "at": {"series": "npo_public", "place": "72", "year": 2026},
+   "value": 325,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with R to W, IRS file of November 9, 2026: 325. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con R a W, archivo del IRS del 9 de noviembre de 2026: 325. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_public_arecibo_2026",
+   "at": {"series": "npo_public", "place": "72013", "year": 2026},
+   "value": 7,
+   "says": {"en": "Arecibo, organizations whose NTEE code starts with R to W, IRS file of November 9, 2026: 7 (6 whose CITY is Arecibo, 1 whose ZIP code has most of its land in Arecibo). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Arecibo, organizaciones cuyo código NTEE empieza con R a W, archivo del IRS del 9 de noviembre de 2026: 7 (6 cuya ciudad (CITY) es Arecibo, 1 cuyo código postal tiene la mayor parte de su tierra en Arecibo). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_religion_pr_2026",
+   "at": {"series": "npo_religion", "place": "72", "year": 2026},
+   "value": 213,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with X, IRS file of November 9, 2026: 213. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con X, archivo del IRS del 9 de noviembre de 2026: 213. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_religion_ponce_2026",
+   "at": {"series": "npo_religion", "place": "72113", "year": 2026},
+   "value": 7,
+   "says": {"en": "Ponce, organizations whose NTEE code starts with X, IRS file of November 9, 2026: 7 (6 whose CITY is Ponce, 1 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Ponce, organizaciones cuyo código NTEE empieza con X, archivo del IRS del 9 de noviembre de 2026: 7 (6 cuya ciudad (CITY) es Ponce, 1 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_mutual_pr_2026",
+   "at": {"series": "npo_mutual", "place": "72", "year": 2026},
+   "value": 6,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with Y, IRS file of November 9, 2026: 6. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Y, archivo del IRS del 9 de noviembre de 2026: 6. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_mutual_bayamon_2026",
+   "at": {"series": "npo_mutual", "place": "72021", "year": 2026},
+   "value": 0,
+   "says": {"en": "Bayamón, organizations whose NTEE code starts with Y, IRS file of November 9, 2026: 0 (0 whose CITY is Bayamón, 0 whose ZIP code has most of its land in Bayamón). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Bayamón, organizaciones cuyo código NTEE empieza con Y, archivo del IRS del 9 de noviembre de 2026: 0 (0 cuya ciudad (CITY) es Bayamón, 0 cuyo código postal tiene la mayor parte de su tierra en Bayamón). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_unclassified_pr_2026",
+   "at": {"series": "npo_unclassified", "place": "72", "year": 2026},
+   "value": 505,
+   "says": {"en": "Puerto Rico, organizations whose NTEE code starts with Z or that have none, IRS file of November 9, 2026: 505. The file lists each organization; the count is made from it.", "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 9 de noviembre de 2026: 505. El archivo lista cada organización; el conteo se hace de él."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "every row (STATE PR), columns SUBSECTION and NTEE_CD", "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "npo_unclassified_mayaguez_2026",
+   "at": {"series": "npo_unclassified", "place": "72097", "year": 2026},
+   "value": 17,
+   "says": {"en": "Mayagüez, organizations whose NTEE code starts with Z or that have none, IRS file of November 9, 2026: 17 (17 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Mayagüez, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 9 de noviembre de 2026: 17 (17 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
+   "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
+   "read": "2026-12-05"
   }
  ],
- "topics_done": {"population": "2026-12-05"},
+ "topics_done": {"population": "2026-12-05", "economy": "2026-12-05"},
  "no_figure": [
-  {"label": {"en": "Net migration by age, 2010-2020 (estimate; 7 series)", "es": "Migración neta por edad, 2010-2020 (estimación; 7 series)"}, "series": ["netmig_10_19_pct", "netmig_20_29_pct", "netmig_30_44_pct", "netmig_45_64_pct", "netmig_65_plus_pct", "netmig_10_plus_pct", "netmig_10_plus"], "why": {"en": "An estimate the observatory works out by the cohort survival method: the people of each age group in 2020 (the Census Bureau's April 2020 base, built from the census), minus the people ten years younger counted in the 2010 census who would still be alive by the UN's life tables for Puerto Rico. No publisher states the result. The method's own check compares the island's total with the Census Bureau's balance of births, deaths and population change for the decade.", "es": "Una estimación que hace el observatorio por el método de supervivencia de cohortes: las personas de cada grupo de edad en 2020 (la base de abril de 2020 del Negociado del Censo, hecha a partir del censo), menos las personas diez años más jóvenes contadas en el censo de 2010 que seguirían vivas según las tablas de vida de la ONU para Puerto Rico. Ninguna fuente publica el resultado. La verificación propia del método compara el total de la isla con el balance de nacimientos, muertes y cambio de población del Negociado del Censo para la década."}}
+  {"label": {"en": "Net migration by age, 2010-2020 (estimate; 7 series)", "es": "Migración neta por edad, 2010-2020 (estimación; 7 series)"}, "series": ["netmig_10_19_pct", "netmig_20_29_pct", "netmig_30_44_pct", "netmig_45_64_pct", "netmig_65_plus_pct", "netmig_10_plus_pct", "netmig_10_plus"], "why": {"en": "An estimate the observatory works out by the cohort survival method: the people of each age group in 2020 (the Census Bureau's April 2020 base, built from the census), minus the people ten years younger counted in the 2010 census who would still be alive by the UN's life tables for Puerto Rico. No publisher states the result. The method's own check compares the island's total with the Census Bureau's balance of births, deaths and population change for the decade.", "es": "Una estimación que hace el observatorio por el método de supervivencia de cohortes: las personas de cada grupo de edad en 2020 (la base de abril de 2020 del Negociado del Censo, hecha a partir del censo), menos las personas diez años más jóvenes contadas en el censo de 2010 que seguirían vivas según las tablas de vida de la ONU para Puerto Rico. Ninguna fuente publica el resultado. La verificación propia del método compara el total de la isla con el balance de nacimientos, muertes y cambio de población del Negociado del Censo para la década."}},
+  {"label": {"en": "Tourism places from Overture Maps (18 series)", "es": "Lugares turísticos de Overture Maps (18 series)"}, "series": ["tourism_places", "lodging_places", "gastronomy_places", "attractions_places", "visitor_services_places", "sfha_pct", "in_sfha", "in_protected", "with_website", "transit_pct", "acc_walk400_pct", "acc_wfreq400_pct", "acc_walk800_pct", "acc_cur400_pct", "acc_freq400_pct", "acc_sat400_pct", "acc_sun400_pct", "acc_paper_pct"], "why": {"en": "Overture Maps publishes each place as a point with its categories and website, not counts by municipio. The counts, and the shares of places in a flood hazard area, inside a protected area or near a transit stop, are made by the observatory: it places each point in a municipio and lays it over the FEMA flood zones, the protected areas and the stops of the transit layer. No publisher states the result.", "es": "Overture Maps publica cada lugar como un punto con sus categorías y su sitio web, no conteos por municipio. Los conteos, y las proporciones de lugares en zona de riesgo de inundación, dentro de un área protegida o cerca de una parada de transporte, los hace el observatorio: ubica cada punto en un municipio y lo superpone a las zonas de inundación de FEMA, las áreas protegidas y las paradas de la capa de transporte. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Jobs within reach by car (estimate; 4 series)", "es": "Empleos al alcance en carro (estimación; 4 series)"}, "series": ["jobs_reach_30", "jobs_reach_30_pct", "jobs_reach_45", "jobs_reach_45_pct"], "why": {"en": "An estimate the observatory works out with a road model: the jobs of each municipio (BLS QCEW) spread over its business places, and the drive time from where residents live (2020 Census blocks) over the OpenStreetMap roads at planning speeds. No publisher states the result. The model's own check compares it with the Census Bureau's commuting flows for 2016-2020.", "es": "Una estimación que hace el observatorio con un modelo de carreteras: los empleos de cada municipio (QCEW del BLS) repartidos entre sus lugares de negocio, y el tiempo en carro desde donde vive la gente (bloques del Censo 2020) por las carreteras de OpenStreetMap a velocidades de planificación. Ninguna fuente publica el resultado. La verificación propia del modelo lo compara con los flujos de viaje al trabajo del Negociado del Censo para 2016-2020."}},
+  {"label": {"en": "Night-time lights from NASA Black Marble (2 series)", "es": "Luces nocturnas de NASA Black Marble (2 series)"}, "series": ["ntl_radiance", "ntl_poor_pct"], "why": {"en": "NASA publishes the brightness of each pixel of about 460 m and a quality flag for it, each month, not a figure for a municipio. The mean brightness and the share of poor-quality pixels within each municipio's outline are worked out by the observatory from those pixels. No publisher states the result.", "es": "La NASA publica el brillo de cada píxel de unos 460 m y una marca de calidad para él, cada mes, no una cifra por municipio. El brillo promedio y la proporción de píxeles de mala calidad dentro del contorno de cada municipio los calcula el observatorio a partir de esos píxeles. Ninguna fuente publica el resultado."}}
  ]
 }
