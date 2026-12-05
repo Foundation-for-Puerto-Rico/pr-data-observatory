@@ -2655,9 +2655,703 @@
    "says": {"en": "Mayagüez, organizations whose NTEE code starts with Z or that have none, IRS file of November 9, 2026: 17 (17 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.", "es": "Mayagüez, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 9 de noviembre de 2026: 17 (17 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."},
    "source": {"name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file", "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "where": {"en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)", "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"}},
    "read": "2026-12-05"
+  },
+  {
+   "id": "fed_contracts_pr_2021",
+   "at": {"series": "fed_contracts", "place": "72", "year": 2021},
+   "value": 711545763.48,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, federal contracts (award types A-D) by place of performance, fiscal year 2021 (October 2020 to September 2021): $711,545,763.48.", "es": "Puerto Rico, contratos (tipos de adjudicación A-D) federales por lugar de ejecución, año fiscal 2021 (octubre de 2020 a septiembre de 2021): $711,545,763.48."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2021", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, award_type_codes A, B, C, D, aggregated_amount", "es": "geo_layer state, shape_code PR, award_type_codes A, B, C, D, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_contracts_caguas_2019",
+   "at": {"series": "fed_contracts", "place": "72025", "year": 2019},
+   "value": 3189459.81,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Caguas, federal contracts (award types A-D) by place of performance, fiscal year 2019 (October 2018 to September 2019): $3,189,459.81.", "es": "Caguas, contratos (tipos de adjudicación A-D) federales por lugar de ejecución, año fiscal 2019 (octubre de 2018 a septiembre de 2019): $3,189,459.81."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2019", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72025, award_type_codes A, B, C, D, aggregated_amount", "es": "geo_layer county, shape_code 72025, award_type_codes A, B, C, D, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_grants_pr_2019",
+   "at": {"series": "fed_grants", "place": "72", "year": 2019},
+   "value": 8899996822.23,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, federal grants (award types 02-05) by place of performance, fiscal year 2019 (October 2018 to September 2019): $8,899,996,822.23.", "es": "Puerto Rico, subvenciones (tipos 02-05) federales por lugar de ejecución, año fiscal 2019 (octubre de 2018 a septiembre de 2019): $8,899,996,822.23."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2019", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, award_type_codes 02, 03, 04, 05, aggregated_amount", "es": "geo_layer state, shape_code PR, award_type_codes 02, 03, 04, 05, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_grants_ponce_2023",
+   "at": {"series": "fed_grants", "place": "72113", "year": 2023},
+   "value": 44588421.75,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce, federal grants (award types 02-05) by place of performance, fiscal year 2023 (October 2022 to September 2023): $44,588,421.75.", "es": "Ponce, subvenciones (tipos 02-05) federales por lugar de ejecución, año fiscal 2023 (octubre de 2022 a septiembre de 2023): $44,588,421.75."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2023", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72113, award_type_codes 02, 03, 04, 05, aggregated_amount", "es": "geo_layer county, shape_code 72113, award_type_codes 02, 03, 04, 05, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_direct_payments_pr_2019",
+   "at": {"series": "fed_direct_payments", "place": "72", "year": 2019},
+   "value": 19842191602.31,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, federal direct payments (award types 06 and 10) by place of performance, fiscal year 2019 (October 2018 to September 2019): $19,842,191,602.31.", "es": "Puerto Rico, pagos directos (tipos 06 y 10) federales por lugar de ejecución, año fiscal 2019 (octubre de 2018 a septiembre de 2019): $19,842,191,602.31."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2019", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, award_type_codes 06, 10, aggregated_amount", "es": "geo_layer state, shape_code PR, award_type_codes 06, 10, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_direct_payments_ponce_2023",
+   "at": {"series": "fed_direct_payments", "place": "72113", "year": 2023},
+   "value": 638921337.47,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce, federal direct payments (award types 06 and 10) by place of performance, fiscal year 2023 (October 2022 to September 2023): $638,921,337.47.", "es": "Ponce, pagos directos (tipos 06 y 10) federales por lugar de ejecución, año fiscal 2023 (octubre de 2022 a septiembre de 2023): $638,921,337.47."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2023", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72113, award_type_codes 06, 10, aggregated_amount", "es": "geo_layer county, shape_code 72113, award_type_codes 06, 10, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_loans_pr_2019",
+   "at": {"series": "fed_loans", "place": "72", "year": 2019},
+   "value": -17707799.41,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, federal loans (award types 07 and 08) by place of performance, fiscal year 2019 (October 2018 to September 2019): $-17,707,799.41.", "es": "Puerto Rico, préstamos (tipos 07 y 08) federales por lugar de ejecución, año fiscal 2019 (octubre de 2018 a septiembre de 2019): $-17,707,799.41."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2019", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, award_type_codes 07, 08, aggregated_amount", "es": "geo_layer state, shape_code PR, award_type_codes 07, 08, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_loans_ponce_2023",
+   "at": {"series": "fed_loans", "place": "72113", "year": 2023},
+   "value": 772636.49,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce, federal loans (award types 07 and 08) by place of performance, fiscal year 2023 (October 2022 to September 2023): $772,636.49.", "es": "Ponce, préstamos (tipos 07 y 08) federales por lugar de ejecución, año fiscal 2023 (octubre de 2022 a septiembre de 2023): $772,636.49."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2023", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72113, award_type_codes 07, 08, aggregated_amount", "es": "geo_layer county, shape_code 72113, award_type_codes 07, 08, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_other_pr_2019",
+   "at": {"series": "fed_other", "place": "72", "year": 2019},
+   "value": 609536642.06,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, federal other assistance (award types 09, 11 and -1) by place of performance, fiscal year 2019 (October 2018 to September 2019): $609,536,642.06.", "es": "Puerto Rico, otra asistencia (tipos 09, 11 y -1) federales por lugar de ejecución, año fiscal 2019 (octubre de 2018 a septiembre de 2019): $609,536,642.06."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2019", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, award_type_codes 09, 11, -1, aggregated_amount", "es": "geo_layer state, shape_code PR, award_type_codes 09, 11, -1, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_other_ponce_2023",
+   "at": {"series": "fed_other", "place": "72113", "year": 2023},
+   "value": 7315194.2,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce, federal other assistance (award types 09, 11 and -1) by place of performance, fiscal year 2023 (October 2022 to September 2023): $7,315,194.20.", "es": "Ponce, otra asistencia (tipos 09, 11 y -1) federales por lugar de ejecución, año fiscal 2023 (octubre de 2022 a septiembre de 2023): $7,315,194.20."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2023", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72113, award_type_codes 09, 11, -1, aggregated_amount", "es": "geo_layer county, shape_code 72113, award_type_codes 09, 11, -1, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_awards_total_pr_2021",
+   "at": {"series": "fed_awards_total", "place": "72", "year": 2021},
+   "value": 65226904877.24,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, federal obligations by place of performance, fiscal year 2021: contracts $711,545,763.48, grants $34,963,552,362.39, direct payments $27,874,187,637.45, loans $1,007,678,361.35 and other $669,940,752.57, $65,226,904,877.24 in all. USAspending states the five sums; the total is worked out from them.", "es": "Puerto Rico, obligaciones federales por lugar de ejecución, año fiscal 2021: contratos $711,545,763.48, subvenciones $34,963,552,362.39, pagos directos $27,874,187,637.45, préstamos $1,007,678,361.35 y otros $669,940,752.57, $65,226,904,877.24 en total. USAspending da las cinco sumas; el total se calcula de ellas."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2021", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, the five groups of award_type_codes, aggregated_amount", "es": "geo_layer state, los cinco grupos de award_type_codes, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_awards_total_mayaguez_2024",
+   "at": {"series": "fed_awards_total", "place": "72097", "year": 2024},
+   "value": 419226011.14,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez, federal obligations by place of performance, fiscal year 2024: contracts $19,957,773.03, grants $23,740,655.32, direct payments $375,486,687.14, loans $26,301.57 and other $14,594.08, $419,226,011.14 in all. USAspending states the five sums; the total is worked out from them.", "es": "Mayagüez, obligaciones federales por lugar de ejecución, año fiscal 2024: contratos $19,957,773.03, subvenciones $23,740,655.32, pagos directos $375,486,687.14, préstamos $26,301.57 y otros $14,594.08, $419,226,011.14 en total. USAspending da las cinco sumas; el total se calcula de ellas."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, the five groups of award_type_codes, aggregated_amount", "es": "geo_layer county, los cinco grupos de award_type_codes, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_ss_retirement_pr_2022",
+   "at": {"series": "fed_prog_ss_retirement", "place": "72", "year": 2022},
+   "value": 6844734676,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 96.002 (Social Security retirement insurance), obligations by place of performance, fiscal year 2022: $6,844,734,676.00.", "es": "Puerto Rico, programa 96.002 (Social Security retirement insurance), obligaciones por lugar de ejecución, año fiscal 2022: $6,844,734,676.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 96.002, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 96.002, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_ss_retirement_bayamón_2024",
+   "at": {"series": "fed_prog_ss_retirement", "place": "72021", "year": 2024},
+   "value": 536086197,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Bayamón, assistance listing 96.002 (Social Security retirement insurance), obligations by place of performance, fiscal year 2024: $536,086,197.00.", "es": "Bayamón, programa 96.002 (Social Security retirement insurance), obligaciones por lugar de ejecución, año fiscal 2024: $536,086,197.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72021, program_numbers 96.002, aggregated_amount", "es": "geo_layer county, shape_code 72021, program_numbers 96.002, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_ss_disability_pr_2022",
+   "at": {"series": "fed_prog_ss_disability", "place": "72", "year": 2022},
+   "value": 2137156098,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 96.001 (Social Security disability insurance), obligations by place of performance, fiscal year 2022: $2,137,156,098.00.", "es": "Puerto Rico, programa 96.001 (Social Security disability insurance), obligaciones por lugar de ejecución, año fiscal 2022: $2,137,156,098.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 96.001, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 96.001, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_ss_disability_caguas_2024",
+   "at": {"series": "fed_prog_ss_disability", "place": "72025", "year": 2024},
+   "value": 94329300,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Caguas, assistance listing 96.001 (Social Security disability insurance), obligations by place of performance, fiscal year 2024: $94,329,300.00.", "es": "Caguas, programa 96.001 (Social Security disability insurance), obligaciones por lugar de ejecución, año fiscal 2024: $94,329,300.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72025, program_numbers 96.001, aggregated_amount", "es": "geo_layer county, shape_code 72025, program_numbers 96.001, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_ss_survivors_pr_2022",
+   "at": {"series": "fed_prog_ss_survivors", "place": "72", "year": 2022},
+   "value": 1016762741,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 96.004 (Social Security survivors insurance), obligations by place of performance, fiscal year 2022: $1,016,762,741.00.", "es": "Puerto Rico, programa 96.004 (Social Security survivors insurance), obligaciones por lugar de ejecución, año fiscal 2022: $1,016,762,741.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 96.004, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 96.004, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_ss_survivors_mayaguez_2024",
+   "at": {"series": "fed_prog_ss_survivors", "place": "72097", "year": 2024},
+   "value": 27916982,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez, assistance listing 96.004 (Social Security survivors insurance), obligations by place of performance, fiscal year 2024: $27,916,982.00.", "es": "Mayagüez, programa 96.004 (Social Security survivors insurance), obligaciones por lugar de ejecución, año fiscal 2024: $27,916,982.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72097, program_numbers 96.004, aggregated_amount", "es": "geo_layer county, shape_code 72097, program_numbers 96.004, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_va_compensation_pr_2022",
+   "at": {"series": "fed_prog_va_compensation", "place": "72", "year": 2022},
+   "value": 950248421,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 64.109 (Veterans compensation for service-connected disability), obligations by place of performance, fiscal year 2022: $950,248,421.00.", "es": "Puerto Rico, programa 64.109 (Veterans compensation for service-connected disability), obligaciones por lugar de ejecución, año fiscal 2022: $950,248,421.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 64.109, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 64.109, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_va_compensation_arecibo_2024",
+   "at": {"series": "fed_prog_va_compensation", "place": "72013", "year": 2024},
+   "value": 29466174,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Arecibo, assistance listing 64.109 (Veterans compensation for service-connected disability), obligations by place of performance, fiscal year 2024: $29,466,174.00.", "es": "Arecibo, programa 64.109 (Veterans compensation for service-connected disability), obligaciones por lugar de ejecución, año fiscal 2024: $29,466,174.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72013, program_numbers 64.109, aggregated_amount", "es": "geo_layer county, shape_code 72013, program_numbers 64.109, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_pell_pr_2022",
+   "at": {"series": "fed_prog_pell", "place": "72", "year": 2022},
+   "value": 702012425.6,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 84.063 (Federal Pell Grant Program), obligations by place of performance, fiscal year 2022: $702,012,425.60.", "es": "Puerto Rico, programa 84.063 (Federal Pell Grant Program), obligaciones por lugar de ejecución, año fiscal 2022: $702,012,425.60."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 84.063, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 84.063, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_pell_ponce_2024",
+   "at": {"series": "fed_prog_pell", "place": "72113", "year": 2024},
+   "value": 53696499.77,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce, assistance listing 84.063 (Federal Pell Grant Program), obligations by place of performance, fiscal year 2024: $53,696,499.77.", "es": "Ponce, programa 84.063 (Federal Pell Grant Program), obligaciones por lugar de ejecución, año fiscal 2024: $53,696,499.77."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72113, program_numbers 84.063, aggregated_amount", "es": "geo_layer county, shape_code 72113, program_numbers 84.063, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_head_start_pr_2022",
+   "at": {"series": "fed_prog_head_start", "place": "72", "year": 2022},
+   "value": 261791802.08,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 93.600 (Head Start), obligations by place of performance, fiscal year 2022: $261,791,802.08.", "es": "Puerto Rico, programa 93.600 (Head Start), obligaciones por lugar de ejecución, año fiscal 2022: $261,791,802.08."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 93.600, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 93.600, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_head_start_guaynabo_2024",
+   "at": {"series": "fed_prog_head_start", "place": "72061", "year": 2024},
+   "value": 15957537,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Guaynabo, assistance listing 93.600 (Head Start), obligations by place of performance, fiscal year 2024: $15,957,537.00.", "es": "Guaynabo, programa 93.600 (Head Start), obligaciones por lugar de ejecución, año fiscal 2024: $15,957,537.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72061, program_numbers 93.600, aggregated_amount", "es": "geo_layer county, shape_code 72061, program_numbers 93.600, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_pbra_pr_2022",
+   "at": {"series": "fed_prog_pbra", "place": "72", "year": 2022},
+   "value": 135814676,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, assistance listing 14.195 (Section 8 Housing Assistance Payments Program (Project-Based)), obligations by place of performance, fiscal year 2022: $135,814,676.00.", "es": "Puerto Rico, programa 14.195 (Section 8 Housing Assistance Payments Program (Project-Based)), obligaciones por lugar de ejecución, año fiscal 2022: $135,814,676.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2022", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer state, shape_code PR, program_numbers 14.195, aggregated_amount", "es": "geo_layer state, shape_code PR, program_numbers 14.195, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_prog_pbra_sanjuan_2024",
+   "at": {"series": "fed_prog_pbra", "place": "72127", "year": 2024},
+   "value": 51964417,
+   "tol": {"abs": 0.5},
+   "says": {"en": "San Juan, assistance listing 14.195 (Section 8 Housing Assistance Payments Program (Project-Based)), obligations by place of performance, fiscal year 2024: $51,964,417.00.", "es": "San Juan, programa 14.195 (Section 8 Housing Assistance Payments Program (Project-Based)), obligaciones por lugar de ejecución, año fiscal 2024: $51,964,417.00."},
+   "source": {"name": "USAspending.gov (US Department of the Treasury), spending by geography, place of performance, fiscal year 2024", "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/", "where": {"en": "geo_layer county, shape_code 72127, program_numbers 14.195, aggregated_amount", "es": "geo_layer county, shape_code 72127, program_numbers 14.195, aggregated_amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_obligated_pr_2008",
+   "at": {"series": "fema_pa_obligated", "place": "72", "year": 2008},
+   "value": 24194794,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2008: federal share obligated, $24,194,794 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, $24,194,794 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, every project in Puerto Rico, Statewide included, column federalShareObligated", "es": "proyectos con declarationDate en 2008, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_obligated_adjuntas_2008",
+   "at": {"series": "fema_pa_obligated", "place": "72001", "year": 2008},
+   "value": 194021,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Adjuntas, FEMA Public Assistance, disasters declared in 2008: federal share obligated, $194,021 (the sum over the projects whose county is Adjuntas). FEMA lists each project; the sum is worked out from them.", "es": "Adjuntas, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, $194,021 (la suma de los proyectos cuyo condado (county) es Adjuntas). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Adjuntas, column federalShareObligated", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Adjuntas, columna federalShareObligated"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_a_pr_2011",
+   "at": {"series": "fema_pa_cat_a", "place": "72", "year": 2011},
+   "value": 7961985,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2011: federal share obligated, category A (debris removal), $7,961,985 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2011: parte federal obligada, categoría A (remoción de escombros), $7,961,985 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with A", "es": "proyectos con declarationDate en 2011, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with A"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_a_arroyo_2008",
+   "at": {"series": "fema_pa_cat_a", "place": "72015", "year": 2008},
+   "value": 61778,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Arroyo, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category A (debris removal), $61,778 (the sum over the projects whose county is Arroyo). FEMA lists each project; the sum is worked out from them.", "es": "Arroyo, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría A (remoción de escombros), $61,778 (la suma de los proyectos cuyo condado (county) es Arroyo). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Arroyo, column federalShareObligated where damageCategoryCode starts with A", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Arroyo, columna federalShareObligated where damageCategoryCode starts with A"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_b_pr_2008",
+   "at": {"series": "fema_pa_cat_b", "place": "72", "year": 2008},
+   "value": 1186633,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category B (emergency protective measures), $1,186,633 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría B (medidas de protección de emergencia), $1,186,633 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with B", "es": "proyectos con declarationDate en 2008, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with B"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_b_guanica_2008",
+   "at": {"series": "fema_pa_cat_b", "place": "72055", "year": 2008},
+   "value": 6716,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Guánica, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category B (emergency protective measures), $6,716 (the sum over the projects whose county is Guánica). FEMA lists each project; the sum is worked out from them.", "es": "Guánica, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría B (medidas de protección de emergencia), $6,716 (la suma de los proyectos cuyo condado (county) es Guánica). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Guánica, column federalShareObligated where damageCategoryCode starts with B", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Guánica, columna federalShareObligated where damageCategoryCode starts with B"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_c_pr_2011",
+   "at": {"series": "fema_pa_cat_c", "place": "72", "year": 2011},
+   "value": 34804337,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2011: federal share obligated, category C (roads and bridges), $34,804,337 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2011: parte federal obligada, categoría C (carreteras y puentes), $34,804,337 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with C", "es": "proyectos con declarationDate en 2011, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with C"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_c_guanica_2008",
+   "at": {"series": "fema_pa_cat_c", "place": "72055", "year": 2008},
+   "value": 39064,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Guánica, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category C (roads and bridges), $39,064 (the sum over the projects whose county is Guánica). FEMA lists each project; the sum is worked out from them.", "es": "Guánica, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría C (carreteras y puentes), $39,064 (la suma de los proyectos cuyo condado (county) es Guánica). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Guánica, column federalShareObligated where damageCategoryCode starts with C", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Guánica, columna federalShareObligated where damageCategoryCode starts with C"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_d_pr_2008",
+   "at": {"series": "fema_pa_cat_d", "place": "72", "year": 2008},
+   "value": 2108487,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category D (water control facilities), $2,108,487 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría D (instalaciones de control de agua), $2,108,487 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with D", "es": "proyectos con declarationDate en 2008, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with D"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_d_penuelas_2008",
+   "at": {"series": "fema_pa_cat_d", "place": "72111", "year": 2008},
+   "value": 95907,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Peñuelas, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category D (water control facilities), $95,907 (the sum over the projects whose county is Peñuelas). FEMA lists each project; the sum is worked out from them.", "es": "Peñuelas, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría D (instalaciones de control de agua), $95,907 (la suma de los proyectos cuyo condado (county) es Peñuelas). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Peñuelas, column federalShareObligated where damageCategoryCode starts with D", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Peñuelas, columna federalShareObligated where damageCategoryCode starts with D"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_e_pr_2011",
+   "at": {"series": "fema_pa_cat_e", "place": "72", "year": 2011},
+   "value": 373741,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2011: federal share obligated, category E (public buildings and contents), $373,741 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2011: parte federal obligada, categoría E (edificios públicos y su contenido), $373,741 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with E", "es": "proyectos con declarationDate en 2011, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with E"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_e_juncos_2011",
+   "at": {"series": "fema_pa_cat_e", "place": "72077", "year": 2011},
+   "value": 22355,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Juncos, FEMA Public Assistance, disasters declared in 2011: federal share obligated, category E (public buildings and contents), $22,355 (the sum over the projects whose county is Juncos). FEMA lists each project; the sum is worked out from them.", "es": "Juncos, Asistencia Pública de FEMA, desastres declarados en 2011: parte federal obligada, categoría E (edificios públicos y su contenido), $22,355 (la suma de los proyectos cuyo condado (county) es Juncos). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, the projects whose county is Juncos, column federalShareObligated where damageCategoryCode starts with E", "es": "proyectos con declarationDate en 2011, los proyectos cuyo condado (county) es Juncos, columna federalShareObligated where damageCategoryCode starts with E"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_f_pr_2008",
+   "at": {"series": "fema_pa_cat_f", "place": "72", "year": 2008},
+   "value": 1721502,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category F (public utilities), $1,721,502 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría F (utilidades públicas), $1,721,502 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with F", "es": "proyectos con declarationDate en 2008, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with F"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_f_guayama_2008",
+   "at": {"series": "fema_pa_cat_f", "place": "72057", "year": 2008},
+   "value": 86650,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Guayama, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category F (public utilities), $86,650 (the sum over the projects whose county is Guayama). FEMA lists each project; the sum is worked out from them.", "es": "Guayama, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría F (utilidades públicas), $86,650 (la suma de los proyectos cuyo condado (county) es Guayama). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Guayama, column federalShareObligated where damageCategoryCode starts with F", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Guayama, columna federalShareObligated where damageCategoryCode starts with F"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_g_pr_2011",
+   "at": {"series": "fema_pa_cat_g", "place": "72", "year": 2011},
+   "value": 2308069,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2011: federal share obligated, category G (parks, recreational and other facilities), $2,308,069 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2011: parte federal obligada, categoría G (parques, recreación y otras instalaciones), $2,308,069 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with G", "es": "proyectos con declarationDate en 2011, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with G"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_g_laspiedras_2008",
+   "at": {"series": "fema_pa_cat_g", "place": "72085", "year": 2008},
+   "value": 843285,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Las Piedras, FEMA Public Assistance, disasters declared in 2008: federal share obligated, category G (parks, recreational and other facilities), $843,285 (the sum over the projects whose county is Las Piedras). FEMA lists each project; the sum is worked out from them.", "es": "Las Piedras, Asistencia Pública de FEMA, desastres declarados en 2008: parte federal obligada, categoría G (parques, recreación y otras instalaciones), $843,285 (la suma de los proyectos cuyo condado (county) es Las Piedras). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is Las Piedras, column federalShareObligated where damageCategoryCode starts with G", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es Las Piedras, columna federalShareObligated where damageCategoryCode starts with G"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_z_pr_2020",
+   "at": {"series": "fema_pa_cat_z", "place": "72", "year": 2020},
+   "value": 84321925,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2020: federal share obligated, category Z (management costs), $84,321,925 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2020: parte federal obligada, categoría Z (costos de gestión), $84,321,925 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2020, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with Z", "es": "proyectos con declarationDate en 2020, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with Z"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_cat_z_pr_2011",
+   "at": {"series": "fema_pa_cat_z", "place": "72", "year": 2011},
+   "value": 1485491,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2011: federal share obligated, category Z (management costs), $1,485,491 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2011: parte federal obligada, categoría Z (costos de gestión), $1,485,491 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, every project in Puerto Rico, Statewide included, column federalShareObligated where damageCategoryCode starts with Z", "es": "proyectos con declarationDate en 2011, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna federalShareObligated where damageCategoryCode starts with Z"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_406_mitigation_pr_2011",
+   "at": {"series": "fema_pa_406_mitigation", "place": "72", "year": 2011},
+   "value": 2530444,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Public Assistance, disasters declared in 2011: proposed Section 406 mitigation (project cost), $2,530,444 (the sum over every project in Puerto Rico, Statewide included). FEMA lists each project; the sum is worked out from them.", "es": "Puerto Rico, Asistencia Pública de FEMA, desastres declarados en 2011: mitigación propuesta de la Sección 406 (costo del proyecto), $2,530,444 (la suma de todos los proyectos de Puerto Rico, incluidos los de Statewide). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2011, every project in Puerto Rico, Statewide included, column mitigationAmount", "es": "proyectos con declarationDate en 2011, todos los proyectos de Puerto Rico, incluidos los de Statewide, columna mitigationAmount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_pa_406_mitigation_sangerman_2008",
+   "at": {"series": "fema_pa_406_mitigation", "place": "72125", "year": 2008},
+   "value": 328,
+   "tol": {"abs": 0.5},
+   "says": {"en": "San Germán, FEMA Public Assistance, disasters declared in 2008: proposed Section 406 mitigation (project cost), $328 (the sum over the projects whose county is San Germán). FEMA lists each project; the sum is worked out from them.", "es": "San Germán, Asistencia Pública de FEMA, desastres declarados en 2008: mitigación propuesta de la Sección 406 (costo del proyecto), $328 (la suma de los proyectos cuyo condado (county) es San Germán). FEMA lista cada proyecto; la suma se calcula de ellos."},
+   "source": {"name": "FEMA, OpenFEMA Public Assistance Funded Projects Details (v2)", "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=stateNumberCode%20eq%20%2772%27", "where": {"en": "projects with declarationDate in 2008, the projects whose county is San Germán, column mitigationAmount", "es": "proyectos con declarationDate en 2008, los proyectos cuyo condado (county) es San Germán, columna mitigationAmount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_obligated_pr_2010",
+   "at": {"series": "hma_obligated", "place": "72", "year": 2010},
+   "value": 643532,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2010: federal money obligated (totalObligatedAmount), every subapplication: $643,532. FEMA lists each subapplication; the sum is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2010: dinero federal obligado (totalObligatedAmount), todas las subsolicitudes: $643,532. FEMA lista cada subsolicitud; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2010", "es": "subsolicitudes con fiscalYear 2010"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_obligated_pr_2014",
+   "at": {"series": "hma_obligated", "place": "72", "year": 2014},
+   "value": 2186986,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2014: federal money obligated (totalObligatedAmount), every subapplication: $2,186,986. FEMA lists each subapplication; the sum is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2014: dinero federal obligado (totalObligatedAmount), todas las subsolicitudes: $2,186,986. FEMA lista cada subsolicitud; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2014", "es": "subsolicitudes con fiscalYear 2014"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_approved_federal_pr_2011",
+   "at": {"series": "hma_approved_federal", "place": "72", "year": 2011},
+   "value": 11774327,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2011: federal share (federalShareAmount) of the subapplications whose status is Approved, Closed, Completed or Subaward Accepted: $11,774,327. FEMA lists each subapplication; the sum is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2011: parte federal (federalShareAmount) de las subsolicitudes con estado Approved, Closed, Completed o Subaward Accepted: $11,774,327. FEMA lista cada subsolicitud; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2011", "es": "subsolicitudes con fiscalYear 2011"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_approved_federal_pr_2015",
+   "at": {"series": "hma_approved_federal", "place": "72", "year": 2015},
+   "value": 165561,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2015: federal share (federalShareAmount) of the subapplications whose status is Approved, Closed, Completed or Subaward Accepted: $165,561. FEMA lists each subapplication; the sum is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2015: parte federal (federalShareAmount) de las subsolicitudes con estado Approved, Closed, Completed o Subaward Accepted: $165,561. FEMA lista cada subsolicitud; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2015", "es": "subsolicitudes con fiscalYear 2015"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_projects_pr_2012",
+   "at": {"series": "hma_projects", "place": "72", "year": 2012},
+   "value": 9,
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2012: subapplications whose status is Approved, Closed, Completed or Subaward Accepted: 9. FEMA lists each subapplication; the count is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2012: subsolicitudes con estado Approved, Closed, Completed o Subaward Accepted: 9. FEMA lista cada subsolicitud; el conteo se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2012", "es": "subsolicitudes con fiscalYear 2012"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_projects_pr_2016",
+   "at": {"series": "hma_projects", "place": "72", "year": 2016},
+   "value": 12,
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2016: subapplications whose status is Approved, Closed, Completed or Subaward Accepted: 12. FEMA lists each subapplication; the count is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2016: subsolicitudes con estado Approved, Closed, Completed o Subaward Accepted: 12. FEMA lista cada subsolicitud; el conteo se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2016", "es": "subsolicitudes con fiscalYear 2016"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_pending_federal_pr_2023",
+   "at": {"series": "hma_pending_federal", "place": "72", "year": 2023},
+   "value": 9043828,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2023: federal share (federalShareAmount) of the subapplications whose status is Pending or Submitted to FEMA: $9,043,828. FEMA lists each subapplication; the sum is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2023: parte federal (federalShareAmount) de las subsolicitudes con estado Pending o Submitted to FEMA: $9,043,828. FEMA lista cada subsolicitud; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2023", "es": "subsolicitudes con fiscalYear 2023"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hma_pending_federal_pr_2024",
+   "at": {"series": "hma_pending_federal", "place": "72", "year": 2024},
+   "value": 4228114,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, FEMA Hazard Mitigation Assistance, fiscal year 2024: federal share (federalShareAmount) of the subapplications whose status is Pending or Submitted to FEMA: $4,228,114. FEMA lists each subapplication; the sum is worked out from them.", "es": "Puerto Rico, Asistencia para la Mitigación de Riesgos de FEMA, año fiscal 2024: parte federal (federalShareAmount) de las subsolicitudes con estado Pending o Submitted to FEMA: $4,228,114. FEMA lista cada subsolicitud; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA HMA Subapplications (v2)", "url": "https://www.fema.gov/api/open/v2/HmaSubapplications?$filter=subapplicantStateAbbreviation%20eq%20%27PR%27", "where": {"en": "subapplications with fiscalYear 2024", "es": "subsolicitudes con fiscalYear 2024"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_ia_households_pr_2011",
+   "at": {"series": "fema_ia_households", "place": "72", "year": 2011},
+   "value": 29304,
+   "says": {"en": "Puerto Rico, disasters declared in 2011 (DR-3326, DR-4004, DR-4017, DR-4040): households approved for FEMA assistance (approvedForFemaAssistance), owners and renters, summed over the rows of 34 municipios: 29,304. FEMA lists the figures by municipio and ZIP code; the total is worked out from them.", "es": "Puerto Rico, desastres declarados en 2011 (DR-3326, DR-4004, DR-4017, DR-4040): hogares aprobados para asistencia de FEMA (approvedForFemaAssistance), propietarios e inquilinos, sumado sobre las filas de 34 municipios: 29,304. FEMA da las cifras por municipio y código postal; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA Housing Assistance Data, owners and renters (v2), and Disaster Declarations Summaries (v2)", "url": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27", "where": {"en": "rows of disasters DR-3326, DR-4004, DR-4017, DR-4040, column approvedForFemaAssistance", "es": "filas de los desastres DR-3326, DR-4004, DR-4017, DR-4040, columna approvedForFemaAssistance"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_ia_amount_pr_2008",
+   "at": {"series": "fema_ia_amount", "place": "72", "year": 2008},
+   "value": 29935302,
+   "says": {"en": "Puerto Rico, disasters declared in 2008 (DR-1798): total approved Individuals and Households Program amount (totalApprovedIhpAmount), owners and renters, summed over the rows of 21 municipios: $29,935,302. FEMA lists the figures by municipio and ZIP code; the total is worked out from them.", "es": "Puerto Rico, desastres declarados en 2008 (DR-1798): monto total aprobado del Programa de Individuos y Familias (totalApprovedIhpAmount), propietarios e inquilinos, sumado sobre las filas de 21 municipios: $29,935,302. FEMA da las cifras por municipio y código postal; el total se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA Housing Assistance Data, owners and renters (v2), and Disaster Declarations Summaries (v2)", "url": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27", "where": {"en": "rows of disasters DR-1798, column totalApprovedIhpAmount", "es": "filas de los desastres DR-1798, columna totalApprovedIhpAmount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_ia_households_ponce_2008",
+   "at": {"series": "fema_ia_households", "place": "72113", "year": 2008},
+   "value": 1246,
+   "says": {"en": "Ponce, disasters declared in 2008 (DR-1798): households approved for FEMA assistance, owners and renters: 1,246. FEMA lists the figures by ZIP code; the sum is worked out from them.", "es": "Ponce, desastres declarados en 2008 (DR-1798): hogares aprobados para asistencia de FEMA, propietarios e inquilinos: 1,246. FEMA da las cifras por código postal; la suma se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA Housing Assistance Data, owners and renters (v2), and Disaster Declarations Summaries (v2)", "url": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27", "where": {"en": "rows whose county is Ponce, column approvedForFemaAssistance", "es": "filas cuyo condado (county) es Ponce, columna approvedForFemaAssistance"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fema_ia_amount_caguas_2011",
+   "at": {"series": "fema_ia_amount", "place": "72025", "year": 2011},
+   "value": 2258926,
+   "says": {"en": "Caguas, disasters declared in 2011 (DR-3326, DR-4004, DR-4017, DR-4040): total approved Individuals and Households Program amount, owners and renters: $2,258,926. FEMA lists the figures by ZIP code; the sum is worked out from them.", "es": "Caguas, desastres declarados en 2011 (DR-3326, DR-4004, DR-4017, DR-4040): monto total aprobado del Programa de Individuos y Familias, propietarios e inquilinos: $2,258,926. FEMA da las cifras por código postal; la suma se calcula de ellas."},
+   "source": {"name": "FEMA, OpenFEMA Housing Assistance Data, owners and renters (v2), and Disaster Declarations Summaries (v2)", "url": "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27", "where": {"en": "rows whose county is Caguas, column totalApprovedIhpAmount", "es": "filas cuyo condado (county) es Caguas, columna totalApprovedIhpAmount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "nmtc_qlici_pr_2023",
+   "at": {"series": "nmtc_qlici", "place": "72", "year": 2023},
+   "value": 10360000,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Puerto Rico, New Markets Tax Credit investments (QLICI) originated in 2023: $10,360,000. The file lists each investment; the sum is worked out from them.", "es": "Puerto Rico, inversiones del Crédito Contributivo de Nuevos Mercados (QLICI) originadas en 2023: $10,360,000. El archivo lista cada inversión; la suma se calcula de ellas."},
+   "source": {"name": "US Department of the Treasury, CDFI Fund, New Markets Tax Credit public data release (FY 2025 release: 2003-2023 data, file of 2026-08-06), sheet Financial Notes 1 - Data Set PU", "url": "https://www.cdfifund.gov/system/files/2026-08/NMTC_Public_Data_Release_includes_FY2003_FY_2023_Data_Final_08062026.xlsx", "where": {"en": "rows whose State is PR and Origination Year 2023, column QLICI Amount", "es": "filas cuyo State es PR y Origination Year 2023, columna QLICI Amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "nmtc_qlici_sanjuan_2019",
+   "at": {"series": "nmtc_qlici", "place": "72127", "year": 2019},
+   "value": 18677250,
+   "tol": {"abs": 0.5},
+   "says": {"en": "San Juan, New Markets Tax Credit investments (QLICI) originated in 2019: $18,677,250. The file lists each investment; the sum is worked out from them.", "es": "San Juan, inversiones del Crédito Contributivo de Nuevos Mercados (QLICI) originadas en 2019: $18,677,250. El archivo lista cada inversión; la suma se calcula de ellas."},
+   "source": {"name": "US Department of the Treasury, CDFI Fund, New Markets Tax Credit public data release (FY 2025 release: 2003-2023 data, file of 2026-08-06), sheet Financial Notes 1 - Data Set PU", "url": "https://www.cdfifund.gov/system/files/2026-08/NMTC_Public_Data_Release_includes_FY2003_FY_2023_Data_Final_08062026.xlsx", "where": {"en": "rows whose 2020 Census Tract starts with 72127 and Origination Year 2019, column QLICI Amount", "es": "filas cuyo 2020 Census Tract empieza con 72127 y Origination Year 2019, columna QLICI Amount"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "nmtc_projects_pr_2023",
+   "at": {"series": "nmtc_projects", "place": "72", "year": 2023},
+   "value": 3,
+   "says": {"en": "Puerto Rico, New Markets Tax Credit projects whose first investment was originated in 2023: 3. The file lists each investment with its Project ID; the count is worked out from them.", "es": "Puerto Rico, proyectos del Crédito Contributivo de Nuevos Mercados cuya primera inversión se originó en 2023: 3. El archivo lista cada inversión con su Project ID; el conteo se calcula de ellas."},
+   "source": {"name": "US Department of the Treasury, CDFI Fund, New Markets Tax Credit public data release (FY 2025 release: 2003-2023 data, file of 2026-08-06), sheet Financial Notes 1 - Data Set PU", "url": "https://www.cdfifund.gov/system/files/2026-08/NMTC_Public_Data_Release_includes_FY2003_FY_2023_Data_Final_08062026.xlsx", "where": {"en": "distinct Project ID by its earliest Origination Year", "es": "Project ID distintos por su Origination Year más temprano"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "nmtc_projects_sanjuan_2019",
+   "at": {"series": "nmtc_projects", "place": "72127", "year": 2019},
+   "value": 3,
+   "says": {"en": "San Juan, New Markets Tax Credit projects whose first investment was originated in 2019: 3. The file lists each investment with its Project ID; the count is worked out from them.", "es": "San Juan, proyectos del Crédito Contributivo de Nuevos Mercados cuya primera inversión se originó en 2019: 3. El archivo lista cada inversión con su Project ID; el conteo se calcula de ellas."},
+   "source": {"name": "US Department of the Treasury, CDFI Fund, New Markets Tax Credit public data release (FY 2025 release: 2003-2023 data, file of 2026-08-06), sheet Financial Notes 1 - Data Set PU", "url": "https://www.cdfifund.gov/system/files/2026-08/NMTC_Public_Data_Release_includes_FY2003_FY_2023_Data_Final_08062026.xlsx", "where": {"en": "distinct Project ID by its earliest Origination Year, tract starting with 72127", "es": "Project ID distintos por su Origination Year más temprano, tracto que empieza con 72127"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_expended_ponce_2022",
+   "at": {"series": "fac_expended", "place": "72113", "year": 2022},
+   "value": 43060195,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, single audit for the fiscal year ending 2022-06-30: total federal awards expended $43,060,195.", "es": "Gobierno de Ponce, auditoría única del año fiscal que termina el 2022-06-30: total de fondos federales gastados $43,060,195."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "general, total_amount_expended", "es": "general, total_amount_expended"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_direct_ponce_2022",
+   "at": {"series": "fac_direct", "place": "72113", "year": 2022},
+   "value": 32336617,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended received directly from a federal agency, $32,336,617 (the sum of 15 award lines). The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados recibidos directamente de una agencia federal, $32,336,617 (la suma de 15 líneas). La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where is_direct Y", "es": "federal_awards, amount_expended donde is_direct Y"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_passthrough_ponce_2022",
+   "at": {"series": "fac_passthrough", "place": "72113", "year": 2022},
+   "value": 10723578,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended received through a pass-through entity, $10,723,578 (the sum of 10 award lines). The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados recibidos por medio de una entidad intermediaria, $10,723,578 (la suma de 10 líneas). La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where is_direct N", "es": "federal_awards, amount_expended donde is_direct N"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_hhs_ponce_2022",
+   "at": {"series": "fac_hhs", "place": "72113", "year": 2022},
+   "value": 9368272,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended from Health and Human Services (93), $9,368,272. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados de Salud y Servicios Humanos (93), $9,368,272. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 93", "es": "federal_awards, amount_expended donde federal_agency_prefix es 93"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_hud_ponce_2022",
+   "at": {"series": "fac_hud", "place": "72113", "year": 2022},
+   "value": 12069590,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended from Housing and Urban Development (14), $12,069,590. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados de Vivienda y Desarrollo Urbano (14), $12,069,590. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 14", "es": "federal_awards, amount_expended donde federal_agency_prefix es 14"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_dhs_ponce_2022",
+   "at": {"series": "fac_dhs", "place": "72113", "year": 2022},
+   "value": 3319202,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended from Homeland Security (97), $3,319,202. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados de Seguridad Nacional (97), $3,319,202. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 97", "es": "federal_awards, amount_expended donde federal_agency_prefix es 97"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_treasury_ponce_2022",
+   "at": {"series": "fac_treasury", "place": "72113", "year": 2022},
+   "value": 11392607,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended from Treasury (21), $11,392,607. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados de Tesoro (21), $11,392,607. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 21", "es": "federal_awards, amount_expended donde federal_agency_prefix es 21"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_other_ponce_2022",
+   "at": {"series": "fac_other", "place": "72113", "year": 2022},
+   "value": 6910524,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Ponce's government, fiscal year ending 2022-06-30: federal awards expended from agencies other than 93, 14, 97 and 21, $6,910,524. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Ponce, año fiscal que termina el 2022-06-30: fondos federales gastados de agencias que no son 93, 14, 97 ni 21, $6,910,524. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2022-06-CENSUS-0000197342, AUTONOMOUS MUNICIPALITY OF PONCE, fiscal year ending 2022-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2022-06-CENSUS-0000197342", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is not 93, 14, 97 or 21", "es": "federal_awards, amount_expended donde federal_agency_prefix no es 93, 14, 97 ni 21"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_expended_mayaguez_2021",
+   "at": {"series": "fac_expended", "place": "72097", "year": 2021},
+   "value": 24524016,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, single audit for the fiscal year ending 2021-06-30: total federal awards expended $24,524,016.", "es": "Gobierno de Mayagüez, auditoría única del año fiscal que termina el 2021-06-30: total de fondos federales gastados $24,524,016."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "general, total_amount_expended", "es": "general, total_amount_expended"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_direct_mayaguez_2021",
+   "at": {"series": "fac_direct", "place": "72097", "year": 2021},
+   "value": 23453224,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended received directly from a federal agency, $23,453,224 (the sum of 18 award lines). The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados recibidos directamente de una agencia federal, $23,453,224 (la suma de 18 líneas). La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where is_direct Y", "es": "federal_awards, amount_expended donde is_direct Y"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_passthrough_mayaguez_2021",
+   "at": {"series": "fac_passthrough", "place": "72097", "year": 2021},
+   "value": 1070792,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended received through a pass-through entity, $1,070,792 (the sum of 5 award lines). The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados recibidos por medio de una entidad intermediaria, $1,070,792 (la suma de 5 líneas). La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where is_direct N", "es": "federal_awards, amount_expended donde is_direct N"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_hhs_mayaguez_2021",
+   "at": {"series": "fac_hhs", "place": "72097", "year": 2021},
+   "value": 8278790,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended from Health and Human Services (93), $8,278,790. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados de Salud y Servicios Humanos (93), $8,278,790. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 93", "es": "federal_awards, amount_expended donde federal_agency_prefix es 93"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_hud_mayaguez_2021",
+   "at": {"series": "fac_hud", "place": "72097", "year": 2021},
+   "value": 6677443,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended from Housing and Urban Development (14), $6,677,443. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados de Vivienda y Desarrollo Urbano (14), $6,677,443. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 14", "es": "federal_awards, amount_expended donde federal_agency_prefix es 14"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_dhs_mayaguez_2021",
+   "at": {"series": "fac_dhs", "place": "72097", "year": 2021},
+   "value": 5968404,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended from Homeland Security (97), $5,968,404. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados de Seguridad Nacional (97), $5,968,404. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 97", "es": "federal_awards, amount_expended donde federal_agency_prefix es 97"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_treasury_mayaguez_2021",
+   "at": {"series": "fac_treasury", "place": "72097", "year": 2021},
+   "value": 2110647,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended from Treasury (21), $2,110,647. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados de Tesoro (21), $2,110,647. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is 21", "es": "federal_awards, amount_expended donde federal_agency_prefix es 21"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fac_other_mayaguez_2021",
+   "at": {"series": "fac_other", "place": "72097", "year": 2021},
+   "value": 1488732,
+   "tol": {"abs": 0.5},
+   "says": {"en": "Mayagüez's government, fiscal year ending 2021-06-30: federal awards expended from agencies other than 93, 14, 97 and 21, $1,488,732. The audit lists each award; the sum is worked out from them.", "es": "Gobierno de Mayagüez, año fiscal que termina el 2021-06-30: fondos federales gastados de agencias que no son 93, 14, 97 ni 21, $1,488,732. La auditoría lista cada fondo; la suma se calcula de ellos."},
+   "source": {"name": "Federal Audit Clearinghouse (GSA), single audit 2021-06-CENSUS-0000182253, AUTONOMOUS MUNICIPALITY OF MAYAGUEZ, fiscal year ending 2021-06-30", "url": "https://api.fac.gov/federal_awards?report_id=eq.2021-06-CENSUS-0000182253", "where": {"en": "federal_awards, amount_expended where federal_agency_prefix is not 93, 14, 97 or 21", "es": "federal_awards, amount_expended donde federal_agency_prefix no es 93, 14, 97 ni 21"}},
+   "read": "2026-12-05"
   }
  ],
- "topics_done": {"population": "2026-12-05", "economy": "2026-12-05"},
+ "topics_done": {"population": "2026-12-05", "economy": "2026-12-05", "public-money": "2026-12-05"},
  "no_figure": [
   {"label": {"en": "Net migration by age, 2010-2020 (estimate; 7 series)", "es": "Migración neta por edad, 2010-2020 (estimación; 7 series)"}, "series": ["netmig_10_19_pct", "netmig_20_29_pct", "netmig_30_44_pct", "netmig_45_64_pct", "netmig_65_plus_pct", "netmig_10_plus_pct", "netmig_10_plus"], "why": {"en": "An estimate the observatory works out by the cohort survival method: the people of each age group in 2020 (the Census Bureau's April 2020 base, built from the census), minus the people ten years younger counted in the 2010 census who would still be alive by the UN's life tables for Puerto Rico. No publisher states the result. The method's own check compares the island's total with the Census Bureau's balance of births, deaths and population change for the decade.", "es": "Una estimación que hace el observatorio por el método de supervivencia de cohortes: las personas de cada grupo de edad en 2020 (la base de abril de 2020 del Negociado del Censo, hecha a partir del censo), menos las personas diez años más jóvenes contadas en el censo de 2010 que seguirían vivas según las tablas de vida de la ONU para Puerto Rico. Ninguna fuente publica el resultado. La verificación propia del método compara el total de la isla con el balance de nacimientos, muertes y cambio de población del Negociado del Censo para la década."}},
   {"label": {"en": "Tourism places from Overture Maps (18 series)", "es": "Lugares turísticos de Overture Maps (18 series)"}, "series": ["tourism_places", "lodging_places", "gastronomy_places", "attractions_places", "visitor_services_places", "sfha_pct", "in_sfha", "in_protected", "with_website", "transit_pct", "acc_walk400_pct", "acc_wfreq400_pct", "acc_walk800_pct", "acc_cur400_pct", "acc_freq400_pct", "acc_sat400_pct", "acc_sun400_pct", "acc_paper_pct"], "why": {"en": "Overture Maps publishes each place as a point with its categories and website, not counts by municipio. The counts, and the shares of places in a flood hazard area, inside a protected area or near a transit stop, are made by the observatory: it places each point in a municipio and lays it over the FEMA flood zones, the protected areas and the stops of the transit layer. No publisher states the result.", "es": "Overture Maps publica cada lugar como un punto con sus categorías y su sitio web, no conteos por municipio. Los conteos, y las proporciones de lugares en zona de riesgo de inundación, dentro de un área protegida o cerca de una parada de transporte, los hace el observatorio: ubica cada punto en un municipio y lo superpone a las zonas de inundación de FEMA, las áreas protegidas y las paradas de la capa de transporte. Ninguna fuente publica el resultado."}},
