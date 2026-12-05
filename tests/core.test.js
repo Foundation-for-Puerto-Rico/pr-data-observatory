@@ -312,6 +312,19 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(popup.hover(X, [A, B], ev, pick).includes(`<div class="eh-biv"><span class="sw" style="background:${palettes.BIVARIATE[r][c]}"></span>${stackLegend.bivWords(X, A, B, r, c)}</div>`), 'the hover card gives the color group in words');
   assert.ok(!popup.hover(X, [A], ev, pick).includes('eh-biv'), 'one shaded layer: no group');
 });
+test('legend: with two blocks or more, each says the mark it explains; a line layer gets its own block (decision 123, step 4)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), S = X.makeLayer('population', 'symbol', {}, [A]); A.id = 1; S.id = 2;
+  const ev = X.evaluate([A, S]), mark = (h) => (h.match(/^<div class="el-block"><div class="el-ch">([^<]*)<\/div>/) || [])[1];
+  assert.strictEqual(mark(stackLegend.blocks(X, [A], X.evaluate([A]), false)[0]), undefined, 'one block: no mark');
+  const two = stackLegend.blocks(X, [A, S], ev, false);
+  assert.deepStrictEqual(two.map(mark), ['Color', 'Circles, hollow'], 'shading, then circles drawn hollow over it');
+  assert.deepStrictEqual(stackLegend.blocks(X, [S], X.evaluate([S]), false).map(mark), [undefined]);
+  const line = stackLegend.lines('Workers on the roads', [{ color: '#d7301f', width: 2, label: 'a few' }, { color: '#7f0000', width: 7, label: 'many' }], 'A note');
+  const three = stackLegend.blocks(X, [A, S], ev, false, { lines: [line] });
+  assert.deepStrictEqual(three.map(mark), ['Color', 'Circles, hollow', 'Lines'], 'three layers, one legend');
+  assert.ok(three[2].includes('border-top:7px solid #7f0000') && three[2].includes('A note'), 'the line block draws its widths and colors');
+  assert.deepStrictEqual(stackLegend.blocks(X, [], {}, false, { lines: [line] }).map(mark), [undefined], 'a line layer alone: no mark');
+});
 test('pop-up: a rank beside a margin of error gives the ranks the place could hold (review finding, 2026-11-05)', () => {
   const X = realEngine(), L = { ...X.makeLayer('poverty_pct', 'fill'), id: 'p' }, ev = X.evaluate([L]).p, i = X.geo.names.indexOf('Orocovis');
   const r = core('popup').value(X, L, ev, i).rank, m = /^#(\d+) of (\d+), could be (\d+)–(\d+)$/.exec(r);
