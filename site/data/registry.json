@@ -1,24 +1,24 @@
 {
  "built": "2026-12-05",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 151731637,
+ "total_bytes": 156913733,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.145,
+ "used_fraction": 0.15,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 218,
-  "bytes": 151731637,
-  "records": 8979205,
-  "fields": 2783,
-  "values": 13171078,
+  "files": 220,
+  "bytes": 156913733,
+  "records": 9029523,
+  "fields": 2800,
+  "values": 13336901,
   "items": 1229,
-  "vertices": 4079404,
-  "counted_files": 177,
+  "vertices": 4454968,
+  "counted_files": 179,
   "documenting_items": 908,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-05"
@@ -458,11 +458,11 @@
   },
   {
    "date": "2026-12-05",
-   "files": 218,
-   "bytes": 151731637,
-   "records": 8979205,
-   "fields": 2783,
-   "values": 13171078,
+   "files": 220,
+   "bytes": 156913733,
+   "records": 9029523,
+   "fields": 2800,
+   "values": 13336901,
    "items": 1229
   }
  ],
@@ -1373,8 +1373,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 33565,
-   "gzip_bytes": 10057,
+   "bytes": 33677,
+   "gzip_bytes": 10091,
    "loaded_by": [
     {
      "route": "map",
@@ -1409,7 +1409,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-05",
-   "versions": 329,
+   "versions": 332,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1712,6 +1712,65 @@
    "map": {
     "e": "bh_all",
     "n": 7
+   }
+  },
+  {
+   "file": "commute_roads.geojson",
+   "title": "Workers on the roads on their way to work (estimate), map layer",
+   "bytes": 2971280,
+   "gzip_bytes": 507305,
+   "loaded_by": [],
+   "title_es": "Trabajadores en las carreteras de camino al trabajo (estimado), capa del mapa",
+   "domains": [
+    "infrastructure.mobility",
+    "population"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "medium",
+   "geography": "line",
+   "time": "window",
+   "kind": "data",
+   "records": 13420,
+   "fields": 4,
+   "values": 53680,
+   "vertices": 67963,
+   "first_published": "2026-12-05",
+   "last_updated": "2026-12-05",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
+   "file": "commute_roads_municipios.json",
+   "title": "Workers on the roads by municipio: the roads its residents take to work and the roads its workers come in by (estimate)",
+   "bytes": 2207634,
+   "gzip_bytes": 708079,
+   "loaded_by": [],
+   "title_es": "Trabajadores en las carreteras por municipio: las carreteras que toman sus residentes para ir al trabajo y por las que llegan sus trabajadores (estimado)",
+   "domains": [
+    "infrastructure.mobility",
+    "population"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "medium",
+   "geography": "line",
+   "time": "window",
+   "built": "2026-12-05",
+   "kind": "data",
+   "records": 36898,
+   "fields": 13,
+   "values": 112143,
+   "vertices": 307601,
+   "first_published": "2026-12-05",
+   "last_updated": "2026-12-05",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {
@@ -2196,8 +2255,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5925373,
-   "gzip_bytes": 1284339,
+   "bytes": 5928443,
+   "gzip_bytes": 1284649,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2216,7 +2275,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-05",
-   "versions": 266,
+   "versions": 267,
    "documented_by": 0,
    "review": {
     "status": "none",

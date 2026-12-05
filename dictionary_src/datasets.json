@@ -3162,6 +3162,72 @@
    "note": "4 estimates for the 78 municipios and Puerto Rico (the key list ends with 72; decision 107, step 9, fifth part; jobs_reach.py): the average number of jobs, and the share of Puerto Rico's jobs, the residents can reach within 30 and 45 minutes by car. QCEW 2025 jobs spread over business places (Overture), free-flow planning speeds over roads.bin, from 2020 Census blocks. Only municipio figures are published. docs/jobs-reach.md."
   },
   {
+   "id": "commute_roads",
+   "file": "commute_roads.geojson",
+   "title": {
+    "en": "Workers on the roads on their way to work (estimate), map layer",
+    "es": "Trabajadores en las carreteras de camino al trabajo (estimado), capa del mapa"
+   },
+   "domains": [
+    "infrastructure.mobility",
+    "population"
+   ],
+   "geography": {
+    "level": "line"
+   },
+   "time": {
+    "type": "window",
+    "first": 2020,
+    "last": 2020,
+    "years_path": "years"
+   },
+   "sources": [
+    "census_commuting_flows",
+    "osm",
+    "census_tiger",
+    "overture"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "medium",
+   "published": "2026-12",
+   "review": [],
+   "note": "One line per run of road with the same rounded figure (13,420 lines with 100 workers or more): v (workers on a weekday, both directions added, two significant digits), lo and hi (the range: the central model and a second model that ends each trip where the work municipio's residents live), c (class 1-6: under 500, 500-1,000, 1,000-2,500, 2,500-5,000, 5,000-10,000, 10,000 or more). An estimate of people, not cars: the Census Bureau's commuting flows between municipios (ACS 2016-2020) put on the fastest road path (roads.bin) from 2020 Census blocks to business places (Overture). Checked against the FHWA's counted cars: Spearman 0.51 on 3,827 stretches. Lines simplified to 10 m. Built by commute_roads.py (decision 123); docs/commute-roads.md."
+  },
+  {
+   "id": "commute_roads_municipios",
+   "file": "commute_roads_municipios.json",
+   "title": {
+    "en": "Workers on the roads by municipio: the roads its residents take to work and the roads its workers come in by (estimate)",
+    "es": "Trabajadores en las carreteras por municipio: las carreteras que toman sus residentes para ir al trabajo y por las que llegan sus trabajadores (estimado)"
+   },
+   "domains": [
+    "infrastructure.mobility",
+    "population"
+   ],
+   "geography": {
+    "level": "line"
+   },
+   "time": {
+    "type": "window",
+    "first": 2020,
+    "last": 2020,
+    "years_path": "years"
+   },
+   "sources": [
+    "census_commuting_flows",
+    "osm",
+    "census_tiger",
+    "overture"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "medium",
+   "published": "2026-12",
+   "review": [],
+   "note": "For each of the 78 municipios (ids, names): its workers who live and work in Puerto Rico (lives_here), who work there (works_here), who leave it for work (work_elsewhere) and who come in (come_from_elsewhere); and two sets of lines with 50 workers or more, home (its residents on their way to work) and work (its workers on their way in): v the workers of each line, rounded to 1, 1.5, 2, 3, 4, 5, 6 or 8 times a power of ten, g its points in 1/10,000 of a degree from (-68, 17), each after the first as the step from the one before. Loaded when a municipio is picked on the map. The same model as commute_roads.geojson; lines simplified to 10 m. Built by commute_roads.py; docs/commute-roads.md."
+  },
+  {
    "id": "netmig_age_series",
    "file": "netmig_age_series.json",
    "title": {
