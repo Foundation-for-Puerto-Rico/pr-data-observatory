@@ -337,7 +337,7 @@ else (() => {
   }
   // ── Data checks (datachecks.js and its Spanish module 'checks', after the page is ready; decision 122) ──
   function startChecks() {
-    const go = () => { const s = document.createElement('script'); s.src = 'js/datachecks.js?v=4'; s.onload = () => DataChecks.start(); document.body.appendChild(s); };
+    const go = () => { const s = document.createElement('script'); s.src = 'js/datachecks.js?v=5'; s.onload = () => DataChecks.start(); document.body.appendChild(s); };
     I18N.load('checks').then(go, go);
   }
   async function boot() {

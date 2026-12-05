@@ -13,6 +13,7 @@ const path = require('path'), fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'site', 'data', 'data_checks.json');
+const OUT_FACTS = path.join(ROOT, 'site', 'data', 'data_facts.json');   // every fact, read when the page's list of facts is opened (step 4)
 const EXCEPTIONS = path.join(ROOT, 'dictionary_src', 'audit_exceptions.json');
 const SHARE = 0.005;      // municipios may differ from Puerto Rico's value by half a percent (rounding of the source)
 const JUMP = 5, JUMP_FLOOR = 100, SAME_MIN = 20, FIRST_YEAR = 1800;
@@ -150,7 +151,7 @@ function results(E, found, exceptions, es) {
 }
 
 const today = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico (UTC-4, no daylight saving time)
-const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-management.md, "Data checks", "Facts from the source" and "Monthly spot check"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value; the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). "changed" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.';
+const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-management.md, "Data checks", "Facts from the source" and "Monthly spot check"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). "changed" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.';
 
 function build(root = ROOT) {
   const { E, year } = load(root);
@@ -158,21 +159,24 @@ function build(root = ROOT) {
   const exc = readJson(EXCEPTIONS).exceptions, es = spanishLabels(root);
   const FX = require(path.join(__dirname, 'facts.js')), checked = FX.check(E, root);   // step 2: facts from the source
   const SC = require(path.join(__dirname, 'spot_check.js'));   // step 3: the monthly spot check
-  const res = { ...results(E, found, exc, es), facts: FX.results(E, checked, es), spot: SC.results(E, es, root), corrections: readJson(path.join(root, 'dictionary_src', 'corrections.json')).corrections };
-  return { E, found, exc, rev: review(found, exc), res, checked };
+  const { list, ...fx } = FX.results(E, checked, es, readJson(path.join(root, 'dictionary_src', 'facts.json')), root);
+  const res = { ...results(E, found, exc, es), facts: fx, spot: SC.results(E, es, root), corrections: readJson(path.join(root, 'dictionary_src', 'corrections.json')).corrections };
+  return { E, found, exc, rev: review(found, exc), res, checked, factList: { list } };
 }
 
-function current() { try { return readJson(OUT); } catch (e) { return null; } }
+function current(file = OUT) { try { return readJson(file); } catch (e) { return null; } }
+const currentFacts = () => current(OUT_FACTS);
+const ABOUT_FACTS = 'Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, "Facts from the source"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. "changed" is the date the list last changed.';
 const same = (a, b) => { if (!a || !b) return false; const { about: _a, changed: _c, ...x } = a, { about: _b, changed: _d, ...y } = b; return JSON.stringify(x) === JSON.stringify(y); };
 
 function main(argv) {
-  const { found, rev, res, checked } = build();
+  const { found, rev, res, checked, factList } = build();
   if (argv.includes('--list')) {
     for (const f of found) console.log(`${rev.unexplained.includes(f) ? 'NEW ' : '    '}${f.rule.padEnd(13)} ${f.key.padEnd(28)} ${f.period.padEnd(10)} ${f.detail}`);
     console.log(`\n${res.series} series, ${found.length} flags, ${rev.unexplained.length} not explained, ${rev.stale.length} explanations that match no flag`);
     return 0;
   }
-  const old = current();
+  const old = current(), oldFacts = currentFacts();
   if (argv.includes('--check')) {
     const P = [];
     for (const f of rev.unexplained) P.push(`not explained: ${f.rule} ${f.key} ${f.period} (${f.detail})`);
@@ -181,10 +185,12 @@ function main(argv) {
     { const SC = require(path.join(__dirname, 'spot_check.js')); for (const m of SC.months(ROOT)) for (const p of SC.lint(JSON.parse(fs.readFileSync(path.join(ROOT, 'dictionary_src', 'spot_checks', `${m}.json`), 'utf8')), m)) P.push(`spot check: ${p}`); }
     P.push(...lintCorrections(res.corrections));
     if (!same(old, res)) P.push('site/data/data_checks.json is not current: run node tests/data_checks.js and commit what it writes');
+    if (!same(oldFacts, factList)) P.push('site/data/data_facts.json is not current: run node tests/data_checks.js and commit what it writes');
     if (P.length) { console.error(`data checks: ${P.length} problem(s)\n  ` + P.join('\n  ') + '\nA new flag is fixed in the data, or explained in dictionary_src/audit_exceptions.json with what was checked (docs/data-management.md, "Data checks").'); return 1; }
     console.log(`data checks: ${res.series} series, ${found.length} flags, all explained; ${res.facts.facts} facts from the source, all agree; data_checks.json is current`);
     return 0;
   }
+  if (!same(oldFacts, factList)) { fs.writeFileSync(OUT_FACTS, JSON.stringify({ about: ABOUT_FACTS, changed: today(), ...factList }, null, 1) + '\n'); console.log(`data_facts.json: written (${factList.list.length} facts)`); }
   if (same(old, res)) { console.log(`data_checks.json: unchanged (${res.series} series, ${found.length} flags, ${rev.unexplained.length} not explained)`); return 0; }
   const doc = { about: ABOUT, changed: today(), ...res };
   fs.writeFileSync(OUT, JSON.stringify(doc, null, 1) + '\n');
@@ -205,5 +211,5 @@ function lintCorrections(list) {
   return P;
 }
 
-module.exports = { lintCorrections, RULES, load, flags, review, results, build, same, current, spanishLabels };
+module.exports = { lintCorrections, RULES, load, flags, review, results, build, same, current, currentFacts, spanishLabels };
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

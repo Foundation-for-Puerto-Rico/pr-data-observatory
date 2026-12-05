@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const F = require(path.join(__dirname, 'facts.js'));
 const DC = require(path.join(__dirname, 'data_checks.js'));
-const facts = require(F.FACTS).facts;
+const doc = require(F.FACTS), facts = doc.facts;
 
 test('every fact from the source agrees with the published file', () => {
   const { E } = DC.load();
@@ -15,11 +15,21 @@ test('every fact from the source agrees with the published file', () => {
 });
 
 test('each fact has a source with a link, the date it was read and both languages; at least two facts for each dataset', () => {
-  assert.deepStrictEqual(F.lint(facts), []);
+  assert.deepStrictEqual(F.lintDoc(doc), []);
   const per = {};
   for (const f of facts) { const k = f.at.series || `${f.at.file}:${f.at.field}`; per[k] = (per[k] || 0) + 1; }
   for (const [k, n] of Object.entries(per)) if (!k.startsWith('hurricanes.json:')) assert.ok(n >= 2, `${k}: ${n} fact; the audit asks for at least two, from different places or years`);
   assert.ok(new Set(facts.filter(f => f.at.file === 'hurricanes.json').map(f => f.at.find.id)).size >= 2, 'storm facts from at least two storms');
+});
+
+test('a finished topic has two facts or more for every series the map loads, or the reason no publisher states it (step 4)', () => {
+  const { E } = DC.load(), cov = F.coverage(E, doc);
+  assert.ok(Object.keys(doc.topics_done || {}).length >= 1, 'at least one topic is finished');
+  for (const id of Object.keys(doc.topics_done)) assert.ok(cov.some(t => t.id === id), `topics_done: ${id} is not a topic of dictionary_src/domains.json`);
+  for (const t of cov.filter(t => t.done)) assert.deepStrictEqual(t.missing, [], `${t.id}: series without two facts or a reason`);
+  for (const k of (doc.no_figure || []).flatMap(x => x.series)) assert.ok(E.V[k], `no_figure: ${k} is not a series the map loads`);
+  const topics = new Set(cov.map(t => t.id)), tp = F.topicOf(E), every = Object.keys(E.V).filter(k => !topics.has(tp.bySeries(k)));
+  assert.deepStrictEqual(every, [], 'every series belongs to one topic');
 });
 
 test('agreement: exact by default, a difference, a share or a range', () => {
@@ -46,8 +56,10 @@ test('a fact points at one place: a series by place and year, or one item of a f
 });
 
 test('the facts on the page are the facts the check reads, with what was published', () => {
-  const doc = DC.current();
-  assert.ok(doc.facts && doc.facts.facts === facts.length, 'data_checks.json lists every fact');
-  assert.strictEqual(doc.facts.agree, facts.length);
-  for (const x of doc.facts.list) { assert.ok(x.label.en && x.label.es && x.says.en && x.says.es, x.id); assert.ok(x.published !== null, x.id); }
+  const page = DC.current(), list = (DC.currentFacts() || {}).list || [];
+  assert.ok(page.facts && page.facts.facts === facts.length && list.length === facts.length, 'data_checks.json counts every fact and data_facts.json lists it');
+  assert.strictEqual(page.facts.agree, facts.length);
+  assert.ok(!('list' in page.facts), 'the list of facts is in data_facts.json, read when it is opened');
+  for (const x of list) { assert.ok(x.label.en && x.label.es && x.says.en && x.says.es, x.id); assert.ok(x.published !== null, x.id); assert.ok(x.topic, `${x.id}: no topic`); }
+  assert.ok(page.facts.topics.length >= 10 && page.facts.topics.every(t => t.name.en && t.name.es && !('missing' in t)), 'the topics, named in both languages');
 });

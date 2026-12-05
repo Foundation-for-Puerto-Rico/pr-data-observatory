@@ -1,0 +1,3113 @@
+{
+ "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
+ "changed": "2026-12-05",
+ "list": [
+  {
+   "id": "storm_maria_wind",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane María (2017): wind at closest approach",
+    "es": "Huracán María (2017): viento en el acercamiento mayor"
+   },
+   "doc": "hazards.storm_wind_near_pr",
+   "place": null,
+   "year": null,
+   "value": 135,
+   "tol": null,
+   "unit": "kt",
+   "published": 135,
+   "ok": true,
+   "says": {
+    "en": "María's center crossed the southeast coast near Yabucoa with maximum winds near 135 kt.",
+    "es": "El centro de María cruzó la costa sureste cerca de Yabucoa con vientos máximos cerca de 135 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_maria_category",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane María (2017): category at closest approach",
+    "es": "Huracán María (2017): categoría en el acercamiento mayor"
+   },
+   "doc": "hazards.storm_cat_near_pr",
+   "place": null,
+   "year": null,
+   "value": 4,
+   "tol": null,
+   "unit": "",
+   "published": 4,
+   "ok": true,
+   "says": {
+    "en": "135 kt at landfall in Puerto Rico, just below the threshold of category 5: a category 4.",
+    "es": "135 nudos al tocar tierra en Puerto Rico, justo por debajo del umbral de la categoría 5: una categoría 4."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_maria_distance",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane María (2017): closest approach to land",
+    "es": "Huracán María (2017): acercamiento mayor a tierra"
+   },
+   "doc": "hazards.storm_min_dist_km",
+   "place": null,
+   "year": null,
+   "value": 0,
+   "tol": null,
+   "unit": "km",
+   "published": 0,
+   "ok": true,
+   "says": {
+    "en": "The center crossed the island, from the southeast coast near Yabucoa.",
+    "es": "El centro cruzó la isla, desde la costa sureste cerca de Yabucoa."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_maria_peak",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane María (2017): peak wind of the whole storm",
+    "es": "Huracán María (2017): viento máximo de toda la tormenta"
+   },
+   "doc": "hazards.storm_max_wind",
+   "place": null,
+   "year": null,
+   "value": 150,
+   "tol": null,
+   "unit": "kt",
+   "published": 150,
+   "ok": true,
+   "says": {
+    "en": "María reached its peak intensity of 150 kt.",
+    "es": "María alcanzó su intensidad máxima de 150 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_wind",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Georges (1998): wind at closest approach",
+    "es": "Huracán Georges (1998): viento en el acercamiento mayor"
+   },
+   "doc": "hazards.storm_wind_near_pr",
+   "place": null,
+   "year": null,
+   "value": 100,
+   "tol": null,
+   "unit": "kt",
+   "published": 100,
+   "ok": true,
+   "says": {
+    "en": "Georges made landfall in southeast Puerto Rico with sustained surface winds of 100 knots.",
+    "es": "Georges tocó tierra en el sureste de Puerto Rico con vientos sostenidos en la superficie de 100 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_category",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Georges (1998): category at closest approach",
+    "es": "Huracán Georges (1998): categoría en el acercamiento mayor"
+   },
+   "doc": "hazards.storm_cat_near_pr",
+   "place": null,
+   "year": null,
+   "value": 3,
+   "tol": null,
+   "unit": "",
+   "published": 3,
+   "ok": true,
+   "says": {
+    "en": "A category 3 hurricane at landfall in Puerto Rico.",
+    "es": "Un huracán de categoría 3 al tocar tierra en Puerto Rico."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf",
+    "where": {
+     "en": "page 5",
+     "es": "página 5"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_distance",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Georges (1998): closest approach to land",
+    "es": "Huracán Georges (1998): acercamiento mayor a tierra"
+   },
+   "doc": "hazards.storm_min_dist_km",
+   "place": null,
+   "year": null,
+   "value": 0,
+   "tol": null,
+   "unit": "km",
+   "published": 0,
+   "ok": true,
+   "says": {
+    "en": "Georges made landfall in southeast Puerto Rico and moved inland over the island.",
+    "es": "Georges tocó tierra en el sureste de Puerto Rico y avanzó tierra adentro sobre la isla."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_peak",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Georges (1998): peak wind of the whole storm",
+    "es": "Huracán Georges (1998): viento máximo de toda la tormenta"
+   },
+   "doc": "hazards.storm_max_wind",
+   "place": null,
+   "year": null,
+   "value": 135,
+   "tol": null,
+   "unit": "kt",
+   "published": 135,
+   "ok": true,
+   "says": {
+    "en": "Georges is estimated to have reached a peak intensity of 135 knots.",
+    "es": "Se estima que Georges alcanzó una intensidad máxima de 135 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf",
+    "where": {
+     "en": "page 2",
+     "es": "página 2"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_fiona_wind",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Fiona (2022): wind at closest approach",
+    "es": "Huracán Fiona (2022): viento en el acercamiento mayor"
+   },
+   "doc": "hazards.storm_wind_near_pr",
+   "place": null,
+   "year": null,
+   "value": 75,
+   "tol": null,
+   "unit": "kt",
+   "published": 75,
+   "ok": true,
+   "says": {
+    "en": "Fiona made landfall over extreme southwestern Puerto Rico with peak sustained winds of about 75 kt.",
+    "es": "Fiona tocó tierra en el extremo suroeste de Puerto Rico con vientos sostenidos máximos de cerca de 75 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Fiona (AL072022)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL072022_Fiona.pdf",
+    "where": {
+     "en": "page 3",
+     "es": "página 3"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_fiona_distance",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Fiona (2022): closest approach to land",
+    "es": "Huracán Fiona (2022): acercamiento mayor a tierra"
+   },
+   "doc": "hazards.storm_min_dist_km",
+   "place": null,
+   "year": null,
+   "value": 0,
+   "tol": null,
+   "unit": "km",
+   "published": 0,
+   "ok": true,
+   "says": {
+    "en": "Fiona made landfall over extreme southwestern Puerto Rico.",
+    "es": "Fiona tocó tierra en el extremo suroeste de Puerto Rico."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Fiona (AL072022)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL072022_Fiona.pdf",
+    "where": {
+     "en": "page 3",
+     "es": "página 3"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_fiona_peak",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Fiona (2022): peak wind of the whole storm",
+    "es": "Huracán Fiona (2022): viento máximo de toda la tormenta"
+   },
+   "doc": "hazards.storm_max_wind",
+   "place": null,
+   "year": null,
+   "value": 120,
+   "tol": null,
+   "unit": "kt",
+   "published": 120,
+   "ok": true,
+   "says": {
+    "en": "The maximum intensity of the hurricane was 120 kt.",
+    "es": "La intensidad máxima del huracán fue de 120 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Fiona (AL072022)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL072022_Fiona.pdf",
+    "where": {
+     "en": "page 4",
+     "es": "página 4"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_irma_category",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Irma (2017): category at closest approach",
+    "es": "Huracán Irma (2017): categoría en el acercamiento mayor"
+   },
+   "doc": "hazards.storm_cat_near_pr",
+   "place": null,
+   "year": null,
+   "value": 5,
+   "tol": null,
+   "unit": "",
+   "published": 5,
+   "ok": true,
+   "says": {
+    "en": "Irma remained a category 5 hurricane as its eye tracked north of Puerto Rico.",
+    "es": "Irma siguió siendo un huracán de categoría 5 mientras su ojo pasaba al norte de Puerto Rico."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Irma (AL112017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf",
+    "where": {
+     "en": "page 3",
+     "es": "página 3"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_irma_distance",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Irma (2017): closest approach to land",
+    "es": "Huracán Irma (2017): acercamiento mayor a tierra"
+   },
+   "doc": "hazards.storm_min_dist_km",
+   "place": null,
+   "year": null,
+   "value": null,
+   "tol": {
+    "min": 1,
+    "max": 93
+   },
+   "unit": "km",
+   "published": 49,
+   "ok": true,
+   "says": {
+    "en": "The eye tracked about 50 n mi (93 km) north of the northern shore of Puerto Rico. It did not cross land, and Culebra's cays lie closer to the track than the main island's shore, so the closest approach is above 0 and at most 93 km.",
+    "es": "El ojo pasó a unas 50 millas náuticas (93 km) al norte de la costa norte de Puerto Rico. No cruzó tierra, y los cayos de Culebra están más cerca de la trayectoria que la costa de la isla grande, así que el acercamiento mayor es más de 0 y a lo sumo 93 km."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Irma (AL112017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf",
+    "where": {
+     "en": "page 3",
+     "es": "página 3"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_irma_peak",
+   "topic": "hazards",
+   "label": {
+    "en": "Hurricane Irma (2017): peak wind of the whole storm",
+    "es": "Huracán Irma (2017): viento máximo de toda la tormenta"
+   },
+   "doc": "hazards.storm_max_wind",
+   "place": null,
+   "year": null,
+   "value": 155,
+   "tol": null,
+   "unit": "kt",
+   "published": 155,
+   "ok": true,
+   "says": {
+    "en": "Irma's estimated peak intensity was 155 kt.",
+    "es": "La intensidad máxima estimada de Irma fue de 155 nudos."
+   },
+   "source": {
+    "name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Irma (AL112017)",
+    "url": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf",
+    "where": {
+     "en": "page 5",
+     "es": "página 5"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_pr_2010",
+   "topic": "population",
+   "label": {
+    "en": "Resident population",
+    "es": "Población residente"
+   },
+   "doc": "housing.population",
+   "place": "Puerto Rico",
+   "year": 2010,
+   "value": 3725789,
+   "tol": null,
+   "unit": "",
+   "published": 3725789,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2010 census count (CENSUS2010POP): 3,725,789.",
+    "es": "Puerto Rico, conteo del censo de 2010 (CENSUS2010POP): 3,725,789."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, state totals 2010-2020 (NST-EST2020-ALLDATA)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+    "where": {
+     "en": "row Puerto Rico, column CENSUS2010POP",
+     "es": "fila Puerto Rico, columna CENSUS2010POP"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_pr_2020",
+   "topic": "population",
+   "label": {
+    "en": "Resident population",
+    "es": "Población residente"
+   },
+   "doc": "housing.population",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 3285874,
+   "tol": null,
+   "unit": "",
+   "published": 3285874,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, April 1, 2020 base of the estimates (ESTIMATESBASE2020): 3,285,874, the same as the 2020 census count.",
+    "es": "Puerto Rico, base del 1 de abril de 2020 de los estimados (ESTIMATESBASE2020): 3,285,874, igual al conteo del censo de 2020."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, state totals (NST-EST2025-ALLDATA)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+    "where": {
+     "en": "row Puerto Rico, column ESTIMATESBASE2020",
+     "es": "fila Puerto Rico, columna ESTIMATESBASE2020"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_pr_2025",
+   "topic": "population",
+   "label": {
+    "en": "Resident population",
+    "es": "Población residente"
+   },
+   "doc": "housing.population",
+   "place": "Puerto Rico",
+   "year": 2025,
+   "value": 3184835,
+   "tol": null,
+   "unit": "",
+   "published": 3184835,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, July 1, 2025 estimate: 3,184,835.",
+    "es": "Puerto Rico, estimado al 1 de julio de 2025: 3,184,835."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, state totals (NST-EST2025-ALLDATA)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+    "where": {
+     "en": "row Puerto Rico, column POPESTIMATE2025",
+     "es": "fila Puerto Rico, columna POPESTIMATE2025"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_sanjuan_2025",
+   "topic": "population",
+   "label": {
+    "en": "Resident population",
+    "es": "Población residente"
+   },
+   "doc": "housing.population",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 329737,
+   "tol": null,
+   "unit": "",
+   "published": 329737,
+   "ok": true,
+   "says": {
+    "en": "San Juan Municipio, July 1, 2025 estimate: 329,737.",
+    "es": "Municipio de San Juan, estimado al 1 de julio de 2025: 329,737."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, Puerto Rico municipios by age and sex (CC-EST2025-AGESEX-72)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "San Juan Municipio, YEAR 7, POPESTIMATE",
+     "es": "San Juan Municipio, YEAR 7, POPESTIMATE"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "Resident population",
+    "es": "Población residente"
+   },
+   "doc": "housing.population",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 1743,
+   "tol": null,
+   "unit": "",
+   "published": 1743,
+   "ok": true,
+   "says": {
+    "en": "Culebra Municipio, July 1, 2024 estimate: 1,743.",
+    "es": "Municipio de Culebra, estimado al 1 de julio de 2024: 1,743."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, Puerto Rico municipios by age and sex (CC-EST2025-AGESEX-72)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "Culebra Municipio, YEAR 6, POPESTIMATE",
+     "es": "Culebra Municipio, YEAR 6, POPESTIMATE"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_population_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Population (survey estimate)",
+    "es": "Población (estimado de la encuesta)"
+   },
+   "doc": "population.acs_population",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 3234309,
+   "tol": null,
+   "unit": "",
+   "published": 3234309,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 3,234,309 people in Puerto Rico.",
+    "es": "La ACS 2020-2024 da 3,234,309 personas en Puerto Rico."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01003 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01003 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_population_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "Population (survey estimate)",
+    "es": "Población (estimado de la encuesta)"
+   },
+   "doc": "population.acs_population",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 1387,
+   "tol": null,
+   "unit": "",
+   "published": 1387,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,387 people in Culebra.",
+    "es": "La ACS 2020-2024 da 1,387 personas en Culebra."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B01003 cell 001",
+     "es": "fila 0500000US72049 (Culebra), B01003 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_under18_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People under 18",
+    "es": "Personas menores de 18 años"
+   },
+   "doc": "population.acs_under18",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 521389,
+   "tol": null,
+   "unit": "",
+   "published": 521389,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 521,389 people under 18 in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 521,389 personas menores de 18 años en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 003-006 and 027-030",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 003-006 y 027-030"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_under18_vieques_2024",
+   "topic": "population",
+   "label": {
+    "en": "People under 18",
+    "es": "Personas menores de 18 años"
+   },
+   "doc": "population.acs_under18",
+   "place": "Vieques",
+   "year": 2024,
+   "value": 1363,
+   "tol": null,
+   "unit": "",
+   "published": 1363,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,363 people under 18 in Vieques (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 1,363 personas menores de 18 años en Vieques (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72147 (Vieques), B01001 cells 003-006 and 027-030",
+     "es": "fila 0500000US72147 (Vieques), B01001 celdas 003-006 y 027-030"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_under18_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People under 18, % of all people",
+    "es": "Personas menores de 18 años, % de todas las personas"
+   },
+   "doc": "population.acs_under18_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 16.12,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 16.12,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 521,389 people under 18 of 3,234,309 people in Puerto Rico: 16.12%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 521,389 personas menores de 18 años de 3,234,309 personas en Puerto Rico: 16.12%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 003-006 and 027-030; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 003-006 y 027-030; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_under18_pct_caguas_2024",
+   "topic": "population",
+   "label": {
+    "en": "People under 18, % of all people",
+    "es": "Personas menores de 18 años, % de todas las personas"
+   },
+   "doc": "population.acs_under18_pct",
+   "place": "Caguas",
+   "year": 2024,
+   "value": 15.88,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 15.88,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 19,946 people under 18 of 125,586 people in Caguas: 15.88%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 19,946 personas menores de 18 años de 125,586 personas en Caguas: 15.88%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72025 (Caguas), B01001 cells 003-006 and 027-030; B01001 cell 001",
+     "es": "fila 0500000US72025 (Caguas), B01001 celdas 003-006 y 027-030; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age5to17_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 5 to 17",
+    "es": "Personas de 5 a 17 años"
+   },
+   "doc": "population.acs_age5to17",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 419870,
+   "tol": null,
+   "unit": "",
+   "published": 419870,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 419,870 people aged 5 to 17 in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 419,870 personas de 5 a 17 años en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 004-006 and 028-030",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 004-006 y 028-030"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age5to17_ponce_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 5 to 17",
+    "es": "Personas de 5 a 17 años"
+   },
+   "doc": "population.acs_age5to17",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 18250,
+   "tol": null,
+   "unit": "",
+   "published": 18250,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 18,250 people aged 5 to 17 in Ponce (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 18,250 personas de 5 a 17 años en Ponce (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), B01001 cells 004-006 and 028-030",
+     "es": "fila 0500000US72113 (Ponce), B01001 celdas 004-006 y 028-030"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age5to17_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 5 to 17, % of all people",
+    "es": "Personas de 5 a 17 años, % de todas las personas"
+   },
+   "doc": "population.acs_age5to17_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 12.98,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 12.98,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 419,870 people aged 5 to 17 of 3,234,309 people in Puerto Rico: 12.98%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 419,870 personas de 5 a 17 años de 3,234,309 personas en Puerto Rico: 12.98%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 004-006 and 028-030; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 004-006 y 028-030; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age5to17_pct_maricao_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 5 to 17, % of all people",
+    "es": "Personas de 5 a 17 años, % de todas las personas"
+   },
+   "doc": "population.acs_age5to17_pct",
+   "place": "Maricao",
+   "year": 2024,
+   "value": 12.67,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 12.67,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 632 people aged 5 to 17 of 4,988 people in Maricao: 12.67%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 632 personas de 5 a 17 años de 4,988 personas en Maricao: 12.67%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72093 (Maricao), B01001 cells 004-006 and 028-030; B01001 cell 001",
+     "es": "fila 0500000US72093 (Maricao), B01001 celdas 004-006 y 028-030; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to24_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 24",
+    "es": "Personas de 18 a 24 años"
+   },
+   "doc": "population.acs_age18to24",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 291744,
+   "tol": null,
+   "unit": "",
+   "published": 291744,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 291,744 people aged 18 to 24 in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 291,744 personas de 18 a 24 años en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 007-010 and 031-034",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 007-010 y 031-034"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to24_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 24",
+    "es": "Personas de 18 a 24 años"
+   },
+   "doc": "population.acs_age18to24",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 227,
+   "tol": null,
+   "unit": "",
+   "published": 227,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 227 people aged 18 to 24 in Culebra (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 227 personas de 18 a 24 años en Culebra (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B01001 cells 007-010 and 031-034",
+     "es": "fila 0500000US72049 (Culebra), B01001 celdas 007-010 y 031-034"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to24_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 24, % of all people",
+    "es": "Personas de 18 a 24 años, % de todas las personas"
+   },
+   "doc": "population.acs_age18to24_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 9.02,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 9.02,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 291,744 people aged 18 to 24 of 3,234,309 people in Puerto Rico: 9.02%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 291,744 personas de 18 a 24 años de 3,234,309 personas en Puerto Rico: 9.02%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 007-010 and 031-034; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 007-010 y 031-034; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to24_pct_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 24, % of all people",
+    "es": "Personas de 18 a 24 años, % de todas las personas"
+   },
+   "doc": "population.acs_age18to24_pct",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 16.37,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 16.37,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 227 people aged 18 to 24 of 1,387 people in Culebra: 16.37%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 227 personas de 18 a 24 años de 1,387 personas en Culebra: 16.37%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B01001 cells 007-010 and 031-034; B01001 cell 001",
+     "es": "fila 0500000US72049 (Culebra), B01001 celdas 007-010 y 031-034; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age25to44_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 25 to 44",
+    "es": "Personas de 25 a 44 años"
+   },
+   "doc": "population.acs_age25to44",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 814272,
+   "tol": null,
+   "unit": "",
+   "published": 814272,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 814,272 people aged 25 to 44 in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 814,272 personas de 25 a 44 años en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 011-014 and 035-038",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 011-014 y 035-038"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age25to44_adjuntas_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 25 to 44",
+    "es": "Personas de 25 a 44 años"
+   },
+   "doc": "population.acs_age25to44",
+   "place": "Adjuntas",
+   "year": 2024,
+   "value": 4398,
+   "tol": null,
+   "unit": "",
+   "published": 4398,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 4,398 people aged 25 to 44 in Adjuntas (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 4,398 personas de 25 a 44 años en Adjuntas (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72001 (Adjuntas), B01001 cells 011-014 and 035-038",
+     "es": "fila 0500000US72001 (Adjuntas), B01001 celdas 011-014 y 035-038"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age25to44_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 25 to 44, % of all people",
+    "es": "Personas de 25 a 44 años, % de todas las personas"
+   },
+   "doc": "population.acs_age25to44_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 25.18,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 25.18,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 814,272 people aged 25 to 44 of 3,234,309 people in Puerto Rico: 25.18%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 814,272 personas de 25 a 44 años de 3,234,309 personas en Puerto Rico: 25.18%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 011-014 and 035-038; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 011-014 y 035-038; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age25to44_pct_vieques_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 25 to 44, % of all people",
+    "es": "Personas de 25 a 44 años, % de todas las personas"
+   },
+   "doc": "population.acs_age25to44_pct",
+   "place": "Vieques",
+   "year": 2024,
+   "value": 21.27,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 21.27,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,718 people aged 25 to 44 of 8,078 people in Vieques: 21.27%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 1,718 personas de 25 a 44 años de 8,078 personas en Vieques: 21.27%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72147 (Vieques), B01001 cells 011-014 and 035-038; B01001 cell 001",
+     "es": "fila 0500000US72147 (Vieques), B01001 celdas 011-014 y 035-038; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age45to64_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 45 to 64",
+    "es": "Personas de 45 a 64 años"
+   },
+   "doc": "population.acs_age45to64",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 848818,
+   "tol": null,
+   "unit": "",
+   "published": 848818,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 848,818 people aged 45 to 64 in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 848,818 personas de 45 a 64 años en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 015-019 and 039-043",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 015-019 y 039-043"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age45to64_mayaguez_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 45 to 64",
+    "es": "Personas de 45 a 64 años"
+   },
+   "doc": "population.acs_age45to64",
+   "place": "Mayagüez",
+   "year": 2024,
+   "value": 15103,
+   "tol": null,
+   "unit": "",
+   "published": 15103,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 15,103 people aged 45 to 64 in Mayagüez (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 15,103 personas de 45 a 64 años en Mayagüez (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72097 (Mayagüez), B01001 cells 015-019 and 039-043",
+     "es": "fila 0500000US72097 (Mayagüez), B01001 celdas 015-019 y 039-043"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age45to64_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 45 to 64, % of all people",
+    "es": "Personas de 45 a 64 años, % de todas las personas"
+   },
+   "doc": "population.acs_age45to64_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 26.24,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 26.24,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 848,818 people aged 45 to 64 of 3,234,309 people in Puerto Rico: 26.24%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 848,818 personas de 45 a 64 años de 3,234,309 personas en Puerto Rico: 26.24%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 015-019 and 039-043; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 015-019 y 039-043; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age45to64_pct_yauco_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 45 to 64, % of all people",
+    "es": "Personas de 45 a 64 años, % de todas las personas"
+   },
+   "doc": "population.acs_age45to64_pct",
+   "place": "Yauco",
+   "year": 2024,
+   "value": 27.68,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 27.68,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 9,132 people aged 45 to 64 of 32,993 people in Yauco: 27.68%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 9,132 personas de 45 a 64 años de 32,993 personas en Yauco: 27.68%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72153 (Yauco), B01001 cells 015-019 and 039-043; B01001 cell 001",
+     "es": "fila 0500000US72153 (Yauco), B01001 celdas 015-019 y 039-043; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age65plus_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People 65 and older",
+    "es": "Personas de 65 años o más"
+   },
+   "doc": "population.acs_age65plus",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 758086,
+   "tol": null,
+   "unit": "",
+   "published": 758086,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 758,086 people 65 and older in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 758,086 personas de 65 años o más en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 020-025 and 044-049",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 020-025 y 044-049"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age65plus_ponce_2024",
+   "topic": "population",
+   "label": {
+    "en": "People 65 and older",
+    "es": "Personas de 65 años o más"
+   },
+   "doc": "population.acs_age65plus",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 33445,
+   "tol": null,
+   "unit": "",
+   "published": 33445,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 33,445 people 65 and older in Ponce (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 33,445 personas de 65 años o más en Ponce (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), B01001 cells 020-025 and 044-049",
+     "es": "fila 0500000US72113 (Ponce), B01001 celdas 020-025 y 044-049"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age65plus_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People 65 and older, % of all people",
+    "es": "Personas de 65 años o más, % de todas las personas"
+   },
+   "doc": "population.acs_age65plus_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 23.44,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 23.44,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 758,086 people 65 and older of 3,234,309 people in Puerto Rico: 23.44%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 758,086 personas de 65 años o más de 3,234,309 personas en Puerto Rico: 23.44%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 020-025 and 044-049; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 020-025 y 044-049; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age65plus_pct_adjuntas_2024",
+   "topic": "population",
+   "label": {
+    "en": "People 65 and older, % of all people",
+    "es": "Personas de 65 años o más, % de todas las personas"
+   },
+   "doc": "population.acs_age65plus_pct",
+   "place": "Adjuntas",
+   "year": 2024,
+   "value": 22.82,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 22.82,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 4,098 people 65 and older of 17,960 people in Adjuntas: 22.82%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 4,098 personas de 65 años o más de 17,960 personas en Adjuntas: 22.82%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72001 (Adjuntas), B01001 cells 020-025 and 044-049; B01001 cell 001",
+     "es": "fila 0500000US72001 (Adjuntas), B01001 celdas 020-025 y 044-049; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to44_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 44",
+    "es": "Personas de 18 a 44 años"
+   },
+   "doc": "population.acs_age18to44",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1106016,
+   "tol": null,
+   "unit": "",
+   "published": 1106016,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,106,016 people aged 18 to 44 in Puerto Rico (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 1,106,016 personas de 18 a 44 años en Puerto Rico (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 007-014 and 031-038",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 007-014 y 031-038"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to44_arecibo_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 44",
+    "es": "Personas de 18 a 44 años"
+   },
+   "doc": "population.acs_age18to44",
+   "place": "Arecibo",
+   "year": 2024,
+   "value": 28882,
+   "tol": null,
+   "unit": "",
+   "published": 28882,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 28,882 people aged 18 to 44 in Arecibo (the sum of the table's age groups in the band).",
+    "es": "La ACS 2020-2024 da 28,882 personas de 18 a 44 años en Arecibo (la suma de los grupos de edad de la tabla en ese intervalo)."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72013 (Arecibo), B01001 cells 007-014 and 031-038",
+     "es": "fila 0500000US72013 (Arecibo), B01001 celdas 007-014 y 031-038"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to44_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 44, % of all people",
+    "es": "Personas de 18 a 44 años, % de todas las personas"
+   },
+   "doc": "population.acs_age18to44_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 34.2,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 34.2,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,106,016 people aged 18 to 44 of 3,234,309 people in Puerto Rico: 34.20%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 1,106,016 personas de 18 a 44 años de 3,234,309 personas en Puerto Rico: 34.20%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cells 007-014 and 031-038; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celdas 007-014 y 031-038; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age18to44_pct_guaynabo_2024",
+   "topic": "population",
+   "label": {
+    "en": "People aged 18 to 44, % of all people",
+    "es": "Personas de 18 a 44 años, % de todas las personas"
+   },
+   "doc": "population.acs_age18to44_pct",
+   "place": "Guaynabo",
+   "year": 2024,
+   "value": 33.58,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 33.58,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 30,014 people aged 18 to 44 of 89,378 people in Guaynabo: 33.58%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 30,014 personas de 18 a 44 años de 89,378 personas en Guaynabo: 33.58%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72061 (Guaynabo), B01001 cells 007-014 and 031-038; B01001 cell 001",
+     "es": "fila 0500000US72061 (Guaynabo), B01001 celdas 007-014 y 031-038; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age_under3_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children under 3 (in households)",
+    "es": "Niños menores de 3 años (en hogares)"
+   },
+   "doc": "population.acs_age_under3",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 56644,
+   "tol": null,
+   "unit": "",
+   "published": 56644,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 56,644 children under 3 in households in Puerto Rico.",
+    "es": "La ACS 2020-2024 da 56,644 niños menores de 3 años en hogares en Puerto Rico."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B09001 cell 003",
+     "es": "fila 0400000US72 (Puerto Rico), B09001 celda 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age_under3_bayamon_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children under 3 (in households)",
+    "es": "Niños menores de 3 años (en hogares)"
+   },
+   "doc": "population.acs_age_under3",
+   "place": "Bayamón",
+   "year": 2024,
+   "value": 3561,
+   "tol": null,
+   "unit": "",
+   "published": 3561,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 3,561 children under 3 in households in Bayamón.",
+    "es": "La ACS 2020-2024 da 3,561 niños menores de 3 años en hogares en Bayamón."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0500000US72021 (Bayamón), B09001 cell 003",
+     "es": "fila 0500000US72021 (Bayamón), B09001 celda 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age3to4_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children aged 3 and 4 (in households)",
+    "es": "Niños de 3 y 4 años (en hogares)"
+   },
+   "doc": "population.acs_age3to4",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 44875,
+   "tol": null,
+   "unit": "",
+   "published": 44875,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 44,875 children aged 3 and 4 in households in Puerto Rico.",
+    "es": "La ACS 2020-2024 da 44,875 niños de 3 y 4 años en hogares en Puerto Rico."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B09001 cell 004",
+     "es": "fila 0400000US72 (Puerto Rico), B09001 celda 004"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age3to4_laspiedras_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children aged 3 and 4 (in households)",
+    "es": "Niños de 3 y 4 años (en hogares)"
+   },
+   "doc": "population.acs_age3to4",
+   "place": "Las Piedras",
+   "year": 2024,
+   "value": 537,
+   "tol": null,
+   "unit": "",
+   "published": 537,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 537 children aged 3 and 4 in households in Las Piedras.",
+    "es": "La ACS 2020-2024 da 537 niños de 3 y 4 años en hogares en Las Piedras."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0500000US72085 (Las Piedras), B09001 cell 004",
+     "es": "fila 0500000US72085 (Las Piedras), B09001 celda 004"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age_under3_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children under 3, % of all people",
+    "es": "Niños menores de 3 años, % de todas las personas"
+   },
+   "doc": "population.acs_age_under3_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1.75,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.75,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 56,644 children under 3 in households of 3,234,309 people (B01001 001) in Puerto Rico: 1.75%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 56,644 niños menores de 3 años en hogares de 3,234,309 personas (B01001 001) en Puerto Rico: 1.75%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001 and B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B09001 cell 003; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B09001 celda 003; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age_under3_pct_ponce_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children under 3, % of all people",
+    "es": "Niños menores de 3 años, % de todas las personas"
+   },
+   "doc": "population.acs_age_under3_pct",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 1.89,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.89,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 2,504 children under 3 in households of 132,760 people (B01001 001) in Ponce: 1.89%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 2,504 niños menores de 3 años en hogares de 132,760 personas (B01001 001) en Ponce: 1.89%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001 and B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), B09001 cell 003; B01001 cell 001",
+     "es": "fila 0500000US72113 (Ponce), B09001 celda 003; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age3to4_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children aged 3 and 4, % of all people",
+    "es": "Niños de 3 y 4 años, % de todas las personas"
+   },
+   "doc": "population.acs_age3to4_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1.39,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.39,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 44,875 children aged 3 and 4 in households of 3,234,309 people (B01001 001) in Puerto Rico: 1.39%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 44,875 niños de 3 y 4 años en hogares de 3,234,309 personas (B01001 001) en Puerto Rico: 1.39%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001 and B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B09001 cell 004; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B09001 celda 004; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_age3to4_pct_sanjuan_2024",
+   "topic": "population",
+   "label": {
+    "en": "Children aged 3 and 4, % of all people",
+    "es": "Niños de 3 y 4 años, % de todas las personas"
+   },
+   "doc": "population.acs_age3to4_pct",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 1.43,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.43,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 4,815 children aged 3 and 4 in households of 336,160 people (B01001 001) in San Juan: 1.43%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 4,815 niños de 3 y 4 años en hogares de 336,160 personas (B01001 001) en San Juan: 1.43%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B09001 and B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+    "where": {
+     "en": "row 0500000US72127 (San Juan), B09001 cell 004; B01001 cell 001",
+     "es": "fila 0500000US72127 (San Juan), B09001 celda 004; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_female_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Women and girls, % of all people",
+    "es": "Mujeres y niñas, % de todas las personas"
+   },
+   "doc": "population.acs_female_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 52.72,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 52.72,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,705,040 women and girls of 3,234,309 people in Puerto Rico: 52.72%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 1,705,040 mujeres y niñas de 3,234,309 personas en Puerto Rico: 52.72%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01001 cell 026; B01001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01001 celda 026; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_female_pct_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "Women and girls, % of all people",
+    "es": "Mujeres y niñas, % de todas las personas"
+   },
+   "doc": "population.acs_female_pct",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 47.22,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 47.22,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 655 women and girls of 1,387 people in Culebra: 47.22%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 655 mujeres y niñas de 1,387 personas en Culebra: 47.22%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B01001 cell 026; B01001 cell 001",
+     "es": "fila 0500000US72049 (Culebra), B01001 celda 026; B01001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_family_households_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Family households, % of all households",
+    "es": "Hogares familiares, % de todos los hogares"
+   },
+   "doc": "population.acs_family_households_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 63.35,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 63.35,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 817,726 family households of 1,290,866 households in Puerto Rico: 63.35%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 817,726 hogares de familia de 1,290,866 hogares en Puerto Rico: 63.35%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B11001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B11001 cell 002; B11001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B11001 celda 002; B11001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_family_households_pct_vieques_2024",
+   "topic": "population",
+   "label": {
+    "en": "Family households, % of all households",
+    "es": "Hogares familiares, % de todos los hogares"
+   },
+   "doc": "population.acs_family_households_pct",
+   "place": "Vieques",
+   "year": 2024,
+   "value": 58.37,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 58.37,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,824 family households of 3,125 households in Vieques: 58.37%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 1,824 hogares de familia de 3,125 hogares en Vieques: 58.37%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B11001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+    "where": {
+     "en": "row 0500000US72147 (Vieques), B11001 cell 002; B11001 cell 001",
+     "es": "fila 0500000US72147 (Vieques), B11001 celda 002; B11001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_living_alone_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "One-person households, % of all households",
+    "es": "Hogares de una persona, % de todos los hogares"
+   },
+   "doc": "population.acs_living_alone_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 31.43,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 31.43,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 405,721 one-person households of 1,290,866 households in Puerto Rico: 31.43%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 405,721 hogares de una persona de 1,290,866 hogares en Puerto Rico: 31.43%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B11001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B11001 cell 008; B11001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B11001 celda 008; B11001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_living_alone_pct_ponce_2024",
+   "topic": "population",
+   "label": {
+    "en": "One-person households, % of all households",
+    "es": "Hogares de una persona, % de todos los hogares"
+   },
+   "doc": "population.acs_living_alone_pct",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 34.44,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 34.44,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 19,230 one-person households of 55,830 households in Ponce: 34.44%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 19,230 hogares de una persona de 55,830 hogares en Ponce: 34.44%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B11001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), B11001 cell 008; B11001 cell 001",
+     "es": "fila 0500000US72113 (Ponce), B11001 celda 008; B11001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_veteran_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Veterans, % of civilians 18 and older",
+    "es": "Veteranos, % de los civiles de 18 años o más"
+   },
+   "doc": "population.acs_veteran_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 2.37,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 2.37,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 64,118 veterans of 2,709,283 civilians 18 and older in Puerto Rico: 2.37%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 64,118 veteranos de 2,709,283 civiles de 18 años o más en Puerto Rico: 2.37%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B21001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b21001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B21001 cell 002; B21001 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B21001 celda 002; B21001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_veteran_pct_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "Veterans, % of civilians 18 and older",
+    "es": "Veteranos, % de los civiles de 18 años o más"
+   },
+   "doc": "population.acs_veteran_pct",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 5.19,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 5.19,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 61 veterans of 1,175 civilians 18 and older in Culebra: 5.19%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 61 veteranos de 1,175 civiles de 18 años o más en Culebra: 5.19%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B21001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b21001.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B21001 cell 002; B21001 cell 001",
+     "es": "fila 0500000US72049 (Culebra), B21001 celda 002; B21001 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_disability_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People with a disability, % of people outside institutions",
+    "es": "Personas con discapacidad, % de la población no institucionalizada"
+   },
+   "doc": "population.acs_disability_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 22.94,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 22.94,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 735,603 people with a disability of 3,207,092 civilians outside institutions in Puerto Rico: 22.94%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 735,603 personas con discapacidad de 3,207,092 civiles fuera de instituciones en Puerto Rico: 22.94%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B18101",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b18101.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B18101 cells 004, 007, 010, 013, 016, 019, 023, 026, 029, 032, 035, 038; B18101 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B18101 celdas 004, 007, 010, 013, 016, 019, 023, 026, 029, 032, 035, 038; B18101 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_disability_pct_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "People with a disability, % of people outside institutions",
+    "es": "Personas con discapacidad, % de la población no institucionalizada"
+   },
+   "doc": "population.acs_disability_pct",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 6.56,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 6.56,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 91 people with a disability of 1,387 civilians outside institutions in Culebra: 6.56%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 91 personas con discapacidad de 1,387 civiles fuera de instituciones en Culebra: 6.56%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B18101",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b18101.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B18101 cells 004, 007, 010, 013, 016, 019, 023, 026, 029, 032, 035, 038; B18101 cell 001",
+     "es": "fila 0500000US72049 (Culebra), B18101 celdas 004, 007, 010, 013, 016, 019, 023, 026, 029, 032, 035, 038; B18101 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_english_lt_very_well_pct_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "People who speak English less than \"very well\", % of people 5 and older",
+    "es": "Personas que hablan inglés menos que \"muy bien\", % de las personas de 5 años o más"
+   },
+   "doc": "population.acs_english_lt_very_well_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 74.94,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 74.94,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 2,347,866 people who speak English \"well\", \"not well\" or \"not at all\" of 3,132,790 people 5 and older in Puerto Rico: 74.94%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 2,347,866 personas que hablan inglés \"bien\", \"no bien\" o \"nada\" de 3,132,790 personas de 5 años o más en Puerto Rico: 74.94%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B16004",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b16004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B16004 cells 006, 007, 008, 011, 012, 013, 016, 017, 018, 021, 022, 023, 028, 029, 030, 033, 034, 035, 038, 039, 040, 043, 044, 045, 050, 051, 052, 055, 056, 057, 060, 061, 062, 065, 066, 067; B16004 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B16004 celdas 006, 007, 008, 011, 012, 013, 016, 017, 018, 021, 022, 023, 028, 029, 030, 033, 034, 035, 038, 039, 040, 043, 044, 045, 050, 051, 052, 055, 056, 057, 060, 061, 062, 065, 066, 067; B16004 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "acs_english_lt_very_well_pct_adjuntas_2024",
+   "topic": "population",
+   "label": {
+    "en": "People who speak English less than \"very well\", % of people 5 and older",
+    "es": "Personas que hablan inglés menos que \"muy bien\", % de las personas de 5 años o más"
+   },
+   "doc": "population.acs_english_lt_very_well_pct",
+   "place": "Adjuntas",
+   "year": 2024,
+   "value": 85.28,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 85.28,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 14,858 people who speak English \"well\", \"not well\" or \"not at all\" of 17,422 people 5 and older in Adjuntas: 85.28%. The survey states the two counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 14,858 personas que hablan inglés \"bien\", \"no bien\" o \"nada\" de 17,422 personas de 5 años o más en Adjuntas: 85.28%. La encuesta da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B16004",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b16004.dat",
+    "where": {
+     "en": "row 0500000US72001 (Adjuntas), B16004 cells 006, 007, 008, 011, 012, 013, 016, 017, 018, 021, 022, 023, 028, 029, 030, 033, 034, 035, 038, 039, 040, 043, 044, 045, 050, 051, 052, 055, 056, 057, 060, 061, 062, 065, 066, 067; B16004 cell 001",
+     "es": "fila 0500000US72001 (Adjuntas), B16004 celdas 006, 007, 008, 011, 012, 013, 016, 017, 018, 021, 022, 023, 028, 029, 030, 033, 034, 035, 038, 039, 040, 043, 044, 045, 050, 051, 052, 055, 056, 057, 060, 061, 062, 065, 066, 067; B16004 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_age_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Median age",
+    "es": "Edad mediana"
+   },
+   "doc": "housing.median_age",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 44.8,
+   "tol": null,
+   "unit": "",
+   "published": 44.8,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives a median age of 44.8 years in Puerto Rico.",
+    "es": "La ACS 2020-2024 da una mediana de edad de 44.8 años en Puerto Rico."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01002.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B01002 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B01002 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_age_vieques_2024",
+   "topic": "population",
+   "label": {
+    "en": "Median age",
+    "es": "Edad mediana"
+   },
+   "doc": "housing.median_age",
+   "place": "Vieques",
+   "year": 2024,
+   "value": 46.5,
+   "tol": null,
+   "unit": "",
+   "published": 46.5,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives a median age of 46.5 years in Vieques.",
+    "es": "La ACS 2020-2024 da una mediana de edad de 46.5 años en Vieques."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B01002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01002.dat",
+    "where": {
+     "en": "row 0500000US72147 (Vieques), B01002 cell 001",
+     "es": "fila 0500000US72147 (Vieques), B01002 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "households_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Households (occupied housing units)",
+    "es": "Hogares (viviendas ocupadas)"
+   },
+   "doc": "housing.households",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1290866,
+   "tol": null,
+   "unit": "",
+   "published": 1290866,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,290,866 occupied housing units (households) in Puerto Rico.",
+    "es": "La ACS 2020-2024 da 1,290,866 viviendas ocupadas (hogares) en Puerto Rico."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25003 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25003 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "households_culebra_2024",
+   "topic": "population",
+   "label": {
+    "en": "Households (occupied housing units)",
+    "es": "Hogares (viviendas ocupadas)"
+   },
+   "doc": "housing.households",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 524,
+   "tol": null,
+   "unit": "",
+   "published": 524,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 524 occupied housing units (households) in Culebra.",
+    "es": "La ACS 2020-2024 da 524 viviendas ocupadas (hogares) en Culebra."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B25003 cell 001",
+     "es": "fila 0500000US72049 (Culebra), B25003 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "avg_household_size_pr_2024",
+   "topic": "population",
+   "label": {
+    "en": "Average household size",
+    "es": "Tamaño promedio del hogar"
+   },
+   "doc": "housing.avg_household_size",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 2.48,
+   "tol": null,
+   "unit": "",
+   "published": 2.48,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives an average household size of 2.48 people in Puerto Rico.",
+    "es": "La ACS 2020-2024 da un tamaño promedio del hogar de 2.48 personas en Puerto Rico."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25010",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25010.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25010 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25010 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "avg_household_size_adjuntas_2024",
+   "topic": "population",
+   "label": {
+    "en": "Average household size",
+    "es": "Tamaño promedio del hogar"
+   },
+   "doc": "housing.avg_household_size",
+   "place": "Adjuntas",
+   "year": 2024,
+   "value": 2.95,
+   "tol": null,
+   "unit": "",
+   "published": 2.95,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives an average household size of 2.95 people in Adjuntas.",
+    "es": "La ACS 2020-2024 da un tamaño promedio del hogar de 2.95 personas en Adjuntas."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25010",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25010.dat",
+    "where": {
+     "en": "row 0500000US72001 (Adjuntas), B25010 cell 001",
+     "es": "fila 0500000US72001 (Adjuntas), B25010 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "age65_pct_ponce_2025",
+   "topic": "population",
+   "label": {
+    "en": "Residents aged 65 and over",
+    "es": "Residentes de 65 años o más"
+   },
+   "doc": "housing.age65_pct",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 27.59,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 27.59,
+   "ok": true,
+   "says": {
+    "en": "The Census Bureau's estimate for 1 July 2025 gives 35,425 residents 65 and older of 128,384 in Ponce: 27.59%. The file states the two counts; the share is worked out from them.",
+    "es": "La estimación del Negociado del Censo para el 1 de julio de 2025 da 35,425 residentes de 65 años o más de 128,384 en Ponce: 27.59%. El archivo da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, municipio characteristics by age and sex (cc-est2025-agesex-72)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row MUNICIPIO 113 (Ponce), YEAR 7, columns AGE65PLUS_TOT and POPESTIMATE",
+     "es": "fila MUNICIPIO 113 (Ponce), YEAR 7, columnas AGE65PLUS_TOT y POPESTIMATE"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "age65_pct_vieques_2022",
+   "topic": "population",
+   "label": {
+    "en": "Residents aged 65 and over",
+    "es": "Residentes de 65 años o más"
+   },
+   "doc": "housing.age65_pct",
+   "place": "Vieques",
+   "year": 2022,
+   "value": 24.83,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 24.83,
+   "ok": true,
+   "says": {
+    "en": "The Census Bureau's estimate for 1 July 2022 gives 1,989 residents 65 and older of 8,012 in Vieques: 24.83%. The file states the two counts; the share is worked out from them.",
+    "es": "La estimación del Negociado del Censo para el 1 de julio de 2022 da 1,989 residentes de 65 años o más de 8,012 en Vieques: 24.83%. El archivo da los dos conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, municipio characteristics by age and sex (cc-est2025-agesex-72)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row MUNICIPIO 147 (Vieques), YEAR 4, columns AGE65PLUS_TOT and POPESTIMATE",
+     "es": "fila MUNICIPIO 147 (Vieques), YEAR 4, columnas AGE65PLUS_TOT y POPESTIMATE"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_change_2010_pr_2025",
+   "topic": "population",
+   "label": {
+    "en": "Population change since the 2010 census",
+    "es": "Cambio de población desde el censo de 2010"
+   },
+   "doc": "housing.pop_change_since_2010_pct",
+   "place": "Puerto Rico",
+   "year": 2025,
+   "value": -14.52,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": -14.52,
+   "ok": true,
+   "says": {
+    "en": "The 2010 census counted 3,725,789 people in Puerto Rico; the estimate for 1 July 2025 is 3,184,835: a change of -14.52%. The files state the two counts; the change is worked out from them.",
+    "es": "El censo de 2010 contó 3,725,789 personas en Puerto Rico; la estimación para el 1 de julio de 2025 es 3,184,835: un cambio de -14.52%. Los archivos dan los dos conteos; el cambio se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates: PRM-EST2020 (2010 census count) and Vintage 2025",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/totals/PRM-EST2020.csv",
+    "where": {
+     "en": "county 000 (Puerto Rico), CENSUS2010POP; NST-EST2025-ALLDATA (https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv), Puerto Rico, POPESTIMATE2025",
+     "es": "condado 000 (Puerto Rico), CENSUS2010POP; NST-EST2025-ALLDATA (https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv), Puerto Rico, POPESTIMATE2025"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_change_2010_ponce_2025",
+   "topic": "population",
+   "label": {
+    "en": "Population change since the 2010 census",
+    "es": "Cambio de población desde el censo de 2010"
+   },
+   "doc": "housing.pop_change_since_2010_pct",
+   "place": "Ponce",
+   "year": 2025,
+   "value": -22.81,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": -22.81,
+   "ok": true,
+   "says": {
+    "en": "The 2010 census counted 166,327 people in Ponce; the estimate for 1 July 2025 is 128,384: a change of -22.81%. The files state the two counts; the change is worked out from them.",
+    "es": "El censo de 2010 contó 166,327 personas en Ponce; la estimación para el 1 de julio de 2025 es 128,384: un cambio de -22.81%. Los archivos dan los dos conteos; el cambio se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates: PRM-EST2020 (2010 census count) and Vintage 2025",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/totals/PRM-EST2020.csv",
+    "where": {
+     "en": "county 113 (Ponce), CENSUS2010POP; cc-est2025-agesex-72 (https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv), MUNICIPIO 113, YEAR 7, POPESTIMATE",
+     "es": "condado 113 (Ponce), CENSUS2010POP; cc-est2025-agesex-72 (https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv), MUNICIPIO 113, YEAR 7, POPESTIMATE"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_change_2020_adjuntas_2023",
+   "topic": "population",
+   "label": {
+    "en": "Population change since the 2020 census",
+    "es": "Cambio de población desde el censo de 2020"
+   },
+   "doc": "housing.pop_change_since_2020_pct",
+   "place": "Adjuntas",
+   "year": 2023,
+   "value": -0.77,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": -0.77,
+   "ok": true,
+   "says": {
+    "en": "The Census Bureau's April 2020 base for Adjuntas is 18,018 people; the estimate for 1 July 2023 is 17,879: a change of -0.77%. The file states the two counts; the change is worked out from them.",
+    "es": "La base de abril de 2020 del Negociado del Censo para Adjuntas es 18,018 personas; la estimación para el 1 de julio de 2023 es 17,879: un cambio de -0.77%. El archivo da los dos conteos; el cambio se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, municipio characteristics by age and sex (cc-est2025-agesex-72)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row MUNICIPIO 001 (Adjuntas), POPESTIMATE in YEAR 1 and YEAR 5",
+     "es": "fila MUNICIPIO 001 (Adjuntas), POPESTIMATE en YEAR 1 y YEAR 5"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_change_2020_culebra_2025",
+   "topic": "population",
+   "label": {
+    "en": "Population change since the 2020 census",
+    "es": "Cambio de población desde el censo de 2020"
+   },
+   "doc": "housing.pop_change_since_2020_pct",
+   "place": "Culebra",
+   "year": 2025,
+   "value": -3.18,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": -3.18,
+   "ok": true,
+   "says": {
+    "en": "The Census Bureau's April 2020 base for Culebra is 1,792 people; the estimate for 1 July 2025 is 1,735: a change of -3.18%. The file states the two counts; the change is worked out from them.",
+    "es": "La base de abril de 2020 del Negociado del Censo para Culebra es 1,792 personas; la estimación para el 1 de julio de 2025 es 1,735: un cambio de -3.18%. El archivo da los dos conteos; el cambio se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, Vintage 2025, municipio characteristics by age and sex (cc-est2025-agesex-72)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row MUNICIPIO 049 (Culebra), POPESTIMATE in YEAR 1 and YEAR 7",
+     "es": "fila MUNICIPIO 049 (Culebra), POPESTIMATE en YEAR 1 y YEAR 7"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "daytime_population_ponce_2020",
+   "topic": "population",
+   "label": {
+    "en": "Daytime population (commuter-adjusted)",
+    "es": "Población diurna (ajustada por viajes al trabajo)"
+   },
+   "doc": "commuting.daytime_population",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 152416,
+   "tol": null,
+   "unit": "",
+   "published": 152416,
+   "ok": true,
+   "says": {
+    "en": "The 2020 Census counted 137,491 residents in Ponce. The commuting flows table gives 20,489 workers who live elsewhere and work in Ponce and 5,564 who live in Ponce and work elsewhere: 137,491 + 20,489 - 5,564 = 152,416. The sources state the three counts; the daytime population is worked out from them.",
+    "es": "El Censo 2020 contó 137,491 residentes en Ponce. La tabla de flujos de viaje al trabajo da 20,489 trabajadores que viven en otro lugar y trabajan en Ponce y 5,564 que viven en Ponce y trabajan en otro lugar: 137,491 + 20,489 - 5,564 = 152,416. Las fuentes dan los tres conteos; la población diurna se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Commuting Flows ACS 2016-2020 (Table 1) and 2020 Census (P1)",
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table1.xlsx",
+    "where": {
+     "en": "rows whose residence or workplace is Ponce (column workers in commuting flow); 2020 Census redistricting file (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Ponce, P1 total population",
+     "es": "filas cuya residencia o lugar de trabajo es Ponce (columna de trabajadores en el flujo); archivo de redistribución del Censo 2020 (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Ponce, población total P1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "daytime_population_culebra_2020",
+   "topic": "population",
+   "label": {
+    "en": "Daytime population (commuter-adjusted)",
+    "es": "Población diurna (ajustada por viajes al trabajo)"
+   },
+   "doc": "commuting.daytime_population",
+   "place": "Culebra",
+   "year": 2020,
+   "value": 1894,
+   "tol": null,
+   "unit": "",
+   "published": 1894,
+   "ok": true,
+   "says": {
+    "en": "The 2020 Census counted 1,792 residents in Culebra. The commuting flows table gives 130 workers who live elsewhere and work in Culebra and 28 who live in Culebra and work elsewhere: 1,792 + 130 - 28 = 1,894. The sources state the three counts; the daytime population is worked out from them.",
+    "es": "El Censo 2020 contó 1,792 residentes en Culebra. La tabla de flujos de viaje al trabajo da 130 trabajadores que viven en otro lugar y trabajan en Culebra y 28 que viven en Culebra y trabajan en otro lugar: 1,792 + 130 - 28 = 1,894. Las fuentes dan los tres conteos; la población diurna se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Commuting Flows ACS 2016-2020 (Table 1) and 2020 Census (P1)",
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table1.xlsx",
+    "where": {
+     "en": "rows whose residence or workplace is Culebra (column workers in commuting flow); 2020 Census redistricting file (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Culebra, P1 total population",
+     "es": "filas cuya residencia o lugar de trabajo es Culebra (columna de trabajadores en el flujo); archivo de redistribución del Censo 2020 (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Culebra, población total P1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "daytime_change_adjuntas_2020",
+   "topic": "population",
+   "label": {
+    "en": "Daytime change in population from commuting, % of residents",
+    "es": "Cambio diurno de población por viajes al trabajo, % de los residentes"
+   },
+   "doc": "commuting.daytime_change_pct",
+   "place": "Adjuntas",
+   "year": 2020,
+   "value": -6.5,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": -6.5,
+   "ok": true,
+   "says": {
+    "en": "In Adjuntas, 294 workers come in to work and 1,466 leave to work elsewhere (commuting flows table), against 18,020 residents in the 2020 Census: (294 - 1,466) / 18,020 = -6.50%. The sources state the three counts; the change is worked out from them.",
+    "es": "En Adjuntas, 294 trabajadores entran a trabajar y 1,466 salen a trabajar a otro lugar (tabla de flujos), frente a 18,020 residentes en el Censo 2020: (294 - 1,466) / 18,020 = -6.50%. Las fuentes dan los tres conteos; el cambio se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Commuting Flows ACS 2016-2020 (Table 1) and 2020 Census (P1)",
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table1.xlsx",
+    "where": {
+     "en": "rows whose residence or workplace is Adjuntas; 2020 Census redistricting file (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Adjuntas, P1",
+     "es": "filas cuya residencia o lugar de trabajo es Adjuntas; archivo de redistribución del Censo 2020 (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Adjuntas, P1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "daytime_change_guaynabo_2020",
+   "topic": "population",
+   "label": {
+    "en": "Daytime change in population from commuting, % of residents",
+    "es": "Cambio diurno de población por viajes al trabajo, % de los residentes"
+   },
+   "doc": "commuting.daytime_change_pct",
+   "place": "Guaynabo",
+   "year": 2020,
+   "value": 22.72,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 22.72,
+   "ok": true,
+   "says": {
+    "en": "In Guaynabo, 41,656 workers come in to work and 21,254 leave to work elsewhere (commuting flows table), against 89,780 residents in the 2020 Census: (41,656 - 21,254) / 89,780 = 22.72%. The sources state the three counts; the change is worked out from them.",
+    "es": "En Guaynabo, 41,656 trabajadores entran a trabajar y 21,254 salen a trabajar a otro lugar (tabla de flujos), frente a 89,780 residentes en el Censo 2020: (41,656 - 21,254) / 89,780 = 22.72%. Las fuentes dan los tres conteos; el cambio se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, Commuting Flows ACS 2016-2020 (Table 1) and 2020 Census (P1)",
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table1.xlsx",
+    "where": {
+     "en": "rows whose residence or workplace is Guaynabo; 2020 Census redistricting file (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Guaynabo, P1",
+     "es": "filas cuya residencia o lugar de trabajo es Guaynabo; archivo de redistribución del Censo 2020 (https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip), Guaynabo, P1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "work_elsewhere_sanjuan_2020",
+   "topic": "population",
+   "label": {
+    "en": "Resident workers who work in another municipio, % of resident workers",
+    "es": "Personas trabajadoras residentes que trabajan en otro municipio, % de las personas trabajadoras residentes"
+   },
+   "doc": "commuting.work_elsewhere_pct",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 25.16,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 25.16,
+   "ok": true,
+   "says": {
+    "en": "Of 119,004 workers who live in San Juan and work in Puerto Rico, 29,936 work in another municipio: 25.16%. The table states the counts; the share is worked out from them.",
+    "es": "De 119,004 trabajadores que viven en San Juan y trabajan en Puerto Rico, 29,936 trabajan en otro municipio: 25.16%. La tabla da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, County-to-County Commuting Flows, American Community Survey 2016-2020 (5-year), Table 1",
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table1.xlsx",
+    "where": {
+     "en": "rows whose residence is San Juan and whose workplace is in Puerto Rico",
+     "es": "filas cuya residencia es San Juan y cuyo lugar de trabajo está en Puerto Rico"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "work_elsewhere_mayaguez_2020",
+   "topic": "population",
+   "label": {
+    "en": "Resident workers who work in another municipio, % of resident workers",
+    "es": "Personas trabajadoras residentes que trabajan en otro municipio, % de las personas trabajadoras residentes"
+   },
+   "doc": "commuting.work_elsewhere_pct",
+   "place": "Mayagüez",
+   "year": 2020,
+   "value": 24.02,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 24.02,
+   "ok": true,
+   "says": {
+    "en": "Of 17,682 workers who live in Mayagüez and work in Puerto Rico, 4,247 work in another municipio: 24.02%. The table states the counts; the share is worked out from them.",
+    "es": "De 17,682 trabajadores que viven en Mayagüez y trabajan en Puerto Rico, 4,247 trabajan en otro municipio: 24.02%. La tabla da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, County-to-County Commuting Flows, American Community Survey 2016-2020 (5-year), Table 1",
+    "url": "https://www2.census.gov/programs-surveys/demo/tables/metro-micro/2020/commuting-flows-2020/table1.xlsx",
+    "where": {
+     "en": "rows whose residence is Mayagüez and whose workplace is in Puerto Rico",
+     "es": "filas cuya residencia es Mayagüez y cuyo lugar de trabajo está en Puerto Rico"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_pr_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Housing units, census count (number)",
+    "es": "Unidades de vivienda, conteo del censo (cantidad)"
+   },
+   "doc": "housing.census_housing_units",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 1598159,
+   "tol": null,
+   "unit": "",
+   "published": 1598159,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, housing units on census day 2020 (table H1): 1,598,159.",
+    "es": "Puerto Rico, unidades de vivienda el día del censo de 2020 (tabla H1): 1,598,159."
+   },
+   "source": {
+    "name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+    "where": {
+     "en": "table H1, cell 1, summary level 040",
+     "es": "tabla H1, celda 1, nivel de resumen 040"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_sanjuan_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Housing units, census count (number)",
+    "es": "Unidades de vivienda, conteo del censo (cantidad)"
+   },
+   "doc": "housing.census_housing_units",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 193244,
+   "tol": null,
+   "unit": "",
+   "published": 193244,
+   "ok": true,
+   "says": {
+    "en": "San Juan Municipio, housing units on census day 2020 (table H1): 193,244.",
+    "es": "Municipio de San Juan, unidades de vivienda el día del censo de 2020 (tabla H1): 193,244."
+   },
+   "source": {
+    "name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+    "where": {
+     "en": "table H1, cell 1, county 127",
+     "es": "tabla H1, celda 1, condado 127"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_vieques_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Housing units, census count (number)",
+    "es": "Unidades de vivienda, conteo del censo (cantidad)"
+   },
+   "doc": "housing.census_housing_units",
+   "place": "Vieques",
+   "year": 2020,
+   "value": 5303,
+   "tol": null,
+   "unit": "",
+   "published": 5303,
+   "ok": true,
+   "says": {
+    "en": "Vieques Municipio, housing units on census day 2020 (table H1): 5,303.",
+    "es": "Municipio de Vieques, unidades de vivienda el día del censo de 2020 (tabla H1): 5,303."
+   },
+   "source": {
+    "name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+    "where": {
+     "en": "table H1, cell 1, county 147",
+     "es": "tabla H1, celda 1, condado 147"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_pr_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Jobs (all employers)",
+    "es": "Empleos (todos los patronos)"
+   },
+   "doc": "economy.qcew_jobs",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 947908,
+   "tol": null,
+   "unit": "",
+   "published": 947908,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, all industries and ownerships, 2024 annual average employment: 947,908.",
+    "es": "Puerto Rico, todas las industrias y tipos de patrono, empleo promedio anual de 2024: 947,908."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72000",
+    "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv",
+    "where": {
+     "en": "own_code 0, industry_code 10, annual_avg_emplvl",
+     "es": "own_code 0, industry_code 10, annual_avg_emplvl"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_sanjuan_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Jobs (all employers)",
+    "es": "Empleos (todos los patronos)"
+   },
+   "doc": "economy.qcew_jobs",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 255426,
+   "tol": null,
+   "unit": "",
+   "published": 255426,
+   "ok": true,
+   "says": {
+    "en": "San Juan Municipio, all industries and ownerships, 2024 annual average employment: 255,426.",
+    "es": "Municipio de San Juan, todas las industrias y tipos de patrono, empleo promedio anual de 2024: 255,426."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72127",
+    "url": "https://data.bls.gov/cew/data/api/2024/a/area/72127.csv",
+    "where": {
+     "en": "own_code 0, industry_code 10, annual_avg_emplvl",
+     "es": "own_code 0, industry_code 10, annual_avg_emplvl"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "estabs_pr_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments",
+    "es": "Establecimientos"
+   },
+   "doc": "economy.qcew_estabs",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 51984,
+   "tol": null,
+   "unit": "",
+   "published": 51984,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, all industries and ownerships, 2024 annual average establishments: 51,984.",
+    "es": "Puerto Rico, todas las industrias y tipos de patrono, establecimientos promedio anual de 2024: 51,984."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72000",
+    "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv",
+    "where": {
+     "en": "own_code 0, industry_code 10, annual_avg_estabs",
+     "es": "own_code 0, industry_code 10, annual_avg_estabs"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "estabs_sanjuan_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments",
+    "es": "Establecimientos"
+   },
+   "doc": "economy.qcew_estabs",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 12115,
+   "tol": null,
+   "unit": "",
+   "published": 12115,
+   "ok": true,
+   "says": {
+    "en": "San Juan Municipio, all industries and ownerships, 2024 annual average establishments: 12,115.",
+    "es": "Municipio de San Juan, todas las industrias y tipos de patrono, establecimientos promedio anual de 2024: 12,115."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72127",
+    "url": "https://data.bls.gov/cew/data/api/2024/a/area/72127.csv",
+    "where": {
+     "en": "own_code 0, industry_code 10, annual_avg_estabs",
+     "es": "own_code 0, industry_code 10, annual_avg_estabs"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemployed_sanjuan_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Unemployed residents (BLS)",
+    "es": "Residentes en desempleo (BLS)"
+   },
+   "doc": "economy.laus_unemployed",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 5560,
+   "tol": null,
+   "unit": "",
+   "published": 5560,
+   "ok": true,
+   "says": {
+    "en": "San Juan Municipio, unemployment, 2024 annual average: 5,560.",
+    "es": "Municipio de San Juan, desempleo, promedio anual de 2024: 5,560."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN721270000000004",
+    "url": "https://data.bls.gov/timeseries/LAUCN721270000000004",
+    "where": {
+     "en": "2024, annual average (M13)",
+     "es": "2024, promedio anual (M13)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemployed_culebra_2025",
+   "topic": "economy",
+   "label": {
+    "en": "Unemployed residents (BLS)",
+    "es": "Residentes en desempleo (BLS)"
+   },
+   "doc": "economy.laus_unemployed",
+   "place": "Culebra",
+   "year": 2025,
+   "value": 18,
+   "tol": null,
+   "unit": "",
+   "published": 18,
+   "ok": true,
+   "says": {
+    "en": "Culebra Municipio, unemployment, 2025 annual average (preliminary): 18.",
+    "es": "Municipio de Culebra, desempleo, promedio anual de 2025 (preliminar): 18."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN720490000000004",
+    "url": "https://data.bls.gov/timeseries/LAUCN720490000000004",
+    "where": {
+     "en": "2025, annual average (M13)",
+     "es": "2025, promedio anual (M13)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "employed_ponce_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Employed residents (BLS)",
+    "es": "Residentes con empleo (BLS)"
+   },
+   "doc": "economy.laus_employed",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 37921,
+   "tol": null,
+   "unit": "",
+   "published": 37921,
+   "ok": true,
+   "says": {
+    "en": "Ponce Municipio, employment, 2024 annual average: 37,921.",
+    "es": "Municipio de Ponce, empleo, promedio anual de 2024: 37,921."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN721130000000005",
+    "url": "https://data.bls.gov/timeseries/LAUCN721130000000005",
+    "where": {
+     "en": "2024, annual average (M13)",
+     "es": "2024, promedio anual (M13)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "employed_culebra_2024",
+   "topic": "economy",
+   "label": {
+    "en": "Employed residents (BLS)",
+    "es": "Residentes con empleo (BLS)"
+   },
+   "doc": "economy.laus_employed",
+   "place": "Culebra",
+   "year": 2024,
+   "value": 1083,
+   "tol": null,
+   "unit": "",
+   "published": 1083,
+   "ok": true,
+   "says": {
+    "en": "Culebra Municipio, employment, 2024 annual average: 1,083.",
+    "es": "Municipio de Culebra, empleo, promedio anual de 2024: 1,083."
+   },
+   "source": {
+    "name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN720490000000005",
+    "url": "https://data.bls.gov/timeseries/LAUCN720490000000005",
+    "where": {
+     "en": "2024, annual average (M13)",
+     "es": "2024, promedio anual (M13)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_grants_pr_2024",
+   "topic": "public-money",
+   "label": {
+    "en": "Federal grants",
+    "es": "Subvenciones federales"
+   },
+   "doc": "economy.fed_grants",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 13574783281.7,
+   "tol": {
+    "rel": 0.001
+   },
+   "unit": "$",
+   "published": 13574783281.7,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, place of performance, grants (award types 02-05), fiscal year 2024: $13,574,783,281.70. USAspending revises past years, so the fact allows 0.1%.",
+    "es": "Puerto Rico, lugar de ejecución, subvenciones (tipos de adjudicación 02-05), año fiscal 2024: $13,574,783,281.70. USAspending revisa los años pasados, así que el dato admite 0.1%."
+   },
+   "source": {
+    "name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR",
+    "url": "https://www.usaspending.gov/search",
+    "where": {
+     "en": "place of performance, FY2024 (Oct 2023-Sep 2024), grants",
+     "es": "lugar de ejecución, año fiscal 2024 (oct. 2023 a sept. 2024), subvenciones"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_grants_pr_2023",
+   "topic": "public-money",
+   "label": {
+    "en": "Federal grants",
+    "es": "Subvenciones federales"
+   },
+   "doc": "economy.fed_grants",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 12175060099.98,
+   "tol": {
+    "rel": 0.001
+   },
+   "unit": "$",
+   "published": 12175060099.98,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, place of performance, grants (award types 02-05), fiscal year 2023: $12,175,060,099.98. USAspending revises past years, so the fact allows 0.1%.",
+    "es": "Puerto Rico, lugar de ejecución, subvenciones (tipos de adjudicación 02-05), año fiscal 2023: $12,175,060,099.98. USAspending revisa los años pasados, así que el dato admite 0.1%."
+   },
+   "source": {
+    "name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR",
+    "url": "https://www.usaspending.gov/search",
+    "where": {
+     "en": "place of performance, FY2023 (Oct 2022-Sep 2023), grants",
+     "es": "lugar de ejecución, año fiscal 2023 (oct. 2022 a sept. 2023), subvenciones"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_awards_pr_2023",
+   "topic": "public-money",
+   "label": {
+    "en": "Federal awards, all types",
+    "es": "Fondos federales otorgados, todos los tipos"
+   },
+   "doc": "economy.fed_awards_total",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 39640635781.67,
+   "tol": {
+    "rel": 0.001
+   },
+   "unit": "$",
+   "published": 39640111296,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, place of performance, every award type, fiscal year 2023: $39,640,635,781.67. USAspending revises past years, so the fact allows 0.1%.",
+    "es": "Puerto Rico, lugar de ejecución, todos los tipos de adjudicación, año fiscal 2023: $39,640,635,781.67. USAspending revisa los años pasados, así que el dato admite 0.1%."
+   },
+   "source": {
+    "name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR",
+    "url": "https://www.usaspending.gov/search",
+    "where": {
+     "en": "place of performance, FY2023 (Oct 2022-Sep 2023), every award type",
+     "es": "lugar de ejecución, año fiscal 2023 (oct. 2022 a sept. 2023), todos los tipos de adjudicación"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_awards_pr_2024",
+   "topic": "public-money",
+   "label": {
+    "en": "Federal awards, all types",
+    "es": "Fondos federales otorgados, todos los tipos"
+   },
+   "doc": "economy.fed_awards_total",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 40452085777.14,
+   "tol": {
+    "rel": 0.001
+   },
+   "unit": "$",
+   "published": 40452074036,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, place of performance, every award type, fiscal year 2024: $40,452,085,777.14. USAspending revises past years, so the fact allows 0.1%.",
+    "es": "Puerto Rico, lugar de ejecución, todos los tipos de adjudicación, año fiscal 2024: $40,452,085,777.14. USAspending revisa los años pasados, así que el dato admite 0.1%."
+   },
+   "source": {
+    "name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR",
+    "url": "https://www.usaspending.gov/search",
+    "where": {
+     "en": "place of performance, FY2024 (Oct 2023-Sep 2024), every award type",
+     "es": "lugar de ejecución, año fiscal 2024 (oct. 2023 a sept. 2024), todos los tipos de adjudicación"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "state_budget_2026_approved",
+   "topic": "public-money",
+   "label": {
+    "en": "State budget, all funds: approved, fiscal year 2026",
+    "es": "Presupuesto estatal, todos los fondos: aprobado, año fiscal 2026"
+   },
+   "doc": "economy.spending_state",
+   "place": null,
+   "year": null,
+   "value": 32712949000,
+   "tol": null,
+   "unit": "USD",
+   "published": 32712949000,
+   "ok": true,
+   "says": {
+    "en": "Approved budget for fiscal year 2026 (July 2025-June 2026), agencies of the fiscal plan, all funds: $32,712,949 thousand.",
+    "es": "Presupuesto aprobado del año fiscal 2026 (julio de 2025 a junio de 2026), agencias del plan fiscal, todos los fondos: $32,712,949 miles."
+   },
+   "source": {
+    "name": "Puerto Rico Office of Management and Budget (OGP), approved budget 2025-2026, agencies of the fiscal plan",
+    "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/Sabana-Agencias-Integrantes-del-Plan-Fiscal-AF-2026.xlsx",
+    "where": {
+     "en": "total of the 2026 approved column",
+     "es": "total de la columna aprobada de 2026"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "state_budget_2025_approved",
+   "topic": "public-money",
+   "label": {
+    "en": "State budget, all funds: approved, fiscal year 2025",
+    "es": "Presupuesto estatal, todos los fondos: aprobado, año fiscal 2025"
+   },
+   "doc": "economy.spending_state",
+   "place": null,
+   "year": null,
+   "value": 33280985000,
+   "tol": null,
+   "unit": "USD",
+   "published": 33280985000,
+   "ok": true,
+   "says": {
+    "en": "Approved budget for fiscal year 2025 (July 2024-June 2025), agencies of the fiscal plan, all funds: $33,280,985 thousand.",
+    "es": "Presupuesto aprobado del año fiscal 2025 (julio de 2024 a junio de 2025), agencias del plan fiscal, todos los fondos: $33,280,985 miles."
+   },
+   "source": {
+    "name": "Puerto Rico Office of Management and Budget (OGP), approved budget 2025-2026, agencies of the fiscal plan",
+    "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/Sabana-Agencias-Integrantes-del-Plan-Fiscal-AF-2026.xlsx",
+    "where": {
+     "en": "total of the 2025 approved column",
+     "es": "total de la columna aprobada de 2025"
+    }
+   },
+   "read": "2026-12-05"
+  }
+ ]
+}
