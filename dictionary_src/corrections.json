@@ -42,6 +42,13 @@
    "was": {"en": "Worked out as labor force times the unemployment rate, which BLS rounds to one decimal: each count could differ from BLS's own by up to 0.05% of the labor force. Puerto Rico 2025: 68,810 unemployed.", "es": "Se calculaban como la fuerza laboral por la tasa de desempleo, que el BLS redondea a un decimal: cada conteo podía diferir del propio del BLS hasta en 0.05% de la fuerza laboral. Puerto Rico 2025: 68,810 desempleados."},
    "now": {"en": "BLS's own counts (measures 04 and 05) for every municipio and year. Puerto Rico 2025: 68,746 unemployed.", "es": "Los conteos propios del BLS (medidas 04 y 05) para cada municipio y año. Puerto Rico 2025: 68,746 desempleados."},
    "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/84", "found": {"en": "Found by the data checks (municipios add up to Puerto Rico).", "es": "Lo encontraron las verificaciones de datos (los municipios suman el total de Puerto Rico)."}
+  },
+  {
+   "date": "2026-12-05", "doc": "economy.laus_unemp_rate",
+   "label": {"en": "Unemployment rate and labor force (BLS), Puerto Rico", "es": "Tasa de desempleo y fuerza laboral (BLS), Puerto Rico"},
+   "was": {"en": "Puerto Rico's four BLS figures were the mean of the twelve months of the seasonally adjusted island series, which has no annual average. 2025: rate 5.58%, labor force 1,232,410; 2021: rate 8.0%.", "es": "Las cuatro cifras del BLS para Puerto Rico eran el promedio de los doce meses de la serie de la isla ajustada por estacionalidad, que no tiene promedio anual. 2025: tasa 5.58%, fuerza laboral 1,232,410; 2021: tasa 8.0%."},
+   "now": {"en": "BLS's own annual averages of the island series that is not seasonally adjusted (LAUST), as for the municipios. 2025: rate 5.6%, labor force 1,232,445; 2021: rate 7.9%.", "es": "Los promedios anuales propios del BLS de la serie de la isla sin ajuste estacional (LAUST), como para los municipios. 2025: tasa 5.6%, fuerza laboral 1,232,445; 2021: tasa 7.9%."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/91", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
   }
  ]
 }
