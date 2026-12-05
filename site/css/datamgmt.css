@@ -99,6 +99,8 @@ table.dc-tbl small { color: var(--color-text-muted); }
 table.dc-tbl td.dc-res { white-space: nowrap; }
 table.dc-flags { min-width: 1120px; }
 table.dc-flags td { max-width: 360px; }
+table.dc-facts { min-width: 1080px; }
+table.dc-facts td { max-width: 340px; }
 table.dc-flags td.dc-yrs { min-width: 110px; max-width: 190px; }   /* long runs of years wrap */
 @media print {
   .dm-seg, .dm-tip, .dm-toc { display: none !important; }

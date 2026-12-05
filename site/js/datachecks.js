@@ -11,11 +11,18 @@ const DataChecks = (() => {
     for (const y of years.map(Number).sort((a, b) => a - b)) { const r = runs[runs.length - 1]; if (r && y === r[1] + 1) r[1] = y; else runs.push([y, y]); }
     return [...runs.map(([a, b]) => a === b ? String(a) : `${a}–${b}`), ...pairs.map(p => p.replace('-', ' → '))].join(', ');
   }
+  /** A published value as the facts table shows it: dollars with a sign, knots and kilometers with their unit, counts whole. */
+  function valueText(v, unit, f) {
+    if (v == null) return '—';
+    const d = Number.isInteger(v) ? 0 : 2;
+    if (unit === '$' || unit === 'USD') return '$' + f(v, d);
+    return f(v, d) + (unit === 'kt' || unit === 'km' ? ' ' + unit : '');
+  }
   /** A rule's result: passed, or how many flagged datasets are explained, to fix and not yet reviewed. */
   function result(rule) {
     return rule.datasets ? { passed: false, explained: rule.explained || 0, to_fix: rule.to_fix || 0, new: rule.new || 0 } : { passed: true };
   }
-  return { periodsText, result };
+  return { periodsText, result, valueText };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = DataChecks;
@@ -35,12 +42,20 @@ else DataChecks.start = function () {
     rules.forEach(r => { name[r.id] = pick(r.name); });
     const toFix = flags.filter(f => f.status === 'to_fix').length, fresh = flags.filter(f => f.status === 'new').length;
     $('#dcLede').textContent = T('{n} rules run over the {series} series the map loads, for the 78 municipios and Puerto Rico in every year, on every proposed change to the observatory, before it is published. A flag is a figure that breaks a rule, which can be right: a person compares it with its source once and records the reason. A new flag stops the change until it is fixed or explained.', { n: fmt(rules.length), series: fmt(dc.series) });
+    const fx = dc.facts || { facts: 0, agree: 0, list: [] };
     $('#dcStatus').innerHTML = esc(T('Results last changed on {date}: {n} of {m} rules passed; {f} datasets flagged.', { date: dc.changed, n: fmt(rules.filter(r => !r.datasets).length), m: fmt(rules.length), f: fmt(flags.length) }))
+      + (fx.facts ? ' ' + esc(T('{a} of {n} facts from the source agree.', { a: fmt(fx.agree), n: fmt(fx.facts) })) : '')
       + (toFix ? ' ' + esc(Tn(toFix, '{n} of them differs from its source and is to be fixed.', '{n} of them differ from their sources and are to be fixed.')) : '')
       + (fresh ? ' ' + esc(Tn(fresh, '{n} is not yet reviewed.', '{n} are not yet reviewed.')) : '');
     $('#dcRules').innerHTML = `<caption class="sr-only">${esc(T('The rules of the data checks and their results'))}</caption><thead><tr><th scope="col">${esc(T('Check'))}</th><th scope="col">${esc(T('What it tests'))}</th><th scope="col">${esc(T('Result'))}</th></tr></thead>`
       + `<tbody>${rules.map(r => `<tr><th scope="row">${esc(pick(r.name))}</th><td>${esc(pick(r.what))}</td><td class="dc-res">${resultCell(r)}</td></tr>`).join('')}</tbody>`;
     const ds = (f) => `<a href="${f.doc ? `dictionary.html#${encodeURIComponent(f.doc)}` : `dictionary.html?q=${encodeURIComponent(f.key)}#browse`}">${esc(pick(f.label))}</a>`;
+    $('#dcFactsLede').textContent = T('{n} figures, each compared with what its publisher states on its own page, table or file, on every proposed change and before the site is published. A fact that disagrees stops both until a person decides whether the file or the fact is wrong.', { n: fmt(fx.facts) });
+    const okChip = (ok) => ok ? `<span class="dm-st cleared"><span class="ms-icon" aria-hidden="true">check_circle</span>${esc(T('Agrees'))}</span>` : `<span class="dm-st open"><span class="ms-icon" aria-hidden="true">error</span>${esc(T('Differs'))}</span>`;
+    const src = (s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>${s.where ? `<br><small>${esc(pick(s.where))}</small>` : ''}`;
+    $('#dcFacts').innerHTML = `<caption class="sr-only">${esc(T('Facts from the source'))}</caption><thead><tr><th scope="col">${esc(T('Dataset'))}</th><th scope="col">${esc(T('Place and year'))}</th><th scope="col">${esc(T('What the source says'))}</th><th scope="col">${esc(T('Published'))}</th><th scope="col">${esc(T('Result'))}</th><th scope="col">${esc(T('Source'))}</th></tr></thead>`
+      + `<tbody>${fx.list.map(x => `<tr><th scope="row">${x.doc ? `<a href="dictionary.html#${encodeURIComponent(x.doc)}">${esc(pick(x.label))}</a>` : esc(pick(x.label))}</th><td>${x.place ? esc(`${x.place}, ${x.year}`) : '—'}</td><td>${esc(pick(x.says))}</td><td class="dc-res">${esc(DataChecks.valueText(x.published, x.unit, fmt))}</td><td>${okChip(x.ok)}</td><td>${src(x.source)}<br><small>${esc(T('Read {date}', { date: x.read }))}</small></td></tr>`).join('') || `<tr><td colspan="6">${esc(T('No facts yet.'))}</td></tr>`}</tbody>`;
+    $('#dcFactsHead').hidden = !fx.facts;
     $('#dcFlags').innerHTML = `<caption class="sr-only">${esc(T('Flags reviewed'))}</caption><thead><tr><th scope="col">${esc(T('Dataset'))}</th><th scope="col">${esc(T('Check'))}</th><th scope="col">${esc(T('Years'))}</th><th scope="col">${esc(T('Reason'))}</th><th scope="col">${esc(T('How it was checked'))}</th><th scope="col">${esc(T('Status'))}</th></tr></thead>`
       + `<tbody>${flags.map(f => `<tr><th scope="row">${ds(f)}</th><td>${esc(name[f.rule] || f.rule)}</td><td class="dc-yrs">${esc(DataChecks.periodsText(f.periods) || T('All'))}</td><td>${esc(pick(f.reason) || '—')}</td><td>${esc(pick(f.checked) || '—')}${f.date ? `<br><small>${esc(T('Reviewed {date}', { date: f.date }))}</small>` : ''}</td><td>${chip(f.status)}</td></tr>`).join('') || `<tr><td colspan="6">${esc(T('No flags.'))}</td></tr>`}</tbody>`;
     $('#dcFlagsHead').hidden = !flags.length;

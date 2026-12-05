@@ -1,0 +1,342 @@
+{
+ "about": "Facts from the source (decision 122, step 2; docs/data-management.md, \"Facts from the source\"). Each fact is a figure the publisher states, on its own page, table or file, with the link and the date it was read. node tests/facts.js compares each with the published file on every proposed change and before the site is published: a fact that disagrees stops both until a person decides whether the file or the fact is wrong. A fact never comes from the observatory's own files or from a third party. at: where the published value is (series: a dataset of the map's engine, place 72 is Puerto Rico; file: a file of site/data, list: the array in it, find: the item, field: the value). tol: how close it must be (abs: a difference, rel: a share; min and max: a range, for a source that gives a bound).",
+ "facts": [
+  {
+   "id": "storm_maria_wind",
+   "doc": "hazards.storm_wind_near_pr",
+   "label": {"en": "Hurricane María (2017): wind at closest approach", "es": "Huracán María (2017): viento en el acercamiento mayor"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL152017"}, "field": "wind_near_pr"},
+   "value": 135,
+   "unit": "kt",
+   "says": {"en": "María's center crossed the southeast coast near Yabucoa with maximum winds near 135 kt.", "es": "El centro de María cruzó la costa sureste cerca de Yabucoa con vientos máximos cerca de 135 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_maria_category",
+   "doc": "hazards.storm_cat_near_pr",
+   "label": {"en": "Hurricane María (2017): category at closest approach", "es": "Huracán María (2017): categoría en el acercamiento mayor"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL152017"}, "field": "cat_near_pr"},
+   "value": 4,
+   "says": {"en": "135 kt at landfall in Puerto Rico, just below the threshold of category 5: a category 4.", "es": "135 nudos al tocar tierra en Puerto Rico, justo por debajo del umbral de la categoría 5: una categoría 4."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_maria_distance",
+   "doc": "hazards.storm_min_dist_km",
+   "label": {"en": "Hurricane María (2017): closest approach to land", "es": "Huracán María (2017): acercamiento mayor a tierra"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL152017"}, "field": "min_dist_km"},
+   "value": 0,
+   "unit": "km",
+   "says": {"en": "The center crossed the island, from the southeast coast near Yabucoa.", "es": "El centro cruzó la isla, desde la costa sureste cerca de Yabucoa."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_maria_peak",
+   "doc": "hazards.storm_max_wind",
+   "label": {"en": "Hurricane María (2017): peak wind of the whole storm", "es": "Huracán María (2017): viento máximo de toda la tormenta"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL152017"}, "field": "max_wind"},
+   "value": 150,
+   "unit": "kt",
+   "says": {"en": "María reached its peak intensity of 150 kt.", "es": "María alcanzó su intensidad máxima de 150 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Maria (AL152017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL152017_Maria.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_wind",
+   "doc": "hazards.storm_wind_near_pr",
+   "label": {"en": "Hurricane Georges (1998): wind at closest approach", "es": "Huracán Georges (1998): viento en el acercamiento mayor"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL071998"}, "field": "wind_near_pr"},
+   "value": 100,
+   "unit": "kt",
+   "says": {"en": "Georges made landfall in southeast Puerto Rico with sustained surface winds of 100 knots.", "es": "Georges tocó tierra en el sureste de Puerto Rico con vientos sostenidos en la superficie de 100 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)", "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_category",
+   "doc": "hazards.storm_cat_near_pr",
+   "label": {"en": "Hurricane Georges (1998): category at closest approach", "es": "Huracán Georges (1998): categoría en el acercamiento mayor"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL071998"}, "field": "cat_near_pr"},
+   "value": 3,
+   "says": {"en": "A category 3 hurricane at landfall in Puerto Rico.", "es": "Un huracán de categoría 3 al tocar tierra en Puerto Rico."},
+   "source": {"name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)", "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf", "where": {"en": "page 5", "es": "página 5"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_distance",
+   "doc": "hazards.storm_min_dist_km",
+   "label": {"en": "Hurricane Georges (1998): closest approach to land", "es": "Huracán Georges (1998): acercamiento mayor a tierra"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL071998"}, "field": "min_dist_km"},
+   "value": 0,
+   "unit": "km",
+   "says": {"en": "Georges made landfall in southeast Puerto Rico and moved inland over the island.", "es": "Georges tocó tierra en el sureste de Puerto Rico y avanzó tierra adentro sobre la isla."},
+   "source": {"name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)", "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_georges_peak",
+   "doc": "hazards.storm_max_wind",
+   "label": {"en": "Hurricane Georges (1998): peak wind of the whole storm", "es": "Huracán Georges (1998): viento máximo de toda la tormenta"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL071998"}, "field": "max_wind"},
+   "value": 135,
+   "unit": "kt",
+   "says": {"en": "Georges is estimated to have reached a peak intensity of 135 knots.", "es": "Se estima que Georges alcanzó una intensidad máxima de 135 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Preliminary Report: Hurricane Georges (AL071998)", "url": "https://www.nhc.noaa.gov/data/tcr/AL071998_Georges.pdf", "where": {"en": "page 2", "es": "página 2"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_fiona_wind",
+   "doc": "hazards.storm_wind_near_pr",
+   "label": {"en": "Hurricane Fiona (2022): wind at closest approach", "es": "Huracán Fiona (2022): viento en el acercamiento mayor"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL072022"}, "field": "wind_near_pr"},
+   "value": 75,
+   "unit": "kt",
+   "says": {"en": "Fiona made landfall over extreme southwestern Puerto Rico with peak sustained winds of about 75 kt.", "es": "Fiona tocó tierra en el extremo suroeste de Puerto Rico con vientos sostenidos máximos de cerca de 75 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Fiona (AL072022)", "url": "https://www.nhc.noaa.gov/data/tcr/AL072022_Fiona.pdf", "where": {"en": "page 3", "es": "página 3"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_fiona_distance",
+   "doc": "hazards.storm_min_dist_km",
+   "label": {"en": "Hurricane Fiona (2022): closest approach to land", "es": "Huracán Fiona (2022): acercamiento mayor a tierra"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL072022"}, "field": "min_dist_km"},
+   "value": 0,
+   "unit": "km",
+   "says": {"en": "Fiona made landfall over extreme southwestern Puerto Rico.", "es": "Fiona tocó tierra en el extremo suroeste de Puerto Rico."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Fiona (AL072022)", "url": "https://www.nhc.noaa.gov/data/tcr/AL072022_Fiona.pdf", "where": {"en": "page 3", "es": "página 3"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_fiona_peak",
+   "doc": "hazards.storm_max_wind",
+   "label": {"en": "Hurricane Fiona (2022): peak wind of the whole storm", "es": "Huracán Fiona (2022): viento máximo de toda la tormenta"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL072022"}, "field": "max_wind"},
+   "value": 120,
+   "unit": "kt",
+   "says": {"en": "The maximum intensity of the hurricane was 120 kt.", "es": "La intensidad máxima del huracán fue de 120 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Fiona (AL072022)", "url": "https://www.nhc.noaa.gov/data/tcr/AL072022_Fiona.pdf", "where": {"en": "page 4", "es": "página 4"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_irma_category",
+   "doc": "hazards.storm_cat_near_pr",
+   "label": {"en": "Hurricane Irma (2017): category at closest approach", "es": "Huracán Irma (2017): categoría en el acercamiento mayor"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL112017"}, "field": "cat_near_pr"},
+   "value": 5,
+   "says": {"en": "Irma remained a category 5 hurricane as its eye tracked north of Puerto Rico.", "es": "Irma siguió siendo un huracán de categoría 5 mientras su ojo pasaba al norte de Puerto Rico."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Irma (AL112017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf", "where": {"en": "page 3", "es": "página 3"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_irma_distance",
+   "doc": "hazards.storm_min_dist_km",
+   "label": {"en": "Hurricane Irma (2017): closest approach to land", "es": "Huracán Irma (2017): acercamiento mayor a tierra"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL112017"}, "field": "min_dist_km"},
+   "tol": {"min": 1, "max": 93},
+   "unit": "km",
+   "says": {"en": "The eye tracked about 50 n mi (93 km) north of the northern shore of Puerto Rico. It did not cross land, and Culebra's cays lie closer to the track than the main island's shore, so the closest approach is above 0 and at most 93 km.", "es": "El ojo pasó a unas 50 millas náuticas (93 km) al norte de la costa norte de Puerto Rico. No cruzó tierra, y los cayos de Culebra están más cerca de la trayectoria que la costa de la isla grande, así que el acercamiento mayor es más de 0 y a lo sumo 93 km."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Irma (AL112017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf", "where": {"en": "page 3", "es": "página 3"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "storm_irma_peak",
+   "doc": "hazards.storm_max_wind",
+   "label": {"en": "Hurricane Irma (2017): peak wind of the whole storm", "es": "Huracán Irma (2017): viento máximo de toda la tormenta"},
+   "at": {"file": "hurricanes.json", "find": {"id": "AL112017"}, "field": "max_wind"},
+   "value": 155,
+   "unit": "kt",
+   "says": {"en": "Irma's estimated peak intensity was 155 kt.", "es": "La intensidad máxima estimada de Irma fue de 155 nudos."},
+   "source": {"name": "NOAA National Hurricane Center, Tropical Cyclone Report: Hurricane Irma (AL112017)", "url": "https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf", "where": {"en": "page 5", "es": "página 5"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_pr_2010",
+   "at": {"series": "population", "place": "72", "year": 2010},
+   "value": 3725789,
+   "says": {"en": "Puerto Rico, 2010 census count (CENSUS2010POP): 3,725,789.", "es": "Puerto Rico, conteo del censo de 2010 (CENSUS2010POP): 3,725,789."},
+   "source": {"name": "US Census Bureau, Population Estimates, state totals 2010-2020 (NST-EST2020-ALLDATA)", "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv", "where": {"en": "row Puerto Rico, column CENSUS2010POP", "es": "fila Puerto Rico, columna CENSUS2010POP"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_pr_2020",
+   "at": {"series": "population", "place": "72", "year": 2020},
+   "value": 3285874,
+   "says": {"en": "Puerto Rico, April 1, 2020 base of the estimates (ESTIMATESBASE2020): 3,285,874, the same as the 2020 census count.", "es": "Puerto Rico, base del 1 de abril de 2020 de los estimados (ESTIMATESBASE2020): 3,285,874, igual al conteo del censo de 2020."},
+   "source": {"name": "US Census Bureau, Population Estimates, Vintage 2025, state totals (NST-EST2025-ALLDATA)", "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv", "where": {"en": "row Puerto Rico, column ESTIMATESBASE2020", "es": "fila Puerto Rico, columna ESTIMATESBASE2020"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_pr_2025",
+   "at": {"series": "population", "place": "72", "year": 2025},
+   "value": 3184835,
+   "says": {"en": "Puerto Rico, July 1, 2025 estimate: 3,184,835.", "es": "Puerto Rico, estimado al 1 de julio de 2025: 3,184,835."},
+   "source": {"name": "US Census Bureau, Population Estimates, Vintage 2025, state totals (NST-EST2025-ALLDATA)", "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv", "where": {"en": "row Puerto Rico, column POPESTIMATE2025", "es": "fila Puerto Rico, columna POPESTIMATE2025"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_sanjuan_2025",
+   "at": {"series": "population", "place": "72127", "year": 2025},
+   "value": 329737,
+   "says": {"en": "San Juan Municipio, July 1, 2025 estimate: 329,737.", "es": "Municipio de San Juan, estimado al 1 de julio de 2025: 329,737."},
+   "source": {"name": "US Census Bureau, Population Estimates, Vintage 2025, Puerto Rico municipios by age and sex (CC-EST2025-AGESEX-72)", "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv", "where": {"en": "San Juan Municipio, YEAR 7, POPESTIMATE", "es": "San Juan Municipio, YEAR 7, POPESTIMATE"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "pop_culebra_2024",
+   "at": {"series": "population", "place": "72049", "year": 2024},
+   "value": 1743,
+   "says": {"en": "Culebra Municipio, July 1, 2024 estimate: 1,743.", "es": "Municipio de Culebra, estimado al 1 de julio de 2024: 1,743."},
+   "source": {"name": "US Census Bureau, Population Estimates, Vintage 2025, Puerto Rico municipios by age and sex (CC-EST2025-AGESEX-72)", "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv", "where": {"en": "Culebra Municipio, YEAR 6, POPESTIMATE", "es": "Culebra Municipio, YEAR 6, POPESTIMATE"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_pr_2020",
+   "at": {"series": "census_housing_units", "place": "72", "year": 2020},
+   "value": 1598159,
+   "says": {"en": "Puerto Rico, housing units on census day 2020 (table H1): 1,598,159.", "es": "Puerto Rico, unidades de vivienda el día del censo de 2020 (tabla H1): 1,598,159."},
+   "source": {"name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico", "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip", "where": {"en": "table H1, cell 1, summary level 040", "es": "tabla H1, celda 1, nivel de resumen 040"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_sanjuan_2020",
+   "at": {"series": "census_housing_units", "place": "72127", "year": 2020},
+   "value": 193244,
+   "says": {"en": "San Juan Municipio, housing units on census day 2020 (table H1): 193,244.", "es": "Municipio de San Juan, unidades de vivienda el día del censo de 2020 (tabla H1): 193,244."},
+   "source": {"name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico", "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip", "where": {"en": "table H1, cell 1, county 127", "es": "tabla H1, celda 1, condado 127"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_vieques_2020",
+   "at": {"series": "census_housing_units", "place": "72147", "year": 2020},
+   "value": 5303,
+   "says": {"en": "Vieques Municipio, housing units on census day 2020 (table H1): 5,303.", "es": "Municipio de Vieques, unidades de vivienda el día del censo de 2020 (tabla H1): 5,303."},
+   "source": {"name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico", "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip", "where": {"en": "table H1, cell 1, county 147", "es": "tabla H1, celda 1, condado 147"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_pr_2024",
+   "at": {"series": "qcew_jobs", "place": "72", "year": 2024},
+   "value": 947908,
+   "says": {"en": "Puerto Rico, all industries and ownerships, 2024 annual average employment: 947,908.", "es": "Puerto Rico, todas las industrias y tipos de patrono, empleo promedio anual de 2024: 947,908."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72000", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 0, industry_code 10, annual_avg_emplvl", "es": "own_code 0, industry_code 10, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "jobs_sanjuan_2024",
+   "at": {"series": "qcew_jobs", "place": "72127", "year": 2024},
+   "value": 255426,
+   "says": {"en": "San Juan Municipio, all industries and ownerships, 2024 annual average employment: 255,426.", "es": "Municipio de San Juan, todas las industrias y tipos de patrono, empleo promedio anual de 2024: 255,426."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72127", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72127.csv", "where": {"en": "own_code 0, industry_code 10, annual_avg_emplvl", "es": "own_code 0, industry_code 10, annual_avg_emplvl"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "estabs_pr_2024",
+   "at": {"series": "qcew_estabs", "place": "72", "year": 2024},
+   "value": 51984,
+   "says": {"en": "Puerto Rico, all industries and ownerships, 2024 annual average establishments: 51,984.", "es": "Puerto Rico, todas las industrias y tipos de patrono, establecimientos promedio anual de 2024: 51,984."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72000", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72000.csv", "where": {"en": "own_code 0, industry_code 10, annual_avg_estabs", "es": "own_code 0, industry_code 10, annual_avg_estabs"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "estabs_sanjuan_2024",
+   "at": {"series": "qcew_estabs", "place": "72127", "year": 2024},
+   "value": 12115,
+   "says": {"en": "San Juan Municipio, all industries and ownerships, 2024 annual average establishments: 12,115.", "es": "Municipio de San Juan, todas las industrias y tipos de patrono, establecimientos promedio anual de 2024: 12,115."},
+   "source": {"name": "US Bureau of Labor Statistics, Quarterly Census of Employment and Wages (QCEW), 2024 annual averages, area 72127", "url": "https://data.bls.gov/cew/data/api/2024/a/area/72127.csv", "where": {"en": "own_code 0, industry_code 10, annual_avg_estabs", "es": "own_code 0, industry_code 10, annual_avg_estabs"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemployed_sanjuan_2024",
+   "at": {"series": "laus_unemployed", "place": "72127", "year": 2024},
+   "value": 5560,
+   "says": {"en": "San Juan Municipio, unemployment, 2024 annual average: 5,560.", "es": "Municipio de San Juan, desempleo, promedio anual de 2024: 5,560."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN721270000000004", "url": "https://data.bls.gov/timeseries/LAUCN721270000000004", "where": {"en": "2024, annual average (M13)", "es": "2024, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "unemployed_culebra_2025",
+   "at": {"series": "laus_unemployed", "place": "72049", "year": 2025},
+   "value": 18,
+   "says": {"en": "Culebra Municipio, unemployment, 2025 annual average (preliminary): 18.", "es": "Municipio de Culebra, desempleo, promedio anual de 2025 (preliminar): 18."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN720490000000004", "url": "https://data.bls.gov/timeseries/LAUCN720490000000004", "where": {"en": "2025, annual average (M13)", "es": "2025, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "employed_ponce_2024",
+   "at": {"series": "laus_employed", "place": "72113", "year": 2024},
+   "value": 37921,
+   "says": {"en": "Ponce Municipio, employment, 2024 annual average: 37,921.", "es": "Municipio de Ponce, empleo, promedio anual de 2024: 37,921."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN721130000000005", "url": "https://data.bls.gov/timeseries/LAUCN721130000000005", "where": {"en": "2024, annual average (M13)", "es": "2024, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "employed_culebra_2024",
+   "at": {"series": "laus_employed", "place": "72049", "year": 2024},
+   "value": 1083,
+   "says": {"en": "Culebra Municipio, employment, 2024 annual average: 1,083.", "es": "Municipio de Culebra, empleo, promedio anual de 2024: 1,083."},
+   "source": {"name": "US Bureau of Labor Statistics, Local Area Unemployment Statistics, series LAUCN720490000000005", "url": "https://data.bls.gov/timeseries/LAUCN720490000000005", "where": {"en": "2024, annual average (M13)", "es": "2024, promedio anual (M13)"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_grants_pr_2024",
+   "at": {"series": "fed_grants", "place": "72", "year": 2024},
+   "value": 13574783281.7,
+   "tol": {"rel": 0.001},
+   "says": {"en": "Puerto Rico, place of performance, grants (award types 02-05), fiscal year 2024: $13,574,783,281.70. USAspending revises past years, so the fact allows 0.1%.", "es": "Puerto Rico, lugar de ejecución, subvenciones (tipos de adjudicación 02-05), año fiscal 2024: $13,574,783,281.70. USAspending revisa los años pasados, así que el dato admite 0.1%."},
+   "source": {"name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR", "url": "https://www.usaspending.gov/search", "where": {"en": "place of performance, FY2024 (Oct 2023-Sep 2024), grants", "es": "lugar de ejecución, año fiscal 2024 (oct. 2023 a sept. 2024), subvenciones"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_grants_pr_2023",
+   "at": {"series": "fed_grants", "place": "72", "year": 2023},
+   "value": 12175060099.98,
+   "tol": {"rel": 0.001},
+   "says": {"en": "Puerto Rico, place of performance, grants (award types 02-05), fiscal year 2023: $12,175,060,099.98. USAspending revises past years, so the fact allows 0.1%.", "es": "Puerto Rico, lugar de ejecución, subvenciones (tipos de adjudicación 02-05), año fiscal 2023: $12,175,060,099.98. USAspending revisa los años pasados, así que el dato admite 0.1%."},
+   "source": {"name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR", "url": "https://www.usaspending.gov/search", "where": {"en": "place of performance, FY2023 (Oct 2022-Sep 2023), grants", "es": "lugar de ejecución, año fiscal 2023 (oct. 2022 a sept. 2023), subvenciones"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_awards_pr_2023",
+   "at": {"series": "fed_awards_total", "place": "72", "year": 2023},
+   "value": 39640635781.67,
+   "tol": {"rel": 0.001},
+   "says": {"en": "Puerto Rico, place of performance, every award type, fiscal year 2023: $39,640,635,781.67. USAspending revises past years, so the fact allows 0.1%.", "es": "Puerto Rico, lugar de ejecución, todos los tipos de adjudicación, año fiscal 2023: $39,640,635,781.67. USAspending revisa los años pasados, así que el dato admite 0.1%."},
+   "source": {"name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR", "url": "https://www.usaspending.gov/search", "where": {"en": "place of performance, FY2023 (Oct 2022-Sep 2023), every award type", "es": "lugar de ejecución, año fiscal 2023 (oct. 2022 a sept. 2023), todos los tipos de adjudicación"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "fed_awards_pr_2024",
+   "at": {"series": "fed_awards_total", "place": "72", "year": 2024},
+   "value": 40452085777.14,
+   "tol": {"rel": 0.001},
+   "says": {"en": "Puerto Rico, place of performance, every award type, fiscal year 2024: $40,452,085,777.14. USAspending revises past years, so the fact allows 0.1%.", "es": "Puerto Rico, lugar de ejecución, todos los tipos de adjudicación, año fiscal 2024: $40,452,085,777.14. USAspending revisa los años pasados, así que el dato admite 0.1%."},
+   "source": {"name": "USAspending.gov, Spending by Geography (api/v2/search/spending_by_geography), state PR", "url": "https://www.usaspending.gov/search", "where": {"en": "place of performance, FY2024 (Oct 2023-Sep 2024), every award type", "es": "lugar de ejecución, año fiscal 2024 (oct. 2023 a sept. 2024), todos los tipos de adjudicación"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "state_budget_2026_approved",
+   "doc": "economy.spending_state",
+   "label": {"en": "State budget, all funds: approved, fiscal year 2026", "es": "Presupuesto estatal, todos los fondos: aprobado, año fiscal 2026"},
+   "at": {"file": "spending_state.json", "list": "columns", "find": {"year": 2026, "stage": "approved"}, "field": "total"},
+   "value": 32712949000,
+   "unit": "USD",
+   "says": {"en": "Approved budget for fiscal year 2026 (July 2025-June 2026), agencies of the fiscal plan, all funds: $32,712,949 thousand.", "es": "Presupuesto aprobado del año fiscal 2026 (julio de 2025 a junio de 2026), agencias del plan fiscal, todos los fondos: $32,712,949 miles."},
+   "source": {"name": "Puerto Rico Office of Management and Budget (OGP), approved budget 2025-2026, agencies of the fiscal plan", "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/Sabana-Agencias-Integrantes-del-Plan-Fiscal-AF-2026.xlsx", "where": {"en": "total of the 2026 approved column", "es": "total de la columna aprobada de 2026"}},
+   "read": "2026-12-05"
+  },
+  {
+   "id": "state_budget_2025_approved",
+   "doc": "economy.spending_state",
+   "label": {"en": "State budget, all funds: approved, fiscal year 2025", "es": "Presupuesto estatal, todos los fondos: aprobado, año fiscal 2025"},
+   "at": {"file": "spending_state.json", "list": "columns", "find": {"year": 2025, "stage": "approved"}, "field": "total"},
+   "value": 33280985000,
+   "unit": "USD",
+   "says": {"en": "Approved budget for fiscal year 2025 (July 2024-June 2025), agencies of the fiscal plan, all funds: $33,280,985 thousand.", "es": "Presupuesto aprobado del año fiscal 2025 (julio de 2024 a junio de 2025), agencias del plan fiscal, todos los fondos: $33,280,985 miles."},
+   "source": {"name": "Puerto Rico Office of Management and Budget (OGP), approved budget 2025-2026, agencies of the fiscal plan", "url": "https://docs.pr.gov/files/OGP/Aprobado-2025-2026/Sabana-Agencias-Integrantes-del-Plan-Fiscal-AF-2026.xlsx", "where": {"en": "total of the 2025 approved column", "es": "total de la columna aprobada de 2025"}},
+   "read": "2026-12-05"
+  }
+ ]
+}

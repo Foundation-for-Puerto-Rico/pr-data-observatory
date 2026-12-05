@@ -150,20 +150,22 @@ function results(E, found, exceptions, es) {
 }
 
 const today = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico (UTC-4, no daylight saving time)
-const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-management.md, "Data checks"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json. "changed" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained.';
+const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-management.md, "Data checks" and "Facts from the source"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js), each with the published value. "changed" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.';
 
 function build(root = ROOT) {
   const { E, year } = load(root);
   const found = flags(E, year);
-  const exc = readJson(EXCEPTIONS).exceptions;
-  return { E, found, exc, rev: review(found, exc), res: results(E, found, exc, spanishLabels(root)) };
+  const exc = readJson(EXCEPTIONS).exceptions, es = spanishLabels(root);
+  const FX = require(path.join(__dirname, 'facts.js')), checked = FX.check(E, root);   // step 2: facts from the source
+  const res = { ...results(E, found, exc, es), facts: FX.results(E, checked, es) };
+  return { E, found, exc, rev: review(found, exc), res, checked };
 }
 
 function current() { try { return readJson(OUT); } catch (e) { return null; } }
 const same = (a, b) => { if (!a || !b) return false; const { about: _a, changed: _c, ...x } = a, { about: _b, changed: _d, ...y } = b; return JSON.stringify(x) === JSON.stringify(y); };
 
 function main(argv) {
-  const { found, rev, res } = build();
+  const { found, rev, res, checked } = build();
   if (argv.includes('--list')) {
     for (const f of found) console.log(`${rev.unexplained.includes(f) ? 'NEW ' : '    '}${f.rule.padEnd(13)} ${f.key.padEnd(28)} ${f.period.padEnd(10)} ${f.detail}`);
     console.log(`\n${res.series} series, ${found.length} flags, ${rev.unexplained.length} not explained, ${rev.stale.length} explanations that match no flag`);
@@ -174,9 +176,10 @@ function main(argv) {
     const P = [];
     for (const f of rev.unexplained) P.push(`not explained: ${f.rule} ${f.key} ${f.period} (${f.detail})`);
     for (const s of rev.stale) P.push(`explanation to remove or correct in dictionary_src/audit_exceptions.json: ${s}`);
+    for (const { f, v } of checked.filter(x => !x.ok)) P.push(`fact from the source disagrees: ${f.id} (node tests/facts.js --list; published ${v})`);
     if (!same(old, res)) P.push('site/data/data_checks.json is not current: run node tests/data_checks.js and commit what it writes');
     if (P.length) { console.error(`data checks: ${P.length} problem(s)\n  ` + P.join('\n  ') + '\nA new flag is fixed in the data, or explained in dictionary_src/audit_exceptions.json with what was checked (docs/data-management.md, "Data checks").'); return 1; }
-    console.log(`data checks: ${res.series} series, ${found.length} flags, all explained; data_checks.json is current`);
+    console.log(`data checks: ${res.series} series, ${found.length} flags, all explained; ${res.facts.facts} facts from the source, all agree; data_checks.json is current`);
     return 0;
   }
   if (same(old, res)) { console.log(`data_checks.json: unchanged (${res.series} series, ${found.length} flags, ${rev.unexplained.length} not explained)`); return 0; }
