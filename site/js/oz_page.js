@@ -106,17 +106,26 @@
     for (const p of PROJ.paths) {
       const t = D.T.get(p.id); if (!t) continue;
       const st = statusOf(t); n[st]++;
-      by[st] += `<path d="${p.d}" data-id="${p.id}" tabindex="-1" fill="${st === 'none' ? 'url(#ozHatch)' : STATUS[st].color}"${p.id === S.t ? ' class="on"' : ''}><title>${escH(tractLabel(t))}</title></path>`;
+      by[st] += `<path d="${p.d}" data-id="${p.id}" role="button" tabindex="-1" fill="${st === 'none' ? 'url(#ozHatch)' : STATUS[st].color}"${p.id === S.t ? ' class="on"' : ''}><title>${escH(tractLabel(t))}</title></path>`;
     }
     const title = T('Map of the {n} census tracts of Puerto Rico: {z} Opportunity Zones ({r} rural), {e} eligible tracts not designated', { n: fmt(PROJ.paths.length), z: fmt(n[2] + n[1]), r: fmt(n[2]), e: fmt(n[0]) });
-    $('#ozMap').innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="img" aria-label="${escH(title)}"><defs><pattern id="ozHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f7f7f8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d6dc" stroke-width="2"/></pattern></defs>`
+    $('#ozMap').innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="group" aria-label="${escH(title)}"><defs><pattern id="ozHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f7f7f8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d6dc" stroke-width="2"/></pattern></defs>`
       + ['none', -1, 0, 1, 2].map(k => `<g class="oz-g">${by[k]}</g>`).join('') + `</svg>`
       + `<div class="pm-legend oz-legend">${ORDER.map(k => `<span class="pm-keyrow"><i style="background:${STATUS[k].color}"></i>${escH(T(STATUS[k].label))} (${fmt(n[k])})</span>`).join('')}<span class="pm-keyrow"><i class="oz-none"></i>${escH(T('No residents'))} (${fmt(n.none)})</span></div>`;
-    $('#ozMap svg').addEventListener('click', (e) => { const p = e.target.closest('path[data-id]'); if (!p) return; S.t = p.dataset.id; writeHash(); mark(); drawTract(); });
-    $('#ozMapNote').textContent = T('Select a census tract for its figures. Tracts are drawn from the Census Bureau\'s 1:500,000 outlines; {w} tracts that are only water are not drawn.', { w: fmt(D.d.tracts.length - PROJ.paths.length) });
+    const svg = $('#ozMap svg'), ids = PROJ.ids = PROJ.paths.map(p => p.id).filter(id => D.T.get(id)), pick = (p) => { S.t = p.dataset.id; writeHash(); mark(); drawTract(); };
+    svg.addEventListener('click', (e) => { const p = e.target.closest('path[data-id]'); if (p) pick(p); });
+    // the keyboard: the map is one stop of Tab; the arrows (Home, End) move between tracts, Enter or Space selects one, as a click does
+    svg.addEventListener('keydown', (e) => {
+      const p = e.target.closest('path[data-id]'), k = e.key; if (!p) return;
+      const i = ids.indexOf(p.dataset.id), j = ids[{ ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: ids.length - 1 }[k]];
+      if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(p); p.focus(); } else if (j) { e.preventDefault(); rove(svg.querySelector(`path[data-id="${j}"]`)).focus(); }
+    });
+    mark();
+    $('#ozMapNote').textContent = T('Select a census tract for its figures (with the keyboard: the arrows move between tracts, Enter selects). Tracts are drawn from the Census Bureau\'s 1:500,000 outlines; {w} tracts that are only water are not drawn.', { w: fmt(D.d.tracts.length - PROJ.paths.length) });
     $('#ozMap').dataset.done = '1';
   }
-  function mark() { $('#ozMap').querySelectorAll('path.on').forEach(p => p.classList.remove('on')); const p = S.t && $(`#ozMap path[data-id="${S.t}"]`); if (p) { p.classList.add('on'); p.parentNode.appendChild(p); } }
+  function rove(p) { $('#ozMap').querySelectorAll('path[tabindex="0"]').forEach(q => { q.tabIndex = -1; }); p.tabIndex = 0; p.parentNode.appendChild(p); return p; }   // the one tract Tab reaches, drawn on top
+  function mark() { $('#ozMap').querySelectorAll('path.on').forEach(p => p.classList.remove('on')); const p = S.t && $(`#ozMap path[data-id="${S.t}"]`); if (p) p.classList.add('on'); rove(p || $(`#ozMap path[data-id="${PROJ.ids[0]}"]`)); }
   function drawTract() {
     const t = S.t && D.T.get(S.t), box = $('#ozTract');
     if (!t) { box.innerHTML = `<p class="pm-p">${escH(T('No tract selected.'))}</p>`; return; }

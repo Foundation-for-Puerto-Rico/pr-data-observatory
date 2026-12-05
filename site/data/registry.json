@@ -942,6 +942,10 @@
    "gzip_bytes": 271126,
    "loaded_by": [
     {
+     "route": "treach",
+     "when": "later"
+    },
+    {
      "route": "broadband",
      "when": "later"
     },
@@ -4386,6 +4390,10 @@
     },
     {
      "route": "tlinks",
+     "when": "later"
+    },
+    {
+     "route": "treach",
      "when": "later"
     },
     {
@@ -8206,7 +8214,12 @@
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74643,
    "gzip_bytes": 25733,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "treach",
+     "when": "first"
+    }
+   ],
    "title_es": "Transporte por barrio: paradas con horario vigente, otro servicio o nada",
    "domains": [
     "infrastructure.mobility"
