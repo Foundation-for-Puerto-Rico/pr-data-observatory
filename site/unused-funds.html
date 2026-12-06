@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,bolt,cable,call_split,category,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,event,explore,fact_check,flight,grid_on,grid_view,help,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,location_on,luggage,map,medication,menu_book,monitor_heart,open_in_new,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,signal_cellular_alt_2_bar,signal_cellular_off,table_view,thermostat,timer,undo,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,bolt,cable,call_split,category,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,event,explore,fact_check,flight,grid_on,grid_view,help,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,location_on,luggage,map,medication,menu_book,monitor_heart,open_in_new,park,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,signal_cellular_alt_2_bar,signal_cellular_off,table_view,thermostat,timer,undo,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
-<link rel="stylesheet" href="css/unused_funds.css?v=6">
+<link rel="stylesheet" href="css/unused_funds.css?v=7">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=67" data-page="unusedfunds"></script>
+<script src="js/i18n.js?v=70" data-page="unusedfunds"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -69,6 +69,17 @@
   <section class="block" id="agencies">
     <h2><span class="ms-icon" aria-hidden="true">account_balance</span>1 · By federal agency</h2>
     <p class="pm-p">The 16 federal agencies whose grants ended with a balance not paid out, from the largest balance. The agency is the one that awarded the grant, not the body in Puerto Rico that received it.</p>
+    <p class="pm-p">Each block is a federal agency, and its area is in proportion to the dollars obligated to its grants that ended with a balance. The darker part at its foot is the part not paid out on record, on the same scale. The 12 agencies with less than 3% of the dollars are together in one block; the table below gives each.</p>
+    <figure class="card pm-chart uf-fig">
+      <div class="uf-key"><span class="uf-keyrow"><i class="uf-k o" aria-hidden="true"></i><span>Obligated to the grants that ended with a balance</span></span><span class="uf-keyrow"><i class="uf-k u" aria-hidden="true"></i><span>Not paid out on record</span></span></div>
+      <div class="uf-scroll"><div class="uf-tree" id="ufTree">
+        <div class="uf-tile" style="left:0.00%;top:0.00%;width:45.00%;height:100.00%" data-o="1580386168" data-u="341220000"><span class="uf-np" style="height:21.59%"></span><div class="uf-tt"><span class="uf-tn"><span>Department of Education</span></span><span class="uf-tv"><span data-t="skip">$1,580.4 M</span> <span>obligated</span></span><span class="uf-tv"><span data-t="skip">$341.2 M · 22%</span> <span>not paid out</span></span></div></div>
+        <div class="uf-tile" style="left:45.00%;top:0.00%;width:36.03%;height:100.00%" data-o="1265248720" data-u="369850941"><span class="uf-np" style="height:29.23%"></span><div class="uf-tt"><span class="uf-tn"><span>Department of Health and Human Services</span></span><span class="uf-tv"><span data-t="skip">$1,265.2 M</span> <span>obligated</span></span><span class="uf-tv"><span data-t="skip">$369.9 M · 29%</span> <span>not paid out</span></span></div></div>
+        <div class="uf-tile" style="left:81.03%;top:0.00%;width:18.97%;height:37.73%" data-o="251380254" data-u="133833063"><span class="uf-np" style="height:53.24%"></span><div class="uf-tt"><span class="uf-tn"><span>Department of Labor</span></span><span class="uf-tv"><span data-t="skip">$251.4 M</span> <span>obligated</span></span><span class="uf-tv"><span data-t="skip">$133.8 M · 53%</span> <span>not paid out</span></span></div></div>
+        <div class="uf-tile" style="left:81.03%;top:37.73%;width:18.97%;height:35.81%" data-o="238584237" data-u="101301679"><span class="uf-np" style="height:42.46%"></span><div class="uf-tt"><span class="uf-tn"><span>Other federal agencies</span> <span data-t="skip">(12)</span></span><span class="uf-tv"><span data-t="skip">$238.6 M</span> <span>obligated</span></span><span class="uf-tv"><span data-t="skip">$101.3 M · 42%</span> <span>not paid out</span></span></div></div>
+        <div class="uf-tile" style="left:81.03%;top:73.54%;width:18.97%;height:26.46%" data-o="176277385" data-u="101957166"><span class="uf-np" style="height:57.84%"></span><div class="uf-tt"><span class="uf-tn"><span>Department of Agriculture</span></span><span class="uf-tv"><span data-t="skip">$176.3 M</span> <span>obligated</span></span><span class="uf-tv"><span data-t="skip">$102.0 M · 58%</span> <span>not paid out</span></span></div></div>
+      </div></div>
+    </figure>
     <div class="card pm-tablebox uf-all"><table class="pm-table uf-table">
       <caption>Grants that ended before November 19, 2025 with a balance not paid out, by awarding federal agency</caption>
       <thead><tr><th scope="col">Federal agency</th><th scope="col" class="num">Grants</th><th scope="col" class="num">Obligated ($ millions)</th><th scope="col" class="num">Not paid out ($ millions)</th><th scope="col" class="num">Not paid out, share of obligated</th><th scope="col"><span class="sr-only">Not paid out, as a bar</span></th></tr></thead>
@@ -96,6 +107,251 @@
   <section class="block" id="programs">
     <h2><span class="ms-icon" aria-hidden="true">category</span>2 · By program</h2>
     <p class="pm-p">The 25 programs with the largest balance not paid out in grants that have ended. A program is an assistance listing, the federal government's own list of grant programs; its name is shown as the federal government writes it, in English. The other 193 program lines add $177.9 million and open below. The order is by amount, which puts large programs first; the share tells a different story. Community Services Block Grant has $29.8 million not paid out, 98% of what was obligated to it; Title I Grants to Local Educational Agencies has $100.7 million, 11%.</p>
+    <p class="pm-p">Each circle is one of the 218 programs of the table below. Across, the programs in order from the smallest to the largest amount obligated to their grants that ended with a balance; up, the share of that amount not paid out on record. A circle's area is the dollars not paid out. The dashed lines are the medians, and each corner counts the programs on its side of both.</p>
+    <figure class="card pm-chart uf-fig">
+      <div class="uf-scroll"><svg class="uf-bubbles" id="ufBubbles" viewBox="0 0 760 430" role="img" aria-label="Programs by the amount obligated and the share not paid out on record; the table below gives each program">
+      <rect x="58" y="8" width="684" height="372" class="uf-frame"/>
+      <line x1="58" x2="742" y1="354.0" y2="354.0" class="uf-grid"/><text x="50" y="358.0" text-anchor="end" class="tick" data-t="skip">0</text>
+      <line x1="58" x2="742" y1="278.3" y2="278.3" class="uf-grid"/><text x="50" y="282.3" text-anchor="end" class="tick" data-t="skip">25</text>
+      <line x1="58" x2="742" y1="202.7" y2="202.7" class="uf-grid"/><text x="50" y="206.7" text-anchor="end" class="tick" data-t="skip">50</text>
+      <line x1="58" x2="742" y1="127.0" y2="127.0" class="uf-grid"/><text x="50" y="131.0" text-anchor="end" class="tick" data-t="skip">75</text>
+      <line x1="58" x2="742" y1="51.3" y2="51.3" class="uf-grid"/><text x="50" y="55.3" text-anchor="end" class="tick" data-t="skip">100</text>
+      <line x1="400.0" x2="400.0" y1="8" y2="380" class="med"/><line x1="58" x2="742" y1="213.0" y2="213.0" class="med"/>
+      <text x="82.0" y="396" text-anchor="start" class="tick" data-t="skip">$22,260</text>
+      <text x="400.0" y="396" text-anchor="middle" class="tick" data-t="skip">$952,542</text>
+      <text x="718.0" y="396" text-anchor="end" class="tick" data-t="skip">$888.3 M</text>
+      <text x="400.0" y="424" text-anchor="middle" class="axis">Amount obligated to the grants of the program that ended with a balance, in order from the smallest</text>
+      <text transform="translate(16,202.7) rotate(-90)" text-anchor="middle" class="axis">Share not paid out on record (%)</text>
+      <circle cx="709.2" cy="183.8" r="24.0" class="uf-dot" data-n="1" data-u="125995362"><title data-t="skip">17.259 WIOA Youth Activities ‡: $126.0 M / $224.1 M (56%)</title></circle>
+      <circle cx="718.0" cy="319.7" r="21.5" class="uf-dot" data-n="1" data-u="100673577"><title data-t="skip">84.010 Title I Grants to Local Educational Agencies †: $100.7 M / $888.3 M (11%)</title></circle>
+      <circle cx="700.4" cy="120.3" r="21.2" class="uf-dot" data-n="1" data-u="98717255"><title data-t="skip">84.287 Twenty-First Century Community Learning Centers: $98.7 M / $127.9 M (77%)</title></circle>
+      <circle cx="691.6" cy="78.8" r="17.3" class="uf-dot" data-n="1" data-u="65517339"><title data-t="skip">10.760 Water and Waste Disposal Systems for Rural Communities: $65.5 M / $72.1 M (91%)</title></circle>
+      <circle cx="712.1" cy="290.6" r="16.7" class="uf-dot" data-n="1" data-u="61064303"><title data-t="skip">93.596 Child Care Mandatory and Matching Funds of the Child Care and Development Fund: $61.1 M / $291.6 M (21%)</title></circle>
+      <circle cx="694.6" cy="116.5" r="16.1" class="uf-dot" data-n="1" data-u="57042541"><title data-t="skip">93.600 Head Start: $57.0 M / $72.7 M (78%)</title></circle>
+      <circle cx="697.5" cy="269.5" r="12.2" class="uf-dot" data-n="1" data-u="32396543"><title data-t="skip">93.560 Payments to Territories – Adults: $32.4 M / $116.0 M (28%)</title></circle>
+      <circle cx="715.1" cy="330.5" r="11.8" class="uf-dot" data-n="1" data-u="30583284"><title data-t="skip">93.575 Child Care and Development Block Grant: $30.6 M / $394.2 M (8%)</title></circle>
+      <circle cx="677.0" cy="174.6" r="11.7" class="uf-dot" data-n="1" data-u="29984951"><title data-t="skip">93.356 Head Start Disaster Recovery: $30.0 M / $50.6 M (59%)</title></circle>
+      <circle cx="659.4" cy="56.0" r="11.7" class="uf-dot" data-n="1" data-u="29794068"><title data-t="skip">93.569 Community Services Block Grant: $29.8 M / $30.3 M (98%)</title></circle>
+      <circle cx="674.0" cy="191.3" r="11.0" class="uf-dot" data-n="1" data-u="26652502"><title data-t="skip">84.367 Supporting Effective Instruction State Grants (formerly Improving Teacher Quality State Grants): $26.7 M / $49.6 M (54%)</title></circle>
+      <circle cx="668.2" cy="182.4" r="10.8" class="uf-dot" data-n="1" data-u="25609885"><title data-t="skip">93.959 Block Grants for Prevention and Treatment of Substance Abuse: $25.6 M / $45.2 M (57%)</title></circle>
+      <circle cx="682.8" cy="235.8" r="10.5" class="uf-dot" data-n="1" data-u="23989932"><title data-t="skip">84.048 Career and Technical Education -- Basic Grants to States: $24.0 M / $61.4 M (39%)</title></circle>
+      <circle cx="703.3" cy="304.1" r="10.1" class="uf-dot" data-n="1" data-u="22257120"><title data-t="skip">84.425 Education Stabilization Fund: $22.3 M / $135.1 M (16%)</title></circle>
+      <circle cx="706.3" cy="309.3" r="10.1" class="uf-dot" data-n="1" data-u="22159834"><title data-t="skip">84.027 Special Education Grants to States: $22.2 M / $150.0 M (15%)</title></circle>
+      <circle cx="662.3" cy="168.1" r="9.2" class="uf-dot" data-n="1" data-u="18587595"><title data-t="skip">84.424 Student Support and Academic Enrichment Program: $18.6 M / $30.3 M (61%)</title></circle>
+      <circle cx="685.8" cy="270.3" r="9.1" class="uf-dot" data-n="1" data-u="18054765"><title data-t="skip">93.563 Child Support Enforcement: $18.1 M / $65.3 M (28%)</title></circle>
+      <circle cx="638.9" cy="80.6" r="8.3" class="uf-dot" data-n="1" data-u="15174244"><title data-t="skip">93.568 Low-Income Home Energy Assistance: $15.2 M / $16.8 M (90%)</title></circle>
+      <circle cx="656.5" cy="215.2" r="7.5" class="uf-dot" data-n="1" data-u="12437678"><title data-t="skip">93.994 Maternal and Child Health Services Block Grant to the States: $12.4 M / $27.1 M (46%)</title></circle>
+      <circle cx="688.7" cy="310.4" r="6.8" class="uf-dot" data-n="1" data-u="9993247"><title data-t="skip">84.126 Rehabilitation Services Vocational Rehabilitation Grants to States: $10.0 M / $69.3 M (14%)</title></circle>
+      <circle cx="615.4" cy="51.3" r="6.5" class="uf-dot" data-n="1" data-u="9303469"><title data-t="skip">11.033 Middle Mile (Broadband) Grant Program: $9.3 M / $9.3 M (100%)</title></circle>
+      <circle cx="679.9" cy="307.1" r="6.5" class="uf-dot" data-n="1" data-u="9274474"><title data-t="skip">10.646 Summer Electronic Benefit Transfer Program for Children: $9.3 M / $59.8 M (15%)</title></circle>
+      <circle cx="624.2" cy="136.9" r="6.2" class="uf-dot" data-n="1" data-u="8442325"><title data-t="skip">11.441 Regional Fishery Management Councils: $8.4 M / $11.8 M (72%)</title></circle>
+      <circle cx="671.1" cy="299.7" r="6.2" class="uf-dot" data-n="1" data-u="8364498"><title data-t="skip">84.031 Higher Education Institutional Aid: $8.4 M / $46.6 M (18%)</title></circle>
+      <circle cx="609.6" cy="72.7" r="6.1" class="uf-dot" data-n="1" data-u="8162858"><title data-t="skip">10.752 Rural eConnectivity Pilot Program: $8.2 M / $8.8 M (93%)</title></circle>
+      <circle cx="635.9" cy="214.6" r="5.9" class="uf-dot" data-n="1" data-u="7553072"><title data-t="skip">93.958 Block Grants for Community Mental Health Services: $7.6 M / $16.4 M (46%)</title></circle>
+      <circle cx="653.5" cy="261.5" r="5.7" class="uf-dot" data-n="1" data-u="7031102"><title data-t="skip">93.045 Special Programs for the Aging, Title III, Part C, Nutrition Services: $7.0 M / $23.0 M (31%)</title></circle>
+      <circle cx="606.6" cy="137.8" r="5.3" class="uf-dot" data-n="1" data-u="6070156"><title data-t="skip">66.309 Surveys, Studies, Investigations, Training and Special Purpose Activities Relating to Environmental Justice: $6.1 M / $8.5 M (71%)</title></circle>
+      <circle cx="647.7" cy="263.2" r="5.2" class="uf-dot" data-n="1" data-u="5963883"><title data-t="skip">93.982 Mental Health Disaster Assistance and Emergency Mental Health: $6.0 M / $19.9 M (30%)</title></circle>
+      <circle cx="644.7" cy="256.8" r="5.2" class="uf-dot" data-n="1" data-u="5924928"><title data-t="skip">93.044 Special Programs for the Aging, Title III, Part B, Grants for Supportive Services and Senior Centers: $5.9 M / $18.5 M (32%)</title></circle>
+      <circle cx="594.9" cy="161.8" r="4.6" class="uf-dot" data-n="1" data-u="4639038"><title data-t="skip">93.667 Social Services Block Grant: $4.6 M / $7.3 M (63%)</title></circle>
+      <circle cx="650.6" cy="294.9" r="4.5" class="uf-dot" data-n="1" data-u="4402276"><title data-t="skip">20.106 Airport Improvement Program, Infrastructure Investment and Jobs Act Programs, and COVID-19 Airports Programs: $4.4 M / $22.5 M (20%)</title></circle>
+      <circle cx="592.0" cy="134.5" r="4.5" class="uf-dot" data-n="1" data-u="4368469"><title data-t="skip">10.868 Rural Energy for America Program: $4.4 M / $6.0 M (73%)</title></circle>
+      <circle cx="603.7" cy="193.4" r="4.4" class="uf-dot" data-n="1" data-u="4279611"><title data-t="skip">10.937 Partnerships for Climate-Smart Commodities: $4.3 M / $8.1 M (53%)</title></circle>
+      <circle cx="568.5" cy="51.6" r="4.3" class="uf-dot" data-n="1" data-u="4089066"><title data-t="skip">45.129 Promotion of the Humanities Federal/State Partnership: $4.1 M / $4.1 M (100%)</title></circle>
+      <circle cx="597.8" cy="189.2" r="4.3" class="uf-dot" data-n="1" data-u="4088222"><title data-t="skip">11.419 Coastal Zone Management Administration Awards: $4.1 M / $7.5 M (54%)</title></circle>
+      <circle cx="559.7" cy="51.3" r="4.2" class="uf-dot" data-n="1" data-u="3840000"><title data-t="skip">10.383 Fertilizer Product Expansion Program: $3.8 M / $3.8 M (100%)</title></circle>
+      <circle cx="600.8" cy="211.0" r="4.2" class="uf-dot" data-n="1" data-u="3791472"><title data-t="skip">10.382 Meat and Poultry Intermediary Lending Program: $3.8 M / $8.0 M (47%)</title></circle>
+      <circle cx="627.1" cy="265.0" r="4.0" class="uf-dot" data-n="1" data-u="3549364"><title data-t="skip">47.076 STEM Education (formerly Education and Human Resources): $3.5 M / $12.1 M (29%)</title></circle>
+      <circle cx="633.0" cy="283.4" r="4.0" class="uf-dot" data-n="1" data-u="3420315"><title data-t="skip">93.788 Opioid STR: $3.4 M / $14.7 M (23%)</title></circle>
+      <circle cx="571.5" cy="135.5" r="3.7" class="uf-dot" data-n="1" data-u="2969377"><title data-t="skip">84.365 English Language Acquisition State Grants: $3.0 M / $4.1 M (72%)</title></circle>
+      <circle cx="641.8" cy="305.5" r="3.7" class="uf-dot" data-n="1" data-u="2917669"><title data-t="skip">17.225 Unemployment Insurance: $2.9 M / $18.2 M (16%)</title></circle>
+      <circle cx="518.7" cy="51.3" r="3.4" class="uf-dot" data-n="1" data-u="2598848"><title data-t="skip">11.805 MBDA Business Center Program: $2.6 M / $2.6 M (100%)</title></circle>
+      <circle cx="577.3" cy="181.8" r="3.4" class="uf-dot" data-n="1" data-u="2578964"><title data-t="skip">17.264 National Farmworker Jobs Program: $2.6 M / $4.5 M (57%)</title></circle>
+      <circle cx="618.4" cy="272.3" r="3.4" class="uf-dot" data-n="1" data-u="2538686"><title data-t="skip">97.042 Emergency Management Performance Grants: $2.5 M / $9.4 M (27%)</title></circle>
+      <circle cx="548.0" cy="139.5" r="3.3" class="uf-dot" data-n="1" data-u="2406165"><title data-t="skip">84.173 Special Education Preschool Grants: $2.4 M / $3.4 M (71%)</title></circle>
+      <circle cx="533.4" cy="119.2" r="3.2" class="uf-dot" data-n="1" data-u="2245529"><title data-t="skip">11.454 Unallied Projects: $2.2 M / $2.9 M (78%)</title></circle>
+      <circle cx="586.1" cy="217.1" r="3.2" class="uf-dot" data-n="1" data-u="2229890"><title data-t="skip">16.710 Public Safety Partnership and Community Policing Grants: $2.2 M / $4.9 M (45%)</title></circle>
+      <circle cx="612.5" cy="280.6" r="3.1" class="uf-dot" data-n="1" data-u="2139610"><title data-t="skip">16.034 Coronavirus Emergency Supplemental Funding Program: $2.1 M / $8.8 M (24%)</title></circle>
+      <circle cx="539.2" cy="141.7" r="3.1" class="uf-dot" data-n="1" data-u="2130834"><title data-t="skip">93.645 Stephanie Tubbs Jones Child Welfare Services Program: $2.1 M / $3.0 M (70%)</title></circle>
+      <circle cx="542.1" cy="150.0" r="3.1" class="uf-dot" data-n="1" data-u="2091343"><title data-t="skip">84.196 Education for Homeless Children and Youth: $2.1 M / $3.1 M (67%)</title></circle>
+      <circle cx="556.8" cy="185.4" r="3.0" class="uf-dot" data-n="1" data-u="2032755"><title data-t="skip">11.417 Sea Grant Support: $2.0 M / $3.6 M (56%)</title></circle>
+      <circle cx="665.2" cy="334.0" r="3.0" class="uf-dot" data-n="1" data-u="2015117"><title data-t="skip">14.231 Emergency Solutions Grant Program: $2.0 M / $30.5 M (7%)</title></circle>
+      <circle cx="574.4" cy="213.6" r="3.0" class="uf-dot" data-n="1" data-u="1946796"><title data-t="skip">93.052 National Family Caregiver Support, Title III, Part E: $1.9 M / $4.2 M (46%)</title></circle>
+      <circle cx="486.5" cy="51.3" r="3.0" class="uf-dot" data-n="1" data-u="1946475"><title data-t="skip">11.611 Manufacturing Extension Partnership: $1.9 M / $1.9 M (100%)</title></circle>
+      <circle cx="474.7" cy="51.3" r="2.9" class="uf-dot" data-n="1" data-u="1859569"><title data-t="skip">11.034 MBDA Capital Readiness Program: $1.9 M / $1.9 M (100%)</title></circle>
+      <circle cx="589.0" cy="259.7" r="2.9" class="uf-dot" data-n="1" data-u="1852437"><title data-t="skip">97.067 Homeland Security Grant Program: $1.9 M / $5.9 M (31%)</title></circle>
+      <circle cx="504.0" cy="131.8" r="2.8" class="uf-dot" data-n="1" data-u="1734049"><title data-t="skip">66.801 Hazardous Waste Management State Program Support: $1.7 M / $2.4 M (73%)</title></circle>
+      <circle cx="621.3" cy="300.7" r="2.8" class="uf-dot" data-n="1" data-u="1725111"><title data-t="skip">11.022 Bipartisan Budget Act of 2018: $1.7 M / $9.8 M (18%)</title></circle>
+      <circle cx="468.9" cy="51.3" r="2.8" class="uf-dot" data-n="1" data-u="1705667"><title data-t="skip">20.271 Emergency Relief (ER) Program: $1.7 M / $1.7 M (100%)</title></circle>
+      <circle cx="515.8" cy="156.5" r="2.8" class="uf-dot" data-n="1" data-u="1666769"><title data-t="skip">93.775 State Medicaid Fraud Control Units: $1.7 M / $2.6 M (65%)</title></circle>
+      <circle cx="463.0" cy="51.3" r="2.8" class="uf-dot" data-n="1" data-u="1657416"><title data-t="skip">97.012 Boating Safety Financial Assistance: $1.7 M / $1.7 M (100%)</title></circle>
+      <circle cx="507.0" cy="151.3" r="2.7" class="uf-dot" data-n="1" data-u="1593144"><title data-t="skip">93.991 Preventive Health and Health Services Block Grant: $1.6 M / $2.4 M (67%)</title></circle>
+      <circle cx="445.4" cy="51.3" r="2.6" class="uf-dot" data-n="1" data-u="1473091"><title data-t="skip">11.028 Connecting Minority Communities Pilot Program: $1.5 M / $1.5 M (100%)</title></circle>
+      <circle cx="448.4" cy="66.7" r="2.5" class="uf-dot" data-n="1" data-u="1410686"><title data-t="skip">11.420 Coastal Zone Management Estuarine Research Reserves: $1.4 M / $1.5 M (95%)</title></circle>
+      <circle cx="442.5" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="1394860"><title data-t="skip">12.420 Military Medical Research and Development: $1.4 M / $1.4 M (100%)</title></circle>
+      <circle cx="553.9" cy="242.6" r="2.5" class="uf-dot" data-n="1" data-u="1338249"><title data-t="skip">93.053 Nutrition Services Incentive Program: $1.3 M / $3.6 M (37%)</title></circle>
+      <circle cx="527.5" cy="216.1" r="2.5" class="uf-dot" data-n="1" data-u="1273009"><title data-t="skip">17.277 WIOA National Dislocated Worker Grants / WIA National Emergency Grants: $1.3 M / $2.8 M (46%)</title></circle>
+      <circle cx="630.1" cy="324.2" r="2.5" class="uf-dot" data-n="1" data-u="1250417"><title data-t="skip">14.241 Housing Opportunities for Persons with AIDS: $1.3 M / $12.7 M (10%)</title></circle>
+      <circle cx="439.6" cy="93.6" r="2.5" class="uf-dot" data-n="1" data-u="1180262"><title data-t="skip">93.235 Title V State Sexual Risk Avoidance Education (Title V State SRAE) Program: $1.2 M / $1.4 M (86%)</title></circle>
+      <circle cx="545.1" cy="247.0" r="2.5" class="uf-dot" data-n="1" data-u="1174341"><title data-t="skip">93.630 Developmental Disabilities Basic Support and Advocacy Grants: $1.2 M / $3.3 M (35%)</title></circle>
+      <circle cx="524.6" cy="226.8" r="2.5" class="uf-dot" data-n="1" data-u="1155513"><title data-t="skip">93.674 John H. Chafee Foster Care Program for Successful Transition to Adulthood: $1.2 M / $2.8 M (42%)</title></circle>
+      <circle cx="422.0" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="1140410"><title data-t="skip">66.605 Performance Partnership Grants: $1.1 M / $1.1 M (100%)</title></circle>
+      <circle cx="492.3" cy="182.8" r="2.5" class="uf-dot" data-n="1" data-u="1131041"><title data-t="skip">16.045 Community-Based Violence Intervention and Prevention Initiative: $1.1 M / $2.0 M (57%)</title></circle>
+      <circle cx="465.9" cy="149.0" r="2.5" class="uf-dot" data-n="1" data-u="1124834"><title data-t="skip">11.467 Meteorologic and Hydrologic Modernization Development: $1.1 M / $1.7 M (68%)</title></circle>
+      <circle cx="419.1" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="1111266"><title data-t="skip">97.044 Assistance to Firefighters Grant: $1.1 M / $1.1 M (100%)</title></circle>
+      <circle cx="565.6" cy="270.0" r="2.5" class="uf-dot" data-n="1" data-u="1107470"><title data-t="skip">93.297 Teenage Pregnancy Prevention Program: $1.1 M / $4.0 M (28%)</title></circle>
+      <circle cx="430.8" cy="97.3" r="2.5" class="uf-dot" data-n="1" data-u="1021901"><title data-t="skip">11.463 Habitat Conservation: $1.0 M / $1.2 M (85%)</title></circle>
+      <circle cx="509.9" cy="232.9" r="2.5" class="uf-dot" data-n="1" data-u="988591"><title data-t="skip">93.556 MaryLee Allen Promoting Safe and Stable Families Program: $988,591 / $2.5 M (40%)</title></circle>
+      <circle cx="410.3" cy="72.8" r="2.5" class="uf-dot" data-n="1" data-u="955497"><title data-t="skip">66.312 Environmental Justice Government-to-Government (EJG2G) Program: $955,497 / $1.0 M (93%)</title></circle>
+      <circle cx="407.3" cy="74.9" r="2.5" class="uf-dot" data-n="1" data-u="921971"><title data-t="skip">66.306 Environmental Justice Collaborative Problem-Solving Cooperative Agreement Program: $921,971 / $1.0 M (92%)</title></circle>
+      <circle cx="416.1" cy="99.6" r="2.5" class="uf-dot" data-n="1" data-u="893438"><title data-t="skip">11.482 Coral Reef Conservation Program: $893,438 / $1.1 M (84%)</title></circle>
+      <circle cx="580.2" cy="295.4" r="2.5" class="uf-dot" data-n="1" data-u="878968"><title data-t="skip">84.369 Grants for State Assessments and Related Activities: $878,968 / $4.5 M (19%)</title></circle>
+      <circle cx="404.4" cy="81.2" r="2.5" class="uf-dot" data-n="1" data-u="877581"><title data-t="skip">93.432 ACL Centers for Independent Living: $877,581 / $973,814 (90%)</title></circle>
+      <circle cx="501.1" cy="230.7" r="2.5" class="uf-dot" data-n="1" data-u="862528"><title data-t="skip">20.218 Motor Carrier Safety Assistance: $862,528 / $2.1 M (41%)</title></circle>
+      <circle cx="471.8" cy="206.3" r="2.5" class="uf-dot" data-n="1" data-u="853574"><title data-t="skip">93.150 Projects for Assistance in Transition from Homelessness (PATH): $853,574 / $1.7 M (49%)</title></circle>
+      <circle cx="457.2" cy="195.9" r="2.5" class="uf-dot" data-n="1" data-u="806049"><title data-t="skip">12.002 Procurement Technical Assistance For Business Firms: $806,049 / $1.5 M (52%)</title></circle>
+      <circle cx="562.7" cy="292.5" r="2.5" class="uf-dot" data-n="1" data-u="795200"><title data-t="skip">94.011 AmeriCorps Seniors Foster Grandparent Program (FGP) 94.011: $795,200 / $3.9 M (20%)</title></circle>
+      <circle cx="454.2" cy="198.9" r="2.5" class="uf-dot" data-n="1" data-u="770743"><title data-t="skip">66.432 State Public Water System Supervision: $770,743 / $1.5 M (51%)</title></circle>
+      <circle cx="550.9" cy="293.1" r="2.5" class="uf-dot" data-n="1" data-u="718138"><title data-t="skip">66.039 Diesel Emission Reduction Act (DERA) National Grants: $718,138 / $3.6 M (20%)</title></circle>
+      <circle cx="395.6" cy="134.7" r="2.5" class="uf-dot" data-n="1" data-u="683595"><title data-t="skip">17.235 Senior Community Service Employment Program: $683,595 / $943,595 (72%)</title></circle>
+      <circle cx="339.9" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="658873"><title data-t="skip">12.630 Basic, Applied, and Advanced Research in Science and Engineering: $658,873 / $658,873 (100%)</title></circle>
+      <circle cx="583.2" cy="315.2" r="2.5" class="uf-dot" data-n="1" data-u="605204"><title data-t="skip">93.671 Family Violence Prevention and Services/Domestic Violence Shelter and Supportive Services: $605,204 / $4.7 M (13%)</title></circle>
+      <circle cx="331.1" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="601422"><title data-t="skip">11.802 MBDA Specialty Center Program: $601,422 / $601,422 (100%)</title></circle>
+      <circle cx="328.2" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="600000"><title data-t="skip">12.800 Air Force Defense Research Sciences Program: $600,000 / $600,000 (100%)</title></circle>
+      <circle cx="249.1" cy="51.3" r="2.5" class="uf-dot" data-n="2" data-u="600000"><title data-t="skip">11.460 Special Oceanic and Atmospheric Projects: $300,000 / $300,000 (100%); 66.818 Brownfields Multipurpose, Assessment, Revolving Loan Fund, and Cleanup Cooperative Agreements: $300,000 / $300,000 (100%)</title></circle>
+      <circle cx="495.3" cy="266.4" r="2.5" class="uf-dot" data-n="1" data-u="587605"><title data-t="skip">47.049 Mathematical and Physical Sciences: $587,605 / $2.0 M (29%)</title></circle>
+      <circle cx="427.8" cy="212.4" r="2.5" class="uf-dot" data-n="1" data-u="561316"><title data-t="skip">93.623 Basic Center Grant: $561,316 / $1.2 M (47%)</title></circle>
+      <circle cx="480.6" cy="263.8" r="2.5" class="uf-dot" data-n="1" data-u="556105"><title data-t="skip">47.084 Technology, Innovation, and Partnerships: $556,105 / $1.9 M (30%)</title></circle>
+      <circle cx="366.3" cy="138.9" r="2.5" class="uf-dot" data-n="1" data-u="543433"><title data-t="skip">84.013 Title I State Agency Program for Neglected and Delinquent Children and Youth: $543,433 / $764,590 (71%)</title></circle>
+      <circle cx="319.4" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="539342"><title data-t="skip">11.032 State Digital Equity Planning and Capacity Grant: $539,342 / $539,342 (100%)</title></circle>
+      <circle cx="436.6" cy="236.5" r="2.5" class="uf-dot" data-n="1" data-u="523872"><title data-t="skip">66.509 Science To Achieve Results (STAR) Research Program: $523,872 / $1.3 M (39%)</title></circle>
+      <circle cx="316.5" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="512828"><title data-t="skip">11.307 Economic Adjustment Assistance: $512,828 / $512,828 (100%)</title></circle>
+      <circle cx="451.3" cy="251.8" r="2.5" class="uf-dot" data-n="1" data-u="504894"><title data-t="skip">10.766 Community Facilities Loans and Grants: $504,894 / $1.5 M (34%)</title></circle>
+      <circle cx="313.5" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="500000"><title data-t="skip">45.169 Promotion of the Humanities Office of Digital Humanities: $500,000 / $500,000 (100%)</title></circle>
+      <circle cx="512.8" cy="294.8" r="2.5" class="uf-dot" data-n="1" data-u="489122"><title data-t="skip">93.276 Drug-Free Communities Support Program Grants: $489,122 / $2.5 M (20%)</title></circle>
+      <circle cx="363.4" cy="156.7" r="2.5" class="uf-dot" data-n="1" data-u="488678"><title data-t="skip">93.925 Scholarships for Health Professions Students from Disadvantaged Backgrounds: $488,678 / $749,536 (65%)</title></circle>
+      <circle cx="301.8" cy="52.1" r="2.5" class="uf-dot" data-n="1" data-u="473775"><title data-t="skip">16.736 Transitional Housing Assistance for Victims of Domestic Violence, Dating Violence, Stalking, or Sexual Assault: $473,775 / $475,000 (100%)</title></circle>
+      <circle cx="298.9" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="460000"><title data-t="skip">20.205 Highway Planning and Construction: $460,000 / $460,000 (100%)</title></circle>
+      <circle cx="530.4" cy="305.3" r="2.5" class="uf-dot" data-n="1" data-u="457342"><title data-t="skip">14.267 Continuum of Care Program: $457,342 / $2.8 M (16%)</title></circle>
+      <circle cx="293.0" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="426918"><title data-t="skip">93.092 Affordable Care Act (ACA) Personal Responsibility Education Program: $426,918 / $426,918 (100%)</title></circle>
+      <circle cx="536.3" cy="311.0" r="2.5" class="uf-dot" data-n="1" data-u="425824"><title data-t="skip">84.120 Minority Science and Engineering Improvement: $425,824 / $3.0 M (14%)</title></circle>
+      <circle cx="386.8" cy="210.1" r="2.5" class="uf-dot" data-n="1" data-u="424119"><title data-t="skip">93.586 State Court Improvement Program: $424,119 / $892,020 (48%)</title></circle>
+      <circle cx="354.6" cy="179.6" r="2.5" class="uf-dot" data-n="1" data-u="422066"><title data-t="skip">66.456 National Estuary Program: $422,066 / $732,500 (58%)</title></circle>
+      <circle cx="372.2" cy="202.7" r="2.5" class="uf-dot" data-n="1" data-u="420000"><title data-t="skip">16.753 Congressionally Recommended Awards: $420,000 / $840,000 (50%)</title></circle>
+      <circle cx="281.3" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="410375"><title data-t="skip">12.431 Basic Scientific Research: $410,375 / $410,375 (100%)</title></circle>
+      <circle cx="334.1" cy="156.3" r="2.5" class="uf-dot" data-n="1" data-u="398957"><title data-t="skip">93.369 ACL Independent Living State Grants: $398,957 / $610,700 (65%)</title></circle>
+      <circle cx="498.2" cy="297.9" r="2.5" class="uf-dot" data-n="1" data-u="389457"><title data-t="skip">47.074 Biological Sciences: $389,457 / $2.1 M (19%)</title></circle>
+      <circle cx="521.6" cy="310.0" r="2.5" class="uf-dot" data-n="1" data-u="380256"><title data-t="skip">84.181 Special Education-Grants for Infants and Families: $380,256 / $2.6 M (15%)</title></circle>
+      <circle cx="392.7" cy="231.1" r="2.5" class="uf-dot" data-n="1" data-u="374171"><title data-t="skip">47.050 Geosciences: $374,171 / $921,436 (41%)</title></circle>
+      <circle cx="401.5" cy="236.8" r="2.5" class="uf-dot" data-n="1" data-u="371777"><title data-t="skip">47.041 Engineering: $371,777 / $960,239 (39%)</title></circle>
+      <circle cx="290.1" cy="89.6" r="2.5" class="uf-dot" data-n="1" data-u="369822"><title data-t="skip">47.075 Social, Behavioral, and Economic Sciences: $369,822 / $423,417 (87%)</title></circle>
+      <circle cx="357.5" cy="205.4" r="2.5" class="uf-dot" data-n="1" data-u="366708"><title data-t="skip">10.352 Value-Added Producer Grants: $366,708 / $746,836 (49%)</title></circle>
+      <circle cx="483.5" cy="296.1" r="2.5" class="uf-dot" data-n="1" data-u="365352"><title data-t="skip">93.919 Cooperative Agreements for State-Based Comprehensive Breast and Cervical Cancer Early Detection Programs: $365,352 / $1.9 M (19%)</title></circle>
+      <circle cx="263.7" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="361890"><title data-t="skip">12.902 Information Security Grants: $361,890 / $361,890 (100%)</title></circle>
+      <circle cx="477.7" cy="298.5" r="2.5" class="uf-dot" data-n="1" data-u="342149"><title data-t="skip">10.568 Emergency Food Assistance Program (Administrative Costs): $342,149 / $1.9 M (18%)</title></circle>
+      <circle cx="424.9" cy="266.3" r="2.5" class="uf-dot" data-n="1" data-u="331701"><title data-t="skip">94.003 AmeriCorps State Commissions Support Grant: $331,701 / $1.1 M (29%)</title></circle>
+      <circle cx="269.6" cy="86.1" r="2.5" class="uf-dot" data-n="1" data-u="327309"><title data-t="skip">45.149 Promotion of the Humanities Division of Preservation and Access: $327,309 / $369,793 (89%)</title></circle>
+      <circle cx="284.2" cy="125.4" r="2.5" class="uf-dot" data-n="1" data-u="315718"><title data-t="skip">66.454 Water Quality Management Planning: $315,718 / $418,000 (76%)</title></circle>
+      <circle cx="260.8" cy="90.4" r="2.5" class="uf-dot" data-n="1" data-u="304840"><title data-t="skip">16.888 Consolidated And Technical Assistance Grant Program to Address Children and Youth Experiencing Domestic and Sexual Violence and Engage Men and Boys as Allies: $304,840 / $350,000 (87%)</title></circle>
+      <circle cx="304.7" cy="168.6" r="2.5" class="uf-dot" data-n="1" data-u="300321"><title data-t="skip">93.434 Every Student Succeeds Act/Preschool Development Grants: $300,321 / $490,451 (61%)</title></circle>
+      <circle cx="237.3" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="297694"><title data-t="skip">93.918 Grants to Provide Outpatient Early Intervention Services with Respect to HIV Disease: $297,694 / $297,694 (100%)</title></circle>
+      <circle cx="266.6" cy="108.3" r="2.5" class="uf-dot" data-n="1" data-u="294573"><title data-t="skip">16.735 PREA Program: Strategic Support for PREA Implementation: $294,573 / $362,945 (81%)</title></circle>
+      <circle cx="234.4" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="290750"><title data-t="skip">45.164 Promotion of the Humanities Public Programs: $290,750 / $290,750 (100%)</title></circle>
+      <circle cx="228.5" cy="52.7" r="2.5" class="uf-dot" data-n="1" data-u="275666"><title data-t="skip">10.950 Agricultural Statistics Reports: $275,666 / $276,905 (100%)</title></circle>
+      <circle cx="378.0" cy="255.5" r="2.5" class="uf-dot" data-n="1" data-u="275348"><title data-t="skip">93.464 ACL Assistive Technology: $275,348 / $846,360 (33%)</title></circle>
+      <circle cx="460.1" cy="304.3" r="2.5" class="uf-dot" data-n="1" data-u="270002"><title data-t="skip">10.170 Specialty Crop Block Grant Program - Farm Bill: $270,002 / $1.6 M (16%)</title></circle>
+      <circle cx="345.8" cy="234.7" r="2.5" class="uf-dot" data-n="1" data-u="265876"><title data-t="skip">93.042 Special Programs for the Aging, Title VII, Chapter 2, Long Term Care Ombudsman Services for Older Individuals: $265,876 / $674,356 (39%)</title></circle>
+      <circle cx="231.5" cy="85.7" r="2.5" class="uf-dot" data-n="1" data-u="250848"><title data-t="skip">93.591 Family Violence Prevention and Services/State Domestic Violence Coalitions: $250,848 / $283,036 (89%)</title></circle>
+      <circle cx="225.6" cy="82.4" r="2.5" class="uf-dot" data-n="1" data-u="231439"><title data-t="skip">11.999 Marine Debris Program: $231,439 / $257,970 (90%)</title></circle>
+      <circle cx="413.2" cy="288.8" r="2.5" class="uf-dot" data-n="1" data-u="224692"><title data-t="skip">10.175 Farmers Market and Local Food Promotion Program: $224,692 / $1.0 M (22%)</title></circle>
+      <circle cx="213.9" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="217516"><title data-t="skip">16.593 Residential Substance Abuse Treatment for State Prisoners: $217,516 / $217,516 (100%)</title></circle>
+      <circle cx="375.1" cy="279.8" r="2.5" class="uf-dot" data-n="1" data-u="206625"><title data-t="skip">93.310 Trans-NIH Research Support: $206,625 / $842,802 (25%)</title></circle>
+      <circle cx="433.7" cy="303.6" r="2.5" class="uf-dot" data-n="1" data-u="206547"><title data-t="skip">94.016 AmeriCorps Seniors Senior Companion Program (SCP) 94.016: $206,547 / $1.2 M (17%)</title></circle>
+      <circle cx="389.7" cy="286.1" r="2.5" class="uf-dot" data-n="1" data-u="203825"><title data-t="skip">93.060 Sexual Risk Avoidance Education: $203,825 / $909,088 (22%)</title></circle>
+      <circle cx="342.8" cy="266.3" r="2.5" class="uf-dot" data-n="1" data-u="194053"><title data-t="skip">10.351 Rural Business Development Grant: $194,053 / $669,802 (29%)</title></circle>
+      <circle cx="489.4" cy="324.8" r="2.5" class="uf-dot" data-n="1" data-u="189826"><title data-t="skip">16.754 Harold Rogers Prescription Drug Monitoring Program: $189,826 / $2.0 M (10%)</title></circle>
+      <circle cx="322.3" cy="265.3" r="2.5" class="uf-dot" data-n="1" data-u="164309"><title data-t="skip">93.043 Special Programs for the Aging, Title III, Part D, Disease Prevention and Health Promotion Services: $164,309 / $560,546 (29%)</title></circle>
+      <circle cx="307.7" cy="255.6" r="2.5" class="uf-dot" data-n="1" data-u="159872"><title data-t="skip">93.396 Cancer Biology Research: $159,872 / $491,916 (32%)</title></circle>
+      <circle cx="369.2" cy="293.5" r="2.5" class="uf-dot" data-n="1" data-u="159861"><title data-t="skip">66.511 Office of Research and Development Consolidated Research/Training/Fellowships: $159,861 / $800,000 (20%)</title></circle>
+      <circle cx="178.7" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="154000"><title data-t="skip">16.576 Crime Victim Compensation: $154,000 / $154,000 (100%)</title></circle>
+      <circle cx="278.4" cy="240.0" r="2.5" class="uf-dot" data-n="1" data-u="151664"><title data-t="skip">10.912 Environmental Quality Incentives Program: $151,664 / $402,763 (38%)</title></circle>
+      <circle cx="310.6" cy="262.1" r="2.5" class="uf-dot" data-n="1" data-u="151239"><title data-t="skip">47.083 Integrative Activities: $151,239 / $498,405 (30%)</title></circle>
+      <circle cx="348.7" cy="291.2" r="2.5" class="uf-dot" data-n="1" data-u="149572"><title data-t="skip">93.242 Mental Health Research Grants: $149,572 / $721,228 (21%)</title></circle>
+      <circle cx="222.7" cy="172.3" r="2.5" class="uf-dot" data-n="1" data-u="148940"><title data-t="skip">16.742 Paul Coverdell Forensic Sciences Improvement Grant Program: $148,940 / $248,149 (60%)</title></circle>
+      <circle cx="351.6" cy="292.8" r="2.5" class="uf-dot" data-n="1" data-u="147332"><title data-t="skip">94.008 AmeriCorps Commission Investment Fund 94.008: $147,332 / $728,396 (20%)</title></circle>
+      <circle cx="257.9" cy="224.9" r="2.5" class="uf-dot" data-n="1" data-u="145062"><title data-t="skip">59.044 Veterans Outreach Program: $145,062 / $340,000 (43%)</title></circle>
+      <circle cx="169.9" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="142500"><title data-t="skip">45.160 Promotion of the Humanities Fellowships and Stipends: $142,500 / $142,500 (100%)</title></circle>
+      <circle cx="184.6" cy="136.3" r="2.5" class="uf-dot" data-n="1" data-u="137860"><title data-t="skip">93.590 Community-Based Child Abuse Prevention Grants: $137,860 / $191,676 (72%)</title></circle>
+      <circle cx="360.4" cy="298.4" r="2.5" class="uf-dot" data-n="1" data-u="137535"><title data-t="skip">93.669 Child Abuse and Neglect State Grants: $137,535 / $749,211 (18%)</title></circle>
+      <circle cx="398.5" cy="310.0" r="2.5" class="uf-dot" data-n="1" data-u="137231"><title data-t="skip">43.008 Office of Stem Engagement (OSTEM): $137,231 / $944,845 (15%)</title></circle>
+      <circle cx="211.0" cy="163.9" r="2.5" class="uf-dot" data-n="1" data-u="133524"><title data-t="skip">17.801 Jobs for Veterans State Grants: $133,524 / $212,580 (63%)</title></circle>
+      <circle cx="287.2" cy="259.7" r="2.5" class="uf-dot" data-n="1" data-u="131538"><title data-t="skip">10.162 Inspection Grading and Standardization: $131,538 / $422,000 (31%)</title></circle>
+      <circle cx="337.0" cy="293.4" r="2.5" class="uf-dot" data-n="1" data-u="126949"><title data-t="skip">93.859 Biomedical Research and Research Training: $126,949 / $634,014 (20%)</title></circle>
+      <circle cx="219.8" cy="196.5" r="2.5" class="uf-dot" data-n="1" data-u="121234"><title data-t="skip">20.527 Public Transportation Emergency Relief Program: $121,234 / $233,000 (52%)</title></circle>
+      <circle cx="272.5" cy="255.4" r="2.5" class="uf-dot" data-n="1" data-u="120677"><title data-t="skip">93.395 Cancer Treatment Research: $120,677 / $370,325 (33%)</title></circle>
+      <circle cx="296.0" cy="280.0" r="2.5" class="uf-dot" data-n="1" data-u="104783"><title data-t="skip">93.592 Family Violence Prevention and Services/Discretionary: $104,783 / $428,570 (24%)</title></circle>
+      <circle cx="194.8" cy="200.2" r="2.5" class="uf-dot" data-n="1" data-u="101588"><title data-t="skip">66.815 Brownfields Job Training Cooperative Agreements: $101,588 / $200,000 (51%)</title></circle>
+      <circle cx="149.4" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="98693"><title data-t="skip">11.017 Ocean Acidification Program (OAP): $98,693 / $98,693 (100%)</title></circle>
+      <circle cx="275.4" cy="278.2" r="2.5" class="uf-dot" data-n="1" data-u="96528"><title data-t="skip">47.070 Computer and Information Science and Engineering: $96,528 / $385,375 (25%)</title></circle>
+      <circle cx="175.8" cy="161.4" r="2.5" class="uf-dot" data-n="1" data-u="95907"><title data-t="skip">17.502 Occupational Safety and Health Susan Harwood Training Grants: $95,907 / $150,699 (64%)</title></circle>
+      <circle cx="383.9" cy="321.7" r="2.5" class="uf-dot" data-n="1" data-u="92980"><title data-t="skip">16.812 Second Chance Act Reentry Initiative: $92,980 / $872,553 (11%)</title></circle>
+      <circle cx="205.1" cy="217.5" r="2.5" class="uf-dot" data-n="1" data-u="91875"><title data-t="skip">93.599 Chafee Education and Training Vouchers Program (ETV): $91,875 / $203,764 (45%)</title></circle>
+      <circle cx="380.9" cy="321.8" r="2.5" class="uf-dot" data-n="1" data-u="91391"><title data-t="skip">16.017 Sexual Assault Services Formula Program: $91,391 / $858,652 (11%)</title></circle>
+      <circle cx="187.5" cy="214.6" r="2.5" class="uf-dot" data-n="1" data-u="90213"><title data-t="skip">84.240 Program of Protection and Advocacy of Individual Rights: $90,213 / $195,895 (46%)</title></circle>
+      <circle cx="249.1" cy="265.7" r="2.5" class="uf-dot" data-n="1" data-u="87500"><title data-t="skip">17.285 Registered Apprenticeship: $87,500 / $300,000 (29%)</title></circle>
+      <circle cx="249.1" cy="267.3" r="2.5" class="uf-dot" data-n="1" data-u="85914"><title data-t="skip">59.043 Women's Business Ownership Assistance: $85,914 / $300,000 (29%)</title></circle>
+      <circle cx="208.0" cy="234.7" r="2.5" class="uf-dot" data-n="1" data-u="81176"><title data-t="skip">10.025 Animal Disease and Animal Care: $81,176 / $205,954 (39%)</title></circle>
+      <circle cx="194.8" cy="239.7" r="2.5" class="uf-dot" data-n="1" data-u="75545"><title data-t="skip">93.211 Telehealth Programs: $75,545 / $200,000 (38%)</title></circle>
+      <circle cx="325.3" cy="318.3" r="2.5" class="uf-dot" data-n="1" data-u="69251"><title data-t="skip">93.853 Extramural Research Programs in the Neurosciences and Neurological Disorders: $69,251 / $587,125 (12%)</title></circle>
+      <circle cx="126.0" cy="68.1" r="2.5" class="uf-dot" data-n="1" data-u="62033"><title data-t="skip">93.041 Special Programs for the Aging, Title VII, Chapter 3, Programs for Prevention of Elder Abuse, Neglect, and Exploitation: $62,033 / $65,684 (94%)</title></circle>
+      <circle cx="199.2" cy="260.5" r="2.5" class="uf-dot" data-n="1" data-u="62025"><title data-t="skip">20.237 Motor Carrier Safety Assistance High Priority Activities Grants and Cooperative Agreements: $62,025 / $200,694 (31%)</title></circle>
+      <circle cx="143.5" cy="189.8" r="2.5" class="uf-dot" data-n="1" data-u="48985"><title data-t="skip">59.058 Federal and State Technology Partnership Program: $48,985 / $90,298 (54%)</title></circle>
+      <circle cx="181.6" cy="265.6" r="2.5" class="uf-dot" data-n="1" data-u="46164"><title data-t="skip">93.597 Grants to States for Access and Visitation Programs: $46,164 / $158,146 (29%)</title></circle>
+      <circle cx="172.9" cy="257.0" r="2.5" class="uf-dot" data-n="1" data-u="46134"><title data-t="skip">97.023 Community Assistance Program State Support Services Element (CAP-SSSE): $46,134 / $143,987 (32%)</title></circle>
+      <circle cx="108.4" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="42014"><title data-t="skip">14.896 Family Self-Sufficiency Program: $42,014 / $42,014 (100%)</title></circle>
+      <circle cx="105.4" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="42000"><title data-t="skip">97.039 Hazard Mitigation Grant: $42,000 / $42,000 (100%)</title></circle>
+      <circle cx="128.9" cy="163.3" r="2.5" class="uf-dot" data-n="1" data-u="41462"><title data-t="skip">93.866 Aging Research: $41,462 / $65,798 (63%)</title></circle>
+      <circle cx="102.5" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="40303"><title data-t="skip">43.009 Mission Support: $40,303 / $40,303 (100%)</title></circle>
+      <circle cx="216.8" cy="300.9" r="2.5" class="uf-dot" data-n="1" data-u="39505"><title data-t="skip">10.902 Soil and Water Conservation: $39,505 / $225,000 (18%)</title></circle>
+      <circle cx="140.6" cy="223.8" r="2.5" class="uf-dot" data-n="1" data-u="36822"><title data-t="skip">43.001 Science: $36,822 / $85,625 (43%)</title></circle>
+      <circle cx="240.3" cy="318.0" r="2.5" class="uf-dot" data-n="1" data-u="35685"><title data-t="skip">16.525 Grants to Reduce Domestic Violence, Dating Violence, Sexual Assault, and Stalking on Campus: $35,685 / $299,962 (12%)</title></circle>
+      <circle cx="146.5" cy="243.4" r="2.5" class="uf-dot" data-n="1" data-u="35257"><title data-t="skip">17.005 Compensation and Working Conditions: $35,257 / $96,500 (37%)</title></circle>
+      <circle cx="249.1" cy="320.2" r="2.5" class="uf-dot" data-n="1" data-u="33489"><title data-t="skip">10.935 Urban Agriculture and Innovative Production Grants Program (UAIP): $33,489 / $300,000 (11%)</title></circle>
+      <circle cx="155.3" cy="275.2" r="2.5" class="uf-dot" data-n="1" data-u="33432"><title data-t="skip">93.243 Substance Abuse and Mental Health Services Projects of Regional and National Significance: $33,432 / $128,394 (26%)</title></circle>
+      <circle cx="120.1" cy="178.5" r="2.5" class="uf-dot" data-n="1" data-u="32277"><title data-t="skip">17.271 Work Opportunity Tax Credit Program (WOTC): $32,277 / $55,661 (58%)</title></circle>
+      <circle cx="152.3" cy="257.6" r="2.5" class="uf-dot" data-n="1" data-u="31848"><title data-t="skip">66.951 Environmental Education Grants Program: $31,848 / $100,000 (32%)</title></circle>
+      <circle cx="99.6" cy="117.1" r="2.5" class="uf-dot" data-n="1" data-u="31300"><title data-t="skip">10.181 Pandemic Relief Activities: Farm and Food Worker Relief Grant Program: $31,300 / $40,000 (78%)</title></circle>
+      <circle cx="96.7" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="30000"><title data-t="skip">66.604 Environmental Justice Small Grant Program: $30,000 / $30,000 (100%)</title></circle>
+      <circle cx="93.7" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="28216"><title data-t="skip">93.777 State Survey and Certification of Health Care Providers and Suppliers (Title XVIII) Medicare: $28,216 / $28,216 (100%)</title></circle>
+      <circle cx="90.8" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="27431"><title data-t="skip">66.204 Multipurpose Grants to States and Tribes: $27,431 / $27,431 (100%)</title></circle>
+      <circle cx="202.2" cy="313.6" r="2.5" class="uf-dot" data-n="1" data-u="27163"><title data-t="skip">93.048 Special Programs for the Aging, Title IV, and Title II, Discretionary Projects: $27,163 / $203,600 (13%)</title></circle>
+      <circle cx="84.9" cy="51.3" r="2.5" class="uf-dot" data-n="1" data-u="24900"><title data-t="skip">10.417 Very Low-Income Housing Repair Loans and Grants: $24,900 / $24,900 (100%)</title></circle>
+      <circle cx="117.2" cy="206.2" r="2.5" class="uf-dot" data-n="1" data-u="24414"><title data-t="skip">10.433 Rural Housing Preservation Grants: $24,414 / $50,000 (49%)</title></circle>
+      <circle cx="164.1" cy="308.5" r="2.5" class="uf-dot" data-n="1" data-u="20000"><title data-t="skip">16.540 Juvenile Justice and Delinquency Prevention: $20,000 / $132,970 (15%)</title></circle>
+      <circle cx="167.0" cy="311.1" r="2.5" class="uf-dot" data-n="1" data-u="19828"><title data-t="skip">84.177 Rehabilitation Services Independent Living Services for Older Individuals Who are Blind: $19,828 / $140,000 (14%)</title></circle>
+      <circle cx="161.1" cy="310.3" r="2.5" class="uf-dot" data-n="1" data-u="19033"><title data-t="skip">84.161 Rehabilitation Services Client Assistance Program: $19,033 / $131,917 (14%)</title></circle>
+      <circle cx="190.4" cy="327.7" r="2.5" class="uf-dot" data-n="1" data-u="17327"><title data-t="skip">66.808 Solid Waste Management Assistance Grants: $17,327 / $199,070 (9%)</title></circle>
+      <circle cx="123.0" cy="265.5" r="2.5" class="uf-dot" data-n="1" data-u="16573"><title data-t="skip">45.162 Promotion of the Humanities Teaching and Learning Resources and Curriculum Development: $16,573 / $56,659 (29%)</title></circle>
+      <circle cx="87.9" cy="169.3" r="2.5" class="uf-dot" data-n="1" data-u="15760"><title data-t="skip">66.802 Superfund State, Political Subdivision, and Indian Tribe Site-Specific Cooperative Agreements: $15,760 / $25,823 (61%)</title></circle>
+      <circle cx="158.2" cy="320.3" r="2.5" class="uf-dot" data-n="1" data-u="14456"><title data-t="skip">10.560 State Administrative Expenses for Child Nutrition: $14,456 / $129,731 (11%)</title></circle>
+      <circle cx="134.8" cy="297.6" r="2.5" class="uf-dot" data-n="1" data-u="13410"><title data-t="skip">93.279 Drug Use and Addiction Research Programs: $13,410 / $71,969 (19%)</title></circle>
+      <circle cx="114.2" cy="286.2" r="2.5" class="uf-dot" data-n="1" data-u="9948"><title data-t="skip">93.873 State Grants for Protection and Advocacy Services: $9,948 / $44,416 (22%)</title></circle>
+      <circle cx="82.0" cy="241.1" r="2.5" class="uf-dot" data-n="1" data-u="8304"><title data-t="skip">10.448 Rural Development Multi-Family Housing Rural Housing Voucher Program: $8,304 / $22,260 (37%)</title></circle>
+      <circle cx="137.7" cy="332.2" r="2.5" class="uf-dot" data-n="1" data-u="5236"><title data-t="skip">97.082 Earthquake State Assistance: $5,236 / $72,822 (7%)</title></circle>
+      <circle cx="131.8" cy="336.6" r="2.5" class="uf-dot" data-n="1" data-u="4031"><title data-t="skip">10.680 Forest Health Protection: $4,031 / $69,970 (6%)</title></circle>
+      <circle cx="111.3" cy="333.1" r="2.5" class="uf-dot" data-n="1" data-u="2956"><title data-t="skip">93.843 ACL Assistive Technology State Grants for Protection and Advocacy: $2,956 / $42,907 (7%)</title></circle>
+      <text x="682.2" y="187.8" text-anchor="end" class="uf-lab" data-t="skip">17.259 ‡</text>
+      <text x="693.5" y="323.7" text-anchor="end" class="uf-lab" data-t="skip">84.010 †</text>
+      <text x="676.2" y="124.3" text-anchor="end" class="uf-lab" data-t="skip">84.287</text>
+      <text x="671.3" y="82.8" text-anchor="end" class="uf-lab" data-t="skip">10.760</text>
+      <text x="692.4" y="294.6" text-anchor="end" class="uf-lab" data-t="skip">93.596</text>
+      <text x="64" y="24" text-anchor="start" class="corner">Less obligated, larger share not paid out: <tspan data-t="skip">56</tspan></text>
+      <text x="736" y="24" text-anchor="end" class="corner">More obligated, larger share not paid out: <tspan data-t="skip">53</tspan></text>
+      <text x="64" y="372" text-anchor="start" class="corner">Less obligated, smaller share not paid out: <tspan data-t="skip">53</tspan></text>
+      <text x="736" y="372" text-anchor="end" class="corner">More obligated, smaller share not paid out: <tspan data-t="skip">56</tspan></text>
+      </svg></div>
+      <div class="uf-sizekey"><svg width="269" height="47" aria-hidden="true"><circle cx="8.8" cy="38.0" r="6.8" class="uf-dot"/><text x="19.5" y="42.8" class="tick" data-t="skip">$10 M</text><circle cx="90.6" cy="29.6" r="15.1" class="uf-dot"/><text x="109.8" y="42.8" class="tick" data-t="skip">$50 M</text><circle cx="187.1" cy="23.4" r="21.4" class="uf-dot"/><text x="212.5" y="42.8" class="tick" data-t="skip">$100 M</text></svg><span>Circle area: dollars not paid out on record. The 151 programs with less than $1.4 M are drawn at the smallest size, so that each one shows.</span></div>
+      <p class="pm-small">Point at a circle for its listing and program, then the dollars not paid out over the dollars obligated, and the share. The five largest circles carry their listing number.</p>
+    </figure>
     <div class="card pm-tablebox"><table class="pm-table uf-table">
       <caption>Programs by balance not paid out in grants that ended before November 19, 2025</caption>
       <thead><tr><th scope="col">Listing</th><th scope="col">Program</th><th scope="col">Federal agency</th><th scope="col" class="num">Grants</th><th scope="col" class="num">Obligated ($ millions)</th><th scope="col" class="num">Not paid out ($ millions)</th><th scope="col" class="num">Not paid out, share of obligated</th><th scope="col"><span class="sr-only">Not paid out, as a bar</span></th></tr></thead>
@@ -383,7 +639,7 @@
     <p class="pm-p"><a href="public-spending.html#fema">Open the Budget and public spending page</a></p>
   </section>
 
-  <section class="block" id="taken">
+  <section class="block" id="taken" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">undo</span>5 · Reductions of the amount obligated</h2>
     <p class="pm-p">After a grant is signed, the federal government can lower the amount obligated to it (a de-obligation). The data do not say why an amount was lowered. A reduction can be an administrative adjustment, an adjustment to the actual cost, a federal cancellation, or money that was not obligated in time, and the page cannot tell them apart. With that limit: from federal fiscal year 2019 to 2026, 2,508 grants for work in Puerto Rico ended the period below the highest amount obligated to them, a net reduction of $1.68 billion in 421 programs of 27 federal agencies.</p>
     <div class="note caution"><b>Not a measure of how grants were carried out.</b> A reduction is not proof that anyone did something wrong, and many come from federal decisions. The page counts all of them the same way.</div>
@@ -895,7 +1151,7 @@
     <div class="note caution"><b>Never add the two measures.</b> The grants that ended with a balance not paid out and the grants with a net reduction overlap, and they cover different years. Each answers its own question.</div>
   </section>
 
-  <section class="block" id="findings">
+  <section class="block" id="findings" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">fact_check</span>6 · Audit findings that repeat</h2>
     <p class="pm-p">Every body that spends $750,000 or more of federal money in a year must have a single audit ($1,000,000 for fiscal years that begin on or after October 1, 2024). The auditor reports each problem found in a federal program as a finding, and says whether the same finding was in the audit before. From audit year 2019 to 2024, bodies in Puerto Rico filed 1,908 single audits; 720 had at least one finding. Of the 1,659 findings, 843 (51%) were repeated. The share stayed between 46% and 56% every year.</p>
     <div class="note caution"><b>A finding is not a loss.</b> A finding says a rule was not followed or a control was weak. It does not say money was misused or taken back, and many findings are small. The page counts findings; it does not weigh them. Questioned costs appear only as a yes or no: the source publishes no amount.</div>
@@ -1271,7 +1527,7 @@
     </table></div></details>
   </section>
 
-  <section class="block" id="rebuilt">
+  <section class="block" id="rebuilt" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">payments</span>Five grants rebuilt, one by one</h2>
     <p class="pm-p">The page follows five large grants through everything the open record gives: each change of the amount obligated and each year's payments. It is a test of the source: how far can a balance on record be trusted? Its conclusion opens this page.</p>
     <div class="note"><b>How the five were chosen.</b> By a rule, not by hand, on November 20, 2026. Among the 300 largest grants signed in each federal fiscal year from 2020 to 2024 that ended more than a year before, the rule takes the grant with the largest balance on record of each program, and then the first five programs. It orders by the balance of one grant, so it does not follow the order of section 2, which adds every grant of a program. Three of the five are the largest grants of the first three programs of section 2. The fourth program there, water and waste systems for rural communities, is made of 11 smaller grants, none with a balance as large as these. CHIP was first in section 2 when the five were chosen; it is now shown apart in section 4 because of what this test found. The rule has no floor for the share not paid out: the Education Stabilization Fund grant is 97% paid, so it is not among the grants of sections 1 to 4, and it is here because its balance in dollars is large.</div>
@@ -1369,12 +1625,12 @@
     <p class="pm-small">The recipient of each grant is not read and no grant number is published; a grant is told apart by its program, its federal agency and its dates. Payments are the ones the federal agency reported to USAspending for each fiscal year, and they add up to the grant's total paid out on record.</p>
   </section>
 
-  <section class="block" id="limits">
+  <section class="block" id="limits" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">help</span>What this page cannot answer</h2>
     <div class="note"><b>What open data cannot answer.</b> Why a balance was not used, what services were not delivered, and how much Commonwealth money replaced a federal payment that was denied. No public data source has these.</div>
   </section>
 
-  <section class="block" id="method">
+  <section class="block" id="method" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>Stage and basis.</b> Obligated and paid out by the federal government, by grant; reported in USAspending, not audited. Grants whose period began in federal fiscal years 2020 to 2026 (October to September), with place of performance Puerto Rico.</div>
     <div class="note"><b>The grants read.</b> A grant began on the start date of its period of performance, and the page reads the grants that began in federal fiscal years 2020 to 2026. That date is not the day the grant was signed, which can be earlier or later; USAspending's search works by the day each action was signed, so it also returns older grants that were only amended in those years; those 1,250 grants are left out, because USAspending has no payments for them before fiscal year 2020.</div>
@@ -1388,7 +1644,7 @@
     <p class="pm-p"><a href="data/unused_funds.json" download>Download the data on balances not paid out (JSON)</a> · <a href="data/taken_back.json" download>Download the data on money taken back (JSON)</a> · <a href="data/audit_findings.json" download>Download the data on audit findings (JSON)</a></p>
   </section>
 
-  <section class="block" id="sources">
+  <section class="block" id="sources" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
     <div class="note"><b>USAspending.gov (US Department of the Treasury).</b> Award search: grants with place of performance Puerto Rico, found by the federal fiscal year in which each action was signed, with the start date, the amount obligated, the total outlays and the end date of each. Read on November 19, 2026. US Government work, public domain.</div>
     <div class="note"><b>USAspending.gov, transactions.</b> Transaction search: every change to the amount obligated to a grant with place of performance Puerto Rico, by action date, federal fiscal years 2019 to 2026. US Government work, public domain.</div>
@@ -1400,6 +1656,7 @@
 </main>
 <script src="js/core/knowledge.js?v=43"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/unused_funds.js?v=1"></script>
 <script src="js/common.js?v=22"></script>
 <script src="js/chatboot.js?v=76"></script>
 </body>

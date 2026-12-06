@@ -996,6 +996,7 @@
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "unused_funds.js",
         "chatboot.js"
       ],
       "pick": [
@@ -1008,6 +1009,18 @@
           ],
           "scripts": [
             "core/glossary.js"
+          ]
+        },
+        "after": {
+          "scopes": [],
+          "scripts": [],
+          "html": [
+            "taken",
+            "findings",
+            "rebuilt",
+            "limits",
+            "method",
+            "sources"
           ]
         }
       }
