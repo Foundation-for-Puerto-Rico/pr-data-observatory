@@ -1087,7 +1087,7 @@ test('the Economy tab and the area profiles load the datasets of js/core/dataset
   assert.match(src('profile.js'), /Core\.datasets\.fetchFiles\(getJson, FIRST\)/, 'the profile fetches the files of its first field first (tests/profile_first.test.js)');
   assert.match(src('profile.js'), /Core\.datasets\.apply\(X, \{ \.\.\.P\.docs, \.\.\.rest\.docs \}, P\.muni, P\.year\)/, 'then every file, in the order of datasets.js');
   const ds = src('core/datasets.js'), applyBody = ds.slice(ds.indexOf('function apply('), ds.indexOf('async function load('));
-  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
+  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
   for (const f of datasets.FILES) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'data', f.file)), f.file);
 });
 test('dictionary: the numbers it gives for the Economy tab (datasets, yearly series, one-year datasets, groups, margins of error) are the tab\'s', () => {
@@ -1324,6 +1324,17 @@ test('election turnout: four series by municipio for three elections, the rate i
   }
   assert.ok(!JSON.stringify(doc).match(/PNP|PPD|PIP|candidat|partido|party\b/i) || /party or candidate/.test(JSON.stringify(doc)), 'no party or candidate figure');
   assert.strictEqual(X.V.ballots_per_adult_pct.dictId, 'turnout.ballots_per_adult_pct');
+});
+test('overdose and alcohol-induced deaths: a count and a rate for each, no count under 10, no rate from fewer than 20 deaths', { skip: !haveData('substance_deaths_series.json') }, () => {
+  const X = realEngine(), doc = readData('substance_deaths_series.json'), y = doc.notes.label;
+  adapters.seriesFile(X, doc, { dict: 'substance_deaths.', group: '' });
+  assert.strictEqual(doc.vars.length, 4);
+  for (const v of doc.vars) for (const x of v.years[y]) assert.ok(x == null || x >= (v.type === 'count' ? doc.notes.floor : 0), v.key);
+  assert.strictEqual(normalize.defaultNorm(X.V.deaths_overdose_rate, 'fill'), 'value', 'a rate is shaded as it is');
+  const pr = (k) => X.series({ key: k }, y).values.slice(-1)[0];
+  assert.strictEqual(pr('deaths_overdose'), doc.notes.island.overdose.deaths);
+  assert.strictEqual(pr('deaths_alcohol'), doc.notes.island.alcohol.deaths);
+  assert.strictEqual(X.V.deaths_alcohol_rate.dictId, 'substance_deaths.deaths_alcohol_rate');
 });
 test('levelTable on the real tract and barrio files: a row for each area, three columns for each window, the marks as the rule gives them', { skip: !haveData('population_series.json', 'acs_tract.json', 'acs_barrio.json') }, () => {
   const X = realEngine(); adapters.seriesFile(X, readData('population_series.json'), { dict: 'population.', group: 'Population · ' });

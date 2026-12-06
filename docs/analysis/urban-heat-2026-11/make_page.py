@@ -211,7 +211,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/urban_heat.js?v=2"></script>
-<script src="js/chatboot.js?v=74"></script>
+<script src="js/chatboot.js?v=75"></script>
 </body>
 </html>
 """

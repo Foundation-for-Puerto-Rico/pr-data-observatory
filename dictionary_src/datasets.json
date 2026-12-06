@@ -6689,6 +6689,37 @@
    "note": "16 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 3; deaths_cause.py): for all causes and seven chronic causes, the number of residents who died in 2017 to 2021 and the deaths a year per 100,000, age-adjusted to the 2000 US standard population. Counted from a file with one row for each person, which stays on the building machine: no count under 10 is published (and a second municipio is withheld when one alone is under it), and no rate from fewer than 20 deaths. Labelled 2021, the end of the five years. docs/deaths-by-cause.md."
   },
   {
+   "id": "substance_deaths_series",
+   "file": "substance_deaths_series.json",
+   "title": {
+    "en": "Overdose and alcohol-induced deaths by municipio, 2017-2021: number and age-adjusted rate (death records of the Registro Demográfico)",
+    "es": "Muertes por sobredosis e inducidas por el alcohol por municipio, 2017-2021: número y tasa ajustada por edad (registros de defunción del Registro Demográfico)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2021,
+    "last": 2021,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "pr_death_records",
+    "census_pep"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "4 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 125, step 2; substance_deaths.py): the number of residents who died of a drug overdose and of an alcohol-induced cause in 2017 to 2021, and the deaths a year per 100,000, age-adjusted to the 2000 US standard population, with CDC's definitions. Counted from a file with one row for each person, which stays on the building machine: no count under 10, a second municipio withheld when one alone is under 10, no rate from fewer than 20 deaths. notes.by_year holds the island's deaths by year and by drug named (T40.1 to T40.6, T43.6) and by part of the alcohol-induced causes; notes.check compares the overdose deaths with CDC's provisional counts. Shown in the Analysis tab, the profiles and section 5 of the Knowledge Area page Substance use (docs/substance-deaths.md)."
+  },
+  {
    "id": "turnout_series",
    "file": "turnout_series.json",
    "title": {

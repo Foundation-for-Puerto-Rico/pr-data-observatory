@@ -69,6 +69,37 @@ JS = [   # the strings of site/js/substance_use_page.js
     ("In {y}, {a} of Puerto Rico's high school students drank alcohol in the last 30 days and {b} vaped, against {c} and {d} in the United States.",
      "En {y}, el {a} de los estudiantes de escuela superior de Puerto Rico tomó alcohol en los últimos 30 días y el {b} vapeó, frente al {c} y el {d} en Estados Unidos."),
 ]
+JS += [   # the strings of site/js/substance_deaths.js (section 5); shared ones keep the Spanish of the Health conditions page
+    ("Drug overdose", "Sobredosis de drogas"), ("Alcohol-induced", "Inducida por el alcohol"), ("a drug overdose", "sobredosis de drogas"), ("an alcohol-induced cause", "una causa inducida por el alcohol"),
+    ("Overdose deaths", "Muertes por sobredosis"), ("CDC's provisional count", "Conteo provisional de los CDC"), ("Alcohol-induced deaths", "Muertes inducidas por el alcohol"),
+    ("Alcoholic liver disease", "Enfermedad alcohólica del hígado"), ("Mental and behavioural disorders due to alcohol", "Trastornos mentales y del comportamiento debidos al alcohol"),
+    ("Alcohol poisoning", "Envenenamiento por alcohol"), ("Municipios with a count", "Municipios con un conteo"),
+    ("Cause of death", "Causa de muerte"), ("Deaths in five years", "Muertes en cinco años"), ("Per 100,000 a year, age-adjusted", "Por cada 100,000 al año, ajustada por edad"),
+    ("Puerto Rico, {w}: overdose and alcohol-induced deaths", "Puerto Rico, {w}: muertes por sobredosis e inducidas por el alcohol"),
+    ("Map of the 78 municipios shaded by deaths from {cause} per 100,000 residents a year, age-adjusted, {w}", "Mapa de los 78 municipios coloreados según las muertes por {cause} por cada 100,000 residentes al año, ajustadas por edad, {w}"),
+    ("{name}: {v} per 100,000 ({d} deaths)", "{name}: {v} por cada 100,000 ({d} muertes)"), ("{name}: {d} deaths, fewer than {n}: no rate", "{name}: {d} muertes, menos de {n}: sin tasa"),
+    ("{name}: fewer than {n} deaths, or not published", "{name}: menos de {n} muertes, o no se publica"),
+    ("under {a}", "menos de {a}"), ("{a} to under {b}", "de {a} a menos de {b}"), ("{a} or more", "{a} o más"), ("Deaths per 100,000 a year", "Muertes por cada 100,000 al año"),
+    ("fewer than {n} deaths: no rate", "menos de {n} muertes: sin tasa"), ("fewer than {n}", "menos de {n}"),
+    ("In {w}, {d} residents of Puerto Rico died of {cause}: {v} a year for every 100,000, with the effect of age taken out.",
+     "En {w}, {d} residentes de Puerto Rico murieron por {cause}: {v} al año por cada 100,000, sin el efecto de la edad."),
+    ("{k} municipios had {n} deaths or more; among them the rate goes from {lo} ({lon}) to {hi} ({hin}).", "{k} municipios tuvieron {n} muertes o más; entre ellos la tasa va de {lo} ({lon}) a {hi} ({hin})."),
+    ("Year", "Año"), ("Overdose deaths of residents by year, and the drugs named", "Muertes por sobredosis de residentes por año, y las drogas mencionadas"),
+    ("Alcohol-induced deaths of residents by year, and their main causes", "Muertes inducidas por el alcohol de residentes por año, y sus causas principales"),
+    ("{cause}, {w}: select a heading to sort", "{cause}, {w}: seleccione un encabezado para ordenar"), ("Municipio", "Municipio"),
+]
+JS += [   # the strings of js/health_deaths.js, which section 5 loads for its map helpers: the page scans the whole file (Spanish of the Health conditions page)
+    ("Who", "Quiénes"),
+    ("Three years", "Tres años"),
+    ("Map of the 78 municipios shaded by deaths from {cause} per 100,000 {who} aged 35 and over, {w}", "Mapa de los 78 municipios coloreados según las muertes por {cause} por cada 100,000 {who} de 35 años o más, {w}"),
+    ("{name}: no rate", "{name}: sin tasa"),
+    ("{name}: {v} per 100,000", "{name}: {v} por cada 100,000"),
+    ("In {w}, {v} of every 100,000 {who} aged 35 and over in Puerto Rico died of {cause} each year, with the effect of age taken out. In the United States, {u}. Among the municipios the rate goes from {lo} ({lon}) to {hi} ({hin}).", "En {w}, {v} de cada 100,000 {who} de 35 años o más en Puerto Rico murieron de {cause} cada año, sin el efecto de la edad. En Estados Unidos, {u}. Entre los municipios la tasa va de {lo} ({lon}) a {hi} ({hin})."),
+    ("In {w0}, Puerto Rico's rate was {v0}.", "En {w0}, la tasa de Puerto Rico fue {v0}."),
+    ("Deaths per 100,000 a year, {w}: select a heading to sort", "Muertes por cada 100,000 al año, {w}: seleccione un encabezado para ordenar"),
+    ("Change", "Cambio"),
+    ("Puerto Rico (not smoothed)", "Puerto Rico (sin suavizar)"),
+]
 for en, es in JS:
     t(en, es)
 
@@ -86,6 +117,9 @@ def day(iso):
 def build():
     D = json.loads((ROOT / "site" / "data" / "substance_use.json").read_text(encoding="utf-8"))
     O = D["overdose"]
+    M = json.loads((ROOT / "site" / "data" / "substance_deaths_series.json").read_text(encoding="utf-8"))["notes"]
+    ck = M["check"]["years"]
+    y0, y1 = M["years"][0], M["years"][-1]
     last_en, last_es = month(O["months"][-1])
     first_en, first_es = month(O["months"][0])
     drug0 = next(k for k, v in enumerate(O["drugs"]["synthetic"]["reported"]) if v is not None)
@@ -107,7 +141,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t("Knowledge Area · Substance use", "Área de conocimiento · Uso de sustancias")}</title>
-<meta name="description" content="{t("Drug overdose deaths in Puerto Rico by month and drug, and how many adults and high school students drink, vape and smoke.", "Muertes por sobredosis de drogas en Puerto Rico por mes y droga, y cuántos adultos y estudiantes de escuela superior beben, vapean y fuman.")}">
+<meta name="description" content="{t("Drug overdose deaths in Puerto Rico by month, drug and municipio, alcohol-induced deaths by municipio, and how many adults and high school students drink, vape and smoke.", "Muertes por sobredosis de drogas en Puerto Rico por mes, droga y municipio, muertes inducidas por el alcohol por municipio, y cuántos adultos y estudiantes de escuela superior beben, vapean y fuman.")}">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/fpr-mark.png">
@@ -117,7 +151,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=2">
+<link rel="stylesheet" href="css/health_conditions.css?v=3">
 <link rel="stylesheet" href="css/substance_use.css?v=2">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="substanceuse"></script>
@@ -142,7 +176,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="substanceuse"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#deaths">{t("Overdose deaths", "Muertes por sobredosis")}</a><a href="#drugs">{t("Which drugs", "Qué drogas")}</a><a href="#adults">{t("Adults", "Adultos")}</a><a href="#youth">{t("Students", "Estudiantes")}</a><a href="#limits">{t("Limits", "Límites")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#deaths">{t("Overdose deaths", "Muertes por sobredosis")}</a><a href="#drugs">{t("Which drugs", "Qué drogas")}</a><a href="#adults">{t("Adults", "Adultos")}</a><a href="#youth">{t("Students", "Estudiantes")}</a><a href="#municipios">{t("By municipio", "Por municipio")}</a><a href="#limits">{t("Limits", "Límites")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -151,7 +185,7 @@ def build():
   <section class="hero" id="now">
     <div class="eyebrow">{t("Knowledge Area · Health", "Área de conocimiento · Salud")}</div>
     <h1>{t("Substance use in Puerto Rico", "Uso de sustancias en Puerto Rico")}</h1>
-    <p class="lede">{t(f"Deaths from drug overdoses in Puerto Rico, month by month from {first_en} to {last_en} and by the drugs involved, from the provisional death counts of the US Centers for Disease Control and Prevention (CDC); and how many adults and high school students drink, vape and smoke, from CDC's health surveys of Puerto Rico.", f"Las muertes por sobredosis de drogas en Puerto Rico, mes a mes de {first_es} a {last_es} y según las drogas involucradas, de los conteos provisionales de muertes de los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC); y cuántos adultos y estudiantes de escuela superior beben, vapean y fuman, de las encuestas de salud de los CDC en Puerto Rico.")}</p>
+    <p class="lede">{t(f"Deaths from drug overdoses in Puerto Rico, month by month from {first_en} to {last_en} and by the drugs involved, from the provisional death counts of the US Centers for Disease Control and Prevention (CDC); and how many adults and high school students drink, vape and smoke, from CDC's health surveys of Puerto Rico; and the overdose and alcohol-induced deaths of {y0} to {y1} in each municipio, from the death records of the Registro Demográfico.", f"Las muertes por sobredosis de drogas en Puerto Rico, mes a mes de {first_es} a {last_es} y según las drogas involucradas, de los conteos provisionales de muertes de los Centros para el Control y la Prevención de Enfermedades de EE. UU. (CDC); y cuántos adultos y estudiantes de escuela superior beben, vapean y fuman, de las encuestas de salud de los CDC en Puerto Rico; y las muertes por sobredosis e inducidas por el alcohol de {y0} a {y1} en cada municipio, de los registros de defunción del Registro Demográfico.")}</p>
     <p class="pm-p" id="suNow" data-t="skip" aria-live="polite"></p>
   </section>
 
@@ -191,20 +225,35 @@ def build():
     <p class="pm-p" id="suYouthRead" data-t="skip" aria-live="polite"></p>
   </section>
 
+  <section class="block" id="municipios">
+    <h2><span class="ms-icon" aria-hidden="true">map</span>{t(f"5 · Deaths by municipio, {y0} to {y1}", f"5 · Las muertes por municipio, de {y0} a {y1}")}</h2>
+    <p class="pm-p">{t(f"The residents of each municipio who died of a drug overdose or of an alcohol-induced cause in the five years {y0} to {y1}, counted by the Observatory from the death records of the Registro Demográfico. The five years are counted together because one year has too few deaths in most municipios. A municipio with fewer than 10 deaths shows no count, and one with fewer than 20 shows no rate.", f"Los residentes de cada municipio que murieron por sobredosis de drogas o por una causa inducida por el alcohol en los cinco años de {y0} a {y1}, contados por el Observatorio a partir de los registros de defunción del Registro Demográfico. Los cinco años se cuentan juntos porque un año tiene muy pocas muertes en la mayoría de los municipios. Un municipio con menos de 10 muertes no muestra conteo, y uno con menos de 20 no muestra tasa.")}</p>
+    <div class="card pm-tablebox" id="sdIsland" data-t="skip"></div>
+    <div class="pm-controls" id="sdControls" data-t="skip"></div>
+    <p class="pm-p" id="sdRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="sdMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="sdLegend" data-t="skip"></p>
+    <p class="pm-small"><a id="sdOpen" href="index.html#e=deaths_overdose_rate.f">{t("Open it on the main map", "Abrirlo en el mapa principal")}</a></p>
+    <details class="hc-more"><summary>{t("See the figures by year", "Ver las cifras por año")}</summary><div class="card pm-tablebox" id="sdYears" data-t="skip"></div></details>
+    <details class="hc-more"><summary>{t("See the 78 municipios as a table", "Ver los 78 municipios en una tabla")}</summary><div class="card pm-tablebox" id="sdTable" data-t="skip"></div></details>
+  </section>
+
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>{t("Limits", "Límites")}</h2>
     <div class="note"><b>{t("Where a death is counted.", "Dónde se cuenta una muerte.")}</b> {t("CDC counts an overdose death where it happened, not where the person lived. Its count for the United States leaves out the deaths in Puerto Rico.", "Los CDC cuentan una muerte por sobredosis donde ocurrió, no donde vivía la persona. Su conteo para Estados Unidos deja fuera las muertes en Puerto Rico.")}</div>
     <div class="note"><b>{t("Rates per 100,000.", "Tasas por cada 100,000.")}</b> {t("The rates divide the 12-month count by the residents on 1 July of the year of the last month. They are not adjusted for age, so they can differ from the age-adjusted rates CDC publishes for full years.", "Las tasas dividen el conteo de 12 meses entre los residentes al 1 de julio del año del último mes. No están ajustadas por edad, así que pueden diferir de las tasas ajustadas por edad que los CDC publican para años completos.")}</div>
     <div class="note"><b>{t("Small counts.", "Conteos pequeños.")}</b> {t("CDC does not publish a count from 1 to 9, and the Observatory publishes no count of people under 10. A drug with fewer deaths shows as a gap.", "Los CDC no publican un conteo de 1 a 9, y el Observatorio no publica ningún conteo de personas menor de 10. Una droga con menos muertes aparece como un hueco.")}</div>
     <div class="note"><b>{t("Surveys.", "Encuestas.")}</b> {t("The shares of adults and students come from samples, so each has a margin: the 95% interval is shown where CDC gives it. Adults are surveyed by telephone, students in school; people who do not answer, or are not in school that day, are not counted.", "Las partes de adultos y estudiantes vienen de muestras, así que cada una tiene un margen: se muestra el intervalo de 95% donde los CDC lo dan. A los adultos se les encuesta por teléfono y a los estudiantes en la escuela; no se cuentan quienes no contestan o no están en la escuela ese día.")}</div>
-    <div class="note"><b>{t("Puerto Rico as a whole.", "Puerto Rico en conjunto.")}</b> {t("None of these sources gives a figure by municipio.", "Ninguna de estas fuentes da una cifra por municipio.")}</div>
+    <div class="note"><b>{t("Two counts of overdose deaths.", "Dos conteos de muertes por sobredosis.")}</b> {t(f"CDC's provisional counts count the deaths that happened in Puerto Rico; the death records of section 5 count the residents of Puerto Rico, by the underlying cause on the certificate. In {y1} the records hold {ck[str(y1)]['records']} overdose deaths against CDC's {ck[str(y1)]['cdc']}; in 2017, {ck['2017']['records']} against {ck['2017']['cdc']}, and in 2020, {ck['2020']['records']} against {ck['2020']['cdc']}.", f"Los conteos provisionales de los CDC cuentan las muertes que ocurrieron en Puerto Rico; los registros de defunción de la sección 5 cuentan a los residentes de Puerto Rico, según la causa básica del certificado. En {y1} los registros tienen {ck[str(y1)]['records']} muertes por sobredosis frente a {ck[str(y1)]['cdc']} de los CDC; en 2017, {ck['2017']['records']} frente a {ck['2017']['cdc']}, y en 2020, {ck['2020']['records']} frente a {ck['2020']['cdc']}.")}</div>
+    <div class="note"><b>{t("The death records.", "Los registros de defunción.")}</b> {t("The Registro Demográfico calls its file preliminary: a death can be registered late. The public file was last updated in January 2023, so 2022 is not used. When one municipio alone is under 10 deaths, a second one is withheld too, so that Puerto Rico's total does not give the small count away. The rates are not smoothed: in a small municipio a few deaths more or less move the rate.", "El Registro Demográfico llama preliminar a su archivo: una muerte puede registrarse tarde. El archivo público se actualizó por última vez en enero de 2023, así que no se usa 2022. Cuando un solo municipio tiene menos de 10 muertes, se retiene también un segundo, para que el total de Puerto Rico no revele el conteo pequeño. Las tasas no se suavizan: en un municipio pequeño unas pocas muertes más o menos mueven la tasa.")}</div>
   </section>
 
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("How it is computed", "Cómo se calcula")}</h2>
     <div class="note"><b>{t("Overdose deaths.", "Muertes por sobredosis.")}</b> {t("Deaths whose underlying cause is poisoning by a drug, whether accidental, intentional, by assault or of undetermined intent (ICD-10 codes X40 to X44, X60 to X64, X85 and Y10 to Y14), as CDC's National Center for Health Statistics counts them from death certificates. The drugs are the ICD-10 codes on the certificate: T40.4 for synthetic opioids other than methadone, mostly fentanyl; T40.5 for cocaine; T40.2 for natural and semi-synthetic opioids, such as oxycodone; T40.1 for heroin.", "Muertes cuya causa básica es el envenenamiento por una droga, sea accidental, intencional, por agresión o de intención no determinada (códigos CIE-10 de X40 a X44, de X60 a X64, X85 y de Y10 a Y14), según el Centro Nacional de Estadísticas de Salud de los CDC las cuenta en los certificados de defunción. Las drogas son los códigos CIE-10 del certificado: T40.4 para los opioides sintéticos distintos de la metadona, sobre todo fentanilo; T40.5 para la cocaína; T40.2 para los opioides naturales y semisintéticos, como la oxicodona; T40.1 para la heroína.")}</div>
     <div class="note"><b>{t("Adults.", "Adultos.")}</b> {t("CDC's published shares for Puerto Rico, weighted to the adult population, with the median of the states CDC publishes beside them. The latest year is shown by sex and age where CDC gives it.", "Las partes que los CDC publican para Puerto Rico, ponderadas a la población adulta, con la mediana de los estados que los CDC publican junto a ellas. El año más reciente se muestra por sexo y edad donde los CDC lo dan.")}</div>
-    <div class="note"><b>{t("More detail.", "Más detalle.")}</b> {t("The code is substance_use.py and js/substance_use_page.js in the project repository, and the data file has an entry in the data dictionary (search for 'substance use').", "El código es substance_use.py y js/substance_use_page.js en el repositorio del proyecto, y el archivo de datos tiene una entrada en el diccionario de datos (busque «uso de sustancias»).")}</div>
+    <div class="note"><b>{t("Deaths by municipio.", "Muertes por municipio.")}</b> {t(f"Residents who died in {y0} to {y1} whose underlying cause is a drug overdose (the codes above) or an alcohol-induced cause (ICD-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15), as CDC's National Center for Health Statistics defines them. A death with no municipio counts for Puerto Rico only. The rate divides the deaths of each age group by the Census Bureau's residents of that group over the same five years and weights the result by the 2000 US standard population, so that municipios with older and younger residents can be compared.", f"Residentes que murieron de {y0} a {y1} cuya causa básica es una sobredosis de drogas (los códigos de arriba) o una causa inducida por el alcohol (CIE-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 e Y15), según las define el Centro Nacional de Estadísticas de Salud de los CDC. Una muerte sin municipio cuenta solo para Puerto Rico. La tasa divide las muertes de cada grupo de edad entre los residentes de ese grupo según el Negociado del Censo en los mismos cinco años y pondera el resultado por la población estándar de EE. UU. del 2000, para poder comparar municipios con residentes de más y menos edad.")}</div>
+    <div class="note"><b>{t("More detail.", "Más detalle.")}</b> {t("The code is substance_use.py, substance_deaths.py, js/substance_use_page.js and js/substance_deaths.js in the project repository, and the data files have entries in the data dictionary (search for 'substance use' and 'overdose').", "El código es substance_use.py, substance_deaths.py, js/substance_use_page.js y js/substance_deaths.js en el repositorio del proyecto, y los archivos de datos tienen entradas en el diccionario de datos (busque «uso de sustancias» y «sobredosis»).")}</div>
   </section>
 
   <section class="block" id="sources">
@@ -212,15 +261,16 @@ def build():
     <div class="note"><b>{t("Overdose deaths.", "Muertes por sobredosis.")}</b> {t(f"CDC, National Center for Health Statistics, VSRR Provisional Drug Overdose Death Counts (data.cdc.gov, xkb8-kh2a), read on {read_en}. A work of the US Government, in the public domain.", f"CDC, Centro Nacional de Estadísticas de Salud, VSRR Provisional Drug Overdose Death Counts (data.cdc.gov, xkb8-kh2a), leído el {read_es}. Obra del Gobierno de EE. UU., de dominio público.")}</div>
     <div class="note"><b>{t("Adults.", "Adultos.")}</b> {t("CDC, Behavioral Risk Factor Surveillance System, Prevalence Data (data.cdc.gov, dttw-5yxu). Puerto Rico's survey is carried out by the Puerto Rico Department of Health with CDC. Public domain.", "CDC, Sistema de Vigilancia de Factores de Riesgo del Comportamiento, Prevalence Data (data.cdc.gov, dttw-5yxu). La encuesta de Puerto Rico la realiza el Departamento de Salud de Puerto Rico con los CDC. Dominio público.")}</div>
     <div class="note"><b>{t("Students.", "Estudiantes.")}</b> {t("CDC, U.S. Chronic Disease Indicators (data.cdc.gov, hksd-2xuw), from the Youth Risk Behavior Survey. Public domain.", "CDC, U.S. Chronic Disease Indicators (data.cdc.gov, hksd-2xuw), de la Encuesta de Conductas de Riesgo en Jóvenes. Dominio público.")}</div>
-    <div class="note"><b>{t("Residents.", "Residentes.")}</b> {t("US Census Bureau, Population Estimates Program, state totals. Public domain.", "Negociado del Censo de EE. UU., Programa de Estimados de Población, totales por estado. Dominio público.")}</div>
-    <div class="note"><b>{t("Data file.", "Archivo de datos.")}</b> {t("data/substance_use.json (substance_use.py).", "data/substance_use.json (substance_use.py).")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to {last_en}. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS.", f"Foundation for Puerto Rico, Área de conocimiento: Uso de sustancias, Observatorio de Datos de PR, datos hasta {last_es}. Datos: CDC, Centro Nacional de Estadísticas de Salud; CDC, BRFSS y YRBS.")}</div>
+    <div class="note"><b>{t("Deaths by municipio.", "Muertes por municipio.")}</b> {t("Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), file of January 2023. CC BY. Counted by the PR Data Observatory: no record of a person is published.", "Registro Demográfico de Puerto Rico, Defunciones registradas, publicado por el Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), archivo de enero de 2023. CC BY. Contado por el Observatorio de Datos de PR: no se publica ningún registro de una persona.")}</div>
+    <div class="note"><b>{t("Residents.", "Residentes.")}</b> {t("US Census Bureau, Population Estimates Program, state totals and residents by age for the municipios. Public domain.", "Negociado del Censo de EE. UU., Programa de Estimados de Población, totales por estado y residentes por edad para los municipios. Dominio público.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/substance_use.json (substance_use.py) and data/substance_deaths_series.json (substance_deaths.py).", "data/substance_use.json (substance_use.py) y data/substance_deaths_series.json (substance_deaths.py).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to {last_en}. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS; Registro Demográfico de Puerto Rico.", f"Foundation for Puerto Rico, Área de conocimiento: Uso de sustancias, Observatorio de Datos de PR, datos hasta {last_es}. Datos: CDC, Centro Nacional de Estadísticas de Salud; CDC, BRFSS y YRBS; Registro Demográfico de Puerto Rico.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/substance_use_page.js?v=1"></script>
+<script src="js/substance_use_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
