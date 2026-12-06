@@ -133,13 +133,28 @@ const ecChip = (L) => E.chip(L, EC.eval[L.id]);
 function ecRenderLegend() {
   const box = $('#econLegend'); if (!box) return;
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
-  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel() }), bar = ecBar();
+  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
   box.innerHTML = parts.length ? `<button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
   document.body.style.setProperty('--ec-stack', parts.length && !box.classList.contains('docked') ? (parseFloat(getComputedStyle(box).bottom) || 34) + box.offsetHeight + 8 + 'px' : '34px');   // where the map's own legend goes: above this one
   const t = $('#elToggle'); if (t) t.onclick = () => { EC.legendClosed = !EC.legendClosed; ecRenderLegend(); };
 }
+// the line layers of "Also show on the map" and the Layers tab that are on, as legend blocks: their classes, or, for the workers on the roads with a municipio picked, its roads
+const EC_ROADS = ['commute', 'traffic'];
+function ecLineBlocks() {
+  const F = window.Core && Core.facilities; if (!F) return [];
+  return EC_ROADS.filter(k => F.LAYERS[k] && F.LAYERS[k].line && F.LAYERS[k].line.colors && $('#' + F.LAYERS[k].id) && $('#' + F.LAYERS[k].id).checked).map(k => {
+    const l = F.LAYERS[k].line, pick = k === 'commute' && typeof Facilities !== 'undefined' && Facilities.commute ? Facilities.commute.state() : null;
+    if (pick && pick.id) return Core.stack.lines(T(l.title), [{ color: '#d7301f', width: 2, label: T('fewer workers') }, { color: '#d7301f', width: 7, label: T('more workers') }], T(pick.side === 'home' ? 'The roads its residents take to work.' : 'The roads its workers come in by.'));
+    return Core.stack.lines(T(l.title), Object.keys(l.colors).map(c => ({ color: l.colors[c], width: l.widths ? l.widths[c] : 3, label: T(l.labels[c]) })));
+  });
+}
+// the legend follows those layers and the municipio picked: their switches (a proxy's change event does not bubble, so each switch is watched) and the picker
+const ecLinesLater = () => (typeof facLoad === 'function' ? facLoad() : Promise.resolve()).then(() => setTimeout(() => { if (EC.booted) ecRenderLegend(); }, 0), () => {});
+['lyCommute', 'lyTraffic'].forEach(id => { const el = $('#' + id); if (el) el.addEventListener('change', ecLinesLater); });
+document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-commute-muni]')) ecLinesLater(); });
+document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-commute-side]')) ecLinesLater(); });
 // wide screen: the legend sits at the top of the open On the map panel, else on the map
 function ecPlaceLegend() {
   const box = $('#econLegend'), d = $('#alDock'), w = $('#alWrap'); if (!box || !d || !w) return;
@@ -184,7 +199,7 @@ function ecSkeleton() {
     <h2 class="sec">${esc(T('Start from a view'))}</h2><div class="ec-presets" id="ecPresets"></div>
     <h2 class="sec">${esc(T('Layers on the map'))} <span class="ec-count" id="ecCount"></span></h2><div id="ecLayers"></div><div class="note" id="ecStatus" aria-live="polite"></div>
     <div class="btn-row"><button type="button" class="btn primary" id="ecBenchBtn"><span class="ms-icon" aria-hidden="true">table_view</span>${esc(T('Workbench'))}</button><button type="button" class="btn" id="ecClear">${esc(T('Clear all'))}</button><button type="button" class="btn" id="ecCopy"><span class="ms-icon" aria-hidden="true">link</span>${esc(T('Copy link'))}</button></div>
-    <h2 class="sec">${esc(T('Also show on the map'))}</h2><div id="ecContext"></div>
+    <h2 class="sec">${esc(T('Also show on the map'))}</h2><div id="ecContext"></div><div id="ecCommute"></div>
     <h2 class="sec">${esc(T('Datasets'))} <span class="ec-count" id="ecDsCount"></span></h2>
     <div class="ctrl"><label for="ecFind" class="sr-only">${esc(T('Find a dataset'))}</label><input type="search" id="ecFind" class="ec-find" placeholder="${esc(T('Find a dataset: jobs, pay, poverty…'))}" autocomplete="off"></div>
     <div id="ecBrowse"></div>
@@ -197,7 +212,7 @@ function ecSkeleton() {
     <h2 class="sec">${esc(T('Sources'))}</h2><div id="ecSources"></div>`;
 }
 function ecRenderPresets() {
-  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'symbol', {}]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}], ['laus_unemployed', 'symbol', {}]]], [T('Job centers and commuting'), [['jobs_per_employed_resident', 'fill', {}], ['commute_45plus_pct', 'fill', {}], ['qcew_jobs', 'symbol', {}]], ['lyRoutes']], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }], ['fema_pa_obligated', 'symbol', {}]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }], ['accommodation_jobs', 'symbol', {}]], ['lyPlaces']]];   // the visitor economy last, as everywhere
+  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'symbol', {}]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}], ['laus_unemployed', 'symbol', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', { ramp: 'purple' }], ['qcew_jobs', 'symbol', { color: Core.palettes.SYMBOLS[1] }]], ['lyCommute']], [T('Long commutes and jobs within reach'), [['commute_45plus_pct', 'fill', {}], ['jobs_reach_45', 'fill', {}]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }], ['fema_pa_obligated', 'symbol', {}]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }], ['accommodation_jobs', 'symbol', {}]], ['lyPlaces']]];   // the visitor economy last, as everywhere
   $('#ecPresets').innerHTML = P.map((p, i) => `<button type="button" class="chip" data-preset="${i}" style="background:#BDE0F2;color:#205D7B">${esc(p[0])}</button>`).join('');
   $('#ecPresets').onclick = e => { const b = e.target.closest('[data-preset]'); if (!b) return; const p = P[+b.dataset.preset]; ecIxApply(null); EC.layers = []; p[1].forEach(([k, m, o]) => { if (EC.V[k]) ecAdd(k, m, o); }); ecSetContext(p[2] || []); ecRender(); toast(Tn(EC.layers.length, '{name}: {n} layer. Click the map to see them all at a place.', '{name}: {n} layers. Click the map to see them all at a place.', { name: p[0] }), 5000); };
 }
@@ -223,16 +238,20 @@ function ecRenderBrowse() {
   $('#ecBrowse').innerHTML = r.html; $('#ecDsCount').textContent = `(${r.n})`;
 }
 function ecRenderContext() {
-  const items = [['lyMuni', T('Municipal boundaries')], ['lyBarrios', 'Barrios'], ['lyProt', T('Protected areas')], ['lyFlood', T('Flood zones')], ['lyRoutes', T('Transit routes')], ['lyStops', T('Transit stops')], ['lyPlaces', T('Tourism places')]];   // the Layers tab's names, in its order (js/core/layers.js)
+  const items = [['lyMuni', T('Municipal boundaries')], ['lyBarrios', 'Barrios'], ['lyProt', T('Protected areas')], ['lyFlood', T('Flood zones')], ['lyRoutes', T('Transit routes')], ['lyCommute', T('Workers on the roads (estimate)')], ['lyStops', T('Transit stops')], ['lyPlaces', T('Tourism places')]];   // the Layers tab's names, in its order (js/core/layers.js)
   $('#ecContext').innerHTML = items.map(([id, label]) => `<label class="ec-ctx"><input type="checkbox" data-proxy="${id}" ${$('#' + id) && $('#' + id).checked ? 'checked' : ''}> ${esc(label)}</label>`).join('');
   $('#ecContext').onchange = e => { const c = e.target.closest('[data-proxy]'); if (!c) return; const el = $('#' + c.dataset.proxy); if (el) { el.checked = c.checked; el.dispatchEvent(new Event('change')); } };
+  ecContextSync();
 }
 function ecSetContext(on) {   // exactly these context layers stay on (the municipality outline is left as it is), so a view is not buried under 2,000 place pins
-  ['lyBarrios', 'lyFlood', 'lyProt', 'lyLanduse', 'lyRoutes', 'lyPlaces'].forEach(id => { const el = $('#' + id), want = on.includes(id); if (el && el.checked !== want) { el.checked = want; el.dispatchEvent(new Event('change')); } });
+  ['lyBarrios', 'lyFlood', 'lyProt', 'lyLanduse', 'lyRoutes', 'lyPlaces', 'lyCommute'].forEach(id => { const el = $('#' + id), want = on.includes(id); if (el && el.checked !== want) { el.checked = want; el.dispatchEvent(new Event('change')); } });
   ['lyStops', 'lyHubs', 'lyTaxi', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyOz', 'lyPowerLines', 'lyPlants', 'lyPubHousing', 'lyLihtc', 'lyReservoirs', 'lyBroadband', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric'].forEach(id => { const el = $('#' + id); if (el && on.includes(id) && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } });   // the point layers the chat names: switched on, never off, as on the 3D view (ask3d.js)
   ecContextSync();
 }
-function ecContextSync() { document.querySelectorAll('#ecContext [data-proxy]').forEach(c => { const el = $('#' + c.dataset.proxy); if (el) c.checked = el.checked; }); }
+function ecContextSync() {
+  document.querySelectorAll('#ecContext [data-proxy]').forEach(c => { const el = $('#' + c.dataset.proxy); if (el) c.checked = el.checked; });
+  if (typeof Facilities !== 'undefined' && Facilities.commute) Facilities.commute.tool();   // the workers-on-the-roads picker under the list (js/facilities.js), when that layer is on
+}
 function ecRenderSources() {
   const used = new Set(); Object.values(EC.V).forEach(v => (v.sources || []).forEach(s => used.add(s)));
   $('#ecSources').innerHTML = [...used].map(id => EC.sources[id]).filter(Boolean).map(s => `<div class="src"><b>${esc(s.name)}</b><span>${esc(s.license || '')}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>${(s.extra || []).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('');
@@ -337,7 +356,7 @@ function ecNeedChart(tab) {
 const WB_VIEWS = new Set(['scatter', 'trend', 'matrix', 'multiples', 'swipe', 'composite']);
 function ecWorkbenchLib() {
   if (EC.wbOk) return Promise.resolve();
-  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=1', CX_JS, 'js/workbench.js?v=2'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
+  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=1', CX_JS, 'js/workbench.js?v=3'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
 }
 function ecBenchLater(tab) {   // "Loading…" until the view's script is in, then the view; a message when it could not be loaded
   const body = $('#ebBody');

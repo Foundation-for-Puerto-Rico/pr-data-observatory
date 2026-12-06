@@ -37,7 +37,7 @@ A domain is a field of information (housing, education and so on). The set is op
 - Icon: `groups`; accent token: `--fpr-green`; status: active
 - Headline indicator: `housing.population`
 - Example questions: "Which municipalities lost the most people?"; "How many people live in each municipality?"
-- Ready-made views: Population and its change; Older and younger residents
+- Ready-made views: Population and its change; Older and younger residents; Home and work
 
 ### Economy / Economía (`economy`)
 
@@ -46,7 +46,7 @@ A domain is a field of information (housing, education and so on). The set is op
 - Icon: `work`; accent token: `--fpr-yellow`; status: active
 - Headline indicator: `economy.qcew_jobs`
 - Example questions: "Where are the jobs?"; "Which municipalities have the most poverty?"
-- Ready-made views: Jobs and pay; Poverty and unemployment; Job centers and commuting
+- Ready-made views: Jobs and pay; Poverty and unemployment; Long commutes and jobs within reach
 
 ### Visitor economy / Economía del visitante (`economy.visitor-economy`)
 
