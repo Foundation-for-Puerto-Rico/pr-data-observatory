@@ -107,6 +107,7 @@ import storm_recovery
 import essentials
 import cutoff
 import jobs_reach
+import commute_roads
 import netmig_age
 import degrees
 import school_conditions
@@ -756,6 +757,10 @@ def main():
     essentials.build()   # road distance to essentials, from cache/essentials/points.json (python essentials.py --refresh makes it; docs/essentials.md)
     netmig_age.build()   # net migration by age, 2010-2020, by municipio, from the census bases and the UN life table in cache/netmig (docs/net-migration-age.md)
     jobs_reach.build()   # jobs within 30 and 45 minutes by car, by municipio, from QCEW jobs, roads.bin and cache/jobs_reach (docs/jobs-reach.md)
+    if commute_roads.MODEL.exists():   # workers on the roads on their way to work, redrawn from cache/commute_roads; the model itself takes about 10 minutes (docs/commute-roads.md)
+        commute_roads.build(reuse=True)
+    else:
+        print("commute_roads: no model in cache/commute_roads (python commute_roads.py makes it); the published files are kept")
     cutoff.build()   # residents cut off from every hospital when flooded roads or poor bridges close, from roads.bin, flood.geojson and bridges.geojson (docs/cutoff.md)
     degrees.build()   # degrees awarded by level and field, IPEDS (docs/degrees.md)
     school_conditions.build()   # school conditions from the Civil Rights Data Collection (docs/school_conditions.md)

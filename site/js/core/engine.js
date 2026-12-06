@@ -99,7 +99,7 @@
       const A = fills[0], B = fills[1], ea = evals[A.id], ba = E.breaks(A, ea.y), eb = B && evals[B.id], bb = B && E.breaks(B, eb.y, 3), ba3 = B && E.breaks(A, ea.y, 3);
       return Array.from({ length: E.geo.pr }, (_, i) => {
         if (B) { const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
-        const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.DIVERGING : E.ramp(A))[c];
+        const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.diverging(A.ramp) : E.ramp(A))[c];
       });
     };
     /** Symbols of a layer: one per place with a value, largest first; the area of a symbol is proportional to the value. `small` is true on a phone. */
