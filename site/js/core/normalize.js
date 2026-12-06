@@ -45,7 +45,7 @@
   }
 
   function describe(v, n) {   // unit, decimals and whether the scale is diverging, after normalization
-    if (n === 'value') return { unit: v.unit, d: v.d, div: false };
+    if (n === 'value') return { unit: v.unit, d: v.d, div: !!v.diverging, center: v.diverging ? 0 : undefined };   // a change around 0 (the series says diverging): below and above in two colors
     if (n === 'per1000') return { unit: '', d: v.dPer ?? 1, div: false, suffix: ' ' + T('per 1,000') };
     if (n === 'perHU') return { unit: '', d: v.dPer ?? 1, div: false, suffix: ' ' + T('per 1,000 housing units') };
     if (n === 'perkm2') return { unit: v.unit === '$' ? '$' : '', d: v.unit === '$' ? 0 : (v.dPer ?? 1), div: false, suffix: ' ' + T('per km²') };
@@ -58,7 +58,7 @@
     if (n === 'diff') return { unit: v.unit === '%' ? ' pts' : v.unit, d: v.unit === '$' ? 0 : v.d, div: true, center: 0 };
     if (n === 'change') return { unit: v.type === 'rate' ? ' pts' : v.type === 'ratio' ? '' : '%', d: v.type === 'ratio' ? 2 : 1, div: true, center: 0 };
     if (n === 'pctile') return { unit: '', d: 0, div: false, suffix: ' ' + T('percentile') };
-    return { unit: v.unit, d: v.d, div: false };
+    return { unit: v.unit, d: v.d, div: !!v.diverging, center: v.diverging ? 0 : undefined };
   }
 
   function compute(v, L, y, ctx) {

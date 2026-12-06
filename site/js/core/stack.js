@@ -77,7 +77,7 @@
     return `<div class="el-block"><div class="el-t">${esc(T('Two datasets together'))}${one && chA ? ` <small>${esc(chA)}</small>` : ''}</div><div class="biv-y">↑ ${esc(E.title(B, eb.y))}${one ? '' : ` <small>${esc(chB)}</small>`}</div><div class="biv" role="group" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${grid}</div>${picked}<div class="biv-keys">${corners}</div>${note}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T('No data'))}<small>${nod}</small></div>` : ''}${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
   }
   function single(E, L, e) {
-    const b = E.breaks(L, e.y), cols = b.div ? palettes.DIVERGING : E.ramp(L), vals = e.a.slice(0, E.geo.pr), n = counts(b, vals);
+    const b = E.breaks(L, e.y), cols = b.div ? palettes.diverging(L.ramp) : E.ramp(L), vals = e.a.slice(0, E.geo.pr), n = counts(b, vals);
     const labels = b.div ? divLabels(E, L, b) : cols.map((_, i) => classify.single(b, i) ? E.fmt(L, b.edges[i], true) : T('{from} to {to}', { from: E.fmt(L, b.edges[i], true), to: E.fmt(L, b.edges[i + 1], true) }));   // a class of one value (the zeros of a count, the barrios outside every non-attainment area) is named, not "0 to 0"
     const rows = cols.map((col, i) => [col, labels[i], n[i]]);
     const nod = vals.filter(x => x == null).length;
