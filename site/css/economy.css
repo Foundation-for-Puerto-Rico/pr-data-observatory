@@ -88,6 +88,10 @@ body.econ-active .hover-info { display: none !important; }
 .el-t small { font-weight: 400; color: var(--color-text-muted); }
 .el-ch { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 1px; }   /* the mark a block explains (decision 123, step 4) */
 .el-line { display: inline-block; width: 18px; height: 0; margin-right: 6px; vertical-align: 3px; }
+.el-step { display: inline-flex; align-items: center; gap: 3px; margin: 0 0 6px; font-size: 12px; }
+.el-step .ms-icon { font-size: 16px; }
+.el-stepbar { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border, #d6dbe1); }
+.el-stepbar .chip[disabled] { opacity: .45; cursor: default; }
 .econ-legend .row { display: flex; align-items: center; gap: 8px; padding: 1px 0; }
 .econ-legend .row .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); flex: none; }
 .econ-legend .row small { margin-left: auto; color: var(--color-text-muted); padding-left: 8px; }

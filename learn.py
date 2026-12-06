@@ -345,6 +345,21 @@ def fig_leftout(data=DATA):
             "counted": len(b), "no_income": sum(1 for v in V["median_hh_income"]["years"][y] if v is None), "barrios": len(a["geo"]["ids"]), "window": a["notes"]["windows"][-1]}
 
 
+def fig_stack(data=DATA):
+    """Two marks on one municipio (lesson A7): its poverty rate as a color (five equal-count classes, as the map shades it) and its residents as a circle,
+    for the most populous municipio and the one with the highest poverty rate."""
+    muni = load_json(data / "municipalities.json")
+    rows = sorted([n, m["poverty_pct"], m["population_2020"]] for n, m in muni.items() if m.get("poverty_pct") is not None)
+    rates = sorted(r[1] for r in rows)
+    cls = lambda v: min(4, sum(1 for k in range(1, 5) if v >= rates[len(rates) * k // 5]))   # the quintile it falls in, 0 to 4
+    big, poor = max(rows, key=lambda r: r[2]), max(rows, key=lambda r: r[1])
+    if big == poor:
+        raise ValueError("stack: the most populous municipio also has the highest poverty rate; pick another pair")
+    y = next(iter(muni.values()))["acs_year"]
+    return {"window": f"{y - 4}-{y}", "municipios": len(rows), "max_pop": big[2],
+            "rows": [r + [cls(r[1])] for r in (big, poor)]}   # [municipio, poverty %, residents in 2020, class]
+
+
 def js_const(path, name):
     """A numeric constant of one of the map's scripts (`NAME = 200000` or `NAME = 20 * 1024 * 1024`), so a lesson quotes the tool's own limit."""
     m = re.search(rf"\b{name} = ([0-9 *]+)[,;]", path.read_text(encoding="utf-8"))
@@ -407,6 +422,7 @@ def figures(reg, data=DATA):
     out["areasize"] = fig_areasize(data)
     out["cause"] = own["cause"]
     out["leftout"] = fig_leftout(data)
+    out["stack"] = fig_stack(data)
     out["owndata"] = fig_owndata(data.parent)
     out["qgis"] = fig_qgis(out["attributes"], data)
     if out["relations"]["places"] != out["shapes"]["counted"]:
