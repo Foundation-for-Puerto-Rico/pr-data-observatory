@@ -11,3 +11,8 @@
 .uh-steps { margin:6px 0 8px; padding-left:22px; line-height:1.5; }
 .uh-steps li { margin:4px 0; }
 #cooling .note + .note { margin-top:10px; }
+/* the key of the scatter's dots (decision 124, step 2): the same marks as urban_heat.js draws */
+.uh-key .pm-keyrow { gap:6px; align-items:center; margin-top:0; }
+.uh-key i.uh-k { width:10px; height:10px; border-radius:50%; border:1px solid #205D7B; background:#205D7B; }
+.uh-key i.uh-k.r { background:#C8102E; border-color:#7a0a1c; }
+.uh-key i.uh-k.h { background:#fff; border-width:1.5px; }

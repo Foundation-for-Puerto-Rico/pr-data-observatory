@@ -1,6 +1,6 @@
 /* PR Data Observatory: the Route analysis page (route-analysis.html, Knowledge Area).
    Loads the routes from data/route_compare.json (written by docs/analysis/route-analysis-2026-10/make_page.py; registered in the data contract and the
-   data dictionary as route_compare.*), then draws the 12 routes that cross busy intersections most often at peak hours (#rcChart), the comparison table (#rcTable) with its
+   data dictionary as route_compare.*), then draws the 12 routes that cross busy intersections most often at peak hours (#rcChart), the hover text of the scatter of every route (#rcScatter, drawn by make_page.py), the comparison table (#rcTable) with its
    system filter, and the card of the chosen route. The page's headline figures are static text, written by make_page.py.
    Every visible string goes through T(): its Spanish is in i18n_src/es/routes.json. Route and system names are proper names and stay as they are. */
 (function () {
@@ -168,6 +168,8 @@
       : T('No timetable has expired today.'));
 
     chart();
+    // the hover text of the dots of #rcScatter, every route's trips against its intersections on one trip, which make_page.py draws (decision 124, step 2)
+    document.querySelectorAll('#rcScatter circle').forEach(c => { c.innerHTML = `<title>${esc(c.dataset.id.split(';').map(id => ROUTES.find(x => x.operator + '|' + x.route === id)).filter(Boolean).map(r => T('{route}: {n} high-volume intersections on its path; {t} trips a day', { route: full(r), n: fmt(r.busy_junctions, 0), t: fmt(r.weekday_trips, 0) })).join('\n'))}</title>`; });   // a dot shared by routes with the same values lists them all
     filters(); header();
     body.addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) detail(tr.dataset.id); });
     body.addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr'); if (tr) detail(tr.dataset.id); } });

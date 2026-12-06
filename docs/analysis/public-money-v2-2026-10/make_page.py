@@ -84,6 +84,9 @@ JS = [
     ("A rank correlation near 0 means the order of the municipios by money says little about their order by need; near 1, the two orders agree; below 0, they run opposite.",
      "Una correlación de rangos cercana a 0 significa que el orden de los municipios por dinero dice poco sobre su orden por necesidad; cercana a 1, ambos órdenes coinciden; menor que 0, van en sentido contrario."),
     ("{money}, per resident", "{money}, por residente"),
+    ("in order from lowest to highest", "en orden de menor a mayor"),
+    ("More money, less need: {n}", "Más dinero, menos necesidad: {n}"), ("More money, more need: {n}", "Más dinero, más necesidad: {n}"),
+    ("Less money, less need: {n}", "Menos dinero, menos necesidad: {n}"), ("Less money, more need: {n}", "Menos dinero, más necesidad: {n}"),
     ("{name}: {money} per resident; {need}", "{name}: {money} por residente; {need}"),
     ("Scatter plot: each dot is a municipio; dashed lines mark the medians", "Gráfica de dispersión: cada punto es un municipio; las líneas discontinuas marcan las medianas"),
     ("Above the median in money and in need: {hh} municipios. Above in money, below in need: {hl}. Below in money, above in need: {lh}. Below in both: {ll}. Rank correlation: {rho}.",
@@ -127,13 +130,13 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,diversity_3,download,explore,flight,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,payments,pie_chart,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
-<link rel="stylesheet" href="css/twin.css?v=63">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,payments,pie_chart,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/public_money.css?v=2">
+<link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=86" data-page="publicmoney"></script>
+<script src="js/i18n.js?v=87" data-page="publicmoney"></script>
 </head>
 <body class="research">
 <a class="skip" href="#compare">{t("Skip to the content", "Ir al contenido")}</a>
@@ -181,7 +184,7 @@ def build():
 
   <section class="block" id="scatter">
     <h2><span class="ms-icon" aria-hidden="true">scatter_plot</span>{t("1 · Municipio by municipio", "1 · Municipio por municipio")}</h2>
-    <p class="pm-p">{t("Each dot is a municipio, in the color it has on the map. Need runs across and money per resident runs up, on a scale where each step is ten times the one below, because a few municipios have many times the median; values under $10 are drawn at $10. The dashed lines are the medians of the 78. Select a dot to see the municipio's figures.", "Cada punto es un municipio, con el color que tiene en el mapa. La necesidad va de izquierda a derecha y el dinero por residente de abajo hacia arriba, en una escala donde cada paso es diez veces el de abajo, porque unos pocos municipios tienen muchas veces la mediana; los valores menores de 10 $ se dibujan en 10 $. Las líneas discontinuas son las medianas de los 78. Seleccione un punto para ver las cifras del municipio.")}</p>
+    <p class="pm-p">{t("Each dot is a municipio, in the color it has on the map. Need runs across and money per resident runs up, each in order from lowest to highest: one step is one place among the 78, whatever the gap in dollars, so the few municipios with many times the median do not squeeze the rest into a corner. Municipios with the same value share a place. The ticks give the lowest, median and highest values. The dashed lines are the medians of the 78, and each corner counts the municipios on its side of both. Select a dot to see the municipio's figures.", "Cada punto es un municipio, con el color que tiene en el mapa. La necesidad va de izquierda a derecha y el dinero por residente de abajo hacia arriba, cada uno en orden de menor a mayor: un paso es un lugar entre los 78, sea cual sea la diferencia en dólares, así que los pocos municipios con muchas veces la mediana no arrinconan al resto. Los municipios con el mismo valor comparten un lugar. Las marcas dan los valores menor, mediano y mayor. Las líneas discontinuas son las medianas de los 78, y cada esquina cuenta los municipios de su lado de ambas. Seleccione un punto para ver las cifras del municipio.")}</p>
     <div class="card pm-chart"><div id="pmScatter"></div></div>
     <div class="note" id="pmRead" data-t="skip"></div>
   </section>
@@ -215,7 +218,7 @@ def build():
 
   <section class="block" id="sources">
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
-    <div class="note"><b>{t("OpenFEMA.", "OpenFEMA.")}</b> {t("Public Assistance Funded Projects Details, Hazard Mitigation Assistance Subapplications and Housing Assistance Data (owners and renters), as published on the map (Home) and the Housing page. US Government work; OpenFEMA terms apply.", "Public Assistance Funded Projects Details, Hazard Mitigation Assistance Subapplications y Housing Assistance Data (dueños e inquilinos), tal como se publican en el mapa (Explorar) y en la página de Vivienda. Obra del Gobierno de EE. UU.; aplican los términos de OpenFEMA.")}</div>
+    <div class="note"><b>{t("OpenFEMA.", "OpenFEMA.")}</b> {t("Public Assistance Funded Projects Details, Hazard Mitigation Assistance Subapplications and Housing Assistance Data (owners and renters), as published on the map (Home) and the Housing page. US Government work; OpenFEMA terms apply.", "Public Assistance Funded Projects Details, Hazard Mitigation Assistance Subapplications y Housing Assistance Data (dueños e inquilinos), tal como se publican en el mapa (Inicio) y en la página de Vivienda. Obra del Gobierno de EE. UU.; aplican los términos de OpenFEMA.")}</div>
     <div class="note"><b>{t("USAspending.gov.", "USAspending.gov.")}</b> {t("HUD's CDBG grants to Puerto Rico (assistance listings 14.218 and 14.228) and the subawards reported under the federal transparency law (FFATA), read from USAspending's API by cdbg_dr.py and cdbg_regular.py, as published on the Public spending page. US Government work; USAspending states no license for the data.", "Las subvenciones CDBG de HUD a Puerto Rico (listados de asistencia 14.218 y 14.228) y las subadjudicaciones informadas bajo la ley federal de transparencia (FFATA), leídas de la API de USAspending con cdbg_dr.py y cdbg_regular.py, tal como se publican en la página de Gasto público. Obra del Gobierno de EE. UU.; USAspending no declara una licencia para los datos.")}</div>
     <div class="note"><b>{t("FEMA National Risk Index.", "Índice Nacional de Riesgo de FEMA.")}</b> {t("County table, expected annual loss, as published on the map's Environment tab. US Government work.", "Tabla por condado, pérdida anual esperada, tal como se publica en la pestaña Ambiente del mapa. Obra del Gobierno de EE. UU.")}</div>
     <div class="note"><b>{t("Census Bureau Community Resilience Estimates.", "Estimaciones de Resiliencia Comunitaria del Negociado del Censo.")}</b> {t("Municipio table, as published on the map's Environment tab. US Government work.", "Tabla por municipio, tal como se publica en la pestaña Ambiente del mapa. Obra del Gobierno de EE. UU.")}</div>
@@ -223,10 +226,10 @@ def build():
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Disaster funding and need, PR Data Observatory, Snapshot 2026-11 (draft). Data: FEMA (OpenFEMA, National Risk Index), USAspending.gov and U.S. Census Bureau (Community Resilience Estimates, 2020 Census).", "Foundation for Puerto Rico, Área de conocimiento: Fondos por desastres y necesidad, Observatorio de Datos de PR, Snapshot 2026-11 (borrador). Datos: FEMA (OpenFEMA, Índice Nacional de Riesgo), USAspending.gov y Negociado del Censo de EE. UU. (Estimaciones de Resiliencia Comunitaria, Censo 2020).")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=39"></script>
+<script src="js/core/knowledge.js?v=41"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
-<script src="js/common.js?v=20"></script>
-<script src="js/public_money.js?v=3"></script>
+<script src="js/common.js?v=21"></script>
+<script src="js/public_money.js?v=4"></script>
 <script src="js/chatboot.js?v=71"></script>
 </body>
 </html>

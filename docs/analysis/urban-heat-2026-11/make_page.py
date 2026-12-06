@@ -43,6 +43,13 @@ JS = [
     ("Households of one person living alone (%)", "Hogares de una persona que vive sola (%)"),
     ("Drive time to a general hospital (minutes)", "Tiempo en carro a un hospital general (minutos)"),
     ("margin of error above 30% of the estimate", "margen de error mayor que el 30 % del estimado"),
+    # the words of the scatter's corners (decision 124, step 2): a higher and a lower value of each measure
+    ("Hotter surface", "Superficie más caliente"), ("Cooler surface", "Superficie más fresca"), ("Greener", "Más verde"), ("Less green", "Menos verde"),
+    ("more residents 65 and older", "más residentes de 65 años o más"), ("fewer residents 65 and older", "menos residentes de 65 años o más"),
+    ("more residents in poverty", "más residentes en pobreza"), ("fewer residents in poverty", "menos residentes en pobreza"),
+    ("more households without a vehicle", "más hogares sin vehículo"), ("fewer households without a vehicle", "menos hogares sin vehículo"),
+    ("more one-person households", "más hogares de una persona"), ("fewer one-person households", "menos hogares de una persona"),
+    ("farther from a hospital", "más lejos de un hospital"), ("nearer a hospital", "más cerca de un hospital"),
     ("{name} ({muni}): {land}; {people}", "{name} ({muni}): {land}; {people}"),
     ("Scatter plot: each dot is a barrio; dashed lines mark the medians of all barrios", "Gráfico de dispersión: cada punto es un barrio; las líneas discontinuas marcan las medianas de todos los barrios"),
     ("Rank correlation across the {n} barrios with both values: {rho}.", "Correlación de rangos entre los {n} barrios con ambos valores: {rho}."),
@@ -82,14 +89,14 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,diversity_3,download,explore,flight,grid_on,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
-<link rel="stylesheet" href="css/twin.css?v=63">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/public_money.css?v=2">
-<link rel="stylesheet" href="css/urban_heat.css?v=3">
+<link rel="stylesheet" href="css/public_money.css?v=3">
+<link rel="stylesheet" href="css/urban_heat.css?v=4">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=63" data-page="urbanheat"></script>
+<script src="js/i18n.js?v=64" data-page="urbanheat"></script>
 </head>
 <body class="research">
 <a class="skip" href="#compare">{t("Skip to the content", "Ir al contenido")}</a>
@@ -127,7 +134,8 @@ def build():
       <label>{t("Municipio", "Municipio")} <select id="uhMuni"></select></label>
       <button type="button" class="btn" id="uhCsv"><span class="ms-icon" aria-hidden="true">download</span>{t("Download CSV", "Descargar CSV")}</button>
     </div>
-    <div class="card pm-chart"><div id="uhScatter"></div></div>
+    <div class="card pm-chart"><div id="uhScatter"></div>
+      <div class="pm-legend uh-key"><span class="pm-keyrow"><i class="uh-k b"></i><span>{t("Barrio", "Barrio")}</span></span><span class="pm-keyrow"><i class="uh-k r"></i><span>{t("Barrios of the chosen municipio; the others turn grey", "Barrios del municipio escogido; los demás se vuelven grises")}</span></span><span class="pm-keyrow"><i class="uh-k h"></i><span>{t("Margin of error above 30% of the estimate", "Margen de error mayor que el 30 % del estimado")}</span></span></div></div>
     <div class="note" id="uhRead" data-t="skip"></div>
     <p class="uh-links"><a id="uhMap" href="index.html"><span class="ms-icon" aria-hidden="true">map</span>{t("Shade the barrios by this land measure on the map", "Sombrear los barrios por esta medida del terreno en el mapa")}</a></p>
     <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("Surface temperature is the temperature of the ground, roofs and pavement, not of the air people breathe. Two measures that rise together across barrios do not show that one causes the other: elevation, the coast and how built a barrio is move several of them at once. The survey figures of a small barrio can have wide margins of error.", "La temperatura de la superficie es la del suelo, los techos y el pavimento, no la del aire que se respira. Que dos medidas suban juntas entre barrios no muestra que una cause la otra: la altura, la costa y cuán construido está un barrio mueven varias a la vez. Las cifras de la encuesta de un barrio pequeño pueden tener márgenes de error amplios.")}</div>
@@ -183,7 +191,7 @@ def build():
 
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
-    <div class="note"><b>{t("The land.", "El terreno.")}</b> {t(f"The median surface temperature of each barrio's land on clear summer mornings (Landsat 8 and 9, about 10:30) and on clear summer nights (ECOSTRESS, 21:00 to 06:00), and its median vegetation greenness (Sentinel-2 NDVI), all from June to September of {y0} to {y1}, on one 60 m grid. They are the barrio values of the map's datasets (Home › Environment and climate), groups Surface heat, Night surface heat and Vegetation.", f"La temperatura mediana de la superficie del terreno de cada barrio en mañanas despejadas de verano (Landsat 8 y 9, a eso de las 10:30) y en noches despejadas de verano (ECOSTRESS, de 21:00 a 06:00), y su verdor mediano de la vegetación (NDVI de Sentinel-2), todo de junio a septiembre de {y0} a {y1}, en una cuadrícula de 60 m. Son los valores por barrio de los conjuntos de datos del mapa (Explorar › Ambiente y clima), grupos Calor de superficie, Calor de superficie de noche y Vegetación.")}</div>
+    <div class="note"><b>{t("The land.", "El terreno.")}</b> {t(f"The median surface temperature of each barrio's land on clear summer mornings (Landsat 8 and 9, about 10:30) and on clear summer nights (ECOSTRESS, 21:00 to 06:00), and its median vegetation greenness (Sentinel-2 NDVI), all from June to September of {y0} to {y1}, on one 60 m grid. They are the barrio values of the map's datasets (Home › Environment and climate), groups Surface heat, Night surface heat and Vegetation.", f"La temperatura mediana de la superficie del terreno de cada barrio en mañanas despejadas de verano (Landsat 8 y 9, a eso de las 10:30) y en noches despejadas de verano (ECOSTRESS, de 21:00 a 06:00), y su verdor mediano de la vegetación (NDVI de Sentinel-2), todo de junio a septiembre de {y0} a {y1}, en una cuadrícula de 60 m. Son los valores por barrio de los conjuntos de datos del mapa (Inicio › Ambiente y clima), grupos Calor de superficie, Calor de superficie de noche y Vegetación.")}</div>
     <div class="note"><b>{t("The people.", "Las personas.")}</b> {t(f"Residents 65 and older, residents below the poverty level, households without a vehicle and households of one person living alone: the Census Bureau's American Community Survey, 5-year estimates {acs}, by barrio, with the margins of error the Bureau publishes (90% confidence). Drive time to a general hospital: the observatory's estimate from each barrio's population-weighted point along the road network. Residents: the 2020 Census. The Census Bureau's Community Resilience Estimates have no barrio values, so they are not on this page.", f"Residentes de 65 años o más, residentes bajo el nivel de pobreza, hogares sin vehículo y hogares de una persona que vive sola: la Encuesta sobre la Comunidad del Negociado del Censo, estimados de 5 años {acs}, por barrio, con los márgenes de error que publica el Negociado (90 % de confianza). Tiempo en carro a un hospital general: el estimado del observatorio desde el punto ponderado por población de cada barrio por la red de carreteras. Residentes: el Censo 2020. Las Estimaciones de Resiliencia Comunitaria del Negociado del Censo no tienen valores por barrio, así que no están en esta página.")}</div>
     <div class="note"><b>{t("Margins of error.", "Márgenes de error.")}</b> {t("A survey estimate whose margin of error is above 30% of the estimate is shown in italics in the table and as a hollow dot in the chart, the rule the whole observatory uses. The rank correlations include every barrio with both values; they describe the order of the published estimates, not a test.", "Un estimado de la encuesta cuyo margen de error es mayor que el 30 % del estimado aparece en cursiva en la tabla y como un punto hueco en el gráfico, la regla que usa todo el observatorio. Las correlaciones de rangos incluyen todos los barrios con ambos valores; describen el orden de los estimados publicados, no son una prueba.")}</div>
     <div class="note"><b>{t("What the page does not do.", "Lo que la página no hace.")}</b> {t("It does not combine the measures into an index, rank barrios as better or worse, say who is at risk, or measure the heat people feel. Elevation and the coast shape the land's temperature: the Cordillera is cooler, and the sea keeps the coast warm at night.", "No combina las medidas en un índice, no clasifica los barrios como mejores o peores, no dice quién está en riesgo ni mide el calor que sienten las personas. La altura y la costa moldean la temperatura del terreno: la Cordillera es más fresca y el mar mantiene la costa cálida de noche.")}</div>
@@ -199,10 +207,10 @@ def build():
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Urban heat, PR Data Observatory, Snapshot 2026-10 (draft). Data: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) and U.S. Census Bureau.", "Foundation for Puerto Rico, Área de conocimiento: Calor urbano, Observatorio de Datos de PR, Snapshot 2026-10 (borrador). Datos: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) y Negociado del Censo de EE. UU.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=39"></script>
+<script src="js/core/knowledge.js?v=41"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
-<script src="js/common.js?v=20"></script>
-<script src="js/urban_heat.js?v=1"></script>
+<script src="js/common.js?v=21"></script>
+<script src="js/urban_heat.js?v=2"></script>
 <script src="js/chatboot.js?v=71"></script>
 </body>
 </html>

@@ -54,7 +54,7 @@ The layer adds a group **Economy** (icon `work`) to both menus, after Reference 
 
 ## The page (`opportunity-zones.html`)
 
-Written by `docs/analysis/opportunity-zones-2026-11/make_page.py` (every string an English and Spanish pair; figures read from the data file); `site/js/oz_page.js` draws: the figures; a tract map in four statuses with a tract card (`#t=` in the address); the municipios (sortable); the barrios of a municipio or the 25 with the most residents in zones (`#m=`); a scatter of poverty rate against income percent with the law's lines and the medians by status; the two rounds side by side; what the incentive offers investors (from the statute as amended); method and sources. Published with the "In review" marker, the AI notice and `noindex` (`review: true`, `ai: true`), like the other new areas.
+Written by `docs/analysis/opportunity-zones-2026-11/make_page.py` (every string an English and Spanish pair; figures read from the data file); `site/js/oz_page.js` draws: the figures; a tract map in four statuses with a tract card (`#t=` in the address); the municipios (sortable); the barrios of a municipio or the 25 with the most residents in zones (`#m=`); a scatter of poverty rate against income percent with the law's lines, the two areas named on it ("Eligible by the law's test", "Not eligible"; decision 124, step 2), and the medians by status; the two rounds side by side; what the incentive offers investors (from the statute as amended); method and sources. Published with the "In review" marker, the AI notice and `noindex` (`review: true`, `ai: true`), like the other new areas.
 
 ## Not done (for later, if wanted)
 
