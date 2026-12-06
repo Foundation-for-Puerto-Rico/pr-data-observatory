@@ -45,8 +45,9 @@
     return { cls, cut };
   }
   function median(xs) { const s = xs.slice().sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; }
+  /** Places in the order of the values, 0 for the lowest; equal values share the middle of their places. */
+  function rank(x) { const o = x.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]), r = new Array(x.length); let k = 0; while (k < o.length) { let j = k; while (j + 1 < o.length && o[j + 1][0] === o[k][0]) j++; for (let t = k; t <= j; t++) r[o[t][1]] = (k + j) / 2; k = j + 1; } return r; }
   function spearman(a, b) {
-    const rank = (x) => { const o = x.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]), r = new Array(x.length); let k = 0; while (k < o.length) { let j = k; while (j + 1 < o.length && o[j + 1][0] === o[k][0]) j++; for (let t = k; t <= j; t++) r[o[t][1]] = (k + j) / 2; k = j + 1; } return r; };
     const ra = rank(a), rb = rank(b), n = a.length, ma = (n - 1) / 2;
     let sab = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { sab += (ra[i] - ma) * (rb[i] - ma); sa += (ra[i] - ma) ** 2; sb += (rb[i] - ma) ** 2; }
     return sab / Math.sqrt(sa * sb);
@@ -114,25 +115,29 @@
       `<p class="pm-small">${esc(T('A rank correlation near 0 means the order of the municipios by money says little about their order by need; near 1, the two orders agree; below 0, they run opposite.'))}</p>`;
   }
 
-  // ── The scatter plot: need across, money per resident up (log scale, since a few municipios have many times the median) ──
+  // ── The scatter plot: need across, money per resident up, each in order from lowest to highest (decision 124, step 2): a step is one place among
+  //    the 78, whatever the gap, so the few municipios with many times the median do not squeeze the rest. The ticks give the lowest, the median and
+  //    the highest value; the corners name the four sides of the medians and count their municipios. ──
   function drawScatter(C) {
-    const W = 860, H = 380, L = 70, R = 16, Tp = 14, B = 46, floor = 10;
-    const xs = C.nv, ys = C.mv.map(v => Math.max(v, floor));
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), lo = Math.floor(Math.log10(Math.min(...ys))), hi = Math.ceil(Math.log10(Math.max(...ys)));
-    const X = (v) => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), Y = (v) => Tp + (hi - Math.log10(v)) / (hi - lo || 1) * (H - Tp - B);
-    let s = '';
-    for (let p = lo; p <= hi; p++) s += `<line x1="${L}" x2="${W - R}" y1="${Y(10 ** p)}" y2="${Y(10 ** p)}" stroke="#e4e7ec"/><text x="${L - 6}" y="${Y(10 ** p) + 4}" text-anchor="end" class="tick">${esc(usd(10 ** p))}</text>`;
-    for (let k = 0; k <= 4; k++) { const v = x0 + (x1 - x0) * k / 4; s += `<text x="${X(v)}" y="${H - B + 16}" text-anchor="middle" class="tick">${esc(needFmt(v))}</text>`; }
-    const mx = median(xs), my = median(C.mv);
-    s += `<line x1="${X(mx)}" x2="${X(mx)}" y1="${Tp}" y2="${H - B}" class="med"/><line x1="${L}" x2="${W - R}" y1="${Y(Math.max(my, floor))}" y2="${Y(Math.max(my, floor))}" class="med"/>`;
-    s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="axis">${esc(label(NEED, S.n))}</text>`;
-    s += `<text transform="translate(14,${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle" class="axis">${esc(T('{money}, per resident', { money: label(MONEY, S.m) }))}</text>`;
+    const W = 860, H = 400, L = 86, R = 20, Tp = 14, B = 46, xs = C.nv, ord = T('in order from lowest to highest'), n = xs.length - 1, rx = rank(xs), ry = rank(C.mv);
+    // the dots keep a band free at the top and the bottom for the corners' names
+    const X = (r) => L + r / n * (W - L - R), Y = (r) => H - B - 22 - r / n * (H - Tp - B - 50);
+    const mx = median(xs), my = median(C.mv), q = [[0, 0], [0, 0]]; xs.forEach((v, i) => { q[C.mv[i] > my ? 1 : 0][v > mx ? 1 : 0]++; });
+    // the places of the lowest, the median and the highest value (tied values share a place)
+    const at = (r, v) => [Math.min(...r), median(r), Math.max(...r)].map((p, k) => [p, [Math.min(...v), median(v), Math.max(...v)][k]]), px = at(rx, xs), py = at(ry, C.mv);
+    let s = `<line x1="${X(px[1][0])}" x2="${X(px[1][0])}" y1="${Tp}" y2="${H - B}" class="med"/><line x1="${L}" x2="${W - R}" y1="${Y(py[1][0])}" y2="${Y(py[1][0])}" class="med"/>`;
+    px.forEach(([p, v], k) => { s += `<text x="${X(p)}" y="${H - B + 16}" text-anchor="${['start', 'middle', 'end'][k]}" class="tick">${esc(needFmt(v))}</text>`; });
+    py.forEach(([p, v]) => { s += `<text x="${L - 10}" y="${Y(p) + 4}" text-anchor="end" class="tick">${esc(usd(v))}</text>`; });
+    s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="axis">${esc(label(NEED, S.n) + ', ' + ord)}</text>`;
+    s += `<text transform="translate(13,${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle" class="axis">${esc(T('{money}, per resident', { money: label(MONEY, S.m) }))}<tspan x="0" dy="15">${esc(ord)}</tspan></text>`;
     xs.forEach((v, i) => {
       const c = C.cell[i], on = ids()[i] === S.g, lab = T('{name}: {money} per resident; {need}', { name: name(i), money: usd(C.mv[i]), need: needFmt(v) });
-      s += `<circle cx="${X(v).toFixed(1)}" cy="${Y(ys[i]).toFixed(1)}" r="${on ? 8 : 5.5}" fill="${BIV[c[0]][c[1]]}" stroke="${on ? '#1d2433' : '#5b6475'}" stroke-width="${on ? 2.4 : 0.8}" data-id="${ids()[i]}" class="dot"><title>${esc(lab)}</title></circle>`;
+      s += `<circle cx="${X(rx[i]).toFixed(1)}" cy="${Y(ry[i]).toFixed(1)}" r="${on ? 8 : 5.5}" fill="${BIV[c[0]][c[1]]}" stroke="${on ? '#1d2433' : '#5b6475'}" stroke-width="${on ? 2.4 : 0.8}" data-id="${ids()[i]}" class="dot"><title>${esc(lab)}</title></circle>`;
     });
+    [['More money, less need: {n}', L + 4, Tp + 10, 'start', q[1][0]], ['More money, more need: {n}', W - R, Tp + 10, 'end', q[1][1]],
+      ['Less money, less need: {n}', L + 4, H - B - 4, 'start', q[0][0]], ['Less money, more need: {n}', W - R, H - B - 4, 'end', q[0][1]]]
+      .forEach(([t, x, y, a, k]) => { s += `<text x="${x}" y="${y}" text-anchor="${a}" class="corner">${esc(T(t, { n: k }))}</text>`; });
     $('#pmScatter').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(T('Scatter plot: each dot is a municipio; dashed lines mark the medians'))}">${s}</svg>`;
-    const q = [[0, 0], [0, 0]]; xs.forEach((v, i) => { q[C.mv[i] > my ? 1 : 0][v > mx ? 1 : 0]++; });
     $('#pmRead').textContent = T('Above the median in money and in need: {hh} municipios. Above in money, below in need: {hl}. Below in money, above in need: {lh}. Below in both: {ll}. Rank correlation: {rho}.',
       { hh: q[1][1], hl: q[1][0], lh: q[0][1], ll: q[0][0], rho: fmt(C.rho, 2) });
   }
@@ -229,5 +234,5 @@
     drawPlaced(); drawHma(); drawHud(); render();
     if (S.g) { const p = $(`#pmMap [data-id="${S.g}"]`); if (p) p.focus({ preventScroll: true }); }
   }
-  root.PublicMoney = { thirds, spearman, median };   // for tests/public_money.test.js
+  root.PublicMoney = { thirds, spearman, median, rank };   // for tests/public_money.test.js
 })(typeof window !== 'undefined' ? window : globalThis);

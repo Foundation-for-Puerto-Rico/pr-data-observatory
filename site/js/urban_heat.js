@@ -12,10 +12,12 @@
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
   const pct = (v, d = 1) => v == null ? '—' : fmt(v, d) + (lang() === 'es' ? ' %' : '%');
 
-  // [key, label, unit kind, decimals]
-  const LAND = [['day', 'Surface temperature, summer mornings (°C)', 'c', 1], ['night', 'Surface temperature, summer nights (°C)', 'c', 1], ['ndvi', 'Vegetation greenness (NDVI)', 'n', 2]];
-  const PEOPLE = [['age65', 'Residents 65 and older (%)', 'p', 1], ['pov', 'Residents below the poverty level (%)', 'p', 1], ['noveh', 'Households without a vehicle (%)', 'p', 1],
-    ['alone', 'Households of one person living alone (%)', 'p', 1], ['hosp', 'Drive time to a general hospital (minutes)', 'm', 0]];
+  // [key, label, unit kind, decimals, the words of a higher value, of a lower value (the corners of the scatter)]
+  const LAND = [['day', 'Surface temperature, summer mornings (°C)', 'c', 1, 'Hotter surface', 'Cooler surface'], ['night', 'Surface temperature, summer nights (°C)', 'c', 1, 'Hotter surface', 'Cooler surface'],
+    ['ndvi', 'Vegetation greenness (NDVI)', 'n', 2, 'Greener', 'Less green']];
+  const PEOPLE = [['age65', 'Residents 65 and older (%)', 'p', 1, 'more residents 65 and older', 'fewer residents 65 and older'], ['pov', 'Residents below the poverty level (%)', 'p', 1, 'more residents in poverty', 'fewer residents in poverty'],
+    ['noveh', 'Households without a vehicle (%)', 'p', 1, 'more households without a vehicle', 'fewer households without a vehicle'],
+    ['alone', 'Households of one person living alone (%)', 'p', 1, 'more one-person households', 'fewer one-person households'], ['hosp', 'Drive time to a general hospital (minutes)', 'm', 0, 'farther from a hospital', 'nearer a hospital']];
   const MAPKEY = { day: 'heat_lst_med', night: 'night_lst_med', ndvi: 'veg_ndvi_med' };
   const S = { l: 'night', p: 'age65', m: '', sort: ['day', -1] };
   let D;
@@ -42,18 +44,19 @@
   }
   const pairs = (only) => D.geo.ids.map((_, i) => i).filter(i => landV(S.l, i) != null && peopleV(S.p, i) != null && (!only || inMuni(i)));
 
-  // ── The scatter: the land measure across, the people measure up; the barrios of the chosen municipio on top ──
+  // ── The scatter: the land measure across, the people measure up; the barrios of the chosen municipio on top. The corners name the four sides of
+  //    the medians in words and count their barrios (decision 124, step 2); the dots keep a band free at the top and the bottom for those names. ──
   function drawScatter() {
-    const [, ll, lk, ld] = def(LAND, S.l), [, pl, pk, pd] = def(PEOPLE, S.p);
-    const all = pairs(false), W = 860, H = 400, L = 64, R = 16, Tp = 12, B = 48;
+    const [, ll, lk, ld, lh, lo] = def(LAND, S.l), [, pl, pk, pd, ph, po] = def(PEOPLE, S.p);
+    const all = pairs(false), W = 860, H = 420, L = 64, R = 16, Tp = 12, B = 48;
     const xs = all.map(i => landV(S.l, i)), ys = all.map(i => peopleV(S.p, i));
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = 0, y1 = Math.max(...ys) || 1;
-    const X = (v) => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), Y = (v) => Tp + (y1 - v) / (y1 - y0 || 1) * (H - Tp - B);
+    const X = (v) => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), Y = (v) => Tp + 26 + (y1 - v) / (y1 - y0 || 1) * (H - Tp - B - 48);
     let s = '';
     for (let k = 0; k <= 4; k++) {
       const v = y0 + (y1 - y0) * k / 4, x = x0 + (x1 - x0) * k / 4;
       s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4e7ec"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="tick">${esc(show(pk, v, pk === 'm' ? 0 : 0))}</text>`;
-      s += `<text x="${X(x)}" y="${H - B + 16}" text-anchor="middle" class="tick">${esc(show(lk, x, ld))}</text>`;
+      s += `<text x="${X(x)}" y="${H - B + 16}" text-anchor="${k < 4 ? 'middle' : 'end'}" class="tick">${esc(show(lk, x, ld))}</text>`;
     }
     const mx = median(xs), my = median(ys);
     s += `<line x1="${X(mx)}" x2="${X(mx)}" y1="${Tp}" y2="${H - B}" class="med"/><line x1="${L}" x2="${W - R}" y1="${Y(my)}" y2="${Y(my)}" class="med"/>`;
@@ -66,6 +69,9 @@
       return `<circle cx="${X(v).toFixed(1)}" cy="${Y(w).toFixed(1)}" r="${on ? 5.5 : 3.2}" fill="${weak ? '#fff' : on ? '#C8102E' : (S.m ? '#c9ced8' : '#205D7B')}" fill-opacity="${on || !S.m ? 0.85 : 0.6}" stroke="${on ? '#7a0a1c' : (S.m ? '#aab1bd' : '#205D7B')}" stroke-width="${weak ? 1.2 : 0.6}"><title>${esc(lab)}</title></circle>`;
     };
     back.forEach(i => { s += dot(i, false); }); front.forEach(i => { s += dot(i, true); });
+    const q = [[0, 0], [0, 0]]; xs.forEach((v, k) => { q[ys[k] > my ? 1 : 0][v > mx ? 1 : 0]++; });
+    [[lo, ph, L + 4, Tp + 10, 'start', q[1][0]], [lh, ph, W - R, Tp + 10, 'end', q[1][1]], [lo, po, L + 4, H - B - 4, 'start', q[0][0]], [lh, po, W - R, H - B - 4, 'end', q[0][1]]]
+      .forEach(([a, b, x, y, an, k]) => { s += `<text x="${x}" y="${y}" text-anchor="${an}" class="corner">${esc(T(a) + ', ' + T(b) + ': ' + fmt(k))}</text>`; });
     $('#uhScatter').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(T('Scatter plot: each dot is a barrio; dashed lines mark the medians of all barrios'))}">${s}</svg>`;
     const rAll = spearman(xs, ys), sub = pairs(true);
     let txt = T('Rank correlation across the {n} barrios with both values: {rho}.', { n: fmt(all.length), rho: fmt(rAll, 2) });
