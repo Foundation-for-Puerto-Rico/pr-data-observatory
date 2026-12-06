@@ -488,6 +488,15 @@
    ],
    "where": "local"
   },
+  "commute_roads": {
+   "how": "python commute_roads.py (no download: reads the caches of jobs_reach.py, roads.bin, population_blocks.json and traffic_roads.geojson; needs scipy and shapely; about 10 minutes, or seconds with --reuse to redraw from cache/commute_roads/model.npz)",
+   "runs": [],
+   "files": [
+    "commute_roads.geojson",
+    "commute_roads_municipios.json"
+   ],
+   "where": "local"
+  },
   "cutoff": {
    "how": "python cutoff.py (no download: reads roads.bin, flood.geojson, bridges.geojson, gazetteer.json and wcrp.geojson, and the census block cache; about a minute)",
    "runs": [],
@@ -576,6 +585,24 @@
    ],
    "where": "local",
    "why": "The download is a form on TranStats, not tried from GitHub's servers; a person reads the new month's figures before they are published."
+  },
+  "substance_use": {
+   "how": "python substance_use.py --refresh (four Socrata reads from data.cdc.gov and two Census files, about 3 MB; no key)",
+   "runs": [],
+   "files": [
+    "substance_use.json"
+   ],
+   "where": "local",
+   "why": "A new month changes the page's headline figures, and CDC revises earlier months, which a person reads before they are published."
+  },
+  "substance_deaths": {
+   "how": "python substance_deaths.py --refresh (the same two CSV files of death records that deaths_cause.py reads, about 90 MB, and the Census Bureau's population by age; no key). The records stay in cache/deaths/: only counts are published.",
+   "runs": [],
+   "files": [
+    "substance_deaths_series.json"
+   ],
+   "where": "local",
+   "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
   }
  },
  "sources": [
@@ -2178,6 +2205,55 @@
    "unit": "health_conditions",
    "review": "human",
    "note": "CDC adds a survey year once a year, usually in late summer; the dataset's update time also moves when CDC corrects rows."
+  },
+  {
+   "id": "cdc_vsrr_overdose",
+   "name": "CDC provisional drug overdose death counts",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/xkb8-kh2a.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "unit": "substance_use",
+   "review": "human",
+   "note": "CDC adds a month every month, around the middle of the month, and revises the earlier ones."
+  },
+  {
+   "id": "cdc_cdi",
+   "name": "CDC U.S. Chronic Disease Indicators",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/hksd-2xuw.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 60,
+   "hot_months": [],
+   "unit": "substance_use",
+   "review": "human",
+   "note": "CDC refreshes the indicators about once a year; the youth survey is every two years."
   },
   {
    "id": "cdc_dhdsp",

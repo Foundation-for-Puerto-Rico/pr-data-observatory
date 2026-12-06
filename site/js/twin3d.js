@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=5', 'core/reliability.js?v=4', 'core/engine.js?v=12', 'core/hexbin.js?v=1', 'core/adapters.js?v=16', 'core/datasets.js?v=33'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=13', 'core/hexbin.js?v=1', 'core/adapters.js?v=16', 'core/datasets.js?v=34'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -403,7 +403,7 @@ function engineDraw() {
   E.year = ENG.y;   // the period chips say "latest at or before" the year chosen
   const H = engineVec(ENG.h, ENG.ho), C = ENG.c ? engineVec(ENG.c, ENG.co) : H;
   if (!H || !C) { map.setLayoutProperty('muni-cols', 'visibility', 'none'); lg.innerHTML = `<div class="note">${esc(T('This dataset has no values for that year.'))}</div>`; return; }
-  const b = E.breaks(C.L, C.y), cols = b.div ? Core.palettes.DIVERGING : RAMP, at = new Map(E.geo.names.slice(0, E.geo.pr).map((n, i) => [n, i]));
+  const b = E.breaks(C.L, C.y), cols = b.div ? Core.palettes.diverging(C.L.ramp) : RAMP, at = new Map(E.geo.names.slice(0, E.geo.pr).map((n, i) => [n, i]));
   for (const f of S.muniFc.features) {
     const i = at.get(f.properties.municipality), h = i == null ? null : H.a[i], k = i == null ? -1 : Core.classify.classOf(b, C.a[i]);
     f.properties.__h = h == null || !isFinite(h) ? 0 : Math.abs(h);   // a negative value (a loss) stands as tall as a gain of the same size; the color tells them apart when it is the same dataset
@@ -1025,7 +1025,7 @@ initTabs(); initPanel(); initFolds($('#tab-layers'));
 // the camera are settings of the view, not data, so they are not counted and "Turn all off" leaves them as they are. Límites (the municipal lines) is the reference layer, as on
 // the 2D map: on when the view opens, never counted. The walk rings count while they are drawn (zoom 14, and stops or stations on).
 Core.activelayers.mount(Core.activelayers.combine(
-  Core.activelayers.switches(['lyBarrios', 'lyCols', 'lyOz', 'lySurfHeat', 'lyFlood', 'lySlr', 'lyProt', 'lyDumping', 'lyBroadband', 'lyHexgrid', 'lyPowerLines', 'lyPlants', 'lyReservoirs', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyLanduse', 'lySoil', 'lySlide', 'lyPubHousing', 'lyLihtc', 'lyRoutes', 'lyFprRoutes', 'lyPublicos', 'lyLinks', 'lyTraffic', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyQuakes', 'lyShaking', 'lyStops', 'lyHubs', 'lyTaxi', 'walkRings', 'lyTrips', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric', 'lyComunidades', 'lyWcrp', 'lyPlaces', 'lySupRoutes', 'lySupStops', 'lyStorms', 'lyGaps', 'lyXfer'].map(id => $('#' + id)),
+  Core.activelayers.switches(['lyBarrios', 'lyCols', 'lyOz', 'lySurfHeat', 'lyFlood', 'lySlr', 'lyProt', 'lyDumping', 'lyBroadband', 'lyHexgrid', 'lyPowerLines', 'lyPlants', 'lyReservoirs', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyLanduse', 'lySoil', 'lySlide', 'lyPubHousing', 'lyLihtc', 'lyRoutes', 'lyFprRoutes', 'lyPublicos', 'lyLinks', 'lyTraffic', 'lyCommute', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyQuakes', 'lyShaking', 'lyStops', 'lyHubs', 'lyTaxi', 'walkRings', 'lyTrips', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric', 'lyComunidades', 'lyWcrp', 'lyPlaces', 'lySupRoutes', 'lySupStops', 'lyStorms', 'lyGaps', 'lyXfer'].map(id => $('#' + id)),
     { lyCols: () => $('#metric').value === '__any' ? (ENG.E && ENG.E.V[ENG.h] ? T(ENG.E.V[ENG.h].label) : '') : $('#metric').selectedOptions[0].text, walkRings: () => T('Walk rings') },   // the columns by their measure
     { walkRings: () => ringsDrawn() }),
   Core.activelayers.plan(() => Plan.root ? Plan : null),
@@ -1073,8 +1073,8 @@ map.on('zoomend', () => { if ($('#walkRings').checked) Core.activelayers.changed
 // The public facilities: core/facilities.js (shared with the 2D map), js/facilities3d.js and their Spanish load the first time one of their layers or help buttons is used; each layer's file on first use
 let facP = null, facJs = null;
 const addJs = (src, integrity) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; } s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=28')).then(() => addJs('js/facilities3d.js?v=16')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
-const FAC = { oz: 'lyOz', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking' };
+const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=29')).then(() => addJs('js/facilities3d.js?v=16')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
+const FAC = { oz: 'lyOz', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking' };
 Object.entries(FAC).forEach(([k, id]) => { $('#' + id).onchange = async e => { try { if (e.target.checked) { await facLoad(); await Facilities3D.show(k); } else if (typeof Facilities3D !== 'undefined') Facilities3D.hide(k); } catch { e.target.checked = false; refreshFolds(); toast(T('That layer could not be loaded. Check your connection and try again.'), 6000); } }; });
 document.addEventListener('click', e => { const h = e.target.closest('[data-help^="fac_"]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); facLoad().then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);   // a help text that has not arrived: load it, then press the button again
 // Soils and Landslide susceptibility: js/soil.js (the 2D map's tables, legends and pop-up), js/soil3d.js and their Spanish, loaded the first time either layer or its help is used
@@ -1328,7 +1328,7 @@ async function start() {
 // text, as on the 2D map. The link map loads the first time a help button is pressed, never with the page.
 {
   let llP = null;
-  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=5').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=6').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
   document.addEventListener('click', (e) => {
     const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
     a.hidden = true;

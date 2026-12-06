@@ -1309,6 +1309,36 @@
         }
       }
     },
+    "substanceuse": {
+      "file": "substance-use.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "substance_use",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "substance_use_page.js",
+        "health_deaths.js",
+        "substance_deaths.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "visitoreconomy": {
       "file": "visitor-economy.html",
       "scopes": [
@@ -2339,6 +2369,26 @@
     },
     {
       "file": "deaths_cause_series.json",
+      "paths": [
+        "vars[].group"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "substance_deaths_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "substance_deaths_series.json",
       "paths": [
         "vars[].group"
       ],

@@ -51,6 +51,8 @@ import women_labor
 import public_money_need
 import inflation
 import health_conditions
+import substance_use
+import substance_deaths
 import air_travel
 import visitor_economy
 import cancer_types
@@ -106,6 +108,7 @@ import storm_recovery
 import essentials
 import cutoff
 import jobs_reach
+import commute_roads
 import netmig_age
 import degrees
 import school_conditions
@@ -755,6 +758,10 @@ def main():
     essentials.build()   # road distance to essentials, from cache/essentials/points.json (python essentials.py --refresh makes it; docs/essentials.md)
     netmig_age.build()   # net migration by age, 2010-2020, by municipio, from the census bases and the UN life table in cache/netmig (docs/net-migration-age.md)
     jobs_reach.build()   # jobs within 30 and 45 minutes by car, by municipio, from QCEW jobs, roads.bin and cache/jobs_reach (docs/jobs-reach.md)
+    if commute_roads.MODEL.exists():   # workers on the roads on their way to work, redrawn from cache/commute_roads; the model itself takes about 10 minutes (docs/commute-roads.md)
+        commute_roads.build(reuse=True)
+    else:
+        print("commute_roads: no model in cache/commute_roads (python commute_roads.py makes it); the published files are kept")
     cutoff.build()   # residents cut off from every hospital when flooded roads or poor bridges close, from roads.bin, flood.geojson and bridges.geojson (docs/cutoff.md)
     degrees.build()   # degrees awarded by level and field, IPEDS (docs/degrees.md)
     school_conditions.build()   # school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
@@ -817,6 +824,8 @@ def main():
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
     air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
+    substance_deaths.build()   # overdose and alcohol-induced deaths by municipio, 2017-2021, counted from the death records (from cache/deaths/substance_counts.json; docs/substance-deaths.md); its check reads substance_use.json, built below
+    substance_use.build()   # overdose deaths by month and drug (CDC VSRR), drinking, vaping and smoking of adults (BRFSS) and high school students (YRBS) (from cache/substance_use; docs/substance-use.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
     visitor_economy.main([])   # results of FPR's Visitor Economy Performance model, read from Microsoft Fabric; keeps the file it has when there is no sign-in (docs/visitor-economy.md)
     inflation.write(args.refresh)   # consumer prices in Puerto Rico (DTRH) and the US (BLS), the five-year projection and its backtest, household income (ACS 1-year), Social Security adjustments (inflation.json, the Knowledge Area page's file; decision 95)

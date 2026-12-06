@@ -15069,5 +15069,187 @@
   "case_sensitive": true,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "drug-overdose-death",
+  "term": "Drug overdose death",
+  "term_es": "Muerte por sobredosis de drogas",
+  "plain": "A death whose underlying cause is poisoning by a drug, whether accidental, intentional, by assault or of undetermined intent: ICD-10 codes X40 to X44, X60 to X64, X85 and Y10 to Y14 on the death certificate.",
+  "plain_es": "Una muerte cuya causa básica es el envenenamiento por una droga, sea accidental, intencional, por agresión o de intención no determinada: códigos de la CIE-10 X40 a X44, X60 a X64, X85 e Y10 a Y14 en el certificado de defunción.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Provisional Drug Overdose Death Counts",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "drug overdose deaths",
+    "drug overdose death",
+    "overdose deaths",
+    "overdose death"
+   ],
+   "es": [
+    "muertes por sobredosis de drogas",
+    "muerte por sobredosis de drogas",
+    "muertes por sobredosis",
+    "muerte por sobredosis"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "alcohol-induced-death",
+  "term": "Alcohol-induced death",
+  "term_es": "Muerte inducida por el alcohol",
+  "plain": "A death whose underlying cause is wholly due to alcohol, such as alcoholic liver disease, alcohol dependence or alcohol poisoning: ICD-10 codes E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15. It leaves out injuries, homicides and diseases that alcohol only partly causes.",
+  "plain_es": "Una muerte cuya causa básica se debe totalmente al alcohol, como la enfermedad alcohólica del hígado, la dependencia del alcohol o el envenenamiento por alcohol: códigos de la CIE-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 e Y15. Deja fuera las lesiones, los homicidios y las enfermedades que el alcohol solo causa en parte.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Data Brief 448, Alcohol-induced Death Rates in the United States, 2019-2020",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db448.htm",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "alcohol-induced deaths",
+    "alcohol-induced death",
+    "alcohol-induced causes",
+    "alcohol-induced cause",
+    "alcohol-induced"
+   ],
+   "es": [
+    "muertes inducidas por el alcohol",
+    "muerte inducida por el alcohol",
+    "inducidas por el alcohol",
+    "inducida por el alcohol"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "synthetic-opioids",
+  "term": "Synthetic opioids",
+  "term_es": "Opioides sintéticos",
+  "plain": "Opioids made in a laboratory, other than methadone: mainly fentanyl, and also drugs such as tramadol. On a death certificate they carry the ICD-10 code T40.4.",
+  "plain_es": "Opioides hechos en un laboratorio, aparte de la metadona: sobre todo el fentanilo, y también drogas como el tramadol. En un certificado de defunción llevan el código T40.4 de la CIE-10.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Provisional Drug Overdose Death Counts",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "synthetic opioids",
+    "synthetic opioid"
+   ],
+   "es": [
+    "opioides sintéticos",
+    "opioide sintético"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "cdc-s-estimate",
+  "term": "CDC's estimate",
+  "term_es": "Estimado de los CDC",
+  "plain": "The number of overdose deaths CDC expects once all death records arrive and pending causes are settled: the count reported so far, adjusted upward for reporting delays. It is the figure CDC recommends for the newest months.",
+  "plain_es": "El número de muertes por sobredosis que los CDC esperan cuando lleguen todos los registros de defunción y se resuelvan las causas pendientes: el conteo informado hasta ahora, ajustado hacia arriba por los atrasos en los informes. Es la cifra que los CDC recomiendan para los meses más recientes.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Provisional Drug Overdose Death Counts",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "CDC's estimate"
+   ],
+   "es": [
+    "Estimado de los CDC",
+    "estimado de los CDC"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "binge-drinking",
+  "term": "Binge drinking",
+  "term_es": "Bebida excesiva en una ocasión",
+  "plain": "Drinking 5 or more drinks on one occasion for a man, or 4 or more for a woman. The adult survey counts people who did it at least once in the last 30 days.",
+  "plain_es": "Tomar 5 tragos o más en una ocasión en el caso de un hombre, o 4 o más en el de una mujer. La encuesta de adultos cuenta a las personas que lo hicieron al menos una vez en los últimos 30 días.",
+  "source": {
+   "name": "CDC, Data on Excessive Drinking",
+   "url": "https://www.cdc.gov/alcohol/excessive-drinking-data/index.html",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "binge drinking",
+    "binge drank"
+   ],
+   "es": [
+    "bebida excesiva en una ocasión"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "heavy-drinking",
+  "term": "Heavy drinking",
+  "term_es": "Bebida excesiva habitual",
+  "plain": "Drinking 15 or more drinks a week for a man, or 8 or more for a woman.",
+  "plain_es": "Tomar 15 tragos o más a la semana en el caso de un hombre, u 8 o más en el de una mujer.",
+  "source": {
+   "name": "CDC, Data on Excessive Drinking",
+   "url": "https://www.cdc.gov/alcohol/excessive-drinking-data/index.html",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "heavy drinking"
+   ],
+   "es": [
+    "bebida excesiva habitual"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "yrbs",
+  "term": "YRBS",
+  "term_es": "YRBS",
+  "expansion": "Youth Risk Behavior Survey",
+  "expansion_es": "Encuesta de Conductas de Riesgo en Jóvenes",
+  "plain": "CDC's survey of high school students about behaviors that affect their health, such as drinking, smoking and vaping, with results for the nation, states and territories. It is done every two years.",
+  "plain_es": "La encuesta de los CDC a estudiantes de escuela superior sobre conductas que afectan su salud, como beber, fumar y vapear, con resultados para la nación, los estados y los territorios. Se hace cada dos años.",
+  "source": {
+   "name": "CDC, About the Youth Risk Behavior Surveillance System",
+   "url": "https://www.cdc.gov/yrbs/about/index.html",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "YRBS",
+    "Youth Risk Behavior Survey"
+   ],
+   "es": [
+    "YRBS",
+    "Encuesta de Conductas de Riesgo en Jóvenes"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
  }
 ]

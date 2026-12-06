@@ -4137,6 +4137,50 @@
    "status": "link-works-licence-stated"
   }
  },
+ "cdc_vsrr_overdose": {
+  "id": "cdc_vsrr_overdose",
+  "kind": "data",
+  "name": "CDC, National Center for Health Statistics — VSRR Provisional Drug Overdose Death Counts",
+  "publisher": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics (NCHS)",
+  "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+  "more_links": [
+   {
+    "label": "VSRR Provisional Drug Overdose Death Counts (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/xkb8-kh2a"
+   }
+  ],
+  "licence": "US Government work; data.cdc.gov marks the dataset Public Domain",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, National Center for Health Statistics, Vital Statistics Rapid Release, Provisional Drug Overdose Death Counts",
+  "access": "A public dataset on data.cdc.gov (xkb8-kh2a) read through its Socrata API with no key. The build keeps the rows of Puerto Rico and of the United States: the count of deaths in the 12 months ending with each month, reported and predicted, for all drug overdoses and by drug.",
+  "cadence": "Monthly; each release adds a month about four months after it ends and revises the earlier months.",
+  "used_for": "Drug overdose deaths in Puerto Rico by month and drug, beside the United States, on the Knowledge Area page Substance use (substance_use.json).",
+  "terms_note": "Provisional counts: the newest months are lower than they will be, and CDC flags months whose records are incomplete. Deaths are counted where they happened, not where the person lived, and the count for the United States leaves out Puerto Rico. No municipio: the jurisdiction is the smallest place.",
+  "verified": {
+   "date": "2026-12-05",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "cdc_cdi": {
+  "id": "cdc_cdi",
+  "kind": "data",
+  "name": "CDC — U.S. Chronic Disease Indicators",
+  "publisher": "Centers for Disease Control and Prevention (CDC)",
+  "url": "https://data.cdc.gov/d/hksd-2xuw",
+  "licence": "US Government work; data.cdc.gov marks the dataset Public Domain",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, U.S. Chronic Disease Indicators, from the Youth Risk Behavior Survey",
+  "access": "A public dataset on data.cdc.gov (hksd-2xuw) read through its Socrata API with no key. The build keeps the crude shares of Puerto Rico and the United States for four questions of the Youth Risk Behavior Survey: alcohol use, binge drinking, e-cigarette use and any tobacco use among high school students, overall and by sex.",
+  "cadence": "Every two years for the youth survey; CDC refreshes the indicators about once a year.",
+  "used_for": "Drinking, binge drinking, vaping and tobacco use among high school students in Puerto Rico and the United States, 2019 to 2023, on the Knowledge Area page Substance use (substance_use.json).",
+  "terms_note": "A school survey of high school students: every share has a confidence interval. Puerto Rico as a whole; no municipio.",
+  "verified": {
+   "date": "2026-12-05",
+   "status": "link-works-licence-stated"
+  }
+ },
  "cdc_dhdsp": {
   "id": "cdc_dhdsp",
   "kind": "data",
@@ -4188,7 +4232,7 @@
   "credit": "Source: Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (CC BY); counted by the PR Data Observatory",
   "access": "Two public CSV files on datos.estadisticas.pr, no key (2017-2019, and 2020 to November 2022). The site serves its certificate without the intermediate one, so the build falls back to curl, which checks it against the operating system's list. One row for each death: the files are read on the building machine and never published.",
   "cadence": "The public files were last updated in January 2023. The Registro Demográfico calls the data preliminary: a death can be registered months after it happens.",
-  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions.",
+  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions; and the overdose and alcohol-induced deaths by municipio, 2017 to 2021 (substance_deaths_series.json), in the Analysis tab, the profiles and the Knowledge Area page Substance use.",
   "terms_note": "Rows about individual people: the observatory publishes counts only, none under 10, and no rate from fewer than 20 deaths. 2022 is not used (the file ends in November and is preliminary).",
   "verified": {
    "date": "2026-12-01",

@@ -79,7 +79,7 @@ function ecBenchMatrix() {
 }
 const ecPaths = () => EC.mm || (EC.mm = Core.minimap.project(S.muniFc, EC.NM.slice(0, EC.PR), 600));
 function ecClassFill(L, y, a) {   // the colors of one shaded map of layer L in year y, with the layer's own classes (held across years when the layer holds them)
-  const b = E.breaks(L, y), cols = b.div ? Core.palettes.DIVERGING : E.ramp(L);
+  const b = E.breaks(L, y), cols = b.div ? Core.palettes.diverging(L.ramp) : E.ramp(L);
   return { fills: a.slice(0, EC.PR).map(x => { const c = Core.classify.classOf(b, x); return c < 0 ? Core.palettes.NOVAL : cols[c]; }), rows: cols.map((c, i) => ({ color: c, label: b.div ? Core.stack.divLabels(E, L, b)[i] : Core.classify.single(b, i) ? E.fmt(L, b.edges[i], true) : T('{from} to {to}', { from: E.fmt(L, b.edges[i], true), to: E.fmt(L, b.edges[i + 1], true) }) })).filter((_, i) => !Core.classify.hidden(b, i)) };
 }
 const ecMiniLegend = (rows) => `<div class="mm-legend">${rows.map(r => `<span><i style="background:${r.color}"></i>${esc(r.label)}</span>`).join('')}<span><i style="background:${Core.palettes.NOVAL}"></i>${esc(T('No data'))}</span></div>`;
