@@ -54,9 +54,9 @@
         {"id": "poverty", "name": {"es": "Pobreza y desempleo", "en": "Poverty and unemployment"},
          "note": {"es": "Dos sombreados: personas bajo el nivel de pobreza y la tasa de desempleo. Círculos: residentes desempleados.", "en": "Two shadings: people below the poverty level and the unemployment rate. Circles: unemployed residents."},
          "show": [["poverty_pct", "fill"], ["laus_unemp_rate", "fill"], ["laus_unemployed", "symbol"]], "on": []},
-        {"id": "long_commutes", "name": {"es": "Viajes largos al trabajo y empleos al alcance", "en": "Long commutes and jobs within reach"},
-         "note": {"es": "Dos sombreados: viajes al trabajo de 45 minutos o más y empleos a 45 minutos en carro (estimado).", "en": "Two shadings: commutes of 45 minutes or more and jobs within 45 minutes by car (estimate)."},
-         "show": [["commute_45plus_pct", "fill"], ["jobs_reach_45", "fill"]], "on": []}
+        {"id": "long_commutes", "name": {"es": "Viajes largos al trabajo", "en": "Long commutes"},
+         "note": {"es": "Sombreado: trabajadores cuyo viaje al trabajo toma 45 minutos o más. Círculos: residentes con empleo.", "en": "Shading: workers whose trip to work takes 45 minutes or more. Circles: employed residents."},
+         "show": [["commute_45plus_pct", "fill"], ["workers_16plus", "symbol"]], "on": []}
       ],
       "status": "active", "system": false
     },
@@ -209,9 +209,9 @@
         "en": ["Where is rent highest?", "Which municipalities have the most vacant homes?"]
       },
       "presets": [
-        {"id": "costs", "name": {"es": "Costo de la vivienda", "en": "Housing costs"},
-         "note": {"es": "Dos sombreados: inquilinos que gastan 30% o más de su ingreso en renta, y la renta bruta mediana.", "en": "Two shadings: renters who spend 30% or more of their income on rent, and the median gross rent."},
-         "show": [["renter_cost_burden_pct", "fill"], ["median_gross_rent", "fill"]], "on": []},
+        {"id": "costs", "name": {"es": "Renta e ingreso de los inquilinos", "en": "Rent and renter income"},
+         "note": {"es": "Dos sombreados: la renta bruta mediana y el ingreso mediano de los hogares inquilinos. Donde la renta es alta y el ingreso bajo, pagar la renta pesa más.", "en": "Two shadings: the median gross rent and the median income of renter households. Where rent is high and income is low, rent weighs most."},
+         "show": [["median_gross_rent", "fill"], ["median_renter_income", "fill"]], "on": []},
         {"id": "vacant", "name": {"es": "Viviendas vacantes", "en": "Vacant homes"},
          "note": {"es": "Sombreado: la tasa de vacantes. Círculos: unidades de vivienda vacantes.", "en": "Shading: the vacancy rate. Circles: vacant housing units."},
          "show": [["vacancy_pct", "fill"], ["vacant_units", "symbol"]], "on": []},
@@ -236,8 +236,8 @@
       },
       "presets": [
         {"id": "primary", "name": {"es": "Acceso a atención primaria", "en": "Access to primary care"},
-         "note": {"es": "Dos sombreados: la puntuación de prioridad HPSA para atención primaria y el tiempo en carro al centro de salud más cercano.", "en": "Two shadings: the HPSA priority score for primary care and the drive time to the nearest health center."},
-         "show": [["hpsa_pc_score", "fill"], ["hc_drive_min", "fill"]], "on": []},
+         "note": {"es": "Sombreado: tiempo en carro al centro de salud más cercano. Círculos: la puntuación de prioridad HPSA para atención primaria, solo en los municipios con escasez designada.", "en": "Shading: drive time to the nearest health center. Circles: the HPSA priority score for primary care, only in the municipios with a designated shortage."},
+         "show": [["hc_drive_min", "fill"], ["hpsa_pc_score", "symbol"]], "on": []},
         {"id": "hospital", "name": {"es": "Distancia a un hospital", "en": "Distance to a hospital"},
          "note": {"es": "Sombreado: tiempo en carro al hospital general más cercano. Círculos: hospitales con sala de emergencias.", "en": "Shading: drive time to the nearest general hospital. Circles: hospitals with an emergency department."},
          "show": [["hosp_drive_min", "fill"], ["cms_hospitals_er", "symbol"]], "on": []},
@@ -286,7 +286,7 @@
       "presets": [
         {"id": "heat", "name": {"es": "Calor de día y de noche", "en": "Day and night heat"},
          "note": {"es": "Dos sombreados: la temperatura mediana de la superficie en mañanas de verano (Landsat) y en noches de verano (ECOSTRESS).", "en": "Two shadings: the median land surface temperature on summer mornings (Landsat) and on summer nights (ECOSTRESS)."},
-         "show": [["heat_lst_med", "fill", {"ramp": "red"}], ["night_lst_med", "fill", {"ramp": "gold"}]], "on": []},
+         "show": [["heat_lst_med", "fill"], ["night_lst_med", "fill"]], "on": []},
         {"id": "green", "name": {"es": "Cobertura verde", "en": "Green cover"},
          "note": {"es": "Sombreado: terreno con vegetación densa en verano (Sentinel-2). Círculos: residentes en terreno con poca o ninguna vegetación.", "en": "Shading: land with dense vegetation in summer (Sentinel-2). Circles: residents on land with little or no vegetation."},
          "show": [["veg_dense_pct", "fill", {"ramp": "green"}], ["veg_res_sparse", "symbol"]], "on": []},

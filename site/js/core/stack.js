@@ -44,10 +44,14 @@
     const ba = E.breaks(A, ea.y, 3), bb = E.breaks(B, eb.y, 3);
     return Array.from({ length: E.geo.pr }, (_, i) => { const c = classify.classOf(ba, ea.a[i], 3), r = classify.classOf(bb, eb.a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
   }
+  /** Short names for the corners of the grid, where a dataset's whole name would make a label of a hundred letters (review of the two-dataset views,
+      2026-12-06); any other dataset is named by inText(). */
+  const SHORT = () => ({ heat_lst_med: T('morning surface heat'), night_lst_med: T('night surface heat'), poverty_pct: T('poverty'), bachelors_pct: T("bachelor's degrees"), acs_no_hs_pct: T('no high school diploma'), median_gross_rent: T('rent'), median_renter_income: T('renter income') });
+  const bivName = (E, L) => SHORT()[L.key] || inText(T(E.V[L.key].label));
   /** A square in words: "High in both", "High in people under 18, low in people 65 and older" (r: the class of B, read upward; c: the class of A, read to the right). */
   function bivWords(E, A, B, r, c) {
     if (r === c) return r === 0 ? T('Low in both') : r === 1 ? T('Middle in both') : T('High in both');
-    return T('{lb} in {b}, {la} in {a}', { lb: LV(r), b: inText(T(E.V[B.key].label)), la: lv(c), a: inText(T(E.V[A.key].label)) });
+    return T('{lb} in {b}, {la} in {a}', { lb: LV(r), b: bivName(E, B), la: lv(c), a: bivName(E, A) });
   }
   const ink = (hex) => { const v = parseInt(hex.slice(1), 16); return .299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255) > 150 ? '#1d2433' : '#fff'; };   // the count on a square: dark on the pale ones, white on the dark ones
   /** Why the three groups of a layer need not hold a third of the places each, in words; '' when they should. */

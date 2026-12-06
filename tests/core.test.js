@@ -286,6 +286,22 @@ test('legend: a view in which every area has the same value says so (review find
   assert.strictEqual(biv.length, 1, 'two datasets together: only the flat one is warned');
   assert.ok(biv[0].includes(X.V.population.label), 'and named');
 });
+test('two datasets shaded together cut their groups from the year shown, unless chosen (review of the two-dataset views, 2026-12-06)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []); A.id = 1;
+  X.gridClasses([A]); assert.strictEqual(A.fixed, true, 'one shaded dataset: classes of every year, as before');
+  const B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); B.id = 2;
+  X.gridClasses([A, B]); assert.ok(!A.fixed && !B.fixed, 'two together: the year shown');
+  X.gridClasses([A]); assert.strictEqual(A.fixed, true, 'alone again: back to every year');
+  const C = X.makeLayer('laus_unemp_rate', 'fill', { fixed: true }, [A]); X.gridClasses([A, C]);
+  assert.ok(!A.fixed && C.fixed, 'a layer whose "Same classes in every year" was chosen keeps it');
+  const fromLink = (str) => X.decode(str).reduce((ls, d) => [...ls, X.makeLayer(d.key, d.mode, d.opts, ls)], []);
+  const [P, Q] = fromLink('poverty_pct.f,laus_unemp_rate.f'); X.gridClasses([P, Q]);
+  assert.ok(!P.fixed && !Q.fixed, 'a short link, as the gallery writes, does not choose');
+  const [R, S] = fromLink('poverty_pct.f.value.blue.q.1.1.0.85.0,laus_unemp_rate.f.value.green.q.1.1.0.85.0'); X.gridClasses([R, S]);
+  assert.ok(R.fixed && S.fixed, 'a link that names it keeps what its sender saw');
+  const H = X.makeLayer('heat_lst_med', 'fill', {}, []), N = X.makeLayer('night_lst_med', 'fill', {}, [H]);
+  if (H && N && !H.error && !N.error) assert.ok(stackLegend.bivWords(X, H, N, 2, 0).length < 60, 'a long name gets a short one in the corners');
+});
 test('legend: two datasets together say in words what each color holds, count its municipalities and name the chosen ones (decision 123)', () => {
   const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); A.id = 1; B.id = 2;
   let ev = X.evaluate([A, B]);
@@ -297,7 +313,7 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.deepStrictEqual(btn.map(m => m[1] + m[2]), ['20', '21', '22', '10', '11', '12', '00', '01', '02'], 'read upward and to the right');
   assert.ok(!/tercile/i.test(html), 'no jargon in the legend');
   assert.ok(html.includes('High in both') && html.includes('Low in both'), 'the corners in words');
-  assert.ok(html.includes('High in unemployment rate, low in population below the poverty level'), 'a name inside a sentence: no closing remark in parentheses, a small first letter');
+  assert.ok(html.includes('High in unemployment rate, low in poverty'), 'a name inside a sentence: no closing remark in parentheses, a small first letter, or the short name of a long one');
   assert.ok(html.includes('<b>high</b><br>above ') && html.includes('<b>low</b><br>up to '), 'the low and high marks give their limits');
   assert.ok(A.fixed && html.includes('The limits come from all years together'), 'classes held across years: the groups are not said to be thirds');
   A.fixed = B.fixed = false; ev = X.evaluate([A, B]);
