@@ -45,6 +45,28 @@ class Reading(unittest.TestCase):
         self.assertEqual(no_muni, 1)
         self.assertNotIn("72003", f)
 
+    def test_rows_with_a_municipio_and_no_state_count_in_the_municipio_and_in_puerto_rico(self):
+        p = hmda_file([["1", "72001", "105000", "1"]])
+        q = hmda_file([["1", "72001", "55000", "1"], ["3", "72003", "75000", "1"], ["6", "72003", "95000", "1"]])
+        try:
+            f, no_muni = credit.hmda_figures(p, {"72001", "72003"}, q)
+        finally:
+            p.unlink()
+            q.unlink()
+        self.assertEqual((f["72001"]["loans"], f["72001"]["amount"]), (2, 160000))
+        self.assertEqual((f["72003"]["denied"], f["72003"]["decided"]), (1, 1), "a purchased loan (action 6) is left out here too")
+        self.assertEqual(f["72"]["loans"], 2)
+        self.assertEqual(no_muni, 0)
+
+    def test_a_no_state_row_outside_the_78_municipios_stops_the_build(self):
+        p, q = hmda_file([]), hmda_file([["1", "12086", "105000", "1"]])
+        try:
+            with self.assertRaises(SystemExit):
+                credit.hmda_figures(p, {"72001"}, q)
+        finally:
+            p.unlink()
+            q.unlink()
+
     def test_fdic_offices_add_up_by_municipio_and_deposits_are_in_dollars(self):
         rows = [{"YEAR": 2025, "STCNTYBR": 72001, "DEPSUMBR": 1500}, {"YEAR": 2025, "STCNTYBR": 72001, "DEPSUMBR": None}, {"YEAR": 2024, "STCNTYBR": "72003", "DEPSUMBR": 7}]
         by = credit.sod_figures(rows, {"72001", "72003"})
@@ -99,8 +121,12 @@ class PublishedFile(unittest.TestCase):
 
     def test_2023_equals_the_data_browsers_own_totals(self):
         h = self.doc["notes"]["hmda_island"]["2023"]
-        self.assertEqual(h["loans_made"], 13550)
-        self.assertEqual(round(h["amount"] / 1e7), 224, "$2.24 billion")
+        self.assertEqual(self.doc["notes"]["hmda_no_state"]["2023"], 51, "loans made that give a Puerto Rico municipio and no state")
+        self.assertEqual(h["loans_made"], 13550 + 51, "the Data Browser's state total, 13,550, and the 51 loans it leaves out")
+        self.assertEqual(round(h["amount"] / 1e7), 225, "$2.24 billion and $6.8 million")
+        loans = self.v["hmda_loans"]["years"]["2023"]
+        self.assertEqual(sum(loans[:-1]), 13553, "the Data Browser's own total of the 78 municipios (counties=)")
+        self.assertEqual(loans[self.doc["geo"]["ids"].index("72127")], 1712, "San Juan, the Data Browser's own figure (counties=72127)")
 
 
 class Rebuild(unittest.TestCase):
