@@ -300,7 +300,7 @@ def program_values(geoids, refresh=False):
 # The CDFI Fund publishes every NMTC investment once a year (an Excel file on its data releases page): one row per qualified low-income community investment
 # (QLICI), with the project's 2020 census tract, the year the investment was made and its amount. The build takes the newest file listed on that page.
 NMTC_PAGE = "https://www.cdfifund.gov/documents/data-releases"
-NMTC_FILE = re.compile(r'href="(/system/files\?file=[^"]*NMTC_Public_Data_Release_includes[^"]*\.xlsx)"')
+NMTC_FILE = re.compile(r'href="?(/system/files[^"\s>]*NMTC_Public_Data_Release_includes[^"\s>]*\.xlsx)')   # the page has written the link quoted and unquoted, with ?file= and as a path
 NMTC_KEYS = ["nmtc_qlici", "nmtc_projects"]
 NMTC_SHEET = "Financial Notes 1 - Data Set PU"   # one row per QLICI; the file's other sheets are its projects and the data point descriptions
 

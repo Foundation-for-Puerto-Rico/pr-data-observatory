@@ -1,7 +1,7 @@
 {
  "built": "2026-12-05",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 151731637,
+ "total_bytes": 151837282,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 218,
-  "bytes": 151731637,
+  "bytes": 151837282,
   "records": 8979205,
   "fields": 2783,
   "values": 13171078,
@@ -459,7 +459,7 @@
   {
    "date": "2026-12-05",
    "files": 218,
-   "bytes": 151731637,
+   "bytes": 151837282,
    "records": 8979205,
    "fields": 2783,
    "values": 13171078,
@@ -1374,7 +1374,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 33565,
-   "gzip_bytes": 10057,
+   "gzip_bytes": 10054,
    "loaded_by": [
     {
      "route": "map",
@@ -1409,7 +1409,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-05",
-   "versions": 329,
+   "versions": 330,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2054,8 +2054,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 71448,
-   "gzip_bytes": 17761,
+   "bytes": 71457,
+   "gzip_bytes": 17762,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2077,7 +2077,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-05",
-   "versions": 9,
+   "versions": 10,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2087,8 +2087,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 341904,
-   "gzip_bytes": 30550,
+   "bytes": 447540,
+   "gzip_bytes": 39450,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2105,7 +2105,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-05",
-   "versions": 3,
+   "versions": 4,
    "documented_by": 0,
    "review": {
     "status": "none",
