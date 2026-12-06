@@ -891,8 +891,7 @@
    "It is the usual travel time reported by the worker. It does not give distance, mode or the workplace. A worker can live in one municipality and work in another; the value belongs to the home municipality.",
    "Small municipalities are less precise. In the 2026-10 snapshot, the margin of error for 2020-2024 runs from ±0.8 to ±8.7 points across the 78 municipalities, and 19 of the 78 are larger than 30% of the estimate (18 with an estimate above zero, plus Vieques, which shows 0.0% (± 1.8 points), a sample result).",
    "The Puerto Rico share is calculated from the Census Bureau's island-wide counts, not averaged from the 78 municipal shares. In the 2026-10 snapshot, the middle (median) municipality has 18.3% for 2020-2024 and the island value is 18.7%.",
-   "Neighboring windows share four of their five years of survey responses, so the change from one window to the next mostly reflects one year of new responses. To judge real change, compare windows that do not overlap, for example 2012, 2017 and 2022. In some municipalities one new year can move the value a lot. In the 2026-10 snapshot, Manatí goes from 31.65% (2007-2011) to 23.58% (2008-2012). Do not read a trend from one small municipality.",
-   "Different periods side by side. With Year set to Latest, each layer in the view 'Long commutes and jobs within reach' uses its own period: the commute-time layer shows the 2020-2024 survey window, while the jobs within reach are a 2026 estimate from 2025 jobs. Check the year chip in the legend."
+   "Neighboring windows share four of their five years of survey responses, so the change from one window to the next mostly reflects one year of new responses. To judge real change, compare windows that do not overlap, for example 2012, 2017 and 2022. In some municipalities one new year can move the value a lot. In the 2026-10 snapshot, Manatí goes from 31.65% (2007-2011) to 23.58% (2008-2012). Do not read a trend from one small municipality."
   ],
   "see_also": [
    "economy.commute_drive_alone_pct",
@@ -914,8 +913,8 @@
      "href": "index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0"
     },
     {
-     "label": "Map, Analysis tab, view 'Long commutes and jobs within reach' (45-minute commutes, jobs within 45 minutes by car)",
-     "href": "index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,jobs_reach_45.f.value.green.q.1.1.0.85.0"
+     "label": "Map, Analysis tab, view 'Long commutes' (45-minute commutes shaded, employed residents as circles)",
+     "href": "index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,workers_16plus.s.value.blue.q.1.1.0.75.0"
     }
    ]
   },
