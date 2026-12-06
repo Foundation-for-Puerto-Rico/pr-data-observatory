@@ -488,6 +488,15 @@
    ],
    "where": "local"
   },
+  "commute_roads": {
+   "how": "python commute_roads.py (no download: reads the caches of jobs_reach.py, roads.bin, population_blocks.json and traffic_roads.geojson; needs scipy and shapely; about 10 minutes, or seconds with --reuse to redraw from cache/commute_roads/model.npz)",
+   "runs": [],
+   "files": [
+    "commute_roads.geojson",
+    "commute_roads_municipios.json"
+   ],
+   "where": "local"
+  },
   "cutoff": {
    "how": "python cutoff.py (no download: reads roads.bin, flood.geojson, bridges.geojson, gazetteer.json and wcrp.geojson, and the census block cache; about a minute)",
    "runs": [],

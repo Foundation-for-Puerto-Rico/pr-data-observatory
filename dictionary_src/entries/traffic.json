@@ -425,5 +425,78 @@
     }
    ]
   }
+ },
+ {
+  "id": "layers.commute_roads",
+  "name": "Workers on the roads (map layer, estimate)",
+  "kind": "layer",
+  "value_type": "geometry",
+  "unit": "lines (longitude and latitude, WGS 84)",
+  "added": "2026-12-05",
+  "ask": {
+   "en": [
+    "workers on the roads",
+    "commuters on the roads",
+    "where people drive to work",
+    "commute map",
+    "roads to work",
+    "home and work"
+   ],
+   "es": [
+    "trabajadores en las carreteras",
+    "carreteras al trabajo",
+    "mapa de viaje al trabajo",
+    "por donde van al trabajo",
+    "hogar y trabajo"
+   ]
+  },
+  "domain": "infrastructure.mobility",
+  "domains": [
+   "infrastructure.mobility",
+   "population"
+  ],
+  "group": "Traffic",
+  "plain": "A map layer of the roads drawn by about how many workers travel each stretch on their way to work on a weekday: wider and darker where more do. An estimate.",
+  "definition": "commute_roads.geojson: one line per run of road with the same rounded figure and 100 workers or more, with v (workers on their way to work on a weekday, both directions added, two significant digits), lo and hi (the range of the two models) and c (class: 1 fewer than 500, 2 500-1,000, 3 1,000-2,500, 4 2,500-5,000, 5 5,000-10,000, 6 10,000 or more). commute_roads_municipios.json: for each municipio, the lines of its residents' trips (home) and of its workers' trips (work) with 50 workers or more, its four counts of workers and its eight largest flows each way.",
+  "geography": "13,420 road lines for the island; for each of the 78 municipios, the lines of its own residents and workers",
+  "coverage": {
+   "timeline": "five-year window",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "The commuting flows of ACS 2016-2020 on the roads and business places of 2026 (refresh unit commute_roads)"
+  },
+  "method": "commute_roads.py puts the Census Bureau's workers by municipio of home and municipio of work (ACS 2016-2020, Table 1) on the fastest path of the map's road graph (roads.bin, OpenStreetMap, the observatory's planning speeds), from where residents live (2020 Census blocks, in cells of about 2 km weighted by residents) to where the work municipio's business places are (Overture), every worker of a pair of cells on one path (all or nothing). A road's figure is the sum of the workers whose path uses it. The range ends each trip where the work municipio's residents live instead. Checked against the FHWA's counted vehicles on 3,827 stretches: rank correlation 0.51. docs/commute-roads.md.",
+  "sources": [
+   "census_commuting_flows",
+   "osm",
+   "census_tiger",
+   "overture"
+  ],
+  "source_detail": "US Census Bureau, County-to-County Commuting Flows, ACS 2016-2020, Table 1 (https://www.census.gov/data/tables/2020/demo/metro-micro/commuting-flows-2020.html); OpenStreetMap roads (roads.bin); 2020 Census blocks (population_blocks.json); Overture places, release 2026-10-21.0.",
+  "how_to_read": "Wider, darker lines carry more workers on their way to work. Click a stretch for its figure and its range. Pick a municipio under the layer, on the 2D map or in the Analysis tab's Home and work view, to see only the roads its residents take to work, or the roads its workers come in by, with the municipios they go to or come from. Turn on Traffic on the main roads with it to compare with the counted vehicles.",
+  "caveats": [
+   "An estimate of people, not cars: some share a car or take the bus, and trips to school, shops and home are not in it.",
+   "All or nothing: on a road with a parallel route of about the same time, the model puts everyone on one of them.",
+   "The flows are of 2016-2020; the roads and business places are of 2026.",
+   "Business places count alike: a large employer weighs as much as a corner shop. The range shows how much that matters."
+  ],
+  "see_also": [
+   "layers.traffic_roads",
+   "commuting.daytime_change_pct",
+   "commuting.work_elsewhere_pct",
+   "jobs_reach.jobs_reach_45"
+  ],
+  "where": {
+   "files": [
+    "commute_roads.geojson:*",
+    "commute_roads_municipios.json:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Infrastructure and mobility",
+     "href": "index.html#l=commute"
+    }
+   ]
+  }
  }
 ]
