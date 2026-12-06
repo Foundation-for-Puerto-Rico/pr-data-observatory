@@ -7,13 +7,16 @@ HANDOFF decision 110. Step 1: federal grants that have ended with a balance not 
 Step 2: money taken back, the net reduction of each grant (site/data/taken_back.json, python taken_back.py).
 Step 3: audit findings that repeat (site/data/audit_findings.json, python audit_findings.py). The page follows the site's
 language rule (docs/i18n.md) and the pattern of the Broadband gaps page (docs/analysis/broadband-2026-11/make_page.py): every string is written once,
-as an (English, Spanish) pair, and every figure is read from the data file. The page has no script of its own: its tables are written here.
+as an (English, Spanish) pair, and every figure is read from the data file. Its tables and its two pictures (decision 124, step 3) are written here; its only
+script, js/unused_funds.js, loads the Spanish of sections 5 to 10 (module 'after') once the first screen is in.
 It covers every federal grant program and singles none out; it names no recipient; it states amounts, dates and rules and draws no conclusion
 about any agency. Prepared with Claude (AI) for FPR, 2026-11-18.
 """
 import html
 import json
+import math
 import re
+import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -93,6 +96,141 @@ def agency(name):
     return t(name, AGENCY_ES[name])
 
 
+TILE_MIN = 0.03   # an agency with less of the dollars than this joins the block of the other agencies (the table of section 1 gives each)
+WIOA = {"17.258", "17.259", "17.278"}   # the three listings of one combined grant; the grant rebuilt shows a record of payments that stops early
+
+
+def squarify(vals, x, y, w, h):
+    """Squarified treemap (Bruls, Huizing and van Wijk, 2000): values from the largest, laid in the rectangle (x, y, w, h); one (x, y, w, h) per value."""
+    areas, out = [v * w * h / sum(vals) for v in vals], []
+    worst = lambda row, side: max(max(side * side * r / sum(row) ** 2, sum(row) ** 2 / (side * side * r)) for r in row)
+    while areas:
+        side, row = min(w, h), [areas[0]]
+        while len(row) < len(areas) and worst(row + [areas[len(row)]], side) <= worst(row, side):
+            row.append(areas[len(row)])
+        a = sum(row)
+        if w >= h:   # a column on the left
+            cw, cy = a / h, y
+            for r in row:
+                out.append((x, cy, cw, r / cw))
+                cy += r / cw
+            x, w = x + cw, w - cw
+        else:        # a row on top
+            rh, cx = a / w, x
+            for r in row:
+                out.append((cx, y, r / rh, rh))
+                cx += r / rh
+            y, h = y + rh, h - rh
+        areas = areas[len(row):]
+    return out
+
+
+def agency_blocks(D):
+    """Section 1's picture: the dollars obligated to the grants that ended with a balance, one block per federal agency (area in proportion), with the part not
+    paid out on record at the foot of each block, on the same scale. Drawn here, in HTML: no script. Inspired by The Billion Dollar Gram (Information is Beautiful)."""
+    tot = sum(r[2] for r in D["agencies"])
+    big = [(agency(a), "", o, u) for a, n, o, u in D["agencies"] if o >= TILE_MIN * tot]
+    rest = [r for r in D["agencies"] if r[2] < TILE_MIN * tot]
+    if rest:
+        big.append((agency("Other federal agencies"), f' <span data-t="skip">({len(rest)})</span>', sum(r[2] for r in rest), sum(r[3] for r in rest)))
+    big.sort(key=lambda r: -r[2])
+    tiles = []
+    for (name, extra, o, u), (x, y, w, h) in zip(big, squarify([r[2] for r in big], 0, 0, 1000, 500)):
+        tiles.append(f'<div class="uf-tile" style="left:{x / 10:.2f}%;top:{y / 5:.2f}%;width:{w / 10:.2f}%;height:{h / 5:.2f}%" data-o="{o}" data-u="{u}">'
+                     f'<span class="uf-np" style="height:{100 * u / o:.2f}%"></span><div class="uf-tt"><span class="uf-tn"><span>{name}</span>{extra}</span>'
+                     f'<span class="uf-tv"><span data-t="skip">${mil(o)} M</span> <span>{t("obligated", "obligados")}</span></span>'
+                     f'<span class="uf-tv"><span data-t="skip">${mil(u)} M · {round(100 * u / o)}%</span> <span>{t("not paid out", "sin desembolsar")}</span></span></div></div>')
+    k = len(rest)
+    return f"""    <p class="pm-p">{t(f"Each block is a federal agency, and its area is in proportion to the dollars obligated to its grants that ended with a balance. The darker part at its foot is the part not paid out on record, on the same scale. The {k} agencies with less than {round(100 * TILE_MIN)}% of the dollars are together in one block; the table below gives each.",
+                         f"Cada bloque es una agencia federal, y su área es proporcional a los dólares obligados a sus subvenciones que terminaron con saldo. La parte más oscura al pie es la parte sin desembolsar en el registro, en la misma escala. Las {k} agencias con menos del {round(100 * TILE_MIN)} % de los dólares están juntas en un bloque; la tabla de abajo da cada una.")}</p>
+    <figure class="card pm-chart uf-fig">
+      <div class="uf-key"><span class="uf-keyrow"><i class="uf-k o" aria-hidden="true"></i><span>{t("Obligated to the grants that ended with a balance", "Obligado a las subvenciones que terminaron con saldo")}</span></span><span class="uf-keyrow"><i class="uf-k u" aria-hidden="true"></i><span>{t("Not paid out on record", "Sin desembolsar en el registro")}</span></span></div>
+      <div class="uf-scroll"><div class="uf-tree" id="ufTree">
+        {(chr(10) + "        ").join(tiles)}
+      </div></div>
+    </figure>
+"""
+
+
+def program_bubbles(D):
+    """Section 2's picture: each program a circle, placed by the amount obligated to its grants that ended with a balance (in order from the smallest, equal
+    amounts sharing a place) and by the share of it not paid out on record; circle area = dollars not paid out. The four corners are named in words and counted
+    on each side of the medians (decision 124, step 2's rule). A static SVG: no script. Inspired by The MicrobeScope and Best in Show (Information is Beautiful)."""
+    L = D["listings"]   # listing, name, agency, grants, obligated, not paid out
+    n = len(L)
+    o, sh = [r[4] for r in L], [r[5] / r[4] for r in L]
+    order, rank, i = sorted(range(n), key=lambda i: o[i]), [0.0] * n, 0
+    while i < n:   # mid-ranks: equal amounts share a place
+        j = i
+        while j + 1 < n and o[order[j + 1]] == o[order[i]]:
+            j += 1
+        for q in range(i, j + 1):
+            rank[order[q]] = (i + j) / 2
+        i = j + 1
+    mo, ms = statistics.median(o), statistics.median(sh)
+    W, H, Lm, Rm, Tp, RMAX, RMIN = 760, 430, 58, 18, 8, 24, 2.5
+    groups = {}   # programs with the same two values share one circle, whose area is their dollars together
+    for q, r in enumerate(L):
+        groups.setdefault((r[4], r[5]), []).append(q)
+    umax = max(sum(L[q][5] for q in g) for g in groups.values())
+    rad = lambda u: max(RMIN, RMAX * math.sqrt(u / umax))
+    top_r = max(rad(sum(L[q][5] for q in g)) for g in groups.values() if sh[g[0]] >= 0.85)
+    y1, y0 = Tp + 26 + top_r, H - 76   # 100% and 0%; the bands above and below keep the corners' names free of circles
+    Bt = y0 + 26                        # the foot of the plot
+    xl, xr = Lm + RMAX, W - Rm - RMAX
+    X = lambda rk: xl + (xr - xl) * rk / (n - 1)
+    Y = lambda v: y0 - (y0 - y1) * v
+    xm = X((n - 1) / 2)
+    money = lambda v: f"${v:,.0f}" if v < 1e6 else f"${v / 1e6:,.1f} M"
+    mark = lambda c: (" †" if c in D["notes"] else "") + (" ‡" if c in WIOA else "")
+    s = [f'<rect x="{Lm}" y="{Tp}" width="{W - Rm - Lm}" height="{Bt - Tp}" class="uf-frame"/>']
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        s.append(f'<line x1="{Lm}" x2="{W - Rm}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="uf-grid"/><text x="{Lm - 8}" y="{Y(v) + 4:.1f}" text-anchor="end" class="tick" data-t="skip">{round(100 * v)}</text>')
+    s.append(f'<line x1="{xm:.1f}" x2="{xm:.1f}" y1="{Tp}" y2="{Bt}" class="med"/><line x1="{Lm}" x2="{W - Rm}" y1="{Y(ms):.1f}" y2="{Y(ms):.1f}" class="med"/>')
+    lo, hi = min(o), max(o)
+    for x, v, a in ((xl, lo, "start"), (xm, mo, "middle"), (xr, hi, "end")):
+        s.append(f'<text x="{x:.1f}" y="{Bt + 16}" text-anchor="{a}" class="tick" data-t="skip">{money(v)}</text>')
+    s.append(f'<text x="{(Lm + W - Rm) / 2:.1f}" y="{H - 6}" text-anchor="middle" class="axis">{t("Amount obligated to the grants of the program that ended with a balance, in order from the smallest", "Monto obligado a las subvenciones del programa que terminaron con saldo, en orden del menor al mayor")}</text>')
+    s.append(f'<text transform="translate(16,{(y0 + y1) / 2:.1f}) rotate(-90)" text-anchor="middle" class="axis">{t("Share not paid out on record (%)", "Parte sin desembolsar en el registro (%)")}</text>')
+    big = sorted(groups.values(), key=lambda g: -sum(L[q][5] for q in g))
+    labels = []
+    for g in big:   # the largest first, so small circles stay on top
+        u = sum(L[q][5] for q in g)
+        cx, cy, r = X(rank[g[0]]), Y(sh[g[0]]), rad(u)
+        tip = "; ".join(f"{L[q][0]} {L[q][1] or L[q][0]}{mark(L[q][0])}: {money(L[q][5])} / {money(L[q][4])} ({round(100 * sh[q])}%)" for q in g)
+        s.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" class="uf-dot" data-n="{len(g)}" data-u="{u}"><title data-t="skip">{html.escape(tip, quote=False)}</title></circle>')
+        if len(labels) < 5:
+            right = cx + r + 52 < W - Rm
+            labels.append(f'<text x="{cx + (r + 3 if right else -r - 3):.1f}" y="{cy + 4:.1f}" text-anchor="{"start" if right else "end"}" class="uf-lab" data-t="skip">{" + ".join(L[q][0] + mark(L[q][0]) for q in g)}</text>')
+    s += labels
+    cnt = lambda bx, by: sum(1 for q in range(n) if (o[q] > mo) == bx and (sh[q] > ms) == by)
+    for en, es, x, y, a, bx, by in (
+            ("Less obligated, larger share not paid out:", "Menos obligado, mayor parte sin desembolsar:", Lm + 6, Tp + 16, "start", False, True),
+            ("More obligated, larger share not paid out:", "Más obligado, mayor parte sin desembolsar:", W - Rm - 6, Tp + 16, "end", True, True),
+            ("Less obligated, smaller share not paid out:", "Menos obligado, menor parte sin desembolsar:", Lm + 6, Bt - 8, "start", False, False),
+            ("More obligated, smaller share not paid out:", "Más obligado, menor parte sin desembolsar:", W - Rm - 6, Bt - 8, "end", True, False)):
+        s.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="corner">{t(en, es)} <tspan data-t="skip">{cnt(bx, by)}</tspan></text>')
+    thr = umax * (RMIN / RMAX) ** 2
+    small = sum(1 for g in groups.values() if sum(L[q][5] for q in g) < thr)
+    keys = [v for v in (1e7, 5e7, 1e8) if v <= umax]   # all above the smallest size
+    kh = 2 * rad(keys[-1]) + 4
+    kx, ksvg = 2, []
+    for v in keys:
+        r = rad(v)
+        ksvg.append(f'<circle cx="{kx + r:.1f}" cy="{kh - 2 - r:.1f}" r="{r:.1f}" class="uf-dot"/><text x="{kx + 2 * r + 4:.1f}" y="{kh - 4:.1f}" class="tick" data-t="skip">${v / 1e6:,.0f} M</text>')
+        kx += 2 * r + 60
+    return f"""    <p class="pm-p">{t(f"Each circle is one of the {n} programs of the table below. Across, the programs in order from the smallest to the largest amount obligated to their grants that ended with a balance; up, the share of that amount not paid out on record. A circle's area is the dollars not paid out. The dashed lines are the medians, and each corner counts the programs on its side of both.",
+                         f"Cada círculo es uno de los {n} programas de la tabla de abajo. De izquierda a derecha, los programas en orden del monto menor al mayor obligado a sus subvenciones que terminaron con saldo; de abajo hacia arriba, la parte de ese monto sin desembolsar en el registro. El área de un círculo son los dólares sin desembolsar. Las líneas discontinuas son las medianas, y cada esquina cuenta los programas de su lado de ambas.")}</p>
+    <figure class="card pm-chart uf-fig">
+      <div class="uf-scroll"><svg class="uf-bubbles" id="ufBubbles" viewBox="0 0 {W} {H}" role="img" aria-label="{t("Programs by the amount obligated and the share not paid out on record; the table below gives each program", "Programas por el monto obligado y la parte sin desembolsar en el registro; la tabla de abajo da cada programa")}">
+      {(chr(10) + "      ").join(s)}
+      </svg></div>
+      <div class="uf-sizekey"><svg width="{kx:.0f}" height="{kh:.0f}" aria-hidden="true">{"".join(ksvg)}</svg><span>{t(f"Circle area: dollars not paid out on record. The {small} programs with less than {money(thr)} are drawn at the smallest size, so that each one shows.", f"Área del círculo: dólares sin desembolsar en el registro. Los {small} programas con menos de {money(thr)} se dibujan del tamaño más pequeño, para que cada uno se vea.")}</span></div>
+      <p class="pm-small">{t("Point at a circle for its listing and program, then the dollars not paid out over the dollars obligated, and the share. The five largest circles carry their listing number.", "Señale un círculo para ver su listado y su programa, los dólares sin desembolsar sobre los dólares obligados y la parte. Los cinco círculos más grandes llevan su número de listado.")}</p>
+    </figure>
+"""
+
+
 def build():
     D = json.loads((ROOT / "site" / "data" / "unused_funds.json").read_text(encoding="utf-8"))
     T = D["totals"]
@@ -111,7 +249,6 @@ def build():
     apart_rows = "\n".join(f'        <tr class="uf-apart"><th scope="row">{STEP1_APART[g][0]}</th><td>{STEP1_APART[g][1]}</td>{skip(num(v["with_balance"]))}{skip(mil(v["with_balance_unpaid"]))}</tr>' for g, v in D["apart"].items())
     apart_usd = sum(v["with_balance_unpaid"] for v in D["apart"].values())
     APART_N = {3: ("Three", "Tres"), 4: ("Four", "Cuatro"), 5: ("Five", "Cinco")}[len(D["apart"])]
-    WIOA = {"17.258", "17.259", "17.278"}   # the three listings of one combined grant; the grant rebuilt shows a record of payments that stops early
     NOTE_TXT = {"84.010": t("† Title I: under the Tydings Amendment the money stays available for 27 months, and the Department of Education can extend the time to pay it out. Part of this balance may still be paid.", "† Title I: por la Enmienda Tydings el dinero sigue disponible por 27 meses, y el Departamento de Educación federal puede extender el tiempo para desembolsarlo. Parte de este saldo todavía puede pagarse.")}
     if set(D["notes"]) - set(NOTE_TXT):
         raise SystemExit("a program has a note without page text: update NOTE_TXT")
@@ -356,10 +493,11 @@ def build():
 
     ref = (ROOT / "site" / "broadband.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 67   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 70   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "hourglass_bottom", "account_balance", "category", "event", "call_split", "help", "info", "menu_book", "undo", "fact_check", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
     title = t("Knowledge Area · Federal grants: balances, reductions and audit findings", "Área de conocimiento · Subvenciones federales: saldos, reducciones y hallazgos de auditoría")
 
+    blocks_html, bubbles_html = agency_blocks(D), program_bubbles(D)
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -375,7 +513,7 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
-<link rel="stylesheet" href="css/unused_funds.css?v=6">
+<link rel="stylesheet" href="css/unused_funds.css?v=7">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="unusedfunds"></script>
@@ -433,7 +571,7 @@ def build():
   <section class="block" id="agencies">
     <h2><span class="ms-icon" aria-hidden="true">account_balance</span>{t("1 · By federal agency", "1 · Por agencia federal")}</h2>
     <p class="pm-p">{t(f"The {n_ag} federal agencies whose grants ended with a balance not paid out, from the largest balance. The agency is the one that awarded the grant, not the body in Puerto Rico that received it.", f"Las {n_ag} agencias federales cuyas subvenciones terminaron con un saldo sin desembolsar, del saldo mayor al menor. La agencia es la que otorgó la subvención, no la entidad de Puerto Rico que la recibió.")}</p>
-    <div class="card pm-tablebox uf-all"><table class="pm-table uf-table">
+{blocks_html}    <div class="card pm-tablebox uf-all"><table class="pm-table uf-table">
       <caption>{t(f"Grants that ended before {before_en} with a balance not paid out, by awarding federal agency", f"Subvenciones que terminaron antes del {before_es} con un saldo sin desembolsar, por agencia federal que las otorgó")}</caption>
       {head((t("Federal agency", "Agencia federal"), ""), h_awards, h_obl, h_unp, h_pct, h_bar)}
       <tbody>
@@ -445,7 +583,7 @@ def build():
   <section class="block" id="programs">
     <h2><span class="ms-icon" aria-hidden="true">category</span>{t("2 · By program", "2 · Por programa")}</h2>
     <p class="pm-p">{t(f"The {TOP} programs with the largest balance not paid out in grants that have ended. A program is an assistance listing, the federal government's own list of grant programs; its name is shown as the federal government writes it, in English. The other {rest_n} program lines add ${mil(rest_usd)} million and open below. The order is by amount, which puts large programs first; the share tells a different story. {sh_hi[1]} has ${mil(sh_hi[5])} million not paid out, {pct(sh_hi[5], sh_hi[4])} of what was obligated to it; {sh_lo[1].split(" †")[0]} has ${mil(sh_lo[5])} million, {pct(sh_lo[5], sh_lo[4])}.", f"Los {TOP} programas con el mayor saldo sin desembolsar en subvenciones que ya terminaron. Un programa es un listado de asistencia, la lista de programas de subvenciones del propio gobierno federal; su nombre aparece como lo escribe el gobierno federal, en inglés. Las otras {rest_n} líneas de programas suman ${mil(rest_usd)} millones y se abren abajo. El orden es por monto, lo que pone primero a los programas grandes; la proporción cuenta otra cosa. {sh_hi[1]} tiene ${mil(sh_hi[5])} millones sin desembolsar, el {pct(sh_hi[5], sh_hi[4]).replace("%", " %")} de lo que se le obligó; {sh_lo[1]} tiene ${mil(sh_lo[5])} millones, el {pct(sh_lo[5], sh_lo[4]).replace("%", " %")}.")}</p>
-    <div class="card pm-tablebox"><table class="pm-table uf-table">
+{bubbles_html}    <div class="card pm-tablebox"><table class="pm-table uf-table">
       <caption>{t(f"Programs by balance not paid out in grants that ended before {before_en}", f"Programas por saldo sin desembolsar en subvenciones que terminaron antes del {before_es}")}</caption>
       {head((t("Listing", "Listado"), ""), (t("Program", "Programa"), ""), (t("Federal agency", "Agencia federal"), ""), h_awards, h_obl, h_unp, h_pct, h_bar)}
       <tbody>
@@ -499,7 +637,7 @@ def build():
     <p class="pm-p"><a href="public-spending.html#fema">{t("Open the Budget and public spending page", "Abrir la página de Presupuesto y gasto público")}</a></p>
   </section>
 
-  <section class="block" id="taken">
+  <section class="block" id="taken" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">undo</span>{t("5 · Reductions of the amount obligated", "5 · Reducciones del monto obligado")}</h2>
     <p class="pm-p">{t(f"After a grant is signed, the federal government can lower the amount obligated to it (a de-obligation). The data do not say why an amount was lowered. A reduction can be an administrative adjustment, an adjustment to the actual cost, a federal cancellation, or money that was not obligated in time, and the page cannot tell them apart. With that limit: from federal fiscal year {b0} to {b1}, {num(BT['awards'])} grants for work in Puerto Rico ended the period below the highest amount obligated to them, a net reduction of ${bn(BT['net'])} billion in {BT['listings']} programs of {BT['agencies']} federal agencies.", f"Después de firmada una subvención, el gobierno federal puede bajar el monto que le obligó (una desobligación). Los datos no dicen por qué se bajó un monto. Una reducción puede ser un ajuste administrativo, un ajuste al costo real, una cancelación federal o dinero que no se obligó a tiempo, y la página no puede distinguirlos. Con ese límite: del año fiscal federal {b0} al {b1}, {num(BT['awards'])} subvenciones para trabajos en Puerto Rico terminaron el período por debajo del monto más alto que se les obligó, una reducción neta de ${bn(BT['net'])} mil millones en {BT['listings']} programas de {BT['agencies']} agencias federales.")}</p>
     <div class="note caution"><b>{t("Not a measure of how grants were carried out.", "No es una medida de cómo se ejecutaron las subvenciones.")}</b> {t("A reduction is not proof that anyone did something wrong, and many come from federal decisions. The page counts all of them the same way.", "Una reducción no prueba que alguien hizo algo mal, y muchas vienen de decisiones federales. La página las cuenta todas de la misma manera.")}</div>
@@ -555,7 +693,7 @@ def build():
     <div class="note caution"><b>{t("Never add the two measures.", "Nunca sume las dos medidas.")}</b> {t("The grants that ended with a balance not paid out and the grants with a net reduction overlap, and they cover different years. Each answers its own question.", "Las subvenciones que terminaron con saldo sin desembolsar y las subvenciones con reducción neta se solapan, y cubren años distintos. Cada una contesta su propia pregunta.")}</div>
   </section>
 
-  <section class="block" id="findings">
+  <section class="block" id="findings" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">fact_check</span>{t("6 · Audit findings that repeat", "6 · Hallazgos de auditoría que se repiten")}</h2>
     <p class="pm-p">{t(f"Every body that spends $750,000 or more of federal money in a year must have a single audit ($1,000,000 for fiscal years that begin on or after October 1, 2024). The auditor reports each problem found in a federal program as a finding, and says whether the same finding was in the audit before. From audit year {a0} to {a_done}, bodies in Puerto Rico filed {num(af_audits)} single audits; {num(af_with)} had at least one finding. Of the {num(af_find)} findings, {num(af_rep)} ({af_share}%) were repeated. The share stayed between {af_lo}% and {af_hi}% every year.", f"Toda entidad que gasta $750,000 o más de dinero federal en un año tiene que hacerse una auditoría única ($1,000,000 en los años fiscales que comienzan el 1 de octubre de 2024 o después). El auditor informa cada problema que encuentra en un programa federal como un hallazgo, y dice si el mismo hallazgo estaba en la auditoría anterior. Del año de auditoría {a0} al {a_done}, las entidades de Puerto Rico radicaron {num(af_audits)} auditorías únicas; {num(af_with)} tuvieron al menos un hallazgo. De los {num(af_find)} hallazgos, {num(af_rep)} ({af_share} %) fueron repetidos. La proporción se mantuvo entre {af_lo} % y {af_hi} % todos los años.")}</p>
     <div class="note caution"><b>{t("A finding is not a loss.", "Un hallazgo no es una pérdida.")}</b> {t("A finding says a rule was not followed or a control was weak. It does not say money was misused or taken back, and many findings are small. The page counts findings; it does not weigh them. Questioned costs appear only as a yes or no: the source publishes no amount.", "Un hallazgo dice que no se siguió una regla o que un control era débil. No dice que el dinero se usó mal ni que se retiró, y muchos hallazgos son menores. La página cuenta hallazgos; no los pondera. Los costos cuestionados aparecen solo como un sí o un no: la fuente no publica ningún monto.")}</div>
@@ -622,7 +760,7 @@ def build():
     </table></div></details>
   </section>
 
-  <section class="block" id="rebuilt">
+  <section class="block" id="rebuilt" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">payments</span>{t("Five grants rebuilt, one by one", "Cinco subvenciones reconstruidas, una por una")}</h2>
     <p class="pm-p">{t(f"The page follows five large grants through everything the open record gives: each change of the amount obligated and each year's payments. It is a test of the source: how far can a balance on record be trusted? Its conclusion opens this page.",
                        f"La página sigue cinco subvenciones grandes por todo lo que da el registro abierto: cada cambio del monto obligado y los pagos de cada año. Es una prueba de la fuente: ¿cuánto se puede confiar en un saldo del registro? Su conclusión abre esta página.")}</p>
@@ -635,12 +773,12 @@ def build():
                            "No se lee el recipiente de cada subvención ni se publica ningún número de subvención; una subvención se distingue por su programa, su agencia federal y sus fechas. Los pagos son los que la agencia federal informó a USAspending para cada año fiscal, y suman el total desembolsado de la subvención en el registro.")}</p>
   </section>
 
-  <section class="block" id="limits">
+  <section class="block" id="limits" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">help</span>{t("What this page cannot answer", "Lo que esta página no puede contestar")}</h2>
     <div class="note"><b>{t("What open data cannot answer.", "Lo que los datos abiertos no pueden contestar.")}</b> {t("Why a balance was not used, what services were not delivered, and how much Commonwealth money replaced a federal payment that was denied. No public data source has these.", "Por qué no se usó un saldo, qué servicios no se dieron y cuánto dinero del Gobierno de Puerto Rico reemplazó un pago federal denegado. Ninguna fuente pública de datos tiene esto.")}</div>
   </section>
 
-  <section class="block" id="method">
+  <section class="block" id="method" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("Stage and basis.", "Etapa y base.")}</b> {t(f"Obligated and paid out by the federal government, by grant; reported in USAspending, not audited. Grants whose period began in federal fiscal years {y0} to {y1} (October to September), with place of performance Puerto Rico.", f"Obligado y desembolsado por el gobierno federal, por subvención; informado en USAspending, no auditado. Subvenciones cuyo período comenzó en los años fiscales federales {y0} a {y1} (de octubre a septiembre), con lugar de ejecución en Puerto Rico.")}</div>
     <div class="note"><b>{t("The grants read.", "Las subvenciones leídas.")}</b> {t(f"A grant began on the start date of its period of performance, and the page reads the grants that began in federal fiscal years {y0} to {y1}. That date is not the day the grant was signed, which can be earlier or later; USAspending's search works by the day each action was signed, so it also returns older grants that were only amended in those years; those {num(T['older_left_out'])} grants are left out, because USAspending has no payments for them before fiscal year 2020.", f"Una subvención comenzó en la fecha de inicio de su período de ejecución, y la página lee las subvenciones que comenzaron en los años fiscales federales {y0} a {y1}. Esa fecha no es el día en que se firmó la subvención, que puede ser antes o después; la búsqueda de USAspending trabaja por el día en que se firmó cada acción, así que también devuelve subvenciones más viejas que solo se enmendaron en esos años; esas {num(T['older_left_out'])} subvenciones se dejan fuera, porque USAspending no tiene sus pagos anteriores al año fiscal 2020.")}</div>
@@ -654,7 +792,7 @@ def build():
     <p class="pm-p"><a href="data/unused_funds.json" download>{t("Download the data on balances not paid out (JSON)", "Descargar los datos de saldos sin desembolsar (JSON)")}</a> · <a href="data/taken_back.json" download>{t("Download the data on money taken back (JSON)", "Descargar los datos de dinero retirado (JSON)")}</a> · <a href="data/audit_findings.json" download>{t("Download the data on audit findings (JSON)", "Descargar los datos de hallazgos de auditoría (JSON)")}</a></p>
   </section>
 
-  <section class="block" id="sources">
+  <section class="block" id="sources" data-t-wait>
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
     <div class="note"><b>{t("USAspending.gov (US Department of the Treasury).", "USAspending.gov (Departamento del Tesoro de EE. UU.).")}</b> {t(f"Award search: grants with place of performance Puerto Rico, found by the federal fiscal year in which each action was signed, with the start date, the amount obligated, the total outlays and the end date of each. Read on {read_en}. US Government work, public domain.", f"Búsqueda de adjudicaciones: subvenciones con lugar de ejecución en Puerto Rico, halladas por el año fiscal federal en que se firmó cada acción, con la fecha de inicio, el monto obligado, los desembolsos totales y la fecha de cierre de cada una. Leído el {read_es}. Obra del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("USAspending.gov, transactions.", "USAspending.gov, transacciones.")}</b> {t(f"Transaction search: every change to the amount obligated to a grant with place of performance Puerto Rico, by action date, federal fiscal years {b0} to {b1}. US Government work, public domain.", f"Búsqueda de transacciones: cada cambio al monto obligado de una subvención con lugar de ejecución en Puerto Rico, por fecha de la acción, años fiscales federales {b0} a {b1}. Obra del Gobierno de EE. UU., dominio público.")}</div>
@@ -666,6 +804,7 @@ def build():
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/unused_funds.js?v=1"></script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>

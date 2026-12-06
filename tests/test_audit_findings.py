@@ -199,7 +199,7 @@ class Page(unittest.TestCase):
     def setUp(self):
         self.d = json.loads(OUT.read_text(encoding="utf-8"))
         self.html = PAGE.read_text(encoding="utf-8")
-        self.section = re.search(r'<section class="block" id="findings">(.*?)</section>', self.html, re.S).group(1)
+        self.section = re.search(r'<section class="block" id="findings"[^>]*>(.*?)</section>', self.html, re.S).group(1)
 
     def test_every_year_kind_agency_and_program_is_in_the_section(self):
         d = self.d
