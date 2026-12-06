@@ -496,11 +496,12 @@ function writeHash() {
   hashTimer = setTimeout(() => {
     const VS = Core.viewstate, was = VS.parse(location.hash), c = map.getCenter(), el = (id) => $('#' + id);
     const econ = typeof ECON !== 'undefined' ? ECON.encode() : '', extra = typeof ECON !== 'undefined' ? ECON.extra() : [];
+    const held = new Set(typeof ECON !== 'undefined' && ECON.held ? ECON.held() : []);   // Layer by layer hides line layers for a while: the link keeps them on
     const ex = {}; extra.forEach(x => { const i = x.indexOf('='); if (i > 0) { try { ex[x.slice(0, i)] = decodeURIComponent(x.slice(i + 1)); } catch { ex[x.slice(0, i)] = x.slice(i + 1); } } });
     const hash = VS.write('2d', location.hash, {
       muni: S.selected || null,
       c: VS.cOf(c.lat, c.lng, map.getZoom()),
-      l: VS.layerTokens('2d', id => !!(el(id) && el(id).checked), id => !!(el(id) && el(id).defaultChecked)),
+      l: VS.layerTokens('2d', id => !!(el(id) && (el(id).checked || held.has(id))), id => !!(el(id) && el(id).defaultChecked)),
       s: was.s && !VS.has(SHADE_DS, was.s) ? undefined : null,   // a measure of the 3D columns only stays in the address; an old shading measure has become a dataset (e=)
       pv: hexArea() ? S.placesView : null,
       r: typeof Plan !== 'undefined' && Plan.root ? Plan.encode() || null : planInLink || null,   // before the planner has loaded, a link's route stays in the address

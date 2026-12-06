@@ -77,3 +77,15 @@ test('the Analysis tab: Home and work replaces Job centers and commuting, with t
   assert.match(ec, /'lyCommute'\]\.forEach\(id =>/, 'a view without it turns it off');
   assert.match(ec, /<div id="ecCommute"><\/div>/, 'the municipio picker has a place in the tab');
 });
+
+test('Layer by layer: a link copied while stepping keeps the line layers a step hides', () => {
+  const js = (f) => fs.readFileSync(path.join(site, 'js', f), 'utf8');
+  const econ = js('economy.js'), app = js('app.js');
+  // the Analysis tab names the line layers it has hidden for the moment: every line group of the steps, nothing when not stepping
+  assert.match(econ, /held: \(\) => \(EC\.step \? EC\.step\.groups\.flatMap\(g => g\.lines \|\| \[\]\) : \[\]\)/);
+  // the 2D address counts a held layer as on
+  assert.match(app, /const held = new Set\(typeof ECON !== 'undefined' && ECON\.held \? ECON\.held\(\) : \[\]\)/);
+  assert.match(app, /layerTokens\('2d', id => !!\(el\(id\) && \(el\(id\)\.checked \|\| held\.has\(id\)\)\)/);
+  // the stand-in of js/econ_shell.js has no held(): the address works before the module loads
+  assert.doesNotMatch(js('econ_shell.js'), /held:/);
+});
