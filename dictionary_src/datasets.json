@@ -6479,6 +6479,37 @@
    "note": "The data of the Knowledge Area page health-conditions.html, which loads it (health_conditions.py; HANDOFF decision 114, step 1; docs/health-conditions.md). For each indicator: Puerto Rico's crude share of adults by year with CDC's 95% confidence interval and the number of respondents who gave the answer, the median of the 50 states and DC, the age-adjusted shares of both, and the latest year's shares by sex, age, household income and education. A share CDC suppresses stays empty. Puerto Rico as a whole: the survey's public data has no municipio."
   },
   {
+   "id": "substance_use",
+   "file": "substance_use.json",
+   "title": {
+    "en": "Substance use in Puerto Rico: drug overdose deaths by month and drug, 2015 to 2026, with the United States (CDC), and drinking, vaping and smoking among adults (BRFSS) and high school students (YRBS)",
+    "es": "Uso de sustancias en Puerto Rico: muertes por sobredosis de drogas por mes y droga, de 2015 a 2026, con Estados Unidos (CDC), y bebida, vapeo y cigarrillo entre adultos (BRFSS) y estudiantes de escuela superior (YRBS)"
+   },
+   "domains": [
+    "health"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2011,
+    "last": 2026
+   },
+   "sources": [
+    "cdc_vsrr_overdose",
+    "cdc_brfss",
+    "cdc_cdi",
+    "census_pep"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page substance-use.html, which loads it (substance_use.py; HANDOFF decision 125, step 1; docs/substance-use.md). Drug overdose deaths in Puerto Rico and the United States in the 12 months ending with each month from January 2015, as reported and as CDC predicts once pending records close, and by drug named on the certificate from August 2021; the months CDC flags as underreported; rates per 100,000 residents from the Census Bureau's estimates (not age-adjusted). Adults (BRFSS, 2011 to 2025): binge drinking, heavy drinking, any drink, e-cigarettes and smoking, with the median of the 50 states and DC, CDC's 95% confidence interval, and the latest year by sex and age. High school students (YRBS through CDC's Chronic Disease Indicators, 2019 to 2023): alcohol, binge drinking, vaping and any tobacco, with the United States and by sex. A count or respondent number under 10 stays empty. Puerto Rico as a whole: CDC's overdose counts by county and the surveys' public data have no municipio."
+  },
+  {
    "id": "air_travel",
    "file": "air_travel.json",
    "title": {
