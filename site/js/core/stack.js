@@ -4,7 +4,8 @@
      Stack.box(title, rows, note, unit)     a titled box of color rows with a note (the shading menu of the Layers tab); unit(n) says what is counted in a row (municipalities unless told otherwise)
      Stack.mini(title, rows)                the same rows without the note (the legend on the map itself)
      Stack.bivCells(E, A, B, ea, eb)        two shaded layers together: each place's square of the 3 x 3 grid, [class of B, class of A], or null
-     Stack.bivWords(E, A, B, r, c)          a square in words ("High in both"), for the legend and the hover card (core/popup.js) */
+     Stack.bivWords(E, A, B, r, c)          a square in words ("High in both"), for the legend and the hover card (core/popup.js)
+   With two blocks or more, each block opens with the mark it explains (Color, Circles, Lines: decision 123, step 4), so a map of three or four layers reads as one legend. */
 (function (name, root, factory) {
   const dep = (n) => (typeof module === 'object' && module.exports ? require('./' + n + '.js') : root.Core[n]);   // the other core modules, in Node or in a page
   const api = factory(root, dep);
@@ -87,12 +88,22 @@
     const circ = [1, .5, .1].map(f => { const r = Math.max(2.5, s.rmax * Math.sqrt(f)); const c = neg ? '#8FCAE8' : L.color; return `<span class="sz"><i style="width:${r * 2}px;height:${r * 2}px;${ring ? `box-sizing:border-box;opacity:1;background:none;border:2px solid ${c};box-shadow:0 0 0 1.5px #fff` : `background:${c}`}"></i><small>${esc(E.fmt(L, s.mx * f, true))}</small></span>`; }).join('');
     return `<div class="el-block"><div class="el-t">${esc(E.title(L, e.y))} <small>${esc(E.chip(L, e))}</small></div><div class="el-sizes" aria-label="${esc(T('Symbol sizes: area proportional to the value'))}">${circ}</div>${empty(E, L, e)}${neg ? `<div class="row"><span class="sw" style="background:#205D7B;border-radius:50%"></span>${esc(T('increase'))}<span class="sw" style="background:#B82415;border-radius:50%;margin-left:10px"></span>${esc(T('decrease'))}</div>` : ''}${reliable(E, L, e)}</div>`;
   }
-  /** The blocks of the legend for the visible layers that have values: shaded layers first (one, or two as a bivariate map), then symbols. `o.biv` is the square chosen in a two-layer legend ("r,c"). */
+  // the mark a block explains, said first when the legend has two blocks or more
+  const MARK = { fill: 'Color', symbol: 'Circles', ring: 'Circles, hollow', line: 'Lines' };
+  const marked = (html, mark) => html.replace('<div class="el-block">', `<div class="el-block"><div class="el-ch">${esc(T(MARK[mark]))}</div>`);
+  /** A block for a line layer shown with the stack (the workers on the roads, the traffic counts): its title, the rows of its classes as `{ color, width, label }`, and a note. */
+  function lines(title, rows, note) {
+    return `<div class="el-block"><div class="el-t">${esc(title)}</div>${rows.map(r => `<div class="row"><i class="el-line" style="border-top:${r.width}px solid ${r.color}"></i>${esc(r.label)}</div>`).join('')}${note ? `<div class="el-note">${esc(note)}</div>` : ''}</div>`;
+  }
+  /** The blocks of the legend for the visible layers that have values: shaded layers first (one, or two as a bivariate map), then symbols, then the line layers of
+      `o.lines` (blocks made by lines()). `o.biv` is the square chosen in a two-layer legend ("r,c"). */
   function blocks(E, layers, evals, small, o = {}) {
-    const vis = layers.filter(l => l.visible && evals[l.id] && evals[l.id].a), fills = vis.filter(l => l.mode === 'fill'), parts = [];
-    if (fills.length >= 2) parts.push(bivariate(E, fills[0], fills[1], evals[fills[0].id], evals[fills[1].id], o.biv));
-    else if (fills.length === 1) parts.push(single(E, fills[0], evals[fills[0].id]));
-    vis.filter(l => l.mode === 'symbol').forEach(L => parts.push(symbols(E, L, evals[L.id], small, fills.length > 0)));
+    const vis = layers.filter(l => l.visible && evals[l.id] && evals[l.id].a), fills = vis.filter(l => l.mode === 'fill'), parts = [], marks = [];
+    if (fills.length >= 2) { parts.push(bivariate(E, fills[0], fills[1], evals[fills[0].id], evals[fills[1].id], o.biv)); marks.push('fill'); }
+    else if (fills.length === 1) { parts.push(single(E, fills[0], evals[fills[0].id])); marks.push('fill'); }
+    vis.filter(l => l.mode === 'symbol').forEach(L => { parts.push(symbols(E, L, evals[L.id], small, fills.length > 0)); marks.push(fills.length ? 'ring' : 'symbol'); });
+    (o.lines || []).forEach(h => { parts.push(h); marks.push('line'); });
+    if (parts.length >= 2) parts.forEach((h, i) => { parts[i] = marked(h, marks[i]); });
     // layers that cover different periods (a 2020–2024 survey window beside a 2025 count) are read together with care: one year control does not make them one moment (review 2026-11-05)
     const per = [...new Set(vis.map(L => time().label(E.V[L.key], evals[L.id].y)).filter(Boolean))];
     // "Match periods": the latest year that every moving layer has, offered while some layer shows another year
@@ -109,5 +120,5 @@
   function mini(title, rows) {   // the legend drawn on the map itself: colors and words only
     return `<div class="legend-title">${esc(title)}</div>${rows.map(r => `<div class="row"><span class="sw" style="background:${r.color}"></span>${esc(r.label)}</div>`).join('')}`;
   }
-  return { divLabels, blocks, box, mini, placesLabel, bivCells, bivWords };
+  return { divLabels, blocks, lines, box, mini, placesLabel, bivCells, bivWords };
 });
