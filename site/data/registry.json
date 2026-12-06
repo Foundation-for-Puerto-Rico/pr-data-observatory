@@ -1,7 +1,7 @@
 {
- "built": "2026-12-05",
+ "built": "2026-12-06",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 151837282,
+ "total_bytes": 151944440,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 218,
-  "bytes": 151837282,
+  "bytes": 151944440,
   "records": 8979205,
   "fields": 2783,
   "values": 13171078,
@@ -21,7 +21,7 @@
   "counted_files": 177,
   "documenting_items": 908,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-05"
+  "last_updated": "2026-12-06"
  },
  "history": [
   {
@@ -460,6 +460,15 @@
    "date": "2026-12-05",
    "files": 218,
    "bytes": 151837282,
+   "records": 8979205,
+   "fields": 2783,
+   "values": 13171078,
+   "items": 1229
+  },
+  {
+   "date": "2026-12-06",
+   "files": 218,
+   "bytes": 151944440,
    "records": 8979205,
    "fields": 2783,
    "values": 13171078,
@@ -1374,7 +1383,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 33565,
-   "gzip_bytes": 10054,
+   "gzip_bytes": 10057,
    "loaded_by": [
     {
      "route": "map",
@@ -1408,8 +1417,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-05",
-   "versions": 330,
+   "last_updated": "2026-12-06",
+   "versions": 333,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1935,8 +1944,8 @@
   {
    "file": "credit_series.json",
    "title": "Insured bank offices and deposits (2000-2026) and home loans made and denied (2018-2025), by municipio and year (FDIC Summary of Deposits; HMDA)",
-   "bytes": 46788,
-   "gzip_bytes": 16856,
+   "bytes": 47080,
+   "gzip_bytes": 16925,
    "loaded_by": [],
    "title_es": "Oficinas y depósitos de bancos asegurados (2000-2026) y préstamos hipotecarios otorgados y denegados (2018-2025), por municipio y año (Resumen de Depósitos de la FDIC; HMDA)",
    "domains": [
@@ -1952,15 +1961,15 @@
     2000,
     2026
    ],
-   "built": "2026-11-16",
+   "built": "2026-12-05",
    "kind": "data",
    "records": 2133,
    "fields": 6,
    "values": 6769,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-11-25",
-   "versions": 2,
+   "last_updated": "2026-12-06",
+   "versions": 3,
    "documented_by": 6,
    "review": {
     "status": "none",
@@ -2054,8 +2063,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 71457,
-   "gzip_bytes": 17762,
+   "bytes": 75532,
+   "gzip_bytes": 18732,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2076,8 +2085,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-05",
-   "versions": 10,
+   "last_updated": "2026-12-06",
+   "versions": 11,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2087,8 +2096,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 447540,
-   "gzip_bytes": 39450,
+   "bytes": 550095,
+   "gzip_bytes": 50225,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2104,8 +2113,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-05",
-   "versions": 4,
+   "last_updated": "2026-12-06",
+   "versions": 5,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2196,8 +2205,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5925373,
-   "gzip_bytes": 1284339,
+   "bytes": 5925479,
+   "gzip_bytes": 1284363,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2207,7 +2216,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-05",
+   "built": "2026-12-06",
    "items": 1229,
    "kind": "documentation",
    "records": null,
@@ -2215,8 +2224,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-05",
-   "versions": 266,
+   "last_updated": "2026-12-06",
+   "versions": 267,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2574,8 +2583,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 283435,
-   "gzip_bytes": 53106,
+   "bytes": 283541,
+   "gzip_bytes": 53146,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -2592,8 +2601,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
-   "versions": 15,
+   "last_updated": "2026-12-06",
+   "versions": 16,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2880,7 +2889,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-05",
+   "built": "2026-12-06",
    "items": 1229,
    "kind": "documentation",
    "records": null,
@@ -2900,7 +2909,7 @@
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
    "bytes": 437674,
-   "gzip_bytes": 122126,
+   "gzip_bytes": 122127,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2915,7 +2924,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-05",
+   "built": "2026-12-06",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2944,7 +2953,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-05",
+   "built": "2026-12-06",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2962,8 +2971,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1382094,
-   "gzip_bytes": 365438,
+   "bytes": 1382118,
+   "gzip_bytes": 365441,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2978,15 +2987,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-05",
+   "built": "2026-12-06",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-05",
-   "versions": 48,
+   "last_updated": "2026-12-06",
+   "versions": 49,
    "documented_by": 0,
    "review": {
     "status": "none",

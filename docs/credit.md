@@ -15,6 +15,7 @@ Both sources are read with no key:
 
 - **FDIC:** `api.fdic.gov/banks/sod`, filter `STALPBR:PR`, every year since 2000, paged by 10,000 rows. Each office is counted in the municipio the FDIC gives it (`STCNTYBR`).
 - **HMDA:** `ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year>`, about 10 MB a year, one row for each application. The refresh asks for the next year until the Data Browser has none. 2018 is the first year of the current record layout.
+- **HMDA rows with no state:** some lenders give a Puerto Rico municipio (`county_code`) and census tract but no state (`state_code` "NA"). The state file leaves them out, so the refresh also asks for each year by municipio (`view/csv?counties=<13 municipios>&years=<year>`, 6 calls) and keeps the rows whose state is not PR (`cache/credit/hmda<year>_no_state.csv`). They count in their municipio and in Puerto Rico: 315 rows of 2018-2025, 51 loans made in 2023.
 
 ## What it shows
 
@@ -49,7 +50,7 @@ HUD's Housing Choice Vouchers by Tract (up to December 2025) leaves out every tr
 
 ## Checks (`tests/test_credit.py`)
 
-- The 2023 HMDA figures for Puerto Rico equal the Data Browser's own totals: 13,550 loans and $2.24 billion.
+- The 2023 HMDA loans for Puerto Rico are the Data Browser's own state total, 13,550, plus the 51 loans made that give a Puerto Rico municipio and no state; the 78 municipios add up to the Data Browser's own total by municipio, 13,553, and San Juan is its own 1,712.
 - In the published file, every municipio adds up to Puerto Rico's offices and deposits.
 - Amounts and denial shares are null under the floor.
 - Denial shares are between 0 and 100.

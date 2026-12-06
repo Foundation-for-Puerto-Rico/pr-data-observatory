@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-05",
+ "changed": "2026-12-06",
  "series": 615,
  "places": 79,
  "rules": [
@@ -975,8 +975,8 @@
   }
  ],
  "facts": {
-  "facts": 382,
-  "agree": 382,
+  "facts": 462,
+  "agree": 462,
   "topics": [
    {
     "id": "population",
@@ -1018,9 +1018,9 @@
      "en": "Housing"
     },
     "series": 48,
-    "facts": 1,
-    "no_figure": 0,
-    "done": null
+    "facts": 41,
+    "no_figure": 7,
+    "done": "2026-12-06"
    },
    {
     "id": "health",
@@ -1299,6 +1299,55 @@
     "why": {
      "en": "NASA publishes the brightness of each pixel of about 460 m and a quality flag for it, each month, not a figure for a municipio. The mean brightness and the share of poor-quality pixels within each municipio's outline are worked out by the observatory from those pixels. No publisher states the result.",
      "es": "La NASA publica el brillo de cada píxel de unos 460 m y una marca de calidad para él, cada mes, no una cifra por municipio. El brillo promedio y la proporción de píxeles de mala calidad dentro del contorno de cada municipio los calcula el observatorio a partir de esos píxeles. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Buildings from Overture Maps (7 series)",
+     "es": "Edificios de Overture Maps (7 series)"
+    },
+    "series": [
+     "bld_n",
+     "bld_per_km2",
+     "bld_roof_pct",
+     "bld_area_med",
+     "bld_sfha_n",
+     "bld_sfha_pct",
+     "bld_ml_pct"
+    ],
+    "labels": [
+     {
+      "en": "Buildings (Overture footprints)",
+      "es": "Edificios (huellas de Overture)"
+     },
+     {
+      "en": "Buildings per km² of land",
+      "es": "Edificios por km² de terreno"
+     },
+     {
+      "en": "Land under roofs (%)",
+      "es": "Terreno bajo techo (%)"
+     },
+     {
+      "en": "Median building footprint (m²)",
+      "es": "Huella mediana de los edificios (m²)"
+     },
+     {
+      "en": "Buildings in a FEMA Special Flood Hazard Area",
+      "es": "Edificios en un Área Especial de Riesgo de Inundación de FEMA"
+     },
+     {
+      "en": "Buildings in a FEMA Special Flood Hazard Area (%)",
+      "es": "Edificios en un Área Especial de Riesgo de Inundación de FEMA (%)"
+     },
+     {
+      "en": "Buildings traced by machine learning (%)",
+      "es": "Edificios trazados con aprendizaje automático (%)"
+     }
+    ],
+    "why": {
+     "en": "Overture Maps publishes each building as an outline traced from above, with the source that traced it (OpenStreetMap, Google or Microsoft), not counts by municipio. The counts, the buildings per square kilometer, the roof share of the land, the middle footprint area, the buildings in a FEMA Special Flood Hazard Area and the share traced by machine learning are made by the observatory: it places each outline in a municipio and barrio and lays it over the FEMA flood zones and the Census land areas. No publisher states the result.",
+     "es": "Overture Maps publica cada edificio como un contorno trazado desde arriba, con la fuente que lo trazó (OpenStreetMap, Google o Microsoft), no conteos por municipio. Los conteos, los edificios por kilómetro cuadrado, la proporción del terreno bajo techo, el área mediana de las huellas, los edificios en una Zona Especial de Riesgo de Inundación de FEMA y la proporción trazada por aprendizaje automático los hace el observatorio: ubica cada contorno en un municipio y barrio y lo superpone a las zonas de inundación de FEMA y a las áreas de tierra del Censo. Ninguna fuente publica el resultado."
     }
    }
   ]
@@ -1865,6 +1914,27 @@
     "es": "Los promedios anuales propios del BLS de la serie de la isla sin ajuste estacional (LAUST), como para los municipios. 2025: tasa 5.6%, fuerza laboral 1,232,445; 2021: tasa 7.9%."
    },
    "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/91",
+   "found": {
+    "en": "Found by comparing the published figures with the source's (facts from the source).",
+    "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "doc": "credit.hmda_loans",
+   "label": {
+    "en": "Home loans (HMDA): loans made, purchase loans, amount and denial share",
+    "es": "Préstamos de vivienda (HMDA): préstamos otorgados, préstamos para comprar, monto y proporción denegada"
+   },
+   "was": {
+    "en": "Loans whose lender gave a Puerto Rico municipio but no state were left out of every figure, because the file was read by state. 2023: San Juan 1,706 loans made, $370.82 million; the 78 municipios 13,502; Puerto Rico 13,550.",
+    "es": "Los préstamos cuyo prestamista dio un municipio de Puerto Rico pero ningún estado quedaban fuera de todas las cifras, porque el archivo se leía por estado. 2023: San Juan 1,706 préstamos otorgados, $370.82 millones; los 78 municipios 13,502; Puerto Rico 13,550."
+   },
+   "now": {
+    "en": "Those loans are read by municipio from the same Data Browser and counted in their municipio and in Puerto Rico (315 rows of 2018-2025). 2023: San Juan 1,712 loans, $371.66 million; the 78 municipios 13,553, the Data Browser's own total; Puerto Rico 13,601.",
+    "es": "Esos préstamos se leen por municipio del mismo Data Browser y se cuentan en su municipio y en Puerto Rico (315 filas de 2018-2025). 2023: San Juan 1,712 préstamos, $371.66 millones; los 78 municipios 13,553, el total propio del Data Browser; Puerto Rico 13,601."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/104",
    "found": {
     "en": "Found by comparing the published figures with the source's (facts from the source).",
     "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."

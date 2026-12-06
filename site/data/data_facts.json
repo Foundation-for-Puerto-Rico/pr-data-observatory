@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-05",
+ "changed": "2026-12-06",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -11411,6 +11411,2410 @@
     "where": {
      "en": "federal_awards, amount_expended where federal_agency_prefix is not 93, 14, 97 or 21",
      "es": "federal_awards, amount_expended donde federal_agency_prefix no es 93, 14, 97 ni 21"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "census_vacant_units_pr_2010",
+   "topic": "housing",
+   "label": {
+    "en": "Vacant units, census count (number)",
+    "es": "Unidades desocupadas, conteo del censo (cantidad)"
+   },
+   "doc": "housing.census_vacant_units",
+   "place": "Puerto Rico",
+   "year": 2010,
+   "value": 260415,
+   "tol": null,
+   "unit": "",
+   "published": 260415,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, vacant housing units on census day 2010 (table H1): 260,415.",
+    "es": "Puerto Rico, viviendas vacantes el día del censo de 2010 (tabla H1): 260,415."
+   },
+   "source": {
+    "name": "US Census Bureau, 2010 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2010.pl.zip",
+    "where": {
+     "en": "table H1, cell 3, summary level 040",
+     "es": "tabla H1, celda 3, nivel de resumen 040"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "census_vacant_units_ponce_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Vacant units, census count (number)",
+    "es": "Unidades desocupadas, conteo del censo (cantidad)"
+   },
+   "doc": "housing.census_vacant_units",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 11231,
+   "tol": null,
+   "unit": "",
+   "published": 11231,
+   "ok": true,
+   "says": {
+    "en": "Ponce, vacant housing units on census day 2020 (table H1): 11,231.",
+    "es": "Ponce, viviendas vacantes el día del censo de 2020 (tabla H1): 11,231."
+   },
+   "source": {
+    "name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+    "where": {
+     "en": "table H1, cell 3, county 113",
+     "es": "tabla H1, celda 3, condado 113"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "census_vacancy_pct_pr_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Vacancy rate, census count",
+    "es": "Tasa de desocupación, conteo del censo"
+   },
+   "doc": "housing.census_vacancy_pct",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 16.12,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 16.12,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, census day 2020 (table H1): 257,625 vacant of 1,598,159 housing units, 16.12%. The census states the counts; the share is worked out from them.",
+    "es": "Puerto Rico, día del censo de 2020 (tabla H1): 257,625 vacantes de 1,598,159 viviendas, 16.12%. El censo da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+    "where": {
+     "en": "table H1, cells 3 and 1, summary level 040",
+     "es": "tabla H1, celdas 3 y 1, nivel de resumen 040"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "census_vacancy_pct_vieques_2010",
+   "topic": "housing",
+   "label": {
+    "en": "Vacancy rate, census count",
+    "es": "Tasa de desocupación, conteo del censo"
+   },
+   "doc": "housing.census_vacancy_pct",
+   "place": "Vieques",
+   "year": 2010,
+   "value": 33.84,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 33.84,
+   "ok": true,
+   "says": {
+    "en": "Vieques, census day 2010 (table H1): 1,875 vacant of 5,541 housing units, 33.84%. The census states the counts; the share is worked out from them.",
+    "es": "Vieques, día del censo de 2010 (tabla H1): 1,875 vacantes de 5,541 viviendas, 33.84%. El censo da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, 2010 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2010.pl.zip",
+    "where": {
+     "en": "table H1, cells 3 and 1, county 147",
+     "es": "tabla H1, celdas 3 y 1, condado 147"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "residents_per_unit_pr_2010",
+   "topic": "housing",
+   "label": {
+    "en": "Residents per housing unit",
+    "es": "Residentes por unidad de vivienda"
+   },
+   "doc": "housing.residents_per_unit",
+   "place": "Puerto Rico",
+   "year": 2010,
+   "value": 2.28,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "",
+   "published": 2.28,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, census day 2010: 3,725,789 residents (table P1) and 1,636,946 housing units (table H1), 2.276 residents per unit. The census states the counts; the ratio is worked out from them.",
+    "es": "Puerto Rico, día del censo de 2010: 3,725,789 residentes (tabla P1) y 1,636,946 viviendas (tabla H1), 2.276 residentes por vivienda. El censo da los conteos; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, 2010 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/census_2010/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2010.pl.zip",
+    "where": {
+     "en": "table P1, cell 1, and table H1, cell 1, summary level 040",
+     "es": "tabla P1, celda 1, y tabla H1, celda 1, nivel de resumen 040"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "residents_per_unit_sanjuan_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Residents per housing unit",
+    "es": "Residentes por unidad de vivienda"
+   },
+   "doc": "housing.residents_per_unit",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 1.77,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "",
+   "published": 1.77,
+   "ok": true,
+   "says": {
+    "en": "San Juan, census day 2020: 342,259 residents (table P1) and 193,244 housing units (table H1), 1.771 residents per unit. The census states the counts; the ratio is worked out from them.",
+    "es": "San Juan, día del censo de 2020: 342,259 residentes (tabla P1) y 193,244 viviendas (tabla H1), 1.771 residentes por vivienda. El censo da los conteos; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, 2020 Census Redistricting Data (PL 94-171), Puerto Rico",
+    "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Puerto_Rico/pr2020.pl.zip",
+    "where": {
+     "en": "table P1, cell 1, and table H1, cell 1, county 127",
+     "es": "tabla P1, celda 1, y tabla H1, celda 1, condado 127"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_units_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Housing units (number)",
+    "es": "Unidades de vivienda (cantidad)"
+   },
+   "doc": "housing.housing_units",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1634357,
+   "tol": null,
+   "unit": "",
+   "published": 1634357,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives housing units in Puerto Rico: 1,634,357.",
+    "es": "La ACS 2020-2024 da viviendas en Puerto Rico: 1,634,357."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25001.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25001 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "housing_units_mayaguez_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Housing units (number)",
+    "es": "Unidades de vivienda (cantidad)"
+   },
+   "doc": "housing.housing_units",
+   "place": "Mayagüez",
+   "year": 2022,
+   "value": 40642,
+   "tol": null,
+   "unit": "",
+   "published": 40642,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives housing units in Mayagüez: 40,642.",
+    "es": "La ACS 2018-2022 da viviendas en Mayagüez: 40,642."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25001.dat",
+    "where": {
+     "en": "row 0500000US72097 (Mayagüez), B25001 001",
+     "es": "fila 0500000US72097 (Mayagüez), B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "vacant_units_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Vacant housing units (number)",
+    "es": "Unidades de vivienda desocupadas (cantidad)"
+   },
+   "doc": "housing.vacant_units",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 343491,
+   "tol": null,
+   "unit": "",
+   "published": 343491,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives vacant housing units in Puerto Rico: 343,491.",
+    "es": "La ACS 2020-2024 da viviendas vacantes en Puerto Rico: 343,491."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25002.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25002 003",
+     "es": "fila 0400000US72 (Puerto Rico), B25002 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "vacant_units_ponce_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Vacant housing units (number)",
+    "es": "Unidades de vivienda desocupadas (cantidad)"
+   },
+   "doc": "housing.vacant_units",
+   "place": "Ponce",
+   "year": 2022,
+   "value": 13271,
+   "tol": null,
+   "unit": "",
+   "published": 13271,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives vacant housing units in Ponce: 13,271.",
+    "es": "La ACS 2018-2022 da viviendas vacantes en Ponce: 13,271."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25002.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), B25002 003",
+     "es": "fila 0500000US72113 (Ponce), B25002 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "vacancy_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Vacant housing units, % of all units",
+    "es": "Unidades de vivienda desocupadas, % del total"
+   },
+   "doc": "housing.vacancy_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 21.02,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 21.02,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 343,491 vacant units of 1,634,357 housing units in Puerto Rico: 21.02%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 343,491 viviendas vacantes de 1,634,357 viviendas en Puerto Rico: 21.02%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25002, B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25002.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25002 003; of B25001 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25002 003; de B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "vacancy_pct_vieques_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Vacant housing units, % of all units",
+    "es": "Unidades de vivienda desocupadas, % del total"
+   },
+   "doc": "housing.vacancy_pct",
+   "place": "Vieques",
+   "year": 2022,
+   "value": 48.56,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 48.56,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 2,462 vacant units of 5,070 housing units in Vieques: 48.56%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 2,462 viviendas vacantes de 5,070 viviendas en Vieques: 48.56%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, tables B25002, B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25002.dat",
+    "where": {
+     "en": "row 0500000US72147 (Vieques), B25002 003; of B25001 001",
+     "es": "fila 0500000US72147 (Vieques), B25002 003; de B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "seasonal_units_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Seasonal, recreational or occasional-use units (number)",
+    "es": "Unidades de uso estacional, recreativo u ocasional (cantidad)"
+   },
+   "doc": "housing.seasonal_units",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 75416,
+   "tol": null,
+   "unit": "",
+   "published": 75416,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives units held for seasonal, recreational or occasional use in Puerto Rico: 75,416.",
+    "es": "La ACS 2020-2024 da viviendas para uso estacional, recreativo u ocasional en Puerto Rico: 75,416."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25004",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25004 006",
+     "es": "fila 0400000US72 (Puerto Rico), B25004 006"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "seasonal_units_riogrande_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Seasonal, recreational or occasional-use units (number)",
+    "es": "Unidades de uso estacional, recreativo u ocasional (cantidad)"
+   },
+   "doc": "housing.seasonal_units",
+   "place": "Río Grande",
+   "year": 2022,
+   "value": 2687,
+   "tol": null,
+   "unit": "",
+   "published": 2687,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives units held for seasonal, recreational or occasional use in Río Grande: 2,687.",
+    "es": "La ACS 2018-2022 da viviendas para uso estacional, recreativo u ocasional en Río Grande: 2,687."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25004",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25004.dat",
+    "where": {
+     "en": "row 0500000US72119 (Río Grande), B25004 006",
+     "es": "fila 0500000US72119 (Río Grande), B25004 006"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "seasonal_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Seasonal, recreational or occasional-use units, % of all units",
+    "es": "Unidades de uso estacional, recreativo u ocasional, % del total"
+   },
+   "doc": "housing.seasonal_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 4.61,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 4.61,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 75,416 units for seasonal, recreational or occasional use of 1,634,357 housing units in Puerto Rico: 4.61%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 75,416 viviendas para uso estacional, recreativo u ocasional de 1,634,357 viviendas en Puerto Rico: 4.61%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25004, B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25004 006; of B25001 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25004 006; de B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "seasonal_pct_culebra_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Seasonal, recreational or occasional-use units, % of all units",
+    "es": "Unidades de uso estacional, recreativo u ocasional, % del total"
+   },
+   "doc": "housing.seasonal_pct",
+   "place": "Culebra",
+   "year": 2022,
+   "value": 41.41,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 41.41,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 607 units for seasonal, recreational or occasional use of 1,466 housing units in Culebra: 41.41%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 607 viviendas para uso estacional, recreativo u ocasional de 1,466 viviendas en Culebra: 41.41%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, tables B25004, B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25004.dat",
+    "where": {
+     "en": "row 0500000US72049 (Culebra), B25004 006; of B25001 001",
+     "es": "fila 0500000US72049 (Culebra), B25004 006; de B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "other_vacant_units_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Other vacant units (number)",
+    "es": "Otras unidades desocupadas (cantidad)"
+   },
+   "doc": "housing.other_vacant_units",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 222697,
+   "tol": null,
+   "unit": "",
+   "published": 222697,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives units vacant for other reasons in Puerto Rico: 222,697.",
+    "es": "La ACS 2020-2024 da viviendas vacantes por otras razones en Puerto Rico: 222,697."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25004",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25004 008",
+     "es": "fila 0400000US72 (Puerto Rico), B25004 008"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "other_vacant_units_arecibo_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Other vacant units (number)",
+    "es": "Otras unidades desocupadas (cantidad)"
+   },
+   "doc": "housing.other_vacant_units",
+   "place": "Arecibo",
+   "year": 2022,
+   "value": 6809,
+   "tol": null,
+   "unit": "",
+   "published": 6809,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives units vacant for other reasons in Arecibo: 6,809.",
+    "es": "La ACS 2018-2022 da viviendas vacantes por otras razones en Arecibo: 6,809."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25004",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25004.dat",
+    "where": {
+     "en": "row 0500000US72013 (Arecibo), B25004 008",
+     "es": "fila 0500000US72013 (Arecibo), B25004 008"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "other_vacant_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Other vacant units, % of all units (abandoned-housing proxy)",
+    "es": "Otras unidades desocupadas, % del total (indicador de viviendas abandonadas)"
+   },
+   "doc": "housing.other_vacant_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 13.63,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 13.63,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 222,697 units vacant for other reasons of 1,634,357 housing units in Puerto Rico: 13.63%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 222,697 viviendas vacantes por otras razones de 1,634,357 viviendas en Puerto Rico: 13.63%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25004, B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25004 008; of B25001 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25004 008; de B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "other_vacant_pct_adjuntas_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Other vacant units, % of all units (abandoned-housing proxy)",
+    "es": "Otras unidades desocupadas, % del total (indicador de viviendas abandonadas)"
+   },
+   "doc": "housing.other_vacant_pct",
+   "place": "Adjuntas",
+   "year": 2022,
+   "value": 18.87,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 18.87,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 1,422 units vacant for other reasons of 7,535 housing units in Adjuntas: 18.87%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 1,422 viviendas vacantes por otras razones de 7,535 viviendas en Adjuntas: 18.87%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, tables B25004, B25001",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25004.dat",
+    "where": {
+     "en": "row 0500000US72001 (Adjuntas), B25004 008; of B25001 001",
+     "es": "fila 0500000US72001 (Adjuntas), B25004 008; de B25001 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "rental_vacancy_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Rental vacancy rate",
+    "es": "Tasa de desocupación de viviendas de alquiler"
+   },
+   "doc": "housing.rental_vacancy_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 5.08,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 5.08,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 22,406 units for rent of 441,168 units for rent, rented not yet occupied, and renter-occupied in Puerto Rico: 5.08%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 22,406 viviendas para alquilar de 441,168 viviendas para alquilar, alquiladas sin ocupar y ocupadas por inquilinos en Puerto Rico: 5.08%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25004, B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25004 002; of B25004 002, B25004 003 and B25003 003",
+     "es": "fila 0400000US72 (Puerto Rico), B25004 002; de B25004 002, B25004 003 y B25003 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "rental_vacancy_pct_sanjuan_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Rental vacancy rate",
+    "es": "Tasa de desocupación de viviendas de alquiler"
+   },
+   "doc": "housing.rental_vacancy_pct",
+   "place": "San Juan",
+   "year": 2022,
+   "value": 7.67,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 7.67,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 5,784 units for rent of 75,362 units for rent, rented not yet occupied, and renter-occupied in San Juan: 7.67%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 5,784 viviendas para alquilar de 75,362 viviendas para alquilar, alquiladas sin ocupar y ocupadas por inquilinos en San Juan: 7.67%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, tables B25004, B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25004.dat",
+    "where": {
+     "en": "row 0500000US72127 (San Juan), B25004 002; of B25004 002, B25004 003 and B25003 003",
+     "es": "fila 0500000US72127 (San Juan), B25004 002; de B25004 002, B25004 003 y B25003 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "homeowner_vacancy_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Homeowner vacancy rate",
+    "es": "Tasa de desocupación de viviendas propias"
+   },
+   "doc": "housing.homeowner_vacancy_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1.3,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.3,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 11,599 units for sale of 894,908 units for sale, sold not yet occupied, and owner-occupied in Puerto Rico: 1.30%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 11,599 viviendas para la venta de 894,908 viviendas para la venta, vendidas sin ocupar y ocupadas por sus dueños en Puerto Rico: 1.30%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25004, B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25004 004; of B25004 004, B25004 005 and B25003 002",
+     "es": "fila 0400000US72 (Puerto Rico), B25004 004; de B25004 004, B25004 005 y B25003 002"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "homeowner_vacancy_pct_carolina_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Homeowner vacancy rate",
+    "es": "Tasa de desocupación de viviendas propias"
+   },
+   "doc": "housing.homeowner_vacancy_pct",
+   "place": "Carolina",
+   "year": 2022,
+   "value": 1.88,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.88,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 829 units for sale of 44,019 units for sale, sold not yet occupied, and owner-occupied in Carolina: 1.88%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 829 viviendas para la venta de 44,019 viviendas para la venta, vendidas sin ocupar y ocupadas por sus dueños en Carolina: 1.88%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, tables B25004, B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25004.dat",
+    "where": {
+     "en": "row 0500000US72031 (Carolina), B25004 004; of B25004 004, B25004 005 and B25003 002",
+     "es": "fila 0500000US72031 (Carolina), B25004 004; de B25004 004, B25004 005 y B25003 002"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "detached_house_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Single-family detached homes",
+    "es": "Casas unifamiliares independientes"
+   },
+   "doc": "housing.detached_house_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 68.03,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 68.03,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 1,111,851 detached single-family houses of 1,634,357 housing units in Puerto Rico: 68.03%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 1,111,851 casas unifamiliares separadas de 1,634,357 viviendas en Puerto Rico: 68.03%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25024",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25024 002; of B25024 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25024 002; de B25024 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "detached_house_pct_maricao_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Single-family detached homes",
+    "es": "Casas unifamiliares independientes"
+   },
+   "doc": "housing.detached_house_pct",
+   "place": "Maricao",
+   "year": 2022,
+   "value": 86.3,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 86.3,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 2,256 detached single-family houses of 2,614 housing units in Maricao: 86.30%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 2,256 casas unifamiliares separadas de 2,614 viviendas en Maricao: 86.30%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25024",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25024.dat",
+    "where": {
+     "en": "row 0500000US72093 (Maricao), B25024 002; of B25024 001",
+     "es": "fila 0500000US72093 (Maricao), B25024 002; de B25024 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "apartments_5plus_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Units in buildings of 5 or more",
+    "es": "Unidades en edificios de 5 o más"
+   },
+   "doc": "housing.apartments_5plus_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 13.93,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 13.93,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 227,647 units in buildings of 5 or more of 1,634,357 housing units in Puerto Rico: 13.93%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 227,647 viviendas en edificios de 5 o más de 1,634,357 viviendas en Puerto Rico: 13.93%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25024",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25024 006, B25024 007, B25024 008 and B25024 009; of B25024 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25024 006, B25024 007, B25024 008 y B25024 009; de B25024 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "apartments_5plus_pct_guaynabo_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Units in buildings of 5 or more",
+    "es": "Unidades en edificios de 5 o más"
+   },
+   "doc": "housing.apartments_5plus_pct",
+   "place": "Guaynabo",
+   "year": 2022,
+   "value": 28.46,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 28.46,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 11,581 units in buildings of 5 or more of 40,694 housing units in Guaynabo: 28.46%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 11,581 viviendas en edificios de 5 o más de 40,694 viviendas en Guaynabo: 28.46%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25024",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25024.dat",
+    "where": {
+     "en": "row 0500000US72061 (Guaynabo), B25024 006, B25024 007, B25024 008 and B25024 009; of B25024 001",
+     "es": "fila 0500000US72061 (Guaynabo), B25024 006, B25024 007, B25024 008 y B25024 009; de B25024 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "mobile_home_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Mobile homes",
+    "es": "Casas móviles"
+   },
+   "doc": "housing.mobile_home_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 0.22,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 0.22,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 3,638 mobile homes of 1,634,357 housing units in Puerto Rico: 0.22%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 3,638 casas móviles de 1,634,357 viviendas en Puerto Rico: 0.22%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25024",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25024 010; of B25024 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25024 010; de B25024 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "mobile_home_pct_laspiedras_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Mobile homes",
+    "es": "Casas móviles"
+   },
+   "doc": "housing.mobile_home_pct",
+   "place": "Las Piedras",
+   "year": 2022,
+   "value": 0.17,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 0.17,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 26 mobile homes of 15,111 housing units in Las Piedras: 0.17%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 26 casas móviles de 15,111 viviendas en Las Piedras: 0.17%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25024",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25024.dat",
+    "where": {
+     "en": "row 0500000US72085 (Las Piedras), B25024 010; of B25024 001",
+     "es": "fila 0500000US72085 (Las Piedras), B25024 010; de B25024 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_year_built_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Median year the home was built",
+    "es": "Año mediano de construcción de la vivienda"
+   },
+   "doc": "housing.median_year_built",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1979,
+   "tol": null,
+   "unit": "",
+   "published": 1979,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives the median year the structure was built in Puerto Rico: 1979.",
+    "es": "La ACS 2020-2024 da la mediana del año de construcción de la estructura en Puerto Rico: 1979."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25035",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25035 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25035 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_year_built_caguas_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Median year the home was built",
+    "es": "Año mediano de construcción de la vivienda"
+   },
+   "doc": "housing.median_year_built",
+   "place": "Caguas",
+   "year": 2022,
+   "value": 1979,
+   "tol": null,
+   "unit": "",
+   "published": 1979,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives the median year the structure was built in Caguas: 1979.",
+    "es": "La ACS 2018-2022 da la mediana del año de construcción de la estructura en Caguas: 1979."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25035",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25035.dat",
+    "where": {
+     "en": "row 0500000US72025 (Caguas), B25035 001",
+     "es": "fila 0500000US72025 (Caguas), B25035 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "overcrowded_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Overcrowded homes (more than 1 person per room)",
+    "es": "Viviendas con hacinamiento (más de 1 persona por habitación)"
+   },
+   "doc": "housing.overcrowded_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 2.26,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 2.26,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 29,156 occupied units with more than 1 occupant per room of 1,290,866 occupied units in Puerto Rico: 2.26%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 29,156 viviendas ocupadas con más de 1 ocupante por cuarto de 1,290,866 viviendas ocupadas en Puerto Rico: 2.26%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25014",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25014.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25014 005, B25014 006, B25014 007, B25014 011, B25014 012 and B25014 013; of B25014 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25014 005, B25014 006, B25014 007, B25014 011, B25014 012 y B25014 013; de B25014 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "overcrowded_pct_yauco_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Overcrowded homes (more than 1 person per room)",
+    "es": "Viviendas con hacinamiento (más de 1 persona por habitación)"
+   },
+   "doc": "housing.overcrowded_pct",
+   "place": "Yauco",
+   "year": 2022,
+   "value": 0.52,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 0.52,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 64 occupied units with more than 1 occupant per room of 12,392 occupied units in Yauco: 0.52%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 64 viviendas ocupadas con más de 1 ocupante por cuarto de 12,392 viviendas ocupadas en Yauco: 0.52%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25014",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25014.dat",
+    "where": {
+     "en": "row 0500000US72153 (Yauco), B25014 005, B25014 006, B25014 007, B25014 011, B25014 012 and B25014 013; of B25014 001",
+     "es": "fila 0500000US72153 (Yauco), B25014 005, B25014 006, B25014 007, B25014 011, B25014 012 y B25014 013; de B25014 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "owner_occupied_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Owner-occupied share of occupied units",
+    "es": "Proporción de viviendas ocupadas por sus propietarios"
+   },
+   "doc": "housing.owner_occupied_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 67.91,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 67.91,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 876,586 owner-occupied units of 1,290,866 occupied units in Puerto Rico: 67.91%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 876,586 viviendas ocupadas por sus dueños de 1,290,866 viviendas ocupadas en Puerto Rico: 67.91%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25003 002; of B25003 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25003 002; de B25003 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "owner_occupied_pct_bayamon_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Owner-occupied share of occupied units",
+    "es": "Proporción de viviendas ocupadas por sus propietarios"
+   },
+   "doc": "housing.owner_occupied_pct",
+   "place": "Bayamón",
+   "year": 2022,
+   "value": 69.28,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 69.28,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 47,833 owner-occupied units of 69,043 occupied units in Bayamón: 69.28%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 47,833 viviendas ocupadas por sus dueños de 69,043 viviendas ocupadas en Bayamón: 69.28%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25003",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25003.dat",
+    "where": {
+     "en": "row 0500000US72021 (Bayamón), B25003 002; of B25003 001",
+     "es": "fila 0500000US72021 (Bayamón), B25003 002; de B25003 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_home_value_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Median home value",
+    "es": "Valor mediano de la vivienda"
+   },
+   "doc": "housing.median_home_value",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 131500,
+   "tol": null,
+   "unit": "$",
+   "published": 131500,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives the median value of owner-occupied homes in Puerto Rico: $131,500.",
+    "es": "La ACS 2020-2024 da la mediana del valor de las viviendas ocupadas por sus dueños en Puerto Rico: $131,500."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25077",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25077 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25077 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_home_value_guaynabo_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Median home value",
+    "es": "Valor mediano de la vivienda"
+   },
+   "doc": "housing.median_home_value",
+   "place": "Guaynabo",
+   "year": 2022,
+   "value": 197600,
+   "tol": null,
+   "unit": "$",
+   "published": 197600,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives the median value of owner-occupied homes in Guaynabo: $197,600.",
+    "es": "La ACS 2018-2022 da la mediana del valor de las viviendas ocupadas por sus dueños en Guaynabo: $197,600."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25077",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25077.dat",
+    "where": {
+     "en": "row 0500000US72061 (Guaynabo), B25077 001",
+     "es": "fila 0500000US72061 (Guaynabo), B25077 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_gross_rent_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Median gross rent",
+    "es": "Alquiler bruto mediano"
+   },
+   "doc": "housing.median_gross_rent",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 578,
+   "tol": null,
+   "unit": "$",
+   "published": 578,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives the median gross rent in Puerto Rico: $578.",
+    "es": "La ACS 2020-2024 da la mediana de la renta bruta en Puerto Rico: $578."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25064",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25064 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25064 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_gross_rent_aguadilla_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Median gross rent",
+    "es": "Alquiler bruto mediano"
+   },
+   "doc": "housing.median_gross_rent",
+   "place": "Aguadilla",
+   "year": 2022,
+   "value": 460,
+   "tol": null,
+   "unit": "$",
+   "published": 460,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives the median gross rent in Aguadilla: $460.",
+    "es": "La ACS 2018-2022 da la mediana de la renta bruta en Aguadilla: $460."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25064",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25064.dat",
+    "where": {
+     "en": "row 0500000US72005 (Aguadilla), B25064 001",
+     "es": "fila 0500000US72005 (Aguadilla), B25064 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_owner_costs_mortgage_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Median monthly owner costs, with a mortgage",
+    "es": "Costo mensual mediano para propietarios, con hipoteca"
+   },
+   "doc": "housing.median_owner_costs_mortgage",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 946,
+   "tol": null,
+   "unit": "$",
+   "published": 946,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives the median monthly owner costs of homes with a mortgage in Puerto Rico: $946.",
+    "es": "La ACS 2020-2024 da la mediana de los costos mensuales de los dueños de viviendas con hipoteca en Puerto Rico: $946."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25088",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25088.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25088 002",
+     "es": "fila 0400000US72 (Puerto Rico), B25088 002"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_owner_costs_mortgage_fajardo_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Median monthly owner costs, with a mortgage",
+    "es": "Costo mensual mediano para propietarios, con hipoteca"
+   },
+   "doc": "housing.median_owner_costs_mortgage",
+   "place": "Fajardo",
+   "year": 2022,
+   "value": 785,
+   "tol": null,
+   "unit": "$",
+   "published": 785,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives the median monthly owner costs of homes with a mortgage in Fajardo: $785.",
+    "es": "La ACS 2018-2022 da la mediana de los costos mensuales de los dueños de viviendas con hipoteca en Fajardo: $785."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25088",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25088.dat",
+    "where": {
+     "en": "row 0500000US72053 (Fajardo), B25088 002",
+     "es": "fila 0500000US72053 (Fajardo), B25088 002"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_owner_costs_no_mortgage_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Median monthly owner costs, no mortgage",
+    "es": "Costo mensual mediano para propietarios, sin hipoteca"
+   },
+   "doc": "housing.median_owner_costs_no_mortgage",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 180,
+   "tol": null,
+   "unit": "$",
+   "published": 180,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives the median monthly owner costs of homes without a mortgage in Puerto Rico: $180.",
+    "es": "La ACS 2020-2024 da la mediana de los costos mensuales de los dueños de viviendas sin hipoteca en Puerto Rico: $180."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25088",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25088.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25088 003",
+     "es": "fila 0400000US72 (Puerto Rico), B25088 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_owner_costs_no_mortgage_humacao_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Median monthly owner costs, no mortgage",
+    "es": "Costo mensual mediano para propietarios, sin hipoteca"
+   },
+   "doc": "housing.median_owner_costs_no_mortgage",
+   "place": "Humacao",
+   "year": 2022,
+   "value": 171,
+   "tol": null,
+   "unit": "$",
+   "published": 171,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives the median monthly owner costs of homes without a mortgage in Humacao: $171.",
+    "es": "La ACS 2018-2022 da la mediana de los costos mensuales de los dueños de viviendas sin hipoteca en Humacao: $171."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25088",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25088.dat",
+    "where": {
+     "en": "row 0500000US72069 (Humacao), B25088 003",
+     "es": "fila 0500000US72069 (Humacao), B25088 003"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_rent_pct_income_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Median gross rent as a share of household income",
+    "es": "Alquiler bruto mediano como proporción del ingreso del hogar"
+   },
+   "doc": "housing.median_rent_pct_income",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 30.4,
+   "tol": null,
+   "unit": "%",
+   "published": 30.4,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives the median gross rent as a percentage of household income in Puerto Rico: 30.4%.",
+    "es": "La ACS 2020-2024 da la mediana de la renta bruta como porcentaje del ingreso del hogar en Puerto Rico: 30.4%."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25071",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25071.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25071 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25071 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "median_rent_pct_income_juanadiaz_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Median gross rent as a share of household income",
+    "es": "Alquiler bruto mediano como proporción del ingreso del hogar"
+   },
+   "doc": "housing.median_rent_pct_income",
+   "place": "Juana Díaz",
+   "year": 2022,
+   "value": 32.4,
+   "tol": null,
+   "unit": "%",
+   "published": 32.4,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives the median gross rent as a percentage of household income in Juana Díaz: 32.4%.",
+    "es": "La ACS 2018-2022 da la mediana de la renta bruta como porcentaje del ingreso del hogar en Juana Díaz: 32.4%."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25071",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25071.dat",
+    "where": {
+     "en": "row 0500000US72075 (Juana Díaz), B25071 001",
+     "es": "fila 0500000US72075 (Juana Díaz), B25071 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "renter_cost_burden_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Cost-burdened renters (30%+ of income on rent)",
+    "es": "Inquilinos con carga de costos (30% o más del ingreso en alquiler)"
+   },
+   "doc": "housing.renter_cost_burden_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 50.76,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 50.76,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 122,262 renter households paying 30% or more of income for rent of 240,886 renter households whose share can be computed in Puerto Rico: 50.76%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 122,262 hogares inquilinos que pagan 30% o más de su ingreso en renta de 240,886 hogares inquilinos cuya proporción se puede calcular en Puerto Rico: 50.76%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25070",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25070.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25070 007, B25070 008, B25070 009 and B25070 010; of B25070 001 less B25070 011",
+     "es": "fila 0400000US72 (Puerto Rico), B25070 007, B25070 008, B25070 009 y B25070 010; de B25070 001 menos B25070 011"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "renter_cost_burden_pct_trujilloalto_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Cost-burdened renters (30%+ of income on rent)",
+    "es": "Inquilinos con carga de costos (30% o más del ingreso en alquiler)"
+   },
+   "doc": "housing.renter_cost_burden_pct",
+   "place": "Trujillo Alto",
+   "year": 2022,
+   "value": 44.19,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 44.19,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 1,915 renter households paying 30% or more of income for rent of 4,334 renter households whose share can be computed in Trujillo Alto: 44.19%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 1,915 hogares inquilinos que pagan 30% o más de su ingreso en renta de 4,334 hogares inquilinos cuya proporción se puede calcular en Trujillo Alto: 44.19%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25070",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25070.dat",
+    "where": {
+     "en": "row 0500000US72139 (Trujillo Alto), B25070 007, B25070 008, B25070 009 and B25070 010; of B25070 001 less B25070 011",
+     "es": "fila 0500000US72139 (Trujillo Alto), B25070 007, B25070 008, B25070 009 y B25070 010; de B25070 001 menos B25070 011"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "renter_severe_burden_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Severely cost-burdened renters (50%+ of income)",
+    "es": "Inquilinos con carga de costos severa (50% o más del ingreso)"
+   },
+   "doc": "housing.renter_severe_burden_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 26.89,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 26.89,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 64,767 renter households paying 50% or more of income for rent of 240,886 renter households whose share can be computed in Puerto Rico: 26.89%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 64,767 hogares inquilinos que pagan 50% o más de su ingreso en renta de 240,886 hogares inquilinos cuya proporción se puede calcular en Puerto Rico: 26.89%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25070",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25070.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25070 010; of B25070 001 less B25070 011",
+     "es": "fila 0400000US72 (Puerto Rico), B25070 010; de B25070 001 menos B25070 011"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "renter_severe_burden_pct_mayaguez_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Severely cost-burdened renters (50%+ of income)",
+    "es": "Inquilinos con carga de costos severa (50% o más del ingreso)"
+   },
+   "doc": "housing.renter_severe_burden_pct",
+   "place": "Mayagüez",
+   "year": 2022,
+   "value": 36.89,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 36.89,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 2,908 renter households paying 50% or more of income for rent of 7,883 renter households whose share can be computed in Mayagüez: 36.89%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 2,908 hogares inquilinos que pagan 50% o más de su ingreso en renta de 7,883 hogares inquilinos cuya proporción se puede calcular en Mayagüez: 36.89%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25070",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25070.dat",
+    "where": {
+     "en": "row 0500000US72097 (Mayagüez), B25070 010; of B25070 001 less B25070 011",
+     "es": "fila 0500000US72097 (Mayagüez), B25070 010; de B25070 001 menos B25070 011"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "owner_cost_burden_pct_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Cost-burdened owners with a mortgage (30%+ of income)",
+    "es": "Propietarios con hipoteca y carga de costos (30% o más del ingreso)"
+   },
+   "doc": "housing.owner_cost_burden_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 36.43,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 36.43,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 116,409 homeowners with a mortgage paying 30% or more of income for owner costs of 319,508 homeowners with a mortgage whose share can be computed in Puerto Rico: 36.43%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 116,409 dueños con hipoteca que pagan 30% o más de su ingreso en costos de la vivienda de 319,508 dueños con hipoteca cuya proporción se puede calcular en Puerto Rico: 36.43%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25091",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25091.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25091 008, B25091 009, B25091 010 and B25091 011; of B25091 002 less B25091 012",
+     "es": "fila 0400000US72 (Puerto Rico), B25091 008, B25091 009, B25091 010 y B25091 011; de B25091 002 menos B25091 012"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "owner_cost_burden_pct_guayama_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Cost-burdened owners with a mortgage (30%+ of income)",
+    "es": "Propietarios con hipoteca y carga de costos (30% o más del ingreso)"
+   },
+   "doc": "housing.owner_cost_burden_pct",
+   "place": "Guayama",
+   "year": 2022,
+   "value": 33.69,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 33.69,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 1,074 homeowners with a mortgage paying 30% or more of income for owner costs of 3,188 homeowners with a mortgage whose share can be computed in Guayama: 33.69%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 1,074 dueños con hipoteca que pagan 30% o más de su ingreso en costos de la vivienda de 3,188 dueños con hipoteca cuya proporción se puede calcular en Guayama: 33.69%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25091",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25091.dat",
+    "where": {
+     "en": "row 0500000US72057 (Guayama), B25091 008, B25091 009, B25091 010 and B25091 011; of B25091 002 less B25091 012",
+     "es": "fila 0500000US72057 (Guayama), B25091 008, B25091 009, B25091 010 y B25091 011; de B25091 002 menos B25091 012"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "max_affordable_loan_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Maximum affordable 30-year loan",
+    "es": "Préstamo máximo asequible a 30 años"
+   },
+   "doc": "housing.max_affordable_loan",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 95921,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "$",
+   "published": 95921,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives a median household income of $26,297 in Puerto Rico. Spending 30% of it on housing, 430/549 (78%) of that on principal and interest, a 30-year loan at 5% comes to $95,921. The survey states the income; the loan is worked out from it with the study's Table 6 method.",
+    "es": "La ACS 2020-2024 da una mediana del ingreso del hogar de $26,297 en Puerto Rico. Con 30% de ese ingreso para vivienda, y 430/549 (78%) de eso para principal e intereses, un préstamo a 30 años al 5% llega a $95,921. La encuesta da el ingreso; el préstamo se calcula de él con el método de la Tabla 6 del estudio."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B19013",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "max_affordable_loan_ponce_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Maximum affordable 30-year loan",
+    "es": "Préstamo máximo asequible a 30 años"
+   },
+   "doc": "housing.max_affordable_loan",
+   "place": "Ponce",
+   "year": 2022,
+   "value": 69282,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "$",
+   "published": 69282,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives a median household income of $18,994 in Ponce. Spending 30% of it on housing, 430/549 (78%) of that on principal and interest, a 30-year loan at 5% comes to $69,282. The survey states the income; the loan is worked out from it with the study's Table 6 method.",
+    "es": "La ACS 2018-2022 da una mediana del ingreso del hogar de $18,994 en Ponce. Con 30% de ese ingreso para vivienda, y 430/549 (78%) de eso para principal e intereses, un préstamo a 30 años al 5% llega a $69,282. La encuesta da el ingreso; el préstamo se calcula de él con el método de la Tabla 6 del estudio."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B19013",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b19013.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), cell 001",
+     "es": "fila 0500000US72113 (Ponce), celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "affordability_ratio_pr_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Home ownership affordability ratio",
+    "es": "Razón de asequibilidad de la vivienda propia"
+   },
+   "doc": "housing.affordability_ratio",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1.37,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "",
+   "published": 1.37,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives a median home value of $131,500 and a median household income of $26,297 in Puerto Rico; the largest loan that income carries (30% of income, 430/549 of that on principal and interest, 30 years at 5%) is $95,921, so the ratio is 1.37. The survey states the value and the income; the ratio is worked out from them.",
+    "es": "La ACS 2020-2024 da una mediana del valor de la vivienda de $131,500 y una mediana del ingreso del hogar de $26,297 en Puerto Rico; el préstamo mayor que ese ingreso sostiene (30% del ingreso, 430/549 de eso para principal e intereses, 30 años al 5%) es $95,921, así que la razón es 1.37. La encuesta da el valor y el ingreso; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25077 and B19013",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B25077 cell 001 and B19013 cell 001",
+     "es": "fila 0400000US72 (Puerto Rico), B25077 celda 001 y B19013 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "affordability_ratio_sanjuan_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Home ownership affordability ratio",
+    "es": "Razón de asequibilidad de la vivienda propia"
+   },
+   "doc": "housing.affordability_ratio",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 1.68,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "",
+   "published": 1.68,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives a median home value of $171,200 and a median household income of $27,992 in San Juan; the largest loan that income carries (30% of income, 430/549 of that on principal and interest, 30 years at 5%) is $102,103, so the ratio is 1.68. The survey states the value and the income; the ratio is worked out from them.",
+    "es": "La ACS 2020-2024 da una mediana del valor de la vivienda de $171,200 y una mediana del ingreso del hogar de $27,992 en San Juan; el préstamo mayor que ese ingreso sostiene (30% del ingreso, 430/549 de eso para principal e intereses, 30 años al 5%) es $102,103, así que la razón es 1.68. La encuesta da el valor y el ingreso; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, tables B25077 and B19013",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+    "where": {
+     "en": "row 0500000US72127 (San Juan), B25077 cell 001 and B19013 cell 001",
+     "es": "fila 0500000US72127 (San Juan), B25077 celda 001 y B19013 celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gross_rent_change_pct_sanjuan",
+   "topic": "housing",
+   "label": {
+    "en": "Rent change 2012 → latest",
+    "es": "Cambio en el alquiler 2012 → más reciente"
+   },
+   "doc": "municipalities.gross_rent_change_pct",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 27.6,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "%",
+   "published": 27.6,
+   "ok": true,
+   "says": {
+    "en": "The ACS gives a median gross rent of $479 in San Juan for 2008-2012 and $611 for 2020-2024, in each window's own dollars: a change of 27.6%. The survey states the two medians; the change is worked out from them.",
+    "es": "La ACS da una mediana de la renta bruta de $479 en San Juan para 2008-2012 y $611 para 2020-2024, en los dólares de cada período: un cambio de 27.6%. La encuesta da las dos medianas; el cambio se calcula de ellas."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2008-2012 and 2020-2024 (5-year), summary files, table B25064",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2012/data/5_year_seq_by_state/PuertoRico/All_Geographies_Not_Tracts_Block_Groups/20125pr0105000.zip",
+    "where": {
+     "en": "2012: e20125pr0105000.txt, logical record 0000077 (05000US72127 in g20125pr.csv), column 54 (B25064 001); 2024: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat, row 0500000US72127, cell 001",
+     "es": "2012: e20125pr0105000.txt, registro lógico 0000077 (05000US72127 en g20125pr.csv), columna 54 (B25064 001); 2024: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat, fila 0500000US72127, celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "gross_rent_change_pct_culebra",
+   "topic": "housing",
+   "label": {
+    "en": "Rent change 2012 → latest",
+    "es": "Cambio en el alquiler 2012 → más reciente"
+   },
+   "doc": "municipalities.gross_rent_change_pct",
+   "place": "Culebra",
+   "year": 2026,
+   "value": 38.9,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "%",
+   "published": 38.9,
+   "ok": true,
+   "says": {
+    "en": "The ACS gives a median gross rent of $380 in Culebra for 2008-2012 and $528 for 2020-2024, in each window's own dollars: a change of 38.9%. The survey states the two medians; the change is worked out from them.",
+    "es": "La ACS da una mediana de la renta bruta de $380 en Culebra para 2008-2012 y $528 para 2020-2024, en los dólares de cada período: un cambio de 38.9%. La encuesta da las dos medianas; el cambio se calcula de ellas."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2008-2012 and 2020-2024 (5-year), summary files, table B25064",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2012/data/5_year_seq_by_state/PuertoRico/All_Geographies_Not_Tracts_Block_Groups/20125pr0105000.zip",
+    "where": {
+     "en": "2012: e20125pr0105000.txt, logical record 0000037 (05000US72049 in g20125pr.csv), column 54 (B25064 001); 2024: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat, row 0500000US72049, cell 001",
+     "es": "2012: e20125pr0105000.txt, registro lógico 0000037 (05000US72049 en g20125pr.csv), columna 54 (B25064 001); 2024: https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat, fila 0500000US72049, celda 001"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_loans_pr_2025",
+   "topic": "housing",
+   "label": {
+    "en": "Home loans made (HMDA)",
+    "es": "Préstamos hipotecarios otorgados (HMDA)"
+   },
+   "doc": "credit.hmda_loans",
+   "place": "Puerto Rico",
+   "year": 2025,
+   "value": 14283,
+   "tol": null,
+   "unit": "loans",
+   "published": 14283,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2025: home loans made (action taken 1, every loan purpose): 14,283. The state total is 14,269; 14 loans made give a Puerto Rico municipio but no state: the state total leaves them out, the Data Browser's CSV of the 78 municipios lists them, and the figure adds them.",
+    "es": "Puerto Rico, 2025: préstamos de vivienda otorgados (acción 1, todo propósito): 14,283. El total del estado es 14,269; 14 préstamos otorgados dan un municipio de Puerto Rico pero ningún estado: el total del estado las deja fuera, el CSV del Data Browser de los 78 municipios las lista, y la cifra las suma."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2025",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=PR&years=2025&actions_taken=1",
+    "where": {
+     "en": "count of action taken 1; plus the rows whose state_code is not PR in the Data Browser's CSV by municipio (counties=, 13 a call)",
+     "es": "conteo de la acción 1; más las filas cuyo state_code no es PR en el CSV del Data Browser por municipio (counties=, 13 por llamada)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_loans_caguas_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Home loans made (HMDA)",
+    "es": "Préstamos hipotecarios otorgados (HMDA)"
+   },
+   "doc": "credit.hmda_loans",
+   "place": "Caguas",
+   "year": 2020,
+   "value": 789,
+   "tol": null,
+   "unit": "loans",
+   "published": 789,
+   "ok": true,
+   "says": {
+    "en": "Caguas, 2020: home loans made (action taken 1, every loan purpose): 789.",
+    "es": "Caguas, 2020: préstamos de vivienda otorgados (acción 1, todo propósito): 789."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2020",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?counties=72025&years=2020&actions_taken=1",
+    "where": {
+     "en": "count of action taken 1",
+     "es": "conteo de la acción 1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_purchase_loans_pr_2021",
+   "topic": "housing",
+   "label": {
+    "en": "Home purchase loans made (HMDA)",
+    "es": "Préstamos para compra de vivienda otorgados (HMDA)"
+   },
+   "doc": "credit.hmda_purchase_loans",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 14664,
+   "tol": null,
+   "unit": "loans",
+   "published": 14664,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2021: home purchase loans made (action taken 1, loan purpose 1): 14,664. The state total is 14,638; 26 purchase loans made give a Puerto Rico municipio but no state: the state total leaves them out, the Data Browser's CSV of the 78 municipios lists them, and the figure adds them.",
+    "es": "Puerto Rico, 2021: préstamos para comprar vivienda otorgados (acción 1, propósito 1): 14,664. El total del estado es 14,638; 26 préstamos para comprar otorgados dan un municipio de Puerto Rico pero ningún estado: el total del estado las deja fuera, el CSV del Data Browser de los 78 municipios las lista, y la cifra las suma."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2021",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=PR&years=2021&actions_taken=1&loan_purposes=1",
+    "where": {
+     "en": "count of action taken 1, loan purpose 1; plus the rows whose state_code is not PR in the Data Browser's CSV by municipio (counties=, 13 a call)",
+     "es": "conteo de la acción 1, propósito 1; más las filas cuyo state_code no es PR en el CSV del Data Browser por municipio (counties=, 13 por llamada)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_purchase_loans_bayamon_2024",
+   "topic": "housing",
+   "label": {
+    "en": "Home purchase loans made (HMDA)",
+    "es": "Préstamos para compra de vivienda otorgados (HMDA)"
+   },
+   "doc": "credit.hmda_purchase_loans",
+   "place": "Bayamón",
+   "year": 2024,
+   "value": 1042,
+   "tol": null,
+   "unit": "loans",
+   "published": 1042,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2024: home purchase loans made (action taken 1, loan purpose 1): 1,042.",
+    "es": "Bayamón, 2024: préstamos para comprar vivienda otorgados (acción 1, propósito 1): 1,042."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2024",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?counties=72021&years=2024&actions_taken=1&loan_purposes=1",
+    "where": {
+     "en": "count of action taken 1, loan purpose 1",
+     "es": "conteo de la acción 1, propósito 1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_loan_amount_pr_2019",
+   "topic": "housing",
+   "label": {
+    "en": "Amount of home loans made (HMDA)",
+    "es": "Monto de los préstamos hipotecarios otorgados (HMDA)"
+   },
+   "doc": "credit.hmda_loan_amount",
+   "place": "Puerto Rico",
+   "year": 2019,
+   "value": 1961650000,
+   "tol": {
+    "abs": 5000
+   },
+   "unit": "$",
+   "published": 1961650000,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2019: the sum of the home loans made (action taken 1), as the public file gives each loan (the midpoint of its $10,000 band): $1,961,650,000. The API gives its sum to six significant figures, so the fact allows $5,000 either way. The state total is $1,958,695,000; the 29 loans made that give a Puerto Rico municipio but no state add $2,955,000, from the Data Browser's CSV of the 78 municipios (the state total leaves them out).",
+    "es": "Puerto Rico, 2019: la suma de los préstamos de vivienda otorgados (acción 1), según el archivo público da cada préstamo (el punto medio de su banda de $10,000): $1,961,650,000. La API da su suma con seis cifras significativas, así que el dato admite $5,000 de diferencia. El total del estado es $1,958,695,000; los 29 préstamos otorgados que dan un municipio de Puerto Rico pero ningún estado suman $2,955,000, del CSV del Data Browser de los 78 municipios (el total del estado los deja fuera)."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2019",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=PR&years=2019&actions_taken=1",
+    "where": {
+     "en": "sum of action taken 1; plus the rows whose state_code is not PR in the Data Browser's CSV by municipio (counties=, 13 a call)",
+     "es": "suma de la acción 1; más las filas cuyo state_code no es PR en el CSV del Data Browser por municipio (counties=, 13 por llamada)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_loan_amount_sanjuan_2023",
+   "topic": "housing",
+   "label": {
+    "en": "Amount of home loans made (HMDA)",
+    "es": "Monto de los préstamos hipotecarios otorgados (HMDA)"
+   },
+   "doc": "credit.hmda_loan_amount",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 371660000,
+   "tol": {
+    "abs": 5000
+   },
+   "unit": "$",
+   "published": 371660000,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2023: the sum of the home loans made (action taken 1), as the public file gives each loan (the midpoint of its $10,000 band): $371,660,000. The API gives its sum to six significant figures, so the fact allows $5,000 either way.",
+    "es": "San Juan, 2023: la suma de los préstamos de vivienda otorgados (acción 1), según el archivo público da cada préstamo (el punto medio de su banda de $10,000): $371,660,000. La API da su suma con seis cifras significativas, así que el dato admite $5,000 de diferencia."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2023",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?counties=72127&years=2023&actions_taken=1",
+    "where": {
+     "en": "sum of action taken 1",
+     "es": "suma de la acción 1"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_denial_pct_pr_2022",
+   "topic": "housing",
+   "label": {
+    "en": "Home loan applications denied (HMDA, %)",
+    "es": "Solicitudes de préstamo hipotecario denegadas (HMDA, %)"
+   },
+   "doc": "credit.hmda_denial_pct",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 21.7,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "%",
+   "published": 21.7,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2022: 4,640 applications denied (action 3) of 21,395 decided (made 15,791, approved but not accepted 964, denied 4,640): 21.69%. The API states the counts; the share is worked out from them. The counts include the 28 decided applications that give a Puerto Rico municipio but no state, from the Data Browser's CSV of the 78 municipios (the state total leaves them out).",
+    "es": "Puerto Rico, 2022: 4,640 solicitudes denegadas (acción 3) de 21,395 decididas (otorgadas 15,791, aprobadas pero no aceptadas 964, denegadas 4,640): 21.69%. La API da los conteos; la proporción se calcula de ellos. Los conteos incluyen las 28 solicitudes decididas que dan un municipio de Puerto Rico pero ningún estado, del CSV del Data Browser de los 78 municipios (el total del estado las deja fuera)."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2022",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=PR&years=2022&actions_taken=1,2,3",
+    "where": {
+     "en": "counts of actions taken 1, 2 and 3; plus the rows whose state_code is not PR in the Data Browser's CSV by municipio (counties=, 13 a call)",
+     "es": "conteos de las acciones 1, 2 y 3; más las filas cuyo state_code no es PR en el CSV del Data Browser por municipio (counties=, 13 por llamada)"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "hmda_denial_pct_ponce_2018",
+   "topic": "housing",
+   "label": {
+    "en": "Home loan applications denied (HMDA, %)",
+    "es": "Solicitudes de préstamo hipotecario denegadas (HMDA, %)"
+   },
+   "doc": "credit.hmda_denial_pct",
+   "place": "Ponce",
+   "year": 2018,
+   "value": 27.1,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "%",
+   "published": 27.1,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2018: 175 applications denied (action 3) of 645 decided (made 447, approved but not accepted 23, denied 175): 27.13%. The API states the counts; the share is worked out from them.",
+    "es": "Ponce, 2018: 175 solicitudes denegadas (acción 3) de 645 decididas (otorgadas 447, aprobadas pero no aceptadas 23, denegadas 175): 27.13%. La API da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "FFIEC and CFPB, HMDA Data Browser API, 2018",
+    "url": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?counties=72113&years=2018&actions_taken=1,2,3",
+    "where": {
+     "en": "counts of actions taken 1, 2 and 3",
+     "es": "conteos de las acciones 1, 2 y 3"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ph_devs_pr_2026",
+   "topic": "housing",
+   "label": {
+    "en": "Public housing developments (HUD)",
+    "es": "Residenciales públicos (HUD)"
+   },
+   "doc": "facilities.ph_devs",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 304,
+   "tol": null,
+   "unit": "",
+   "published": 304,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 304 public housing developments in HUD's list (the county HUD gives each development, read on 2026-12-05).",
+    "es": "Puerto Rico: 304 residenciales públicos en la lista de HUD (el condado que HUD da a cada uno, leído el 2026-12-05)."
+   },
+   "source": {
+    "name": "HUD, Public Housing Developments (eGIS feature service), server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=STATE2KX%3D%2772%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22TOTAL_UNITS%22%2C+%22outStatisticFieldName%22%3A+%22units%22%7D%5D&f=json",
+    "where": {
+     "en": "count of OBJECTID where STATE2KX='72'",
+     "es": "conteo de OBJECTID donde STATE2KX='72'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ph_devs_ponce_2026",
+   "topic": "housing",
+   "label": {
+    "en": "Public housing developments (HUD)",
+    "es": "Residenciales públicos (HUD)"
+   },
+   "doc": "facilities.ph_devs",
+   "place": "Ponce",
+   "year": 2026,
+   "value": 22,
+   "tol": null,
+   "unit": "",
+   "published": 22,
+   "ok": true,
+   "says": {
+    "en": "Ponce: 22 public housing developments in HUD's list (the county HUD gives each development, read on 2026-12-05).",
+    "es": "Ponce: 22 residenciales públicos en la lista de HUD (el condado que HUD da a cada uno, leído el 2026-12-05)."
+   },
+   "source": {
+    "name": "HUD, Public Housing Developments (eGIS feature service), server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=STATE2KX%3D%2772%27+AND+CNTY2KX%3D%27113%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22TOTAL_UNITS%22%2C+%22outStatisticFieldName%22%3A+%22units%22%7D%5D&f=json",
+    "where": {
+     "en": "count of OBJECTID where STATE2KX='72' AND CNTY2KX='113'",
+     "es": "conteo de OBJECTID donde STATE2KX='72' AND CNTY2KX='113'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ph_units_pr_2026",
+   "topic": "housing",
+   "label": {
+    "en": "Public housing units (HUD)",
+    "es": "Unidades de vivienda pública (HUD)"
+   },
+   "doc": "facilities.ph_units",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 54092,
+   "tol": null,
+   "unit": "",
+   "published": 54092,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 54,092 public housing units in HUD's list (the county HUD gives each development, read on 2026-12-05).",
+    "es": "Puerto Rico: 54,092 unidades de vivienda pública en la lista de HUD (el condado que HUD da a cada uno, leído el 2026-12-05)."
+   },
+   "source": {
+    "name": "HUD, Public Housing Developments (eGIS feature service), server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=STATE2KX%3D%2772%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22TOTAL_UNITS%22%2C+%22outStatisticFieldName%22%3A+%22units%22%7D%5D&f=json",
+    "where": {
+     "en": "sum of TOTAL_UNITS where STATE2KX='72'",
+     "es": "suma de TOTAL_UNITS donde STATE2KX='72'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "ph_units_mayaguez_2026",
+   "topic": "housing",
+   "label": {
+    "en": "Public housing units (HUD)",
+    "es": "Unidades de vivienda pública (HUD)"
+   },
+   "doc": "facilities.ph_units",
+   "place": "Mayagüez",
+   "year": 2026,
+   "value": 3480,
+   "tol": null,
+   "unit": "",
+   "published": 3480,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez: 3,480 public housing units in HUD's list (the county HUD gives each development, read on 2026-12-05).",
+    "es": "Mayagüez: 3,480 unidades de vivienda pública en la lista de HUD (el condado que HUD da a cada uno, leído el 2026-12-05)."
+   },
+   "source": {
+    "name": "HUD, Public Housing Developments (eGIS feature service), server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0/query?where=STATE2KX%3D%2772%27+AND+CNTY2KX%3D%27097%27&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22TOTAL_UNITS%22%2C+%22outStatisticFieldName%22%3A+%22units%22%7D%5D&f=json",
+    "where": {
+     "en": "sum of TOTAL_UNITS where STATE2KX='72' AND CNTY2KX='097'",
+     "es": "suma de TOTAL_UNITS donde STATE2KX='72' AND CNTY2KX='097'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "chas_severe_hh_pr_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Households with one or more severe housing problems (HUD CHAS)",
+    "es": "Hogares con uno o más problemas graves de vivienda (HUD CHAS)"
+   },
+   "doc": "conditions.chas_severe_hh",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 193934,
+   "tol": null,
+   "unit": "",
+   "published": 193934,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, CHAS 2016-2020: 193,934 households with at least one of the four severe housing problems (111,083 owners and 82,851 renters), summed over its 942 census tracts. HUD gives the counts by tract; the sum is worked out from them.",
+    "es": "Puerto Rico, CHAS 2016-2020: 193,934 hogares con al menos uno de los cuatro problemas graves de vivienda (111,083 propietarios y 82,851 inquilinos), sumados sobre sus 942 tractos censales. HUD da los conteos por tracto; la suma se calcula de ellos."
+   },
+   "source": {
+    "name": "HUD, CHAS 2016-2020 by census tract (eGIS feature service ACS_5YR_ESTIMATES_CHAS_TRACT), Table 2, server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/ACS_5YR_ESTIMATES_CHAS_TRACT/FeatureServer/1/query?where=STATE%3D%2772%27&outStatistics=%5B%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST3%22%2C+%22outStatisticFieldName%22%3A+%22own%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST127%22%2C+%22outStatisticFieldName%22%3A+%22rent%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST1%22%2C+%22outStatisticFieldName%22%3A+%22hh%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22tracts%22%7D%5D&f=json",
+    "where": {
+     "en": "sums of T2_EST3 and T2_EST127 (and of T2_EST1) over the 942 tracts where STATE='72'",
+     "es": "sumas de T2_EST3 y T2_EST127 (y de T2_EST1) sobre los 942 tractos donde STATE='72'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "chas_severe_hh_ponce_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Households with one or more severe housing problems (HUD CHAS)",
+    "es": "Hogares con uno o más problemas graves de vivienda (HUD CHAS)"
+   },
+   "doc": "conditions.chas_severe_hh",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 8110,
+   "tol": null,
+   "unit": "",
+   "published": 8110,
+   "ok": true,
+   "says": {
+    "en": "Ponce, CHAS 2016-2020: 8,110 households with at least one of the four severe housing problems (4,835 owners and 3,275 renters), summed over its 45 census tracts. HUD gives the counts by tract; the sum is worked out from them.",
+    "es": "Ponce, CHAS 2016-2020: 8,110 hogares con al menos uno de los cuatro problemas graves de vivienda (4,835 propietarios y 3,275 inquilinos), sumados sobre sus 45 tractos censales. HUD da los conteos por tracto; la suma se calcula de ellos."
+   },
+   "source": {
+    "name": "HUD, CHAS 2016-2020 by census tract (eGIS feature service ACS_5YR_ESTIMATES_CHAS_TRACT), Table 2, server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/ACS_5YR_ESTIMATES_CHAS_TRACT/FeatureServer/1/query?where=STATE%3D%2772%27+AND+CNTY_FIPS%3D%2772113%27&outStatistics=%5B%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST3%22%2C+%22outStatisticFieldName%22%3A+%22own%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST127%22%2C+%22outStatisticFieldName%22%3A+%22rent%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST1%22%2C+%22outStatisticFieldName%22%3A+%22hh%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22tracts%22%7D%5D&f=json",
+    "where": {
+     "en": "sums of T2_EST3 and T2_EST127 (and of T2_EST1) over the 45 tracts where STATE='72' AND CNTY_FIPS='72113'",
+     "es": "sumas de T2_EST3 y T2_EST127 (y de T2_EST1) sobre los 45 tractos donde STATE='72' AND CNTY_FIPS='72113'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "chas_severe_pct_pr_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Households with one or more severe housing problems (HUD CHAS, %)",
+    "es": "Hogares con uno o más problemas graves de vivienda (HUD CHAS, %)"
+   },
+   "doc": "conditions.chas_severe_pct",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 16.1,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "%",
+   "published": 16.1,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, CHAS 2016-2020: 193,934 households with at least one of the four severe housing problems of 1,205,725 households in its 942 census tracts, 16.08%. HUD gives the counts by tract; the share is worked out from them.",
+    "es": "Puerto Rico, CHAS 2016-2020: 193,934 hogares con al menos uno de los cuatro problemas graves de vivienda de 1,205,725 hogares en sus 942 tractos censales, 16.08%. HUD da los conteos por tracto; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "HUD, CHAS 2016-2020 by census tract (eGIS feature service ACS_5YR_ESTIMATES_CHAS_TRACT), Table 2, server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/ACS_5YR_ESTIMATES_CHAS_TRACT/FeatureServer/1/query?where=STATE%3D%2772%27&outStatistics=%5B%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST3%22%2C+%22outStatisticFieldName%22%3A+%22own%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST127%22%2C+%22outStatisticFieldName%22%3A+%22rent%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST1%22%2C+%22outStatisticFieldName%22%3A+%22hh%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22tracts%22%7D%5D&f=json",
+    "where": {
+     "en": "sums of T2_EST3 and T2_EST127 (and of T2_EST1) over the 942 tracts where STATE='72'",
+     "es": "sumas de T2_EST3 y T2_EST127 (y de T2_EST1) sobre los 942 tractos donde STATE='72'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "chas_severe_pct_sanjuan_2020",
+   "topic": "housing",
+   "label": {
+    "en": "Households with one or more severe housing problems (HUD CHAS, %)",
+    "es": "Hogares con uno o más problemas graves de vivienda (HUD CHAS, %)"
+   },
+   "doc": "conditions.chas_severe_pct",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 20.6,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "%",
+   "published": 20.6,
+   "ok": true,
+   "says": {
+    "en": "San Juan, CHAS 2016-2020: 29,843 households with at least one of the four severe housing problems of 145,045 households in its 137 census tracts, 20.57%. HUD gives the counts by tract; the share is worked out from them.",
+    "es": "San Juan, CHAS 2016-2020: 29,843 hogares con al menos uno de los cuatro problemas graves de vivienda de 145,045 hogares en sus 137 tractos censales, 20.57%. HUD da los conteos por tracto; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "HUD, CHAS 2016-2020 by census tract (eGIS feature service ACS_5YR_ESTIMATES_CHAS_TRACT), Table 2, server statistics",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/ACS_5YR_ESTIMATES_CHAS_TRACT/FeatureServer/1/query?where=STATE%3D%2772%27+AND+CNTY_FIPS%3D%2772127%27&outStatistics=%5B%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST3%22%2C+%22outStatisticFieldName%22%3A+%22own%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST127%22%2C+%22outStatisticFieldName%22%3A+%22rent%22%7D%2C+%7B%22statisticType%22%3A+%22sum%22%2C+%22onStatisticField%22%3A+%22T2_EST1%22%2C+%22outStatisticFieldName%22%3A+%22hh%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22tracts%22%7D%5D&f=json",
+    "where": {
+     "en": "sums of T2_EST3 and T2_EST127 (and of T2_EST1) over the 137 tracts where STATE='72' AND CNTY_FIPS='72127'",
+     "es": "sumas de T2_EST3 y T2_EST127 (y de T2_EST1) sobre los 137 tractos donde STATE='72' AND CNTY_FIPS='72127'"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lihtc_projects_pr_2026",
+   "topic": "housing",
+   "label": {
+    "en": "LIHTC projects (HUD)",
+    "es": "LIHTC projects (HUD)"
+   },
+   "doc": "facilities.lihtc_projects",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 245,
+   "tol": null,
+   "unit": "",
+   "published": 245,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, Low-Income Housing Tax Credit projects placed in service through 2024: 245. The database lists each project; the count is worked out from them.",
+    "es": "Puerto Rico, proyectos del Crédito Contributivo para Vivienda de Ingresos Bajos puestos en servicio hasta 2024: 245. La base de datos lista cada proyecto; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, release of 2026-04-30 (projects placed in service through 2024), LIHTCPUB.XLSX",
+    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+    "where": {
+     "en": "rows whose PROJ_ST is PR",
+     "es": "filas cuyo PROJ_ST es PR"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lihtc_projects_ponce_2026",
+   "topic": "housing",
+   "label": {
+    "en": "LIHTC projects (HUD)",
+    "es": "LIHTC projects (HUD)"
+   },
+   "doc": "facilities.lihtc_projects",
+   "place": "Ponce",
+   "year": 2026,
+   "value": 13,
+   "tol": null,
+   "unit": "",
+   "published": 13,
+   "ok": true,
+   "says": {
+    "en": "Ponce, Low-Income Housing Tax Credit projects placed in service through 2024: 13. The database lists each project; the count is worked out from them.",
+    "es": "Ponce, proyectos del Crédito Contributivo para Vivienda de Ingresos Bajos puestos en servicio hasta 2024: 13. La base de datos lista cada proyecto; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, release of 2026-04-30 (projects placed in service through 2024), LIHTCPUB.XLSX",
+    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+    "where": {
+     "en": "rows whose CNTY2020 is 113, and rows with no CNTY2020 whose PROJ_CTY is PONCE or COTO LAUREL or MERCEDITA",
+     "es": "filas cuyo CNTY2020 es 113, y filas sin CNTY2020 cuyo PROJ_CTY es PONCE o COTO LAUREL o MERCEDITA"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lihtc_units_pr_2026",
+   "topic": "housing",
+   "label": {
+    "en": "LIHTC housing units (HUD)",
+    "es": "LIHTC housing units (HUD)"
+   },
+   "doc": "facilities.lihtc_units",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 23075,
+   "tol": null,
+   "unit": "",
+   "published": 23075,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, Low-Income Housing Tax Credit housing units (N_UNITS) placed in service through 2024: 23,075. The database lists each project; the sum is worked out from them.",
+    "es": "Puerto Rico, viviendas (N_UNITS) del Crédito Contributivo para Vivienda de Ingresos Bajos puestos en servicio hasta 2024: 23,075. La base de datos lista cada proyecto; la suma se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, release of 2026-04-30 (projects placed in service through 2024), LIHTCPUB.XLSX",
+    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+    "where": {
+     "en": "rows whose PROJ_ST is PR, column N_UNITS",
+     "es": "filas cuyo PROJ_ST es PR, columna N_UNITS"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lihtc_units_sanjuan_2026",
+   "topic": "housing",
+   "label": {
+    "en": "LIHTC housing units (HUD)",
+    "es": "LIHTC housing units (HUD)"
+   },
+   "doc": "facilities.lihtc_units",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 5100,
+   "tol": null,
+   "unit": "",
+   "published": 5100,
+   "ok": true,
+   "says": {
+    "en": "San Juan, Low-Income Housing Tax Credit housing units (N_UNITS) placed in service through 2024: 5,100. The database lists each project; the sum is worked out from them.",
+    "es": "San Juan, viviendas (N_UNITS) del Crédito Contributivo para Vivienda de Ingresos Bajos puestos en servicio hasta 2024: 5,100. La base de datos lista cada proyecto; la suma se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, release of 2026-04-30 (projects placed in service through 2024), LIHTCPUB.XLSX",
+    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+    "where": {
+     "en": "rows whose CNTY2020 is 127, and rows with no CNTY2020 whose PROJ_CTY is SAN JUAN or RIO PIEDRAS or SANTURCE or HATO REY or CUPEY or OLD SAN JUAN or VIEJO SAN JUAN, column N_UNITS",
+     "es": "filas cuyo CNTY2020 es 127, y filas sin CNTY2020 cuyo PROJ_CTY es SAN JUAN o RIO PIEDRAS o SANTURCE o HATO REY o CUPEY o OLD SAN JUAN o VIEJO SAN JUAN, columna N_UNITS"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lihtc_li_units_pr_2026",
+   "topic": "housing",
+   "label": {
+    "en": "LIHTC low-income units (HUD)",
+    "es": "LIHTC low-income units (HUD)"
+   },
+   "doc": "facilities.lihtc_li_units",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 22890,
+   "tol": null,
+   "unit": "",
+   "published": 22890,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, Low-Income Housing Tax Credit low-income units (LI_UNITS) placed in service through 2024: 22,890. The database lists each project; the sum is worked out from them.",
+    "es": "Puerto Rico, viviendas de ingresos bajos (LI_UNITS) del Crédito Contributivo para Vivienda de Ingresos Bajos puestos en servicio hasta 2024: 22,890. La base de datos lista cada proyecto; la suma se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, release of 2026-04-30 (projects placed in service through 2024), LIHTCPUB.XLSX",
+    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+    "where": {
+     "en": "rows whose PROJ_ST is PR, column LI_UNITS",
+     "es": "filas cuyo PROJ_ST es PR, columna LI_UNITS"
+    }
+   },
+   "read": "2026-12-05"
+  },
+  {
+   "id": "lihtc_li_units_caguas_2026",
+   "topic": "housing",
+   "label": {
+    "en": "LIHTC low-income units (HUD)",
+    "es": "LIHTC low-income units (HUD)"
+   },
+   "doc": "facilities.lihtc_li_units",
+   "place": "Caguas",
+   "year": 2026,
+   "value": 1251,
+   "tol": null,
+   "unit": "",
+   "published": 1251,
+   "ok": true,
+   "says": {
+    "en": "Caguas, Low-Income Housing Tax Credit low-income units (LI_UNITS) placed in service through 2024: 1,251. The database lists each project; the sum is worked out from them.",
+    "es": "Caguas, viviendas de ingresos bajos (LI_UNITS) del Crédito Contributivo para Vivienda de Ingresos Bajos puestos en servicio hasta 2024: 1,251. La base de datos lista cada proyecto; la suma se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, release of 2026-04-30 (projects placed in service through 2024), LIHTCPUB.XLSX",
+    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip",
+    "where": {
+     "en": "rows whose CNTY2020 is 025, and rows with no CNTY2020 whose PROJ_CTY is CAGUAS, column LI_UNITS",
+     "es": "filas cuyo CNTY2020 es 025, y filas sin CNTY2020 cuyo PROJ_CTY es CAGUAS, columna LI_UNITS"
     }
    },
    "read": "2026-12-05"
