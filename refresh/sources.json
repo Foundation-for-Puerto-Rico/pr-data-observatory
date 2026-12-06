@@ -594,6 +594,15 @@
    ],
    "where": "local",
    "why": "A new month changes the page's headline figures, and CDC revises earlier months, which a person reads before they are published."
+  },
+  "substance_deaths": {
+   "how": "python substance_deaths.py --refresh (the same two CSV files of death records that deaths_cause.py reads, about 90 MB, and the Census Bureau's population by age; no key). The records stay in cache/deaths/: only counts are published.",
+   "runs": [],
+   "files": [
+    "substance_deaths_series.json"
+   ],
+   "where": "local",
+   "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
   }
  },
  "sources": [

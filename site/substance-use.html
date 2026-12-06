@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knowledge Area · Substance use</title>
-<meta name="description" content="Drug overdose deaths in Puerto Rico by month and drug, and how many adults and high school students drink, vape and smoke.">
+<meta name="description" content="Drug overdose deaths in Puerto Rico by month, drug and municipio, alcohol-induced deaths by municipio, and how many adults and high school students drink, vape and smoke.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/fpr-mark.png">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
 <link rel="stylesheet" href="css/chat.css?v=5">
-<link rel="stylesheet" href="css/health_conditions.css?v=2">
+<link rel="stylesheet" href="css/health_conditions.css?v=3">
 <link rel="stylesheet" href="css/substance_use.css?v=2">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=64" data-page="substanceuse"></script>
@@ -39,7 +39,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="substanceuse"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#deaths">Overdose deaths</a><a href="#drugs">Which drugs</a><a href="#adults">Adults</a><a href="#youth">Students</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+  <a href="#deaths">Overdose deaths</a><a href="#drugs">Which drugs</a><a href="#adults">Adults</a><a href="#youth">Students</a><a href="#municipios">By municipio</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -48,7 +48,7 @@
   <section class="hero" id="now">
     <div class="eyebrow">Knowledge Area · Health</div>
     <h1>Substance use in Puerto Rico</h1>
-    <p class="lede">Deaths from drug overdoses in Puerto Rico, month by month from January 2015 to June 2026 and by the drugs involved, from the provisional death counts of the US Centers for Disease Control and Prevention (CDC); and how many adults and high school students drink, vape and smoke, from CDC's health surveys of Puerto Rico.</p>
+    <p class="lede">Deaths from drug overdoses in Puerto Rico, month by month from January 2015 to June 2026 and by the drugs involved, from the provisional death counts of the US Centers for Disease Control and Prevention (CDC); and how many adults and high school students drink, vape and smoke, from CDC's health surveys of Puerto Rico; and the overdose and alcohol-induced deaths of 2017 to 2021 in each municipio, from the death records of the Registro Demográfico.</p>
     <p class="pm-p" id="suNow" data-t="skip" aria-live="polite"></p>
   </section>
 
@@ -88,20 +88,35 @@
     <p class="pm-p" id="suYouthRead" data-t="skip" aria-live="polite"></p>
   </section>
 
+  <section class="block" id="municipios">
+    <h2><span class="ms-icon" aria-hidden="true">map</span>5 · Deaths by municipio, 2017 to 2021</h2>
+    <p class="pm-p">The residents of each municipio who died of a drug overdose or of an alcohol-induced cause in the five years 2017 to 2021, counted by the Observatory from the death records of the Registro Demográfico. The five years are counted together because one year has too few deaths in most municipios. A municipio with fewer than 10 deaths shows no count, and one with fewer than 20 shows no rate.</p>
+    <div class="card pm-tablebox" id="sdIsland" data-t="skip"></div>
+    <div class="pm-controls" id="sdControls" data-t="skip"></div>
+    <p class="pm-p" id="sdRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="sdMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="sdLegend" data-t="skip"></p>
+    <p class="pm-small"><a id="sdOpen" href="index.html#e=deaths_overdose_rate.f">Open it on the main map</a></p>
+    <details class="hc-more"><summary>See the figures by year</summary><div class="card pm-tablebox" id="sdYears" data-t="skip"></div></details>
+    <details class="hc-more"><summary>See the 78 municipios as a table</summary><div class="card pm-tablebox" id="sdTable" data-t="skip"></div></details>
+  </section>
+
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>Limits</h2>
     <div class="note"><b>Where a death is counted.</b> CDC counts an overdose death where it happened, not where the person lived. Its count for the United States leaves out the deaths in Puerto Rico.</div>
     <div class="note"><b>Rates per 100,000.</b> The rates divide the 12-month count by the residents on 1 July of the year of the last month. They are not adjusted for age, so they can differ from the age-adjusted rates CDC publishes for full years.</div>
     <div class="note"><b>Small counts.</b> CDC does not publish a count from 1 to 9, and the Observatory publishes no count of people under 10. A drug with fewer deaths shows as a gap.</div>
     <div class="note"><b>Surveys.</b> The shares of adults and students come from samples, so each has a margin: the 95% interval is shown where CDC gives it. Adults are surveyed by telephone, students in school; people who do not answer, or are not in school that day, are not counted.</div>
-    <div class="note"><b>Puerto Rico as a whole.</b> None of these sources gives a figure by municipio.</div>
+    <div class="note"><b>Two counts of overdose deaths.</b> CDC's provisional counts count the deaths that happened in Puerto Rico; the death records of section 5 count the residents of Puerto Rico, by the underlying cause on the certificate. In 2021 the records hold 617 overdose deaths against CDC's 639; in 2017, 85 against 63, and in 2020, 269 against 156.</div>
+    <div class="note"><b>The death records.</b> The Registro Demográfico calls its file preliminary: a death can be registered late. The public file was last updated in January 2023, so 2022 is not used. When one municipio alone is under 10 deaths, a second one is withheld too, so that Puerto Rico's total does not give the small count away. The rates are not smoothed: in a small municipio a few deaths more or less move the rate.</div>
   </section>
 
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>How it is computed</h2>
     <div class="note"><b>Overdose deaths.</b> Deaths whose underlying cause is poisoning by a drug, whether accidental, intentional, by assault or of undetermined intent (ICD-10 codes X40 to X44, X60 to X64, X85 and Y10 to Y14), as CDC's National Center for Health Statistics counts them from death certificates. The drugs are the ICD-10 codes on the certificate: T40.4 for synthetic opioids other than methadone, mostly fentanyl; T40.5 for cocaine; T40.2 for natural and semi-synthetic opioids, such as oxycodone; T40.1 for heroin.</div>
     <div class="note"><b>Adults.</b> CDC's published shares for Puerto Rico, weighted to the adult population, with the median of the states CDC publishes beside them. The latest year is shown by sex and age where CDC gives it.</div>
-    <div class="note"><b>More detail.</b> The code is substance_use.py and js/substance_use_page.js in the project repository, and the data file has an entry in the data dictionary (search for 'substance use').</div>
+    <div class="note"><b>Deaths by municipio.</b> Residents who died in 2017 to 2021 whose underlying cause is a drug overdose (the codes above) or an alcohol-induced cause (ICD-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15), as CDC's National Center for Health Statistics defines them. A death with no municipio counts for Puerto Rico only. The rate divides the deaths of each age group by the Census Bureau's residents of that group over the same five years and weights the result by the 2000 US standard population, so that municipios with older and younger residents can be compared.</div>
+    <div class="note"><b>More detail.</b> The code is substance_use.py, substance_deaths.py, js/substance_use_page.js and js/substance_deaths.js in the project repository, and the data files have entries in the data dictionary (search for 'substance use' and 'overdose').</div>
   </section>
 
   <section class="block" id="sources">
@@ -109,15 +124,16 @@
     <div class="note"><b>Overdose deaths.</b> CDC, National Center for Health Statistics, VSRR Provisional Drug Overdose Death Counts (data.cdc.gov, xkb8-kh2a), read on December 5, 2026. A work of the US Government, in the public domain.</div>
     <div class="note"><b>Adults.</b> CDC, Behavioral Risk Factor Surveillance System, Prevalence Data (data.cdc.gov, dttw-5yxu). Puerto Rico's survey is carried out by the Puerto Rico Department of Health with CDC. Public domain.</div>
     <div class="note"><b>Students.</b> CDC, U.S. Chronic Disease Indicators (data.cdc.gov, hksd-2xuw), from the Youth Risk Behavior Survey. Public domain.</div>
-    <div class="note"><b>Residents.</b> US Census Bureau, Population Estimates Program, state totals. Public domain.</div>
-    <div class="note"><b>Data file.</b> data/substance_use.json (substance_use.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to June 2026. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS.</div>
+    <div class="note"><b>Deaths by municipio.</b> Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), file of January 2023. CC BY. Counted by the PR Data Observatory: no record of a person is published.</div>
+    <div class="note"><b>Residents.</b> US Census Bureau, Population Estimates Program, state totals and residents by age for the municipios. Public domain.</div>
+    <div class="note"><b>Data files.</b> data/substance_use.json (substance_use.py) and data/substance_deaths_series.json (substance_deaths.py).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to June 2026. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS; Registro Demográfico de Puerto Rico.</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=42"></script>
+<script src="js/core/knowledge.js?v=43"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
-<script src="js/substance_use_page.js?v=1"></script>
-<script src="js/chatboot.js?v=74"></script>
+<script src="js/substance_use_page.js?v=2"></script>
+<script src="js/chatboot.js?v=75"></script>
 </body>
 </html>

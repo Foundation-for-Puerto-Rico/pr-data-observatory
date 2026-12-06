@@ -854,12 +854,12 @@
  "pr_death_records": {
   "access": "Dos archivos CSV públicos en datos.estadisticas.pr, sin clave (2017-2019, y 2020 a noviembre de 2022). El sitio sirve su certificado sin el intermedio, así que la compilación recurre a curl, que lo verifica contra la lista del sistema operativo. Una fila por cada muerte: los archivos se leen en la máquina que compila y nunca se publican.",
   "cadence": "Los archivos públicos se actualizaron por última vez en enero de 2023. El Registro Demográfico llama preliminares a los datos: una muerte puede registrarse meses después de ocurrida.",
-  "used_for": "El número de muertes y la tasa de muertes ajustada por edad por causa y municipio, de 2017 a 2021 (deaths_cause_series.json), en la pestaña Análisis, los perfiles y la página Condiciones de salud del Área de conocimiento.",
+  "used_for": "El número de muertes y la tasa de muertes ajustada por edad por causa y municipio, de 2017 a 2021 (deaths_cause_series.json), en la pestaña Análisis, los perfiles y la página Condiciones de salud del Área de conocimiento; y las muertes por sobredosis e inducidas por el alcohol por municipio, de 2017 a 2021 (substance_deaths_series.json), en la pestaña Análisis, los perfiles y la página Uso de sustancias del Área de conocimiento.",
   "terms_note": "Filas sobre personas individuales: el observatorio publica solo conteos, ninguno menor de 10, y ninguna tasa que descanse en menos de 20 muertes. No se usa 2022 (el archivo termina en noviembre y es preliminar).",
   "_en": {
    "access": "4ddd5f39",
    "cadence": "da893201",
-   "used_for": "17fa5e6d",
+   "used_for": "0f13a3e7",
    "terms_note": "c84ffccf"
   }
  },

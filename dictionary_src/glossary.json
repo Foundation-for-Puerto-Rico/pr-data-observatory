@@ -15100,6 +15100,36 @@
   "priority": 2
  },
  {
+  "id": "alcohol-induced-death",
+  "term": "Alcohol-induced death",
+  "term_es": "Muerte inducida por el alcohol",
+  "plain": "A death whose underlying cause is wholly due to alcohol, such as alcoholic liver disease, alcohol dependence or alcohol poisoning: ICD-10 codes E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15. It leaves out injuries, homicides and diseases that alcohol only partly causes.",
+  "plain_es": "Una muerte cuya causa básica se debe totalmente al alcohol, como la enfermedad alcohólica del hígado, la dependencia del alcohol o el envenenamiento por alcohol: códigos de la CIE-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 e Y15. Deja fuera las lesiones, los homicidios y las enfermedades que el alcohol solo causa en parte.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Data Brief 448, Alcohol-induced Death Rates in the United States, 2019-2020",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db448.htm",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "alcohol-induced deaths",
+    "alcohol-induced death",
+    "alcohol-induced causes",
+    "alcohol-induced cause",
+    "alcohol-induced"
+   ],
+   "es": [
+    "muertes inducidas por el alcohol",
+    "muerte inducida por el alcohol",
+    "inducidas por el alcohol",
+    "inducida por el alcohol"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
   "id": "synthetic-opioids",
   "term": "Synthetic opioids",
   "term_es": "Opioides sintéticos",

@@ -4232,7 +4232,7 @@
   "credit": "Source: Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (CC BY); counted by the PR Data Observatory",
   "access": "Two public CSV files on datos.estadisticas.pr, no key (2017-2019, and 2020 to November 2022). The site serves its certificate without the intermediate one, so the build falls back to curl, which checks it against the operating system's list. One row for each death: the files are read on the building machine and never published.",
   "cadence": "The public files were last updated in January 2023. The Registro Demográfico calls the data preliminary: a death can be registered months after it happens.",
-  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions.",
+  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions; and the overdose and alcohol-induced deaths by municipio, 2017 to 2021 (substance_deaths_series.json), in the Analysis tab, the profiles and the Knowledge Area page Substance use.",
   "terms_note": "Rows about individual people: the observatory publishes counts only, none under 10, and no rate from fewer than 20 deaths. 2022 is not used (the file ends in November and is preliminary).",
   "verified": {
    "date": "2026-12-01",
