@@ -2,7 +2,10 @@
      Stack.blocks(E, layers, evals, small)  the legend of the layer stack on the Economy tab's map: one block for one shaded layer, one for two shaded layers together (a bivariate map),
                                             and one for each layer of sized symbols; `small` is true on a phone (smaller symbols)
      Stack.box(title, rows, note, unit)     a titled box of color rows with a note (the shading menu of the Layers tab); unit(n) says what is counted in a row (municipalities unless told otherwise)
-     Stack.mini(title, rows)                the same rows without the note (the legend on the map itself) */
+     Stack.mini(title, rows)                the same rows without the note (the legend on the map itself)
+     Stack.bivCells(E, A, B, ea, eb)        two shaded layers together: each place's square of the 3 x 3 grid, [class of B, class of A], or null
+     Stack.bivWords(E, A, B, r, c)          a square in words ("High in both"), for the legend and the hover card (core/popup.js)
+   With two blocks or more, each block opens with the mark it explains (Color, Circles, Lines: decision 123, step 4), so a map of three or four layers reads as one legend. */
 (function (name, root, factory) {
   const dep = (n) => (typeof module === 'object' && module.exports ? require('./' + n + '.js') : root.Core[n]);   // the other core modules, in Node or in a page
   const api = factory(root, dep);
@@ -31,11 +34,47 @@
     const sp = b.span, c = b.center, f = (x) => E.fmt(L, x, true);
     return [T('below {v}', { v: f(c - .5 * sp) }), T('{from} to {to}', { from: f(c - .5 * sp), to: f(c - .1 * sp) }), T('near {v}', { v: f(c) }), T('{from} to {to}', { from: f(c + .1 * sp), to: f(c + .5 * sp) }), T('above {v}', { v: f(c + .5 * sp) })];
   }
-  function bivariate(E, A, B, ea, eb) {
-    const ba = E.breaks(A, ea.y, 3), bb = E.breaks(B, eb.y, 3), f = (L, x) => E.fmt(L, x, true);
+  // ── Two shaded layers together (a bivariate map; decision 123): a 3 x 3 grid of colors, read in words ──
+  const lv = (i) => i === 0 ? T('low') : i === 1 ? T('middle') : T('high');
+  const LV = (i) => i === 0 ? T('Low') : i === 1 ? T('Middle') : T('High');
+  /** A dataset's name inside a sentence: without a closing remark in parentheses or a unit after a comma (", % of all people"), and with a small first letter unless it starts with an acronym (SNAP). */
+  const inText = (s) => { const t = s.replace(/\s*\([^)]*\)\s*$/, '').replace(/,\s*(?:%|\$).*$/, ''); return /^\p{Lu}{2}/u.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
+  /** For each place (the island excluded) its square of the grid, [class of B, class of A] as palettes.BIVARIATE holds them, or null without both values. */
+  function bivCells(E, A, B, ea, eb) {
+    const ba = E.breaks(A, ea.y, 3), bb = E.breaks(B, eb.y, 3);
+    return Array.from({ length: E.geo.pr }, (_, i) => { const c = classify.classOf(ba, ea.a[i], 3), r = classify.classOf(bb, eb.a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
+  }
+  /** A square in words: "High in both", "High in people under 18, low in people 65 and older" (r: the class of B, read upward; c: the class of A, read to the right). */
+  function bivWords(E, A, B, r, c) {
+    if (r === c) return r === 0 ? T('Low in both') : r === 1 ? T('Middle in both') : T('High in both');
+    return T('{lb} in {b}, {la} in {a}', { lb: LV(r), b: inText(T(E.V[B.key].label)), la: lv(c), a: inText(T(E.V[A.key].label)) });
+  }
+  const ink = (hex) => { const v = parseInt(hex.slice(1), 16); return .299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255) > 150 ? '#1d2433' : '#fff'; };   // the count on a square: dark on the pale ones, white on the dark ones
+  /** Why the three groups of a layer need not hold a third of the places each, in words; '' when they should. */
+  function bivWhy(L) {
+    if (L.classes === 'equal') return T('The groups are ranges of equal width, so they can hold different numbers of municipalities.');
+    if (L.classes === 'jenks') return T('The groups follow natural breaks in the values, so they can hold different numbers of municipalities.');
+    if (L.classes === 'manual') return T('The groups use your own limits.');
+    return L.fixed ? T('The limits come from all years together ("Same classes in every year"), so in the year shown the groups can hold different numbers of municipalities.') : '';
+  }
+  /** `sel` is the square chosen in the legend ("r,c"): its municipalities are named under the grid and lit on the map (economy.js). */
+  function bivariate(E, A, B, ea, eb, sel) {
+    const ba = E.breaks(A, ea.y, 3), bb = E.breaks(B, eb.y, 3), f = (L, x) => E.fmt(L, x, true), BIV = palettes.BIVARIATE;
     const cut = (b, L, i) => i === 0 ? T('up to {v}', { v: f(L, b.edges[1]) }) : i === 2 ? T('above {v}', { v: f(L, b.edges[2]) }) : T('{from} to {to}', { from: f(L, b.edges[1]), to: f(L, b.edges[2]) });
-    const nameA = T(E.V[A.key].label), nameB = T(E.V[B.key].label), BIV = palettes.BIVARIATE;
-    return `<div class="el-block"><div class="el-t">${esc(T('Two datasets together'))} <small>(${esc(A.classes === 'quantile' && B.classes === 'quantile' ? T('terciles of each') : T('three classes of each'))})</small></div><div class="el-biv"><div class="biv-grid" role="img" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${[2, 1, 0].map(r => [0, 1, 2].map(c => `<i style="background:${BIV[r][c]}"></i>`).join('')).join('')}</div><div class="biv-axes"><span><b>→</b> ${esc(nameA)} <small>${esc(T('{chip}; low {low}, high {high}', { chip: E.chip(A, ea), low: cut(ba, A, 0), high: cut(ba, A, 2) }))}</small></span><span><b>↑</b> ${esc(nameB)} <small>${esc(T('{chip}; low {low}, high {high}', { chip: E.chip(B, eb), low: cut(bb, B, 0), high: cut(bb, B, 2) }))}</small></span></div></div>${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
+    const nameA = T(E.V[A.key].label), nameB = T(E.V[B.key].label), cells = bivCells(E, A, B, ea, eb);
+    const n = [0, 1, 2].map(r => [0, 1, 2].map(c => cells.filter(x => x && x[0] === r && x[1] === c).length));
+    const chA = E.chip(A, ea), chB = E.chip(B, eb), one = chA === chB;
+    const tick = (b, L, i, cls) => `<span class="${cls}" title="${esc(cut(b, L, i))}"><b>${esc(lv(i))}</b>${i === 1 ? '' : `<br>${esc(cut(b, L, i))}`}</span>`;
+    const cell = (r, c) => { const lab = `${bivWords(E, A, B, r, c)}: ${placesLabel(n[r][c])}`, on = sel === `${r},${c}`; return `<button type="button" class="biv-c${on ? ' on' : ''}" data-ecbiv="${r},${c}" aria-pressed="${on}" style="background:${BIV[r][c]};color:${ink(BIV[r][c])}" title="${esc(lab)}" aria-label="${esc(lab)}">${n[r][c]}</button>`; };
+    const grid = `${[2, 1, 0].map(r => tick(bb, B, r, 'biv-ty') + [0, 1, 2].map(c => cell(r, c)).join('')).join('')}<span></span>${[0, 1, 2].map(c => tick(ba, A, c, 'biv-tx')).join('')}<div class="biv-x">${esc(E.title(A, ea.y))} →${one ? '' : ` <small>${esc(chA)}</small>`}</div>`;
+    const corners = [[2, 0], [0, 2], [2, 2], [0, 0]].map(([r, c]) => `<div class="row"><span class="sw" style="background:${BIV[r][c]}"></span>${esc(bivWords(E, A, B, r, c))}</div>`).join('');
+    const why = [...new Set([bivWhy(A), bivWhy(B)].filter(Boolean))], even = !why.length && A.classes === 'quantile' && B.classes === 'quantile';
+    const note = `<div class="el-note biv-note">${even ? esc(T('Each dataset is split into three groups (low, middle, high) with about the same number of municipalities.')) + ' ' : why.length ? esc(why.join(' ')) + ' ' : ''}${esc(T('The numbers count the municipalities of each color. Select a color to see them on the map.'))}</div>`;
+    const m = /^([0-2]),([0-2])$/.exec(sel || ''), r0 = m && +m[1], c0 = m && +m[2];
+    const names = m ? cells.map((x, i) => x && x[0] === r0 && x[1] === c0 ? E.geo.names[i] : null).filter(Boolean) : [];
+    const picked = m ? `<div class="biv-sel" role="status"><span class="sw" style="background:${BIV[r0][c0]}"></span><div><b>${esc(bivWords(E, A, B, r0, c0))}</b>: ${esc(placesLabel(names.length))}${names.length ? ` · ${esc(names.join(', '))}` : ''} <button type="button" class="linklike" data-ecbiv="">${esc(T('Show all'))}</button></div></div>` : '';
+    const nod = cells.filter((x, i) => !x && !(E.V[A.key].noValue && ea.a[i] == null) && !(E.V[B.key].noValue && eb.a[i] == null)).length;
+    return `<div class="el-block"><div class="el-t">${esc(T('Two datasets together'))}${one && chA ? ` <small>${esc(chA)}</small>` : ''}</div><div class="biv-y">↑ ${esc(E.title(B, eb.y))}${one ? '' : ` <small>${esc(chB)}</small>`}</div><div class="biv" role="group" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${grid}</div>${picked}<div class="biv-keys">${corners}</div>${note}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T('No data'))}<small>${nod}</small></div>` : ''}${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
   }
   function single(E, L, e) {
     const b = E.breaks(L, e.y), cols = b.div ? palettes.diverging(L.ramp) : E.ramp(L), vals = e.a.slice(0, E.geo.pr), n = counts(b, vals);
@@ -49,12 +88,22 @@
     const circ = [1, .5, .1].map(f => { const r = Math.max(2.5, s.rmax * Math.sqrt(f)); const c = neg ? '#8FCAE8' : L.color; return `<span class="sz"><i style="width:${r * 2}px;height:${r * 2}px;${ring ? `box-sizing:border-box;opacity:1;background:none;border:2px solid ${c};box-shadow:0 0 0 1.5px #fff` : `background:${c}`}"></i><small>${esc(E.fmt(L, s.mx * f, true))}</small></span>`; }).join('');
     return `<div class="el-block"><div class="el-t">${esc(E.title(L, e.y))} <small>${esc(E.chip(L, e))}</small></div><div class="el-sizes" aria-label="${esc(T('Symbol sizes: area proportional to the value'))}">${circ}</div>${empty(E, L, e)}${neg ? `<div class="row"><span class="sw" style="background:#205D7B;border-radius:50%"></span>${esc(T('increase'))}<span class="sw" style="background:#B82415;border-radius:50%;margin-left:10px"></span>${esc(T('decrease'))}</div>` : ''}${reliable(E, L, e)}</div>`;
   }
-  /** The blocks of the legend for the visible layers that have values: shaded layers first (one, or two as a bivariate map), then symbols. */
-  function blocks(E, layers, evals, small) {
-    const vis = layers.filter(l => l.visible && evals[l.id] && evals[l.id].a), fills = vis.filter(l => l.mode === 'fill'), parts = [];
-    if (fills.length >= 2) parts.push(bivariate(E, fills[0], fills[1], evals[fills[0].id], evals[fills[1].id]));
-    else if (fills.length === 1) parts.push(single(E, fills[0], evals[fills[0].id]));
-    vis.filter(l => l.mode === 'symbol').forEach(L => parts.push(symbols(E, L, evals[L.id], small, fills.length > 0)));
+  // the mark a block explains, said first when the legend has two blocks or more
+  const MARK = { fill: 'Color', symbol: 'Circles', ring: 'Circles, hollow', line: 'Lines' };
+  const marked = (html, mark) => html.replace('<div class="el-block">', `<div class="el-block"><div class="el-ch">${esc(T(MARK[mark]))}</div>`);
+  /** A block for a line layer shown with the stack (the workers on the roads, the traffic counts): its title, the rows of its classes as `{ color, width, label }`, and a note. */
+  function lines(title, rows, note) {
+    return `<div class="el-block"><div class="el-t">${esc(title)}</div>${rows.map(r => `<div class="row"><i class="el-line" style="border-top:${r.width}px solid ${r.color}"></i>${esc(r.label)}</div>`).join('')}${note ? `<div class="el-note">${esc(note)}</div>` : ''}</div>`;
+  }
+  /** The blocks of the legend for the visible layers that have values: shaded layers first (one, or two as a bivariate map), then symbols, then the line layers of
+      `o.lines` (blocks made by lines()). `o.biv` is the square chosen in a two-layer legend ("r,c"). */
+  function blocks(E, layers, evals, small, o = {}) {
+    const vis = layers.filter(l => l.visible && evals[l.id] && evals[l.id].a), fills = vis.filter(l => l.mode === 'fill'), parts = [], marks = [];
+    if (fills.length >= 2) { parts.push(bivariate(E, fills[0], fills[1], evals[fills[0].id], evals[fills[1].id], o.biv)); marks.push('fill'); }
+    else if (fills.length === 1) { parts.push(single(E, fills[0], evals[fills[0].id])); marks.push('fill'); }
+    vis.filter(l => l.mode === 'symbol').forEach(L => { parts.push(symbols(E, L, evals[L.id], small, fills.length > 0)); marks.push(fills.length ? 'ring' : 'symbol'); });
+    (o.lines || []).forEach(h => { parts.push(h); marks.push('line'); });
+    if (parts.length >= 2) parts.forEach((h, i) => { parts[i] = marked(h, marks[i]); });
     // layers that cover different periods (a 2020–2024 survey window beside a 2025 count) are read together with care: one year control does not make them one moment (review 2026-11-05)
     const per = [...new Set(vis.map(L => time().label(E.V[L.key], evals[L.id].y)).filter(Boolean))];
     // "Match periods": the latest year that every moving layer has, offered while some layer shows another year
@@ -71,5 +120,5 @@
   function mini(title, rows) {   // the legend drawn on the map itself: colors and words only
     return `<div class="legend-title">${esc(title)}</div>${rows.map(r => `<div class="row"><span class="sw" style="background:${r.color}"></span>${esc(r.label)}</div>`).join('')}`;
   }
-  return { divLabels, blocks, box, mini, placesLabel };
+  return { divLabels, blocks, lines, box, mini, placesLabel, bivCells, bivWords };
 });

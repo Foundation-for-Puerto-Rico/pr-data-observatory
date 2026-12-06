@@ -76,6 +76,8 @@ function ecPanes() {
   EC.symGroup = L.layerGroup().addTo(map);
 }
 function ecFills() { return EC.layers.filter(l => l.mode === 'fill' && l.visible && EC.eval[l.id] && EC.eval[l.id].a); }
+// the color chosen in the two-dataset legend ("r,c", core/stack.js): kept for the same two shaded layers only
+function ecBivSel() { const f = ecFills(); return EC.biv && f.length >= 2 && EC.biv.pair === f[0].id + '|' + f[1].id ? EC.biv.cell : null; }
 function ecRenderMap() {
   ecPanes();
   let fills = ecFills();
@@ -87,7 +89,9 @@ function ecRenderMap() {
   if (fills.length) {
     if (!EC.fillLayer) EC.fillLayer = L.geoJSON(S.muniFc, { pane: 'econfill', interactive: false, style: () => ({ color: '#fff', weight: .8, fillColor: Core.palettes.NOVAL, fillOpacity: .85 }) });
     if (!map.hasLayer(EC.fillLayer)) EC.fillLayer.addTo(map);
-    EC.fillLayer.setStyle(f => ({ color: '#fff', weight: .8, fillColor: colors[f.properties.municipality] || Core.palettes.NOVAL, fillOpacity: fills[0].opacity }));
+    const sel = ecBivSel(), lit = sel ? new Set(Core.stack.bivCells(E, fills[0], fills[1], EC.eval[fills[0].id], EC.eval[fills[1].id]).map((x, i) => x && x.join() === sel ? EC.NM[i] : null).filter(Boolean)) : null;   // a color chosen in the legend: its municipalities stay, the others fade
+    EC.fillLayer.setStyle(f => { const on = !lit || lit.has(f.properties.municipality); return { color: lit && on ? '#2A2E2E' : '#fff', weight: lit && on ? 1.6 : .8, fillColor: colors[f.properties.municipality] || Core.palettes.NOVAL, fillOpacity: on ? fills[0].opacity : .12 }; });
+    if (lit) EC.fillLayer.eachLayer(l => { if (lit.has(l.feature.properties.municipality)) l.bringToFront(); });
   } else if (EC.fillLayer && map.hasLayer(EC.fillLayer)) map.removeLayer(EC.fillLayer);
   ecHatch(fills.length ? E.flagged(fills.slice(0, 2), EC.eval) : []);   // places whose value is less reliable are hatched over their color
   // symbols
@@ -129,13 +133,28 @@ const ecChip = (L) => E.chip(L, EC.eval[L.id]);
 function ecRenderLegend() {
   const box = $('#econLegend'); if (!box) return;
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
-  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile()), bar = ecBar();
+  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
   box.innerHTML = parts.length ? `<button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
   document.body.style.setProperty('--ec-stack', parts.length && !box.classList.contains('docked') ? (parseFloat(getComputedStyle(box).bottom) || 34) + box.offsetHeight + 8 + 'px' : '34px');   // where the map's own legend goes: above this one
   const t = $('#elToggle'); if (t) t.onclick = () => { EC.legendClosed = !EC.legendClosed; ecRenderLegend(); };
 }
+// the line layers of "Also show on the map" and the Layers tab that are on, as legend blocks: their classes, or, for the workers on the roads with a municipio picked, its roads
+const EC_ROADS = ['commute', 'traffic'];
+function ecLineBlocks() {
+  const F = window.Core && Core.facilities; if (!F) return [];
+  return EC_ROADS.filter(k => F.LAYERS[k] && F.LAYERS[k].line && F.LAYERS[k].line.colors && $('#' + F.LAYERS[k].id) && $('#' + F.LAYERS[k].id).checked).map(k => {
+    const l = F.LAYERS[k].line, pick = k === 'commute' && typeof Facilities !== 'undefined' && Facilities.commute ? Facilities.commute.state() : null;
+    if (pick && pick.id) return Core.stack.lines(T(l.title), [{ color: '#d7301f', width: 2, label: T('fewer workers') }, { color: '#d7301f', width: 7, label: T('more workers') }], T(pick.side === 'home' ? 'The roads its residents take to work.' : 'The roads its workers come in by.'));
+    return Core.stack.lines(T(l.title), Object.keys(l.colors).map(c => ({ color: l.colors[c], width: l.widths ? l.widths[c] : 3, label: T(l.labels[c]) })));
+  });
+}
+// the legend follows those layers and the municipio picked: their switches (a proxy's change event does not bubble, so each switch is watched) and the picker
+const ecLinesLater = () => (typeof facLoad === 'function' ? facLoad() : Promise.resolve()).then(() => setTimeout(() => { if (EC.booted) ecRenderLegend(); }, 0), () => {});
+['lyCommute', 'lyTraffic'].forEach(id => { const el = $('#' + id); if (el) el.addEventListener('change', ecLinesLater); });
+document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-commute-muni]')) ecLinesLater(); });
+document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-commute-side]')) ecLinesLater(); });
 // wide screen: the legend sits at the top of the open On the map panel, else on the map
 function ecPlaceLegend() {
   const box = $('#econLegend'), d = $('#alDock'), w = $('#alWrap'); if (!box || !d || !w) return;
@@ -587,6 +606,7 @@ function econInit() {
   map.on('mouseout', () => { const h = $('#econHover'); if (h) h.classList.remove('show'); });
   map.on('click', e => { if (!ecClaims()) return; if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return; const f = featuresAt(S.muniFc, e.latlng, () => true, 1)[0]; if (f) ecSelect(EC.NM.indexOf(f.properties.municipality), e.latlng, false); });
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
+    const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };
   document.addEventListener('click', ecClick);
   $('#econLegend').addEventListener('click', e => { ecClick(e); e.stopPropagation(); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)

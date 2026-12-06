@@ -68,6 +68,9 @@ and replace the secret `FCC_BDC_HASH` (Settings > Secrets and variables > Action
 `broadband.html` (HANDOFF decision 99) reads the two published files and `barrios.geojson`: Puerto Rico now and since 2023, a barrio map by the share of
 locations below 100/20 Mbps (or unserved, or with fiber), the municipios and barrios with the largest gaps, and each municipio's share in each year. It is
 written by `docs/analysis/broadband-2026-11/make_page.py`; rerun it and `python i18n.py` after a new release.
+Under the cards, Puerto Rico's locations in the first and the last June are drawn as 100 houses each (decision 124, step 1; `site/js/core/units.js`):
+solid unserved, tinted underserved, hollow served. The shares become whole houses by largest remainders, a tie going to the unserved and then the
+underserved, so the parts add up to 100 (June 2026: 3.4, 1.2 and 95.4 percent are 4, 1 and 95 houses).
 
 ## Privacy and license
 

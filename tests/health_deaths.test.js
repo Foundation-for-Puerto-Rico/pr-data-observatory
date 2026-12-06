@@ -59,7 +59,7 @@ test('the page has the places the script fills, a class for each color, and the 
     assert.ok(src.includes(`'#${id}'`), id);
   }
   for (let k = 0; k < 5; k++) assert.ok(css.includes('.hd-c' + k + ' '), 'class ' + k);
-  assert.ok(/js\/health_deaths\.js\?v=\d+/.test(page));
+  assert.ok(/'health_deaths\.js\?v=\d+'/.test(read('js/health_page.js')) && !page.includes('js/health_deaths.js'), 'health_page.js adds it once the page is ready, not the page itself');
   assert.ok(/href="#deaths"/.test(page) && /id="deaths"/.test(page));
   assert.ok(/spatially smoothed by CDC/.test(page), 'the page says the municipio rates are smoothed');
   assert.ok(/underlying cause of death/.test(page), 'and what is counted');

@@ -2,6 +2,7 @@
    Loads data/broadband_series.json and data/broadband_barrio.json (broadband.py: the FCC Broadband Data Collection, the release as of June 30 of each year
    2023-2026, by municipio and by barrio), then data/barrios.geojson for the map. From these it shows where broadband infrastructure may be needed:
      - Puerto Rico now and since 2023: the shares served, underserved and unserved in NTIA's BEAD terms, the locations below 100/20 Mbps and fiber;
+     - the same three shares as 100 houses, the first June and the last (js/core/units.js; decision 124, step 1);
      - a barrio map shaded by the share of locations below 100/20 Mbps, or the share unserved, or the share with fiber, for any of the four years;
      - the municipios and the barrios with the most locations below 100/20, and with the highest share (barrios with at least MIN_N locations);
      - each municipio's share below 100/20 in each year.
@@ -84,8 +85,18 @@
       card('signal_cellular_alt_2_bar', T('Underserved: 25/3 to 100/20 Mbps'), pct(a.under), `${pts(c.under)} ${since}`),
       card('signal_cellular_off', T('Unserved: below 25/3 Mbps'), pct(a.unserved), `${pts(c.unserved)} ${since}`),
       card('location_on', T('Locations below 100/20 Mbps'), fmt(a.below_n), `${sgn(c.below_n)} ${since}`),
-      card('cable', T('Fiber available'), pct(a.fiber), `${pts(c.fiber)} ${since}`)].join('')}</div>`;
+      card('cable', T('Fiber available'), pct(a.fiber), `${pts(c.fiber)} ${since}`)].join('')}</div>${units(F)}`;
     $('#bbNow').dataset.done = '1';
+  }
+  /** Out of every 100 locations, the first and the last June: unserved, underserved, served (js/core/units.js; decision 124, step 1). */
+  function units(F) {
+    const U = root.Core && root.Core.units;
+    if (!U) return '';
+    const fig = (y, a) => { const c = U.count([a.unserved, a.under]), w = { y, u: c[0], d: c[1], s: 100 - c[0] - c[1] };
+      return `<figure class="bb-u"><figcaption><b>${escH(T('June {y}', w))}</b>${escH(T('{u} unserved, {d} underserved, {s} served', w))}</figcaption>${U.svg(c, 'home', T('June {y}: of every 100 locations, {u} unserved, {d} underserved, {s} served', w))}</figure>`; };
+    return `<div class="card bb-units"><h3 class="bb-h3">${escH(T('Out of every 100 broadband serviceable locations'))}</h3><div class="bb-two">${fig(F.y0, F.first)}${fig(F.y1, F.last)}</div>
+      <p class="bb-ukey"><span><i class="u-k1"></i>${escH(T('Unserved: below 25/3 Mbps'))}</span><span><i class="u-k2"></i>${escH(T('Underserved: 25/3 to 100/20 Mbps'))}</span><span><i class="u-kr"></i>${escH(T('Served: 100/20 Mbps or more'))}</span></p>
+      <p class="pm-p">${escH(T('Each house stands for 1 in 100 locations (rounded to whole numbers). Locations below 100/20 Mbps went from {a} of every 100 in June {y0} to {b} in June {y1}.', { a: fmt(F.first.below, 1), b: fmt(F.last.below, 1), y0: F.y0, y1: F.y1 }))}</p></div>`;
   }
 
   function drawControls() {

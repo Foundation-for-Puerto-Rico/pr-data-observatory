@@ -1,7 +1,7 @@
 {
  "built": "2026-12-05",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 156924594,
+ "total_bytes": 157030239,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 220,
-  "bytes": 156924594,
+  "bytes": 157030239,
   "records": 9029523,
   "fields": 2800,
   "values": 13336901,
@@ -459,7 +459,7 @@
   {
    "date": "2026-12-05",
    "files": 220,
-   "bytes": 156924594,
+   "bytes": 157030239,
    "records": 9029523,
    "fields": 2800,
    "values": 13336901,
@@ -942,6 +942,10 @@
    "gzip_bytes": 271126,
    "loaded_by": [
     {
+     "route": "treach",
+     "when": "later"
+    },
+    {
      "route": "broadband",
      "when": "later"
     },
@@ -1370,7 +1374,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 33677,
-   "gzip_bytes": 10083,
+   "gzip_bytes": 10086,
    "loaded_by": [
     {
      "route": "map",
@@ -1405,7 +1409,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-05",
-   "versions": 334,
+   "versions": 332,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1513,7 +1517,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-05",
-   "versions": 122,
+   "versions": 121,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2115,8 +2119,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 71448,
-   "gzip_bytes": 17761,
+   "bytes": 71457,
+   "gzip_bytes": 17762,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2138,7 +2142,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-05",
-   "versions": 9,
+   "versions": 10,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2148,8 +2152,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 341904,
-   "gzip_bytes": 30550,
+   "bytes": 447540,
+   "gzip_bytes": 39450,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2166,7 +2170,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-05",
-   "versions": 3,
+   "versions": 4,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2277,7 +2281,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-05",
-   "versions": 269,
+   "versions": 268,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2950,7 +2954,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-05",
-   "versions": 204,
+   "versions": 203,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4451,6 +4455,10 @@
     },
     {
      "route": "tlinks",
+     "when": "later"
+    },
+    {
+     "route": "treach",
      "when": "later"
     },
     {
@@ -8271,7 +8279,12 @@
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74643,
    "gzip_bytes": 25733,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "treach",
+     "when": "first"
+    }
+   ],
    "title_es": "Transporte por barrio: paradas con horario vigente, otro servicio o nada",
    "domains": [
     "infrastructure.mobility"
