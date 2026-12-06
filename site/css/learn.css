@@ -103,3 +103,4 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
   .ln-handout { break-before: page; border-width: 1px; }
 }
 .ln-plan th, .ln-plan td { text-align: left; vertical-align: top; }
+.ln-stack{list-style:none;padding-left:0}.ln-stack .ln-row{display:flex;align-items:center;gap:6px;margin:4px 0}
