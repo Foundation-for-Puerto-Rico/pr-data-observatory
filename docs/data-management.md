@@ -333,6 +333,15 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   the ZIP code's municipio in the Census ZCTA file). All agree once the island LAUS fix above is in. On `no_figure`: the 18 tourism place series (Overture
   points laid over flood zones, protected areas and stops by the observatory), the four jobs-within-reach estimates and the two night-time light series
   (NASA publishes pixels, not municipios).
+- **Public money, finished 2026-12-05** (39 series, all with facts; 78 facts, 382 in all). USAspending's own sums by place of performance
+  (`spending_by_geography`, state and county layers) for the five award types and the seven assistance listings; the total of awards is worked out from
+  the five. OpenFEMA's Public Assistance projects and Hazard Mitigation subapplications, summed by the year of the declaration (old disasters, whose
+  projects are closed) or the fiscal year; Housing Assistance for owners and renters for the disasters of 2008 and 2011. The CDFI Fund's New Markets Tax
+  Credit release of 2026-08-06. The single audits of Ponce (fiscal year 2022) and Mayagüez (2021) from the Federal Audit Clearinghouse API. All agree.
+  Two things found: USAspending has revised federal contracts in a few municipios since the map read it on 2026-10-04 (fiscal years 2020 and 2023 to
+  2025, up to 0.4% of a year's total; the facts use years it has not revised). The refresh plan (`refresh/sources.json`, "usaspending") already marks
+  that refresh as due after a fiscal year closes on November 15. And the CDFI Fund's page now writes its links without quotes, which the NMTC download
+  pattern did not read; `economy_series.py` reads both forms.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
