@@ -231,6 +231,17 @@
     gloss(el);
   }
 
+  // ---- A7 Several layers at once: one municipio read from two marks, a color and a circle ----
+  function drawStack() {
+    const el = document.getElementById('lnStackFig'), o = F.stack, RAMP = ['#BDE0F2', '#8FCAE8', '#5FAFDA', '#338CB3', '#205D7B'];   // core/palettes.js, blue
+    if (!el) return;
+    const row = ([m, v, p, k]) => `<li class="ln-row"><span class="ln-sw" style="background:${RAMP[k]}" aria-hidden="true"></span><svg width="34" height="34" aria-hidden="true"><circle cx="17" cy="17" r="${Math.max(4, Math.round(16 * Math.sqrt(p / o.max_pop)))}" fill="none" stroke="#B82415" stroke-width="2"/></svg>`
+      + `<span>${Th('<b>{m}</b>. Color: {v}% of residents in poverty, class {k} of 5. Circle: {p} residents.', { m: esc(m), v: fmt(v, 1), k: k + 1, p: fmt(p) })}</span></li>`;
+    el.innerHTML = `<ul class="ln-list ln-stack">${o.rows.map(row).join('')}</ul>`
+      + `<p>${Th('Two marks, two questions about one place: the color says how poor it is, the circle how many people live there. The most populous municipio is not the poorest, and a map with one mark would hide one of the two (poverty: survey {w}; residents: 2020 Census).', { w: o.window })}</p>`;
+    gloss(el);
+  }
+
   // ---- D1 Bring your own data: what the tools accept, read from their own code ----
   function drawOwndata() {
     const el = document.getElementById('lnOwndataFig'), o = F.owndata;
@@ -406,7 +417,7 @@
     else if (b.dataset.walk) { walkI = +b.dataset.walk; drawWalk(); const f = document.querySelector(`.ln-chip[data-walk="${walkI}"]`); if (f) f.focus(); }
   });
 
-  drawCards(); drawShapes(); drawAttributes(); drawRelations(); drawClasses(); drawRates(); drawSure(); drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawOwndata(); drawQgis();
+  drawCards(); drawShapes(); drawAttributes(); drawRelations(); drawClasses(); drawRates(); drawSure(); drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawStack(); drawOwndata(); drawQgis();
   // the rain gauges are a file of their own: it is read only when its lesson comes near the screen
   const between = document.getElementById('lesson-between');
   if (between && typeof IntersectionObserver === 'function') { const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); drawBetween(); } }, { rootMargin: '600px' }); io.observe(between); }

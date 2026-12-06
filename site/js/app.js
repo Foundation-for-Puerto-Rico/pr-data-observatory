@@ -442,7 +442,7 @@ const MT_LINK = (/(?:^#|&)mt=([\w:.-]+)(?=&|$)/.exec(location.hash) || [])[1] ||
 // The lesson of the Learn page that teaches a tool or a layer (js/learn_links.js, written by learn.py; decision 106, step 2): loaded the first time a help
 // button is pressed or the Tools pane opens. A layer's "?" shows the link under its text.
 let llP = null;
-const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=5').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=6').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
 const lessonName = (l) => T('Lesson: {title}', { title: l[1][I18N.lang === 'es' ? 'es' : 'en'] || l[1].en });
 document.addEventListener('click', (e) => {
   const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
