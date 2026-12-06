@@ -133,13 +133,28 @@ const ecChip = (L) => E.chip(L, EC.eval[L.id]);
 function ecRenderLegend() {
   const box = $('#econLegend'); if (!box) return;
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
-  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel() }), bar = ecBar();
+  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
   box.innerHTML = parts.length ? `<button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
   document.body.style.setProperty('--ec-stack', parts.length && !box.classList.contains('docked') ? (parseFloat(getComputedStyle(box).bottom) || 34) + box.offsetHeight + 8 + 'px' : '34px');   // where the map's own legend goes: above this one
   const t = $('#elToggle'); if (t) t.onclick = () => { EC.legendClosed = !EC.legendClosed; ecRenderLegend(); };
 }
+// the line layers of "Also show on the map" and the Layers tab that are on, as legend blocks: their classes, or, for the workers on the roads with a municipio picked, its roads
+const EC_ROADS = ['commute', 'traffic'];
+function ecLineBlocks() {
+  const F = window.Core && Core.facilities; if (!F) return [];
+  return EC_ROADS.filter(k => F.LAYERS[k] && F.LAYERS[k].line && F.LAYERS[k].line.colors && $('#' + F.LAYERS[k].id) && $('#' + F.LAYERS[k].id).checked).map(k => {
+    const l = F.LAYERS[k].line, pick = k === 'commute' && typeof Facilities !== 'undefined' && Facilities.commute ? Facilities.commute.state() : null;
+    if (pick && pick.id) return Core.stack.lines(T(l.title), [{ color: '#d7301f', width: 2, label: T('fewer workers') }, { color: '#d7301f', width: 7, label: T('more workers') }], T(pick.side === 'home' ? 'The roads its residents take to work.' : 'The roads its workers come in by.'));
+    return Core.stack.lines(T(l.title), Object.keys(l.colors).map(c => ({ color: l.colors[c], width: l.widths ? l.widths[c] : 3, label: T(l.labels[c]) })));
+  });
+}
+// the legend follows those layers and the municipio picked: their switches (a proxy's change event does not bubble, so each switch is watched) and the picker
+const ecLinesLater = () => (typeof facLoad === 'function' ? facLoad() : Promise.resolve()).then(() => setTimeout(() => { if (EC.booted) ecRenderLegend(); }, 0), () => {});
+['lyCommute', 'lyTraffic'].forEach(id => { const el = $('#' + id); if (el) el.addEventListener('change', ecLinesLater); });
+document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-commute-muni]')) ecLinesLater(); });
+document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-commute-side]')) ecLinesLater(); });
 // wide screen: the legend sits at the top of the open On the map panel, else on the map
 function ecPlaceLegend() {
   const box = $('#econLegend'), d = $('#alDock'), w = $('#alWrap'); if (!box || !d || !w) return;
