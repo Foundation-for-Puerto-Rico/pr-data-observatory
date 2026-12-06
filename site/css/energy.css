@@ -12,3 +12,4 @@
 .en-rel tbody tr[data-d]:hover, .en-rel tbody tr[data-d]:focus-visible { background:#F4F2FA; outline:none; }
 .en-rel tbody tr.en-sel { background:#ECE8F6; }
 .en-east { display:inline-block; margin-left:4px; padding:0 6px; border-radius:8px; background:var(--tint-blue-bg); color:var(--tint-blue-fg); font-size:11px; font-weight:600; }
+.bb-legend i.en-dash { height:0; border:0; border-top:3px dashed currentColor; border-radius:0; vertical-align:middle; }   /* the key of a dashed line (js/energy_page.js lineChart) */

@@ -6,6 +6,8 @@ The plan it belongs to is `docs/health-conditions-proposal-2026-11.md`.
 Since step 2 (2026-12-01) the page also has section 4, deaths from heart disease and stroke by municipio: see `docs/heart-stroke-deaths.md`.
 Since step 3 (2026-12-01) it has section 5, deaths by cause by municipio in 2017 to 2021: see `docs/deaths-by-cause.md`.
 Since step 4 (2026-12-01) it has section 6, cancer by type for the island: see `docs/cancer-by-type.md`.
+Since decision 124, step 1 (2026-12-05), section 2 opens with the chosen condition as surveyed out of every 100 adults, Puerto Rico beside the median US state (`site/js/core/units.js`, tests `tests/units.test.js`): 100 figures, the filled ones carry the share rounded to whole figures, and the sentence below gives the exact shares and the difference in percentage points as adults of every 100.
+The scripts of sections 4 to 6 load once the page is ready (`health_page.js` adds them; `docs/performance.md`).
 
 **Puerto Rico as a whole only.** The survey's public data has no municipio, and the observatory models none: CDC's small-area model (PLACES) leaves Puerto Rico out (0 rows on 2026-11-30), and spreading the island's figure over the municipios would draw a pattern nobody measured.
 
@@ -65,6 +67,7 @@ Nothing is estimated here: every figure is CDC's, except the median of the age-a
 - **A sample.** Each share has a range; a difference between two years or two groups that lies inside the ranges may be chance. Group figures rest on fewer people and have wide ranges.
 - **Odd years.** High blood pressure and high cholesterol are asked in odd years only.
 - **The median state is not the US rate.** Half the states are above it and half below; it is CDC's own point of comparison in this dataset.
+- **Out of every 100 adults is the crude share.** The figures in section 2 count adults as surveyed, so they always use the crude share, whichever figures section 1 shows.
 - **Crude and age-adjusted answer different questions.** The crude share says how many adults have the condition, which is what care has to serve. The age-adjusted share compares places as if their adults had the same ages.
 
 ## 5. Rebuilding

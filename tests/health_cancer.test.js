@@ -42,7 +42,7 @@ test('every type and trend the file holds has its Spanish, and the page has the 
   const trends = new Set(D.types.flatMap(t => Object.values(t.by).flatMap(c => [c.incidence.pr, c.deaths.pr].map(x => x && x.trend))).filter(Boolean));
   for (const k of trends) assert.ok(['rising', 'falling', 'stable'].includes(k), k);
   for (const id of ['caControls', 'caRead', 'caTable', 'caKey']) { assert.ok(page.includes(`id="${id}"`), id); assert.ok(src.includes(`'#${id}'`), id); }
-  assert.ok(/js\/health_cancer\.js\?v=\d+/.test(page));
+  assert.ok(/'health_cancer\.js\?v=\d+'/.test(read('js/health_page.js')) && !page.includes('js/health_cancer.js'), 'health_page.js adds it once the page is ready');
   assert.ok(/the source gives none for a municipio/.test(page));
   assert.ok(/do not include Puerto Rico/.test(page));
 });
