@@ -13,3 +13,26 @@
 .en-rel tbody tr.en-sel { background:#ECE8F6; }
 .en-east { display:inline-block; margin-left:4px; padding:0 6px; border-radius:8px; background:var(--tint-blue-bg); color:var(--tint-blue-fg); font-size:11px; font-weight:600; }
 .bb-legend i.en-dash { height:0; border:0; border-top:3px dashed currentColor; border-radius:0; vertical-align:middle; }   /* the key of a dashed line (js/energy_page.js lineChart) */
+/* Of every 1,000 kWh (decision 124, step 4): three bars, each the end of the bar above magnified; a shaded band joins the part to its enlargement */
+.en-ladder { margin:6px 0 14px; font-size:14px; }
+.en-bar { display:flex; height:26px; margin-left:auto; border-radius:3px; overflow:hidden; }
+.en-bar i { display:block; height:100%; }
+.en-cap { font-weight:600; margin:2px 0 4px; }
+.en-gap { position:relative; padding:6px 0 4px; }
+.en-gap::before { content:""; position:absolute; inset:0; background:rgba(110,120,140,.16); clip-path:var(--clip); }
+.en-gap > * { position:relative; }
+.en-key { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-wrap:wrap; gap:2px 14px; }
+.en-key li { white-space:nowrap; }
+.en-key b { font-variant-numeric:tabular-nums; }
+.en-sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+#enLaw svg { display:block; max-width:100%; height:auto; }
+#enLaw .tick { font-size:12px; fill:var(--ws-n-muted); }
+#enLaw .en-grid { stroke:#e3e6ec; }
+html[data-theme=dark] #enLaw .en-grid { stroke:#3a4046; }
+#enLaw .en-last { fill:#00785a; font-weight:600; }
+#enLaw .en-tgt-off { fill:none; stroke:var(--color-text-muted); stroke-width:2; }
+#enLaw .en-tgt-on { fill:var(--color-text); }
+.bb-legend i.en-k-off, .bb-legend i.en-k-on { width:11px; height:11px; border-radius:50%; }
+.bb-legend i.en-k-off { background:none; border:2px solid var(--color-text-muted); box-sizing:border-box; }
+.bb-legend i.en-k-on { background:var(--color-text); }
+html[data-theme=dark] #enLaw .en-last { fill:#4cc9a0; }

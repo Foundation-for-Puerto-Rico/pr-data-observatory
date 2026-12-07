@@ -16,3 +16,16 @@
 #inAmt { font:inherit; font-size:13px; padding:4px 6px; border-radius:6px; border:1px solid var(--ws-n-line); width:130px; min-height:28px; }
 @media (max-width: 560px) { #inAmt { width:100%; } .in-tile b { font-size:21px; } }
 .pm-table tr.in-me th, .pm-table tr.in-me td { font-weight:700; background:var(--ws-n-paper); }
+/* What $100 of 2000 buys (decision 124, step 4): $100 bills that shrink, the area of each is what it buys; bottoms aligned so the shrinking shows */
+.in-bills { margin:6px 0 4px; }
+.in-bname { font-weight:600; font-size:14px; margin:10px 0 4px; }
+.in-bgrid { display:grid; grid-template-columns:repeat(6, 1fr); gap:4px 10px; align-items:end; max-width:760px; }
+.in-bc { display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0; }
+.in-bill { aspect-ratio:2.35; border-radius:3px; border:1.5px solid currentColor; box-shadow:inset 0 0 0 3px var(--color-surface), inset 0 0 0 4px currentColor; }
+.in-pr .in-bill { color:#2A2E2E; background:#eceeee; }
+.in-us .in-bill { color:#205D7B; background:#e5f3fa; }
+.in-bc b { font-size:14px; font-variant-numeric:tabular-nums; color:var(--ws-n-ink); }
+.in-bc small { font-size:12px; color:var(--ws-n-muted); }
+html[data-theme=dark] .in-pr .in-bill { color:#d4d5d5; background:#3b4040; }
+html[data-theme=dark] .in-us .in-bill { color:#8fcae8; background:#17445b; }
+@media (max-width:520px) { .in-bgrid { gap:4px 5px; } .in-bc b { font-size:12px; } }
