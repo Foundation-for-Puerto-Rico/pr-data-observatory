@@ -4,22 +4,26 @@ libraries, as points on the 2D map and the 3D view and as counts for the 78 muni
     python facilities.py                       # build the four point files and site/data/facility_series.json (downloads only what is missing from cache/facilities/)
     python facilities.py --refresh             # download every source again
     python facilities.py --refresh hud,usac    # download only these sources again (hud, lihtc, usgs, osm, usac); the others come from the cache
-    python facilities.py --only lihtc          # after saving a new cache/facilities/lihtcpub.zip by hand (see "lihtc" below): rebuild only the LIHTC layer and counts
+    python facilities.py --only lihtc          # rebuild only the LIHTC layer and counts, when HUD's eGIS layer holds a newer release than the published one
     python facilities.py --check               # rebuild from the cache and exit 1 when a published file is not what the cache gives (no network, nothing written)
 
-Sources, no key, each read through its live service (never a static copy) except HUD's LIHTC database, each layer labeled with its own vintage:
+Sources, no key, each read through its live service (never a static copy), each layer labeled with its own vintage:
   hud   HUD eGIS, "Public Housing Developments" (ArcGIS REST feature service, updated quarterly; license: U.S. Public Domain, as HUD's open data catalog states).
         One point per development: the building with the most units. HUD says to map only points geocoded to the rooftop or the ZIP+4 centroid (LVL2KX R or 4):
         the others sit at the center of their block group or tract, so they are counted in their municipio but not drawn.
-  lihtc HUD USER, National Low-Income Housing Tax Credit (LIHTC) Database (LIHTCPUB.ZIP, released once a year in the spring; US government work). HUD USER
-        answers scripts with a bot check, so the archive is saved by hand from https://www.huduser.gov/lihtc/lihtcpub.zip to cache/facilities/lihtcpub.zip and
-        never fetched here (HANDOFF decision 71; HUD's eGIS layer of the same name stops at projects placed in service in 2020). The build reads LIHTCPUB.xlsx
-        inside it and keeps the Puerto Rico rows and only the columns in KEEP (the database also holds each project's street address and ZIP code; they are not
-        kept). Every project counts in its municipio: the county of its 2020 census tract when HUD has one, else the municipio of the city HUD lists. A project
+  lihtc HUD, National Low-Income Housing Tax Credit (LIHTC) Database (released once a year in the spring; US government work), read through HUD's eGIS layer
+        "Low-Income Housing Tax Credit Properties" (ArcGIS REST). HUD USER, where the database is first released (LIHTCPUB.ZIP), answers scripts with a bot
+        check, so it is never read, and nobody saves it by hand (decision 126, 2026-12-06). The eGIS layer is read only when it holds a newer release than the
+        published one (newest year placed in service, then the layer's edit date) and every column of KEEP, the 2020 census tract and county among them
+        (egis_release, lihtc_newer); until then the published layer and its three counts are kept. On 2026-12-06 the layer still held a release edited 2024-12-09
+        (placed in service up to 2020, 2000 census geography); the published release is the database of 2026-04-30 (placed in service up to 2024), saved from
+        HUD USER under decision 71. Only the Puerto Rico rows and the columns in KEEP are requested (the database also holds each project's street address and
+        ZIP code; they are not). Every project counts in its municipio: the county of its 2020 census tract when HUD has one, else the municipio of the city HUD lists. A project
         is drawn only where HUD placed it at a point and in a 2020 census tract, the point lies within 1 km of that municipio, and the project does not serve
         people who are homeless or living with HIV (TRGT_HML, TRGT_SPC), or whose name says it is a care home (an égida, a "Hogar ...": the sensitive-place words
         of places_privacy.py): those are counted, never drawn or named (owner rule on sensitive places).
-        On a clean runner with neither the archive nor the cache, the published layer and its three counts are kept as they are.
+        With no cache, a full build keeps the published layer and its three counts as they are; --only lihtc (the refresh unit lihtc, reviewed by a person)
+        and --refresh lihtc read the eGIS layer, and replace them only when it holds a newer release.
   usgs  USGS The National Map, National Structures Dataset (ArcGIS REST, layer "Fire Stations/EMS Stations"; US federal data, public domain).
   osm   OpenStreetMap through the Overpass API (amenity=police; Open Database License 1.0, credit "© OpenStreetMap contributors").
   usac  USAC open data, "E-Rate Supplemental Entity Information" (Socrata, updated daily; license: Public Domain, as the dataset states): active entities of
@@ -63,8 +67,8 @@ UA = {"User-Agent": "pr-digital-twin/1.0 (Foundation for Puerto Rico; open-data 
 log = hs.log
 
 HUD = "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Public_Housing_Developments/FeatureServer/0"
-LIHTC_URL = "https://www.huduser.gov/lihtc/lihtcpub.zip"   # saved by hand (see the docstring); never requested by this file
-LIHTC_ZIP = CACHE / "lihtcpub.zip"
+LIHTC = "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0"   # HUD eGIS: the LIHTC database as a layer (decision 126)
+LIHTC_ALIAS = {"latitude": ("latitude", "lat"), "longitude": ("longitude", "lon")}   # the eGIS layer's names for two KEEP columns of the database
 USGS = "https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer/51"   # Fire Stations/EMS Stations (FCODE 74026)
 USAC = "https://opendata.usac.org/resource/7i5i-83qf.json"
 USAC_META = "https://opendata.usac.org/api/views/metadata/v1/7i5i-83qf"
@@ -151,19 +155,97 @@ def fetch_hud():
     return {"vintage": f"{m.group(2)}-{int(m.group(1)):02d}" if m else None, "edited": iso((meta.get("editingInfo") or {}).get("dataLastEditDate")), "rows": rows}
 
 
-def fetch_lihtc():
-    """The Puerto Rico rows of HUD's LIHTC database, from the archive saved by hand (HUD USER refuses scripts; this function never goes to the network)."""
-    if not LIHTC_ZIP.exists():
-        raise SystemExit(f"facilities: {LIHTC_ZIP} is missing. Open {LIHTC_URL} in a browser, save it there, and run again")
-    z = zipfile.ZipFile(LIHTC_ZIP)
-    m = next(i for i in z.infolist() if i.filename.upper() == "LIHTCPUB.XLSX")
-    covers = re.search(r"Dictionary (\d{4})", " ".join(z.namelist()))
-    it = xlsx_read.rows(z.read(m))
-    head = next(it)
-    head = [head.get(i) for i in range(max(head) + 1)]
-    st = head.index("proj_st")
-    rows = [{c: r.get(head.index(c)) for c in KEEP["lihtc"]} for r in it if r.get(st) == "PR"]
-    return {"vintage": "%04d-%02d-%02d" % m.date_time[:3], "placed_in_service_through": int(covers.group(1)) if covers else None, "rows": rows}
+def lihtc_fields(names):
+    """{KEEP column: the layer's field name} for the KEEP columns the layer has (names compared without case; LIHTC_ALIAS for latitude and longitude)."""
+    low = {n.lower(): n for n in names}
+    out = {}
+    for c in KEEP["lihtc"]:
+        hit = next((low[a] for a in LIHTC_ALIAS.get(c, (c,)) if a in low), None)
+        if hit:
+            out[c] = hit
+    return out
+
+
+def egis_release():
+    """What HUD's eGIS LIHTC layer holds: {"vintage": its data edit date, "placed_in_service_through": the newest Puerto Rico year placed in service, "fields": lihtc_fields}."""
+    meta = get(LIHTC, params={"f": "json"}).json()
+    fields = lihtc_fields([f["name"] for f in meta.get("fields") or []])
+    yr, thru = fields.get("yr_pis"), None
+    if yr and "proj_st" in fields:   # 8888 and 9999 mark an unknown year
+        stat = json.dumps([{"statisticType": "max", "onStatisticField": yr, "outStatisticFieldName": "m"}])
+        d = get(LIHTC + "/query", params={"where": f"{fields['proj_st']}='PR' AND {yr}<'8888'", "outStatistics": stat, "f": "json"}).json()
+        if "error" in d:
+            raise SystemExit(f"facilities: HUD's eGIS LIHTC layer did not give the newest year placed in service: {str(d)[:300]}")
+        thru = whole((d.get("features") or [{}])[0].get("attributes", {}).get("m")) or None
+    return {"vintage": iso((meta.get("editingInfo") or {}).get("dataLastEditDate")), "placed_in_service_through": thru, "fields": fields}
+
+
+def lihtc_newer(rel, pub):
+    """(True or False, why): can the eGIS layer (egis_release) replace the published release pub ({"vintage", "placed_in_service_through"}; None when nothing
+    is published)? Only when it has every KEEP column and a newer newest year placed in service, or the same year and a later edit date."""
+    missing = [c for c in KEEP["lihtc"] if c not in rel["fields"]]
+    if missing:
+        return False, f"not usable: the layer has no column {', '.join(missing)}"
+    if rel["placed_in_service_through"] is None or rel["vintage"] is None:
+        return False, "not usable: the layer gives no year placed in service or no edit date"
+    if pub is None:
+        return True, "usable: nothing is published yet"
+    new = (rel["placed_in_service_through"], rel["vintage"]) > (pub.get("placed_in_service_through") or 0, pub.get("vintage") or "")
+    return new, ("newer" if new else "not newer") + f" than the published release (placed in service up to {pub.get('placed_in_service_through')}, of {pub.get('vintage')})"
+
+
+def cell(v):
+    """A layer value as the database writes it: text, a whole number without '.0', or None."""
+    if v is None:
+        return None
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v)
+
+
+def fetch_lihtc(rel=None):
+    """The Puerto Rico rows of HUD's LIHTC database from the eGIS layer, KEEP columns only (no address is requested)."""
+    rel = rel or egis_release()
+    fields = rel["fields"]
+    d = get(LIHTC + "/query", params={"where": f"{fields['proj_st']}='PR'", "outFields": ",".join(fields[c] for c in KEEP["lihtc"]), "returnGeometry": "false",
+                                      "f": "json", "resultRecordCount": 5000}).json()
+    if "error" in d or d.get("exceededTransferLimit"):
+        raise SystemExit(f"facilities: HUD's eGIS LIHTC query did not return every Puerto Rico project: {str(d)[:300]}")
+    rows = [{c: cell(f["attributes"].get(fields[c])) for c in KEEP["lihtc"]} for f in d["features"]]
+    return {"vintage": rel["vintage"], "placed_in_service_through": rel["placed_in_service_through"], "rows": rows}
+
+
+def published_lihtc():
+    """The release the published files hold ({"vintage", "placed_in_service_through"}), or None."""
+    p = OUT / FILES["lihtc"]
+    if not p.exists() or not OUT_SERIES.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return {"vintage": d.get("vintage"), "placed_in_service_through": d.get("placed_in_service_through")}
+
+
+def lihtc_source(refresh=False, offline=False):
+    """The LIHTC rows: the cache; else the eGIS layer when it holds a newer release than the published one; else None (the published layer and counts are kept)."""
+    path = CACHE / "lihtc.json"
+    if path.exists() and not refresh:
+        return json.loads(path.read_text(encoding="utf-8"))
+    if offline:
+        raise SystemExit(f"facilities --check: {path.name} is not in the cache (python facilities.py makes it; --check never downloads)")
+    rel, pub = egis_release(), published_lihtc()
+    ok, why = lihtc_newer(rel, pub)
+    log(f"  lihtc: HUD's eGIS layer (placed in service up to {rel['placed_in_service_through']}, edited {rel['vintage']}) is {why}")
+    if not ok:
+        if pub is None:
+            raise SystemExit("facilities: no LIHTC layer is published and HUD's eGIS layer cannot replace it")
+        log("  lihtc: the published layer and counts are kept")
+        return None
+    d = fetch_lihtc(rel)
+    if len(d["rows"]) < FLOORS["lihtc"]:
+        raise SystemExit(f"facilities: lihtc returned {len(d['rows'])} rows (fewer than {FLOORS['lihtc']}): the source changed; read it before going on")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"  lihtc: {len(d['rows'])} rows, vintage {d['vintage']}")
+    return d
 
 
 def fetch_usgs():
@@ -232,7 +314,7 @@ def source(key, refresh=False, offline=False):
         return json.loads(path.read_text(encoding="utf-8"))
     if offline:
         raise SystemExit(f"facilities --check: {path.name} is not in the cache (python facilities.py makes it; --check never downloads)")
-    log(f"  {'reading the saved archive for' if key == 'lihtc' else 'downloading'} {key}")
+    log(f"  downloading {key}")
     d = FETCH[key]()
     if len(d["rows"]) < FLOORS[key]:
         raise SystemExit(f"facilities: {key} returned {len(d['rows'])} rows (fewer than {FLOORS[key]}): the source changed; read it before going on")
@@ -460,9 +542,12 @@ def compute(refresh=(), offline=False):
     srcs = {}
     for k in FILES:
         path = CACHE / f"{k}.json"
-        if k == "lihtc" and not path.exists() and not LIHTC_ZIP.exists() and not offline and (OUT / FILES[k]).exists() and OUT_SERIES.exists():
-            srcs[k] = None   # a clean runner: keep the LIHTC layer and its counts as published (the archive is saved by hand)
-            log("  lihtc: no archive and no cache, the published layer and counts are kept")
+        if k == "lihtc":
+            if not path.exists() and k not in refresh and not offline and published_lihtc():
+                srcs[k] = None   # a clean runner: the published LIHTC layer and counts are kept; a new release comes only through --refresh lihtc or --only lihtc (unit lihtc, reviewed by a person)
+                log("  lihtc: no cache, the published layer and counts are kept")
+            else:
+                srcs[k] = lihtc_source(k in refresh, offline)   # None: the eGIS layer is no newer than the published release, which is kept
             continue
         if k == "osm" and not path.exists() and k not in refresh and not offline and from_published(k):
             srcs[k] = from_published(k)   # a clean runner: keep the police layer as published (Overpass is refreshed by hand)
@@ -534,10 +619,12 @@ def layer(k, feats, notes, vintage, thru=None):
 
 
 def build_lihtc():
-    """Rebuild only the LIHTC layer and its three counts in the published files, from the archive saved by hand (cache/facilities/lihtcpub.zip): run it after
-    saving a new release. The other layers and counts keep their own data and vintages."""
+    """Rebuild only the LIHTC layer and its three counts in the published files, when HUD's eGIS layer holds a newer release than the published one (the
+    refresh unit lihtc runs it when the check hud_lihtc sees the layer change). The other layers and counts keep their own data and vintages."""
+    src = lihtc_source(refresh=True)
+    if src is None:
+        return 0
     M = Munis()
-    src = source("lihtc", refresh=True)
     feats, counts, notes = points({"hud": {"rows": []}, "lihtc": src, "usgs": {"rows": []}, "osm": {"rows": []}, "usac": {"rows": []}}, M)["lihtc"]
     path = OUT / FILES["lihtc"]
     path.write_text(json.dumps({**layer("lihtc", feats, notes, src["vintage"], src["placed_in_service_through"]), "built": date.today().isoformat()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -593,6 +680,6 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if "--only" in sys.argv:
         if sys.argv[sys.argv.index("--only") + 1:][:1] != ["lihtc"]:
-            raise SystemExit("facilities.py: --only takes lihtc (the layer built from the archive saved by hand)")
+            raise SystemExit("facilities.py: --only takes lihtc (the LIHTC layer and its counts alone)")
         raise SystemExit(build_lihtc())
     raise SystemExit(build(parse_refresh(sys.argv), "--check" in sys.argv))
