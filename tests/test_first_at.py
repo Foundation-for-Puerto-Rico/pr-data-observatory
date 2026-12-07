@@ -100,6 +100,10 @@ class Page(unittest.TestCase):
         text = re.sub(r"<[^>]+>", " ", self.page).replace("How to cite this page", "")
         self.assertNotRegex(text, r"(?i)this page|esta página")
 
+    def test_legend_labels_are_their_own_text(self):
+        # I18N.apply translates an element that mixes an inline tag with text as one unit: the label must sit in its own element
+        self.assertNotRegex(self.page, r'</i>[A-Za-z]')
+
     def test_the_inspiration_is_credited_and_not_copied(self):
         self.assertIn("Because Every Country Is the Best at Something", self.page)
         self.assertEqual(self.page.count("informationisbeautiful.net"), 1, "the idea is named once, in the sources")

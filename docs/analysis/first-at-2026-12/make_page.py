@@ -180,7 +180,7 @@ def build():
         i = hids.index(g)
         m, place = record[i]
         shapes.append(f'<a href="#m-{g}"><path class="fa-{THEME_OF[table[m]["file"]]}{" fa-top" if place == 1 else ""}" d="{d}"><title>{html.escape(names[g])}</title></path></a>')
-    legend = "".join(f'<li><i class="fa-{k}" aria-hidden="true"></i>{t(en, es)}</li>' for k, en, es, _ in THEMES)
+    legend = "".join(f'<li><i class="fa-{k}" aria-hidden="true"></i><span>{t(en, es)}</span></li>' for k, en, es, _ in THEMES)
     files_used = sorted({row["file"] for row in table} - {"_geo"})
     # a dataset title that names federal grant programs would put its Spanish under the Compliance hold (tests/test_held_for_review.py):
     # say what this page uses from it instead
