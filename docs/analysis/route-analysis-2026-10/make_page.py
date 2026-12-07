@@ -426,7 +426,7 @@ def main():
         "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, <i>Área de conocimiento: Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular</i>, Observatorio de Datos de PR, Corte 2026-10 (borrador).")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=41"></script>
+<script src="js/core/knowledge.js?v=45"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/route_analysis.js?v=8"></script>

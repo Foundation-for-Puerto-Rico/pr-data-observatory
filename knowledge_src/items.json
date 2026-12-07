@@ -172,6 +172,13 @@
       "kind": "analysis", "domains": ["infrastructure", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "Passengers arriving and leaving by air every month since 1990, for Puerto Rico and each airport; every route each year and where it goes; seats and how full the flights are; and freight and mail. From the airlines' reports to the US Bureau of Transportation Statistics.", "es": "Los pasajeros que llegan y salen en avión cada mes desde 1990, para Puerto Rico y cada aeropuerto; cada ruta de cada año y a dónde va; los asientos y cuán llenos van los vuelos; y la carga y el correo. De los informes de las aerolíneas al Negociado de Estadísticas de Transportación de EE. UU." },
       "datasets": ["air_travel", "air_routes"], "related": ["visitoreconomy", "tlinks"], "reviewer": []
+    },
+    {
+      "id": "firstat", "label": { "en": "Where each municipio stands out", "es": "Dónde se destaca cada municipio" }, "icon": "diversity_3", "page": "first-at.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Where each municipio stands out", "es": "Dónde se destaca cada municipio" },
+      "kind": "analysis", "domains": ["communities"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "For each of the 78 municipios, one measure where it ranks first in Puerto Rico, from coffee farms and bank deposits to the darkest night sky, or its best place where no first place is left. Counts are per resident, survey estimates count only when the lead beats the margin of error, and measures of harm are left out.", "es": "Para cada uno de los 78 municipios, una medida en la que ocupa el primer lugar de Puerto Rico, desde fincas de café y depósitos bancarios hasta el cielo nocturno más oscuro, o su mejor lugar donde no queda un primer lugar. Los conteos son por residente, los estimados de encuesta cuentan solo cuando la ventaja supera el margen de error, y se dejan fuera las medidas de daño." },
+      "datasets": ["municipios", "housing_series", "economy_series", "population_series", "agriculture_series"], "related": ["visitoreconomy", "women"], "reviewer": []
     }
   ]
 }
