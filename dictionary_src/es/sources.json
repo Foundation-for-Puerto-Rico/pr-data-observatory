@@ -922,5 +922,17 @@
    "used_for": "ddc2fe19",
    "terms_note": "34cfcfed"
   }
+ },
+ "cms_opioid_prescribing": {
+  "access": "La API de data.cms.gov (sin clave): las filas nacionales y las filas del estado y de los condados de Puerto Rico, cada año desde 2013. Solo conteos de recetas y de recetadores; ninguna persona.",
+  "cadence": "Una vez al año; un año llega cerca de 18 meses después de que termina (2024 llegó en junio de 2026). El observatorio renueva la serie cuando FPR recompila los datos (python opioid_prescribing.py --refresh).",
+  "used_for": "La parte de las recetas de la Parte D de Medicare que fueron opioides, la parte de esas que fueron de acción prolongada y el número de recetas de opioides, por municipio desde 2013 (opioid_prescribing_series.json), en la pestaña Análisis, los perfiles y la página Uso de sustancias del Área de conocimiento.",
+  "terms_note": "Las recetas se ubican por el código postal de quien receta, no donde vive el paciente. CMS omite los conteos de 1 a 10 recetas de opioides, y un segundo conteo cuando el primero podría deducirse de él.",
+  "_en": {
+   "access": "3bc8ae26",
+   "cadence": "2516b93c",
+   "used_for": "3636a868",
+   "terms_note": "eb93263c"
+  }
  }
 }

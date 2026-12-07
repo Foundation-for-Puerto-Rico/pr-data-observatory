@@ -6720,6 +6720,36 @@
    "note": "4 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 125, step 2; substance_deaths.py): the number of residents who died of a drug overdose and of an alcohol-induced cause in 2017 to 2021, and the deaths a year per 100,000, age-adjusted to the 2000 US standard population, with CDC's definitions. Counted from a file with one row for each person, which stays on the building machine: no count under 10, a second municipio withheld when one alone is under 10, no rate from fewer than 20 deaths. notes.by_year holds the island's deaths by year and by drug named (T40.1 to T40.6, T43.6) and by part of the alcohol-induced causes; notes.check compares the overdose deaths with CDC's provisional counts. Shown in the Analysis tab, the profiles and section 5 of the Knowledge Area page Substance use (docs/substance-deaths.md)."
   },
   {
+   "id": "opioid_prescribing_series",
+   "file": "opioid_prescribing_series.json",
+   "title": {
+    "en": "Opioid prescribing in Medicare Part D by municipio, 2013-2024: opioid share of prescriptions, long-acting share, opioid prescriptions (CMS)",
+    "es": "Recetas de opioides en la Parte D de Medicare por municipio, 2013-2024: parte de las recetas que son opioides, parte de acción prolongada, recetas de opioides (CMS)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2013,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "cms_opioid_prescribing"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "3 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 125, step 3; opioid_prescribing.py): CMS's opioid prescribing rate (opioid claims per 100 Part D claims), long-acting opioid rate (long-acting per 100 opioid claims) and opioid claims, as CMS publishes them, placed by the prescriber's ZIP code. CMS leaves out opioid claim counts of 1 to 10. notes.island holds Puerto Rico's figures by year and notes.national CMS's national rates. Shown in the Analysis tab, the profiles and section 6 of the Knowledge Area page Substance use (docs/opioid-prescribing.md)."
+  },
+  {
    "id": "turnout_series",
    "file": "turnout_series.json",
    "title": {

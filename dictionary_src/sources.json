@@ -4426,5 +4426,34 @@
    "date": "2026-12-04",
    "status": "link-works"
   }
+ },
+ "cms_opioid_prescribing": {
+  "id": "cms_opioid_prescribing",
+  "kind": "data",
+  "name": "CMS — Medicare Part D Opioid Prescribing Rates by Geography",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "url": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography",
+  "more_links": [
+   {
+    "label": "Data dictionary",
+    "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-data-dictionary"
+   },
+   {
+    "label": "Methodology",
+    "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-methodology-0"
+   }
+  ],
+  "licence": "US federal government data (public domain); CMS lists it as a free public use file",
+  "licence_class": "open",
+  "licence_url": "https://data.cms.gov/",
+  "credit": "Source: Centers for Medicare & Medicaid Services, Medicare Part D Opioid Prescribing Rates by Geography, downloaded December 2026",
+  "access": "The data.cms.gov API (no key): the national rows and the state and county rows of Puerto Rico, every year since 2013. Counts of claims and prescribers only; no person.",
+  "cadence": "Once a year; a year comes about 18 months after it ends (2024 came in June 2026). The observatory renews the series when FPR rebuilds the data (python opioid_prescribing.py --refresh).",
+  "used_for": "The share of Medicare Part D prescriptions that were opioids, the share of those that were long-acting, and the number of opioid prescriptions, by municipio since 2013 (opioid_prescribing_series.json), in the Analysis tab, the profiles and the Knowledge Area page Substance use.",
+  "terms_note": "Claims are placed by the prescriber's ZIP code, not where the patient lives. CMS leaves out opioid claim counts of 1 to 10, and a second count when the first could be worked out from it.",
+  "verified": {
+   "date": "2026-12-06",
+   "status": "link-works"
+  }
  }
 }

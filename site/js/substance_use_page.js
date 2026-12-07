@@ -4,7 +4,8 @@
      2 the drugs named on those deaths,
      3 the share of adults who drink, binge drink, drink heavily, vape and smoke, beside the median state,
      4 the share of high school students who drink, binge drink, vape and use tobacco, beside the United States.
-   Section 5, the deaths by municipio from the death records, is js/substance_deaths.js, loaded after the page. */
+   Section 5, the deaths by municipio from the death records, is js/substance_deaths.js, and section 6, opioid prescribing in Medicare Part D,
+   is js/opioid_prescribing.js; both load after the page. */
 (function (root) {
   'use strict';
   const doc = root.document, $ = (s) => doc.querySelector(s);
@@ -35,8 +36,8 @@
   }
   root.SubstanceUsePage = { best, firstIndex, peakIndex, ageLabel, niceTop };
   if (!doc || !$('#suTrend')) return;
-  // Section 5 loads once the page is ready (routes.json "deferred"), in this order (substance_deaths.js needs health_deaths.js); raise a ?v= here when its file changes.
-  root.addEventListener('load', () => ['health_deaths.js?v=3', 'substance_deaths.js?v=1'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
+  // Sections 5 and 6 load once the page is ready (routes.json "deferred"), in this order (both need health_deaths.js); raise a ?v= here when a file changes.
+  root.addEventListener('load', () => ['health_deaths.js?v=3', 'substance_deaths.js?v=1', 'opioid_prescribing.js?v=1'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
 
   let D, S = { view: 'n', habit: 'binge' };
   fetchJson('data/substance_use.json').then((d) => {

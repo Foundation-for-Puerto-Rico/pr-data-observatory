@@ -15184,6 +15184,134 @@
   "priority": 2
  },
  {
+  "id": "opioid",
+  "term": "Opioid",
+  "term_es": "Opioide",
+  "plain": "A drug that acts on the opioid receptors of nerve cells and dulls pain. It includes pain medicines sold by prescription, such as oxycodone, hydrocodone, codeine, morphine and prescribed fentanyl, and illegal drugs such as heroin and illegally made fentanyl.",
+  "plain_es": "Una droga que actúa sobre los receptores opioides de las células nerviosas y reduce el dolor. Incluye analgésicos que se venden con receta, como la oxicodona, la hidrocodona, la codeína, la morfina y el fentanilo recetado, y drogas ilegales como la heroína y el fentanilo hecho ilegalmente.",
+  "source": {
+   "name": "CDC, Overdose Prevention, Commonly Used Terms",
+   "url": "https://www.cdc.gov/overdose-prevention/glossary/index.html",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "opioids",
+    "opioid"
+   ],
+   "es": [
+    "opioides",
+    "opioide"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 3
+ },
+ {
+  "id": "long-acting-opioid",
+  "term": "Long-acting opioid",
+  "term_es": "Opioide de acción prolongada",
+  "plain": "An opioid made to work over many hours, taken on a schedule rather than when pain comes: methadone, fentanyl patches and extended-release forms of oxycodone, hydromorphone, hydrocodone and morphine. CDC advises against starting pain treatment with them.",
+  "plain_es": "Un opioide hecho para actuar durante muchas horas, que se toma en horario fijo y no cuando llega el dolor: la metadona, los parches de fentanilo y las formas de liberación prolongada de la oxicodona, la hidromorfona, la hidrocodona y la morfina. Los CDC recomiendan no comenzar un tratamiento del dolor con ellos.",
+  "source": {
+   "name": "CDC, Clinical Practice Guideline for Prescribing Opioids for Pain, United States, 2022 (MMWR Recommendations and Reports 71(3))",
+   "url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "long-acting opioids",
+    "long-acting opioid",
+    "long-acting"
+   ],
+   "es": [
+    "opioides de acción prolongada",
+    "opioide de acción prolongada",
+    "de acción prolongada"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "medicare-part-d",
+  "term": "Medicare Part D",
+  "term_es": "Parte D de Medicare",
+  "plain": "Medicare's prescription drug coverage. It is optional, and private insurance companies approved by Medicare offer it to everyone with Medicare.",
+  "plain_es": "La cobertura de medicamentos recetados de Medicare. Es opcional, y la ofrecen a todas las personas con Medicare compañías de seguros privadas aprobadas por Medicare.",
+  "source": {
+   "name": "Medicare.gov, What's Medicare drug coverage (Part D)?",
+   "url": "https://www.medicare.gov/health-drug-plans/part-d",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "Medicare Part D",
+    "Part D"
+   ],
+   "es": [
+    "Parte D de Medicare",
+    "Parte D"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "opioid-prescribing-rate",
+  "term": "Opioid prescribing rate",
+  "term_es": "Tasa de recetas de opioides",
+  "plain": "CMS's measure: the opioid prescriptions filled under Medicare Part D (originals and refills) divided by all the Part D prescriptions filled, times 100. It is a share of prescriptions, not of people.",
+  "plain_es": "La medida de CMS: las recetas de opioides despachadas bajo la Parte D de Medicare (originales y repeticiones) divididas entre todas las recetas de la Parte D despachadas, por 100. Es una parte de las recetas, no de las personas.",
+  "source": {
+   "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography, Data Dictionary",
+   "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-data-dictionary",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "opioid prescribing rate",
+    "opioid prescribing rates"
+   ],
+   "es": [
+    "tasa de recetas de opioides",
+    "tasas de recetas de opioides"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "claim-medicare-part-d",
+  "term": "Claim (Medicare Part D)",
+  "term_es": "Reclamación (Parte D de Medicare)",
+  "plain": "A prescription filled under Medicare Part D and billed to the plan, the first fill or a refill. CMS counts opioid prescriptions as claims: one person can have many.",
+  "plain_es": "Una receta despachada bajo la Parte D de Medicare y facturada al plan, la primera vez o una repetición. CMS cuenta las recetas de opioides como reclamaciones: una persona puede tener muchas.",
+  "source": {
+   "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography, Data Dictionary",
+   "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-data-dictionary",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "opioid claims",
+    "opioid claim",
+    "Part D claims"
+   ],
+   "es": [
+    "reclamaciones de opioides",
+    "reclamaciones de la Parte D"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
   "id": "cdc-s-estimate",
   "term": "CDC's estimate",
   "term_es": "Estimado de los CDC",

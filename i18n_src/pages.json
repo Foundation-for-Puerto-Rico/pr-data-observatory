@@ -1336,6 +1336,7 @@
         "substance_use_page.js",
         "health_deaths.js",
         "substance_deaths.js",
+        "opioid_prescribing.js",
         "chatboot.js"
       ],
       "pick": [
@@ -2402,6 +2403,26 @@
     },
     {
       "file": "substance_deaths_series.json",
+      "paths": [
+        "vars[].group"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "opioid_prescribing_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "opioid_prescribing_series.json",
       "paths": [
         "vars[].group"
       ],
