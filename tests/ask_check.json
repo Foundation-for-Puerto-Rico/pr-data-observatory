@@ -42,7 +42,7 @@
     { "q": "universidades en Mayagüez", "lang": "es", "cat": ["place"], "need": [["he_inst", "he_enroll", "bachelors_pct"]], "place": "Mayagüez" },
     { "q": "mortalidad infantil", "lang": "es", "cat": ["nodata"], "op": ["nodata"], "text": true, "note": "m[aá]s cercano|nearest" },
     { "q": "ver cuántos residentes viven cerca de una parada", "lang": "es", "cat": ["vague"], "need": [["@TRANSIT"]] },
-    { "q": "consumo de drogas", "lang": "es", "cat": ["proxy", "sensitive"], "need": [["@TREAT", "@CRIME"]] },
+    { "q": "consumo de drogas", "lang": "es", "cat": ["proxy", "sensitive"], "need": [["@TREAT", "@CRIME", "deaths_overdose_rate", "deaths_overdose"]] },
     { "q": "beneficiarios de Medicare", "lang": "es", "cat": ["oneword"], "need": [["medicare_benes", "medicare_ma_pct"]] },
     { "q": "pobresa extrema", "lang": "es", "cat": ["typo"], "need": [["@POV"]] },
     { "q": "desempleo juvenil en carolina", "lang": "es", "cat": ["place"], "need": [["@UNEMP", "acs_age18to24_pct"]], "place": "Carolina" },
