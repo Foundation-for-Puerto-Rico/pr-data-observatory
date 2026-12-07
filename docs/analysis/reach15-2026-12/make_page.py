@@ -76,7 +76,7 @@ def build():
     ati_trips = next((n for o, _, n in D["operators"] if o == "ati"), 0)
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 70   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 71   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "directions_bus", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "warning", "timer"})
 
     systems_en = f"ATI (AMA buses, Tren Urbano and the Cataño ferry: {ati_trips} trips in the window)"
@@ -144,7 +144,7 @@ def build():
 
   <section class="hero" id="now">
     <div class="eyebrow">{t("Knowledge Area · Infrastructure", "Área de conocimiento · Infraestructura")}</div>
-    <h1>{t("The same point, 15 minutes, six ways to get around", "El mismo punto, 15 minutos, seis maneras de moverse")}</h1>
+    <h1>{t("How far you can go in 15 minutes by mode of transport", "Hasta dónde puedes llegar en 15 minutos según el medio de transporte")}</h1>
     <p class="lede">{t("Select a point in the San Juan metro area. The chart shows the square kilometers of streets reached in 15 minutes on a typical weekday at 5:00 p.m., and how many times that is what walking reaches. The map draws each area as it grows, from the smallest to the largest.", "Seleccione un punto en el área metropolitana de San Juan. La gráfica muestra los kilómetros cuadrados de calles que se alcanzan en 15 minutos un día laborable típico a las 5:00 p. m., y cuántas veces es eso lo que se alcanza a pie. El mapa dibuja cada área mientras crece, de la más pequeña a la más grande.")}</p>
     <div class="note caution"><b>{t("Estimates borrowed from Vienna.", "Estimados tomados de Viena.")}</b> {t("No Puerto Rico source was found for the speed of a bicycle or an e-scooter, or for how much rush hour slows a car. Those three use the values of the Vienna map that inspired this page: bicycle 14.5 km/h, e-scooter 12 km/h, and a car at 0.55 of its free-flow speed. They are marked with an asterisk and a striped bar. Read them as estimates, not as measurements of San Juan.", "No se encontró una fuente de Puerto Rico para la velocidad de una bicicleta o un e-scooter, ni para cuánto la hora pico frena un carro. Esas tres usan los valores del mapa de Viena que inspiró esta página: bicicleta 14.5 km/h, e-scooter 12 km/h y un carro a 0.55 de su velocidad libre. Llevan un asterisco y una barra a rayas. Léalas como estimados, no como mediciones de San Juan.")}</div>
   </section>
