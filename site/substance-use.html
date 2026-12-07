@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knowledge Area · Substance use</title>
-<meta name="description" content="Drug overdose deaths in Puerto Rico by month, drug and municipio, alcohol-induced deaths by municipio, opioid prescriptions in Medicare by municipio, and how many adults and high school students drink, vape and smoke.">
+<meta name="description" content="Drug overdose deaths in Puerto Rico by month, drug and municipio, alcohol-induced deaths by municipio, opioid prescriptions in Medicare by municipio, places that offer substance use treatment, and how many adults and high school students drink, vape and smoke.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,bolt,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,groups,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,local_bar,luggage,map,medication,menu_book,monitor_heart,open_in_new,park,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_downward,arrow_upward,bolt,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,groups,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,local_bar,local_hospital,luggage,map,medication,menu_book,monitor_heart,open_in_new,park,payments,price_change,remove,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/substance_use.css?v=2">
+<link rel="stylesheet" href="css/substance_use.css?v=3">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=65" data-page="substanceuse"></script>
+<script src="js/i18n.js?v=66" data-page="substanceuse"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -39,7 +39,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="substanceuse"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#deaths">Overdose deaths</a><a href="#drugs">Which drugs</a><a href="#adults">Adults</a><a href="#youth">Students</a><a href="#municipios">By municipio</a><a href="#prescribing">Prescriptions</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+  <a href="#deaths">Overdose deaths</a><a href="#drugs">Which drugs</a><a href="#adults">Adults</a><a href="#youth">Students</a><a href="#municipios">By municipio</a><a href="#prescribing">Prescriptions</a><a href="#treatment">Treatment</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -113,6 +113,17 @@
     <details class="hc-more"><summary>See the 78 municipios as a table</summary><div class="card pm-tablebox" id="opTable" data-t="skip"></div></details>
   </section>
 
+  <section class="block" id="treatment">
+    <h2><span class="ms-icon" aria-hidden="true">local_hospital</span>7 · Places that offer treatment, 2024</h2>
+    <p class="pm-p">The places that offer treatment for substance use in each municipio, counted from SAMHSA's National Directories of 2025, which list the facilities that answered its 2024 survey. 70 places offer it: 28 treat substance use only and 42 also treat mental health. They are in 29 of the 78 municipios; the other 49 have none, and 40% of Puerto Rico's residents (1,276,000 people in 2025) live in them.</p>
+    <div class="pm-controls" id="tpControls" data-t="skip"></div>
+    <p class="pm-p" id="tpRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="tpMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="tpLegend" data-t="skip"></p>
+    <p class="pm-small"><a href="index.html#e=bh_all.f">Open the treatment facilities on the main map</a></p>
+    <details class="hc-more"><summary>See the 78 municipios as a table</summary><div class="card pm-tablebox" id="tpTable" data-t="skip"></div></details>
+  </section>
+
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>Limits</h2>
     <div class="note"><b>Where a death is counted.</b> CDC counts an overdose death where it happened, not where the person lived. Its count for the United States leaves out the deaths in Puerto Rico.</div>
@@ -123,6 +134,7 @@
     <div class="note"><b>The death records.</b> The Registro Demográfico calls its file preliminary: a death can be registered late. The public file was last updated in January 2023, so 2022 is not used. When one municipio alone is under 10 deaths, a second one is withheld too, so that Puerto Rico's total does not give the small count away. The rates are not smoothed: in a small municipio a few deaths more or less move the rate.</div>
     <div class="note"><b>Where a prescription is counted.</b> CMS places a prescription in the municipio of the prescriber's office, not where the patient lives, so a municipio with large hospitals or many doctors' offices fills prescriptions for people from other municipios. Only people with Medicare drug coverage are counted.</div>
     <div class="note"><b>What counts as an opioid.</b> CMS takes the list of opioids from its Part D Overutilization Monitoring System, and the list can change from year to year. A prescription says nothing about whether the care was right: cancer, palliative and end-of-life care can call for opioids. CMS leaves out a municipio with 1 to 10 opioid prescriptions in a year.</div>
+    <div class="note"><b>Treatment places.</b> The directories list only the facilities that answered SAMHSA's 2024 survey and agreed to be listed. Most doctors who treat substance use in their own offices, such as those who prescribe buprenorphine, are not in them, and a place that opened or closed after the survey is not counted. A place is counted where it is, not where the people it treats live. The count says how many places there are, not how many people they can take.</div>
   </section>
 
   <section class="block" id="method">
@@ -131,7 +143,8 @@
     <div class="note"><b>Adults.</b> CDC's published shares for Puerto Rico, weighted to the adult population, with the median of the states CDC publishes beside them. The latest year is shown by sex and age where CDC gives it.</div>
     <div class="note"><b>Deaths by municipio.</b> Residents who died in 2017 to 2021 whose underlying cause is a drug overdose (the codes above) or an alcohol-induced cause (ICD-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15), as CDC's National Center for Health Statistics defines them. A death with no municipio counts for Puerto Rico only. The rate divides the deaths of each age group by the Census Bureau's residents of that group over the same five years and weights the result by the 2000 US standard population, so that municipios with older and younger residents can be compared.</div>
     <div class="note"><b>Opioid prescriptions.</b> CMS's opioid prescribing rate: the opioid prescriptions filled under Medicare Part D, originals and refills, divided by all the Part D prescriptions filled, times 100. The long-acting share divides the long-acting opioid prescriptions by all the opioid prescriptions. The figures are CMS's, as published; a figure CMS left out stays empty.</div>
-    <div class="note"><b>More detail.</b> The code is substance_use.py, substance_deaths.py, opioid_prescribing.py, js/substance_use_page.js, js/substance_deaths.js and js/opioid_prescribing.js in the project repository, and the data files have entries in the data dictionary (search for 'substance use', 'overdose' and 'opioid').</div>
+    <div class="note"><b>Treatment places.</b> A place that offers substance use treatment is a facility in the directory of drug and alcohol use treatment, or in the directory of mental health treatment with substance use treatment in its type of care. A facility listed in both directories counts once. Each one is counted in the municipio of the city in its listing.</div>
+    <div class="note"><b>More detail.</b> The code is substance_use.py, substance_deaths.py, opioid_prescribing.py, community_assets.py, js/substance_use_page.js, js/substance_deaths.js, js/opioid_prescribing.js and js/treatment_places.js in the project repository, and the data files have entries in the data dictionary (search for 'substance use', 'overdose', 'opioid' and 'treatment').</div>
   </section>
 
   <section class="block" id="sources">
@@ -141,15 +154,16 @@
     <div class="note"><b>Students.</b> CDC, U.S. Chronic Disease Indicators (data.cdc.gov, hksd-2xuw), from the Youth Risk Behavior Survey. Public domain.</div>
     <div class="note"><b>Deaths by municipio.</b> Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), file of January 2023. CC BY. Counted by the PR Data Observatory: no record of a person is published.</div>
     <div class="note"><b>Opioid prescriptions.</b> Centers for Medicare &amp; Medicaid Services, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), state, county and national rows. US federal government data, in the public domain.</div>
+    <div class="note"><b>Treatment places.</b> Substance Abuse and Mental Health Services Administration (SAMHSA), 2025 National Directories of Drug and Alcohol Use and of Mental Health Treatment Facilities, from the 2024 National Substance Use and Mental Health Services Survey (N-SUMHSS). Public domain (SAMHSA's Public Domain Notice).</div>
     <div class="note"><b>Residents.</b> US Census Bureau, Population Estimates Program, state totals and residents by age for the municipios. Public domain.</div>
-    <div class="note"><b>Data files.</b> data/substance_use.json (substance_use.py), data/substance_deaths_series.json (substance_deaths.py) and data/opioid_prescribing_series.json (opioid_prescribing.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to June 2026. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS; Registro Demográfico de Puerto Rico; CMS.</div>
+    <div class="note"><b>Data files.</b> data/substance_use.json (substance_use.py), data/substance_deaths_series.json (substance_deaths.py), data/opioid_prescribing_series.json (opioid_prescribing.py) and data/community_series.json (community_assets.py; the treatment places).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to June 2026. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS; Registro Demográfico de Puerto Rico; CMS; SAMHSA.</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=44"></script>
+<script src="js/core/knowledge.js?v=45"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
-<script src="js/substance_use_page.js?v=3"></script>
+<script src="js/substance_use_page.js?v=4"></script>
 <script src="js/chatboot.js?v=77"></script>
 </body>
 </html>
