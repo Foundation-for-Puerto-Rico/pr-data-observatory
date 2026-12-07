@@ -85,6 +85,7 @@ JS = [
     ("{label}: {value} ({share} of the total)", "{label}: {value} ({share} del total)"),
     ("{fn}: {value}, by agency. Select “All functions” to go back.", "{fn}: {value}, por agencia. Seleccione «Todas las funciones» para regresar."),
     ("{col}: {value}, by function. Select a function to see its agencies.", "{col}: {value}, por función. Seleccione una función para ver sus agencias."),
+    ("{v} a day per resident", "{v} al día por residente"),
     ("Total", "Total"), ("Agency", "Agencia"), ("Function", "Función"), ("Dollars", "Dólares"), ("Share", "Proporción"),
     ("{fn} by agency, {col}", "{fn} por agencia, {col}"), ("By function, {col}", "Por función, {col}"),
     ("No fiscal year has both an approved and a spent column yet.", "Todavía ningún año fiscal tiene una columna de aprobado y una de gastado."),
