@@ -13818,6 +13818,3214 @@
     }
    },
    "read": "2026-12-05"
+  },
+  {
+   "id": "hd_deaths_pr_2024",
+   "topic": "health",
+   "label": {
+    "en": "Heart disease deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por enfermedades del corazón, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.hd_deaths",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 197.2,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 197.2,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2022 to 2024: 197.2 deaths from heart disease a year per 100,000 adults aged 35 and over, age-adjusted (CDC labels the window 2023).",
+    "es": "Puerto Rico, 2022 a 2024: 197.2 muertes por enfermedades del corazón al año por cada 100,000 adultos de 35 años o más, ajustadas por edad (CDC rotula la ventana 2023)."
+   },
+   "source": {
+    "name": "CDC, Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, dataset mri7-5jtw",
+    "url": "https://data.cdc.gov/resource/mri7-5jtw.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Overall%27+and+stratification2%3D%27Overall%27+and+geographiclevel%3D%27State%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and geographiclevel='State'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and geographiclevel='State'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hd_deaths_ponce_2020",
+   "topic": "health",
+   "label": {
+    "en": "Heart disease deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por enfermedades del corazón, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.hd_deaths",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 273.2,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 273.2,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2018 to 2020: 273.2 deaths from heart disease a year per 100,000 adults aged 35 and over, age-adjusted (CDC labels the window 2019). CDC's rate for a county is spatially smoothed.",
+    "es": "Ponce, 2018 a 2020: 273.2 muertes por enfermedades del corazón al año por cada 100,000 adultos de 35 años o más, ajustadas por edad (CDC rotula la ventana 2019). La tasa de CDC para un condado está suavizada espacialmente."
+   },
+   "source": {
+    "name": "CDC, Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, dataset jiwm-ppbh",
+    "url": "https://data.cdc.gov/resource/jiwm-ppbh.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Overall%27+and+stratification2%3D%27Overall%27+and+locationid%3D%2772113%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and locationid='72113'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and locationid='72113'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hd_deaths_m_pr_2023",
+   "topic": "health",
+   "label": {
+    "en": "Heart disease deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por enfermedades del corazón, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.hd_deaths_m",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 259.1,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 259.1,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2021 to 2023: 259.1 deaths from heart disease a year per 100,000 men aged 35 and over, age-adjusted (CDC labels the window 2022).",
+    "es": "Puerto Rico, 2021 a 2023: 259.1 muertes por enfermedades del corazón al año por cada 100,000 hombres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2022)."
+   },
+   "source": {
+    "name": "CDC, Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, dataset th8y-thx5",
+    "url": "https://data.cdc.gov/resource/th8y-thx5.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Male%27+and+stratification2%3D%27Overall%27+and+geographiclevel%3D%27State%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Male' and stratification2='Overall' and geographiclevel='State'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Male' and stratification2='Overall' and geographiclevel='State'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hd_deaths_m_sanjuan_2024",
+   "topic": "health",
+   "label": {
+    "en": "Heart disease deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por enfermedades del corazón, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.hd_deaths_m",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 248.8,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 248.8,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2022 to 2024: 248.8 deaths from heart disease a year per 100,000 men aged 35 and over, age-adjusted (CDC labels the window 2023). CDC's rate for a county is spatially smoothed.",
+    "es": "San Juan, 2022 a 2024: 248.8 muertes por enfermedades del corazón al año por cada 100,000 hombres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2023). La tasa de CDC para un condado está suavizada espacialmente."
+   },
+   "source": {
+    "name": "CDC, Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, dataset mri7-5jtw",
+    "url": "https://data.cdc.gov/resource/mri7-5jtw.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Male%27+and+stratification2%3D%27Overall%27+and+locationid%3D%2772127%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Male' and stratification2='Overall' and locationid='72127'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Male' and stratification2='Overall' and locationid='72127'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hd_deaths_f_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Heart disease deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por enfermedades del corazón, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.hd_deaths_f",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 148.8,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 148.8,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2019 to 2021: 148.8 deaths from heart disease a year per 100,000 women aged 35 and over, age-adjusted (CDC labels the window 2020).",
+    "es": "Puerto Rico, 2019 a 2021: 148.8 muertes por enfermedades del corazón al año por cada 100,000 mujeres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2020)."
+   },
+   "source": {
+    "name": "CDC, Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, dataset 55yu-xksw",
+    "url": "https://data.cdc.gov/resource/55yu-xksw.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Female%27+and+stratification2%3D%27Overall%27+and+geographiclevel%3D%27State%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Female' and stratification2='Overall' and geographiclevel='State'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Female' and stratification2='Overall' and geographiclevel='State'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hd_deaths_f_mayaguez_2024",
+   "topic": "health",
+   "label": {
+    "en": "Heart disease deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por enfermedades del corazón, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.hd_deaths_f",
+   "place": "Mayagüez",
+   "year": 2024,
+   "value": 186.1,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 186.1,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez, 2022 to 2024: 186.1 deaths from heart disease a year per 100,000 women aged 35 and over, age-adjusted (CDC labels the window 2023). CDC's rate for a county is spatially smoothed.",
+    "es": "Mayagüez, 2022 a 2024: 186.1 muertes por enfermedades del corazón al año por cada 100,000 mujeres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2023). La tasa de CDC para un condado está suavizada espacialmente."
+   },
+   "source": {
+    "name": "CDC, Heart Disease Mortality Data Among US Adults (35+) by State/Territory and County, dataset mri7-5jtw",
+    "url": "https://data.cdc.gov/resource/mri7-5jtw.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Female%27+and+stratification2%3D%27Overall%27+and+locationid%3D%2772097%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Female' and stratification2='Overall' and locationid='72097'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Female' and stratification2='Overall' and locationid='72097'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "stroke_deaths_pr_2024",
+   "topic": "health",
+   "label": {
+    "en": "Stroke deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por derrame cerebral, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.stroke_deaths",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 39.8,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 39.8,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2022 to 2024: 39.8 deaths from stroke a year per 100,000 adults aged 35 and over, age-adjusted (CDC labels the window 2023).",
+    "es": "Puerto Rico, 2022 a 2024: 39.8 muertes por derrame cerebral al año por cada 100,000 adultos de 35 años o más, ajustadas por edad (CDC rotula la ventana 2023)."
+   },
+   "source": {
+    "name": "CDC, Stroke Mortality Data Among US Adults (35+) by State/Territory and County, dataset y5ii-knwc",
+    "url": "https://data.cdc.gov/resource/y5ii-knwc.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Overall%27+and+stratification2%3D%27Overall%27+and+geographiclevel%3D%27State%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and geographiclevel='State'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and geographiclevel='State'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "stroke_deaths_caguas_2020",
+   "topic": "health",
+   "label": {
+    "en": "Stroke deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por derrame cerebral, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.stroke_deaths",
+   "place": "Caguas",
+   "year": 2020,
+   "value": 43,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 43,
+   "ok": true,
+   "says": {
+    "en": "Caguas, 2018 to 2020: 43.0 deaths from stroke a year per 100,000 adults aged 35 and over, age-adjusted (CDC labels the window 2019). CDC's rate for a county is spatially smoothed.",
+    "es": "Caguas, 2018 a 2020: 43.0 muertes por derrame cerebral al año por cada 100,000 adultos de 35 años o más, ajustadas por edad (CDC rotula la ventana 2019). La tasa de CDC para un condado está suavizada espacialmente."
+   },
+   "source": {
+    "name": "CDC, Stroke Mortality Data Among US Adults (35+) by State/Territory and County, dataset g5fg-bgtw",
+    "url": "https://data.cdc.gov/resource/g5fg-bgtw.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Overall%27+and+stratification2%3D%27Overall%27+and+locationid%3D%2772025%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and locationid='72025'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Overall' and stratification2='Overall' and locationid='72025'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "stroke_deaths_m_pr_2023",
+   "topic": "health",
+   "label": {
+    "en": "Stroke deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por derrame cerebral, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.stroke_deaths_m",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 49.6,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 49.6,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2021 to 2023: 49.6 deaths from stroke a year per 100,000 men aged 35 and over, age-adjusted (CDC labels the window 2022).",
+    "es": "Puerto Rico, 2021 a 2023: 49.6 muertes por derrame cerebral al año por cada 100,000 hombres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2022)."
+   },
+   "source": {
+    "name": "CDC, Stroke Mortality Data Among US Adults (35+) by State/Territory and County, dataset cpdh-8cna",
+    "url": "https://data.cdc.gov/resource/cpdh-8cna.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Male%27+and+stratification2%3D%27Overall%27+and+geographiclevel%3D%27State%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Male' and stratification2='Overall' and geographiclevel='State'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Male' and stratification2='Overall' and geographiclevel='State'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "stroke_deaths_m_bayamon_2024",
+   "topic": "health",
+   "label": {
+    "en": "Stroke deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por derrame cerebral, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.stroke_deaths_m",
+   "place": "Bayamón",
+   "year": 2024,
+   "value": 50.2,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 50.2,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2022 to 2024: 50.2 deaths from stroke a year per 100,000 men aged 35 and over, age-adjusted (CDC labels the window 2023). CDC's rate for a county is spatially smoothed.",
+    "es": "Bayamón, 2022 a 2024: 50.2 muertes por derrame cerebral al año por cada 100,000 hombres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2023). La tasa de CDC para un condado está suavizada espacialmente."
+   },
+   "source": {
+    "name": "CDC, Stroke Mortality Data Among US Adults (35+) by State/Territory and County, dataset y5ii-knwc",
+    "url": "https://data.cdc.gov/resource/y5ii-knwc.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Male%27+and+stratification2%3D%27Overall%27+and+locationid%3D%2772021%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Male' and stratification2='Overall' and locationid='72021'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Male' and stratification2='Overall' and locationid='72021'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "stroke_deaths_f_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Stroke deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por derrame cerebral, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.stroke_deaths_f",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 38,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 38,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2019 to 2021: 38.0 deaths from stroke a year per 100,000 women aged 35 and over, age-adjusted (CDC labels the window 2020).",
+    "es": "Puerto Rico, 2019 a 2021: 38.0 muertes por derrame cerebral al año por cada 100,000 mujeres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2020)."
+   },
+   "source": {
+    "name": "CDC, Stroke Mortality Data Among US Adults (35+) by State/Territory and County, dataset vutr-sfkh",
+    "url": "https://data.cdc.gov/resource/vutr-sfkh.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Female%27+and+stratification2%3D%27Overall%27+and+geographiclevel%3D%27State%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Female' and stratification2='Overall' and geographiclevel='State'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Female' and stratification2='Overall' and geographiclevel='State'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "stroke_deaths_f_sanjuan_2024",
+   "topic": "health",
+   "label": {
+    "en": "Stroke deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
+    "es": "Muertes por derrame cerebral, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+   },
+   "doc": "heart_stroke.stroke_deaths_f",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 32.3,
+   "tol": null,
+   "unit": "per 100,000",
+   "published": 32.3,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2022 to 2024: 32.3 deaths from stroke a year per 100,000 women aged 35 and over, age-adjusted (CDC labels the window 2023). CDC's rate for a county is spatially smoothed.",
+    "es": "San Juan, 2022 a 2024: 32.3 muertes por derrame cerebral al año por cada 100,000 mujeres de 35 años o más, ajustadas por edad (CDC rotula la ventana 2023). La tasa de CDC para un condado está suavizada espacialmente."
+   },
+   "source": {
+    "name": "CDC, Stroke Mortality Data Among US Adults (35+) by State/Territory and County, dataset y5ii-knwc",
+    "url": "https://data.cdc.gov/resource/y5ii-knwc.json?%24where=locationabbr%3D%27PR%27+and+stratification1%3D%27Female%27+and+stratification2%3D%27Overall%27+and+locationid%3D%2772127%27",
+    "where": {
+     "en": "data_value where locationabbr='PR' and stratification1='Female' and stratification2='Overall' and locationid='72127'",
+     "es": "data_value donde locationabbr='PR' and stratification1='Female' and stratification2='Overall' and locationid='72127'"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "medicare_benes_pr_2024",
+   "topic": "health",
+   "label": {
+    "en": "People enrolled in Medicare",
+    "es": "Personas inscritas en Medicare"
+   },
+   "doc": "health.medicare_benes",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 771933,
+   "tol": null,
+   "unit": "",
+   "published": 771933,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2024: 771,933 people enrolled in Medicare (TOT_BENES, the average of the year's months).",
+    "es": "Puerto Rico, 2024: 771,933 personas inscritas en Medicare (TOT_BENES, el promedio de los meses del año)."
+   },
+   "source": {
+    "name": "CMS, Medicare Monthly Enrollment (data.cms.gov), yearly rows (MONTH = Year)",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BYEAR%5D=2024&filter%5BMONTH%5D=Year&filter%5BBENE_STATE_ABRVTN%5D=PR&filter%5BBENE_GEO_LVL%5D=State",
+    "where": {
+     "en": "YEAR 2024, MONTH Year, BENE_GEO_LVL State, BENE_STATE_ABRVTN PR, TOT_BENES",
+     "es": "YEAR 2024, MONTH Year, BENE_GEO_LVL State, BENE_STATE_ABRVTN PR, TOT_BENES"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "medicare_benes_arecibo_2019",
+   "topic": "health",
+   "label": {
+    "en": "People enrolled in Medicare",
+    "es": "Personas inscritas en Medicare"
+   },
+   "doc": "health.medicare_benes",
+   "place": "Arecibo",
+   "year": 2019,
+   "value": 23377,
+   "tol": null,
+   "unit": "",
+   "published": 23377,
+   "ok": true,
+   "says": {
+    "en": "Arecibo, 2019: 23,377 people enrolled in Medicare (TOT_BENES, the average of the year's months).",
+    "es": "Arecibo, 2019: 23,377 personas inscritas en Medicare (TOT_BENES, el promedio de los meses del año)."
+   },
+   "source": {
+    "name": "CMS, Medicare Monthly Enrollment (data.cms.gov), yearly rows (MONTH = Year)",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BYEAR%5D=2019&filter%5BMONTH%5D=Year&filter%5BBENE_STATE_ABRVTN%5D=PR&filter%5BBENE_GEO_LVL%5D=County&filter%5BBENE_FIPS_CD%5D=72013",
+    "where": {
+     "en": "YEAR 2019, MONTH Year, BENE_FIPS_CD 72013, TOT_BENES",
+     "es": "YEAR 2019, MONTH Year, BENE_FIPS_CD 72013, TOT_BENES"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "medicare_ma_pct_pr_2016",
+   "topic": "health",
+   "label": {
+    "en": "Medicare Advantage and other plans, % of people with Medicare",
+    "es": "Medicare Advantage y otros planes, % de las personas con Medicare"
+   },
+   "doc": "health.medicare_ma_pct",
+   "place": "Puerto Rico",
+   "year": 2016,
+   "value": 76.02,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 76.02,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2016: 567,328 of 746,267 people enrolled in Medicare are in Medicare Advantage or another health plan (MA_AND_OTH_BENES / TOT_BENES), 76.022%. CMS gives the counts; the share is worked out from them.",
+    "es": "Puerto Rico, 2016: 567,328 de 746,267 personas inscritas en Medicare están en Medicare Advantage u otro plan de salud (MA_AND_OTH_BENES / TOT_BENES), 76.022%. CMS da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, Medicare Monthly Enrollment (data.cms.gov), yearly rows (MONTH = Year)",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BYEAR%5D=2016&filter%5BMONTH%5D=Year&filter%5BBENE_STATE_ABRVTN%5D=PR&filter%5BBENE_GEO_LVL%5D=State",
+    "where": {
+     "en": "YEAR 2016, MONTH Year, BENE_GEO_LVL State, BENE_STATE_ABRVTN PR, MA_AND_OTH_BENES and TOT_BENES",
+     "es": "YEAR 2016, MONTH Year, BENE_GEO_LVL State, BENE_STATE_ABRVTN PR, MA_AND_OTH_BENES y TOT_BENES"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "medicare_ma_pct_guaynabo_2024",
+   "topic": "health",
+   "label": {
+    "en": "Medicare Advantage and other plans, % of people with Medicare",
+    "es": "Medicare Advantage y otros planes, % de las personas con Medicare"
+   },
+   "doc": "health.medicare_ma_pct",
+   "place": "Guaynabo",
+   "year": 2024,
+   "value": 77.1,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 77.1,
+   "ok": true,
+   "says": {
+    "en": "Guaynabo, 2024: 15,053 of 19,524 people enrolled in Medicare are in Medicare Advantage or another health plan (MA_AND_OTH_BENES / TOT_BENES), 77.100%. CMS gives the counts; the share is worked out from them.",
+    "es": "Guaynabo, 2024: 15,053 de 19,524 personas inscritas en Medicare están en Medicare Advantage u otro plan de salud (MA_AND_OTH_BENES / TOT_BENES), 77.100%. CMS da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, Medicare Monthly Enrollment (data.cms.gov), yearly rows (MONTH = Year)",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BYEAR%5D=2024&filter%5BMONTH%5D=Year&filter%5BBENE_STATE_ABRVTN%5D=PR&filter%5BBENE_GEO_LVL%5D=County&filter%5BBENE_FIPS_CD%5D=72061",
+    "where": {
+     "en": "YEAR 2024, MONTH Year, BENE_FIPS_CD 72061, MA_AND_OTH_BENES and TOT_BENES",
+     "es": "YEAR 2024, MONTH Year, BENE_FIPS_CD 72061, MA_AND_OTH_BENES y TOT_BENES"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "medicare_disabled_pct_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Entitled by disability, % of people with Medicare",
+    "es": "Con derecho por discapacidad, % de las personas con Medicare"
+   },
+   "doc": "health.medicare_disabled_pct",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 18.51,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 18.51,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2021: 139,712 of 754,746 people enrolled in Medicare are entitled by a disability or end-stage renal disease (DSBLD_TOT_BENES / TOT_BENES), 18.511%. CMS gives the counts; the share is worked out from them.",
+    "es": "Puerto Rico, 2021: 139,712 de 754,746 personas inscritas en Medicare están con derecho por discapacidad o enfermedad renal terminal (DSBLD_TOT_BENES / TOT_BENES), 18.511%. CMS da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, Medicare Monthly Enrollment (data.cms.gov), yearly rows (MONTH = Year)",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BYEAR%5D=2021&filter%5BMONTH%5D=Year&filter%5BBENE_STATE_ABRVTN%5D=PR&filter%5BBENE_GEO_LVL%5D=State",
+    "where": {
+     "en": "YEAR 2021, MONTH Year, BENE_GEO_LVL State, BENE_STATE_ABRVTN PR, DSBLD_TOT_BENES and TOT_BENES",
+     "es": "YEAR 2021, MONTH Year, BENE_GEO_LVL State, BENE_STATE_ABRVTN PR, DSBLD_TOT_BENES y TOT_BENES"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "medicare_disabled_pct_carolina_2013",
+   "topic": "health",
+   "label": {
+    "en": "Entitled by disability, % of people with Medicare",
+    "es": "Con derecho por discapacidad, % de las personas con Medicare"
+   },
+   "doc": "health.medicare_disabled_pct",
+   "place": "Carolina",
+   "year": 2013,
+   "value": 18.24,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 18.24,
+   "ok": true,
+   "says": {
+    "en": "Carolina, 2013: 5,680 of 31,135 people enrolled in Medicare are entitled by a disability or end-stage renal disease (DSBLD_TOT_BENES / TOT_BENES), 18.243%. CMS gives the counts; the share is worked out from them.",
+    "es": "Carolina, 2013: 5,680 de 31,135 personas inscritas en Medicare están con derecho por discapacidad o enfermedad renal terminal (DSBLD_TOT_BENES / TOT_BENES), 18.243%. CMS da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, Medicare Monthly Enrollment (data.cms.gov), yearly rows (MONTH = Year)",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BYEAR%5D=2013&filter%5BMONTH%5D=Year&filter%5BBENE_STATE_ABRVTN%5D=PR&filter%5BBENE_GEO_LVL%5D=County&filter%5BBENE_FIPS_CD%5D=72031",
+    "where": {
+     "en": "YEAR 2013, MONTH Year, BENE_FIPS_CD 72031, DSBLD_TOT_BENES and TOT_BENES",
+     "es": "YEAR 2013, MONTH Year, BENE_FIPS_CD 72031, DSBLD_TOT_BENES y TOT_BENES"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_hospitals_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Hospitals (Medicare-certified)",
+    "es": "Hospitales (certificados por Medicare)"
+   },
+   "doc": "health.cms_hospitals",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 59,
+   "tol": null,
+   "unit": "",
+   "published": 59,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 59 hospitals in CMS's Hospital General Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Puerto Rico: 59 hospitales en la lista Hospital General Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Hospital General Information (dataset xubh-q36u)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR",
+     "es": "filas cuyo state es PR"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_hospitals_sanjuan_2026",
+   "topic": "health",
+   "label": {
+    "en": "Hospitals (Medicare-certified)",
+    "es": "Hospitales (certificados por Medicare)"
+   },
+   "doc": "health.cms_hospitals",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 20,
+   "tol": null,
+   "unit": "",
+   "published": 20,
+   "ok": true,
+   "says": {
+    "en": "San Juan: 20 hospitals in CMS's Hospital General Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "San Juan: 20 hospitales en la lista Hospital General Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Hospital General Information (dataset xubh-q36u)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR and whose countyparish is SAN JUAN",
+     "es": "filas cuyo state es PR y cuyo countyparish es SAN JUAN"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_hospitals_er_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Hospitals with an emergency department",
+    "es": "Hospitales con sala de emergencias"
+   },
+   "doc": "health.cms_hospitals_er",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 54,
+   "tol": null,
+   "unit": "",
+   "published": 54,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 54 hospitals that say they provide emergency services (emergency_services Yes) in CMS's Hospital General Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Puerto Rico: 54 hospitales que dicen dar servicios de emergencia (emergency_services Yes) en la lista Hospital General Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Hospital General Information (dataset xubh-q36u)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR",
+     "es": "filas cuyo state es PR"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_hospitals_er_ponce_2026",
+   "topic": "health",
+   "label": {
+    "en": "Hospitals with an emergency department",
+    "es": "Hospitales con sala de emergencias"
+   },
+   "doc": "health.cms_hospitals_er",
+   "place": "Ponce",
+   "year": 2026,
+   "value": 4,
+   "tol": null,
+   "unit": "",
+   "published": 4,
+   "ok": true,
+   "says": {
+    "en": "Ponce: 4 hospitals that say they provide emergency services (emergency_services Yes) in CMS's Hospital General Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Ponce: 4 hospitales que dicen dar servicios de emergencia (emergency_services Yes) en la lista Hospital General Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Hospital General Information (dataset xubh-q36u)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR and whose countyparish is PONCE",
+     "es": "filas cuyo state es PR y cuyo countyparish es PONCE"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_dialysis_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dialysis facilities",
+    "es": "Centros de diálisis"
+   },
+   "doc": "health.cms_dialysis",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 50,
+   "tol": null,
+   "unit": "",
+   "published": 50,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 50 dialysis facilities in CMS's Dialysis Facility - Listing by Facility list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Puerto Rico: 50 centros de diálisis en la lista Dialysis Facility - Listing by Facility de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Dialysis Facility - Listing by Facility (dataset 23ew-n7w9)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/23ew-n7w9/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR",
+     "es": "filas cuyo state es PR"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_dialysis_caguas_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dialysis facilities",
+    "es": "Centros de diálisis"
+   },
+   "doc": "health.cms_dialysis",
+   "place": "Caguas",
+   "year": 2026,
+   "value": 3,
+   "tol": null,
+   "unit": "",
+   "published": 3,
+   "ok": true,
+   "says": {
+    "en": "Caguas: 3 dialysis facilities in CMS's Dialysis Facility - Listing by Facility list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Caguas: 3 centros de diálisis en la lista Dialysis Facility - Listing by Facility de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Dialysis Facility - Listing by Facility (dataset 23ew-n7w9)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/23ew-n7w9/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR and whose countyparish is CAGUAS",
+     "es": "filas cuyo state es PR y cuyo countyparish es CAGUAS"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_nursing_homes_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Nursing homes (Medicare or Medicaid certified)",
+    "es": "Hogares de cuido prolongado (certificados por Medicare o Medicaid)"
+   },
+   "doc": "health.cms_nursing_homes",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 9,
+   "tol": null,
+   "unit": "",
+   "published": 9,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 9 nursing homes in CMS's Nursing Home Provider Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Puerto Rico: 9 hogares de cuido (nursing homes) en la lista Nursing Home Provider Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Nursing Home Provider Information (dataset 4pq5-n9py)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR",
+     "es": "filas cuyo state es PR"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_nursing_homes_sanjuan_2026",
+   "topic": "health",
+   "label": {
+    "en": "Nursing homes (Medicare or Medicaid certified)",
+    "es": "Hogares de cuido prolongado (certificados por Medicare o Medicaid)"
+   },
+   "doc": "health.cms_nursing_homes",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 4,
+   "tol": null,
+   "unit": "",
+   "published": 4,
+   "ok": true,
+   "says": {
+    "en": "San Juan: 4 nursing homes in CMS's Nursing Home Provider Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "San Juan: 4 hogares de cuido (nursing homes) en la lista Nursing Home Provider Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Nursing Home Provider Information (dataset 4pq5-n9py)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR and whose countyparish is SAN JUAN",
+     "es": "filas cuyo state es PR y cuyo countyparish es SAN JUAN"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_home_health_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Home health agencies",
+    "es": "Agencias de salud en el hogar"
+   },
+   "doc": "health.cms_home_health",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 39,
+   "tol": null,
+   "unit": "",
+   "published": 39,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 39 home health agencies in CMS's Home Health Care Agencies list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Puerto Rico: 39 agencias de cuidado de salud en el hogar en la lista Home Health Care Agencies de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Home Health Care Agencies (dataset 6jpm-sxkc)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/6jpm-sxkc/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR",
+     "es": "filas cuyo state es PR"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_home_health_mayaguez_2026",
+   "topic": "health",
+   "label": {
+    "en": "Home health agencies",
+    "es": "Agencias de salud en el hogar"
+   },
+   "doc": "health.cms_home_health",
+   "place": "Mayagüez",
+   "year": 2026,
+   "value": 2,
+   "tol": null,
+   "unit": "",
+   "published": 2,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez: 2 home health agencies in CMS's Home Health Care Agencies list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Mayagüez: 2 agencias de cuidado de salud en el hogar en la lista Home Health Care Agencies de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Home Health Care Agencies (dataset 6jpm-sxkc)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/6jpm-sxkc/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR and whose citytown is MAYAGÜEZ",
+     "es": "filas cuyo state es PR y cuyo citytown es MAYAGÜEZ"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_hospice_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Hospice providers",
+    "es": "Proveedores de hospicio"
+   },
+   "doc": "health.cms_hospice",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 42,
+   "tol": null,
+   "unit": "",
+   "published": 42,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 42 hospice providers in CMS's Hospice - General Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Puerto Rico: 42 proveedores de hospicio en la lista Hospice - General Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Hospice - General Information (dataset yc9t-dgbk)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/yc9t-dgbk/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR",
+     "es": "filas cuyo state es PR"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "cms_hospice_bayamon_2026",
+   "topic": "health",
+   "label": {
+    "en": "Hospice providers",
+    "es": "Proveedores de hospicio"
+   },
+   "doc": "health.cms_hospice",
+   "place": "Bayamón",
+   "year": 2026,
+   "value": 1,
+   "tol": null,
+   "unit": "",
+   "published": 1,
+   "ok": true,
+   "says": {
+    "en": "Bayamón: 1 hospice providers in CMS's Hospice - General Information list, read on 2026-12-06. The list holds one row each; the count is worked out from them.",
+    "es": "Bayamón: 1 proveedores de hospicio en la lista Hospice - General Information de CMS, leída el 2026-12-06. La lista tiene una fila por cada uno; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "CMS, Provider Data Catalog, Hospice - General Information (dataset yc9t-dgbk)",
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/yc9t-dgbk/0?conditions%5B0%5D%5Bproperty%5D=state&conditions%5B0%5D%5Bvalue%5D=PR&limit=500",
+    "where": {
+     "en": "rows whose state is PR and whose countyparish is BAYAMÓN",
+     "es": "filas cuyo state es PR y cuyo countyparish es BAYAMÓN"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hc_sites_sanjuan_2026",
+   "topic": "health",
+   "label": {
+    "en": "Health center sites (permanent)",
+    "es": "Sitios de centros de salud (permanentes)"
+   },
+   "doc": "health.hc_sites",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 7,
+   "tol": null,
+   "unit": "",
+   "published": 7,
+   "ok": true,
+   "says": {
+    "en": "San Juan: 7 permanent health center sites (active sites that deliver care) in HRSA's list of health center and look-alike sites, read on 2026-12-06. The list holds one row for each site; the count is worked out from them.",
+    "es": "San Juan: 7 sitios permanentes de centros de salud (sitios activos que dan servicios) en la lista de HRSA de sitios de centros de salud y look-alike, leída el 2026-12-06. La lista tiene una fila por sitio; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "where": {
+     "en": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Permanent, State and County Federal Information Processing Standard Code 72127",
+     "es": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Permanent, State and County Federal Information Processing Standard Code 72127"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hc_sites_bayamon_2026",
+   "topic": "health",
+   "label": {
+    "en": "Health center sites (permanent)",
+    "es": "Sitios de centros de salud (permanentes)"
+   },
+   "doc": "health.hc_sites",
+   "place": "Bayamón",
+   "year": 2026,
+   "value": 7,
+   "tol": null,
+   "unit": "",
+   "published": 7,
+   "ok": true,
+   "says": {
+    "en": "Bayamón: 7 permanent health center sites (active sites that deliver care) in HRSA's list of health center and look-alike sites, read on 2026-12-06. The list holds one row for each site; the count is worked out from them.",
+    "es": "Bayamón: 7 sitios permanentes de centros de salud (sitios activos que dan servicios) en la lista de HRSA de sitios de centros de salud y look-alike, leída el 2026-12-06. La lista tiene una fila por sitio; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "where": {
+     "en": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Permanent, State and County Federal Information Processing Standard Code 72021",
+     "es": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Permanent, State and County Federal Information Processing Standard Code 72021"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hc_vans_ponce_2026",
+   "topic": "health",
+   "label": {
+    "en": "Health center mobile vans",
+    "es": "Unidades móviles de centros de salud"
+   },
+   "doc": "health.hc_vans",
+   "place": "Ponce",
+   "year": 2026,
+   "value": 6,
+   "tol": null,
+   "unit": "",
+   "published": 6,
+   "ok": true,
+   "says": {
+    "en": "Ponce: 6 health center mobile vans (active sites that deliver care) in HRSA's list of health center and look-alike sites, read on 2026-12-06. The list holds one row for each site; the count is worked out from them.",
+    "es": "Ponce: 6 unidades móviles de centros de salud (sitios activos que dan servicios) en la lista de HRSA de sitios de centros de salud y look-alike, leída el 2026-12-06. La lista tiene una fila por sitio; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "where": {
+     "en": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Mobile, State and County Federal Information Processing Standard Code 72113",
+     "es": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Mobile, State and County Federal Information Processing Standard Code 72113"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hc_vans_aguada_2026",
+   "topic": "health",
+   "label": {
+    "en": "Health center mobile vans",
+    "es": "Unidades móviles de centros de salud"
+   },
+   "doc": "health.hc_vans",
+   "place": "Aguada",
+   "year": 2026,
+   "value": 3,
+   "tol": null,
+   "unit": "",
+   "published": 3,
+   "ok": true,
+   "says": {
+    "en": "Aguada: 3 health center mobile vans (active sites that deliver care) in HRSA's list of health center and look-alike sites, read on 2026-12-06. The list holds one row for each site; the count is worked out from them.",
+    "es": "Aguada: 3 unidades móviles de centros de salud (sitios activos que dan servicios) en la lista de HRSA de sitios de centros de salud y look-alike, leída el 2026-12-06. La lista tiene una fila por sitio; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv",
+    "where": {
+     "en": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Mobile, State and County Federal Information Processing Standard Code 72003",
+     "es": "Site Status Description Active, Health Center Type Description Service Site, Health Center Location Type Description Mobile, State and County Federal Information Processing Standard Code 72003"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_pc_short_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care physicians still needed, full-time equivalents (shortage areas)",
+    "es": "Médicos de atención primaria que aún se necesitan, en equivalentes a tiempo completo (áreas de escasez)"
+   },
+   "doc": "health.hpsa_pc_short",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 135.19,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "",
+   "published": 135.19,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 135.19 full-time primary care physicians still needed (HPSA Shortage) in the 20 area designations of its municipios. HRSA gives each designation; the sum is worked out from them.",
+    "es": "Puerto Rico: 135.19 médicos de atención primaria a tiempo completo aún necesarios (HPSA Shortage) en las 20 designaciones de área de sus municipios. HRSA da cada designación; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_PC.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, sum of HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, suma de HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_pc_met_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care physicians in place (% of the need)",
+    "es": "Médicos de atención primaria ya disponibles (% de la necesidad)"
+   },
+   "doc": "health.hpsa_pc_met",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 29.149,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 29.149,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 55.62 full-time primary care physicians in place (HPSA FTE) and 135.19 still needed (HPSA Shortage) in the 20 area designations: 29.149% of the need met, HRSA's definition (FTE / (FTE + shortage)).",
+    "es": "Puerto Rico: 55.62 médicos de atención primaria a tiempo completo presentes (HPSA FTE) y 135.19 aún necesarios (HPSA Shortage) en las 20 designaciones de área: 29.149% de la necesidad cubierta, la definición de HRSA (FTE / (FTE + shortage))."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_PC.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, sums of HPSA FTE and HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, sumas de HPSA FTE y HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_pc_short_sanjuan_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care physicians still needed, full-time equivalents (shortage areas)",
+    "es": "Médicos de atención primaria que aún se necesitan, en equivalentes a tiempo completo (áreas de escasez)"
+   },
+   "doc": "health.hpsa_pc_short",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 81.13,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "",
+   "published": 81.13,
+   "ok": true,
+   "says": {
+    "en": "San Juan: 81.13 full-time primary care physicians still needed (HPSA Shortage) in its area designation.",
+    "es": "San Juan: 81.13 médicos de atención primaria a tiempo completo aún necesarios (HPSA Shortage) en su designación de área."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_PC.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72127, HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72127, HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_pc_met_sanjuan_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care physicians in place (% of the need)",
+    "es": "Médicos de atención primaria ya disponibles (% de la necesidad)"
+   },
+   "doc": "health.hpsa_pc_met",
+   "place": "San Juan",
+   "year": 2026,
+   "value": 0,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 0,
+   "ok": true,
+   "says": {
+    "en": "San Juan: 0.00 full-time primary care physicians in place (HPSA FTE) and 81.13 still needed (HPSA Shortage) in its area designation: 0.000% of the need met.",
+    "es": "San Juan: 0.00 médicos de atención primaria a tiempo completo presentes (HPSA FTE) y 81.13 aún necesarios (HPSA Shortage) en su designación de área: 0.000% de la necesidad cubierta."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_PC.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72127, HPSA FTE and HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72127, HPSA FTE y HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_pc_score_catano_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care shortage priority score",
+    "es": "Puntuación de prioridad de escasez de atención primaria"
+   },
+   "doc": "health.hpsa_pc_score",
+   "place": "Cataño",
+   "year": 2026,
+   "value": 15,
+   "tol": null,
+   "unit": "",
+   "published": 15,
+   "ok": true,
+   "says": {
+    "en": "Cataño: HRSA's priority score of its area designation for primary care physicians is 15 (HPSA Score).",
+    "es": "Cataño: la puntuación de prioridad de HRSA de su designación de área para médicos de atención primaria es 15 (HPSA Score)."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_PC.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72033, HPSA Score",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72033, HPSA Score"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_pc_score_luquillo_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care shortage priority score",
+    "es": "Puntuación de prioridad de escasez de atención primaria"
+   },
+   "doc": "health.hpsa_pc_score",
+   "place": "Luquillo",
+   "year": 2026,
+   "value": 21,
+   "tol": null,
+   "unit": "",
+   "published": 21,
+   "ok": true,
+   "says": {
+    "en": "Luquillo: HRSA's priority score of its area designation for primary care physicians is 21 (HPSA Score).",
+    "es": "Luquillo: la puntuación de prioridad de HRSA de su designación de área para médicos de atención primaria es 21 (HPSA Score)."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_PC.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72089, HPSA Score",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72089, HPSA Score"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_dh_short_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dentists still needed, full-time equivalents (shortage areas)",
+    "es": "Dentistas que aún se necesitan, en equivalentes a tiempo completo (áreas de escasez)"
+   },
+   "doc": "health.hpsa_dh_short",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 296.7,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "",
+   "published": 296.7,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 296.70 full-time dentists still needed (HPSA Shortage) in the 77 area designations of its municipios. HRSA gives each designation; the sum is worked out from them.",
+    "es": "Puerto Rico: 296.70 dentistas a tiempo completo aún necesarios (HPSA Shortage) en las 77 designaciones de área de sus municipios. HRSA da cada designación; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_DH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, sum of HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, suma de HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_dh_met_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dentists in place (% of the need)",
+    "es": "Dentistas ya disponibles (% de la necesidad)"
+   },
+   "doc": "health.hpsa_dh_met",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 48.163,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 48.163,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 275.68 full-time dentists in place (HPSA FTE) and 296.70 still needed (HPSA Shortage) in the 77 area designations: 48.163% of the need met, HRSA's definition (FTE / (FTE + shortage)).",
+    "es": "Puerto Rico: 275.68 dentistas a tiempo completo presentes (HPSA FTE) y 296.70 aún necesarios (HPSA Shortage) en las 77 designaciones de área: 48.163% de la necesidad cubierta, la definición de HRSA (FTE / (FTE + shortage))."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_DH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, sums of HPSA FTE and HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, sumas de HPSA FTE y HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_dh_short_bayamon_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dentists still needed, full-time equivalents (shortage areas)",
+    "es": "Dentistas que aún se necesitan, en equivalentes a tiempo completo (áreas de escasez)"
+   },
+   "doc": "health.hpsa_dh_short",
+   "place": "Bayamón",
+   "year": 2026,
+   "value": 11.48,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "",
+   "published": 11.48,
+   "ok": true,
+   "says": {
+    "en": "Bayamón: 11.48 full-time dentists still needed (HPSA Shortage) in its area designation.",
+    "es": "Bayamón: 11.48 dentistas a tiempo completo aún necesarios (HPSA Shortage) en su designación de área."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_DH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72021, HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72021, HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_dh_met_bayamon_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dentists in place (% of the need)",
+    "es": "Dentistas ya disponibles (% de la necesidad)"
+   },
+   "doc": "health.hpsa_dh_met",
+   "place": "Bayamón",
+   "year": 2026,
+   "value": 57.024,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 57.024,
+   "ok": true,
+   "says": {
+    "en": "Bayamón: 15.24 full-time dentists in place (HPSA FTE) and 11.48 still needed (HPSA Shortage) in its area designation: 57.024% of the need met.",
+    "es": "Bayamón: 15.24 dentistas a tiempo completo presentes (HPSA FTE) y 11.48 aún necesarios (HPSA Shortage) en su designación de área: 57.024% de la necesidad cubierta."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_DH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72021, HPSA FTE and HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72021, HPSA FTE y HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_dh_score_adjuntas_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dental shortage priority score",
+    "es": "Puntuación de prioridad de escasez dental"
+   },
+   "doc": "health.hpsa_dh_score",
+   "place": "Adjuntas",
+   "year": 2026,
+   "value": 26,
+   "tol": null,
+   "unit": "",
+   "published": 26,
+   "ok": true,
+   "says": {
+    "en": "Adjuntas: HRSA's priority score of its area designation for dentists is 26 (HPSA Score).",
+    "es": "Adjuntas: la puntuación de prioridad de HRSA de su designación de área para dentistas es 26 (HPSA Score)."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_DH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72001, HPSA Score",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72001, HPSA Score"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_dh_score_arecibo_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dental shortage priority score",
+    "es": "Puntuación de prioridad de escasez dental"
+   },
+   "doc": "health.hpsa_dh_score",
+   "place": "Arecibo",
+   "year": 2026,
+   "value": 18,
+   "tol": null,
+   "unit": "",
+   "published": 18,
+   "ok": true,
+   "says": {
+    "en": "Arecibo: HRSA's priority score of its area designation for dentists is 18 (HPSA Score).",
+    "es": "Arecibo: la puntuación de prioridad de HRSA de su designación de área para dentistas es 18 (HPSA Score)."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_DH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72013, HPSA Score",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72013, HPSA Score"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_mh_short_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychiatrists still needed, full-time equivalents (shortage areas)",
+    "es": "Psiquiatras que aún se necesitan, en equivalentes a tiempo completo (áreas de escasez)"
+   },
+   "doc": "health.hpsa_mh_short",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 69.49,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "",
+   "published": 69.49,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 69.49 full-time psychiatrists still needed (HPSA Shortage) in the 52 area designations of its municipios. HRSA gives each designation; the sum is worked out from them.",
+    "es": "Puerto Rico: 69.49 psiquiatras a tiempo completo aún necesarios (HPSA Shortage) en las 52 designaciones de área de sus municipios. HRSA da cada designación; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_MH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, sum of HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, suma de HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_mh_met_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychiatrists in place (% of the need)",
+    "es": "Psiquiatras ya disponibles (% de la necesidad)"
+   },
+   "doc": "health.hpsa_mh_met",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 8.456,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 8.456,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 6.42 full-time psychiatrists in place (HPSA FTE) and 69.49 still needed (HPSA Shortage) in the 52 area designations: 8.456% of the need met, HRSA's definition (FTE / (FTE + shortage)).",
+    "es": "Puerto Rico: 6.42 psiquiatras a tiempo completo presentes (HPSA FTE) y 69.49 aún necesarios (HPSA Shortage) en las 52 designaciones de área: 8.456% de la necesidad cubierta, la definición de HRSA (FTE / (FTE + shortage))."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_MH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, sums of HPSA FTE and HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, sumas de HPSA FTE y HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_mh_short_arecibo_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychiatrists still needed, full-time equivalents (shortage areas)",
+    "es": "Psiquiatras que aún se necesitan, en equivalentes a tiempo completo (áreas de escasez)"
+   },
+   "doc": "health.hpsa_mh_short",
+   "place": "Arecibo",
+   "year": 2026,
+   "value": 2.28,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "",
+   "published": 2.28,
+   "ok": true,
+   "says": {
+    "en": "Arecibo: 2.28 full-time psychiatrists still needed (HPSA Shortage) in its area designation.",
+    "es": "Arecibo: 2.28 psiquiatras a tiempo completo aún necesarios (HPSA Shortage) en su designación de área."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_MH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72013, HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72013, HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_mh_met_arecibo_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychiatrists in place (% of the need)",
+    "es": "Psiquiatras ya disponibles (% de la necesidad)"
+   },
+   "doc": "health.hpsa_mh_met",
+   "place": "Arecibo",
+   "year": 2026,
+   "value": 47.48,
+   "tol": {
+    "abs": 0.01
+   },
+   "unit": "%",
+   "published": 47.48,
+   "ok": true,
+   "says": {
+    "en": "Arecibo: 2.07 full-time psychiatrists in place (HPSA FTE) and 2.28 still needed (HPSA Shortage) in its area designation: 47.480% of the need met.",
+    "es": "Arecibo: 2.07 psiquiatras a tiempo completo presentes (HPSA FTE) y 2.28 aún necesarios (HPSA Shortage) en su designación de área: 47.480% de la necesidad cubierta."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_MH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72013, HPSA FTE and HPSA Shortage",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72013, HPSA FTE y HPSA Shortage"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_mh_score_anasco_2026",
+   "topic": "health",
+   "label": {
+    "en": "Mental health shortage priority score",
+    "es": "Puntuación de prioridad de escasez de salud mental"
+   },
+   "doc": "health.hpsa_mh_score",
+   "place": "Añasco",
+   "year": 2026,
+   "value": 22,
+   "tol": null,
+   "unit": "",
+   "published": 22,
+   "ok": true,
+   "says": {
+    "en": "Añasco: HRSA's priority score of its area designation for psychiatrists is 22 (HPSA Score).",
+    "es": "Añasco: la puntuación de prioridad de HRSA de su designación de área para psiquiatras es 22 (HPSA Score)."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_MH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72011, HPSA Score",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72011, HPSA Score"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "hpsa_mh_score_ceiba_2026",
+   "topic": "health",
+   "label": {
+    "en": "Mental health shortage priority score",
+    "es": "Puntuación de prioridad de escasez de salud mental"
+   },
+   "doc": "health.hpsa_mh_score",
+   "place": "Ceiba",
+   "year": 2026,
+   "value": 19,
+   "tol": null,
+   "unit": "",
+   "published": 19,
+   "ok": true,
+   "says": {
+    "en": "Ceiba: HRSA's priority score of its area designation for psychiatrists is 19 (HPSA Score).",
+    "es": "Ceiba: la puntuación de prioridad de HRSA de su designación de área para psiquiatras es 19 (HPSA Score)."
+   },
+   "source": {
+    "name": "HRSA Data Warehouse download, BCD_HPSA_FCT_DET_MH.csv",
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+    "where": {
+     "en": "HPSA Status Designated or Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population or High Needs Geographic HPSA, Common State County FIPS Code 72037, HPSA Score",
+     "es": "HPSA Status Designated o Proposed For Withdrawal, Designation Type Geographic HPSA, HPSA Population o High Needs Geographic HPSA, Common State County FIPS Code 72037, HPSA Score"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "acs_uninsured_pct_pr_2024",
+   "topic": "health",
+   "label": {
+    "en": "People without health insurance, % of people outside institutions",
+    "es": "Personas sin seguro de salud, % de las personas fuera de instituciones"
+   },
+   "doc": "population.acs_uninsured_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 5.72,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 5.72,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 gives 183,480 people with no health insurance coverage (the four age groups) of 3,207,092 in the civilian population outside institutions in Puerto Rico: 5.72%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 da 183,480 personas sin cubierta de seguro de salud (los cuatro grupos de edad) de 3,207,092 en la población civil fuera de instituciones en Puerto Rico: 5.72%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B27010",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27010.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B27010 017, 033, 050 and 066; of B27010 001",
+     "es": "fila 0400000US72 (Puerto Rico), B27010 017, 033, 050 y 066; de B27010 001"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "acs_uninsured_pct_ponce_2022",
+   "topic": "health",
+   "label": {
+    "en": "People without health insurance, % of people outside institutions",
+    "es": "Personas sin seguro de salud, % de las personas fuera de instituciones"
+   },
+   "doc": "population.acs_uninsured_pct",
+   "place": "Ponce",
+   "year": 2022,
+   "value": 5.23,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 5.23,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 gives 6,983 people with no health insurance coverage (the four age groups) of 133,395 in the civilian population outside institutions in Ponce: 5.23%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 da 6,983 personas sin cubierta de seguro de salud (los cuatro grupos de edad) de 133,395 en la población civil fuera de instituciones en Ponce: 5.23%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B27010",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b27010.dat",
+    "where": {
+     "en": "row 0500000US72113 (Ponce), B27010 017, 033, 050 and 066; of B27010 001",
+     "es": "fila 0500000US72113 (Ponce), B27010 017, 033, 050 y 066; de B27010 001"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_all_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, all causes, 2017-2021 (number)",
+    "es": "Muertes, todas las causas, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_all",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 154103,
+   "tol": null,
+   "unit": "deaths",
+   "published": 154103,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 154,103 residents died of any cause. The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 154,103 residentes murieron de cualquier causa. El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico; also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico; también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_all_sanjuan_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, all causes, 2017-2021 (number)",
+    "es": "Muertes, todas las causas, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_all",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 18184,
+   "tol": null,
+   "unit": "deaths",
+   "published": 18184,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2017 to 2021: 18,184 residents died of any cause. The file lists each death; the count is worked out from them.",
+    "es": "San Juan, 2017 a 2021: 18,184 residentes murieron de cualquier causa. El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio San Juan; also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio San Juan; también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_all_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, all causes, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, todas las causas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_all_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 627.3,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 627.3,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 154,089 deaths of residents of known age from any cause, over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 627.27 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 154,089 muertes de residentes de edad conocida por cualquier causa, sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 627.27 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico; population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico; población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_all_rate_ponce_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, all causes, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, todas las causas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_all_rate",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 669.5,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 669.5,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2017 to 2021: 7,171 deaths of residents of known age from any cause, over 696,573 person-years (the Census Bureau's population on 1 July of each year): 669.54 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Ponce, 2017 a 2021: 7,171 muertes de residentes de edad conocida por cualquier causa, sobre 696,573 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 669.54 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Ponce; population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Ponce; población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_heart_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, heart disease, 2017-2021 (number)",
+    "es": "Muertes, enfermedades del corazón, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_heart",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 27254,
+   "tol": null,
+   "unit": "deaths",
+   "published": 27254,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 27,254 residents died of heart disease (underlying cause I00-I09, I11, I13, I20-I51). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 27,254 residentes murieron de enfermedades del corazón (causa básica I00-I09, I11, I13, I20-I51). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause I00-I09, I11, I13, I20-I51); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica I00-I09, I11, I13, I20-I51); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_heart_bayamon_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, heart disease, 2017-2021 (number)",
+    "es": "Muertes, enfermedades del corazón, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_heart",
+   "place": "Bayamón",
+   "year": 2021,
+   "value": 1635,
+   "tol": null,
+   "unit": "deaths",
+   "published": 1635,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2017 to 2021: 1,635 residents died of heart disease (underlying cause I00-I09, I11, I13, I20-I51). The file lists each death; the count is worked out from them.",
+    "es": "Bayamón, 2017 a 2021: 1,635 residentes murieron de enfermedades del corazón (causa básica I00-I09, I11, I13, I20-I51). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Bayamón (underlying cause I00-I09, I11, I13, I20-I51); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Bayamón (causa básica I00-I09, I11, I13, I20-I51); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_heart_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_heart_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 105.2,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 105.2,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 27,253 deaths of residents of known age from heart disease (underlying cause I00-I09, I11, I13, I20-I51), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 105.19 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 27,253 muertes de residentes de edad conocida por enfermedades del corazón (causa básica I00-I09, I11, I13, I20-I51), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 105.19 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause I00-I09, I11, I13, I20-I51); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica I00-I09, I11, I13, I20-I51); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_heart_rate_carolina_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_heart_rate",
+   "place": "Carolina",
+   "year": 2021,
+   "value": 95.1,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 95.1,
+   "ok": true,
+   "says": {
+    "en": "Carolina, 2017 to 2021: 1,263 deaths of residents of known age from heart disease (underlying cause I00-I09, I11, I13, I20-I51), over 779,820 person-years (the Census Bureau's population on 1 July of each year): 95.13 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Carolina, 2017 a 2021: 1,263 muertes de residentes de edad conocida por enfermedades del corazón (causa básica I00-I09, I11, I13, I20-I51), sobre 779,820 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 95.13 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Carolina (underlying cause I00-I09, I11, I13, I20-I51); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Carolina (causa básica I00-I09, I11, I13, I20-I51); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_cancer_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, cancer, 2017-2021 (number)",
+    "es": "Muertes, cáncer, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_cancer",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 25824,
+   "tol": null,
+   "unit": "deaths",
+   "published": 25824,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 25,824 residents died of cancer (underlying cause C00-C97). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 25,824 residentes murieron de cáncer (causa básica C00-C97). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause C00-C97); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica C00-C97); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_cancer_caguas_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, cancer, 2017-2021 (number)",
+    "es": "Muertes, cáncer, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_cancer",
+   "place": "Caguas",
+   "year": 2021,
+   "value": 965,
+   "tol": null,
+   "unit": "deaths",
+   "published": 965,
+   "ok": true,
+   "says": {
+    "en": "Caguas, 2017 to 2021: 965 residents died of cancer (underlying cause C00-C97). The file lists each death; the count is worked out from them.",
+    "es": "Caguas, 2017 a 2021: 965 residentes murieron de cáncer (causa básica C00-C97). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Caguas (underlying cause C00-C97); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Caguas (causa básica C00-C97); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_cancer_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, cancer, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, cáncer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_cancer_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 100.8,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 100.8,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 25,823 deaths of residents of known age from cancer (underlying cause C00-C97), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 100.79 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 25,823 muertes de residentes de edad conocida por cáncer (causa básica C00-C97), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 100.79 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause C00-C97); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica C00-C97); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_cancer_rate_sanjuan_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, cancer, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, cáncer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_cancer_rate",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 101.6,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 101.6,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2017 to 2021: 2,883 deaths of residents of known age from cancer (underlying cause C00-C97), over 1,725,335 person-years (the Census Bureau's population on 1 July of each year): 101.63 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "San Juan, 2017 a 2021: 2,883 muertes de residentes de edad conocida por cáncer (causa básica C00-C97), sobre 1,725,335 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 101.63 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence San Juan (underlying cause C00-C97); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia San Juan (causa básica C00-C97); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_diabetes_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, diabetes, 2017-2021 (number)",
+    "es": "Muertes, diabetes, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_diabetes",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 15786,
+   "tol": null,
+   "unit": "deaths",
+   "published": 15786,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 15,786 residents died of diabetes (underlying cause E10-E14). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 15,786 residentes murieron de diabetes (causa básica E10-E14). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause E10-E14); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica E10-E14); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_diabetes_ponce_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, diabetes, 2017-2021 (number)",
+    "es": "Muertes, diabetes, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_diabetes",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 649,
+   "tol": null,
+   "unit": "deaths",
+   "published": 649,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2017 to 2021: 649 residents died of diabetes (underlying cause E10-E14). The file lists each death; the count is worked out from them.",
+    "es": "Ponce, 2017 a 2021: 649 residentes murieron de diabetes (causa básica E10-E14). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Ponce (underlying cause E10-E14); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Ponce (causa básica E10-E14); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_diabetes_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, diabetes, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, diabetes, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_diabetes_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 60.9,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 60.9,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 15,784 deaths of residents of known age from diabetes (underlying cause E10-E14), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 60.90 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 15,784 muertes de residentes de edad conocida por diabetes (causa básica E10-E14), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 60.90 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause E10-E14); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica E10-E14); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_diabetes_rate_bayamon_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, diabetes, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, diabetes, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_diabetes_rate",
+   "place": "Bayamón",
+   "year": 2021,
+   "value": 59.6,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 59.6,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2017 to 2021: 945 deaths of residents of known age from diabetes (underlying cause E10-E14), over 931,562 person-years (the Census Bureau's population on 1 July of each year): 59.57 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Bayamón, 2017 a 2021: 945 muertes de residentes de edad conocida por diabetes (causa básica E10-E14), sobre 931,562 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 59.57 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Bayamón (underlying cause E10-E14); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Bayamón (causa básica E10-E14); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alzheimer_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, Alzheimer's disease, 2017-2021 (number)",
+    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_alzheimer",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 12304,
+   "tol": null,
+   "unit": "deaths",
+   "published": 12304,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 12,304 residents died of Alzheimer's disease (underlying cause G30). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 12,304 residentes murieron de la enfermedad de Alzheimer (causa básica G30). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause G30); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica G30); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alzheimer_mayaguez_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, Alzheimer's disease, 2017-2021 (number)",
+    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_alzheimer",
+   "place": "Mayagüez",
+   "year": 2021,
+   "value": 273,
+   "tol": null,
+   "unit": "deaths",
+   "published": 273,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez, 2017 to 2021: 273 residents died of Alzheimer's disease (underlying cause G30). The file lists each death; the count is worked out from them.",
+    "es": "Mayagüez, 2017 a 2021: 273 residentes murieron de la enfermedad de Alzheimer (causa básica G30). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Mayagüez (underlying cause G30); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Mayagüez (causa básica G30); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alzheimer_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, Alzheimer's disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_alzheimer_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 46,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 46,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 12,304 deaths of residents of known age from Alzheimer's disease (underlying cause G30), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 46.02 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 12,304 muertes de residentes de edad conocida por la enfermedad de Alzheimer (causa básica G30), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 46.02 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause G30); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica G30); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alzheimer_rate_arecibo_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, Alzheimer's disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_alzheimer_rate",
+   "place": "Arecibo",
+   "year": 2021,
+   "value": 48.8,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 48.8,
+   "ok": true,
+   "says": {
+    "en": "Arecibo, 2017 to 2021: 364 deaths of residents of known age from Alzheimer's disease (underlying cause G30), over 440,240 person-years (the Census Bureau's population on 1 July of each year): 48.79 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Arecibo, 2017 a 2021: 364 muertes de residentes de edad conocida por la enfermedad de Alzheimer (causa básica G30), sobre 440,240 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 48.79 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Arecibo (underlying cause G30); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Arecibo (causa básica G30); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_stroke_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, stroke, 2017-2021 (number)",
+    "es": "Muertes, derrame cerebral, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_stroke",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 6092,
+   "tol": null,
+   "unit": "deaths",
+   "published": 6092,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 6,092 residents died of stroke (underlying cause I60-I69). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 6,092 residentes murieron de derrame cerebral (causa básica I60-I69). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause I60-I69); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica I60-I69); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_stroke_carolina_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, stroke, 2017-2021 (number)",
+    "es": "Muertes, derrame cerebral, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_stroke",
+   "place": "Carolina",
+   "year": 2021,
+   "value": 297,
+   "tol": null,
+   "unit": "deaths",
+   "published": 297,
+   "ok": true,
+   "says": {
+    "en": "Carolina, 2017 to 2021: 297 residents died of stroke (underlying cause I60-I69). The file lists each death; the count is worked out from them.",
+    "es": "Carolina, 2017 a 2021: 297 residentes murieron de derrame cerebral (causa básica I60-I69). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Carolina (underlying cause I60-I69); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Carolina (causa básica I60-I69); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_stroke_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, stroke, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, derrame cerebral, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_stroke_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 23.4,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 23.4,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 6,090 deaths of residents of known age from stroke (underlying cause I60-I69), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 23.35 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 6,090 muertes de residentes de edad conocida por derrame cerebral (causa básica I60-I69), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 23.35 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause I60-I69); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica I60-I69); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_stroke_rate_caguas_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, stroke, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, derrame cerebral, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_stroke_rate",
+   "place": "Caguas",
+   "year": 2021,
+   "value": 22.1,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 22.1,
+   "ok": true,
+   "says": {
+    "en": "Caguas, 2017 to 2021: 230 deaths of residents of known age from stroke (underlying cause I60-I69), over 640,618 person-years (the Census Bureau's population on 1 July of each year): 22.09 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Caguas, 2017 a 2021: 230 muertes de residentes de edad conocida por derrame cerebral (causa básica I60-I69), sobre 640,618 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 22.09 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Caguas (underlying cause I60-I69); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Caguas (causa básica I60-I69); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_lung_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, chronic lower respiratory diseases, 2017-2021 (number)",
+    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_lung",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 5618,
+   "tol": null,
+   "unit": "deaths",
+   "published": 5618,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 5,618 residents died of chronic lower respiratory diseases (underlying cause J40-J47). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 5,618 residentes murieron de enfermedades crónicas de las vías respiratorias inferiores (causa básica J40-J47). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause J40-J47); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica J40-J47); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_lung_sanjuan_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, chronic lower respiratory diseases, 2017-2021 (number)",
+    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_lung",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 535,
+   "tol": null,
+   "unit": "deaths",
+   "published": 535,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2017 to 2021: 535 residents died of chronic lower respiratory diseases (underlying cause J40-J47). The file lists each death; the count is worked out from them.",
+    "es": "San Juan, 2017 a 2021: 535 residentes murieron de enfermedades crónicas de las vías respiratorias inferiores (causa básica J40-J47). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio San Juan (underlying cause J40-J47); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio San Juan (causa básica J40-J47); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_lung_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, chronic lower respiratory diseases, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_lung_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 21.2,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 21.2,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 5,618 deaths of residents of known age from chronic lower respiratory diseases (underlying cause J40-J47), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 21.23 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 5,618 muertes de residentes de edad conocida por enfermedades crónicas de las vías respiratorias inferiores (causa básica J40-J47), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 21.23 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause J40-J47); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica J40-J47); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_lung_rate_ponce_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, chronic lower respiratory diseases, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_lung_rate",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 19.7,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 19.7,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2017 to 2021: 234 deaths of residents of known age from chronic lower respiratory diseases (underlying cause J40-J47), over 696,573 person-years (the Census Bureau's population on 1 July of each year): 19.65 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Ponce, 2017 a 2021: 234 muertes de residentes de edad conocida por enfermedades crónicas de las vías respiratorias inferiores (causa básica J40-J47), sobre 696,573 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 19.65 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Ponce (underlying cause J40-J47); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Ponce (causa básica J40-J47); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_kidney_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, kidney disease, 2017-2021 (number)",
+    "es": "Muertes, enfermedades de los riñones, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_kidney",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 4548,
+   "tol": null,
+   "unit": "deaths",
+   "published": 4548,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 4,548 residents died of kidney disease (underlying cause N00-N07, N17-N19, N25-N27). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 4,548 residentes murieron de enfermedades del riñón (causa básica N00-N07, N17-N19, N25-N27). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause N00-N07, N17-N19, N25-N27); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica N00-N07, N17-N19, N25-N27); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_kidney_arecibo_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, kidney disease, 2017-2021 (number)",
+    "es": "Muertes, enfermedades de los riñones, 2017-2021 (número)"
+   },
+   "doc": "deaths_cause.deaths_kidney",
+   "place": "Arecibo",
+   "year": 2021,
+   "value": 164,
+   "tol": null,
+   "unit": "deaths",
+   "published": 164,
+   "ok": true,
+   "says": {
+    "en": "Arecibo, 2017 to 2021: 164 residents died of kidney disease (underlying cause N00-N07, N17-N19, N25-N27). The file lists each death; the count is worked out from them.",
+    "es": "Arecibo, 2017 a 2021: 164 residentes murieron de enfermedades del riñón (causa básica N00-N07, N17-N19, N25-N27). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Arecibo (underlying cause N00-N07, N17-N19, N25-N27); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Arecibo (causa básica N00-N07, N17-N19, N25-N27); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_kidney_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, kidney disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedades de los riñones, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_kidney_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 17.6,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 17.6,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 4,548 deaths of residents of known age from kidney disease (underlying cause N00-N07, N17-N19, N25-N27), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 17.58 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 4,548 muertes de residentes de edad conocida por enfermedades del riñón (causa básica N00-N07, N17-N19, N25-N27), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 17.58 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause N00-N07, N17-N19, N25-N27); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica N00-N07, N17-N19, N25-N27); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_kidney_rate_mayaguez_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, kidney disease, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, enfermedades de los riñones, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "deaths_cause.deaths_kidney_rate",
+   "place": "Mayagüez",
+   "year": 2021,
+   "value": 23.7,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 23.7,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez, 2017 to 2021: 170 deaths of residents of known age from kidney disease (underlying cause N00-N07, N17-N19, N25-N27), over 369,979 person-years (the Census Bureau's population on 1 July of each year): 23.72 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Mayagüez, 2017 a 2021: 170 muertes de residentes de edad conocida por enfermedades del riñón (causa básica N00-N07, N17-N19, N25-N27), sobre 369,979 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 23.72 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Mayagüez (underlying cause N00-N07, N17-N19, N25-N27); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Mayagüez (causa básica N00-N07, N17-N19, N25-N27); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_overdose_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, drug overdose, 2017-2021 (number)",
+    "es": "Muertes, sobredosis de drogas, 2017-2021 (número)"
+   },
+   "doc": "substance_deaths.deaths_overdose",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 1202,
+   "tol": null,
+   "unit": "deaths",
+   "published": 1202,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 1,202 residents died of a drug overdose (underlying cause X40-X44, X60-X64, X85, Y10-Y14). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 1,202 residentes murieron de una sobredosis de drogas (causa básica X40-X44, X60-X64, X85, Y10-Y14). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause X40-X44, X60-X64, X85, Y10-Y14); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica X40-X44, X60-X64, X85, Y10-Y14); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_overdose_sanjuan_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, drug overdose, 2017-2021 (number)",
+    "es": "Muertes, sobredosis de drogas, 2017-2021 (número)"
+   },
+   "doc": "substance_deaths.deaths_overdose",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 142,
+   "tol": null,
+   "unit": "deaths",
+   "published": 142,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2017 to 2021: 142 residents died of a drug overdose (underlying cause X40-X44, X60-X64, X85, Y10-Y14). The file lists each death; the count is worked out from them.",
+    "es": "San Juan, 2017 a 2021: 142 residentes murieron de una sobredosis de drogas (causa básica X40-X44, X60-X64, X85, Y10-Y14). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio San Juan (underlying cause X40-X44, X60-X64, X85, Y10-Y14); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio San Juan (causa básica X40-X44, X60-X64, X85, Y10-Y14); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_overdose_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, drug overdose, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, sobredosis de drogas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "substance_deaths.deaths_overdose_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 7.8,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 7.8,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 1,202 deaths of residents of known age from a drug overdose (underlying cause X40-X44, X60-X64, X85, Y10-Y14), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 7.79 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 1,202 muertes de residentes de edad conocida por una sobredosis de drogas (causa básica X40-X44, X60-X64, X85, Y10-Y14), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 7.79 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause X40-X44, X60-X64, X85, Y10-Y14); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica X40-X44, X60-X64, X85, Y10-Y14); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_overdose_rate_bayamon_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, drug overdose, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, sobredosis de drogas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "substance_deaths.deaths_overdose_rate",
+   "place": "Bayamón",
+   "year": 2021,
+   "value": 10.3,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 10.3,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2017 to 2021: 88 deaths of residents of known age from a drug overdose (underlying cause X40-X44, X60-X64, X85, Y10-Y14), over 931,562 person-years (the Census Bureau's population on 1 July of each year): 10.31 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Bayamón, 2017 a 2021: 88 muertes de residentes de edad conocida por una sobredosis de drogas (causa básica X40-X44, X60-X64, X85, Y10-Y14), sobre 931,562 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 10.31 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Bayamón (underlying cause X40-X44, X60-X64, X85, Y10-Y14); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Bayamón (causa básica X40-X44, X60-X64, X85, Y10-Y14); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alcohol_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, alcohol-induced, 2017-2021 (number)",
+    "es": "Muertes, inducidas por el alcohol, 2017-2021 (número)"
+   },
+   "doc": "substance_deaths.deaths_alcohol",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 1073,
+   "tol": null,
+   "unit": "deaths",
+   "published": 1073,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 1,073 residents died of an alcohol-induced cause (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15). The file lists each death; the count is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 1,073 residentes murieron de una causa inducida por el alcohol (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alcohol_ponce_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, alcohol-induced, 2017-2021 (number)",
+    "es": "Muertes, inducidas por el alcohol, 2017-2021 (número)"
+   },
+   "doc": "substance_deaths.deaths_alcohol",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 38,
+   "tol": null,
+   "unit": "deaths",
+   "published": 38,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2017 to 2021: 38 residents died of an alcohol-induced cause (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15). The file lists each death; the count is worked out from them.",
+    "es": "Ponce, 2017 a 2021: 38 residentes murieron de una causa inducida por el alcohol (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15). El archivo lista cada muerte; el conteo se calcula de ellas."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "rows of 2017 to 2021 whose residence is Puerto Rico, municipio Ponce (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); also https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv",
+     "es": "filas de 2017 a 2021 cuya residencia es Puerto Rico, municipio Ponce (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); también https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/4a101c95-5702-489d-b839-34ef2a12c9d4/download/regdem-def-2020-hasta-noviembre-2022_pre.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alcohol_rate_pr_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, alcohol-induced, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, inducidas por el alcohol, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "substance_deaths.deaths_alcohol_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 4.4,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 4.4,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2017 to 2021: 1,072 deaths of residents of known age from an alcohol-induced cause (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), over 16,548,540 person-years (the Census Bureau's population on 1 July of each year): 4.43 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "Puerto Rico, 2017 a 2021: 1,072 muertes de residentes de edad conocida por una causa inducida por el alcohol (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), sobre 16,548,540 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 4.43 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence Puerto Rico (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia Puerto Rico (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "deaths_alcohol_rate_sanjuan_2021",
+   "topic": "health",
+   "label": {
+    "en": "Deaths, alcohol-induced, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "es": "Muertes, inducidas por el alcohol, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+   },
+   "doc": "substance_deaths.deaths_alcohol_rate",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 4.3,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "per 100,000",
+   "published": 4.3,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2017 to 2021: 108 deaths of residents of known age from an alcohol-induced cause (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), over 1,725,335 person-years (the Census Bureau's population on 1 July of each year): 4.33 a year per 100,000, age-adjusted to the 2000 US standard population (18 five-year groups). The file lists each death and the Census Bureau gives the population; the rate is worked out from them.",
+    "es": "San Juan, 2017 a 2021: 108 muertes de residentes de edad conocida por una causa inducida por el alcohol (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), sobre 1,725,335 personas-año (la población del Negociado del Censo al 1 de julio de cada año): 4.33 al año por cada 100,000, ajustada por edad a la población estándar de EE. UU. del 2000 (18 grupos de cinco años). El archivo lista cada muerte y el Censo da la población; la tasa se calcula de ellos."
+   },
+   "source": {
+    "name": "Registro Demográfico de Puerto Rico, Defunciones registradas (Instituto de Estadísticas de Puerto Rico), files of 2017-2019 and 2020 to November 2022; US Census Bureau, population estimates by age (cc-est2020int-agesex-72, cc-est2025-agesex-72)",
+    "url": "https://datos.estadisticas.pr/dataset/bc0de091-b513-4b48-bfaa-c238522e180a/resource/953fa091-2fc3-4020-8c3e-77b79c2bc0eb/download/regdem-def-2017-2019.csv",
+    "where": {
+     "en": "deaths: rows of 2017 to 2021, residence San Juan (underlying cause E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); population: AGE04_TOT to AGE85PLUS_TOT, YEAR 9-11 of https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv and 2-3 of https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+     "es": "muertes: filas de 2017 a 2021, residencia San Juan (causa básica E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15); población: AGE04_TOT a AGE85PLUS_TOT, YEAR 9-11 de https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-72.csv y 2-3 de https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_primary_care_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care physicians",
+    "es": "Médicos de atención primaria"
+   },
+   "doc": "providers.prov_primary_care",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 7296,
+   "tol": null,
+   "unit": "",
+   "published": 7296,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 7,296 primary care physicians registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 7,296 médicos de atención primaria registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 207Q or 208D or 207R00000X or 208000000X or 207V00000X",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 207Q o 208D o 207R00000X o 208000000X o 207V00000X"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_primary_care_caguas_2026",
+   "topic": "health",
+   "label": {
+    "en": "Primary care physicians",
+    "es": "Médicos de atención primaria"
+   },
+   "doc": "providers.prov_primary_care",
+   "place": "Caguas",
+   "year": 2026,
+   "value": 333,
+   "tol": null,
+   "unit": "",
+   "published": 333,
+   "ok": true,
+   "says": {
+    "en": "Caguas: 333 primary care physicians registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Caguas: 333 médicos de atención primaria registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 207Q or 208D or 207R00000X or 208000000X or 207V00000X; the practice city is Caguas or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 207Q o 208D o 207R00000X o 208000000X o 207V00000X; la ciudad de práctica es Caguas o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_psychiatrists_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychiatrists",
+    "es": "Psiquiatras"
+   },
+   "doc": "providers.prov_psychiatrists",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 507,
+   "tol": null,
+   "unit": "",
+   "published": 507,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 507 psychiatrists registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 507 psiquiatras registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 2084P0800X or 2084P0804X or 2084P0805X or 2084P0802X",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 2084P0800X o 2084P0804X o 2084P0805X o 2084P0802X"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_psychiatrists_mayaguez_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychiatrists",
+    "es": "Psiquiatras"
+   },
+   "doc": "providers.prov_psychiatrists",
+   "place": "Mayagüez",
+   "year": 2026,
+   "value": 26,
+   "tol": null,
+   "unit": "",
+   "published": 26,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez: 26 psychiatrists registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Mayagüez: 26 psiquiatras registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 2084P0800X or 2084P0804X or 2084P0805X or 2084P0802X; the practice city is Mayagüez or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 2084P0800X o 2084P0804X o 2084P0805X o 2084P0802X; la ciudad de práctica es Mayagüez o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_other_physicians_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Other physicians (specialists)",
+    "es": "Otros médicos (especialistas)"
+   },
+   "doc": "providers.prov_other_physicians",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 4572,
+   "tol": null,
+   "unit": "",
+   "published": 4572,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 4,572 other physicians registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 4,572 otros médicos registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 20",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 20"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_other_physicians_arecibo_2026",
+   "topic": "health",
+   "label": {
+    "en": "Other physicians (specialists)",
+    "es": "Otros médicos (especialistas)"
+   },
+   "doc": "providers.prov_other_physicians",
+   "place": "Arecibo",
+   "year": 2026,
+   "value": 108,
+   "tol": null,
+   "unit": "",
+   "published": 108,
+   "ok": true,
+   "says": {
+    "en": "Arecibo: 108 other physicians registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Arecibo: 108 otros médicos registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 20; the practice city is Arecibo or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 20; la ciudad de práctica es Arecibo o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_dentists_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dentists",
+    "es": "Dentistas"
+   },
+   "doc": "providers.prov_dentists",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 1773,
+   "tol": null,
+   "unit": "",
+   "published": 1773,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 1,773 dentists registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 1,773 dentistas registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 1223",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 1223"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_dentists_humacao_2026",
+   "topic": "health",
+   "label": {
+    "en": "Dentists",
+    "es": "Dentistas"
+   },
+   "doc": "providers.prov_dentists",
+   "place": "Humacao",
+   "year": 2026,
+   "value": 34,
+   "tol": null,
+   "unit": "",
+   "published": 34,
+   "ok": true,
+   "says": {
+    "en": "Humacao: 34 dentists registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Humacao: 34 dentistas registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 1223; the practice city is Humacao or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 1223; la ciudad de práctica es Humacao o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_np_pa_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Nurse practitioners and physician assistants",
+    "es": "Enfermeros practicantes y asistentes médicos"
+   },
+   "doc": "providers.prov_np_pa",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 591,
+   "tol": null,
+   "unit": "",
+   "published": 591,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 591 nurse practitioners and physician assistants registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 591 enfermeros practicantes y asistentes médicos registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 363L or 363A",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 363L o 363A"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_np_pa_mayaguez_2026",
+   "topic": "health",
+   "label": {
+    "en": "Nurse practitioners and physician assistants",
+    "es": "Enfermeros practicantes y asistentes médicos"
+   },
+   "doc": "providers.prov_np_pa",
+   "place": "Mayagüez",
+   "year": 2026,
+   "value": 20,
+   "tol": null,
+   "unit": "",
+   "published": 20,
+   "ok": true,
+   "says": {
+    "en": "Mayagüez: 20 nurse practitioners and physician assistants registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Mayagüez: 20 enfermeros practicantes y asistentes médicos registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 363L or 363A; the practice city is Mayagüez or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 363L o 363A; la ciudad de práctica es Mayagüez o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_mental_other_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychologists, counselors and social workers",
+    "es": "Psicólogos, consejeros y trabajadores sociales"
+   },
+   "doc": "providers.prov_mental_other",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 7539,
+   "tol": null,
+   "unit": "",
+   "published": 7539,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 7,539 psychologists, counselors and social workers registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 7,539 psicólogos, consejeros y trabajadores sociales registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 103T or 101Y or 1041",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 103T o 101Y o 1041"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_mental_other_aguadilla_2026",
+   "topic": "health",
+   "label": {
+    "en": "Psychologists, counselors and social workers",
+    "es": "Psicólogos, consejeros y trabajadores sociales"
+   },
+   "doc": "providers.prov_mental_other",
+   "place": "Aguadilla",
+   "year": 2026,
+   "value": 125,
+   "tol": null,
+   "unit": "",
+   "published": 125,
+   "ok": true,
+   "says": {
+    "en": "Aguadilla: 125 psychologists, counselors and social workers registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Aguadilla: 125 psicólogos, consejeros y trabajadores sociales registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 103T or 101Y or 1041; the practice city is Aguadilla or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 103T o 101Y o 1041; la ciudad de práctica es Aguadilla o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_pharmacists_pr_2026",
+   "topic": "health",
+   "label": {
+    "en": "Pharmacists",
+    "es": "Farmacéuticos"
+   },
+   "doc": "providers.prov_pharmacists",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 3462,
+   "tol": null,
+   "unit": "",
+   "published": 3462,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico: 3,462 pharmacists registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Puerto Rico: 3,462 farmacéuticos registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 1835",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 1835"
+    }
+   },
+   "read": "2026-12-06"
+  },
+  {
+   "id": "prov_pharmacists_guayama_2026",
+   "topic": "health",
+   "label": {
+    "en": "Pharmacists",
+    "es": "Farmacéuticos"
+   },
+   "doc": "providers.prov_pharmacists",
+   "place": "Guayama",
+   "year": 2026,
+   "value": 31,
+   "tol": null,
+   "unit": "",
+   "published": 31,
+   "ok": true,
+   "says": {
+    "en": "Guayama: 31 pharmacists registered with an active NPI and a practice location there, by their primary taxonomy (NPPES, November 2026). The file lists each provider; the count is worked out from them.",
+    "es": "Guayama: 31 farmacéuticos registrados con un NPI activo y un lugar de práctica allí, por su taxonomía primaria (NPPES, noviembre de 2026). El archivo lista cada proveedor; el conteo se calcula de ellos."
+   },
+   "source": {
+    "name": "CMS, National Plan and Provider Enumeration System (NPPES), monthly full file of November 2026 (NPPES_November_2026_V2.zip), npidata_pfile",
+    "url": "https://download.cms.gov/nppes/NPI_Files.html",
+    "where": {
+     "en": "Entity Type Code 1, an active NPI (no NPI Deactivation Date, or an NPI Reactivation Date), Provider Business Practice Location Address State Name PR, primary taxonomy beginning 1835; the practice city is Guayama or a mail place inside it, else the ZIP code's municipio (Census 2020 ZCTA to county file, most land)",
+     "es": "Entity Type Code 1, un NPI activo (sin NPI Deactivation Date, o con NPI Reactivation Date), Provider Business Practice Location Address State Name PR, taxonomía primaria que empieza con 1835; la ciudad de práctica es Guayama o un lugar postal dentro, si no el municipio del código postal (archivo ZCTA a condado del Censo 2020, más terreno)"
+    }
+   },
+   "read": "2026-12-06"
   }
  ]
 }

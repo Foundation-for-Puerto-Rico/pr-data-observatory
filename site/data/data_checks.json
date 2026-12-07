@@ -997,8 +997,8 @@
   }
  ],
  "facts": {
-  "facts": 462,
-  "agree": 462,
+  "facts": 570,
+  "agree": 570,
   "topics": [
    {
     "id": "population",
@@ -1051,8 +1051,8 @@
      "en": "Health"
     },
     "series": 66,
-    "facts": 0,
-    "no_figure": 0,
+    "facts": 54,
+    "no_figure": 5,
     "done": null
    },
    {
@@ -1370,6 +1370,45 @@
     "why": {
      "en": "Overture Maps publishes each building as an outline traced from above, with the source that traced it (OpenStreetMap, Google or Microsoft), not counts by municipio. The counts, the buildings per square kilometer, the roof share of the land, the middle footprint area, the buildings in a FEMA Special Flood Hazard Area and the share traced by machine learning are made by the observatory: it places each outline in a municipio and barrio and lays it over the FEMA flood zones and the Census land areas. No publisher states the result.",
      "es": "Overture Maps publica cada edificio como un contorno trazado desde arriba, con la fuente que lo trazó (OpenStreetMap, Google o Microsoft), no conteos por municipio. Los conteos, los edificios por kilómetro cuadrado, la proporción del terreno bajo techo, el área mediana de las huellas, los edificios en una Zona Especial de Riesgo de Inundación de FEMA y la proporción trazada por aprendizaje automático los hace el observatorio: ubica cada contorno en un municipio y barrio y lo superpone a las zonas de inundación de FEMA y a las áreas de tierra del Censo. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Distance and drive time to care (5 series)",
+     "es": "Distancia y tiempo en carro hasta servicios de salud (5 series)"
+    },
+    "series": [
+     "hc_road_km",
+     "hc_drive_min",
+     "hc_within_10km_pct",
+     "hosp_drive_min",
+     "hosp_road_km"
+    ],
+    "labels": [
+     {
+      "en": "Road distance to the nearest health center (average per resident, km)",
+      "es": "Distancia por carretera al centro de salud más cercano (promedio por residente, km)"
+     },
+     {
+      "en": "Drive time to the nearest health center (estimate, minutes)",
+      "es": "Tiempo en auto al centro de salud más cercano (estimado, minutos)"
+     },
+     {
+      "en": "Residents within 10 km of a health center by road (%)",
+      "es": "Residentes a 10 km o menos de un centro de salud por carretera (%)"
+     },
+     {
+      "en": "Drive time to the nearest general hospital (estimate, minutes)",
+      "es": "Tiempo en auto al hospital general más cercano (estimado, minutos)"
+     },
+     {
+      "en": "Road distance to the nearest general hospital (km)",
+      "es": "Distancia por carretera al hospital general más cercano (km)"
+     }
+    ],
+    "why": {
+     "en": "HRSA lists each health center site and CMS each hospital; no publisher states how far residents live from them. The road distances, the estimated drive times and the share of residents within 10 km are made by the observatory: it routes along the OpenStreetMap roads from the 2020 census blocks (or each barrio's population-weighted point) to the nearest permanent health center site or general hospital with an emergency department, and averages over the residents. No publisher states the result.",
+     "es": "HRSA lista cada sitio de centro de salud y CMS cada hospital; ninguna fuente publica a qué distancia viven los residentes de ellos. Las distancias por carretera, los tiempos estimados en carro y la proporción de residentes a 10 km o menos los hace el observatorio: traza rutas por las carreteras de OpenStreetMap desde los bloques censales de 2020 (o el punto ponderado por población de cada barrio) hasta el sitio permanente de centro de salud o el hospital general con sala de emergencias más cercano, y promedia sobre los residentes. Ninguna fuente publica el resultado."
     }
    }
   ]
