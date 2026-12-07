@@ -13,6 +13,9 @@ Sources, no key:
   sex, so nothing below the municipio is published and a municipio's amount and denial share have no value under MIN_LOANS loans or decided
   applications. Loan purchases between lenders (action 6) are left out: they are not new lending and would count a loan twice.
   The public file gives each loan's amount as the midpoint of its $10,000 band, so a sum is within $5,000 a loan of the true amount.
+  Some lenders give a Puerto Rico municipio (county_code) and census tract but no state (state_code "NA"). The state file (states=PR) leaves those rows
+  out, so they are read from the same Data Browser by municipio (counties=, HMDA_BATCH municipios a call) and counted in their municipio and in
+  Puerto Rico (decision 122: the facts from the source found them; 51 loans made in 2023).
 
 Output: credit_series.json (the shape of nightlights_series.json: yearly values for the 78 municipios and Puerto Rico, which is the last value).
 
@@ -47,6 +50,8 @@ STREET_LEVEL = {"EXACT", "StreetAddress", "StreetAddressExt", "PointAddress", "P
                 "DistanceMarker", "ROADKM", "POI", "US_Streets", "US_STREETS"}
 HMDA_URL = "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years={y}"
 HMDA_FIRST = 2018
+HMDA_COUNTY_URL = "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?counties={c}&years={y}"
+HMDA_BATCH = 13   # municipios a call (the Data Browser refuses a list of all 78)
 MIN_LOANS = 10   # a municipio-year's amount and denial share need at least this many loans or decided applications (decision 107: counts and sums only, with a floor)
 
 # HMDA action_taken codes (the FFIEC filing instructions)
@@ -107,7 +112,42 @@ def hmda_years(refresh, check):
         y += 1
     if not out:
         raise SystemExit("credit: no HMDA year in the cache; run with --refresh")
+    for y, p in out.items():
+        q = no_state_path(p)
+        if not q.exists() and refresh and not check:
+            fetch_no_state(y, q)
+        if not q.exists():
+            raise SystemExit(f"credit: {q.name} is not in the cache; run with --refresh")
     return out
+
+
+def no_state_path(p):
+    """The cached rows of a year that give a Puerto Rico municipio but no state, beside the year's state file."""
+    return p.with_name(p.stem + "_no_state.csv")
+
+
+def fetch_no_state(y, q):
+    """The rows of year y that the Data Browser places in a Puerto Rico municipio while their state is not PR (the state file leaves them out)."""
+    ids = hs.municipalities()[1]
+    ids = list(ids)
+    head, rows = None, []
+    for i in range(0, len(ids), HMDA_BATCH):
+        r = requests.get(HMDA_COUNTY_URL.format(c=",".join(ids[i:i + HMDA_BATCH]), y=y), headers=UA, timeout=600)
+        r.raise_for_status()
+        if not r.content.startswith(b"activity_year"):
+            raise SystemExit(f"credit: the Data Browser did not give HMDA {y} by municipio")
+        rd = csv.reader(io.StringIO(r.content.decode("utf-8")))
+        h = next(rd)
+        if head is None:
+            head, k = h, h.index("state_code")
+        elif h != head:
+            raise SystemExit(f"credit: HMDA {y} by municipio changed its columns between calls")
+        rows += [x for x in rd if x and x[k] != "PR"]
+    with open(q, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(head)
+        w.writerows(rows)
+    log(f"  downloaded HMDA {y} by municipio: {len(rows)} rows with no Puerto Rico state")
 
 
 def sod_figures(rows, ids):
@@ -127,33 +167,41 @@ def sod_figures(rows, ids):
     return by
 
 
-def hmda_figures(path, ids):
-    """{geoid or '72': {loans, purchase, amount, denied, decided}} for one year; '72' is Puerto Rico, rows with no municipio included."""
+def hmda_figures(path, ids, no_state=None):
+    """{geoid or '72': {loans, purchase, amount, denied, decided}} for one year; '72' is Puerto Rico, rows with no municipio included; with no_state,
+    also the rows of that file (a Puerto Rico municipio and no state), each in its municipio and in Puerto Rico."""
     f = collections.defaultdict(collections.Counter)
     no_muni = 0
-    with open(path, encoding="utf-8", newline="") as fh:
-        for x in csv.DictReader(fh):
-            a = x["action_taken"]
-            if a == PURCHASED:
-                continue
-            g = x["county_code"]
-            keys = ["72"]
-            if g in ids:
-                keys.append(g)
-            else:
-                no_muni += 1
-            for k in keys:
-                c = f[k]
-                if a == MADE:
-                    c["loans"] += 1
-                    c["amount"] += float(x["loan_amount"])
-                    if x["loan_purpose"] == HOME_PURCHASE:
-                        c["purchase"] += 1
-                if a in (MADE, APPROVED_NOT_ACCEPTED, DENIED):
-                    c["decided"] += 1
-                if a == DENIED:
-                    c["denied"] += 1
+    for src in (path, no_state):
+        if src is None:
+            continue
+        with open(src, encoding="utf-8", newline="") as fh:
+            for x in csv.DictReader(fh):
+                no_muni += count_row(f, x, ids, src is no_state)
     return f, no_muni
+
+
+def count_row(f, x, ids, need_muni):
+    """Count one HMDA row in f; 1 when it names no municipio, else 0. need_muni: a row of the no-state file must name one of the 78."""
+    a = x["action_taken"]
+    if a == PURCHASED:
+        return 0
+    g = x["county_code"]
+    keys = ["72"] + ([g] if g in ids else [])
+    if g not in ids and need_muni:
+        raise SystemExit(f"credit: a row of the no-state file names {g!r}, not a Puerto Rico municipio")
+    for k in keys:
+        c = f[k]
+        if a == MADE:
+            c["loans"] += 1
+            c["amount"] += float(x["loan_amount"])
+            if x["loan_purpose"] == HOME_PURCHASE:
+                c["purchase"] += 1
+        if a in (MADE, APPROVED_NOT_ACCEPTED, DENIED):
+            c["decided"] += 1
+        if a == DENIED:
+            c["denied"] += 1
+    return 0 if g in ids else 1
 
 
 def documents(sod_rows, hmda_paths):
@@ -162,9 +210,11 @@ def documents(sod_rows, hmda_paths):
     sod = sod_figures(sod_rows, set(ids))
     sod_years = sorted(sod)
     hm = {}
-    no_muni = {}
+    no_muni, no_state = {}, {}
     for y, p in sorted(hmda_paths.items()):
-        hm[y], no_muni[y] = hmda_figures(p, set(ids))
+        hm[y], no_muni[y] = hmda_figures(p, set(ids), no_state_path(p))
+        with open(no_state_path(p), encoding="utf-8", newline="") as fh:
+            no_state[y] = sum(1 for x in csv.DictReader(fh) if x["action_taken"] == MADE)
     hm_years = sorted(hm)
 
     def series(years, get):
@@ -224,10 +274,12 @@ def documents(sod_rows, hmda_paths):
              "offices": {str(y): sum(v[0] for v in sod[y].values()) for y in sod_years},
              "hmda_island": {str(y): {"loans_made": pr_hm[y]["loans"], "amount": round(pr_hm[y]["amount"]), "denied": pr_hm[y]["denied"], "decided": pr_hm[y]["decided"]} for y in hm_years},
              "hmda_no_municipio": {str(y): no_muni[y] for y in hm_years},
+             "hmda_no_state": {str(y): no_state[y] for y in hm_years},
              "floor": f"A municipio's HMDA amount and denial share need {MIN_LOANS} or more loans or decided applications in the year",
              "purchased_left_out": "HMDA action 6 (a loan bought from another lender) is not counted",
              "not_counted": "Cooperativas de ahorro y crédito (COSSEC), credit unions and international banking entities are not in the FDIC file",
-             "check": "The HMDA loans made and their amount for Puerto Rico equal the Data Browser's own totals (2023: 13,550 loans, $2.24 billion)"}
+             "no_state": "hmda_no_state: loans made that give a Puerto Rico municipio but no state; the Data Browser's state total leaves them out, the observatory counts them in their municipio and in Puerto Rico",
+             "check": "The HMDA loans made for Puerto Rico equal the Data Browser's own state total plus hmda_no_state (2023: 13,550 + 51)"}
     today = datetime.date.today().isoformat()
     years = sorted(set(sod_years) | set(hm_years))
     doc = {"built": today, "as_of": str(max(years)), "years": years, "geo": {"ids": ids + ["72"], "names": names + ["Puerto Rico"]},

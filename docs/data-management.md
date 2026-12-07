@@ -342,6 +342,14 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   2025, up to 0.4% of a year's total; the facts use years it has not revised). The refresh plan (`refresh/sources.json`, "usaspending") already marks
   that refresh as due after a fiscal year closes on November 15. And the CDFI Fund's page now writes its links without quotes, which the NMTC download
   pattern did not read; `economy_series.py` reads both forms.
+- **Housing, finished 2026-12-06** (48 series: 41 with facts, 7 with no published figure; 80 facts, 462 in all). The ACS table-based summary files
+  for 2020-2024 and 2018-2022 (with the 2012 sequence files for the change in median rent); the maximum loan and the price-to-loan ratio are worked out
+  from the ACS figures. The 2010 and 2020 redistricting files (PL 94-171) for vacant units and residents per unit. The HMDA Data Browser API, by state
+  and by municipio. HUD's eGIS services for public housing developments and for CHAS 2016-2020 by tract, with the server's own counts and sums. HUD's
+  LIHTC database, release of 2026-04-30. The buildings from Overture Maps have no published figure (the counts are the observatory's own). All agree.
+  One thing found: some lenders report a Puerto Rico municipio but no state, so the Data Browser's state total leaves those loans out (51 of the loans
+  made in 2023, $6.8 million; 315 rows over 2018-2025). `credit.py` now adds them, so the municipios sum to the Data Browser's own county totals and
+  Puerto Rico's total includes them; the correction is in the corrections list.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
