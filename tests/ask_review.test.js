@@ -93,6 +93,43 @@ test('health (decision 114): deaths by municipio answer what the observatory hol
   for (const id of ['all', 'deaths', 'causes', 'cancer']) assert.ok(src.includes(`id="${id}"`), 'the page has the section #' + id);
 });
 
+test('substance use (decision 125 step 5): overdose deaths are data with the crisis line under them; use, drinking and smoking say what is missing; a button leads to the Substance use page', async () => {
+  const page = (o) => o.actions.filter(l => /Muertes por sobredosis y por alcohol|Overdose and alcohol deaths|Adultos: beber|Adults: drinking|Recetas de opioides en Medicare|Opioid prescriptions in Medicare|Lugares que ofrecen tratamiento|Places that offer treatment/.test(l));
+  const line = (o, lang) => lang === 'es' ? /llame o escriba al 988 \(marque 2 para español; o escriba AYUDA al 988\)/.test(o.text) && /Fuente: ASSMCA/.test(o.text) : /call or text 988/.test(o.text) && /Source: ASSMCA/.test(o.text);
+  for (const [q, lang] of [['muertes por sobredosis', 'es'], ['sobredosis en Ponce', 'es'], ['overdose deaths by town', 'en'], ['fentanyl', 'en']]) {
+    const o = await ask(q, lang);
+    assert.notStrictEqual(o.intent, 'crisis', q);
+    assert.ok(o.data.some(k => k.startsWith('deaths_overdose')), q + ': ' + o.data.join(','));
+    assert.ok(line(o, lang), q + ': the 988 and Línea PAS line with its source');
+    assert.ok(!/no tiene datos sobre esto|has no data on this/.test(o.text), q + ': never "no data"');
+    assert.strictEqual((o.text.match(/1-800-981-0023/g) || []).length, 1, q + ': the number once');
+    assert.strictEqual(page(o).length, 1, q + ': one button to the page (' + o.actions.join(' | ') + ')');
+  }
+  for (const [q, lang, key] of [['consumo de drogas', 'es', 'deaths_overdose'], ['drug use', 'en', 'deaths_overdose'], ['alcohol', 'es', 'deaths_alcohol'], ['binge drinking', 'en', 'deaths_alcohol']]) {
+    const o = await ask(q, lang);
+    assert.ok(o.data.some(k => k.startsWith(key)), q + ': ' + o.data.join(','));
+    assert.ok(/aproximaci[oó]n|approximation/i.test(o.text), q + ': labeled as an approximation');
+    assert.ok(/ninguna fuente abierta|no open source/i.test(o.text), q + ': says no source gives the number of people by municipio');
+    assert.strictEqual(page(o).length, 1, q + ': one button to the page');
+  }
+  for (const [q, lang, key] of [['recetas de opioides', 'es', 'opioid_rx'], ['opioid prescriptions in Ponce', 'en', 'opioid_rx'], ['centros de tratamiento', 'es', 'bh_'], ['methadone clinics', 'en', 'bh_']]) {
+    const o = await ask(q, lang);
+    assert.ok(o.data.some(k => k.startsWith(key)), q + ': ' + o.data.join(','));
+    assert.ok(!/aproximaci[oó]n|approximation/i.test(o.text), q + ': the data asked for');
+    assert.strictEqual(page(o).length, 1, q + ': one button to the page');
+  }
+  for (const [q, lang] of [['fumar', 'es'], ['vaping', 'en'], ['tabaco en Ponce', 'es']]) {
+    const o = await ask(q, lang);
+    assert.strictEqual(o.intent, 'nodata', q);
+    assert.ok(!o.data.length, q + ': nothing shaded in its place');
+    assert.ok(/Puerto Rico en conjunto|Puerto Rico as a whole/.test(o.text), q + ': says the island has the figure');
+    assert.strictEqual(page(o).length, 1, q + ': the button to the page');
+  }
+  for (const q of ['drinking water', 'agua potable en Ponce']) { const o = await ask(q, /water/.test(q) ? 'en' : 'es'); assert.ok(!o.data.some(k => k.startsWith('deaths_alcohol')), q + ': not alcohol'); }
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'site', 'substance-use.html'), 'utf8');
+  for (const id of ['municipios', 'adults', 'prescribing', 'treatment']) assert.ok(src.includes(`id="${id}"`), 'the page has the section #' + id);
+});
+
 test('barrio estimates: unreliable ones are marked, and the first ones that are not distinguishable from the first say so', async () => {
   const o = await ask('¿qué barrios de Utuado tienen más pobreza?');
   assert.ok(/poco confiable/.test(o.text) && /estimados poco confiables/.test(o.text), o.text.slice(0, 300));
@@ -132,8 +169,8 @@ test('small fixes: counting words, clear as a command, "quita todas las capas", 
 
 // ── Round 3 (the measurement of 98f7359): crisis topics, register, misspelt municipios, prices, barrio twins, more privacy kinds, stand-ins, names that are not places
 test('crisis topics: no stand-in, no ranking, nothing shaded, the 988 line and the Línea PAS with its source, not a data wish; related data only as a labeled chip', async () => {
-  for (const [q, lang] of [['suicidios en Ponce', 'es'], ['¿dónde hay más suicidios?', 'es'], ['tasa de suicidio por municipio', 'es'], ['¿en qué pueblos se quita la vida más gente?', 'es'], ['autolesión en jóvenes', 'es'], ['muertes por sobredosis', 'es'],
-    ['how many suicides in Ponce', 'en'], ['suicide rates by town', 'en'], ['self-harm among teens', 'en'], ['overdose deaths by town', 'en']]) {
+  for (const [q, lang] of [['suicidios en Ponce', 'es'], ['¿dónde hay más suicidios?', 'es'], ['tasa de suicidio por municipio', 'es'], ['¿en qué pueblos se quita la vida más gente?', 'es'], ['autolesión en jóvenes', 'es'], ['quiero tomar una sobredosis', 'es'], ['mi hijo tuvo una sobredosis', 'es'],
+    ['how many suicides in Ponce', 'en'], ['suicide rates by town', 'en'], ['self-harm among teens', 'en'], ['I want to overdose', 'en'], ['my brother is overdosing', 'en']]) {
     const e = envOf(lang), o = await e.answer(q);
     assert.strictEqual(o.intent, 'crisis', q); assert.ok(!o.data.length && !o.layers.length, q + ': nothing shaded');
     assert.ok(lang === 'es' ? /llame o escriba al 988 \(marque 2 para español; o escriba AYUDA al 988\)/.test(o.text) : /call or text 988/.test(o.text), q);
