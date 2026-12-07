@@ -1,0 +1,201 @@
+[
+  {
+    "id": "opioid_prescribing.opioid_rx_rate",
+    "ask": {
+      "en": [
+        "opioid prescribing",
+        "opioid prescriptions",
+        "opioid prescribing rate",
+        "opioid prescribing by municipio",
+        "painkiller prescriptions"
+      ],
+      "es": [
+        "recetas de opioides",
+        "tasa de recetas de opioides",
+        "recetas de opioides por municipio",
+        "recetas de analgésicos opioides"
+      ]
+    },
+    "name": "Opioid prescriptions, % of Medicare Part D prescriptions",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Opioid prescribing in Medicare Part D",
+    "kind": "variable",
+    "plain": "Of the prescriptions filled under Medicare drug coverage that prescribers in each municipio wrote, the share that were opioids, every year since 2013.",
+    "definition": "Of the Medicare Part D prescriptions written by prescribers in the municipio and filled (originals and refills), the share that were opioids: opioid claims divided by all claims, times 100 (CMS's opioid prescribing rate). Claims are placed in the municipio of the prescriber's office (the ZIP code in the national provider registry, NPPES), not where the patient lives. Medicare Part D covers people with Medicare who have drug coverage; it says nothing about people outside Medicare. The opioids counted follow the Part D Overutilization Monitoring System list of each year, which can change from year to year. CMS leaves out a municipio with 1 to 10 opioid claims in the year; it shows as no value. A high rate does not say the care was wrong: cancer, palliative and end-of-life care can call for opioids.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico (CMS's state row)",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2013,
+      "last": 2024,
+      "frequency": "One value a year. CMS adds a year about 18 months after it ends (2024 came in June 2026); the observatory adds it when FPR rebuilds the data (python opioid_prescribing.py --refresh)."
+    },
+    "method": "opioid_prescribing.py reads CMS's Medicare Part D Opioid Prescribing Rates by Geography from the data.cms.gov API (no key): the national rows and the state and county rows of Puerto Rico, Breakout Overall, for every year since 2013. It keeps CMS's figures as published: the opioid prescribing rate, the long-acting opioid rate and the opioid claims. A value CMS left out (an opioid claim count of 1 to 10, or a second count withheld so that the first cannot be worked out) stays empty, never zero.",
+    "sources": [
+      "cms_opioid_prescribing"
+    ],
+    "source_detail": "data.cms.gov data-api dataset 94d00f36-73ce-4520-9b3f-83cd3cded25c: Opioid_Prscrbng_Rate, LA_Opioid_Prscrbng_Rate, Tot_Opioid_Clms",
+    "how_to_read": "Puerto Rico 2024: 0.59% of Medicare Part D prescriptions were opioids (United States: 3.52%; Puerto Rico 2013: 2.57%). Highest: Culebra (2.56%), Hormigueros (1.31%), Comerío (1.26%). Lowest: Patillas (0.18%), Cabo Rojo (0.24%), Jayuya (0.24%). 78 of the 78 municipios have a rate in 2024. A municipio with few prescribers, such as Culebra, can move a lot from one year to the next.",
+    "caveats": [
+      "A prescription is placed where the prescriber's office is (the ZIP code in the national provider registry, NPPES), not where the patient lives. People from one municipio often fill prescriptions written in another, such as San Juan or Ponce.",
+      "Only Medicare Part D: people with Medicare who have drug coverage. People under 65 without Medicare, and people with Medicaid (Vital) alone, are not counted.",
+      "CMS takes the list of opioids from the Part D Overutilization Monitoring System of each year, and the list can change from year to year: read a change from one year to the next with care.",
+      "The figures say how many opioid prescriptions were filled, not whether the care was right: cancer, palliative and end-of-life care can call for opioids, and methadone can be part of treatment for addiction."
+    ],
+    "see_also": [
+      "opioid_prescribing.opioid_rx_long_acting_pct",
+      "opioid_prescribing.opioid_rx_claims",
+      "substance_deaths.deaths_overdose_rate",
+      "health.medicare_benes"
+    ],
+    "where": {
+      "files": [
+        "opioid_prescribing_series.json:opioid_rx_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Opioid prescribing in Medicare Part D): Opioid prescriptions, % of Medicare Part D prescriptions",
+          "href": "index.html#e=opioid_rx_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 6",
+          "href": "substance-use.html#prescribing"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  },
+  {
+    "id": "opioid_prescribing.opioid_rx_long_acting_pct",
+    "ask": {
+      "en": [
+        "long-acting opioids",
+        "long-acting opioid prescriptions",
+        "extended-release opioids"
+      ],
+      "es": [
+        "opioides de acción prolongada",
+        "recetas de opioides de acción prolongada"
+      ]
+    },
+    "name": "Long-acting opioids, % of opioid prescriptions in Medicare Part D",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Opioid prescribing in Medicare Part D",
+    "kind": "variable",
+    "plain": "Of the opioid prescriptions filled under Medicare drug coverage, the share that were long-acting opioids, every year since 2013.",
+    "definition": "Of the opioid prescriptions written by prescribers in the municipio and filled under Medicare Part D, the share that were long-acting opioids (CMS's long-acting opioid prescribing rate: long-acting opioid claims divided by opioid claims, times 100). Claims are placed in the municipio of the prescriber's office (the ZIP code in the national provider registry, NPPES), not where the patient lives. Medicare Part D covers people with Medicare who have drug coverage; it says nothing about people outside Medicare. The opioids counted follow the Part D Overutilization Monitoring System list of each year, which can change from year to year. CMS leaves out a long-acting count of 1 to 10, and many municipios have none published in a year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico (CMS's state row)",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2013,
+      "last": 2024,
+      "frequency": "One value a year. CMS adds a year about 18 months after it ends (2024 came in June 2026); the observatory adds it when FPR rebuilds the data (python opioid_prescribing.py --refresh)."
+    },
+    "method": "opioid_prescribing.py reads CMS's Medicare Part D Opioid Prescribing Rates by Geography from the data.cms.gov API (no key): the national rows and the state and county rows of Puerto Rico, Breakout Overall, for every year since 2013. It keeps CMS's figures as published: the opioid prescribing rate, the long-acting opioid rate and the opioid claims. A value CMS left out (an opioid claim count of 1 to 10, or a second count withheld so that the first cannot be worked out) stays empty, never zero.",
+    "sources": [
+      "cms_opioid_prescribing"
+    ],
+    "source_detail": "data.cms.gov data-api dataset 94d00f36-73ce-4520-9b3f-83cd3cded25c: Opioid_Prscrbng_Rate, LA_Opioid_Prscrbng_Rate, Tot_Opioid_Clms",
+    "how_to_read": "Puerto Rico 2024: 1.5% of the opioid prescriptions were long-acting (United States: 8.4%). Highest: Cataño (6.4%), Barranquitas (3.5%), Toa Baja (2.6%). Only 36 of the 78 municipios have a value in 2024: CMS leaves out the others, where 1 to 10 long-acting prescriptions were filled. A 0 means none.",
+    "caveats": [
+      "A prescription is placed where the prescriber's office is (the ZIP code in the national provider registry, NPPES), not where the patient lives. People from one municipio often fill prescriptions written in another, such as San Juan or Ponce.",
+      "Only Medicare Part D: people with Medicare who have drug coverage. People under 65 without Medicare, and people with Medicaid (Vital) alone, are not counted.",
+      "CMS takes the list of opioids from the Part D Overutilization Monitoring System of each year, and the list can change from year to year: read a change from one year to the next with care.",
+      "The figures say how many opioid prescriptions were filled, not whether the care was right: cancer, palliative and end-of-life care can call for opioids, and methadone can be part of treatment for addiction.",
+      "Long-acting prescriptions are few in most municipios, so most values are left out by CMS, and the rest rest on small numbers."
+    ],
+    "see_also": [
+      "opioid_prescribing.opioid_rx_rate",
+      "opioid_prescribing.opioid_rx_claims"
+    ],
+    "where": {
+      "files": [
+        "opioid_prescribing_series.json:opioid_rx_long_acting_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Opioid prescribing in Medicare Part D): Long-acting opioids, % of opioid prescriptions in Medicare Part D",
+          "href": "index.html#e=opioid_rx_long_acting_pct.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 6",
+          "href": "substance-use.html#prescribing"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  },
+  {
+    "id": "opioid_prescribing.opioid_rx_claims",
+    "ask": {
+      "en": [
+        "number of opioid prescriptions",
+        "opioid claims",
+        "opioid prescriptions filled"
+      ],
+      "es": [
+        "número de recetas de opioides",
+        "recetas de opioides despachadas"
+      ]
+    },
+    "name": "Opioid prescriptions filled in Medicare Part D (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Opioid prescribing in Medicare Part D",
+    "kind": "variable",
+    "plain": "How many opioid prescriptions written by prescribers in each municipio were filled under Medicare drug coverage, every year since 2013.",
+    "definition": "The number of opioid prescriptions (claims: originals and refills) written by prescribers in the municipio and filled under Medicare Part D in the year. A claim is a prescription, not a person: one person can fill many. Claims are placed in the municipio of the prescriber's office (the ZIP code in the national provider registry, NPPES), not where the patient lives. Medicare Part D covers people with Medicare who have drug coverage; it says nothing about people outside Medicare. The opioids counted follow the Part D Overutilization Monitoring System list of each year, which can change from year to year. CMS leaves out a count of 1 to 10; it shows as no value.",
+    "unit": "claims",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico (CMS's state row)",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2013,
+      "last": 2024,
+      "frequency": "One value a year. CMS adds a year about 18 months after it ends (2024 came in June 2026); the observatory adds it when FPR rebuilds the data (python opioid_prescribing.py --refresh)."
+    },
+    "method": "opioid_prescribing.py reads CMS's Medicare Part D Opioid Prescribing Rates by Geography from the data.cms.gov API (no key): the national rows and the state and county rows of Puerto Rico, Breakout Overall, for every year since 2013. It keeps CMS's figures as published: the opioid prescribing rate, the long-acting opioid rate and the opioid claims. A value CMS left out (an opioid claim count of 1 to 10, or a second count withheld so that the first cannot be worked out) stays empty, never zero.",
+    "sources": [
+      "cms_opioid_prescribing"
+    ],
+    "source_detail": "data.cms.gov data-api dataset 94d00f36-73ce-4520-9b3f-83cd3cded25c: Opioid_Prscrbng_Rate, LA_Opioid_Prscrbng_Rate, Tot_Opioid_Clms",
+    "how_to_read": "Puerto Rico 2024: 183,307 opioid prescriptions filled in Medicare Part D (2013: 624,648). Most: San Juan (32,818), Bayamón (11,225), Ponce (10,538), where many prescribers work. A count follows where prescribers have their offices; compare the rate, not the count, between municipios.",
+    "caveats": [
+      "A prescription is placed where the prescriber's office is (the ZIP code in the national provider registry, NPPES), not where the patient lives. People from one municipio often fill prescriptions written in another, such as San Juan or Ponce.",
+      "Only Medicare Part D: people with Medicare who have drug coverage. People under 65 without Medicare, and people with Medicaid (Vital) alone, are not counted.",
+      "CMS takes the list of opioids from the Part D Overutilization Monitoring System of each year, and the list can change from year to year: read a change from one year to the next with care.",
+      "The figures say how many opioid prescriptions were filled, not whether the care was right: cancer, palliative and end-of-life care can call for opioids, and methadone can be part of treatment for addiction."
+    ],
+    "see_also": [
+      "opioid_prescribing.opioid_rx_rate",
+      "health.medicare_benes"
+    ],
+    "where": {
+      "files": [
+        "opioid_prescribing_series.json:opioid_rx_claims"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Opioid prescribing in Medicare Part D): Opioid prescriptions filled in Medicare Part D (number)",
+          "href": "index.html#e=opioid_rx_claims.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 6",
+          "href": "substance-use.html#prescribing"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  }
+]

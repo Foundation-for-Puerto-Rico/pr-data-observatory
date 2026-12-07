@@ -350,7 +350,8 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   One thing found: some lenders report a Puerto Rico municipio but no state, so the Data Browser's state total leaves those loans out (51 of the loans
   made in 2023, $6.8 million; 315 rows over 2018-2025). `credit.py` now adds them, so the municipios sum to the Data Browser's own county totals and
   Puerto Rico's total includes them; the correction is in the corrections list.
-- **Health, under way 2026-12-06** (63 series: 54 with facts, 5 with no published figure, 4 waiting; 108 facts, 570 in all). CDC's heart disease and
+- **Health, under way 2026-12-06** (66 series: 54 with facts, 5 with no published figure, 7 waiting; 108 facts, 570 in all; the 3 opioid
+  prescribing series came after this check and are next). CDC's heart disease and
   stroke atlas (data.cdc.gov); Medicare enrollment and five Provider Data Catalog lists (data.cms.gov); HRSA's health center sites and shortage-area
   files; the ACS 2020-2024 and 2018-2022 (B27010); the Registro Demográfico's registered deaths with the Census Bureau's population by age, counted and
   age-adjusted by the check's own code; and the NPPES file of November 2026. The distances and drive times to care have no published figure (the

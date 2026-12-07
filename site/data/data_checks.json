@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-06",
- "series": 619,
+ "series": 622,
  "places": 79,
  "rules": [
   {
@@ -119,8 +119,8 @@
     "en": "No count in a municipio grows or falls to a fifth or less, or five times or more, from one year to the next (when it is at least 100 in one of the two years).",
     "es": "Ningún conteo de un municipio sube o baja a la quinta parte o menos, o a cinco veces o más, de un año al siguiente (cuando es al menos 100 en uno de los dos años)."
    },
-   "datasets": 18,
-   "explained": 18,
+   "datasets": 19,
+   "explained": 19,
    "to_fix": 0,
    "new": 0
   },
@@ -952,6 +952,28 @@
   },
   {
    "rule": "jumps",
+   "key": "opioid_rx_claims",
+   "label": {
+    "en": "Opioid prescriptions filled in Medicare Part D (number)",
+    "es": "Recetas de opioides despachadas en la Parte D de Medicare (número)"
+   },
+   "doc": "opioid_prescribing.opioid_rx_claims",
+   "periods": [
+    "2020-2021"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Few prescribers: CMS places a prescription where the prescriber works, so one prescriber who stops writing opioids, moves or retires moves the whole figure of a small municipio. Loíza: 323 opioid prescriptions in 2020 and 48 in 2021, from 7 and 5 prescribers who wrote any.",
+    "es": "Pocos recetadores: CMS ubica una receta donde trabaja quien la receta, así que un recetador que deja de recetar opioides, se muda o se retira mueve toda la cifra de un municipio pequeño. Loíza: 323 recetas de opioides en 2020 y 48 en 2021, de 7 y 5 recetadores que recetaron alguna."
+   },
+   "checked": {
+    "en": "CMS Medicare Part D Opioid Prescribing Rates by Geography, Loíza (72087): 323 and 48 opioid claims, 7 and 5 opioid prescribers, the same as published.",
+    "es": "CMS Medicare Part D Opioid Prescribing Rates by Geography, Loíza (72087): 323 y 48 recetas de opioides, 7 y 5 recetadores de opioides, igual a lo publicado."
+   },
+   "date": "2026-12-06"
+  },
+  {
+   "rule": "jumps",
    "key": "quakes_m25",
    "label": {
     "en": "Earthquakes of magnitude 2.5 or more",
@@ -1028,7 +1050,7 @@
      "es": "Salud",
      "en": "Health"
     },
-    "series": 63,
+    "series": 66,
     "facts": 54,
     "no_figure": 5,
     "done": null

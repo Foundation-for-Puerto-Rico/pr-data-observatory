@@ -53,6 +53,7 @@ import inflation
 import health_conditions
 import substance_use
 import substance_deaths
+import opioid_prescribing
 import air_travel
 import visitor_economy
 import cancer_types
@@ -824,6 +825,7 @@ def main():
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
     air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
+    opioid_prescribing.build()   # opioid prescribing in Medicare Part D by municipio, 2013-2024, from CMS (cache/cms/; docs/opioid-prescribing.md)
     substance_deaths.build()   # overdose and alcohol-induced deaths by municipio, 2017-2021, counted from the death records (from cache/deaths/substance_counts.json; docs/substance-deaths.md); its check reads substance_use.json, built below
     substance_use.build()   # overdose deaths by month and drug (CDC VSRR), drinking, vaping and smoking of adults (BRFSS) and high school students (YRBS) (from cache/substance_use; docs/substance-use.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
