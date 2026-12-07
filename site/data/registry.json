@@ -1,7 +1,7 @@
 {
  "built": "2026-12-07",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 157336683,
+ "total_bytes": 157336818,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 223,
-  "bytes": 157336683,
+  "bytes": 157336818,
   "records": 9030651,
   "fields": 2808,
   "values": 13339710,
@@ -477,7 +477,7 @@
   {
    "date": "2026-12-07",
    "files": 223,
-   "bytes": 157336683,
+   "bytes": 157336818,
    "records": 9030651,
    "fields": 2808,
    "values": 13339710,
@@ -1391,8 +1391,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 33940,
-   "gzip_bytes": 10175,
+   "bytes": 34075,
+   "gzip_bytes": 10213,
    "loaded_by": [
     {
      "route": "map",
@@ -1427,7 +1427,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-07",
-   "versions": 346,
+   "versions": 347,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -4517,6 +4517,10 @@
     },
     {
      "route": "substanceuse",
+     "when": "later"
+    },
+    {
+     "route": "firstat",
      "when": "later"
     },
     {

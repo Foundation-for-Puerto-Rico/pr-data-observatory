@@ -1354,6 +1354,33 @@
         }
       }
     },
+    "firstat": {
+      "file": "first-at.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "first_at",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "visitoreconomy": {
       "file": "visitor-economy.html",
       "scopes": [
