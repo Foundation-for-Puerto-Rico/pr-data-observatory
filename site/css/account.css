@@ -108,6 +108,13 @@ html[data-theme=dark] .acct-toast { background: #EEF1F3; color: #11161B; }
 @media (max-width: 700px) { .acct-save span { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; } }
 
 /* ── Pages ── */
+/* The page scrolls. twin.css locks the page for the map (body { overflow: hidden }, html and body 100% high); the document pages unlock it in housing.css
+   (body.research { overflow: auto }), which the account pages do not load. Without this rule nothing below the first screen of My maps, Account & settings
+   or Administration could be reached. The window is the one scrolling area: the top bar and the navigation are fixed, and Administration's menu is sticky. */
+body.acct-page { overflow: auto; }
+html:has(body.acct-page) { scroll-padding-top: calc(var(--topbar-height) + 16px); }
+/* On a phone the navigation is a bar fixed at the bottom (--ws-foot): the page ends above it, so the last row and the pager are never under it. */
+body.acct-page .acct-wrap { padding-bottom: calc(var(--ws-foot) + 64px); }
 .acct-wrap { max-width: 1120px; }
 .acct-gate { max-width: 460px; margin: 12vh auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ws-ink); }
 .acct-gate > .ms-icon { font-size: 40px; color: var(--ws-blue); background: var(--ws-blue-50); border-radius: 14px; padding: 12px; }
