@@ -9,10 +9,10 @@ The code is `school_conditions.py`, the tests are `tests/test_school_conditions.
 |---|---|---|---|
 | `crdc_absent_pct` | Students chronically absent (%) | 8.9 | 45.7 |
 | `crdc_students_counselor` | Students per school counselor | — | 546 |
-| `crdc_nurse_pct` | Schools with a nurse (%) | — | 96.2 |
+| `crdc_nurse_pct` | Schools with a nurse (%) | — | 96.1 |
 | `crdc_no_counselor_pct` | Schools with no school counselor (%) | — | 51.5 |
 
-In 2021-22, 118,064 of 258,457 enrolled students were chronically absent; 475 counselors (full-time equivalents) served 843 schools.
+In 2021-22, 118,064 of 258,457 enrolled students were chronically absent; 475 counselors (full-time equivalents) served 844 schools.
 
 ## 2. Source
 
@@ -20,7 +20,7 @@ The Urban Institute's Education Data Portal (ODC-By 1.0), which republishes the 
 
 ## 3. Method
 
-- Each school is placed in a municipio by its NCES id in the Common Core of Data directory of the same year (`cache/education`, from `education_series.py`). One school of 844 in 2021-22 is not in the directory and is left out (counted in the notes).
+- Each school is placed in a municipio by its NCES id in the Common Core of Data directory of the same year (`cache/education`, from `education_series.py`). One school of 844 in 2021-22 is not in the directory: it counts in Puerto Rico's figures but in no municipio's (and in the notes).
 - Ratios are pooled: a municipio's share is the sum of its schools' numerators over the sum of their denominators, over the schools that report both. Negative codes are no value.
 - Chronically absent: absent 15 or more school days in the year, for any reason.
 
