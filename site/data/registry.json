@@ -1,7 +1,7 @@
 {
  "built": "2026-12-07",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 157524400,
+ "total_bytes": 157597114,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 223,
-  "bytes": 157524400,
+  "bytes": 157597114,
   "records": 9030651,
   "fields": 2808,
   "values": 13339710,
@@ -477,7 +477,7 @@
   {
    "date": "2026-12-07",
    "files": 223,
-   "bytes": 157524400,
+   "bytes": 157597114,
    "records": 9030651,
    "fields": 2808,
    "values": 13339710,
@@ -1392,7 +1392,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 34075,
-   "gzip_bytes": 10209,
+   "gzip_bytes": 10214,
    "loaded_by": [
     {
      "route": "map",
@@ -1427,7 +1427,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-07",
-   "versions": 349,
+   "versions": 351,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2141,8 +2141,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 79174,
-   "gzip_bytes": 19666,
+   "bytes": 81545,
+   "gzip_bytes": 20232,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2164,7 +2164,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-07",
-   "versions": 14,
+   "versions": 15,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2174,8 +2174,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 735364,
-   "gzip_bytes": 62566,
+   "bytes": 806448,
+   "gzip_bytes": 69980,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2192,7 +2192,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-07",
-   "versions": 6,
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2261,15 +2261,15 @@
     2015,
     2024
    ],
-   "built": "2026-11-18",
+   "built": "2026-12-07",
    "kind": "data",
    "records": 790,
    "fields": 11,
    "values": 8690,
    "vertices": null,
    "first_published": "2026-11-18",
-   "last_updated": "2026-11-25",
-   "versions": 2,
+   "last_updated": "2026-12-07",
+   "versions": 3,
    "documented_by": 11,
    "review": {
     "status": "none",
@@ -2283,8 +2283,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5985062,
-   "gzip_bytes": 1299331,
+   "bytes": 5984690,
+   "gzip_bytes": 1299245,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2303,7 +2303,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-07",
-   "versions": 276,
+   "versions": 277,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2430,7 +2430,7 @@
    "file": "dictionary_detail_education.json",
    "title": "Data dictionary page: the full entries of the Education domain, read when one is opened",
    "bytes": 72865,
-   "gzip_bytes": 13674,
+   "gzip_bytes": 13675,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Educación, que se leen al abrir una",
    "domains": [
@@ -2447,8 +2447,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
-   "versions": 12,
+   "last_updated": "2026-12-07",
+   "versions": 13,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2951,8 +2951,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2053344,
-   "gzip_bytes": 458551,
+   "bytes": 2053429,
+   "gzip_bytes": 458585,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2976,7 +2976,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-07",
-   "versions": 209,
+   "versions": 210,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2986,8 +2986,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 442366,
-   "gzip_bytes": 123424,
+   "bytes": 441912,
+   "gzip_bytes": 123271,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3009,8 +3009,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-06",
-   "versions": 100,
+   "last_updated": "2026-12-07",
+   "versions": 101,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3050,7 +3050,7 @@
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
    "bytes": 1392071,
-   "gzip_bytes": 367699,
+   "gzip_bytes": 367697,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3072,8 +3072,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-06",
-   "versions": 55,
+   "last_updated": "2026-12-07",
+   "versions": 56,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7266,15 +7266,15 @@
     2017,
     2021
    ],
-   "built": "2026-11-18",
+   "built": "2026-12-07",
    "kind": "data",
    "records": 158,
    "fields": 4,
    "values": 394,
    "vertices": null,
    "first_published": "2026-11-18",
-   "last_updated": "2026-11-18",
-   "versions": 1,
+   "last_updated": "2026-12-07",
+   "versions": 2,
    "documented_by": 4,
    "review": {
     "status": "none",
