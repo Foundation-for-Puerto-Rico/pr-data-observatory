@@ -44,12 +44,13 @@ def site_points(refresh=False, offline=False):
     if offline:
         raise SystemExit(f"care_access: {POINTS.name} is not in the cache (python care_series.py makes it; --check never downloads)")
     import requests
+    from health_series import delivers_care   # the same test of a site that delivers care, in HRSA's labels before and since December 2026
     pts = []
     with requests.get(SITES_URL, headers=UA, stream=True, timeout=(30, 300)) as r:
         r.raise_for_status()
         r.raw.decode_content = True
         for row in csv.DictReader(io.TextIOWrapper(r.raw, encoding="utf-8-sig", errors="replace", newline="")):
-            if (row["Site State Abbreviation"] == "PR" and row["Site Status Description"] == "Active" and "Service Delivery" in row["Health Center Type Description"]
+            if (row["Site State Abbreviation"] == "PR" and row["Site Status Description"] == "Active" and delivers_care(row["Health Center Type Description"])
                     and row["Health Center Location Type Description"] == "Permanent"):
                 try:
                     lon, lat = float(row[X]), float(row[Y])

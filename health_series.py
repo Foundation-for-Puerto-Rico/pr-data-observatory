@@ -15,7 +15,8 @@ What is kept. Each file is read as a stream and only the Puerto Rico rows, and o
 telephone numbers, web addresses and coordinates are dropped as each row is read: they never reach the cache or the output, which holds counts and figures for each municipality only.
 
 How a municipality's figures are made (docs/health.md has the reasons and the checks):
-  hc_sites, hc_vans   active sites that deliver care (a "Service Delivery Site", or an "Administrative/Service Delivery Site"), split into permanent sites and mobile vans;
+  hc_sites, hc_vans   active sites that deliver care (a "Service Delivery Site", or an "Administrative/Service Delivery Site"; since December 2026 HRSA lists only these, as "Service Site",
+                      and calls a van "Mobile"), split into permanent sites and mobile vans;
                       administrative-only buildings are left out. A municipality with none has a true zero.
   hpsa_*_score        the highest HPSA score among the municipality's designated area-level HPSAs (a geographic area, a population group or a high-needs area)
   hpsa_*_short        practitioners (FTE) still needed to end that designation; HRSA's own total for Puerto Rico is within 1.1% of the sum of these (with the correctional facility it includes)
@@ -79,8 +80,15 @@ FLOORS = {"permanent": 50, "municipios_with_a_site": 30, "vans": 5, "pc": 8, "dh
 JENKS = {k: {"classes": "jenks"} for k in ("hpsa_pc_met", "hpsa_mh_met", "hpsa_dh_score", "hpsa_mh_score")}   # the legends that quantiles leave with empty or repeated classes (6 of the 20 primary care and 44 of the 52 mental health figures are 0; the dental and mental health scores take few values)
 AREA_TYPES = {"Geographic HPSA", "HPSA Population", "High Needs Geographic HPSA"}   # the other types are facilities: health centers (designated by law) and correctional facilities
 DESIGNATED = {"Designated", "Proposed For Withdrawal"}   # HRSA counts a designation proposed for withdrawal until the Federal Register notice is published
-KNOWN_LOCATIONS = {"Permanent", "Mobile Van", "Seasonal", "Unknown"}   # the location types of a site that the build has seen or HRSA documents: another one may be a renamed "Mobile Van"
+KNOWN_LOCATIONS = {"Permanent", "Mobile Van", "Mobile", "Seasonal", "Unknown"}   # the location types of a site that the build has seen or HRSA documents: another one may be a renamed "Mobile Van"
 SERVICE_SITE = "Service Delivery"   # in "Service Delivery Site" and "Administrative/Service Delivery Site"; "Administrative" alone delivers no care
+SERVICE_SITE_2026 = "Service Site"   # HRSA's label since December 2026, when the file began to list only active sites that deliver care
+MOBILE = {"Mobile Van", "Mobile"}   # "Mobile" since December 2026
+
+
+def delivers_care(kind):
+    """True for a site that delivers care, in HRSA's labels before and since December 2026."""
+    return SERVICE_SITE in kind or kind == SERVICE_SITE_2026
 
 SOURCES = {
     "hrsa_sites": {"name": "HRSA — Health Center Service Delivery and Look-Alike Sites (Data Warehouse download)", "url": "https://data.hrsa.gov/data/download",
@@ -172,7 +180,7 @@ def sites(rows, ids):
     """Permanent sites and mobile vans for each municipality: active sites that deliver care."""
     perm, van, skipped = Counter(), Counter(), Counter()
     for r in rows:
-        if r["Site Status Description"] != "Active" or SERVICE_SITE not in r["Health Center Type Description"]:
+        if r["Site Status Description"] != "Active" or not delivers_care(r["Health Center Type Description"]):
             skipped["not an active site that delivers care"] += 1
             continue
         fips = r[COUNTY]
@@ -181,7 +189,7 @@ def sites(rows, ids):
         kind = r["Health Center Location Type Description"]
         if kind == "Permanent":
             perm[fips] += 1
-        elif kind == "Mobile Van":
+        elif kind in MOBILE:
             van[fips] += 1
         else:
             skipped[f"location type {kind}"] += 1
