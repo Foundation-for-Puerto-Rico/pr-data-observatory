@@ -50,6 +50,20 @@ class Explore(unittest.TestCase):
         self.assertTrue(need)
         self.assertEqual(sorted(need - font), [], "add these icons to the icon_names of index.html")
 
+    def test_every_icon_the_map_gallery_draws_is_in_its_font(self):
+        # The Map Gallery (explore.html, ws_explore.js) draws its fixed tiles, a tile for every Knowledge item (knowledge_items.js) and each topic's icon;
+        # an icon missing from the page's own icon_names shows as its name in letters ("medication" on the Substance use tile, found on 2026-12-07)
+        html = (SITE / "explore.html").read_text(encoding="utf-8")
+        font = set(re.search(r"icon_names=([a-z0-9_,]+)", html).group(1).split(","))
+        js = (SITE / "js" / "ws_explore.js").read_text(encoding="utf-8")
+        need = set(re.findall(r"\['[\w.-]+\.html', '([a-z0-9_]+)'", js)) | set(re.findall(r"tile\('index\.html'[^,]*, '([a-z0-9_]+)'", js))
+        items = (SITE / "js" / "knowledge_items.js").read_text(encoding="utf-8")
+        need |= set(re.findall(r'"icon":\s*"([a-z0-9_]+)"', items)) | {"lightbulb"}
+        need |= {d["icon"] for d in self.cat["domains"] if d.get("icon") and not d.get("system")}
+        self.assertGreaterEqual(len(need), 20)
+        self.assertIn("medication", need)
+        self.assertEqual(sorted(need - font), [], "add these icons to the icon_names of explore.html")
+
     def test_catalog_opens_a_topic_and_names_a_datasets_home(self):
         self.assertIn("function openDomain(", self.js)
         self.assertIn("function renderDomain(", self.js)

@@ -54,6 +54,8 @@ The plan is `docs/energy-proposal-2026-11.md`, approved by the project lead on 2
 
 **Generator.** `docs/analysis/energy-2026-11/make_page.py` writes `site/energy.html` and `i18n_src/es/energy.json`; the page script is `site/js/energy_page.js` (charts as inline SVG, sortable tables). Glossary: SAIDI, net metering, renewable portfolio standard, smart meter (AMI), gigawatt-hour, V zone. Tests: `tests/test_energy_series.py`, `tests/energy_page.test.js`. Every area page's icon font gained `bolt` (the tabs show each area's icon).
 
+**Scale pictures (HANDOFF decision 124, step 4).** Section 1 adds two static pictures written by `make_page.py`. *Of every 1,000 kWh made in* the last full year: three HTML bars, the first with every source, the second the renewables 10 times larger, the third hydroelectric and landfill gas 100 times larger; a shaded band (CSS `clip-path`) joins each bar to the end of the bar above it, and the key under each bar gives the kWh. The fuels keep the colors of `FUEL` in `energy_page.js` (a test compares them). *The renewable share and the targets of the law*: the monthly share LUMA counted toward the renewable portfolio standard, from `series.rps_pct`, on an axis to the last target year, with the targets of `law` in `energy.json`: open circles for the ones Act 1-2025 removed (40% for 2025, 60% for 2040), a solid circle for the one in force (100% for 2050). The yearly note (`enMixNote`) now sits under that chart. Tests: `tests/test_everyday_scale.py`.
+
 ## Step 4: energy datasets by municipio and barrio (`energy_municipios.py`)
 
 **What it adds.** Six datasets in the Analysis tab, the area profiles, the chat and the dictionary (group **Energy by municipio**, sub-domain `infrastructure.energy`), in two Analysis groups:

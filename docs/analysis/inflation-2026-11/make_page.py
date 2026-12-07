@@ -9,6 +9,7 @@ docs/inflation-plan-2026-11.md. Prepared with Claude (AI) for FPR, 2026-11-10.
 """
 import html
 import json
+import math
 import re
 from pathlib import Path
 
@@ -54,6 +55,31 @@ def d_en(x, d=0):
 
 def d_es(x, d=0):
     return f"${x:,.{d}f}"
+
+
+BILL_YEARS = (2000, 2005, 2010, 2015, 2020, 2025)
+
+
+def annual(M, key):
+    """The average of the 12 monthly index values of each full calendar year."""
+    y0, m0, by = int(M["start"][:4]), int(M["start"][5:]), {}
+    for i, v in enumerate(M[key]):
+        if v is not None:
+            by.setdefault(y0 + (m0 - 1 + i) // 12, []).append(v)
+    return {y: sum(v) / 12 for y, v in by.items() if len(v) == 12}
+
+
+def bills(D):
+    """What $100 of 2000 buys at each year's average prices, as $100 bills that shrink: the area of a bill is what it buys (HANDOFF decision 124, step 4).
+    HTML, so the amounts stay readable on a phone; the bills are aria-hidden, the amounts and years are text."""
+    rows = []
+    for key, cls, name in (("pr_index", "in-pr", t("Puerto Rico", "Puerto Rico")), ("us_index", "in-us", t("United States", "Estados Unidos"))):
+        a = annual(D["monthly"], key)
+        cells = "".join(f'<div class="in-bc"><div class="in-bill" style="width:{100 * math.sqrt(a[BILL_YEARS[0]] / a[y]):.1f}%" aria-hidden="true"></div>'
+                        f'<b>{d_en(100 * a[BILL_YEARS[0]] / a[y], 2)}</b><small>{y}</small></div>' for y in BILL_YEARS)
+        rows.append(f'<div class="in-brow {cls}"><div class="in-bname">{name}</div><div class="in-bgrid">{cells}</div></div>')
+    return (f'<h3>{t(f"What $100 of {BILL_YEARS[0]} buys", f"Lo que compran $100 de {BILL_YEARS[0]}")}</h3>\n    <div class="in-bills">{"".join(rows)}</div>\n'
+            f'    <p class="pm-small">{t(f"The area of each bill is what $100 of {BILL_YEARS[0]} buys at the average prices of the year below it.", f"El área de cada billete es lo que compran $100 de {BILL_YEARS[0]} a los precios promedio del año que aparece debajo.")}</p>')
 
 
 JS = [
@@ -145,10 +171,10 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
-<link rel="stylesheet" href="css/inflation.css?v=3">
+<link rel="stylesheet" href="css/inflation.css?v=4">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=74" data-page="inflation"></script>
+<script src="js/i18n.js?v=75" data-page="inflation"></script>
 </head>
 <body class="research">
 <a class="skip" href="#headline">{t("Skip to the content", "Ir al contenido")}</a>
@@ -221,6 +247,7 @@ def build():
       <div class="in-tile in-pr"><span>{t("What cost $100 in January 2020 costs now", "Lo que costaba $100 en enero de 2020 cuesta ahora")}</span><b>{t(d_en(pw['pr']['2020']['cost'], 2), d_es(pw['pr']['2020']['cost'], 2))}</b><small>{t(f"in the United States: {d_en(pw['us']['2020']['cost'], 2)}", f"en Estados Unidos: {d_es(pw['us']['2020']['cost'], 2)}")}</small></div>
       <div class="in-tile"><span>{t(f"What costs $100 today, projected for {men(P['end'])}", f"Lo que cuesta $100 hoy, proyectado para {mes(P['end'])}")}</span><b>{t(d_en(pw['pr']['proj']['cost'], 2), d_es(pw['pr']['proj']['cost'], 2))}</b><small>{t(f"80% range: {d_en(pw['pr']['proj']['lo80'])} to {d_en(pw['pr']['proj']['hi80'])}", f"Intervalo de 80 %: {d_es(pw['pr']['proj']['lo80'])} a {d_es(pw['pr']['proj']['hi80'])}")}</small></div>
     </div>
+    {bills(D)}
     <h3>{t("Income and prices", "Ingreso y precios")}</h3>
     <p class="pm-p">{t(f"The median household income in Puerto Rico was {d_en(i1['pr'])} in {i1['year']} ({d_en(i0['pr'])} in {i0['year']}); in the United States, {d_en(i1['us'])}. After removing each place's inflation, Puerto Rico's median rose {p_en(real_pr)} from {i0['year']} to {i1['year']} and the US median {p_en(real_us)}. Most of Puerto Rico's gain came after 2019. A median describes the middle household; many households saw less, and the figures are survey estimates with margins of error.", f"El ingreso mediano del hogar en Puerto Rico fue {d_es(i1['pr'])} en {i1['year']} ({d_es(i0['pr'])} en {i0['year']}); en Estados Unidos, {d_es(i1['us'])}. Al quitar la inflación de cada lugar, la mediana de Puerto Rico subió {p_es(real_pr)} de {i0['year']} a {i1['year']} y la de EE. UU., {p_es(real_us)}. La mayor parte del aumento de Puerto Rico ocurrió después de 2019. Una mediana describe el hogar del medio; muchos hogares vieron menos, y las cifras son estimados de una encuesta con márgenes de error.")}</p>
     <div class="card pm-chart"><div id="inIncome"></div></div>
@@ -277,7 +304,7 @@ def build():
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Inflation, PR Data Observatory, {men(lpr)} data (draft). Data: DTRH, US Bureau of Labor Statistics, Federal Reserve Banks of Cleveland and Philadelphia, U.S. Census Bureau.", f"Foundation for Puerto Rico, Área de conocimiento: Inflación, Observatorio de Datos de PR, datos de {mes(lpr)} (borrador). Datos: DTRH, Negociado de Estadísticas Laborales de EE. UU., Reservas Federales de Cleveland y Filadelfia, Negociado del Censo de EE. UU.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=39"></script>
+<script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/inflation.js?v=2"></script>

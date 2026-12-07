@@ -85,6 +85,7 @@ JS = [
     ("{label}: {value} ({share} of the total)", "{label}: {value} ({share} del total)"),
     ("{fn}: {value}, by agency. Select “All functions” to go back.", "{fn}: {value}, por agencia. Seleccione «Todas las funciones» para regresar."),
     ("{col}: {value}, by function. Select a function to see its agencies.", "{col}: {value}, por función. Seleccione una función para ver sus agencias."),
+    ("{v} a day per resident", "{v} al día por residente"),
     ("Total", "Total"), ("Agency", "Agencia"), ("Function", "Función"), ("Dollars", "Dólares"), ("Share", "Proporción"),
     ("{fn} by agency, {col}", "{fn} por agencia, {col}"), ("By function, {col}", "Por función, {col}"),
     ("No fiscal year has both an approved and a spent column yet.", "Todavía ningún año fiscal tiene una columna de aprobado y una de gastado."),
@@ -660,7 +661,7 @@ def build():
         "Foundation for Puerto Rico, Área de conocimiento: Gasto público, Observatorio de Datos de PR, Snapshot 2026-11. Datos: Oficina de Gerencia y Presupuesto y Junta de Planificación, Gobierno de Puerto Rico; USAspending.gov.")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=39"></script>
+<script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/public_spending.js?v=27"></script>

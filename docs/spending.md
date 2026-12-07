@@ -176,6 +176,8 @@ The fund colors are general `#338CB3`, federal `#D17F00` and special `#7A5BA6`, 
 
 The page and its Spanish are written by `docs/analysis/public-spending-2026-11/make_page.py` from (English, Spanish) pairs, with every figure in the text read from the data. A string the site already translates keeps that Spanish. Dollars are written with the sign first in both languages ($29.23 mil millones). Tests: `tests/public_spending.test.js`.
 
+**Per resident per day (HANDOFF decision 124, step 4).** The Total tile adds the column's total per resident per day (`perDay` in `public_spending.js`): the total divided by the sum of the 78 municipio populations in `spending_pica.json` (the one basis of the page, July 1, 2025) and by the days of the fiscal year, 366 when it holds a February 29 (FY 2024). The line appears once `spending_pica.json` is in. FY 2027 approved: about $28.89 a day.
+
 ## Capital projects by municipio (PICA), PR 5
 
 `pica.py` writes `site/data/spending_pica.json`: the capital projects of the Planning Board's adopted Four-Year Investment Program (Programa de Inversiones de Cuatro Años, PICA), by municipio, agency and fiscal year. This is the dimension's first data placed in municipios.

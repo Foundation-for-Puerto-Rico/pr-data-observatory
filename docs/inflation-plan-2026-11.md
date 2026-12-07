@@ -49,6 +49,8 @@ Candidates, each tested the same way: 44 forecast origins (each quarter, 2011 to
 
 The bands are that method's own past errors: for each horizon, the errors of the 44 backtest forecasts against Puerto Rico's actual inflation (and, for the US line, of the same curve against US inflation from 88 quarterly origins of 2000 to 2021). The page says plainly that the 2021-2022 surge was outside almost every forecast and that the bands come from a short history.
 
+**What $100 of 2000 buys (HANDOFF decision 124, step 4).** Under the tiles of section 3, two rows of $100 bills, Puerto Rico and the United States, for 2000, 2005, 2010, 2015, 2020 and 2025. Each bill's area is what $100 of 2000 buys at that year's average prices: the average of the 12 monthly index values of each full year (`annual()` in `make_page.py`), so a bill's width is the square root of that share. The block is written by `bills()` in the generator; the generator is behind the published page in its asset versions and icon list, so the block was spliced into `site/inflation.html` without regenerating the page, and a test checks that the page holds exactly what `bills()` writes (`tests/test_everyday_scale.py`).
+
 ## 5. Build and files
 
 - `inflation.py`: downloads and caches the six sources (`cache/inflation/`), checks them against each other, runs the backtest and the projection, writes `site/data/inflation.json`; `--check` rebuilds in memory and compares. Added to `build.py`, `refresh/sources.json` and the freshness table.
