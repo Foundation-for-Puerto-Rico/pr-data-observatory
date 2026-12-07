@@ -98,6 +98,76 @@ def month(m, es=False):
     return f"{MES[int(k) - 1]} de {y}" if es else f"{MON[int(k) - 1]} {y}"
 
 
+# The fuels in the order of the scale ladder (the renewables last, the smallest at the very end), in the colors of FUEL in site/js/energy_page.js
+LADDER = [("gas", "#CC79A7", "Natural gas"), ("oil", "#E69F00", "Oil"), ("coal", "#3a3a3a", "Coal"), ("dg", "#9c7a00", "Rooftop solar sent to the grid"),
+          ("solar", "#F0E442", "Solar plants"), ("wind", "#56B4E9", "Wind"), ("hydro", "#009E73", "Hydroelectric"), ("landfill", "#D55E00", "Landfill gas")]
+COLOR = {k: c for k, c, _ in LADDER}
+REN = ["dg", "solar", "wind", "hydro", "landfill"]
+
+
+def ladder(a):
+    """Of every 1,000 kWh made in the year: three bars, each the end of the bar above magnified (the renewables 10 times, water and landfill gas 100 times).
+    HTML, not SVG, so the text stays readable on a phone; a shaded band joins each magnified part to its bar (HANDOFF decision 124, step 4)."""
+    tot = sum(a.values())
+    per = {k: a[k] / tot * 1000 for k in a}   # kWh of every 1,000
+    ren_name, small_name = t("Renewables", "Renovables"), t("Hydroelectric and landfill gas", "Hidroeléctrica y gas de vertedero")
+    rungs = [   # (caption, the fuels drawn, magnification, the key: (label, fuels))
+        (t("All sources", "Todas las fuentes"), [k for k, _, _ in LADDER], 1, [(t("Natural gas", "Gas natural"), ["gas"]), (t("Oil", "Petróleo"), ["oil"]), (t("Coal", "Carbón"), ["coal"]), (ren_name, REN)]),
+        (t("Renewables, 10 times larger", "Renovables, 10 veces más grandes"), REN, 10,
+         [(t("Rooftop solar sent to the grid", "Solar en techos enviada a la red"), ["dg"]), (t("Solar plants", "Plantas solares"), ["solar"]), (t("Wind", "Eólica"), ["wind"]), (small_name, ["hydro", "landfill"])]),
+        (t("Hydroelectric and landfill gas, 100 times larger", "Hidroeléctrica y gas de vertedero, 100 veces más grandes"), ["hydro", "landfill"], 100,
+         [(t("Hydroelectric", "Hidroeléctrica"), ["hydro"]), (t("Landfill gas", "Gas de vertedero"), ["landfill"])]),
+    ]
+    width = lambda keys, zoom: sum(per[k] for k in keys) * zoom / 10   # percent of the full bar
+    swatch = lambda keys: COLOR[keys[0]] if len(keys) == 1 else "linear-gradient(90deg," + ",".join(COLOR[k] for k in keys) + ")"
+    out, keylist = ['<div class="en-ladder">'], ""
+    for i, (cap, keys, zoom, key) in enumerate(rungs):
+        if i:
+            above = rungs[i - 1]
+            if above[1][-len(keys):] != keys:
+                raise SystemExit("make_page: a rung of the ladder must magnify the end of the bar above it")
+            top, bottom = 100 - width(keys, above[2]), 100 - width(keys, zoom)
+            out.append(f'<div class="en-gap" style="--clip:polygon({top:.2f}% 0,100% 0,100% 100%,{bottom:.2f}% 100%)">{keylist}<div class="en-cap">{cap}</div></div>')
+        else:
+            out.append(f'<div class="en-cap">{cap}</div>')
+        out.append(f'<div class="en-bar" style="width:{width(keys, zoom):.2f}%" aria-hidden="true">'
+                   + "".join(f'<i style="width:{per[k] / sum(per[j] for j in keys) * 100:.3f}%;background:{COLOR[k]}"></i>' for k in keys) + "</div>")
+        keylist = '<ul class="en-key">' + "".join(f'<li><span class="en-sw" style="background:{swatch(ks)}"></span><span>{lab}</span> <b>{num(sum(per[k] for k in ks), 1)}</b></li>' for lab, ks in key) + "</ul>"
+    out.append(keylist + "</div>")
+    return "\n    ".join(out)
+
+
+def law_chart(s, law):
+    """The share of electricity LUMA counted toward the renewable portfolio standard, every month, beside the targets of the law: the ones Act 1-2025
+    removed as open circles, the one in force as a solid circle. Static SVG; its few words are translated by I18N.apply (decision 124, step 4)."""
+    W, H, L, R, Tp, B = 900, 250, 46, 16, 22, 28
+    x0, x1 = int(s["months"][0][:4]), max(int(y) for y in law["act_17_2019"]["rps"])
+    X = lambda yr: L + (yr - x0) / (x1 - x0) * (W - L - R)
+    Y = lambda v: Tp + (1 - v / 100) * (H - Tp - B)
+    g = "".join(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="en-grid"/><text x="{L - 6}" y="{Y(v) + 4:.1f}" text-anchor="end" class="tick">{v}%</text>' for v in range(0, 101, 20))
+    g += "".join(f'<text x="{X(y):.1f}" y="{H - B + 18}" text-anchor="middle" class="tick">{y}</text>' for y in range(x0, x1 + 1, 5))
+    d, pen = "", False
+    for m, v in zip(s["months"], s["rps_pct"]):
+        if v is None:
+            pen = False
+            continue
+        d += f'{"L" if pen else "M"}{X(int(m[:4]) + (int(m[5:]) - 1) / 12):.1f},{Y(v):.1f}'
+        pen = True
+    last = [(m, v) for m, v in zip(s["months"], s["rps_pct"]) if v is not None][-1]
+    g += f'<path d="{d}" fill="none" stroke="#009E73" stroke-width="2.4"/>'
+    g += f'<text x="{X(int(last[0][:4]) + (int(last[0][5:]) - 1) / 12) + 6:.1f}" y="{Y(last[1]) - 6:.1f}" class="tick en-last">{num(last[1], 1)}%</text>'
+    kept = law["act_1_2025"]["rps"]
+    for y, v in sorted(law["act_17_2019"]["rps"].items()):
+        on = kept.get(y) == v
+        cx, cy = X(int(y)), Y(v)
+        g += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" class="{"en-tgt-on" if on else "en-tgt-off"}"/>'
+        g += f'<text x="{cx + 6 if int(y) == x1 else cx:.1f}" y="{cy - 11:.1f}" text-anchor="{"end" if int(y) == x1 else "middle"}" class="tick">{v}% · {y}</text>'   # above its circle
+    return (f'<svg viewBox="0 0 {W} {H}" width="100%" aria-hidden="true">{g}</svg>'
+            f'<div class="pm-legend bb-legend"><span class="pm-keyrow"><i style="background:#009E73"></i><span>{t("Renewable share LUMA counted toward the standard, each month", "Parte renovable que LUMA contó para la cartera, cada mes")}</span></span>'
+            f'<span class="pm-keyrow"><i class="en-k-off"></i><span>{t("Targets of Act 17-2019 that Act 1-2025 removed", "Metas de la Ley 17-2019 que la Ley 1-2025 eliminó")}</span></span>'
+            f'<span class="pm-keyrow"><i class="en-k-on"></i><span>{t("Target in force", "Meta vigente")}</span></span></div>')
+
+
 def build():
     D = json.loads((ROOT / "site" / "data" / "energy.json").read_text(encoding="utf-8"))
     A, c, s, x = D["annual_gwh"], D["capacity"], D["series"], D["exposure"]
@@ -114,7 +184,7 @@ def build():
     km38 = D["lines_km"]["38"]
     heat = (ROOT / "site" / "broadband.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 63   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 71   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "bolt", "solar_power", "battery_charging_full", "eco", "payments", "flood", "show_chart",
                                                                                                "table_view", "info", "menu_book", "location_city", "map"})
     mixes = ", ".join
@@ -134,7 +204,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/broadband.css?v={ver("css/broadband.css")}">
-<link rel="stylesheet" href="css/energy.css?v=3">
+<link rel="stylesheet" href="css/energy.css?v=4">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="energy"></script>
@@ -178,6 +248,10 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">show_chart</span>{t("1 · Where the electricity comes from", "1 · De dónde viene la electricidad")}</h2>
     <p class="pm-p">{t(f"The share of each source in the electricity produced every full year since {sorted(A)[0]}, as LUMA reports it to the Energy Bureau: the utility's and its contractors' plants, plus what rooftop systems send to the grid. Hover over or tap a bar for the figures.", f"La parte de cada fuente en la electricidad producida cada año completo desde {sorted(A)[0]}, como LUMA lo informa al Negociado de Energía: las plantas de la empresa eléctrica y de sus contratistas, más lo que los sistemas en techos envían a la red. Pase el cursor sobre una barra o tóquela para ver las cifras.")}</p>
     <div class="card" id="enMix" data-t="skip"></div>
+    <h3 class="bb-h3">{t(f"Of every 1,000 kWh made in {ly}", f"De cada 1,000 kWh producidos en {ly}")}</h3>
+    {ladder(A[ly])}
+    <h3 class="bb-h3">{t("The renewable share and the targets of the law", "La parte renovable y las metas de la ley")}</h3>
+    <div class="card" id="enLaw">{law_chart(s, D["law"])}</div>
     <p class="pm-small" id="enMixNote" data-t="skip"></p>
   </section>
 
