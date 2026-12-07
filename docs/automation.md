@@ -98,6 +98,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | HRSA health center sites | every 7 days | — | by hand (local) | after a person reviews it |
 | CMS facility lists | every 7 days | — | by hand (local) | after a person reviews it |
 | CMS Medicare enrollment | every 30 days | Jan, Feb, Mar, Apr | automatic | after a person reviews it |
+| CMS Medicare Part D opioid prescribing by geography | every 30 days | May, Jun, Jul | by hand (local) | after a person reviews it |
 | BLS QCEW jobs and pay | every 30 days | Aug, Sep | by hand (local) | after a person reviews it |
 | BLS unemployment (LAUS) | every 30 days | Mar, Apr | by hand (local) | after a person reviews it |
 | BLS consumer prices (CPI) | every 30 days | Jan | by hand (local) | after a person reviews it |

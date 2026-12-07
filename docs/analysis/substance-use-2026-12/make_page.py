@@ -100,6 +100,23 @@ JS += [   # the strings of js/health_deaths.js, which section 5 loads for its ma
     ("Change", "Cambio"),
     ("Puerto Rico (not smoothed)", "Puerto Rico (sin suavizar)"),
 ]
+JS += [   # the strings of site/js/opioid_prescribing.js (section 6)
+    ("Opioids, % of all prescriptions", "Opioides, % de todas las recetas"), ("Long-acting, % of opioid prescriptions", "De acción prolongada, % de las recetas de opioides"),
+    ("Measure", "Medida"), ("{what}: Puerto Rico and the United States, by year", "{what}: Puerto Rico y Estados Unidos, por año"),
+    ("{what}, {a} to {b}", "{what}, de {a} a {b}"), ("United States (CMS national figure)", "Estados Unidos (cifra nacional de CMS)"),
+    ("Opioid prescriptions filled, Puerto Rico", "Recetas de opioides despachadas, Puerto Rico"),
+    ("Map of the 78 municipios shaded by {what}, {y}", "Mapa de los 78 municipios coloreados según {what}, {y}"),
+    ("{name}: {v} ({n} opioid prescriptions filled)", "{name}: {v} ({n} recetas de opioides despachadas)"),
+    ("{name}: left out by CMS (1 to 10 prescriptions)", "{name}: omitido por CMS (de 1 a 10 recetas)"),
+    ("left out by CMS", "omitido por CMS"), ("left out", "omitido"),
+    ("In {y}, {v} of the Medicare Part D prescriptions written in Puerto Rico were opioids ({n} of them), against {u} in the United States; in {y0}, {v0}.",
+     "En {y}, el {v} de las recetas de la Parte D de Medicare escritas en Puerto Rico fueron opioides ({n} de ellas), frente al {u} en Estados Unidos; en {y0}, el {v0}."),
+    ("In {y}, {v} of the opioid prescriptions filled in Puerto Rico under Medicare Part D were long-acting, against {u} in the United States.",
+     "En {y}, el {v} de las recetas de opioides despachadas en Puerto Rico bajo la Parte D de Medicare fueron de acción prolongada, frente al {u} en Estados Unidos."),
+    ("Among the {k} municipios with a figure it goes from {lo} ({lon}) to {hi} ({hin}).", "Entre los {k} municipios con una cifra va de {lo} ({lon}) a {hi} ({hin})."),
+    ("{what}, {y}: select a heading to sort", "{what}, {y}: seleccione un encabezado para ordenar"),
+    ("Opioid prescriptions filled, {y}", "Recetas de opioides despachadas, {y}"),
+]
 for en, es in JS:
     t(en, es)
 
@@ -118,6 +135,10 @@ def build():
     D = json.loads((ROOT / "site" / "data" / "substance_use.json").read_text(encoding="utf-8"))
     O = D["overdose"]
     M = json.loads((ROOT / "site" / "data" / "substance_deaths_series.json").read_text(encoding="utf-8"))["notes"]
+    P = json.loads((ROOT / "site" / "data" / "opioid_prescribing_series.json").read_text(encoding="utf-8"))
+    p0, p1 = str(P["years"][0]), str(P["years"][-1])
+    pi, pn = P["notes"]["island"], P["notes"]["national"]
+    pf = lambda v, d=2: f"{v:.{d}f}%"
     ck = M["check"]["years"]
     y0, y1 = M["years"][0], M["years"][-1]
     last_en, last_es = month(O["months"][-1])
@@ -130,7 +151,7 @@ def build():
     ylist_es = ", ".join(str(y) for y in y_years[:-1]) + " y " + str(y_years[-1])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 1   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 65   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "warning", "show_chart", "medication",
                                                                                               "local_bar", "groups"})
@@ -141,7 +162,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t("Knowledge Area · Substance use", "Área de conocimiento · Uso de sustancias")}</title>
-<meta name="description" content="{t("Drug overdose deaths in Puerto Rico by month, drug and municipio, alcohol-induced deaths by municipio, and how many adults and high school students drink, vape and smoke.", "Muertes por sobredosis de drogas en Puerto Rico por mes, droga y municipio, muertes inducidas por el alcohol por municipio, y cuántos adultos y estudiantes de escuela superior beben, vapean y fuman.")}">
+<meta name="description" content="{t("Drug overdose deaths in Puerto Rico by month, drug and municipio, alcohol-induced deaths by municipio, opioid prescriptions in Medicare by municipio, and how many adults and high school students drink, vape and smoke.", "Muertes por sobredosis de drogas en Puerto Rico por mes, droga y municipio, muertes inducidas por el alcohol por municipio, recetas de opioides en Medicare por municipio, y cuántos adultos y estudiantes de escuela superior beben, vapean y fuman.")}">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/fpr-mark.png">
@@ -176,7 +197,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="substanceuse"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#deaths">{t("Overdose deaths", "Muertes por sobredosis")}</a><a href="#drugs">{t("Which drugs", "Qué drogas")}</a><a href="#adults">{t("Adults", "Adultos")}</a><a href="#youth">{t("Students", "Estudiantes")}</a><a href="#municipios">{t("By municipio", "Por municipio")}</a><a href="#limits">{t("Limits", "Límites")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#deaths">{t("Overdose deaths", "Muertes por sobredosis")}</a><a href="#drugs">{t("Which drugs", "Qué drogas")}</a><a href="#adults">{t("Adults", "Adultos")}</a><a href="#youth">{t("Students", "Estudiantes")}</a><a href="#municipios">{t("By municipio", "Por municipio")}</a><a href="#prescribing">{t("Prescriptions", "Recetas")}</a><a href="#limits">{t("Limits", "Límites")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -238,6 +259,18 @@ def build():
     <details class="hc-more"><summary>{t("See the 78 municipios as a table", "Ver los 78 municipios en una tabla")}</summary><div class="card pm-tablebox" id="sdTable" data-t="skip"></div></details>
   </section>
 
+  <section class="block" id="prescribing">
+    <h2><span class="ms-icon" aria-hidden="true">medication</span>{t(f"6 · Opioid prescriptions in Medicare, {p0} to {p1}", f"6 · Las recetas de opioides en Medicare, de {p0} a {p1}")}</h2>
+    <p class="pm-p">{t(f"Of the prescriptions filled under Medicare Part D, the share that were opioids, by the municipio where the prescriber works, as CMS publishes it. In {p1} it was {pf(pi[p1]['rate'])} in Puerto Rico, against {pf(pn[p1]['rate'])} in the United States; in {p0}, {pf(pi[p0]['rate'])}.", f"De las recetas despachadas bajo la Parte D de Medicare, la parte que fueron opioides, según el municipio donde trabaja quien receta, como lo publica CMS. En {p1} fue {pf(pi[p1]['rate'])} en Puerto Rico, frente a {pf(pn[p1]['rate'])} en Estados Unidos; en {p0}, {pf(pi[p0]['rate'])}.")}</p>
+    <div class="pm-controls" id="opControls" data-t="skip"></div>
+    <div class="card" id="opIsland" data-t="skip"></div>
+    <p class="pm-p" id="opRead" data-t="skip" aria-live="polite"></p>
+    <div class="card hd-map" id="opMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="opLegend" data-t="skip"></p>
+    <p class="pm-small"><a id="opOpen" href="index.html#e=opioid_rx_rate.f">{t("Open it on the main map", "Abrirlo en el mapa principal")}</a></p>
+    <details class="hc-more"><summary>{t("See the 78 municipios as a table", "Ver los 78 municipios en una tabla")}</summary><div class="card pm-tablebox" id="opTable" data-t="skip"></div></details>
+  </section>
+
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>{t("Limits", "Límites")}</h2>
     <div class="note"><b>{t("Where a death is counted.", "Dónde se cuenta una muerte.")}</b> {t("CDC counts an overdose death where it happened, not where the person lived. Its count for the United States leaves out the deaths in Puerto Rico.", "Los CDC cuentan una muerte por sobredosis donde ocurrió, no donde vivía la persona. Su conteo para Estados Unidos deja fuera las muertes en Puerto Rico.")}</div>
@@ -246,6 +279,8 @@ def build():
     <div class="note"><b>{t("Surveys.", "Encuestas.")}</b> {t("The shares of adults and students come from samples, so each has a margin: the 95% interval is shown where CDC gives it. Adults are surveyed by telephone, students in school; people who do not answer, or are not in school that day, are not counted.", "Las partes de adultos y estudiantes vienen de muestras, así que cada una tiene un margen: se muestra el intervalo de 95% donde los CDC lo dan. A los adultos se les encuesta por teléfono y a los estudiantes en la escuela; no se cuentan quienes no contestan o no están en la escuela ese día.")}</div>
     <div class="note"><b>{t("Two counts of overdose deaths.", "Dos conteos de muertes por sobredosis.")}</b> {t(f"CDC's provisional counts count the deaths that happened in Puerto Rico; the death records of section 5 count the residents of Puerto Rico, by the underlying cause on the certificate. In {y1} the records hold {ck[str(y1)]['records']} overdose deaths against CDC's {ck[str(y1)]['cdc']}; in 2017, {ck['2017']['records']} against {ck['2017']['cdc']}, and in 2020, {ck['2020']['records']} against {ck['2020']['cdc']}.", f"Los conteos provisionales de los CDC cuentan las muertes que ocurrieron en Puerto Rico; los registros de defunción de la sección 5 cuentan a los residentes de Puerto Rico, según la causa básica del certificado. En {y1} los registros tienen {ck[str(y1)]['records']} muertes por sobredosis frente a {ck[str(y1)]['cdc']} de los CDC; en 2017, {ck['2017']['records']} frente a {ck['2017']['cdc']}, y en 2020, {ck['2020']['records']} frente a {ck['2020']['cdc']}.")}</div>
     <div class="note"><b>{t("The death records.", "Los registros de defunción.")}</b> {t("The Registro Demográfico calls its file preliminary: a death can be registered late. The public file was last updated in January 2023, so 2022 is not used. When one municipio alone is under 10 deaths, a second one is withheld too, so that Puerto Rico's total does not give the small count away. The rates are not smoothed: in a small municipio a few deaths more or less move the rate.", "El Registro Demográfico llama preliminar a su archivo: una muerte puede registrarse tarde. El archivo público se actualizó por última vez en enero de 2023, así que no se usa 2022. Cuando un solo municipio tiene menos de 10 muertes, se retiene también un segundo, para que el total de Puerto Rico no revele el conteo pequeño. Las tasas no se suavizan: en un municipio pequeño unas pocas muertes más o menos mueven la tasa.")}</div>
+    <div class="note"><b>{t("Where a prescription is counted.", "Dónde se cuenta una receta.")}</b> {t("CMS places a prescription in the municipio of the prescriber's office, not where the patient lives, so a municipio with large hospitals or many doctors' offices fills prescriptions for people from other municipios. Only people with Medicare drug coverage are counted.", "CMS ubica una receta en el municipio de la oficina de quien receta, no donde vive el paciente, así que un municipio con hospitales grandes o muchas oficinas médicas despacha recetas de personas de otros municipios. Solo se cuentan las personas con cobertura de medicamentos de Medicare.")}</div>
+    <div class="note"><b>{t("What counts as an opioid.", "Qué cuenta como opioide.")}</b> {t("CMS takes the list of opioids from its Part D Overutilization Monitoring System, and the list can change from year to year. A prescription says nothing about whether the care was right: cancer, palliative and end-of-life care can call for opioids. CMS leaves out a municipio with 1 to 10 opioid prescriptions in a year.", "CMS toma la lista de opioides de su Sistema de Monitoreo de Sobreutilización de la Parte D, y la lista puede cambiar de un año a otro. Una receta no dice si el cuidado fue el adecuado: el cuidado del cáncer, el paliativo y el del final de la vida pueden requerir opioides. CMS omite un municipio con de 1 a 10 recetas de opioides en un año.")}</div>
   </section>
 
   <section class="block" id="method">
@@ -253,7 +288,8 @@ def build():
     <div class="note"><b>{t("Overdose deaths.", "Muertes por sobredosis.")}</b> {t("Deaths whose underlying cause is poisoning by a drug, whether accidental, intentional, by assault or of undetermined intent (ICD-10 codes X40 to X44, X60 to X64, X85 and Y10 to Y14), as CDC's National Center for Health Statistics counts them from death certificates. The drugs are the ICD-10 codes on the certificate: T40.4 for synthetic opioids other than methadone, mostly fentanyl; T40.5 for cocaine; T40.2 for natural and semi-synthetic opioids, such as oxycodone; T40.1 for heroin.", "Muertes cuya causa básica es el envenenamiento por una droga, sea accidental, intencional, por agresión o de intención no determinada (códigos CIE-10 de X40 a X44, de X60 a X64, X85 y de Y10 a Y14), según el Centro Nacional de Estadísticas de Salud de los CDC las cuenta en los certificados de defunción. Las drogas son los códigos CIE-10 del certificado: T40.4 para los opioides sintéticos distintos de la metadona, sobre todo fentanilo; T40.5 para la cocaína; T40.2 para los opioides naturales y semisintéticos, como la oxicodona; T40.1 para la heroína.")}</div>
     <div class="note"><b>{t("Adults.", "Adultos.")}</b> {t("CDC's published shares for Puerto Rico, weighted to the adult population, with the median of the states CDC publishes beside them. The latest year is shown by sex and age where CDC gives it.", "Las partes que los CDC publican para Puerto Rico, ponderadas a la población adulta, con la mediana de los estados que los CDC publican junto a ellas. El año más reciente se muestra por sexo y edad donde los CDC lo dan.")}</div>
     <div class="note"><b>{t("Deaths by municipio.", "Muertes por municipio.")}</b> {t(f"Residents who died in {y0} to {y1} whose underlying cause is a drug overdose (the codes above) or an alcohol-induced cause (ICD-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15), as CDC's National Center for Health Statistics defines them. A death with no municipio counts for Puerto Rico only. The rate divides the deaths of each age group by the Census Bureau's residents of that group over the same five years and weights the result by the 2000 US standard population, so that municipios with older and younger residents can be compared.", f"Residentes que murieron de {y0} a {y1} cuya causa básica es una sobredosis de drogas (los códigos de arriba) o una causa inducida por el alcohol (CIE-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 e Y15), según las define el Centro Nacional de Estadísticas de Salud de los CDC. Una muerte sin municipio cuenta solo para Puerto Rico. La tasa divide las muertes de cada grupo de edad entre los residentes de ese grupo según el Negociado del Censo en los mismos cinco años y pondera el resultado por la población estándar de EE. UU. del 2000, para poder comparar municipios con residentes de más y menos edad.")}</div>
-    <div class="note"><b>{t("More detail.", "Más detalle.")}</b> {t("The code is substance_use.py, substance_deaths.py, js/substance_use_page.js and js/substance_deaths.js in the project repository, and the data files have entries in the data dictionary (search for 'substance use' and 'overdose').", "El código es substance_use.py, substance_deaths.py, js/substance_use_page.js y js/substance_deaths.js en el repositorio del proyecto, y los archivos de datos tienen entradas en el diccionario de datos (busque «uso de sustancias» y «sobredosis»).")}</div>
+    <div class="note"><b>{t("Opioid prescriptions.", "Recetas de opioides.")}</b> {t("CMS's opioid prescribing rate: the opioid prescriptions filled under Medicare Part D, originals and refills, divided by all the Part D prescriptions filled, times 100. The long-acting share divides the long-acting opioid prescriptions by all the opioid prescriptions. The figures are CMS's, as published; a figure CMS left out stays empty.", "La tasa de recetas de opioides de CMS: las recetas de opioides despachadas bajo la Parte D de Medicare, originales y repeticiones, divididas entre todas las recetas de la Parte D despachadas, por 100. La parte de acción prolongada divide las recetas de opioides de acción prolongada entre todas las recetas de opioides. Las cifras son las de CMS, tal como se publican; una cifra que CMS omitió queda vacía.")}</div>
+    <div class="note"><b>{t("More detail.", "Más detalle.")}</b> {t("The code is substance_use.py, substance_deaths.py, opioid_prescribing.py, js/substance_use_page.js, js/substance_deaths.js and js/opioid_prescribing.js in the project repository, and the data files have entries in the data dictionary (search for 'substance use', 'overdose' and 'opioid').", "El código es substance_use.py, substance_deaths.py, opioid_prescribing.py, js/substance_use_page.js, js/substance_deaths.js y js/opioid_prescribing.js en el repositorio del proyecto, y los archivos de datos tienen entradas en el diccionario de datos (busque «uso de sustancias», «sobredosis» y «opioide»).")}</div>
   </section>
 
   <section class="block" id="sources">
@@ -262,15 +298,16 @@ def build():
     <div class="note"><b>{t("Adults.", "Adultos.")}</b> {t("CDC, Behavioral Risk Factor Surveillance System, Prevalence Data (data.cdc.gov, dttw-5yxu). Puerto Rico's survey is carried out by the Puerto Rico Department of Health with CDC. Public domain.", "CDC, Sistema de Vigilancia de Factores de Riesgo del Comportamiento, Prevalence Data (data.cdc.gov, dttw-5yxu). La encuesta de Puerto Rico la realiza el Departamento de Salud de Puerto Rico con los CDC. Dominio público.")}</div>
     <div class="note"><b>{t("Students.", "Estudiantes.")}</b> {t("CDC, U.S. Chronic Disease Indicators (data.cdc.gov, hksd-2xuw), from the Youth Risk Behavior Survey. Public domain.", "CDC, U.S. Chronic Disease Indicators (data.cdc.gov, hksd-2xuw), de la Encuesta de Conductas de Riesgo en Jóvenes. Dominio público.")}</div>
     <div class="note"><b>{t("Deaths by municipio.", "Muertes por municipio.")}</b> {t("Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), file of January 2023. CC BY. Counted by the PR Data Observatory: no record of a person is published.", "Registro Demográfico de Puerto Rico, Defunciones registradas, publicado por el Instituto de Estadísticas de Puerto Rico (datos.estadisticas.pr), archivo de enero de 2023. CC BY. Contado por el Observatorio de Datos de PR: no se publica ningún registro de una persona.")}</div>
+    <div class="note"><b>{t("Opioid prescriptions.", "Recetas de opioides.")}</b> {t("Centers for Medicare & Medicaid Services, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), state, county and national rows. US federal government data, in the public domain.", "Centros de Servicios de Medicare y Medicaid, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), filas del estado, de los condados y nacionales. Datos del gobierno federal de EE. UU., de dominio público.")}</div>
     <div class="note"><b>{t("Residents.", "Residentes.")}</b> {t("US Census Bureau, Population Estimates Program, state totals and residents by age for the municipios. Public domain.", "Negociado del Censo de EE. UU., Programa de Estimados de Población, totales por estado y residentes por edad para los municipios. Dominio público.")}</div>
-    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/substance_use.json (substance_use.py) and data/substance_deaths_series.json (substance_deaths.py).", "data/substance_use.json (substance_use.py) y data/substance_deaths_series.json (substance_deaths.py).")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to {last_en}. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS; Registro Demográfico de Puerto Rico.", f"Foundation for Puerto Rico, Área de conocimiento: Uso de sustancias, Observatorio de Datos de PR, datos hasta {last_es}. Datos: CDC, Centro Nacional de Estadísticas de Salud; CDC, BRFSS y YRBS; Registro Demográfico de Puerto Rico.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/substance_use.json (substance_use.py), data/substance_deaths_series.json (substance_deaths.py) and data/opioid_prescribing_series.json (opioid_prescribing.py).", "data/substance_use.json (substance_use.py), data/substance_deaths_series.json (substance_deaths.py) y data/opioid_prescribing_series.json (opioid_prescribing.py).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Substance use, PR Data Observatory, data to {last_en}. Data: CDC, National Center for Health Statistics; CDC, BRFSS and YRBS; Registro Demográfico de Puerto Rico; CMS.", f"Foundation for Puerto Rico, Área de conocimiento: Uso de sustancias, Observatorio de Datos de PR, datos hasta {last_es}. Datos: CDC, Centro Nacional de Estadísticas de Salud; CDC, BRFSS y YRBS; Registro Demográfico de Puerto Rico; CMS.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/substance_use_page.js?v=2"></script>
+<script src="js/substance_use_page.js?v=3"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

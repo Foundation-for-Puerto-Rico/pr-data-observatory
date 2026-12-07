@@ -240,6 +240,23 @@
               "es": "Una finca con toda su tierra cuenta en un solo municipio, y los años de censo están a cinco y diez años de distancia, así que el pasto cambia por miles de cuerdas donde unas pocas fincas tienen la mayor parte."},
    "checked": {"en": "USDA, 2012 Census of Agriculture, Table 22 (Bayamón: 243 cuerdas in 2007, 3,188 in 2012): the same as published. The 2022 values were not compared again.",
                "es": "USDA, Censo Agrícola de 2012, Tabla 22 (Bayamón: 243 cuerdas en 2007, 3,188 en 2012): igual a lo publicado. Los valores de 2022 no se compararon de nuevo."}
+  },
+  {
+   "rule": "jumps",
+   "key": "opioid_rx_claims",
+   "periods": [
+    "2020-2021"
+   ],
+   "status": "explained",
+   "date": "2026-12-06",
+   "reason": {
+    "en": "Few prescribers: CMS places a prescription where the prescriber works, so one prescriber who stops writing opioids, moves or retires moves the whole figure of a small municipio. Loíza: 323 opioid prescriptions in 2020 and 48 in 2021, from 7 and 5 prescribers who wrote any.",
+    "es": "Pocos recetadores: CMS ubica una receta donde trabaja quien la receta, así que un recetador que deja de recetar opioides, se muda o se retira mueve toda la cifra de un municipio pequeño. Loíza: 323 recetas de opioides en 2020 y 48 en 2021, de 7 y 5 recetadores que recetaron alguna."
+   },
+   "checked": {
+    "en": "CMS Medicare Part D Opioid Prescribing Rates by Geography, Loíza (72087): 323 and 48 opioid claims, 7 and 5 opioid prescribers, the same as published.",
+    "es": "CMS Medicare Part D Opioid Prescribing Rates by Geography, Loíza (72087): 323 y 48 recetas de opioides, 7 y 5 recetadores de opioides, igual a lo publicado."
+   }
   }
  ]
 }

@@ -603,6 +603,15 @@
    ],
    "where": "local",
    "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
+  },
+  "opioid_prescribing": {
+   "how": "python opioid_prescribing.py --refresh (one data.cms.gov API read, about 1 MB; no key)",
+   "runs": [],
+   "files": [
+    "opioid_prescribing_series.json"
+   ],
+   "where": "local",
+   "why": "A new year changes the page's headline figures, which a person reads before they are published."
   }
  },
  "sources": [
@@ -879,6 +888,28 @@
    "unit": "medicare",
    "review": "human",
    "note": "The check counts yearly rows, so a change is always a new year."
+  },
+  {
+   "id": "cms_opioid_prescribing",
+   "name": "CMS Medicare Part D opioid prescribing by geography",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data/stats?filter[Prscrbr_Geo_Lvl]=State&filter[Prscrbr_Geo_Cd]=72&filter[Breakout_Type]=Totals"
+    ],
+    "paths": [
+     "found_rows"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    5,
+    6,
+    7
+   ],
+   "unit": "opioid_prescribing",
+   "review": "human",
+   "note": "The check counts Puerto Rico's yearly state rows, so a change is a new year. CMS can also publish a new year under a new dataset id; the catalog then lists it."
   },
   {
    "id": "bls_qcew",
