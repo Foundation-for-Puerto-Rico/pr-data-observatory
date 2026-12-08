@@ -137,7 +137,8 @@ class Rules(unittest.TestCase):
 
     def test_lihtc_keeps_no_address(self):
         self.assertFalse({"proj_add", "proj_zip", "PROJ_ADD", "PROJ_ZIP"} & set(fa.KEEP["lihtc"]))
-        self.assertNotIn("requests", fa.fetch_lihtc.__code__.co_names)   # the archive is saved by hand (HUD USER refuses scripts), never fetched
+        self.assertNotIn("huduser", fa.LIHTC)   # HUD USER refuses scripts: the build reads HUD's eGIS layer, and nobody saves the archive by hand (decision 126)
+
 
     def test_puerto_rico_only(self):
         with self.assertRaises(SystemExit):
@@ -241,6 +242,87 @@ class Published(unittest.TestCase):
         n = json.loads((DATA / "nonprofit_series.json").read_text(encoding="utf-8"))
         parts = sum(list(v["years"].values())[0][-1] for v in n["vars"] if v["key"] not in ("npo_all", "npo_501c3"))
         self.assertEqual(parts, list(n["vars"][0]["years"].values())[0][-1], "the ten groups add up to all organizations")
+
+
+# HUD's eGIS layer on 2026-12-06: the 2000-geography schema, no 2020 tract or county (a subset of its 121 fields)
+EGIS_OLD = ["OBJECTID", "HUD_ID", "PROJECT", "PROJ_ADD", "PROJ_CTY", "PROJ_ST", "PROJ_ZIP", "N_UNITS", "LI_UNITS", "YR_PIS", "TYPE", "CREDIT", "NONPROG", "TRGT_HML",
+            "TRGT_SPC", "LAT", "LON", "TRACT2KX", "CNTY2KX"]
+EGIS_NEW = EGIS_OLD + ["FIPS2020", "CNTY2020"]   # the columns of the database release (LIHTCPUB.xlsx), as a refreshed layer would carry them
+
+
+class LihtcFromEgis(unittest.TestCase):
+    PUB = {"vintage": "2026-04-30", "placed_in_service_through": 2024}
+
+    def rel(self, names, thru, edited):
+        return {"vintage": edited, "placed_in_service_through": thru, "fields": fa.lihtc_fields(names)}
+
+    def test_fields_are_matched_without_case_and_latitude_is_lat(self):
+        f = fa.lihtc_fields(EGIS_NEW)
+        self.assertEqual(set(f), set(fa.KEEP["lihtc"]))
+        self.assertEqual((f["latitude"], f["longitude"], f["fips2020"], f["hud_id"]), ("LAT", "LON", "FIPS2020", "HUD_ID"))
+        self.assertNotIn("PROJ_ADD", f.values())
+        self.assertNotIn("PROJ_ZIP", f.values())
+
+    def test_the_layer_of_2026_12_06_does_not_replace_the_published_release(self):
+        ok, why = fa.lihtc_newer(self.rel(EGIS_OLD, 2020, "2024-12-09"), self.PUB)
+        self.assertFalse(ok)
+        self.assertIn("fips2020", why)
+
+    def test_a_layer_replaces_the_published_release_only_when_newer(self):
+        self.assertTrue(fa.lihtc_newer(self.rel(EGIS_NEW, 2025, "2027-05-01"), self.PUB)[0])   # a new year placed in service
+        self.assertTrue(fa.lihtc_newer(self.rel(EGIS_NEW, 2024, "2026-06-01"), self.PUB)[0])   # the same year, edited later: the same release, now script-readable
+        self.assertFalse(fa.lihtc_newer(self.rel(EGIS_NEW, 2024, "2026-04-30"), self.PUB)[0])
+        self.assertFalse(fa.lihtc_newer(self.rel(EGIS_NEW, 2020, "2027-05-01"), self.PUB)[0])   # edited later but older: never a step back
+        self.assertFalse(fa.lihtc_newer(self.rel(EGIS_NEW, None, "2027-05-01"), self.PUB)[0])
+        self.assertTrue(fa.lihtc_newer(self.rel(EGIS_NEW, 2020, "2024-12-09"), None)[0])   # nothing published yet
+
+    def test_rows_are_written_as_the_database_writes_them(self):
+        self.assertEqual([fa.cell(v) for v in (None, 150.0, 150, "1", 18.25, "72001956700")], [None, "150", "150", "1", "18.25", "72001956700"])
+
+    def test_fetch_asks_for_puerto_rico_and_the_kept_columns_only(self):
+        seen = {}
+
+        class Answer:
+            def json(self):
+                return {"features": [{"attributes": {"HUD_ID": "PRA1", "PROJECT": "A", "PROJ_CTY": "ADJUNTAS", "PROJ_ST": "PR", "LAT": 18.2, "LON": -66.5, "FIPS2020": "72001956700",
+                                                     "CNTY2020": "1", "N_UNITS": 40.0, "LI_UNITS": 40.0, "YR_PIS": "2025", "TYPE": 1, "CREDIT": 3, "NONPROG": None, "TRGT_HML": 2, "TRGT_SPC": None}}]}
+
+        def get(url, params=None):
+            seen.update(url=url, **params)
+            return Answer()
+
+        old, fa.get = fa.get, get
+        try:
+            d = fa.fetch_lihtc(self.rel(EGIS_NEW, 2025, "2027-05-01"))
+        finally:
+            fa.get = old
+        self.assertEqual(seen["where"], "PROJ_ST='PR'")
+        self.assertEqual(seen["returnGeometry"], "false")
+        self.assertFalse({"PROJ_ADD", "PROJ_ZIP"} & set(seen["outFields"].split(",")))
+        self.assertEqual(len(seen["outFields"].split(",")), len(fa.KEEP["lihtc"]))
+        self.assertEqual(set(d["rows"][0]), set(fa.KEEP["lihtc"]))
+        self.assertEqual((d["rows"][0]["n_units"], d["rows"][0]["cnty2020"], d["rows"][0]["trgt_hml"]), ("40", "1", "2"))
+        self.assertEqual((d["vintage"], d["placed_in_service_through"]), ("2027-05-01", 2025))
+        feats, counts, _ = fa.points(sources(lihtc=d["rows"]), Rules.M)["lihtc"]
+        self.assertEqual((counts["lihtc_projects"]["72001"], len(feats)), (1, 1))   # the rows feed the same rules as the database's
+
+    def test_a_layer_no_newer_keeps_the_published_files(self):
+        old = (fa.egis_release, fa.CACHE)
+        fa.egis_release = lambda: self.rel(EGIS_OLD, 2020, "2024-12-09")
+        fa.CACHE = ROOT / "cache" / "no-such-folder-for-tests"
+        try:
+            self.assertIsNone(fa.lihtc_source(refresh=True))   # the published release is kept and nothing is written
+            self.assertFalse(fa.CACHE.exists())
+        finally:
+            fa.egis_release, fa.CACHE = old
+
+    def test_the_refresh_unit_reads_the_layer_on_a_runner(self):
+        sched = json.loads((ROOT / "refresh" / "sources.json").read_text(encoding="utf-8"))
+        u = sched["units"]["lihtc"]
+        self.assertEqual((u["where"], u["runs"]), ("ci", ["python facilities.py --only lihtc"]))
+        s = next(x for x in sched["sources"] if x["id"] == "hud_lihtc")
+        self.assertEqual(s["review"], "human")   # a federal tax credit program: a person reviews each new release
+        self.assertTrue(all(fa.LIHTC in x for x in s["probe"]["urls"]))
 
 
 if __name__ == "__main__":

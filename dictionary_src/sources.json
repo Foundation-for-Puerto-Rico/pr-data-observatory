@@ -3091,8 +3091,8 @@
   "url": "https://www.huduser.gov/portal/datasets/lihtc/property.html",
   "more_links": [
    {
-    "label": "The database archive (LIHTCPUB.ZIP; saved by hand)",
-    "url": "https://www.huduser.gov/lihtc/lihtcpub.zip"
+    "label": "The database as an eGIS layer (ArcGIS REST; read by the build when it holds a newer release)",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0"
    },
    {
     "label": "Missing data by year placed in service",
@@ -3111,10 +3111,10 @@
    "es": "Base de datos LIHTC de HUD"
   },
   "credit": "Source: US Department of Housing and Urban Development, National Low-Income Housing Tax Credit (LIHTC) Database, Puerto Rico",
-  "access": "HUD USER answers scripts with a bot check, so the archive LIHTCPUB.ZIP is saved by hand from a browser to cache/facilities/lihtcpub.zip (HANDOFF decision 71) and the build reads LIHTCPUB.xlsx inside it. It keeps the Puerto Rico rows and these columns: the HUD project id, project name, city, state, latitude, longitude, 2020 tract and county, total and low-income units, year placed in service, construction type, credit type, the no-longer-monitored flag and the homeless and special-population targets. The street address and ZIP code are not kept.",
-  "cadence": "HUD adds the projects placed in service in a year each spring (the release of 2026-05-28 covers 1987 to 2024; 2025 is due in spring 2027). Rebuilt with python facilities.py --only lihtc after a new archive is saved.",
+  "access": "HUD USER answers scripts with a bot check, so its archive LIHTCPUB.ZIP is never read and nobody saves it by hand (decision 126). The published release (2026-04-30) was saved from HUD USER under decision 71. The build reads HUD's eGIS layer of the same database and replaces the published release with it once the layer holds a newer one and the 2020 census tract and county. It keeps the Puerto Rico rows and these columns: the HUD project id, project name, city, state, latitude, longitude, 2020 tract and county, total and low-income units, year placed in service, construction type, credit type, the no-longer-monitored flag and the homeless and special-population targets. The street address and ZIP code are not kept.",
+  "cadence": "HUD adds the projects placed in service in a year each spring (the release of 2026-05-28 covers 1987 to 2024; 2025 is due in spring 2027). The check hud_lihtc watches the eGIS layer's edit date and newest year; python facilities.py --only lihtc rebuilds the layer and counts once the layer holds a newer release.",
   "used_for": "Tax credit housing projects on the 2D map and the 3D view (lihtc.geojson) and LIHTC projects, units and low-income units in each municipio (facility_series.json: lihtc_projects, lihtc_units, lihtc_li_units).",
-  "terms_note": "The newer of HUD's two LIHTC sources: the eGIS layer of the same name stops at projects placed in service in 2020 (last edited 2024-12-09). HUD geocoded only some Puerto Rico projects to a point; the others carry a city only. Projects for people who are homeless or living with HIV are counted, never drawn or named.",
+  "terms_note": "On 2026-12-06 HUD's eGIS layer still stopped at projects placed in service in 2020 (last edited 2024-12-09, 2000 census geography), so the published release stays until HUD refreshes it. HUD geocoded only some Puerto Rico projects to a point; the others carry a city only. Projects for people who are homeless or living with HIV are counted, never drawn or named.",
   "verified": {
    "date": "2026-10-31",
    "status": "link-works"
