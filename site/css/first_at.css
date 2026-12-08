@@ -1,0 +1,29 @@
+/* The page Each municipio is first at something (first-at.html, Knowledge Area): what it adds to public_money.css.
+   Six themes, one colour each, from the site's theme variables so the page reads in both themes. A first place is solid, a best place pale. */
+.fa-map { margin:0; }
+.fa-map svg { width:100%; height:auto; display:block; }
+.fa-map path { stroke:var(--color-surface); stroke-width:.6; fill-opacity:.32; }
+.fa-map path.fa-top { fill-opacity:.9; }
+.fa-map a:hover path, .fa-map a:focus path { stroke:var(--color-text); stroke-width:1.4; }
+.fa-map path.fa-land, .fa-legend i.fa-land { fill:var(--fpr-green); background:var(--fpr-green); }
+.fa-map path.fa-farm, .fa-legend i.fa-farm { fill:var(--fpr-yellow); background:var(--fpr-yellow); }
+.fa-map path.fa-work, .fa-legend i.fa-work { fill:var(--fpr-blue); background:var(--fpr-blue); }
+.fa-map path.fa-people, .fa-legend i.fa-people { fill:var(--fpr-red); background:var(--fpr-red); }
+.fa-map path.fa-care, .fa-legend i.fa-care { fill:var(--color-primary-dark); background:var(--color-primary-dark); }
+.fa-map path.fa-learn, .fa-legend i.fa-learn { fill:var(--color-text-muted); background:var(--color-text-muted); }
+.fa-legend { list-style:none; padding:0; margin:8px 0 4px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.9em; }
+.fa-legend li { display:flex; align-items:center; gap:6px; }
+.fa-legend i { width:14px; height:14px; border-radius:3px; display:inline-block; }
+.fa-cards { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
+.fa-card { border:1px solid var(--color-border); border-left-width:5px; border-radius:var(--radius-md); padding:8px 10px; background:var(--color-surface); scroll-margin-top:110px; }
+.fa-card:target { outline:2px solid var(--color-text); }
+.fa-card h3 { margin:0 0 2px; font-size:1em; }
+.fa-card p { margin:2px 0; }
+.fa-place { font-size:.82em; font-weight:600; color:var(--color-text-muted); }
+.fa-top .fa-place { color:var(--color-text); }
+.fa-rec { font-size:.95em; }
+.fa-val { font-size:.88em; color:var(--color-text-muted); }
+.fa-val b { color:var(--color-text); }
+.fa-card.fa-land { border-left-color:var(--fpr-green); } .fa-card.fa-farm { border-left-color:var(--fpr-yellow); }
+.fa-card.fa-work { border-left-color:var(--fpr-blue); } .fa-card.fa-people { border-left-color:var(--fpr-red); }
+.fa-card.fa-care { border-left-color:var(--color-primary-dark); } .fa-card.fa-learn { border-left-color:var(--color-text-muted); }

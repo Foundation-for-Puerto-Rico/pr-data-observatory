@@ -12,7 +12,8 @@ Source, no key: the Urban Institute's Education Data Portal (ODC-By 1.0), which 
   schools/crdc/teachers-staff/{year}               full-time equivalents of teachers, first-year teachers, counselors and nurses
 The CRDC runs every two years; 2019-20 was skipped (the pandemic), so 2017-18 and 2021-22 are the two newest with these items. A year is the school year
 that starts in it (2021 = 2021-22). Each school is placed in a municipio by its NCES id in the Common Core of Data directory of the same year (the cache of
-education_series.py); a school the directory lacks is counted in the notes, never guessed. Negative codes (missing, not applicable, suppressed) are no value.
+education_series.py); a school the directory lacks is counted in the notes and in Puerto Rico's
+figure, never placed in a municipio by guess. Negative codes (missing, not applicable, suppressed) are no value.
 
 Ratios are pooled, never averaged: a municipio's share is the sum of its schools' numerators over the sum of their denominators, over the schools that
 report both.
@@ -110,13 +111,11 @@ def year_values(year, ids, refresh=False, offline=False):
     unplaced = [s for s in schools if where.get(s) not in at]
 
     def add(k, i, num, den):
-        for j in (i, n - 1):
+        for j in ((n - 1,) if i is None else (i, n - 1)):   # a school with no municipio still counts in the island
             acc[k][j][0] += num
             acc[k][j][1] += den
     for s in schools:
-        if s in unplaced:
-            continue
-        i = at[where[s]]
+        i = None if s in unplaced else at[where[s]]
         e, a, st = enroll.get(s), absent.get(s), staff.get(s)
         if e and a is not None:
             add("absent", i, a, e)

@@ -7446,6 +7446,35 @@
   ]
  },
  {
+  "id": "kilowatt-hour-kwh",
+  "term": "Kilowatt-hour (kWh)",
+  "term_es": "Kilovatio-hora (kWh)",
+  "expansion": "kilowatt-hour",
+  "expansion_es": "kilovatio-hora",
+  "plain": "A unit of energy: one kilowatt (1,000 watts) of power used for one hour. Electricity bills count energy in kWh; 1,000 kWh are one megawatt-hour (MWh).",
+  "plain_es": "Una unidad de energía: un kilovatio (1,000 vatios) de potencia usado durante una hora. Las facturas de electricidad cuentan la energía en kWh; 1,000 kWh son un megavatio-hora (MWh).",
+  "source": {
+   "name": "US Energy Information Administration, Glossary",
+   "url": "https://www.eia.gov/tools/glossary/index.php?id=K",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "kWh"
+   ],
+   "es": [
+    "kWh"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "megawatt-hour-mwh",
+   "gigawatt-hour-gwh"
+  ]
+ },
+ {
   "id": "megawatt-hour-mwh",
   "term": "Megawatt-hour (MWh)",
   "term_es": "Megavatio-hora (MWh)",
@@ -15276,6 +15305,29 @@
    "es": [
     "reclamaciones de opioides",
     "reclamaciones de la Parte D"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "buprenorphine",
+  "term": "Buprenorphine",
+  "term_es": "Buprenorfina",
+  "plain": "A medication that treats opioid use disorder. It was the first such medication that can be prescribed or given in a doctor's office, and opioid treatment programs give it too. SAMHSA advises giving it together with counseling and other services.",
+  "plain_es": "Un medicamento que trata el trastorno por uso de opioides. Fue el primero de esos medicamentos que se puede recetar o dar en la oficina de un médico, y los programas de tratamiento de opioides también lo dan. SAMHSA aconseja darlo junto con consejería y otros servicios.",
+  "source": {
+   "name": "SAMHSA, Buprenorphine",
+   "url": "https://www.samhsa.gov/substance-use/treatment/options/buprenorphine",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "buprenorphine"
+   ],
+   "es": [
+    "buprenorfina"
    ]
   },
   "case_sensitive": false,

@@ -61,3 +61,16 @@ test('decision 112, step 3: the Oversight Board, the way back from a function, w
   for (const k of Object.keys(all)) if (/Names that are easy to confuse|Debt service is the payment|A grant is not repaid|Why one municipio shows|Where “spent” comes from|Law and roles|the approved budget is the one the Board certified/.test(k)) assert.notStrictEqual(all[k], k, k.slice(0, 60));
   assert.strictEqual(Object.keys(all).filter((k) => /Names that are easy to confuse|Debt service is the payment|A grant is not repaid|Why one municipio shows|Where “spent” comes from|Law and roles|the approved budget is the one the Board certified/.test(k)).length, 7);
 });
+
+test('perDay: a budget per resident per day divides by everyone and by the days of the fiscal year, 366 when it holds a February 29', () => {
+  assert.strictEqual(P.perDay(365 * 10, 2027, [4, 6]), 1);
+  assert.strictEqual(P.perDay(366 * 10, 2024, [4, 6]), 1);   // FY 2024 is July 2023 to June 2024
+  assert.strictEqual(P.perDay(365 * 10, 2100, [10]), 1);     // 2100 is not a leap year
+  assert.strictEqual(P.perDay(1, 2027, []), null);
+  const pica = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'spending_pica.json'), 'utf8'));
+  const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'spending_state.json'), 'utf8'));
+  const c = st.columns.find((x) => x.year === 2027 && x.stage === 'approved');
+  const d = P.perDay(c.total, c.year, pica.population);
+  assert.ok(d > 20 && d < 40, `about $29 a day: ${d}`);
+  assert.match(fs.readFileSync(path.join(ROOT, 'site', 'js', 'public_spending.js'), 'utf8'), /T\('\{v\} a day per resident'/);
+});

@@ -52,6 +52,15 @@ class Sites(unittest.TestCase):
         self.assertEqual(dict(van), {"72001": 1})
         self.assertEqual(skipped["not an active site that delivers care"], 3, "administrative-only, terminated and pending sites are left out")
 
+    def test_the_labels_hrsa_uses_since_december_2026_count_the_same(self):
+        rows = [site("72001", kind="Service Site"), site("72001", kind="Service Site"), site("72001", kind="Service Site", location="Mobile"),
+                site("72003", kind="Service Site", location="Seasonal")]
+        perm, van, skipped = hs.sites(rows, IDS)
+        self.assertEqual(dict(perm), {"72001": 2})
+        self.assertEqual(dict(van), {"72001": 1}, '"Mobile" is a van, as "Mobile Van" was')
+        self.assertEqual(skipped["location type Seasonal"], 1)
+        self.assertIn("Mobile", hs.KNOWN_LOCATIONS)
+
     def test_a_seasonal_or_unknown_site_is_left_out_and_said_so(self):
         _, _, skipped = hs.sites([site("72001", location="Seasonal"), site("72001", location="Unknown")], IDS)
         self.assertEqual(skipped["location type Seasonal"], 1)
@@ -283,10 +292,10 @@ class Safety(unittest.TestCase):
 
     def test_a_renamed_or_unknown_location_type_stops_the_build(self):
         for label, files in self.sources():
-            for old, new in (("Permanent", "Fixed"), ("Mobile Van", "Mobile Clinic")):
+            for old, new in (({"Permanent"}, "Fixed"), (hs.MOBILE, "Mobile Clinic")):
                 f = self.copy(files)
                 for r in f["sites"]:
-                    if r["Health Center Location Type Description"] == old:
+                    if r["Health Center Location Type Description"] in old:
                         r["Health Center Location Type Description"] = new
                 self.stops(f"{label}: {old} renamed {new}", f, "location type the build does not know")
 
@@ -294,7 +303,7 @@ class Safety(unittest.TestCase):
         for label, files in self.sources():
             f = self.copy(files)
             for r in f["sites"]:
-                if r["Health Center Location Type Description"] == "Mobile Van":
+                if r["Health Center Location Type Description"] in hs.MOBILE:
                     r["Health Center Location Type Description"] = "Seasonal"   # a type the build knows: the vans are simply gone
             self.stops(label, f, "mobile vans")
 
