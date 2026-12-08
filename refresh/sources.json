@@ -128,13 +128,15 @@
    "where": "ci"
   },
   "lihtc": {
-   "how": "Save https://www.huduser.gov/lihtc/lihtcpub.zip from a browser to cache/facilities/lihtcpub.zip (HUD USER refuses scripts; decision 71), then python facilities.py --only lihtc",
-   "runs": [],
+   "how": "python facilities.py --only lihtc (reads HUD's eGIS LIHTC layer, and only when it holds a newer release than the published one; HUD USER refuses scripts and nobody saves its archive by hand: decision 126)",
+   "runs": [
+    "python facilities.py --only lihtc"
+   ],
    "files": [
     "lihtc.geojson",
     "facility_series.json"
    ],
-   "where": "local"
+   "where": "ci"
   },
   "nonprofits": {
    "how": "python nonprofits.py --refresh",
@@ -1522,17 +1524,27 @@
    "id": "hud_lihtc",
    "name": "HUD LIHTC database (tax credit housing projects)",
    "probe": {
-    "kind": "calendar",
-    "rule": "quarter"
+    "kind": "json",
+    "urls": [
+     "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0?f=json",
+     "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LIHTC/FeatureServer/0/query?where=PROJ_ST%3D%27PR%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22N_UNITS%22%2C%22outStatisticFieldName%22%3A%22u%22%7D%5D&f=json"
+    ],
+    "per_url": true,
+    "paths": [
+     [
+      "editingInfo.dataLastEditDate"
+     ],
+     [
+      "features.0.attributes.n",
+      "features.0.attributes.u"
+     ]
+    ]
    },
-   "every_days": 30,
-   "hot_months": [
-    5,
-    6
-   ],
+   "every_days": 7,
+   "hot_months": [],
    "unit": "lihtc",
    "review": "human",
-   "note": "HUD USER refuses scripts, so no probe can read it: HUD adds a year each spring (the 2026-05-28 release covers 1987 to 2024). Check huduser.gov/portal/datasets/lihtc/property.html by hand; federal tax credit program, held for Compliance."
+   "note": "Watches HUD's eGIS layer of the database (its edit date and Puerto Rico's projects and units): HUD USER, where the database is first released each spring, refuses scripts (decision 126). The rebuild changes nothing until the layer holds a newer release than the published one (on 2026-12-06 it stopped at 2020, the published release at 2024). Federal tax credit program, held for Compliance."
   },
   {
    "id": "usgs_structures",
