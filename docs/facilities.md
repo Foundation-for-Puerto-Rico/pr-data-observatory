@@ -9,12 +9,12 @@ The project lead approved points with a name, a type and a location only. A pop-
 
 ## Sources
 
-Each source is read through its live service, never a static copy, except HUD's LIHTC database (added 2026-10-31, decision 71), whose archive is saved by hand because HUD USER refuses scripts. Each layer and count carries its own vintage (the files' `vintage` and `notes.vintages`, and each dataset's reference line).
+Each source is read through its live service, never a static copy. HUD's LIHTC database (added 2026-10-31, decision 71) is read through HUD's eGIS layer of the database, and only once that layer holds a newer release than the published one (decision 126; see "LIHTC: no hand-saved archive"). Each layer and count carries its own vintage (the files' `vintage` and `notes.vintages`, and each dataset's reference line).
 
 | Layer | Source and service | License | Vintage (2026-10-17) | Count |
 |---|---|---|---|---|
 | Public housing developments | HUD eGIS, Public Housing Developments (ArcGIS REST) | U.S. Public Domain (HUD's open data catalog) | date of coverage 06/2026; HUD updates quarterly | 304 developments, 54,094 units; 172 drawn |
-| Tax credit housing projects (LIHTC) | HUD USER, National LIHTC Database (`LIHTCPUB.ZIP`, saved by hand to `cache/facilities/`; `python facilities.py --only lihtc`) | US Government work (17 U.S.C. 105) | release of 2026-05-28: projects placed in service 1987 to 2024 | 245 projects, 22,890 low-income units; 67 drawn |
+| Tax credit housing projects (LIHTC) | HUD, National LIHTC Database: the release saved from HUD USER under decision 71; from now on HUD's eGIS layer `LIHTC/FeatureServer/0`, once it holds a newer release (`python facilities.py --only lihtc`, unit `lihtc`) | US Government work (17 U.S.C. 105) | release of 2026-05-28: projects placed in service 1987 to 2024 | 245 projects, 22,890 low-income units; 67 drawn |
 | Fire and EMS stations | USGS The National Map, National Structures Dataset, layer 51 (ArcGIS REST) | US federal data, public domain | newest load 2026-07-17 | 94 |
 | Police stations | OpenStreetMap, `amenity=police`, through the Overpass API | ODbL 1.0, credit © OpenStreetMap contributors | OSM data of 2026-10-17 | 141 (144 features; 3 mapped twice) |
 | Public libraries | USAC E-Rate Supplemental Entity Information (Socrata) | Public Domain (stated on the dataset) | updated 2026-10-16; USAC updates daily | 1,229 placed; 1,101 drawn |
@@ -24,6 +24,16 @@ Each source is read through its live service, never a static copy, except HUD's 
 - **Fire stations: USGS.** USGS has 94 stations and OpenStreetMap 77, and 74 of those 77 lie within 500 m of a USGS station.
 - **Police stations: OpenStreetMap.** USGS has only 8 police stations for Puerto Rico.
 - **Libraries: USAC.** IMLS's Public Libraries Survey has no Puerto Rico rows.
+
+## LIHTC: no hand-saved archive (decision 126, 2026-12-06)
+
+HUD USER, where HUD first releases the database each spring (`LIHTCPUB.ZIP`), answers scripts with a bot check. The build does not try to get past it, and nobody saves the archive by hand.
+
+- **What the build reads.** HUD's eGIS layer "Low-Income Housing Tax Credit Properties" (`services.arcgis.com/VTyQ9soqVukalItT/.../LIHTC/FeatureServer/0`), which answers scripts. `facilities.egis_release` reads its edit date, its field names and the newest year a Puerto Rico project was placed in service.
+- **When it replaces the published release.** Only when the layer has every column the build keeps (the 2020 census tract and county among them), and a newer year placed in service, or the same year with a later edit date (`lihtc_newer`). Otherwise the published layer and the three counts stay as they are, and nothing is written.
+- **On 2026-12-06** the layer still holds a release edited 2024-12-09: 231 Puerto Rico projects, 21,023 units, 20,429 low-income units, placed in service up to 2020, with 2000 census geography (no 2020 tract or county). The published release stays: the database of 2026-04-30, 245 projects, 23,075 units, 22,890 low-income units, placed in service up to 2024.
+- **Refresh.** The check `hud_lihtc` reads the layer's edit date and Puerto Rico's projects and units every 7 days. A change starts the unit `lihtc` on a runner (`python facilities.py --only lihtc`). Its pull request waits for a person (a federal tax credit program, held for Compliance). A full build (`python facilities.py` or the unit `facilities`) never reads the layer: it keeps the published LIHTC layer unless asked with `--refresh lihtc`.
+- **The cost.** The release HUD USER publishes each spring reaches the map only when HUD puts it on the eGIS layer. HUD has not said when that will be.
 
 ## Rules
 

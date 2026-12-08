@@ -142,9 +142,9 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc after the archive is saved by hand (HANDOFF decision 71)."
+   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc once HUD's eGIS layer holds a newer release (decision 126)."
   },
-  "method": "facilities.py reads LIHTCPUB.xlsx from the archive saved by hand (cache/facilities/lihtcpub.zip; HUD USER refuses scripts), keeps the Puerto Rico rows and places each project in the county of its 2020 census tract or, where HUD has no tract, in the municipio of the city it lists (163 of 245). Every project counts, drawn on the map or not.",
+  "method": "facilities.py reads the published release of HUD's LIHTC database and replaces it with HUD's eGIS layer of the database once that layer holds a newer release (decision 126; HUD USER refuses scripts, so nobody saves its archive by hand). It keeps the Puerto Rico rows and places each project in the county of its 2020 census tract or, where HUD has no tract, in the municipio of the city it lists (163 of 245). Every project counts, drawn on the map or not.",
   "sources": [
    "hud_lihtc"
   ],
@@ -203,9 +203,9 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc after the archive is saved by hand (HANDOFF decision 71)."
+   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc once HUD's eGIS layer holds a newer release (decision 126)."
   },
-  "method": "facilities.py reads LIHTCPUB.xlsx from the archive saved by hand (cache/facilities/lihtcpub.zip; HUD USER refuses scripts), keeps the Puerto Rico rows and places each project in the county of its 2020 census tract or, where HUD has no tract, in the municipio of the city it lists (163 of 245). Every project counts, drawn on the map or not. It sums N_UNITS.",
+  "method": "facilities.py reads the published release of HUD's LIHTC database and replaces it with HUD's eGIS layer of the database once that layer holds a newer release (decision 126; HUD USER refuses scripts, so nobody saves its archive by hand). It keeps the Puerto Rico rows and places each project in the county of its 2020 census tract or, where HUD has no tract, in the municipio of the city it lists (163 of 245). Every project counts, drawn on the map or not. It sums N_UNITS.",
   "sources": [
    "hud_lihtc"
   ],
@@ -266,9 +266,9 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc after the archive is saved by hand (HANDOFF decision 71)."
+   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc once HUD's eGIS layer holds a newer release (decision 126)."
   },
-  "method": "facilities.py reads LIHTCPUB.xlsx from the archive saved by hand (cache/facilities/lihtcpub.zip; HUD USER refuses scripts), keeps the Puerto Rico rows and places each project in the county of its 2020 census tract or, where HUD has no tract, in the municipio of the city it lists (163 of 245). Every project counts, drawn on the map or not. It sums LI_UNITS.",
+  "method": "facilities.py reads the published release of HUD's LIHTC database and replaces it with HUD's eGIS layer of the database once that layer holds a newer release (decision 126; HUD USER refuses scripts, so nobody saves its archive by hand). It keeps the Puerto Rico rows and places each project in the county of its 2020 census tract or, where HUD has no tract, in the municipio of the city it lists (163 of 245). Every project counts, drawn on the map or not. It sums LI_UNITS.",
   "sources": [
    "hud_lihtc"
   ],
@@ -1237,7 +1237,7 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc after the archive is saved by hand (HANDOFF decision 71)."
+   "frequency": "One snapshot: HUD's LIHTC database released 2026-04-30, projects placed in service from 1987 to 2024 (the latest in Puerto Rico in 2023). HUD adds a year each spring; rebuilt with python facilities.py --only lihtc once HUD's eGIS layer holds a newer release (decision 126)."
   },
   "method": "facilities.py draws a project only where HUD placed it at a point and in a 2020 census tract and the point lies within 1 km of its municipio (67 projects). The 158 projects HUD could not place are counted in the municipio figures but not drawn. The 20 projects for people who are homeless or living with HIV (HUD's TRGT_HML and TRGT_SPC) or whose name says they are a care home (an égida, a \"Hogar ...\": the sensitive-place words of places_privacy.py) are counted, never drawn or named (the owner's rule on sensitive places). No address is kept. The 2D map (facilities.js) and the 3D view (facilities3d.js) draw it with core/facilities.js.",
   "sources": [

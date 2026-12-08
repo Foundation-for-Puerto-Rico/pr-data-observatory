@@ -1,7 +1,7 @@
 {
  "built": "2026-12-08",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 157698290,
+ "total_bytes": 157699845,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 223,
-  "bytes": 157698290,
+  "bytes": 157699845,
   "records": 9030650,
   "fields": 2808,
   "values": 13339698,
@@ -486,7 +486,7 @@
   {
    "date": "2026-12-08",
    "files": 223,
-   "bytes": 157698290,
+   "bytes": 157699845,
    "records": 9030650,
    "fields": 2808,
    "values": 13339698,
@@ -639,7 +639,7 @@
   },
   {
    "id": "nonprofits",
-   "count": 2607,
+   "count": 2625,
    "file": "nonprofit_series.json",
    "doc": "nonprofits.npo_all"
   }
@@ -1436,7 +1436,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-08",
-   "versions": 358,
+   "versions": 361,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2184,7 +2184,7 @@
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
    "bytes": 861552,
-   "gzip_bytes": 75826,
+   "gzip_bytes": 75838,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2201,7 +2201,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-08",
-   "versions": 9,
+   "versions": 10,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2292,8 +2292,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 5984690,
-   "gzip_bytes": 1299245,
+   "bytes": 5985449,
+   "gzip_bytes": 1299411,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2311,8 +2311,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-07",
-   "versions": 277,
+   "last_updated": "2026-12-08",
+   "versions": 278,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2670,8 +2670,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 283541,
-   "gzip_bytes": 53146,
+   "bytes": 283889,
+   "gzip_bytes": 53191,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -2688,8 +2688,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-06",
-   "versions": 16,
+   "last_updated": "2026-12-08",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2960,8 +2960,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2053429,
-   "gzip_bytes": 458585,
+   "bytes": 2053840,
+   "gzip_bytes": 458668,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2984,8 +2984,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-07",
-   "versions": 210,
+   "last_updated": "2026-12-08",
+   "versions": 211,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3058,8 +3058,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1392071,
-   "gzip_bytes": 367697,
+   "bytes": 1392109,
+   "gzip_bytes": 367723,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3081,8 +3081,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-07",
-   "versions": 56,
+   "last_updated": "2026-12-08",
+   "versions": 57,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6227,8 +6227,8 @@
   {
    "file": "nonprofit_series.json",
    "title": "Tax-exempt organizations by municipio and NTEE major group (IRS)",
-   "bytes": 10470,
-   "gzip_bytes": 2867,
+   "bytes": 10469,
+   "gzip_bytes": 2873,
    "loaded_by": [
     {
      "route": "profile",
@@ -6249,15 +6249,15 @@
     2026,
     2026
    ],
-   "built": "2026-11-15",
+   "built": "2026-12-08",
    "kind": "data",
    "records": 79,
    "fields": 12,
    "values": 948,
    "vertices": null,
    "first_published": "2026-10-17",
-   "last_updated": "2026-11-25",
-   "versions": 3,
+   "last_updated": "2026-12-08",
+   "versions": 4,
    "documented_by": 12,
    "review": {
     "status": "none",
