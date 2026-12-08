@@ -6087,6 +6087,1276 @@
    "says": {"en": "NOAA's Storm Events Database records 20 floods and flash floods in San Juan in 2025.", "es": "La base de datos de eventos de tormenta de NOAA registra 20 inundaciones e inundaciones repentinas en San Juan en 2025."},
    "source": {"name": "NOAA NCEI Storm Events Database, details file 2025 (StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz)", "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/", "where": {"en": "STATE PUERTO RICO, CZ_TYPE C, CZ_FIPS 127, EVENT_TYPE Flood or Flash Flood", "es": "STATE PUERTO RICO, CZ_TYPE C, CZ_FIPS 127, EVENT_TYPE Flood o Flash Flood"}},
    "read": "2026-12-08"
+  },
+  {
+   "id": "no_vehicle_hh_pct_72_2024",
+   "at": {"series": "no_vehicle_hh_pct", "place": "72", "year": 2024},
+   "value": 12.96,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 167,247 occupied homes with no vehicle available of 1,290,866 occupied homes in Puerto Rico: 12.96%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 167,247 viviendas ocupadas sin vehículo disponible de 1,290,866 viviendas ocupadas en Puerto Rico: 12.96%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25044", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat", "where": {"en": "row 0400000US72 (Puerto Rico), B25044 003 + 010; of 001", "es": "fila 0400000US72 (Puerto Rico), B25044 003 + 010; de 001"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "no_vehicle_hh_pct_72127_2024",
+   "at": {"series": "no_vehicle_hh_pct", "place": "72127", "year": 2024},
+   "value": 20.78,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 31,930 occupied homes with no vehicle available of 153,632 occupied homes in San Juan: 20.78%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 31,930 viviendas ocupadas sin vehículo disponible de 153,632 viviendas ocupadas en San Juan: 20.78%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25044", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat", "where": {"en": "row 0500000US72127 (San Juan), B25044 003 + 010; of 001", "es": "fila 0500000US72127 (San Juan), B25044 003 + 010; de 001"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "internet_subscription_pct_72_2024",
+   "at": {"series": "internet_subscription_pct", "place": "72", "year": 2024},
+   "value": 81.35,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 1,050,102 households with an internet subscription of 1,290,866 households in Puerto Rico: 81.35%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 1,050,102 hogares con suscripción de internet de 1,290,866 hogares en Puerto Rico: 81.35%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B28002", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b28002.dat", "where": {"en": "row 0400000US72 (Puerto Rico), B28002 002; of 001", "es": "fila 0400000US72 (Puerto Rico), B28002 002; de 001"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "internet_subscription_pct_72001_2022",
+   "at": {"series": "internet_subscription_pct", "place": "72001", "year": 2022},
+   "value": 73.22,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2018-2022 counts 4,106 households with an internet subscription of 5,608 households in Adjuntas: 73.22%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2018-2022 cuenta 4,106 hogares con suscripción de internet de 5,608 hogares en Adjuntas: 73.22%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B28002", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b28002.dat", "where": {"en": "row 0500000US72001 (Adjuntas), B28002 002; of 001", "es": "fila 0500000US72001 (Adjuntas), B28002 002; de 001"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "no_internet_pct_72_2024",
+   "at": {"series": "no_internet_pct", "place": "72", "year": 2024},
+   "value": 16.92,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 218,467 households with no internet access of 1,290,866 households in Puerto Rico: 16.92%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 218,467 hogares sin acceso a internet de 1,290,866 hogares en Puerto Rico: 16.92%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B28002", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b28002.dat", "where": {"en": "row 0400000US72 (Puerto Rico), B28002 013; of 001", "es": "fila 0400000US72 (Puerto Rico), B28002 013; de 001"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "no_internet_pct_72127_2024",
+   "at": {"series": "no_internet_pct", "place": "72127", "year": 2024},
+   "value": 22.74,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 34,938 households with no internet access of 153,632 households in San Juan: 22.74%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 34,938 hogares sin acceso a internet de 153,632 hogares en San Juan: 22.74%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B28002", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b28002.dat", "where": {"en": "row 0500000US72127 (San Juan), B28002 013; of 001", "es": "fila 0500000US72127 (San Juan), B28002 013; de 001"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_bill250_pct_72_2024",
+   "at": {"series": "en_bill250_pct", "place": "72", "year": 2024},
+   "value": 11.8,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 147,196 homes paying $250 or more a month for electricity of 1,247,570 homes that pay for electricity separately in Puerto Rico: 11.80%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 147,196 viviendas que pagan $250 o más al mes de electricidad de 1,247,570 viviendas que pagan la electricidad aparte en Puerto Rico: 11.80%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25132", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25132.dat", "where": {"en": "row 0400000US72 (Puerto Rico), B25132 009; of 003", "es": "fila 0400000US72 (Puerto Rico), B25132 009; de 003"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_bill250_pct_72127_2024",
+   "at": {"series": "en_bill250_pct", "place": "72127", "year": 2024},
+   "value": 15.81,
+   "tol": {"abs": 0.06},
+   "unit": "%",
+   "says": {"en": "The ACS 2020-2024 counts 22,741 homes paying $250 or more a month for electricity of 143,819 homes that pay for electricity separately in San Juan: 15.81%. The survey states the counts; the share is worked out from them.", "es": "La ACS 2020-2024 cuenta 22,741 viviendas que pagan $250 o más al mes de electricidad de 143,819 viviendas que pagan la electricidad aparte en San Juan: 15.81%. La encuesta da los conteos; la proporción se calcula de ellos."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25132", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25132.dat", "where": {"en": "row 0500000US72127 (San Juan), B25132 009; of 003", "es": "fila 0500000US72127 (San Juan), B25132 009; de 003"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_bill250_n_72_2024",
+   "at": {"series": "en_bill250_n", "place": "72", "year": 2024},
+   "value": 147196,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "The ACS 2020-2024 counts 147,196 homes paying $250 or more a month for electricity in Puerto Rico.", "es": "La ACS 2020-2024 cuenta 147 196 viviendas que pagan $250 o más al mes de electricidad en Puerto Rico."},
+   "source": {"name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B25132", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25132.dat", "where": {"en": "row 0400000US72 (Puerto Rico), B25132 009", "es": "fila 0400000US72 (Puerto Rico), B25132 009"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_bill250_n_72127_2022",
+   "at": {"series": "en_bill250_n", "place": "72127", "year": 2022},
+   "value": 18888,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "The ACS 2018-2022 counts 18,888 homes paying $250 or more a month for electricity in San Juan.", "es": "La ACS 2018-2022 cuenta 18 888 viviendas que pagan $250 o más al mes de electricidad en San Juan."},
+   "source": {"name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B25132", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b25132.dat", "where": {"en": "row 0500000US72127 (San Juan), B25132 009", "es": "fila 0500000US72127 (San Juan), B25132 009"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_systems_pr_2026",
+   "at": {"series": "water_systems", "place": "72", "year": 2026},
+   "value": 404,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 404 active community water systems serving Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 404 sistemas comunitarios de agua activos que sirven a Puerto Rico."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Puerto Rico", "es": "FIPSCodes (cada municipio que lista un sistema); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_systems_72113_2026",
+   "at": {"series": "water_systems", "place": "72113", "year": 2026},
+   "value": 21,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 21 active community water systems serving Ponce.", "es": "EPA ECHO, leído el 2026-12-08: 21 sistemas comunitarios de agua activos que sirven a Ponce."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Ponce", "es": "FIPSCodes (cada municipio que lista un sistema); Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_systems_72025_2026",
+   "at": {"series": "water_systems", "place": "72025", "year": 2026},
+   "value": 20,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 20 active community water systems serving Caguas.", "es": "EPA ECHO, leído el 2026-12-08: 20 sistemas comunitarios de agua activos que sirven a Caguas."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Caguas", "es": "FIPSCodes (cada municipio que lista un sistema); Caguas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_health_vio_pr_2026",
+   "at": {"series": "water_health_vio", "place": "72", "year": 2026},
+   "value": 239,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 239 active community water systems with a health-based violation flag serving Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 239 sistemas comunitarios de agua activos con marca de violación de salud que sirven a Puerto Rico."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Puerto Rico", "es": "FIPSCodes (cada municipio que lista un sistema); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_health_vio_72025_2026",
+   "at": {"series": "water_health_vio", "place": "72025", "year": 2026},
+   "value": 17,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 17 active community water systems with a health-based violation flag serving Caguas.", "es": "EPA ECHO, leído el 2026-12-08: 17 sistemas comunitarios de agua activos con marca de violación de salud que sirven a Caguas."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Caguas", "es": "FIPSCodes (cada municipio que lista un sistema); Caguas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_health_vio_72129_2026",
+   "at": {"series": "water_health_vio", "place": "72129", "year": 2026},
+   "value": 14,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 14 active community water systems with a health-based violation flag serving San Lorenzo.", "es": "EPA ECHO, leído el 2026-12-08: 14 sistemas comunitarios de agua activos con marca de violación de salud que sirven a San Lorenzo."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); San Lorenzo", "es": "FIPSCodes (cada municipio que lista un sistema); San Lorenzo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_priority_pr_2026",
+   "at": {"series": "water_priority", "place": "72", "year": 2026},
+   "value": 125,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 125 active community water systems that are enforcement priorities serving Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 125 sistemas comunitarios de agua activos que son prioridad de cumplimiento que sirven a Puerto Rico."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Puerto Rico", "es": "FIPSCodes (cada municipio que lista un sistema); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_priority_72141_2026",
+   "at": {"series": "water_priority", "place": "72141", "year": 2026},
+   "value": 12,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 12 active community water systems that are enforcement priorities serving Utuado.", "es": "EPA ECHO, leído el 2026-12-08: 12 sistemas comunitarios de agua activos que son prioridad de cumplimiento que sirven a Utuado."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Utuado", "es": "FIPSCodes (cada municipio que lista un sistema); Utuado"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_priority_72001_2026",
+   "at": {"series": "water_priority", "place": "72001", "year": 2026},
+   "value": 8,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 8 active community water systems that are enforcement priorities serving Adjuntas.", "es": "EPA ECHO, leído el 2026-12-08: 8 sistemas comunitarios de agua activos que son prioridad de cumplimiento que sirven a Adjuntas."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Adjuntas", "es": "FIPSCodes (cada municipio que lista un sistema); Adjuntas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_nonprasa_pr_2026",
+   "at": {"series": "water_nonprasa", "place": "72", "year": 2026},
+   "value": 207,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 207 privately owned (non-PRASA) community water systems serving Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 207 sistemas comunitarios de agua privados (non-PRASA) que sirven a Puerto Rico."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Puerto Rico", "es": "FIPSCodes (cada municipio que lista un sistema); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_nonprasa_72129_2026",
+   "at": {"series": "water_nonprasa", "place": "72129", "year": 2026},
+   "value": 14,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 14 privately owned (non-PRASA) community water systems serving San Lorenzo.", "es": "EPA ECHO, leído el 2026-12-08: 14 sistemas comunitarios de agua privados (non-PRASA) que sirven a San Lorenzo."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); San Lorenzo", "es": "FIPSCodes (cada municipio que lista un sistema); San Lorenzo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_nonprasa_72025_2026",
+   "at": {"series": "water_nonprasa", "place": "72025", "year": 2026},
+   "value": 13,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 13 privately owned (non-PRASA) community water systems serving Caguas.", "es": "EPA ECHO, leído el 2026-12-08: 13 sistemas comunitarios de agua privados (non-PRASA) que sirven a Caguas."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Caguas", "es": "FIPSCodes (cada municipio que lista un sistema); Caguas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_nonprasa_pop_pr_2026",
+   "at": {"series": "water_nonprasa_pop", "place": "72", "year": 2026},
+   "value": 100743,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 100,743 residents served by privately owned systems that serve only Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 100 743 residentes servidos por sistemas privados que sirven solo a Puerto Rico."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Puerto Rico", "es": "FIPSCodes (cada municipio que lista un sistema); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_nonprasa_pop_72081_2026",
+   "at": {"series": "water_nonprasa_pop", "place": "72081", "year": 2026},
+   "value": 17278,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 17,278 residents served by privately owned systems that serve only Lares.", "es": "EPA ECHO, leído el 2026-12-08: 17 278 residentes servidos por sistemas privados que sirven solo a Lares."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Lares", "es": "FIPSCodes (cada municipio que lista un sistema); Lares"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "water_nonprasa_pop_72151_2026",
+   "at": {"series": "water_nonprasa_pop", "place": "72151", "year": 2026},
+   "value": 6573,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 6,573 residents served by privately owned systems that serve only Yabucoa.", "es": "EPA ECHO, leído el 2026-12-08: 6 573 residentes servidos por sistemas privados que sirven solo a Yabucoa."},
+   "source": {"name": "EPA ECHO, Safe Drinking Water Act search, active community water systems", "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_st=PR&p_act=Y&p_systyp=CWS", "where": {"en": "FIPSCodes (each municipio a system lists); Yabucoa", "es": "FIPSCodes (cada municipio que lista un sistema); Yabucoa"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_permits_pr_2026",
+   "at": {"series": "wastewater_permits", "place": "72", "year": 2026},
+   "value": 177,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 177 facilities with an individual wastewater discharge permit in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 177 instalaciones con permiso individual de descarga de aguas usadas en Puerto Rico."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Puerto Rico", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_permits_72111_2026",
+   "at": {"series": "wastewater_permits", "place": "72111", "year": 2026},
+   "value": 9,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 9 facilities with an individual wastewater discharge permit in Peñuelas.", "es": "EPA ECHO, leído el 2026-12-08: 9 instalaciones con permiso individual de descarga de aguas usadas en Peñuelas."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Peñuelas", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Peñuelas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_permits_72113_2026",
+   "at": {"series": "wastewater_permits", "place": "72113", "year": 2026},
+   "value": 7,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 7 facilities with an individual wastewater discharge permit in Ponce.", "es": "EPA ECHO, leído el 2026-12-08: 7 instalaciones con permiso individual de descarga de aguas usadas en Ponce."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Ponce", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_plants_pr_2026",
+   "at": {"series": "wastewater_plants", "place": "72", "year": 2026},
+   "value": 51,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 51 public sewage treatment plants (POTW) with an individual permit in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 51 plantas públicas de tratamiento (POTW) con permiso individual en Puerto Rico."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Puerto Rico", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_plants_72025_2026",
+   "at": {"series": "wastewater_plants", "place": "72025", "year": 2026},
+   "value": 2,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 2 public sewage treatment plants (POTW) with an individual permit in Caguas.", "es": "EPA ECHO, leído el 2026-12-08: 2 plantas públicas de tratamiento (POTW) con permiso individual en Caguas."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Caguas", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Caguas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_plants_72101_2026",
+   "at": {"series": "wastewater_plants", "place": "72101", "year": 2026},
+   "value": 2,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 2 public sewage treatment plants (POTW) with an individual permit in Morovis.", "es": "EPA ECHO, leído el 2026-12-08: 2 plantas públicas de tratamiento (POTW) con permiso individual en Morovis."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Morovis", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Morovis"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_major_pr_2026",
+   "at": {"series": "wastewater_major", "place": "72", "year": 2026},
+   "value": 62,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 62 major wastewater dischargers in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 62 descargas mayores de aguas usadas en Puerto Rico."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Puerto Rico", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_major_72013_2026",
+   "at": {"series": "wastewater_major", "place": "72013", "year": 2026},
+   "value": 2,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 2 major wastewater dischargers in Arecibo.", "es": "EPA ECHO, leído el 2026-12-08: 2 descargas mayores de aguas usadas en Arecibo."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Arecibo", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Arecibo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_major_72051_2026",
+   "at": {"series": "wastewater_major", "place": "72051", "year": 2026},
+   "value": 2,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 2 major wastewater dischargers in Dorado.", "es": "EPA ECHO, leído el 2026-12-08: 2 descargas mayores de aguas usadas en Dorado."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Dorado", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Dorado"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_violation_pr_2026",
+   "at": {"series": "wastewater_violation", "place": "72", "year": 2026},
+   "value": 121,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 121 individual permits whose current status is a violation in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 121 permisos individuales con estado actual de violación en Puerto Rico."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Puerto Rico", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_violation_72019_2026",
+   "at": {"series": "wastewater_violation", "place": "72019", "year": 2026},
+   "value": 4,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 4 individual permits whose current status is a violation in Barranquitas.", "es": "EPA ECHO, leído el 2026-12-08: 4 permisos individuales con estado actual de violación en Barranquitas."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Barranquitas", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Barranquitas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "wastewater_violation_72035_2026",
+   "at": {"series": "wastewater_violation", "place": "72035", "year": 2026},
+   "value": 4,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 4 individual permits whose current status is a violation in Cayey.", "es": "EPA ECHO, leído el 2026-12-08: 4 permisos individuales con estado actual de violación en Cayey."},
+   "source": {"name": "EPA ECHO, Clean Water Act search, NPDES individual permits", "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "CWPPermitTypeDesc 'NPDES Individual Permit', by FacFIPSCode; Cayey", "es": "CWPPermitTypeDesc 'NPDES Individual Permit', por FacFIPSCode; Cayey"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_sources_pr_2026",
+   "at": {"series": "air_sources", "place": "72", "year": 2026},
+   "value": 482,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 482 active stationary sources of air pollution in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 482 fuentes estacionarias activas de contaminación del aire en Puerto Rico."},
+   "source": {"name": "EPA ECHO, Clean Air Act search, active sources", "url": "https://echodata.epa.gov/echo/air_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Puerto Rico", "es": "por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_sources_72127_2026",
+   "at": {"series": "air_sources", "place": "72127", "year": 2026},
+   "value": 60,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 60 active stationary sources of air pollution in San Juan.", "es": "EPA ECHO, leído el 2026-12-08: 60 fuentes estacionarias activas de contaminación del aire en San Juan."},
+   "source": {"name": "EPA ECHO, Clean Air Act search, active sources", "url": "https://echodata.epa.gov/echo/air_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; San Juan", "es": "por FacFIPSCode; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_sources_72113_2026",
+   "at": {"series": "air_sources", "place": "72113", "year": 2026},
+   "value": 26,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 26 active stationary sources of air pollution in Ponce.", "es": "EPA ECHO, leído el 2026-12-08: 26 fuentes estacionarias activas de contaminación del aire en Ponce."},
+   "source": {"name": "EPA ECHO, Clean Air Act search, active sources", "url": "https://echodata.epa.gov/echo/air_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Ponce", "es": "por FacFIPSCode; Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_major_pr_2026",
+   "at": {"series": "air_major", "place": "72", "year": 2026},
+   "value": 44,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 44 major sources of air pollution in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 44 fuentes mayores de contaminación del aire en Puerto Rico."},
+   "source": {"name": "EPA ECHO, Clean Air Act search, active sources", "url": "https://echodata.epa.gov/echo/air_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Puerto Rico", "es": "por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_major_72013_2026",
+   "at": {"series": "air_major", "place": "72013", "year": 2026},
+   "value": 3,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 3 major sources of air pollution in Arecibo.", "es": "EPA ECHO, leído el 2026-12-08: 3 fuentes mayores de contaminación del aire en Arecibo."},
+   "source": {"name": "EPA ECHO, Clean Air Act search, active sources", "url": "https://echodata.epa.gov/echo/air_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Arecibo", "es": "por FacFIPSCode; Arecibo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_major_72111_2026",
+   "at": {"series": "air_major", "place": "72111", "year": 2026},
+   "value": 3,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 3 major sources of air pollution in Peñuelas.", "es": "EPA ECHO, leído el 2026-12-08: 3 fuentes mayores de contaminación del aire en Peñuelas."},
+   "source": {"name": "EPA ECHO, Clean Air Act search, active sources", "url": "https://echodata.epa.gov/echo/air_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Peñuelas", "es": "por FacFIPSCode; Peñuelas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "hazwaste_handlers_pr_2026",
+   "at": {"series": "hazwaste_handlers", "place": "72", "year": 2026},
+   "value": 1740,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 1,740 active handlers of hazardous waste in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 1 740 manejadores activos de desperdicios peligrosos en Puerto Rico."},
+   "source": {"name": "EPA ECHO, RCRA search, active hazardous waste handlers", "url": "https://echodata.epa.gov/echo/rcra_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Puerto Rico", "es": "por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "hazwaste_handlers_72097_2026",
+   "at": {"series": "hazwaste_handlers", "place": "72097", "year": 2026},
+   "value": 72,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 72 active handlers of hazardous waste in Mayagüez.", "es": "EPA ECHO, leído el 2026-12-08: 72 manejadores activos de desperdicios peligrosos en Mayagüez."},
+   "source": {"name": "EPA ECHO, RCRA search, active hazardous waste handlers", "url": "https://echodata.epa.gov/echo/rcra_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Mayagüez", "es": "por FacFIPSCode; Mayagüez"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "hazwaste_handlers_72137_2026",
+   "at": {"series": "hazwaste_handlers", "place": "72137", "year": 2026},
+   "value": 54,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 54 active handlers of hazardous waste in Toa Baja.", "es": "EPA ECHO, leído el 2026-12-08: 54 manejadores activos de desperdicios peligrosos en Toa Baja."},
+   "source": {"name": "EPA ECHO, RCRA search, active hazardous waste handlers", "url": "https://echodata.epa.gov/echo/rcra_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Toa Baja", "es": "por FacFIPSCode; Toa Baja"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "hazwaste_large_pr_2026",
+   "at": {"series": "hazwaste_large", "place": "72", "year": 2026},
+   "value": 113,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 113 large quantity generators of hazardous waste in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 113 grandes generadores de desperdicios peligrosos en Puerto Rico."},
+   "source": {"name": "EPA ECHO, RCRA search, active hazardous waste handlers", "url": "https://echodata.epa.gov/echo/rcra_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Puerto Rico", "es": "por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "hazwaste_large_72031_2026",
+   "at": {"series": "hazwaste_large", "place": "72031", "year": 2026},
+   "value": 8,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 8 large quantity generators of hazardous waste in Carolina.", "es": "EPA ECHO, leído el 2026-12-08: 8 grandes generadores de desperdicios peligrosos en Carolina."},
+   "source": {"name": "EPA ECHO, RCRA search, active hazardous waste handlers", "url": "https://echodata.epa.gov/echo/rcra_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Carolina", "es": "por FacFIPSCode; Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "hazwaste_large_72017_2026",
+   "at": {"series": "hazwaste_large", "place": "72017", "year": 2026},
+   "value": 7,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 7 large quantity generators of hazardous waste in Barceloneta.", "es": "EPA ECHO, leído el 2026-12-08: 7 grandes generadores de desperdicios peligrosos en Barceloneta."},
+   "source": {"name": "EPA ECHO, RCRA search, active hazardous waste handlers", "url": "https://echodata.epa.gov/echo/rcra_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "by FacFIPSCode; Barceloneta", "es": "por FacFIPSCode; Barceloneta"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_inspected_pr_2026",
+   "at": {"series": "epa_inspected", "place": "72", "year": 2026},
+   "value": 597,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 597 active regulated facilities inspected in the last five years in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 597 instalaciones reguladas activas inspeccionadas en los últimos cinco años en Puerto Rico."},
+   "source": {"name": "EPA ECHO, all-programs facility search, active facilities", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "FacInspectionCount and FacFormalActionCount (five years), by FacFIPSCode; Puerto Rico", "es": "FacInspectionCount y FacFormalActionCount (cinco años), por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_inspected_72013_2026",
+   "at": {"series": "epa_inspected", "place": "72013", "year": 2026},
+   "value": 20,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 20 active regulated facilities inspected in the last five years in Arecibo.", "es": "EPA ECHO, leído el 2026-12-08: 20 instalaciones reguladas activas inspeccionadas en los últimos cinco años en Arecibo."},
+   "source": {"name": "EPA ECHO, all-programs facility search, active facilities", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "FacInspectionCount and FacFormalActionCount (five years), by FacFIPSCode; Arecibo", "es": "FacInspectionCount y FacFormalActionCount (cinco años), por FacFIPSCode; Arecibo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_inspected_72097_2026",
+   "at": {"series": "epa_inspected", "place": "72097", "year": 2026},
+   "value": 17,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 17 active regulated facilities inspected in the last five years in Mayagüez.", "es": "EPA ECHO, leído el 2026-12-08: 17 instalaciones reguladas activas inspeccionadas en los últimos cinco años en Mayagüez."},
+   "source": {"name": "EPA ECHO, all-programs facility search, active facilities", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "FacInspectionCount and FacFormalActionCount (five years), by FacFIPSCode; Mayagüez", "es": "FacInspectionCount y FacFormalActionCount (cinco años), por FacFIPSCode; Mayagüez"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_formal_action_pr_2026",
+   "at": {"series": "epa_formal_action", "place": "72", "year": 2026},
+   "value": 343,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 343 active regulated facilities with a formal enforcement action in the last five years in Puerto Rico.", "es": "EPA ECHO, leído el 2026-12-08: 343 instalaciones reguladas activas con una acción formal de cumplimiento en los últimos cinco años en Puerto Rico."},
+   "source": {"name": "EPA ECHO, all-programs facility search, active facilities", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "FacInspectionCount and FacFormalActionCount (five years), by FacFIPSCode; Puerto Rico", "es": "FacInspectionCount y FacFormalActionCount (cinco años), por FacFIPSCode; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_formal_action_72061_2026",
+   "at": {"series": "epa_formal_action", "place": "72061", "year": 2026},
+   "value": 15,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 15 active regulated facilities with a formal enforcement action in the last five years in Guaynabo.", "es": "EPA ECHO, leído el 2026-12-08: 15 instalaciones reguladas activas con una acción formal de cumplimiento en los últimos cinco años en Guaynabo."},
+   "source": {"name": "EPA ECHO, all-programs facility search, active facilities", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "FacInspectionCount and FacFormalActionCount (five years), by FacFIPSCode; Guaynabo", "es": "FacInspectionCount y FacFormalActionCount (cinco años), por FacFIPSCode; Guaynabo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_formal_action_72113_2026",
+   "at": {"series": "epa_formal_action", "place": "72113", "year": 2026},
+   "value": 14,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EPA ECHO, read 2026-12-08: 14 active regulated facilities with a formal enforcement action in the last five years in Ponce.", "es": "EPA ECHO, leído el 2026-12-08: 14 instalaciones reguladas activas con una acción formal de cumplimiento en los últimos cinco años en Ponce."},
+   "source": {"name": "EPA ECHO, all-programs facility search, active facilities", "url": "https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=PR&p_act=Y", "where": {"en": "FacInspectionCount and FacFormalActionCount (five years), by FacFIPSCode; Ponce", "es": "FacInspectionCount y FacFormalActionCount (cinco años), por FacFIPSCode; Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "tri_release_lb_pr_2026",
+   "at": {"series": "tri_release_lb", "place": "72", "year": 2026},
+   "value": 2686420,
+   "tol": {"abs": 0},
+   "unit": "lb",
+   "says": {"en": "EPA Toxics Release Inventory, read 2026-12-08: 2,686,420 pounds of toxic chemicals released in 2024 by TRI facilities in Puerto Rico.", "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 2 686 420 libras de químicos tóxicos emitidas en 2024 por las instalaciones TRI en Puerto Rico."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "by COUNTY; grams of dioxins in pounds; Puerto Rico", "es": "por COUNTY; gramos de dioxinas en libras; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "tri_release_lb_72057_2026",
+   "at": {"series": "tri_release_lb", "place": "72057", "year": 2026},
+   "value": 919665,
+   "tol": {"abs": 0},
+   "unit": "lb",
+   "says": {"en": "EPA Toxics Release Inventory, read 2026-12-08: 919,665 pounds of toxic chemicals released in 2024 by TRI facilities in Guayama.", "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 919 665 libras de químicos tóxicos emitidas en 2024 por las instalaciones TRI en Guayama."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "by COUNTY; grams of dioxins in pounds; Guayama", "es": "por COUNTY; gramos de dioxinas en libras; Guayama"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "tri_release_lb_72113_2026",
+   "at": {"series": "tri_release_lb", "place": "72113", "year": 2026},
+   "value": 575010,
+   "tol": {"abs": 0},
+   "unit": "lb",
+   "says": {"en": "EPA Toxics Release Inventory, read 2026-12-08: 575,010 pounds of toxic chemicals released in 2024 by TRI facilities in Ponce.", "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 575 010 libras de químicos tóxicos emitidas en 2024 por las instalaciones TRI en Ponce."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "by COUNTY; grams of dioxins in pounds; Ponce", "es": "por COUNTY; gramos de dioxinas en libras; Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "tri_air_lb_pr_2026",
+   "at": {"series": "tri_air_lb", "place": "72", "year": 2026},
+   "value": 1264140,
+   "tol": {"abs": 0},
+   "unit": "lb",
+   "says": {"en": "EPA Toxics Release Inventory, read 2026-12-08: 1,264,140 pounds released on site to the air in 2024 by TRI facilities in Puerto Rico.", "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 1 264 140 libras emitidas al aire en el lugar en 2024 por las instalaciones TRI en Puerto Rico."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "by COUNTY; grams of dioxins in pounds; Puerto Rico", "es": "por COUNTY; gramos de dioxinas en libras; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "tri_air_lb_72057_2026",
+   "at": {"series": "tri_air_lb", "place": "72057", "year": 2026},
+   "value": 316292,
+   "tol": {"abs": 0},
+   "unit": "lb",
+   "says": {"en": "EPA Toxics Release Inventory, read 2026-12-08: 316,292 pounds released on site to the air in 2024 by TRI facilities in Guayama.", "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 316 292 libras emitidas al aire en el lugar en 2024 por las instalaciones TRI en Guayama."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "by COUNTY; grams of dioxins in pounds; Guayama", "es": "por COUNTY; gramos de dioxinas en libras; Guayama"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "tri_air_lb_72123_2026",
+   "at": {"series": "tri_air_lb", "place": "72123", "year": 2026},
+   "value": 119868,
+   "tol": {"abs": 0},
+   "unit": "lb",
+   "says": {"en": "EPA Toxics Release Inventory, read 2026-12-08: 119,868 pounds released on site to the air in 2024 by TRI facilities in Salinas.", "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 119 868 libras emitidas al aire en el lugar en 2024 por las instalaciones TRI en Salinas."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "by COUNTY; grams of dioxins in pounds; Salinas", "es": "por COUNTY; gramos de dioxinas en libras; Salinas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_plants_pr_2026",
+   "at": {"series": "power_plants", "place": "72", "year": 2026},
+   "value": 67,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EIA-860M, read 2026-12-08: 67 plants with an operating generator in Puerto Rico.", "es": "EIA-860M, leído el 2026-12-08: 67 plantas con un generador en operación en Puerto Rico."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Puerto Rico", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_plants_72013_2026",
+   "at": {"series": "power_plants", "place": "72013", "year": 2026},
+   "value": 4,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EIA-860M, read 2026-12-08: 4 plants with an operating generator in Arecibo.", "es": "EIA-860M, leído el 2026-12-08: 4 plantas con un generador en operación en Arecibo."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Arecibo", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Arecibo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_plants_72005_2026",
+   "at": {"series": "power_plants", "place": "72005", "year": 2026},
+   "value": 2,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "EIA-860M, read 2026-12-08: 2 plants with an operating generator in Aguadilla.", "es": "EIA-860M, leído el 2026-12-08: 2 plantas con un generador en operación en Aguadilla."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Aguadilla", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Aguadilla"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_mw_pr_2026",
+   "at": {"series": "power_mw", "place": "72", "year": 2026},
+   "value": 6436.1,
+   "tol": {"rel": 0.1},
+   "unit": "MW",
+   "says": {"en": "EIA-860M, read 2026-12-08: 6,436.1 MW of nameplate capacity (batteries left out) in Puerto Rico.", "es": "EIA-860M, leído el 2026-12-08: 6 436.1 MW de capacidad nominal (sin baterías) en Puerto Rico."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Puerto Rico", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_mw_72123_2026",
+   "at": {"series": "power_mw", "place": "72123", "year": 2026},
+   "value": 1544,
+   "tol": {"rel": 0.1},
+   "unit": "MW",
+   "says": {"en": "EIA-860M, read 2026-12-08: 1,544.0 MW of nameplate capacity (batteries left out) in Salinas.", "es": "EIA-860M, leído el 2026-12-08: 1 544.0 MW de capacidad nominal (sin baterías) en Salinas."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Salinas", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Salinas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_mw_72013_2026",
+   "at": {"series": "power_mw", "place": "72013", "year": 2026},
+   "value": 276.7,
+   "tol": {"rel": 0.1},
+   "unit": "MW",
+   "says": {"en": "EIA-860M, read 2026-12-08: 276.7 MW of nameplate capacity (batteries left out) in Arecibo.", "es": "EIA-860M, leído el 2026-12-08: 276.7 MW de capacidad nominal (sin baterías) en Arecibo."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Arecibo", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Arecibo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_renewable_mw_pr_2026",
+   "at": {"series": "power_renewable_mw", "place": "72", "year": 2026},
+   "value": 397.7,
+   "tol": {"rel": 0.1},
+   "unit": "MW",
+   "says": {"en": "EIA-860M, read 2026-12-08: 397.7 MW of solar, wind, hydro and landfill gas capacity in Puerto Rico.", "es": "EIA-860M, leído el 2026-12-08: 397.7 MW de capacidad solar, eólica, hidroeléctrica y de gas de vertedero en Puerto Rico."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Puerto Rico", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_renewable_mw_72133_2026",
+   "at": {"series": "power_renewable_mw", "place": "72133", "year": 2026},
+   "value": 101.2,
+   "tol": {"rel": 0.1},
+   "unit": "MW",
+   "says": {"en": "EIA-860M, read 2026-12-08: 101.2 MW of solar, wind, hydro and landfill gas capacity in Santa Isabel.", "es": "EIA-860M, leído el 2026-12-08: 101.2 MW de capacidad solar, eólica, hidroeléctrica y de gas de vertedero en Santa Isabel."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Santa Isabel", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Santa Isabel"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "power_renewable_mw_72071_2026",
+   "at": {"series": "power_renewable_mw", "place": "72071", "year": 2026},
+   "value": 45,
+   "tol": {"rel": 0.1},
+   "unit": "MW",
+   "says": {"en": "EIA-860M, read 2026-12-08: 45.0 MW of solar, wind, hydro and landfill gas capacity in Isabela.", "es": "EIA-860M, leído el 2026-12-08: 45.0 MW de capacidad solar, eólica, hidroeléctrica y de gas de vertedero en Isabela."},
+   "source": {"name": "EIA-860M, October 2026, sheet Operating_PR", "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx", "where": {"en": "by County (blank for PREPA plants, which count in Puerto Rico only); batteries left out of capacity; Isabela", "es": "por County (en blanco en las plantas de la AEE, que cuentan solo en Puerto Rico); baterías fuera de la capacidad; Isabela"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_pr_2025",
+   "at": {"series": "bridges", "place": "72", "year": 2025},
+   "value": 2434,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 2,434 bridges in Puerto Rico.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 2 434 puentes en Puerto Rico."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Puerto Rico", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_72127_2025",
+   "at": {"series": "bridges", "place": "72127", "year": 2025},
+   "value": 201,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 201 bridges in San Juan.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 201 puentes en San Juan."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; San Juan", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_72113_2025",
+   "at": {"series": "bridges", "place": "72113", "year": 2025},
+   "value": 124,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 124 bridges in Ponce.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 124 puentes en Ponce."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Ponce", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_poor_pr_2025",
+   "at": {"series": "bridges_poor", "place": "72", "year": 2025},
+   "value": 344,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 344 bridges in poor condition in Puerto Rico.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 344 puentes en malas condiciones en Puerto Rico."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Puerto Rico", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_poor_72127_2025",
+   "at": {"series": "bridges_poor", "place": "72127", "year": 2025},
+   "value": 21,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 21 bridges in poor condition in San Juan.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 21 puentes en malas condiciones en San Juan."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; San Juan", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_poor_72113_2025",
+   "at": {"series": "bridges_poor", "place": "72113", "year": 2025},
+   "value": 18,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 18 bridges in poor condition in Ponce.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 18 puentes en malas condiciones en Ponce."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Ponce", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_poor_pct_pr_2025",
+   "at": {"series": "bridges_poor_pct", "place": "72", "year": 2025},
+   "value": 14.1,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 14.1% of bridges in poor condition in Puerto Rico.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 14.1% de los puentes en malas condiciones en Puerto Rico."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Puerto Rico", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_poor_pct_72054_2025",
+   "at": {"series": "bridges_poor_pct", "place": "72054", "year": 2025},
+   "value": 100,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 100.0% of bridges in poor condition in Florida.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 100.0% de los puentes en malas condiciones en Florida."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Florida", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Florida"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bridges_poor_pct_72087_2025",
+   "at": {"series": "bridges_poor_pct", "place": "72087", "year": 2025},
+   "value": 50,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "FHWA National Bridge Inventory 2025, read 2026-12-08: 50.0% of bridges in poor condition in Loíza.", "es": "FHWA National Bridge Inventory 2025, leído el 2026-12-08: 50.0% de los puentes en malas condiciones en Loíza."},
+   "source": {"name": "FHWA National Bridge Inventory 2025, Puerto Rico", "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/PR25.txt", "where": {"en": "RECORD_TYPE_005A 1, by COUNTY_CODE_003; poor: lowest of items 58, 59, 60, 62 is 4 or below; Loíza", "es": "RECORD_TYPE_005A 1, por COUNTY_CODE_003; malo: el menor de los ítems 58, 59, 60, 62 es 4 o menos; Loíza"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_deaths_pr_2024",
+   "at": {"series": "crash_deaths", "place": "72", "year": 2024},
+   "value": 288,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 288 people who died in traffic crashes in 2024 in Puerto Rico.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 288 personas que murieron en choques de tránsito en 2024 en Puerto Rico."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_deaths_72127_2024",
+   "at": {"series": "crash_deaths", "place": "72127", "year": 2024},
+   "value": 35,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 35 people who died in traffic crashes in 2024 in San Juan.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 35 personas que murieron en choques de tránsito en 2024 en San Juan."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_deaths_72021_2024",
+   "at": {"series": "crash_deaths", "place": "72021", "year": 2024},
+   "value": 16,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 16 people who died in traffic crashes in 2024 in Bayamón.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 16 personas que murieron en choques de tránsito en 2024 en Bayamón."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_fatal_pr_2024",
+   "at": {"series": "crash_fatal", "place": "72", "year": 2024},
+   "value": 275,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 275 fatal crashes in 2024 in Puerto Rico.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 275 choques fatales en 2024 en Puerto Rico."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_fatal_72127_2024",
+   "at": {"series": "crash_fatal", "place": "72127", "year": 2024},
+   "value": 34,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 34 fatal crashes in 2024 in San Juan.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 34 choques fatales en 2024 en San Juan."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_fatal_72021_2024",
+   "at": {"series": "crash_fatal", "place": "72021", "year": 2024},
+   "value": 16,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 16 fatal crashes in 2024 in Bayamón.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 16 choques fatales en 2024 en Bayamón."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_walk_bike_pr_2024",
+   "at": {"series": "crash_walk_bike", "place": "72", "year": 2024},
+   "value": 89,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 89 people on foot or on a bicycle killed in 2024 in Puerto Rico.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 89 personas a pie o en bicicleta que murieron en 2024 en Puerto Rico."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_walk_bike_72127_2024",
+   "at": {"series": "crash_walk_bike", "place": "72127", "year": 2024},
+   "value": 19,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 19 people on foot or on a bicycle killed in 2024 in San Juan.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 19 personas a pie o en bicicleta que murieron en 2024 en San Juan."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_walk_bike_72021_2024",
+   "at": {"series": "crash_walk_bike", "place": "72021", "year": 2024},
+   "value": 6,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 6 people on foot or on a bicycle killed in 2024 in Bayamón.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 6 personas a pie o en bicicleta que murieron en 2024 en Bayamón."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_moto_pr_2024",
+   "at": {"series": "crash_moto", "place": "72", "year": 2024},
+   "value": 69,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 69 motorcyclists killed in 2024 in Puerto Rico.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 69 motociclistas que murieron en 2024 en Puerto Rico."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_moto_72127_2024",
+   "at": {"series": "crash_moto", "place": "72127", "year": 2024},
+   "value": 6,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 6 motorcyclists killed in 2024 in San Juan.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 6 motociclistas que murieron en 2024 en San Juan."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crash_moto_72021_2024",
+   "at": {"series": "crash_moto", "place": "72021", "year": 2024},
+   "value": 5,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "NHTSA FARS 2024, read 2026-12-08: 5 motorcyclists killed in 2024 in Bayamón.", "es": "NHTSA FARS 2024, leído el 2026-12-08: 5 motociclistas que murieron en 2024 en Bayamón."},
+   "source": {"name": "NHTSA FARS 2024, Puerto Rico files (first release)", "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/Puerto%20Rico/FARS2024PuertoRicoCSV.zip", "where": {"en": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón", "es": "accident.csv COUNTY; person.csv INJ_SEV 4, PER_TYP, BODY_TYP; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_passengers_pr_2025",
+   "at": {"series": "air_passengers", "place": "72", "year": 2025},
+   "value": 7200598,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), read 2026-12-08: 7,200,598 passengers boarding commercial flights in 2025 at airports in Puerto Rico.", "es": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), leído el 2026-12-08: 7 200 598 pasajeros que abordaron vuelos comerciales en 2025 en aeropuertos de Puerto Rico."},
+   "source": {"name": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), 2025", "url": "https://data.bts.gov/resource/r495-tyji.json", "where": {"en": "total_passengers and total_departures, 12 months, by origin airport (SJU in Carolina, SIG in San Juan); Puerto Rico", "es": "total_passengers y total_departures, 12 meses, por aeropuerto de origen (SJU en Carolina, SIG en San Juan); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_passengers_72031_2025",
+   "at": {"series": "air_passengers", "place": "72031", "year": 2025},
+   "value": 6687309,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), read 2026-12-08: 6,687,309 passengers boarding commercial flights in 2025 at airports in Carolina.", "es": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), leído el 2026-12-08: 6 687 309 pasajeros que abordaron vuelos comerciales en 2025 en aeropuertos de Carolina."},
+   "source": {"name": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), 2025", "url": "https://data.bts.gov/resource/r495-tyji.json", "where": {"en": "total_passengers and total_departures, 12 months, by origin airport (SJU in Carolina, SIG in San Juan); Carolina", "es": "total_passengers y total_departures, 12 meses, por aeropuerto de origen (SJU en Carolina, SIG en San Juan); Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_passengers_72005_2025",
+   "at": {"series": "air_passengers", "place": "72005", "year": 2025},
+   "value": 335522,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), read 2026-12-08: 335,522 passengers boarding commercial flights in 2025 at airports in Aguadilla.", "es": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), leído el 2026-12-08: 335 522 pasajeros que abordaron vuelos comerciales en 2025 en aeropuertos de Aguadilla."},
+   "source": {"name": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), 2025", "url": "https://data.bts.gov/resource/r495-tyji.json", "where": {"en": "total_passengers and total_departures, 12 months, by origin airport (SJU in Carolina, SIG in San Juan); Aguadilla", "es": "total_passengers y total_departures, 12 meses, por aeropuerto de origen (SJU en Carolina, SIG en San Juan); Aguadilla"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_departures_pr_2025",
+   "at": {"series": "air_departures", "place": "72", "year": 2025},
+   "value": 94613,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), read 2026-12-08: 94,613 commercial departures in 2025 from airports in Puerto Rico.", "es": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), leído el 2026-12-08: 94 613 salidas comerciales en 2025 desde aeropuertos de Puerto Rico."},
+   "source": {"name": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), 2025", "url": "https://data.bts.gov/resource/r495-tyji.json", "where": {"en": "total_passengers and total_departures, 12 months, by origin airport (SJU in Carolina, SIG in San Juan); Puerto Rico", "es": "total_passengers y total_departures, 12 meses, por aeropuerto de origen (SJU en Carolina, SIG en San Juan); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_departures_72031_2025",
+   "at": {"series": "air_departures", "place": "72031", "year": 2025},
+   "value": 68110,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), read 2026-12-08: 68,110 commercial departures in 2025 from airports in Carolina.", "es": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), leído el 2026-12-08: 68 110 salidas comerciales en 2025 desde aeropuertos de Carolina."},
+   "source": {"name": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), 2025", "url": "https://data.bts.gov/resource/r495-tyji.json", "where": {"en": "total_passengers and total_departures, 12 months, by origin airport (SJU in Carolina, SIG in San Juan); Carolina", "es": "total_passengers y total_departures, 12 meses, por aeropuerto de origen (SJU en Carolina, SIG en San Juan); Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_departures_72147_2025",
+   "at": {"series": "air_departures", "place": "72147", "year": 2025},
+   "value": 9060,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), read 2026-12-08: 9,060 commercial departures in 2025 from airports in Vieques.", "es": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), leído el 2026-12-08: 9 060 salidas comerciales en 2025 desde aeropuertos de Vieques."},
+   "source": {"name": "BTS T-100 Segment Summary by Origin Airport (r495-tyji), 2025", "url": "https://data.bts.gov/resource/r495-tyji.json", "where": {"en": "total_passengers and total_departures, 12 months, by origin airport (SJU in Carolina, SIG in San Juan); Vieques", "es": "total_passengers y total_departures, 12 meses, por aeropuerto de origen (SJU en Carolina, SIG en San Juan); Vieques"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_enplanements_faa_pr_2025",
+   "at": {"series": "air_enplanements_faa", "place": "72", "year": 2025},
+   "value": 7193562,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FAA, read 2026-12-08: 7,193,562 passenger boardings (FAA) in 2025 at airports in Puerto Rico.", "es": "FAA, leído el 2026-12-08: 7 193 562 abordajes de pasajeros (FAA) en 2025 en aeropuertos de Puerto Rico."},
+   "source": {"name": "FAA, CY 2025 commercial service enplanements", "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.xlsx", "where": {"en": "ST PR, CY 25 Enplanements, by LocID (RVR in Ceiba); Puerto Rico", "es": "ST PR, CY 25 Enplanements, por LocID (RVR en Ceiba); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_enplanements_faa_72031_2025",
+   "at": {"series": "air_enplanements_faa", "place": "72031", "year": 2025},
+   "value": 6658037,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FAA, read 2026-12-08: 6,658,037 passenger boardings (FAA) in 2025 at airports in Carolina.", "es": "FAA, leído el 2026-12-08: 6 658 037 abordajes de pasajeros (FAA) en 2025 en aeropuertos de Carolina."},
+   "source": {"name": "FAA, CY 2025 commercial service enplanements", "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.xlsx", "where": {"en": "ST PR, CY 25 Enplanements, by LocID (RVR in Ceiba); Carolina", "es": "ST PR, CY 25 Enplanements, por LocID (RVR en Ceiba); Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "air_enplanements_faa_72005_2025",
+   "at": {"series": "air_enplanements_faa", "place": "72005", "year": 2025},
+   "value": 335014,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "FAA, read 2026-12-08: 335,014 passenger boardings (FAA) in 2025 at airports in Aguadilla.", "es": "FAA, leído el 2026-12-08: 335 014 abordajes de pasajeros (FAA) en 2025 en aeropuertos de Aguadilla."},
+   "source": {"name": "FAA, CY 2025 commercial service enplanements", "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-commercial-service-enplanements.xlsx", "where": {"en": "ST PR, CY 25 Enplanements, by LocID (RVR in Ceiba); Aguadilla", "es": "ST PR, CY 25 Enplanements, por LocID (RVR en Ceiba); Aguadilla"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ferry_passengers_pr_2024",
+   "at": {"series": "ferry_passengers", "place": "72", "year": 2024},
+   "value": 1616279,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, read 2026-12-08: 1,616,279 ferry passengers boarding in the 2024 census at terminals in Puerto Rico.", "es": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, leído el 2026-12-08: 1 616 279 pasajeros de lancha que abordaron en el censo de 2024 en terminales de Puerto Rico."},
+   "source": {"name": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, segments 2ygc-ds4z, terminals difu-6bgs)", "url": "https://data.bts.gov/resource/7umd-qc2k.json", "where": {"en": "passengers by the segment's first terminal, by term_city; Puerto Rico", "es": "pasajeros por la primera terminal del segmento, por term_city; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ferry_passengers_72037_2024",
+   "at": {"series": "ferry_passengers", "place": "72037", "year": 2024},
+   "value": 592798,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, read 2026-12-08: 592,798 ferry passengers boarding in the 2024 census at terminals in Ceiba.", "es": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, leído el 2026-12-08: 592 798 pasajeros de lancha que abordaron en el censo de 2024 en terminales de Ceiba."},
+   "source": {"name": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, segments 2ygc-ds4z, terminals difu-6bgs)", "url": "https://data.bts.gov/resource/7umd-qc2k.json", "where": {"en": "passengers by the segment's first terminal, by term_city; Ceiba", "es": "pasajeros por la primera terminal del segmento, por term_city; Ceiba"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ferry_passengers_72147_2024",
+   "at": {"series": "ferry_passengers", "place": "72147", "year": 2024},
+   "value": 321407,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, read 2026-12-08: 321,407 ferry passengers boarding in the 2024 census at terminals in Vieques.", "es": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, leído el 2026-12-08: 321 407 pasajeros de lancha que abordaron en el censo de 2024 en terminales de Vieques."},
+   "source": {"name": "BTS National Census of Ferry Operators 2024 (operator segments 7umd-qc2k, segments 2ygc-ds4z, terminals difu-6bgs)", "url": "https://data.bts.gov/resource/7umd-qc2k.json", "where": {"en": "passengers by the segment's first terminal, by term_city; Vieques", "es": "pasajeros por la primera terminal del segmento, por term_city; Vieques"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_sales_gwh_pr_2025",
+   "at": {"series": "en_sales_gwh", "place": "72", "year": 2025},
+   "value": 16337.5,
+   "tol": {"abs": 0.5},
+   "unit": "GWh",
+   "says": {"en": "LUMA, read 2026-12-08: 16,337.5 GWh of electricity LUMA sold in 2025 in Puerto Rico.", "es": "LUMA, leído el 2026-12-08: 16 337.5 GWh de electricidad que LUMA vendió en 2025 en Puerto Rico."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Puerto Rico", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_sales_gwh_72127_2025",
+   "at": {"series": "en_sales_gwh", "place": "72127", "year": 2025},
+   "value": 2884.5,
+   "tol": {"abs": 0.5},
+   "unit": "GWh",
+   "says": {"en": "LUMA, read 2026-12-08: 2,884.5 GWh of electricity LUMA sold in 2025 in San Juan.", "es": "LUMA, leído el 2026-12-08: 2 884.5 GWh de electricidad que LUMA vendió en 2025 en San Juan."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; San Juan", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_sales_gwh_72021_2025",
+   "at": {"series": "en_sales_gwh", "place": "72021", "year": 2025},
+   "value": 988.8,
+   "tol": {"abs": 0.5},
+   "unit": "GWh",
+   "says": {"en": "LUMA, read 2026-12-08: 988.8 GWh of electricity LUMA sold in 2025 in Bayamón.", "es": "LUMA, leído el 2026-12-08: 988.8 GWh de electricidad que LUMA vendió en 2025 en Bayamón."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Bayamón", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_batteries_pr_2025",
+   "at": {"series": "en_batteries", "place": "72", "year": 2025},
+   "value": 171372,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "LUMA, read 2026-12-08: 171,372 home and business battery installations in December 2025 in Puerto Rico.", "es": "LUMA, leído el 2026-12-08: 171 372 instalaciones de baterías en hogares y negocios en diciembre de 2025 en Puerto Rico."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Puerto Rico", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_batteries_72021_2025",
+   "at": {"series": "en_batteries", "place": "72021", "year": 2025},
+   "value": 11350,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "LUMA, read 2026-12-08: 11,350 home and business battery installations in December 2025 in Bayamón.", "es": "LUMA, leído el 2026-12-08: 11 350 instalaciones de baterías en hogares y negocios en diciembre de 2025 en Bayamón."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Bayamón", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_batteries_72127_2025",
+   "at": {"series": "en_batteries", "place": "72127", "year": 2025},
+   "value": 11014,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "LUMA, read 2026-12-08: 11,014 home and business battery installations in December 2025 in San Juan.", "es": "LUMA, leído el 2026-12-08: 11 014 instalaciones de baterías en hogares y negocios en diciembre de 2025 en San Juan."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; San Juan", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_battery_mwh_pr_2025",
+   "at": {"series": "en_battery_mwh", "place": "72", "year": 2025},
+   "value": 2864.3,
+   "tol": {"abs": 0.5},
+   "unit": "MWh",
+   "says": {"en": "LUMA, read 2026-12-08: 2,864.3 MWh of home and business battery storage in December 2025 in Puerto Rico.", "es": "LUMA, leído el 2026-12-08: 2 864.3 MWh de almacenamiento en baterías de hogares y negocios en diciembre de 2025 en Puerto Rico."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Puerto Rico", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_battery_mwh_72127_2025",
+   "at": {"series": "en_battery_mwh", "place": "72127", "year": 2025},
+   "value": 206.9,
+   "tol": {"abs": 0.5},
+   "unit": "MWh",
+   "says": {"en": "LUMA, read 2026-12-08: 206.9 MWh of home and business battery storage in December 2025 in San Juan.", "es": "LUMA, leído el 2026-12-08: 206.9 MWh de almacenamiento en baterías de hogares y negocios en diciembre de 2025 en San Juan."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; San Juan", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_battery_mwh_72021_2025",
+   "at": {"series": "en_battery_mwh", "place": "72021", "year": 2025},
+   "value": 163.1,
+   "tol": {"abs": 0.5},
+   "unit": "MWh",
+   "says": {"en": "LUMA, read 2026-12-08: 163.1 MWh of home and business battery storage in December 2025 in Bayamón.", "es": "LUMA, leído el 2026-12-08: 163.1 MWh de almacenamiento en baterías de hogares y negocios en diciembre de 2025 en Bayamón."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Bayamón", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_ami_pct_pr_2025",
+   "at": {"series": "en_ami_pct", "place": "72", "year": 2025},
+   "value": 6.8,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "LUMA, read 2026-12-08: 6.8% of customers with a smart (AMI) meter in December 2025 in Puerto Rico.", "es": "LUMA, leído el 2026-12-08: 6.8% de los clientes con medidor inteligente (AMI) en diciembre de 2025 en Puerto Rico."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Puerto Rico", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_ami_pct_72127_2025",
+   "at": {"series": "en_ami_pct", "place": "72127", "year": 2025},
+   "value": 39.3,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "LUMA, read 2026-12-08: 39.3% of customers with a smart (AMI) meter in December 2025 in San Juan.", "es": "LUMA, leído el 2026-12-08: 39.3% de los clientes con medidor inteligente (AMI) en diciembre de 2025 en San Juan."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; San Juan", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "en_ami_pct_72031_2025",
+   "at": {"series": "en_ami_pct", "place": "72031", "year": 2025},
+   "value": 22.8,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "LUMA, read 2026-12-08: 22.8% of customers with a smart (AMI) meter in December 2025 in Carolina.", "es": "LUMA, leído el 2026-12-08: 22.8% de los clientes con medidor inteligente (AMI) en diciembre de 2025 en Carolina."},
+   "source": {"name": "LUMA, monthly metrics workbook (Resumen-Metricas-Master_October2026.xlsx), Energy Bureau case NEPR-MI-2019-0007", "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/10/Resumen-Metricas-Master_October2026.xlsx", "where": {"en": "sheet T&D; San Juan adds Río Piedras and Santurce; Carolina", "es": "hoja T&D; San Juan suma Río Piedras y Santurce; Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_type1_pr_2022",
+   "at": {"series": "crime_type1", "place": "72", "year": 2022},
+   "value": 20523,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 20,523 Type I crimes reported in 2022 in Puerto Rico.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 20 523 delitos Tipo I reportados en 2022 en Puerto Rico."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Puerto Rico", "es": "hoja MUNICIPIO(S); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_type1_72127_2022",
+   "at": {"series": "crime_type1", "place": "72127", "year": 2022},
+   "value": 4851,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 4,851 Type I crimes reported in 2022 in San Juan.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 4 851 delitos Tipo I reportados en 2022 en San Juan."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); San Juan", "es": "hoja MUNICIPIO(S); San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_type1_72021_2022",
+   "at": {"series": "crime_type1", "place": "72021", "year": 2022},
+   "value": 1850,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 1,850 Type I crimes reported in 2022 in Bayamón.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 1 850 delitos Tipo I reportados en 2022 en Bayamón."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Bayamón", "es": "hoja MUNICIPIO(S); Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_violent_pr_2022",
+   "at": {"series": "crime_violent", "place": "72", "year": 2022},
+   "value": 5513,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 5,513 violent Type I crimes reported in 2022 in Puerto Rico.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 5 513 delitos Tipo I violentos reportados en 2022 en Puerto Rico."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Puerto Rico", "es": "hoja MUNICIPIO(S); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_violent_72127_2022",
+   "at": {"series": "crime_violent", "place": "72127", "year": 2022},
+   "value": 959,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 959 violent Type I crimes reported in 2022 in San Juan.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 959 delitos Tipo I violentos reportados en 2022 en San Juan."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); San Juan", "es": "hoja MUNICIPIO(S); San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_violent_72031_2022",
+   "at": {"series": "crime_violent", "place": "72031", "year": 2022},
+   "value": 365,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 365 violent Type I crimes reported in 2022 in Carolina.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 365 delitos Tipo I violentos reportados en 2022 en Carolina."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Carolina", "es": "hoja MUNICIPIO(S); Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_property_pr_2022",
+   "at": {"series": "crime_property", "place": "72", "year": 2022},
+   "value": 15010,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 15,010 property Type I crimes reported in 2022 in Puerto Rico.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 15 010 delitos Tipo I contra la propiedad reportados en 2022 en Puerto Rico."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Puerto Rico", "es": "hoja MUNICIPIO(S); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_property_72127_2022",
+   "at": {"series": "crime_property", "place": "72127", "year": 2022},
+   "value": 3892,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 3,892 property Type I crimes reported in 2022 in San Juan.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 3 892 delitos Tipo I contra la propiedad reportados en 2022 en San Juan."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); San Juan", "es": "hoja MUNICIPIO(S); San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_property_72021_2022",
+   "at": {"series": "crime_property", "place": "72021", "year": 2022},
+   "value": 1594,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 1,594 property Type I crimes reported in 2022 in Bayamón.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 1 594 delitos Tipo I contra la propiedad reportados en 2022 en Bayamón."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Bayamón", "es": "hoja MUNICIPIO(S); Bayamón"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_murders_pr_2022",
+   "at": {"series": "crime_murders", "place": "72", "year": 2022},
+   "value": 567,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 567 murders recorded in 2022 in Puerto Rico.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 567 asesinatos registrados en 2022 en Puerto Rico."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Puerto Rico", "es": "hoja MUNICIPIO(S); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_murders_72127_2022",
+   "at": {"series": "crime_murders", "place": "72127", "year": 2022},
+   "value": 125,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 125 murders recorded in 2022 in San Juan.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 125 asesinatos registrados en 2022 en San Juan."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); San Juan", "es": "hoja MUNICIPIO(S); San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "crime_murders_72031_2022",
+   "at": {"series": "crime_murders", "place": "72031", "year": 2022},
+   "value": 34,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 34 murders recorded in 2022 in Carolina.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 34 asesinatos registrados en 2022 en Carolina."},
+   "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Carolina", "es": "hoja MUNICIPIO(S); Carolina"}},
+   "read": "2026-12-08"
   }
  ],
  "topics_done": {"population": "2026-12-05", "economy": "2026-12-05", "public-money": "2026-12-05", "housing": "2026-12-06", "hazards": "2026-12-08"},
@@ -6113,6 +7383,12 @@
   {"label": {"en": "Vegetation fire detections, NASA FIRMS (3 series)", "es": "Detecciones de fuegos de vegetación, NASA FIRMS (3 series)"}, "series": ["fire_n", "fire_per100km2", "fire_n_12m"], "why": {"en": "NASA FIRMS publishes each satellite fire detection as a point, not counts by municipio. The counts, and the rate per 100 km² of land (Census), are made by the observatory from the points. No publisher states the result.", "es": "NASA FIRMS publica cada detección de fuego por satélite como un punto, no conteos por municipio. Los conteos, y la tasa por 100 km² de tierra (Censo), los hace el observatorio con los puntos. Ninguna fuente publica el resultado."}},
   {"label": {"en": "Landslides mapped after Hurricane María, USGS (2 series)", "es": "Deslizamientos mapeados después del huracán María, USGS (2 series)"}, "series": ["landslides_maria", "landslides_maria_km2"], "why": {"en": "USGS publishes each slope failure mapped after María as a point (Hughes and others, 2019), not counts by municipio. The counts, and the count per km² of land (Census), are made by the observatory from the points. No publisher states the result.", "es": "El USGS publica cada falla de terreno mapeada después de María como un punto (Hughes y otros, 2019), no conteos por municipio. Los conteos, y el conteo por km² de tierra (Censo), los hace el observatorio con los puntos. Ninguna fuente publica el resultado."}},
   {"label": {"en": "Land and residents by landslide susceptibility, USGS (9 series)", "es": "Terreno y residentes según susceptibilidad a deslizamientos, USGS (9 series)"}, "series": ["ls_land_high_pct", "ls_land_vhigh_pct", "ls_res_high", "ls_res_high_pct", "ls_cls_low_pct", "ls_cls_moderate_pct", "ls_cls_high_pct", "ls_cls_very_high_pct", "ls_cls_extremely_high_pct"], "why": {"en": "USGS publishes the susceptibility class of each cell of its landslide map, not shares by municipio. The shares of land in each class, and the residents on highly susceptible land, are made by the observatory from the map and the 2020 census blocks (residents and housing units). No publisher states the result.", "es": "El USGS publica la clase de susceptibilidad de cada celda de su mapa de deslizamientos, no proporciones por municipio. Las proporciones de terreno en cada clase, y los residentes en terreno muy susceptible, las hace el observatorio con el mapa y los bloques censales de 2020 (residentes y viviendas). Ninguna fuente publica el resultado."}},
-  {"label": {"en": "Earthquakes by municipio, USGS ComCat (2 series)", "es": "Terremotos por municipio, USGS ComCat (2 series)"}, "series": ["quakes_m25", "quakes_m4"], "why": {"en": "USGS's catalog publishes each earthquake with its epicenter as a point, not counts by municipio. The counts by magnitude are made by the observatory from the points. No publisher states the result.", "es": "El catálogo del USGS publica cada terremoto con su epicentro como un punto, no conteos por municipio. Los conteos por magnitud los hace el observatorio con los puntos. Ninguna fuente publica el resultado."}}
+  {"label": {"en": "Earthquakes by municipio, USGS ComCat (2 series)", "es": "Terremotos por municipio, USGS ComCat (2 series)"}, "series": ["quakes_m25", "quakes_m4"], "why": {"en": "USGS's catalog publishes each earthquake with its epicenter as a point, not counts by municipio. The counts by magnitude are made by the observatory from the points. No publisher states the result.", "es": "El catálogo del USGS publica cada terremoto con su epicentro como un punto, no conteos por municipio. Los conteos por magnitud los hace el observatorio con los puntos. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Transit stops and residents near them (estimate; 21 series)", "es": "Paradas de transporte público y residentes cerca de ellas (estimación; 21 series)"}, "series": ["transit_stops", "pop_walk_active_pct", "pop_walk_pct", "pop_served_pct", "pop_served_active_pct", "exp_stop_any_pop", "exp_stop_any_hu", "exp_stop_sched_pop", "exp_stop_sched_hu", "exp_stop_cur_pop", "exp_stop_cur_hu", "exp_stop_freq_pop", "exp_stop_freq_hu", "exp_stop_sat_pop", "exp_stop_sat_hu", "exp_stop_sun_pop", "exp_stop_sun_hu", "exp_walk_cur_pop", "exp_walk_cur_hu", "exp_walk_freq_pop", "exp_walk_freq_hu"], "why": {"en": "The ATI and the municipios publish timetables (GTFS) with each stop's point, and OpenStreetMap volunteers map more stops; no publisher counts stops or residents near them by municipio. The counts, and the residents within 400 m or a 400 m walk along mapped roads, are made by the observatory from the stops and the 2020 census blocks. No publisher states the result.", "es": "La ATI y los municipios publican horarios (GTFS) con el punto de cada parada, y voluntarios de OpenStreetMap mapean más paradas; ninguna fuente cuenta paradas ni residentes cerca de ellas por municipio. Los conteos, y los residentes a 400 m o a 400 m a pie por calles mapeadas, los hace el observatorio con las paradas y los bloques censales de 2020. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Traffic and road condition, HPMS (6 series)", "es": "Tránsito y condición de las carreteras, HPMS (6 series)"}, "series": ["traffic_vkt", "traffic_vkt_pc", "traffic_main_km", "traffic_max_aadt", "traffic_truck_pct", "traffic_poor_pct"], "why": {"en": "FHWA's Highway Performance Monitoring System publishes each road section with its length, daily traffic, trucks and roughness, not totals by municipio. The vehicle-kilometers, kilometers of main roads, busiest section, truck share and share of rough pavement are added up by the observatory from the sections. No publisher states the result.", "es": "El Highway Performance Monitoring System de la FHWA publica cada tramo de carretera con su largo, tránsito diario, camiones y rugosidad, no totales por municipio. Los vehículo-kilómetros, los kilómetros de vías principales, el tramo más transitado, la proporción de camiones y la de pavimento áspero los suma el observatorio a partir de los tramos. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Traffic death rates, 2020-2024 (2 series)", "es": "Tasas de muertes de tránsito, 2020-2024 (2 series)"}, "series": ["crash_rate_5y", "crash_per_vkm"], "why": {"en": "NHTSA publishes the deaths of each crash (FARS); the Census Bureau the residents and FHWA the vehicle-kilometers. The rates per 100,000 residents and per 100 million vehicle-kilometers over five years are worked out by the observatory from them. No publisher states the result for a municipio.", "es": "NHTSA publica las muertes de cada choque (FARS); el Negociado del Censo, los residentes, y la FHWA, los vehículo-kilómetros. Las tasas por 100 000 residentes y por 100 millones de vehículo-kilómetros en cinco años las calcula el observatorio con ellos. Ninguna fuente publica el resultado para un municipio."}},
+  {"label": {"en": "Fire and police stations (2 series)", "es": "Estaciones de bomberos y de policía (2 series)"}, "series": ["fire_stations", "police_stations"], "why": {"en": "USGS's National Structures Dataset and OpenStreetMap publish each station as a point, not counts by municipio. The counts are made by the observatory from the points. No publisher states the result.", "es": "El National Structures Dataset del USGS y OpenStreetMap publican cada estación como un punto, no conteos por municipio. Los conteos los hace el observatorio con los puntos. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Street intersections, TIGER/Line (2 series)", "es": "Intersecciones de calles, TIGER/Line (2 series)"}, "series": ["street_intersections", "street_intersection_density"], "why": {"en": "The Census Bureau publishes each road edge and node (TIGER/Line), not counts of intersections. The intersections where three or more street edges meet, and their density per square mile of land, are counted by the observatory. No publisher states the result.", "es": "El Negociado del Censo publica cada tramo y nodo de calle (TIGER/Line), no conteos de intersecciones. Las intersecciones donde se encuentran tres o más tramos de calle, y su densidad por milla cuadrada de tierra, las cuenta el observatorio. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Climb and steepness of the walk to a stop (estimate; 3 series)", "es": "Subida y pendiente del camino a una parada (estimación; 3 series)"}, "series": ["walk_climb_med", "walk_steep_pct", "walk_steep_res"], "why": {"en": "USGS publishes the elevation of each pixel of about 10 m (3DEP). The climb and the steep stretches of each walk to a stop are worked out by the observatory along the mapped roads, for the 2020 census blocks. No publisher states the result.", "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP). La subida y los tramos empinados de cada camino a una parada los calcula el observatorio por las calles mapeadas, para los bloques censales de 2020. Ninguna fuente publica el resultado."}}
  ]
 }
