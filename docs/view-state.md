@@ -21,13 +21,13 @@ Before this change, the 2D→3D link carried only the camera's center and zoom (
 | Sea level rise | feet, 1 to 10 | NOAA year and scenario | `slr=` | 2D only; kept by 3D. The 3D view's year and scenario are not in the address: they do not convert to one height |
 | Base map | `bm=` (decision 62; nine names since decision 102: positron, liberty, bright, dark, fiord, imagery, topo, relief, none) | `bm=` | `bm=` | both ways (unchanged) |
 | Region filter (Reference) | the Region menu (`core/regionfilter.js`, decision 113) | the Region menu | `rg=<id>` (an id of `data/geo/regions.json`) | both ways; the regional profile's link `#rg=<id>` without `c=` also opens the 2D Region tab (`docs/regions.md`) |
-| Time bar (vehicles' clock, storm years) | none | the time bar | none | not shared |
+| Time bar: its clock, the storms' year or range, the sea level's year | none | the time bar and the Time tab | `tm=`, `sy=`, `sr=`, `fy=` | 3D only; the 2D map keeps them in the address so a return to 3D finds them (section 6). The vehicles' time of day is not in the address |
 | A pop-up of a point or area | Leaflet pop-up | MapLibre card | none | not shared; only the municipality's card is a selection |
 | One-time requests | `wb=`, `wc=` (open a workbench view or the composite builder, from the 3D chat); `mt=` (open a tool of Tools › Map tools by its `data-mt` code, from a lesson of the Learn page: `app.js` `MT_LINK` and `openToolLink`, only for a code a button of the pane has; `docs/learn.md`) | `ask=` (a question handed over by the 2D chat); `topic=` (open a topic of Explore: a Knowledge Area page's link back, `catalog.js` reads it before the map rewrites the address) | | read once, never written again |
 
 ## 2. The schema
 
-`#<municipality>&c=lat,lng,zoom&b=bearing&p=pitch&l=key,key,-key&s=measure&pv=…&r=…&e=…&ey=yyyy&eb=yyyy&ix=…&sc=…&slr=n&bm=name&rg=id`, in that order, then any other key as it came. Every key is optional.
+`#<municipality>&c=lat,lng,zoom&b=bearing&p=pitch&l=key,key,-key&s=measure&pv=…&r=…&e=…&ey=yyyy&eb=yyyy&ix=…&sc=…&slr=n&tm=clock&sy=yyyy&sr=yyyy-yyyy&fy=yyyy&bm=name&rg=id`, in that order, then any other key as it came. Every key is optional.
 
 - **The keys the 2D map has always written keep their names and formats.** `e=`, `ix=` and `sc=` stay URI-encoded (`encodeURIComponent`), and the municipality stays the bare first part. Every old link reads as before.
 - **`c=`**: latitude and longitude to 4 decimals (about 10 m) and the zoom to 2 decimals, in Leaflet units. The 3D view subtracts one level when it reads (`toMapLibre`) and adds it back when it writes (`fromMapLibre`). This is the ±1 rule both views already used.
@@ -91,6 +91,24 @@ The 3D view writes `s=`, `e=` and `ey=` only once its columns have been changed 
   4. **Old and bogus links** open on the defaults or ignore what does not read.
 
   On 2026-10-26: 62 checks pass in es and en at 1400 px, and 31 in en at 390 px. After the review of #97 (2026-10-27) it also checks names of Object.prototype as the municipality, s=, e= and layer keys on both views, the open card's 2D link after changes, and Undo of "Turn all off" on a link with three Economy layers (with and without a change of year): 132 checks in es and en at 1400 px.
+
+## 6. The time bar and the storms (2026-12-04, branch `fix/storm-timeline-year`)
+
+**The fault.** In its storm mode the time bar drew the storms of the ten years up to its year, faded by age ("2019 · storms, trailing 10 years"). The bar said 2019 over Hurricane Maria's track of 2017. A year on a time bar is read as the year of what the map shows.
+
+**The rule now.** The storm layer shows the storms recorded in one selected year, and no other. One state says which, `S.st = { range, year, y0, y1 }` (`site/js/core/stormtime.js`), and one function writes it (`setStorm` in `twin3d.js`). The time bar, the Time tab's Year slider, the count, the list, the note, the map and the address are all written from that state (`syncStorms`); none keeps a year of its own.
+
+- **Selected year only** is the default. A view opens on the last year of the record unless the address says otherwise. A storm's year is the dataset's own (`year` in `data/hurricanes.json`, NOAA HURDAT2).
+- **A year with no storm shows none**, and says so above the time bar, on the bar and in the Time tab: "No storms recorded for 2016 within 250 km of Puerto Rico." No nearby year stands in. When the year has storms that the minimum category leaves out, the text says how many. The minimum category now starts on "All": with one year on the map, "Major (Cat 3+)" left most years empty.
+- **A range of years is a choice** ("A range of years" in the Time tab, with its first and last year). The bar then says the whole period ("Storms: 2010–2019") and its slider is off, because a range is not one point of the bar. Nothing turns a range on by itself: an address without `sr=` opens on one year.
+- **Picking a storm by name** (the list, or `Storms.select(name, year)` for a search or the chat) sets the bar to that storm's own year, switches the layer on and frames the track. A chosen range that holds the year stays. Pointing at a track shows its text and changes nothing. In one-year mode the list has the year's storms and, below, the strongest of the whole record: each is a way to its year.
+- **Playing** goes year by year, two years a second, each year's storms alone. From a range it starts at the range's first year in one-year mode.
+- **A card or tooltip of a storm closes** when its storm leaves the map (another year, a range that does not hold it, a stricter category, the layer off).
+- **Other clocks keep their own time.** "Day" is the timetable's time of day; "Sea level" (before: "Years") is a projection for 2020 to 2150 and its label says so ("Sea level in 2050 · Intermediate projection"). While the bar is on one of them and the storm layer is on, a note above the bar names the storms' period ("Storm tracks shown: 2017"), so the bar's label is never read as the storms' year. The columns' Economy year has its own menu and key (`ey=`); it does not follow the bar.
+
+**The address.** `tm=year` or `tm=storms` is the bar's clock (absent: the day of transit). `sy=yyyy` is the storms' year and `sr=yyyy-yyyy` their range, written while the storm layer is on or the bar is in its storm mode; `sr=` only while a range is chosen. `fy=yyyy` is the sea level's year (2020 to 2150, in steps of five), written while that layer or clock is on. A value that does not read, or a year outside the record, is ignored: the view opens on its default and writes its own. Saved maps and "Copy link" keep the address, so they keep these.
+
+**Tests.** `tests/stormtime.test.js` (Node, in CI): Maria in 2017 and not in 2019, no year showing another year's storm across the record, empty years, the category count, the opening state, the range, the pick, the address keys through both views, and the wiring. `tests/browser/storm_time.js` (headless Chrome, by hand): the same in the page, with playing, a card left open, reloads and the way through the 2D map, in English and Spanish.
 
 ## Not in the address: the OpenStreetMap inspector (2026-10-27, branch `osm-inspector`)
 The inspect mode of the base map (`docs/basemap.md`, section 8) is not written to the hash and no key reads it. It is a short-lived way of using the map, and a shared link that opened in it would take the recipient's clicks away from the data layers without their knowing. The base map it needs (`bm=`) travels as before.
