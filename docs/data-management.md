@@ -377,6 +377,13 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   Management Plan series waits: on 2026-10-17 EPA's registry marked 33 of Puerto Rico's 157 RMP records active, and on 2026-12-08 it marks all 157
   active, which no second EPA source confirms. The map keeps the October count until that is settled. The daily freshness check did not report the
   change, likely because its saved answers start on 2026-11-24, after the change.
+  The 28 explanations were left out of `facts.json` by the change that added the facts (pull request 124) and were added with Hazards.
+- **Hazards, finished 2026-12-08** (123 series: 19 with facts, 104 with no published figure; 38 facts, 678 in all). CDC/ATSDR's SVI 2022 county file
+  for Puerto Rico; FEMA's National Risk Index counties service (version December 2025; FEMA's download page now leads elsewhere); the Census
+  Bureau's Community Resilience Estimates 2024; the US Drought Monitor's statistics by area for 2015; NOAA's Storm Events details file for 2025
+  (Puerto Rico is state 99 in it, not 72). All agree. The exposure counts (flood zones, sea level rise, low-lying areas, storm surge), the facilities,
+  students and roads in hazard areas, the residents cut off from hospitals, the night-time light after the hurricanes, and the counts of fires,
+  landslides and earthquakes from points are worked out by the observatory and no publisher states them.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
