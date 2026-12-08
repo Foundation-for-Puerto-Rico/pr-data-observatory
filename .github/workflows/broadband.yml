@@ -2,8 +2,8 @@ name: Fixed broadband (FCC Broadband Data Collection)
 
 # Builds the fixed broadband counts (broadband.py) with FPR's FCC account, kept only as the secrets FCC_BDC_USERNAME and FCC_BDC_HASH (docs/broadband.md),
 # and keeps the two files and the block summaries with the run as an artifact; it writes nothing to the repository. Started by hand, or by pushing a tag named
-# broadband-run-*; a tag named broadband-diag-* only lists what the API offers (python broadband.py --diagnose); a tag named broadband-facts-* keeps only the FCC's own
-# summary rows for Puerto Rico (python broadband.py --fcc-summary), for the facts from the source. The secrets are never printed.
+# broadband-run-*; a tag named broadband-diag-* only lists what the API offers (python broadband.py --diagnose); a tag named broadband-facts-* recounts the FCC's files
+# apart from the build (docs/analysis/broadband-2026-11/fcc_recount.py), for the facts from the source. The secrets are never printed.
 on:
   workflow_dispatch:
   push:
@@ -34,18 +34,18 @@ jobs:
           FCC_BDC_USERNAME: ${{ secrets.FCC_BDC_USERNAME }}
           FCC_BDC_HASH: ${{ secrets.FCC_BDC_HASH }}
         run: python broadband.py --diagnose
-      - name: The FCC's own summary rows for Puerto Rico (facts tags only; never prints the secrets)
+      - name: Recount the FCC's files apart from the build (facts tags only; never prints the secrets)
         if: startsWith(github.ref_name, 'broadband-facts-')
         env:
           FCC_BDC_USERNAME: ${{ secrets.FCC_BDC_USERNAME }}
           FCC_BDC_HASH: ${{ secrets.FCC_BDC_HASH }}
-        run: python -u broadband.py --fcc-summary
-      - name: Keep the summary rows with the run
+        run: python -u docs/analysis/broadband-2026-11/fcc_recount.py recount
+      - name: Keep the recount with the run
         if: startsWith(github.ref_name, 'broadband-facts-')
         uses: actions/upload-artifact@v4
         with:
-          name: broadband-fcc-summary-${{ github.run_id }}
-          path: cache/broadband/fcc_summary_*.json
+          name: broadband-recount-${{ github.run_id }}
+          path: recount/recount_*.json
           if-no-files-found: error
           retention-days: 30
       - name: Block summaries of earlier runs, and the census blocks and barrio outlines (so a run downloads only new releases)
