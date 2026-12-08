@@ -384,6 +384,14 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   (Puerto Rico is state 99 in it, not 72). All agree. The exposure counts (flood zones, sea level rise, low-lying areas, storm surge), the facilities,
   students and roads in hazard areas, the residents cut off from hospitals, the night-time light after the hurricanes, and the counts of fires,
   landslides and earthquakes from points are worked out by the observatory and no publisher states them.
+- **Infrastructure, under way 2026-12-08** (87 series: 44 with facts, 36 with no published figure, 7 waiting; 127 facts, 805 in all). The ACS 2020-2024
+  and 2018-2022 (B25044, B28002, B25132); EPA ECHO's drinking water, wastewater, air, hazardous waste and all-programs searches; EPA's TRI file for
+  2024; EIA-860M of October 2026 (sheet Operating_PR); the National Bridge Inventory 2025; FARS 2024; BTS T-100 and FAA enplanements for 2025; the
+  2024 ferry census; LUMA's metrics workbook (December 2025 values); the Police's December 2022 report. All agree. Facilities are counted by the county
+  code each publisher gives, not by their point, so the municipio facts use places where both agree; EIA leaves the county blank for the PREPA
+  plants, which count in Puerto Rico's total only. ECHO and EIA-860M rebuild on their own every week, so their facts allow 10% before they stop a
+  rebuild; the others are exact. The 6 broadband series wait: the FCC's files need the project's API key. `uber_listed` waits: Uber's page builds
+  its list of cities in the browser, so a script cannot read it.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.

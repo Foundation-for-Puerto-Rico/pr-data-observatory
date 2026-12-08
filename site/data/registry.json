@@ -1,18 +1,18 @@
 {
  "built": "2026-12-08",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 157701078,
+ "total_bytes": 157850081,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.15,
+ "used_fraction": 0.151,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 223,
-  "bytes": 157701078,
+  "bytes": 157850081,
   "records": 9030650,
   "fields": 2808,
   "values": 13339698,
@@ -486,7 +486,7 @@
   {
    "date": "2026-12-08",
    "files": 223,
-   "bytes": 157701078,
+   "bytes": 157850081,
    "records": 9030650,
    "fields": 2808,
    "values": 13339698,
@@ -1401,7 +1401,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 34076,
-   "gzip_bytes": 10209,
+   "gzip_bytes": 10216,
    "loaded_by": [
     {
      "route": "map",
@@ -1436,7 +1436,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-08",
-   "versions": 362,
+   "versions": 364,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2150,8 +2150,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 127956,
-   "gzip_bytes": 26372,
+   "bytes": 140490,
+   "gzip_bytes": 28782,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2173,7 +2173,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-08",
-   "versions": 17,
+   "versions": 18,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2183,8 +2183,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 861552,
-   "gzip_bytes": 75838,
+   "bytes": 998021,
+   "gzip_bytes": 86559,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2201,7 +2201,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-08",
-   "versions": 10,
+   "versions": 12,
    "documented_by": 0,
    "review": {
     "status": "none",

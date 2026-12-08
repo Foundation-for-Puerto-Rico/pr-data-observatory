@@ -997,8 +997,8 @@
   }
  ],
  "facts": {
-  "facts": 678,
-  "agree": 678,
+  "facts": 805,
+  "agree": 805,
   "topics": [
    {
     "id": "population",
@@ -1095,8 +1095,8 @@
      "en": "Infrastructure and mobility"
     },
     "series": 87,
-    "facts": 0,
-    "no_figure": 0,
+    "facts": 44,
+    "no_figure": 36,
     "done": null
    },
    {
@@ -2307,6 +2307,270 @@
     "why": {
      "en": "USGS's catalog publishes each earthquake with its epicenter as a point, not counts by municipio. The counts by magnitude are made by the observatory from the points. No publisher states the result.",
      "es": "El catálogo del USGS publica cada terremoto con su epicentro como un punto, no conteos por municipio. Los conteos por magnitud los hace el observatorio con los puntos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Transit stops and residents near them (estimate; 21 series)",
+     "es": "Paradas de transporte público y residentes cerca de ellas (estimación; 21 series)"
+    },
+    "series": [
+     "transit_stops",
+     "pop_walk_active_pct",
+     "pop_walk_pct",
+     "pop_served_pct",
+     "pop_served_active_pct",
+     "exp_stop_any_pop",
+     "exp_stop_any_hu",
+     "exp_stop_sched_pop",
+     "exp_stop_sched_hu",
+     "exp_stop_cur_pop",
+     "exp_stop_cur_hu",
+     "exp_stop_freq_pop",
+     "exp_stop_freq_hu",
+     "exp_stop_sat_pop",
+     "exp_stop_sat_hu",
+     "exp_stop_sun_pop",
+     "exp_stop_sun_hu",
+     "exp_walk_cur_pop",
+     "exp_walk_cur_hu",
+     "exp_walk_freq_pop",
+     "exp_walk_freq_hu"
+    ],
+    "labels": [
+     {
+      "en": "Transit stops & stations",
+      "es": "Paradas y estaciones de transporte colectivo"
+     },
+     {
+      "en": "% of residents within a 400 m walk of a stop with a current timetable",
+      "es": "% de residentes a 400 m o menos a pie de una parada con horario vigente"
+     },
+     {
+      "en": "% of residents within a 400 m walk of a scheduled stop (incl. expired timetables)",
+      "es": "% de residentes a 400 m o menos a pie de una parada con horario (incluye horarios vencidos)"
+     },
+     {
+      "en": "% of residents within 400 m (straight line) of a scheduled stop (incl. expired timetables)",
+      "es": "% de residentes a 400 m o menos (en línea recta) de una parada con horario (incluye horarios vencidos)"
+     },
+     {
+      "en": "% of residents within 400 m (straight line) of a stop with a current timetable",
+      "es": "% de residentes a 400 m o menos (en línea recta) de una parada con horario vigente"
+     },
+     {
+      "en": "Residents: Within 400 m of any mapped stop",
+      "es": "Residentes: A 400 m o menos de cualquier parada cartografiada"
+     },
+     {
+      "en": "Housing units: Within 400 m of any mapped stop",
+      "es": "Unidades de vivienda: A 400 m o menos de cualquier parada cartografiada"
+     },
+     {
+      "en": "Residents: Within 400 m of a stop with a timetable on file (expired timetables included)",
+      "es": "Residentes: A 400 m o menos de una parada con horario registrado (incluye horarios vencidos)"
+     },
+     {
+      "en": "Housing units: Within 400 m of a stop with a timetable on file (expired timetables included)",
+      "es": "Unidades de vivienda: A 400 m o menos de una parada con horario registrado (incluye horarios vencidos)"
+     },
+     {
+      "en": "Residents: Within 400 m of a stop with a current timetable",
+      "es": "Residentes: A 400 m o menos de una parada con horario vigente"
+     },
+     {
+      "en": "Housing units: Within 400 m of a stop with a current timetable",
+      "es": "Unidades de vivienda: A 400 m o menos de una parada con horario vigente"
+     },
+     {
+      "en": "Residents: Within 400 m of a frequent stop (20 or more weekday departures)",
+      "es": "Residentes: A 400 m o menos de una parada frecuente (20 o más salidas en día laborable)"
+     },
+     {
+      "en": "Housing units: Within 400 m of a frequent stop (20 or more weekday departures)",
+      "es": "Unidades de vivienda: A 400 m o menos de una parada frecuente (20 o más salidas en día laborable)"
+     },
+     {
+      "en": "Residents: Within 400 m of a stop with Saturday service",
+      "es": "Residentes: A 400 m o menos de una parada con servicio los sábados"
+     },
+     {
+      "en": "Housing units: Within 400 m of a stop with Saturday service",
+      "es": "Unidades de vivienda: A 400 m o menos de una parada con servicio los sábados"
+     },
+     {
+      "en": "Residents: Within 400 m of a stop with Sunday service",
+      "es": "Residentes: A 400 m o menos de una parada con servicio los domingos"
+     },
+     {
+      "en": "Housing units: Within 400 m of a stop with Sunday service",
+      "es": "Unidades de vivienda: A 400 m o menos de una parada con servicio los domingos"
+     },
+     {
+      "en": "Residents: Within a 400 m walk (along mapped roads) of a stop with a current timetable",
+      "es": "Residentes: A 400 m o menos a pie (por calles mapeadas) de una parada con horario vigente"
+     },
+     {
+      "en": "Housing units: Within a 400 m walk (along mapped roads) of a stop with a current timetable",
+      "es": "Unidades de vivienda: A 400 m o menos a pie (por calles mapeadas) de una parada con horario vigente"
+     },
+     {
+      "en": "Residents: Within a 400 m walk (along mapped roads) of a frequent stop (20 or more weekday departures)",
+      "es": "Residentes: A 400 m o menos a pie (por calles mapeadas) de una parada frecuente (20 o más salidas en día laborable)"
+     },
+     {
+      "en": "Housing units: Within a 400 m walk (along mapped roads) of a frequent stop (20 or more weekday departures)",
+      "es": "Unidades de vivienda: A 400 m o menos a pie (por calles mapeadas) de una parada frecuente (20 o más salidas en día laborable)"
+     }
+    ],
+    "why": {
+     "en": "The ATI and the municipios publish timetables (GTFS) with each stop's point, and OpenStreetMap volunteers map more stops; no publisher counts stops or residents near them by municipio. The counts, and the residents within 400 m or a 400 m walk along mapped roads, are made by the observatory from the stops and the 2020 census blocks. No publisher states the result.",
+     "es": "La ATI y los municipios publican horarios (GTFS) con el punto de cada parada, y voluntarios de OpenStreetMap mapean más paradas; ninguna fuente cuenta paradas ni residentes cerca de ellas por municipio. Los conteos, y los residentes a 400 m o a 400 m a pie por calles mapeadas, los hace el observatorio con las paradas y los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Traffic and road condition, HPMS (6 series)",
+     "es": "Tránsito y condición de las carreteras, HPMS (6 series)"
+    },
+    "series": [
+     "traffic_vkt",
+     "traffic_vkt_pc",
+     "traffic_main_km",
+     "traffic_max_aadt",
+     "traffic_truck_pct",
+     "traffic_poor_pct"
+    ],
+    "labels": [
+     {
+      "en": "Vehicle-kilometers a day (HPMS)",
+      "es": "Vehículo-kilómetros al día (HPMS)"
+     },
+     {
+      "en": "Vehicle-kilometers a day per resident (HPMS)",
+      "es": "Vehículo-kilómetros al día por residente (HPMS)"
+     },
+     {
+      "en": "Arterials and major collectors, km (HPMS)",
+      "es": "Arterias y colectoras principales, km (HPMS)"
+     },
+     {
+      "en": "Busiest road, vehicles a day (HPMS)",
+      "es": "Carretera con más tránsito, vehículos al día (HPMS)"
+     },
+     {
+      "en": "Trucks, % of traffic on the main roads (HPMS)",
+      "es": "Camiones, % del tránsito en las carreteras principales (HPMS)"
+     },
+     {
+      "en": "Main roads with rough pavement, % of km measured (HPMS)",
+      "es": "Carreteras principales con pavimento áspero, % de los km medidos (HPMS)"
+     }
+    ],
+    "why": {
+     "en": "FHWA's Highway Performance Monitoring System publishes each road section with its length, daily traffic, trucks and roughness, not totals by municipio. The vehicle-kilometers, kilometers of main roads, busiest section, truck share and share of rough pavement are added up by the observatory from the sections. No publisher states the result.",
+     "es": "El Highway Performance Monitoring System de la FHWA publica cada tramo de carretera con su largo, tránsito diario, camiones y rugosidad, no totales por municipio. Los vehículo-kilómetros, los kilómetros de vías principales, el tramo más transitado, la proporción de camiones y la de pavimento áspero los suma el observatorio a partir de los tramos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Traffic death rates, 2020-2024 (2 series)",
+     "es": "Tasas de muertes de tránsito, 2020-2024 (2 series)"
+    },
+    "series": [
+     "crash_rate_5y",
+     "crash_per_vkm"
+    ],
+    "labels": [
+     {
+      "en": "Traffic deaths per 100,000 residents, 2020-2024 (FARS)",
+      "es": "Muertes de tránsito por cada 100,000 residentes, 2020-2024 (FARS)"
+     },
+     {
+      "en": "Traffic deaths per 100 million vehicle-km, 2020-2024 (FARS, HPMS)",
+      "es": "Muertes de tránsito por cada 100 millones de vehículo-km, 2020-2024 (FARS, HPMS)"
+     }
+    ],
+    "why": {
+     "en": "NHTSA publishes the deaths of each crash (FARS); the Census Bureau the residents and FHWA the vehicle-kilometers. The rates per 100,000 residents and per 100 million vehicle-kilometers over five years are worked out by the observatory from them. No publisher states the result for a municipio.",
+     "es": "NHTSA publica las muertes de cada choque (FARS); el Negociado del Censo, los residentes, y la FHWA, los vehículo-kilómetros. Las tasas por 100 000 residentes y por 100 millones de vehículo-kilómetros en cinco años las calcula el observatorio con ellos. Ninguna fuente publica el resultado para un municipio."
+    }
+   },
+   {
+    "label": {
+     "en": "Fire and police stations (2 series)",
+     "es": "Estaciones de bomberos y de policía (2 series)"
+    },
+    "series": [
+     "fire_stations",
+     "police_stations"
+    ],
+    "labels": [
+     {
+      "en": "Fire and EMS stations (USGS)",
+      "es": "Estaciones de bomberos y de emergencias médicas (USGS)"
+     },
+     {
+      "en": "Police stations (OpenStreetMap)",
+      "es": "Cuarteles de la policía (OpenStreetMap)"
+     }
+    ],
+    "why": {
+     "en": "USGS's National Structures Dataset and OpenStreetMap publish each station as a point, not counts by municipio. The counts are made by the observatory from the points. No publisher states the result.",
+     "es": "El National Structures Dataset del USGS y OpenStreetMap publican cada estación como un punto, no conteos por municipio. Los conteos los hace el observatorio con los puntos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Street intersections, TIGER/Line (2 series)",
+     "es": "Intersecciones de calles, TIGER/Line (2 series)"
+    },
+    "series": [
+     "street_intersections",
+     "street_intersection_density"
+    ],
+    "labels": [
+     {
+      "en": "Street intersections (TIGER/Line)",
+      "es": "Intersecciones de calles (TIGER/Line)"
+     },
+     {
+      "en": "Street intersections per square mile (TIGER/Line)",
+      "es": "Intersecciones de calles por milla cuadrada (TIGER/Line)"
+     }
+    ],
+    "why": {
+     "en": "The Census Bureau publishes each road edge and node (TIGER/Line), not counts of intersections. The intersections where three or more street edges meet, and their density per square mile of land, are counted by the observatory. No publisher states the result.",
+     "es": "El Negociado del Censo publica cada tramo y nodo de calle (TIGER/Line), no conteos de intersecciones. Las intersecciones donde se encuentran tres o más tramos de calle, y su densidad por milla cuadrada de tierra, las cuenta el observatorio. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Climb and steepness of the walk to a stop (estimate; 3 series)",
+     "es": "Subida y pendiente del camino a una parada (estimación; 3 series)"
+    },
+    "series": [
+     "walk_climb_med",
+     "walk_steep_pct",
+     "walk_steep_res"
+    ],
+    "labels": [
+     {
+      "en": "Round-trip climb of the walk to a current stop, median (m)",
+      "es": "Subida de ida y vuelta del camino a una parada vigente, mediana (m)"
+     },
+     {
+      "en": "Walks to a current stop with a stretch steeper than a ramp may be (%)",
+      "es": "Caminos a una parada vigente con un tramo más empinado de lo que puede ser una rampa (%)"
+     },
+     {
+      "en": "Residents whose walk to a current stop has a stretch steeper than a ramp may be (estimate)",
+      "es": "Residentes cuyo camino a una parada vigente tiene un tramo más empinado de lo que puede ser una rampa (estimado)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the elevation of each pixel of about 10 m (3DEP). The climb and the steep stretches of each walk to a stop are worked out by the observatory along the mapped roads, for the 2020 census blocks. No publisher states the result.",
+     "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP). La subida y los tramos empinados de cada camino a una parada los calcula el observatorio por las calles mapeadas, para los bloques censales de 2020. Ninguna fuente publica el resultado."
     }
    }
   ]
