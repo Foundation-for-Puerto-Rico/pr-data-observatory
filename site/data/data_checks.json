@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-07",
+ "changed": "2026-12-08",
  "series": 622,
  "places": 79,
  "rules": [
@@ -997,8 +997,8 @@
   }
  ],
  "facts": {
-  "facts": 626,
-  "agree": 626,
+  "facts": 640,
+  "agree": 640,
   "topics": [
    {
     "id": "population",
@@ -1073,7 +1073,7 @@
      "en": "Environment and climate"
     },
     "series": 35,
-    "facts": 0,
+    "facts": 6,
     "no_figure": 0,
     "done": null
    },

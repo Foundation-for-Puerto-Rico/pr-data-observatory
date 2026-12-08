@@ -5567,6 +5567,146 @@
    "says": {"en": "USAC's E-Rate entity list, read 2026-12-07, has 26 active libraries marked as public libraries with a physical address in Lajas.", "es": "La lista de entidades de E-Rate de USAC, leída el 2026-12-07, tiene 26 bibliotecas activas marcadas como bibliotecas públicas con dirección física en Lajas."},
    "source": {"name": "USAC open data, E-Rate Supplemental Entity Information (7i5i-83qf)", "url": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf", "where": {"en": "entity_type Library, physical_state PR, status Active, public_library Yes, physical_city Lajas", "es": "entity_type Library, physical_state PR, status Active, public_library Yes, physical_city Lajas"}},
    "read": "2026-12-07"
+  },
+  {
+   "id": "epa_tri_pr_2024",
+   "at": {"series": "epa_tri", "place": "72", "year": 2024},
+   "value": 104,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's 2024 TRI file for Puerto Rico has reports from 104 distinct facilities.", "es": "El archivo TRI 2024 de la EPA para Puerto Rico tiene informes de 104 instalaciones distintas."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "distinct TRIFD, COUNTY all", "es": "TRIFD distintos, COUNTY todos"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_tri_72061_2024",
+   "at": {"series": "epa_tri", "place": "72061", "year": 2024},
+   "value": 8,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's 2024 TRI file for Puerto Rico has reports from 8 distinct facilities in Guaynabo.", "es": "El archivo TRI 2024 de la EPA para Puerto Rico tiene informes de 8 instalaciones distintas en Guaynabo."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "distinct TRIFD, COUNTY GUAYNABO", "es": "TRIFD distintos, COUNTY GUAYNABO"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_tri_72123_2024",
+   "at": {"series": "epa_tri", "place": "72123", "year": 2024},
+   "value": 5,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's 2024 TRI file for Puerto Rico has reports from 5 distinct facilities in Salinas.", "es": "El archivo TRI 2024 de la EPA para Puerto Rico tiene informes de 5 instalaciones distintas en Salinas."},
+   "source": {"name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024", "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv", "where": {"en": "distinct TRIFD, COUNTY SALINAS", "es": "TRIFD distintos, COUNTY SALINAS"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_npl_pr_2026",
+   "at": {"series": "epa_npl", "place": "72", "year": 2026},
+   "value": 18,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's registry, read 2026-12-08, lists 18 Superfund site(s) currently on the final National Priorities List.", "es": "El registro de la EPA, leído el 2026-12-08, lista 18 sitio(s) Superfund en la Lista Nacional de Prioridades final."},
+   "source": {"name": "EPA Facility Registry Service, SEMS NPL layer (22)", "url": "https://geodata.epa.gov/arcgis/rest/services/OEI/FRS_INTERESTS/MapServer/22", "where": {"en": "STATE_CODE PR, ACTIVE_STATUS CURRENTLY ON THE FINAL NPL, COUNTY_NAME all", "es": "STATE_CODE PR, ACTIVE_STATUS CURRENTLY ON THE FINAL NPL, COUNTY_NAME todos"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_npl_72023_2026",
+   "at": {"series": "epa_npl", "place": "72023", "year": 2026},
+   "value": 1,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's registry, read 2026-12-08, lists 1 Superfund site(s) currently on the final National Priorities List in Cabo Rojo.", "es": "El registro de la EPA, leído el 2026-12-08, lista 1 sitio(s) Superfund en la Lista Nacional de Prioridades final en Cabo Rojo."},
+   "source": {"name": "EPA Facility Registry Service, SEMS NPL layer (22)", "url": "https://geodata.epa.gov/arcgis/rest/services/OEI/FRS_INTERESTS/MapServer/22", "where": {"en": "STATE_CODE PR, ACTIVE_STATUS CURRENTLY ON THE FINAL NPL, COUNTY_NAME Cabo Rojo", "es": "STATE_CODE PR, ACTIVE_STATUS CURRENTLY ON THE FINAL NPL, COUNTY_NAME Cabo Rojo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_npl_72051_2026",
+   "at": {"series": "epa_npl", "place": "72051", "year": 2026},
+   "value": 1,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's registry, read 2026-12-08, lists 1 Superfund site(s) currently on the final National Priorities List in Dorado.", "es": "El registro de la EPA, leído el 2026-12-08, lista 1 sitio(s) Superfund en la Lista Nacional de Prioridades final en Dorado."},
+   "source": {"name": "EPA Facility Registry Service, SEMS NPL layer (22)", "url": "https://geodata.epa.gov/arcgis/rest/services/OEI/FRS_INTERESTS/MapServer/22", "where": {"en": "STATE_CODE PR, ACTIVE_STATUS CURRENTLY ON THE FINAL NPL, COUNTY_NAME Dorado", "es": "STATE_CODE PR, ACTIVE_STATUS CURRENTLY ON THE FINAL NPL, COUNTY_NAME Dorado"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_landfills_pr_2024",
+   "at": {"series": "epa_landfills", "place": "72", "year": 2024},
+   "value": 32,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's LMOP database lists 32 municipal solid waste landfill(s), open or closed.", "es": "La base de datos LMOP de la EPA lista 32 vertedero(s) municipal(es) de residuos sólidos, abiertos o cerrados."},
+   "source": {"name": "EPA Landfill Methane Outreach Program, landfills with coordinates", "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/New_Landfills/FeatureServer/0", "where": {"en": "county_state ending ', PR'", "es": "county_state que termina en ', PR'"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_landfills_72031_2024",
+   "at": {"series": "epa_landfills", "place": "72031", "year": 2024},
+   "value": 1,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's LMOP database lists 1 municipal solid waste landfill(s), open or closed, in Carolina.", "es": "La base de datos LMOP de la EPA lista 1 vertedero(s) municipal(es) de residuos sólidos, abiertos o cerrados, en Carolina."},
+   "source": {"name": "EPA Landfill Methane Outreach Program, landfills with coordinates", "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/New_Landfills/FeatureServer/0", "where": {"en": "county_state ending ', PR', Carolina", "es": "county_state que termina en ', PR', Carolina"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_landfills_open_pr_2024",
+   "at": {"series": "epa_landfills_open", "place": "72", "year": 2024},
+   "value": 22,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's LMOP database lists 22 municipal solid waste landfill(s), open.", "es": "La base de datos LMOP de la EPA lista 22 vertedero(s) municipal(es) de residuos sólidos, abiertos."},
+   "source": {"name": "EPA Landfill Methane Outreach Program, landfills with coordinates", "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/New_Landfills/FeatureServer/0", "where": {"en": "county_state ending ', PR', current_landfill_status Open", "es": "county_state que termina en ', PR', current_landfill_status Open"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "epa_landfills_open_72053_2024",
+   "at": {"series": "epa_landfills_open", "place": "72053", "year": 2024},
+   "value": 1,
+   "tol": {"abs": 0},
+   "unit": "",
+   "says": {"en": "EPA's LMOP database lists 1 municipal solid waste landfill(s), open, in Fajardo.", "es": "La base de datos LMOP de la EPA lista 1 vertedero(s) municipal(es) de residuos sólidos, abiertos, en Fajardo."},
+   "source": {"name": "EPA Landfill Methane Outreach Program, landfills with coordinates", "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/New_Landfills/FeatureServer/0", "where": {"en": "county_state ending ', PR', current_landfill_status Open, Fajardo", "es": "county_state que termina en ', PR', current_landfill_status Open, Fajardo"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "urban_pct_72127_2026",
+   "at": {"series": "urban_pct", "place": "72127", "year": 2026},
+   "value": 79.6,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "In the Planning Board's 2015 land-use plan, 79.6% of San Juan's land (leaving out water and road rights-of-way) is urban land (SU).", "es": "En el Plan de Uso de Terrenos 2015 de la Junta de Planificación, el 79.6% del suelo de San Juan (sin agua ni servidumbres viales) es suelo urbano (SU)."},
+   "source": {"name": "Junta de Planificación, Plan de Uso de Terrenos 2015, official shapefile (plan_uso_terrenos_30nov2015.zip)", "url": "https://jp.pr.gov/plan-de-uso-de-terrenos/", "where": {"en": "attribute table: Shape_Area by Municipio and CLASIPUT, water (AGUA) and roads (VIAL) left out, San Juan", "es": "tabla de atributos: Shape_Area por Municipio y CLASIPUT, sin agua (AGUA) ni vías (VIAL), San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "urban_pct_72001_2026",
+   "at": {"series": "urban_pct", "place": "72001", "year": 2026},
+   "value": 2.4,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "In the Planning Board's 2015 land-use plan, 2.4% of Adjuntas's land (leaving out water and road rights-of-way) is urban land (SU).", "es": "En el Plan de Uso de Terrenos 2015 de la Junta de Planificación, el 2.4% del suelo de Adjuntas (sin agua ni servidumbres viales) es suelo urbano (SU)."},
+   "source": {"name": "Junta de Planificación, Plan de Uso de Terrenos 2015, official shapefile (plan_uso_terrenos_30nov2015.zip)", "url": "https://jp.pr.gov/plan-de-uso-de-terrenos/", "where": {"en": "attribute table: Shape_Area by Municipio and CLASIPUT, water (AGUA) and roads (VIAL) left out, Adjuntas", "es": "tabla de atributos: Shape_Area por Municipio y CLASIPUT, sin agua (AGUA) ni vías (VIAL), Adjuntas"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "protected_land_pct_72127_2026",
+   "at": {"series": "protected_land_pct", "place": "72127", "year": 2026},
+   "value": 7.8,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "In the Planning Board's 2015 land-use plan, 7.8% of San Juan's land (leaving out water and road rights-of-way) is specially protected rustic land (SREP and its subclasses).", "es": "En el Plan de Uso de Terrenos 2015 de la Junta de Planificación, el 7.8% del suelo de San Juan (sin agua ni servidumbres viales) es suelo rústico especialmente protegido (SREP y sus subclases)."},
+   "source": {"name": "Junta de Planificación, Plan de Uso de Terrenos 2015, official shapefile (plan_uso_terrenos_30nov2015.zip)", "url": "https://jp.pr.gov/plan-de-uso-de-terrenos/", "where": {"en": "attribute table: Shape_Area by Municipio and CLASIPUT, water (AGUA) and roads (VIAL) left out, San Juan", "es": "tabla de atributos: Shape_Area por Municipio y CLASIPUT, sin agua (AGUA) ni vías (VIAL), San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "protected_land_pct_72001_2026",
+   "at": {"series": "protected_land_pct", "place": "72001", "year": 2026},
+   "value": 89.7,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "In the Planning Board's 2015 land-use plan, 89.7% of Adjuntas's land (leaving out water and road rights-of-way) is specially protected rustic land (SREP and its subclasses).", "es": "En el Plan de Uso de Terrenos 2015 de la Junta de Planificación, el 89.7% del suelo de Adjuntas (sin agua ni servidumbres viales) es suelo rústico especialmente protegido (SREP y sus subclases)."},
+   "source": {"name": "Junta de Planificación, Plan de Uso de Terrenos 2015, official shapefile (plan_uso_terrenos_30nov2015.zip)", "url": "https://jp.pr.gov/plan-de-uso-de-terrenos/", "where": {"en": "attribute table: Shape_Area by Municipio and CLASIPUT, water (AGUA) and roads (VIAL) left out, Adjuntas", "es": "tabla de atributos: Shape_Area por Municipio y CLASIPUT, sin agua (AGUA) ni vías (VIAL), Adjuntas"}},
+   "read": "2026-12-08"
   }
  ],
  "topics_done": {"population": "2026-12-05", "economy": "2026-12-05", "public-money": "2026-12-05", "housing": "2026-12-06"},
