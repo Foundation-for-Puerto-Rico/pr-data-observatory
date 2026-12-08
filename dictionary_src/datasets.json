@@ -1653,6 +1653,60 @@
    "review": []
   },
   {
+   "id": "data_checks",
+   "file": "data_checks.json",
+   "title": {
+    "en": "Data checks: consistency rules and the flags reviewed",
+    "es": "Verificaciones de datos: reglas de consistencia y las señales revisadas"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
+   "id": "data_facts",
+   "file": "data_facts.json",
+   "title": {
+    "en": "Facts from the source: every figure compared with its publisher",
+    "es": "Datos de la fuente: cada cifra comparada con su publicador"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
    "id": "dictionary",
    "file": "dictionary.json",
    "title": {
@@ -3108,6 +3162,72 @@
    "note": "4 estimates for the 78 municipios and Puerto Rico (the key list ends with 72; decision 107, step 9, fifth part; jobs_reach.py): the average number of jobs, and the share of Puerto Rico's jobs, the residents can reach within 30 and 45 minutes by car. QCEW 2025 jobs spread over business places (Overture), free-flow planning speeds over roads.bin, from 2020 Census blocks. Only municipio figures are published. docs/jobs-reach.md."
   },
   {
+   "id": "commute_roads",
+   "file": "commute_roads.geojson",
+   "title": {
+    "en": "Workers on the roads on their way to work (estimate), map layer",
+    "es": "Trabajadores en las carreteras de camino al trabajo (estimado), capa del mapa"
+   },
+   "domains": [
+    "infrastructure.mobility",
+    "population"
+   ],
+   "geography": {
+    "level": "line"
+   },
+   "time": {
+    "type": "window",
+    "first": 2020,
+    "last": 2020,
+    "years_path": "years"
+   },
+   "sources": [
+    "census_commuting_flows",
+    "osm",
+    "census_tiger",
+    "overture"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "medium",
+   "published": "2026-12",
+   "review": [],
+   "note": "One line per run of road with the same rounded figure (13,420 lines with 100 workers or more): v (workers on a weekday, both directions added, two significant digits), lo and hi (the range: the central model and a second model that ends each trip where the work municipio's residents live), c (class 1-6: under 500, 500-1,000, 1,000-2,500, 2,500-5,000, 5,000-10,000, 10,000 or more). An estimate of people, not cars: the Census Bureau's commuting flows between municipios (ACS 2016-2020) put on the fastest road path (roads.bin) from 2020 Census blocks to business places (Overture). Checked against the FHWA's counted cars: Spearman 0.51 on 3,827 stretches. Lines simplified to 10 m. Built by commute_roads.py (decision 123); docs/commute-roads.md."
+  },
+  {
+   "id": "commute_roads_municipios",
+   "file": "commute_roads_municipios.json",
+   "title": {
+    "en": "Workers on the roads by municipio: the roads its residents take to work and the roads its workers come in by (estimate)",
+    "es": "Trabajadores en las carreteras por municipio: las carreteras que toman sus residentes para ir al trabajo y por las que llegan sus trabajadores (estimado)"
+   },
+   "domains": [
+    "infrastructure.mobility",
+    "population"
+   ],
+   "geography": {
+    "level": "line"
+   },
+   "time": {
+    "type": "window",
+    "first": 2020,
+    "last": 2020,
+    "years_path": "years"
+   },
+   "sources": [
+    "census_commuting_flows",
+    "osm",
+    "census_tiger",
+    "overture"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "medium",
+   "published": "2026-12",
+   "review": [],
+   "note": "For each of the 78 municipios (ids, names): its workers who live and work in Puerto Rico (lives_here), who work there (works_here), who leave it for work (work_elsewhere) and who come in (come_from_elsewhere); and two sets of lines with 50 workers or more, home (its residents on their way to work) and work (its workers on their way in): v the workers of each line, rounded to 1, 1.5, 2, 3, 4, 5, 6 or 8 times a power of ten, g its points in 1/10,000 of a degree from (-68, 17), each after the first as the step from the one before. Loaded when a municipio is picked on the map. The same model as commute_roads.geojson; lines simplified to 10 m. Built by commute_roads.py; docs/commute-roads.md."
+  },
+  {
    "id": "netmig_age_series",
    "file": "netmig_age_series.json",
    "title": {
@@ -3869,8 +3989,8 @@
    "id": "hazard_series",
    "file": "hazard_series.json",
    "title": {
-    "en": "Community resilience (2019-2024) and earthquakes (2000-2025), by municipio (Census CRE, USGS ComCat)",
-    "es": "Resiliencia comunitaria (2019-2024) y terremotos (2000-2025), por municipio (Censo CRE, USGS ComCat)"
+    "en": "Community resilience (2019-2024), earthquakes (2000-2025) and storm events (1996-2025), by municipio (Census CRE, USGS ComCat, NOAA Storm Events)",
+    "es": "Resiliencia comunitaria (2019-2024), terremotos (2000-2025) y eventos de tormenta (1996-2025), por municipio (Censo CRE, USGS ComCat, NOAA Storm Events)"
    },
    "domains": [
     "hazards",
@@ -3882,19 +4002,20 @@
    },
    "time": {
     "type": "period",
-    "first": 2000,
+    "first": 1996,
     "last": 2025,
     "years_path": "years"
    },
    "sources": [
     "census_cre",
-    "usgs_comcat"
+    "usgs_comcat",
+    "noaa_storm_events"
    ],
    "licence_class": "open",
    "cadence": "annual",
    "tier": "small",
    "published": "2026-10",
-   "note": "The shares of residents with no, one or two, and three or more risk factors, with margins (Census Bureau, 2019 and 2021 on; no 2020 release), and earthquakes of magnitude 2.5 or more and 4.0 or more each year, each placed once in the municipio that holds its epicenter or is nearest offshore (within 25 km of the coast). Built by environment_series.py; docs/environment.md.",
+   "note": "The shares of residents with no, one or two, and three or more risk factors, with margins (Census Bureau, 2019 and 2021 on; no 2020 release), and earthquakes of magnitude 2.5 or more and 4.0 or more each year, each placed once in the municipio that holds its epicenter or is nearest offshore (within 25 km of the coast). Storm events and floods recorded each year from 1996 in the rows of NOAA's Storm Events Database that name the municipio (storm_events.py, decision 121). Built by environment_series.py; docs/environment.md.",
    "review": []
   },
   {
@@ -6358,6 +6479,127 @@
    "note": "The data of the Knowledge Area page health-conditions.html, which loads it (health_conditions.py; HANDOFF decision 114, step 1; docs/health-conditions.md). For each indicator: Puerto Rico's crude share of adults by year with CDC's 95% confidence interval and the number of respondents who gave the answer, the median of the 50 states and DC, the age-adjusted shares of both, and the latest year's shares by sex, age, household income and education. A share CDC suppresses stays empty. Puerto Rico as a whole: the survey's public data has no municipio."
   },
   {
+   "id": "substance_use",
+   "file": "substance_use.json",
+   "title": {
+    "en": "Substance use in Puerto Rico: drug overdose deaths by month and drug, 2015 to 2026, with the United States (CDC), and drinking, vaping and smoking among adults (BRFSS) and high school students (YRBS)",
+    "es": "Uso de sustancias en Puerto Rico: muertes por sobredosis de drogas por mes y droga, de 2015 a 2026, con Estados Unidos (CDC), y bebida, vapeo y cigarrillo entre adultos (BRFSS) y estudiantes de escuela superior (YRBS)"
+   },
+   "domains": [
+    "health"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2011,
+    "last": 2026
+   },
+   "sources": [
+    "cdc_vsrr_overdose",
+    "cdc_brfss",
+    "cdc_cdi",
+    "census_pep"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page substance-use.html, which loads it (substance_use.py; HANDOFF decision 125, step 1; docs/substance-use.md). Drug overdose deaths in Puerto Rico and the United States in the 12 months ending with each month from January 2015, as reported and as CDC predicts once pending records close, and by drug named on the certificate from August 2021; the months CDC flags as underreported; rates per 100,000 residents from the Census Bureau's estimates (not age-adjusted). Adults (BRFSS, 2011 to 2025): binge drinking, heavy drinking, any drink, e-cigarettes and smoking, with the median of the 50 states and DC, CDC's 95% confidence interval, and the latest year by sex and age. High school students (YRBS through CDC's Chronic Disease Indicators, 2019 to 2023): alcohol, binge drinking, vaping and any tobacco, with the United States and by sex. A count or respondent number under 10 stays empty. Puerto Rico as a whole: CDC's overdose counts by county and the surveys' public data have no municipio."
+  },
+  {
+   "id": "air_travel",
+   "file": "air_travel.json",
+   "title": {
+    "en": "Air travel to and from Puerto Rico by airport and month, 1990 to 2026: passengers arriving and leaving, seats, flights, freight and mail (BTS T-100)",
+    "es": "Viajes en avión hacia y desde Puerto Rico por aeropuerto y mes, de 1990 a 2026: pasajeros que llegan y salen, asientos, vuelos, carga y correo (BTS T-100)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "airports[].code"
+   },
+   "time": {
+    "type": "period",
+    "first": 1990,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure",
+    "economy"
+   ],
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page air-travel.html, which loads it (air_travel.py; HANDOFF decision 120; docs/air-travel.md). From BTS's T-100 Segment (All Carriers): for Puerto Rico as a whole (ALL), by month from 1990-01 to 2026-08, passengers arriving from and leaving for airports outside Puerto Rico, seats and flights both ways, freight and mail in pounds both ways, and the passengers of flights within Puerto Rico; for each of its airports, the passengers arriving, leaving and within. Passengers are counted on each non-stop segment. No airline is named."
+  },
+  {
+   "id": "air_routes",
+   "file": "air_routes.json",
+   "title": {
+    "en": "Air routes of Puerto Rico by year, 1990 to 2026: passengers both ways, seats, flights and the number of airlines on each route (BTS T-100)",
+    "es": "Rutas aéreas de Puerto Rico por año, de 1990 a 2026: pasajeros en ambas direcciones, asientos, vuelos y número de aerolíneas de cada ruta (BTS T-100)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "routes"
+   },
+   "time": {
+    "type": "period",
+    "first": 1990,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure",
+    "economy"
+   ],
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The routes of the Knowledge Area page air-travel.html, which loads it after the page is ready (air_travel.py; HANDOFF decision 120). For each Puerto Rico airport and each airport outside Puerto Rico with passengers between them in a year: passengers arriving and leaving, seats and flights both ways, and how many airlines carried passengers (no airline is named). places gives each outside airport's city, its US state or country, and a region. Routes with cargo only are left out; their freight is in air_travel.json."
+  },
+  {
+   "id": "air_airports",
+   "file": "air_airports.json",
+   "title": {
+    "en": "Airline passengers of each Puerto Rico airport in the last 12 months, for the map's airports layer (BTS T-100)",
+    "es": "Pasajeros de aerolíneas de cada aeropuerto de Puerto Rico en los últimos 12 meses, para la capa de aeropuertos del mapa (BTS T-100)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "airports (FAA code)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2025,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure",
+    "economy"
+   ],
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The pop-up of the map's airports layer reads it the first time the layer is shown, in 2D and 3D (air_travel.py; HANDOFF decision 120). For each airport with airline passengers in the last 12 months, keyed by FAA code as the layer is (BTS's JRV is the FAA's RVR, Ceiba): passengers arriving from and leaving for outside Puerto Rico, passengers arriving on flights within Puerto Rico, and the arrivals and departures of the 12 months before. from and latest give the months."
+  },
+  {
    "id": "cancer_types",
    "file": "cancer_types.json",
    "title": {
@@ -6445,6 +6687,67 @@
    "review": [],
    "tier": "small",
    "note": "16 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 114, step 3; deaths_cause.py): for all causes and seven chronic causes, the number of residents who died in 2017 to 2021 and the deaths a year per 100,000, age-adjusted to the 2000 US standard population. Counted from a file with one row for each person, which stays on the building machine: no count under 10 is published (and a second municipio is withheld when one alone is under it), and no rate from fewer than 20 deaths. Labelled 2021, the end of the five years. docs/deaths-by-cause.md."
+  },
+  {
+   "id": "substance_deaths_series",
+   "file": "substance_deaths_series.json",
+   "title": {
+    "en": "Overdose and alcohol-induced deaths by municipio, 2017-2021: number and age-adjusted rate (death records of the Registro Demográfico)",
+    "es": "Muertes por sobredosis e inducidas por el alcohol por municipio, 2017-2021: número y tasa ajustada por edad (registros de defunción del Registro Demográfico)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2021,
+    "last": 2021,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "pr_death_records",
+    "census_pep"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "4 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 125, step 2; substance_deaths.py): the number of residents who died of a drug overdose and of an alcohol-induced cause in 2017 to 2021, and the deaths a year per 100,000, age-adjusted to the 2000 US standard population, with CDC's definitions. Counted from a file with one row for each person, which stays on the building machine: no count under 10, a second municipio withheld when one alone is under 10, no rate from fewer than 20 deaths. notes.by_year holds the island's deaths by year and by drug named (T40.1 to T40.6, T43.6) and by part of the alcohol-induced causes; notes.check compares the overdose deaths with CDC's provisional counts. Shown in the Analysis tab, the profiles and section 5 of the Knowledge Area page Substance use (docs/substance-deaths.md)."
+  },
+  {
+   "id": "opioid_prescribing_series",
+   "file": "opioid_prescribing_series.json",
+   "title": {
+    "en": "Opioid prescribing in Medicare Part D by municipio, 2013-2024: opioid share of prescriptions, long-acting share, opioid prescriptions (CMS)",
+    "es": "Recetas de opioides en la Parte D de Medicare por municipio, 2013-2024: parte de las recetas que son opioides, parte de acción prolongada, recetas de opioides (CMS)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 2013,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "domains": [
+    "health"
+   ],
+   "sources": [
+    "cms_opioid_prescribing"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "3 series for the 78 municipios and Puerto Rico (the key list ends with 72; decision 125, step 3; opioid_prescribing.py): CMS's opioid prescribing rate (opioid claims per 100 Part D claims), long-acting opioid rate (long-acting per 100 opioid claims) and opioid claims, as CMS publishes them, placed by the prescriber's ZIP code. CMS leaves out opioid claim counts of 1 to 10. notes.island holds Puerto Rico's figures by year and notes.national CMS's national rates. Shown in the Analysis tab, the profiles and section 6 of the Knowledge Area page Substance use (docs/opioid-prescribing.md)."
   },
   {
    "id": "turnout_series",
@@ -6891,6 +7194,64 @@
    "published": "2026-11",
    "review": [],
    "note": "26 public stations open or temporarily unavailable on 2026-11-14: ports by level (DC fast, Level 2, Level 1), network, connectors, status, date last confirmed. Telephone and address not kept. Built by transport_inventories.py."
+  },
+  {
+   "id": "earthquakes",
+   "file": "earthquakes.geojson",
+   "title": {
+    "en": "Earthquakes of magnitude 2.5 or more around Puerto Rico since 2000 (USGS ComCat, map layer)",
+    "es": "Sismos de magnitud 2.5 o más alrededor de Puerto Rico desde 2000 (USGS ComCat, capa del mapa)"
+   },
+   "geography": {
+    "level": "point",
+    "key": "id (USGS event id)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2000,
+    "last": 2026
+   },
+   "tier": "medium",
+   "domains": [
+    "hazards"
+   ],
+   "sources": [
+    "usgs_comcat"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "published": "2026-12",
+   "review": [],
+   "note": "The map's Earthquakes layer, 2D and 3D (earthquakes.py; HANDOFF decision 121). One point per earthquake of magnitude 2.5 or more since 2000 in the box of environment_series.py, from USGS's ComCat, which carries the Puerto Rico Seismic Network's locations. The map asks USGS for the last 30 days when the layer is switched on and adds them. mu: the municipio that holds the epicenter or, offshore, the nearest within 25 km, as hazard_series.json counts them."
+  },
+  {
+   "id": "shakemap",
+   "file": "shakemap.geojson",
+   "title": {
+    "en": "Shaking of the earthquakes of magnitude 5 or more around Puerto Rico (USGS ShakeMap, map layer)",
+    "es": "Sacudida de los sismos de magnitud 5 o más alrededor de Puerto Rico (USGS ShakeMap, capa del mapa)"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "e (USGS event id) and c (intensity)"
+   },
+   "time": {
+    "type": "event",
+    "first": 1918,
+    "last": 2020
+   },
+   "tier": "medium",
+   "domains": [
+    "hazards"
+   ],
+   "sources": [
+    "usgs_shakemap"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "note": "The map's Shaking layer, 2D and 3D (shakemap.py; HANDOFF decision 121). For each earthquake of magnitude 5 or more in the box of environment_series.py with a USGS ShakeMap (21 on 2026-12-04, 1918 to 2020), the areas of each Modified Mercalli intensity from IV up, built from the ShakeMap's contours and grid."
   },
   {
    "id": "publicos",

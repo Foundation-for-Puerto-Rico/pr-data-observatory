@@ -16,7 +16,7 @@ const names = (list) => list.map(s => `${s.name} ${s.year}`).sort();
 const year = (y) => ({ range: false, year: y, y0: SP.first, y1: SP.last });
 
 test('the selected year alone: Maria is in 2017 and not in 2019', () => {
-  assert.deepStrictEqual(names(ST.shown(STORMS, year(2017))), ['Irma 2017', 'Maria 2017']);
+  assert.deepStrictEqual(names(ST.shown(STORMS, year(2017))), ['Irma 2017', 'Jose 2017', 'Maria 2017']);
   const y19 = ST.shown(STORMS, year(2019));
   assert.deepStrictEqual(names(y19), ['Dorian 2019', 'Karen 2019']);
   assert.ok(!y19.some(s => s.name === 'Maria'), 'no storm of another year under 2019');
@@ -33,15 +33,15 @@ test('no year shows a storm of another year, across the whole record', () => {
 });
 
 test('a year with no storm shows none: no nearby year stands in', () => {
-  assert.ok(!STORMS.some(s => s.year === 2012), 'the dataset has no storm in 2012');
-  assert.deepStrictEqual(ST.shown(STORMS, year(2012)), []);
-  assert.strictEqual(ST.hidden(STORMS, year(2012), 3), 0);
+  assert.ok(!STORMS.some(s => s.year === 2016), 'the dataset has no storm in 2016');
+  assert.deepStrictEqual(ST.shown(STORMS, year(2016)), []);
+  assert.strictEqual(ST.hidden(STORMS, year(2016), 3), 0);
 });
 
 test('the minimum category filters within the year, and says how many it leaves out', () => {
   assert.deepStrictEqual(ST.shown(STORMS, year(2019), 3), []);
   assert.strictEqual(ST.hidden(STORMS, year(2019), 3), 2);
-  assert.deepStrictEqual(names(ST.shown(STORMS, year(2017), 3)), ['Irma 2017', 'Maria 2017']);
+  assert.deepStrictEqual(names(ST.shown(STORMS, year(2017), 3)), ['Irma 2017', 'Jose 2017', 'Maria 2017']);
   assert.strictEqual(ST.hidden(STORMS, year(2017), 3), 0);
 });
 

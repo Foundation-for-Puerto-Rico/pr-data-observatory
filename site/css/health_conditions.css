@@ -49,3 +49,15 @@
 .hd-legend i { border:1px solid var(--ws-n-line); }
 .hc-table tr.hd-pr > * { font-weight:700; border-bottom:2px solid var(--ws-n-line); }
 #dcControls { margin-top:12px; }
+/* Out of every 100 adults (js/core/units.js; decision 124, step 1): filled figures carry the share, hollow ones the rest. */
+.hc-two { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 24px; margin:4px 0 2px; }
+.hc-u { margin:0; flex:1 1 120px; max-width:200px; }
+.hc-u figcaption { font-size:13px; color:var(--color-text-muted); margin-bottom:6px; }
+.hc-u figcaption > span { display:block; font-weight:700; color:var(--color-text); }
+.hc-u figcaption b { font-size:26px; line-height:1.1; color:var(--color-text); margin-right:3px; }
+.units { display:block; width:100%; height:auto; }
+.units use { stroke-width:.9; }
+.units .u-r { fill:none; stroke:#8a8c8c; stroke:color-mix(in srgb, var(--color-text) 55%, var(--color-surface)); }
+.hc-u.pr .u-1 { fill:var(--ramp-4); }
+.hc-u.us .u-1 { fill:var(--color-text-muted); }
+.hc-key i.hc-k-f { background:linear-gradient(90deg, var(--ramp-4) 50%, var(--color-text-muted) 50%); }

@@ -51,6 +51,10 @@ import women_labor
 import public_money_need
 import inflation
 import health_conditions
+import substance_use
+import substance_deaths
+import opioid_prescribing
+import air_travel
 import visitor_economy
 import cancer_types
 import ogp_budget
@@ -68,6 +72,8 @@ import power_plants
 import power_lines
 import energy_series
 import energy_municipios
+import earthquakes
+import shakemap
 import environment_series
 import gateway_series
 import facilities
@@ -103,6 +109,7 @@ import storm_recovery
 import essentials
 import cutoff
 import jobs_reach
+import commute_roads
 import netmig_age
 import degrees
 import school_conditions
@@ -636,7 +643,7 @@ def main():
             p["hub_400m"] = True
     print("Time series")
     trips = trip_paths.trip_doc("weekday (typical Wednesday service)", net["trips"]["wk"], net["trip_paths"]["wk"])   # vehicles follow the route lines
-    storms = load_hurricanes(CACHE, args.refresh)
+    storms = load_hurricanes(CACHE, args.refresh, shore)   # distances to the land of every island (the shoreline outlines above)
     pop2010 = load_population_2010(CACHE, args.refresh)
     geoid_by_name = {}
     for ft in census["features"]:
@@ -752,6 +759,10 @@ def main():
     essentials.build()   # road distance to essentials, from cache/essentials/points.json (python essentials.py --refresh makes it; docs/essentials.md)
     netmig_age.build()   # net migration by age, 2010-2020, by municipio, from the census bases and the UN life table in cache/netmig (docs/net-migration-age.md)
     jobs_reach.build()   # jobs within 30 and 45 minutes by car, by municipio, from QCEW jobs, roads.bin and cache/jobs_reach (docs/jobs-reach.md)
+    if commute_roads.MODEL.exists():   # workers on the roads on their way to work, redrawn from cache/commute_roads; the model itself takes about 10 minutes (docs/commute-roads.md)
+        commute_roads.build(reuse=True)
+    else:
+        print("commute_roads: no model in cache/commute_roads (python commute_roads.py makes it); the published files are kept")
     cutoff.build()   # residents cut off from every hospital when flooded roads or poor bridges close, from roads.bin, flood.geojson and bridges.geojson (docs/cutoff.md)
     degrees.build()   # degrees awarded by level and field, IPEDS (docs/degrees.md)
     school_conditions.build()   # school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
@@ -778,6 +789,8 @@ def main():
     energy_series.build(args.refresh)   # the Energy in Puerto Rico page: LUMA filings at the Energy Bureau, EIA-861M, plants, lines and floods (docs/energy.md)
     energy_municipios.build(args.refresh)   # energy by municipio and barrio for Explore and the profiles: batteries, sales, smart meters (LUMA) and electricity bills (ACS B25132) (docs/energy.md)
     environment_series.build(args.refresh)    # hazard loss, resilience, landslides, wetlands and earthquakes by municipio (FEMA NRI, Census CRE, USGS, USFWS NWI; docs/environment.md)
+    earthquakes.build(args.refresh)    # every earthquake of magnitude 2.5 or more since 2000 as a map layer (USGS ComCat; the map adds the last 30 days live; docs/earthquakes.md)
+    shakemap.main(['--refresh'] if args.refresh else [])    # the shaking of the earthquakes of magnitude 5 or more with a ShakeMap, as a map layer (USGS ShakeMap; docs/shakemap.md)
     gateway_series.build(args.refresh)   # air and ferry passengers by municipio (BTS T-100, FAA, BTS ferry census; needs transport.json, written above; docs/infrastructure.md)
     facilities.build(tuple(facilities.FILES) if args.refresh else ())   # public housing (HUD), fire stations (USGS), police stations (OpenStreetMap) and public libraries (USAC): points and counts by municipio (needs municipios.geojson; docs/facilities.md)
     river_gauges.build(args.refresh)   # river flow (USGS Water Data): the stream gauges reporting now, their last 120 days and the usual flow of each week; the page reads the latest live (needs municipios.geojson; docs/facilities.md)
@@ -811,6 +824,10 @@ def main():
     public_money_need.main([])   # FEMA money of 2017-2025, HUD CDBG money and two measures of need by municipio (reads economy, housing, environment and hazard series and the two CDBG files; public_money_need.json is the Knowledge Area page's file)
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
+    air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
+    opioid_prescribing.build()   # opioid prescribing in Medicare Part D by municipio, 2013-2024, from CMS (cache/cms/; docs/opioid-prescribing.md)
+    substance_deaths.build()   # overdose and alcohol-induced deaths by municipio, 2017-2021, counted from the death records (from cache/deaths/substance_counts.json; docs/substance-deaths.md); its check reads substance_use.json, built below
+    substance_use.build()   # overdose deaths by month and drug (CDC VSRR), drinking, vaping and smoking of adults (BRFSS) and high school students (YRBS) (from cache/substance_use; docs/substance-use.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
     visitor_economy.main([])   # results of FPR's Visitor Economy Performance model, read from Microsoft Fabric; keeps the file it has when there is no sign-in (docs/visitor-economy.md)
     inflation.write(args.refresh)   # consumer prices in Puerto Rico (DTRH) and the US (BLS), the five-year projection and its backtest, household income (ACS 1-year), Social Security adjustments (inflation.json, the Knowledge Area page's file; decision 95)

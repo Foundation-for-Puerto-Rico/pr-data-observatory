@@ -335,6 +335,11 @@ else (() => {
     $('#dmMeasure').addEventListener('click', (e) => { const b = e.target.closest('[data-measure]'); if (!b) return; S.measure = b.dataset.measure; renderMeasure(); renderChart(); });
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderChart, 150); });
   }
+  // ── Data checks (datachecks.js and its Spanish module 'checks', after the page is ready; decision 122) ──
+  function startChecks() {
+    const go = () => { const s = document.createElement('script'); s.src = 'js/datachecks.js?v=5'; s.onload = () => DataChecks.start(); document.body.appendChild(s); };
+    I18N.load('checks').then(go, go);
+  }
   async function boot() {
     try { S.reg = await fetchJson('data/registry.json'); } catch (e) { $('#dmTbl').innerHTML = `<tbody><tr><td>${esc(T('The list of files could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; return; }
     S.files = (S.reg.files || []).map(f => ({ ...f, review: f.review || { status: 'none', flags: [] } }));
@@ -342,6 +347,7 @@ else (() => {
     $('#snapshotLabel').textContent = snapshotLabel(S.reg.snapshot);
     renderTiles(); renderDomains(); renderTable(); renderMeasure(); renderChart(); renderHistory(); renderWithheld(); wire();
     performance.mark('ready');
+    startChecks();
     let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken % names no section */ } if (h) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 60); }
   }
   boot();

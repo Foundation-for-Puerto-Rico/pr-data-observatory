@@ -51,9 +51,9 @@ async function run(lang) {
   check(s.label === `${WORD.storms}: 2019` && s.slider === 2019, `${L}: the label says 2019 ("${s.label}")`);
 
   // 3. a year with no storm: none drawn, and the page says so
-  await p.eval(setBar(2012)); s = await shown(p);
-  check(s.names.length === 0 && s.count === '(0)', `${L}: 2012 draws no storm`);
-  check(s.badge.startsWith(WORD.no) && s.badge.includes('2012') && s.note === s.badge && s.label === `${WORD.storms}: 2012 · ${WORD.none}`, `${L}: and says so above the bar, in the Time tab and on the bar ("${s.badge}" / "${s.label}")`);
+  await p.eval(setBar(2016)); s = await shown(p);
+  check(s.names.length === 0 && s.count === '(0)', `${L}: 2016 draws no storm`);
+  check(s.badge.startsWith(WORD.no) && s.badge.includes('2016') && s.note === s.badge && s.label === `${WORD.storms}: 2016 · ${WORD.none}`, `${L}: and says so above the bar, in the Time tab and on the bar ("${s.badge}" / "${s.label}")`);
   // a year whose storms the minimum category leaves out says that, not that there were none
   await p.eval(setBar(2019)); await p.eval("(() => { const c = document.getElementById('stormCat'); c.value = '3'; c.dispatchEvent(new Event('change', { bubbles: true })); })()"); s = await shown(p);
   check(s.names.length === 0 && /2019/.test(s.badge) && /2/.test(s.badge.replace('2019', '').replace('250', '')), `${L}: 2019 at Category 3+ shows none and says two weaker storms are left out ("${s.badge}")`);

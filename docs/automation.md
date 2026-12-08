@@ -98,6 +98,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | HRSA health center sites | every 7 days | — | by hand (local) | after a person reviews it |
 | CMS facility lists | every 7 days | — | by hand (local) | after a person reviews it |
 | CMS Medicare enrollment | every 30 days | Jan, Feb, Mar, Apr | automatic | after a person reviews it |
+| CMS Medicare Part D opioid prescribing by geography | every 30 days | May, Jun, Jul | by hand (local) | after a person reviews it |
 | BLS QCEW jobs and pay | every 30 days | Aug, Sep | by hand (local) | after a person reviews it |
 | BLS unemployment (LAUS) | every 30 days | Mar, Apr | by hand (local) | after a person reviews it |
 | BLS consumer prices (CPI) | every 30 days | Jan | by hand (local) | after a person reviews it |
@@ -121,6 +122,8 @@ A source is checked daily during the months a release is expected, and otherwise
 | FEMA National Risk Index | every 30 days | — | automatic | after a person reviews it |
 | USFWS wetlands | every 90 days | — | automatic | after a person reviews it |
 | USGS earthquakes | every 30 days | Jan | automatic | after a person reviews it |
+| NOAA Storm Events Database | every 30 days | — | automatic | after a person reviews it |
+| USGS ShakeMaps of the strongest earthquakes | every 30 days | — | automatic | after a person reviews it |
 | NOAA sea level rise | every 90 days | — | by hand (local) | after a person reviews it |
 | NOAA NHC storm surge maps (SLOSH MOM, Puerto Rico) | every 90 days | — | by hand (local) | after a person reviews it |
 | OpenStreetMap roads and places (Geofabrik) | every 30 days | — | by hand (local) | after a person reviews it |
@@ -172,10 +175,13 @@ A source is checked daily during the months a release is expected, and otherwise
 | US Drought Monitor, Puerto Rico | every 7 days | — | automatic | when the checks pass |
 | CMS NPPES monthly full file | every 30 days | — | by hand (local) | after a person reviews it |
 | CDC BRFSS prevalence data | every 30 days | Aug, Sep, Oct | by hand (local) | after a person reviews it |
+| CDC provisional drug overdose death counts | every 30 days | all year | by hand (local) | after a person reviews it |
+| CDC U.S. Chronic Disease Indicators | every 60 days | — | by hand (local) | after a person reviews it |
 | CDC heart disease and stroke death rates by county | every 30 days | Jun, Jul, Aug | by hand (local) | after a person reviews it |
 | NCI State Cancer Profiles | every 30 days | May, Jun, Jul | by hand (local) | after a person reviews it |
 | FPR Visitor Economy Performance model (Microsoft Fabric) | daily | — | automatic | after a person reviews it |
 | Puerto Rico Tourism Company room inventory (through FPR's VEP model) | with the VEP model | — | automatic | after a person reviews it |
+| BTS T-100 Segment (All Carriers) | every 30 days | — | by hand (local) | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.

@@ -4,7 +4,7 @@
     python environment_series.py --refresh   # download again
     python environment_series.py --check     # rebuild from the cache and exit 1 when a published file is not what the cache gives (no network, nothing written)
 
-Five sources, no key, US federal data (public domain):
+Six sources, no key, US federal data (public domain):
   FEMA National Risk Index (county table, FEMA's own ArcGIS Online service): expected annual loss in dollars, in all and for six hazards. The composite risk score,
       social vulnerability and community resilience are empty for Puerto Rico; the file says so and publishes none of them.
   Census Bureau Community Resilience Estimates for Puerto Rico (2019, 2021-2024): the share of residents with no, one or two, or three or more risk factors, with
@@ -14,10 +14,11 @@ Five sources, no key, US federal data (public domain):
   US Fish and Wildlife Service National Wetlands Inventory (its map service): the wetland polygons of Puerto Rico, split among the municipal boundaries.
   USGS ComCat earthquake catalog: earthquakes of magnitude 2.5 or more around Puerto Rico each year, each placed in the municipality that holds its epicenter or,
       offshore, the nearest municipality within 25 km of the coast.
+  NOAA NCEI Storm Events Database (storm_events.py, decision 121): the rows that name a municipio each year from 1996, all types and floods.
 
 Outputs:
   environment_series.json   one snapshot (the shape of health_series.json): hazard loss, landslides, wetlands. Each dataset's year is its source's.
-  hazard_series.json        one value a year (the shape of economy_series.json): community resilience (with margins) and earthquakes
+  hazard_series.json        one value a year (the shape of economy_series.json): community resilience (with margins), earthquakes and storm events
 """
 
 import csv
@@ -31,6 +32,7 @@ from pathlib import Path
 import requests
 
 import housing_series as hs
+import storm_events
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "environment"
@@ -66,6 +68,8 @@ SOURCES = {
                             "note": "Read from the copy the data release's first author keeps at the University of Puerto Rico at Mayagüez (the USGS catalog refuses scripts). Counted by point in the municipal boundary."},
     "usfws_nwi": {"name": "US Fish and Wildlife Service — National Wetlands Inventory", "url": "https://www.fws.gov/program/national-wetlands-inventory", "license": "US federal government data (public domain)",
                   "note": "Wetland polygons of Puerto Rico from the inventory's map service, split among the municipal boundaries."},
+    "noaa_storm_events": {"name": "NOAA NCEI — Storm Events Database", "url": "https://www.ncei.noaa.gov/access/storm-events-database/", "license": "US federal government data (public domain)",
+                          "note": "The National Weather Service's record of storms and other weather, from 1996: the rows that name a municipio, by year."},
     "usgs_comcat": {"name": "USGS — ComCat earthquake catalog", "url": "https://earthquake.usgs.gov/fdsnws/event/1/", "license": "US federal government data (public domain)",
                     "note": "Earthquakes of magnitude 2.5 or more around Puerto Rico, by year."},
 }
@@ -390,12 +394,20 @@ def compute(refresh=False, offline=False, floors=FLOORS):
     qdef = f"Earthquakes in USGS's catalog whose epicenter is in the municipio or, offshore, closer to it than to any other municipio and within {QUAKE_KM} km of its coast. Each earthquake counts once, so the municipal values add up to Puerto Rico's. A count of events, not of damage: most are felt little or not at all."
     hz += [var("quakes_m25", G5, "Earthquakes of magnitude 2.5 or more", "", 0, "count", ["usgs_comcat"], QC, qdef, q25, noPerHU=True),
            var("quakes_m4", G5, "Earthquakes of magnitude 4.0 or more", "", 0, "count", ["usgs_comcat"], QC, qdef.replace("Earthquakes in", "Earthquakes of magnitude 4.0 or more in"), q4, noPerHU=True)]
+    # storm events (storm_events.py): NOAA's Storm Events Database, the rows that name a municipio; Puerto Rico's value counts the zone rows too
+    sc, snotes = storm_events.columns(ids, refresh, offline)
+    G6, SC = "Storm events", "NOAA Storm Events Database"
+    sdef = ("Rows of NOAA's Storm Events Database, the National Weather Service's record of weather that did harm or was notable, that name the municipio. "
+            "A row is one event in one place, so one storm can count in many municipios. Puerto Rico's value also counts the rows recorded for a forecast zone "
+            "(heat, tropical storms, rip currents, coastal floods and surf), so the municipios do not add up to it.")
+    hz += [var("storm_events", G6, "Storm events recorded", "", 0, "count", ["noaa_storm_events"], SC, "All types. " + sdef, sc["storm_events"], noPerHU=True),
+           var("storm_floods", G6, "Floods and flash floods recorded", "", 0, "count", ["noaa_storm_events"], SC, "Floods and flash floods only. " + sdef, sc["storm_floods"], noPerHU=True)]
     geo = {"ids": ids + ["72"], "names": names + ["Puerto Rico"]}
     src = lambda ks: {k: SOURCES[k] for k in ks}
     snap = {"as_of": wd["retrieved"][:7],
             "years": sorted({int(y) for v in vs for y in v["years"]}), "geo": geo, "vars": vs, "sources": src(["fema_nri", "usgs_slope_failures", "usfws_nwi"]), "notes": notes}
     yrs = sorted({int(y) for v in hz for y in v["years"]})
-    hzd = {"years": yrs, "geo": geo, "vars": hz, "sources": src(["census_cre", "usgs_comcat"]), "notes": {"cre": cnotes, "earthquakes": qnotes}}
+    hzd = {"years": yrs, "geo": geo, "vars": hz, "sources": src(["census_cre", "usgs_comcat", "noaa_storm_events"]), "notes": {"cre": cnotes, "earthquakes": qnotes, "storm_events": snotes}}
     return snap, hzd
 
 

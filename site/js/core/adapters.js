@@ -37,7 +37,7 @@
     const hv = Object.fromEntries(hous.vars.map(v => [v.key, v]));
     econ.vars.forEach(m => {
       const src = m.from === 'housing' ? hv[m.key] : m; if (!src || !src.years) return;
-      E.add({ ...m, years: src.years, moe: src.moe, basis: src.basis, ys: years(src.years), noShare: m.noShare || m.key === 'fed_loans', dictId: (m.from === 'housing' ? 'housing.' : 'economy.') + m.key, ...(/^jobs_naics_/.test(m.key) ? { withheld: true } : {}), ...(isWindow(m.sources) ? { time: WINDOW5 } : {}) });   // withheld: the source hides small cells (QCEW), so a blank is not a zero
+      E.add({ ...m, years: src.years, moe: src.moe, basis: src.basis, ys: years(src.years), noShare: m.noShare || m.key === 'fed_loans', prPartial: m.prPartial || m.family === 'fac', dictId: (m.from === 'housing' ? 'housing.' : 'economy.') + m.key, ...(/^jobs_naics_/.test(m.key) ? { withheld: true } : {}), ...(isWindow(m.sources) ? { time: WINDOW5 } : {}) });   // withheld: the source hides small cells (QCEW), so a blank is not a zero
     });
     const HS_SRC = { pop: ['pep'], census: ['hs_census'], acs: ['acs'], derived: ['acs', 'hs_derived'], fema: ['openfema'] };
     E.sources.hs_census = hous.sources.census; E.sources.hs_derived = hous.sources.derived;
@@ -101,7 +101,7 @@
         : f.island.ratio ? sum(muni, m => m[f.island.ratio[0]]) / sum(muni, m => m[f.island.ratio[1]]) * 100
           : sum(muni, m => (m[f.island.mean] || 0) * (m[f.key] || 0)) / sum(muni, m => m[f.island.mean]);
       E.add({ key: f.key, group: f.group, label: f.label, unit: f.unit, d: f.d, type: f.type, family: f.family, sources: f.sources, ref: "The observatory's municipality statistics (municipalities.json)", definition: f.definition, static: true,
-        time: { type: 'snapshot' }, ys: [snapYear], years: { [snapYear]: [...vals, island] }, dictId: 'municipalities.' + f.key,
+        time: { type: 'snapshot' }, ys: [snapYear], years: { [snapYear]: [...vals, island] }, dictId: 'municipalities.' + f.key, ...(f.island === 'none' ? { noIsland: true } : {}),
         ...(f.counted ? { counted: [...names.slice(0, pr).map(n => (muni[n] || {})[f.counted] ?? null), sum(muni, m => m[f.counted])] } : {}) });   // counted: the number each share rests on (a share of fewer than 10 places is flagged)
     }
   }

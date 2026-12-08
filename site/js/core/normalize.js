@@ -7,7 +7,7 @@
    change     change since the base year             pctile     percentile among the municipalities    shareArea  % of the area's residents (or housing units): exposure counts
    perHU      per 1,000 housing units (ACS; the latest year at or before the one shown), for counts of things that sit on housing: not jobs, not exposure counts
 
-   A dataset is { key, type: 'count' | 'total$' | 'level$' | 'rate' | 'ratio', unit, d (decimals), family, static, noShare, noIsland, dPer, ys, years: {year: array with the island last}, denom, residents }.
+   A dataset is { key, type: 'count' | 'total$' | 'level$' | 'rate' | 'ratio', unit, d (decimals), family, static, noShare, prPartial, noIsland, dPer, ys, years: {year: array with the island last}, denom, residents }.
    `residents` marks the count of the residents themselves (the survey's population): per 1,000 residents would read about 1,000 everywhere, so that view is not offered and a shaded layer starts as people per km².
    noIsland: the dataset has no value for Puerto Rico as a whole (a score is not added or averaged), so it offers neither the index nor the difference from Puerto Rico.
    noValue, classes, counted: what an empty place means ("No area shortage designation"), how a layer's classes start ('jenks' for zero-heavy counts and discrete scores; quantiles otherwise), and `counted: false` for administrative counts (no 'fewer than 10 counted' flag): read by the legend, the pop-up, the table, the engine and Core.reliability.
@@ -45,7 +45,7 @@
   }
 
   function describe(v, n) {   // unit, decimals and whether the scale is diverging, after normalization
-    if (n === 'value') return { unit: v.unit, d: v.d, div: false };
+    if (n === 'value') return { unit: v.unit, d: v.d, div: !!v.diverging, center: v.diverging ? 0 : undefined };   // a change around 0 (the series says diverging): below and above in two colors
     if (n === 'per1000') return { unit: '', d: v.dPer ?? 1, div: false, suffix: ' ' + T('per 1,000') };
     if (n === 'perHU') return { unit: '', d: v.dPer ?? 1, div: false, suffix: ' ' + T('per 1,000 housing units') };
     if (n === 'perkm2') return { unit: v.unit === '$' ? '$' : '', d: v.unit === '$' ? 0 : (v.dPer ?? 1), div: false, suffix: ' ' + T('per km²') };
@@ -58,19 +58,22 @@
     if (n === 'diff') return { unit: v.unit === '%' ? ' pts' : v.unit, d: v.unit === '$' ? 0 : v.d, div: true, center: 0 };
     if (n === 'change') return { unit: v.type === 'rate' ? ' pts' : v.type === 'ratio' ? '' : '%', d: v.type === 'ratio' ? 2 : 1, div: true, center: 0 };
     if (n === 'pctile') return { unit: '', d: 0, div: false, suffix: ' ' + T('percentile') };
-    return { unit: v.unit, d: v.d, div: false };
+    return { unit: v.unit, d: v.d, div: !!v.diverging, center: v.diverging ? 0 : undefined };
   }
 
   function compute(v, L, y, ctx) {
     let a = ctx.arr(L.key, y); if (!a) return null; a = a.slice();
     const dollars = v.unit === '$', f = dollars && L.real ? ctx.cpi(y) : 1; if (f !== 1) a = a.map(x => x == null ? null : x * f);
     const PR = ctx.pr, pr = a[PR], n = L.norm;
+    // prPartial: the island's value adds up only the places that report (FAC: the municipio governments that filed their audit), so its per-resident, per-1,000
+    // and per-km² values divide by the residents, homes or land of those places, not of the whole island
+    const den = (d) => { if (!v.prPartial || !d || PR == null) return d; let t = 0; a.forEach((x, i) => { if (i !== PR && x != null && d[i]) t += d[i]; }); const s = d.slice(); s[PR] = t || null; return s; };
     switch (n) {
       case 'value': return a;
-      case 'per1000': { const p = ctx.pop(y); return a.map((x, i) => x == null || !p[i] ? null : +(x / p[i] * 1000).toFixed(3)); }
-      case 'perHU': { const h = ctx.hu ? ctx.hu(y) : null; return h ? a.map((x, i) => x == null || !h[i] ? null : +(x / h[i] * 1000).toFixed(3)) : null; }
-      case 'perCapita': { const p = ctx.pop(y); return a.map((x, i) => x == null || !p[i] ? null : x / p[i]); }
-      case 'perkm2': return a.map((x, i) => x == null || !ctx.area[i] ? null : x / ctx.area[i]);
+      case 'per1000': { const p = den(ctx.pop(y)); return a.map((x, i) => x == null || !p[i] ? null : +(x / p[i] * 1000).toFixed(3)); }
+      case 'perHU': { const h = ctx.hu ? den(ctx.hu(y)) : null; return h ? a.map((x, i) => x == null || !h[i] ? null : +(x / h[i] * 1000).toFixed(3)) : null; }
+      case 'perCapita': { const p = den(ctx.pop(y)); return a.map((x, i) => x == null || !p[i] ? null : x / p[i]); }
+      case 'perkm2': { const ar = den(ctx.area); return a.map((x, i) => x == null || !ar[i] ? null : x / ar[i]); }
       case 'sharePR': return a.map(x => x == null || !pr ? null : x / pr * 100);
       case 'shareJobs': { const j = ctx.jobs(y); return j ? a.map((x, i) => x == null || !j[i] ? null : x / j[i] * 100) : null; }
       case 'shareArea': { const t = v.denom && v.denom.total; return t ? a.map((x, i) => x == null || !t[i] ? null : x / t[i] * 100) : null; }

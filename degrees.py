@@ -7,13 +7,16 @@
 
 Source, no key: NCES's IPEDS Data Center complete data files (US Government work, public domain), read straight from NCES rather than through the Urban
 Institute's portal, which had no completions after 2021 for Puerto Rico on 2026-11-18:
-  https://nces.ed.gov/ipeds/datacenter/data/C{year}_A.zip   Completions: awards by institution, 6-digit CIP field, award level and first or second major
-  https://nces.ed.gov/ipeds/datacenter/data/HD{year}.zip    Directory: each institution's state and county (the municipio where the campus is)
+  C{year}_A.zip   Completions: awards by institution, 6-digit CIP field, award level and first or second major
+  HD{year}.zip    Directory: each institution's state and county (the municipio where the campus is)
+NCES keeps two folders (checked 2026-12-07): https://nces.ed.gov/ipeds/complete-data-files/ holds 2023 on, with each year's revision; the older
+https://nces.ed.gov/ipeds/datacenter/data/ holds the earlier years and still serves the first release of 2023 and 2024, which NCES no longer updates
+there. So the new folder is asked first and the old one only when the new one has no such file.
 The year is the end of the academic year: 2024 = July 2023 to June 2024. When NCES publishes a revised file (C{year}_a_RV.csv inside the ZIP), it is read.
 
 What is counted. First majors only (MAJORNUM 1), so a student with two majors counts once. Each institution's awards go to the municipio of its campus
 in that year's directory. Most university systems report campus by campus, but not all: NUC University reports all of its campuses and online programs
-from Bayamón (14,321 of the island's 48,725 awards in 2023-24, mostly certificates), so a municipio's count follows where a college reports, not always
+from Bayamón (14,321 of the island's 48,726 awards in 2023-24, mostly certificates), so a municipio's count follows where a college reports, not always
 where its students studied. The notes name each year's largest reporter. A municipio with no college has 0. The island is the sum.
   deg_total        every award: certificates, associate, bachelor's, master's and doctor's degrees (CIP 99, the file's own total)
   deg_associate    associate degrees (award level 3)
@@ -36,7 +39,7 @@ DATA = ROOT / "site" / "data"
 CACHE = ROOT / "cache" / "degrees"
 OUT = DATA / "degrees_series.json"
 FIRST, LAST = 2015, 2024
-URL = "https://nces.ed.gov/ipeds/datacenter/data/{name}.zip"
+URLS = ("https://nces.ed.gov/ipeds/complete-data-files/{name}.zip", "https://nces.ed.gov/ipeds/datacenter/data/{name}.zip")   # the current folder first
 UA = {"User-Agent": "pr-digital-twin/1.0 (Foundation for Puerto Rico; open-data build)"}
 G = "Education · Degrees awarded (IPEDS)"
 LEVELS = {"deg_associate": {"3"}, "deg_bachelor": {"5"}, "deg_graduate": {"7", "17", "18", "19"}}
@@ -65,7 +68,10 @@ def fetch(name, refresh=False, offline=False):
         raise SystemExit(f"degrees: {p.name} is not in the cache (python degrees.py downloads it; --check never does)")
     import requests
     CACHE.mkdir(parents=True, exist_ok=True)
-    r = requests.get(URL.format(name=name), headers=UA, timeout=600)
+    for url in URLS:
+        r = requests.get(url.format(name=name), headers=UA, timeout=600)
+        if r.status_code != 404:
+            break
     r.raise_for_status()
     p.write_bytes(r.content)
     return p

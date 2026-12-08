@@ -39,8 +39,8 @@ JS = [   # the strings of site/js/oz_page.js
     ("Map of the {n} census tracts of Puerto Rico: {z} Opportunity Zones ({r} rural), {e} eligible tracts not designated",
      "Mapa de los {n} sectores censales de Puerto Rico: {z} Zonas de Oportunidad ({r} rurales) y {e} sectores elegibles no designados"),
     ("No residents", "Sin residentes"),
-    ("Select a census tract for its figures. Tracts are drawn from the Census Bureau's 1:500,000 outlines; {w} tracts that are only water are not drawn.",
-     "Seleccione un sector censal para ver sus cifras. Los sectores se dibujan con los contornos 1:500,000 del Negociado del Censo; no se dibujan {w} sectores que son solo agua."),
+    ("Select a census tract for its figures (with the keyboard: the arrows move between tracts, Enter selects). Tracts are drawn from the Census Bureau's 1:500,000 outlines; {w} tracts that are only water are not drawn.",
+     "Seleccione un sector censal para ver sus cifras (con el teclado: las flechas pasan de un sector a otro y Enter lo selecciona). Los sectores se dibujan con los contornos 1:500,000 del Negociado del Censo; no se dibujan {w} sectores que son solo agua."),
     ("No tract selected.", "No hay ningún sector seleccionado."),
     ("Status", "Estado"), ("Municipio", "Municipio"), ("Barrios with residents in the tract", "Barrios con residentes en el sector"),
     ("Residents (2020 Census)", "Residentes (Censo 2020)"), ("Housing units (2020 Census)", "Unidades de vivienda (Censo 2020)"), ("Land area", "Área de tierra"), ("{v} km²", "{v} km²"),
@@ -97,7 +97,7 @@ def build():
     eligible_share = p["pop_eligible_share"]
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 63   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 65   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "work", "map", "table_view", "scatter_plot", "history", "info", "menu_book", "location_city", "savings", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
     and_most = " and ".join([", ".join(most_m[:-1]), most_m[-1]] if len(most_m) > 1 else most_m)
     y_most = " y ".join([", ".join(most_m[:-1]), most_m[-1]] if len(most_m) > 1 else most_m)
@@ -116,7 +116,7 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
-<link rel="stylesheet" href="css/oz.css?v=4">
+<link rel="stylesheet" href="css/oz.css?v=7">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="oppzones"></script>
@@ -227,7 +227,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/oz_page.js?v=2"></script>
+<script src="js/oz_page.js?v=4"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

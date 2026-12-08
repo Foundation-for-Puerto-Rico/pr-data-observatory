@@ -111,6 +111,13 @@
       "datasets": ["health_conditions", "heart_stroke_series", "deaths_cause_series", "cancer_types"], "related": ["urbanheat"], "reviewer": []
     },
     {
+      "id": "substanceuse", "label": { "en": "Substance use", "es": "Uso de sustancias" }, "icon": "medication", "page": "substance-use.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Substance use in Puerto Rico", "es": "Uso de sustancias en Puerto Rico" },
+      "kind": "analysis", "domains": ["health"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Drug overdose deaths in Puerto Rico in the 12 months to each month since 2015, and the drugs named on the death certificates, beside the United States; and how many adults and high school students drink, binge drink, vape and smoke. From CDC's provisional overdose death counts, its adult health survey (BRFSS) and the Youth Risk Behavior Survey, for the island as a whole. Also the overdose and alcohol-induced deaths of 2017 to 2021 in each municipio, counted from the death records, the share of Medicare prescriptions that were opioids in each municipio since 2013, and the places that offer substance use treatment in each municipio.", "es": "Las muertes por sobredosis de drogas en Puerto Rico en los 12 meses hasta cada mes desde 2015, y las drogas mencionadas en los certificados de defunción, junto a Estados Unidos; y cuántos adultos y estudiantes de escuela superior beben, beben en exceso, vapean y fuman. De los conteos provisionales de muertes por sobredosis de los CDC, su encuesta de salud de adultos (BRFSS) y la Encuesta de Conductas de Riesgo en Jóvenes, para la isla en conjunto. También las muertes por sobredosis e inducidas por el alcohol de 2017 a 2021 en cada municipio, contadas a partir de los registros de defunción, la parte de las recetas de Medicare que fueron opioides en cada municipio desde 2013, y los lugares que ofrecen tratamiento por uso de sustancias en cada municipio." },
+      "datasets": ["substance_use", "substance_deaths_series", "opioid_prescribing_series", "community_series"], "related": ["healthconditions"], "reviewer": []
+    },
+    {
       "id": "reservoirs", "label": { "en": "Reservoirs", "es": "Embalses" }, "icon": "water", "page": "reservoirs.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Reservoirs", "es": "Embalses" },
       "kind": "analysis", "domains": ["infrastructure", "hazards", "environment"], "audience": "public", "updated": "2026-11", "cite": "#sources",
@@ -154,10 +161,24 @@
     },
     {
       "id": "reach", "label": { "en": "15 minutes from here", "es": "A 15 minutos de aquí" }, "icon": "timer", "page": "reach-15.html", "status": "published", "review": true, "ai": true,
-      "title": { "en": "The same point, 15 minutes, six ways to get around", "es": "El mismo punto, 15 minutos, seis maneras de moverse" },
+      "title": { "en": "How far you can go in 15 minutes by mode of transport", "es": "Hasta dónde puedes llegar en 15 minutos según el medio de transporte" },
       "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "From any point of the San Juan metro area, the streets reached in 15 minutes on a weekday at 5:00 p.m. walking, by public transit (the current ATI and municipal timetables), by e-scooter, by bicycle and by car. The bicycle, e-scooter and rush-hour speeds are estimates borrowed from Vienna.", "es": "Desde cualquier punto del área metropolitana de San Juan, las calles que se alcanzan en 15 minutos un día laborable a las 5:00 p. m. a pie, en transporte colectivo (los horarios vigentes de la ATI y de los municipios), en e-scooter, en bicicleta y en carro. Las velocidades de bicicleta, e-scooter y hora pico son estimados tomados de Viena." },
       "datasets": ["reach15", "roads"], "related": ["treach", "tlinks"], "reviewer": ["leadership"]
+    },
+    {
+      "id": "airtravel", "label": { "en": "Air travel", "es": "Viajes en avión" }, "icon": "flight", "page": "air-travel.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Air travel to and from Puerto Rico", "es": "Viajes en avión hacia y desde Puerto Rico" },
+      "kind": "analysis", "domains": ["infrastructure", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Passengers arriving and leaving by air every month since 1990, for Puerto Rico and each airport; every route each year and where it goes; seats and how full the flights are; and freight and mail. From the airlines' reports to the US Bureau of Transportation Statistics.", "es": "Los pasajeros que llegan y salen en avión cada mes desde 1990, para Puerto Rico y cada aeropuerto; cada ruta de cada año y a dónde va; los asientos y cuán llenos van los vuelos; y la carga y el correo. De los informes de las aerolíneas al Negociado de Estadísticas de Transportación de EE. UU." },
+      "datasets": ["air_travel", "air_routes"], "related": ["visitoreconomy", "tlinks"], "reviewer": []
+    },
+    {
+      "id": "firstat", "label": { "en": "Where each municipio stands out", "es": "Dónde se destaca cada municipio" }, "icon": "diversity_3", "page": "first-at.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Where each municipio stands out", "es": "Dónde se destaca cada municipio" },
+      "kind": "analysis", "domains": ["communities"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "For each of the 78 municipios, one measure where it ranks first in Puerto Rico, from coffee farms and bank deposits to the darkest night sky, or its best place where no first place is left. Counts are per resident, survey estimates count only when the lead beats the margin of error, and measures of harm are left out.", "es": "Para cada uno de los 78 municipios, una medida en la que ocupa el primer lugar de Puerto Rico, desde fincas de café y depósitos bancarios hasta el cielo nocturno más oscuro, o su mejor lugar donde no queda un primer lugar. Los conteos son por residente, los estimados de encuesta cuentan solo cuando la ventaja supera el margen de error, y se dejan fuera las medidas de daño." },
+      "datasets": ["municipios", "housing_series", "economy_series", "population_series", "agriculture_series"], "related": ["visitoreconomy", "women"], "reviewer": []
     }
   ]
 }

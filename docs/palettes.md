@@ -17,6 +17,7 @@ Plan item 6 (2026-10-06). Every color that a data layer uses is defined once, in
 | `RAMPS.pinkteal` | `#F9C6DA #DBA1CE #A68BC6 #4F93B5 #0E7C86` | the Colors menu | as above: pink to turquoise |
 | `RAMPS.yelblue` | `#F7FEAE #B7E6A5 #46AEA0 #089099 #045275` | the Colors menu | as above: yellow to blue |
 | `DIVERGING` | `#B82415 #FF8270 #F2F2F2 #8FCAE8 #205D7B` | scales around a center: index, difference from Puerto Rico, change, location quotient; below in red, above in blue | red 700 and 300, off-white, blue 200 and 700 |
+| `DIVERGING_PUOR` | `#5E3C99 #B2ABD2 #F7F7F7 #FDB863 #E66101` | the same scales when the layer's color is purple (`diverging(ramp)`): below in purple, above in orange; the Home and work view uses it so the red road lines stay readable over the shading (decision 123) | ColorBrewer PuOr, five classes |
 | `BIVARIATE` | 3 × 3 grid from `#e8e8e8` through teal and purple to `#3b4994` | two shaded layers together | the common teal and purple bivariate scheme (not a brand color) |
 | `SYMBOLS` | `#B82415 #205D7B #B56D00 #47560F #2A2E2E` | the color of a layer of sized symbols; decreases in a symbol layer of changes | the 700 and 800 steps of red, blue, yellow and green, and charcoal |
 | `LINES` | `#2A2E2E #205D7B #B82415 #79901E #B56D00 #338CB3 #FF4D38 #A6BF33` | chart lines (the first is Puerto Rico) | charcoal and the 600 to 700 steps of the four hues, then the base colors |
@@ -48,6 +49,7 @@ python docs/analysis/palettes-2026-10/colour_vision.py        # prints the table
 | ramp red | 9.9 | 8.0 | 8.2 | 9.9 | classes 2 and 3 |
 | ramp gray | **1.5** | **1.5** | **1.5** | **1.5** | lightest class against the no-value gray |
 | diverging | 20.0 | 16.2 | 19.5 | 24.2 | classes 3 and 4 |
+| diverging purple-orange | 23.0 | 21.7 | 15.8 | 17.1 | classes 4 and 5 |
 | bivariate grid | 10.9 | **3.5** | 7.7 | 11.5 | cells `[0][1]` and `[0][2]` |
 | symbols | 20.5 | **3.4** | 10.5 | 12.1 | blue `#205D7B` and charcoal `#2A2E2E` |
 | lines | 14.4 | 7.6 | **2.9** | 13.2 | green `#79901E` and the lighter green `#A6BF33` |
@@ -57,7 +59,7 @@ Bold: under 5. The full list of pairs is in `colour_vision.json`.
 ## Findings, and what each would take to fix
 
 1. **The gray ramp's lightest class cannot be told from "no value" (1.5, for everyone).** `#E6E6E6` against `#EDEDED`. A municipality in the lowest gray class looks like one with no data. This is a plain-vision problem and the strongest finding. Options: start the gray ramp darker (for example `#D4D4D4`), or draw "no value" differently (white with a pattern, or a mid-gray outline) for every ramp. The other ramps keep at least 4.4 from the no-value gray.
-2. **Bivariate grid under protanopia (3.5 to 4.6 in three pairs).** The steps along the first layer's axis run together in the left and middle columns when red is missing, so the cell color no longer says "low" or "medium" for that layer. The legend still names the cut-offs of each axis, and a hatching or a click shows the values, but the colors alone are weak. Option: a bivariate scheme designed for color-vision deficiency (blue and orange rather than teal and purple), tested with the same script.
+2. **Bivariate grid under protanopia (3.5 to 4.6 in three pairs).** The steps along the first layer's axis run together in the left and middle columns when red is missing, so the cell color no longer says "low" or "medium" for that layer. The legend names the limits of each axis, writes each color's group in words with its count of municipalities, and a color can be chosen to light its municipalities on the map (decision 123), but the colors alone are weak. Option: a bivariate scheme designed for color-vision deficiency (blue and orange rather than teal and purple), tested with the same script.
 3. **Symbols: red and the olive green look alike under protanopia (3.4).** `#B82415` and `#47560F`. Only if two layers of symbols use exactly those two colors, which the default order (red, blue, gold, green) avoids until a fourth symbol layer. Option: swap the fourth default, or show the layer name beside the symbol.
 4. **Lines: two greens-and-gold pairs under deuteranopia (2.9).** `#79901E` and `#B56D00`, the fourth and fifth series of a trend chart or a table chart of the Housing page. Charts name each series in the legend, but with five or more series a person with deuteranopia cannot follow a line to its name. Option: dash patterns or end-of-line labels for series four to eight, or reorder the list so neighbors differ in lightness.
 5. **Ramps green and gold have one weak pair each (4.7 to 4.4)**, between the second and third classes (gold, deuteranopia) or the lightest class and the no-value gray (green, tritanopia). Acceptable for an ordered scale with limits in the legend; noted.

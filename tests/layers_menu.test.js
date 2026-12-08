@@ -139,7 +139,7 @@ test('the data groups are the same, in the same order, in both views; the visito
 
 test('the l= keys of the 2D map are the published ones, and the registry keys match them', () => {
   const app = read('site/js/app.js'), LAYER_KEYS = eval('(' + app.match(/const LAYER_KEYS = (\{[^}]*\});/)[1] + ')');
-  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'bridges', 'airports', 'ferries', 'evcharge', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer'], 'links to the map keep working');
+  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'shaking', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer'], 'links to the map keep working');
   LY.rows().filter(r => r.key).forEach(r => assert.strictEqual(LAYER_KEYS[r.key], r.id, r.key));
   LY.rows().filter(r => r.views.includes('2d') && /^ly|^walkRings$/.test(r.id)).forEach(r => assert.ok(r.key, `${r.id}: a 2D layer has its l= key`));
 });
@@ -166,7 +166,7 @@ test('"Also show on the map" holds the whole list of the layers the Economy tab 
   const items = [...body.matchAll(/\['(\w+)', (?:T\('([^']+)'\)|'([^']+)')\]/g)].map(m => [m[1], m[2] || m[3]]);
   const set = eco.slice(eco.indexOf('function ecSetContext'), eco.indexOf('function ecContextSync')), sets = [...set.matchAll(/\[('ly\w+'(?:, 'ly\w+')*)\]\.forEach/g)].flatMap(m => eval('[' + m[1] + ']'));
   const order = LY.rows().map(r => r.id), byMenu = (ids) => [...ids].sort((a, b) => order.indexOf(a) - order.indexOf(b));
-  assert.deepStrictEqual(items.map(i => i[0]), ['lyMuni', 'lyBarrios', 'lyProt', 'lyFlood', 'lyRoutes', 'lyStops', 'lyPlaces'], 'the whole list');   // 2026-11-25: the Land Use Plan is in Map layers only
+  assert.deepStrictEqual(items.map(i => i[0]), ['lyMuni', 'lyBarrios', 'lyProt', 'lyFlood', 'lyRoutes', 'lyCommute', 'lyStops', 'lyPlaces'], 'the whole list');   // 2026-11-25: the Land Use Plan is in Map layers only; 2026-12: workers on the roads (Home and work)
   assert.deepStrictEqual(items.map(i => i[0]), byMenu(items.map(i => i[0])), 'in the menu\'s order');
   items.filter(([id]) => id !== 'lyMuni').forEach(([id]) => assert.ok(sets.includes(id), `${id}: the tab sets it from the chat too (ecSetContext)`));
   items.forEach(([id, name]) => assert.strictEqual(name, LY.rows().find(r => r.id === id).en, `${id}: the menu's name`));

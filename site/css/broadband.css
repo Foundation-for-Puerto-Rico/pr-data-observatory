@@ -22,3 +22,23 @@
 .bb-fs legend { font-weight:600; margin-right:8px; float:left; }
 .bb-radio { font-size:14px; }
 @media (max-width: 600px) { .bb-v { font-size:20px; } }
+/* Out of every 100 locations (js/core/units.js; decision 124, step 1): solid unserved, tinted underserved, hollow served, so the parts read without color. */
+.bb-units { margin:4px 0 12px; }
+.bb-units .bb-h3 { margin-top:0; }
+.bb-two { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 20px; }
+.bb-u { margin:0; flex:1 1 110px; max-width:210px; }
+.bb-u figcaption { font-size:13px; color:var(--color-text-muted); margin-bottom:6px; }
+.bb-u figcaption b { display:block; font-size:15px; color:var(--color-text); }
+.units { display:block; width:100%; height:auto; }
+.units use { stroke-width:.9; }
+.units .u-r { fill:none; stroke:#8a8c8c; stroke:color-mix(in srgb, var(--color-text) 55%, var(--color-surface)); }
+.bb-u .u-1 { fill:#8a2312; stroke:#8a2312; }
+.bb-u .u-2 { fill:#f4b9a7; stroke:#c4452c; }
+.bb-ukey { display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 0; font-size:12.5px; color:var(--color-text-muted); }
+.bb-ukey i { display:inline-block; width:11px; height:11px; margin-right:6px; vertical-align:-1px; border-radius:2px; border:1.5px solid; box-sizing:border-box; }
+.bb-ukey .u-k1 { background:#8a2312; border-color:#8a2312; }
+.bb-ukey .u-k2 { background:#f4b9a7; border-color:#c4452c; }
+.bb-ukey .u-kr { background:none; border-color:#8a8c8c; border-color:color-mix(in srgb, var(--color-text) 55%, var(--color-surface)); }
+/* Dark theme: the darkest red would be under 2:1 on the card; a light coral for unserved and its outline on underserved keep 3:1 or more. */
+html[data-theme=dark] .bb-u .u-1, html[data-theme=dark] .bb-ukey .u-k1 { fill:#e57f63; stroke:#e57f63; background:#e57f63; border-color:#e57f63; }
+html[data-theme=dark] .bb-u .u-2, html[data-theme=dark] .bb-ukey .u-k2 { fill:#6b2a1c; stroke:#e57f63; background:#6b2a1c; border-color:#e57f63; }

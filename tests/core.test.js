@@ -286,6 +286,61 @@ test('legend: a view in which every area has the same value says so (review find
   assert.strictEqual(biv.length, 1, 'two datasets together: only the flat one is warned');
   assert.ok(biv[0].includes(X.V.population.label), 'and named');
 });
+test('two datasets shaded together cut their groups from the year shown, unless chosen (review of the two-dataset views, 2026-12-06)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []); A.id = 1;
+  X.gridClasses([A]); assert.strictEqual(A.fixed, true, 'one shaded dataset: classes of every year, as before');
+  const B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); B.id = 2;
+  X.gridClasses([A, B]); assert.ok(!A.fixed && !B.fixed, 'two together: the year shown');
+  X.gridClasses([A]); assert.strictEqual(A.fixed, true, 'alone again: back to every year');
+  const C = X.makeLayer('laus_unemp_rate', 'fill', { fixed: true }, [A]); X.gridClasses([A, C]);
+  assert.ok(!A.fixed && C.fixed, 'a layer whose "Same classes in every year" was chosen keeps it');
+  const fromLink = (str) => X.decode(str).reduce((ls, d) => [...ls, X.makeLayer(d.key, d.mode, d.opts, ls)], []);
+  const [P, Q] = fromLink('poverty_pct.f,laus_unemp_rate.f'); X.gridClasses([P, Q]);
+  assert.ok(!P.fixed && !Q.fixed, 'a short link, as the gallery writes, does not choose');
+  const [R, S] = fromLink('poverty_pct.f.value.blue.q.1.1.0.85.0,laus_unemp_rate.f.value.green.q.1.1.0.85.0'); X.gridClasses([R, S]);
+  assert.ok(R.fixed && S.fixed, 'a link that names it keeps what its sender saw');
+  const H = X.makeLayer('heat_lst_med', 'fill', {}, []), N = X.makeLayer('night_lst_med', 'fill', {}, [H]);
+  if (H && N && !H.error && !N.error) assert.ok(stackLegend.bivWords(X, H, N, 2, 0).length < 60, 'a long name gets a short one in the corners');
+});
+test('legend: two datasets together say in words what each color holds, count its municipalities and name the chosen ones (decision 123)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); A.id = 1; B.id = 2;
+  let ev = X.evaluate([A, B]);
+  const html = stackLegend.blocks(X, [A, B], ev, false).join(''), cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]);
+  const btn = [...html.matchAll(/data-ecbiv="(\d),(\d)"[^>]*>(\d+)<\/button>/g)];
+  assert.strictEqual(btn.length, 9, 'nine colors, each a button');
+  for (const m of btn) assert.strictEqual(+m[3], cells.filter(x => x && x[0] === +m[1] && x[1] === +m[2]).length, `color ${m[1]},${m[2]}: its count`);
+  assert.strictEqual(btn.reduce((t, m) => t + +m[3], 0), cells.filter(Boolean).length, 'the counts add up to the places with both values');
+  assert.deepStrictEqual(btn.map(m => m[1] + m[2]), ['20', '21', '22', '10', '11', '12', '00', '01', '02'], 'read upward and to the right');
+  assert.ok(!/tercile/i.test(html), 'no jargon in the legend');
+  assert.ok(html.includes('High in both') && html.includes('Low in both'), 'the corners in words');
+  assert.ok(html.includes('High in unemployment rate, low in poverty'), 'a name inside a sentence: no closing remark in parentheses, a small first letter, or the short name of a long one');
+  assert.ok(html.includes('<b>high</b><br>above ') && html.includes('<b>low</b><br>up to '), 'the low and high marks give their limits');
+  assert.ok(A.fixed && html.includes('The limits come from all years together'), 'classes held across years: the groups are not said to be thirds');
+  A.fixed = B.fixed = false; ev = X.evaluate([A, B]);
+  assert.ok(stackLegend.blocks(X, [A, B], ev, false).join('').includes('about the same number of municipalities'), 'classes of the year shown: about a third in each group');
+  const c2 = stackLegend.bivCells(X, A, B, ev[1], ev[2]), col = (c) => c2.filter(x => x && x[1] === c).length;
+  assert.ok([0, 1, 2].every(c => Math.abs(col(c) - c2.filter(Boolean).length / 3) <= 2), 'and so it is, along each dataset');
+  const pick = c2.findIndex(Boolean), [r, c] = c2[pick], chosen = stackLegend.blocks(X, [A, B], ev, false, { biv: `${r},${c}` }).join('');
+  const names = c2.map((x, i) => x && x[0] === r && x[1] === c ? X.geo.names[i] : null).filter(Boolean);
+  assert.strictEqual((chosen.match(/aria-pressed="true"/g) || []).length, 1, 'one color chosen');
+  assert.ok(chosen.includes(`${stackLegend.placesLabel(names.length)} · ${names.join(', ')}`), 'its municipalities named');
+  assert.ok(chosen.includes('data-ecbiv="">Show all</button>'), 'and a way back to all');
+  assert.ok(popup.hover(X, [A, B], ev, pick).includes(`<div class="eh-biv"><span class="sw" style="background:${palettes.BIVARIATE[r][c]}"></span>${stackLegend.bivWords(X, A, B, r, c)}</div>`), 'the hover card gives the color group in words');
+  assert.ok(!popup.hover(X, [A], ev, pick).includes('eh-biv'), 'one shaded layer: no group');
+});
+test('legend: with two blocks or more, each says the mark it explains; a line layer gets its own block (decision 123, step 4)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), S = X.makeLayer('population', 'symbol', {}, [A]); A.id = 1; S.id = 2;
+  const ev = X.evaluate([A, S]), mark = (h) => (h.match(/^<div class="el-block"><div class="el-ch">([^<]*)<\/div>/) || [])[1];
+  assert.strictEqual(mark(stackLegend.blocks(X, [A], X.evaluate([A]), false)[0]), undefined, 'one block: no mark');
+  const two = stackLegend.blocks(X, [A, S], ev, false);
+  assert.deepStrictEqual(two.map(mark), ['Color', 'Circles, hollow'], 'shading, then circles drawn hollow over it');
+  assert.deepStrictEqual(stackLegend.blocks(X, [S], X.evaluate([S]), false).map(mark), [undefined]);
+  const line = stackLegend.lines('Workers on the roads', [{ color: '#d7301f', width: 2, label: 'a few' }, { color: '#7f0000', width: 7, label: 'many' }], 'A note');
+  const three = stackLegend.blocks(X, [A, S], ev, false, { lines: [line] });
+  assert.deepStrictEqual(three.map(mark), ['Color', 'Circles, hollow', 'Lines'], 'three layers, one legend');
+  assert.ok(three[2].includes('border-top:7px solid #7f0000') && three[2].includes('A note'), 'the line block draws its widths and colors');
+  assert.deepStrictEqual(stackLegend.blocks(X, [], {}, false, { lines: [line] }).map(mark), [undefined], 'a line layer alone: no mark');
+});
 test('pop-up: a rank beside a margin of error gives the ranks the place could hold (review finding, 2026-11-05)', () => {
   const X = realEngine(), L = { ...X.makeLayer('poverty_pct', 'fill'), id: 'p' }, ev = X.evaluate([L]).p, i = X.geo.names.indexOf('Orocovis');
   const r = core('popup').value(X, L, ev, i).rank, m = /^#(\d+) of (\d+), could be (\d+)–(\d+)$/.exec(r);
@@ -1048,7 +1103,7 @@ test('the Economy tab and the area profiles load the datasets of js/core/dataset
   assert.match(src('profile.js'), /Core\.datasets\.fetchFiles\(getJson, FIRST\)/, 'the profile fetches the files of its first field first (tests/profile_first.test.js)');
   assert.match(src('profile.js'), /Core\.datasets\.apply\(X, \{ \.\.\.P\.docs, \.\.\.rest\.docs \}, P\.muni, P\.year\)/, 'then every file, in the order of datasets.js');
   const ds = src('core/datasets.js'), applyBody = ds.slice(ds.indexOf('function apply('), ds.indexOf('async function load('));
-  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
+  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
   for (const f of datasets.FILES) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'data', f.file)), f.file);
 });
 test('dictionary: the numbers it gives for the Economy tab (datasets, yearly series, one-year datasets, groups, margins of error) are the tab\'s', () => {
@@ -1285,6 +1340,28 @@ test('election turnout: four series by municipio for three elections, the rate i
   }
   assert.ok(!JSON.stringify(doc).match(/PNP|PPD|PIP|candidat|partido|party\b/i) || /party or candidate/.test(JSON.stringify(doc)), 'no party or candidate figure');
   assert.strictEqual(X.V.ballots_per_adult_pct.dictId, 'turnout.ballots_per_adult_pct');
+});
+test('overdose and alcohol-induced deaths: a count and a rate for each, no count under 10, no rate from fewer than 20 deaths', { skip: !haveData('substance_deaths_series.json') }, () => {
+  const X = realEngine(), doc = readData('substance_deaths_series.json'), y = doc.notes.label;
+  adapters.seriesFile(X, doc, { dict: 'substance_deaths.', group: '' });
+  assert.strictEqual(doc.vars.length, 4);
+  for (const v of doc.vars) for (const x of v.years[y]) assert.ok(x == null || x >= (v.type === 'count' ? doc.notes.floor : 0), v.key);
+  assert.strictEqual(normalize.defaultNorm(X.V.deaths_overdose_rate, 'fill'), 'value', 'a rate is shaded as it is');
+  const pr = (k) => X.series({ key: k }, y).values.slice(-1)[0];
+  assert.strictEqual(pr('deaths_overdose'), doc.notes.island.overdose.deaths);
+  assert.strictEqual(pr('deaths_alcohol'), doc.notes.island.alcohol.deaths);
+  assert.strictEqual(X.V.deaths_alcohol_rate.dictId, 'substance_deaths.deaths_alcohol_rate');
+});
+test('opioid prescribing in Medicare Part D: three series a year since 2013, Puerto Rico is CMS\'s state row, a figure CMS left out stays empty', { skip: !haveData('opioid_prescribing_series.json') }, () => {
+  const X = realEngine(), doc = readData('opioid_prescribing_series.json'), y = String(doc.years[doc.years.length - 1]);
+  adapters.seriesFile(X, doc, { dict: 'opioid_prescribing.', group: '' });
+  assert.deepStrictEqual(doc.vars.map(v => v.key), ['opioid_rx_rate', 'opioid_rx_long_acting_pct', 'opioid_rx_claims']);
+  assert.strictEqual(normalize.defaultNorm(X.V.opioid_rx_rate, 'fill'), 'value', 'a share is shaded as it is');
+  const pr = (k) => X.series({ key: k }, y).values.slice(-1)[0];
+  assert.strictEqual(pr('opioid_rx_rate'), doc.notes.island[y].rate);
+  assert.strictEqual(pr('opioid_rx_claims'), doc.notes.island[y].opioid_claims);
+  assert.ok(X.series({ key: 'opioid_rx_long_acting_pct' }, y).values.some(v => v == null), 'many municipios have no long-acting figure');
+  assert.strictEqual(X.V.opioid_rx_claims.dictId, 'opioid_prescribing.opioid_rx_claims');
 });
 test('levelTable on the real tract and barrio files: a row for each area, three columns for each window, the marks as the rule gives them', { skip: !haveData('population_series.json', 'acs_tract.json', 'acs_barrio.json') }, () => {
   const X = realEngine(); adapters.seriesFile(X, readData('population_series.json'), { dict: 'population.', group: 'Population · ' });

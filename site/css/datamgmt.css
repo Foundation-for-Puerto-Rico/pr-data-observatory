@@ -89,8 +89,31 @@ table.dm-wh td.rule { max-width: 520px; line-height: 1.5; }
   .filters select { max-width: 100%; }
   .dm-seg button { padding: 6px 10px; }
 }
+/* Data checks (datachecks.js) */
+.dc-status { margin: 0 0 12px; font-weight: 500; }
+#checks h3 { margin: 22px 0 8px; font-size: 16px; }
+table.dc-tbl { min-width: 760px; }
+table.dc-tbl td { line-height: 1.5; vertical-align: top; }
+table.dc-tbl tbody th[scope=row] { background: var(--color-surface); min-width: 170px; max-width: 230px; white-space: normal; vertical-align: top; }
+table.dc-tbl small { color: var(--color-text-muted); }
+table.dc-tbl td.dc-res { white-space: nowrap; }
+table.dc-flags { min-width: 1120px; }
+table.dc-flags td { max-width: 360px; }
+table.dc-facts { min-width: 1080px; }
+table.dc-spot { min-width: 900px; }
+table.dc-corr { min-width: 1000px; }
+table.dc-corr td { max-width: 320px; }
+#dcReport .report-link, #dcReport .dc-reports { margin-right: 16px; white-space: nowrap; }
+table.dc-facts td { max-width: 340px; }
+table.dc-flags td.dc-yrs { min-width: 110px; max-width: 190px; }   /* long runs of years wrap */
 @media print {
   .dm-seg, .dm-tip, .dm-toc { display: none !important; }
   .dm { padding-top: 0; }
   .dm-wrap { overflow: visible; box-shadow: none; }
 }
+/* Facts by topic (decision 122, step 4): the count by topic, the series no publisher states, and the list of every fact, opened on request */
+table.dc-topics { min-width: 640px; }
+table.dc-facts tr.dc-group th { background: var(--color-surface); border-top: 2px solid var(--color-border); font-weight: 700; text-align: left; }
+.dc-nofig { margin: 8px 0; font-size: 14px; line-height: 1.5; max-width: 80ch; }
+details.dc-more { margin: 12px 0 4px; }
+details.dc-more > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }

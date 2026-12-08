@@ -6,6 +6,7 @@ body.research.embed .page { padding-top: 16px; }
 body.research .block, body.research .hero { scroll-margin-top: calc(var(--topbar-height) + 50px); }
 html:has(body.research) { scroll-padding-top: calc(var(--topbar-height) + 50px); }
 .ra-chart { --grid:#e4e7ec; --ink:#1d2433; --muted:#5b6475; --surface:#fff; }
+html[data-theme=dark] .ra-chart { --grid:var(--ws-line-2); --ink:var(--ws-ink); --muted:var(--ws-n-muted); --surface:var(--color-surface); }   /* the charts' words and halos follow the theme */
 .ra-chart svg text { font-family:inherit; }
 .ra-chart .tick { font-size:12px; fill:var(--muted); }
 .ra-chart .axis { font-size:12.5px; fill:var(--muted); }
@@ -52,3 +53,7 @@ table.rc.compact .rc-group { display:none; }
 .rc-detail dt { font-size:12px; color:var(--ws-n-muted); text-transform:uppercase; letter-spacing:.03em; }
 .rc-detail dd { margin:2px 0 0; font-size:14px; }
 .note + .ra-p { margin-top:18px; }
+/* the scatter of every route (decision 124, step 2) */
+.ra-chart .med { stroke:var(--muted); stroke-dasharray:4 4; }
+.ra-chart circle.dot { fill:#338CB3; fill-opacity:.75; stroke:#205D7B; stroke-width:.8; }
+.ra-chart .corner { font-size:12px; font-weight:600; fill:var(--muted); paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round; pointer-events:none; }

@@ -95,5 +95,5 @@
     return out.sort((p, q) => p.d - q.d || p.i - q.i).slice(0, k);
   }
 
-  return { finite, ascending, median, pearson, rank, rankRange, rankRanges, rangeAt, percentiles, pool, ranks, correlation, matrix, zscores, peers };
+  return { finite, ascending, median, pearson, rank, rankRange, rankRanges, rangeAt, percentiles, pool, ranks, correlation, matrix, zscores, peers, prng };
 });

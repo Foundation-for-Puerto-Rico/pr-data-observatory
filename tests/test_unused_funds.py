@@ -1,6 +1,7 @@
 """Federal grants that ended with an unpaid balance (unused_funds.json, unused_funds.py, HANDOFF decision 110, step 1): the rule for "ended" and for
 "keeps a balance", the programs kept apart, no recipient in the file, sums that agree with each other, and a page whose figures are the file's.
 The rebuild from the cache is compared with the published file when the cache is present."""
+import html
 import json
 import re
 import sys
@@ -184,6 +185,124 @@ class Page(unittest.TestCase):
         for k, v in es.items():
             if k != "_about":
                 self.assertTrue(v and v != k or k in ("Medicaid",), k[:60])
+
+
+@unittest.skipUnless(OUT.exists() and PAGE.exists(), "the page is not built")
+class Pictures(unittest.TestCase):
+    """The page's first pictures (decision 124, step 3), drawn by make_page.py with no script: the agency blocks of section 1 and the program circles with
+    named corners of section 2. Their figures are recomputed here from unused_funds.json."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(OUT.read_text(encoding="utf-8"))
+        cls.html = PAGE.read_text(encoding="utf-8")
+        cls.es = json.loads((ROOT / "i18n_src" / "es" / "unused_funds.json").read_text(encoding="utf-8"))
+        cls.tree = re.search(r'<div class="uf-tree" id="ufTree">(.*?)</div></div>\s*</figure>', cls.html, re.S).group(1)
+        cls.svg = re.search(r'<svg class="uf-bubbles" id="ufBubbles"(.*?)</svg>', cls.html, re.S).group(1)
+
+    def test_the_blocks_are_in_proportion_to_the_dollars_and_fill_the_box(self):
+        tiles = [(*map(float, m.group(1, 2, 3, 4)), int(m.group(5)), int(m.group(6)), float(m.group(7))) for m in re.finditer(
+            r'<div class="uf-tile" style="left:([\d.]+)%;top:([\d.]+)%;width:([\d.]+)%;height:([\d.]+)%" data-o="(\d+)" data-u="(\d+)"><span class="uf-np" style="height:([\d.]+)%">', self.tree)]
+        t = self.d["totals"]
+        self.assertGreaterEqual(len(tiles), 3)
+        self.assertEqual(sum(x[4] for x in tiles), sum(r[2] for r in self.d["agencies"]))
+        self.assertEqual(sum(x[5] for x in tiles), sum(r[3] for r in self.d["agencies"]))
+        self.assertLessEqual(abs(sum(x[4] for x in tiles) - t["with_balance_obligated"]), len(self.d["agencies"]))
+        self.assertAlmostEqual(sum(w * h for _, _, w, h, *_ in tiles), 100 * 100, delta=5)   # the blocks fill the box
+        for x, y, w, h, o, u, np in tiles:
+            self.assertAlmostEqual(w * h / 10000, o / t["with_balance_obligated"], delta=0.002)   # area = share of the dollars obligated
+            self.assertAlmostEqual(np, 100 * u / o, delta=0.01)                                  # the foot's height = the share not paid out, so its area is the dollars
+            self.assertTrue(-0.01 <= x and x + w <= 100.01 and -0.01 <= y and y + h <= 100.01)
+        for i, a in enumerate(tiles):   # no two blocks overlap
+            for b in tiles[i + 1:]:
+                ox = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+                oy = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+                self.assertFalse(ox > 0.02 and oy > 0.02, (a, b))
+
+    def test_the_small_agencies_share_one_block_and_the_table_gives_each(self):
+        tot = sum(r[2] for r in self.d["agencies"])
+        small = [r for r in self.d["agencies"] if r[2] < 0.03 * tot]
+        self.assertEqual(self.tree.count('class="uf-tile"'), len(self.d["agencies"]) - len(small) + (1 if small else 0))
+        if small:
+            self.assertIn(f'<span>Other federal agencies</span> <span data-t="skip">({len(small)})</span>', self.tree)
+        self.assertIn(f"The {len(small)} agencies with less than 3% of the dollars are together in one block", self.html)
+
+    def test_one_circle_per_program_and_area_in_proportion_to_the_dollars_not_paid_out(self):
+        L = self.d["listings"]
+        dots = [(float(m.group(1)), float(m.group(2)), float(m.group(3)), int(m.group(4)), int(m.group(5)), m.group(6)) for m in re.finditer(
+            r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" class="uf-dot" data-n="(\d+)" data-u="(\d+)"><title data-t="skip">([^<]*)</title></circle>', self.svg)]
+        self.assertEqual(len(dots), len({(r[4], r[5]) for r in L}))   # programs with the same two values share one circle
+        self.assertEqual(sum(x[3] for x in dots), len(L))
+        self.assertEqual(sum(x[4] for x in dots), sum(r[5] for r in L))
+        titles = " ; ".join(x[5] for x in dots)
+        for r in L:
+            self.assertIn(f"{r[0]} ", titles)
+        umax = max(x[4] for x in dots)
+        for cx, cy, r, n, u, _ in dots:
+            self.assertAlmostEqual(r, max(2.5, 24 * (u / umax) ** 0.5), delta=0.06)
+        small = sum(1 for x in dots if x[4] < umax * (2.5 / 24) ** 2)
+        self.assertIn(f"The {small} programs with less than", self.html)
+
+    def test_the_circles_are_placed_by_the_order_of_the_amount_and_by_the_share(self):
+        L = self.d["listings"]
+        pos = {}
+        for m in re.finditer(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" class="uf-dot" data-n="\d+" data-u="\d+"><title data-t="skip">([0-9.]+) ', self.svg):
+            pos[m.group(3)] = (float(m.group(1)), float(m.group(2)))
+        by_o = sorted((r[4], pos[r[0]][0]) for r in L if r[0] in pos)
+        self.assertTrue(all(a[1] <= b[1] + 0.05 for a, b in zip(by_o, by_o[1:])), "across = in order of the amount obligated")
+        by_s = sorted((r[5] / r[4], -pos[r[0]][1]) for r in L if r[0] in pos)
+        self.assertTrue(all(a[1] <= b[1] + 0.05 for a, b in zip(by_s, by_s[1:])), "up = the share not paid out")
+        ticks = re.findall(r'class="tick" data-t="skip">(\$[^<]+)</text>', self.svg)
+        o = sorted(r[4] for r in L)
+        med = (o[(len(o) - 1) // 2] + o[len(o) // 2]) / 2
+        money = lambda v: f"${v:,.0f}" if v < 1e6 else f"${v / 1e6:,.1f} M"
+        self.assertEqual(ticks, [money(o[0]), money(med), money(o[-1])])   # the lowest, the median and the highest
+
+    def test_the_corners_count_the_programs_on_each_side_of_the_medians(self):
+        L = self.d["listings"]
+        o, sh = [r[4] for r in L], [r[5] / r[4] for r in L]
+        med = lambda v: (sorted(v)[(len(v) - 1) // 2] + sorted(v)[len(v) // 2]) / 2
+        mo, ms = med(o), med(sh)
+        got = dict(re.findall(r'class="corner">([^<]+?) <tspan data-t="skip">(\d+)</tspan>', self.svg))
+        want = {
+            "Less obligated, larger share not paid out:": sum(1 for a, b in zip(o, sh) if a <= mo and b > ms),
+            "More obligated, larger share not paid out:": sum(1 for a, b in zip(o, sh) if a > mo and b > ms),
+            "Less obligated, smaller share not paid out:": sum(1 for a, b in zip(o, sh) if a <= mo and b <= ms),
+            "More obligated, smaller share not paid out:": sum(1 for a, b in zip(o, sh) if a > mo and b <= ms)}
+        self.assertEqual({k: int(v) for k, v in got.items()}, want)
+        self.assertEqual(sum(want.values()), len(L))
+        for k in want:
+            self.assertTrue(self.es[k].endswith(":") and "sin desembolsar" in self.es[k], k)
+
+    def test_the_words_of_the_pictures(self):
+        # a balance not paid out is not money returned, unused, lost or at risk (decision 111, rule UF0 of the review): not in English, not in Spanish
+        figs = re.findall(r'<p class="pm-p">[^\n]*</p>\n    <figure class="card pm-chart uf-fig">.*?</figure>', self.html, re.S)
+        self.assertEqual(len(figs), 2)
+        text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<title data-t=\"skip\">[^<]*</title>", "", f))) for f in figs)   # the hover text holds the federal program names, as written
+        es = " ".join(v for k, v in self.es.items() if k != "_about" and " ".join(k.split()) in " ".join(text.split()))
+        self.assertIn("sin desembolsar", es)
+        self.assertNotRegex(text, r"(?i)\breturned\b|\bunused\b|\bat risk\b|\blost\b|\bwasted\b|\bleft over\b|\bsurplus\b")
+        self.assertNotRegex(es, r"(?i)devuelt|sin usar|en riesgo|perdid|desperdici|sobrante")
+        self.assertIn("Inspired by The Billion Dollar Gram", (ROOT / "docs" / "analysis" / "unused-funds-2026-11" / "make_page.py").read_text(encoding="utf-8"))
+
+    def test_the_spanish_of_sections_5_to_10_loads_after_the_first_screen(self):
+        late = ["taken", "findings", "rebuilt", "limits", "method", "sources"]
+        for sec in late:
+            self.assertIn(f'<section class="block" id="{sec}" data-t-wait>', self.html)
+        for sec in ("now", "agencies", "programs", "years", "apart"):
+            self.assertNotRegex(self.html, rf'id="{sec}"[^>]*data-t-wait')
+        self.assertIn('<script src="js/unused_funds.js?v=', self.html)
+        self.assertIn("I18N.load('after')", (ROOT / "site" / "js" / "unused_funds.js").read_text(encoding="utf-8"))
+        pages = json.loads((ROOT / "i18n_src" / "pages.json").read_text(encoding="utf-8"))["pages"]["unusedfunds"]
+        self.assertEqual(pages["modules"]["after"]["html"], late)
+        self.assertIn("unused_funds.js", pages["scripts"])
+        route = json.loads((ROOT / "dictionary_src" / "routes.json").read_text(encoding="utf-8"))["routes"]["unusedfunds"]
+        self.assertEqual(route["deferred"], ["i18n/es.unusedfunds.after.js"])
+        self.assertIn(".block[data-t-wait] > * { visibility:hidden; }", (ROOT / "site" / "css" / "unused_funds.css").read_text(encoding="utf-8"))
+        first, after = ((ROOT / "site" / "i18n" / f"es.unusedfunds{x}.js").read_text(encoding="utf-8") for x in ("", ".after"))
+        self.assertIn("Sources and licenses", after)       # a heading of section 10
+        self.assertNotIn('"Sources and licenses"', first)
+        self.assertIn("Not paid out on record", first)     # the pictures' words come with the first screen
 
 
 REBUILT = ROOT / "docs" / "analysis" / "unused-funds-2026-11" / "awards_rebuilt.json"

@@ -326,7 +326,7 @@ class Links(unittest.TestCase):
 
     def test_the_map_and_the_glossary_use_the_link_map(self):
         app = (SITE / "js" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("addJs('js/learn_links.js?v=5')", app)
+        self.assertIn("addJs('js/learn_links.js?v=6')", app)
         self.assertIn('id="helpLearn"', (SITE / "index.html").read_text(encoding="utf-8"))
         self.assertIn("learnLinks().then((L) => {", (SITE / "js" / "maptools.js").read_text(encoding="utf-8"))
         g = (SITE / "js" / "core" / "glossary.js").read_text(encoding="utf-8")

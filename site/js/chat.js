@@ -499,7 +499,10 @@ function chLabelList() {
   const sig = api.datasets().length + '/' + I18N.lang;
   if (sig !== CH_LABEL_SIG) {
     CH_LABEL_SIG = sig; CH_LABEL_LIST = [];
-    for (const d of api.datasets()) if (/^acs_/.test(d.key)) for (const s of new Set([d.label, T(d.label)])) { const full = norm(s); for (const x of new Set([full, full.split(',')[0]])) if (x.length >= 12) CH_LABEL_LIST.push([x, d.key]); }
+    for (const d of api.datasets()) for (const s of new Set([d.label, T(d.label)])) {   // a dataset named in full is that dataset, not the topics its words also name ("federal money spent by the municipio government" is not federal awards and government jobs)
+      const full = norm(s), acs = /^acs_/.test(d.key);   // other datasets: the whole name only, and only a long one, so a short name never takes an ordinary phrase
+      for (const x of new Set(acs ? [full, full.split(',')[0]] : [full])) if (x.length >= (acs ? 12 : 16)) CH_LABEL_LIST.push([x, d.key]);
+    }
     CH_LABEL_LIST.sort((p, q) => q[0].length - p[0].length);
   }
   return CH_LABEL_LIST;
@@ -560,7 +563,7 @@ function chAskPhrases(w) {
 }
 function chConcepts(n) {
   let w = n; const hits = [];
-  for (const [lab, key] of chLabelList()) { const i = w.indexOf(lab); if (i < 0 || /[a-z0-9]/.test(w[i - 1] || ' ') || /[a-z0-9]/.test(w[i + lab.length] || ' ')) continue; hits.push({ key, pos: i, end: i + lab.length }); w = w.slice(0, i) + ' '.repeat(lab.length) + w.slice(i + lab.length); }
+  for (const [lab, key] of chLabelList()) { const i = w.indexOf(lab); if (i < 0 || /[a-z0-9]/.test(w[i - 1] || ' ') || /[a-z0-9]/.test(w[i + lab.length] || ' ')) continue; hits.push({ key, pos: i, end: i + lab.length, named: true }); w = w.slice(0, i) + ' '.repeat(lab.length) + w.slice(i + lab.length); }
   { const a = chAskPhrases(w); hits.push(...a.hits); w = a.w; }   // a dataset's own multi-word phrase first (plan item 14)
   for (let [re, val] of CONCEPTS) {
     if ((typeof val === 'string' && (val.startsWith('jobs_naics') || ['tourism_jobs', 'accommodation_jobs', 'food_service_jobs', 'qcew_private_jobs'].includes(val))) || re.source.includes('government')) re = JOBWORDS(re);   // "tourism jobs", "jobs in retail": the word jobs belongs to the industry
@@ -587,7 +590,7 @@ function chConcepts(n) {
     else last.add(t.key);   // the elderly population: both datasets (main had them), the group's own first
   }
   const keys = all.filter(k => !absorbed.has(k));
-  return { keys: keys.sort((a, b) => last.has(a) - last.has(b)), rest: w, dropped, related: qs.relPairs.length > 0, relPairs: qs.relPairs };
+  return { keys: keys.sort((a, b) => last.has(a) - last.has(b)), rest: w, dropped, related: qs.relPairs.length > 0, relPairs: qs.relPairs, named: hits.filter(h => h.named).map(h => [h.pos, h.end]) };
 }
 // the notes under an answer
 const CH_MANY = /\b(most|how many|more(?! than)|cuantos|cuantas|mas(?! (?:alt|baj|elev|grand|peque|buen|mal|cerc|lej)\w*))\b/;   // "where do most veterans live": a count is asked for ("más alto" is not)
@@ -643,9 +646,9 @@ function chIntent(n, st) {
   return 'unknown';
 }
 function chParse(q) {
-  const n = norm(q).replace(/[¿¡]/g, '').replace(/\s+/g, ' '), qq = q.normalize('NFC').trim().replace(/[¿¡]/g, '').replace(/\s+/g, ' '), lang = chLang(q, CH.lastLang || CH.ui), { places, rest: r1 } = chPlaces(n), { keys: k0, rest, dropped, related, relPairs } = chConcepts(r1), api = chApi(), keys = api ? k0.filter(k => api.meta(k)) : k0, years = chYears(n);   // a dataset the page did not load (an optional file failed) is not offered   // Spanish questions open with ¿: the patterns below match the words, so drop the marks
+  const n = norm(q).replace(/[¿¡]/g, '').replace(/\s+/g, ' '), qq = q.normalize('NFC').trim().replace(/[¿¡]/g, '').replace(/\s+/g, ' '), lang = chLang(q, CH.lastLang || CH.ui), { places, rest: r1 } = chPlaces(n), { keys: k0, rest, dropped, related, relPairs, named } = chConcepts(r1), api = chApi(), keys = api ? k0.filter(k => api.meta(k)) : k0, years = chYears(n);   // a dataset the page did not load (an optional file failed) is not offered   // Spanish questions open with ¿: the patterns below match the words, so drop the marks
   const num = n.match(/\btop (\d{1,2})\b|\b(\d{1,2}) (?:highest|lowest|most|least)\b|\blos (\d{1,2})\b/);
-  const st = { q, n, lang, places, keys, years, rest, n_top: num ? Math.min(15, +(num[1] || num[2] || num[3])) : 5, dir: /\b(lowest|least|bottom|fewest|smallest|menor\w*|mas baj\w*|menos|minim\w*)\b/.test(rest) ? 'asc' : 'desc', related, relPairs, dropped: dropped.map(d => ({ key: d.key, text: ((qq.length === n.length ? qq.slice(d.pos, d.end) : d.text) || d.text).trim() })), ctx: [...CH_CONTEXT.filter(([re]) => re.test(n)).map(c => c[1])] };
+  const st = { q, n, lang, places, keys, years, rest, named: named || [], n_top: num ? Math.min(15, +(num[1] || num[2] || num[3])) : 5, dir: /\b(lowest|least|bottom|fewest|smallest|menor\w*|mas baj\w*|menos|minim\w*)\b/.test(rest) ? 'asc' : 'desc', related, relPairs, dropped: dropped.map(d => ({ key: d.key, text: ((qq.length === n.length ? qq.slice(d.pos, d.end) : d.text) || d.text).trim() })), ctx: [...CH_CONTEXT.filter(([re]) => re.test(n)).map(c => c[1])] };
   if (st.keys.some(k => /^(?:transit_stops|pop_walk|pop_served|exp_stop_|exp_walk_)/.test(k)) && !st.ctx.includes('lyStops')) st.ctx.push('lyStops');   // what the stops data count, on the map with them (PR #8)
   if (!st.keys.length && CH.ctx.keys.length && (/\b(it|this|that|them|these|those|esto|eso|ese|esa|esos)\b/.test(n) || /^(where|how|which|donde|como|cual)/.test(n))) { st.keys = CH.ctx.keys.slice(0, 2); st.fromCtx = true; }
   st.intent = chIntent(n, st);
@@ -1048,8 +1051,8 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=17') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=20').catch(() => null) : null]));
-    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=17');
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=19') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=23').catch(() => null) : null]));
+    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=19');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)
     const idx = typeof S !== 'undefined' && S.catalog ? withIndex(S.catalog).catch(() => null) : null;
@@ -1100,14 +1103,14 @@ function chRefine(st, { A, ix }) {
   }
   const api = chApi(), view = chView(), n = st.n, ok = (k) => !!api.meta(k), okLayer = (id) => view === '3d' ? !A.ONLY_2D.has(id) : !A.ONLY_3D.has(id), places0 = st.places.slice(), keys0 = st.keys.slice();
   const u = A.understand(n, ix, { rest: st.rest, places: st.places, explain: true });
-  Object.assign(st, { u, view, layersAsked: [], proxy: [], missing: [], standIn: [], groups: [], alts: [], sens: u.sens.map(s => s.kind), relation: null, topics: [], quals: u.quals || [], layers3d: view === '2d' ? (u.layers3d || []) : [] });
+  Object.assign(st, { u, view, layersAsked: [], proxy: [], missing: [], pages: [], standIn: [], groups: [], alts: [], sens: u.sens.map(s => s.kind), relation: null, topics: [], quals: u.quals || [], layers3d: view === '2d' ? (u.layers3d || []) : [] });
   if (chLang(st.q, 'x') === 'x' && u.vote.es !== u.vote.en) st.lang = u.vote.es > u.vote.en ? 'es' : 'en';   // no word that chLang knows ("vivienda", "transit"): the lexicon's language
   if (!st.places.length && u.places.length) { st.places = [u.places[0].muni]; if (u.places[0].typo) st.fixes = [...(st.fixes || []), [u.places[0].name, u.places[0].muni]]; }   // a misspelt municipio is said, as a corrected topic is ("Leí «toa vaja» como «Toa Baja»")
   const pt = u.places.find(p => p.lat != null); if (pt && st.places[0] === pt.muni) st.zoom = { lat: pt.lat, lon: pt.lon, z: 14, name: pt.name, muni: pt.muni };
   for (const [re, names, say] of CH_NOT_PLACE) if (re.test(n) && st.places.some(p => names.includes(p))) { st.places = st.places.filter(p => !names.includes(p)); st.zoom = null; (st.placeNotes = st.placeNotes || []).push(say); }
   const bar = st.barPre || (!st.sens.length ? chBarrioFind(st, u, ix) : null);   // a barrio named on its own ("pobreza en Guayabal"), or with its municipio ("Pueblo, Juana Díaz")
   if (bar) { st.barrio = bar; if (bar.rows.length === 1) { const r = bar.rows[0]; st.places = [r.muni]; st.zoom = { lat: r.lat, lon: r.lng, z: 13, name: r.name, muni: r.muni, barrio: true }; } }
-  if (st.sens.includes('crisis')) { st.intent = 'crisis'; st.keys = []; st.ctx = []; return st; }   // suicide, self-harm, overdose deaths: no stand-in, no ranking, the crisis line
+  if (st.sens.includes('crisis')) { st.intent = 'crisis'; st.keys = []; st.ctx = []; return st; }   // suicide, self-harm, someone overdosing: no stand-in, no ranking, the crisis line
   if (st.sens.includes('officials')) { st.officials = true; if (st.places.length) { st.intent = 'muni'; st.keys = []; return st; } st.intent = 'sensitive'; st.keys = []; st.ctx = []; return st; }   // the observatory does not rate officials; a municipio's data as context
   if (st.sens.some(k => A.PRIVATE.has(k))) {   // never a point, an address, a name or a person: the answer says why; a count by area follows when there is one
     st.intent = 'sensitive'; st.keys = chSensKeys(st, A).filter(ok); st.ctx = [];
@@ -1116,7 +1119,7 @@ function chRefine(st, { A, ix }) {
   }
   if (CH_OFF_ALL.test(n)) { st.intent = 'clear'; st.keys = []; return st; }   // "quita todas las capas", "turn off all layers"
   if (u.time.since) st.since = u.time.since; if (u.time.until) st.until = u.time.until;
-  for (const h of u.layers) if (okLayer(h.id) && !st.layersAsked.includes(h.id)) st.layersAsked.push(h.id);
+  for (const h of u.layers) if (okLayer(h.id) && !st.layersAsked.includes(h.id) && !(st.named || []).some(([a, b]) => h.a >= a && h.b <= b)) st.layersAsked.push(h.id);   // words inside a dataset named in full are that name ("gobierno municipal" in "Fondos federales gastados por el gobierno municipal" is not the city halls)
   if (u.explain && (u.explain.glossary || u.explain.layer) && !st.places.length) { st.intent = 'explain'; st.explain = u.explain; return st; }
   if (u.explain && u.explain.strong && st.keys.length) st.intent = 'sources';
   if (u.fresh && st.keys.length) st.intent = 'sources';
@@ -1145,6 +1148,7 @@ function chRefine(st, { A, ix }) {
       if (gone.length && JSON.stringify(gone) === JSON.stringify(alone(h)) && !gone.some(k => c.data.includes(k))) { st.keys = st.keys.map(k => gone.includes(k) ? (k === gone[0] ? own[0] : null) : k).filter(Boolean); st.alts.push(...gone); }
     }
     if (h.covered && h.words.length >= 2) { const al = alone(h); if (al.some(k => c.data.includes(k))) { const stray = al.filter(k => !c.data.includes(k)); if (stray.length) { st.keys = st.keys.filter(k => !stray.includes(k)); st.alts.push(...stray); } } }   // "hogares sin carro": the no-vehicle households, not the households the rules read beside them
+    if (h.covered && c.page && !c.proxy && !c.missing && st.keys.some(k => c.data.includes(k)) && !st.pages.includes(c)) st.pages.push(c);   // a rule read the words for one of the concept's own datasets: its page still comes as a button (decision 125 step 5)
     if (h.covered) { if (c.missing && st.keys.length) st.standIn.push({ c, words: n.slice(h.a, h.b) }); if (rules.some(r => r.a === h.a && r.b === h.b)) { if (c.proxy) st.proxy.push(c); st.alts.push(...own); } continue; }   // "apagones": a rule's dataset (generating capacity) stands in for what the observatory does not have   // a rule took exactly its words: the concept labels the answer and offers its other datasets
     topics.push({ a: h.a, b: h.b, c, data: c.data.filter(ok), layers: c.layers.filter(okLayer), superseding: !!h.superseding });
   }
@@ -1174,6 +1178,7 @@ function chRefine(st, { A, ix }) {
   const otherData = (t) => st.keys.length > 0 || dataTopics.some(x => x !== t);
   for (const t of used) {
     if (t.c && t.c.proxy && !st.proxy.includes(t.c)) st.proxy.push(t.c);
+    if (t.c && t.c.page && !t.c.proxy && !t.c.missing && t.data.length && !st.pages.includes(t.c)) st.pages.push(t.c);   // data the observatory holds, with the page that explains it (overdose deaths: decision 125 step 5)
     if (t.c && t.c.missing && !t.data.length) {   // a topic the observatory lacks: said, or, beside a topic that is a word of its phrase ("apagones de luz", "hoyos en las carreteras"), that topic's dataset stands in for it
       const host = used.find(x => x !== t && x.data.length && !A.coordinated(n, t, x, u.relate));
       if (host) st.standIn.push({ c: t.c, words: n.slice(t.a, t.b) }); else st.missing.push(t.c);
@@ -1304,6 +1309,7 @@ function chDecorate(out, st) {
   if (st.intent !== 'nodata') miss.forEach(c => notes.push(esc(c.missing[es ? 'es' : 'en'].replace(/^./, x => x.toUpperCase())) + '.'));
   if (prox.length || miss.length) { chAddWish(st.q); if (st.intent !== 'nodata') notes.push(esc(chTx(st.lang).noted)); }
   (st.sens || []).filter(k => A && A.SENS_TEXT[k] && st.intent !== 'sensitive' && st.intent !== 'crisis' && k !== 'crisis' && k !== 'officials').forEach(k => notes.push(esc(A.SENS_TEXT[k][es ? 'es' : 'en'])));
+  if ((st.sens || []).includes('overdose') && !['sensitive', 'crisis'].includes(st.intent)) notes.push(chPasNote(es).replace(/^<p class="ch-note">|<\/p>$/g, ''));   // the crisis line's source, as in the crisis reply
   if (st.intent === 'show' && st.places.length && st.keys.length) {   // a place named beside the datasets: its values first ("pobreza y escuelas en Ponce")
     const i = api.placeIndex(st.places[0]), vals = st.keys.slice(0, 3).map(k => { const r = chVec(k); return r && i >= 0 ? `${esc(chLabel(k))} ${esc(chCell(k, r.values[i], i, 'value'))}` : null; }).filter(Boolean);
     if (vals.length) out.html = chP(`${B(st.places[0])}: ${vals.join(' · ')}.`) + out.html;
@@ -1326,7 +1332,7 @@ function chDecorate(out, st) {
   if (fresh.length) out.html += fresh.map(x => `<p class="ch-note">${x}</p>`).join('');
   out.actions = out.actions || [];
   if (st.intent !== 'nodata' && !chMapless()) [...new Set(miss.flatMap(c => c.related || []))].forEach(id => out.actions.push({ label: chLayerName(id, st.lang), run: () => chLayersOn([id]) }));   // the nearest layers to what is missing, as buttons
-  [...prox, ...miss].filter(c => c.page && !out.actions.some(x => x.href === c.page.href)).forEach(c => out.actions.push({ href: c.page.href, label: c.page[es ? 'es' : 'en'] }));   // the page that holds the island's figures for what was asked (decision 114)
+  [...prox, ...miss, ...(st.pages || [])].filter(c => c.page && !out.actions.some(x => x.href === c.page.href)).forEach(c => out.actions.push({ href: c.page.href, label: c.page[es ? 'es' : 'en'] }));   // the page that holds the island's figures for what was asked (decision 114)
   if (rel) out.actions.unshift({ label: es ? 'Ver la relación (dispersión)' : 'See the relation (scatter)', run: () => api.show({ layers: rel.map(k => ({ key: k, mode: 'fill', norm: chNormFor(k) })), context: st.ctx, bench: 'scatter' }), primary: true });
   const noMap = (st.sens || []).some(x => ['crisis', 'nearMe', 'nearMeTx'].includes(x.kind || x));   // a crisis or "near me": the reply and its lines, never a map
   if (shown && !noMap && st.view !== '3d' && !out.actions.some(x => /3D/.test(x.label))) out.actions.push({ href: '3d.html' + chSearch() + '#ask=' + encodeURIComponent(String(st.q).slice(0, 400)), label: A ? A.ON3D[es ? 'es' : 'en'] : '3D' });   // the same question on the 3D view (ask3d.js reads #ask=)
@@ -1474,7 +1480,7 @@ Object.assign(Handlers, {
     return { html, actions: [{ label: t.actWorkbench, run: () => api.benchOpen('table') }, { label: t.actSources, run: () => api.info(k) }], follow: es ? [`¿Qué barrios de ${r.muni} tienen más ${chLc(chLabel(k))}?`] : [`Which barrios of ${r.muni} rank highest?`] };
     }
   },
-  async crisis(st) {   // suicide, self-harm, overdose deaths: said plainly, the crisis line, nothing shaded, no ranking, not a data wish; related data only as a labeled chip
+  async crisis(st) {   // suicide, self-harm, someone overdosing: said plainly, the crisis line, nothing shaded, no ranking, not a data wish; related data only as a labeled chip
     const es = st.lang === 'es', A = typeof Ask !== 'undefined' ? Ask : null, api = chApi(), rel = ['hpsa_mh_short', 'bh_mh'].filter(k => api.meta(k));
     let html = chP(esc(A ? A.SENS_TEXT.crisis[es ? 'es' : 'en'] : '')) + chPasNote(es);
     if (rel.length) html += `<p class="ch-note">${esc(es ? 'Datos relacionados con la salud mental, que no responden la pregunta:' : 'Related mental health data, which do not answer the question:')} ${rel.map(k => esc(chLabel(k))).join('; ')}.</p>`;

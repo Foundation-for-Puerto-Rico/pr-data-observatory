@@ -65,6 +65,8 @@
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
+      { id: 'lyQuakes', domain: 'hazards', key: 'quakes', en: 'Earthquakes', es: 'Sismos', src: 'USGS', views: B },
+      { id: 'lyShaking', domain: 'hazards', key: 'shaking', en: 'Shaking of the strongest earthquakes', es: 'Sacudida de los sismos más fuertes', src: 'USGS', views: B },
     ] },
     { id: 'infrastructure', en: 'Infrastructure and mobility', es: 'Infraestructura y movilidad', icon: 'commute', rows: [
       { head: { en: 'Communications', es: 'Comunicaciones' } },
@@ -77,6 +79,7 @@
       { id: 'lyFprRoutes', domain: 'infrastructure.mobility', key: 'fprroutes', en: 'Municipal routes mapped by FPR', es: 'Rutas municipales trazadas por FPR', src: 'FPR', views: B },
       { id: 'lyPublicos', domain: 'infrastructure.mobility', key: 'publicos', en: 'Público routes (2020 list)', es: 'Rutas de públicos (lista de 2020)', src: { en: 'Instituto de Estadísticas, ACT', es: 'Instituto de Estadísticas, ACT' }, views: B },
       { id: 'lyTraffic', domain: 'infrastructure.mobility', key: 'traffic', en: 'Traffic on the main roads', es: 'Tránsito en las carreteras principales', src: 'FHWA HPMS', views: B },
+      { id: 'lyCommute', domain: 'infrastructure.mobility', also: ['population'], key: 'commute', en: 'Workers on the roads (estimate)', es: 'Trabajadores en las carreteras (estimado)', src: 'FPR, Census Bureau', views: B },
       { id: 'lyLinks', domain: 'infrastructure.mobility', also: ['economy'], key: 'links', en: 'Simulated connections between municipios', es: 'Conexiones simuladas entre municipios', src: { en: 'FPR simulation', es: 'Simulación de FPR' }, views: B },
       { id: 'lyBridges', domain: 'infrastructure.mobility', also: ['hazards'], key: 'bridges', en: 'Bridges and tunnels', es: 'Puentes y túneles', src: 'FHWA', views: B },
       { id: 'lyAirports', domain: 'infrastructure.mobility', key: 'airports', en: 'Airports and heliports', es: 'Aeropuertos y helipuertos', src: 'FAA', views: B },

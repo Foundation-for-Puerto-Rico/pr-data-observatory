@@ -562,7 +562,7 @@
   "licence_class": "open",
   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
   "credit": "Source: US Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), retrieved through the BLS Public Data API on 3 October 2026. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
-  "access": "BLS Public Data API, version 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), no key, POST requests for annual averages: municipio series LAUCN72xxx0000000003 (unemployment rate) and LAUCN72xxx0000000006 (labor force), and the Puerto Rico series LASST72. BLS limits the keyless version of the API to 25 queries a day.",
+  "access": "BLS Public Data API, version 2 (https://api.bls.gov/publicAPI/v2/timeseries/data/), no key, POST requests for annual averages: municipio series LAUCN72xxx0000000003 (unemployment rate), LAUCN72xxx0000000004 (unemployed), LAUCN72xxx0000000005 (employed) and LAUCN72xxx0000000006 (labor force), and the same four Puerto Rico series LAUST72 (not seasonally adjusted, like the municipio series). BLS limits the keyless version of the API to 25 queries a day, so a rebuild from an empty cache takes two days; the answers are cached.",
   "cadence": "BLS publishes LAUS every month and an annual average after year end. In the 2026-10 snapshot the observatory holds 2010 to 2025, with no value for 2020 because BLS's file has no annual average for that year. The latest year (2025) is preliminary. The observatory re-reads the series when FPR rebuilds the data (a new snapshot).",
   "used_for": "Unemployment rate, labor force, employed and unemployed residents by municipality and year (economy_series.json). Puerto Rico's employment (LAUST720000000000005, annual average of the 12 months) in the FPR estimate of indicator 6.2.1 of the Global Innovation Index page (gii_profile.json).",
   "terms_note": "BLS says everything it publishes is in the public domain and asks users to cite it as the source. BLS's API terms require users to state that 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' and to cite the date the data were retrieved. BLS describes county estimates as built from employment and claims data and controlled to state totals. FPR found no BLS description of how municipio estimates are made for Puerto Rico. Estimates for small municipios can swing from year to year and can be revised.",
@@ -582,7 +582,7 @@
   "licence_class": "open",
   "licence_url": "https://www.bls.gov/opub/copyright-information.htm",
   "credit": "Source: US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U), US city average, retrieved through the BLS Public Data API on 3 October 2026 (2010 to 2025) and 4 October 2026 (2000 to 2009). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
-  "access": "BLS Public Data API, version 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), no key, one series: CUUR0000SA0 (CPI-U, US city average, all items), annual averages from 2000.",
+  "access": "BLS Public Data API, version 2 (https://api.bls.gov/publicAPI/v2/timeseries/data/), no key, one series: CUUR0000SA0 (CPI-U, US city average, all items), annual averages from 2000.",
   "cadence": "BLS publishes the CPI every month. In the 2026-10 snapshot the observatory holds annual averages for 2000 to 2025. It re-reads them when FPR rebuilds the data (a new snapshot).",
   "used_for": "Putting dollar amounts from different years on one footing. When a visitor ticks 'inflation-adjusted' on a dollar layer on the Analysis tab, amounts are restated in the dollars of the newest CPI year (2025 in the 2026-10 snapshot). The series starts in 2000, so the earliest FEMA declaration years (from 2001) can be adjusted too.",
   "terms_note": "BLS says everything it publishes is in the public domain and asks users to cite it as the source. The index covers the US city average, not Puerto Rico, so it only approximates price changes on the island. The index base is 1982-84 = 100. BLS's API terms require users to state that 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' and to cite the date the data were retrieved.",
@@ -1656,7 +1656,7 @@
   "licence_class": "open",
   "licence_url": "https://nces.ed.gov/ipeds/",
   "credit": "Source: NCES, Integrated Postsecondary Education Data System (IPEDS), completions and directory",
-  "access": "Two ZIP files a year from NCES's IPEDS Data Center, no key: https://nces.ed.gov/ipeds/datacenter/data/C{year}_A.zip (completions: awards by institution, six-digit CIP field, award level and first or second major) and HD{year}.zip (the directory: each institution's state and county). The revised file inside a ZIP (_RV) is read when NCES has published one. degrees.py keeps only the counts of each municipio.",
+  "access": "Two ZIP files a year from NCES's IPEDS complete data files, no key: https://nces.ed.gov/ipeds/complete-data-files/C{year}_A.zip (2023 on; earlier years from https://nces.ed.gov/ipeds/datacenter/data/) (completions: awards by institution, six-digit CIP field, award level and first or second major) and HD{year}.zip (the directory: each institution's state and county). The revised file inside a ZIP (_RV) is read when NCES has published one. degrees.py keeps only the counts of each municipio.",
   "cadence": "NCES publishes a year's completions about a year after it ends, and revises it the next year. The observatory holds academic years ending 2015 to 2024. The freshness check looks for the next year's file every 30 days; when it appears, raise LAST in degrees.py and rebuild.",
   "used_for": "Degrees and certificates awarded by level and broad field, by municipio of the campus, academic years ending 2015 to 2024 (degrees_series.json).",
   "terms_note": "IPEDS data are a US Government work and in the public domain. Institutions report their own counts; NCES imputes for a few that do not report. Counts follow the campus, not where graduates live; a student with two majors is counted once here (first majors).",
@@ -2323,10 +2323,10 @@
   "licence": "US federal government data (public domain)",
   "licence_class": "open",
   "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
-  "credit": "Source: US Geological Survey, ComCat earthquake catalog, magnitude 2.5 or more around Puerto Rico, 2000-2025",
-  "access": "The event web service (no key), one request a year, magnitude 2.5 or more in a box around Puerto Rico. The build keeps each event's epicenter and magnitude in the local cache and publishes counts only.",
+  "credit": "Source: US Geological Survey, ComCat earthquake catalog, magnitude 2.5 or more around Puerto Rico, since 2000",
+  "access": "The event web service (no key), one request a year, magnitude 2.5 or more in a box around Puerto Rico. The build publishes each event's epicenter, magnitude, depth and time (earthquakes.geojson) and the counts by municipio; the map asks the same service for the last 30 days.",
   "cadence": "Live. The observatory counts whole years and renews the last two when FPR rebuilds the data.",
-  "used_for": "Earthquakes of magnitude 2.5 or more, and 4.0 or more, placed in each municipio every year (hazard_series.json: quakes_*).",
+  "used_for": "Earthquakes of magnitude 2.5 or more, and 4.0 or more, placed in each municipio every year (hazard_series.json: quakes_*), and the map's Earthquakes layer (earthquakes.geojson, decision 121).",
   "verified": {
    "date": "2026-10-14",
    "status": "link-works"
@@ -4137,6 +4137,50 @@
    "status": "link-works-licence-stated"
   }
  },
+ "cdc_vsrr_overdose": {
+  "id": "cdc_vsrr_overdose",
+  "kind": "data",
+  "name": "CDC, National Center for Health Statistics — VSRR Provisional Drug Overdose Death Counts",
+  "publisher": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics (NCHS)",
+  "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+  "more_links": [
+   {
+    "label": "VSRR Provisional Drug Overdose Death Counts (data.cdc.gov)",
+    "url": "https://data.cdc.gov/d/xkb8-kh2a"
+   }
+  ],
+  "licence": "US Government work; data.cdc.gov marks the dataset Public Domain",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, National Center for Health Statistics, Vital Statistics Rapid Release, Provisional Drug Overdose Death Counts",
+  "access": "A public dataset on data.cdc.gov (xkb8-kh2a) read through its Socrata API with no key. The build keeps the rows of Puerto Rico and of the United States: the count of deaths in the 12 months ending with each month, reported and predicted, for all drug overdoses and by drug.",
+  "cadence": "Monthly; each release adds a month about four months after it ends and revises the earlier months.",
+  "used_for": "Drug overdose deaths in Puerto Rico by month and drug, beside the United States, on the Knowledge Area page Substance use (substance_use.json).",
+  "terms_note": "Provisional counts: the newest months are lower than they will be, and CDC flags months whose records are incomplete. Deaths are counted where they happened, not where the person lived, and the count for the United States leaves out Puerto Rico. No municipio: the jurisdiction is the smallest place.",
+  "verified": {
+   "date": "2026-12-05",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "cdc_cdi": {
+  "id": "cdc_cdi",
+  "kind": "data",
+  "name": "CDC — U.S. Chronic Disease Indicators",
+  "publisher": "Centers for Disease Control and Prevention (CDC)",
+  "url": "https://data.cdc.gov/d/hksd-2xuw",
+  "licence": "US Government work; data.cdc.gov marks the dataset Public Domain",
+  "licence_class": "open",
+  "licence_url": "https://www.cdc.gov/other/agencymaterials.html",
+  "credit": "Source: Centers for Disease Control and Prevention, U.S. Chronic Disease Indicators, from the Youth Risk Behavior Survey",
+  "access": "A public dataset on data.cdc.gov (hksd-2xuw) read through its Socrata API with no key. The build keeps the crude shares of Puerto Rico and the United States for four questions of the Youth Risk Behavior Survey: alcohol use, binge drinking, e-cigarette use and any tobacco use among high school students, overall and by sex.",
+  "cadence": "Every two years for the youth survey; CDC refreshes the indicators about once a year.",
+  "used_for": "Drinking, binge drinking, vaping and tobacco use among high school students in Puerto Rico and the United States, 2019 to 2023, on the Knowledge Area page Substance use (substance_use.json).",
+  "terms_note": "A school survey of high school students: every share has a confidence interval. Puerto Rico as a whole; no municipio.",
+  "verified": {
+   "date": "2026-12-05",
+   "status": "link-works-licence-stated"
+  }
+ },
  "cdc_dhdsp": {
   "id": "cdc_dhdsp",
   "kind": "data",
@@ -4188,7 +4232,7 @@
   "credit": "Source: Registro Demográfico de Puerto Rico, Defunciones registradas, published by the Instituto de Estadísticas de Puerto Rico (CC BY); counted by the PR Data Observatory",
   "access": "Two public CSV files on datos.estadisticas.pr, no key (2017-2019, and 2020 to November 2022). The site serves its certificate without the intermediate one, so the build falls back to curl, which checks it against the operating system's list. One row for each death: the files are read on the building machine and never published.",
   "cadence": "The public files were last updated in January 2023. The Registro Demográfico calls the data preliminary: a death can be registered months after it happens.",
-  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions.",
+  "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions; and the overdose and alcohol-induced deaths by municipio, 2017 to 2021 (substance_deaths_series.json), in the Analysis tab, the profiles and the Knowledge Area page Substance use.",
   "terms_note": "Rows about individual people: the observatory publishes counts only, none under 10, and no rate from fewer than 20 deaths. 2022 is not used (the file ends in November and is preliminary).",
   "verified": {
    "date": "2026-12-01",
@@ -4304,6 +4348,112 @@
   "verified": {
    "date": "2026-12-04",
    "status": "link-works-licence-unclear"
+  }
+ },
+ "bts_t100_segment": {
+  "id": "bts_t100_segment",
+  "kind": "data",
+  "name": "BTS — T-100 Segment (All Carriers), Air Carrier Statistics (Form 41 Traffic)",
+  "publisher": "US Department of Transportation, Bureau of Transportation Statistics (BTS)",
+  "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+  "more_links": [
+   {
+    "label": "Download page of the table (TranStats)",
+    "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FMG&QO_fu146_anzr=Nv4%20Pn44vr45"
+   }
+  ],
+  "licence": "US Government work (no US copyright); cite BTS",
+  "licence_class": "open",
+  "licence_url": "https://www.bts.gov/policies",
+  "credit": "Source: US Bureau of Transportation Statistics, T-100 Segment (All Carriers)",
+  "access": "The TranStats download page is a form: one post a year, with the fields chosen and the filter Geography = Puerto Rico, returns a zip with a CSV of the rows whose origin or destination is in Puerto Rico. No key or account.",
+  "cadence": "Monthly; a month is published about three months after it ends, once the foreign airlines have reported. Airlines may correct earlier months.",
+  "used_for": "Passengers arriving and leaving, seats, flights, freight and mail of every non-stop flight into and out of Puerto Rico, by airport and month from 1990 and by route each year, on the Knowledge Area page Air travel (air_travel.json, air_routes.json).",
+  "terms_note": "Passengers are counted on each non-stop segment, so a connection counts twice. Small commuter airlines report from October 2002. No airline is named on the page (decision 120).",
+  "verified": {
+   "date": "2026-12-04",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "usgs_shakemap": {
+  "id": "usgs_shakemap",
+  "kind": "data",
+  "name": "USGS — ShakeMap",
+  "publisher": "US Geological Survey (USGS) Earthquake Hazards Program",
+  "url": "https://earthquake.usgs.gov/data/shakemap/",
+  "more_links": [
+   {
+    "label": "The Modified Mercalli Intensity Scale",
+    "url": "https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale"
+   },
+   {
+    "label": "Event web service (for developers)",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
+   }
+  ],
+  "licence": "US federal government data (public domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: US Geological Survey, ShakeMap (ShakeMap Atlas for the 1918, 1920 and 1943 earthquakes)",
+  "access": "The event web service (no key) lists the earthquakes of magnitude 5 or more around Puerto Rico with a ShakeMap; for each, the build reads the preferred ShakeMap's intensity contours and grid and publishes the areas of each intensity from IV up (shakemap.geojson).",
+  "cadence": "A ShakeMap is made minutes after a strong earthquake and can be revised; the build reads the list again and any newer version when FPR rebuilds the data.",
+  "used_for": "The map's Shaking of the strongest earthquakes layer (shakemap.geojson, decision 121).",
+  "verified": {
+   "date": "2026-12-04",
+   "status": "link-works"
+  }
+ },
+ "noaa_storm_events": {
+  "id": "noaa_storm_events",
+  "kind": "data",
+  "name": "NOAA NCEI — Storm Events Database",
+  "publisher": "NOAA National Centers for Environmental Information (NCEI), from the reports of the National Weather Service",
+  "url": "https://www.ncei.noaa.gov/access/storm-events-database/",
+  "more_links": [
+   {
+    "label": "Bulk files (CSV, one a year)",
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
+   }
+  ],
+  "licence": "US federal government data (public domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.ncei.noaa.gov/access/storm-events-database/",
+  "credit": "Source: NOAA National Centers for Environmental Information, Storm Events Database, Puerto Rico, 1996-2025",
+  "access": "The bulk files (no key), one gzip a year with every state; the build keeps the Puerto Rico rows and publishes counts by municipio and year. Deaths, injuries, damage estimates and the narratives are not published.",
+  "cadence": "NOAA compiles the database about three months behind and recompiles past years; the build reads any year whose file is newer and publishes whole years only.",
+  "used_for": "Storm events and floods recorded each year in each municipio (hazard_series.json: storm_events, storm_floods; decision 121).",
+  "verified": {
+   "date": "2026-12-04",
+   "status": "link-works"
+  }
+ },
+ "cms_opioid_prescribing": {
+  "id": "cms_opioid_prescribing",
+  "kind": "data",
+  "name": "CMS — Medicare Part D Opioid Prescribing Rates by Geography",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "url": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography",
+  "more_links": [
+   {
+    "label": "Data dictionary",
+    "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-data-dictionary"
+   },
+   {
+    "label": "Methodology",
+    "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-methodology-0"
+   }
+  ],
+  "licence": "US federal government data (public domain); CMS lists it as a free public use file",
+  "licence_class": "open",
+  "licence_url": "https://data.cms.gov/",
+  "credit": "Source: Centers for Medicare & Medicaid Services, Medicare Part D Opioid Prescribing Rates by Geography, downloaded December 2026",
+  "access": "The data.cms.gov API (no key): the national rows and the state and county rows of Puerto Rico, every year since 2013. Counts of claims and prescribers only; no person.",
+  "cadence": "Once a year; a year comes about 18 months after it ends (2024 came in June 2026). The observatory renews the series when FPR rebuilds the data (python opioid_prescribing.py --refresh).",
+  "used_for": "The share of Medicare Part D prescriptions that were opioids, the share of those that were long-acting, and the number of opioid prescriptions, by municipio since 2013 (opioid_prescribing_series.json), in the Analysis tab, the profiles and the Knowledge Area page Substance use.",
+  "terms_note": "Claims are placed by the prescriber's ZIP code, not where the patient lives. CMS leaves out opioid claim counts of 1 to 10, and a second count when the first could be worked out from it.",
+  "verified": {
+   "date": "2026-12-06",
+   "status": "link-works"
   }
  }
 }

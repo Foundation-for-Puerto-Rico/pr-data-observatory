@@ -106,17 +106,26 @@
     for (const p of PROJ.paths) {
       const t = D.T.get(p.id); if (!t) continue;
       const st = statusOf(t); n[st]++;
-      by[st] += `<path d="${p.d}" data-id="${p.id}" tabindex="-1" fill="${st === 'none' ? 'url(#ozHatch)' : STATUS[st].color}"${p.id === S.t ? ' class="on"' : ''}><title>${escH(tractLabel(t))}</title></path>`;
+      by[st] += `<path d="${p.d}" data-id="${p.id}" role="button" tabindex="-1" fill="${st === 'none' ? 'url(#ozHatch)' : STATUS[st].color}"${p.id === S.t ? ' class="on"' : ''}><title>${escH(tractLabel(t))}</title></path>`;
     }
     const title = T('Map of the {n} census tracts of Puerto Rico: {z} Opportunity Zones ({r} rural), {e} eligible tracts not designated', { n: fmt(PROJ.paths.length), z: fmt(n[2] + n[1]), r: fmt(n[2]), e: fmt(n[0]) });
-    $('#ozMap').innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="img" aria-label="${escH(title)}"><defs><pattern id="ozHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f7f7f8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d6dc" stroke-width="2"/></pattern></defs>`
+    $('#ozMap').innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="group" aria-label="${escH(title)}"><defs><pattern id="ozHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f7f7f8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d6dc" stroke-width="2"/></pattern></defs>`
       + ['none', -1, 0, 1, 2].map(k => `<g class="oz-g">${by[k]}</g>`).join('') + `</svg>`
       + `<div class="pm-legend oz-legend">${ORDER.map(k => `<span class="pm-keyrow"><i style="background:${STATUS[k].color}"></i>${escH(T(STATUS[k].label))} (${fmt(n[k])})</span>`).join('')}<span class="pm-keyrow"><i class="oz-none"></i>${escH(T('No residents'))} (${fmt(n.none)})</span></div>`;
-    $('#ozMap svg').addEventListener('click', (e) => { const p = e.target.closest('path[data-id]'); if (!p) return; S.t = p.dataset.id; writeHash(); mark(); drawTract(); });
-    $('#ozMapNote').textContent = T('Select a census tract for its figures. Tracts are drawn from the Census Bureau\'s 1:500,000 outlines; {w} tracts that are only water are not drawn.', { w: fmt(D.d.tracts.length - PROJ.paths.length) });
+    const svg = $('#ozMap svg'), ids = PROJ.ids = PROJ.paths.map(p => p.id).filter(id => D.T.get(id)), pick = (p) => { S.t = p.dataset.id; writeHash(); mark(); drawTract(); };
+    svg.addEventListener('click', (e) => { const p = e.target.closest('path[data-id]'); if (p) pick(p); });
+    // the keyboard: the map is one stop of Tab; the arrows (Home, End) move between tracts, Enter or Space selects one, as a click does
+    svg.addEventListener('keydown', (e) => {
+      const p = e.target.closest('path[data-id]'), k = e.key; if (!p) return;
+      const i = ids.indexOf(p.dataset.id), j = ids[{ ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: ids.length - 1 }[k]];
+      if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(p); p.focus(); } else if (j) { e.preventDefault(); rove(svg.querySelector(`path[data-id="${j}"]`)).focus(); }
+    });
+    mark();
+    $('#ozMapNote').textContent = T('Select a census tract for its figures (with the keyboard: the arrows move between tracts, Enter selects). Tracts are drawn from the Census Bureau\'s 1:500,000 outlines; {w} tracts that are only water are not drawn.', { w: fmt(D.d.tracts.length - PROJ.paths.length) });
     $('#ozMap').dataset.done = '1';
   }
-  function mark() { $('#ozMap').querySelectorAll('path.on').forEach(p => p.classList.remove('on')); const p = S.t && $(`#ozMap path[data-id="${S.t}"]`); if (p) { p.classList.add('on'); p.parentNode.appendChild(p); } }
+  function rove(p) { $('#ozMap').querySelectorAll('path[tabindex="0"]').forEach(q => { q.tabIndex = -1; }); p.tabIndex = 0; p.parentNode.appendChild(p); return p; }   // the one tract Tab reaches, drawn on top
+  function mark() { $('#ozMap').querySelectorAll('path.on').forEach(p => p.classList.remove('on')); const p = S.t && $(`#ozMap path[data-id="${S.t}"]`); if (p) p.classList.add('on'); rove(p || $(`#ozMap path[data-id="${PROJ.ids[0]}"]`)); }
   function drawTract() {
     const t = S.t && D.T.get(S.t), box = $('#ozTract');
     if (!t) { box.innerHTML = `<p class="pm-p">${escH(T('No tract selected.'))}</p>`; return; }
@@ -168,12 +177,13 @@
     let pts = '';
     for (const k of [-1, 0, 1, 2]) ts.filter(t => t.status === k).forEach(t => { pts += `<circle cx="${x(t.mfi_pct).toFixed(1)}" cy="${y(t.pov).toFixed(1)}" r="${k > 0 ? 3.2 : 2.4}" fill="${k < 0 ? '#9aa0aa' : STATUS[k].color}"${k < 0 ? ' fill-opacity=".55"' : ''}><title>${escH(tractLabel(t) + ' · ' + T('poverty {p}, income {i} of the area median', { p: pct(t.pov), i: pct(t.mfi_pct) }))}</title></circle>`; });
     const gx = [0, 50, 100, 150, 200, 250], gy = [0, 20, 40, 60, 80, 100];
-    const grid = gx.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${Tp}" y2="${H - B}" class="oz-grid"/><text x="${x(v)}" y="${H - B + 16}" text-anchor="middle">${escH(v === XM ? '≥ ' + fmt(v) : fmt(v))}</text>`).join('')
+    const grid = gx.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${Tp}" y2="${H - B}" class="oz-grid"/><text x="${x(v)}" y="${H - B + 16}" text-anchor="${v === XM ? 'end' : 'middle'}">${escH(v === XM ? '≥ ' + fmt(v) : fmt(v))}</text>`).join('')
       + gy.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="oz-grid"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('');
     const zone = `<rect x="${L}" y="${Tp}" width="${x(RULE.ratio) - L}" height="${H - Tp - B}" class="oz-elig"/><rect x="${x(RULE.ratio)}" y="${Tp}" width="${x(RULE.cap) - x(RULE.ratio)}" height="${y(RULE.pov) - Tp}" class="oz-elig"/>`;
     const lines = `<line x1="${x(RULE.ratio)}" x2="${x(RULE.ratio)}" y1="${Tp}" y2="${H - B}" class="oz-rule"/><line x1="${x(RULE.cap)}" x2="${x(RULE.cap)}" y1="${Tp}" y2="${y(RULE.pov)}" class="oz-rule"/><line x1="${x(RULE.ratio)}" x2="${x(RULE.cap)}" y1="${y(RULE.pov)}" y2="${y(RULE.pov)}" class="oz-rule"/>`;
     const title = T('Scatter plot of {n} census tracts: poverty rate against median family income as a percent of the area median, with the eligibility lines at 70% and 125% of income and 20% poverty', { n: fmt(ts.length) });
     $('#ozScatter').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${escH(title)}" class="oz-sc">${zone}${grid}${lines}${pts}`
+      + `<text x="${L + 6}" y="${Tp + 15}" class="corner e">${escH(T('Eligible by the law\'s test'))}</text><text x="${W - R - 6}" y="${H - B - 8}" text-anchor="end" class="corner">${escH(T('Not eligible'))}</text>`   // the two areas named (decision 124, step 2)
       + `<text x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle" class="oz-ax">${escH(T('Median family income, as a percent of the area median (ACS 2020-2024)'))}</text>`
       + `<text transform="translate(14 ${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle" class="oz-ax">${escH(T('Poverty rate, %'))}</text></svg>`
       + `<div class="pm-legend oz-legend"><span class="pm-keyrow"><i class="oz-eligkey"></i>${escH(T('Eligible by the law\'s test'))}</span>${[2, 1, 0].map(k => `<span class="pm-keyrow"><i style="background:${STATUS[k].color}"></i>${escH(T(STATUS[k].label))}</span>`).join('')}<span class="pm-keyrow"><i style="background:#9aa0aa"></i>${escH(T('Not eligible'))}</span></div>`;

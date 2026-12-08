@@ -7446,6 +7446,35 @@
   ]
  },
  {
+  "id": "kilowatt-hour-kwh",
+  "term": "Kilowatt-hour (kWh)",
+  "term_es": "Kilovatio-hora (kWh)",
+  "expansion": "kilowatt-hour",
+  "expansion_es": "kilovatio-hora",
+  "plain": "A unit of energy: one kilowatt (1,000 watts) of power used for one hour. Electricity bills count energy in kWh; 1,000 kWh are one megawatt-hour (MWh).",
+  "plain_es": "Una unidad de energía: un kilovatio (1,000 vatios) de potencia usado durante una hora. Las facturas de electricidad cuentan la energía en kWh; 1,000 kWh son un megavatio-hora (MWh).",
+  "source": {
+   "name": "US Energy Information Administration, Glossary",
+   "url": "https://www.eia.gov/tools/glossary/index.php?id=K",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "kWh"
+   ],
+   "es": [
+    "kWh"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "megawatt-hour-mwh",
+   "gigawatt-hour-gwh"
+  ]
+ },
+ {
   "id": "megawatt-hour-mwh",
   "term": "Megawatt-hour (MWh)",
   "term_es": "Megavatio-hora (MWh)",
@@ -14848,5 +14877,559 @@
   "see_also": [
    "turnout.ballots_per_adult_pct"
   ]
+ },
+ {
+  "id": "load-factor",
+  "term": "Load factor",
+  "term_es": "Factor de ocupación",
+  "plain": "How full the flights are: the passenger-miles flown over the seat-miles offered. On one route it is the passengers over the seats.",
+  "plain_es": "Cuán llenos van los vuelos: las millas-pasajero voladas entre las millas-asiento ofrecidas. En una ruta, son los pasajeros entre los asientos.",
+  "source": {
+   "name": "US Bureau of Transportation Statistics, T-100 Segment (All Carriers), field descriptions (Load Factor)",
+   "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "load factor",
+    "seats filled"
+   ],
+   "es": [
+    "factor de ocupación",
+    "asientos ocupados"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "non-stop-segment",
+  "term": "Non-stop segment",
+  "term_es": "Segmento sin escalas",
+  "plain": "One take-off and one landing: a flight from one airport to the next with no stop between. A trip with a connection is two segments.",
+  "plain_es": "Un despegue y un aterrizaje: un vuelo de un aeropuerto al siguiente sin parada entre ellos. Un viaje con conexión son dos segmentos.",
+  "source": {
+   "name": "US Bureau of Transportation Statistics, T-100 Segment (All Carriers): non-stop segment data",
+   "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "non-stop segment",
+    "nonstop segment",
+    "non-stop flight"
+   ],
+   "es": [
+    "segmento sin escalas",
+    "vuelo sin escalas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "t-100",
+  "term": "T-100",
+  "term_es": "T-100",
+  "plain": "The monthly traffic report every U.S. airline, and every foreign airline that flies to the United States, files with the US Department of Transportation: passengers, seats, flights, freight and mail on each route.",
+  "plain_es": "El informe mensual de tráfico que cada aerolínea de EE. UU., y cada aerolínea extranjera que vuela a Estados Unidos, presenta al Departamento de Transportación de EE. UU.: pasajeros, asientos, vuelos, carga y correo en cada ruta.",
+  "source": {
+   "name": "US Bureau of Transportation Statistics, T-100 Segment (All Carriers)",
+   "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "T-100"
+   ],
+   "es": [
+    "T-100"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "forecast-zone",
+  "term": "Forecast zone",
+  "term_es": "Zona de pronóstico",
+  "plain": "An area the National Weather Service forecasts for as one, made of parts of counties (in Puerto Rico, of municipios) with similar weather, such as the coast or the interior. Puerto Rico has about a dozen.",
+  "plain_es": "Un área para la que el Servicio Nacional de Meteorología pronostica como una sola, hecha de partes de condados (en Puerto Rico, de municipios) con un tiempo parecido, como la costa o el interior. Puerto Rico tiene alrededor de una docena.",
+  "source": {
+   "name": "National Weather Service, NWS Public Forecast Zones",
+   "url": "https://www.weather.gov/gis/PublicZones",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "forecast zone",
+    "forecast zones"
+   ],
+   "es": [
+    "zona de pronóstico",
+    "zonas de pronóstico"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "magnitude",
+  "term": "Magnitude",
+  "term_es": "Magnitud",
+  "plain": "A number for the size of an earthquake, from the motion seismographs record. Each whole step is about ten times the motion; it is one number for the earthquake, not the shaking at a place.",
+  "plain_es": "Un número para el tamaño de un sismo, a partir del movimiento que registran los sismógrafos. Cada paso entero es unas diez veces el movimiento; es un número para el sismo, no la sacudida en un lugar.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Magnitude)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "magnitude"
+   ],
+   "es": [
+    "magnitud"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "epicenter",
+  "term": "Epicenter",
+  "term_es": "Epicentro",
+  "plain": "The point on the earth's surface right above the place underground where an earthquake begins.",
+  "plain_es": "El punto de la superficie de la Tierra justo encima del lugar bajo tierra donde comienza un sismo.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Epicenter)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "epicenter",
+    "epicenters"
+   ],
+   "es": [
+    "epicentro",
+    "epicentros"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "focal-depth",
+  "term": "Focal depth",
+  "term_es": "Profundidad focal",
+  "plain": "How deep below the surface an earthquake begins (its hypocenter), in kilometers. A deeper earthquake is usually felt less at the surface.",
+  "plain_es": "A qué profundidad bajo la superficie comienza un sismo (su hipocentro), en kilómetros. Un sismo más profundo suele sentirse menos en la superficie.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, Earthquake glossary (Focal depth)",
+   "url": "https://www.usgs.gov/glossary/earthquake-hazards-program",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "focal depth",
+    "km deep"
+   ],
+   "es": [
+    "profundidad focal",
+    "km de profundidad"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "modified-mercalli-intensity",
+  "term": "Modified Mercalli Intensity",
+  "term_es": "Intensidad de Mercalli Modificada",
+  "plain": "A scale, in Roman numerals from I to XII, for how hard an earthquake shook one place, judged by its effects on people, buildings and the land. One earthquake has one magnitude but a different intensity in each place.",
+  "plain_es": "Una escala, en números romanos del I al XII, de qué tan fuerte sacudió un sismo un lugar, según sus efectos en las personas, los edificios y el terreno. Un sismo tiene una sola magnitud, pero una intensidad distinta en cada lugar.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, The Modified Mercalli Intensity Scale",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "Modified Mercalli",
+    "shaking intensity"
+   ],
+   "es": [
+    "Mercalli Modificada",
+    "intensidad de la sacudida"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "shakemap",
+  "term": "ShakeMap",
+  "term_es": "ShakeMap",
+  "plain": "USGS's map of the shaking of an earthquake, made minutes after it from seismic station recordings, people's reports and a model of how shaking fades with distance and changes with the ground.",
+  "plain_es": "El mapa del USGS de la sacudida de un sismo, hecho minutos después a partir de los registros de las estaciones sísmicas, los reportes de la gente y un modelo de cómo la sacudida se debilita con la distancia y cambia con el terreno.",
+  "source": {
+   "name": "USGS Earthquake Hazards Program, ShakeMap",
+   "url": "https://earthquake.usgs.gov/data/shakemap/",
+   "checked": "2026-12-04"
+  },
+  "match": {
+   "en": [
+    "ShakeMap",
+    "ShakeMaps"
+   ],
+   "es": [
+    "ShakeMap"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "drug-overdose-death",
+  "term": "Drug overdose death",
+  "term_es": "Muerte por sobredosis de drogas",
+  "plain": "A death whose underlying cause is poisoning by a drug, whether accidental, intentional, by assault or of undetermined intent: ICD-10 codes X40 to X44, X60 to X64, X85 and Y10 to Y14 on the death certificate.",
+  "plain_es": "Una muerte cuya causa básica es el envenenamiento por una droga, sea accidental, intencional, por agresión o de intención no determinada: códigos de la CIE-10 X40 a X44, X60 a X64, X85 e Y10 a Y14 en el certificado de defunción.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Provisional Drug Overdose Death Counts",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "drug overdose deaths",
+    "drug overdose death",
+    "overdose deaths",
+    "overdose death"
+   ],
+   "es": [
+    "muertes por sobredosis de drogas",
+    "muerte por sobredosis de drogas",
+    "muertes por sobredosis",
+    "muerte por sobredosis"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "alcohol-induced-death",
+  "term": "Alcohol-induced death",
+  "term_es": "Muerte inducida por el alcohol",
+  "plain": "A death whose underlying cause is wholly due to alcohol, such as alcoholic liver disease, alcohol dependence or alcohol poisoning: ICD-10 codes E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15. It leaves out injuries, homicides and diseases that alcohol only partly causes.",
+  "plain_es": "Una muerte cuya causa básica se debe totalmente al alcohol, como la enfermedad alcohólica del hígado, la dependencia del alcohol o el envenenamiento por alcohol: códigos de la CIE-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 e Y15. Deja fuera las lesiones, los homicidios y las enfermedades que el alcohol solo causa en parte.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Data Brief 448, Alcohol-induced Death Rates in the United States, 2019-2020",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db448.htm",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "alcohol-induced deaths",
+    "alcohol-induced death",
+    "alcohol-induced causes",
+    "alcohol-induced cause",
+    "alcohol-induced"
+   ],
+   "es": [
+    "muertes inducidas por el alcohol",
+    "muerte inducida por el alcohol",
+    "inducidas por el alcohol",
+    "inducida por el alcohol"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "synthetic-opioids",
+  "term": "Synthetic opioids",
+  "term_es": "Opioides sintéticos",
+  "plain": "Opioids made in a laboratory, other than methadone: mainly fentanyl, and also drugs such as tramadol. On a death certificate they carry the ICD-10 code T40.4.",
+  "plain_es": "Opioides hechos en un laboratorio, aparte de la metadona: sobre todo el fentanilo, y también drogas como el tramadol. En un certificado de defunción llevan el código T40.4 de la CIE-10.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Provisional Drug Overdose Death Counts",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "synthetic opioids",
+    "synthetic opioid"
+   ],
+   "es": [
+    "opioides sintéticos",
+    "opioide sintético"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "opioid",
+  "term": "Opioid",
+  "term_es": "Opioide",
+  "plain": "A drug that acts on the opioid receptors of nerve cells and dulls pain. It includes pain medicines sold by prescription, such as oxycodone, hydrocodone, codeine, morphine and prescribed fentanyl, and illegal drugs such as heroin and illegally made fentanyl.",
+  "plain_es": "Una droga que actúa sobre los receptores opioides de las células nerviosas y reduce el dolor. Incluye analgésicos que se venden con receta, como la oxicodona, la hidrocodona, la codeína, la morfina y el fentanilo recetado, y drogas ilegales como la heroína y el fentanilo hecho ilegalmente.",
+  "source": {
+   "name": "CDC, Overdose Prevention, Commonly Used Terms",
+   "url": "https://www.cdc.gov/overdose-prevention/glossary/index.html",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "opioids",
+    "opioid"
+   ],
+   "es": [
+    "opioides",
+    "opioide"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 3
+ },
+ {
+  "id": "long-acting-opioid",
+  "term": "Long-acting opioid",
+  "term_es": "Opioide de acción prolongada",
+  "plain": "An opioid made to work over many hours, taken on a schedule rather than when pain comes: methadone, fentanyl patches and extended-release forms of oxycodone, hydromorphone, hydrocodone and morphine. CDC advises against starting pain treatment with them.",
+  "plain_es": "Un opioide hecho para actuar durante muchas horas, que se toma en horario fijo y no cuando llega el dolor: la metadona, los parches de fentanilo y las formas de liberación prolongada de la oxicodona, la hidromorfona, la hidrocodona y la morfina. Los CDC recomiendan no comenzar un tratamiento del dolor con ellos.",
+  "source": {
+   "name": "CDC, Clinical Practice Guideline for Prescribing Opioids for Pain, United States, 2022 (MMWR Recommendations and Reports 71(3))",
+   "url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "long-acting opioids",
+    "long-acting opioid",
+    "long-acting"
+   ],
+   "es": [
+    "opioides de acción prolongada",
+    "opioide de acción prolongada",
+    "de acción prolongada"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "medicare-part-d",
+  "term": "Medicare Part D",
+  "term_es": "Parte D de Medicare",
+  "plain": "Medicare's prescription drug coverage. It is optional, and private insurance companies approved by Medicare offer it to everyone with Medicare.",
+  "plain_es": "La cobertura de medicamentos recetados de Medicare. Es opcional, y la ofrecen a todas las personas con Medicare compañías de seguros privadas aprobadas por Medicare.",
+  "source": {
+   "name": "Medicare.gov, What's Medicare drug coverage (Part D)?",
+   "url": "https://www.medicare.gov/health-drug-plans/part-d",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "Medicare Part D",
+    "Part D"
+   ],
+   "es": [
+    "Parte D de Medicare",
+    "Parte D"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "opioid-prescribing-rate",
+  "term": "Opioid prescribing rate",
+  "term_es": "Tasa de recetas de opioides",
+  "plain": "CMS's measure: the opioid prescriptions filled under Medicare Part D (originals and refills) divided by all the Part D prescriptions filled, times 100. It is a share of prescriptions, not of people.",
+  "plain_es": "La medida de CMS: las recetas de opioides despachadas bajo la Parte D de Medicare (originales y repeticiones) divididas entre todas las recetas de la Parte D despachadas, por 100. Es una parte de las recetas, no de las personas.",
+  "source": {
+   "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography, Data Dictionary",
+   "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-data-dictionary",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "opioid prescribing rate",
+    "opioid prescribing rates"
+   ],
+   "es": [
+    "tasa de recetas de opioides",
+    "tasas de recetas de opioides"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "claim-medicare-part-d",
+  "term": "Claim (Medicare Part D)",
+  "term_es": "Reclamación (Parte D de Medicare)",
+  "plain": "A prescription filled under Medicare Part D and billed to the plan, the first fill or a refill. CMS counts opioid prescriptions as claims: one person can have many.",
+  "plain_es": "Una receta despachada bajo la Parte D de Medicare y facturada al plan, la primera vez o una repetición. CMS cuenta las recetas de opioides como reclamaciones: una persona puede tener muchas.",
+  "source": {
+   "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography, Data Dictionary",
+   "url": "https://data.cms.gov/resources/medicare-part-d-opioid-prescribing-rates-by-geography-data-dictionary",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "opioid claims",
+    "opioid claim",
+    "Part D claims"
+   ],
+   "es": [
+    "reclamaciones de opioides",
+    "reclamaciones de la Parte D"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "buprenorphine",
+  "term": "Buprenorphine",
+  "term_es": "Buprenorfina",
+  "plain": "A medication that treats opioid use disorder. It was the first such medication that can be prescribed or given in a doctor's office, and opioid treatment programs give it too. SAMHSA advises giving it together with counseling and other services.",
+  "plain_es": "Un medicamento que trata el trastorno por uso de opioides. Fue el primero de esos medicamentos que se puede recetar o dar en la oficina de un médico, y los programas de tratamiento de opioides también lo dan. SAMHSA aconseja darlo junto con consejería y otros servicios.",
+  "source": {
+   "name": "SAMHSA, Buprenorphine",
+   "url": "https://www.samhsa.gov/substance-use/treatment/options/buprenorphine",
+   "checked": "2026-12-06"
+  },
+  "match": {
+   "en": [
+    "buprenorphine"
+   ],
+   "es": [
+    "buprenorfina"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "cdc-s-estimate",
+  "term": "CDC's estimate",
+  "term_es": "Estimado de los CDC",
+  "plain": "The number of overdose deaths CDC expects once all death records arrive and pending causes are settled: the count reported so far, adjusted upward for reporting delays. It is the figure CDC recommends for the newest months.",
+  "plain_es": "El número de muertes por sobredosis que los CDC esperan cuando lleguen todos los registros de defunción y se resuelvan las causas pendientes: el conteo informado hasta ahora, ajustado hacia arriba por los atrasos en los informes. Es la cifra que los CDC recomiendan para los meses más recientes.",
+  "source": {
+   "name": "CDC, National Center for Health Statistics, Provisional Drug Overdose Death Counts",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "CDC's estimate"
+   ],
+   "es": [
+    "Estimado de los CDC",
+    "estimado de los CDC"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "binge-drinking",
+  "term": "Binge drinking",
+  "term_es": "Bebida excesiva en una ocasión",
+  "plain": "Drinking 5 or more drinks on one occasion for a man, or 4 or more for a woman. The adult survey counts people who did it at least once in the last 30 days.",
+  "plain_es": "Tomar 5 tragos o más en una ocasión en el caso de un hombre, o 4 o más en el de una mujer. La encuesta de adultos cuenta a las personas que lo hicieron al menos una vez en los últimos 30 días.",
+  "source": {
+   "name": "CDC, Data on Excessive Drinking",
+   "url": "https://www.cdc.gov/alcohol/excessive-drinking-data/index.html",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "binge drinking",
+    "binge drank"
+   ],
+   "es": [
+    "bebida excesiva en una ocasión"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "heavy-drinking",
+  "term": "Heavy drinking",
+  "term_es": "Bebida excesiva habitual",
+  "plain": "Drinking 15 or more drinks a week for a man, or 8 or more for a woman.",
+  "plain_es": "Tomar 15 tragos o más a la semana en el caso de un hombre, u 8 o más en el de una mujer.",
+  "source": {
+   "name": "CDC, Data on Excessive Drinking",
+   "url": "https://www.cdc.gov/alcohol/excessive-drinking-data/index.html",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "heavy drinking"
+   ],
+   "es": [
+    "bebida excesiva habitual"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "yrbs",
+  "term": "YRBS",
+  "term_es": "YRBS",
+  "expansion": "Youth Risk Behavior Survey",
+  "expansion_es": "Encuesta de Conductas de Riesgo en Jóvenes",
+  "plain": "CDC's survey of high school students about behaviors that affect their health, such as drinking, smoking and vaping, with results for the nation, states and territories. It is done every two years.",
+  "plain_es": "La encuesta de los CDC a estudiantes de escuela superior sobre conductas que afectan su salud, como beber, fumar y vapear, con resultados para la nación, los estados y los territorios. Se hace cada dos años.",
+  "source": {
+   "name": "CDC, About the Youth Risk Behavior Surveillance System",
+   "url": "https://www.cdc.gov/yrbs/about/index.html",
+   "checked": "2026-12-05"
+  },
+  "match": {
+   "en": [
+    "YRBS",
+    "Youth Risk Behavior Survey"
+   ],
+   "es": [
+    "YRBS",
+    "Encuesta de Conductas de Riesgo en Jóvenes"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
  }
 ]

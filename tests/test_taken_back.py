@@ -149,7 +149,7 @@ class Page(unittest.TestCase):
     def setUp(self):
         self.d = json.loads(OUT.read_text(encoding="utf-8"))
         self.html = PAGE.read_text(encoding="utf-8")
-        self.section = re.search(r'<section class="block" id="taken">(.*?)</section>', self.html, re.S).group(1)
+        self.section = re.search(r'<section class="block" id="taken"[^>]*>(.*?)</section>', self.html, re.S).group(1)
 
     def test_the_section_quotes_the_file(self):
         t = self.d["totals"]

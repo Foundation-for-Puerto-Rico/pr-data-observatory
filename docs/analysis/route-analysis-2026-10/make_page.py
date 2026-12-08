@@ -99,6 +99,60 @@ FIELDS = ["operator", "operator_name", "region", "route", "name", "timetable_exp
           "other_operator_names", "stops", "residents_400m", "footbridges_30m", "km_to_ati"]
 
 
+def rank(a):
+    """Places in the order of the values, 0 for the lowest; equal values share the middle of their places."""
+    o, out, k = sorted(range(len(a)), key=lambda i: a[i]), [0.0] * len(a), 0
+    while k < len(o):
+        j = k
+        while j + 1 < len(o) and a[o[j + 1]] == a[o[k]]:
+            j += 1
+        for i in o[k:j + 1]:
+            out[i] = (k + j) / 2
+        k = j + 1
+    return out
+
+
+def scatter_svg(R):
+    """The scatter of every route (decision 124, step 2; docs/visual-inspiration.md), drawn here because it does not change with the reader's choices
+    (the page's HTML is not counted against its script budget): trips on a weekday across and high-volume intersections on one trip up, each in order
+    from lowest to highest, so the many routes with few trips are not squeezed into one edge. The ticks give the lowest, the median and the highest
+    value; the corners name the four sides of the medians and count their routes (a route on a line counts below it). Routes with the same two
+    values share one dot, its area as many times larger. route_analysis.js adds each dot's hover text (data-id = operator|route, joined by ";")."""
+    W, H, L, RM, TP, B = 920, 460, 60, 20, 14, 50
+    xs, ys, n = [r["weekday_trips"] for r in R], [r["busy_junctions"] for r in R], len(R) - 1
+    rx, ry = rank(xs), rank(ys)
+    med = lambda a: (sorted(a)[len(a) // 2] + sorted(a)[(len(a) - 1) // 2]) / 2
+    X = lambda r: round(L + r / n * (W - L - RM), 1)
+    Y = lambda r: round(H - B - 22 - r / n * (H - TP - B - 50), 1)
+    num = lambda v: f"{v:,.1f}".removesuffix(".0")
+    q = [[0, 0], [0, 0]]
+    for x, y in zip(xs, ys):
+        q[y > med(ys)][x > med(xs)] += 1
+    at = lambda r, v: [(min(r), min(v)), (med(r), med(v)), (max(r), max(v))]
+    px, py = at(rx, xs), at(ry, ys)
+    s = (f'<line x1="{X(px[1][0])}" x2="{X(px[1][0])}" y1="{TP}" y2="{H - B}" class="med"/>'
+         f'<line x1="{L}" x2="{W - RM}" y1="{Y(py[1][0])}" y2="{Y(py[1][0])}" class="med"/>')
+    s += "".join(f'<text x="{X(p)}" y="{H - B + 16}" text-anchor="{a}" class="tick">{num(v)}</text>' for (p, v), a in zip(px, ("start", "middle", "end")))
+    s += "".join(f'<text x="{L - 10}" y="{Y(p) + 4}" text-anchor="end" class="tick">{num(v)}</text>' for p, v in py)
+    spots = {}   # routes with the same two values share one dot, its area as many times larger (39 of the 97 when written)
+    for r, a, b in zip(R, rx, ry):
+        spots.setdefault((a, b), []).append(f'{r["operator"]}|{r["route"]}')
+    s += "".join(f'<circle cx="{X(a)}" cy="{Y(b)}" r="{round(5 * len(ids) ** 0.5, 1)}" class="dot" data-id="{html.escape(";".join(ids))}"/>'
+                 for (a, b), ids in sorted(spots.items(), key=lambda kv: -len(kv[1])))
+    corners = [(t(f"Fewer trips, more intersections per trip: {q[1][0]}", f"Menos viajes, más intersecciones por viaje: {q[1][0]}"), L + 4, TP + 10, "start"),
+               (t(f"More trips, more intersections per trip: {q[1][1]}", f"Más viajes, más intersecciones por viaje: {q[1][1]}"), W - RM, TP + 10, "end"),
+               (t(f"Fewer trips, fewer intersections per trip: {q[0][0]}", f"Menos viajes, menos intersecciones por viaje: {q[0][0]}"), L + 4, H - B - 4, "start"),
+               (t(f"More trips, fewer intersections per trip: {q[0][1]}", f"Más viajes, menos intersecciones por viaje: {q[0][1]}"), W - RM, H - B - 4, "end")]
+    s += "".join(f'<text x="{x}" y="{y}" text-anchor="{a}" class="corner">{html.escape(c)}</text>' for c, x, y, a in corners)
+    s += (f'<text x="{(L + W - RM) / 2}" y="{H - 6}" text-anchor="middle" class="axis">'
+          f'{t("Trips on a weekday, both directions, in order from lowest to highest", "Viajes en un día de semana, las dos direcciones, en orden de menor a mayor")}</text>')
+    mid = (TP + H - B) / 2
+    s += (f'<text transform="translate(13,{mid}) rotate(-90)" text-anchor="middle" class="axis">{t("Intersections with heavy traffic on a single trip", "Intersecciones con mucho tránsito en un solo viaje")}</text>'
+          f'<text transform="translate(28,{mid}) rotate(-90)" text-anchor="middle" class="axis">{t("in order from lowest to highest", "en orden de menor a mayor")}</text>')
+    aria = t("Scatter plot: each dot is a route; dashed lines mark the medians", "Gráfica de dispersión: cada punto es una ruta; las líneas discontinuas marcan las medianas")
+    return f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{html.escape(aria)}">{s}</svg>'
+
+
 def main():
     rc = json.loads((HERE / "route_compare.json").read_text(encoding="utf-8"))
     R = rc["routes"]
@@ -155,7 +209,7 @@ def main():
     title = t("Knowledge Area · Public transit route profile: crossings at high-volume intersections", "Área de conocimiento · Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular")
     desc = ("An exploratory, comparative analysis of the bus routes of the ATI and of the municipal systems of the San Juan metro area and "
             "eastern Puerto Rico: service, route, peak-hour intersections, connections and nearby residents.")
-    icons = "account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,luggage,map,menu_book,monitor_heart,payments,price_change,rocket_launch,route,school,send,thermostat,timer,view_in_ar,warning,water,wifi,woman,work"
+    icons = "account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,flight,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,price_change,rocket_launch,route,school,send,thermostat,timer,view_in_ar,warning,water,wifi,woman,work"
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -169,12 +223,12 @@ def main():
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names={icons}&display=block">
-<link rel="stylesheet" href="css/twin.css?v=63">
+<link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/route_analysis.css?v=6">
+<link rel="stylesheet" href="css/route_analysis.css?v=7">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=70" data-page="routes"></script>
+<script src="js/i18n.js?v=71" data-page="routes"></script>
 </head>
 <body class="research">
 <a class="skip" href="#about">Skip to the content</a>
@@ -266,6 +320,12 @@ def main():
         "but each of their trips goes through 15 or more of these intersections.",
         f"<b>Lo que muestra:</b> la ruta 7 también es la primera en un solo viaje, con {r7['busy_junctions']}. {ex_es[0].upper() + ex_es[1:]} no salen en la primera gráfica porque tienen pocos viajes al día, "
         "pero cada uno de sus viajes pasa por 15 o más de estas intersecciones.")}</div>
+    <div class="card ra-chart"><div class="card-head"><h3>{t("Trips and intersections on one trip, route by route", "Viajes e intersecciones en un viaje, ruta por ruta")}</h3></div>
+    <p class="ra-p rc-foot">{t(
+        f"<b>How to read it:</b> each dot is one of the {len(R)} routes: its trips on a weekday across, and the intersections with heavy traffic on a single trip up, each in order from lowest to highest. "
+        "Far to the right, a route runs often; high up, each of its trips goes through many of those intersections. A bigger dot is two or more routes with the same values. The dashed lines are the medians, and each corner counts the routes on its side of both.",
+        f"<b>Cómo leer:</b> cada punto es una de las {len(R)} rutas: sus viajes en un día de semana de izquierda a derecha, y las intersecciones con mucho tránsito en un solo viaje de abajo hacia arriba, cada uno en orden de menor a mayor. "
+        "Muy a la derecha, una ruta pasa a menudo; muy arriba, cada uno de sus viajes pasa por muchas de esas intersecciones. Un punto más grande son dos o más rutas con los mismos valores. Las líneas discontinuas son las medianas, y cada esquina cuenta las rutas de su lado de ambas.")}</p><div id="rcScatter">{scatter_svg(R)}</div></div>
     <div class="ra-notes"><p id="note1">{t(
         "<b>1.</b> <b>How the flow is estimated.</b> It is the annual average daily traffic (AADT) of the busiest road within 30 m of the intersection, multiplied by its K factor: "
         "the share of AADT that passes in the design hour, the 30th-busiest hour of the year (FHWA, HPMS 2024, Field Manual item 26). "
@@ -366,11 +426,11 @@ def main():
         "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, <i>Área de conocimiento: Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular</i>, Observatorio de Datos de PR, Corte 2026-10 (borrador).")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=39"></script>
+<script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
-<script src="js/common.js?v=20"></script>
-<script src="js/route_analysis.js?v=7"></script>
-<script src="js/chatboot.js?v=45"></script>
+<script src="js/common.js?v=22"></script>
+<script src="js/route_analysis.js?v=8"></script>
+<script src="js/chatboot.js?v=75"></script>
 </body>
 </html>
 """

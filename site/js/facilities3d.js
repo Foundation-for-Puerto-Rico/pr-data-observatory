@@ -13,19 +13,21 @@ const Facilities3D = (() => {
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): new fill colors and legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !F.LAYERS[k].area) return;
     F.LAYERS[k].area.pick = +e.target.value;
-    if (map.getLayer('fac-' + k)) map.setPaintProperty('fac-' + k, 'fill-color', stepOf(k));
+    if (map.getLayer('fac-' + k)) { map.setPaintProperty('fac-' + k, 'fill-color', stepOf(k)); if (F.LAYERS[k].area.events) map.setFilter('fac-' + k, F.areaFilter(k, docs[k])); }   // the shaking: another earthquake
     if (docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, docs[k], T('Columns by municipality → Any dataset'))) + F.legendHtml(k, docs[k]);
   });
   async function show(k) {
     const L0 = F.LAYERS[k], id = 'fac-' + k;
     const d = docs[k] || (docs[k] = await Data.json('data/' + L0.file));
+    if (F.GAUGE[k] && F.GAUGE[k].first && !map.getSource(id)) await F.live(k, d);   // a layer whose live part adds points (the earthquakes of the last 30 days): read before its source is made
     if (L0.hazards && k !== 'schools') { hz = hz || await Data.json('data/' + F.HZ_FILE).catch(() => null); F.attachHazards(k, d, hz); }   // each point's hazard flags, before the source is made, so a click carries them
     if (!map.getSource(id)) {
       if (L0.sized) for (const f of d.features) { const z = F.sizedStyle(k, f.properties); Object.assign(f.properties, { _r: z.r, _c: z.color, _p: z.planned ? 1 : 0 }); }   // drawing values, added once to the loaded copy
       map.addSource(id, { type: 'geojson', data: d, attribution: T(L0.attribution) });
       if (L0.area) {   // the FCC's broadband hexagons: filled by class under the 3D buildings, with a thin outline
         const step = stepOf(k);
-        map.addLayer({ id, type: 'fill', source: id, paint: { 'fill-color': step, 'fill-opacity': .72, 'fill-outline-color': 'rgba(255,255,255,.6)' } }, map.getLayer('buildings-3d') ? 'buildings-3d' : slotBefore('fac-'));
+        const flt = F.areaFilter(k, d);   // the shaking: one earthquake's bands
+        map.addLayer({ id, type: 'fill', source: id, ...(flt ? { filter: flt } : {}), paint: { 'fill-color': step, 'fill-opacity': .72, 'fill-outline-color': 'rgba(255,255,255,.6)' } }, map.getLayer('buildings-3d') ? 'buildings-3d' : slotBefore('fac-'));
       } else if (L0.sized) map.addLayer({ id, type: 'circle', source: id, layout: { 'circle-sort-key': ['-', 0, ['get', '_r']] }, paint: { 'circle-color': ['get', '_c'], 'circle-radius': ['get', '_r'],
         'circle-opacity': ['case', ['==', ['get', '_p'], 1], .25, .85], 'circle-stroke-color': ['case', ['==', ['get', '_p'], 1], ['get', '_c'], '#424242'], 'circle-stroke-width': ['case', ['==', ['get', '_p'], 1], 2, 1] } }, slotBefore('fac-'));
       else if (L0.line) {   // FPR's traced routes; the público routes; the simulated connections, colored by class, wider where more workers travel, dashed
@@ -43,7 +45,7 @@ const Facilities3D = (() => {
     const on = sw(k).checked;
     map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     F.noteEl(k, document).hidden = !on;
-    if (on && F.GAUGE[k]) F.live(k, d).then(() => { F.noteEl(k, document).textContent = F.noteText(k, d, T('Columns by municipality → Any dataset')); });   // the latest USGS readings, as on the 2D map
+    if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, d).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, d, T('Columns by municipality → Any dataset'))) + F.legendHtml(k, d); });   // the latest USGS readings, as on the 2D map; the legend stays
   }
   function hide(k) { if (map.getLayer('fac-' + k)) map.setLayoutProperty('fac-' + k, 'visibility', 'none'); const el = document.getElementById('facNote-' + k); if (el) el.hidden = true; }
   F.addHelp(HELP);   // the help buttons of these layers (twin3d.js loads this script on the first click of one)

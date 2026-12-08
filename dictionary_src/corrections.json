@@ -1,0 +1,75 @@
+{
+ "about": "The public list of corrections (decision 122 (d), from 2026-12-04, the storm fix first). One entry per correction of a published figure or of how it is computed: the date it went live, what was wrong, what it is now, and the change that fixed it. Shown in the section \"Corrections\" of the Data management page (data_checks.json, corrections). A correction found by a report links that report.",
+ "corrections": [
+  {
+   "date": "2026-12-04", "doc": "hazards.storm_cat_near_pr",
+   "label": {"en": "Hurricane tracks: category and distance near Puerto Rico", "es": "Trayectorias de huracanes: categoría y distancia cerca de Puerto Rico"},
+   "was": {"en": "Distance was measured to one point in the middle of the main island, and the category was the strongest anywhere within 250 km of it. Marilyn (1995) showed category 3, closest 111 km.", "es": "La distancia se medía hasta un punto en el centro de la isla grande, y la categoría era la más fuerte en cualquier lugar a 250 km de ese punto. Marilyn (1995) aparecía como categoría 3, a 111 km en su acercamiento mayor."},
+   "now": {"en": "Distance to the nearest land of the main island, Vieques or Culebra (0 when the track crosses land); wind and category at that closest approach. Marilyn: category 2, 14 km from Culebra.", "es": "Distancia a la tierra más cercana de la isla grande, Vieques o Culebra (0 cuando la trayectoria cruza tierra); viento y categoría en ese acercamiento mayor. Marilyn: categoría 2, a 14 km de Culebra."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/77", "found": {"en": "Found by the project lead in the map's pop-up.", "es": "Lo encontró la persona a cargo del proyecto en la ventana emergente del mapa."}
+  },
+  {
+   "date": "2026-12-04", "doc": null,
+   "label": {"en": "Federal money spent by the municipio government (Federal Audit Clearinghouse): per resident for Puerto Rico", "es": "Fondos federales gastados por el gobierno municipal (Federal Audit Clearinghouse): por residente para Puerto Rico"},
+   "was": {"en": "Puerto Rico's figure per resident divided the audits filed by every resident of the island, though 13 of 78 audits for FY2025 were not yet filed: $472 for FY2025, $479 for FY2024.", "es": "La cifra por residente de Puerto Rico dividía las auditorías presentadas entre todos los residentes de la isla, aunque 13 de 78 auditorías del año fiscal 2025 aún no se habían presentado: $472 en el año fiscal 2025 y $479 en el 2024."},
+   "now": {"en": "Divided by the residents of the municipios that filed: $514 for FY2025, $489 for FY2024.", "es": "Se divide entre los residentes de los municipios que presentaron: $514 en el año fiscal 2025 y $489 en el 2024."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/76", "found": {"en": "Found while checking where the figure comes from, after a question to Ask the observatory.", "es": "Se encontró al verificar de dónde viene la cifra, tras una pregunta a Preguntar al observatorio."}
+  },
+  {
+   "date": "2026-12-05", "doc": "energy.en_sales_gwh",
+   "label": {"en": "Electricity sales: Puerto Rico, 2022", "es": "Ventas de electricidad: Puerto Rico, 2022"},
+   "was": {"en": "15,935.8 GWh, from LUMA's total line, which for January 2022 says 1,493.8 GWh while its municipio lines and its sales by customer class give 1,245.3.", "es": "15,935.8 GWh, de la línea de total de LUMA, que para enero de 2022 indica 1,493.8 GWh mientras sus líneas por municipio y sus ventas por clase de cliente dan 1,245.3."},
+   "now": {"en": "15,687.6 GWh, the sum of the municipios, which is now the rule for every year.", "es": "15,687.6 GWh, la suma de los municipios, que es ahora la regla para todos los años."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/83", "found": {"en": "Found by the data checks (municipios add up to Puerto Rico).", "es": "Lo encontraron las verificaciones de datos (los municipios suman el total de Puerto Rico)."}
+  },
+  {
+   "date": "2026-12-05", "doc": "economy.traffic_max_aadt",
+   "label": {"en": "Busiest road, vehicles a day", "es": "Carretera más transitada, vehículos al día"},
+   "was": {"en": "Typed as a count, so the map could show it per 1,000 residents and an area added it up (the municipios added up to 3.45 million vehicles a day).", "es": "Estaba clasificada como un conteo, así que el mapa podía mostrarla por cada 1,000 residentes y un área la sumaba (los municipios sumaban 3.45 millones de vehículos al día)."},
+   "now": {"en": "A highest value: shaded as published and never added up.", "es": "Un valor máximo: se colorea tal como se publica y nunca se suma."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/83", "found": {"en": "Found by the data checks (highest values are not added up).", "es": "Lo encontraron las verificaciones de datos (los valores máximos no se suman)."}
+  },
+  {
+   "date": "2026-12-05", "doc": null,
+   "label": {"en": "Rent change and Uber listings: comparison with Puerto Rico", "es": "Cambio en el alquiler y anuncios de Uber: comparación con Puerto Rico"},
+   "was": {"en": "Neither has a Puerto Rico value, but the map offered an index and a difference from Puerto Rico.", "es": "Ninguno tiene un valor para Puerto Rico, pero el mapa ofrecía un índice y una diferencia respecto a Puerto Rico."},
+   "now": {"en": "No index or difference from Puerto Rico for either.", "es": "Ninguno ofrece índice ni diferencia respecto a Puerto Rico."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/83", "found": {"en": "Found by the data checks (Puerto Rico has a value).", "es": "Lo encontraron las verificaciones de datos (Puerto Rico tiene un valor)."}
+  },
+  {
+   "date": "2026-12-05", "doc": "economy.laus_unemployed",
+   "label": {"en": "Unemployed and employed residents (BLS)", "es": "Residentes en desempleo y con empleo (BLS)"},
+   "was": {"en": "Worked out as labor force times the unemployment rate, which BLS rounds to one decimal: each count could differ from BLS's own by up to 0.05% of the labor force. Puerto Rico 2025: 68,810 unemployed.", "es": "Se calculaban como la fuerza laboral por la tasa de desempleo, que el BLS redondea a un decimal: cada conteo podía diferir del propio del BLS hasta en 0.05% de la fuerza laboral. Puerto Rico 2025: 68,810 desempleados."},
+   "now": {"en": "BLS's own counts (measures 04 and 05) for every municipio and year. Puerto Rico 2025: 68,746 unemployed.", "es": "Los conteos propios del BLS (medidas 04 y 05) para cada municipio y año. Puerto Rico 2025: 68,746 desempleados."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/84", "found": {"en": "Found by the data checks (municipios add up to Puerto Rico).", "es": "Lo encontraron las verificaciones de datos (los municipios suman el total de Puerto Rico)."}
+  },
+  {
+   "date": "2026-12-05", "doc": "economy.laus_unemp_rate",
+   "label": {"en": "Unemployment rate and labor force (BLS), Puerto Rico", "es": "Tasa de desempleo y fuerza laboral (BLS), Puerto Rico"},
+   "was": {"en": "Puerto Rico's four BLS figures were the mean of the twelve months of the seasonally adjusted island series, which has no annual average. 2025: rate 5.58%, labor force 1,232,410; 2021: rate 8.0%.", "es": "Las cuatro cifras del BLS para Puerto Rico eran el promedio de los doce meses de la serie de la isla ajustada por estacionalidad, que no tiene promedio anual. 2025: tasa 5.58%, fuerza laboral 1,232,410; 2021: tasa 8.0%."},
+   "now": {"en": "BLS's own annual averages of the island series that is not seasonally adjusted (LAUST), as for the municipios. 2025: rate 5.6%, labor force 1,232,445; 2021: rate 7.9%.", "es": "Los promedios anuales propios del BLS de la serie de la isla sin ajuste estacional (LAUST), como para los municipios. 2025: tasa 5.6%, fuerza laboral 1,232,445; 2021: tasa 7.9%."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/91", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
+  },
+  {
+   "date": "2026-12-05", "doc": "credit.hmda_loans",
+   "label": {"en": "Home loans (HMDA): loans made, purchase loans, amount and denial share", "es": "Préstamos de vivienda (HMDA): préstamos otorgados, préstamos para comprar, monto y proporción denegada"},
+   "was": {"en": "Loans whose lender gave a Puerto Rico municipio but no state were left out of every figure, because the file was read by state. 2023: San Juan 1,706 loans made, $370.82 million; the 78 municipios 13,502; Puerto Rico 13,550.", "es": "Los préstamos cuyo prestamista dio un municipio de Puerto Rico pero ningún estado quedaban fuera de todas las cifras, porque el archivo se leía por estado. 2023: San Juan 1,706 préstamos otorgados, $370.82 millones; los 78 municipios 13,502; Puerto Rico 13,550."},
+   "now": {"en": "Those loans are read by municipio from the same Data Browser and counted in their municipio and in Puerto Rico (315 rows of 2018-2025). 2023: San Juan 1,712 loans, $371.66 million; the 78 municipios 13,553, the Data Browser's own total; Puerto Rico 13,601.", "es": "Esos préstamos se leen por municipio del mismo Data Browser y se cuentan en su municipio y en Puerto Rico (315 filas de 2018-2025). 2023: San Juan 1,712 préstamos, $371.66 millones; los 78 municipios 13,553, el total propio del Data Browser; Puerto Rico 13,601."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/105", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
+  },
+  {
+   "date": "2026-12-07", "doc": "degrees.deg_total",
+   "label": {"en": "Degrees and certificates awarded (all levels)", "es": "Títulos y certificados otorgados (todos los niveles)"},
+   "was": {"en": "2023-24 was read from the first release of NCES's completions file, in a folder NCES no longer updates: Bayamón 17,157 awards; Puerto Rico 48,725.", "es": "2023-24 se leía de la primera versión del archivo de graduaciones del NCES, en una carpeta que el NCES ya no actualiza: Bayamón 17,157 credenciales; Puerto Rico 48,725."},
+   "now": {"en": "NCES's revised file, from its current folder: Bayamón 17,158; Puerto Rico 48,726.", "es": "El archivo revisado del NCES, de su carpeta actual: Bayamón 17,158; Puerto Rico 48,726."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
+  },
+  {
+   "date": "2026-12-07", "doc": "school_conditions.crdc_nurse_pct",
+   "label": {"en": "Schools with a nurse (%)", "es": "Escuelas con enfermero (%)"},
+   "was": {"en": "A 2021-22 school that the Common Core of Data directory lacks was left out of Puerto Rico's figures as well as the municipios': Puerto Rico 96.2% of 843 schools.", "es": "Una escuela de 2021-22 que falta en el directorio del Common Core of Data quedaba fuera de las cifras de Puerto Rico además de las de los municipios: Puerto Rico 96.2% de 843 escuelas."},
+   "now": {"en": "It counts in Puerto Rico's figures, though in no municipio's: 96.1% of 844 schools. Puerto Rico's other school measures do not change at the published precision.", "es": "Cuenta en las cifras de Puerto Rico, aunque en las de ningún municipio: 96.1% de 844 escuelas. Las otras medidas escolares de Puerto Rico no cambian a la precisión publicada."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
+  }
+ ]
+}

@@ -68,11 +68,14 @@ read keeps the counts of the version before (the backfill of 2026-10-19 needed n
   windows, every one with a value), 76 fields (38 variables and their margins), 261,296 values. All four agree.
 - **By arithmetic.** `trips.json` 3,519 records = 3,297 trips + 222 paths; `transit_supply.json` 5,283 = (222 + 144 + 2,875 + 1) + (99 + 52 + 1,772 + 1) +
   (16 + 7 + 93 + 1); `operators.json` 488 = 44 operators + 78 municipios + 366 transfers; `geo/crosswalk.json` 6,580 = 4,523 units + 2,057 weights;
-  `hurricanes.json` 20,971 values = 157 storms × 7 + 6,624 fixes × 3; `population_age.json` 7,844 = 79 × 4 + 901 × 4 + 981 × 4.
+  `hurricanes.json` 27,168 values = 207 storms × 7 + 8,573 fixes × 3 (157 storms and 20,971 values before the storm distance fix of 2026-12-04); `population_age.json` 7,844 = 79 × 4 + 901 × 4 + 981 × 4.
 - **Unit tests** on small documents for every family, missing values, the content hash and the ledger rules; **mutants**: eleven deliberate errors in
   `ledger.py` and `registry.py` (first_published moving, every build an update, stamps hashed, empty text a value, coordinates as values, two history rows on a
   day, an empty area-period a record, a returning file dated anew, the build date compared, a clearance hiding an open review, the roads header misread) were
   each caught by `tests/test_ledger.py`.
+- **Data checks** (decision 122, step 1, 2026-12-05; section 10): nine consistency rules over every series the map loads, on every pull request, with the
+  flags a person reviewed. They compare the figures with each other and with the rules of their sources, not with what each publisher states: facts from the
+  source are step 2 of `docs/data-audit-proposal-2026-12.md`.
 
 ### The crude count and this one
 
@@ -216,4 +219,228 @@ python ledger.py --count places.json --fields
 python -m unittest tests.test_ledger tests.test_workflows
 node --test tests/datamgmt.test.js
 node tests/browser/datamgmt_page.js http://127.0.0.1:8041 <shots folder>     (a headless Chrome on CDP_PORT and serve_gzip.js; es and en, 1400 and 390 px)
+node tests/data_checks.js --check   every flag of the data checks is explained and data_checks.json is current (section 10)
+node --test tests/data_checks.test.js
+node tests/facts.js --check          every fact from the source agrees with the published file (section 11; also run before publishing)
+node tests/facts.js --list           each fact, what the source says and what is published
+node tests/spot_check.js draw YYYY-MM  draw a month of the spot check (section 12; once a month)
+node tests/spot_check.js --check     every month of the spot check is valid
+node --test tests/facts.test.js
 ```
+
+## 10. Data checks
+
+Decision 122, step 1 (approved by the project lead on 2026-12-05; the proposal is `docs/data-audit-proposal-2026-12.md`). On the page: the section "Data checks"
+(`#checks`), after the table of files.
+
+| Piece | What it does |
+|---|---|
+| `tests/data_checks.js` | Loads every series the map's engine loads (`site/js/core/datasets.js`: 615 on 2026-12-05, the 78 municipios and Puerto Rico, every year) and applies the rules below. `node tests/data_checks.js` writes `site/data/data_checks.json`; `--check` fails when a flag is not explained, an explanation matches no flag, or the file is not current; `--list` prints every flag with what was found. |
+| `dictionary_src/audit_exceptions.json` | The flags a person reviewed: rule, dataset, periods (`"all"` when the reason is a rule of the source or of the method), status (`explained`, or `to_fix` for a difference from the source that a later change corrects), the reason and what was checked, in English and Spanish, and the date. |
+| `site/data/data_checks.json` | What the page shows: each rule with its result, and each flag with its label in both languages, its dictionary entry, periods, reason, what was checked and status. It holds no values, so a refresh that raises no new flag leaves it as it is; `changed` is the date the results last changed. Contract record `data_checks` (`system.docs`). |
+| `site/js/datachecks.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `checks` (`i18n_src/es/datachecks.json`); route `datamgmt` lists it under `deferred` (6 KB) and the file under `later`. |
+| `tests/data_checks.test.js` | Runs the check on the published data; tests each rule on a small engine, the matching of explanations, the page's helpers, and that the fixes of the first run stay fixed. Part of `node --test tests/*.test.js`, so every pull request runs it. |
+
+**Rules.** (1) For a count with a value in every municipio, the municipios add up to Puerto Rico within 0.5% (not where the source withholds small figures).
+(2) Counts are not negative. (3) Percentages of a whole are between 0 and 100 (changes and differences are left out). (4) Every value is a number or blank.
+(5) Years are from 1800 to the year of the build. (6) A year with municipio values has a Puerto Rico value, unless the dataset has none by design (`noIsland`)
+or the source withholds it. (7) No year has the values of the year before in all 79 places (when 20 or more municipios are not zero). (8) No count in a
+municipio changes five times or more from one year to the next (when it is 100 or more in one of them). (9) A figure named as a highest value, a median, an
+average or a rate is not typed as a count or a total, which the map adds up across places.
+
+**When a check fails.** A new flag fails the pull request. Fix the data, or add the flag to `audit_exceptions.json` with what was compared with the source,
+then run `node tests/data_checks.js` and commit `data_checks.json`. A refresh by the automatic pull requests that raises a new flag fails the same way and
+waits for a person. A flag is a candidate, not an error: most are right.
+
+**First run (2026-12-05).** 106 flags in 41 datasets on main, each compared with its source or its definition.
+
+- **Fixed in the same change.** Electricity sales: LUMA's "Total" line for January 2022 says 1,493.8 GWh, while its 78 municipio lines and its sales by
+  customer class both give 1,245.3; Puerto Rico's 2022 sales were 15,935.8 GWh and are 15,687.6, the sum of the municipios, which is now the rule for every
+  year (`energy_municipios.py`; `docs/energy.md`). The busiest road (`traffic_max_aadt`) is a highest value that was typed as a count, so the map shaded it
+  per 1,000 residents and an area added it up (the municipios add up to 3.45 million vehicles a day); it is now a level, shaded as published and averaged in
+  an area as a median is. Rent change and the Uber listing have no Puerto Rico value, but the map offered an index and a difference from it; they are now
+  `noIsland` (`adapters.js`). Rule 9 had flagged "Public libraries (USAC E-Rate)" for the program's name; it leaves "E-Rate" out.
+- **Fixed in a later change (2026-12-05).** Unemployed residents (`laus_unemployed`) were worked out as labor force times the rate, which BLS rounds to one
+  decimal; they are now BLS's own count (measure 04), and employed residents BLS's measure 05. The municipios still differed from the island by up to 0.7%
+  because the island row was the mean of twelve months of the seasonally adjusted series (LASST72). The facts of step 4 found that this mean is not BLS's
+  island figure (2025: 5.58% against 5.6%); the island now reads BLS's annual averages of LAUST72, not seasonally adjusted like the municipios
+  (`economy_series.py --laus`), and the municipios add up to it within 11 people, so the flag is gone.
+- **Explained.** After the fixes, 100 flags in 36 datasets remain: 35 datasets explained and the one to fix. The trial's two copied years are real: the same 847 public schools were open in 2018 and 2019 (NCES CCD:
+  same school ids, 819 with a different enrollment), and the same 2,334 bridges were in the 2020 and 2021 inventories (FHWA NBI: 1,353 new inspection
+  dates). Jobs by industry and establishments agree with BLS QCEW, including its "Unknown or undefined" area; the jumps in degrees and college enrollment are
+  institutions that changed the municipio they report from (IPEDS); the agriculture jumps agree with USDA's tables; broadband swings follow the providers'
+  filings in each FCC release; the rest are rules that the definitions state (zone rows of NOAA's storm events, systems that serve several municipios).
+  Each reason, with what was checked, is on the page.
+
+## 11. Facts from the source
+
+Decision 122, steps 2 and 4. The consistency rules (section 10) compare figures with each other; a fact compares one figure with what its **publisher** states.
+On the page: "Facts from the source" in the section "Data checks": the count by topic, the series no publisher states, and the list of every fact, which loads when it is opened.
+
+| Piece | What it does |
+|---|---|
+| `dictionary_src/facts.json` | `topics_done`: each finished topic and its date. `no_figure`: series no publisher states (the observatory's own estimates), with a label and the reason in both languages. `facts`: one record per fact: where the published value is (`at`), the value the source states (`value`) or a range (`tol` with `min` and `max`, for a source that gives a bound), how close it must be (`tol`: `abs` or `rel`; exact by default), what the source says (English and Spanish), the source's name, link and place in it (`where`, both languages) and the date it was read. A fact on a file other than a series also has a label in both languages. |
+| `tests/facts.js` | Finds each published value and compares it. `at.series` is a dataset of the map's engine, by place (72 is Puerto Rico) and year; `at.file` is a file of `site/data`, with `list` (the array in it), `find` (the one item: two matches are a disagreement, never the first) and `field`. |
+| `tests/facts.js --topics` | For each topic (the top domains of `dictionary_src/domains.json`, a series by its dictionary entry's domain), the series the map loads, those with two facts or more, those on `no_figure`, and the date it was finished. `--check` also fails when a finished topic has a series with neither. |
+| `tests/facts.test.js` | Every fact agrees; every fact has a source, link, date and both languages; every dataset has at least two facts (from different places or years), the storm layer facts from at least two storms; a finished topic covers every series; every series belongs to one topic. |
+| `data_checks.json`, `facts` | What the page shows first: how many facts agree, and the count by topic with the series on `no_figure`. |
+| `data_facts.json` | Every fact with its topic, the published value and whether it agrees. Written by `node tests/data_checks.js`; the page reads it when its list of facts is opened (`routes.json`, `on_use`), so the list can grow topic by topic without weighing on the page. Contract record `data_facts` (`system.docs`). |
+| `.github/workflows/pages.yml` | Runs `node tests/facts.js --check` before the site is uploaded: a fact that disagrees stops publishing. |
+
+**Rules for a fact.** It comes from the publisher's own page, table, report or file: never from the observatory's files and never from a third party. It
+records the link and the date it was read, so anyone can check it. Facts that test the method are preferred: a storm that crossed land and one that did
+not, the smallest municipio, a total that a revision can move (with the tolerance it needs, said in the fact's own words).
+
+**A share or a change.** When the publisher states the counts but not the share or the change the observatory shows (a percentage of all people, a
+change since a census), the fact gives the publisher's counts and works the figure out from them, and says so in its own words. Where the observatory
+has a second way to get the same figure, the fact uses it: the share who speak English less than "very well" adds the "well", "not well" and "not at all"
+cells of every language, where the build subtracts "only English" and "very well" from the total.
+
+**When a fact fails.** Decide whether the file or the fact is wrong. A wrong file is fixed like any data error, with a correction note. A fact that the
+publisher has revised is read again: new value, new date read.
+
+**First batch (2026-12-05), 36 facts, all agree.**
+
+- **Storms** (`hurricanes.json`): María, Georges and Fiona crossed Puerto Rico; Irma passed north of it. NOAA National Hurricane Center reports give
+  the wind and category at landfall or closest approach and each storm's peak (María 135 kt, category 4, peak 150; Georges 100 kt, category 3, peak 135;
+  Fiona 75 kt, peak 120; Irma category 5, eye about 50 n mi north of the northern shore, peak 155). Run on the storm file as it was before the fix of
+  2026-12-04 (PR #77), 8 of these 14 facts fail: María was category 5 at 26 km, Fiona 67 km from land. The method error would have stopped publishing.
+- **Population** (`population`): Puerto Rico 2010, 2020 and 2025, San Juan 2025 and Culebra 2024, from the Census Bureau's state and municipio estimate
+  files. San Juan's 2020 value is the estimates base (342,263), not the census count (342,259); the dataset's definition says so.
+- **Housing** (`census_housing_units`): Puerto Rico, San Juan and Vieques, 2020 census table H1.
+- **Jobs** (`qcew_jobs`, `qcew_estabs`): Puerto Rico and San Juan, BLS QCEW 2024 annual averages.
+- **Unemployment** (`laus_unemployed`, `laus_employed`): San Juan, Culebra and Ponce, BLS LAUS measures 04 and 05.
+- **Public money**: federal grants and all awards, fiscal years 2023 and 2024, USAspending (within 0.1%: USAspending revises past years); the state
+  budget approved for fiscal years 2025 and 2026, OGP's approved budget sheet for 2025-2026.
+
+**Step 4, facts for every series the map loads, one topic per pull request** (in the order of the site's topics). A topic is finished when every
+series has two facts or more, from different places or years, or is on `no_figure` with the reason. Files that are not series (the storm tracks, the
+budget tables, the layers of places) get facts as their topic's pull request finds figures to compare.
+
+- **Population and households, finished 2026-12-05** (42 series: 35 with facts, 7 with no published figure; 68 facts, 104 in all). The ACS 2020-2024
+  tables B01003, B01001, B09001, B11001, B21001, B18101, B16004, B01002, B25003 and B25010, read from the Census Bureau's summary file by byte range
+  (the API now asks for a key) for Puerto Rico and one municipio each, a different one across the series: Adjuntas, Arecibo, Bayamón, Caguas, Culebra,
+  Guaynabo, Las Piedras, Maricao, Mayagüez, Ponce, San Juan, Vieques and Yauco. The Population Estimates (cc-est2025-agesex-72, PRM-EST2020,
+  NST-EST2025) for the share 65 and older and the change since each census. The daytime population, its change and the share who work in another
+  municipio from the Census Bureau's commuting flows table (ACS 2016-2020) and the 2020 census redistricting file (P1). All agree. On `no_figure`:
+  the seven net migration series by age, the observatory's cohort survival estimate (its own check is in `docs/net-migration-age.md`).
+- **Economy, finished 2026-12-05** (127 series: 103 with facts, 24 with no published figure; 200 facts, 304 in all). BLS QCEW's annual area files for
+  jobs, wages, pay, the 19 sectors, tourism jobs and the industry concentration index (worked out from the disclosed sectors), for Puerto Rico and 13
+  municipios. The ACS 2020-2024 summary file for income, poverty, work, commuting, PAN and women's work (B19013, B19301, B25119, B19083, B17001, B19001,
+  B23025, B24080, B08301, B08303, B22010, B23001). BLS LAUS annual averages (M13) from the BLS API, version 2. The FDIC API's own count of offices and sum
+  of deposits by municipio (Summary of Deposits). Table 88 of the 2022 Census of Agriculture, Puerto Rico and one municipio of its first page for each of
+  the 25 series. The IRS Exempt Organizations file of 2026-11-09: Puerto Rico's counts from every row, and one municipio each by the map's rule (city, then
+  the ZIP code's municipio in the Census ZCTA file). All agree once the island LAUS fix above is in. On `no_figure`: the 18 tourism place series (Overture
+  points laid over flood zones, protected areas and stops by the observatory), the four jobs-within-reach estimates and the two night-time light series
+  (NASA publishes pixels, not municipios).
+- **Public money, finished 2026-12-05** (39 series, all with facts; 78 facts, 382 in all). USAspending's own sums by place of performance
+  (`spending_by_geography`, state and county layers) for the five award types and the seven assistance listings; the total of awards is worked out from
+  the five. OpenFEMA's Public Assistance projects and Hazard Mitigation subapplications, summed by the year of the declaration (old disasters, whose
+  projects are closed) or the fiscal year; Housing Assistance for owners and renters for the disasters of 2008 and 2011. The CDFI Fund's New Markets Tax
+  Credit release of 2026-08-06. The single audits of Ponce (fiscal year 2022) and Mayagüez (2021) from the Federal Audit Clearinghouse API. All agree.
+  Two things found: USAspending has revised federal contracts in a few municipios since the map read it on 2026-10-04 (fiscal years 2020 and 2023 to
+  2025, up to 0.4% of a year's total; the facts use years it has not revised). The refresh plan (`refresh/sources.json`, "usaspending") already marks
+  that refresh as due after a fiscal year closes on November 15. And the CDFI Fund's page now writes its links without quotes, which the NMTC download
+  pattern did not read; `economy_series.py` reads both forms.
+- **Housing, finished 2026-12-06** (48 series: 41 with facts, 7 with no published figure; 80 facts, 462 in all). The ACS table-based summary files
+  for 2020-2024 and 2018-2022 (with the 2012 sequence files for the change in median rent); the maximum loan and the price-to-loan ratio are worked out
+  from the ACS figures. The 2010 and 2020 redistricting files (PL 94-171) for vacant units and residents per unit. The HMDA Data Browser API, by state
+  and by municipio. HUD's eGIS services for public housing developments and for CHAS 2016-2020 by tract, with the server's own counts and sums. HUD's
+  LIHTC database, release of 2026-04-30. The buildings from Overture Maps have no published figure (the counts are the observatory's own). All agree.
+  One thing found: some lenders report a Puerto Rico municipio but no state, so the Data Browser's state total leaves those loans out (51 of the loans
+  made in 2023, $6.8 million; 315 rows over 2018-2025). `credit.py` now adds them, so the municipios sum to the Data Browser's own county totals and
+  Puerto Rico's total includes them; the correction is in the corrections list.
+- **Health, under way 2026-12-07** (66 series: 57 with facts, 5 with no published figure, 4 waiting; 114 facts). CDC's heart disease and
+  stroke atlas (data.cdc.gov); Medicare enrollment, five Provider Data Catalog lists and the Medicare Part D opioid prescribing rates (data.cms.gov); HRSA's health center sites and shortage-area
+  files; the ACS 2020-2024 and 2018-2022 (B27010); the Registro Demográfico's registered deaths with the Census Bureau's population by age, counted and
+  age-adjusted by the check's own code; and the NPPES file of November 2026. The distances and drive times to care have no published figure (the
+  observatory routes them). All agree. Four things found: (1) HRSA renamed the values of its sites file in December 2026 ("Service Site", "Mobile"),
+  which would stop `health_series.py` on its next refresh; it now reads both forms. (2) HRSA's shortage-area files no longer list Puerto Rico's facility
+  designations, so the check of `docs/health.md` against HRSA's totals needs redoing at the refresh. (3) HRSA's count changed since the map read it
+  (permanent sites 120 to 119, vans 35 to 33); the site facts use municipios whose counts did not change. (4) SAMHSA's site now refuses scripts, so the
+  4 treatment facility series are not checked yet and Health is not finished; moving them to a source a script can read is its own change.
+- **Education, under way 2026-12-07** (27 series: 25 with facts, 2 waiting; 50 facts, 626 in all). The ACS 2020-2024 and 2018-2022 (B15002). NCES's
+  own files rather than the Urban Institute's copy: IPEDS completions, directory and fall enrollment (2022-23 and 2023-24); the Common Core of Data
+  school directory, membership and staff files for 2024-25 (and the directories of 2022-23 and 2023-24 for closures), placed by NCES's EDGE school
+  locations. The Office for Civil Rights' own CRDC files for 2017-18 and 2021-22, read table by table from the ZIP. USAC's E-Rate entity list. All
+  agree after two fixes. (1) NCES now keeps IPEDS files from 2023 on in a new folder (`ipeds/complete-data-files/`); the old folder that `degrees.py`
+  read still serves the first release of 2023-24, one award short of the revision (Bayamón). `degrees.py` asks the new folder first; the correction
+  is in the corrections list. (2) One school in the CRDC 2021-22 file is not in the Common Core of Data directory, and `school_conditions.py` left it
+  out of Puerto Rico's figures as well as the municipios'; it now counts in Puerto Rico's (schools with a nurse 96.2% to 96.1%). The two test-score
+  series wait: the Department of Education's site refuses scripts and no other copy from the Department was found. The CRDC ZIP for 2021-22 has no
+  chronic absence table, so the facts check 2017-18, whose ZIP carries one.
+- **Environment, under way 2026-12-08** (35 series: 6 with facts, 28 with no published figure, 1 waiting; 14 facts, 640 in all). EPA's TRI basic
+  data file for 2024, its Facility Registry Service (current National Priorities List sites) and its LMOP landfill list, counted by the county each
+  record names rather than by the site's point, so the municipio facts use places where both counts agree (the totals agree: 104, 18, 32 and 22). The
+  Planning Board's 2015 land-use plan shapefile, read from its attribute table: all 156 urban and protected shares agree. The satellite, terrain,
+  wetland and protected-area exposure series and EPA's area shares are worked out by the observatory and no publisher states them. The Risk
+  Management Plan series waits: on 2026-10-17 EPA's registry marked 33 of Puerto Rico's 157 RMP records active, and on 2026-12-08 it marks all 157
+  active, which no second EPA source confirms. The map keeps the October count until that is settled. The daily freshness check did not report the
+  change, likely because its saved answers start on 2026-11-24, after the change.
+  The 28 explanations were left out of `facts.json` by the change that added the facts (pull request 124) and were added with Hazards.
+- **Hazards, finished 2026-12-08** (123 series: 19 with facts, 104 with no published figure; 38 facts, 678 in all). CDC/ATSDR's SVI 2022 county file
+  for Puerto Rico; FEMA's National Risk Index counties service (version December 2025; FEMA's download page now leads elsewhere); the Census
+  Bureau's Community Resilience Estimates 2024; the US Drought Monitor's statistics by area for 2015; NOAA's Storm Events details file for 2025
+  (Puerto Rico is state 99 in it, not 72). All agree. The exposure counts (flood zones, sea level rise, low-lying areas, storm surge), the facilities,
+  students and roads in hazard areas, the residents cut off from hospitals, the night-time light after the hurricanes, and the counts of fires,
+  landslides and earthquakes from points are worked out by the observatory and no publisher states them.
+
+Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
+the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
+
+## 12. Monthly spot check
+
+Decision 122, step 3. The rules (section 10) and the facts (section 11) cover what was chosen in advance; the spot check covers any published figure.
+On the page: the table "Monthly spot check" in the section "Data checks".
+
+| Piece | What it does |
+|---|---|
+| `tests/spot_check.js draw YYYY-MM` | Draws the month's 20 values and writes `dictionary_src/spot_checks/YYYY-MM.json`. A month is drawn once: the script refuses to draw over a file that exists. |
+| `dictionary_src/spot_checks/YYYY-MM.json` | The record of the month: the seed, the date drawn, each value (dataset, source, place, year, value) and, once reviewed, each result, the date reviewed and the reviewer's role. |
+| `tests/spot_check.test.js` | Every month file is valid; the draw is repeatable, never takes a series twice and gives only published values; over a year every source is drawn. |
+| `data_checks.json`, `spot` | What the page shows: the latest month, with labels, places and source links. |
+
+**The draw.** The seed is the month's digits (2026-12 gives 202612) and the generator is mulberry32 (`site/js/core/stats.js`, `prng`), so anyone can
+repeat a draw from the same files. The values come from the series the map loads, each with its dictionary entry's first source (596 series with a municipio or island value, 80
+sources, on 2026-12-05; the WCRP index is by barrio only and is not drawn). First, up to 8 sources not drawn in the 12 months before give one series each; then series are drawn at random, those the
+site features (the Data Catalog's headline figures and views) three times as often as the rest, no series twice. One value of each
+series is drawn evenly from every place and year that has one. With 80 sources and 8 a month, every source is drawn at least once a year. Every
+series once a year would need 596 values a year, against 240: the rotation is by source instead.
+
+**The review.** A staff member who did not build the dataset opens each source, finds the place and year and marks the value:
+
+- `right`: the source gives the same figure, or the figure the definition says follows from it;
+- `wrong`: it does not. Report it as an issue in the observatory's GitHub repository and put the issue's link in `issue`;
+- `cannot_tell`: the source does not show it (for example, a figure the observatory works out from two sources). Say why in `note`.
+
+Then fill in `reviewed` (the date) and `reviewer_role` in English and Spanish, never a name, and run `node tests/data_checks.js`. The check refuses a
+wrong value without its report, a reviewed month with values left blank, and a role that looks like a name. A wrong value fixed later goes to the list
+of corrections. Estimate (not measured): 30 to 45 minutes a month.
+
+**First month.** 2026-12, drawn 2026-12-05: 20 values from 17 sources, not yet reviewed.
+
+## 13. Reports and corrections
+
+Decision 122, step 5, decisions (d) and (e). The project lead chose (2026-12-05) that reports of a wrong figure go to the data audit, not to a mailbox:
+they are public GitHub issues of this repository, and the corrections they lead to are listed in the Data checks section.
+
+| Piece | What it does |
+|---|---|
+| `.github/ISSUE_TEMPLATE/wrong-figure.yml` | The form, in English and Spanish: the page, what the observatory shows, what the source says (with a link), anything else. The title starts with "Wrong figure:". It warns that the report is public. A GitHub account (free) is needed to send it. |
+| `site/js/common.js`, `reportLink()` and `addReport()` | The link "Report a wrong figure". It opens the form with the title (the figure's name) and the page's address filled in. `addReport` puts it at the end of every map pop-up, 2D (`app.js`, Leaflet's `popupopen`) and 3D (`twin3d.js`, `popup()`). |
+| `site/js/core/knowledge_more.js`, `foot()` | The link in the foot of every published Knowledge page, after "How to cite this page". |
+| `dictionary_src/corrections.json` | The public list: one entry per correction of a published figure or of how it is worked out, oldest first: the date it went live, the figure (linked to its dictionary entry when it has one), what it was, what it is now, how it was found and the pull request or issue that fixed it, in English and Spanish. |
+| `data_checks.json`, `corrections` | What the page shows, newest first. `node tests/data_checks.js --check` refuses an entry without a date, both languages or its change. |
+
+**When a report comes in.** A person compares the figure with its source and answers on the issue. Right figure: say where the source
+shows it and close the issue. Wrong figure: fix it in a pull request that links the issue, then add an entry to `corrections.json` in the same pull
+request, with the issue's link in "found" if it helps the reader and the pull request in "change". The spot check (section 12) and the facts (section 11)
+add their corrections the same way.
+
+No label is created for these issues: the title prefix finds them (the page links that search). A label needs the repository's owners.
+
+The Data checks section loads after the page is ready (`js/datachecks.js` and its Spanish module): with the reports and the corrections it is 6.3 KB compressed, so its budget (`dictionary_src/routes.json`, `deferred_kb`) went from 6 to 8 KB on 2026-12-05. The link's code in `common.js` put the Energy page 0.1 KB over its 37 KB of scripts; that budget went to 38 KB.
+
+**First entries (2026-12-04 and 2026-12-05):** the storm distance and category (PR #77), the Federal Audit Clearinghouse figure per resident for
+Puerto Rico (PR #76), the three fixes of the data checks (PR #83: Puerto Rico's electricity sales in 2022, the busiest road, rent change and Uber
+listings) and the BLS unemployed and employed counts (PR #84).

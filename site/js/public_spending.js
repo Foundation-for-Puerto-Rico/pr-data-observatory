@@ -59,6 +59,9 @@
   const fn = (i) => D.functions[i], fund = (i) => D.funds[i], concept = (i) => D.concepts[i];
   const agencyName = (a) => `${D.agencies[a]}`;
 
+  // A budget per resident per day: the fiscal year ends in June of its year, so it holds that year's February 29; one population for every year (the method note)
+  const perDay = (v, year, pop) => { const n = pop.reduce((s, p) => s + p, 0), days = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 366 : 365; return n ? v / n / days : null; };
+
   function sumBy(ci, key, filter) {
     const out = new Map();
     for (const r of D.rows) {
@@ -129,9 +132,9 @@
 
   function drawTiles() {
     const ci = col(), byFund = new Map(sumBy(ci, (r) => fund(r[1])));
-    const total = [...byFund.values()].reduce((s, v) => s + v, 0);
+    const total = [...byFund.values()].reduce((s, v) => s + v, 0), day = PICA ? perDay(total, D.columns[ci].year, PICA.population) : null;   // the total in an everyday unit, once the population is in
     $('#psTiles').innerHTML = [[T('Total'), total, null]].concat(FUND_ORDER.map((f) => [T(FUND[f]), byFund.get(f) || 0, f]))
-      .map(([l, v, f]) => `<div class="ps-tile">${f ? `<i style="background:${FUND_COLOR[f]}" aria-hidden="true"></i>` : ''}<span>${esc(l)}</span><b>${esc(big(v))}</b>${f ? `<small>${esc(pct(100 * v / total, 0))}</small>` : ''}</div>`).join('');
+      .map(([l, v, f]) => `<div class="ps-tile">${f ? `<i style="background:${FUND_COLOR[f]}" aria-hidden="true"></i>` : ''}<span>${esc(l)}</span><b>${esc(big(v))}</b>${f ? `<small>${esc(pct(100 * v / total, 0))}</small>` : day ? `<small>${esc(T('{v} a day per resident', { v: usd(day, 2) }))}</small>` : ''}</div>`).join('');
   }
 
   function drawTable() {
@@ -369,6 +372,7 @@
       ids.map((g, i) => i).sort((x, y) => PICA.geo.names[x].localeCompare(PICA.geo.names[y], loc())).map((i) => `<tr><th scope="row">${esc(PICA.geo.names[i])}</th><td>${esc(usd(raw[i]))}</td><td>${esc(usd(perRes(raw[i], i)))}</td></tr>`).join('')}</tbody></table>`;
   }
   function startPica() {
+    if (D && col() >= 0) drawTiles();   // the Total tile adds the budget per resident per day
     if (!PICA.by_agency.some((a) => a[0] === S.pa)) S.pa = '';
     if (!PICA.geo.ids.includes(S.pg)) S.pg = null;
     const sel = $('#psPicaAgency');
@@ -477,5 +481,5 @@
     root.addEventListener('resize', () => { if (Math.abs(root.innerWidth - w) < 40) return; w = root.innerWidth; drawTree(); drawGap(); drawFunds(); drawPipeline(); drawSankey(); if (F) drawFedYears(); });
   }
 
-  if (typeof module !== 'undefined') module.exports = { squarify, wrap };
+  if (typeof module !== 'undefined') module.exports = { squarify, wrap, perDay };
 })(typeof window !== 'undefined' ? window : globalThis);

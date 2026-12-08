@@ -504,29 +504,29 @@
     "name": "How storms near Puerto Rico are selected",
     "group": "Hurricanes and tropical storms",
     "kind": "method",
-    "plain": "The observatory keeps every Atlantic storm from 1851 to 2025 that had a recorded position within 250 km (155 miles) of the center of Puerto Rico. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-10 snapshot that is 157 storms.",
-    "definition": "The National Hurricane Center (NHC), part of NOAA, publishes HURDAT2, the Atlantic hurricane database: a list of storms, each with positions and winds every 6 hours. The build measures the distance from each best-track position to a fixed point at 18.22 N, 66.45 W, near the middle of the main island. A storm is kept when its closest position is 250 km (about 155 miles) or less from that point. Each kept storm carries four derived values: min_dist_km, max_wind, wind_near_pr and cat_near_pr.",
+    "plain": "The observatory keeps every Atlantic storm from 1851 to 2025 whose track passed within 250 km (155 miles) of the coast of Puerto Rico's main island, Vieques or Culebra. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-12 rebuild that is 207 storms.",
+    "definition": "The National Hurricane Center (NHC), part of NOAA, publishes HURDAT2, the Atlantic hurricane database: a list of storms, each with positions and winds every 6 hours. The build joins each storm's positions with straight lines and measures the shortest distance from that line to the land of the main island, Vieques and Culebra (the Census shoreline outlines of the municipios). A storm is kept when that distance is 250 km (about 155 miles) or less. The uninhabited islands of Mona, Monito and Desecheo are left out of the measure. Each kept storm carries four derived values: min_dist_km, max_wind, wind_near_pr and cat_near_pr.",
     "unit": "not applicable",
     "value_type": "text",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
       "last": 2025,
       "frequency": "The observatory uses NOAA's release file hurdat2-1851-2025-092326.txt, retrieved on 5 October 2026 (Snapshot 2026-10). The build looks up the newest NOAA file only when it is run with the refresh option; it does not check on its own. NOAA adds each season after it ends and may revise earlier seasons."
     },
-    "method": "1) Read the HURDAT2 Atlantic file (hurdat2-1851-2025-092326.txt): one header line per storm (id, name), then one row per position (date, time, status, latitude, longitude, wind in knots). 2) Keep every row of a kept storm as its track, so the track covers the storm's whole life. 3) min_dist_km is the smallest great-circle (haversine) distance from any position to the center point, rounded to a whole km. Keep the storm when the unrounded value is 250 km or less. 4) max_wind is the largest wind on the whole track. 5) wind_near_pr is the largest wind among positions within 250 km of the center point. 6) cat_near_pr is the Saffir-Simpson category of wind_near_pr, with 0 for winds below 64 knots. 7) Sort storms by the time of their first position. meta.json records the count and the year range.",
+    "method": "1) Read the HURDAT2 Atlantic file (hurdat2-1851-2025-092326.txt): one header line per storm (id, name), then one row per position (date, time, status, latitude, longitude, wind in knots). 2) Keep every row of a kept storm as its track, so the track covers the storm's whole life. 3) Project the positions and the land to meters (EPSG:32161, NAD83 / Puerto Rico and Virgin Islands). min_dist_km is the shortest distance from the line between consecutive positions to land, rounded to a whole km, and 0 when the line crosses land. Keep the storm when the unrounded value is 250 km or less. 4) max_wind is the largest wind on the whole track. 5) The closest approach is the first moment the line reaches that shortest distance (the first landfall when it crosses land). wind_near_pr is the wind of the recorded position nearer in time to that moment. 6) cat_near_pr is the Saffir-Simpson category of wind_near_pr, with 0 for winds below 64 knots. 7) Sort storms by the time of their first position. meta.json records the count and the year range.",
     "sources": [
       "nhc_hurdat2"
     ],
     "source_detail": "National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "250 km is measured from one point, not from the coast. Along the compass lines through that point, the circle reaches about 160 km beyond the east coast, 175 km beyond the west coast and 220 km beyond the north and south coasts. A storm on the list may never have touched land.",
+    "how_to_read": "250 km is measured from the coast, so every storm on the list passed within 250 km of where people live. Most never touched land: 31 of the 207 crossed land in the 2026-12 rebuild.",
     "caveats": [
-      "The test uses best-track positions, not the line between them. A fast storm could cross the circle between two positions and be left out.",
+      "Until December 2026 the build measured from one point in the middle of the main island (18.22 N, 66.45 W), and only at recorded positions. That made storms look farther away than they were: Marilyn (1995) showed 111 km, but its track passed 14 km from Culebra. The rebuild added 50 storms that came within 250 km of a coast but not of that point, and changed the category of 15.",
       "Only Atlantic storms (id prefix AL) are read. Eastern Pacific storms are not included.",
-      "Observation methods changed a great deal between 1851 and 2025. Older tracks and winds are less certain, so counts by decade should not be read as a trend. In the 2026-10 snapshot the 2020s have six years (2020 to 2025), so that decade is incomplete.",
-      "In the 2026-10 snapshot, 157 storms are kept, and 65 had hurricane-strength wind (category 1 or higher) near the island by this method.",
-      "In the 2026-10 snapshot, the 157 include 6 systems that were only a low, disturbance or tropical wave when within 250 km, and 22 storms with a single position inside the circle. The count is storms that came near, not storms that struck the island."
+      "Observation methods changed a great deal between 1851 and 2025. Older tracks and winds are less certain, so counts by decade should not be read as a trend. The 2020s have six years (2020 to 2025), so that decade is incomplete.",
+      "In the 2026-12 rebuild, 207 storms are kept, and 79 had hurricane-strength wind (category 1 or higher) at their closest approach.",
+      "In the 2026-12 rebuild, the 207 include 8 systems that were only a low, disturbance or tropical wave at their closest approach. The count is storms that came near, not storms that struck the island."
     ],
     "see_also": [
       "hazards.storm_min_dist_km",
@@ -555,10 +555,10 @@
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
     "plain": "The unique code that the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA) gives each storm: AL for the Atlantic, the storm's number in that year, and the year. AL152017 is Atlantic storm number 15 of 2017.",
-    "definition": "id holds the HURDAT2 storm identifier: the basin code AL (Atlantic), a two-digit storm number within the year, and the four-digit year. In the 2026-10 snapshot, all 156 ids start with AL and are different. It is the only reliable key, because names repeat (two storms are named Earl, in 2010 and 2022) and 85 storms have no name.",
+    "definition": "id holds the HURDAT2 storm identifier: the basin code AL (Atlantic), a two-digit storm number within the year, and the four-digit year. In the 2026-12 rebuild, all 207 ids start with AL and are different. It is the only reliable key, because names repeat (14 names are used more than once, such as Earl in 2010 and 2022) and 108 storms have no name.",
     "unit": "text code",
     "value_type": "code",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
@@ -600,11 +600,11 @@
     "name": "Storm name (name)",
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
-    "plain": "The name that the US National Oceanic and Atmospheric Administration (NOAA) gave the storm in its Hurricane Database, 2nd generation (HURDAT2), or Unnamed. In the 2026-10 snapshot, 85 of the 157 storms are Unnamed, the last one from 1981.",
-    "definition": "name is the storm name from HURDAT2, written in title case (Maria, not MARIA). A storm that HURDAT2 lists as UNNAMED shows as Unnamed. In the 2026-10 snapshot there are 65 different values, including Unnamed.",
+    "plain": "The name that the US National Oceanic and Atmospheric Administration (NOAA) gave the storm in its Hurricane Database, 2nd generation (HURDAT2), or Unnamed. In the 2026-12 rebuild, 108 of the 207 storms are Unnamed, the last one from 2003.",
+    "definition": "name is the storm name from HURDAT2, written in title case (Maria, not MARIA). A storm that HURDAT2 lists as UNNAMED shows as Unnamed. In the 2026-12 rebuild there are 86 different values, including Unnamed.",
     "unit": "text",
     "value_type": "text",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
@@ -644,11 +644,11 @@
     "name": "Storm year (year)",
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
-    "plain": "The year in the storm's identifier. In the 2026-10 snapshot it runs from 1851 to 2025.",
-    "definition": "year is the four-digit year in the storm identifier of the Hurricane Database, 2nd generation (HURDAT2), stored as a whole number. In the 2026-10 snapshot it is also the calendar year of the storm's first and last position, so no storm in the file runs across New Year. In that snapshot, 108 of the 175 years from 1851 to 2025 have at least one storm.",
+    "plain": "The year in the storm's identifier. In the 2026-12 rebuild it runs from 1851 to 2025.",
+    "definition": "year is the four-digit year in the storm identifier of the Hurricane Database, 2nd generation (HURDAT2), stored as a whole number. It is the calendar year of the storm's first position. In the 2026-12 rebuild, 124 of the 175 years from 1851 to 2025 have at least one storm.",
     "unit": "calendar year",
     "value_type": "date",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
@@ -662,7 +662,7 @@
     "source_detail": "HURDAT2 header line, year part of the storm identifier. National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
     "how_to_read": "Use it to place a storm in time or to filter the 3D storm layer by a window of years.",
     "caveats": [
-      "A storm that began in December and ended in January would keep the year of its identifier. None does in the 2026-10 snapshot."
+      "A storm that began in December and ended in January keeps the year of its identifier. One does in the 2026-12 rebuild: Alice (AL161954), from 30 December 1954 to 6 January 1955."
     ],
     "see_also": [
       "hazards.storm_id",
@@ -692,7 +692,7 @@
     "definition": "max_wind is the largest value of the 'maximum sustained wind' (the wind averaged over one minute near the surface) among all best-track positions of the storm. It is in knots. One knot is 1.15 miles per hour or 1.85 km per hour. In the 2026-10 snapshot, values run from 30 to 160 knots, in steps of 5.",
     "unit": "knots",
     "value_type": "level",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
@@ -704,10 +704,10 @@
       "nhc_hurdat2"
     ],
     "source_detail": "Hurricane Database, 2nd generation (HURDAT2), maximum sustained wind column. National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "Compare it with wind_near_pr. If the two differ, the storm was stronger somewhere else. In the 2026-10 snapshot, Dorian (2019) peaked at 160 knots far from the island, but its highest wind within 250 km was 75 knots.",
+    "how_to_read": "Compare it with wind_near_pr. If the two differ, the storm was stronger somewhere else. In the 2026-12 rebuild, Dorian (2019) peaked at 160 knots far from the island, but had 70 knots at its closest approach, 15 km from land.",
     "caveats": [
       "The peak can occur thousands of kilometers from Puerto Rico.",
-      "In the 2026-10 snapshot, all 156 values are multiples of 5 knots, which is how HURDAT2 reports wind.",
+      "In the 2026-12 rebuild, all 207 values are multiples of 5 knots, which is how HURDAT2 reports wind.",
       "It is a sustained wind, not a gust."
     ],
     "see_also": [
@@ -732,29 +732,30 @@
   },
   {
     "id": "hazards.storm_wind_near_pr",
-    "name": "Peak wind near Puerto Rico (wind_near_pr)",
+    "name": "Wind at closest approach to Puerto Rico (wind_near_pr)",
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
-    "plain": "The highest sustained wind of the storm, in knots, among its best-track positions within 250 km of the center of Puerto Rico.",
-    "definition": "wind_near_pr is the largest 'maximum sustained wind' (one-minute average, in knots) among the storm's positions that lie within 250 km of the point 18.22 N, 66.45 W. In the 2026-10 snapshot, values run from 25 to 155 knots, in steps of 5. A knot is 1.15 miles per hour. The category value cat_near_pr is worked out from it.",
+    "plain": "The storm's sustained wind, in knots, when its track came closest to the land of Puerto Rico, Vieques or Culebra.",
+    "definition": "wind_near_pr is the 'maximum sustained wind' (one-minute average, in knots) of the best-track position nearer in time to the storm's closest approach to land (see min_dist_km). When the track crosses land, it is the position nearer to the first landfall. In the 2026-12 rebuild, values run from 15 to 150 knots, in steps of 5. A knot is 1.15 miles per hour. The category value cat_near_pr is worked out from it.",
     "unit": "knots",
     "value_type": "level",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
       "last": 2025,
       "frequency": "The observatory uses NOAA's release file hurdat2-1851-2025-092326.txt, retrieved on 5 October 2026 (Snapshot 2026-10). The build looks up the newest NOAA file only when it is run with the refresh option; it does not check on its own. NOAA adds each season after it ends and may revise earlier seasons."
     },
-    "method": "Filter the track to positions with a wind value and a distance of 250 km or less from the center point, then take the maximum wind.",
+    "method": "Find the closest approach (min_dist_km), take the two recorded positions on either side of it, and keep the wind of the one nearer in time. Winds are not interpolated.",
     "sources": [
       "nhc_hurdat2"
     ],
     "source_detail": "Hurricane Database, 2nd generation (HURDAT2), maximum sustained wind column and positions. National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "It is the storm's own wind at a position near the island. It is not a wind measured on land or in a town.",
+    "how_to_read": "It is the storm's own wind when it came closest to the island. It is not a wind measured on land or in a town.",
     "caveats": [
-      "The position can be as far as 250 km away. In the 2026-10 snapshot, Maria (2017) shows 150 knots from a position about 212 km from the center. Its best-track winds were 135 knots at 63 km and 115 knots at 26 km.",
-      "Positions are 6 hours apart, so the true peak between two positions may be higher or lower."
+      "Positions are 6 hours apart (HURDAT2 adds a row at each landfall), so the wind at the exact moment may be a little higher or lower.",
+      "In the 2026-12 rebuild, Maria (2017) shows 135 knots, its wind at landfall near Yabucoa. Its peak of 150 knots came the day before, about 210 km from the middle of the island.",
+      "Until December 2026 this was the highest wind among positions within 250 km of the middle of the island, which could be far from the coast and long before or after the closest approach."
     ],
     "see_also": [
       "hazards.storm_max_wind",
@@ -779,14 +780,14 @@
   },
   {
     "id": "hazards.storm_cat_near_pr",
-    "name": "Saffir-Simpson category near Puerto Rico (cat_near_pr)",
+    "name": "Saffir-Simpson category at closest approach (cat_near_pr)",
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
-    "plain": "The storm's hurricane category, 1 to 5, based on its peak wind while within 250 km of the center of Puerto Rico. 0 means below hurricane strength.",
-    "definition": "cat_near_pr is the Saffir-Simpson category of wind_near_pr, using the wind thresholds in knots: 137 or more is 5, 113 to 136 is 4, 96 to 112 is 3, 83 to 95 is 2, 64 to 82 is 1, and below 64 is 0. Counts in the 2026-10 snapshot: category 0, 92; 1, 21; 2, 15; 3, 16; 4, 8; 5, 5. 29 storms are category 3 or higher (major).",
+    "plain": "The storm's hurricane category, 1 to 5, when its track came closest to the land of Puerto Rico, Vieques or Culebra. 0 means below hurricane strength.",
+    "definition": "cat_near_pr is the Saffir-Simpson category of wind_near_pr, using the wind thresholds in knots: 137 or more is 5, 113 to 136 is 4, 96 to 112 is 3, 83 to 95 is 2, 64 to 82 is 1, and below 64 is 0. Counts in the 2026-12 rebuild: category 0, 128; 1, 26; 2, 21; 3, 16; 4, 12; 5, 4. 32 storms are category 3 or higher (major).",
     "unit": "category 0 to 5",
     "value_type": "code",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
@@ -798,13 +799,13 @@
       "nhc_hurdat2"
     ],
     "source_detail": "Hurricane Database, 2nd generation (HURDAT2) winds; Saffir-Simpson hurricane wind scale thresholds as the observatory applies them. National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "Use it to compare how strong storms were while near the island. It is not the category at landfall.",
+    "how_to_read": "Use it to compare how strong storms were when they came closest to the island. For a storm that crossed land, it is the category at landfall.",
     "caveats": [
-      "Category 0 is not a Saffir-Simpson category. It groups storms below hurricane strength. In the 2026-10 snapshot, 21 of the 92 have winds under 34 knots (tropical depression strength or weaker) and 71 have 34 to 63 knots (tropical storm strength). The 3D hover tip labels every category 0 storm 'Tropical storm', and the list badge shows TS (tropical storm), although some had only depression-strength winds near the island.",
-      "The value uses any position within 250 km, whatever its status code. In the 2026-10 snapshot those positions are hurricane (205), tropical storm (204), tropical depression (50), low (8), disturbance (5), subtropical storm (4) and tropical wave (2). No extratropical position is within 250 km.",
+      "Category 0 is not a Saffir-Simpson category. It groups storms below hurricane strength. In the 2026-12 rebuild, 39 of the 128 have winds under 34 knots (tropical depression strength or weaker) and 89 have 34 to 63 knots (tropical storm strength). The list badge shows TS (tropical storm) for every category 0 storm, although some had only depression-strength winds.",
+      "The value uses the position nearest the closest approach, whatever its status code. In the 2026-12 rebuild those positions are tropical storm (86), hurricane (79), tropical depression (33), low (5), disturbance (2), subtropical storm (1) and tropical wave (1).",
       "The scale rates wind only. It does not rate rain, storm surge or flooding, which caused much of the harm in many storms.",
-      "Category 4 and 5 here often come from a position far from the island. In the 2026-10 snapshot, all 13 storms in categories 4 and 5 had a peak-wind position 155 km or more from the center. The unnamed 1928 storm also recorded its peak wind (140 knots) 63 km away. Do not read the category counts as hits on the island.",
-      "In the 2026-10 snapshot, Maria (2017) shows category 5 here because of a 150-knot position about 212 km away. Its best-track winds were 135 knots at 63 km and 115 knots at 26 km."
+      "It is the storm's own strength at its closest approach, not the wind felt on land. In the 2026-12 rebuild, 13 of the 16 storms in categories 4 and 5 never crossed land; Jose (2017), category 4, came no closer than 250 km.",
+      "Until December 2026 the value was the strongest category within 250 km of the middle of the island. That made 13 storms look stronger than they were when closest, among them Maria (2017), shown as category 5 though it made landfall as category 4, and Marilyn (1995), shown as category 3 though it was category 2 when closest."
     ],
     "see_also": [
       "hazards.hurricane_scale",
@@ -823,12 +824,12 @@
       ]
     },
     "values": {
-      "0": "Below hurricane strength: wind_near_pr under 64 knots. The observatory's own label, not a Saffir-Simpson category. In the 2026-10 snapshot: 92 storms.",
-      "1": "Category 1: 64 to 82 knots (74 to 95 mph). In the 2026-10 snapshot: 21 storms.",
-      "2": "Category 2: 83 to 95 knots (96 to 110 mph). In the 2026-10 snapshot: 15 storms.",
-      "3": "Category 3: 96 to 112 knots (111 to 129 mph). Counts as a major hurricane. In the 2026-10 snapshot: 16 storms.",
-      "4": "Category 4: 113 to 136 knots (130 to 156 mph). Counts as a major hurricane. In the 2026-10 snapshot: 8 storms.",
-      "5": "Category 5: 137 knots or more (157 mph or more). Counts as a major hurricane. In the 2026-10 snapshot: 5 storms."
+      "0": "Below hurricane strength: wind_near_pr under 64 knots. The observatory's own label, not a Saffir-Simpson category. In the 2026-12 rebuild: 128 storms.",
+      "1": "Category 1: 64 to 82 knots (74 to 95 mph). In the 2026-12 rebuild: 26 storms.",
+      "2": "Category 2: 83 to 95 knots (96 to 110 mph). In the 2026-12 rebuild: 21 storms.",
+      "3": "Category 3: 96 to 112 knots (111 to 129 mph). Counts as a major hurricane. In the 2026-12 rebuild: 16 storms.",
+      "4": "Category 4: 113 to 136 knots (130 to 156 mph). Counts as a major hurricane. In the 2026-12 rebuild: 12 storms.",
+      "5": "Category 5: 137 knots or more (157 mph or more). Counts as a major hurricane. In the 2026-12 rebuild: 4 storms."
     },
     "domain": "hazards",
     "domains": ["hazards"],
@@ -836,30 +837,31 @@
   },
   {
     "id": "hazards.storm_min_dist_km",
-    "name": "Closest approach to the center of Puerto Rico (min_dist_km)",
+    "name": "Closest approach to land (min_dist_km)",
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
-    "plain": "How close the storm's nearest recorded position came to the center of Puerto Rico, in kilometers. It is never more than 250.",
-    "definition": "min_dist_km is the smallest great-circle distance between any best-track position of the storm and the point 18.22 N, 66.45 W, rounded to a whole kilometer. The distance uses an Earth radius of 6,371 km. In the 2026-10 snapshot, values run from 6 to 250.",
+    "plain": "How close the storm's track came to the coast of Puerto Rico's main island, Vieques or Culebra, in kilometers. 0 means it crossed land. It is never more than 250.",
+    "definition": "min_dist_km is the shortest distance between the storm's track, drawn as straight lines between its best-track positions, and the land of the main island, Vieques and Culebra, rounded to a whole kilometer. Distances are measured in meters on the EPSG:32161 projection (NAD83 / Puerto Rico and Virgin Islands). The land is the Census shoreline outlines of the municipios. In the 2026-12 rebuild, values run from 0 to 250, and 31 storms crossed land (0).",
     "unit": "kilometers (whole km)",
     "value_type": "level",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
       "last": 2025,
       "frequency": "The observatory uses NOAA's release file hurdat2-1851-2025-092326.txt, retrieved on 5 October 2026 (Snapshot 2026-10). The build looks up the newest NOAA file only when it is run with the refresh option; it does not check on its own. NOAA adds each season after it ends and may revise earlier seasons."
     },
-    "method": "Haversine distance from every track position to the center point, minimum, then rounded.",
+    "method": "The shortest distance from each straight segment between consecutive positions to land, the minimum over the track, then rounded.",
     "sources": [
       "nhc_hurdat2"
     ],
     "source_detail": "Hurricane Database, 2nd generation (HURDAT2) positions. National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "A small value means the storm passed near the middle of the island. A value of 100 km can still mean a coastline close to the storm, because the main island is about 180 km long from west to east.",
+    "how_to_read": "0 means the storm's center crossed land. A small value means the center passed close to a coast. It is the distance to the storm's center, not to the edge of its winds, which can reach far beyond.",
     "caveats": [
-      "It is measured to the center point, not to the coast, and not to Vieques, Culebra or Mona.",
-      "Positions are 6 hours apart. The true closest distance may be smaller.",
-      "A value of 6 km does not mean the eye passed over land. Positions are rounded to 0.1 degree, about 11 km."
+      "Mona, Monito and Desecheo are left out. Nobody lives on them, and a storm passing them can be 150 km from the main island.",
+      "The real path curves between positions 6 hours apart. The straight line between them is an approximation.",
+      "Positions are given to 0.1 degree, about 11 km, so values under about 10 km do not show whether the center itself crossed the coast.",
+      "Until December 2026 the value was measured to one point in the middle of the main island, and only at recorded positions, so it was larger, by a median of 64 km."
     ],
     "see_also": [
       "hazards.storm_selection",
@@ -886,17 +888,17 @@
     "group": "Hurricanes and tropical storms",
     "kind": "variable",
     "plain": "The list of best-track positions of the storm, from its first record to its last. Each point has longitude, latitude, time, wind in knots and a status code.",
-    "definition": "track is a list of points. Each point is five values: [longitude, latitude, time, wind, status]. Longitude is in degrees (negative is west). Latitude is in degrees north. Time is text in the form YYYYMMDDHHMM, in Coordinated Universal Time (UTC), as the format of the National Hurricane Center (NHC) specifies. Wind is the maximum sustained wind in knots. Status is a code from the Hurricane Database, 2nd generation (HURDAT2). In the 2026-10 snapshot, the 157 tracks hold 6,624 points, from 1 to 133 per storm. Most points are at 00, 06, 12 and 18 UTC. 189 are at other times, such as landfall or peak intensity.",
+    "definition": "track is a list of points. Each point is five values: [longitude, latitude, time, wind, status]. Longitude is in degrees (negative is west). Latitude is in degrees north. Time is text in the form YYYYMMDDHHMM, in Coordinated Universal Time (UTC), as the format of the National Hurricane Center (NHC) specifies. Wind is the maximum sustained wind in knots. Status is a code from the Hurricane Database, 2nd generation (HURDAT2). In the 2026-12 rebuild, the 207 tracks hold 8,573 points, from 1 to 133 per storm. Most points are at 00, 06, 12 and 18 UTC. 240 are at other times, such as landfall or peak intensity.",
     "unit": "list of points [longitude, latitude, time, wind in knots, status]",
     "value_type": "geometry",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
       "last": 2025,
       "frequency": "The observatory uses NOAA's release file hurdat2-1851-2025-092326.txt, retrieved on 5 October 2026 (Snapshot 2026-10). The build looks up the newest NOAA file only when it is run with the refresh option; it does not check on its own. NOAA adds each season after it ends and may revise earlier seasons."
     },
-    "method": "Every row of the storm is kept, so the track covers the storm's whole life and not only the part within 250 km. Positions are rounded to 0.01 degree (HURDAT2 gives 0.1 degree). HURDAT2's record identifier (for example L for landfall), pressure and wind-radius columns are not kept. In the 2026-10 snapshot, 478 of the points lie within 250 km of the center point.",
+    "method": "Every row of the storm is kept, so the track covers the storm's whole life and not only the part within 250 km. Positions are rounded to 0.01 degree (HURDAT2 gives 0.1 degree). HURDAT2's record identifier (for example L for landfall), pressure and wind-radius columns are not kept. In the 2026-12 rebuild, 835 of the points lie within 250 km of land.",
     "sources": [
       "nhc_hurdat2"
     ],
@@ -961,7 +963,7 @@
     "how_to_read": "Colors in the 3D view run from gray (category 0) through blue, green, orange and red to dark red (category 5).",
     "caveats": [
       "Category 0 is added by the observatory and is not part of the official scale.",
-      "A storm's category near Puerto Rico is not its category at landfall."
+      "The category at the closest approach is the storm's own strength. It is not the wind felt on land."
     ],
     "see_also": [
       "hazards.storm_cat_near_pr",
@@ -987,26 +989,26 @@
     "name": "Hurricane tracks (map layer, 3D view)",
     "group": "Hurricanes and tropical storms",
     "kind": "layer",
-    "plain": "A 3D map layer that draws the path of storms near Puerto Rico since 1851, colored by category near the island. At first it shows only category 3 and higher; you can filter by years and strength and play it through time.",
-    "definition": "The layer 'Storm tracks within 250 km' draws each storm's track as a line and each recorded position as a dot. Line color is cat_near_pr. Line width is 1.5 pixels plus the category. Dot color follows each point's own wind with the same thresholds, and dot size grows with that wind. Hovering a line shows the name, year, category, peak wind near the island and closest distance. A list shows the 25 strongest storms in the window.",
+    "plain": "A 3D map layer that draws the path of storms near Puerto Rico since 1851, colored by their category when closest to the island. At first it shows only category 3 and higher; you can filter by years and strength and play it through time.",
+    "definition": "The layer 'Storm tracks within 250 km' draws each storm's track as a line and each recorded position as a dot. Line color is cat_near_pr. Line width is 1.5 pixels plus the category. Dot color follows each point's own wind with the same thresholds, and dot size grows with that wind. Hovering a line shows the name, year, category and wind at the closest approach, and the distance from land (or that it crossed land). A list shows the 25 strongest storms in the window.",
     "unit": "map lines and points",
     "value_type": "geometry",
-    "geography": "Atlantic storms with a best-track position within 250 km of the center of Puerto Rico (157 storms in the 2026-10 snapshot)",
+    "geography": "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)",
     "coverage": {
       "timeline": "event-based",
       "first": 1851,
       "last": 2025,
       "frequency": "The observatory uses NOAA's release file hurdat2-1851-2025-092326.txt, retrieved on 5 October 2026 (Snapshot 2026-10). The build looks up the newest NOAA file only when it is run with the refresh option; it does not check on its own. NOAA adds each season after it ends and may revise earlier seasons."
     },
-    "method": "Filters: a year window (1851 to 2025 by default) and a minimum category (the menu's All (incl. tropical storms), Hurricane (Cat 1+), Major (Cat 3+) and Cat 4+; the default is Major (Cat 3+)). In the Storms mode of the time bar, and when you press Play through the years, the layer shows storms from the current year and the 10 years before it (11 calendar years) and fades older ones, down to 15% opacity. The 25-storm list sorts by category, then wind near the island, then newest year.",
+    "method": "Filters: a year window (1851 to 2025 by default) and a minimum category (the menu's All (incl. tropical storms), Hurricane (Cat 1+), Major (Cat 3+) and Cat 4+; the default is Major (Cat 3+)). In the Storms mode of the time bar, and when you press Play through the years, the layer shows storms from the current year and the 10 years before it (11 calendar years) and fades older ones, down to 15% opacity. The 25-storm list sorts by category, then wind at the closest approach, then newest year.",
     "sources": [
       "nhc_hurdat2"
     ],
     "source_detail": "hurricanes.json, built from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "Thicker lines mean a stronger storm near the island. Color follows the category: gray 0, blue 1, green 2, orange 3, red 4, dark red 5. A line may extend far beyond Puerto Rico, because the whole track is drawn. When you switch the layer on, it shows only category 3 and higher storms (29 of the 157 in the 2026-10 snapshot). Choose All (incl. tropical storms) to see every storm in the file.",
+    "how_to_read": "Thicker lines mean a stronger storm when closest to the island. Color follows the category: gray 0, blue 1, green 2, orange 3, red 4, dark red 5. A line may extend far beyond Puerto Rico, because the whole track is drawn. When you switch the layer on, it shows only category 3 and higher storms (32 of the 207 in the 2026-12 rebuild). Choose All (incl. tropical storms) to see every storm in the file.",
     "caveats": [
       "Lines join recorded positions with straight segments.",
-      "The 3D hover tip labels every category 0 storm 'Tropical storm', and the list badge shows TS (tropical storm), although some had only depression-strength winds near the island.",
+      "The list badge shows TS (tropical storm) for every category 0 storm, although some had only depression-strength winds when closest.",
       "There is no Category 2+ option in the minimum-category filter."
     ],
     "see_also": [
@@ -1051,9 +1053,9 @@
       "nhc_hurdat2"
     ],
     "source_detail": "National Oceanic and Atmospheric Administration (NOAA), National Hurricane Center (NHC), HURDAT2 Atlantic best-track database 1851-2025, file hurdat2-1851-2025-092326.txt, https://www.nhc.noaa.gov/data/#hurdat, retrieved 5 October 2026. Format reference: Landsea and Franklin (2013), Atlantic Hurricane Database Uncertainty and Presentation of a New Database Format, Monthly Weather Review 141, 3576-3592.",
-    "how_to_read": "Use the data to see which storms came near the island and how strong they were while near. Do not use it to say how much damage a storm did.",
+    "how_to_read": "Use the data to see which storms came near the island and how strong they were when closest. Do not use it to say how much damage a storm did.",
     "caveats": [
-      "The file runs through the 2025 season (NHC file updated 23 September 2026). Storms after the 2025 season are not in the 2026-10 snapshot. NHC also revised some 1971 to 1975 storms in that file, so a few older values differ from earlier snapshots (for example, Eloise 1975 now peaks at 55 knots near the island, so it is category 0, not 1).",
+      "The file runs through the 2025 season (NHC file updated 23 September 2026). Storms after the 2025 season are not in it. NHC also revised some 1971 to 1975 storms in that file, so a few older values differ from earlier snapshots (for example, Eloise 1975 is now below hurricane strength near the island).",
       "HURDAT2 holds no rainfall, storm surge, damage or death figures. The observatory keeps only time, position, wind and status. It drops central pressure and wind-radius columns.",
       "Winds are sustained one-minute averages in 5-knot steps. They are not gusts.",
       "Older storms are less certain, and some storms may be missing from the early record.",

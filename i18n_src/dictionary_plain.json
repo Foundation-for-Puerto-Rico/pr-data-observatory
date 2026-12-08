@@ -405,12 +405,12 @@
   "es": "Cuántas personas residentes de 16 años o más tienen empleo o lo están buscando, como promedio anual del Negociado de Estadísticas Laborales (BLS). Cuenta a las personas donde viven. En el corte de datos de 2026-10, Puerto Rico: cerca de 1.23 millones en 2025."
  },
  "economy.laus_employed": {
-  "en": "How many residents have a job, as a yearly average, counted where they live. The observatory calculates it from two Bureau of Labor Statistics series: the labor force (people with a job or looking for one) minus the unemployed. In the 2026-10 snapshot, Puerto Rico: about 1.16 million for 2025.",
-  "es": "Cuántas personas residentes tienen empleo, como promedio anual, contadas donde viven. El observatorio lo calcula a partir de dos series del Negociado de Estadísticas Laborales (BLS): la fuerza laboral (personas con empleo o que lo buscan) menos las personas desempleadas. En el corte de datos de 2026-10, Puerto Rico: cerca de 1.16 millones en 2025."
+  "en": "How many residents have a job, as a yearly average, counted where they live. It is the Bureau of Labor Statistics' (BLS) own count. In the 2026-12 snapshot, Puerto Rico: about 1.16 million for 2025.",
+  "es": "Cuántas personas residentes tienen empleo, como promedio anual, contadas donde viven. Es el conteo propio del Negociado de Estadísticas Laborales (BLS). En el corte de datos de 2026-12, Puerto Rico: cerca de 1.16 millones en 2025."
  },
  "economy.laus_unemployed": {
-  "en": "How many residents have no job and are looking for one, as a yearly average, counted where they live. The observatory calculates it as the labor force times the unemployment rate. In the 2026-10 snapshot, Puerto Rico: about 68,800 for 2025.",
-  "es": "Cuántas personas residentes no tienen empleo y lo están buscando, como promedio anual, contadas donde viven. El observatorio lo calcula como la fuerza laboral multiplicada por la tasa de desempleo. En el corte de datos de 2026-10, Puerto Rico: cerca de 68,800 en 2025."
+  "en": "How many residents have no job and are looking for one, as a yearly average, counted where they live. It is the Bureau of Labor Statistics' (BLS) own count. In the 2026-12 snapshot, Puerto Rico: about 68,700 for 2025.",
+  "es": "Cuántas personas residentes no tienen empleo y lo están buscando, como promedio anual, contadas donde viven. Es el conteo propio del Negociado de Estadísticas Laborales (BLS). En el corte de datos de 2026-12, Puerto Rico: cerca de 68,700 en 2025."
  },
  "economy.gini": {
   "en": "A number from 0 to 1 that shows how unevenly household income is spread in the area. 0 means every household has the same income; 1 means one household has all of it. In the 2026-10 snapshot, Puerto Rico: 0.543 in 2020-2024.",
@@ -617,36 +617,36 @@
   "es": "La vista 3D escoge una capa de NOAA (Administración Nacional Oceánica y Atmosférica) a partir de un año y un escenario. Lee el aumento del nivel del mar del escenario en metros para ese año, lo convierte a pies, lo redondea a un pie entero y lo mantiene entre 1 y 10."
  },
  "hazards.storm_selection": {
-  "en": "The observatory keeps every Atlantic storm from 1851 to 2025 that had a recorded position within 250 km (155 miles) of the center of Puerto Rico. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-10 snapshot that is 157 storms.",
-  "es": "El observatorio conserva toda tormenta del Atlántico de 1851 a 2025 que tuvo una posición registrada a 250 km (155 millas) o menos del centro de Puerto Rico. Las tormentas provienen de la Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica). En el corte de datos de 2026-10 son 157 tormentas."
+  "en": "The observatory keeps every Atlantic storm from 1851 to 2025 whose track passed within 250 km (155 miles) of the coast of Puerto Rico's main island, Vieques or Culebra. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-12 rebuild that is 207 storms.",
+  "es": "El observatorio conserva toda tormenta del Atlántico de 1851 a 2025 cuya trayectoria pasó a 250 km (155 millas) o menos de la costa de la isla grande de Puerto Rico, Vieques o Culebra. Las tormentas provienen de la Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica). En la reconstrucción de datos de 2026-12 son 207 tormentas."
  },
  "hazards.storm_id": {
   "en": "The unique code that the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA) gives each storm: AL for the Atlantic, the storm's number in that year, and the year. AL152017 is Atlantic storm number 15 of 2017.",
   "es": "El código único que la Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica) asigna a cada tormenta: AL por el Atlántico, el número de la tormenta en ese año y el año. AL152017 es la tormenta del Atlántico número 15 de 2017."
  },
  "hazards.storm_name": {
-  "en": "The name that the US National Oceanic and Atmospheric Administration (NOAA) gave the storm in its Hurricane Database, 2nd generation (HURDAT2), or Unnamed. In the 2026-10 snapshot, 85 of the 157 storms are Unnamed, the last one from 1981.",
-  "es": "El nombre que NOAA (Administración Nacional Oceánica y Atmosférica) le dio a la tormenta en su Base de Datos de Huracanes, 2.ª generación (HURDAT2), o \"Sin nombre\" (Unnamed). En el corte de datos de 2026-10, 85 de las 157 tormentas no tienen nombre; la última es de 1981."
+  "en": "The name that the US National Oceanic and Atmospheric Administration (NOAA) gave the storm in its Hurricane Database, 2nd generation (HURDAT2), or Unnamed. In the 2026-12 rebuild, 108 of the 207 storms are Unnamed, the last one from 2003.",
+  "es": "El nombre que NOAA (Administración Nacional Oceánica y Atmosférica) le dio a la tormenta en su Base de Datos de Huracanes, 2.ª generación (HURDAT2), o \"Sin nombre\" (Unnamed). En la reconstrucción de datos de 2026-12, 108 de las 207 tormentas no tienen nombre; la última es de 2003."
  },
  "hazards.storm_year": {
-  "en": "The year in the storm's identifier. In the 2026-10 snapshot it runs from 1851 to 2025.",
-  "es": "El año que aparece en el identificador de la tormenta. En el corte de datos de 2026-10 va de 1851 a 2025."
+  "en": "The year in the storm's identifier. In the 2026-12 rebuild it runs from 1851 to 2025.",
+  "es": "El año que aparece en el identificador de la tormenta. En la reconstrucción de datos de 2026-12 va de 1851 a 2025."
  },
  "hazards.storm_max_wind": {
   "en": "The best estimate by the US National Oceanic and Atmospheric Administration (NOAA) of the storm's highest sustained wind anywhere along its whole track, in knots. It is not the wind that reached Puerto Rico.",
   "es": "El mejor estimado de NOAA (Administración Nacional Oceánica y Atmosférica) del viento sostenido más alto de la tormenta en cualquier punto de toda su trayectoria, en nudos. No es el viento que llegó a Puerto Rico."
  },
  "hazards.storm_wind_near_pr": {
-  "en": "The highest sustained wind of the storm, in knots, among its best-track positions within 250 km of the center of Puerto Rico.",
-  "es": "El viento sostenido más alto de la tormenta, en nudos, entre sus posiciones de mejor trayectoria a 250 km o menos del centro de Puerto Rico."
+  "en": "The storm's sustained wind, in knots, when its track came closest to the land of Puerto Rico, Vieques or Culebra.",
+  "es": "El viento sostenido de la tormenta, en nudos, cuando su trayectoria pasó más cerca de tierra en Puerto Rico, Vieques o Culebra."
  },
  "hazards.storm_cat_near_pr": {
-  "en": "The storm's hurricane category, 1 to 5, based on its peak wind while within 250 km of the center of Puerto Rico. 0 means below hurricane strength.",
-  "es": "La categoría de huracán de la tormenta, de 1 a 5, según su viento máximo mientras estuvo a 250 km o menos del centro de Puerto Rico. 0 significa que no llegó a fuerza de huracán."
+  "en": "The storm's hurricane category, 1 to 5, when its track came closest to the land of Puerto Rico, Vieques or Culebra. 0 means below hurricane strength.",
+  "es": "La categoría de huracán de la tormenta, de 1 a 5, cuando su trayectoria pasó más cerca de tierra en Puerto Rico, Vieques o Culebra. 0 significa que no llegó a fuerza de huracán."
  },
  "hazards.storm_min_dist_km": {
-  "en": "How close the storm's nearest recorded position came to the center of Puerto Rico, in kilometers. It is never more than 250.",
-  "es": "Cuán cerca del centro de Puerto Rico llegó la posición registrada más cercana de la tormenta, en kilómetros. Nunca es más de 250."
+  "en": "How close the storm's track came to the coast of Puerto Rico's main island, Vieques or Culebra, in kilometers. 0 means it crossed land. It is never more than 250.",
+  "es": "Cuán cerca de la costa de la isla grande de Puerto Rico, Vieques o Culebra pasó la trayectoria de la tormenta, en kilómetros. 0 significa que cruzó tierra. Nunca es más de 250."
  },
  "hazards.storm_track": {
   "en": "The list of best-track positions of the storm, from its first record to its last. Each point has longitude, latitude, time, wind in knots and a status code.",
@@ -657,8 +657,8 @@
   "es": "La escala que clasifica los huracanes por su viento sostenido, de la categoría 1 a la 5. El observatorio agrega la categoría 0 para las tormentas que no llegan a fuerza de huracán."
  },
  "hazards.storm_layer": {
-  "en": "A 3D map layer that draws the path of storms near Puerto Rico since 1851, colored by category near the island. At first it shows only category 3 and higher; you can filter by years and strength and play it through time.",
-  "es": "Una capa del mapa 3D que traza la ruta de las tormentas cerca de Puerto Rico desde 1851, con colores según su categoría cerca de la isla. Al principio muestra solo la categoría 3 o más; se puede filtrar por años y por fuerza, y reproducir en el tiempo."
+  "en": "A 3D map layer that draws the path of storms near Puerto Rico since 1851, colored by their category when closest to the island. At first it shows only category 3 and higher; you can filter by years and strength and play it through time.",
+  "es": "Una capa del mapa 3D que traza la ruta de las tormentas cerca de Puerto Rico desde 1851, con colores según su categoría cuando pasaron más cerca de la isla. Al principio muestra solo la categoría 3 o más; se puede filtrar por años y por fuerza, y reproducir en el tiempo."
  },
  "hazards.storm_limits": {
   "en": "The Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA) is a best-track record. It is revised after each season, shows the storm's own wind and position, and says nothing about rain, surge, damage or deaths.",
@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-04, 22 rows are 'candidate', 47 'checked', 33 'blocked', 68 'live' and 0 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-04, 22 filas están en \"Candidato\", 47 en \"Verificado\", 33 en \"Bloqueado\", 68 en \"En vivo\" y 0 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-05, 22 rows are 'candidate', 49 'checked', 36 'blocked', 70 'live' and 0 'building'.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-05, 22 filas están en \"Candidato\", 49 en \"Verificado\", 36 en \"Bloqueado\", 70 en \"En vivo\" y 0 en \"En construcción\"."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -4419,5 +4419,53 @@
  "turnout.ballots_cast": {
   "en": "How many ballots for governor were counted in the municipio in the general election.",
   "es": "Cuántas papeletas para la gobernación se contaron en el municipio en la elección general."
+ },
+ "hazards.earthquakes_layer": {
+  "en": "Every earthquake of magnitude 2.5 or more around Puerto Rico since 2000, with the last 30 days read live from USGS: a larger circle is a larger earthquake, and red ones happened in the last 30 days.",
+  "es": "Cada sismo de magnitud 2.5 o más alrededor de Puerto Rico desde 2000, con los últimos 30 días leídos en vivo de USGS: un círculo más grande es un sismo mayor, y los rojos ocurrieron en los últimos 30 días."
+ },
+ "hazards.shaking_layer": {
+  "en": "How hard the ground shook in each place during the earthquakes of magnitude 5 or more around Puerto Rico that have a USGS ShakeMap, from 1918 to 2020: one earthquake at a time, by intensity.",
+  "es": "Qué tan fuerte se sacudió el suelo en cada lugar durante los sismos de magnitud 5 o más alrededor de Puerto Rico que tienen un ShakeMap del USGS, de 1918 a 2020: un sismo a la vez, por intensidad."
+ },
+ "environment.storm_events": {
+  "en": "How many storm events (floods, heavy rain, wind, heat and others) the National Weather Service recorded in each municipio every year.",
+  "es": "Cuántos eventos de tormenta (inundaciones, lluvias fuertes, viento, calor y otros) registró el Servicio Nacional de Meteorología en cada municipio cada año."
+ },
+ "environment.storm_floods": {
+  "en": "How many floods and flash floods the National Weather Service recorded in each municipio every year.",
+  "es": "Cuántas inundaciones e inundaciones repentinas registró el Servicio Nacional de Meteorología en cada municipio cada año."
+ },
+ "layers.commute_roads": {
+  "en": "A map layer of the roads drawn by about how many workers travel each stretch on their way to work on a weekday: wider and darker where more do. An estimate.",
+  "es": "Una capa del mapa con las carreteras dibujadas según cuántos trabajadores, más o menos, pasan por cada tramo de camino al trabajo en un día de semana: más anchas y oscuras donde pasan más. Es un estimado."
+ },
+ "substance_deaths.deaths_overdose": {
+  "en": "How many residents of each municipio died of a drug overdose in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron por sobredosis de drogas en los cinco años de 2017 a 2021."
+ },
+ "substance_deaths.deaths_overdose_rate": {
+  "en": "How many residents died each year of a drug overdose for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron cada año por sobredosis de drogas por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "substance_deaths.deaths_alcohol": {
+  "en": "How many residents of each municipio died of an alcohol-induced cause in the five years 2017 to 2021.",
+  "es": "Cuántos residentes de cada municipio murieron por una causa inducida por el alcohol en los cinco años de 2017 a 2021."
+ },
+ "substance_deaths.deaths_alcohol_rate": {
+  "en": "How many residents died each year of an alcohol-induced cause for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+  "es": "Cuántos residentes murieron cada año por una causa inducida por el alcohol por cada 100,000, de 2017 a 2021, sin el efecto de la edad."
+ },
+ "opioid_prescribing.opioid_rx_rate": {
+  "en": "Of the prescriptions filled under Medicare drug coverage that prescribers in each municipio wrote, the share that were opioids, every year since 2013.",
+  "es": "De las recetas despachadas bajo la cobertura de medicamentos de Medicare que escribieron los recetadores de cada municipio, la parte que fueron opioides, cada año desde 2013."
+ },
+ "opioid_prescribing.opioid_rx_long_acting_pct": {
+  "en": "Of the opioid prescriptions filled under Medicare drug coverage, the share that were long-acting opioids, every year since 2013.",
+  "es": "De las recetas de opioides despachadas bajo la cobertura de medicamentos de Medicare, la parte que fueron opioides de acción prolongada, cada año desde 2013."
+ },
+ "opioid_prescribing.opioid_rx_claims": {
+  "en": "How many opioid prescriptions written by prescribers in each municipio were filled under Medicare drug coverage, every year since 2013.",
+  "es": "Cuántas recetas de opioides escritas por recetadores de cada municipio se despacharon bajo la cobertura de medicamentos de Medicare, cada año desde 2013."
  }
 }

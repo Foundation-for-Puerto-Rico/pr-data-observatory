@@ -3,6 +3,20 @@
 const $ = (s) => document.querySelector(s);
 const fmt = (n, d = 0) => I18N.fmt(n, d);   // locale-aware: Spanish in Puerto Rico uses the US number form (1,234.5)
 const esc = (s) => s == null ? '' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** The link to report a wrong figure (decision 122, step 5): the observatory's GitHub issue form, with the figure and this page's address filled in. */
+const REPORT_URL = 'https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/issues/new?template=wrong-figure.yml';
+function reportLink(what) {
+  const u = `${REPORT_URL}&title=${encodeURIComponent('Wrong figure: ' + (what || document.title))}&page=${encodeURIComponent(location.href)}`;
+  return `<a class="report-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(T('Report a wrong figure'))}</a>`;
+}
+/** Adds the report link at the end of a map pop-up's card (.pop), named after its heading. */
+function addReport(el) {
+  const b = el && el.querySelector('.pop');
+  if (!b || b.querySelector('.report-link')) return;
+  const h = b.querySelector('h4, h3'), t = h ? h.cloneNode(true) : null;
+  if (t) t.querySelectorAll('.ms-icon, svg').forEach(x => x.remove());   // the heading's words, not its icon's name
+  b.insertAdjacentHTML('beforeend', `<p class="pop-report">${reportLink(t ? t.textContent.trim() : '')}</p>`);
+}
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 // Every data file the pages read comes through these two. A failed answer, or one that is not whole JSON, is tried twice more (after 1 and 3
 // seconds) with the browser's cache bypassed: GitHub Pages keeps each file for 10 minutes, and a request made while the site is being
@@ -198,6 +212,6 @@ window.addEventListener('load', function glossary() {
     const page = (document.querySelector('script[data-page]') || { dataset: {} }).dataset.page;
     if (READY_PAGES.includes(page) && !performance.getEntriesByName('ready').length && (glossary.r = (glossary.r || 0) + 1) < 240) return setTimeout(glossary, 500);
     if (netBusy && (glossary.n = (glossary.n || 0) + 1) < 60) return setTimeout(glossary, 500);
-    const s = document.createElement('script'); s.src = 'js/core/glossary.js?v=8'; document.body.appendChild(s);
+    const s = document.createElement('script'); s.src = 'js/core/glossary.js?v=9'; document.body.appendChild(s);
   }, { timeout: 2000 });
 });

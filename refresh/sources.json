@@ -39,13 +39,17 @@
    "where": "ci"
   },
   "environment": {
-   "how": "python environment_series.py --refresh",
+   "how": "python environment_series.py --refresh; python earthquakes.py --refresh; python shakemap.py --refresh",
    "runs": [
-    "python environment_series.py --refresh"
+    "python environment_series.py --refresh",
+    "python earthquakes.py --refresh",
+    "python shakemap.py --refresh"
    ],
    "files": [
     "environment_series.json",
-    "hazard_series.json"
+    "hazard_series.json",
+    "earthquakes.geojson",
+    "shakemap.geojson"
    ],
    "where": "ci",
    "ignore": [
@@ -484,6 +488,15 @@
    ],
    "where": "local"
   },
+  "commute_roads": {
+   "how": "python commute_roads.py (no download: reads the caches of jobs_reach.py, roads.bin, population_blocks.json and traffic_roads.geojson; needs scipy and shapely; about 10 minutes, or seconds with --reuse to redraw from cache/commute_roads/model.npz)",
+   "runs": [],
+   "files": [
+    "commute_roads.geojson",
+    "commute_roads_municipios.json"
+   ],
+   "where": "local"
+  },
   "cutoff": {
    "how": "python cutoff.py (no download: reads roads.bin, flood.geojson, bridges.geojson, gazetteer.json and wcrp.geojson, and the census block cache; about a minute)",
    "runs": [],
@@ -561,6 +574,44 @@
    ],
    "where": "local",
    "why": "A general election every four years: a person adds the new canvass to EVENTS in turnout.py and reads the figures before they are published."
+  },
+  "air_travel": {
+   "how": "python air_travel.py --refresh (one form post a year to TranStats, the last two years again; about 40 to 80 KB a year; no key)",
+   "runs": [],
+   "files": [
+    "air_travel.json",
+    "air_routes.json",
+    "air_airports.json"
+   ],
+   "where": "local",
+   "why": "The download is a form on TranStats, not tried from GitHub's servers; a person reads the new month's figures before they are published."
+  },
+  "substance_use": {
+   "how": "python substance_use.py --refresh (four Socrata reads from data.cdc.gov and two Census files, about 3 MB; no key)",
+   "runs": [],
+   "files": [
+    "substance_use.json"
+   ],
+   "where": "local",
+   "why": "A new month changes the page's headline figures, and CDC revises earlier months, which a person reads before they are published."
+  },
+  "substance_deaths": {
+   "how": "python substance_deaths.py --refresh (the same two CSV files of death records that deaths_cause.py reads, about 90 MB, and the Census Bureau's population by age; no key). The records stay in cache/deaths/: only counts are published.",
+   "runs": [],
+   "files": [
+    "substance_deaths_series.json"
+   ],
+   "where": "local",
+   "why": "The file has one row for each person: it is read on a person's machine, never in a public runner, and a person reads the counts before they are published."
+  },
+  "opioid_prescribing": {
+   "how": "python opioid_prescribing.py --refresh (one data.cms.gov API read, about 1 MB; no key)",
+   "runs": [],
+   "files": [
+    "opioid_prescribing_series.json"
+   ],
+   "where": "local",
+   "why": "A new year changes the page's headline figures, which a person reads before they are published."
   }
  },
  "sources": [
@@ -837,6 +888,28 @@
    "unit": "medicare",
    "review": "human",
    "note": "The check counts yearly rows, so a change is always a new year."
+  },
+  {
+   "id": "cms_opioid_prescribing",
+   "name": "CMS Medicare Part D opioid prescribing by geography",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data/stats?filter[Prscrbr_Geo_Lvl]=State&filter[Prscrbr_Geo_Cd]=72&filter[Breakout_Type]=Totals"
+    ],
+    "paths": [
+     "found_rows"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    5,
+    6,
+    7
+   ],
+   "unit": "opioid_prescribing",
+   "review": "human",
+   "note": "The check counts Puerto Rico's yearly state rows, so a change is a new year. CMS can also publish a new year under a new dataset id; the catalog then lists it."
   },
   {
    "id": "bls_qcew",
@@ -1272,6 +1345,38 @@
    "unit": "environment",
    "review": "human",
    "note": "A new whole year exists every 1 January (a new year: reviewed); the rebuild re-reads the last two years."
+  },
+  {
+   "id": "noaa_storm_events",
+   "name": "NOAA Storm Events Database",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+    "pattern": "StormEvents_details-ftp_v1\\.0_d(\\d{4}_c\\d{8})\\.csv\\.gz"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "environment",
+   "review": "human",
+   "note": "The newest year and its compile date; NOAA recompiles about monthly, about three months behind. A new whole year appears once its December is in (about April)."
+  },
+  {
+   "id": "usgs_shakemap",
+   "name": "USGS ShakeMaps of the strongest earthquakes",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=1900-01-01&minmagnitude=5&producttype=shakemap&minlatitude=17.4&maxlatitude=19.0&minlongitude=-68.4&maxlongitude=-64.9"
+    ],
+    "paths": [
+     "count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "environment",
+   "review": "human",
+   "note": "A new earthquake of magnitude 5 or more with a ShakeMap changes the count (21 on 2026-12-04); a revised ShakeMap is read at the next rebuild."
   },
   {
    "id": "noaa_slr",
@@ -2133,6 +2238,55 @@
    "note": "CDC adds a survey year once a year, usually in late summer; the dataset's update time also moves when CDC corrects rows."
   },
   {
+   "id": "cdc_vsrr_overdose",
+   "name": "CDC provisional drug overdose death counts",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/xkb8-kh2a.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "unit": "substance_use",
+   "review": "human",
+   "note": "CDC adds a month every month, around the middle of the month, and revises the earlier ones."
+  },
+  {
+   "id": "cdc_cdi",
+   "name": "CDC U.S. Chronic Disease Indicators",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://data.cdc.gov/api/views/hksd-2xuw.json"
+    ],
+    "paths": [
+     "rowsUpdatedAt"
+    ]
+   },
+   "every_days": 60,
+   "hot_months": [],
+   "unit": "substance_use",
+   "review": "human",
+   "note": "CDC refreshes the indicators about once a year; the youth survey is every two years."
+  },
+  {
    "id": "cdc_dhdsp",
    "name": "CDC heart disease and stroke death rates by county",
    "probe": {
@@ -2195,6 +2349,20 @@
    "unit": "visitor_economy",
    "review": "human",
    "note": "Read with the VEP model, which keeps a copy of the Tourism Company's PDF (table gold_prtc_hotels); it is rebuilt with fpr_vep."
+  },
+  {
+   "id": "bts_t100_segment",
+   "name": "BTS T-100 Segment (All Carriers)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FMG&QO_fu146_anzr=Nv4%20Pn44vr45",
+    "pattern": "Latest Available Data:\\s*([A-Za-z]+ \\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "air_travel",
+   "review": "human",
+   "note": "A new month about three months after it ends. Rebuild by hand: python air_travel.py --refresh."
   }
  ],
  "static": [

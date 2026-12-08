@@ -99,7 +99,7 @@
       const A = fills[0], B = fills[1], ea = evals[A.id], ba = E.breaks(A, ea.y), eb = B && evals[B.id], bb = B && E.breaks(B, eb.y, 3), ba3 = B && E.breaks(A, ea.y, 3);
       return Array.from({ length: E.geo.pr }, (_, i) => {
         if (B) { const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
-        const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.DIVERGING : E.ramp(A))[c];
+        const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.diverging(A.ramp) : E.ramp(A))[c];
       });
     };
     /** Symbols of a layer: one per place with a value, largest first; the area of a symbol is proportional to the value. `small` is true on a phone. */
@@ -118,15 +118,23 @@
       const L = { key, mode, norm: opts.norm || norm.defaultNorm(v, mode), ramp: opts.ramp || palettes.RAMP_ORDER[fills % palettes.RAMP_ORDER.length], classes: opts.classes || v.classes || 'quantile', fixed: opts.fixed !== false, opacity: opts.opacity ?? (mode === 'fill' ? .85 : .75), visible: opts.visible !== false, real: !!opts.real, color: opts.color || palettes.SYMBOLS[syms % palettes.SYMBOLS.length] };
       if (opts.breaks) L.breaks = opts.breaks;
       const lv = opts.level || v.level; if (lv && mode === 'fill') L.level = lv;   // a dataset with barrio values only (WCRP) starts by barrio
+      if (opts.fixed != null) L.fixedSet = true;   // chosen (a link that names it, or the Settings box): E.gridClasses leaves it alone
       if (v.static) L.fixed = false;
       return L;
+    };
+    /** Two datasets shaded together (a 3 by 3 grid) cut their three groups from the year shown, so each row and column holds about a third of the
+        municipalities; groups cut from every year at once bunch a moving measure into one corner (review of the two-dataset views, 2026-12-06).
+        A layer whose "Same classes in every year" was chosen keeps it; one shaded layer alone goes back to the classes of every year. */
+    E.gridClasses = (layers) => {
+      const fills = layers.filter(l => l.mode === 'fill' && !E.V[l.key].static);
+      fills.forEach(l => { if (!l.fixedSet) l.fixed = layers.filter(x => x.mode === 'fill').length < 2; });
     };
     E.encode = (layers) => layers.map(l => [l.key, l.level === 'barrio' ? 'b' : MODE_CODE[l.mode], l.norm, l.ramp, CLASS_CODE[l.classes] || 'q', l.visible ? 1 : 0, l.fixed ? 1 : 0, l.real ? 1 : 0, Math.round(l.opacity * 100), palettes.SYMBOLS.indexOf(l.color), ...(l.classes === 'manual' && l.breaks ? [String(l.breaks).replace(/[\s,]+/g, '~')] : [])].join('.')).join(',');
     E.decode = (str) => {   // a list of layers from a link; datasets this engine does not have are skipped, a normalization the dataset does not offer becomes its own start in restore() ("as published" for a rate or a score); a link with no class field takes the dataset's own start (makeLayer: natural breaks for the zero-heavy health counts, quantiles for the rest)
       const out = [];
       String(str || '').split(',').forEach(t => {
         const f = t.split('.'), [key, m, n, ramp, cl, vis, fixed, real, op, col] = f, br = f.slice(10).join('.'); if (!E.V[key]) return;   // the limits come last and may hold decimal points (1.79~2.6): everything after the tenth field is theirs
-        const opts = { norm: n, ramp: ramp && !Object.prototype.hasOwnProperty.call(palettes.RAMPS, ramp) ? 'blue' : ramp, classes: Object.prototype.hasOwnProperty.call(CLASS_NAME, cl) ? CLASS_NAME[cl] : undefined, visible: vis !== '0', fixed: fixed !== '0', real: real === '1', opacity: (+op || 80) / 100, color: palettes.SYMBOLS[+col] || undefined, breaks: br ? br.replace(/~/g, ', ') : undefined };
+        const opts = { norm: n, ramp: ramp && !Object.prototype.hasOwnProperty.call(palettes.RAMPS, ramp) ? 'blue' : ramp, classes: Object.prototype.hasOwnProperty.call(CLASS_NAME, cl) ? CLASS_NAME[cl] : undefined, visible: vis !== '0', fixed: fixed == null || fixed === '' ? undefined : fixed !== '0', real: real === '1', opacity: (+op || 80) / 100, color: palettes.SYMBOLS[+col] || undefined, breaks: br ? br.replace(/~/g, ', ') : undefined };
         if (m === 'b') opts.level = 'barrio';
         out.push({ key, mode: m === 's' ? 'symbol' : 'fill', opts });
       });

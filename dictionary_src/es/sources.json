@@ -132,24 +132,24 @@
   }
  },
  "bls_laus": {
-  "access": "API de datos públicos del BLS, versión 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), sin clave, con solicitudes POST de promedios anuales: las series municipales LAUCN72xxx0000000003 (tasa de desempleo) y LAUCN72xxx0000000006 (fuerza laboral), y la serie de Puerto Rico LASST72. El BLS limita la versión de la API sin clave a 25 consultas al día.",
+  "access": "API de datos públicos del BLS, versión 2 (https://api.bls.gov/publicAPI/v2/timeseries/data/), sin clave, con solicitudes POST de promedios anuales: las series municipales LAUCN72xxx0000000003 (tasa de desempleo), LAUCN72xxx0000000004 (personas desempleadas), LAUCN72xxx0000000005 (personas con empleo) y LAUCN72xxx0000000006 (fuerza laboral), y las mismas cuatro series de Puerto Rico LAUST72 (sin ajuste estacional, como las series municipales). El BLS limita la versión de la API sin clave a 25 consultas al día, así que una reconstrucción con la caché vacía toma dos días; las respuestas se guardan en caché.",
   "cadence": "El BLS publica LAUS cada mes y un promedio anual cuando termina el año. En el corte de datos 2026-10, el observatorio tiene los años 2010 a 2025, sin valor para 2020 porque el archivo del BLS no tiene promedio anual para ese año. El último año (2025) es preliminar. El observatorio vuelve a leer las series cuando FPR reconstruye los datos (un nuevo corte de datos).",
   "used_for": "Tasa de desempleo, fuerza laboral, y residentes con empleo y desempleados, por municipio y año (economy_series.json). El empleo de Puerto Rico (LAUST720000000000005, promedio anual de los 12 meses) en el estimado de FPR del indicador 6.2.1 de la página del Índice Global de Innovación (gii_profile.json).",
   "terms_note": "El BLS indica que todo lo que publica es de dominio público y pide citarlo como fuente. Los términos de la API del BLS exigen declarar que 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' (BLS.gov no puede garantizar los datos ni los análisis derivados de ellos después de que se obtienen de BLS.gov) y citar la fecha en que se obtuvieron los datos. El BLS describe los estimados de condado como elaborados a partir de datos de empleo y de reclamaciones, y ajustados a los totales estatales. FPR no encontró ninguna descripción del BLS sobre cómo se elaboran los estimados municipales de Puerto Rico. Los estimados de los municipios pequeños pueden variar mucho de un año a otro y pueden revisarse.",
   "_en": {
-   "access": "3cb79bca",
+   "access": "28f70923",
    "cadence": "b89000bc",
    "used_for": "1078fc15",
    "terms_note": "b3d8f901"
   }
  },
  "bls_cpi": {
-  "access": "API de datos públicos del BLS, versión 1 (https://api.bls.gov/publicAPI/v1/timeseries/data/), sin clave, una serie: CUUR0000SA0 (CPI-U, promedio de las ciudades de EE. UU., todos los artículos), promedios anuales desde 2000.",
+  "access": "API de datos públicos del BLS, versión 2 (https://api.bls.gov/publicAPI/v2/timeseries/data/), sin clave, una serie: CUUR0000SA0 (CPI-U, promedio de las ciudades de EE. UU., todos los artículos), promedios anuales desde 2000.",
   "cadence": "El BLS publica el CPI cada mes. En el corte de datos 2026-10, el observatorio tiene los promedios anuales de 2000 a 2025. Los vuelve a leer cuando FPR reconstruye los datos (un nuevo corte de datos).",
   "used_for": "Poner en una misma base los montos en dólares de años distintos. Cuando una persona marca 'ajustado por inflación' en una capa de dólares de la pestaña Análisis, los montos se expresan en dólares del año más reciente del CPI (2025 en el corte de datos 2026-10). La serie comienza en 2000, así que también se pueden ajustar los primeros años de declaración de FEMA (desde 2001).",
   "terms_note": "El BLS indica que todo lo que publica es de dominio público y pide citarlo como fuente. El índice cubre el promedio de las ciudades de EE. UU., no Puerto Rico, así que solo aproxima los cambios de precios en la isla. La base del índice es 1982-84 = 100. Los términos de la API del BLS exigen declarar que 'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov' (BLS.gov no puede garantizar los datos ni los análisis derivados de ellos después de que se obtienen de BLS.gov) y citar la fecha en que se obtuvieron los datos.",
   "_en": {
-   "access": "1bc1aebc",
+   "access": "16ee858a",
    "cadence": "bc469cd1",
    "used_for": "b8e6012d",
    "terms_note": "7dd5a6d4"
@@ -744,7 +744,7 @@
   }
  },
  "nces_ipeds": {
-  "access": "Dos archivos ZIP por año del IPEDS Data Center del NCES, sin clave: https://nces.ed.gov/ipeds/datacenter/data/C{year}_A.zip (títulos: premios por institución, campo CIP de seis dígitos, nivel y primera o segunda especialidad) y HD{year}.zip (el directorio: el estado y el condado de cada institución). Se lee el archivo revisado dentro del ZIP (_RV) cuando el NCES lo ha publicado. degrees.py conserva solo los conteos de cada municipio.",
+  "access": "Dos archivos ZIP por año de los archivos completos de IPEDS del NCES, sin clave: https://nces.ed.gov/ipeds/complete-data-files/C{year}_A.zip (de 2023 en adelante; los años anteriores de https://nces.ed.gov/ipeds/datacenter/data/) (títulos: premios por institución, campo CIP de seis dígitos, nivel y primera o segunda especialidad) y HD{year}.zip (el directorio: el estado y el condado de cada institución). Se lee el archivo revisado dentro del ZIP (_RV) cuando el NCES lo ha publicado. degrees.py conserva solo los conteos de cada municipio.",
   "cadence": "El NCES publica los títulos de un año académico alrededor de un año después de que termina, y los revisa al año siguiente. El observatorio tiene los años académicos que terminan de 2015 a 2024. La verificación de vigencia busca el archivo del año siguiente cada 30 días; cuando aparece, se sube LAST en degrees.py y se reconstruye.",
   "used_for": "Los títulos y certificados otorgados por nivel y campo amplio, por municipio del recinto, años académicos que terminan de 2015 a 2024 (degrees_series.json).",
   "terms_note": "Los datos de IPEDS son una obra del Gobierno de EE. UU. y de dominio público. Las instituciones informan sus propios conteos; el NCES imputa los de unas pocas que no informan. Los conteos siguen al recinto, no a donde viven los graduados; un estudiante con dos especialidades se cuenta una vez aquí (primeras especialidades).",
@@ -815,6 +815,30 @@
    "terms_note": "ca785da0"
   }
  },
+ "cdc_vsrr_overdose": {
+  "access": "Un conjunto de datos público en data.cdc.gov (xkb8-kh2a), leído mediante su API de Socrata sin clave. La compilación conserva las filas de Puerto Rico y de Estados Unidos: el conteo de muertes en los 12 meses que terminan con cada mes, informado y estimado, para todas las sobredosis de drogas y por droga.",
+  "cadence": "Mensual; cada publicación añade un mes cerca de cuatro meses después de que termina y revisa los meses anteriores.",
+  "used_for": "Las muertes por sobredosis de drogas en Puerto Rico por mes y droga, junto a Estados Unidos, en la página Uso de sustancias del Área de conocimiento (substance_use.json).",
+  "terms_note": "Conteos provisionales: los meses más recientes son más bajos de lo que serán, y los CDC marcan los meses cuyos registros están incompletos. Las muertes se cuentan donde ocurrieron, no donde vivía la persona, y el conteo de Estados Unidos deja fuera a Puerto Rico. Sin municipio: la jurisdicción es el lugar más pequeño.",
+  "_en": {
+   "access": "ac95bad2",
+   "cadence": "f3e23980",
+   "used_for": "b080e2f7",
+   "terms_note": "5fe83a07"
+  }
+ },
+ "cdc_cdi": {
+  "access": "Un conjunto de datos público en data.cdc.gov (hksd-2xuw), leído mediante su API de Socrata sin clave. La compilación conserva la parte cruda de Puerto Rico y de Estados Unidos para cuatro preguntas de la Encuesta de Conductas de Riesgo en Jóvenes: uso de alcohol, bebida excesiva en una ocasión, uso de cigarrillos electrónicos y uso de cualquier tabaco entre estudiantes de escuela superior, en total y por sexo.",
+  "cadence": "Cada dos años para la encuesta de jóvenes; los CDC actualizan los indicadores cerca de una vez al año.",
+  "used_for": "La bebida, la bebida excesiva en una ocasión, el vapeo y el uso de tabaco entre estudiantes de escuela superior en Puerto Rico y Estados Unidos, de 2019 a 2023, en la página Uso de sustancias del Área de conocimiento (substance_use.json).",
+  "terms_note": "Una encuesta escolar a estudiantes de escuela superior: cada cifra tiene un intervalo de confianza. Puerto Rico en conjunto; sin municipio.",
+  "_en": {
+   "access": "4eb7c8ba",
+   "cadence": "e407cf15",
+   "used_for": "8dc317eb",
+   "terms_note": "63190b3b"
+  }
+ },
  "cdc_dhdsp": {
   "access": "Un conjunto de datos público en data.cdc.gov por cada causa y ventana de 3 años, leído mediante su API de Socrata sin clave. La compilación encuentra los conjuntos por su nombre en el catálogo del sitio y conserva las filas de Puerto Rico y las de la nación.",
   "cadence": "Una ventana nueva de 3 años cerca de una vez al año, como un conjunto de datos nuevo; la ventana 2022-2024 se publicó en julio de 2026.",
@@ -830,12 +854,12 @@
  "pr_death_records": {
   "access": "Dos archivos CSV públicos en datos.estadisticas.pr, sin clave (2017-2019, y 2020 a noviembre de 2022). El sitio sirve su certificado sin el intermedio, así que la compilación recurre a curl, que lo verifica contra la lista del sistema operativo. Una fila por cada muerte: los archivos se leen en la máquina que compila y nunca se publican.",
   "cadence": "Los archivos públicos se actualizaron por última vez en enero de 2023. El Registro Demográfico llama preliminares a los datos: una muerte puede registrarse meses después de ocurrida.",
-  "used_for": "El número de muertes y la tasa de muertes ajustada por edad por causa y municipio, de 2017 a 2021 (deaths_cause_series.json), en la pestaña Análisis, los perfiles y la página Condiciones de salud del Área de conocimiento.",
+  "used_for": "El número de muertes y la tasa de muertes ajustada por edad por causa y municipio, de 2017 a 2021 (deaths_cause_series.json), en la pestaña Análisis, los perfiles y la página Condiciones de salud del Área de conocimiento; y las muertes por sobredosis e inducidas por el alcohol por municipio, de 2017 a 2021 (substance_deaths_series.json), en la pestaña Análisis, los perfiles y la página Uso de sustancias del Área de conocimiento.",
   "terms_note": "Filas sobre personas individuales: el observatorio publica solo conteos, ninguno menor de 10, y ninguna tasa que descanse en menos de 20 muertes. No se usa 2022 (el archivo termina en noviembre y es preliminar).",
   "_en": {
    "access": "4ddd5f39",
    "cadence": "da893201",
-   "used_for": "17fa5e6d",
+   "used_for": "0f13a3e7",
    "terms_note": "c84ffccf"
   }
  },
@@ -885,6 +909,30 @@
    "cadence": "f73dc88c",
    "used_for": "751653b3",
    "terms_note": "2548eb79"
+  }
+ },
+ "bts_t100_segment": {
+  "access": "La página de descarga de TranStats es un formulario: un envío por año, con los campos escogidos y el filtro Geography = Puerto Rico, devuelve un zip con un CSV de las filas cuyo origen o destino está en Puerto Rico. Sin clave ni cuenta.",
+  "cadence": "Mensual; un mes se publica unos tres meses después de terminar, cuando las aerolíneas extranjeras ya informaron. Las aerolíneas pueden corregir meses anteriores.",
+  "used_for": "Los pasajeros que llegan y salen, los asientos, los vuelos, la carga y el correo de cada vuelo sin escalas hacia y desde Puerto Rico, por aeropuerto y mes desde 1990 y por ruta cada año, en la página Viajes en avión del Área de conocimiento (air_travel.json, air_routes.json).",
+  "terms_note": "Los pasajeros se cuentan en cada segmento sin escalas, así que una conexión cuenta dos veces. Las aerolíneas pequeñas de cercanías informan desde octubre de 2002. La página no nombra ninguna aerolínea (decisión 120).",
+  "_en": {
+   "access": "0a4d6f41",
+   "cadence": "2dbec6a7",
+   "used_for": "ddc2fe19",
+   "terms_note": "34cfcfed"
+  }
+ },
+ "cms_opioid_prescribing": {
+  "access": "La API de data.cms.gov (sin clave): las filas nacionales y las filas del estado y de los condados de Puerto Rico, cada año desde 2013. Solo conteos de recetas y de recetadores; ninguna persona.",
+  "cadence": "Una vez al año; un año llega cerca de 18 meses después de que termina (2024 llegó en junio de 2026). El observatorio renueva la serie cuando FPR recompila los datos (python opioid_prescribing.py --refresh).",
+  "used_for": "La parte de las recetas de la Parte D de Medicare que fueron opioides, la parte de esas que fueron de acción prolongada y el número de recetas de opioides, por municipio desde 2013 (opioid_prescribing_series.json), en la pestaña Análisis, los perfiles y la página Uso de sustancias del Área de conocimiento.",
+  "terms_note": "Las recetas se ubican por el código postal de quien receta, no donde vive el paciente. CMS omite los conteos de 1 a 10 recetas de opioides, y un segundo conteo cuando el primero podría deducirse de él.",
+  "_en": {
+   "access": "3bc8ae26",
+   "cadence": "2516b93c",
+   "used_for": "3636a868",
+   "terms_note": "eb93263c"
   }
  }
 }

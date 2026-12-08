@@ -1,0 +1,257 @@
+[
+  {
+    "id": "substance_deaths.deaths_overdose",
+    "ask": {
+      "en": [
+        "overdose deaths by municipio",
+        "drug overdose deaths",
+        "overdoses",
+        "fentanyl deaths"
+      ],
+      "es": [
+        "muertes por sobredosis por municipio",
+        "sobredosis",
+        "muertes por sobredosis",
+        "muertes por fentanilo"
+      ]
+    },
+    "name": "Deaths, drug overdose, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Overdose and alcohol-induced deaths",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of a drug overdose in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of a drug overdose in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 X40 to X44, X60 to X64, X85 and Y10 to Y14 (CDC's definition). The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "substance_deaths.py takes the counts that deaths_cause.py makes from the Registro Demográfico's file of registered deaths on the building machine: for each municipio of residence, the deaths of 2017 to 2021 whose underlying cause is a drug overdose (ICD-10 X40 to X44, X60 to X64, X85, Y10 to Y14) or an alcohol-induced cause (E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), the definitions of CDC's National Center for Health Statistics, by five-year age group. People who lived outside Puerto Rico are left out; a death with no municipio counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years and weights the result by the 2000 US standard population (direct method). Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (substance_deaths.py)",
+    "how_to_read": "Puerto Rico: 1,202 overdose deaths in five years. Most: San Juan (142), Bayamón (88), Ponce (76). 37 of the 78 municipios have a count; the rest had fewer than 10, or are withheld so that a smaller one cannot be worked out.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted where the person lived, by the underlying cause on the certificate. CDC's provisional counts on the same page count deaths that happened in Puerto Rico, so the two differ.",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late, and an overdose can wait for a toxicology test. For 2020 the records hold 269 overdose deaths of residents, against 156 in CDC's provisional count for the year."
+    ],
+    "see_also": [
+      "substance_deaths.deaths_overdose_rate",
+      "deaths_cause.deaths_all"
+    ],
+    "where": {
+      "files": [
+        "substance_deaths_series.json:deaths_overdose"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Overdose and alcohol-induced deaths, 2017-2021): Deaths, drug overdose, 2017-2021 (number)",
+          "href": "index.html#e=deaths_overdose.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 5",
+          "href": "substance-use.html#municipios"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  },
+  {
+    "id": "substance_deaths.deaths_overdose_rate",
+    "ask": {
+      "en": [
+        "overdose death rate"
+      ],
+      "es": [
+        "tasa de muertes por sobredosis"
+      ]
+    },
+    "name": "Deaths, drug overdose, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Overdose and alcohol-induced deaths",
+    "kind": "variable",
+    "plain": "How many residents died each year of a drug overdose for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of a drug overdose a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 X40 to X44, X60 to X64, X85 and Y10 to Y14 (CDC's definition). The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "substance_deaths.py takes the counts that deaths_cause.py makes from the Registro Demográfico's file of registered deaths on the building machine: for each municipio of residence, the deaths of 2017 to 2021 whose underlying cause is a drug overdose (ICD-10 X40 to X44, X60 to X64, X85, Y10 to Y14) or an alcohol-induced cause (E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), the definitions of CDC's National Center for Health Statistics, by five-year age group. People who lived outside Puerto Rico are left out; a death with no municipio counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years and weights the result by the 2000 US standard population (direct method). Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (substance_deaths.py)",
+    "how_to_read": "Puerto Rico: 7.8 per 100,000 a year. Highest: Cayey (13.0), Ponce (11.9), Guayama (11.9). Lowest: Caguas (5.9), Toa Baja (6.6), Guaynabo (7.8). 14 of the 78 municipios have a rate; the rest had fewer than 20 deaths.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted where the person lived, by the underlying cause on the certificate. CDC's provisional counts on the same page count deaths that happened in Puerto Rico, so the two differ.",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late, and an overdose can wait for a toxicology test. For 2020 the records hold 269 overdose deaths of residents, against 156 in CDC's provisional count for the year.",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "substance_deaths.deaths_overdose",
+      "deaths_cause.deaths_all_rate"
+    ],
+    "where": {
+      "files": [
+        "substance_deaths_series.json:deaths_overdose_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Overdose and alcohol-induced deaths, 2017-2021): Deaths, drug overdose, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_overdose_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 5",
+          "href": "substance-use.html#municipios"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  },
+  {
+    "id": "substance_deaths.deaths_alcohol",
+    "ask": {
+      "en": [
+        "alcohol deaths",
+        "alcohol-induced deaths",
+        "deaths from alcohol",
+        "alcoholism deaths"
+      ],
+      "es": [
+        "muertes por alcohol",
+        "muertes inducidas por el alcohol",
+        "muertes por alcoholismo"
+      ]
+    },
+    "name": "Deaths, alcohol-induced, 2017-2021 (number)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Overdose and alcohol-induced deaths",
+    "kind": "variable",
+    "plain": "How many residents of each municipio died of an alcohol-induced cause in the five years 2017 to 2021.",
+    "definition": "The number of residents who died of an alcohol-induced cause in the five years 2017-2021. Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15 (CDC's definition). The file has one row for each person: the observatory publishes the count only, and none under 10.",
+    "unit": "deaths",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "substance_deaths.py takes the counts that deaths_cause.py makes from the Registro Demográfico's file of registered deaths on the building machine: for each municipio of residence, the deaths of 2017 to 2021 whose underlying cause is a drug overdose (ICD-10 X40 to X44, X60 to X64, X85, Y10 to Y14) or an alcohol-induced cause (E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), the definitions of CDC's National Center for Health Statistics, by five-year age group. People who lived outside Puerto Rico are left out; a death with no municipio counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years and weights the result by the 2000 US standard population (direct method). Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (substance_deaths.py)",
+    "how_to_read": "Puerto Rico: 1,073 alcohol-induced deaths in five years. Most: San Juan (108), Bayamón (54), Caguas (47). 40 of the 78 municipios have a count; the rest had fewer than 10, or are withheld so that a smaller one cannot be worked out.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted where the person lived, by the underlying cause on the certificate. CDC's provisional counts on the same page count deaths that happened in Puerto Rico, so the two differ.",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late, and an overdose can wait for a toxicology test. For 2020 the records hold 269 overdose deaths of residents, against 156 in CDC's provisional count for the year."
+    ],
+    "see_also": [
+      "substance_deaths.deaths_alcohol_rate",
+      "deaths_cause.deaths_all"
+    ],
+    "where": {
+      "files": [
+        "substance_deaths_series.json:deaths_alcohol"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Overdose and alcohol-induced deaths, 2017-2021): Deaths, alcohol-induced, 2017-2021 (number)",
+          "href": "index.html#e=deaths_alcohol.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 5",
+          "href": "substance-use.html#municipios"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  },
+  {
+    "id": "substance_deaths.deaths_alcohol_rate",
+    "ask": {
+      "en": [
+        "alcohol death rate"
+      ],
+      "es": [
+        "tasa de muertes por alcohol"
+      ]
+    },
+    "name": "Deaths, alcohol-induced, 2017-2021 (per 100,000 a year, age-adjusted)",
+    "domain": "health",
+    "domains": [
+      "health"
+    ],
+    "group": "Overdose and alcohol-induced deaths",
+    "kind": "variable",
+    "plain": "How many residents died each year of an alcohol-induced cause for every 100,000, over 2017 to 2021, with the effect of age taken out.",
+    "definition": "Deaths of an alcohol-induced cause a year for each 100,000 residents, over 2017-2021, age-adjusted to the 2000 US standard population so that municipios with older and younger residents can be compared (direct method, five-year age groups to 85 and over; the Census Bureau's population on 1 July of each year). Residents of the municipio who died in 2017-2021, from the Registro Demográfico's file of registered deaths; the five years are counted together and shown as 2021. Deaths are counted by the underlying cause on the death certificate, ICD-10 E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65 and Y15 (CDC's definition). The file has one row for each person: the observatory publishes the count only, and none under 10. A rate is shown only when it rests on 20 deaths or more; with few deaths a rate moves a lot by chance. It is not smoothed.",
+    "unit": "per 100,000",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2021,
+      "frequency": "The five years 2017 to 2021, counted together. The public file of deaths was last updated in January 2023."
+    },
+    "method": "substance_deaths.py takes the counts that deaths_cause.py makes from the Registro Demográfico's file of registered deaths on the building machine: for each municipio of residence, the deaths of 2017 to 2021 whose underlying cause is a drug overdose (ICD-10 X40 to X44, X60 to X64, X85, Y10 to Y14) or an alcohol-induced cause (E24.4, F10, G31.2, G62.1, G72.1, I42.6, K29.2, K70, K85.2, K86.0, R78.0, X45, X65, Y15), the definitions of CDC's National Center for Health Statistics, by five-year age group. People who lived outside Puerto Rico are left out; a death with no municipio counts for the island only. The rate divides the deaths of each age group by the Census Bureau's population of that group over the same five years and weights the result by the 2000 US standard population (direct method). Only the counts and rates are written; no row of a person is.",
+    "sources": [
+      "pr_death_records",
+      "census_pep"
+    ],
+    "source_detail": "Counted by the observatory from the Registro Demográfico's file of registered deaths (Instituto de Estadísticas de Puerto Rico), with the Census Bureau's population by age (substance_deaths.py)",
+    "how_to_read": "Puerto Rico: 4.4 per 100,000 a year. Highest: Guayama (7.1), Aguada (6.5), Manatí (6.1). Lowest: Carolina (3.4), Ponce (3.9), Bayamón (4.1). 12 of the 78 municipios have a rate; the rest had fewer than 20 deaths.",
+    "caveats": [
+      "No count under 10 is shown, and no rate from fewer than 20 deaths. When one municipio alone is under 10, a second one is withheld too, so that Puerto Rico's total does not give the small count away.",
+      "A death is counted where the person lived, by the underlying cause on the certificate. CDC's provisional counts on the same page count deaths that happened in Puerto Rico, so the two differ.",
+      "The Registro Demográfico calls the file preliminary: a death can be registered late, and an overdose can wait for a toxicology test. For 2020 the records hold 269 overdose deaths of residents, against 156 in CDC's provisional count for the year.",
+      "Not smoothed: in a small municipio a few deaths more or less move the rate, even over five years. Read small differences between municipios with care."
+    ],
+    "see_also": [
+      "substance_deaths.deaths_alcohol",
+      "deaths_cause.deaths_all_rate"
+    ],
+    "where": {
+      "files": [
+        "substance_deaths_series.json:deaths_alcohol_rate"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Health · Overdose and alcohol-induced deaths, 2017-2021): Deaths, alcohol-induced, 2017-2021 (per 100,000 a year, age-adjusted)",
+          "href": "index.html#e=deaths_alcohol_rate.f"
+        },
+        {
+          "label": "Knowledge Area: Substance use, section 5",
+          "href": "substance-use.html#municipios"
+        }
+      ]
+    },
+    "added": "2026-12-06"
+  }
+]

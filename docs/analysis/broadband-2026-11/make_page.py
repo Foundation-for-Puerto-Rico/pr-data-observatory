@@ -38,6 +38,12 @@ JS = [
     ("Served: 100/20 Mbps or more", "Servidas: 100/20 Mbps o más"),
     ("Underserved: 25/3 to 100/20 Mbps", "Subatendidas: de 25/3 a 100/20 Mbps"),
     ("Unserved: below 25/3 Mbps", "Sin servicio: menos de 25/3 Mbps"),
+    # out of every 100 locations (js/core/units.js; decision 124, step 1)
+    ("Out of every 100 broadband serviceable locations", "De cada 100 ubicaciones con servicio de banda ancha posible"),
+    ("June {y}", "Junio de {y}"), ("{u} unserved, {d} underserved, {s} served", "sin servicio: {u} · subatendidas: {d} · servidas: {s}"),
+    ("June {y}: of every 100 locations, {u} unserved, {d} underserved, {s} served", "Junio de {y}, de cada 100 ubicaciones: sin servicio, {u}; subatendidas, {d}; servidas, {s}"),
+    ("Each house stands for 1 in 100 locations (rounded to whole numbers). Locations below 100/20 Mbps went from {a} of every 100 in June {y0} to {b} in June {y1}.",
+     "Cada casa representa 1 de cada 100 ubicaciones (redondeado a números enteros). Las ubicaciones por debajo de 100/20 Mbps pasaron de {a} de cada 100 en junio de {y0} a {b} en junio de {y1}."),
     ("Locations below 100/20 Mbps", "Ubicaciones por debajo de 100/20 Mbps"),
     ("Fiber available", "Fibra disponible"),
     ("Shade by", "Colorear por"), ("As of June 30 of", "Al 30 de junio de"),
@@ -84,7 +90,7 @@ def build():
     sh_b = round(b1 / n1 * 100, 1)
     heat = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 62   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 69   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "wifi", "cable", "location_on", "signal_cellular_alt_2_bar", "signal_cellular_off", "map", "table_view", "show_chart", "info", "menu_book", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
 
     page = f"""<!doctype html>
@@ -102,7 +108,7 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
-<link rel="stylesheet" href="css/broadband.css?v=2">
+<link rel="stylesheet" href="css/broadband.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="broadband"></script>
@@ -186,7 +192,8 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/broadband_page.js?v=1"></script>
+<script src="js/core/units.js?v=1"></script>
+<script src="js/broadband_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

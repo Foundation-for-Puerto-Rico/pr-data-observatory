@@ -34,6 +34,11 @@ jobs:
           PY
       - name: Privacy check (no private home, address-named or care place drawn; values, not only field names)
         run: python3 places_privacy.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Facts from the source (a published figure that disagrees with its publisher stops publishing; decision 122)
+        run: node tests/facts.js --check
       # The Claude connector (connector/README.md) runs as the site's managed function at /api/mcp. It reads its own copy
       # of the data files it needs, deployed with the site, so its answers always match the published site.
       - uses: actions/setup-python@v5
