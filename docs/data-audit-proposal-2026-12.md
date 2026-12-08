@@ -1,6 +1,6 @@
 # Data audit: checking that the observatory's figures are right
 
-Proposal, 4 December 2026. Status: **approved by the project lead on 5 December 2026 (decision 122).** Step 1 is built: `docs/data-management.md`, section 10, and the "Data checks" section of the Data management page. Step 2 is built: section 11, "Facts from the source". Step 3 is built: section 12, "Monthly spot check". Step 5 is built: section 13, "Reports and corrections". Step 4 is under way, one topic per pull request: Population and households, Economy, Public money, Housing, Hazards and Communities are finished, and Health, Education, Environment and Infrastructure are under way (section 11).
+Proposal, 4 December 2026. Status: **approved by the project lead on 5 December 2026 (decision 122).** Step 1 is built: `docs/data-management.md`, section 10, and the "Data checks" section of the Data management page. Step 2 is built: section 11, "Facts from the source". Step 3 is built: section 12, "Monthly spot check". Step 5 is built: section 13, "Reports and corrections". Step 4 is under way, one topic per pull request: Population and households, Economy, Public money, Housing, Hazards, Communities and Environment are finished, and Health, Education and Infrastructure are under way (section 11).
 
 ## Short answer
 

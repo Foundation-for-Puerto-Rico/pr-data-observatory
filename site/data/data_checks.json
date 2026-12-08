@@ -1074,8 +1074,8 @@
     },
     "series": 35,
     "facts": 6,
-    "no_figure": 28,
-    "done": null
+    "no_figure": 29,
+    "done": "2026-12-08"
    },
    {
     "id": "hazards",
@@ -2688,6 +2688,25 @@
     "why": {
      "en": "The updated index is built by the observatory with the method of the original (Hunter College, 2022) and the Census Bureau's newest five-year survey and other current data. No publisher states the result; the original index has its own facts.",
      "es": "El índice actualizado lo construye el observatorio con el método del original (Hunter College, 2022) y la encuesta de cinco años más reciente del Negociado del Censo y otros datos actuales. Ninguna fuente publica el resultado; el índice original tiene sus propios datos de la fuente."
+    }
+   },
+   {
+    "label": {
+     "en": "Risk Management Plan facilities (1 series)",
+     "es": "Instalaciones con Plan de Manejo de Riesgos (1 serie)"
+    },
+    "series": [
+     "epa_rmp"
+    ],
+    "labels": [
+     {
+      "en": "Risk Management Plan facilities (EPA)",
+      "es": "Instalaciones con Plan de Manejo de Riesgos (RMP, EPA)"
+     }
+    ],
+    "why": {
+     "en": "EPA's Facility Registry Service marked which Risk Management Plan registrations were current until it reloaded them in April 2026; it now marks all 157 Puerto Rico records active. ECHO lists 156 Puerto Rico facilities with an RMP ID and no status, and EPA's RMP Public Data Tool is offline. The map keeps the 33 that the registry marked active on 17 October 2026; EPA's RMP database through 2025, released under the Freedom of Information Act, has 32 not deregistered. No publisher now states the current count.",
+     "es": "El Facility Registry Service de la EPA marcaba cuáles registros del Plan de Manejo de Riesgos estaban vigentes hasta que los recargó en abril de 2026; ahora marca activos los 157 registros de Puerto Rico. ECHO lista 156 instalaciones de Puerto Rico con un identificador RMP y sin estado, y la herramienta pública de datos RMP de la EPA está fuera de servicio. El mapa conserva las 33 que el registro marcaba activas el 17 de octubre de 2026; la base de datos RMP de la EPA hasta 2025, divulgada bajo la Ley de Libertad de Información, tiene 32 sin baja. Ninguna fuente publica hoy el conteo vigente."
     }
    }
   ]

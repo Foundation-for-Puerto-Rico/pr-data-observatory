@@ -12,7 +12,7 @@ The project lead approved these datasets on 2026-10-17 (HANDOFF decision 41). Th
 | Key | What | Source | License | Vintage | Puerto Rico |
 |---|---|---|---|---|---|
 | `epa_tri` | Toxics Release Inventory facilities | EPA TRI Basic Data File, Puerto Rico (Envirofacts download) | EPA Standard Open Data License (public domain) | reporting year 2024 | 104 |
-| `epa_rmp` | Risk Management Plan facilities, active | EPA Facility Registry Service, layer 8 | same | read 2026-10-17 | 33 |
+| `epa_rmp` | Risk Management Plan facilities, active | EPA Facility Registry Service, layer 8 | same | status read 2026-10-17 (kept: see Sites) | 33 |
 | `epa_npl` | Superfund sites on the final National Priorities List | EPA Facility Registry Service, layer 22 (SEMS_NPL) | same | read 2026-10-17 | 18 |
 | `epa_landfills`, `epa_landfills_open` | Municipal solid waste landfills, all and still open | EPA LMOP, "All Landfills in LMOP Database with Coordinates" | same | data edited 2024-09-20 | 32, 22 open |
 | `epa_303d_pct` | Share of the area in a 303(d)-listed assessment unit | EPA ATTAINS, layer 2 (areas) | same | 2024 reporting cycle | 54.4% |
@@ -27,7 +27,11 @@ The license of each source is recorded in `dictionary_src/sources.json`. EPA's d
 
 - **Sites** (TRI, RMP, NPL, landfills). Each site is counted in the barrio whose outline (`barrios.geojson`) holds its point, or in the nearest outline within 2 km (a coastal point). A municipio is the sum of its barrios. Puerto Rico adds any site no barrio holds (none on 2026-10-17).
   - TRI: the facilities with a report for the newest year EPA publishes (the build tries this year and the three before). A count of facilities, not of releases.
-  - RMP: FRS lists 157 RMP interests in Puerto Rico; only the 33 marked active are counted.
+  - RMP: FRS lists 157 RMP interests in Puerto Rico; only the 33 marked active on 2026-10-17 are counted. Since its reload of April 2026, FRS marks all
+    157 active, so its status no longer tells current plans from past ones (EPA's RMP database through 2025, released under FOIA, has 32 not
+    deregistered; ECHO gives no RMP status; EPA's RMP Public Data Tool is offline). When no Puerto Rico RMP record is anything but ACTIVE,
+    `conditions.py` keeps the published RMP counts (municipios and barrios) and their date (`rmp_status_stated`, `held_rmp`), says so in
+    `notes.sites.epa_rmp`, and keeps reading the NPL sites from the same service. It reads the status again by itself once FRS states one.
   - NPL: the 18 sites currently on the final list; the 8 deleted ones are not counted.
 - **Impaired waters and non-attainment.** The share of the barrio's area (as drawn) inside the union of the areas, on an equal-area plane centered on Puerto Rico. A barrio "touches" one when its share is above 0. A municipio's and Puerto Rico's shares come from the areas of their barrios.
   - Puerto Rico maps its river and stream assessment units as the land that drains to each assessed reach. So a listed unit covers a watershed, and 782 of 901 barrios touch one. The original WCRP index (2022) flagged 448 barrios; it does not say which representation of the waters it used.
