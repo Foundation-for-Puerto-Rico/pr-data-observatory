@@ -124,6 +124,23 @@ class Rules(unittest.TestCase):
         self.assertEqual(C.backoff(10), 60)
         self.assertEqual(C.backoff(0, "600"), 120, "a long Retry-After is capped")
 
+    def test_frs_states_rmp_status_only_when_some_record_is_not_active(self):
+        rows = [{"program": "rmp", "status": "ACTIVE"}, {"program": "rmp", "status": "ACTIVE"}, {"program": "npl", "status": "DELETED FROM THE FINAL NPL"}]
+        self.assertFalse(C.rmp_status_stated(rows), "every RMP record ACTIVE (FRS since April 2026): no status stated, whatever the NPL rows say")
+        self.assertTrue(C.rmp_status_stated(rows + [{"program": "rmp", "status": "INACTIVE"}]))
+
+    def test_held_rmp_counts_come_from_the_published_files(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ser, bar = Path(d) / "s.json", Path(d) / "b.json"
+            ser.write_text(json.dumps({"vars": [{"key": "epa_rmp", "ref": "EPA Facility Registry Service, RMP interests marked active, read 2026-10-17", "years": {"2026": [1, 2, 3]}}]}), encoding="utf-8")
+            bar.write_text(json.dumps({"vars": [{"key": "epa_rmp", "years": {"2026": [1, 0, 2]}}]}), encoding="utf-8")
+            with mock.patch.object(C, "OUT_SERIES", ser), mock.patch.object(C, "OUT_BARRIO", bar):
+                self.assertEqual(C.held_rmp(), {"year": 2026, "muni": [1, 2], "island": 3, "barrio": [1, 0, 2], "read": "2026-10-17"})
+            with mock.patch.object(C, "OUT_SERIES", Path(d) / "missing.json"), mock.patch.object(C, "OUT_BARRIO", bar):
+                with self.assertRaises(SystemExit):
+                    C.held_rmp()
+
     def test_refresh_keys(self):
         self.assertEqual(C.parse_refresh(["x"]), ())
         self.assertEqual(C.parse_refresh(["x", "--refresh"]), C.SOURCE_KEYS)

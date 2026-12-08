@@ -628,6 +628,29 @@ def drive(B, hospitals):
 
 # ── Build ────────────────────────────────────────────────────────────────────
 
+def rmp_status_stated(rows):
+    """Whether FRS still tells current RMP registrations from past ones. Since its reload of April 2026 FRS marks every Puerto Rico RMP record ACTIVE
+    (157 on 2026-12-08, against 33 on 2026-10-17; EPA's own RMP database, released through FOIA, had 32 not deregistered at the end of 2025), so a read
+    where no record is anything but ACTIVE says nothing about which plans are current."""
+    rmp = [r for r in rows if r["program"] == "rmp"]
+    return any(r["status"] != "ACTIVE" for r in rmp)
+
+
+def held_rmp():
+    """The published RMP counts (municipios and Puerto Rico, and barrios) and the date FRS last stated the status, kept while FRS states none."""
+    try:
+        s = json.loads(OUT_SERIES.read_text(encoding="utf-8"))
+        b = json.loads(OUT_BARRIO.read_text(encoding="utf-8"))
+        v = next(x for x in s["vars"] if x["key"] == "epa_rmp")
+        bv = next(x for x in b["vars"] if x["key"] == "epa_rmp")
+        read = v.get("rmpStatusRead") or re.search(r"read (\d{4}-\d{2}-\d{2})", v["ref"]).group(1)
+    except (OSError, StopIteration, AttributeError, KeyError) as e:
+        raise SystemExit(f"conditions: FRS no longer marks which RMP registrations are current, and no published RMP counts to keep ({e}); read docs/conditions.md")
+    (year, col), = v["years"].items()
+    (byear, bcol), = bv["years"].items()
+    return {"year": int(year), "muni": col[:-1], "island": col[-1], "barrio": bcol, "read": read}
+
+
 def var(key, group, label, unit, d, typ, definition, sources, ref, year, muni, island, **extra):
     return {"key": key, "group": group, "label": label, "unit": unit, "d": d, "type": typ, "sources": sources, "ref": ref, "definition": definition, "family": "conditions",
             "barrioFile": OUT_BARRIO.name, **extra, "years": {str(year): [*muni, island]}}
@@ -665,7 +688,17 @@ def compute(refresh=(), offline=False):
                                ["epa_lmop"], f"EPA LMOP landfills with coordinates, data edited {V['lmop']}"),
     }
     notes["sites"] = {}
+    held = None if rmp_status_stated(S["frs"]["rows"]) else held_rmp()
     for key, (pts, year, label, definition, srcs, ref) in sets.items():
+        if key == "epa_rmp" and held:
+            # FRS states no status: keep the counts of its last read that did, labeled with that date (docs/conditions.md)
+            notes["sites"][key] = {"sites": held["island"], "held": True, "status_read": held["read"],
+                                   "frs_records_now": sum(r["program"] == "rmp" for r in S["frs"]["rows"]),
+                                   "why": "FRS marks every Puerto Rico RMP record active since April 2026, so the counts of its last read with a status are kept"}
+            add(var(key, G1, label, "", 0, "count", definition + " Counted in the barrio whose outline holds the site's point (a coastal site within 2 km of one counts there); a municipio is the sum of its barrios.",
+                    srcs, f"EPA Facility Registry Service, RMP interests marked active, read {held['read']}", held["year"], held["muni"], held["island"],
+                    counted=False, classes="jenks", noPerHU=True, rmpStatusRead=held["read"]), held["barrio"])
+            continue
         nb, nm, total, unplaced = counts_by_area(B, pts)
         notes["sites"][key] = {"sites": len(pts), "placed": len(pts) - unplaced, "outside_every_barrio": unplaced}
         add(var(key, G1, label, "", 0, "count", definition + " Counted in the barrio whose outline holds the site's point (a coastal site within 2 km of one counts there); a municipio is the sum of its barrios.",
