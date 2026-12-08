@@ -369,6 +369,21 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   out of Puerto Rico's figures as well as the municipios'; it now counts in Puerto Rico's (schools with a nurse 96.2% to 96.1%). The two test-score
   series wait: the Department of Education's site refuses scripts and no other copy from the Department was found. The CRDC ZIP for 2021-22 has no
   chronic absence table, so the facts check 2017-18, whose ZIP carries one.
+- **Environment, under way 2026-12-08** (35 series: 6 with facts, 28 with no published figure, 1 waiting; 14 facts, 640 in all). EPA's TRI basic
+  data file for 2024, its Facility Registry Service (current National Priorities List sites) and its LMOP landfill list, counted by the county each
+  record names rather than by the site's point, so the municipio facts use places where both counts agree (the totals agree: 104, 18, 32 and 22). The
+  Planning Board's 2015 land-use plan shapefile, read from its attribute table: all 156 urban and protected shares agree. The satellite, terrain,
+  wetland and protected-area exposure series and EPA's area shares are worked out by the observatory and no publisher states them. The Risk
+  Management Plan series waits: on 2026-10-17 EPA's registry marked 33 of Puerto Rico's 157 RMP records active, and on 2026-12-08 it marks all 157
+  active, which no second EPA source confirms. The map keeps the October count until that is settled. The daily freshness check did not report the
+  change, likely because its saved answers start on 2026-11-24, after the change.
+  The 28 explanations were left out of `facts.json` by the change that added the facts (pull request 124) and were added with Hazards.
+- **Hazards, finished 2026-12-08** (123 series: 19 with facts, 104 with no published figure; 38 facts, 678 in all). CDC/ATSDR's SVI 2022 county file
+  for Puerto Rico; FEMA's National Risk Index counties service (version December 2025; FEMA's download page now leads elsewhere); the Census
+  Bureau's Community Resilience Estimates 2024; the US Drought Monitor's statistics by area for 2015; NOAA's Storm Events details file for 2025
+  (Puerto Rico is state 99 in it, not 72). All agree. The exposure counts (flood zones, sea level rise, low-lying areas, storm surge), the facilities,
+  students and roads in hazard areas, the residents cut off from hospitals, the night-time light after the hurricanes, and the counts of fires,
+  landslides and earthquakes from points are worked out by the observatory and no publisher states them.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.

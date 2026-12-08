@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-07",
+ "changed": "2026-12-08",
  "series": 622,
  "places": 79,
  "rules": [
@@ -997,8 +997,8 @@
   }
  ],
  "facts": {
-  "facts": 626,
-  "agree": 626,
+  "facts": 678,
+  "agree": 678,
   "topics": [
    {
     "id": "population",
@@ -1073,8 +1073,8 @@
      "en": "Environment and climate"
     },
     "series": 35,
-    "facts": 0,
-    "no_figure": 0,
+    "facts": 6,
+    "no_figure": 28,
     "done": null
    },
    {
@@ -1084,9 +1084,9 @@
      "en": "Hazards"
     },
     "series": 123,
-    "facts": 0,
-    "no_figure": 0,
-    "done": null
+    "facts": 19,
+    "no_figure": 104,
+    "done": "2026-12-08"
    },
    {
     "id": "infrastructure",
@@ -1409,6 +1409,904 @@
     "why": {
      "en": "HRSA lists each health center site and CMS each hospital; no publisher states how far residents live from them. The road distances, the estimated drive times and the share of residents within 10 km are made by the observatory: it routes along the OpenStreetMap roads from the 2020 census blocks (or each barrio's population-weighted point) to the nearest permanent health center site or general hospital with an emergency department, and averages over the residents. No publisher states the result.",
      "es": "HRSA lista cada sitio de centro de salud y CMS cada hospital; ninguna fuente publica a qué distancia viven los residentes de ellos. Las distancias por carretera, los tiempos estimados en carro y la proporción de residentes a 10 km o menos los hace el observatorio: traza rutas por las carreteras de OpenStreetMap desde los bloques censales de 2020 (o el punto ponderado por población de cada barrio) hasta el sitio permanente de centro de salud o el hospital general con sala de emergencias más cercano, y promedia sobre los residentes. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Area in impaired waters and non-attainment areas, EPA (3 series)",
+     "es": "Área en aguas deterioradas y en áreas de no cumplimiento, EPA (3 series)"
+    },
+    "series": [
+     "epa_303d_pct",
+     "epa_naa_so2_pct",
+     "epa_naa_lead_pct"
+    ],
+    "labels": [
+     {
+      "en": "Area draining to or in a 303(d)-listed impaired water (EPA ATTAINS, %)",
+      "es": "Área que drena a un agua deteriorada de la lista 303(d), o que está en ella (EPA ATTAINS, %)"
+     },
+     {
+      "en": "Area in a sulfur dioxide non-attainment area (EPA Green Book, %)",
+      "es": "Área en una zona de incumplimiento de dióxido de azufre (EPA Green Book, %)"
+     },
+     {
+      "en": "Area in a lead non-attainment area (EPA Green Book, %)",
+      "es": "Área en una zona de incumplimiento de plomo (EPA Green Book, %)"
+     }
+    ],
+    "why": {
+     "en": "EPA publishes the outline of each assessment unit on the 303(d) list (ATTAINS) and of each non-attainment area (Green Book), not the share of a municipio inside them. The shares are made by the observatory: the area of each barrio inside the union of the outlines, on an equal-area plane, added up to the municipio. No publisher states the result.",
+     "es": "La EPA publica el contorno de cada unidad de evaluación en la lista 303(d) (ATTAINS) y de cada área de no cumplimiento (Green Book), no la proporción de un municipio dentro de ellas. Las proporciones las hace el observatorio: el área de cada barrio dentro de la unión de los contornos, en un plano de áreas iguales, sumada al municipio. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Wetlands and mangroves, National Wetlands Inventory (3 series)",
+     "es": "Humedales y manglares, Inventario Nacional de Humedales (3 series)"
+    },
+    "series": [
+     "wetland_km2",
+     "wetland_pct",
+     "mangrove_km2"
+    ],
+    "labels": [
+     {
+      "en": "Wetlands, km²",
+      "es": "Humedales, km²"
+     },
+     {
+      "en": "Wetlands, % of land area",
+      "es": "Humedales, % del área de tierra"
+     },
+     {
+      "en": "Mangroves, km²",
+      "es": "Manglares, km²"
+     }
+    ],
+    "why": {
+     "en": "The US Fish and Wildlife Service publishes each wetland as a polygon with its class, not totals by municipio. The areas, and the share of each municipio's land area (Census), are added up by the observatory from those polygons. No publisher states the result.",
+     "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada humedal como un polígono con su clase, no totales por municipio. Las áreas, y la proporción del área de tierra de cada municipio (Censo), las suma el observatorio a partir de esos polígonos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Residents and homes inside protected areas (estimate; 4 series)",
+     "es": "Residentes y viviendas dentro de áreas protegidas (estimación; 4 series)"
+    },
+    "series": [
+     "exp_protected_pop",
+     "exp_protected_strict_pop",
+     "exp_protected_hu",
+     "exp_protected_strict_hu"
+    ],
+    "labels": [
+     {
+      "en": "Residents: Inside a protected area",
+      "es": "Residentes: Dentro de un área protegida"
+     },
+     {
+      "en": "Residents: Inside a strictly protected area (GAP status 1 or 2)",
+      "es": "Residentes: Dentro de un área de protección estricta (estado GAP 1 o 2)"
+     },
+     {
+      "en": "Housing units: Inside a protected area",
+      "es": "Unidades de vivienda: Dentro de un área protegida"
+     },
+     {
+      "en": "Housing units: Inside a strictly protected area (GAP status 1 or 2)",
+      "es": "Unidades de vivienda: Dentro de un área de protección estricta (estado GAP 1 o 2)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the outline of each protected area (PAD-US) and the Census Bureau the residents and housing units of each 2020 census block; neither states how many live inside protected areas. The counts are made by the observatory, by the share of each block inside the outlines. No publisher states the result.",
+     "es": "El USGS publica el contorno de cada área protegida (PAD-US) y el Negociado del Censo los residentes y las viviendas de cada bloque censal de 2020; ninguno publica cuántos viven dentro de áreas protegidas. Los conteos los hace el observatorio, según la parte de cada bloque dentro de los contornos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Surface heat on summer mornings, Landsat (5 series)",
+     "es": "Calor de la superficie en mañanas de verano, Landsat (5 series)"
+    },
+    "series": [
+     "heat_lst_med",
+     "heat_lst_p90",
+     "heat_hot_land_pct",
+     "heat_res_hot",
+     "heat_res_hot_pct"
+    ],
+    "labels": [
+     {
+      "en": "Median land surface temperature, summer mornings (Landsat, °C)",
+      "es": "Temperatura mediana de la superficie terrestre, mañanas de verano (Landsat, °C)"
+     },
+     {
+      "en": "Hottest tenth of the land, surface temperature, summer mornings (Landsat, °C)",
+      "es": "Décima parte más caliente del terreno, temperatura de superficie, mañanas de verano (Landsat, °C)"
+     },
+     {
+      "en": "Land among Puerto Rico's hottest tenth, summer mornings (Landsat, %)",
+      "es": "Terreno entre la décima parte más caliente de Puerto Rico, mañanas de verano (Landsat, %)"
+     },
+     {
+      "en": "Residents on Puerto Rico's hottest tenth of land (estimate)",
+      "es": "Residentes en la décima parte más caliente del terreno de Puerto Rico (estimado)"
+     },
+     {
+      "en": "Residents on Puerto Rico's hottest tenth of land (estimate, %)",
+      "es": "Residentes en la décima parte más caliente del terreno de Puerto Rico (estimado, %)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the surface temperature of each 30 m pixel of each Landsat scene, with a quality flag, not a figure for a municipio. The medians, the hottest tenth of land and the residents on it are made by the observatory from the clear pixels of several summer scenes and the 2020 census blocks. No publisher states the result.",
+     "es": "El USGS publica la temperatura de la superficie de cada píxel de 30 m de cada escena Landsat, con una marca de calidad, no una cifra por municipio. Las medianas, la décima parte más caliente del terreno y los residentes en ella los hace el observatorio con los píxeles despejados de varias escenas de verano y los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Vegetation in summer, Sentinel-2 (5 series)",
+     "es": "Vegetación en verano, Sentinel-2 (5 series)"
+    },
+    "series": [
+     "veg_ndvi_med",
+     "veg_dense_pct",
+     "veg_sparse_pct",
+     "veg_res_sparse",
+     "veg_res_sparse_pct"
+    ],
+    "labels": [
+     {
+      "en": "Median vegetation greenness, summer (Sentinel-2 NDVI)",
+      "es": "Verdor mediano de la vegetación, verano (NDVI de Sentinel-2)"
+     },
+     {
+      "en": "Land with dense vegetation, summer (Sentinel-2, %)",
+      "es": "Terreno con vegetación densa, verano (Sentinel-2, %)"
+     },
+     {
+      "en": "Land with little or no vegetation, summer (Sentinel-2, %)",
+      "es": "Terreno con poca o ninguna vegetación, verano (Sentinel-2, %)"
+     },
+     {
+      "en": "Residents on land with little or no vegetation (estimate)",
+      "es": "Residentes en terreno con poca o ninguna vegetación (estimado)"
+     },
+     {
+      "en": "Residents on land with little or no vegetation (estimate, %)",
+      "es": "Residentes en terreno con poca o ninguna vegetación (estimado, %)"
+     }
+    ],
+    "why": {
+     "en": "The Copernicus programme publishes the reflectance of each 10 m pixel of each Sentinel-2 scene, not a vegetation figure for a municipio. The vegetation index, the shares of dense and sparse vegetation and the residents on sparse land are made by the observatory from cloud-free summer pixels and the 2020 census blocks. No publisher states the result.",
+     "es": "El programa Copernicus publica la reflectancia de cada píxel de 10 m de cada escena Sentinel-2, no una cifra de vegetación por municipio. El índice de vegetación, las proporciones de vegetación densa y escasa y los residentes en terreno con poca vegetación los hace el observatorio con píxeles de verano sin nubes y los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Surface heat at night, ECOSTRESS (5 series)",
+     "es": "Calor de la superficie de noche, ECOSTRESS (5 series)"
+    },
+    "series": [
+     "night_lst_med",
+     "night_lst_p90",
+     "night_hot_land_pct",
+     "night_res_hot",
+     "night_res_hot_pct"
+    ],
+    "labels": [
+     {
+      "en": "Median land surface temperature, summer nights (ECOSTRESS, °C)",
+      "es": "Temperatura mediana de la superficie terrestre, noches de verano (ECOSTRESS, °C)"
+     },
+     {
+      "en": "Warmest tenth of the land, surface temperature, summer nights (ECOSTRESS, °C)",
+      "es": "Décima parte más cálida del terreno, temperatura de superficie, noches de verano (ECOSTRESS, °C)"
+     },
+     {
+      "en": "Land among Puerto Rico's warmest tenth at night, summer (ECOSTRESS, %)",
+      "es": "Terreno entre la décima parte más cálida de Puerto Rico de noche, verano (ECOSTRESS, %)"
+     },
+     {
+      "en": "Residents on Puerto Rico's warmest tenth of land at night (estimate)",
+      "es": "Residentes en la décima parte más cálida del terreno de Puerto Rico de noche (estimado)"
+     },
+     {
+      "en": "Residents on Puerto Rico's warmest tenth of land at night (estimate, %)",
+      "es": "Residentes en la décima parte más cálida del terreno de Puerto Rico de noche (estimado, %)"
+     }
+    ],
+    "why": {
+     "en": "NASA publishes the surface temperature of each 70 m pixel of each ECOSTRESS pass, with a cloud mask, not a figure for a municipio. The medians, the warmest tenth of land at night and the residents on it are made by the observatory from the clear pixels of several night passes and the 2020 census blocks. No publisher states the result.",
+     "es": "La NASA publica la temperatura de la superficie de cada píxel de 70 m de cada pasada de ECOSTRESS, con una máscara de nubes, no una cifra por municipio. Las medianas, la décima parte más tibia del terreno de noche y los residentes en ella los hace el observatorio con los píxeles despejados de varias pasadas nocturnas y los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Steep land and mean slope, 3DEP elevation (3 series)",
+     "es": "Terreno empinado y pendiente promedio, elevación 3DEP (3 series)"
+    },
+    "series": [
+     "slope_steep15_pct",
+     "slope_steep30_pct",
+     "slope_mean"
+    ],
+    "labels": [
+     {
+      "en": "Land steeper than 15% (%)",
+      "es": "Terreno con más de 15 % de pendiente (%)"
+     },
+     {
+      "en": "Land steeper than 30% (%)",
+      "es": "Terreno con más de 30 % de pendiente (%)"
+     },
+     {
+      "en": "Mean slope of the land (%)",
+      "es": "Pendiente promedio del terreno (%)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the elevation of each pixel of about 10 m (3DEP), not slopes by municipio. The slope of each pixel and the shares of land steeper than 15% and 30% are worked out by the observatory. No publisher states the result.",
+     "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP), no pendientes por municipio. La pendiente de cada píxel y las proporciones de terreno con más de 15% y 30% de pendiente las calcula el observatorio. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Residents and homes in flood zones (estimate; 4 series)",
+     "es": "Residentes y viviendas en zonas inundables (estimación; 4 series)"
+    },
+    "series": [
+     "exp_flood_sfha_pop",
+     "exp_flood_any_pop",
+     "exp_flood_sfha_hu",
+     "exp_flood_any_hu"
+    ],
+    "labels": [
+     {
+      "en": "Residents: Inside a Special Flood Hazard Area (1% annual chance)",
+      "es": "Residentes: Dentro de un Área Especial de Riesgo de Inundación (1% de probabilidad anual)"
+     },
+     {
+      "en": "Residents: Inside a flood hazard area (1% or 0.2% annual chance)",
+      "es": "Residentes: Dentro de una zona de riesgo de inundación (1% o 0.2% de probabilidad anual)"
+     },
+     {
+      "en": "Housing units: Inside a Special Flood Hazard Area (1% annual chance)",
+      "es": "Unidades de vivienda: Dentro de un Área Especial de Riesgo de Inundación (1% de probabilidad anual)"
+     },
+     {
+      "en": "Housing units: Inside a flood hazard area (1% or 0.2% annual chance)",
+      "es": "Unidades de vivienda: Dentro de una zona de riesgo de inundación (1% o 0.2% de probabilidad anual)"
+     }
+    ],
+    "why": {
+     "en": "FEMA publishes the outline of each flood zone (National Flood Hazard Layer), not how many people or homes are in it. The counts are made by the observatory from the zones and the 2020 census blocks (residents and housing units). No publisher states the result.",
+     "es": "FEMA publica el contorno de cada zona inundable (National Flood Hazard Layer), no cuántas personas o viviendas hay en ella. Los conteos los hace el observatorio con las zonas y los bloques censales de 2020 (residentes y viviendas). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Residents and homes under sea level rise and in low-lying areas, 1 to 10 ft (estimate; 40 series)",
+     "es": "Residentes y viviendas bajo el aumento del nivel del mar y en áreas bajas, 1 a 10 pies (estimación; 40 series)"
+    },
+    "series": [
+     "exp_slr_1ft_pop",
+     "exp_slr_1ft_hu",
+     "exp_low_1ft_pop",
+     "exp_low_1ft_hu",
+     "exp_slr_2ft_pop",
+     "exp_slr_2ft_hu",
+     "exp_low_2ft_pop",
+     "exp_low_2ft_hu",
+     "exp_slr_3ft_pop",
+     "exp_slr_3ft_hu",
+     "exp_low_3ft_pop",
+     "exp_low_3ft_hu",
+     "exp_slr_4ft_pop",
+     "exp_slr_4ft_hu",
+     "exp_low_4ft_pop",
+     "exp_low_4ft_hu",
+     "exp_slr_5ft_pop",
+     "exp_slr_5ft_hu",
+     "exp_low_5ft_pop",
+     "exp_low_5ft_hu",
+     "exp_slr_6ft_pop",
+     "exp_slr_6ft_hu",
+     "exp_low_6ft_pop",
+     "exp_low_6ft_hu",
+     "exp_slr_7ft_pop",
+     "exp_slr_7ft_hu",
+     "exp_low_7ft_pop",
+     "exp_low_7ft_hu",
+     "exp_slr_8ft_pop",
+     "exp_slr_8ft_hu",
+     "exp_low_8ft_pop",
+     "exp_low_8ft_hu",
+     "exp_slr_9ft_pop",
+     "exp_slr_9ft_hu",
+     "exp_low_9ft_pop",
+     "exp_low_9ft_hu",
+     "exp_slr_10ft_pop",
+     "exp_slr_10ft_hu",
+     "exp_low_10ft_pop",
+     "exp_low_10ft_hu"
+    ],
+    "labels": [
+     {
+      "en": "Residents: Inundated by 1 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 1 pie de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 1 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 1 pie de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 1 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 1 pie de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 1 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 1 pie de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 2 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 2 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 2 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 2 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 2 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 2 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 2 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 2 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 3 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 3 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 3 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 3 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 3 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 3 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 3 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 3 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 4 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 4 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 4 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 4 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 4 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 4 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 4 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 4 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 5 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 5 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 5 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 5 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 5 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 5 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 5 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 5 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 6 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 6 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 6 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 6 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 6 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 6 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 6 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 6 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 7 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 7 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 7 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 7 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 7 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 7 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 7 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 7 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 8 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 8 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 8 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 8 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 8 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 8 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 8 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 8 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 9 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 9 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 9 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 9 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 9 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 9 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 9 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 9 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Residents: Inundated by 10 ft of sea level rise (connected to the ocean)",
+      "es": "Residentes: En zonas inundadas con 10 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Housing units: Inundated by 10 ft of sea level rise (connected to the ocean)",
+      "es": "Unidades de vivienda: En zonas inundadas con 10 pies de aumento del nivel del mar (conectadas al océano)"
+     },
+     {
+      "en": "Residents: In a low-lying area that may flood at 10 ft of sea level rise (not connected to the ocean)",
+      "es": "Residentes: En un área baja que podría inundarse con 10 pies de aumento del nivel del mar (sin conexión con el océano)"
+     },
+     {
+      "en": "Housing units: In a low-lying area that may flood at 10 ft of sea level rise (not connected to the ocean)",
+      "es": "Unidades de vivienda: En un área baja que podría inundarse con 10 pies de aumento del nivel del mar (sin conexión con el océano)"
+     }
+    ],
+    "why": {
+     "en": "NOAA's Sea Level Rise Viewer publishes the outline of the land under water, and of the low-lying areas, at each foot of rise, not counts by municipio. The counts are made by the observatory from those outlines and the 2020 census blocks (residents and housing units). No publisher states the result.",
+     "es": "El Sea Level Rise Viewer de NOAA publica el contorno del terreno bajo agua, y de las áreas bajas, con cada pie de aumento, no conteos por municipio. Los conteos los hace el observatorio con esos contornos y los bloques censales de 2020 (residentes y viviendas). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Residents and homes in hurricane storm surge areas, category 1 to 5 (estimate; 20 series)",
+     "es": "Residentes y viviendas en áreas de marejada ciclónica, categorías 1 a 5 (estimación; 20 series)"
+    },
+    "series": [
+     "exp_surge_cat1_pop",
+     "exp_surge_cat1_hu",
+     "exp_surge_deep_cat1_pop",
+     "exp_surge_deep_cat1_hu",
+     "exp_surge_cat2_pop",
+     "exp_surge_cat2_hu",
+     "exp_surge_deep_cat2_pop",
+     "exp_surge_deep_cat2_hu",
+     "exp_surge_cat3_pop",
+     "exp_surge_cat3_hu",
+     "exp_surge_deep_cat3_pop",
+     "exp_surge_deep_cat3_hu",
+     "exp_surge_cat4_pop",
+     "exp_surge_cat4_hu",
+     "exp_surge_deep_cat4_pop",
+     "exp_surge_deep_cat4_hu",
+     "exp_surge_cat5_pop",
+     "exp_surge_cat5_hu",
+     "exp_surge_deep_cat5_pop",
+     "exp_surge_deep_cat5_hu"
+    ],
+    "labels": [
+     {
+      "en": "Residents: Flooded by storm surge in a category 1 hurricane (near worst case, high tide)",
+      "es": "Residentes: Inundado por marejada ciclónica en un huracán categoría 1 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Flooded by storm surge in a category 1 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Inundado por marejada ciclónica en un huracán categoría 1 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Under 3 ft or more of storm surge in a category 1 hurricane (near worst case, high tide)",
+      "es": "Residentes: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 1 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Under 3 ft or more of storm surge in a category 1 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 1 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Flooded by storm surge in a category 2 hurricane (near worst case, high tide)",
+      "es": "Residentes: Inundado por marejada ciclónica en un huracán categoría 2 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Flooded by storm surge in a category 2 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Inundado por marejada ciclónica en un huracán categoría 2 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Under 3 ft or more of storm surge in a category 2 hurricane (near worst case, high tide)",
+      "es": "Residentes: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 2 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Under 3 ft or more of storm surge in a category 2 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 2 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Flooded by storm surge in a category 3 hurricane (near worst case, high tide)",
+      "es": "Residentes: Inundado por marejada ciclónica en un huracán categoría 3 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Flooded by storm surge in a category 3 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Inundado por marejada ciclónica en un huracán categoría 3 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Under 3 ft or more of storm surge in a category 3 hurricane (near worst case, high tide)",
+      "es": "Residentes: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 3 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Under 3 ft or more of storm surge in a category 3 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 3 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Flooded by storm surge in a category 4 hurricane (near worst case, high tide)",
+      "es": "Residentes: Inundado por marejada ciclónica en un huracán categoría 4 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Flooded by storm surge in a category 4 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Inundado por marejada ciclónica en un huracán categoría 4 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Under 3 ft or more of storm surge in a category 4 hurricane (near worst case, high tide)",
+      "es": "Residentes: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 4 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Under 3 ft or more of storm surge in a category 4 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 4 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Flooded by storm surge in a category 5 hurricane (near worst case, high tide)",
+      "es": "Residentes: Inundado por marejada ciclónica en un huracán categoría 5 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Flooded by storm surge in a category 5 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Inundado por marejada ciclónica en un huracán categoría 5 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Residents: Under 3 ft or more of storm surge in a category 5 hurricane (near worst case, high tide)",
+      "es": "Residentes: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 5 (casi el peor caso, marea alta)"
+     },
+     {
+      "en": "Housing units: Under 3 ft or more of storm surge in a category 5 hurricane (near worst case, high tide)",
+      "es": "Unidades de vivienda: Bajo 3 pies o más de marejada ciclónica en un huracán categoría 5 (casi el peor caso, marea alta)"
+     }
+    ],
+    "why": {
+     "en": "The National Hurricane Center publishes grids of the highest storm surge for each hurricane category (SLOSH, maximum of MEOWs, high tide), not counts by municipio. The counts, in any surge and in deep surge, are made by the observatory from the grids and the 2020 census blocks (residents and housing units). No publisher states the result.",
+     "es": "El Centro Nacional de Huracanes publica mallas de la marejada ciclónica más alta para cada categoría de huracán (SLOSH, máximo de los MEOW, marea alta), no conteos por municipio. Los conteos, en cualquier marejada y en marejada profunda, los hace el observatorio con las mallas y los bloques censales de 2020 (residentes y viviendas). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Public facilities, students and roads in flood, sea level rise and landslide areas (17 series)",
+     "es": "Instalaciones públicas, estudiantes y carreteras en áreas de inundación, aumento del nivel del mar y deslizamientos (17 series)"
+    },
+    "series": [
+     "fx_flood_n",
+     "fx_flood_pct",
+     "fx_schools_flood_n",
+     "fx_students_flood_n",
+     "fx_students_flood_pct",
+     "fx_road_flood_km",
+     "fx_road_flood_pct",
+     "fx_slr_n",
+     "fx_slr_pct",
+     "fx_students_slr_pct",
+     "fx_road_slr_km",
+     "fx_road_slr_pct",
+     "fx_ls_n",
+     "fx_ls_pct",
+     "fx_students_ls_pct",
+     "fx_road_ls_km",
+     "fx_road_ls_pct"
+    ],
+    "labels": [
+     {
+      "en": "Public facilities in the 1% flood area (overlaid)",
+      "es": "Instalaciones públicas en el área de inundación de 1% (superposición)"
+     },
+     {
+      "en": "Public facilities in the 1% flood area, % of facilities (overlaid)",
+      "es": "Instalaciones públicas en el área de inundación de 1%, % de las instalaciones (superposición)"
+     },
+     {
+      "en": "Public schools in the 1% flood area (overlaid)",
+      "es": "Escuelas públicas en el área de inundación de 1% (superposición)"
+     },
+     {
+      "en": "Students of public schools in the 1% flood area (overlaid)",
+      "es": "Estudiantes de escuelas públicas en el área de inundación de 1% (superposición)"
+     },
+     {
+      "en": "Students of public schools in the 1% flood area, % of students (overlaid)",
+      "es": "Estudiantes de escuelas públicas en el área de inundación de 1%, % de los estudiantes (superposición)"
+     },
+     {
+      "en": "Main roads in the 1% flood area, km (overlaid)",
+      "es": "Carreteras principales en el área de inundación de 1%, km (superposición)"
+     },
+     {
+      "en": "Main roads in the 1% flood area, % of main road km (overlaid)",
+      "es": "Carreteras principales en el área de inundación de 1%, % de los km de carretera principal (superposición)"
+     },
+     {
+      "en": "Public facilities in the 3 ft sea level rise area (overlaid)",
+      "es": "Instalaciones públicas en el área de aumento del nivel del mar de 3 pies (superposición)"
+     },
+     {
+      "en": "Public facilities in the 3 ft sea level rise area, % of facilities (overlaid)",
+      "es": "Instalaciones públicas en el área de aumento del nivel del mar de 3 pies, % de las instalaciones (superposición)"
+     },
+     {
+      "en": "Students of public schools in the 3 ft sea level rise area, % of students (overlaid)",
+      "es": "Estudiantes de escuelas públicas en el área de aumento del nivel del mar de 3 pies, % de los estudiantes (superposición)"
+     },
+     {
+      "en": "Main roads in the 3 ft sea level rise area, km (overlaid)",
+      "es": "Carreteras principales en el área de aumento del nivel del mar de 3 pies, km (superposición)"
+     },
+     {
+      "en": "Main roads in the 3 ft sea level rise area, % of main road km (overlaid)",
+      "es": "Carreteras principales en el área de aumento del nivel del mar de 3 pies, % de los km de carretera principal (superposición)"
+     },
+     {
+      "en": "Public facilities on high landslide susceptibility land (overlaid)",
+      "es": "Instalaciones públicas en terreno de alta susceptibilidad a deslizamientos (superposición)"
+     },
+     {
+      "en": "Public facilities on high landslide susceptibility land, % of facilities (overlaid)",
+      "es": "Instalaciones públicas en terreno de alta susceptibilidad a deslizamientos, % de las instalaciones (superposición)"
+     },
+     {
+      "en": "Students of public schools on high landslide susceptibility land, % of students (overlaid)",
+      "es": "Estudiantes de escuelas públicas en terreno de alta susceptibilidad a deslizamientos, % de los estudiantes (superposición)"
+     },
+     {
+      "en": "Main roads on high landslide susceptibility land, km (overlaid)",
+      "es": "Carreteras principales en terreno de alta susceptibilidad a deslizamientos, km (superposición)"
+     },
+     {
+      "en": "Main roads on high landslide susceptibility land, % of main road km (overlaid)",
+      "es": "Carreteras principales en terreno de alta susceptibilidad a deslizamientos, % de los km de carretera principal (superposición)"
+     }
+    ],
+    "why": {
+     "en": "FEMA, NOAA and USGS publish the outlines of the flood, sea level rise and landslide areas; other publishers list the facilities, schools and roads. None states how many fall inside the areas. The observatory overlays them. No publisher states the result.",
+     "es": "FEMA, NOAA y el USGS publican los contornos de las áreas de inundación, aumento del nivel del mar y deslizamientos; otras fuentes listan las instalaciones, escuelas y carreteras. Ninguna publica cuántas quedan dentro de las áreas. El observatorio las superpone. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Residents cut off from hospitals by floods (estimate; 5 series)",
+     "es": "Residentes aislados de hospitales por inundaciones (estimación; 5 series)"
+    },
+    "series": [
+     "cut_flood_pct",
+     "cut_flood_dry_pct",
+     "cut_bridge_pct",
+     "cut_both_pct",
+     "cut_flood_res"
+    ],
+    "labels": [
+     {
+      "en": "Residents with no flood-free road to a hospital (estimate, %)",
+      "es": "Residentes sin una carretera libre de inundación hasta un hospital (estimado, %)"
+     },
+     {
+      "en": "Residents on dry streets cut off from hospitals by floods (estimate, %)",
+      "es": "Residentes en calles secas incomunicados de los hospitales por inundaciones (estimado, %)"
+     },
+     {
+      "en": "Residents cut off from hospitals by bridges in poor condition (estimate, %)",
+      "es": "Residentes incomunicados de los hospitales por puentes en malas condiciones (estimado, %)"
+     },
+     {
+      "en": "Residents cut off from hospitals by floods or poor bridges (estimate, %)",
+      "es": "Residentes incomunicados de los hospitales por inundaciones o puentes en malas condiciones (estimado, %)"
+     },
+     {
+      "en": "Residents with no flood-free road to a hospital (estimate)",
+      "es": "Residentes sin una carretera libre de inundación hasta un hospital (estimado)"
+     }
+    ],
+    "why": {
+     "en": "No publisher states who loses road access to a hospital when roads flood or bridges fail. The observatory routes along the OpenStreetMap roads, leaving out the stretches in FEMA's flood zones and the bridges the National Bridge Inventory rates poor, from the 2020 census blocks. No publisher states the result.",
+     "es": "Ninguna fuente publica quién pierde acceso por carretera a un hospital cuando las carreteras se inundan o los puentes fallan. El observatorio traza rutas por las carreteras de OpenStreetMap, sin los tramos en zonas inundables de FEMA ni los puentes que el National Bridge Inventory califica como malos, desde los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Night-time light after the hurricanes, NASA Black Marble (2 series)",
+     "es": "Luz nocturna después de los huracanes, NASA Black Marble (2 series)"
+    },
+    "series": [
+     "storm_months_back",
+     "storm_low_light_pct"
+    ],
+    "labels": [
+     {
+      "en": "Months until night-time light came back after the hurricane",
+      "es": "Meses hasta que la luz nocturna volvió después del huracán"
+     },
+     {
+      "en": "Night-time light at its lowest after the hurricane (% of the year before)",
+      "es": "Luz nocturna en su punto más bajo tras el huracán (% del año anterior)"
+     }
+    ],
+    "why": {
+     "en": "NASA publishes the brightness of each pixel of about 500 m each month, not a figure for a municipio. The lowest light after a hurricane, against the year before, and the months until it came back are worked out by the observatory. No publisher states the result.",
+     "es": "La NASA publica el brillo de cada píxel de unos 500 m cada mes, no una cifra por municipio. La luz más baja después de un huracán, comparada con el año anterior, y los meses hasta que volvió los calcula el observatorio. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Vegetation fire detections, NASA FIRMS (3 series)",
+     "es": "Detecciones de fuegos de vegetación, NASA FIRMS (3 series)"
+    },
+    "series": [
+     "fire_n",
+     "fire_per100km2",
+     "fire_n_12m"
+    ],
+    "labels": [
+     {
+      "en": "Vegetation fire detections from satellite (NASA FIRMS)",
+      "es": "Detecciones de fuegos de vegetación por satélite (NASA FIRMS)"
+     },
+     {
+      "en": "Vegetation fire detections per 100 km² of land (NASA FIRMS)",
+      "es": "Detecciones de fuegos de vegetación por 100 km² de terreno (NASA FIRMS)"
+     },
+     {
+      "en": "Vegetation fire detections, last 12 months (NASA FIRMS)",
+      "es": "Detecciones de fuegos de vegetación, últimos 12 meses (NASA FIRMS)"
+     }
+    ],
+    "why": {
+     "en": "NASA FIRMS publishes each satellite fire detection as a point, not counts by municipio. The counts, and the rate per 100 km² of land (Census), are made by the observatory from the points. No publisher states the result.",
+     "es": "NASA FIRMS publica cada detección de fuego por satélite como un punto, no conteos por municipio. Los conteos, y la tasa por 100 km² de tierra (Censo), los hace el observatorio con los puntos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Landslides mapped after Hurricane María, USGS (2 series)",
+     "es": "Deslizamientos mapeados después del huracán María, USGS (2 series)"
+    },
+    "series": [
+     "landslides_maria",
+     "landslides_maria_km2"
+    ],
+    "labels": [
+     {
+      "en": "Landslides mapped after Hurricane María (2017)",
+      "es": "Deslizamientos mapeados después del huracán María (2017)"
+     },
+     {
+      "en": "Landslides mapped after Hurricane María, per km² of land",
+      "es": "Deslizamientos mapeados después del huracán María, por km² de tierra"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes each slope failure mapped after María as a point (Hughes and others, 2019), not counts by municipio. The counts, and the count per km² of land (Census), are made by the observatory from the points. No publisher states the result.",
+     "es": "El USGS publica cada falla de terreno mapeada después de María como un punto (Hughes y otros, 2019), no conteos por municipio. Los conteos, y el conteo por km² de tierra (Censo), los hace el observatorio con los puntos. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Land and residents by landslide susceptibility, USGS (9 series)",
+     "es": "Terreno y residentes según susceptibilidad a deslizamientos, USGS (9 series)"
+    },
+    "series": [
+     "ls_land_high_pct",
+     "ls_land_vhigh_pct",
+     "ls_res_high",
+     "ls_res_high_pct",
+     "ls_cls_low_pct",
+     "ls_cls_moderate_pct",
+     "ls_cls_high_pct",
+     "ls_cls_very_high_pct",
+     "ls_cls_extremely_high_pct"
+    ],
+    "labels": [
+     {
+      "en": "Land highly susceptible to landslides (USGS, %)",
+      "es": "Terreno con alta susceptibilidad a deslizamientos (USGS, %)"
+     },
+     {
+      "en": "Land very highly susceptible to landslides (USGS, %)",
+      "es": "Terreno con muy alta susceptibilidad a deslizamientos (USGS, %)"
+     },
+     {
+      "en": "Residents on land highly susceptible to landslides (estimate)",
+      "es": "Residentes en terreno con alta susceptibilidad a deslizamientos (estimado)"
+     },
+     {
+      "en": "Residents on land highly susceptible to landslides (estimate, %)",
+      "es": "Residentes en terreno con alta susceptibilidad a deslizamientos (estimado, %)"
+     },
+     {
+      "en": "Land in the Low landslide susceptibility class (USGS, %)",
+      "es": "Terreno en la clase baja de susceptibilidad a deslizamientos (USGS, %)"
+     },
+     {
+      "en": "Land in the Moderate landslide susceptibility class (USGS, %)",
+      "es": "Terreno en la clase moderada de susceptibilidad a deslizamientos (USGS, %)"
+     },
+     {
+      "en": "Land in the High landslide susceptibility class (USGS, %)",
+      "es": "Terreno en la clase alta de susceptibilidad a deslizamientos (USGS, %)"
+     },
+     {
+      "en": "Land in the Very High landslide susceptibility class (USGS, %)",
+      "es": "Terreno en la clase muy alta de susceptibilidad a deslizamientos (USGS, %)"
+     },
+     {
+      "en": "Land in the Extremely High landslide susceptibility class (USGS, %)",
+      "es": "Terreno en la clase extremadamente alta de susceptibilidad a deslizamientos (USGS, %)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the susceptibility class of each cell of its landslide map, not shares by municipio. The shares of land in each class, and the residents on highly susceptible land, are made by the observatory from the map and the 2020 census blocks (residents and housing units). No publisher states the result.",
+     "es": "El USGS publica la clase de susceptibilidad de cada celda de su mapa de deslizamientos, no proporciones por municipio. Las proporciones de terreno en cada clase, y los residentes en terreno muy susceptible, las hace el observatorio con el mapa y los bloques censales de 2020 (residentes y viviendas). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Earthquakes by municipio, USGS ComCat (2 series)",
+     "es": "Terremotos por municipio, USGS ComCat (2 series)"
+    },
+    "series": [
+     "quakes_m25",
+     "quakes_m4"
+    ],
+    "labels": [
+     {
+      "en": "Earthquakes of magnitude 2.5 or more",
+      "es": "Terremotos de magnitud 2.5 o más"
+     },
+     {
+      "en": "Earthquakes of magnitude 4.0 or more",
+      "es": "Terremotos de magnitud 4.0 o más"
+     }
+    ],
+    "why": {
+     "en": "USGS's catalog publishes each earthquake with its epicenter as a point, not counts by municipio. The counts by magnitude are made by the observatory from the points. No publisher states the result.",
+     "es": "El catálogo del USGS publica cada terremoto con su epicentro como un punto, no conteos por municipio. Los conteos por magnitud los hace el observatorio con los puntos. Ninguna fuente publica el resultado."
     }
    }
   ]
