@@ -5,6 +5,7 @@ internet service (broadband serviceable locations) are served, underserved or un
     python broadband.py --refresh    # list the FCC's releases again and download every June release again
     python broadband.py --check      # rebuild from the cached summaries and exit 1 when a published file is not what they give (no network, no secret, nothing written)
     python broadband.py --diagnose   # what the FCC API answers with the account: the release dates and Puerto Rico's files (prints no secret)
+    python broadband.py --fcc-summary   # the FCC's own summary files of each June release, Puerto Rico's rows only, into cache/broadband/fcc_summary_<as of>.json (facts from the source)
 
 Writes site/data/broadband_series.json (78 municipios and Puerto Rico) and site/data/broadband_barrio.json (901 barrios), the same keys at both levels.
 And the map layer site/data/broadband_hex.geojson: the newest June release by H3 resolution-8 cell (the hexagons of about 0.74 km² the FCC gives each location),
@@ -348,6 +349,31 @@ def build(refresh=False, check=False):
     return status
 
 
+def fcc_summary():
+    """The FCC's own summary of each June release, for the facts from the source (docs/broadband.md, "Facts from the FCC's summary"): every fixed broadband
+    Summary file of the release, only its rows for Puerto Rico (geography id 72 and the municipios 72xxx). Writes cache/broadband/fcc_summary_<as of>.json
+    with the file names and those rows as published; nothing in site/. Prints the file list and the rows' columns, never a secret."""
+    sec = secrets()
+    if not sec:
+        sys.exit(NO_SECRET)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    for a in june_releases(sec):
+        files = get(f"downloads/listAvailabilityData/{a}", sec, timeout=300).json().get("data", [])
+        summ = [f for f in files if f.get("category") == "Summary" and f.get("technology_type") == "Fixed Broadband"]
+        print(f"{a}: {len(summ)} summary files: " + "; ".join(f"{f.get('subcategory')} / {f['file_name']}" for f in summ))
+        out = {"as_of": a, "files": []}
+        for f in summ:
+            r = get(f"downloads/downloadFile/availability/{f['file_id']}", sec)
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            for name in z.namelist():
+                with z.open(name) as fh:
+                    rd = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8-sig"))
+                    rows = [row for row in rd if str(row.get("geography_id", "")).startswith("72") and len(str(row.get("geography_id", ""))) in (2, 5)]
+                out["files"].append({"file_name": f["file_name"], "subcategory": f.get("subcategory"), "member": name, "columns": rd.fieldnames, "rows": rows})
+                print(f"  {name}: {len(rows)} Puerto Rico rows; columns {rd.fieldnames}")
+        (CACHE / f"fcc_summary_{a}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+
+
 def diagnose():
     sec = secrets()
     if not sec:
@@ -364,5 +390,7 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if "--diagnose" in sys.argv:
         diagnose()
+    elif "--fcc-summary" in sys.argv:
+        fcc_summary()
     else:
         raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))
