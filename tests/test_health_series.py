@@ -393,18 +393,26 @@ class Notes(unittest.TestCase):
         """The table of docs/health.md (the file against HRSA's quarterly summary) and the no-value counts of the guide are the file's own notes, worked out here."""
         guide = (ROOT / "docs" / "health.md").read_text(encoding="utf-8")
         needed = {"pc": 138, "dh": 297, "mh": 70}
-        worst = 0
+        worst, skipped = 0, False
         for d, disc in (("pc", "Primary care"), ("dh", "Dental"), ("mh", "Mental health")):
             n = self.j["notes"]["hpsa"][d]
             c = n["correctional"]
             short, fte = n["shortage_total"] + c["shortage"], n["fte_total"] + c["fte"]
-            worst = max(worst, abs(short - needed[d]) / needed[d])
             row = next(l for l in guide.splitlines() if l.startswith(f"| {disc}, this file |"))
+            if not n["facility"]:   # HRSA's file of 2026-12-07 lists no facility designation for Puerto Rico: the table stays as checked on 2026-10-06, and its area figures must still be the file's
+                self.assertIn("lists no facility designations for Puerto Rico", guide, d)
+                self.assertIn(f"| {n['area']} area + ", row, d)
+                self.assertIn(f"| {n['area_population']:,.0f} + ", row, d)
+                self.assertIn(f"| {n['shortage_total']:.1f} + ", row, d)
+                skipped = True
+                continue
+            worst = max(worst, abs(short - needed[d]) / needed[d])
             self.assertIn(f"{n['area']} area + {n['facility']} facility", row, d)
             self.assertIn(f"{n['area_population']:,.0f} + {c['population']:,.0f} = **{n['area_population'] + c['population']:,.0f}**", row, d)
             self.assertIn(f"{n['shortage_total']:.1f} + {c['shortage']:.1f} = {short:.1f}", row, d)
             self.assertIn(f"{fte / (fte + short) * 100:.2f}%", row, d)
-        self.assertIn(f"each within {worst * 100:.1f}%", guide, "the worst gap against HRSA's totals, as the guide says it")
+        if not skipped:
+            self.assertIn(f"each within {worst * 100:.1f}%", guide, "the worst gap against HRSA's totals, as the guide says it")
         no = {d: self.j["notes"]["hpsa"][d]["municipios_without_an_area_designation"] for d in ("pc", "dh", "mh")}
         self.assertIn(f"({no['pc']} municipalities for primary care, {no['dh']} for dental care, {no['mh']} for mental health)", guide)
 
