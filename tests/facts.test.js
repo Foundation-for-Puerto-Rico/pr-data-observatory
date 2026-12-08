@@ -50,6 +50,12 @@ test('a fact points at one place: a series by place and year, or one item of a f
   assert.strictEqual(F.published({ series: 'pop', place: '72', year: 2020 }, E), 12);
   assert.strictEqual(F.published({ series: 'pop', place: '72999', year: 2020 }, E), undefined);
   assert.strictEqual(F.published({ series: 'pop', place: '72001', year: 2019 }, E), undefined);
+  // a dataset published only by barrio: at.level reads the engine's series at that level, by the barrio's GEOID
+  E.series = (layer, y, level) => layer.key === 'pop' && level === 'barrio' && y === 2020 ? { ids: ['7200100401', '7200113645'], values: [82.73, 85.89] } : null;
+  assert.strictEqual(F.published({ series: 'pop', level: 'barrio', place: '7200113645', year: 2020 }, E), 85.89);
+  assert.strictEqual(F.published({ series: 'pop', level: 'barrio', place: '7299999999', year: 2020 }, E), undefined);
+  assert.strictEqual(F.published({ series: 'pop', level: 'barrio', place: '7200100401', year: 2019 }, E), undefined);
+  assert.ok(F.lint([{ id: 'x', at: { series: 'pop', level: 'barrio', place: '7200100401', year: 2020 }, value: 1, source: { name: 'n', url: 'https://x' }, read: '2026-12-08', says: { en: 'a', es: 'b' } }]).some(m => /at.name/.test(m)), 'a barrio fact names its barrio');
   const files = { 'a.json': { columns: [{ year: 2025, stage: 'approved', total: 3 }, { year: 2025, stage: 'actual', total: 2 }] }, 'b.json': [{ id: 'X', w: { kt: 4 } }, { id: 'X', w: { kt: 5 } }] };
   assert.strictEqual(F.published({ file: 'a.json', list: 'columns', find: { year: 2025, stage: 'approved' }, field: 'total' }, E, undefined, files), 3);
   assert.strictEqual(F.published({ file: 'b.json', find: { id: 'X' }, field: 'w.kt' }, E, undefined, files), undefined, 'two items match: no value, never the first');

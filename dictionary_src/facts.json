@@ -7357,9 +7357,317 @@
    "says": {"en": "Policía de Puerto Rico, read 2026-12-08: 34 murders recorded in 2022 in Carolina.", "es": "Policía de Puerto Rico, leído el 2026-12-08: 34 asesinatos registrados en 2022 en Carolina."},
    "source": {"name": "Policía de Puerto Rico, Type I crimes, December 2022 report (Instituto de Estadísticas)", "url": "https://estadisticas.pr/files/inventario/delitos_tipo_i/2023-01-10/Policia-DelitosTipoI-2022-12.xls", "where": {"en": "sheet MUNICIPIO(S); Carolina", "es": "hoja MUNICIPIO(S); Carolina"}},
    "read": "2026-12-08"
+  },
+  {
+   "id": "turnout_pct_pr_2024",
+   "at": {"series": "turnout_pct", "place": "72", "year": 2024},
+   "value": 64.58,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "CEE, 2024 general canvass: turnout (participación) of 64.58% in Puerto Rico, governor's ballot.", "es": "CEE, escrutinio general de 2024: participación de 64,58% en Puerto Rico, papeleta de gobernador."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024, governor's ballot", "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html", "where": {"en": "GOBERNADOR_Resumen.xml, row PARTICIPACIÓN (the map rounds to one decimal); Puerto Rico", "es": "GOBERNADOR_Resumen.xml, fila PARTICIPACIÓN (el mapa redondea a un decimal); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "voters_registered_pr_2024",
+   "at": {"series": "voters_registered", "place": "72", "year": 2024},
+   "value": 1987317,
+   "unit": "voters",
+   "says": {"en": "CEE, 2024 general canvass: 1,987,317 registered voters in the voting places that reported, Puerto Rico.", "es": "CEE, escrutinio general de 2024: 1 987 317 electores inscritos en los colegios que informaron, Puerto Rico."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024, governor's ballot", "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html", "where": {"en": "GOBERNADOR_Resumen.xml, row INSCRITOS EN COLEGIOS REPORTADOS; Puerto Rico", "es": "GOBERNADOR_Resumen.xml, fila INSCRITOS EN COLEGIOS REPORTADOS; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ballots_cast_pr_2024",
+   "at": {"series": "ballots_cast", "place": "72", "year": 2024},
+   "value": 1283402,
+   "unit": "ballots",
+   "says": {"en": "CEE, 2024 general canvass: 1,283,402 ballots for governor, Puerto Rico.", "es": "CEE, escrutinio general de 2024: 1 283 402 papeletas de gobernador, Puerto Rico."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024, governor's ballot", "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html", "where": {"en": "GOBERNADOR_Resumen.xml, row TOTAL DE PAPELETAS; Puerto Rico", "es": "GOBERNADOR_Resumen.xml, fila TOTAL DE PAPELETAS; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "turnout_pct_72127_2024",
+   "at": {"series": "turnout_pct", "place": "72127", "year": 2024},
+   "value": 63.43,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "CEE, 2024 general canvass: turnout (participación) of 63.43% in San Juan, governor's ballot.", "es": "CEE, escrutinio general de 2024: participación de 63,43% en San Juan, papeleta de gobernador."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024, governor's ballot", "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html", "where": {"en": "the municipio's GOBERNADOR file, row PARTICIPACIÓN (the map rounds to one decimal); San Juan", "es": "el archivo GOBERNADOR del municipio, fila PARTICIPACIÓN (el mapa redondea a un decimal); San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "voters_registered_72127_2024",
+   "at": {"series": "voters_registered", "place": "72127", "year": 2024},
+   "value": 193738,
+   "unit": "voters",
+   "says": {"en": "CEE, 2024 general canvass: 193,738 registered voters in the voting places that reported, San Juan.", "es": "CEE, escrutinio general de 2024: 193 738 electores inscritos en los colegios que informaron, San Juan."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024, governor's ballot", "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html", "where": {"en": "the municipio's GOBERNADOR file, row INSCRITOS EN COLEGIOS REPORTADOS; San Juan", "es": "el archivo GOBERNADOR del municipio, fila INSCRITOS EN COLEGIOS REPORTADOS; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ballots_cast_72127_2024",
+   "at": {"series": "ballots_cast", "place": "72127", "year": 2024},
+   "value": 122892,
+   "unit": "ballots",
+   "says": {"en": "CEE, 2024 general canvass: 122,892 ballots for governor, San Juan.", "es": "CEE, escrutinio general de 2024: 122 892 papeletas de gobernador, San Juan."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2024, governor's ballot", "url": "https://elecciones2024.ceepur.org/Escrutinio_General_123/index.html", "where": {"en": "the municipio's GOBERNADOR file, row TOTAL DE PAPELETAS; San Juan", "es": "el archivo GOBERNADOR del municipio, fila TOTAL DE PAPELETAS; San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "turnout_pct_pr_2020",
+   "at": {"series": "turnout_pct", "place": "72", "year": 2020},
+   "value": 55.02,
+   "tol": {"abs": 0.05},
+   "unit": "%",
+   "says": {"en": "CEE, 2020 general canvass: turnout (participación) of 55.02% in Puerto Rico, governor's ballot.", "es": "CEE, escrutinio general de 2020: participación de 55,02% en Puerto Rico, papeleta de gobernador."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2020, governor's ballot", "url": "https://elecciones2020.ceepur.org/Escrutinio_General_93/index.html", "where": {"en": "GOBERNADOR_Resumen.xml, row PARTICIPACIÓN (the map rounds to one decimal); Puerto Rico", "es": "GOBERNADOR_Resumen.xml, fila PARTICIPACIÓN (el mapa redondea a un decimal); Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "voters_registered_pr_2020",
+   "at": {"series": "voters_registered", "place": "72", "year": 2020},
+   "value": 2355894,
+   "unit": "voters",
+   "says": {"en": "CEE, 2020 general canvass: 2,355,894 registered voters in the voting places that reported, Puerto Rico.", "es": "CEE, escrutinio general de 2020: 2 355 894 electores inscritos en los colegios que informaron, Puerto Rico."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2020, governor's ballot", "url": "https://elecciones2020.ceepur.org/Escrutinio_General_93/index.html", "where": {"en": "GOBERNADOR_Resumen.xml, row INSCRITOS EN COLEGIOS REPORTADOS; Puerto Rico", "es": "GOBERNADOR_Resumen.xml, fila INSCRITOS EN COLEGIOS REPORTADOS; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ballots_cast_pr_2020",
+   "at": {"series": "ballots_cast", "place": "72", "year": 2020},
+   "value": 1296169,
+   "unit": "ballots",
+   "says": {"en": "CEE, 2020 general canvass: 1,296,169 ballots for governor, Puerto Rico.", "es": "CEE, escrutinio general de 2020: 1 296 169 papeletas de gobernador, Puerto Rico."},
+   "source": {"name": "Comisión Estatal de Elecciones de Puerto Rico, Escrutinio General 2020, governor's ballot", "url": "https://elecciones2020.ceepur.org/Escrutinio_General_93/index.html", "where": {"en": "GOBERNADOR_Resumen.xml, row TOTAL DE PAPELETAS; Puerto Rico", "es": "GOBERNADOR_Resumen.xml, fila TOTAL DE PAPELETAS; Puerto Rico"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "nrhp_places_pr_2026",
+   "at": {"series": "nrhp_places", "place": "72", "year": 2026},
+   "value": 345,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "National Park Service, list of National Register properties of 22 May 2026: 345 listings in Puerto Rico with a public address.", "es": "National Park Service, lista de propiedades del Registro Nacional del 22 de mayo de 2026: 345 propiedades en Puerto Rico con dirección pública."},
+   "source": {"name": "National Park Service, National Register of Historic Places, listed properties (22 May 2026)", "url": "https://www.nps.gov/subjects/nationalregister/upload/national-register-listed_20260522.xlsx", "where": {"en": "State PUERTO RICO, Restricted Address 0", "es": "State PUERTO RICO, Restricted Address 0"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "nrhp_places_72113_2026",
+   "at": {"series": "nrhp_places", "place": "72113", "year": 2026},
+   "value": 45,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "National Park Service, list of National Register properties of 22 May 2026: 45 listings in Ponce with a public address.", "es": "National Park Service, lista de propiedades del Registro Nacional del 22 de mayo de 2026: 45 propiedades en Ponce con dirección pública."},
+   "source": {"name": "National Park Service, National Register of Historic Places, listed properties (22 May 2026)", "url": "https://www.nps.gov/subjects/nationalregister/upload/national-register-listed_20260522.xlsx", "where": {"en": "State PUERTO RICO, Restricted Address 0, County Ponce", "es": "State PUERTO RICO, Restricted Address 0, County Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "nrhp_places_72097_2026",
+   "at": {"series": "nrhp_places", "place": "72097", "year": 2026},
+   "value": 17,
+   "tol": {"rel": 0.1},
+   "unit": "",
+   "says": {"en": "National Park Service, list of National Register properties of 22 May 2026: 17 listings in Mayagüez with a public address.", "es": "National Park Service, lista de propiedades del Registro Nacional del 22 de mayo de 2026: 17 propiedades en Mayagüez con dirección pública."},
+   "source": {"name": "National Park Service, National Register of Historic Places, listed properties (22 May 2026)", "url": "https://www.nps.gov/subjects/nationalregister/upload/national-register-listed_20260522.xlsx", "where": {"en": "State PUERTO RICO, Restricted Address 0, County Mayaguez", "es": "State PUERTO RICO, Restricted Address 0, County Mayaguez"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ce_n_pr_2006",
+   "at": {"series": "ce_n", "place": "72", "year": 2006},
+   "value": 713,
+   "unit": "",
+   "says": {"en": "Junta de Planificación: 713 Comunidades Especiales in Puerto Rico (2006 delimitation).", "es": "Junta de Planificación: 713 Comunidades Especiales en Puerto Rico (delimitación de 2006)."},
+   "source": {"name": "Junta de Planificación, Comunidades Especiales delimitation (2006), ArcGIS feature service", "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0", "where": {"en": "count of features", "es": "conteo de elementos"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ce_n_72127_2006",
+   "at": {"series": "ce_n", "place": "72127", "year": 2006},
+   "value": 59,
+   "unit": "",
+   "says": {"en": "Junta de Planificación: 59 Comunidades Especiales in San Juan (2006 delimitation).", "es": "Junta de Planificación: 59 Comunidades Especiales en San Juan (delimitación de 2006)."},
+   "source": {"name": "Junta de Planificación, Comunidades Especiales delimitation (2006), ArcGIS feature service", "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0", "where": {"en": "count of features, Municipio San Juan", "es": "conteo de elementos, Municipio San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ce_n_72113_2006",
+   "at": {"series": "ce_n", "place": "72113", "year": 2006},
+   "value": 28,
+   "unit": "",
+   "says": {"en": "Junta de Planificación: 28 Comunidades Especiales in Ponce (2006 delimitation).", "es": "Junta de Planificación: 28 Comunidades Especiales en Ponce (delimitación de 2006)."},
+   "source": {"name": "Junta de Planificación, Comunidades Especiales delimitation (2006), ArcGIS feature service", "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0", "where": {"en": "count of features, Municipio Ponce", "es": "conteo de elementos, Municipio Ponce"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ce_viviendas_pr_2006",
+   "at": {"series": "ce_viviendas", "place": "72", "year": 2006},
+   "value": 208633,
+   "unit": "",
+   "says": {"en": "Junta de Planificación: 208,633 housing units in the Comunidades Especiales of Puerto Rico (2006 inventory).", "es": "Junta de Planificación: 208 633 viviendas en las Comunidades Especiales de Puerto Rico (inventario de 2006)."},
+   "source": {"name": "Junta de Planificación, Comunidades Especiales delimitation (2006), ArcGIS feature service", "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0", "where": {"en": "sum of u_vivienda", "es": "suma de u_vivienda"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ce_viviendas_72127_2006",
+   "at": {"series": "ce_viviendas", "place": "72127", "year": 2006},
+   "value": 24289,
+   "unit": "",
+   "says": {"en": "Junta de Planificación: 24,289 housing units in the Comunidades Especiales of San Juan (2006 inventory).", "es": "Junta de Planificación: 24 289 viviendas en las Comunidades Especiales de San Juan (inventario de 2006)."},
+   "source": {"name": "Junta de Planificación, Comunidades Especiales delimitation (2006), ArcGIS feature service", "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0", "where": {"en": "sum of u_vivienda, Municipio San Juan", "es": "suma de u_vivienda, Municipio San Juan"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "ce_viviendas_72097_2006",
+   "at": {"series": "ce_viviendas", "place": "72097", "year": 2006},
+   "value": 9649,
+   "unit": "",
+   "says": {"en": "Junta de Planificación: 9,649 housing units in the Comunidades Especiales of Mayagüez (2006 inventory).", "es": "Junta de Planificación: 9 649 viviendas en las Comunidades Especiales de Mayagüez (inventario de 2006)."},
+   "source": {"name": "Junta de Planificación, Comunidades Especiales delimitation (2006), ArcGIS feature service", "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0", "where": {"en": "sum of u_vivienda, Municipio Mayagüez", "es": "suma de u_vivienda, Municipio Mayagüez"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_overall_orig_7212779693_2019",
+   "at": {"series": "rvi_overall_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 79.11,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: overall index 0.7911 in barrio Santurce, San Juan (the map shows it as a percentile, 79.11).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de general 0,7911 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 79,11)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field OVERALL, GEOID 7212779693", "es": "campo OVERALL, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_overall_orig_7211362751_2019",
+   "at": {"series": "rvi_overall_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 67.6,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: overall index 0.676 in barrio Playa, Ponce (the map shows it as a percentile, 67.60).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de general 0,676 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 67,60)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field OVERALL, GEOID 7211362751", "es": "campo OVERALL, GEOID 7211362751"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_econ_orig_7212779693_2019",
+   "at": {"series": "rvi_econ_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 80.5,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: economy index 0.805 in barrio Santurce, San Juan (the map shows it as a percentile, 80.50).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de economía 0,805 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 80,50)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field ECON, GEOID 7212779693", "es": "campo ECON, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_econ_orig_7211362751_2019",
+   "at": {"series": "rvi_econ_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 98.1,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: economy index 0.981 in barrio Playa, Ponce (the map shows it as a percentile, 98.10).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de economía 0,981 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 98,10)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field ECON, GEOID 7211362751", "es": "campo ECON, GEOID 7211362751"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_edu_orig_7212779693_2019",
+   "at": {"series": "rvi_edu_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 40.2,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: education index 0.402 in barrio Santurce, San Juan (the map shows it as a percentile, 40.20).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de educación 0,402 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 40,20)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field EDU, GEOID 7212779693", "es": "campo EDU, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_edu_orig_7211362751_2019",
+   "at": {"series": "rvi_edu_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 34.7,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: education index 0.347 in barrio Playa, Ponce (the map shows it as a percentile, 34.70).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de educación 0,347 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 34,70)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field EDU, GEOID 7211362751", "es": "campo EDU, GEOID 7211362751"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_envir_orig_7212779693_2019",
+   "at": {"series": "rvi_envir_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 84.31,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: environment index 0.8431 in barrio Santurce, San Juan (the map shows it as a percentile, 84.31).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de ambiente 0,8431 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 84,31)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field ENVIR, GEOID 7212779693", "es": "campo ENVIR, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_envir_orig_7211362751_2019",
+   "at": {"series": "rvi_envir_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 70.09,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: environment index 0.7009 in barrio Playa, Ponce (the map shows it as a percentile, 70.09).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de ambiente 0,7009 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 70,09)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field ENVIR, GEOID 7211362751", "es": "campo ENVIR, GEOID 7211362751"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_health_orig_7212779693_2019",
+   "at": {"series": "rvi_health_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 29.5,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: health index 0.295 in barrio Santurce, San Juan (the map shows it as a percentile, 29.50).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de salud 0,295 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 29,50)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field HEALTH, GEOID 7212779693", "es": "campo HEALTH, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_health_orig_7211362751_2019",
+   "at": {"series": "rvi_health_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 39.1,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: health index 0.391 in barrio Playa, Ponce (the map shows it as a percentile, 39.10).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de salud 0,391 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 39,10)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field HEALTH, GEOID 7211362751", "es": "campo HEALTH, GEOID 7211362751"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_housing_orig_7212779693_2019",
+   "at": {"series": "rvi_housing_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 98.6,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: housing index 0.986 in barrio Santurce, San Juan (the map shows it as a percentile, 98.60).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de vivienda 0,986 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 98,60)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field HOUSING, GEOID 7212779693", "es": "campo HOUSING, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_housing_orig_7211362751_2019",
+   "at": {"series": "rvi_housing_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 74.2,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: housing index 0.742 in barrio Playa, Ponce (the map shows it as a percentile, 74.20).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de vivienda 0,742 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 74,20)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field HOUSING, GEOID 7211362751", "es": "campo HOUSING, GEOID 7211362751"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_infra_orig_7212779693_2019",
+   "at": {"series": "rvi_infra_orig", "level": "barrio", "place": "7212779693", "name": "Santurce, San Juan", "year": 2019},
+   "value": 39.1,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: infrastructure index 0.391 in barrio Santurce, San Juan (the map shows it as a percentile, 39.10).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de infraestructura 0,391 en el barrio Santurce, San Juan (el mapa lo muestra como percentil, 39,10)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field INFRA, GEOID 7212779693", "es": "campo INFRA, GEOID 7212779693"}},
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rvi_infra_orig_7211362751_2019",
+   "at": {"series": "rvi_infra_orig", "level": "barrio", "place": "7211362751", "name": "Playa, Ponce", "year": 2019},
+   "value": 23.4,
+   "tol": {"abs": 0.005},
+   "unit": "",
+   "says": {"en": "Hunter College for FPR (WCRP), Risk and Vulnerability Indicators: infrastructure index 0.234 in barrio Playa, Ponce (the map shows it as a percentile, 23.40).", "es": "Hunter College para FPR (WCRP), Indicadores de Riesgo y Vulnerabilidad: índice de infraestructura 0,234 en el barrio Playa, Ponce (el mapa lo muestra como percentil, 23,40)."},
+   "source": {"name": "Hunter College for Foundation for Puerto Rico (WCRP), Risk and Vulnerability Indicators, All_Indicator feature service (2022)", "url": "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0", "where": {"en": "field INFRA, GEOID 7211362751", "es": "campo INFRA, GEOID 7211362751"}},
+   "read": "2026-12-08"
   }
  ],
- "topics_done": {"population": "2026-12-05", "economy": "2026-12-05", "public-money": "2026-12-05", "housing": "2026-12-06", "hazards": "2026-12-08"},
+ "topics_done": {"population": "2026-12-05", "economy": "2026-12-05", "public-money": "2026-12-05", "housing": "2026-12-06", "hazards": "2026-12-08", "communities": "2026-12-08"},
  "no_figure": [
   {"label": {"en": "Net migration by age, 2010-2020 (estimate; 7 series)", "es": "Migración neta por edad, 2010-2020 (estimación; 7 series)"}, "series": ["netmig_10_19_pct", "netmig_20_29_pct", "netmig_30_44_pct", "netmig_45_64_pct", "netmig_65_plus_pct", "netmig_10_plus_pct", "netmig_10_plus"], "why": {"en": "An estimate the observatory works out by the cohort survival method: the people of each age group in 2020 (the Census Bureau's April 2020 base, built from the census), minus the people ten years younger counted in the 2010 census who would still be alive by the UN's life tables for Puerto Rico. No publisher states the result. The method's own check compares the island's total with the Census Bureau's balance of births, deaths and population change for the decade.", "es": "Una estimación que hace el observatorio por el método de supervivencia de cohortes: las personas de cada grupo de edad en 2020 (la base de abril de 2020 del Negociado del Censo, hecha a partir del censo), menos las personas diez años más jóvenes contadas en el censo de 2010 que seguirían vivas según las tablas de vida de la ONU para Puerto Rico. Ninguna fuente publica el resultado. La verificación propia del método compara el total de la isla con el balance de nacimientos, muertes y cambio de población del Negociado del Censo para la década."}},
   {"label": {"en": "Tourism places from Overture Maps (18 series)", "es": "Lugares turísticos de Overture Maps (18 series)"}, "series": ["tourism_places", "lodging_places", "gastronomy_places", "attractions_places", "visitor_services_places", "sfha_pct", "in_sfha", "in_protected", "with_website", "transit_pct", "acc_walk400_pct", "acc_wfreq400_pct", "acc_walk800_pct", "acc_cur400_pct", "acc_freq400_pct", "acc_sat400_pct", "acc_sun400_pct", "acc_paper_pct"], "why": {"en": "Overture Maps publishes each place as a point with its categories and website, not counts by municipio. The counts, and the shares of places in a flood hazard area, inside a protected area or near a transit stop, are made by the observatory: it places each point in a municipio and lays it over the FEMA flood zones, the protected areas and the stops of the transit layer. No publisher states the result.", "es": "Overture Maps publica cada lugar como un punto con sus categorías y su sitio web, no conteos por municipio. Los conteos, y las proporciones de lugares en zona de riesgo de inundación, dentro de un área protegida o cerca de una parada de transporte, los hace el observatorio: ubica cada punto en un municipio y lo superpone a las zonas de inundación de FEMA, las áreas protegidas y las paradas de la capa de transporte. Ninguna fuente publica el resultado."}},
@@ -7389,6 +7697,9 @@
   {"label": {"en": "Traffic death rates, 2020-2024 (2 series)", "es": "Tasas de muertes de tránsito, 2020-2024 (2 series)"}, "series": ["crash_rate_5y", "crash_per_vkm"], "why": {"en": "NHTSA publishes the deaths of each crash (FARS); the Census Bureau the residents and FHWA the vehicle-kilometers. The rates per 100,000 residents and per 100 million vehicle-kilometers over five years are worked out by the observatory from them. No publisher states the result for a municipio.", "es": "NHTSA publica las muertes de cada choque (FARS); el Negociado del Censo, los residentes, y la FHWA, los vehículo-kilómetros. Las tasas por 100 000 residentes y por 100 millones de vehículo-kilómetros en cinco años las calcula el observatorio con ellos. Ninguna fuente publica el resultado para un municipio."}},
   {"label": {"en": "Fire and police stations (2 series)", "es": "Estaciones de bomberos y de policía (2 series)"}, "series": ["fire_stations", "police_stations"], "why": {"en": "USGS's National Structures Dataset and OpenStreetMap publish each station as a point, not counts by municipio. The counts are made by the observatory from the points. No publisher states the result.", "es": "El National Structures Dataset del USGS y OpenStreetMap publican cada estación como un punto, no conteos por municipio. Los conteos los hace el observatorio con los puntos. Ninguna fuente publica el resultado."}},
   {"label": {"en": "Street intersections, TIGER/Line (2 series)", "es": "Intersecciones de calles, TIGER/Line (2 series)"}, "series": ["street_intersections", "street_intersection_density"], "why": {"en": "The Census Bureau publishes each road edge and node (TIGER/Line), not counts of intersections. The intersections where three or more street edges meet, and their density per square mile of land, are counted by the observatory. No publisher states the result.", "es": "El Negociado del Censo publica cada tramo y nodo de calle (TIGER/Line), no conteos de intersecciones. Las intersecciones donde se encuentran tres o más tramos de calle, y su densidad por milla cuadrada de tierra, las cuenta el observatorio. Ninguna fuente publica el resultado."}},
-  {"label": {"en": "Climb and steepness of the walk to a stop (estimate; 3 series)", "es": "Subida y pendiente del camino a una parada (estimación; 3 series)"}, "series": ["walk_climb_med", "walk_steep_pct", "walk_steep_res"], "why": {"en": "USGS publishes the elevation of each pixel of about 10 m (3DEP). The climb and the steep stretches of each walk to a stop are worked out by the observatory along the mapped roads, for the 2020 census blocks. No publisher states the result.", "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP). La subida y los tramos empinados de cada camino a una parada los calcula el observatorio por las calles mapeadas, para los bloques censales de 2020. Ninguna fuente publica el resultado."}}
+  {"label": {"en": "Climb and steepness of the walk to a stop (estimate; 3 series)", "es": "Subida y pendiente del camino a una parada (estimación; 3 series)"}, "series": ["walk_climb_med", "walk_steep_pct", "walk_steep_res"], "why": {"en": "USGS publishes the elevation of each pixel of about 10 m (3DEP). The climb and the steep stretches of each walk to a stop are worked out by the observatory along the mapped roads, for the 2020 census blocks. No publisher states the result.", "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP). La subida y los tramos empinados de cada camino a una parada los calcula el observatorio por las calles mapeadas, para los bloques censales de 2020. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Road distance to essentials (estimate; 7 series)", "es": "Distancia por carretera a lo esencial (estimación; 7 series)"}, "series": ["ess_supermarket_km", "ess_grocery_km", "ess_pharmacy_km", "ess_bank_km", "ess_library_km", "ess_fire_km", "ess_supermarket_far_pct"], "why": {"en": "Overture Maps and OpenStreetMap publish each store, pharmacy and bank as a point; USAC lists the libraries and USGS the fire stations. No publisher states how far residents live from them. The road distances, and the share of residents far from a supermarket, are worked out by the observatory along the OpenStreetMap roads from the 2020 census blocks. No publisher states the result.", "es": "Overture Maps y OpenStreetMap publican cada tienda, farmacia y banco como un punto; USAC lista las bibliotecas, y el USGS, las estaciones de bomberos. Ninguna fuente publica a qué distancia viven los residentes de ellos. Las distancias por carretera, y la proporción de residentes lejos de un supermercado, las calcula el observatorio por las calles de OpenStreetMap desde los bloques censales de 2020. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "Ballots for each 100 adults (1 series)", "es": "Papeletas por cada 100 adultos (1 serie)"}, "series": ["ballots_per_adult_pct"], "why": {"en": "The CEE publishes the ballots and the Census Bureau the residents aged 18 and over. The ballots for each 100 adults are worked out by the observatory from the two. No publisher states the result.", "es": "La CEE publica las papeletas, y el Negociado del Censo, los residentes de 18 años o más. Las papeletas por cada 100 adultos las calcula el observatorio con ambas cifras. Ninguna fuente publica el resultado."}},
+  {"label": {"en": "WCRP vulnerability index, updated (7 series)", "es": "Índice de vulnerabilidad del WCRP, actualizado (7 series)"}, "series": ["rvi_overall_rebuild", "rvi_econ_rebuild", "rvi_edu_rebuild", "rvi_envir_rebuild", "rvi_health_rebuild", "rvi_housing_rebuild", "rvi_infra_rebuild"], "why": {"en": "The updated index is built by the observatory with the method of the original (Hunter College, 2022) and the Census Bureau's newest five-year survey and other current data. No publisher states the result; the original index has its own facts.", "es": "El índice actualizado lo construye el observatorio con el método del original (Hunter College, 2022) y la encuesta de cinco años más reciente del Negociado del Censo y otros datos actuales. Ninguna fuente publica el resultado; el índice original tiene sus propios datos de la fuente."}}
  ]
 }

@@ -10,8 +10,13 @@ const FACTS = path.join(ROOT, 'dictionary_src', 'facts.json');
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const num = (v) => typeof v === 'number' && isFinite(v);
 
-/** The published value a fact points at, or undefined. series: the map engine's dataset; file: an item of a file of site/data. */
+/** The published value a fact points at, or undefined. series: the map engine's dataset (at.level names a finer level, such as barrio, for a dataset
+ *  published only there; at.place is then that area's GEOID); file: an item of a file of site/data. */
 function published(at, E, root = ROOT, files = {}) {
+  if (at.series && at.level && at.level !== 'municipio') {
+    const s = E.series({ key: at.series }, Number(at.year), at.level), i = s ? s.ids.indexOf(String(at.place)) : -1;
+    return i >= 0 ? s.values[i] : undefined;
+  }
   if (at.series) {
     const d = E.V[at.series], i = String(at.place) === '72' ? E.geo.pr : E.geo.ids.indexOf(String(at.place));
     return d && i >= 0 ? ((d.years || {})[at.year] || [])[i] : undefined;
@@ -51,6 +56,7 @@ function lint(facts) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f.read || '')) P.push(`${f.id}: no date read`);
     if (!f.says || !f.says.en || !f.says.es) P.push(`${f.id}: what the source says, in English and Spanish`);
     if (f.at && f.at.file && !(f.label && f.label.en && f.label.es)) P.push(`${f.id}: a fact on a file needs a label in English and Spanish`);
+    if (f.at && f.at.level && f.at.level !== 'municipio' && !f.at.name) P.push(`${f.id}: a fact on a ${f.at.level} needs the area's name (at.name)`);
   }
   return P;
 }
@@ -101,7 +107,7 @@ function results(E, checked, es = {}, doc = readJson(FACTS), root = ROOT) {
   const facts = checked.map(({ f, v, ok }) => {
     const d = f.at.series ? E.V[f.at.series] || {} : {}, en = f.label ? f.label.en : d.label || f.at.series;
     const i = f.at.series ? (String(f.at.place) === '72' ? PR : E.geo.ids.indexOf(String(f.at.place))) : -1;
-    const place = f.at.series ? (i === PR ? 'Puerto Rico' : E.geo.names[i]) : null;
+    const place = f.at.series ? (f.at.level && f.at.level !== 'municipio' ? f.at.name : i === PR ? 'Puerto Rico' : E.geo.names[i]) : null;
     return { id: f.id, topic: f.at.series ? tp.bySeries(f.at.series) : tp.byDoc(f.doc), label: f.label || { en, es: es[en] || en }, doc: f.doc || d.dictId || null, place, year: f.at.year || null,
       value: 'value' in f ? f.value : null, tol: f.tol || null, unit: f.unit || d.unit || '', published: num(v) ? v : null, ok,
       says: f.says, source: f.source, read: f.read };
