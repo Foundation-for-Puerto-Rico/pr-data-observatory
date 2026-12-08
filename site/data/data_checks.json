@@ -997,8 +997,8 @@
   }
  ],
  "facts": {
-  "facts": 805,
-  "agree": 805,
+  "facts": 837,
+  "agree": 837,
   "topics": [
    {
     "id": "population",
@@ -1106,9 +1106,9 @@
      "en": "Communities"
     },
     "series": 28,
-    "facts": 0,
-    "no_figure": 0,
-    "done": null
+    "facts": 13,
+    "no_figure": 15,
+    "done": "2026-12-08"
    }
   ],
   "no_figure": [
@@ -2571,6 +2571,123 @@
     "why": {
      "en": "USGS publishes the elevation of each pixel of about 10 m (3DEP). The climb and the steep stretches of each walk to a stop are worked out by the observatory along the mapped roads, for the 2020 census blocks. No publisher states the result.",
      "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP). La subida y los tramos empinados de cada camino a una parada los calcula el observatorio por las calles mapeadas, para los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Road distance to essentials (estimate; 7 series)",
+     "es": "Distancia por carretera a lo esencial (estimación; 7 series)"
+    },
+    "series": [
+     "ess_supermarket_km",
+     "ess_grocery_km",
+     "ess_pharmacy_km",
+     "ess_bank_km",
+     "ess_library_km",
+     "ess_fire_km",
+     "ess_supermarket_far_pct"
+    ],
+    "labels": [
+     {
+      "en": "Road distance to a supermarket (estimate, km)",
+      "es": "Distancia por carretera a un supermercado (estimado, km)"
+     },
+     {
+      "en": "Road distance to a food store (supermarket or colmado) (estimate, km)",
+      "es": "Distancia por carretera a una tienda de alimentos (supermercado o colmado) (estimado, km)"
+     },
+     {
+      "en": "Road distance to a pharmacy (estimate, km)",
+      "es": "Distancia por carretera a una farmacia (estimado, km)"
+     },
+     {
+      "en": "Road distance to a bank or cooperativa (estimate, km)",
+      "es": "Distancia por carretera a un banco o cooperativa (estimado, km)"
+     },
+     {
+      "en": "Road distance to a library (estimate, km)",
+      "es": "Distancia por carretera a una biblioteca (estimado, km)"
+     },
+     {
+      "en": "Road distance to a fire or EMS station (estimate, km)",
+      "es": "Distancia por carretera a una estación de bomberos o de emergencias médicas (estimado, km)"
+     },
+     {
+      "en": "Residents more than 5 km by road from a supermarket (estimate, %)",
+      "es": "Residentes a más de 5 km por carretera de un supermercado (estimado, %)"
+     }
+    ],
+    "why": {
+     "en": "Overture Maps and OpenStreetMap publish each store, pharmacy and bank as a point; USAC lists the libraries and USGS the fire stations. No publisher states how far residents live from them. The road distances, and the share of residents far from a supermarket, are worked out by the observatory along the OpenStreetMap roads from the 2020 census blocks. No publisher states the result.",
+     "es": "Overture Maps y OpenStreetMap publican cada tienda, farmacia y banco como un punto; USAC lista las bibliotecas, y el USGS, las estaciones de bomberos. Ninguna fuente publica a qué distancia viven los residentes de ellos. Las distancias por carretera, y la proporción de residentes lejos de un supermercado, las calcula el observatorio por las calles de OpenStreetMap desde los bloques censales de 2020. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Ballots for each 100 adults (1 series)",
+     "es": "Papeletas por cada 100 adultos (1 serie)"
+    },
+    "series": [
+     "ballots_per_adult_pct"
+    ],
+    "labels": [
+     {
+      "en": "Ballots cast for governor for each 100 residents aged 18 and over",
+      "es": "Papeletas para la gobernación por cada 100 residentes de 18 años o más"
+     }
+    ],
+    "why": {
+     "en": "The CEE publishes the ballots and the Census Bureau the residents aged 18 and over. The ballots for each 100 adults are worked out by the observatory from the two. No publisher states the result.",
+     "es": "La CEE publica las papeletas, y el Negociado del Censo, los residentes de 18 años o más. Las papeletas por cada 100 adultos las calcula el observatorio con ambas cifras. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "WCRP vulnerability index, updated (7 series)",
+     "es": "Índice de vulnerabilidad del WCRP, actualizado (7 series)"
+    },
+    "series": [
+     "rvi_overall_rebuild",
+     "rvi_econ_rebuild",
+     "rvi_edu_rebuild",
+     "rvi_envir_rebuild",
+     "rvi_health_rebuild",
+     "rvi_housing_rebuild",
+     "rvi_infra_rebuild"
+    ],
+    "labels": [
+     {
+      "en": "WCRP vulnerability, overall: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, general: versión actualizada 2020–2024"
+     },
+     {
+      "en": "WCRP vulnerability, economy: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, economía: versión actualizada 2020–2024"
+     },
+     {
+      "en": "WCRP vulnerability, education: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, educación: versión actualizada 2020–2024"
+     },
+     {
+      "en": "WCRP vulnerability, environment: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, ambiente: versión actualizada 2020–2024"
+     },
+     {
+      "en": "WCRP vulnerability, health: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, salud: versión actualizada 2020–2024"
+     },
+     {
+      "en": "WCRP vulnerability, housing: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, vivienda: versión actualizada 2020–2024"
+     },
+     {
+      "en": "WCRP vulnerability, infrastructure: updated 2020–2024",
+      "es": "Vulnerabilidad WCRP, infraestructura: versión actualizada 2020–2024"
+     }
+    ],
+    "why": {
+     "en": "The updated index is built by the observatory with the method of the original (Hunter College, 2022) and the Census Bureau's newest five-year survey and other current data. No publisher states the result; the original index has its own facts.",
+     "es": "El índice actualizado lo construye el observatorio con el método del original (Hunter College, 2022) y la encuesta de cinco años más reciente del Negociado del Censo y otros datos actuales. Ninguna fuente publica el resultado; el índice original tiene sus propios datos de la fuente."
     }
    }
   ]

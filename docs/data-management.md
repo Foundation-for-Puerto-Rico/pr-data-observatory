@@ -280,7 +280,7 @@ On the page: "Facts from the source" in the section "Data checks": the count by 
 | Piece | What it does |
 |---|---|
 | `dictionary_src/facts.json` | `topics_done`: each finished topic and its date. `no_figure`: series no publisher states (the observatory's own estimates), with a label and the reason in both languages. `facts`: one record per fact: where the published value is (`at`), the value the source states (`value`) or a range (`tol` with `min` and `max`, for a source that gives a bound), how close it must be (`tol`: `abs` or `rel`; exact by default), what the source says (English and Spanish), the source's name, link and place in it (`where`, both languages) and the date it was read. A fact on a file other than a series also has a label in both languages. |
-| `tests/facts.js` | Finds each published value and compares it. `at.series` is a dataset of the map's engine, by place (72 is Puerto Rico) and year; `at.file` is a file of `site/data`, with `list` (the array in it), `find` (the one item: two matches are a disagreement, never the first) and `field`. |
+| `tests/facts.js` | Finds each published value and compares it. `at.series` is a dataset of the map's engine, by place (72 is Puerto Rico) and year (with `at.level`, such as `barrio`, for a dataset published only at a finer level: `at.place` is then that area's GEOID and `at.name` its name); `at.file` is a file of `site/data`, with `list` (the array in it), `find` (the one item: two matches are a disagreement, never the first) and `field`. |
 | `tests/facts.js --topics` | For each topic (the top domains of `dictionary_src/domains.json`, a series by its dictionary entry's domain), the series the map loads, those with two facts or more, those on `no_figure`, and the date it was finished. `--check` also fails when a finished topic has a series with neither. |
 | `tests/facts.test.js` | Every fact agrees; every fact has a source, link, date and both languages; every dataset has at least two facts (from different places or years), the storm layer facts from at least two storms; a finished topic covers every series; every series belongs to one topic. |
 | `data_checks.json`, `facts` | What the page shows first: how many facts agree, and the count by topic with the series on `no_figure`. |
@@ -392,6 +392,13 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   plants, which count in Puerto Rico's total only. ECHO and EIA-860M rebuild on their own every week, so their facts allow 10% before they stop a
   rebuild; the others are exact. The 6 broadband series wait: the FCC's files need the project's API key. `uber_listed` waits: Uber's page builds
   its list of cities in the browser, so a script cannot read it.
+- **Communities, finished 2026-12-08** (28 series: 13 with facts, 15 with no published figure; 32 facts, 837 in all). The election commission's
+  general canvass of 2024 and 2020 (governor's ballot: registered voters, ballots, turnout), the National Park Service's list of National Register
+  properties of 22 May 2026, the Planning Board's Comunidades Especiales service and Hunter College's Risk and Vulnerability Indicators service. All
+  agree. The map reads the National Register's map service, which rebuilds on its own every 30 days, so those facts allow 10%: the list has 345
+  listings with a public address in Puerto Rico and the map 342. The original vulnerability index is published by barrio only, so its facts point at
+  two barrios (`at.level`); all 901 barrios agree with Hunter College's service in all seven areas. The distances to essentials, the updated index and
+  the ballots for each 100 adults are the observatory's own.
 
 Not used: Hugo's 1989 report is not at the NHC address of the others, and Marilyn's 1995 report is a scanned image with no text. OGP's budget site and
 the Census API refused automated reading on 2026-12-05 (the API now asks for a key); the facts use OGP's sheet and the Census Bureau's files instead.
