@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-06",
+ "changed": "2026-12-07",
  "series": 622,
  "places": 79,
  "rules": [
@@ -997,8 +997,8 @@
   }
  ],
  "facts": {
-  "facts": 570,
-  "agree": 570,
+  "facts": 626,
+  "agree": 626,
   "topics": [
    {
     "id": "population",
@@ -1051,7 +1051,7 @@
      "en": "Health"
     },
     "series": 66,
-    "facts": 54,
+    "facts": 57,
     "no_figure": 5,
     "done": null
    },
@@ -1062,7 +1062,7 @@
      "en": "Education"
     },
     "series": 27,
-    "facts": 0,
+    "facts": 25,
     "no_figure": 0,
     "done": null
    },
@@ -1996,6 +1996,48 @@
     "es": "Esos préstamos se leen por municipio del mismo Data Browser y se cuentan en su municipio y en Puerto Rico (315 filas de 2018-2025). 2023: San Juan 1,712 préstamos, $371.66 millones; los 78 municipios 13,553, el total propio del Data Browser; Puerto Rico 13,601."
    },
    "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/105",
+   "found": {
+    "en": "Found by comparing the published figures with the source's (facts from the source).",
+    "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "doc": "degrees.deg_total",
+   "label": {
+    "en": "Degrees and certificates awarded (all levels)",
+    "es": "Títulos y certificados otorgados (todos los niveles)"
+   },
+   "was": {
+    "en": "2023-24 was read from the first release of NCES's completions file, in a folder NCES no longer updates: Bayamón 17,157 awards; Puerto Rico 48,725.",
+    "es": "2023-24 se leía de la primera versión del archivo de graduaciones del NCES, en una carpeta que el NCES ya no actualiza: Bayamón 17,157 credenciales; Puerto Rico 48,725."
+   },
+   "now": {
+    "en": "NCES's revised file, from its current folder: Bayamón 17,158; Puerto Rico 48,726.",
+    "es": "El archivo revisado del NCES, de su carpeta actual: Bayamón 17,158; Puerto Rico 48,726."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118",
+   "found": {
+    "en": "Found by comparing the published figures with the source's (facts from the source).",
+    "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "doc": "school_conditions.crdc_nurse_pct",
+   "label": {
+    "en": "Schools with a nurse (%)",
+    "es": "Escuelas con enfermero (%)"
+   },
+   "was": {
+    "en": "A 2021-22 school that the Common Core of Data directory lacks was left out of Puerto Rico's figures as well as the municipios': Puerto Rico 96.2% of 843 schools.",
+    "es": "Una escuela de 2021-22 que falta en el directorio del Common Core of Data quedaba fuera de las cifras de Puerto Rico además de las de los municipios: Puerto Rico 96.2% de 843 escuelas."
+   },
+   "now": {
+    "en": "It counts in Puerto Rico's figures, though in no municipio's: 96.1% of 844 schools. Puerto Rico's other school measures do not change at the published precision.",
+    "es": "Cuenta en las cifras de Puerto Rico, aunque en las de ningún municipio: 96.1% de 844 escuelas. Las otras medidas escolares de Puerto Rico no cambian a la precisión publicada."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118",
    "found": {
     "en": "Found by comparing the published figures with the source's (facts from the source).",
     "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."

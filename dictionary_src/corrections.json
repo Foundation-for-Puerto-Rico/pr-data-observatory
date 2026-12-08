@@ -56,6 +56,20 @@
    "was": {"en": "Loans whose lender gave a Puerto Rico municipio but no state were left out of every figure, because the file was read by state. 2023: San Juan 1,706 loans made, $370.82 million; the 78 municipios 13,502; Puerto Rico 13,550.", "es": "Los préstamos cuyo prestamista dio un municipio de Puerto Rico pero ningún estado quedaban fuera de todas las cifras, porque el archivo se leía por estado. 2023: San Juan 1,706 préstamos otorgados, $370.82 millones; los 78 municipios 13,502; Puerto Rico 13,550."},
    "now": {"en": "Those loans are read by municipio from the same Data Browser and counted in their municipio and in Puerto Rico (315 rows of 2018-2025). 2023: San Juan 1,712 loans, $371.66 million; the 78 municipios 13,553, the Data Browser's own total; Puerto Rico 13,601.", "es": "Esos préstamos se leen por municipio del mismo Data Browser y se cuentan en su municipio y en Puerto Rico (315 filas de 2018-2025). 2023: San Juan 1,712 préstamos, $371.66 millones; los 78 municipios 13,553, el total propio del Data Browser; Puerto Rico 13,601."},
    "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/105", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
+  },
+  {
+   "date": "2026-12-07", "doc": "degrees.deg_total",
+   "label": {"en": "Degrees and certificates awarded (all levels)", "es": "Títulos y certificados otorgados (todos los niveles)"},
+   "was": {"en": "2023-24 was read from the first release of NCES's completions file, in a folder NCES no longer updates: Bayamón 17,157 awards; Puerto Rico 48,725.", "es": "2023-24 se leía de la primera versión del archivo de graduaciones del NCES, en una carpeta que el NCES ya no actualiza: Bayamón 17,157 credenciales; Puerto Rico 48,725."},
+   "now": {"en": "NCES's revised file, from its current folder: Bayamón 17,158; Puerto Rico 48,726.", "es": "El archivo revisado del NCES, de su carpeta actual: Bayamón 17,158; Puerto Rico 48,726."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
+  },
+  {
+   "date": "2026-12-07", "doc": "school_conditions.crdc_nurse_pct",
+   "label": {"en": "Schools with a nurse (%)", "es": "Escuelas con enfermero (%)"},
+   "was": {"en": "A 2021-22 school that the Common Core of Data directory lacks was left out of Puerto Rico's figures as well as the municipios': Puerto Rico 96.2% of 843 schools.", "es": "Una escuela de 2021-22 que falta en el directorio del Common Core of Data quedaba fuera de las cifras de Puerto Rico además de las de los municipios: Puerto Rico 96.2% de 843 escuelas."},
+   "now": {"en": "It counts in Puerto Rico's figures, though in no municipio's: 96.1% of 844 schools. Puerto Rico's other school measures do not change at the published precision.", "es": "Cuenta en las cifras de Puerto Rico, aunque en las de ningún municipio: 96.1% de 844 escuelas. Las otras medidas escolares de Puerto Rico no cambian a la precisión publicada."},
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
   }
  ]
 }

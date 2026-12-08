@@ -7,7 +7,7 @@ The code is `degrees.py`, the tests are `tests/test_degrees.py`, the file is `si
 
 | Key | Dataset | 2014-15 | 2019-20 | 2023-24 |
 |---|---|---|---|---|
-| `deg_total` | Degrees and certificates awarded (all levels) | 60,533 | 49,376 | 48,725 |
+| `deg_total` | Degrees and certificates awarded (all levels) | 60,533 | 49,376 | 48,726 |
 | `deg_associate` | Associate degrees awarded | 9,143 | 6,689 | 5,837 |
 | `deg_bachelor` | Bachelor's degrees awarded | 20,459 | 19,866 | 14,779 |
 | `deg_graduate` | Master's and doctor's degrees awarded | 7,204 | 6,647 | 6,558 |
@@ -23,7 +23,7 @@ Bachelor's degrees fell by 28% in nine years and associate degrees by 36%; maste
 
 ## 2. Source
 
-NCES's IPEDS complete data files, read straight from NCES (US Government work, public domain): `C{year}_A.zip` (completions) and `HD{year}.zip` (directory). The Urban Institute's portal, which `education_series.py` uses for enrollment, had no completions for Puerto Rico after 2021 on 2026-11-18. The revised file in a ZIP (`_RV`) is read when there is one.
+NCES's IPEDS complete data files, read straight from NCES (US Government work, public domain): `C{year}_A.zip` (completions) and `HD{year}.zip` (directory). The Urban Institute's portal, which `education_series.py` uses for enrollment, had no completions for Puerto Rico after 2021 on 2026-11-18. The revised file in a ZIP (`_RV`) is read when there is one. NCES keeps two folders: `ipeds/complete-data-files/` (2023 on, with each year's revision) and the older `ipeds/datacenter/data/` (the earlier years; its 2023 and 2024 files are the first release and are no longer updated). `degrees.py` asks the new folder first.
 
 ## 3. What is counted
 

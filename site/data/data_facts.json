@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-06",
+ "changed": "2026-12-07",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -17026,6 +17026,1738 @@
     }
    },
    "read": "2026-12-06"
+  },
+  {
+   "id": "opioid_rx_rate_pr_2024",
+   "topic": "health",
+   "label": {
+    "en": "Opioid prescriptions, % of Medicare Part D prescriptions",
+    "es": "Recetas de opioides, % de las recetas de la Parte D de Medicare"
+   },
+   "doc": "opioid_prescribing.opioid_rx_rate",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 0.59,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 0.59,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2024: 0.59% of Medicare Part D claims written by its prescribers were opioids (CMS's opioid prescribing rate).",
+    "es": "Puerto Rico, 2024: 0.59% de las recetas de Medicare Parte D de sus recetadores fueron opioides (la tasa de CMS)."
+   },
+   "source": {
+    "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), Breakout_Type Totals",
+    "url": "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data?filter%5BYear%5D=2024&filter%5BBreakout_Type%5D=Totals&filter%5BPrscrbr_Geo_Lvl%5D=State&filter%5BPrscrbr_Geo_Cd%5D=72",
+    "where": {
+     "en": "Year 2024, Breakout_Type Totals, Prscrbr_Geo_Lvl State, Prscrbr_Geo_Cd 72, Opioid_Prscrbng_Rate",
+     "es": "Year 2024, Breakout_Type Totals, Prscrbr_Geo_Lvl State, Prscrbr_Geo_Cd 72, Opioid_Prscrbng_Rate"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "opioid_rx_rate_ponce_2018",
+   "topic": "health",
+   "label": {
+    "en": "Opioid prescriptions, % of Medicare Part D prescriptions",
+    "es": "Recetas de opioides, % de las recetas de la Parte D de Medicare"
+   },
+   "doc": "opioid_prescribing.opioid_rx_rate",
+   "place": "Ponce",
+   "year": 2018,
+   "value": 1.01,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 1.01,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2018: 1.01% of Medicare Part D claims written by its prescribers were opioids (CMS's opioid prescribing rate).",
+    "es": "Ponce, 2018: 1.01% de las recetas de Medicare Parte D de sus recetadores fueron opioides (la tasa de CMS)."
+   },
+   "source": {
+    "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), Breakout_Type Totals",
+    "url": "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data?filter%5BYear%5D=2018&filter%5BBreakout_Type%5D=Totals&filter%5BPrscrbr_Geo_Lvl%5D=County&filter%5BPrscrbr_Geo_Cd%5D=72113",
+    "where": {
+     "en": "Year 2018, Breakout_Type Totals, Prscrbr_Geo_Lvl County, Prscrbr_Geo_Cd 72113, Opioid_Prscrbng_Rate",
+     "es": "Year 2018, Breakout_Type Totals, Prscrbr_Geo_Lvl County, Prscrbr_Geo_Cd 72113, Opioid_Prscrbng_Rate"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "opioid_rx_long_acting_pct_pr_2020",
+   "topic": "health",
+   "label": {
+    "en": "Long-acting opioids, % of opioid prescriptions in Medicare Part D",
+    "es": "Opioides de acción prolongada, % de las recetas de opioides en la Parte D de Medicare"
+   },
+   "doc": "opioid_prescribing.opioid_rx_long_acting_pct",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 2.31,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 2.31,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2020: 2.31% of the opioid claims were long-acting opioids (CMS's long-acting rate).",
+    "es": "Puerto Rico, 2020: 2.31% de las recetas de opioides fueron de acción prolongada (la tasa de CMS)."
+   },
+   "source": {
+    "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), Breakout_Type Totals",
+    "url": "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data?filter%5BYear%5D=2020&filter%5BBreakout_Type%5D=Totals&filter%5BPrscrbr_Geo_Lvl%5D=State&filter%5BPrscrbr_Geo_Cd%5D=72",
+    "where": {
+     "en": "Year 2020, Breakout_Type Totals, Prscrbr_Geo_Lvl State, Prscrbr_Geo_Cd 72, LA_Opioid_Prscrbng_Rate",
+     "es": "Year 2020, Breakout_Type Totals, Prscrbr_Geo_Lvl State, Prscrbr_Geo_Cd 72, LA_Opioid_Prscrbng_Rate"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "opioid_rx_long_acting_pct_sanjuan_2024",
+   "topic": "health",
+   "label": {
+    "en": "Long-acting opioids, % of opioid prescriptions in Medicare Part D",
+    "es": "Opioides de acción prolongada, % de las recetas de opioides en la Parte D de Medicare"
+   },
+   "doc": "opioid_prescribing.opioid_rx_long_acting_pct",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 2.54,
+   "tol": {
+    "abs": 0.005
+   },
+   "unit": "%",
+   "published": 2.54,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2024: 2.54% of the opioid claims were long-acting opioids (CMS's long-acting rate).",
+    "es": "San Juan, 2024: 2.54% de las recetas de opioides fueron de acción prolongada (la tasa de CMS)."
+   },
+   "source": {
+    "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), Breakout_Type Totals",
+    "url": "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data?filter%5BYear%5D=2024&filter%5BBreakout_Type%5D=Totals&filter%5BPrscrbr_Geo_Lvl%5D=County&filter%5BPrscrbr_Geo_Cd%5D=72127",
+    "where": {
+     "en": "Year 2024, Breakout_Type Totals, Prscrbr_Geo_Lvl County, Prscrbr_Geo_Cd 72127, LA_Opioid_Prscrbng_Rate",
+     "es": "Year 2024, Breakout_Type Totals, Prscrbr_Geo_Lvl County, Prscrbr_Geo_Cd 72127, LA_Opioid_Prscrbng_Rate"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "opioid_rx_claims_pr_2016",
+   "topic": "health",
+   "label": {
+    "en": "Opioid prescriptions filled in Medicare Part D (number)",
+    "es": "Recetas de opioides despachadas en la Parte D de Medicare (número)"
+   },
+   "doc": "opioid_prescribing.opioid_rx_claims",
+   "place": "Puerto Rico",
+   "year": 2016,
+   "value": 421645,
+   "tol": null,
+   "unit": "claims",
+   "published": 421645,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, 2016: 421,645 opioid claims filled under Medicare Part D, written by its prescribers.",
+    "es": "Puerto Rico, 2016: 421,645 recetas de opioides despachadas bajo Medicare Parte D, escritas por sus recetadores."
+   },
+   "source": {
+    "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), Breakout_Type Totals",
+    "url": "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data?filter%5BYear%5D=2016&filter%5BBreakout_Type%5D=Totals&filter%5BPrscrbr_Geo_Lvl%5D=State&filter%5BPrscrbr_Geo_Cd%5D=72",
+    "where": {
+     "en": "Year 2016, Breakout_Type Totals, Prscrbr_Geo_Lvl State, Prscrbr_Geo_Cd 72, Tot_Opioid_Clms",
+     "es": "Year 2016, Breakout_Type Totals, Prscrbr_Geo_Lvl State, Prscrbr_Geo_Cd 72, Tot_Opioid_Clms"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "opioid_rx_claims_caguas_2022",
+   "topic": "health",
+   "label": {
+    "en": "Opioid prescriptions filled in Medicare Part D (number)",
+    "es": "Recetas de opioides despachadas en la Parte D de Medicare (número)"
+   },
+   "doc": "opioid_prescribing.opioid_rx_claims",
+   "place": "Caguas",
+   "year": 2022,
+   "value": 9129,
+   "tol": null,
+   "unit": "claims",
+   "published": 9129,
+   "ok": true,
+   "says": {
+    "en": "Caguas, 2022: 9,129 opioid claims filled under Medicare Part D, written by its prescribers.",
+    "es": "Caguas, 2022: 9,129 recetas de opioides despachadas bajo Medicare Parte D, escritas por sus recetadores."
+   },
+   "source": {
+    "name": "CMS, Medicare Part D Opioid Prescribing Rates by Geography (data.cms.gov), Breakout_Type Totals",
+    "url": "https://data.cms.gov/data-api/v1/dataset/94d00f36-73ce-4520-9b3f-83cd3cded25c/data?filter%5BYear%5D=2022&filter%5BBreakout_Type%5D=Totals&filter%5BPrscrbr_Geo_Lvl%5D=County&filter%5BPrscrbr_Geo_Cd%5D=72025",
+    "where": {
+     "en": "Year 2022, Breakout_Type Totals, Prscrbr_Geo_Lvl County, Prscrbr_Geo_Cd 72025, Tot_Opioid_Clms",
+     "es": "Year 2022, Breakout_Type Totals, Prscrbr_Geo_Lvl County, Prscrbr_Geo_Cd 72025, Tot_Opioid_Clms"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "bachelors_pct_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Adults 25+ with a bachelor's degree or higher",
+    "es": "Adultos de 25 años o más con bachillerato o grado superior"
+   },
+   "doc": "housing.bachelors_pct",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 29.8,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 29.8,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 counts 721,619 adults 25 and over with a bachelor's, master's, professional or doctoral degree of 2,421,176 adults 25 and over in Puerto Rico: 29.80%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 cuenta 721,619 adultos de 25 años o más con bachillerato, maestría, grado profesional o doctorado de 2,421,176 adultos de 25 años o más en Puerto Rico: 29.80%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B15002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15002.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B15002 015-018 and 032-035; of B15002 001",
+     "es": "fila 0400000US72 (Puerto Rico), B15002 015-018 y 032-035; de B15002 001"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "bachelors_pct_72127_2022",
+   "topic": "education",
+   "label": {
+    "en": "Adults 25+ with a bachelor's degree or higher",
+    "es": "Adultos de 25 años o más con bachillerato o grado superior"
+   },
+   "doc": "housing.bachelors_pct",
+   "place": "San Juan",
+   "year": 2022,
+   "value": 41.34,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 41.34,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 counts 104,753 adults 25 and over with a bachelor's, master's, professional or doctoral degree of 253,367 adults 25 and over in San Juan: 41.34%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 cuenta 104,753 adultos de 25 años o más con bachillerato, maestría, grado profesional o doctorado de 253,367 adultos de 25 años o más en San Juan: 41.34%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B15002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b15002.dat",
+    "where": {
+     "en": "row 0500000US72127 (San Juan), B15002 015-018 and 032-035; of B15002 001",
+     "es": "fila 0500000US72127 (San Juan), B15002 015-018 y 032-035; de B15002 001"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "acs_no_hs_pct_72_2022",
+   "topic": "education",
+   "label": {
+    "en": "Adults 25+ without a high school diploma, % of adults 25+",
+    "es": "Adultos de 25 años o más sin diploma de escuela superior, % de los adultos de 25 o más"
+   },
+   "doc": "population.acs_no_hs_pct",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 20.54,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 20.54,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2018-2022 counts 492,938 adults 25 and over whose schooling stops below a high school diploma of 2,400,393 adults 25 and over in Puerto Rico: 20.54%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2018-2022 cuenta 492,938 adultos de 25 años o más cuya escolaridad no llega a diploma de escuela superior de 2,400,393 adultos de 25 años o más en Puerto Rico: 20.54%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2018-2022 (5-year), summary file, table B15002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b15002.dat",
+    "where": {
+     "en": "row 0400000US72 (Puerto Rico), B15002 003-010 and 020-027; of B15002 001",
+     "es": "fila 0400000US72 (Puerto Rico), B15002 003-010 y 020-027; de B15002 001"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "acs_no_hs_pct_72097_2024",
+   "topic": "education",
+   "label": {
+    "en": "Adults 25+ without a high school diploma, % of adults 25+",
+    "es": "Adultos de 25 años o más sin diploma de escuela superior, % de los adultos de 25 o más"
+   },
+   "doc": "population.acs_no_hs_pct",
+   "place": "Mayagüez",
+   "year": 2024,
+   "value": 23.94,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 23.94,
+   "ok": true,
+   "says": {
+    "en": "The ACS 2020-2024 counts 11,644 adults 25 and over whose schooling stops below a high school diploma of 48,642 adults 25 and over in Mayagüez: 23.94%. The survey states the counts; the share is worked out from them.",
+    "es": "La ACS 2020-2024 cuenta 11,644 adultos de 25 años o más cuya escolaridad no llega a diploma de escuela superior de 48,642 adultos de 25 años o más en Mayagüez: 23.94%. La encuesta da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, American Community Survey 2020-2024 (5-year), summary file, table B15002",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15002.dat",
+    "where": {
+     "en": "row 0500000US72097 (Mayagüez), B15002 003-010 and 020-027; of B15002 001",
+     "es": "fila 0500000US72097 (Mayagüez), B15002 003-010 y 020-027; de B15002 001"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_total_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Degrees and certificates awarded (all levels)",
+    "es": "Títulos y certificados otorgados (todos los niveles)"
+   },
+   "doc": "degrees.deg_total",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 48726,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 48726,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 48,726 awards of every level, certificates through doctor's degrees (the CIP 99 total rows), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 48,726 credenciales de todo nivel, de certificados a doctorados (las filas de total, CIP 99), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_total_72021_2023",
+   "topic": "education",
+   "label": {
+    "en": "Degrees and certificates awarded (all levels)",
+    "es": "Títulos y certificados otorgados (todos los niveles)"
+   },
+   "doc": "degrees.deg_total",
+   "place": "Bayamón",
+   "year": 2023,
+   "value": 13584,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 13584,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 13,584 awards of every level, certificates through doctor's degrees (the CIP 99 total rows), first majors, at the colleges whose campus is in Bayamón.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 13,584 credenciales de todo nivel, de certificados a doctorados (las filas de total, CIP 99), primera concentración, en las instituciones con campus en Bayamón."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Bayamón (HD COUNTYCD 72021)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Bayamón (HD COUNTYCD 72021)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_associate_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Associate degrees awarded",
+    "es": "Grados asociados otorgados"
+   },
+   "doc": "degrees.deg_associate",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 5837,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 5837,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 5,837 associate degrees (award level 3), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 5,837 grados asociados (nivel 3), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_associate_72127_2023",
+   "topic": "education",
+   "label": {
+    "en": "Associate degrees awarded",
+    "es": "Grados asociados otorgados"
+   },
+   "doc": "degrees.deg_associate",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 800,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 800,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 800 associate degrees (award level 3), first majors, at the colleges whose campus is in San Juan.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 800 grados asociados (nivel 3), primera concentración, en las instituciones con campus en San Juan."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in San Juan (HD COUNTYCD 72127)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en San Juan (HD COUNTYCD 72127)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_bachelor_72097_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's degrees awarded",
+    "es": "Bachilleratos otorgados"
+   },
+   "doc": "degrees.deg_bachelor",
+   "place": "Mayagüez",
+   "year": 2024,
+   "value": 1746,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1746,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 1,746 bachelor's degrees (award level 5), first majors, at the colleges whose campus is in Mayagüez.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 1,746 bachilleratos (nivel 5), primera concentración, en las instituciones con campus en Mayagüez."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Mayagüez (HD COUNTYCD 72097)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Mayagüez (HD COUNTYCD 72097)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_bachelor_72_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's degrees awarded",
+    "es": "Bachilleratos otorgados"
+   },
+   "doc": "degrees.deg_bachelor",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 15954,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 15954,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 15,954 bachelor's degrees (award level 5), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 15,954 bachilleratos (nivel 5), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_graduate_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Master's and doctor's degrees awarded",
+    "es": "Maestrías y doctorados otorgados"
+   },
+   "doc": "degrees.deg_graduate",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 6558,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 6558,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 6,558 master's and doctor's degrees (award levels 7, 17, 18 and 19), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 6,558 maestrías y doctorados (niveles 7, 17, 18 y 19), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_graduate_72113_2023",
+   "topic": "education",
+   "label": {
+    "en": "Master's and doctor's degrees awarded",
+    "es": "Maestrías y doctorados otorgados"
+   },
+   "doc": "degrees.deg_graduate",
+   "place": "Ponce",
+   "year": 2023,
+   "value": 686,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 686,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 686 master's and doctor's degrees (award levels 7, 17, 18 and 19), first majors, at the colleges whose campus is in Ponce.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 686 maestrías y doctorados (niveles 7, 17, 18 y 19), primera concentración, en las instituciones con campus en Ponce."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Ponce (HD COUNTYCD 72113)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Ponce (HD COUNTYCD 72113)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_health_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in health",
+    "es": "Títulos de bachillerato o más en salud"
+   },
+   "doc": "degrees.deg_field_health",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 5196,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 5196,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 5,196 bachelor's or higher degrees in health (CIP 51), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 5,196 bachilleratos o grados mayores en salud (CIP 51), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_health_72021_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in health",
+    "es": "Títulos de bachillerato o más en salud"
+   },
+   "doc": "degrees.deg_field_health",
+   "place": "Bayamón",
+   "year": 2023,
+   "value": 1389,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1389,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 1,389 bachelor's or higher degrees in health (CIP 51), first majors, at the colleges whose campus is in Bayamón.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 1,389 bachilleratos o grados mayores en salud (CIP 51), primera concentración, en las instituciones con campus en Bayamón."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Bayamón (HD COUNTYCD 72021)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Bayamón (HD COUNTYCD 72021)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_business_72127_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in business",
+    "es": "Títulos de bachillerato o más en negocios"
+   },
+   "doc": "degrees.deg_field_business",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 1062,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1062,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 1,062 bachelor's or higher degrees in business (CIP 52), first majors, at the colleges whose campus is in San Juan.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 1,062 bachilleratos o grados mayores en negocios (CIP 52), primera concentración, en las instituciones con campus en San Juan."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in San Juan (HD COUNTYCD 72127)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en San Juan (HD COUNTYCD 72127)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_business_72_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in business",
+    "es": "Títulos de bachillerato o más en negocios"
+   },
+   "doc": "degrees.deg_field_business",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 3858,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 3858,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 3,858 bachelor's or higher degrees in business (CIP 52), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 3,858 bachilleratos o grados mayores en negocios (CIP 52), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_education_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in education",
+    "es": "Títulos de bachillerato o más en educación"
+   },
+   "doc": "degrees.deg_field_education",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 1183,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1183,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 1,183 bachelor's or higher degrees in education (CIP 13), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 1,183 bachilleratos o grados mayores en educación (CIP 13), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_education_72113_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in education",
+    "es": "Títulos de bachillerato o más en educación"
+   },
+   "doc": "degrees.deg_field_education",
+   "place": "Ponce",
+   "year": 2023,
+   "value": 103,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 103,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 103 bachelor's or higher degrees in education (CIP 13), first majors, at the colleges whose campus is in Ponce.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 103 bachilleratos o grados mayores en educación (CIP 13), primera concentración, en las instituciones con campus en Ponce."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Ponce (HD COUNTYCD 72113)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Ponce (HD COUNTYCD 72113)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_stem_72097_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in science, technology, engineering and mathematics (STEM)",
+    "es": "Títulos de bachillerato o más en ciencias, tecnología, ingeniería y matemáticas (STEM)"
+   },
+   "doc": "degrees.deg_field_stem",
+   "place": "Mayagüez",
+   "year": 2024,
+   "value": 1310,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1310,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 1,310 bachelor's or higher degrees in science, technology, engineering and mathematics (CIP 01, 03, 11, 14, 15, 26, 27, 40, 41), first majors, at the colleges whose campus is in Mayagüez.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 1,310 bachilleratos o grados mayores en ciencias, tecnología, ingeniería y matemáticas (CIP 01, 03, 11, 14, 15, 26, 27, 40, 41), primera concentración, en las instituciones con campus en Mayagüez."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Mayagüez (HD COUNTYCD 72097)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Mayagüez (HD COUNTYCD 72097)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_stem_72_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in science, technology, engineering and mathematics (STEM)",
+    "es": "Títulos de bachillerato o más en ciencias, tecnología, ingeniería y matemáticas (STEM)"
+   },
+   "doc": "degrees.deg_field_stem",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 5358,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 5358,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 5,358 bachelor's or higher degrees in science, technology, engineering and mathematics (CIP 01, 03, 11, 14, 15, 26, 27, 40, 41), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 5,358 bachilleratos o grados mayores en ciencias, tecnología, ingeniería y matemáticas (CIP 01, 03, 11, 14, 15, 26, 27, 40, 41), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_social_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in social and behavioral sciences",
+    "es": "Títulos de bachillerato o más en ciencias sociales y de la conducta"
+   },
+   "doc": "degrees.deg_field_social",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 2375,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 2375,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 2,375 bachelor's or higher degrees in social and behavioral sciences (CIP 42, 44, 45), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 2,375 bachilleratos o grados mayores en ciencias sociales y de la conducta (CIP 42, 44, 45), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_social_72127_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in social and behavioral sciences",
+    "es": "Títulos de bachillerato o más en ciencias sociales y de la conducta"
+   },
+   "doc": "degrees.deg_field_social",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 1044,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1044,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 1,044 bachelor's or higher degrees in social and behavioral sciences (CIP 42, 44, 45), first majors, at the colleges whose campus is in San Juan.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 1,044 bachilleratos o grados mayores en ciencias sociales y de la conducta (CIP 42, 44, 45), primera concentración, en las instituciones con campus en San Juan."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in San Juan (HD COUNTYCD 72127)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en San Juan (HD COUNTYCD 72127)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_arts_72127_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in arts and humanities",
+    "es": "Títulos de bachillerato o más en artes y humanidades"
+   },
+   "doc": "degrees.deg_field_arts",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 939,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 939,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 939 bachelor's or higher degrees in arts and humanities (CIP 05, 09, 16, 23, 24, 38, 39, 50, 54), first majors, at the colleges whose campus is in San Juan.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 939 bachilleratos o grados mayores en artes y humanidades (CIP 05, 09, 16, 23, 24, 38, 39, 50, 54), primera concentración, en las instituciones con campus en San Juan."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in San Juan (HD COUNTYCD 72127)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en San Juan (HD COUNTYCD 72127)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_arts_72_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in arts and humanities",
+    "es": "Títulos de bachillerato o más en artes y humanidades"
+   },
+   "doc": "degrees.deg_field_arts",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 1599,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1599,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 1,599 bachelor's or higher degrees in arts and humanities (CIP 05, 09, 16, 23, 24, 38, 39, 50, 54), first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 1,599 bachilleratos o grados mayores en artes y humanidades (CIP 05, 09, 16, 23, 24, 38, 39, 50, 54), primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_other_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in other fields",
+    "es": "Títulos de bachillerato o más en otros campos"
+   },
+   "doc": "degrees.deg_field_other",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 2149,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 2149,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2023-24 give 2,149 bachelor's or higher degrees outside the six broad fields, first majors, at every Puerto Rico college.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2023-24 dan 2,149 bachilleratos o grados mayores fuera de los seis campos amplios, primera concentración, en toda institución de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2024_A (c2024_a_rv.csv) and directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2024_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of every Puerto Rico college (HD STABBR PR)",
+     "es": "CTOTALT, MAJORNUM 1, de toda institución de Puerto Rico (HD STABBR PR)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "deg_field_other_72113_2023",
+   "topic": "education",
+   "label": {
+    "en": "Bachelor's or higher degrees in other fields",
+    "es": "Títulos de bachillerato o más en otros campos"
+   },
+   "doc": "degrees.deg_field_other",
+   "place": "Ponce",
+   "year": 2023,
+   "value": 235,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 235,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS completions for 2022-23 give 235 bachelor's or higher degrees outside the six broad fields, first majors, at the colleges whose campus is in Ponce.",
+    "es": "Las graduaciones de IPEDS (NCES) de 2022-23 dan 235 bachilleratos o grados mayores fuera de los seis campos amplios, primera concentración, en las instituciones con campus en Ponce."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: completions C2023_A (c2023_a_RV.csv) and directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "where": {
+     "en": "CTOTALT, MAJORNUM 1, of the colleges whose campus is in Ponce (HD COUNTYCD 72113)",
+     "es": "CTOTALT, MAJORNUM 1, de las instituciones con campus en Ponce (HD COUNTYCD 72113)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "he_inst_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Colleges, universities and other postsecondary institutions",
+    "es": "Colegios, universidades y otras instituciones postsecundarias"
+   },
+   "doc": "education.he_inst",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 126,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 126,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS directory for 2024-25 lists 126 postsecondary institutions in Puerto Rico (sector above 0, so no system offices).",
+    "es": "El directorio de IPEDS (NCES) de 2024-25 lista 126 instituciones postsecundarias en Puerto Rico (sector mayor que 0, sin oficinas de sistema)."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: directory HD2024 (hd2024.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/HD2024.zip",
+    "where": {
+     "en": "rows with STABBR PR and SECTOR above 0",
+     "es": "filas con STABBR PR y SECTOR mayor que 0"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "he_inst_72127_2023",
+   "topic": "education",
+   "label": {
+    "en": "Colleges, universities and other postsecondary institutions",
+    "es": "Colegios, universidades y otras instituciones postsecundarias"
+   },
+   "doc": "education.he_inst",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 28,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 28,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS directory for 2023-24 lists 28 postsecondary institutions in San Juan (sector above 0, so no system offices).",
+    "es": "El directorio de IPEDS (NCES) de 2023-24 lista 28 instituciones postsecundarias en San Juan (sector mayor que 0, sin oficinas de sistema)."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: directory HD2023 (hd2023.csv)",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/HD2023.zip",
+    "where": {
+     "en": "rows with STABBR PR and COUNTYCD 72127 and SECTOR above 0",
+     "es": "filas con STABBR PR y COUNTYCD 72127 y SECTOR mayor que 0"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "he_enroll_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Students in colleges and universities (fall)",
+    "es": "Estudiantes en colegios y universidades (otoño)"
+   },
+   "doc": "education.he_enroll",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 171760,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 171760,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS fall enrollment for fall 2024 counts 171,760 students, undergraduate and graduate, at the colleges in Puerto Rico.",
+    "es": "La matrícula de otoño de IPEDS (NCES) del otoño de 2024 cuenta 171,760 estudiantes, subgraduados y graduados, en las instituciones de Puerto Rico."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: fall enrollment EF2024A (ef2024a.csv) and directory HD2024",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2024A.zip",
+    "where": {
+     "en": "EFTOTLT where EFALEVEL is 1 (all students), for every Puerto Rico college",
+     "es": "EFTOTLT donde EFALEVEL es 1 (todo estudiante), para toda institución de Puerto Rico"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "he_enroll_72113_2023",
+   "topic": "education",
+   "label": {
+    "en": "Students in colleges and universities (fall)",
+    "es": "Estudiantes en colegios y universidades (otoño)"
+   },
+   "doc": "education.he_enroll",
+   "place": "Ponce",
+   "year": 2023,
+   "value": 14145,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 14145,
+   "ok": true,
+   "says": {
+    "en": "NCES's IPEDS fall enrollment for fall 2023 counts 14,145 students, undergraduate and graduate, at the colleges in Ponce.",
+    "es": "La matrícula de otoño de IPEDS (NCES) del otoño de 2023 cuenta 14,145 estudiantes, subgraduados y graduados, en las instituciones de Ponce."
+   },
+   "source": {
+    "name": "NCES, IPEDS complete data files: fall enrollment EF2023A (ef2023a_rv.csv) and directory HD2023",
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2023A.zip",
+    "where": {
+     "en": "EFTOTLT where EFALEVEL is 1 (all students), for colleges with COUNTYCD 72113",
+     "es": "EFTOTLT donde EFALEVEL es 1 (todo estudiante), para instituciones con COUNTYCD 72113"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_open_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Public schools open",
+    "es": "Escuelas públicas abiertas"
+   },
+   "doc": "education.sch_open",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 862,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 862,
+   "ok": true,
+   "says": {
+    "en": "NCES's Common Core of Data lists 862 public schools open in Puerto Rico in 2024-25.",
+    "es": "El Common Core of Data de NCES lista 862 escuelas públicas abiertas en Puerto Rico en 2024-25."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, school directory 2024-25 (ccd_sch_029_2425_w_1a_073025) and EDGE school locations (EDGE_GEOCODE_PUBLICSCH_2425)",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2425_w_1a_073025.zip",
+    "where": {
+     "en": "rows of every Puerto Rico school (ST PR) with UPDATED_STATUS open, new, added, changed agency or reopened (1, 3, 4, 5, 8)",
+     "es": "filas de toda escuela de Puerto Rico (ST PR) con UPDATED_STATUS abierta, nueva, añadida, cambio de agencia o reabierta (1, 3, 4, 5, 8)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_open_72127_2024",
+   "topic": "education",
+   "label": {
+    "en": "Public schools open",
+    "es": "Escuelas públicas abiertas"
+   },
+   "doc": "education.sch_open",
+   "place": "San Juan",
+   "year": 2024,
+   "value": 89,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 89,
+   "ok": true,
+   "says": {
+    "en": "NCES's Common Core of Data lists 89 public schools open in San Juan in 2024-25.",
+    "es": "El Common Core of Data de NCES lista 89 escuelas públicas abiertas en San Juan en 2024-25."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, school directory 2024-25 (ccd_sch_029_2425_w_1a_073025) and EDGE school locations (EDGE_GEOCODE_PUBLICSCH_2425)",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2425_w_1a_073025.zip",
+    "where": {
+     "en": "rows of schools whose EDGE county is 72127 (San Juan) with UPDATED_STATUS open, new, added, changed agency or reopened (1, 3, 4, 5, 8)",
+     "es": "filas de escuelas cuyo condado en EDGE es 72127 (San Juan) con UPDATED_STATUS abierta, nueva, añadida, cambio de agencia o reabierta (1, 3, 4, 5, 8)"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_enroll_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Students in public schools",
+    "es": "Estudiantes en escuelas públicas"
+   },
+   "doc": "education.sch_enroll",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 235819,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 235819,
+   "ok": true,
+   "says": {
+    "en": "NCES's Common Core of Data counts 235,819 students in the 862 open public schools of Puerto Rico in 2024-25.",
+    "es": "El Common Core of Data de NCES cuenta 235,819 estudiantes en las 862 escuelas públicas abiertas de Puerto Rico en 2024-25."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, membership 2024-25 (ccd_sch_052_2425_l_1a_073025), with the directory and EDGE locations",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2425_l_1a_073025.zip",
+    "where": {
+     "en": "STUDENT_COUNT on the Education Unit Total rows of the open every Puerto Rico school (ST PR)",
+     "es": "STUDENT_COUNT en las filas Education Unit Total de las toda escuela de Puerto Rico (ST PR) abiertas"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_enroll_72113_2024",
+   "topic": "education",
+   "label": {
+    "en": "Students in public schools",
+    "es": "Estudiantes en escuelas públicas"
+   },
+   "doc": "education.sch_enroll",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 10054,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 10054,
+   "ok": true,
+   "says": {
+    "en": "NCES's Common Core of Data counts 10,054 students in the 39 open public schools of Ponce in 2024-25.",
+    "es": "El Common Core of Data de NCES cuenta 10,054 estudiantes en las 39 escuelas públicas abiertas de Ponce en 2024-25."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, membership 2024-25 (ccd_sch_052_2425_l_1a_073025), with the directory and EDGE locations",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_052_2425_l_1a_073025.zip",
+    "where": {
+     "en": "STUDENT_COUNT on the Education Unit Total rows of the open schools whose EDGE county is 72113 (Ponce)",
+     "es": "STUDENT_COUNT en las filas Education Unit Total de las escuelas cuyo condado en EDGE es 72113 (Ponce) abiertas"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_teachers_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Public school teachers (full-time equivalents)",
+    "es": "Maestros de escuelas públicas (equivalentes a tiempo completo)"
+   },
+   "doc": "education.sch_teachers",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 24389,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "",
+   "published": 24389,
+   "ok": true,
+   "says": {
+    "en": "NCES's Common Core of Data counts 24,389.0 classroom teachers (full-time equivalents) in the open public schools of Puerto Rico in 2024-25.",
+    "es": "El Common Core of Data de NCES cuenta 24,389.0 maestros de salón (equivalentes a tiempo completo) en las escuelas públicas abiertas de Puerto Rico en 2024-25."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, staff 2024-25 (ccd_sch_059_2425_l_1a_073025), with the directory and EDGE locations",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_059_2425_l_1a_073025.zip",
+    "where": {
+     "en": "TEACHERS on the Education Unit Total rows of the open every Puerto Rico school (ST PR)",
+     "es": "TEACHERS en las filas Education Unit Total de las toda escuela de Puerto Rico (ST PR) abiertas"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_teachers_72097_2024",
+   "topic": "education",
+   "label": {
+    "en": "Public school teachers (full-time equivalents)",
+    "es": "Maestros de escuelas públicas (equivalentes a tiempo completo)"
+   },
+   "doc": "education.sch_teachers",
+   "place": "Mayagüez",
+   "year": 2024,
+   "value": 476,
+   "tol": {
+    "abs": 0.05
+   },
+   "unit": "",
+   "published": 476,
+   "ok": true,
+   "says": {
+    "en": "NCES's Common Core of Data counts 476.0 classroom teachers (full-time equivalents) in the open public schools of Mayagüez in 2024-25.",
+    "es": "El Common Core of Data de NCES cuenta 476.0 maestros de salón (equivalentes a tiempo completo) en las escuelas públicas abiertas de Mayagüez en 2024-25."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, staff 2024-25 (ccd_sch_059_2425_l_1a_073025), with the directory and EDGE locations",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_059_2425_l_1a_073025.zip",
+    "where": {
+     "en": "TEACHERS on the Education Unit Total rows of the open schools whose EDGE county is 72097 (Mayagüez)",
+     "es": "TEACHERS en las filas Education Unit Total de las escuelas cuyo condado en EDGE es 72097 (Mayagüez) abiertas"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_ptr_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Students per teacher, public schools",
+    "es": "Estudiantes por maestro, escuelas públicas"
+   },
+   "doc": "education.sch_ptr",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 9.74,
+   "tol": {
+    "abs": 0.006
+   },
+   "unit": "",
+   "published": 9.74,
+   "ok": true,
+   "says": {
+    "en": "In 2024-25, the 854 open public schools of Puerto Rico that report both students and teachers to NCES have 9.74 students per full-time teacher. NCES gives the counts; the ratio is worked out from them.",
+    "es": "En 2024-25, las 854 escuelas públicas abiertas de Puerto Rico que informan a NCES estudiantes y maestros tienen 9.74 estudiantes por maestro a tiempo completo. NCES da los conteos; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data 2024-25: membership (ccd_sch_052_2425_l_1a_073025) and staff (ccd_sch_059_2425_l_1a_073025)",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_059_2425_l_1a_073025.zip",
+    "where": {
+     "en": "sum of STUDENT_COUNT over sum of TEACHERS, open every Puerto Rico school (ST PR) with both",
+     "es": "suma de STUDENT_COUNT entre suma de TEACHERS, toda escuela de Puerto Rico (ST PR) abiertas con ambos"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_ptr_72021_2024",
+   "topic": "education",
+   "label": {
+    "en": "Students per teacher, public schools",
+    "es": "Estudiantes por maestro, escuelas públicas"
+   },
+   "doc": "education.sch_ptr",
+   "place": "Bayamón",
+   "year": 2024,
+   "value": 9.22,
+   "tol": {
+    "abs": 0.006
+   },
+   "unit": "",
+   "published": 9.22,
+   "ok": true,
+   "says": {
+    "en": "In 2024-25, the 42 open public schools of Bayamón that report both students and teachers to NCES have 9.22 students per full-time teacher. NCES gives the counts; the ratio is worked out from them.",
+    "es": "En 2024-25, las 42 escuelas públicas abiertas de Bayamón que informan a NCES estudiantes y maestros tienen 9.22 estudiantes por maestro a tiempo completo. NCES da los conteos; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data 2024-25: membership (ccd_sch_052_2425_l_1a_073025) and staff (ccd_sch_059_2425_l_1a_073025)",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_059_2425_l_1a_073025.zip",
+    "where": {
+     "en": "sum of STUDENT_COUNT over sum of TEACHERS, open schools whose EDGE county is 72021 (Bayamón) with both",
+     "es": "suma de STUDENT_COUNT entre suma de TEACHERS, escuelas cuyo condado en EDGE es 72021 (Bayamón) abiertas con ambos"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_closed_72_2024",
+   "topic": "education",
+   "label": {
+    "en": "Public schools closed since the year before",
+    "es": "Escuelas públicas cerradas desde el año anterior"
+   },
+   "doc": "education.sch_closed",
+   "place": "Puerto Rico",
+   "year": 2024,
+   "value": 3,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 3,
+   "ok": true,
+   "says": {
+    "en": "Of the public schools open in Puerto Rico in 2023-24, 3 are not open in 2024-25, by NCES's Common Core of Data school directories.",
+    "es": "De las escuelas públicas abiertas en Puerto Rico en 2023-24, 3 no están abiertas en 2024-25, según los directorios del Common Core of Data de NCES."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, school directories 2023-24 (ccd_sch_029_2324_w_1a_073124) and 2024-25 (ccd_sch_029_2425_w_1a_073025)",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2425_w_1a_073025.zip",
+    "where": {
+     "en": "NCESSCH open (UPDATED_STATUS open, new, added, changed agency or reopened (1, 3, 4, 5, 8)) in 2023-24 and not open in 2024-25",
+     "es": "NCESSCH abiertas (UPDATED_STATUS abierta, nueva, añadida, cambio de agencia o reabierta (1, 3, 4, 5, 8)) en 2023-24 y no abiertas en 2024-25"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "sch_closed_72_2023",
+   "topic": "education",
+   "label": {
+    "en": "Public schools closed since the year before",
+    "es": "Escuelas públicas cerradas desde el año anterior"
+   },
+   "doc": "education.sch_closed",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 3,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 3,
+   "ok": true,
+   "says": {
+    "en": "Of the public schools open in Puerto Rico in 2022-23, 3 are not open in 2023-24, by NCES's Common Core of Data school directories.",
+    "es": "De las escuelas públicas abiertas en Puerto Rico en 2022-23, 3 no están abiertas en 2023-24, según los directorios del Common Core of Data de NCES."
+   },
+   "source": {
+    "name": "NCES, Common Core of Data, school directories 2022-23 (ccd_sch_029_2223_w_1a_083023) and 2023-24 (ccd_sch_029_2324_w_1a_073124)",
+    "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2324_w_1a_073124.zip",
+    "where": {
+     "en": "NCESSCH open (UPDATED_STATUS open, new, added, changed agency or reopened (1, 3, 4, 5, 8)) in 2022-23 and not open in 2023-24",
+     "es": "NCESSCH abiertas (UPDATED_STATUS abierta, nueva, añadida, cambio de agencia o reabierta (1, 3, 4, 5, 8)) en 2022-23 y no abiertas en 2023-24"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_students_counselor_72_2021",
+   "topic": "education",
+   "label": {
+    "en": "Students per school counselor",
+    "es": "Estudiantes por consejero escolar"
+   },
+   "doc": "school_conditions.crdc_students_counselor",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 546,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "",
+   "published": 546,
+   "ok": true,
+   "says": {
+    "en": "In 2021-22, the 844 public schools of Puerto Rico that report enrollment and counselors to the Civil Rights Data Collection have 259,563 students and 475.0 full-time school counselors: 546 students per counselor. The collection gives the counts; the ratio is worked out from them.",
+    "es": "En 2021-22, las 844 escuelas públicas de Puerto Rico que informan matrícula y consejeros a la Civil Rights Data Collection tienen 259,563 estudiantes y 475.0 consejeros escolares a tiempo completo: 546 estudiantes por consejero. La colección da los conteos; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Office for Civil Rights, Civil Rights Data Collection 2021-22, public-use files (SCH/School Support.csv, SCH/Enrollment.csv), with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2021-22-crdc-data.zip",
+    "where": {
+     "en": "TOT_ENR_M + TOT_ENR_F + TOT_ENR_X over SCH_FTECOUNSELORS, schools with both",
+     "es": "TOT_ENR_M + TOT_ENR_F + TOT_ENR_X entre SCH_FTECOUNSELORS, escuelas con ambos"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_students_counselor_72127_2021",
+   "topic": "education",
+   "label": {
+    "en": "Students per school counselor",
+    "es": "Estudiantes por consejero escolar"
+   },
+   "doc": "school_conditions.crdc_students_counselor",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 648,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "",
+   "published": 648,
+   "ok": true,
+   "says": {
+    "en": "In 2021-22, the 84 public schools of San Juan that report enrollment and counselors to the Civil Rights Data Collection have 22,668 students and 35.0 full-time school counselors: 648 students per counselor. The collection gives the counts; the ratio is worked out from them.",
+    "es": "En 2021-22, las 84 escuelas públicas de San Juan que informan matrícula y consejeros a la Civil Rights Data Collection tienen 22,668 estudiantes y 35.0 consejeros escolares a tiempo completo: 648 estudiantes por consejero. La colección da los conteos; la razón se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Office for Civil Rights, Civil Rights Data Collection 2021-22, public-use files (SCH/School Support.csv, SCH/Enrollment.csv), with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2021-22-crdc-data.zip",
+    "where": {
+     "en": "TOT_ENR_M + TOT_ENR_F + TOT_ENR_X over SCH_FTECOUNSELORS, schools with both",
+     "es": "TOT_ENR_M + TOT_ENR_F + TOT_ENR_X entre SCH_FTECOUNSELORS, escuelas con ambos"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_nurse_pct_72_2021",
+   "topic": "education",
+   "label": {
+    "en": "Schools with a nurse (%)",
+    "es": "Escuelas con enfermero (%)"
+   },
+   "doc": "school_conditions.crdc_nurse_pct",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 96.1,
+   "tol": {
+    "abs": 0.051
+   },
+   "unit": "%",
+   "published": 96.1,
+   "ok": true,
+   "says": {
+    "en": "In 2021-22, 811 of the 844 public schools of Puerto Rico that report this item to the Civil Rights Data Collection are schools with a nurse: 96.1%. The collection gives the counts; the share is worked out from them.",
+    "es": "En 2021-22, 811 de las 844 escuelas públicas de Puerto Rico que informan este dato a la Civil Rights Data Collection son escuelas con enfermera: 96.1%. La colección da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Office for Civil Rights, Civil Rights Data Collection 2021-22, public-use files (SCH/School Support.csv, SCH/Enrollment.csv), with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2021-22-crdc-data.zip",
+    "where": {
+     "en": "schools with a nurse (SCH_FTESERVICES_NUR above 0), of schools reporting SCH_FTESERVICES_NUR",
+     "es": "escuelas con enfermera (SCH_FTESERVICES_NUR mayor que 0), de las que informan SCH_FTESERVICES_NUR"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_nurse_pct_72113_2021",
+   "topic": "education",
+   "label": {
+    "en": "Schools with a nurse (%)",
+    "es": "Escuelas con enfermero (%)"
+   },
+   "doc": "school_conditions.crdc_nurse_pct",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 100,
+   "tol": {
+    "abs": 0.051
+   },
+   "unit": "%",
+   "published": 100,
+   "ok": true,
+   "says": {
+    "en": "In 2021-22, 39 of the 39 public schools of Ponce that report this item to the Civil Rights Data Collection are schools with a nurse: 100.0%. The collection gives the counts; the share is worked out from them.",
+    "es": "En 2021-22, 39 de las 39 escuelas públicas de Ponce que informan este dato a la Civil Rights Data Collection son escuelas con enfermera: 100.0%. La colección da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Office for Civil Rights, Civil Rights Data Collection 2021-22, public-use files (SCH/School Support.csv, SCH/Enrollment.csv), with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2021-22-crdc-data.zip",
+    "where": {
+     "en": "schools with a nurse (SCH_FTESERVICES_NUR above 0), of schools reporting SCH_FTESERVICES_NUR",
+     "es": "escuelas con enfermera (SCH_FTESERVICES_NUR mayor que 0), de las que informan SCH_FTESERVICES_NUR"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_no_counselor_pct_72_2021",
+   "topic": "education",
+   "label": {
+    "en": "Schools with no school counselor (%)",
+    "es": "Escuelas sin consejero escolar (%)"
+   },
+   "doc": "school_conditions.crdc_no_counselor_pct",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 51.5,
+   "tol": {
+    "abs": 0.051
+   },
+   "unit": "%",
+   "published": 51.5,
+   "ok": true,
+   "says": {
+    "en": "In 2021-22, 435 of the 844 public schools of Puerto Rico that report this item to the Civil Rights Data Collection are schools with no school counselor: 51.5%. The collection gives the counts; the share is worked out from them.",
+    "es": "En 2021-22, 435 de las 844 escuelas públicas de Puerto Rico que informan este dato a la Civil Rights Data Collection son escuelas sin consejero escolar: 51.5%. La colección da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Office for Civil Rights, Civil Rights Data Collection 2021-22, public-use files (SCH/School Support.csv, SCH/Enrollment.csv), with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2021-22-crdc-data.zip",
+    "where": {
+     "en": "schools with no school counselor (SCH_FTECOUNSELORS 0), of schools reporting SCH_FTECOUNSELORS",
+     "es": "escuelas sin consejero escolar (SCH_FTECOUNSELORS 0), de las que informan SCH_FTECOUNSELORS"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_no_counselor_pct_72097_2021",
+   "topic": "education",
+   "label": {
+    "en": "Schools with no school counselor (%)",
+    "es": "Escuelas sin consejero escolar (%)"
+   },
+   "doc": "school_conditions.crdc_no_counselor_pct",
+   "place": "Mayagüez",
+   "year": 2021,
+   "value": 46.7,
+   "tol": {
+    "abs": 0.051
+   },
+   "unit": "%",
+   "published": 46.7,
+   "ok": true,
+   "says": {
+    "en": "In 2021-22, 7 of the 15 public schools of Mayagüez that report this item to the Civil Rights Data Collection are schools with no school counselor: 46.7%. The collection gives the counts; the share is worked out from them.",
+    "es": "En 2021-22, 7 de las 15 escuelas públicas de Mayagüez que informan este dato a la Civil Rights Data Collection son escuelas sin consejero escolar: 46.7%. La colección da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Office for Civil Rights, Civil Rights Data Collection 2021-22, public-use files (SCH/School Support.csv, SCH/Enrollment.csv), with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2021-22-crdc-data.zip",
+    "where": {
+     "en": "schools with no school counselor (SCH_FTECOUNSELORS 0), of schools reporting SCH_FTECOUNSELORS",
+     "es": "escuelas sin consejero escolar (SCH_FTECOUNSELORS 0), de las que informan SCH_FTECOUNSELORS"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_absent_pct_72_2017",
+   "topic": "education",
+   "label": {
+    "en": "Students chronically absent (%)",
+    "es": "Estudiantes con ausentismo crónico (%)"
+   },
+   "doc": "school_conditions.crdc_absent_pct",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 8.9,
+   "tol": {
+    "abs": 0.051
+   },
+   "unit": "%",
+   "published": 8.9,
+   "ok": true,
+   "says": {
+    "en": "In 2017-18, the 945 public schools of Puerto Rico with both counts report 27,293 chronically absent students of 305,294 enrolled: 8.9%. The files give the counts; the share is worked out from them.",
+    "es": "En 2017-18, las 945 escuelas públicas de Puerto Rico con ambos conteos informan 27,293 estudiantes con ausentismo crónico de 305,294 matriculados: 8.9%. Los archivos dan los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Civil Rights Data Collection 2017-18, public-use files: EDFacts chronic absenteeism (ID 814 SCH - Chronic Absenteeism.csv) and CRDC enrollment, with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2017-18-crdc-data.zip",
+    "where": {
+     "en": "TOTAL_STUDENTS_REPORTED_M + _F of the chronic absenteeism file over TOT_ENR_M + TOT_ENR_F of Enrollment.csv, schools with both",
+     "es": "TOTAL_STUDENTS_REPORTED_M + _F del archivo de ausentismo crónico entre TOT_ENR_M + TOT_ENR_F de Enrollment.csv, escuelas con ambos"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "crdc_absent_pct_72127_2017",
+   "topic": "education",
+   "label": {
+    "en": "Students chronically absent (%)",
+    "es": "Estudiantes con ausentismo crónico (%)"
+   },
+   "doc": "school_conditions.crdc_absent_pct",
+   "place": "San Juan",
+   "year": 2017,
+   "value": 13.7,
+   "tol": {
+    "abs": 0.051
+   },
+   "unit": "%",
+   "published": 13.7,
+   "ok": true,
+   "says": {
+    "en": "In 2017-18, the 84 public schools of San Juan with both counts report 3,226 chronically absent students of 23,571 enrolled: 13.7%. The files give the counts; the share is worked out from them.",
+    "es": "En 2017-18, las 84 escuelas públicas de San Juan con ambos conteos informan 3,226 estudiantes con ausentismo crónico de 23,571 matriculados: 13.7%. Los archivos dan los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Department of Education, Civil Rights Data Collection 2017-18, public-use files: EDFacts chronic absenteeism (ID 814 SCH - Chronic Absenteeism.csv) and CRDC enrollment, with NCES EDGE school locations",
+    "url": "https://civilrightsdata.ed.gov/assets/ocr/docs/2017-18-crdc-data.zip",
+    "where": {
+     "en": "TOTAL_STUDENTS_REPORTED_M + _F of the chronic absenteeism file over TOT_ENR_M + TOT_ENR_F of Enrollment.csv, schools with both",
+     "es": "TOTAL_STUDENTS_REPORTED_M + _F del archivo de ausentismo crónico entre TOT_ENR_M + TOT_ENR_F de Enrollment.csv, escuelas con ambos"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "libraries_72061_2026",
+   "topic": "education",
+   "label": {
+    "en": "Public libraries (USAC E-Rate)",
+    "es": "Bibliotecas públicas (USAC E-Rate)"
+   },
+   "doc": "facilities.libraries",
+   "place": "Guaynabo",
+   "year": 2026,
+   "value": 75,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 75,
+   "ok": true,
+   "says": {
+    "en": "USAC's E-Rate entity list, read 2026-12-07, has 75 active libraries marked as public libraries with a physical address in Guaynabo.",
+    "es": "La lista de entidades de E-Rate de USAC, leída el 2026-12-07, tiene 75 bibliotecas activas marcadas como bibliotecas públicas con dirección física en Guaynabo."
+   },
+   "source": {
+    "name": "USAC open data, E-Rate Supplemental Entity Information (7i5i-83qf)",
+    "url": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf",
+    "where": {
+     "en": "entity_type Library, physical_state PR, status Active, public_library Yes, physical_city Guaynabo",
+     "es": "entity_type Library, physical_state PR, status Active, public_library Yes, physical_city Guaynabo"
+    }
+   },
+   "read": "2026-12-07"
+  },
+  {
+   "id": "libraries_72079_2026",
+   "topic": "education",
+   "label": {
+    "en": "Public libraries (USAC E-Rate)",
+    "es": "Bibliotecas públicas (USAC E-Rate)"
+   },
+   "doc": "facilities.libraries",
+   "place": "Lajas",
+   "year": 2026,
+   "value": 26,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 26,
+   "ok": true,
+   "says": {
+    "en": "USAC's E-Rate entity list, read 2026-12-07, has 26 active libraries marked as public libraries with a physical address in Lajas.",
+    "es": "La lista de entidades de E-Rate de USAC, leída el 2026-12-07, tiene 26 bibliotecas activas marcadas como bibliotecas públicas con dirección física en Lajas."
+   },
+   "source": {
+    "name": "USAC open data, E-Rate Supplemental Entity Information (7i5i-83qf)",
+    "url": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf",
+    "where": {
+     "en": "entity_type Library, physical_state PR, status Active, public_library Yes, physical_city Lajas",
+     "es": "entity_type Library, physical_state PR, status Active, public_library Yes, physical_city Lajas"
+    }
+   },
+   "read": "2026-12-07"
   }
  ]
 }
