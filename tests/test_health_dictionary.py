@@ -181,8 +181,13 @@ class HealthDictionaryRound2(unittest.TestCase):
             lu = n["last_updated_years"]
             want = f"were set between {lo} and {hi} and last updated " + (f"in {lu[0]}" if lu[0] == lu[1] else f"between {lu[0]} and {lu[1]}")
             self.assertIn(want, " ".join(self.e[f"health.hpsa_{d}_short"]["caveats"]), d)
-            c = n["correctional"]
-            self.assertIn(f"the sum of the municipal values is {round(n['shortage_total'], 1)} and, with the correctional facility designation that HRSA includes, {round(n['shortage_total'] + c['shortage'], 1)}", self.e[f"health.hpsa_{d}_short"]["method"], d)
+            c, m = n["correctional"], self.e[f"health.hpsa_{d}_short"]["method"]
+            if c["designations"]:
+                self.assertIn(f"the sum of the municipal values is {round(n['shortage_total'], 1)} and, with the correctional facility designation that HRSA includes, {round(n['shortage_total'] + c['shortage'], 1)}", m, d)
+            else:   # HRSA's file of 2026-12-07 lists no facility designation for Puerto Rico: the check stays as made on the file of 2026-10-06, and the municipal sum is the same
+                self.assertIn("lists no facility designations for Puerto Rico", m, d)
+                self.assertIn(f"Check, made on HRSA's file of 2026-10-06:", m, d)
+                self.assertIn(f"the sum of the municipal values is {round(n['shortage_total'], 1)} and", m, d)
 
     def test_no_value_says_why_and_the_facility_only_municipalities_are_counted(self):
         for d, who in (("pc", "doctors"), ("dh", "dentists"), ("mh", "psychiatrists or mental health care")):
