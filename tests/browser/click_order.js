@@ -310,6 +310,7 @@ async function run(lang, w, order) {
   await setLy(p, 'lySupRoutes', false); await setLy(p, 'lyRoutes', false);
   // a storm track shows, on a click, what pointing at it shows
   await setLy(p, 'lyStorms', true); await p.waitFor("(overlay._props.layers || []).some(l => l && l.id === 'storm-paths')", 60000);
+  await p.eval("setStorm(ST.toYear(S.st, 2017)), 1");   // the storms of one year are drawn (js/core/stormtime.js): 2017, whose tracks cross the island
   pt = await find(p, `__k.deck('storm-paths', 'd.track.map(q => [q[0], q[1]])', { land: true })`, [[-66.4, 18.2, 9], [-66.0, 18.3, 9.5]]);
   if (check(!!pt, `${L}: a storm track over land`)) { s = await clickCard(p, pt); check(s.n === 1 && s.text === pt.expect && !s.secs.length, `${L}: the storm's card, not the area's ("${short(s.text, 60)}")`); }
   await setLy(p, 'lyStorms', false);
