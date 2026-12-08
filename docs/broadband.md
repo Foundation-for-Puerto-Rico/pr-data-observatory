@@ -37,6 +37,14 @@ Check against another copy of the same data (2026-11-10): for June 2025 the buil
 Broadband Data Collection December 2025", built from the same FCC files with the same BEAD tiers, gives 1,109,321 for six months before December 2025 (0.04% apart).
 Esri's copy is not used as a source because its license is Esri's, not the public domain.
 
+## Facts from the FCC's files (decision 122)
+
+`docs/analysis/broadband-2026-11/fcc_recount.py` counts the same FCC location files with its own code, none shared with `broadband.py`, and keeps only
+counts by municipio. A tag `broadband-facts-*` runs it in GitHub Actions with the project's FCC account and keeps its output with the run. On 2026-12-08
+it agreed exactly with every published value for Puerto Rico and the 78 municipios in all four June releases; the facts in `dictionary_src/facts.json`
+come from it. The FCC's summary files by geography are not used for facts: they count housing and business units (1.65 million in Puerto Rico for June
+2026), not locations (1.18 million), so their shares differ from the map's by up to 11 points in a municipio.
+
 ## Results in the first build (2026-11-10)
 
 | As of June 30 | Locations | Served | Underserved | Unserved | Fiber |
