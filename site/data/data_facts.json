@@ -25275,6 +25275,440 @@
     }
    },
    "read": "2026-12-08"
+  },
+  {
+   "id": "bb_locations_pr_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Broadband serviceable locations (FCC)",
+    "es": "Ubicaciones con servicio de banda ancha posible (FCC)"
+   },
+   "doc": "broadband.bb_locations",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 1177315,
+   "tol": {
+    "rel": 0.01
+   },
+   "unit": "",
+   "published": 1177315,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2026: 1,177,315 broadband serviceable locations in the fixed broadband files. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 1%.",
+    "es": "Puerto Rico, 30 de junio de 2026: 1,177,315 ubicaciones donde se puede instalar banda ancha en los archivos de banda ancha fija. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 1%."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_locations_yabucoa_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Broadband serviceable locations (FCC)",
+    "es": "Ubicaciones con servicio de banda ancha posible (FCC)"
+   },
+   "doc": "broadband.bb_locations",
+   "place": "Yabucoa",
+   "year": 2026,
+   "value": 12060,
+   "tol": {
+    "rel": 0.01
+   },
+   "unit": "",
+   "published": 12060,
+   "ok": true,
+   "says": {
+    "en": "Yabucoa Municipio, June 30, 2026: 12,060 broadband serviceable locations in the fixed broadband files. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 1%.",
+    "es": "Municipio de Yabucoa, 30 de junio de 2026: 12,060 ubicaciones donde se puede instalar banda ancha en los archivos de banda ancha fija. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 1%."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "rows whose block_geoid starts 72151; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "filas cuyo block_geoid empieza con 72151; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_locations_pr_2023",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Broadband serviceable locations (FCC)",
+    "es": "Ubicaciones con servicio de banda ancha posible (FCC)"
+   },
+   "doc": "broadband.bb_locations",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 1179988,
+   "tol": {
+    "rel": 0.01
+   },
+   "unit": "",
+   "published": 1179988,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2023: 1,179,988 broadband serviceable locations in the fixed broadband files. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 1%.",
+    "es": "Puerto Rico, 30 de junio de 2023: 1,179,988 ubicaciones donde se puede instalar banda ancha en los archivos de banda ancha fija. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 1%."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2023-06-30 (version J23_24dec2025)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_served_pct_pr_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations served at 100/20 Mbps or more (FCC, %)",
+    "es": "Ubicaciones servidas a 100/20 Mbps o más (FCC, %)"
+   },
+   "doc": "broadband.bb_served_pct",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 95.4,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 95.4,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2026: 95.4% locations served at 100/20 Mbps or more over a reliable low-latency technology. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Puerto Rico, 30 de junio de 2026: 95.4% ubicaciones servidas a 100/20 Mbps o más con una tecnología confiable de baja latencia. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_served_pct_yabucoa_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations served at 100/20 Mbps or more (FCC, %)",
+    "es": "Ubicaciones servidas a 100/20 Mbps o más (FCC, %)"
+   },
+   "doc": "broadband.bb_served_pct",
+   "place": "Yabucoa",
+   "year": 2026,
+   "value": 63.4,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 63.4,
+   "ok": true,
+   "says": {
+    "en": "Yabucoa Municipio, June 30, 2026: 63.4% locations served at 100/20 Mbps or more over a reliable low-latency technology. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Municipio de Yabucoa, 30 de junio de 2026: 63.4% ubicaciones servidas a 100/20 Mbps o más con una tecnología confiable de baja latencia. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "rows whose block_geoid starts 72151; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "filas cuyo block_geoid empieza con 72151; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_served_pct_pr_2023",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations served at 100/20 Mbps or more (FCC, %)",
+    "es": "Ubicaciones servidas a 100/20 Mbps o más (FCC, %)"
+   },
+   "doc": "broadband.bb_served_pct",
+   "place": "Puerto Rico",
+   "year": 2023,
+   "value": 91.1,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 91.1,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2023: 91.1% locations served at 100/20 Mbps or more over a reliable low-latency technology. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Puerto Rico, 30 de junio de 2023: 91.1% ubicaciones servidas a 100/20 Mbps o más con una tecnología confiable de baja latencia. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2023-06-30 (version J23_24dec2025)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_underserved_pct_pr_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations underserved, 25/3 to 100/20 Mbps (FCC, %)",
+    "es": "Ubicaciones subatendidas, de 25/3 a 100/20 Mbps (FCC, %)"
+   },
+   "doc": "broadband.bb_underserved_pct",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 1.2,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 1.2,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2026: 1.2% locations underserved, 25/3 to 100/20 Mbps. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Puerto Rico, 30 de junio de 2026: 1.2% ubicaciones subatendidas, de 25/3 a 100/20 Mbps. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_underserved_pct_yabucoa_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations underserved, 25/3 to 100/20 Mbps (FCC, %)",
+    "es": "Ubicaciones subatendidas, de 25/3 a 100/20 Mbps (FCC, %)"
+   },
+   "doc": "broadband.bb_underserved_pct",
+   "place": "Yabucoa",
+   "year": 2026,
+   "value": 14.2,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 14.2,
+   "ok": true,
+   "says": {
+    "en": "Yabucoa Municipio, June 30, 2026: 14.2% locations underserved, 25/3 to 100/20 Mbps. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Municipio de Yabucoa, 30 de junio de 2026: 14.2% ubicaciones subatendidas, de 25/3 a 100/20 Mbps. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "rows whose block_geoid starts 72151; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "filas cuyo block_geoid empieza con 72151; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_unserved_pct_pr_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations unserved, below 25/3 Mbps (FCC, %)",
+    "es": "Ubicaciones sin servicio, menos de 25/3 Mbps (FCC, %)"
+   },
+   "doc": "broadband.bb_unserved_pct",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 3.4,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 3.4,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2026: 3.4% locations unserved, below 25/3 Mbps. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Puerto Rico, 30 de junio de 2026: 3.4% ubicaciones sin servicio, menos de 25/3 Mbps. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_unserved_pct_yabucoa_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations unserved, below 25/3 Mbps (FCC, %)",
+    "es": "Ubicaciones sin servicio, menos de 25/3 Mbps (FCC, %)"
+   },
+   "doc": "broadband.bb_unserved_pct",
+   "place": "Yabucoa",
+   "year": 2026,
+   "value": 22.4,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 22.4,
+   "ok": true,
+   "says": {
+    "en": "Yabucoa Municipio, June 30, 2026: 22.4% locations unserved, below 25/3 Mbps. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Municipio de Yabucoa, 30 de junio de 2026: 22.4% ubicaciones sin servicio, menos de 25/3 Mbps. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "rows whose block_geoid starts 72151; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "filas cuyo block_geoid empieza con 72151; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_below100_n_pr_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations below 100/20 Mbps, underserved or unserved (FCC)",
+    "es": "Ubicaciones por debajo de 100/20 Mbps, subatendidas o sin servicio (FCC)"
+   },
+   "doc": "broadband.bb_below100_n",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 54180,
+   "tol": {
+    "rel": 0.01
+   },
+   "unit": "",
+   "published": 54180,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2026: 54,180 locations below 100/20 Mbps (underserved plus unserved). Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 1%.",
+    "es": "Puerto Rico, 30 de junio de 2026: 54,180 ubicaciones por debajo de 100/20 Mbps (subatendidas más sin servicio). Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 1%."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_below100_n_yabucoa_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations below 100/20 Mbps, underserved or unserved (FCC)",
+    "es": "Ubicaciones por debajo de 100/20 Mbps, subatendidas o sin servicio (FCC)"
+   },
+   "doc": "broadband.bb_below100_n",
+   "place": "Yabucoa",
+   "year": 2026,
+   "value": 4408,
+   "tol": {
+    "rel": 0.01
+   },
+   "unit": "",
+   "published": 4408,
+   "ok": true,
+   "says": {
+    "en": "Yabucoa Municipio, June 30, 2026: 4,408 locations below 100/20 Mbps (underserved plus unserved). Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 1%.",
+    "es": "Municipio de Yabucoa, 30 de junio de 2026: 4,408 ubicaciones por debajo de 100/20 Mbps (subatendidas más sin servicio). Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 1%."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "rows whose block_geoid starts 72151; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "filas cuyo block_geoid empieza con 72151; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_fiber_pct_pr_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations where fiber is available (FCC, %)",
+    "es": "Ubicaciones con fibra disponible (FCC, %)"
+   },
+   "doc": "broadband.bb_fiber_pct",
+   "place": "Puerto Rico",
+   "year": 2026,
+   "value": 70.6,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 70.6,
+   "ok": true,
+   "says": {
+    "en": "Puerto Rico, June 30, 2026: 70.6% locations where fiber to the premises is available. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Puerto Rico, 30 de junio de 2026: 70.6% ubicaciones donde hay fibra hasta el local. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "all rows; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "todas las filas; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
+  },
+  {
+   "id": "bb_fiber_pct_yabucoa_2026",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Locations where fiber is available (FCC, %)",
+    "es": "Ubicaciones con fibra disponible (FCC, %)"
+   },
+   "doc": "broadband.bb_fiber_pct",
+   "place": "Yabucoa",
+   "year": 2026,
+   "value": 15.8,
+   "tol": {
+    "abs": 0.5
+   },
+   "unit": "%",
+   "published": 15.8,
+   "ok": true,
+   "says": {
+    "en": "Yabucoa Municipio, June 30, 2026: 15.8% locations where fiber to the premises is available. Counted from the FCC's Puerto Rico location files, apart from the build; the FCC republishes a release as challenges settle, so the fact allows 0.5 points.",
+    "es": "Municipio de Yabucoa, 30 de junio de 2026: 15.8% ubicaciones donde hay fibra hasta el local. Contado de los archivos de ubicaciones de Puerto Rico de la FCC, aparte de la construcción; la FCC vuelve a publicar una entrega según se resuelven las impugnaciones, así que el dato admite 0.5 puntos."
+   },
+   "source": {
+    "name": "FCC, Broadband Data Collection, fixed broadband availability, Puerto Rico state location files, release as of 2026-06-30 (version J26_24nov2026)",
+    "url": "https://broadbandmap.fcc.gov/data-download",
+    "where": {
+     "en": "rows whose block_geoid starts 72151; one location per location_id (docs/analysis/broadband-2026-11/fcc_recount.py)",
+     "es": "filas cuyo block_geoid empieza con 72151; una ubicación por location_id (docs/analysis/broadband-2026-11/fcc_recount.py)"
+    }
+   },
+   "read": "2026-12-08"
   }
  ]
 }
