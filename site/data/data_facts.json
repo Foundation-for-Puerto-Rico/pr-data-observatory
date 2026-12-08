@@ -8327,24 +8327,24 @@
    "doc": "nonprofits.npo_all",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 2607,
+   "value": 2625,
    "tol": null,
    "unit": "",
-   "published": 2607,
+   "published": 2625,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, tax-exempt organizations, IRS file of November 9, 2026: 2,607. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones exentas, archivo del IRS del 9 de noviembre de 2026: 2,607. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, tax-exempt organizations, IRS file of December 7, 2026: 2,625. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones exentas, archivo del IRS del 7 de diciembre de 2026: 2,625. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR)",
      "es": "todas las filas (STATE PR)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_all_ponce_2026",
@@ -8362,18 +8362,18 @@
    "published": 133,
    "ok": true,
    "says": {
-    "en": "Ponce, tax-exempt organizations, IRS file of November 9, 2026: 133 (104 whose CITY is Ponce, 29 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Ponce, organizaciones exentas, archivo del IRS del 9 de noviembre de 2026: 133 (104 cuya ciudad (CITY) es Ponce, 29 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Ponce, tax-exempt organizations, IRS file of December 7, 2026: 133 (104 whose CITY is Ponce, 29 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Ponce, organizaciones exentas, archivo del IRS del 7 de diciembre de 2026: 133 (104 cuya ciudad (CITY) es Ponce, 29 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_501c3_pr_2026",
@@ -8385,24 +8385,24 @@
    "doc": "nonprofits.npo_501c3",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 2447,
+   "value": 2465,
    "tol": null,
    "unit": "",
-   "published": 2447,
+   "published": 2465,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, 501(c)(3) organizations (SUBSECTION 03), IRS file of November 9, 2026: 2,447. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones 501(c)(3) (SUBSECTION 03), archivo del IRS del 9 de noviembre de 2026: 2,447. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, 501(c)(3) organizations (SUBSECTION 03), IRS file of December 7, 2026: 2,465. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones 501(c)(3) (SUBSECTION 03), archivo del IRS del 7 de diciembre de 2026: 2,465. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_501c3_mayaguez_2026",
@@ -8414,24 +8414,24 @@
    "doc": "nonprofits.npo_501c3",
    "place": "Mayagüez",
    "year": 2026,
-   "value": 65,
+   "value": 66,
    "tol": null,
    "unit": "",
-   "published": 65,
+   "published": 66,
    "ok": true,
    "says": {
-    "en": "Mayagüez, 501(c)(3) organizations (SUBSECTION 03), IRS file of November 9, 2026: 65 (65 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Mayagüez, organizaciones 501(c)(3) (SUBSECTION 03), archivo del IRS del 9 de noviembre de 2026: 65 (65 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Mayagüez, 501(c)(3) organizations (SUBSECTION 03), IRS file of December 7, 2026: 65 (65 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Mayagüez, organizaciones 501(c)(3) (SUBSECTION 03), archivo del IRS del 7 de diciembre de 2026: 65 (65 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_arts_pr_2026",
@@ -8443,24 +8443,24 @@
    "doc": "nonprofits.npo_arts",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 237,
+   "value": 236,
    "tol": null,
    "unit": "",
-   "published": 237,
+   "published": 236,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with A, IRS file of November 9, 2026: 237. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con A, archivo del IRS del 9 de noviembre de 2026: 237. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with A, IRS file of December 7, 2026: 236. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con A, archivo del IRS del 7 de diciembre de 2026: 236. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_arts_caguas_2026",
@@ -8478,18 +8478,18 @@
    "published": 6,
    "ok": true,
    "says": {
-    "en": "Caguas, organizations whose NTEE code starts with A, IRS file of November 9, 2026: 6 (6 whose CITY is Caguas, 0 whose ZIP code has most of its land in Caguas). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Caguas, organizaciones cuyo código NTEE empieza con A, archivo del IRS del 9 de noviembre de 2026: 6 (6 cuya ciudad (CITY) es Caguas, 0 cuyo código postal tiene la mayor parte de su tierra en Caguas). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Caguas, organizations whose NTEE code starts with A, IRS file of December 7, 2026: 6 (6 whose CITY is Caguas, 0 whose ZIP code has most of its land in Caguas). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Caguas, organizaciones cuyo código NTEE empieza con A, archivo del IRS del 7 de diciembre de 2026: 6 (6 cuya ciudad (CITY) es Caguas, 0 cuyo código postal tiene la mayor parte de su tierra en Caguas). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_education_pr_2026",
@@ -8501,24 +8501,24 @@
    "doc": "nonprofits.npo_education",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 315,
+   "value": 318,
    "tol": null,
    "unit": "",
-   "published": 315,
+   "published": 318,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with B, IRS file of November 9, 2026: 315. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con B, archivo del IRS del 9 de noviembre de 2026: 315. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with B, IRS file of December 7, 2026: 318. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con B, archivo del IRS del 7 de diciembre de 2026: 318. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_education_arecibo_2026",
@@ -8536,18 +8536,18 @@
    "published": 7,
    "ok": true,
    "says": {
-    "en": "Arecibo, organizations whose NTEE code starts with B, IRS file of November 9, 2026: 7 (3 whose CITY is Arecibo, 4 whose ZIP code has most of its land in Arecibo). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Arecibo, organizaciones cuyo código NTEE empieza con B, archivo del IRS del 9 de noviembre de 2026: 7 (3 cuya ciudad (CITY) es Arecibo, 4 cuyo código postal tiene la mayor parte de su tierra en Arecibo). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Arecibo, organizations whose NTEE code starts with B, IRS file of December 7, 2026: 7 (3 whose CITY is Arecibo, 4 whose ZIP code has most of its land in Arecibo). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Arecibo, organizaciones cuyo código NTEE empieza con B, archivo del IRS del 7 de diciembre de 2026: 7 (3 cuya ciudad (CITY) es Arecibo, 4 cuyo código postal tiene la mayor parte de su tierra en Arecibo). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_environment_pr_2026",
@@ -8559,24 +8559,24 @@
    "doc": "nonprofits.npo_environment",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 176,
+   "value": 178,
    "tol": null,
    "unit": "",
-   "published": 176,
+   "published": 178,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with C or D, IRS file of November 9, 2026: 176. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con C o D, archivo del IRS del 9 de noviembre de 2026: 176. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with C or D, IRS file of December 7, 2026: 178. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con C o D, archivo del IRS del 7 de diciembre de 2026: 178. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_environment_culebra_2026",
@@ -8594,18 +8594,18 @@
    "published": 2,
    "ok": true,
    "says": {
-    "en": "Culebra, organizations whose NTEE code starts with C or D, IRS file of November 9, 2026: 2 (2 whose CITY is Culebra, 0 whose ZIP code has most of its land in Culebra). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Culebra, organizaciones cuyo código NTEE empieza con C o D, archivo del IRS del 9 de noviembre de 2026: 2 (2 cuya ciudad (CITY) es Culebra, 0 cuyo código postal tiene la mayor parte de su tierra en Culebra). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Culebra, organizations whose NTEE code starts with C or D, IRS file of December 7, 2026: 2 (2 whose CITY is Culebra, 0 whose ZIP code has most of its land in Culebra). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Culebra, organizaciones cuyo código NTEE empieza con C o D, archivo del IRS del 7 de diciembre de 2026: 2 (2 cuya ciudad (CITY) es Culebra, 0 cuyo código postal tiene la mayor parte de su tierra en Culebra). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_health_pr_2026",
@@ -8617,24 +8617,24 @@
    "doc": "nonprofits.npo_health",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 198,
+   "value": 199,
    "tol": null,
    "unit": "",
-   "published": 198,
+   "published": 199,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with E, F, G or H, IRS file of November 9, 2026: 198. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con E, F, G o H, archivo del IRS del 9 de noviembre de 2026: 198. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with E, F, G or H, IRS file of December 7, 2026: 199. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con E, F, G o H, archivo del IRS del 7 de diciembre de 2026: 199. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_health_ponce_2026",
@@ -8652,18 +8652,18 @@
    "published": 16,
    "ok": true,
    "says": {
-    "en": "Ponce, organizations whose NTEE code starts with E, F, G or H, IRS file of November 9, 2026: 16 (11 whose CITY is Ponce, 5 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Ponce, organizaciones cuyo código NTEE empieza con E, F, G o H, archivo del IRS del 9 de noviembre de 2026: 16 (11 cuya ciudad (CITY) es Ponce, 5 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Ponce, organizations whose NTEE code starts with E, F, G or H, IRS file of December 7, 2026: 16 (11 whose CITY is Ponce, 5 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Ponce, organizaciones cuyo código NTEE empieza con E, F, G o H, archivo del IRS del 7 de diciembre de 2026: 16 (11 cuya ciudad (CITY) es Ponce, 5 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_human_pr_2026",
@@ -8675,24 +8675,24 @@
    "doc": "nonprofits.npo_human",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 611,
+   "value": 617,
    "tol": null,
    "unit": "",
-   "published": 611,
+   "published": 617,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with I to P, IRS file of November 9, 2026: 611. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con I a P, archivo del IRS del 9 de noviembre de 2026: 611. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with I to P, IRS file of December 7, 2026: 617. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con I a P, archivo del IRS del 7 de diciembre de 2026: 617. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_human_mayaguez_2026",
@@ -8710,18 +8710,18 @@
    "published": 18,
    "ok": true,
    "says": {
-    "en": "Mayagüez, organizations whose NTEE code starts with I to P, IRS file of November 9, 2026: 18 (18 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Mayagüez, organizaciones cuyo código NTEE empieza con I a P, archivo del IRS del 9 de noviembre de 2026: 18 (18 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Mayagüez, organizations whose NTEE code starts with I to P, IRS file of December 7, 2026: 18 (18 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Mayagüez, organizaciones cuyo código NTEE empieza con I a P, archivo del IRS del 7 de diciembre de 2026: 18 (18 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_international_pr_2026",
@@ -8739,18 +8739,18 @@
    "published": 21,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with Q, IRS file of November 9, 2026: 21. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Q, archivo del IRS del 9 de noviembre de 2026: 21. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with Q, IRS file of December 7, 2026: 21. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Q, archivo del IRS del 7 de diciembre de 2026: 21. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_international_caguas_2026",
@@ -8768,18 +8768,18 @@
    "published": 2,
    "ok": true,
    "says": {
-    "en": "Caguas, organizations whose NTEE code starts with Q, IRS file of November 9, 2026: 2 (2 whose CITY is Caguas, 0 whose ZIP code has most of its land in Caguas). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Caguas, organizaciones cuyo código NTEE empieza con Q, archivo del IRS del 9 de noviembre de 2026: 2 (2 cuya ciudad (CITY) es Caguas, 0 cuyo código postal tiene la mayor parte de su tierra en Caguas). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Caguas, organizations whose NTEE code starts with Q, IRS file of December 7, 2026: 2 (2 whose CITY is Caguas, 0 whose ZIP code has most of its land in Caguas). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Caguas, organizaciones cuyo código NTEE empieza con Q, archivo del IRS del 7 de diciembre de 2026: 2 (2 cuya ciudad (CITY) es Caguas, 0 cuyo código postal tiene la mayor parte de su tierra en Caguas). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_public_pr_2026",
@@ -8791,24 +8791,24 @@
    "doc": "nonprofits.npo_public",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 325,
+   "value": 329,
    "tol": null,
    "unit": "",
-   "published": 325,
+   "published": 329,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with R to W, IRS file of November 9, 2026: 325. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con R a W, archivo del IRS del 9 de noviembre de 2026: 325. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with R to W, IRS file of December 7, 2026: 329. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con R a W, archivo del IRS del 7 de diciembre de 2026: 329. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_public_arecibo_2026",
@@ -8826,18 +8826,18 @@
    "published": 7,
    "ok": true,
    "says": {
-    "en": "Arecibo, organizations whose NTEE code starts with R to W, IRS file of November 9, 2026: 7 (6 whose CITY is Arecibo, 1 whose ZIP code has most of its land in Arecibo). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Arecibo, organizaciones cuyo código NTEE empieza con R a W, archivo del IRS del 9 de noviembre de 2026: 7 (6 cuya ciudad (CITY) es Arecibo, 1 cuyo código postal tiene la mayor parte de su tierra en Arecibo). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Arecibo, organizations whose NTEE code starts with R to W, IRS file of December 7, 2026: 7 (6 whose CITY is Arecibo, 1 whose ZIP code has most of its land in Arecibo). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Arecibo, organizaciones cuyo código NTEE empieza con R a W, archivo del IRS del 7 de diciembre de 2026: 7 (6 cuya ciudad (CITY) es Arecibo, 1 cuyo código postal tiene la mayor parte de su tierra en Arecibo). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_religion_pr_2026",
@@ -8849,24 +8849,24 @@
    "doc": "nonprofits.npo_religion",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 213,
+   "value": 216,
    "tol": null,
    "unit": "",
-   "published": 213,
+   "published": 216,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with X, IRS file of November 9, 2026: 213. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con X, archivo del IRS del 9 de noviembre de 2026: 213. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with X, IRS file of December 7, 2026: 216. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con X, archivo del IRS del 7 de diciembre de 2026: 216. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_religion_ponce_2026",
@@ -8884,18 +8884,18 @@
    "published": 7,
    "ok": true,
    "says": {
-    "en": "Ponce, organizations whose NTEE code starts with X, IRS file of November 9, 2026: 7 (6 whose CITY is Ponce, 1 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Ponce, organizaciones cuyo código NTEE empieza con X, archivo del IRS del 9 de noviembre de 2026: 7 (6 cuya ciudad (CITY) es Ponce, 1 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Ponce, organizations whose NTEE code starts with X, IRS file of December 7, 2026: 7 (6 whose CITY is Ponce, 1 whose ZIP code has most of its land in Ponce). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Ponce, organizaciones cuyo código NTEE empieza con X, archivo del IRS del 7 de diciembre de 2026: 7 (6 cuya ciudad (CITY) es Ponce, 1 cuyo código postal tiene la mayor parte de su tierra en Ponce). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_mutual_pr_2026",
@@ -8913,18 +8913,18 @@
    "published": 6,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with Y, IRS file of November 9, 2026: 6. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Y, archivo del IRS del 9 de noviembre de 2026: 6. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with Y, IRS file of December 7, 2026: 6. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Y, archivo del IRS del 7 de diciembre de 2026: 6. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_mutual_bayamon_2026",
@@ -8942,18 +8942,18 @@
    "published": 0,
    "ok": true,
    "says": {
-    "en": "Bayamón, organizations whose NTEE code starts with Y, IRS file of November 9, 2026: 0 (0 whose CITY is Bayamón, 0 whose ZIP code has most of its land in Bayamón). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Bayamón, organizaciones cuyo código NTEE empieza con Y, archivo del IRS del 9 de noviembre de 2026: 0 (0 cuya ciudad (CITY) es Bayamón, 0 cuyo código postal tiene la mayor parte de su tierra en Bayamón). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Bayamón, organizations whose NTEE code starts with Y, IRS file of December 7, 2026: 0 (0 whose CITY is Bayamón, 0 whose ZIP code has most of its land in Bayamón). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Bayamón, organizaciones cuyo código NTEE empieza con Y, archivo del IRS del 7 de diciembre de 2026: 0 (0 cuya ciudad (CITY) es Bayamón, 0 cuyo código postal tiene la mayor parte de su tierra en Bayamón). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_unclassified_pr_2026",
@@ -8971,18 +8971,18 @@
    "published": 505,
    "ok": true,
    "says": {
-    "en": "Puerto Rico, organizations whose NTEE code starts with Z or that have none, IRS file of November 9, 2026: 505. The file lists each organization; the count is made from it.",
-    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 9 de noviembre de 2026: 505. El archivo lista cada organización; el conteo se hace de él."
+    "en": "Puerto Rico, organizations whose NTEE code starts with Z or that have none, IRS file of December 7, 2026: 505. The file lists each organization; the count is made from it.",
+    "es": "Puerto Rico, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 7 de diciembre de 2026: 505. El archivo lista cada organización; el conteo se hace de él."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "every row (STATE PR), columns SUBSECTION and NTEE_CD",
      "es": "todas las filas (STATE PR), columnas SUBSECTION y NTEE_CD"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "npo_unclassified_mayaguez_2026",
@@ -9000,18 +9000,18 @@
    "published": 17,
    "ok": true,
    "says": {
-    "en": "Mayagüez, organizations whose NTEE code starts with Z or that have none, IRS file of November 9, 2026: 17 (17 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.",
-    "es": "Mayagüez, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 9 de noviembre de 2026: 17 (17 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
+    "en": "Mayagüez, organizations whose NTEE code starts with Z or that have none, IRS file of December 7, 2026: 17 (17 whose CITY is Mayagüez, 0 whose ZIP code has most of its land in Mayagüez). The file lists each organization's address; the count is made from it by the map's rule.",
+    "es": "Mayagüez, organizaciones cuyo código NTEE empieza con Z o que no tienen, archivo del IRS del 7 de diciembre de 2026: 17 (17 cuya ciudad (CITY) es Mayagüez, 0 cuyo código postal tiene la mayor parte de su tierra en Mayagüez). El archivo da la dirección de cada organización; el conteo se hace de él con la regla del mapa."
    },
    "source": {
-    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-11-09, and US Census Bureau, 2020 ZCTA to county relationship file",
+    "name": "IRS, Exempt Organizations Business Master File Extract, Puerto Rico file of 2026-12-07, and US Census Bureau, 2020 ZCTA to county relationship file",
     "url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv",
     "where": {
      "en": "columns CITY, ZIP, SUBSECTION and NTEE_CD; for a ZIP code, the county with the largest AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)",
      "es": "columnas CITY, ZIP, SUBSECTION y NTEE_CD; para un código postal, el condado con el mayor AREALAND_PART (https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt)"
     }
    },
-   "read": "2026-12-05"
+   "read": "2026-12-08"
   },
   {
    "id": "fed_contracts_pr_2021",
@@ -21440,7 +21440,7 @@
     "rel": 0.1
    },
    "unit": "",
-   "published": 117,
+   "published": 121,
    "ok": true,
    "says": {
     "en": "EPA ECHO, read 2026-12-08: 121 individual permits whose current status is a violation in Puerto Rico.",
@@ -21905,7 +21905,7 @@
     "rel": 0.1
    },
    "unit": "",
-   "published": 595,
+   "published": 597,
    "ok": true,
    "says": {
     "en": "EPA ECHO, read 2026-12-08: 597 active regulated facilities inspected in the last five years in Puerto Rico.",

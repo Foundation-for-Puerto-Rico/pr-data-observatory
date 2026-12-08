@@ -158,3 +158,12 @@ body.series-open .maplibregl-ctrl-bottom-left, body.series-open .maplibregl-ctrl
   body.series-open .maplibregl-ctrl-bottom-left, body.series-open .maplibregl-ctrl-bottom-right { bottom: 356px; }
 }
 .pop-report { margin: 8px 0 0; font-size: 12px; }
+
+/* The storms and their time (2026-12-04, js/core/stormtime.js): the period the storm tracks are of, above the time bar while the bar is on another clock or
+   the period has no storm; the bar's slider is off while a range of years is chosen (the label says the range). */
+.storm-badge { position: absolute; left: 50%; transform: translateX(-50%); bottom: 132px; z-index: 5; max-width: min(92vw, 560px); padding: 7px 14px; border-radius: 16px; background: rgba(255,255,255,.97); color: #173B4D; font-size: 13px; font-weight: 500; line-height: 1.35; text-align: center; box-shadow: 0 1px 6px rgba(0,0,0,.18); pointer-events: none; }
+.storm-badge[hidden] { display: none; }
+.timebar input[type=range]:disabled { opacity: .35; }
+#stormNote:empty { display: none; }
+.storm[aria-current="true"] { background: var(--tint-blue-bg); }
+@media (max-width: 860px) { .storm-badge { bottom: 150px; font-size: 12px; } }
