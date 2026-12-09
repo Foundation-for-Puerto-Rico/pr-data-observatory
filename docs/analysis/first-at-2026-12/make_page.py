@@ -197,7 +197,7 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t("Knowledge Area · Where each municipio stands out", "Área de conocimiento · Dónde se destaca cada municipio")}</title>
+<title>{t("Knowledge Area · Where each municipio stands out", "Área de conocimiento · En qué se destaca cada municipio")}</title>
 <meta name="description" content="{t("For each of Puerto Rico's 78 municipios, a measure where it ranks first, or its best place, from the Observatory's municipio data.", "Para cada uno de los 78 municipios de Puerto Rico, una medida en la que ocupa el primer lugar, o su mejor lugar, de los datos por municipio del Observatorio.")}">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
@@ -216,7 +216,7 @@ def build():
 <a class="skip" href="#now">{t("Skip to the content", "Ir al contenido")}</a>
 <header class="topbar">
   <a class="logo" href="index.html" title="{t("PR Data Observatory home", "Inicio del Observatorio de Datos de PR")}"><img src="img/fpr-logo.png" alt="{t("Foundation for Puerto Rico. PR Data Observatory home", "Foundation for Puerto Rico. Inicio del Observatorio de Datos de PR")}"></a>
-  <div class="brand" data-gloss="off"><b>{t("Knowledge Area · Where each municipio stands out", "Área de conocimiento · Dónde se destaca cada municipio")}</b><span>{t("A first place or a best place for each of the 78 municipios", "Un primer lugar o un mejor lugar para cada uno de los 78 municipios")}</span></div>
+  <div class="brand" data-gloss="off"><b>{t("Knowledge Area · Where each municipio stands out", "Área de conocimiento · En qué se destaca cada municipio")}</b><span>{t("A first place or a best place for each of the 78 municipios", "Un primer lugar o un mejor lugar para cada uno de los 78 municipios")}</span></div>
   <div class="spacer"></div>
   <nav class="views" aria-label="{t("Views", "Vistas")}">
     <a class="btn" href="index.html" title="{t("Map: every layer and tool, in 2D or 3D", "Mapa: todas las capas y herramientas, en 2D o 3D")}"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">{t("Map", "Mapa")}</span></a>
@@ -240,7 +240,7 @@ def build():
 
   <section class="hero" id="now">
     <div class="eyebrow">{t("Knowledge Area · Communities", "Área de conocimiento · Comunidades")}</div>
-    <h1>{t("Where each municipio stands out", "Dónde se destaca cada municipio")}</h1>
+    <h1>{t("Where each municipio stands out", "En qué se destaca cada municipio")}</h1>
     <p class="lede">{t(f"{firsts} of the {n} municipios rank first in Puerto Rico on at least one of {len(table)} measures, each a different one. The other {n - firsts} hold their best place on a measure no other municipio was given: {ordinal(rest[0])} to {ordinal(rest[-1])}.", f"{firsts} de los {n} municipios ocupan el primer lugar de Puerto Rico en al menos una de {len(table)} medidas, cada uno en una distinta. Los otros {n - firsts} tienen su mejor lugar en una medida que no se le dio a otro municipio: del {rest[0]}.º al {rest[-1]}.º.")}</p>
   </section>
 
@@ -277,7 +277,7 @@ def build():
     <div class="note"><b>{t("Municipio data.", "Datos por municipio.")}</b> {t(src_en + ".", src_es + ".")}</div>
     <div class="note"><b>{t("Outlines and land area.", "Contornos y extensión de tierra.")}</b> {t("US Census Bureau, TIGER/Line municipio boundaries (municipios.geojson), public domain.", "Negociado del Censo de EE. UU., límites municipales de TIGER/Line (municipios.geojson), dominio público.")}</div>
     <div class="note"><b>{t("Inspiration.", "Inspiración.")}</b> {t("Information is Beautiful, Because Every Country Is the Best at Something (informationisbeautiful.net). The idea only: no artwork, data or text is reused.", "Information is Beautiful, Because Every Country Is the Best at Something (informationisbeautiful.net). Solo la idea: no se reusa ningún arte, dato ni texto.")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Where each municipio stands out, PR Data Observatory, 2026. Data: the sources above, as published on the Observatory's municipio layers.", "Foundation for Puerto Rico, Área de conocimiento: Dónde se destaca cada municipio, Observatorio de Datos de PR, 2026. Datos: las fuentes de arriba, según se publican en las capas por municipio del Observatorio.")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Where each municipio stands out, PR Data Observatory, 2026. Data: the sources above, as published on the Observatory's municipio layers.", "Foundation for Puerto Rico, Área de conocimiento: En qué se destaca cada municipio, Observatorio de Datos de PR, 2026. Datos: las fuentes de arriba, según se publican en las capas por municipio del Observatorio.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
