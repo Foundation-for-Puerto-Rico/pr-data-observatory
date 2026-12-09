@@ -118,6 +118,7 @@ import providers
 import heart_stroke
 import deaths_cause
 import turnout
+import legislative_districts
 import small_area
 import registry
 import budget
@@ -767,6 +768,7 @@ def main():
     degrees.build()   # degrees awarded by level and field, IPEDS (docs/degrees.md)
     school_conditions.build()   # school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
     proficiency.build()   # META-PR results by municipio, EDFacts (docs/proficiency.md)
+    legislative_districts.build()   # the 40 representative and 8 senatorial districts, their legislators, municipios, barrios and residents (Census TIGER/Line 2024, the House and the Senate; from cache/legdist; docs/legislative-districts.md)
     turnout.build()   # election turnout by municipio, general elections of 2016 to 2024, Comisión Estatal de Elecciones (from cache/turnout; docs/turnout.md)
     deaths_cause.build()   # deaths by cause by municipio, 2017-2021, counted from the death records (from cache/deaths/counts.json; docs/deaths-by-cause.md)
     heart_stroke.build()   # deaths from heart disease and stroke by municipio, CDC's 3-year rates (from cache/heart_stroke; docs/heart-stroke-deaths.md)

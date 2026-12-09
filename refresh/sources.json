@@ -614,6 +614,15 @@
    ],
    "where": "local",
    "why": "A new year changes the page's headline figures, which a person reads before they are published."
+  },
+  "legislative_districts": {
+   "how": "python legislative_districts.py --refresh (three Census Bureau shapefiles, a few MB, the House's list of representatives and the Senate's list and pages of senators; no key)",
+   "runs": [],
+   "files": [
+    "legislative_districts.geojson"
+   ],
+   "where": "local",
+   "why": "The legislators' names, e-mail and telephone change when a seat changes; a person reads the differences the build lists before they are published."
   }
  },
  "sources": [
@@ -2581,6 +2590,18 @@
   {
    "id": "cee_results",
    "why": "The general canvass of an election does not change once it is certified. The next general election is in November 2028: add its canvass to EVENTS in turnout.py and run python turnout.py --refresh."
+  },
+  {
+   "id": "census_tiger_sld",
+   "why": "Puerto Rico's legislative districts change only after a decennial census (the plan of 2022, after the 2020 Census). After the 2030 Census and the new plan, change FILES in legislative_districts.py to the TIGER/Line year that carries it and run python legislative_districts.py --refresh."
+  },
+  {
+   "id": "camara_pr",
+   "why": "The House's list of representatives changes when a seat changes, which no feed announces. Rebuild by hand after a change: python legislative_districts.py --refresh, and read the differences it lists."
+  },
+  {
+   "id": "senado_pr",
+   "why": "The Senate's list of senators changes when a seat changes, which no feed announces. Rebuild by hand after a change: python legislative_districts.py --refresh, and read the differences it lists."
   }
  ]
 }

@@ -4455,5 +4455,84 @@
    "date": "2026-12-06",
    "status": "link-works"
   }
+ },
+ "census_tiger_sld": {
+  "id": "census_tiger_sld",
+  "kind": "data",
+  "name": "US Census Bureau — TIGER/Line state legislative districts (SLDL and SLDU)",
+  "publisher": "US Census Bureau, Geography Division",
+  "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/state-legis-dist.html",
+  "more_links": [
+   {
+    "label": "TIGER/Line 2024 lower-chamber districts (tl_2024_72_sldl)",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/SLDL/"
+   },
+   {
+    "label": "TIGER/Line 2024 upper-chamber districts (tl_2024_72_sldu)",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/SLDU/"
+   },
+   {
+    "label": "Cartographic boundary files 2024 (cb_2024_72_sldl_500k)",
+    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/"
+   },
+   {
+    "label": "Constitution of Puerto Rico, Article III (Wikisource, Spanish)",
+    "url": "https://es.wikisource.org/wiki/Constituci%C3%B3n_del_Estado_Libre_Asociado_de_Puerto_Rico"
+   },
+   {
+    "label": "TIGER/Line technical documentation (copyright note)",
+    "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2019/TGRSHP2019_TechDoc_Ch1.pdf"
+   }
+  ],
+  "licence": "US Government work (no US copyright)",
+  "licence_class": "open",
+  "licence_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2019/TGRSHP2019_TechDoc_Ch1.pdf",
+  "credit": "Source: US Census Bureau, TIGER/Line 2024 state legislative districts and 2024 cartographic boundary file, Puerto Rico",
+  "access": "Three zipped shapefiles for state 72 (no key, a few MB together), read with pyshp: the lower-chamber districts (the 40 representative districts) and the upper-chamber districts (the 8 senatorial districts) at full resolution, to place each 2020 Census block, and the generalized lower-chamber file, to draw them.",
+  "cadence": "The Census Bureau collects the states' district boundaries every two years and publishes them in TIGER/Line each autumn. Puerto Rico's districts change after each decennial census, when the board the Constitution names revises them (the plan of 2022, after the 2020 Census).",
+  "used_for": "The Legislative districts map layer and the residents, housing units, municipios and barrios of each district (legislative_districts.geojson, decision 127).",
+  "terms_note": "The Census Bureau receives the district boundaries from each state's nonpartisan liaisons and publishes them as the states give them. Code ZZZ is water, not a district, and is left out.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works"
+  }
+ },
+ "camara_pr": {
+  "id": "camara_pr",
+  "kind": "data",
+  "name": "Cámara de Representantes de Puerto Rico — list of representatives",
+  "publisher": "Cámara de Representantes de Puerto Rico",
+  "url": "https://www.camara.pr.gov/representante/",
+  "licence": "Public information of the Government of Puerto Rico; no license stated on the website",
+  "licence_class": "unstated",
+  "licence_url": "",
+  "credit": "Source: Cámara de Representantes de Puerto Rico, list of representatives on its website",
+  "access": "The public list of representatives and each representative's public page (no key): name, district or at large, official e-mail and telephone.",
+  "cadence": "Changes when a seat changes; the observatory reads it again when the layer is rebuilt.",
+  "used_for": "The representatives of each district and the representatives at large, in the Legislative districts layer (legislative_districts.geojson, decision 127).",
+  "terms_note": "The website also names each representative's party; the observatory does not keep it. Only e-mails at camara.pr.gov are kept.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
+ },
+ "senado_pr": {
+  "id": "senado_pr",
+  "kind": "data",
+  "name": "Senado de Puerto Rico — list of senators",
+  "publisher": "Senado de Puerto Rico",
+  "url": "https://senado.pr.gov/senadores",
+  "licence": "Public information of the Government of Puerto Rico; no license stated on the website",
+  "licence_class": "unstated",
+  "licence_url": "",
+  "credit": "Source: Senado de Puerto Rico, list of senators on its website",
+  "access": "The public list of senators and each senator's public page (no key): name, district or at large, official e-mail and telephone.",
+  "cadence": "Changes when a seat changes; the observatory reads it again when the layer is rebuilt.",
+  "used_for": "The senators of each district and the senators at large, in the Legislative districts layer (legislative_districts.geojson, decision 127).",
+  "terms_note": "The website also names each senator's party; the observatory does not keep it. Only e-mails at senado.pr.gov are kept.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
  }
 }

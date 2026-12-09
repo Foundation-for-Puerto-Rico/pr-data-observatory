@@ -145,6 +145,15 @@
         labels: [TK('IV, light'), TK('V, moderate'), TK('VI, strong'), TK('VII, very strong'), TK('VIII, severe'), TK('IX or more, violent')], title: TK('Shaking intensity (Modified Mercalli)'),
         felt: [TK('Light shaking'), TK('Moderate shaking'), TK('Strong shaking'), TK('Very strong shaking'), TK('Severe shaking'), TK('Violent shaking')] },
       source: TK('USGS ShakeMap: the shaking estimated from recordings and a model; the 1918, 1920 and 1943 earthquakes from USGS\'s ShakeMap Atlas, rebuilt from historical reports'), attribution: TK('Shaking: USGS ShakeMap') },
+    // legislative_districts.py (decision 127): the 40 representative districts of the House, filled by the senatorial district that holds them (five each), with
+    // a dark outline (area.outline) and a light fill (area.fill), so the base map stays readable; the picker under the layer shows one district (distParts, distCard).
+    // Okabe-Ito colors, safe for color-vision deficiency; the light fill keeps neighbors apart by outline as well as color.
+    districts: { id: 'lyDistricts', file: 'legislative_districts.geojson', color: '#1d2433', icon: 'account_balance', label: TK('Legislative districts'),
+      area: { prop: 's', breaks: [2, 3, 4, 5, 6, 7, 8], colors: ['#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7', '#999999'], fill: .3, outline: '#1d2433',
+        labels: [TK('I San Juan'), TK('II Bayamón'), TK('III Arecibo'), TK('IV Mayagüez-Aguadilla'), TK('V Ponce'), TK('VI Guayama'), TK('VII Humacao'), TK('VIII Carolina')],
+        title: TK('Senatorial districts, each of five representative districts') },
+      source: TK('Census Bureau, TIGER/Line 2024 state legislative districts (plan of {plan}) and 2020 Census blocks; legislators as the House and the Senate list them on their websites ({date})'),
+      attribution: TK('Legislative districts: Census Bureau TIGER/Line; legislators: Cámara de Representantes and Senado de Puerto Rico') },
   };
   const TYPES = [TK('Public housing development'), TK('Scattered-site public housing'), TK('Low-Income Housing Tax Credit project'),TK('Fire or EMS station'), TK('Municipal police'), TK('State police (Puerto Rico Police Bureau)'),
     TK('Police (agency not stated)'), TK('Main library'), TK('Library or branch'), TK('Library kiosk'), TK('Bookmobile'),
@@ -182,7 +191,8 @@
     fac_airports: [TK('Airports and heliports'), TK('The airports open to the public and the heliports owned by a public body (hospitals, health centers, the water utility, the Army), as the Federal Aviation Administration lists them every 28 days. Dark blue: the three airports certificated for airline service (San Juan, Aguadilla and Ponce). Private airports, heliports and seaplane bases owned by private parties are counted in the note but not drawn or named: some are at private homes. The pop-up gives the FAA identifier, who owns and may use the facility, the elevation and whether it has a control tower.')],
     fac_ferries: [TK('Ferry routes and passengers'), TK('The ferry routes of Puerto Rico in the Bureau of Transportation Statistics\' National Census of Ferry Operators: San Juan to Cataño, and Ceiba to Vieques and to Culebra. The line is wider where more passengers travel; the count adds both directions over the census\'s data year (2024), so it shows a year of service, not today\'s timetable. The pop-up gives the passengers, vehicles, trips a year and the time of a crossing. The timetabled ferry trips of today are on the Transit routes layer.')],
     fac_shaking: [TK('Shaking of the strongest earthquakes'), TK('How hard the ground shook in each place, for the earthquakes of magnitude 5 or more around Puerto Rico that have a USGS ShakeMap, from 1918. Choose an earthquake under the layer. The colors are the intensity on the Modified Mercalli scale, from IV (light: felt indoors by many, dishes rattle) to IX or more (violent: heavy damage). ShakeMap combines the recordings of seismic stations and people\'s reports with a model of how shaking fades with distance and changes with the ground, so a band is an estimate, more certain near stations. The 1918, 1920 and 1943 earthquakes are from USGS\'s ShakeMap Atlas, rebuilt from historical accounts and a model. Intensity below IV is not drawn. This is not a forecast of future shaking.')],
-    fac_quakes: [TK('Earthquakes'), TK('Every earthquake of magnitude 2.5 or more since 2000 within about 100 km of Puerto Rico, from the US Geological Survey\'s catalog, which carries the locations of the Puerto Rico Seismic Network. When you switch the layer on, your browser asks USGS for the earthquakes of the last 30 days (nothing you typed is sent), drawn in red. Orange: the southwest sequence of December 2019 to 2020, with the magnitude 6.4 of January 7, 2020. Each circle is the epicenter; a larger circle is a larger magnitude. Magnitude measures the size of the earthquake, not the shaking at a place: a deep or distant earthquake can be felt little. Most earthquakes of magnitude 2.5 to 3.5 are felt little or not at all. The pop-up gives the magnitude, the depth, the date and time, the municipio that holds the epicenter or, offshore, the nearest within 25 km, and a link to the event\'s page at USGS. Magnitudes and locations can be revised for days after an earthquake. This is not a warning: for alerts follow the Puerto Rico Seismic Network and the National Weather Service.')],
+    fac_districts: [TK('Legislative districts'), TK('The 40 representative districts of the House of Representatives of Puerto Rico, in the colors of the 8 senatorial districts that hold them, five each: the districts of the plan adopted in 2022 by the Junta Constitucional de Revisión de Distritos Electorales, used by the State Elections Commission in the 2024 general election (Census Bureau, TIGER/Line 2024). Each district elects one representative, and each senatorial district two senators; the representatives and senators at large (por acumulación) are elected by all of Puerto Rico. The pop-up gives the district\'s representative, its two senators with their official e-mail and telephone as each chamber lists them, its municipios and its 2020 Census residents. Choose a district under the layer to see it alone, with its barrios and figures. Residents and housing units come from the 2020 Census blocks, which the districts follow exactly. Party is not shown.')],
+    fac_quakes: [TK('Earthquakes'),TK('Every earthquake of magnitude 2.5 or more since 2000 within about 100 km of Puerto Rico, from the US Geological Survey\'s catalog, which carries the locations of the Puerto Rico Seismic Network. When you switch the layer on, your browser asks USGS for the earthquakes of the last 30 days (nothing you typed is sent), drawn in red. Orange: the southwest sequence of December 2019 to 2020, with the magnitude 6.4 of January 7, 2020. Each circle is the epicenter; a larger circle is a larger magnitude. Magnitude measures the size of the earthquake, not the shaking at a place: a deep or distant earthquake can be felt little. Most earthquakes of magnitude 2.5 to 3.5 are felt little or not at all. The pop-up gives the magnitude, the depth, the date and time, the municipio that holds the epicenter or, offshore, the nearest within 25 km, and a link to the event\'s page at USGS. Magnitudes and locations can be revised for days after an earthquake. This is not a warning: for alerts follow the Puerto Rico Seismic Network and the National Weather Service.')],
     fac_evcharge: [TK('Public EV charging stations'), TK('The public electric vehicle charging stations in the US Department of Energy\'s Alternative Fuels Data Center, which networks and owners update and the Department confirms. The area of each circle is in proportion to the charging ports; green: the station has DC fast charging, blue: Level 2 only (several hours for a full charge). A hollow circle is a station reported temporarily unavailable. Private chargers at homes and workplaces are not in this list. The Taxi stands and EV charging layer shows the chargers volunteers mapped in OpenStreetMap, which can differ.')],
   };
   const meta = (s) => `<div class="meta">${esc(s)}</div>`;
@@ -455,7 +465,7 @@
     const ev = LAYERS[k].area.events && d && d.events, cur = ev ? areaEvent(k, d) : null;
     const ms = LAYERS[k].area.measures, pick = ev ? `<label style="display:block;margin-top:4px">${esc(T('Earthquake shown'))} <select data-fac-measure="${k}">${d.events.map((e, i) => `<option value="${i}"${e.id === cur ? ' selected' : ''}>${esc(quakeLabel(e))}</option>`).join('')}</select></label>` : ms ? `<label style="display:block;margin-top:4px">${esc(T('Shade by'))} <select data-fac-measure="${k}">${ms.map((m, i) => `<option value="${i}"${i === (LAYERS[k].area.pick || 0) ? ' selected' : ''}>${esc(T(m.title))}</option>`).join('')}</select></label>` : '';
     const b = a.breaks, lab = a.labels ? a.labels.map(x => T(x)) : [T('below {a}%', { a: num(b[0]) }), ...b.slice(1).map((x, i) => T('{a}–{b}%', { a: num(b[i]), b: num(x) })), T('{a}% or more', { a: num(b[b.length - 1]) })];
-    return pick + `<div class="fac-legend" role="img" aria-label="${esc(a.title ? T(a.title) : T('Share of locations below 100/20 Mbps'))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${a.colors.map((c, i) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #0002;background:${c}"></i>${esc(lab[i])}</span>`).join('')}</div>`;   // inline styles: the pages share twin.css
+    return pick + `<div class="fac-legend" role="img" aria-label="${esc(a.title ? T(a.title) : T('Share of locations below 100/20 Mbps'))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${a.colors.map((c, i) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #0002;background:${c}"></i>${esc(lab[i])}</span>`).join('')}</div>` + (k === 'districts' && d ? distPicker(d) : '');   // inline styles: the pages share twin.css; the districts' picker under their legend
   }
   function sizedLegend(k, d) {   // the categories the file holds, in the layer's order; circles for a few sizes; the dashed circle of a planned plant
     const s = LAYERS[k].sized, have = new Set(((d || {}).features || []).map(f => f.properties[s.cat] || s.dflt)), cats = s.cats.filter(c => !d || have.has(c));
@@ -522,6 +532,7 @@
   }
   /** The 2D map's hover text of a feature that has no name (an area of an area layer, a stretch of road) or of a point of a sized layer; null for the others. */
   function tip(k, p) {
+    if (k === 'districts') return `${T('Representative district {n}', { n: p.n })} · ${T('Senatorial district {r}', { r: ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][p.s] || p.s })}`;
     if (k === 'plants') return `${p.name} · ${T('{v} MW', { v: num(plantMw(p), 1) })}`;
     if (k === 'bridges') return p.type === 'Tunnel' ? p.name : `${p.name} · ${T(p.o === 'K' ? STATUS.K : COND[p.c] || TK('Condition not rated'))}`;
     if (k === 'airports') return p.name;
@@ -678,7 +689,71 @@
       + `<div class="meta"><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${encodeURIComponent(p.e)}/shakemap/intensity" target="_blank" rel="noopener">${esc(T('The ShakeMap at USGS'))}</a></div>`
       + `<div class="src">${esc(T(LAYERS.shaking.source))}</div></div>`;
   }
-  const popup0 = (k, p, d) => k === 'quakes' ? quakePopup(p, d) : k === 'shaking' ? shakePopup(p, d) : k === 'hexgrid' ? hexPopup(p, d) : k === 'schools' ? schoolPopup(p, d) : k === 'bridges' ? bridgePopup(p, d) : k === 'airports' ? airportPopup(p, d) : k === 'ferries' ? ferryPopup(p, d) : k === 'evcharge' ? evPopup(p, d) : k === 'powerlines' ? linePopup(p, d) : k === 'traffic' ? trafPopup(p, d) : k === 'commute' ? commutePopup(p, d) : k === 'links' ? linkPopup(p, d) : k === 'publicos' ? pubPopup(p, d) : k === 'plants' ? plantPopup(p, d) : k === 'broadband' ? bbPopup(p, d) : k === 'oz' ? ozPopup(p, d) : k === 'reservoirs' ? resPopup(p, d) : k === 'rivers' ? rivPopup(p, d) : k === 'groundwater' ? gwPopup(p, d) : k === 'rain' ? rainPopup(p, d) : `<div class="pop"><h4>${ic(k)}${esc(k === 'dumping' && p.name ? T('Near {name}', { name: p.name }) : p.name || (LAYERS[k].line ? T(p.type) : T('No name recorded')))}</h4><div class="meta">${p.name || !LAYERS[k].line ? esc(T(p.type)) + ' · ' : ''}${esc(p.municipio)}</div>${p.listed ? `<div class="meta">${esc(T('Listed: {date}', { date: p.listed }))}</div>` : ''}${k === 'lihtc' && p.units ? `<div class="meta">${esc(T('{units} units, {li} low-income', { units: num(p.units), li: num(p.li_units || 0) }))}${p.year ? ' · ' + esc(T('placed in service {year}', { year: p.year })) : ''}</div>` : ''}${extra(k, p)}<div class="src">${esc(T(LAYERS[k].source, { date: d.vintage || '—' }))}</div></div>`;
+  // ── Legislative districts (legislative_districts.py, decision 127): who represents a district, its municipios and barrios; the picker shows one district ──
+  const DIST = { pick: '' };   // the district shown alone: '' (all), 'h<n>' a representative district, 's<n>' a senatorial district
+  const HOUSE_LIST = 'https://www.camara.pr.gov/representante/', SENATE_LIST = 'https://senado.pr.gov/senadores';
+  const dSenate = (d, s) => (d.senate || []).find(x => x.n === +s) || { roman: String(s), name: '' };
+  const dMembers = (d, c, n) => (d.members || []).filter(m => m.c === c && m.d === n);
+  const telHref = (t) => 'tel:+1' + String(t).replace(/\D/g, '');
+  function dWho(m) {   // a legislator: name, the chamber's page, official e-mail and telephone (as the chamber lists them; nothing else is kept)
+    return `<div class="meta" style="margin-top:2px"><b>${esc(m.name)}</b> · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(T('Official page'))}</a>`
+      + (m.email || m.tel ? `<br>${m.email ? `<a href="mailto:${esc(m.email)}" translate="no">${esc(m.email)}</a>` : ''}${m.email && m.tel ? ' · ' : ''}${m.tel ? `<a href="${telHref(m.tel)}" translate="no">${esc(m.tel)}</a>` : ''}` : '') + '</div>';
+  }
+  const dWhoList = (ms) => ms.length ? ms.map(dWho).join('') : meta(T('Not listed on the chamber\'s website'));
+  const dMuni = (r) => r[4] >= 99.95 ? r[1] : T('{m} (part: {s} of its residents)', { m: r[1], s: T('{v}%', { v: num(r[4], 0) }) });
+  const dName = (kind, n, d) => kind === 's' ? T('Senatorial district {r} ({name})', { r: dSenate(d, n).roman, name: dSenate(d, n).name }) : T('Representative district {n}', { n });
+  const dAtLarge = (d) => meta(T('Also elected by all of Puerto Rico: {h} representatives and {s} senators at large (por acumulación).', { h: num(dMembers(d, 'h', null).length), s: num(dMembers(d, 's', null).length) }))
+    + `<div class="meta"><a href="${HOUSE_LIST}" target="_blank" rel="noopener">${esc(T('Every representative'))}</a> · <a href="${SENATE_LIST}" target="_blank" rel="noopener">${esc(T('Every senator'))}</a></div>`;
+  const dSource = (d) => `<div class="src">${esc(T(LAYERS.districts.source, { plan: (d.notes || {}).plan || '—', date: d.members_read || '—' }))}</div>`;
+  function distPopup(p, d) {
+    const s = dSenate(d, p.s), x = (d.districts || {})[p.n] || { m: [] };
+    return `<div class="pop"><h4>${ic('districts')}${esc(dName('h', p.n, d))}</h4>`
+      + meta(T('In senatorial district {r} ({name})', { r: s.roman, name: s.name })) + meta(T('{n} residents (2020 Census)', { n: num(p.p) }))
+      + meta(T('Municipios: {list}', { list: x.m.map(dMuni).join('; ') }))
+      + `<div style="margin-top:6px"><b>${esc(T('Representative of the district'))}</b></div>` + dWhoList(dMembers(d, 'h', p.n))
+      + `<div style="margin-top:6px"><b>${esc(T('Senators of the district'))}</b></div>` + dWhoList(dMembers(d, 's', p.s))
+      + `<div style="margin-top:6px"></div>` + dAtLarge(d)
+      + `<div class="meta"><a href="public-spending.html#municipio">${esc(T('Public money in each municipio'))}</a></div>` + dSource(d) + '</div>';
+  }
+  /** The features of a pick: { inside, outside } of the file's representative districts ('h5': one; 's1': its five; '': none). */
+  function distParts(d, pick) {
+    const m = /^([hs])(\d{1,2})$/.exec(pick || ''), inside = [], outside = [];
+    for (const f of (d && d.features) || []) (m && (m[1] === 'h' ? f.properties.n === +m[2] : f.properties.s === +m[2]) ? inside : outside).push(f);
+    return m && inside.length ? { inside, outside } : null;
+  }
+  /** The card of the district shown alone: its figures, municipios, barrios and legislators. */
+  function distCard(d, pick) {
+    const parts = distParts(d, pick); if (!parts) return '';
+    const kind = pick[0], n = +pick.slice(1), ds = parts.inside.map(f => f.properties), sum = (k) => ds.reduce((a, p) => a + (p[k] || 0), 0);
+    const rows = {}, barrios = [];
+    for (const p of ds) for (const r of ((d.districts || {})[p.n] || { m: [] }).m) { const o = rows[r[0]] || (rows[r[0]] = [r[0], r[1], 0, 0, 0]); o[2] += r[2]; o[3] += r[3]; o[4] += r[4]; }
+    const bm = {};
+    for (const p of ds) for (const b of (((d.districts || {})[p.n] || {}).b || [])) { const o = bm[b[0]] || (bm[b[0]] = [b[0], b[1], 0]); o[2] += b[2]; }
+    barrios.push(...Object.values(bm).sort((a, b) => a[0].slice(0, 5).localeCompare(b[0].slice(0, 5)) || b[2] - a[2]));
+    const munis = Object.values(rows).sort((a, b) => b[2] - a[2]);
+    let h = `<div class="dist-card" style="margin-top:6px"><b>${esc(dName(kind, n, d))}</b>`
+      + meta(T('{p} residents and {u} housing units (2020 Census)', { p: num(sum('p')), u: num(sum('hu')) }))
+      + meta(T('{m} municipios and {b} barrios, whole or in part', { m: num(munis.length), b: num(barrios.length) }))
+      + `<div class="meta">${munis.map(r => esc(dMuni(r)) + ': ' + esc(T('{n} residents', { n: num(r[2]) }))).join('<br>')}</div>`
+      + `<details><summary class="meta">${esc(T('Barrios in the district'))}</summary><div class="meta">${barrios.map(b => `${esc(b[1])} (${esc((rows[b[0].slice(0, 5)] || [])[1] || '')}): ${esc(num(b[2]))}`).join('<br>')}</div></details>`;
+    if (kind === 's') {
+      h += `<div style="margin-top:6px"><b>${esc(T('Senators of the district'))}</b></div>` + dWhoList(dMembers(d, 's', n));
+      h += `<div style="margin-top:6px"><b>${esc(T('Its representative districts'))}</b></div>` + ds.map(p => `<div class="meta">${esc(T('District {n}', { n: p.n }))}: ${dMembers(d, 'h', p.n).map(m => esc(m.name)).join(', ') || esc(T('Not listed on the chamber\'s website'))}</div>`).join('');
+    } else {
+      h += `<div style="margin-top:6px"><b>${esc(T('Representative of the district'))}</b></div>` + dWhoList(dMembers(d, 'h', n));
+      h += `<div style="margin-top:6px"><b>${esc(T('Senators of the district'))}</b></div>` + dWhoList(dMembers(d, 's', ds[0].s));
+    }
+    return h + `<div style="margin-top:6px"></div>` + dAtLarge(d) + '</div>';
+  }
+  function distPicker(d) {   // under the layer's legend: show one district alone (both views)
+    const opt = (v, label) => `<option value="${v}"${DIST.pick === v ? ' selected' : ''}>${esc(label)}</option>`;
+    const muniOf = (n) => (((d.districts || {})[n] || {}).m || []).map(r => r[1]).join(', ');
+    return `<label style="display:block;margin-top:6px">${esc(T('Show one district'))} <select data-district-pick style="max-width:100%"><option value="">${esc(T('All of Puerto Rico'))}</option>`
+      + `<optgroup label="${esc(T('Senatorial districts'))}">${(d.senate || []).map(s => opt('s' + s.n, `${s.roman} ${s.name}`)).join('')}</optgroup>`
+      + `<optgroup label="${esc(T('Representative districts'))}">${(d.features || []).map(f => f.properties.n).sort((a, b) => a - b).map(n => opt('h' + n, `${n} · ${muniOf(n)}`)).join('')}</optgroup></select></label>`
+      + `<div data-district-card aria-live="polite">${distCard(d, DIST.pick)}</div>`;
+  }
+  const popup0 = (k, p, d) => k === 'districts' ? distPopup(p, d) : k === 'quakes' ? quakePopup(p, d) : k === 'shaking' ? shakePopup(p, d) : k === 'hexgrid' ? hexPopup(p, d) : k === 'schools' ? schoolPopup(p, d) : k === 'bridges' ? bridgePopup(p, d) : k === 'airports' ? airportPopup(p, d) : k === 'ferries' ? ferryPopup(p, d) : k === 'evcharge' ? evPopup(p, d) : k === 'powerlines' ? linePopup(p, d) : k === 'traffic' ? trafPopup(p, d) : k === 'commute' ? commutePopup(p, d) : k === 'links' ? linkPopup(p, d) : k === 'publicos' ? pubPopup(p, d) : k === 'plants' ? plantPopup(p, d) : k === 'broadband' ? bbPopup(p, d) : k === 'oz' ? ozPopup(p, d) : k === 'reservoirs' ? resPopup(p, d) : k === 'rivers' ? rivPopup(p, d) : k === 'groundwater' ? gwPopup(p, d) : k === 'rain' ? rainPopup(p, d) : `<div class="pop"><h4>${ic(k)}${esc(k === 'dumping' && p.name ? T('Near {name}', { name: p.name }) : p.name || (LAYERS[k].line ? T(p.type) : T('No name recorded')))}</h4><div class="meta">${p.name || !LAYERS[k].line ? esc(T(p.type)) + ' · ' : ''}${esc(p.municipio)}</div>${p.listed ? `<div class="meta">${esc(T('Listed: {date}', { date: p.listed }))}</div>` : ''}${k === 'lihtc' && p.units ? `<div class="meta">${esc(T('{units} units, {li} low-income', { units: num(p.units), li: num(p.li_units || 0) }))}${p.year ? ' · ' + esc(T('placed in service {year}', { year: p.year })) : ''}</div>` : ''}${extra(k, p)}<div class="src">${esc(T(LAYERS[k].source, { date: d.vintage || '—' }))}</div></div>`;
 
   function noteText(k, d, where) {   // what is drawn, of how many; the counted places that are not drawn, and where the counts are (the 2D map's Economy tab; the 3D columns' datasets)
     if (k === 'reservoirs') return T(d.liveFailed ? TK('{n} reservoirs, {a} of them in AAA\'s daily report. The latest readings could not be loaded from USGS: the levels are those of {date}.') : d.liveAt ? TK('{n} reservoirs, {a} of them in AAA\'s daily report; latest USGS readings loaded {t}') : TK('{n} reservoirs, {a} of them in AAA\'s daily report. Loading the latest readings from USGS…'), { n: num(d.features.length), a: num((d.notes || {}).aaa_monitored || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });   // the reservoirs' note says whether the live readings came
@@ -702,6 +777,7 @@
     if (k === 'airports') { const n = d.notes || {}; return T('{n} airports and heliports open to the public or owned by a public body (FAA, {date}); {h} private airports, heliports and seaplane bases owned privately are counted, not drawn.', { n: num(n.drawn), date: d.vintage || '—', h: num(n.private_not_drawn) }); }
     if (k === 'ferries') { const n = d.notes || {}; return T('{n} routes between {t} terminals with {p} passengers in {y}, both directions (BTS census of {c}).', { n: num(n.routes), t: num(n.terminals), p: num(n.passengers), y: n.data_year || '—', c: n.census_year || '—' }); }
     if (k === 'evcharge') { const n = d.notes || {}; return T('{n} public charging stations with {p} ports in {m} municipios, {f} of them with DC fast charging; {u} temporarily unavailable (AFDC, {date}).', { n: num(n.stations), p: num(n.ports), m: num(n.municipios), f: num(n.dc_fast_stations), u: num(n.unavailable), date: d.vintage || '—' }); }
+    if (k === 'districts') { const n = d.notes || {}; return T('{h} representative districts in {s} senatorial districts, plan of {plan}; {m} municipios are split between districts.', { h: num(d.features.length), s: num((d.senate || []).length), plan: n.plan || '—', m: num(n.municipios_split) }); }
     if (k === 'oz') { const n = d.notes || {}; return T('{n} census tracts designated for {from} to {to}: {u} not rural, {r} rural, of {e} eligible. The Opportunity Zones page shows the eligible tracts that were not designated.', { n: num(n.designated), from: (n.starts || '').slice(0, 4), to: (n.ends || '').slice(0, 4), u: num(n.non_rural), r: num(n.rural), e: num(n.eligible) }); }
     const n = d.notes || {}, drawn = d.features.length, all = n.developments || n.projects || n.libraries || n.stations || drawn;
     return n.counted_not_drawn ? T('{n} points for {drawn} of {all} listings; {r} private homes and haciendas are counted by municipio ({where}) but not drawn.', { n: num(drawn), drawn: num(n.listings_drawn), all: num(n.listings), r: num(n.counted_not_drawn), where })
@@ -719,5 +795,5 @@
   // the help buttons of these layers: the page loads this file on the first click of one (translated when shown, after the Spanish has arrived)
   function addHelp(HELP) { for (const [k, [t, b]] of Object.entries(HELP_TEXT)) Object.defineProperty(HELP, k, { get: () => [T(t), T(b)], enumerable: true, configurable: true }); }
 
-  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, legendHtml, tip, lineStyle, sizedStyle };
+  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, legendHtml, tip, lineStyle, sizedStyle, DIST, distParts, distCard, distPicker };
 });

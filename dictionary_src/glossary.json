@@ -15431,5 +15431,78 @@
   "case_sensitive": true,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "representative-district",
+  "term": "Representative district",
+  "term_es": "Distrito representativo",
+  "plain": "One of the 40 areas into which Puerto Rico is divided to elect the House of Representatives: each elects one representative.",
+  "plain_es": "Una de las 40 áreas en que se divide Puerto Rico para elegir la Cámara de Representantes: cada una elige un representante.",
+  "source": {
+   "name": "Constitution of Puerto Rico, Article III, Section 3 (Wikisource, Spanish text)",
+   "url": "https://es.wikisource.org/wiki/Constituci%C3%B3n_del_Estado_Libre_Asociado_de_Puerto_Rico",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "representative district",
+    "representative districts"
+   ],
+   "es": [
+    "distrito representativo",
+    "distritos representativos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "senatorial-district",
+  "term": "Senatorial district",
+  "term_es": "Distrito senatorial",
+  "plain": "One of the 8 areas into which Puerto Rico is divided to elect the Senate: each elects two senators.",
+  "plain_es": "Una de las 8 áreas en que se divide Puerto Rico para elegir el Senado: cada una elige dos senadores.",
+  "source": {
+   "name": "Constitution of Puerto Rico, Article III, Section 3 (Wikisource, Spanish text)",
+   "url": "https://es.wikisource.org/wiki/Constituci%C3%B3n_del_Estado_Libre_Asociado_de_Puerto_Rico",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "senatorial district",
+    "senatorial districts"
+   ],
+   "es": [
+    "distrito senatorial",
+    "distritos senatoriales"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "at-large",
+  "term": "At large",
+  "term_es": "Por acumulación",
+  "plain": "Elected by the voters of all of Puerto Rico, not of one district: the Constitution adds eleven senators and eleven representatives at large, and more seats can be added to give minority parties a share.",
+  "plain_es": "Elegido por los electores de todo Puerto Rico, no de un distrito: la Constitución añade once senadores y once representantes por acumulación, y se pueden añadir escaños para dar representación a los partidos de minoría.",
+  "source": {
+   "name": "Constitution of Puerto Rico, Article III, Sections 3 and 7 (Wikisource, Spanish text)",
+   "url": "https://es.wikisource.org/wiki/Constituci%C3%B3n_del_Estado_Libre_Asociado_de_Puerto_Rico",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "at large"
+   ],
+   "es": [
+    "por acumulación"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

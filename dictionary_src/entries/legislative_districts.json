@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "layer",
+  "value_type": "geometry",
+  "unit": "polygons (longitude and latitude, WGS 84)",
+  "added": "2026-12-09",
+  "id": "communities.legislative_districts",
+  "name": "Legislative districts (map layer)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "communities"
+  ],
+  "group": "Legislative districts",
+  "plain": "The 40 representative districts and 8 senatorial districts from which the House and the Senate of Puerto Rico are elected, with each district's representative and senators, their official e-mail and telephone, and the municipios, barrios and residents inside it.",
+  "definition": "legislative_districts.geojson: one polygon per representative district (40), with n (the district's number), s (its senatorial district, 1 to 8; district n is in senatorial district n/5 rounded up), p (residents, 2020 Census) and hu (housing units, 2020 Census). The file also holds senate (the 8 senatorial districts: number, Roman numeral, name, representative districts, residents and housing units), districts (for each representative district, its municipios and barrios with their residents and housing units inside it, and the share of each municipio's residents), members (the 53 representatives and 28 senators the chambers list on their websites: chamber, district or at large, name, official e-mail, telephone and official page; party is not kept) and notes (the plan, the counts, and the differences between the chambers' lists and the boundaries).",
+  "geography": "Representative and senatorial districts (plan of 2022); municipios and barrios inside them",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2022,
+   "last": 2026,
+   "frequency": "The boundaries change after each decennial census; the legislators are read again when the layer is rebuilt."
+  },
+  "method": "legislative_districts.py reads the Census Bureau's TIGER/Line 2024 state legislative districts for Puerto Rico (the lower-chamber and upper-chamber files at full resolution, and the generalized 1:500,000 lower-chamber file it draws), places each 2020 Census block in the district that holds its internal point (a block in no district goes to the nearest; 0 blocks), and adds the blocks' residents and housing units by district, municipio and barrio. It checks that the 40 districts nest in the 8 senatorial districts, five in each, and that every resident is counted once (3,285,874). The legislators come from the House's list of representatives and the Senate's list of senators, read on 2026-12-09; e-mails are kept only at each chamber's own domain.",
+  "sources": [
+   "census_tiger_sld",
+   "census_tiger",
+   "camara_pr",
+   "senado_pr"
+  ],
+  "source_detail": "TIGER/Line 2024 SLDL and SLDU (SLDLST, SLDUST), cartographic boundary file cb_2024_72_sldl_500k; 2020 Census blocks (id, residents, housing units); the chambers' member pages (name, district, e-mail, telephone)",
+  "how_to_read": "Switch the layer on in the Layers tab of the 2D map or the 3D view (Public money). Each outline is a representative district; its color is the senatorial district that holds it, five representative districts in each. Click a district for its representative and senators, with links to their official pages, e-mail and telephone, and its municipios and residents. Under the layer, Show one district picks one representative or senatorial district: the map frames it, grays out the rest and lists its barrios, municipios and figures.",
+  "caveats": [
+   "The districts are those of the plan adopted in 2022 after the 2020 Census, used in the 2024 general election; 29 municipios and 84 barrios are split between representative districts.",
+   "Residents and housing units are the 2020 Census counts, the ones the plan was drawn with, not today's population.",
+   "The representatives and senators at large (por acumulación) are elected by all of Puerto Rico and have no district; the pop-up links to each chamber's full list.",
+   "The legislators, their e-mail and telephone are as the chambers listed them on the day the layer was built; a seat can change between builds.",
+   "Party is not shown."
+  ],
+  "see_also": [
+   "turnout.ballots_cast"
+  ],
+  "where": {
+   "files": [
+    "legislative_districts.geojson:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Legislative districts",
+     "href": "index.html#l=districts"
+    },
+    {
+     "label": "3D view, Layers tab: Legislative districts",
+     "href": "3d.html#l=districts"
+    }
+   ]
+  },
+  "ask": {
+   "en": [
+    "legislative districts",
+    "representative district",
+    "senatorial district",
+    "my representative",
+    "my senator",
+    "who represents me"
+   ],
+   "es": [
+    "distritos legislativos",
+    "distrito representativo",
+    "distrito senatorial",
+    "mi representante",
+    "mi senador",
+    "quién me representa"
+   ]
+  }
+ }
+]

@@ -120,7 +120,7 @@ for (const view of ['2d', '3d']) {
 test('the data groups are the same, in the same order, in both views; the visitor economy is last', () => {
   const ids = (v) => LY.menu(v).filter(g => !g.setting).map(g => g.id);
   assert.deepStrictEqual(ids('2d'), ids('3d'));
-  assert.deepStrictEqual(ids('2d'), ['reference', 'economy', 'housing', 'education', 'environment', 'hazards', 'infrastructure', 'communities', 'visitor']);
+  assert.deepStrictEqual(ids('2d'), ['reference', 'economy', 'public-money', 'housing', 'education', 'environment', 'hazards', 'infrastructure', 'communities', 'visitor']);
   // by topic (decision 81 (e)): after Reference, the domains of dictionary_src/domains.json that have layers, in its order, each with the domain's name; every row in its home domain's group
   const D = JSON.parse(read('dictionary_src/domains.json')).domains, top = D.filter(d => !d.id.includes('.')).map(d => d.id);
   const topics = ids('2d').filter(g => g !== 'reference' && g !== 'visitor');
@@ -139,7 +139,7 @@ test('the data groups are the same, in the same order, in both views; the visito
 
 test('the l= keys of the 2D map are the published ones, and the registry keys match them', () => {
   const app = read('site/js/app.js'), LAYER_KEYS = eval('(' + app.match(/const LAYER_KEYS = (\{[^}]*\});/)[1] + ')');
-  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'shaking', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer'], 'links to the map keep working');
+  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'shaking', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer', 'districts'], 'links to the map keep working');
   LY.rows().filter(r => r.key).forEach(r => assert.strictEqual(LAYER_KEYS[r.key], r.id, r.key));
   LY.rows().filter(r => r.views.includes('2d') && /^ly|^walkRings$/.test(r.id)).forEach(r => assert.ok(r.key, `${r.id}: a 2D layer has its l= key`));
 });

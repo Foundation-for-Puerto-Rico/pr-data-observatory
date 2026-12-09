@@ -27,7 +27,7 @@ const Facilities3D = (() => {
       if (L0.area) {   // the FCC's broadband hexagons: filled by class under the 3D buildings, with a thin outline
         const step = stepOf(k);
         const flt = F.areaFilter(k, d);   // the shaking: one earthquake's bands
-        map.addLayer({ id, type: 'fill', source: id, ...(flt ? { filter: flt } : {}), paint: { 'fill-color': step, 'fill-opacity': .72, 'fill-outline-color': 'rgba(255,255,255,.6)' } }, map.getLayer('buildings-3d') ? 'buildings-3d' : slotBefore('fac-'));
+        map.addLayer({ id, type: 'fill', source: id, ...(flt ? { filter: flt } : {}), paint: { 'fill-color': step, 'fill-opacity': L0.area.fill || .72, 'fill-outline-color': L0.area.outline || 'rgba(255,255,255,.6)' } }, map.getLayer('buildings-3d') ? 'buildings-3d' : slotBefore('fac-'));
       } else if (L0.sized) map.addLayer({ id, type: 'circle', source: id, layout: { 'circle-sort-key': ['-', 0, ['get', '_r']] }, paint: { 'circle-color': ['get', '_c'], 'circle-radius': ['get', '_r'],
         'circle-opacity': ['case', ['==', ['get', '_p'], 1], .25, .85], 'circle-stroke-color': ['case', ['==', ['get', '_p'], 1], ['get', '_c'], '#424242'], 'circle-stroke-width': ['case', ['==', ['get', '_p'], 1], 2, 1] } }, slotBefore('fac-'));
       else if (L0.line) {   // FPR's traced routes; the público routes; the simulated connections, colored by class, wider where more workers travel, dashed
@@ -45,9 +45,30 @@ const Facilities3D = (() => {
     const on = sw(k).checked;
     map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     F.noteEl(k, document).hidden = !on;
+    if (k === 'districts') distShow(F.DIST.pick, false);
     if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, d).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, d, T('Columns by municipality → Any dataset'))) + F.legendHtml(k, d); });   // the latest USGS readings, as on the 2D map; the legend stays
   }
-  function hide(k) { if (map.getLayer('fac-' + k)) map.setLayoutProperty('fac-' + k, 'visibility', 'none'); const el = document.getElementById('facNote-' + k); if (el) el.hidden = true; }
+  function hide(k) { if (map.getLayer('fac-' + k)) map.setLayoutProperty('fac-' + k, 'visibility', 'none'); const el = document.getElementById('facNote-' + k); if (el) el.hidden = true; if (k === 'districts') distShow(F.DIST.pick, false); }
+  // ── Legislative districts (decision 127): the district picked under the layer alone, a light veil over the rest of the island and the camera framed on it,
+  // draped with the districts under the 3D buildings; the veil and the line are not clickable, so every district still opens its pop-up
+  function distShow(v, fit) {
+    F.DIST.pick = v || ''; const d = docs.districts, SRC = 'dist-pick';
+    const card = document.querySelector('[data-district-card]'); if (card && d) card.innerHTML = F.distCard(d, F.DIST.pick);
+    const parts = d && sw('districts').checked ? F.distParts(d, F.DIST.pick) : null;
+    ['dist-veil', 'dist-line'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', parts ? 'visible' : 'none'));
+    if (!parts) return;
+    const data = { type: 'FeatureCollection', features: [...parts.outside.map(f => ({ type: 'Feature', geometry: f.geometry, properties: { in: 0 } })), ...parts.inside.map(f => ({ type: 'Feature', geometry: f.geometry, properties: { in: 1 } }))] };
+    if (map.getSource(SRC)) map.getSource(SRC).setData(data);
+    else {
+      map.addSource(SRC, { type: 'geojson', data });
+      const before = map.getLayer('buildings-3d') ? 'buildings-3d' : slotBefore('fac-');
+      map.addLayer({ id: 'dist-veil', type: 'fill', source: SRC, filter: ['==', ['get', 'in'], 0], paint: { 'fill-color': '#ffffff', 'fill-opacity': .6 } }, before);
+      map.addLayer({ id: 'dist-line', type: 'line', source: SRC, filter: ['==', ['get', 'in'], 1], paint: { 'line-color': '#1d2433', 'line-width': 3, 'line-opacity': .95 } }, before);
+    }
+    if (fit !== false) { let w = 180, s = 90, e = -180, n = -90; const walk = (a) => { if (typeof a[0] === 'number') { w = Math.min(w, a[0]); e = Math.max(e, a[0]); s = Math.min(s, a[1]); n = Math.max(n, a[1]); } else a.forEach(walk); };
+      parts.inside.forEach(f => walk(f.geometry.coordinates)); fitTo([[w, s], [e, n]]); }
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (t && t.matches && t.matches('[data-district-pick]')) distShow(t.value); });
   F.addHelp(HELP);   // the help buttons of these layers (twin3d.js loads this script on the first click of one)
   return { show, hide };
 })();
