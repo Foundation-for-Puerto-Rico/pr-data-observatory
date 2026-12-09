@@ -202,7 +202,7 @@ that gives it. No name and no location appears.
   nor these docs name anyone.
 - **Links**: the dictionary's "Published data files" section (anchor `#files`, kept) is now a summary with a link; the About texts of the map and the 3D view
   name the page; no top-bar button.
-- **Weight** (`dictionary_src/routes.json`, route `datamgmt`: first `registry.json`; budget 35 KB of scripts, 33 KB of data, compressed). `registry.json` grows by one row for each published file: the data line went from 25 to 30 KB and, on 2026-11-24 with the jobs within reach series (30.1 KB), to 33 KB. On 2026-12-09, with the public money by legislative district (`spending_district.json`), the data line reached 36.3 KB and the budget went from 36 to 37 KB.
+- **Weight** (`dictionary_src/routes.json`, route `datamgmt`: first `registry.json`; budget 35 KB of scripts, 33 KB of data, compressed). `registry.json` grows by one row for each published file: the data line went from 25 to 30 KB and, on 2026-11-24 with the jobs within reach series (30.1 KB), to 33 KB. On 2026-12-09, with the public money by legislative district (`spending_district.json`), the data line reached 36.2 KB (36.3 before main's 2026-12-09 legends merge) and the budget went from 36 to 37 KB.
 
 ## 8. Glossary terms
 
