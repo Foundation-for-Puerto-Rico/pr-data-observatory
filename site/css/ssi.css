@@ -1,0 +1,9 @@
+/* SSI and Puerto Rico (ssi.html; HANDOFF decision 128): the static bar chart of the actuary's estimate and the mark of an unreliable estimate on the map. */
+.ssi-bar { fill:var(--ramp-4); }
+.ssi-v { font-size:12px; text-anchor:middle; fill:var(--color-text); }
+.ssi-y { font-size:12px; text-anchor:middle; fill:var(--color-text-muted); }
+.ssi-base { stroke:var(--ws-n-line); stroke-width:1; }
+.ssi-cmp td { min-width:12em; }
+.ssi-hatch path { fill:url(#ssiH); stroke:none; pointer-events:none; }
+.ssi-hl { stroke:var(--color-text); stroke-width:1.2; stroke-opacity:.55; }
+.hc-key i.ssi-hatch-k { background:repeating-linear-gradient(45deg, var(--color-text-muted) 0 1.5px, transparent 1.5px 5px); border:1px solid var(--ws-n-line); }

@@ -76,6 +76,13 @@
       "datasets": ["unused_funds", "taken_back", "audit_findings"], "related": ["moneycycle", "publicspending", "publicmoney"], "reviewer": ["compliance"]
     },
     {
+      "id": "ssi", "label": { "en": "SSI and Puerto Rico", "es": "El SSI y Puerto Rico" }, "icon": "accessible", "page": "ssi.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "SSI and Puerto Rico", "es": "El SSI y Puerto Rico" },
+      "kind": "analysis", "domains": ["public-money"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Supplemental Security Income (SSI), the federal payment for people with low income who are 65 or older, blind or disabled, is not paid in Puerto Rico, which has the smaller AABD program instead, without children. The Social Security actuary's estimate of what SSI would pay in Puerto Rico from 2025 to 2034, split by the Observatory among the 78 municipios by the people below poverty whom SSI could cover (ACS).", "es": "La Seguridad de Ingreso Suplementario (SSI), el pago federal para personas de bajos ingresos de 65 años o más, ciegas o con discapacidad, no se paga en Puerto Rico, que tiene en su lugar el programa AABD, más pequeño y sin menores. El estimado del actuario del Seguro Social de lo que el SSI pagaría en Puerto Rico de 2025 a 2034, repartido por el Observatorio entre los 78 municipios según las personas bajo el nivel de pobreza que el SSI podría cubrir (ACS)." },
+      "datasets": ["ssi_gap"], "related": ["publicmoney", "unusedfunds"], "reviewer": ["compliance"]
+    },
+    {
       "id": "urbanheat", "label": { "en": "Urban heat", "es": "Calor urbano" }, "icon": "thermostat", "page": "urban-heat.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Urban heat", "es": "Calor urbano" },
       "kind": "analysis", "domains": ["environment", "health", "hazards"], "audience": "public", "updated": "2026-10", "cite": "#sources",

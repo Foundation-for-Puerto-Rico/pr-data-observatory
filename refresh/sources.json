@@ -597,6 +597,15 @@
    "where": "local",
    "why": "A new month changes the page's headline figures, and CDC revises earlier months, which a person reads before they are published."
   },
+  "ssi_gap": {
+   "how": "python ssi_gap.py --refresh (two ACS 5-year tables, C18130 and B01003, read in byte ranges from the Census Bureau's summary files with acs_small.py; no key)",
+   "runs": [],
+   "files": [
+    "ssi_gap.json"
+   ],
+   "where": "local",
+   "why": "A new ACS window moves every municipio's share; a person reads the new split before it is published. A new actuary letter is a code edit (LETTER in ssi_gap.py)."
+  },
   "substance_deaths": {
    "how": "python substance_deaths.py --refresh (the same two CSV files of death records that deaths_cause.py reads, about 90 MB, and the Census Bureau's population by age; no key). The records stay in cache/deaths/: only counts are published.",
    "runs": [],
@@ -812,7 +821,7 @@
    ],
    "unit": "housing",
    "review": "human",
-   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029)"
+   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page"
   },
   {
    "id": "census_pep",
@@ -2629,6 +2638,18 @@
   {
    "id": "senado_pr",
    "why": "The Senate's list of senators changes when a seat changes, which no feed announces. Rebuild by hand after a change: python legislative_districts.py --refresh, and read the differences it lists."
+  },
+  {
+   "id": "ssa_oact_ssi_pr",
+   "why": "A letter of 2024-11-08: its figures do not change. A new estimate from the Office of the Chief Actuary would be a new letter: copy its tables into LETTER in ssi_gap.py and run python ssi_gap.py."
+  },
+  {
+   "id": "crs_in11793",
+   "why": "A report of 2021-11-04 on fiscal year 2020: its figures do not change. The page uses them as context only."
+  },
+  {
+   "id": "ssa_cola",
+   "why": "The federal SSI payment changes each January with the cost-of-living adjustment, announced in October: edit FBR in ssi_gap.py and run python ssi_gap.py and the page generator (docs/ssi.md)."
   }
  ]
 }

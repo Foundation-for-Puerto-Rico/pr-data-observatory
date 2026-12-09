@@ -1,7 +1,7 @@
 {
  "built": "2026-12-09",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 158518747,
+ "total_bytes": 158564011,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 224,
-  "bytes": 158518747,
-  "records": 9030714,
-  "fields": 2815,
-  "values": 13340834,
+  "files": 225,
+  "bytes": 158564011,
+  "records": 9030792,
+  "fields": 2831,
+  "values": 13342082,
   "items": 1241,
   "vertices": 4474188,
-  "counted_files": 183,
+  "counted_files": 184,
   "documenting_items": 920,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-09"
@@ -494,11 +494,11 @@
   },
   {
    "date": "2026-12-09",
-   "files": 224,
-   "bytes": 158518747,
-   "records": 9030714,
-   "fields": 2815,
-   "values": 13340834,
+   "files": 225,
+   "bytes": 158564011,
+   "records": 9030792,
+   "fields": 2831,
+   "values": 13342082,
    "items": 1241
   }
  ],
@@ -1409,8 +1409,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 34139,
-   "gzip_bytes": 10242,
+   "bytes": 34283,
+   "gzip_bytes": 10279,
    "loaded_by": [
     {
      "route": "map",
@@ -1445,7 +1445,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 381,
+   "versions": 383,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2306,8 +2306,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6023288,
-   "gzip_bytes": 1309317,
+   "bytes": 6037010,
+   "gzip_bytes": 1313747,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2326,7 +2326,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 283,
+   "versions": 284,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2974,8 +2974,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2074132,
-   "gzip_bytes": 464120,
+   "bytes": 2084968,
+   "gzip_bytes": 467584,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2999,7 +2999,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 215,
+   "versions": 216,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3009,8 +3009,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 446017,
-   "gzip_bytes": 124598,
+   "bytes": 447993,
+   "gzip_bytes": 125237,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3033,7 +3033,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-09",
-   "versions": 104,
+   "versions": 105,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3062,7 +3062,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 151,
+   "versions": 152,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4362,8 +4362,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 214718,
-   "gzip_bytes": 73112,
+   "bytes": 218011,
+   "gzip_bytes": 74342,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4380,7 +4380,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-09",
-   "versions": 101,
+   "versions": 102,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4390,8 +4390,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 232305,
-   "gzip_bytes": 80810,
+   "bytes": 235982,
+   "gzip_bytes": 82286,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4408,7 +4408,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-09",
-   "versions": 101,
+   "versions": 102,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4418,8 +4418,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 29800,
-   "gzip_bytes": 9383,
+   "bytes": 30088,
+   "gzip_bytes": 9513,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -4436,7 +4436,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-09",
-   "versions": 98,
+   "versions": 99,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4446,8 +4446,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 30794,
-   "gzip_bytes": 10830,
+   "bytes": 30984,
+   "gzip_bytes": 10901,
    "loaded_by": [
     {
      "route": "map",
@@ -4558,6 +4558,10 @@
      "when": "later"
     },
     {
+     "route": "ssi",
+     "when": "later"
+    },
+    {
      "route": "firstat",
      "when": "later"
     },
@@ -4609,7 +4613,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-09",
-   "versions": 98,
+   "versions": 99,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5979,6 +5983,10 @@
     },
     {
      "route": "substanceuse",
+     "when": "later"
+    },
+    {
+     "route": "ssi",
      "when": "later"
     }
    ],
@@ -8027,6 +8035,49 @@
       "summary": {
        "en": "Sector classification reviewed 2026-11-09; Compliance review of federal grant content open.",
        "es": "Clasificación por sector revisada el 2026-11-09; revisión de Cumplimiento del contenido de subvenciones federales abierta."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "file": "ssi_gap.json",
+   "title": "Supplemental Security Income (SSI) and Puerto Rico: the Social Security actuary's estimate of what SSI would pay, 2025 to 2034, split by municipio by the people below poverty whom SSI could cover (ACS)",
+   "bytes": 11138,
+   "gzip_bytes": 5315,
+   "loaded_by": [
+    {
+     "route": "ssi",
+     "when": "first"
+    }
+   ],
+   "title_es": "La Seguridad de Ingreso Suplementario (SSI) y Puerto Rico: el estimado del actuario del Seguro Social de lo que el SSI pagaría, de 2025 a 2034, repartido por municipio según las personas bajo el nivel de pobreza que el SSI podría cubrir (ACS)",
+   "domains": [
+    "public-money"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "period",
+   "built": "2026-12-09",
+   "kind": "data",
+   "records": 78,
+   "fields": 16,
+   "values": 1248,
+   "vertices": null,
+   "first_published": "2026-12-09",
+   "last_updated": "2026-12-09",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "open",
+    "flags": [],
+    "open": [
+     {
+      "type": "compliance",
+      "summary": {
+       "en": "SSI estimate for Puerto Rico split by municipio; Compliance review open.",
+       "es": "Estimado del SSI para Puerto Rico repartido por municipio; revisión de Cumplimiento abierta."
       }
      }
     ]

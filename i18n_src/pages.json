@@ -1354,6 +1354,35 @@
         }
       }
     },
+    "ssi": {
+      "file": "ssi.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "ssi",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "health_deaths.js",
+        "ssi_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "firstat": {
       "file": "first-at.html",
       "scopes": [
