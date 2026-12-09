@@ -89,6 +89,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | Overture Maps places | every 7 days | — | by hand (local) | after a person reviews it |
 | FEMA flood hazard areas | every 7 days | — | by hand (local) | after a person reviews it |
 | USGS protected areas (PAD-US) | every 30 days | — | by hand (local) | after a person reviews it |
+| DRNA protected natural areas inventory (Áreas Naturales Protegidas 2024) | every 30 days | — | by hand (local) | after a person reviews it |
 | FAA airports (NTAD) | every 90 days | — | by hand (local) | after a person reviews it |
 | NOAA hurricane tracks (HURDAT2) | every 30 days | Mar, Apr, May, Jun, Sep | by hand (local) | after a person reviews it |
 | Census ACS 5-year | every 30 days | Dec, Jan, Feb | by hand (local) after a code edit | after a person reviews it |

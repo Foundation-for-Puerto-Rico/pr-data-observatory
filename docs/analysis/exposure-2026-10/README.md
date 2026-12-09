@@ -30,7 +30,7 @@ The true count lies between the residents of blocks that lie **wholly inside** t
 | Sea level rise, 1 ft | 0.0% | 0.3% | 2.3% |
 | Sea level rise, 3 ft | 0.0% | 0.8% | 3.7% |
 | Sea level rise, 10 ft | 3.4% | 6.5% | 11.0% |
-| Protected area | 0.0% | 1.8% | 8.9% |
+| Protected area | 0.0% | 1.9% | 9.1% |
 | Strictly protected area | 0.0% | 0.9% | 2.9% |
 
 The ranges are wide because rivers, coasts and park edges cut through many blocks. They are the largest possible error, not the likely one. They are also wider than they need to be near the coast: block outlines run out into coastal water, and NOAA's sea level rise areas are land, so a coastal block can never be wholly inside one (the lower bound is low); protected-area outlines can include sea (the upper bound is high).
@@ -46,7 +46,7 @@ On the blocks with no water (outline area within 3% of the Census land area: 36,
 | Sea level rise 1 ft | 0.3% | 0.2% | 0.0 and 1.4 points | 0.5 points | 43 points |
 | Sea level rise 3 ft | 0.7% | 0.8% | 0.1 and 3.8 points | 1.2 points | 74 points |
 | Sea level rise 10 ft | 6.3% | 6.6% | 0.1 and 11.2 points | 4.4 points | 55 points |
-| Protected area | 1.7% | 1.5% | 0.3 and 2.7 points | 3.3 points | 39 points |
+| Protected area | 1.8% | 1.5% | 0.3 and 2.7 points | 3.6 points | 70 points |
 | Strictly protected area | 0.9% | 0.8% | 0.2 and 3.0 points | 1.9 points | 66 points |
 
 "Points" are percentage points of the area's own residents. There are 78 municipios, 896 barrios and 933 census tracts with residents.

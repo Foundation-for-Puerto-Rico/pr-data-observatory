@@ -10,7 +10,7 @@ Produces a static dataset under site/data/ from open sources only:
                        municipality, flagged for flood zone and protected area
   municipios.geojson   78 municipality boundaries + 2020 Census population (US Census TIGERweb)
   flood.geojson        FEMA National Flood Hazard Layer zones (simplified for display)
-  protected.geojson    USGS PAD-US protected areas (simplified for display)
+  protected.geojson    protected areas: DRNA 2024 inventory joined with USGS PAD-US 4.1 (protected_areas.py; simplified for display)
   municipalities.json  per-municipality statistics (supply, risk exposure, density)
   place_access.json    per tourism place: distance to the nearest stop with a current timetable, its weekday departures, weekend service (access.py)
   meta.json            snapshot label/date, source credits and licenses, counts
@@ -39,6 +39,7 @@ from shapely.strtree import STRtree
 
 from municipalities import MUNICIPALITIES
 import muni_locate
+import protected_areas
 from network import LIVE_CHECKED, LIVE_SOURCES, SOURCES as NETWORK_SOURCES, build_network, coverage, load_blocks, load_roads, previous_routes, transfers
 from transport import SOURCES as TRANSPORT_SOURCES, build_transport
 from timeseries import SOURCES as TIME_SOURCES, load_hurricanes, load_population_2010
@@ -165,7 +166,13 @@ SOURCES = {
         "name": "USGS Protected Areas Database of the United States (PAD-US 4.1)",
         "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Protection_Mechanism_Category_PADUS/FeatureServer/0",
         "license": "US Government work - public domain",
-        "credit": "Protected areas: USGS PAD-US",
+        "credit": "Protected areas: USGS PAD-US (federal land and local parks)",
+    },
+    "drna_anp": {
+        "name": "DRNA - Áreas Naturales Protegidas 2024 (inventory as of September 2024)",
+        "url": protected_areas.DRNA_URL,
+        "license": "Government of Puerto Rico data; the item states DRNA ownership and no licence; polygons are not legal boundaries",
+        "credit": "Protected areas: Departamento de Recursos Naturales y Ambientales (DRNA) and PACAT, 2024 inventory",
     },
     "census": {
         "name": "US Census Bureau - TIGERweb, 2020 Census",
@@ -485,9 +492,15 @@ def step_flood(refresh):
 
 
 def step_protected(refresh):
-    print("USGS PAD-US protected areas")
-    return cached(CACHE / "padus_pr.geojson", lambda: arcgis_geojson(
-        SOURCES["padus"]["url"], where="State_Nm='PR'", out_fields="Unit_Nm,Mang_Name,Des_Tp,GAP_Sts,Category,Pub_Access,GIS_Acres", page=500, label="PAD-US"), refresh)
+    """The DRNA's 2024 inventory joined with USGS PAD-US 4.1 (protected_areas.py says which source each row comes from)."""
+    print("Protected areas: DRNA 2024 inventory + USGS PAD-US 4.1")
+    padus = cached(CACHE / "padus_pr_v2.geojson", lambda: arcgis_geojson(
+        SOURCES["padus"]["url"], where="State_Nm='PR'", out_fields=protected_areas.PADUS_FIELDS, page=500, label="PAD-US v2"), refresh)
+    drna = cached(CACHE / "drna_anp_2024.geojson", lambda: arcgis_geojson(
+        SOURCES["drna_anp"]["url"], out_fields=protected_areas.DRNA_FIELDS, page=1000, label="DRNA ANP 2024", order="FID"), refresh)
+    fc, stats = protected_areas.merge(padus, drna)
+    print("  " + ", ".join(f"{k} {v}" for k, v in stats.items()))
+    return fc
 
 
 def step_census(refresh):
@@ -537,9 +550,9 @@ def point_flags(places, flood_fc, protected_fc):
                 p["flood_zone"] = fp.get("FLD_ZONE")
                 p["flood_subtype"] = fp.get("ZONE_SUBTY") or None
         hits = ptree.query(pt, predicate="within")
-        # Proclamation boundaries (Des_Tp PROC) outline whole islands or refuges but are not themselves managed land:
-        # they are drawn on the map but do not count a place as "inside a protected area".
-        real = [i for i in hits if prot_props[i].get("Des_Tp") != "PROC"]
+        # Proclamation boundaries (Des_Tp PROC) outline whole islands or refuges but are not themselves managed land, and buffer
+        # zones surround a reserve: both are drawn on the map but do not count a place as "inside a protected area".
+        real = [i for i in hits if protected_areas.counts(prot_props[i])]
         if real:
             best = min(real, key=lambda i: str(prot_props[i].get("GAP_Sts") or "9"))   # strictest GAP status wins
             p["protected_area"] = prot_props[best].get("Unit_Nm")
@@ -705,7 +718,7 @@ def main():
     if PUBLISH_BARRIOS:
         dump(OUT / "barrios.geojson", barrios_fc)
     dump(OUT / "flood.geojson", simplify_fc(flood, 0.00005, ["FLD_ZONE", "ZONE_SUBTY", "SFHA_TF"]))
-    dump(OUT / "protected.geojson", simplify_fc(protected, 0.00005, ["Unit_Nm", "Mang_Name", "Des_Tp", "GAP_Sts", "Pub_Access", "GIS_Acres"]))
+    dump(OUT / "protected.geojson", simplify_fc(protected, 0.00005, protected_areas.KEEP))
     pop_by_geoid = {ft["properties"].get("GEOID"): ft["properties"] for ft in census["features"]}
     muni_fc = simplify_fc(shore, 0.0002, ["NAME", "GEOID", "AREALAND"])
     for ft in muni_fc["features"]:

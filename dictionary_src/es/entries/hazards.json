@@ -193,10 +193,10 @@
  },
  "land.padus_manager": {
   "name": "Entidad administradora (Mang_Name)",
-  "how_to_read": "Use el código para saber a qué entidad preguntar sobre un sitio. En el corte de datos 2026-10, 411 registros tienen el código UNK. Para esos, busque el municipio.",
+  "how_to_read": "Úselo para saber a qué entidad preguntar sobre un sitio. En el corte de datos 2026-12, 411 registros tienen el código UNK. Para esos, busque el municipio.",
   "_en": {
    "name": "25deeb92",
-   "how_to_read": "703ce3fb"
+   "how_to_read": "e68f7c13"
   }
  },
  "land.padus_acres": {
@@ -205,6 +205,30 @@
   "_en": {
    "name": "10d3eb5e",
    "how_to_read": "bb4fb8f3"
+  }
+ },
+ "land.protected_local_designation": {
+  "name": "Designación local (Loc_Ds)",
+  "how_to_read": "Léala como el nombre que el DRNA da al tipo de área. La ventana emergente del mapa 2D la muestra como el tipo. Donde está vacía, lea en su lugar el código de designación de PAD-US (Des_Tp).",
+  "_en": {
+   "name": "6ef55b5a",
+   "how_to_read": "29ccf553"
+  }
+ },
+ "land.protected_buffer": {
+  "name": "Zona de amortiguamiento (Buffer)",
+  "how_to_read": "Lea true como 'se dibuja, no se cuenta'. Para contar viviendas cerca de una reserva, use la zona de amortiguamiento a propósito, no los totales de áreas protegidas.",
+  "_en": {
+   "name": "cc6a93ad",
+   "how_to_read": "6aafd322"
+  }
+ },
+ "land.protected_source": {
+  "name": "Fuente del registro (Src)",
+  "how_to_read": "Úsela para saber de quién es el contorno y el nombre que está leyendo, y a quién preguntar sobre el límite: al DRNA en los registros del DRNA, y a la agencia que administra el área en los registros de PAD-US.",
+  "_en": {
+   "name": "b19d7e1a",
+   "how_to_read": "fa3b05fe"
   }
  },
  "land.protected_layer": {
@@ -217,10 +241,10 @@
  },
  "land.protected_place_flag": {
   "name": "Cómo se marca que un lugar está dentro de un área protegida",
-  "how_to_read": "'Dentro de un área protegida' significa que el marcador está en un registro de PAD-US. No significa que el lugar esté en una reserva natural.",
+  "how_to_read": "'Dentro de un área protegida' significa que el marcador está en un registro de la capa de áreas protegidas (DRNA o PAD-US). No significa que el lugar esté en una reserva natural.",
   "_en": {
    "name": "f375aa29",
-   "how_to_read": "57f199b3"
+   "how_to_read": "1fea6f12"
   }
  },
  "hazards.landslide_layer": {

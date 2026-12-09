@@ -451,7 +451,7 @@ function ecBenchScenarios() {
 // ── Workbench: study areas (plan item 16, C4; js/studyareas.js and Core.study, loaded the first time the view opens; docs/study-areas.md) ──
 function ecStudyLib() {   // Core.scenario holds the contact-details check; the Scenarios view may have loaded it (ecScripts shares it then)
   if (EC.saOk) return Promise.resolve();
-  return EC.saP || (EC.saP = allIn([I18N.load('studyareas'), ecScripts(['js/core/scenario.js?v=2', 'js/core/study.js?v=8', 'js/studyareas.js?v=17'])]).then(() => { EC.saOk = true; }, e => { EC.saP = null; throw e; }));
+  return EC.saP || (EC.saP = allIn([I18N.load('studyareas'), ecScripts(['js/core/scenario.js?v=2', 'js/core/study.js?v=8', 'js/studyareas.js?v=18'])]).then(() => { EC.saOk = true; }, e => { EC.saP = null; throw e; }));
 }
 function ecBenchStudy() {
   const body = $('#ebBody');

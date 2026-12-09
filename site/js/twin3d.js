@@ -105,7 +105,7 @@ map.on('sourcedata', e => {
 // The credit box: the data credits, and a short note when the base map is switched off ("Base map off") or unavailable. Open on a wide screen; on a phone it
 // shows the full credits when the map opens, then folds behind a round "i" button (Core.basemap.fold: after 5 s or the first touch of the map; HANDOFF decision 65),
 // like the 2D and WCRP maps. It lets map clicks through (twin3d.css); a switch of base map or a failure builds it again with the new note, in the state the viewer left.
-const DATA_CREDITS = Th('Places © <a href="https://overturemaps.org/">Overture Maps Foundation</a> · FEMA NFHL · NOAA (SLR, HURDAT2) · USGS PAD-US · US Census · ATI GTFS');
+const DATA_CREDITS = Th('Places © <a href="https://overturemaps.org/">Overture Maps Foundation</a> · FEMA NFHL · NOAA (SLR, HURDAT2) · DRNA · USGS PAD-US · US Census · ATI GTFS');
 let attrib = null;
 function setAttribution() {
   const note = BM.off ? 'off' : BM.name === 'none' ? 'none' : null;
@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=14', 'core/hexbin.js?v=1', 'core/adapters.js?v=16', 'core/datasets.js?v=35'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=14', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=35'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {

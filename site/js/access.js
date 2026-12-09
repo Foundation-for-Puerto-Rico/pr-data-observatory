@@ -124,8 +124,13 @@ function floodPopup(p, wrap = true) {
   const body = `<h4>${icon('flood', { size: 20, color: '#1F5F8B' })}${esc(T('Flood zone {zone}', { zone: z }))}</h4><div class="meta">${esc(p.SFHA_TF === 'T' ? T('Special flood hazard area: 1% annual chance (100-year) flood') : z === 'X' ? T('0.2% annual chance (500-year) flood, or reduced risk') : T('See FEMA zone definitions'))}${sub}</div><div class="src">${esc(T('FEMA National Flood Hazard Layer'))}</div>`;
   return wrap ? `<div class="pop">${body}</div>` : `<div class="id-sec">${body}</div>`;
 }
+// protected.geojson joins the DRNA's 2024 inventory (Src 'DRNA 2024': its own designation in Loc_Ds, GAP status and access carried from the PAD-US row it
+// replaces) with USGS PAD-US 4.1 (protected_areas.py); a buffer zone (Buffer) is drawn but counts nothing
 function protPopup(p, wrap = true) {
-  const body = `<h4>${icon('shield', { size: 20, color: '#47560F' })}${esc(p.Unit_Nm)}</h4><div class="meta">${esc(T('{type} · managed by {manager}', { type: padTxt('Des_Tp', p.Des_Tp), manager: p.Mang_Name || T('not reported') }))}</div><div class="meta">${esc(T('Public access: {access} · {acres} acres · {gap}', { access: padTxt('Pub_Access', p.Pub_Access), acres: fmt(p.GIS_Acres), gap: padTxt('GAP_Sts', p.GAP_Sts) }))}</div><div class="src">${esc(T('USGS Protected Areas Database (PAD-US 4.1)'))}</div>`;
+  const drna = p.Src === 'DRNA 2024';
+  const src = drna ? (p.GAP_Sts ? T('DRNA, inventory of protected natural areas (2024); GAP status and access: USGS PAD-US 4.1') : T('DRNA, inventory of protected natural areas (2024)')) : T('USGS Protected Areas Database (PAD-US 4.1)');
+  const buffer = p.Buffer ? `<div class="meta">${esc(T('A buffer zone around a reserve: drawn on the map, not counted as inside a protected area.'))}</div>` : '';
+  const body = `<h4>${icon('shield', { size: 20, color: '#47560F' })}${esc(p.Unit_Nm)}</h4><div class="meta">${esc(T('{type} · managed by {manager}', { type: p.Loc_Ds || padTxt('Des_Tp', p.Des_Tp), manager: p.Mang_Name || T('not reported') }))}</div><div class="meta">${esc(T('Public access: {access} · {acres} acres · {gap}', { access: padTxt('Pub_Access', p.Pub_Access), acres: fmt(p.GIS_Acres), gap: p.GAP_Sts ? padTxt('GAP_Sts', p.GAP_Sts) : T('no GAP status') }))}</div>${buffer}<div class="src">${esc(src)}</div>`;
   return wrap ? `<div class="pop">${body}</div>` : `<div class="id-sec">${body}</div>`;
 }
 function landusePopup(p, wrap = true) {

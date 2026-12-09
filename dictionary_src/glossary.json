@@ -1240,8 +1240,8 @@
   "term": "PAD-US",
   "expansion": "Protected Areas Database of the United States",
   "expansion_es": "Base de Datos de Áreas Protegidas de EE. UU.",
-  "plain": "The US Geological Survey's national map of protected land and water. The observatory uses version 4.1 for Puerto Rico.",
-  "plain_es": "Base de datos nacional de áreas protegidas (tierra y agua) del Servicio Geológico de EE. UU. (USGS). El observatorio usa la versión 4.1 para Puerto Rico.",
+  "plain": "The US Geological Survey's national map of protected land and water. The observatory uses version 4.1 for Puerto Rico's federal land and local parks, joined with the DRNA's 2024 inventory.",
+  "plain_es": "Base de datos nacional de áreas protegidas (tierra y agua) del Servicio Geológico de EE. UU. (USGS). El observatorio usa la versión 4.1 para los terrenos federales y los parques locales de Puerto Rico, unida con el inventario de 2024 del DRNA.",
   "source": {
    "name": "USGS Gap Analysis Project, PAD-US data overview",
    "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview",
@@ -15504,5 +15504,90 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "buffer-zone",
+  "term": "Buffer zone",
+  "term_es": "Zona de amortiguamiento",
+  "expansion": "",
+  "plain": "Land around a protected area where uses are meant to fit the area's conservation. The observatory draws the DRNA's buffer zones but does not count a place or a home inside one as inside a protected area.",
+  "plain_es": "Terreno alrededor de un área protegida donde los usos deben armonizar con su conservación. El observatorio dibuja las zonas de amortiguamiento del DRNA, pero no cuenta como dentro de un área protegida un lugar o una vivienda que esté en una de ellas.",
+  "source": {
+   "name": "Ley Núm. 126 de 25 de junio de 2012, Ley de la Gran Reserva Natural del Corredor Ecológico del Noreste (FAOLEX copy)",
+   "url": "https://faolex.fao.org/docs/pdf/pue117620.pdf",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "buffer zone",
+    "buffer zones"
+   ],
+   "es": [
+    "zona de amortiguamiento",
+    "zonas de amortiguamiento"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "land.protected_buffer",
+   "land.protected_place_flag"
+  ]
+ },
+ {
+  "id": "drna",
+  "term": "DRNA",
+  "expansion": "Departamento de Recursos Naturales y Ambientales (Department of Natural and Environmental Resources)",
+  "expansion_es": "Departamento de Recursos Naturales y Ambientales",
+  "plain": "The Puerto Rico government agency for natural resources, wildlife and protected natural areas. Its 2024 inventory of protected natural areas is the main source of the observatory's protected-areas layer.",
+  "plain_es": "La agencia del Gobierno de Puerto Rico a cargo de los recursos naturales, la vida silvestre y las áreas naturales protegidas. Su inventario de áreas naturales protegidas de 2024 es la fuente principal de la capa de áreas protegidas del observatorio.",
+  "source": {
+   "name": "DRNA, home page",
+   "url": "https://www.drna.pr.gov/",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "DRNA"
+   ],
+   "es": [
+    "DRNA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "land.protected_layer",
+   "land.protected_source"
+  ]
+ },
+ {
+  "id": "pacat",
+  "term": "PACAT",
+  "expansion": "Protected Areas Conservation Action Team",
+  "expansion_es": "Equipo de Acción para la Conservación de Áreas Protegidas",
+  "plain": "A Puerto Rico team of agencies and conservation groups that compiled the island's database of natural protected areas, last as of December 2018. PAD-US used that compilation for Puerto Rico; since Snapshot 2026-12 the observatory uses the DRNA's 2024 inventory in its place.",
+  "plain_es": "Un equipo de agencias y grupos de conservación de Puerto Rico que recopiló la base de datos de áreas naturales protegidas de la isla, la última vez a diciembre de 2018. PAD-US usó esa recopilación para Puerto Rico; desde el corte 2026-12 el observatorio usa en su lugar el inventario de 2024 del DRNA.",
+  "source": {
+   "name": "Junta de Planificación, Áreas Naturales Protegidas Terrestres (service description and credit)",
+   "url": "https://sigejp.pr.gov/server/rest/services/Advisory_Maps/Datos_Generales/MapServer/5?f=pjson",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "PACAT"
+   ],
+   "es": [
+    "PACAT"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "land.protected_source"
+  ]
  }
 ]

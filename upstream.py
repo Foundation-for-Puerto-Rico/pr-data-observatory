@@ -10,8 +10,8 @@ How (an overlay of published layers along the stream network, docs/upstream.md):
     to the reach it splits from (via). A site's land is the catchment that holds its point and every catchment upstream of it, walked as the map's
     Core.study.upstream walks it. A point that falls outside every catchment (on a dam's edge or at sea) takes the nearest catchment within 500 m.
   - Residents and housing units: the 2020 Census blocks whose internal point is on that land. Buildings: the footprints of the map's building layer (Overture,
-    buildings.py) whose point is on it. Protected land: the area of the protected areas of protected.geojson (PAD-US, the same rules as the exposure series:
-    proclamation boundaries left out) inside it, as a share.
+    buildings.py) whose point is on it. Protected land: the area of the protected areas of protected.geojson (DRNA 2024 inventory and PAD-US, the same rules as the
+    exposure series: proclamation boundaries and buffer zones left out) inside it, as a share.
   - Wastewater plants: the publicly owned treatment works (interest type POTW) of EPA's Facility Registry Service in Puerto Rico whose permit is in force
     (status effective or administratively continued), on that land. They are public facilities and are named.
 The check: USGS's own drainage area for each site (NWIS site service, drain_area_va), against the area of the land found here. In the northern karst
@@ -268,7 +268,9 @@ SOURCES = {
     "epa_frs": {"name": "EPA Facility Registry Service, NPDES interests (publicly owned treatment works)", "url": "https://www.epa.gov/frs",
                 "license": "US Government work (no US copyright)", "note": "The wastewater treatment plants whose permit is in force."},
     "padus": {"name": "USGS Protected Areas Database of the United States (PAD-US)", "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview",
-              "license": "US Government work (no US copyright)", "note": "The protected land (protected.geojson)."},
+              "license": "US Government work (no US copyright)", "note": "The protected land (protected.geojson): federal land and local parks."},
+    "drna_anp": {"name": "DRNA, Áreas Naturales Protegidas (inventory updated to September 2024)", "url": "https://www.arcgis.com/home/item.html?id=e365c2a327844d29ad51a794b767961f",
+                 "license": "No licence stated (DRNA property)", "note": "The protected land (protected.geojson): Commonwealth, municipal and private protected areas."},
     "census_tiger": {"name": "US Census Bureau, 2020 Census blocks", "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
                      "license": "US Government work (no US copyright)", "note": "Residents and housing units by block internal point."},
     "overture_buildings": {"name": "Overture Maps Foundation, Buildings theme", "url": "https://docs.overturemaps.org/guides/buildings/", "license": "ODbL 1.0 (some CDLA Permissive 2.0)",

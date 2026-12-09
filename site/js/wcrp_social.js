@@ -53,7 +53,7 @@ const Social = (() => {
       + `<div class="meta">${esc(T('Reported in the 2006 inventory: flooding {flood} · landslides {slide}', { flood: yn(p.inundable), slide: yn(p.deslizamiento) }))}</div>${assets}`
       + `<div class="src">${esc(T('Junta de Planificación, delimitation of Comunidades Especiales (Ley 1-2001), 2006'))}</div></div>`;
   }
-  const protPop = (p) => `<div class="wm-pop"><h4>${esc(p.Unit_Nm)}</h4><div class="meta">${esc(p.Mang_Name || '')} · ${esc(T('{n} acres', { n: fmt(p.GIS_Acres) }))}</div><div class="src">${esc(T('USGS, Protected Areas Database of the United States (PAD-US)'))}</div></div>`;
+  const protPop = (p) => `<div class="wm-pop"><h4>${esc(p.Unit_Nm)}</h4><div class="meta">${esc(p.Mang_Name || '')} · ${esc(T('{n} acres', { n: fmt(p.GIS_Acres) }))}</div><div class="src">${esc(p.Src === 'DRNA 2024' ? T('DRNA, inventory of protected natural areas (2024)') : T('USGS, Protected Areas Database of the United States (PAD-US)'))}</div></div>`;
 
   async function layer(k) {
     if (S.layers[k]) return S.layers[k];
@@ -100,7 +100,7 @@ const Social = (() => {
       for (const k of t.layers) {
         if (PTS[k]) h += row(dot(PTS[k].color), T(PTS[k].label), drawn(k));
         else if (k === 'ce') h += row(box(CE_COLOR), 'Comunidades Especiales', S.docs.ce ? fmt(S.docs.ce.features.length) : null);
-        else if (k === 'protected') h += row(box(PROT_COLOR), T('Protected areas (PAD-US)'), null);
+        else if (k === 'protected') h += row(box(PROT_COLOR), T('Protected areas (DRNA and PAD-US)'), null);
         else if (k === 'wcrp') h += row('<img src="img/wcrp-pin.svg" alt="" width="12" height="15">', T('WCRP communities'), fmt(W.comm.features.length));
       }
     }
@@ -145,7 +145,7 @@ const Social = (() => {
       ['Comunidades Especiales', T('Housing units in them'), (j) => cs.housing_units[j], T('Junta de Planificación, 2006')],
       [T('WCRP communities'), T('WCRP communities'), (j) => j === i ? wcrpN(() => true) : null, 'FPR', null, true],
       [T('WCRP communities'), T('with an approved plan'), (j) => j === i ? wcrpN(p => p.estado === 'plan_aprobado') : null, 'FPR', null, true],
-      [T('Environment'), T('Residents inside a protected area (2020 Census)'), (j) => exp ? expIn(j) : null, 'PAD-US', (j) => exp ? expTot(j) : null],
+      [T('Environment'), T('Residents inside a protected area (2020 Census)'), (j) => exp ? expIn(j) : null, 'DRNA, PAD-US', (j) => exp ? expTot(j) : null],
     ].map(([theme, label, get, src, den, wcrpOnly]) => {   // wcrpOnly: a program list, not a rate of the municipio's residents
       const pr = D.geo.names.length - 1, rate = (j) => { const v = get(j), p = den ? den(j) : pop[j]; return v == null || !p ? null : v / p * 1000; };
       return { theme, label, src, n: get(i), rate: rate(i), prRate: rate(pr), wcrpOnly: !!wcrpOnly };
@@ -188,7 +188,7 @@ const Social = (() => {
     const R0 = rows(0);
     const head = [T('Municipio'), ...R0.filter(r => !r.wcrpOnly).flatMap(r => [`${r.label} (${r.src})`, `${r.label}: ${T('per 1,000 residents')}`]), T('Comunidades Especiales in the WCRP list'), ...A.flags.map(f => T(FLAG[f])), T('Residents ({year} estimate)', { year: D.population.year })];
     const out = names.map((n, i) => { const R = rows(i).filter(r => !r.wcrpOnly); return [i === names.length - 1 ? T('Puerto Rico') : n, ...R.flatMap(r => [r.n, r.rate == null ? null : +r.rate.toFixed(3)]), A.listed[i], ...A.flags.map(f => A.yes[f][i]), D.population.values[i]]; });
-    const note = [T('Sources: HUD, USGS, OpenStreetMap contributors (ODbL), USAC, NPS, CMS, HRSA, SAMHSA, EPA ECHO, USGS PAD-US, Junta de Planificación (2006), Census Bureau; community assets: WCRP Social Capital Mapping list (PRDOH and FPR, date not stated, about 2019–2021). In review.')];
+    const note = [T('Sources: HUD, USGS, OpenStreetMap contributors (ODbL), USAC, NPS, CMS, HRSA, SAMHSA, EPA ECHO, DRNA (protected natural areas, 2024), USGS PAD-US, Junta de Planificación (2006), Census Bureau; community assets: WCRP Social Capital Mapping list (PRDOH and FPR, date not stated, about 2019–2021). In review.')];
     const csv = '﻿' + [head, ...out, [], note].map(r => r.map(q).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'pr_municipios_wcrp_social_capital.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }

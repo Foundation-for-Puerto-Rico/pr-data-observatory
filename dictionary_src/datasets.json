@@ -53,6 +53,7 @@
    "sources": [
     "overture",
     "fema_nfhl",
+    "drna_anp",
     "padus",
     "jp_put2015",
     "census_tiger",
@@ -141,6 +142,7 @@
    "sources": [
     "overture",
     "fema_nfhl",
+    "drna_anp",
     "padus",
     "census_tiger",
     "census_decennial",
@@ -311,6 +313,7 @@
     "fema_nfhl",
     "noaa_slr",
     "nhc_slosh",
+    "drna_anp",
     "padus",
     "ati_gtfs",
     "muni_gtfs",
@@ -349,6 +352,7 @@
     "fema_nfhl",
     "noaa_slr",
     "nhc_slosh",
+    "drna_anp",
     "padus",
     "ati_gtfs",
     "muni_gtfs",
@@ -387,6 +391,7 @@
     "fema_nfhl",
     "noaa_slr",
     "nhc_slosh",
+    "drna_anp",
     "padus",
     "ati_gtfs",
     "muni_gtfs",
@@ -488,8 +493,8 @@
    "id": "protected",
    "file": "protected.geojson",
    "title": {
-    "en": "Protected areas (USGS PAD-US)",
-    "es": "Áreas protegidas (USGS PAD-US)"
+    "en": "Protected areas (DRNA and USGS PAD-US)",
+    "es": "Áreas protegidas (DRNA y USGS PAD-US)"
    },
    "domains": [
     "environment.land"
@@ -502,12 +507,13 @@
     "type": "snapshot"
    },
    "sources": [
+    "drna_anp",
     "padus"
    ],
-   "licence_class": "open",
+   "licence_class": "unstated",
    "cadence": "snapshot",
    "tier": "medium",
-   "published": "2026-10",
+   "published": "2026-12",
    "review": []
   },
   {
@@ -2570,6 +2576,7 @@
     "openfema",
     "overture",
     "fema_nfhl",
+    "drna_anp",
     "padus",
     "census_tiger",
     "ati_gtfs",
@@ -3285,11 +3292,12 @@
     "usgs_nhdplus_hr",
     "usgs_water",
     "epa_frs",
+    "drna_anp",
     "padus",
     "census_tiger",
     "overture_buildings"
    ],
-   "licence_class": "open-with-conditions",
+   "licence_class": "unstated",
    "cadence": "as-needed",
    "published": "2026-11",
    "review": [],
