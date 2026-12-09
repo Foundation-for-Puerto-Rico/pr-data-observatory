@@ -235,3 +235,10 @@ test('3D: the walk rings count while they are drawn, and a zoom that hides them 
   p.map.zoom = 15; assert.strictEqual(p.adapter.off('lyStops'), 2, 'stops off take the drawn rings with them');
   p.els.lyStops.checked = true; p.els.lyHubs.checked = true; assert.strictEqual(p.adapter.off('lyStops'), 1, 'the rings stay while stations are on');
 });
+
+test('the icons of the panel and legends that move are in each page\'s icon font (an icon missing from icon_names shows as its name, 2026-12-09)', () => {
+  const fs = require('fs'), path = require('path');
+  const icons = (f) => /icon_names=([a-z0-9_,]+)/.exec(fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8'))[1].split(',');
+  for (const f of ['index.html', '3d.html']) assert.ok(icons(f).includes('restart_alt'), `${f}: the icon font lacks restart_alt (Put the panel back)`);
+  for (const i of ['drag_indicator', 'open_in_new', 'restart_alt']) assert.ok(icons('index.html').includes(i), `index.html: the icon font lacks ${i} (the legends' handle and buttons)`);
+});
