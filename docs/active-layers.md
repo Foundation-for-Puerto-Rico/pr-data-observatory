@@ -137,3 +137,15 @@ The chip's list is now the **"En el mapa / On the map" panel**:
 - **Legends** stay on the map, as before.
 
 To make room for it on the 2D map (250 KB of scripts), the route planner moved out of `plan.js` into `plan_route.js`, loaded on first use (network.js `planLoad`): map scripts 249.3 → 241.8 KB, and 242.7 KB with the panel (LF copy, `budget.py`).
+
+## Move and resize the panel (2026-12-09)
+
+On a screen with a mouse (`(min-width: 700px) and (pointer: fine)`), the open "On the map" panel can be put anywhere on the map and made bigger or smaller:
+
+- **Move:** drag its title ("On the map"). With the keyboard, focus the title and use the arrow keys (20 px a press, 60 px with Shift), so dragging is never the only way (WCAG 2.5.7).
+- **Resize:** drag its lower right corner (CSS `resize: both`, at least 260 × 120 px). A press on the corner of a panel still in its place first fixes it where it is, so it grows to the right and down instead of from its right edge.
+- **Put back:** the button beside the title (a double click on the title does the same) returns the panel to its place and size.
+- **Kept for the visit** in `sessionStorage` (`alPos`: x and y from the map's top left corner, and the width and height once resized); it is kept inside the map when the window changes size. A moved panel ends above the map's bottom edge instead of above the map's buttons.
+- **Phones and touch screens** keep the panel where it was, as before.
+
+The code is in `mount()` of `js/core/activelayers.js` (`place`, `moveTo`, `putBack`) and the styles in `css/twin.css` (`.al-bar`, `.sizable`, `.moved`). The 2D map and the 3D view share it.
