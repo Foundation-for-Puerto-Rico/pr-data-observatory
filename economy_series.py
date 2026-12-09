@@ -8,6 +8,7 @@ for the 78 municipalities and Puerto Rico, every year the public sources allow.
     python economy_series.py --nfip      # update only the flood insurance (NFIP) series in the published file (add --refresh for a new download)
     python economy_series.py --vital     # update only the government health plan (Plan Vital, Platino) series in the published file (add --refresh to look for new monthly files)
     python economy_series.py --audits    # update only the Comptroller audit report count in the published file (add --refresh to read the list again)
+    python economy_series.py --ecn       # update only the 2022 Economic Census series in the published file
     python economy_series.py --fac       # update only the Federal Audit Clearinghouse series in the published file (add --refresh to look for new audits)
     python economy_series.py --nmtc      # update only the New Markets Tax Credit series in the published file (add --refresh to look for a newer release)
     python economy_series.py --ptax      # update only the municipal property tax series in the published file (add --refresh to download the fiscal plan again)
@@ -57,6 +58,7 @@ import housing_series as hs
 import flood_insurance
 import vital_enrollment
 import comptroller_audits
+import econ_census
 import property_tax
 import spending
 import xlsx_read
@@ -848,6 +850,10 @@ CATALOG = [
     ("vital_enrolled", "Health · Government health plan", "People in Plan Vital", "", 0, "count", ["ases"], "ASES, Beneficiarios Plan Vital y Platino por región y municipio (December report)", "People enrolled in Plan Vital, Puerto Rico's government health plan, on 31 December of the year, as ASES reports them by municipio. People in Medicare Platino are not in it. Through 2021 the report lists the people of its 'Virtual' region by municipio in a separate block; they are added to their municipio.", {"family": "vital"}),
     ("platino_enrolled", "Health · Government health plan", "People in Medicare Platino", "", 0, "count", ["ases"], "ASES, Beneficiarios Plan Vital y Platino por región y municipio (December report)", "People enrolled in a Medicare Platino plan on 31 December of the year, as ASES reports them by municipio. Platino plans are Medicare Advantage plans for people who have both Medicare and Medicaid; they add the government plan's benefits to Medicare's.", {"family": "vital"}),
     ("ocpr_audit_reports", "Public money · Comptroller audits", "Comptroller audit reports published on the municipal government", "", 0, "count", ["ocpr"], "Oficina del Contralor, list of audit reports (branch Municipio)", "Audit reports the Oficina del Contralor de Puerto Rico published on the municipio's government in the calendar year, from the Comptroller's public list of reports (branch 'Municipio'). Regular, special and investigation reports count one each. Puerto Rico also counts the reports on municipal consortia and corporations, which belong to no single municipio. A report is an audit, not a finding of wrongdoing.", {"family": "ocpr_audits"}),
+    ("ecn_establishments", "Jobs and employers · Economic Census", "Business establishments with employees (Economic Census 2022)", "", 0, "count", ["ecn"], "2022 Economic Census of Island Areas, table IA2200BASIC01, total for all sectors", "Establishments with paid employees in 2022, all sectors the Economic Census covers, by the municipio where the establishment is. An establishment is one place of business: a company with three stores counts three times. Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.", {"family": "ecn"}),
+    ("ecn_receipts", "Jobs and employers · Economic Census", "Sales, shipments or revenue of businesses (Economic Census 2022)", "$", 0, "total$", ["ecn"], "2022 Economic Census of Island Areas, table IA2200BASIC01, total for all sectors", "Sales, value of shipments or revenue in 2022 of the establishments with paid employees, all sectors the Economic Census covers, by the municipio where the establishment is. It is money taken in, not profit and not value added. Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.", {"family": "ecn"}),
+    ("ecn_employees", "Jobs and employers · Economic Census", "Employees of businesses (Economic Census 2022)", "", 0, "count", ["ecn"], "2022 Economic Census of Island Areas, table IA2200BASIC01, total for all sectors", "Paid employees of the establishments, all sectors the Economic Census covers, in the pay period that includes March 12, 2022, by the municipio where the establishment is (where people work, not where they live). Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.", {"family": "ecn"}),
+    ("ecn_payroll", "Jobs and employers · Economic Census", "Annual payroll of businesses (Economic Census 2022)", "$", 0, "total$", ["ecn"], "2022 Economic Census of Island Areas, table IA2200BASIC01, total for all sectors", "Annual payroll in 2022 of the establishments with paid employees, all sectors the Economic Census covers, by the municipio where the establishment is: wages, salaries, bonuses and paid leave before deductions. Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.", {"family": "ecn"}),
     ("ptax_real_rate", "Public money · Property tax", "Property tax rate on real property (what the owner pays)", "%", 2, "rate", ["crim"], "CRIM, Tipos contributivos sobre la propiedad mueble e inmueble, column Total impuesto al contribuyente, inmueble", "Yearly tax on land and buildings, as a percent of the value the CRIM assesses that is not exempt or exonerated, for the fiscal year (July to June, named by the year it ends). It adds the Commonwealth's 1.03 points for its debt, the basic municipal rate and the municipio's special additional tax (CAE), less the 0.20 point discount the law gives the taxpayer. Each municipio sets its own rate within the law, so Puerto Rico has no single rate. The CRIM assesses property at 1957 values, far below market value, so this percent cannot be compared with rates in places that tax market value. From the table the CRIM certifies each March, transcribed by FPR from the CRIM's scanned pages and checked against the table's own sums.", {"family": "ptax", "noIsland": True}),
     ("ptax_personal_rate", "Public money · Property tax", "Property tax rate on personal property (what the business pays)", "%", 2, "rate", ["crim"], "CRIM, Tipos contributivos sobre la propiedad mueble e inmueble, column Total impuesto al contribuyente, mueble", "Yearly tax on movable property used in a business (inventory, machinery, equipment, vehicles), as a percent of its taxable value, for the fiscal year (July to June, named by the year it ends). It adds the Commonwealth's 1.03 points, the basic municipal rate and the municipio's special additional tax (CAE), less the 0.20 point discount. Each municipio sets its own rate, so Puerto Rico has no single rate. From the table the CRIM certifies each March, transcribed by FPR from the CRIM's scanned pages and checked against the table's own sums.", {"family": "ptax", "noIsland": True}),
     ("ptax_real_cae", "Public money · Property tax", "Special additional property tax for municipal debt (CAE), real property", "%", 2, "rate", ["crim"], "CRIM, Tipos contributivos sobre la propiedad mueble e inmueble, column Contribución Adicional Especial (CAE), inmueble", "The part of the real property tax rate that the municipio adds to repay its own general obligation debt (Contribución Adicional Especial, CAE), in percentage points, for the fiscal year (July to June, named by the year it ends). Part of ptax_real_rate, not in addition to it. A higher CAE means the municipio has pledged more of its property tax to debt. Each municipio sets its own, so Puerto Rico has no single value. From the table the CRIM certifies each March, transcribed by FPR and checked against the table's own sums.", {"family": "ptax", "noIsland": True}),
@@ -880,6 +886,7 @@ SOURCES = {
     "pep": {"name": "US Census Bureau — Population Estimates, municipios of Puerto Rico", "url": "https://www.census.gov/programs-surveys/popest.html", "extra": [], "license": "US Government work; cite the Census Bureau as the source", "note": ""},
     "cpi": {"name": "US Bureau of Labor Statistics — Consumer Price Index for All Urban Consumers (CPI-U), US city average", "url": "https://www.bls.gov/cpi/", "extra": [], "license": "US Government work — public domain", "note": "This is the US index, not a Puerto Rico index, so it is an approximation of the island's inflation."},
     "ppr": {"name": "Policía de Puerto Rico — Delitos Tipo I (published by the Instituto de Estadísticas de Puerto Rico)", "url": POLICE_PAGE, "extra": [["Earlier reports (2017-2025)", "https://estadisticas.pr/en/inventario-de-estadisticas/delitos_tipo_i"], ["Police NIBRS manual", "https://estadisticas.pr/files/inventario/documentos-metodologicos/PPR_Manual_NIBRS.pdf"]], "license": "No license stated (official statistics of the Government of Puerto Rico)", "note": "The municipality table of each December report, January to December. Counts of complaints (querellas) by municipality and year of occurrence."},
+    "ecn": {"name": "U.S. Census Bureau — 2022 Economic Census of Island Areas (table IA2200BASIC01)", "url": econ_census.PAGE, "extra": [["The table on data.census.gov", "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01"]], "license": "Public domain (U.S. Government work)", "note": "Every five years. The Bureau adds statistical noise to protect single businesses"},
     "ocpr": {"name": "Oficina del Contralor de Puerto Rico — Informes de auditoría (list of published audit reports)", "url": comptroller_audits.PAGE, "extra": [["The Comptroller's legal notice", "https://www.ocpr.pr.gov/aviso-legal"]], "license": "Public information that may be freely shared; the Comptroller asks to be credited as the source", "note": "Only the list is read (report number, entity, type, publication date), never the reports"},
     "ases": {"name": "Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio", "url": vital_enrollment.PAGE, "license": "No license stated. The files are listed by the Instituto de Estadísticas de Puerto Rico, whose site reserves all rights", "note": "One Excel file a month since September 2019. The series use the December report of each year; a file is used only when its 78 municipios add up to its own total"},
     "crim": {"name": "Centro de Recaudación de Ingresos Municipales (CRIM) — Tipos contributivos sobre la propiedad mueble e inmueble", "url": property_tax.RATES_PAGE, "extra": [["Fiscal year 2026-27 table (scanned PDF)", "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/365.pdf"], ["The CRIM portal's terms", "https://portal.crim360.com/crimpr/CMS/18.html"]], "license": "No open license: the CRIM portal's terms reserve copyright in its contents. The rates are public acts of each municipal legislature, certified by the CRIM", "note": "Certified each March for the fiscal year that starts in July. Published as scanned pages; transcribed by FPR for fiscal years 2017-18 to 2026-27 and checked against the table's own sums."},
@@ -1027,6 +1034,13 @@ def build(refresh=False):
         for y, byg in byy.items():
             for g, v in byg.items():
                 setv(key, y, g, v)
+
+    # 2022 Economic Census: establishments with employees, their sales, employees and payroll
+    for key, byy in econ_census.values(names, geoids, refresh).items():
+        for y, byg in byy.items():
+            for g, v in byg.items():
+                setv(key, y, g, v)
+    extras["ecn_noise"] = econ_census.noise(geoids)
 
     # Comptroller audit reports on each municipio government, by year of publication
     for key, byy in comptroller_audits.values(names, geoids, refresh)[0].items():
@@ -1177,6 +1191,17 @@ def build_nfip(refresh=False):
     log(f"  updated economy_series.json: {len(new)} flood insurance datasets, {path.stat().st_size / 1e6:.2f} MB")
 
 
+def build_ecn(refresh=False):
+    """Replace only the 2022 Economic Census series in the published economy_series.json."""
+    path = OUT / "economy_series.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    names, geoids = hs.municipalities()
+    doc["sources"]["ecn"] = SOURCES["ecn"]
+    new = replace_series(doc, econ_census.values(names, geoids, refresh), {"ecn_noise": econ_census.noise(geoids)}, {})
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"  updated economy_series.json: {len(new)} Economic Census datasets, {path.stat().st_size / 1e6:.2f} MB")
+
+
 def build_audits(refresh=False):
     """Replace only the Comptroller audit report count in the published economy_series.json."""
     path = OUT / "economy_series.json"
@@ -1248,4 +1273,4 @@ def replace_series(doc, vals, extras, notes):
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    (build_laus if "--laus" in sys.argv else build_police if "--police" in sys.argv else build_fema if "--fema" in sys.argv else build_programs if "--programs" in sys.argv else build_fac if "--fac" in sys.argv else build_nmtc if "--nmtc" in sys.argv else build_ptax if "--ptax" in sys.argv else build_nfip if "--nfip" in sys.argv else build_vital if "--vital" in sys.argv else build_audits if "--audits" in sys.argv else build)("--refresh" in sys.argv)
+    (build_laus if "--laus" in sys.argv else build_police if "--police" in sys.argv else build_fema if "--fema" in sys.argv else build_programs if "--programs" in sys.argv else build_fac if "--fac" in sys.argv else build_nmtc if "--nmtc" in sys.argv else build_ptax if "--ptax" in sys.argv else build_nfip if "--nfip" in sys.argv else build_vital if "--vital" in sys.argv else build_audits if "--audits" in sys.argv else build_ecn if "--ecn" in sys.argv else build)("--refresh" in sys.argv)

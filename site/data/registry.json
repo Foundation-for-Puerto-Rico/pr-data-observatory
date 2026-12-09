@@ -1,7 +1,7 @@
 {
  "built": "2026-12-09",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 158928518,
+ "total_bytes": 158989085,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,14 +12,14 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 224,
-  "bytes": 158928518,
+  "bytes": 158989085,
   "records": 9030949,
-  "fields": 2834,
-  "values": 13354550,
-  "items": 1260,
+  "fields": 2838,
+  "values": 13354866,
+  "items": 1264,
   "vertices": 4474188,
   "counted_files": 183,
-  "documenting_items": 939,
+  "documenting_items": 943,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-09"
  },
@@ -495,11 +495,11 @@
   {
    "date": "2026-12-09",
    "files": 224,
-   "bytes": 158928518,
+   "bytes": 158989085,
    "records": 9030949,
-   "fields": 2834,
-   "values": 13354550,
-   "items": 1260
+   "fields": 2838,
+   "values": 13354866,
+   "items": 1264
   }
  ],
  "domain_names": {
@@ -1410,7 +1410,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 34169,
-   "gzip_bytes": 10238,
+   "gzip_bytes": 10240,
    "loaded_by": [
     {
      "route": "map",
@@ -1445,7 +1445,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 393,
+   "versions": 394,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1469,8 +1469,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 33487,
-   "gzip_bytes": 8306,
+   "bytes": 33585,
+   "gzip_bytes": 8338,
    "loaded_by": [
     {
      "route": "profile",
@@ -1493,7 +1493,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 40,
+   "versions": 41,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1503,8 +1503,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 169225,
-   "gzip_bytes": 43385,
+   "bytes": 169593,
+   "gzip_bytes": 43485,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1515,7 +1515,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1139,
+   "items": 1143,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1523,7 +1523,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 115,
+   "versions": 116,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1533,8 +1533,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 315837,
-   "gzip_bytes": 53599,
+   "bytes": 317477,
+   "gzip_bytes": 53967,
    "loaded_by": [
     {
      "route": "data",
@@ -1550,7 +1550,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1260,
+   "items": 1264,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1558,7 +1558,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 129,
+   "versions": 130,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2165,7 +2165,7 @@
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
    "bytes": 164581,
-   "gzip_bytes": 33702,
+   "gzip_bytes": 33704,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2187,7 +2187,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-09",
-   "versions": 26,
+   "versions": 27,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2197,8 +2197,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 1113224,
-   "gzip_bytes": 95668,
+   "bytes": 1122859,
+   "gzip_bytes": 96506,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2215,7 +2215,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-09",
-   "versions": 17,
+   "versions": 18,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2306,8 +2306,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6125581,
-   "gzip_bytes": 1329917,
+   "bytes": 6143436,
+   "gzip_bytes": 1333142,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2318,7 +2318,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-09",
-   "items": 1260,
+   "items": 1264,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2326,7 +2326,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 292,
+   "versions": 293,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2394,8 +2394,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 880537,
-   "gzip_bytes": 168777,
+   "bytes": 891158,
+   "gzip_bytes": 170412,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -2405,7 +2405,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 265,
+   "items": 269,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2413,7 +2413,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 36,
+   "versions": 37,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2423,8 +2423,8 @@
   {
    "file": "dictionary_detail_economy_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Economy domain, read when one is opened",
-   "bytes": 112006,
-   "gzip_bytes": 23408,
+   "bytes": 113483,
+   "gzip_bytes": 23888,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Economía, que se lee al abrir una",
    "domains": [
@@ -2434,7 +2434,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 185,
+   "items": 189,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2442,7 +2442,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-09",
-   "versions": 16,
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2916,8 +2916,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 725920,
-   "gzip_bytes": 217552,
+   "bytes": 726184,
+   "gzip_bytes": 217636,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -2935,7 +2935,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 141,
+   "versions": 142,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2964,7 +2964,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-09",
-   "versions": 77,
+   "versions": 78,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2974,8 +2974,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2104401,
-   "gzip_bytes": 470900,
+   "bytes": 2109731,
+   "gzip_bytes": 472079,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2991,7 +2991,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-09",
-   "items": 1260,
+   "items": 1264,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2999,7 +2999,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 220,
+   "versions": 221,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3009,8 +3009,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 450159,
-   "gzip_bytes": 125858,
+   "bytes": 451004,
+   "gzip_bytes": 126130,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3033,7 +3033,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-09",
-   "versions": 108,
+   "versions": 109,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3062,7 +3062,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 155,
+   "versions": 156,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3072,8 +3072,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1424769,
-   "gzip_bytes": 376173,
+   "bytes": 1428837,
+   "gzip_bytes": 377229,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3096,7 +3096,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 70,
+   "versions": 71,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3176,8 +3176,8 @@
   {
    "file": "economy_series.json",
    "title": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
-   "bytes": 835043,
-   "gzip_bytes": 280323,
+   "bytes": 843436,
+   "gzip_bytes": 282452,
    "loaded_by": [
     {
      "route": "profile",
@@ -3197,7 +3197,7 @@
    "tier": "small",
    "geography": "municipio",
    "time": "period",
-   "datasets": 123,
+   "datasets": 127,
    "years": [
     2000,
     2027
@@ -3205,13 +3205,13 @@
    "built": "2026-10-04",
    "kind": "data",
    "records": 2210,
-   "fields": 128,
-   "values": 103711,
+   "fields": 132,
+   "values": 104027,
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 23,
-   "documented_by": 110,
+   "versions": 24,
+   "documented_by": 114,
    "review": {
     "status": "open",
     "flags": [
@@ -3270,8 +3270,8 @@
     ]
    },
    "map": {
-    "e": "hh_income_75k_plus_pct",
-    "n": 110
+    "e": "ecn_payroll",
+    "n": 114
    }
   },
   {
@@ -9227,8 +9227,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 217978,
-   "gzip_bytes": 64008,
+   "bytes": 217951,
+   "gzip_bytes": 64001,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -9246,7 +9246,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 84,
+   "versions": 85,
    "documented_by": 3,
    "review": {
     "status": "none",

@@ -4620,6 +4620,39 @@
    "status": "link-works-licence-stated"
   }
  },
+ "econ_census_2022": {
+  "id": "econ_census_2022",
+  "kind": "data",
+  "name": "U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01)",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/economic-census/year/2022/economic-census-2022/data/island-areas.html",
+  "more_links": [
+   {
+    "label": "The table on data.census.gov (with its notes)",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01"
+   },
+   {
+    "label": "The file the build reads",
+    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector00/IA2200BASIC01.zip"
+   }
+  ],
+  "licence": "Public domain (U.S. Government work)",
+  "licence_class": "open",
+  "short": {
+   "en": "2022 Economic Census of Island Areas",
+   "es": "Censo Económico de las Áreas Insulares de 2022"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.9 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and stops if it does not find all 79. The Census API serves the same table but needs a key and is not used.",
+  "cadence": "Every five years, for years ending in 2 and 7. The next census is for 2027.",
+  "used_for": "Establishments with employees, their sales, employees and payroll by municipio in 2022 (economy_series.json, keys ecn_establishments, ecn_receipts, ecn_employees, ecn_payroll).",
+  "terms_note": "The Bureau protects single businesses by adding statistical noise to the dollar and employee figures, and flags how much (G under 2%, H 2% to under 5%, J 5% or more). The observatory publishes the figures as the Bureau does and keeps the flags (economy_series.json, extras.ecn_noise). Nothing identifies a business.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
@@ -4693,6 +4726,7 @@
   "crim": "crim_tipos",
   "fomb_crim": "fomb_crim_plan",
   "ases": "ases_beneficiarios",
-  "ocpr": "ocpr_informes"
+  "ocpr": "ocpr_informes",
+  "ecn": "econ_census_2022"
  }
 }

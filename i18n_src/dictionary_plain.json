@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 53 'checked', 44 'blocked', 77 'live' and 0 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-09, 19 filas están en \"Candidato\", 53 en \"Verificado\", 44 en \"Bloqueado\", 77 en \"En vivo\" y 0 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 52 'checked', 44 'blocked', 78 'live' and 0 'building'.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-09, 19 filas están en \"Candidato\", 52 en \"Verificado\", 44 en \"Bloqueado\", 78 en \"En vivo\" y 0 en \"En construcción\"."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -4559,5 +4559,21 @@
  "economy.ocpr_audit_reports": {
   "en": "How many audit reports the Puerto Rico Comptroller published about each municipal government in each year.",
   "es": "Cuántos informes de auditoría publicó el Contralor de Puerto Rico sobre cada gobierno municipal en cada año."
+ },
+ "economy.ecn_establishments": {
+  "en": "How many places of business with employees each municipality had in 2022.",
+  "es": "Cuántos lugares de negocio con empleados tenía cada municipio en 2022."
+ },
+ "economy.ecn_receipts": {
+  "en": "How much money the businesses with employees in each municipality took in during 2022, from sales, shipments or revenue.",
+  "es": "Cuánto dinero recibieron en 2022 los negocios con empleados de cada municipio, por ventas, envíos o ingresos."
+ },
+ "economy.ecn_employees": {
+  "en": "How many people worked for the businesses located in each municipality in March 2022.",
+  "es": "Cuántas personas trabajaban para los negocios ubicados en cada municipio en marzo de 2022."
+ },
+ "economy.ecn_payroll": {
+  "en": "How much the businesses located in each municipality paid their employees in 2022.",
+  "es": "Cuánto pagaron en 2022 a sus empleados los negocios ubicados en cada municipio."
  }
 }
