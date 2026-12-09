@@ -56,6 +56,7 @@ class Published(unittest.TestCase):
 
     def test_the_file_is_current(self):
         self.assertTrue(V.build(check=True))
+        self.assertTrue(V.weights(check=True))   # geo/districts.json, the weights of the district profile
 
 
 if __name__ == "__main__":

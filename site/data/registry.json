@@ -1,7 +1,7 @@
 {
  "built": "2026-12-09",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 158594118,
+ "total_bytes": 158604188,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 226,
-  "bytes": 158594118,
-  "records": 9030840,
-  "fields": 2851,
-  "values": 13342562,
+  "files": 227,
+  "bytes": 158604188,
+  "records": 9030888,
+  "fields": 2857,
+  "values": 13343142,
   "items": 1242,
   "vertices": 4474188,
-  "counted_files": 185,
+  "counted_files": 186,
   "documenting_items": 921,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-09"
@@ -494,11 +494,11 @@
   },
   {
    "date": "2026-12-09",
-   "files": 226,
-   "bytes": 158594118,
-   "records": 9030840,
-   "fields": 2851,
-   "values": 13342562,
+   "files": 227,
+   "bytes": 158604188,
+   "records": 9030888,
+   "fields": 2857,
+   "values": 13343142,
    "items": 1242
   }
  ],
@@ -1409,8 +1409,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 34332,
-   "gzip_bytes": 10294,
+   "bytes": 34377,
+   "gzip_bytes": 10298,
    "loaded_by": [
     {
      "route": "map",
@@ -1445,7 +1445,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 384,
+   "versions": 386,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2306,8 +2306,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6039936,
-   "gzip_bytes": 1314305,
+   "bytes": 6039959,
+   "gzip_bytes": 1314314,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2326,7 +2326,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 285,
+   "versions": 286,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4212,6 +4212,40 @@
       "es": "regiones de la Compañía de Turismo"
      }
     ]
+   }
+  },
+  {
+   "file": "geo/districts.json",
+   "title": "Legislative districts as parts of municipios: each district's municipios and the share of each municipio's 2020 residents in it",
+   "bytes": 10002,
+   "gzip_bytes": 1890,
+   "loaded_by": [
+    {
+     "route": "profile",
+     "when": "first"
+    }
+   ],
+   "title_es": "Distritos legislativos como partes de municipios: los municipios de cada distrito y la parte de los residentes de 2020 de cada municipio en él",
+   "domains": [
+    "system.geography"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "none",
+   "time": "static",
+   "built": "2026-12-09",
+   "kind": "data",
+   "records": 48,
+   "fields": 6,
+   "values": 580,
+   "vertices": null,
+   "first_published": "2026-12-09",
+   "last_updated": "2026-12-09",
+   "versions": 2,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {

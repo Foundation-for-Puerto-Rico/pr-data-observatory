@@ -53,3 +53,17 @@ The project lead asked to filter by region from the Layers tab, in the Reference
 ## Checks
 
 `tests/profile_region.test.js`: the regions file (15 ERSV municipios; the tourism regions cover the 78 once each), every pooled pair, the ERSV's pooled women's participation against `women_labor.py`, a sum and its margin, a missing municipio, and the residents-weighted estimate.
+
+## Legislative districts in the area profile (decision 127, step 4)
+
+`profile.html?district=rd-27` (or `sd-6`) shows every dataset of the area profile for one of the 48 legislative districts of the plan of 2022, with the rest of Puerto Rico and Puerto Rico beside it. The page's selector lists the senatorial and representative districts after the regions. The map's district pop-up and card and section 10 of the Public spending page link to it.
+
+A district is not a region: 29 municipios are split between representative districts. `district_view.py` writes `site/data/geo/districts.json` from `legislative_districts.geojson`: for each district, its municipios and a weight, 1 for a whole municipio and, for a split one, the share of its 2020 Census residents who live in the district. `profile_region.js` uses the same rules as for a region, with each municipio counted by its weight:
+
+| Kind of value | District's value | Mark |
+|---|---|---|
+| A count or a dollar total | the weighted sum of its municipios; exact with its margin when every municipio is whole, otherwise an estimate with no margin | Σ or Σ* |
+| A share whose parts are published | the weighted sum of the numerators over the weighted sum of the bases; exact when every municipio is whole | ⊕ or ⊕* |
+| Any other rate, ratio, median or level | the average of its municipios weighted by their residents in the district (an estimate) | ≈ |
+
+The weight is an estimate for anything but residents: vacant homes, jobs or federal money are not spread like the residents of 2020. The rest of Puerto Rico takes the other part of each split municipio, so a district's sum and the rest's sum add up to the island (a test checks it). Five representative districts are made of whole municipios only, so their values are exact. A finer weight, by barrio, would need the datasets by barrio; most are published by municipio only.

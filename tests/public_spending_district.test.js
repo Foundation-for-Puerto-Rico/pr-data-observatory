@@ -40,4 +40,5 @@ test('the module links each legislator only through the official page and e-mail
   assert.ok(mod.includes('mailto:') && mod.includes("rel=\"noopener\""));
   assert.ok(!/party|partido/i.test(mod));
   assert.ok(mod.includes('index.html#l=districts&rg='), 'links the map layer framed on the district');
+  assert.ok(mod.includes('profile.html?district='), 'links every dataset added up for the district');
 });

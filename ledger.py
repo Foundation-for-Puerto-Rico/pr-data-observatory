@@ -523,6 +523,12 @@ def a_regions(name, doc, t):
     rows([{"id": r.get("id"), "kind": r.get("kind"), "name": r.get("name"), "source": r.get("source"), "municipios": r.get("ids")} for r in doc.get("regions") or []], t, "regions")
 
 
+def a_district_weights(name, doc, t):
+    """The legislative districts' municipios (geo/districts.json, district_view.py): one record for each district (id, kind, number, residents); its
+    municipio codes and their weights are the district's membership, counted as two fields."""
+    rows([{"id": r.get("id"), "kind": r.get("kind"), "n": r.get("n"), "pop": r.get("pop"), "municipios": r.get("ids"), "weights": r.get("w")} for r in doc.get("districts") or []], t, "districts")
+
+
 def a_roads(name, raw, t):
     """roads.bin (roads.py): header "PRRD", u32 version, n_nodes, n_edges, n_shape. An edge (a road segment) is a record with three fields (length,
     road class, one-way); its two end nodes are topology. Nodes and interior shape points are vertices."""
@@ -602,7 +608,7 @@ SPECIAL = {"places.json": a_places, "ssi_gap.json": lambda n, d, t: rows([dict(z
            "geo/crosswalk.json": a_crosswalk, "housing.json": a_housing, "landuse_summary.json": a_landuse_summary, "place_access.json": a_place_access,
            "wcrp_social.json": a_wcrp_social, "wcrp_rvi_inputs.json": a_columns, "exposure_municipio.json": a_columns, "exposure_barrio.json": a_columns,
            "exposure_tract.json": a_columns, "route_compare.json": a_route_compare, "gii_profile.json": a_gii_profile,
-           "gii_changes.json": a_gii_changes, "women_labor.json": a_women_labor, "geo/regions.json": a_regions,
+           "gii_changes.json": a_gii_changes, "women_labor.json": a_women_labor, "geo/regions.json": a_regions, "geo/districts.json": a_district_weights,
            "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_district.json": a_spending_district, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 
