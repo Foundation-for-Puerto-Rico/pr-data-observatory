@@ -1466,7 +1466,8 @@
     "population",
     "economy.visitor-economy",
     "infrastructure",
-    "health"
+    "health",
+    "education"
    ],
    "geography": {
     "level": "municipio",
@@ -1494,7 +1495,8 @@
     "ases_beneficiarios",
     "ocpr_informes",
     "econ_census_2022",
-    "ocpr_estadisticas"
+    "ocpr_estadisticas",
+    "dde_perfil_escolar"
    ],
    "licence_class": "unstated",
    "cadence": "annual",
@@ -1581,6 +1583,21 @@
      "summary": {
       "en": "license review of the ASES enrollment counts (no reuse terms stated)",
       "es": "revisión de licencia de los conteos de beneficiarios de ASES (no se indican términos de reutilización)"
+     }
+    },
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "crece_spanish_pct",
+      "crece_math_pct",
+      "crece_english_pct",
+      "crece_science_pct"
+     ],
+     "note": "The CRECE shares by municipio come from the Department of Education's school profile site (perfilescolar.dde.pr), which states no reuse terms. The observatory reads only the share for all students by municipio and subject, no figure about a student or a school, and publishes it with credit. Decide whether to ask the Department to confirm in writing that republishing the shares is acceptable.",
+     "summary": {
+      "en": "license review of the CRECE results by municipio (no reuse terms stated)",
+      "es": "revisión de licencia de los resultados de CRECE por municipio (no se indican términos de reutilización)"
      }
     }
    ]

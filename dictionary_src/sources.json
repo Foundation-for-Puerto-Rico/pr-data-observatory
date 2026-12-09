@@ -4690,6 +4690,35 @@
    "status": "link-works-licence-stated"
   }
  },
+ "dde_perfil_escolar": {
+  "id": "dde_perfil_escolar",
+  "kind": "data",
+  "name": "Departamento de Educación de Puerto Rico — Perfil Escolar, Pruebas estandarizadas (CRECE)",
+  "publisher": "Departamento de Educación de Puerto Rico",
+  "url": "https://perfilescolar.dde.pr/",
+  "more_links": [
+   {
+    "label": "The Department's report of CRECE results 2025-2026, island and regions (Instituto de Estadísticas)",
+    "url": "https://www.estadisticas.pr.gov/productos/progreso-academico-sostenido-resultados-crece-2025-2026"
+   }
+  ],
+  "licence": "No license stated. The school profile site carries no terms of use; official results of a Government of Puerto Rico agency",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Puerto Rico Department of Education school profile (CRECE)",
+   "es": "Perfil Escolar del Departamento de Educación de Puerto Rico (CRECE)"
+  },
+  "licence_url": "https://perfilescolar.dde.pr/",
+  "credit": "Source: Departamento de Educación de Puerto Rico, Perfil Escolar, Pruebas estandarizadas (CRECE), school year 2024-25, read 2026-12-09",
+  "access": "The page 'Pruebas estandarizadas' draws its map and charts from requests that need no key and no login. The build makes eight (four subjects: the municipios, and the island's students by level), with a pause between them. It takes a year only when the island's rows carry the four CRECE levels, and stops unless it finds all 78 municipios.",
+  "cadence": "One school year at a time. On 2026-12-09 the site held CRECE for 2024-25 only; the Department's report gives 2025-26 for the island and regions.",
+  "used_for": "Share of public school students proficient or above on CRECE by municipio, in Spanish, math, English and science (economy_series.json, keys crece_spanish_pct, crece_math_pct, crece_english_pct, crece_science_pct).",
+  "terms_note": "The school profile site states no reuse terms. The observatory reads only the share for all students by municipio and subject, publishes it with credit to the Department of Education, and holds no figure about a student or a school. An open license review asks FPR to confirm with the Department that republishing the shares is acceptable. The site also gives shares by municipio for small groups of students (in foster care, homeless, children of military parents); those are not read.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
@@ -4765,6 +4794,7 @@
   "ases": "ases_beneficiarios",
   "ocpr": "ocpr_informes",
   "ecn": "econ_census_2022",
-  "ocprstat": "ocpr_estadisticas"
+  "ocprstat": "ocpr_estadisticas",
+  "crece": "dde_perfil_escolar"
  }
 }
