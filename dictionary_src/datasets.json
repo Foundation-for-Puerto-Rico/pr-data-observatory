@@ -7521,17 +7521,13 @@
    "review": [
     {
      "type": "pii",
-     "status": "open",
+     "status": "cleared",
      "fields": [
       "email",
       "tel"
      ],
-     "note": "Opened 2026-12-09 (decision 127). members holds, for each representative and senator, the official e-mail and telephone of the office as the House and the Senate publish them on their own websites, so residents can reach the legislators of their district. They are contact details of elected public offices, not of a private person or a business: e-mails are kept only at camara.pr.gov and senado.pr.gov, telephones as the chamber lists them, party is not kept, and no personal address, personal telephone or social-media account is read. Stays open until FPR confirms that publishing the offices' official contacts fits the rule of 2026-10-18 (never publish business contact details or personal data).",
-     "date": "2026-12-09",
-     "summary": {
-      "en": "the official office e-mail and telephone of each legislator, as the House and the Senate publish them: FPR to confirm",
-      "es": "el correo electrónico y el teléfono oficiales de la oficina de cada legislador, según los publican la Cámara y el Senado: FPR debe confirmarlo"
-     }
+     "note": "Cleared on 2026-12-09: decided by FPR (project lead, in the session that built the layer) that the official office e-mail and telephone of each representative and senator are published, so residents can reach the legislators of their district. They are contacts of elected public offices as the House and the Senate publish them on their own websites, not of a private person or a business: e-mails are kept only at camara.pr.gov and senado.pr.gov, telephones as the chamber lists them, party is not kept, and no personal address, personal telephone or social-media account is read. tests/test_legislative_districts.py checks the fields and the domains.",
+     "date": "2026-12-09"
     }
    ],
    "note": "The map's Legislative districts layer, 2D and 3D (legislative_districts.py; HANDOFF decision 127). The 40 representative districts of the 2022 plan, each with its senatorial district, 2020 Census residents and housing units, municipios and barrios, and the legislators as the House and the Senate list them on their websites (official e-mail and telephone; party not kept)."

@@ -1445,7 +1445,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 377,
+   "versions": 378,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -5626,7 +5626,7 @@
    "versions": 1,
    "documented_by": 1,
    "review": {
-    "status": "open",
+    "status": "cleared",
     "flags": [
      "licence-unstated"
     ],
@@ -5642,14 +5642,9 @@
       "es": "Senado de Puerto Rico — list of senators"
      }
     ],
-    "open": [
-     {
-      "type": "pii",
-      "summary": {
-       "en": "the official office e-mail and telephone of each legislator, as the House and the Senate publish them: FPR to confirm",
-       "es": "el correo electrónico y el teléfono oficiales de la oficina de cada legislador, según los publican la Cámara y el Senado: FPR debe confirmarlo"
-      }
-     }
+    "cleared": "2026-12-09",
+    "cleared_types": [
+     "pii"
     ]
    },
    "map": {
