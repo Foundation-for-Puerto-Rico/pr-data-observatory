@@ -947,6 +947,42 @@
    "terms_note": "eb93263c"
   }
  },
+ "ssa_oact_ssi_pr": {
+  "access": "Una carta en PDF en ssa.gov, que rechaza los scripts. Sus dos tablas (los pagos federales del SSI por año si el SSI se extendiera a Puerto Rico desde el 1 de enero de 2025, y el costo de eliminar WEP y GPO para las pensiones de trabajo en Puerto Rico no cubierto por el Seguro Social) y las cifras de la Sección 1108 de su página 2 están escritas en ssi_gap.py, cada una con su tabla.",
+  "cadence": "Una vez; un estimado nuevo sería una carta nueva.",
+  "used_for": "El estimado de lo que el SSI pagaría en Puerto Rico, por año de 2025 a 2034, en la página El SSI y Puerto Rico del Área de conocimiento (ssi_gap.json).",
+  "terms_note": "Un estimado hecho con los supuestos de 2024 y un inicio el 1 de enero de 2025. No resta AABD y no cuenta los efectos en Medicaid ni en otros programas. Un monto para Puerto Rico: sin número de personas y sin municipio.",
+  "_en": {
+   "access": "f0f510ae",
+   "cadence": "06337049",
+   "used_for": "eb65d90e",
+   "terms_note": "7532630d"
+  }
+ },
+ "crs_in11793": {
+  "access": "Un informe corto. congress.gov rechaza los programas automáticos, así que el Observatorio enlaza el mismo informe en everycrsreport.com. Su tabla de personas pagadas y pagos mensuales promedio del SSI y de AABD en el año fiscal 2020 está escrita en ssi_gap.py.",
+  "cadence": "Una vez.",
+  "used_for": "Los pagos mensuales promedio de AABD y del SSI y las personas pagadas en el año fiscal 2020, como contexto, en la página El SSI y Puerto Rico (ssi_gap.json).",
+  "terms_note": "Año fiscal 2020. Las cifras del SSI cubren los 50 estados, el Distrito de Columbia y las Islas Marianas del Norte.",
+  "_en": {
+   "access": "ded3d102",
+   "cadence": "e0e6c6ca",
+   "used_for": "5e1487b4",
+   "terms_note": "cd9812f3"
+  }
+ },
+ "ssa_cola": {
+  "access": "Una página en ssa.gov, que rechaza los scripts. El pago federal del SSI para una persona en 2026 está escrito en ssi_gap.py.",
+  "cadence": "Anual, cada octubre para el año siguiente.",
+  "used_for": "El pago federal completo del SSI para una persona, para comparar con el reparto, en la página El SSI y Puerto Rico (ssi_gap.json).",
+  "terms_note": "El pago federal antes de contar otros ingresos; los ingresos que cuentan de una persona reducen el pago.",
+  "_en": {
+   "access": "a8ae78e2",
+   "cadence": "7b0a30f1",
+   "used_for": "50d98758",
+   "terms_note": "a3fa22a7"
+  }
+ },
  "gbif_ebird": {
   "access": "La API de búsqueda de registros de GBIF, sin clave: limit=0 con facetas por municipio (stateProvince), mes, año, especie y lista de cotejo (eventID), filtrada al conjunto y a Puerto Rico. Solo se leen conteos; ningún registro, punto, lugar de eBird ni observador.",
   "cadence": "Anual: el Laboratorio de Cornell envía a GBIF una edición nueva con las listas hasta el final del año anterior (la edición del 1 de octubre de 2026 llega hasta 2025).",

@@ -18,6 +18,7 @@
     { id: 'publicmoney', label: { en: 'Disaster funding and need', es: 'Fondos por desastres y necesidad' }, icon: 'payments', page: 'public-money.html', status: 'published', review: true, ai: true, reviewer: ['compliance'], updated: '2026-11', domain: 'public-money' },
     { id: 'publicspending', label: { en: 'Budget and public spending', es: 'Presupuesto y gasto público' }, icon: 'account_balance', page: 'public-spending.html', status: 'published', ai: true, reviewer: ['leadership'], updated: '2026-11', domain: 'public-money' },
     { id: 'unusedfunds', label: { en: 'Balances, reductions and findings', es: 'Saldos, reducciones y hallazgos' }, icon: 'hourglass_bottom', page: 'unused-funds.html', status: 'published', review: true, ai: true, reviewer: ['compliance'], updated: '2026-11', domain: 'public-money' },
+    { id: 'ssi', label: { en: 'SSI and Puerto Rico', es: 'El SSI y Puerto Rico' }, icon: 'accessible', page: 'ssi.html', status: 'published', review: true, ai: true, reviewer: ['compliance'], updated: '2026-12', domain: 'public-money' },
     { id: 'urbanheat', label: { en: 'Urban heat', es: 'Calor urbano' }, icon: 'thermostat', page: 'urban-heat.html', status: 'published', review: true, ai: true, updated: '2026-10', domain: 'environment' },
     { id: 'landslides', label: { en: 'Hurricane María landslides', es: 'Deslizamientos del huracán María' }, icon: 'landslide', page: 'landslides-maria.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'hazards' },
     { id: 'inflation', label: { en: 'Inflation', es: 'Inflación' }, icon: 'price_change', page: 'inflation.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'economy' },
@@ -74,7 +75,7 @@
   // ── The header of an area page (Knowledge plan, decision 90, PR 2): it replaces the strip of tabs, so the page's own sections fit in the bar ──
   // ── The header of an area page (decision 90, PR 2), in place of the strip of tabs. TOPICS and REVIEWER_NAMES (generated above) carry no program
   // terms. The menu's panel and the foot are js/core/knowledge_more.js, loaded with js/knowledge_items.js after the page is ready. ──
-  const ITEMS_V = 32, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
+  const ITEMS_V = 33, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';
