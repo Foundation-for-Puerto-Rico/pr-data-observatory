@@ -144,7 +144,7 @@
     exp_flood: { name: 'FEMA National Flood Hazard Layer (NFHL)', license: "US Government work; FEMA's metadata lists no access constraints", url: 'https://www.fema.gov/flood-maps/national-flood-hazard-layer' },
     exp_slr: { name: 'NOAA — Sea Level Rise Viewer', license: "No license stated; NOAA's disclaimer applies", url: 'https://coast.noaa.gov/slr/' },
     exp_surge: { name: 'NOAA National Hurricane Center — SLOSH storm surge maps (Maximum of MEOWs, high tide)', license: 'Public domain (NHC)', url: 'https://www.nhc.noaa.gov/nationalsurge/' },
-    exp_protected: { name: 'USGS — PAD-US 4.1 (protected areas)', license: 'US public domain (USGS)', url: 'https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview' },
+    exp_protected: { name: 'DRNA — Áreas Naturales Protegidas 2024, with USGS PAD-US 4.1 (protected areas)', license: 'DRNA: no licence stated; PAD-US: US public domain (USGS)', url: 'https://www.arcgis.com/home/item.html?id=e365c2a327844d29ad51a794b767961f' },
     exp_transit: { name: 'Public transit timetables (ATI and municipal GTFS) and OpenStreetMap stops', license: 'ATI open-data terms; municipal feeds state no license; OpenStreetMap is ODbL 1.0', url: 'https://www.ati.pr.gov/relaciones-comunidad?tab=DatosAbiertos' },
   };
   const EXPOSURE_FROM = { flood: ['exp_blocks', 'exp_flood'], slr: ['exp_blocks', 'exp_slr'], low: ['exp_blocks', 'exp_slr'], surge: ['exp_blocks', 'exp_surge'], protected: ['exp_blocks', 'exp_protected'], transit: ['exp_blocks', 'exp_transit'] };

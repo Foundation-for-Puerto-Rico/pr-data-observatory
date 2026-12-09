@@ -48,15 +48,27 @@
   }
  },
  "padus": {
-  "access": "Capa 0 de un ArcGIS REST FeatureServer (un servicio web público) de una copia alojada de PAD-US 4.1 (capa PADUS4_1ProtMechCat, servicio Protection_Mechanism_Category_PADUS, en una cuenta de ArcGIS Online del USGS). La compilación la recorre por páginas con el filtro State_Nm='PR' y lee Unit_Nm, Mang_Name, Des_Tp, GAP_Sts, Category, Pub_Access y GIS_Acres. No se necesita clave.",
-  "cadence": "El USGS publica PAD-US en versiones numeradas. Al 3 de octubre de 2026, indica como la más reciente la versión 4.1 (publicada en marzo de 2025 y citada por el USGS como una publicación de datos de 2024). El observatorio conserva un corte de datos, descargado el 1 de octubre de 2026, y lo renueva solo cuando FPR reconstruye los datos (un nuevo corte de datos).",
-  "used_for": "Los contornos de las áreas protegidas en los mapas (protected.geojson), el nombre y el estado del área protegida de cada lugar turístico, y la proporción de lugares dentro de áreas protegidas.",
-  "terms_note": "El USGS indica que sus datos son de dominio público en los EE. UU., y el USGS y sus socios de datos declinan toda responsabilidad por el mal uso. PAD-US combina datos de agencias federales, estatales y locales y de socios sin fines de lucro. El USGS lo recomienda para comparar agencias y aconseja consultar directamente a la agencia que administra el área para obtener límites oficiales. Los límites de proclamación (tipo de designación PROC) se dibujan, pero un lugar dentro de ellos no cuenta como dentro de un área protegida. El observatorio dibuja una copia simplificada.",
+  "access": "Capa 0 de un ArcGIS REST FeatureServer (un servicio web público) de una copia alojada de PAD-US 4.1 (capa PADUS4_1ProtMechCat, servicio Protection_Mechanism_Category_PADUS, en una cuenta de ArcGIS Online del USGS). La compilación la recorre por páginas con el filtro State_Nm='PR' y lee Unit_Nm, Loc_Nm, Mang_Name, Des_Tp, GAP_Sts, Category, Pub_Access, GIS_Acres y Agg_Src (la fuente de la que se tomó cada registro). No se necesita clave.",
+  "cadence": "El USGS publica PAD-US en versiones numeradas. Al 9 de diciembre de 2026, indica como la más reciente la versión 4.1 (publicada en marzo de 2025 y citada por el USGS como una publicación de datos de 2024); los datos del servicio se editaron por última vez el 4 de junio de 2025. El observatorio conserva una copia, descargada el 9 de diciembre de 2026 (la primera, el 1 de octubre de 2026), y la renueva cuando FPR reconstruye los datos. Una revisión mensual vigila si el servicio publica una versión nueva.",
+  "used_for": "Desde diciembre de 2026, las tierras protegidas federales (refugios del USFWS, el Bosque Nacional El Yunque, terrenos del Departamento de Defensa y otros lugares federales), los parques locales (de ParkServe, del Trust for Public Land) y los pocos registros más que el inventario del DRNA no cubre, en la capa de áreas protegidas (protected.geojson); y el estado GAP, el acceso público y el código de designación que un área del DRNA toma del registro de PAD-US al que reemplaza. Junto con el inventario del DRNA: el nombre y el estado del área protegida de cada lugar turístico, la proporción de lugares dentro de áreas protegidas, y los residentes y las viviendas dentro de ellas.",
+  "terms_note": "El USGS indica que sus datos son de dominio público en los EE. UU., y el USGS y sus socios de datos declinan toda responsabilidad por el mal uso. PAD-US combina datos de agencias federales, estatales y locales y de socios sin fines de lucro; en Puerto Rico, sus terrenos de conservación estatales, municipales y privados vienen del inventario de PACAT de diciembre de 2018, y sus reservas marinas estatales, del inventario de áreas marinas protegidas de NOAA de 2021. El observatorio reemplaza esos 197 registros con el inventario de 2024 del DRNA (protected_areas.py). El USGS recomienda PAD-US para comparar agencias y aconseja consultar directamente a la agencia que administra el área para obtener límites oficiales. Los límites de proclamación (tipo de designación PROC) se dibujan, pero un lugar dentro de ellos no cuenta como dentro de un área protegida. El observatorio dibuja una copia simplificada.",
   "_en": {
-   "access": "691c1925",
-   "cadence": "92c258a2",
-   "used_for": "de652023",
-   "terms_note": "a44cbe31"
+   "access": "6a5cbcfd",
+   "cadence": "22f0ab32",
+   "used_for": "6cde848f",
+   "terms_note": "e88cf138"
+  }
+ },
+ "drna_anp": {
+  "access": "Capa 0 de un ArcGIS REST FeatureServer (un servicio web público), servicio ANP_DRNA_2024, en una cuenta de ArcGIS Online que guarda los materiales del programa de tortugas marinas del DRNA. La compilación la recorre por páginas y lee Name, OWNERSHIP, MGMT y LOC_DESIG con los contornos. No se necesita clave.",
+  "cadence": "La descripción del material dice que el inventario de las áreas que administra el DRNA se actualizó con la información disponible en septiembre de 2024; las áreas de otras agencias y grupos están como PACAT las publicó en diciembre de 2018. El servicio se publicó el 29 de agosto de 2025. El observatorio lo descargó el 9 de diciembre de 2026. Una revisión mensual vigila el servicio y el material por si cambian.",
+  "used_for": "Las áreas naturales protegidas estatales, municipales y privadas, las reservas marinas estatales y sus extensiones marinas, y las zonas de amortiguamiento alrededor de las reservas, en la capa de áreas protegidas (protected.geojson), en lugar de los registros más antiguos de PACAT 2018 y NOAA 2021 que trae PAD-US. Junto con PAD-US: el nombre y el estado del área protegida de cada lugar turístico, la proporción de lugares dentro de áreas protegidas, y los residentes y las viviendas dentro de ellas.",
+  "terms_note": "El material dice que los polígonos no representan límites legales y no deben usarse en procesos legales, y que contienen la información más reciente disponible a septiembre de 2024. Indica que es propiedad del DRNA y no da licencia. Se dejan fuera las filas federales del DRNA (refugios del USFWS y áreas del Servicio Forestal) porque PAD-US las tiene de esas agencias; las zonas de amortiguamiento se dibujan, pero un lugar o un bloque dentro de ellas no cuenta como dentro de un área protegida. Un área nueva desde 2018 no tiene estado GAP ni código de acceso público: son códigos del USGS y aquí no se adivinan. El observatorio dibuja una copia simplificada.",
+  "_en": {
+   "access": "fc510264",
+   "cadence": "731ad2a5",
+   "used_for": "fe039404",
+   "terms_note": "7f18d54c"
   }
  },
  "census_tiger": {

@@ -741,6 +741,33 @@
    "note": "A new PAD-US version may come as a new service; watch USGS's PAD-US page too."
   },
   {
+   "id": "drna_anp",
+   "name": "DRNA protected natural areas inventory (Áreas Naturales Protegidas 2024)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://services5.arcgis.com/ac7YlntBcZYnwsSX/arcgis/rest/services/ANP_DRNA_2024/FeatureServer/0?f=json",
+     "https://www.arcgis.com/sharing/rest/content/items/e365c2a327844d29ad51a794b767961f?f=json"
+    ],
+    "per_url": true,
+    "paths": [
+     [
+      "editingInfo.dataLastEditDate",
+      "name"
+     ],
+     [
+      "modified",
+      "title"
+     ]
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "build",
+   "review": "human",
+   "note": "The DRNA's inventory is an ArcGIS Online item; a newer inventory may come as a new item or service: search ArcGIS Online for ANP_DRNA too."
+  },
+  {
    "id": "faa_airports",
    "name": "FAA airports (NTAD)",
    "probe": {

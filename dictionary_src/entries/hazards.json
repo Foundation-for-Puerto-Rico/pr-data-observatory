@@ -1076,29 +1076,30 @@
   {
     "id": "land.padus_unit_name",
     "name": "Protected area name (Unit_Nm)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "variable",
-    "plain": "The name of the protected area record, as the US Geological Survey lists it. In the 2026-10 snapshot, 665 records share 640 different names.",
-    "definition": "Unit_Nm is the unit name in the Protected Areas Database of the United States (PAD-US). Each polygon (map shape) is one record. A named place can have several records. In the 2026-10 snapshot, for example, five records are named Culebra National Wildlife Refuge: a proclamation boundary, a marine protected area, two national wildlife refuge records (Gap Analysis Project (GAP) status 1 and 2) and a conservation easement. Names are in Spanish, English or both.",
+    "plain": "The name of the protected area record, as the DRNA or the US Geological Survey lists it. In the 2026-12 snapshot, 689 records share 662 different names.",
+    "definition": "Unit_Nm is the area's name: the DRNA inventory's name for its 221 records, the unit name of the Protected Areas Database of the United States (PAD-US) for the other 468. Each polygon (map shape) is one record. A named place can have several records. In the 2026-12 snapshot, for example, five records are named Culebra National Wildlife Refuge: a proclamation boundary, a marine protected area, two national wildlife refuge records (Gap Analysis Project (GAP) status 1 and 2) and a conservation easement. Names are in Spanish, English or both.",
     "unit": "text",
     "value_type": "text",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "The build downloads the PAD-US records for Puerto Rico and keeps Unit_Nm unchanged.",
+    "method": "The build keeps each name as its source writes it (repeated spaces in DRNA names are made single). A DRNA record with no name takes its designation as its name.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
     "how_to_read": "Use the name to find the area. For a count of areas, count distinct names with care, because one name can have several records.",
     "caveats": [
       "Some local-park records have generic names, for example a facility type rather than a park name.",
-      "In the 2026-10 snapshot, one record named 'Unknown Local Park' is a single record made of many separate small parcels (a MultiPolygon) spread across the island, 1,126 acres in all. It is not one park.",
-      "In the 2026-10 snapshot, at least one name says '(proposed)' (Reserva Natural Torrecilla Alta), so a record can describe a proposed area, not yet protected land."
+      "In the 2026-12 snapshot, one record named 'Unknown Local Park' is a single record made of many separate small parcels (a MultiPolygon) spread across the island, 1,126 acres in all. It is not one park.",
+      "In the 2026-12 snapshot, at least one name says '(proposed)' (Reserva Natural Torrecilla Alta), so a record can describe a proposed area, not yet protected land."
     ],
     "see_also": [
       "land.padus_designation",
@@ -1116,7 +1117,7 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
@@ -1128,27 +1129,28 @@
   {
     "id": "land.padus_designation",
     "name": "Protected area designation type (Des_Tp)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "variable",
     "plain": "A short code for the type of protected area. Examples are local park (LP), state conservation area (SCA), marine protected area (MPA) and national wildlife refuge (NWR). The codes come from PAD-US, the Protected Areas Database of the United States, kept by the US Geological Survey.",
-    "definition": "Des_Tp is the designation type in PAD-US: the legal or planning category that created or recognizes the area. In the 2026-10 snapshot, 22 codes occur in Puerto Rico. Local parks (LP) are 411 of the 665 records. The same place can appear under several types.",
+    "definition": "Des_Tp is the designation type in PAD-US: the legal or planning category that created or recognizes the area. In the 2026-12 snapshot, 22 codes occur in Puerto Rico. Local parks (LP) are 411 of the 689 records. 38 DRNA records (areas new since 2018, marine extensions and buffer zones) have no code: read their designation in Loc_Ds. The same place can appear under several types.",
     "unit": "designation code (text)",
     "value_type": "code",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "Copied from PAD-US without change. The map draws every record. Place flags skip records with code PROC.",
+    "method": "Copied from PAD-US without change. A DRNA record takes the code of the PAD-US record it replaces (the same name, or 90% or more of its area inside it) and has none when there is no such record. The map draws every record. Place flags skip records with code PROC and buffer zones.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. Code names follow the PAD-US value list in the service. The longer explanations in 'values' are the observatory's plain-language wording of the PAD-US definitions. The PAD-US Data Manual has the exact text. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Code names follow the PAD-US value list in the service. The longer explanations in 'values' are the observatory's plain-language wording of the PAD-US definitions. The PAD-US Data Manual has the exact text. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
     "how_to_read": "The code says how an area is classed, not how well it is protected. Read GAP status for the level of protection and public access for entry.",
     "caveats": [
-      "The 2D map's popup spells out only some codes. It shows codes such as SCA, SRMA and MIL as raw letters. The list of values below gives the meaning of every code in the data.",
+      "The 2D map's popup shows a DRNA record's own designation and spells out only some PAD-US codes. It shows codes such as MIL, WSR and SCA as raw letters (30 records in the 2026-12 snapshot). The list of values below gives the meaning of every code in the data.",
       "PAD-US uses the word 'state' for the Puerto Rico government.",
       "PAD-US counts military land, national cemeteries and local playgrounds as protected areas. Many of these are GAP status 4."
     ],
@@ -1170,34 +1172,34 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
     },
     "values": {
-      "LP": "Local Park: a park owned or run by a local government. In the 2026-10 snapshot: 411 records, all with manager UNK, public access OA and GAP status 4.",
-      "SCA": "State Conservation Area: land the Puerto Rico government holds mainly to conserve nature. PAD-US calls any such government a 'state'. Many are named Reserva Natural. In the 2026-10 snapshot: 72 records.",
-      "PCON": "Private Conservation: private land held for conservation. In the 2026-10 snapshot: 56 records, all managed by non-governmental organizations.",
-      "MPA": "Marine Protected Area: sea area managed for conservation, such as natural reserves and the marine parts of national wildlife refuges. In the 2026-10 snapshot: 37 records.",
-      "SRMA": "State Resource Management Area: state land managed for resources and several uses. Here mostly state forests (Bosque Estatal). In the 2026-10 snapshot: 19 records.",
-      "CONE": "Conservation Easement: a legal agreement that limits development on land the owner keeps. In the 2026-10 snapshot: 13 records.",
-      "MIL": "Military Land: bases, training areas and other land of the US Department of Defense. In the 2026-10 snapshot: 12 records, all closed to the public in PAD-US.",
-      "NWR": "National Wildlife Refuge: refuge land managed by the US Fish and Wildlife Service. In the 2026-10 snapshot: 10 records.",
-      "PROC": "Approved or Proclamation Boundary: the outer boundary approved for a park, forest, refuge or historic site. It outlines an area and is not separate protected land. The map draws these outlines. Place flags ignore them. In the 2026-10 snapshot: 7 records.",
-      "WSR": "Wild and Scenic River: a river segment in the national Wild and Scenic Rivers system. In the 2026-10 snapshot: 6 records, all managed by the US Forest Service.",
-      "SOTH": "State Other or Unknown: state-level land whose type is not given. In the 2026-10 snapshot: 5 records.",
-      "HCA": "Historic or Cultural Area: a federal historic or cultural site, such as a national historic site or a national cemetery. In the 2026-10 snapshot: 3 records.",
-      "SP": "State Park: a park run by the Puerto Rico government. In the 2026-10 snapshot: 2 records.",
-      "REA": "Research or Educational Area: land used for research or teaching, such as an experimental forest or an agricultural experiment station. In the 2026-10 snapshot: 2 records.",
-      "POTH": "Private Other or Unknown: private land with another or unknown purpose. In the 2026-10 snapshot: 2 records.",
-      "IRA": "Inventoried Roadless Area: national forest land that the Forest Service has inventoried as roadless. In the 2026-10 snapshot: 2 records.",
-      "NF": "National Forest: El Yunque National Forest. In the 2026-10 snapshot: 1 record.",
-      "LRMA": "Local Resource Management Area: local-government land managed for resources. Here a community forest. In the 2026-10 snapshot: 1 record.",
-      "PFOR": "Private Forest Stewardship: private forest land under a stewardship program. In the 2026-10 snapshot: 1 record.",
-      "SHCA": "State Historic or Cultural Area: a state historic or cultural site. Here an Indigenous ceremonial park. In the 2026-10 snapshot: 1 record.",
-      "RNA": "Research Natural Area: land kept natural for research. In the 2026-10 snapshot: 1 record.",
-      "WA": "Wilderness Area: federal wilderness. Here El Toro Wilderness. In the 2026-10 snapshot: 1 record."
+      "LP": "Local Park: a park owned or run by a local government. In the 2026-12 snapshot: 411 records, all with manager UNK, public access OA and GAP status 4.",
+      "SCA": "State Conservation Area: land the Puerto Rico government holds mainly to conserve nature. PAD-US calls any such government a 'state'. Many are named Reserva Natural. In the 2026-12 snapshot: 73 records.",
+      "PCON": "Private Conservation: private land held for conservation. In the 2026-12 snapshot: 57 records.",
+      "MPA": "Marine Protected Area: sea area managed for conservation, such as natural reserves and the marine parts of national wildlife refuges. In the 2026-12 snapshot: 20 records; the DRNA's marine extensions and new marine reserves carry no code.",
+      "SRMA": "State Resource Management Area: state land managed for resources and several uses. Here mostly state forests (Bosque Estatal). In the 2026-12 snapshot: 20 records.",
+      "CONE": "Conservation Easement: a legal agreement that limits development on land the owner keeps. In the 2026-12 snapshot: 13 records.",
+      "MIL": "Military Land: bases, training areas and other land of the US Department of Defense. In the 2026-12 snapshot: 12 records, all closed to the public in PAD-US.",
+      "NWR": "National Wildlife Refuge: refuge land managed by the US Fish and Wildlife Service. In the 2026-12 snapshot: 10 records.",
+      "PROC": "Approved or Proclamation Boundary: the outer boundary approved for a park, forest, refuge or historic site. It outlines an area and is not separate protected land. The map draws these outlines. Place flags ignore them. In the 2026-12 snapshot: 7 records.",
+      "WSR": "Wild and Scenic River: a river segment in the national Wild and Scenic Rivers system. In the 2026-12 snapshot: 6 records, all managed by the US Forest Service.",
+      "SOTH": "State Other or Unknown: state-level land whose type is not given. In the 2026-12 snapshot: 5 records.",
+      "HCA": "Historic or Cultural Area: a federal historic or cultural site, such as a national historic site or a national cemetery. In the 2026-12 snapshot: 3 records.",
+      "SP": "State Park: a park run by the Puerto Rico government. In the 2026-12 snapshot: 2 records.",
+      "REA": "Research or Educational Area: land used for research or teaching, such as an experimental forest or an agricultural experiment station. In the 2026-12 snapshot: 2 records.",
+      "POTH": "Private Other or Unknown: private land with another or unknown purpose. In the 2026-12 snapshot: 2 records.",
+      "IRA": "Inventoried Roadless Area: national forest land that the Forest Service has inventoried as roadless. In the 2026-12 snapshot: 2 records.",
+      "NF": "National Forest: El Yunque National Forest. In the 2026-12 snapshot: 1 record.",
+      "LRMA": "Local Resource Management Area: local-government land managed for resources. Here a community forest. In the 2026-12 snapshot: 1 record.",
+      "PFOR": "Private Forest Stewardship: private forest land under a stewardship program. In the 2026-12 snapshot: 1 record.",
+      "SHCA": "State Historic or Cultural Area: a state historic or cultural site. Here an Indigenous ceremonial park. In the 2026-12 snapshot: 1 record.",
+      "RNA": "Research Natural Area: land kept natural for research. In the 2026-12 snapshot: 1 record.",
+      "WA": "Wilderness Area: federal wilderness. Here El Toro Wilderness. In the 2026-12 snapshot: 1 record."
     },
     "domain": "environment.land",
     "domains": ["environment.land"],
@@ -1206,28 +1208,29 @@
   {
     "id": "land.padus_gap_status",
     "name": "Protection level, GAP status (GAP_Sts)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "variable",
     "plain": "A code from 1 to 4 that shows how strongly an area is managed to protect nature. Codes 1 and 2 are managed for biodiversity. Code 3 may allow uses such as mining or logging. Code 4 has no known requirement to protect biodiversity.",
-    "definition": "GAP_Sts is the status code of the Gap Analysis Project (GAP) of the US Geological Survey, as carried in the Protected Areas Database of the United States (PAD-US). It sorts areas by how they are managed for biodiversity. In the 2026-10 snapshot the counts are: code 4, 440; code 2, 181; code 1, 25; code 3, 19. The values are text digits.",
+    "definition": "GAP_Sts is the status code of the Gap Analysis Project (GAP) of the US Geological Survey, as carried in the Protected Areas Database of the United States (PAD-US). It sorts areas by how they are managed for biodiversity. In the 2026-12 snapshot the counts are: code 4, 440; code 2, 169; code 1, 23; code 3, 19; 38 DRNA records have none. The values are text digits.",
     "unit": "code 1 to 4 (text)",
     "value_type": "code",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "Copied from PAD-US without change. When a place sits in several protected areas, the build keeps the one with the strictest (lowest) GAP status.",
+    "method": "Copied from PAD-US without change. A DRNA record takes the GAP status of the PAD-US record it replaces; the 38 with no such record (areas new since 2018, marine extensions and buffer zones) have none, because the status is a USGS code and is not guessed. When a place sits in several protected areas, the build keeps the one with the strictest (lowest) GAP status.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. Code labels follow the service's field description of GAP_Sts. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Code labels follow the service's field description of GAP_Sts. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
     "how_to_read": "1 is the strictest and 4 the loosest. A high count of places in GAP 4 land says little about nature protection.",
     "caveats": [
       "The status describes how land is managed on paper. It does not measure habitat condition.",
-      "In the 2026-10 snapshot, 59% of the counted places flagged as in a protected area are in GAP 4 land (509 of 869).",
+      "In the 2026-12 snapshot, 56% of the counted places flagged as in a protected area are in GAP 4 land (509 of 904), and 32 are in DRNA areas with no GAP status.",
       "PAD-US words code 1 as managed for biodiversity with natural disturbance allowed. Do not read it as a strict nature reserve. The 2D map popup words the codes differently: strict nature reserve (1), managed for biodiversity (2), multiple use, some extraction (3) and no known biodiversity mandate (4). Those are the map's labels, not PAD-US wording."
     ],
     "see_also": [
@@ -1247,16 +1250,16 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
     },
     "values": {
-      "1": "Managed for biodiversity. Natural disturbance, such as fire or flooding, is allowed to happen or is imitated by management. In the 2026-10 snapshot: 25 records.",
-      "2": "Managed for biodiversity, but natural disturbance is suppressed, for example fires are put out. In the 2026-10 snapshot: 181 records.",
-      "3": "Managed for multiple uses. Extractive uses such as mining or logging, or off-highway vehicle use, may be allowed. In the 2026-10 snapshot: 19 records.",
-      "4": "No known requirement to protect biodiversity. In the 2026-10 snapshot: 440 records, including all 411 local parks."
+      "1": "Managed for biodiversity. Natural disturbance, such as fire or flooding, is allowed to happen or is imitated by management. In the 2026-12 snapshot: 23 records.",
+      "2": "Managed for biodiversity, but natural disturbance is suppressed, for example fires are put out. In the 2026-12 snapshot: 169 records.",
+      "3": "Managed for multiple uses. Extractive uses such as mining or logging, or off-highway vehicle use, may be allowed. In the 2026-12 snapshot: 19 records.",
+      "4": "No known requirement to protect biodiversity. In the 2026-12 snapshot: 440 records, including all 411 local parks."
     },
     "domain": "environment.land",
     "domains": ["environment.land"],
@@ -1265,24 +1268,25 @@
   {
     "id": "land.padus_public_access",
     "name": "Public access (Pub_Access)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "variable",
     "plain": "A code for whether the public can enter a protected area: open, restricted, closed or unknown.",
-    "definition": "Pub_Access is the public access code in the Protected Areas Database of the United States (PAD-US). In the 2026-10 snapshot the counts are: OA, 473; RA, 89; XA, 85; UK, 18. In that snapshot, for several designation types every record has the same code, for example all 72 State Conservation Areas are RA and all 56 Private Conservation records are XA.",
+    "definition": "Pub_Access is the public access code in the Protected Areas Database of the United States (PAD-US). In the 2026-12 snapshot the counts are: OA, 463; RA, 90; XA, 86; UK, 12; 38 DRNA records have none. In that snapshot, for several designation types every record has the same code, for example all 73 State Conservation Areas are RA and all 57 Private Conservation records are XA.",
     "unit": "access code (text)",
     "value_type": "code",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "Copied from PAD-US without change.",
+    "method": "Copied from PAD-US without change. A DRNA record takes it from the PAD-US record it replaces and has none when there is no such record.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. Code labels follow the service's field description of Pub_Access. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Code labels follow the service's field description of Pub_Access. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
     "how_to_read": "It is a general access category. Check the managing agency for hours, fees, permits and closures before a visit.",
     "caveats": [
       "The code does not say whether you can enter today.",
@@ -1302,16 +1306,16 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
     },
     "values": {
-      "OA": "Open Access: open to the public without a special permit, as PAD-US codes it. In the 2026-10 snapshot: 473 records.",
-      "RA": "Restricted Access: the public can enter only with a permit or at variable hours, as PAD-US codes it. In the 2026-10 snapshot: 89 records.",
-      "XA": "Closed: closed to the public. In the 2026-10 snapshot: 85 records.",
-      "UK": "Unknown: PAD-US has no access information. In the 2026-10 snapshot: 18 records."
+      "OA": "Open Access: open to the public without a special permit, as PAD-US codes it. In the 2026-12 snapshot: 463 records.",
+      "RA": "Restricted Access: the public can enter only with a permit or at variable hours, as PAD-US codes it. In the 2026-12 snapshot: 90 records.",
+      "XA": "Closed: closed to the public. In the 2026-12 snapshot: 86 records.",
+      "UK": "Unknown: PAD-US has no access information. In the 2026-12 snapshot: 12 records."
     },
     "domain": "environment.land",
     "domains": ["environment.land"],
@@ -1320,25 +1324,26 @@
   {
     "id": "land.padus_manager",
     "name": "Managing body (Mang_Name)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "variable",
-    "plain": "A short code for the agency or group that manages the protected area. In the 2026-10 snapshot, 411 of the 665 records, all local parks, have no manager recorded.",
-    "definition": "Mang_Name is the manager name code in the Protected Areas Database of the United States (PAD-US). In the 2026-10 snapshot, 13 codes occur. PAD-US describes the field as the land manager or administrative agency, standardized for the US. This file keeps the manager code only. It has no owner field.",
+    "plain": "The agency or group that manages the protected area: written out for the 221 DRNA records (for example Departamento de Recursos Naturales y Ambientales (DRNA) or Para la Naturaleza), a short PAD-US code for the other 468. In the 2026-12 snapshot, 411 records, all local parks, have the code UNK (no manager recorded), and 8 DRNA records name none.",
+    "definition": "Mang_Name is the manager name code in the Protected Areas Database of the United States (PAD-US). In the 2026-12 snapshot, the PAD-US records carry 8 codes and the DRNA records 13 manager names, written as the DRNA writes them. PAD-US describes the field as the land manager or administrative agency, standardized for the US. This file keeps the manager only. It has no owner field.",
     "unit": "manager code (text)",
     "value_type": "code",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "Copied from PAD-US without change.",
+    "method": "Copied from each source without change.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. The definition follows the service's field description of Mang_Name. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
-    "how_to_read": "Use the code to see which body to ask about a site. In the 2026-10 snapshot, 411 records have the code UNK. For those, look up the municipio instead.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). The definition follows the service's field description of Mang_Name. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
+    "how_to_read": "Use it to see which body to ask about a site. In the 2026-12 snapshot, 411 records have the code UNK. For those, look up the municipio instead.",
     "caveats": [
       "PAD-US uses 'State' for the Puerto Rico government and its agencies.",
       "The map popups print the raw code, for example 'managed by UNK', which means no manager is recorded."
@@ -1357,25 +1362,20 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
     },
     "values": {
-      "UNK": "Unknown: manager not recorded. In the 2026-10 snapshot: 411 records, all local parks.",
-      "SDNR": "State Department of Natural Resources (PAD-US label). State conservation areas, state forests and other state land. PAD-US does not name the Puerto Rico agency. In the 2026-10 snapshot: 92 records.",
-      "NGO": "Non-governmental organization: a private non-profit. In the 2026-10 snapshot: 72 records.",
-      "SDC": "State Department of Conservation (PAD-US label). In the 2026-10 snapshot: 30 records, all marine protected areas.",
-      "FWS": "US Fish and Wildlife Service. In the 2026-10 snapshot: 21 records.",
-      "USFS": "US Forest Service. In the 2026-10 snapshot: 13 records.",
-      "DOD": "US Department of Defense. In the 2026-10 snapshot: 12 records.",
-      "JNT": "Joint: managed by more than one body. In the 2026-10 snapshot: 6 records.",
-      "NPS": "National Park Service. In the 2026-10 snapshot: 2 records.",
-      "OTHF": "Other or unknown federal land. Here national cemeteries. In the 2026-10 snapshot: 2 records.",
-      "OTHS": "Other or unknown state land. In the 2026-10 snapshot: 2 records.",
-      "SLB": "State Land Board (PAD-US label). Here an agricultural experiment station. In the 2026-10 snapshot: 1 record.",
-      "SPR": "State Park and Recreation (PAD-US label). Here a cave park. In the 2026-10 snapshot: 1 record."
+      "UNK": "Unknown: manager not recorded. In the 2026-12 snapshot: 411 records, all local parks.",
+      "SDNR": "State Department of Natural Resources (PAD-US label). State conservation areas, state forests and other state land. PAD-US does not name the Puerto Rico agency. In the 2026-12 snapshot: 6 records; the DRNA records name the DRNA in full.",
+      "FWS": "US Fish and Wildlife Service. In the 2026-12 snapshot: 21 records.",
+      "USFS": "US Forest Service. In the 2026-12 snapshot: 13 records.",
+      "DOD": "US Department of Defense. In the 2026-12 snapshot: 12 records.",
+      "NPS": "National Park Service. In the 2026-12 snapshot: 2 records.",
+      "OTHF": "Other or unknown federal land. Here national cemeteries. In the 2026-12 snapshot: 2 records.",
+      "SLB": "State Land Board (PAD-US label). Here an agricultural experiment station. In the 2026-12 snapshot: 1 record."
     },
     "domain": "environment.land",
     "domains": ["environment.land"],
@@ -1384,29 +1384,30 @@
   {
     "id": "land.padus_acres",
     "name": "Area in acres (GIS_Acres)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "variable",
-    "plain": "The area of the protected area record in whole acres, as the US Geological Survey calculated it. In the 2026-10 snapshot the records run from under an acre to 387,847 acres.",
-    "definition": "GIS_Acres is the area of the record's polygon (map shape) in acres, worked out in a geographic information system (GIS) and stored as a whole number. In the 2026-10 snapshot, values run from 0 to 387,847. The median is 5 acres. 90 records show 0. The largest is the Isla de Mona Natural Reserve, a marine protected area. One acre is 0.4047 hectares.",
+    "plain": "The area of the protected area record in acres: as the US Geological Survey calculated it for a PAD-US record, measured by the build for a DRNA record. In the 2026-12 snapshot the records run from under an acre to 373,795.5 acres.",
+    "definition": "GIS_Acres is the area of the record's polygon (map shape) in acres. For a PAD-US record USGS worked it out in a geographic information system (GIS) and stored it as a whole number; for a DRNA record the build measures it from the full outline in the NAD83 Puerto Rico projection (EPSG:32161), to a tenth of an acre. In the 2026-12 snapshot, values run from 0 to 373,795.5. The median is 6 acres. 90 PAD-US records show 0. The largest is the marine extension of the Isla de Mona y Monito Natural Reserve. One acre is 0.4047 hectares.",
     "unit": "acres (whole)",
     "value_type": "level",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "Copied from the Protected Areas Database of the United States (PAD-US). The build does not recompute it from the simplified display outlines.",
+    "method": "PAD-US records: copied from the Protected Areas Database of the United States (PAD-US). DRNA records: measured by the build from the full outline (protected_areas.py). Neither is recomputed from the simplified display outlines.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
     "how_to_read": "Use it to compare the size of single records. Do not add the values up to get the total protected land.",
     "caveats": [
       "Records overlap. A refuge can appear as a proclamation boundary, a wildlife refuge and a marine area, so a sum counts the same land more than once.",
-      "The 37 marine protected area records in the 2026-10 snapshot include open water, so their acres are not land area.",
-      "Some records are tiny. In the 2026-10 snapshot, 90 show 0 acres, and the median record is 5 acres.",
+      "The 36 marine records in the 2026-12 snapshot (designation MPA, or a DRNA marine designation) include open water, so their acres are not land area.",
+      "Some records are tiny. In the 2026-12 snapshot, 90 show 0 acres, and the median record is 6 acres.",
       "The map popups print acres. The rest of the observatory uses square kilometers."
     ],
     "see_also": [
@@ -1423,7 +1424,7 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
@@ -1433,33 +1434,189 @@
     "added": "2026-10-01"
   },
   {
+    "id": "land.protected_local_designation",
+    "name": "Local designation (Loc_Ds)",
+    "group": "Protected areas (DRNA and PAD-US)",
+    "kind": "variable",
+    "plain": "The kind of area in the DRNA's own Spanish words, such as Reserva Natural, Bosque Estatal or Extensión Marina. It is filled for the 221 DRNA records and empty for the 468 PAD-US records.",
+    "definition": "Loc_Ds holds the LOC_DESIG field of the DRNA's inventory of protected natural areas (Áreas Naturales Protegidas 2024). In the 2026-12 snapshot all 221 DRNA records have one, with 29 different texts. The most common are Área Natural Protegida (56), Reserva Natural (42), Extensión Marina (21), Bosque Estatal (20) and Forest Legacy Program acquisition (19). Some join two designations with a dash, for example Reserva Natural - Bosque Estatal.",
+    "unit": "category name (text)",
+    "value_type": "text",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2025,
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
+    },
+    "method": "Copied from the DRNA's LOC_DESIG field, with spaces trimmed at the ends.",
+    "sources": [
+      "drna_anp",
+      "padus"
+    ],
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Retrieved 9 December 2026.",
+    "how_to_read": "Read it as the DRNA's name for the kind of area. The 2D map popup shows it as the type. Where it is empty, read the PAD-US designation code (Des_Tp) instead.",
+    "caveats": [
+      "The texts are written as the DRNA writes them, so one kind can appear with different capitals, for example Refugio de Vida Silvestre and Refugio de vida silvestre.",
+      "Zona de Amortiguamiento marks a buffer zone; see 'Buffer zone (Buffer)'."
+    ],
+    "see_also": [
+      "land.padus_designation",
+      "land.protected_buffer"
+    ],
+    "where": {
+      "files": [
+        "protected.geojson:Loc_Ds"
+      ],
+      "view": [
+        {
+          "label": "2D map, Map layers tab: Protected areas",
+          "href": "index.html#l=prot"
+        },
+        {
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
+          "href": "3d.html"
+        }
+      ]
+    },
+    "domain": "environment.land",
+    "domains": ["environment.land"],
+    "added": "2026-12-09"
+  },
+  {
+    "id": "land.protected_buffer",
+    "name": "Buffer zone (Buffer)",
+    "group": "Protected areas (DRNA and PAD-US)",
+    "kind": "variable",
+    "plain": "Marks the 7 records of the 2026-12 snapshot that are buffer zones around a protected area. The map draws them, but a place or a home inside one is not counted as inside a protected area.",
+    "definition": "Buffer is true for a DRNA record whose local designation (Loc_Ds) is Zona de Amortiguamiento, and missing for every other record. The DRNA lists these zones in its inventory next to the areas they surround; they are not themselves protected natural areas.",
+    "unit": "flag (true, or missing)",
+    "value_type": "flag",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2025,
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
+    },
+    "method": "Set by the build from the DRNA's designation (protected_areas.py). Place flags, municipality counts and the exposure counts of residents and homes skip records with Buffer true, as they skip proclamation boundaries.",
+    "sources": [
+      "drna_anp",
+      "padus"
+    ],
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Retrieved 9 December 2026.",
+    "how_to_read": "Read true as 'drawn, not counted'. To count homes near a reserve, use the buffer zone on purpose, not the protected-area totals.",
+    "caveats": [
+      "The route planner in the 2D map and the 3D view count every protected polygon, buffer zones included."
+    ],
+    "see_also": [
+      "land.protected_local_designation",
+      "land.protected_place_flag"
+    ],
+    "where": {
+      "files": [
+        "protected.geojson:Buffer"
+      ],
+      "view": [
+        {
+          "label": "2D map, Map layers tab: Protected areas",
+          "href": "index.html#l=prot"
+        },
+        {
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
+          "href": "3d.html"
+        }
+      ]
+    },
+    "values": {
+      "true": "A buffer zone (Zona de Amortiguamiento). In the 2026-12 snapshot: 7 records."
+    },
+    "domain": "environment.land",
+    "domains": ["environment.land"],
+    "added": "2026-12-09"
+  },
+  {
+    "id": "land.protected_source",
+    "name": "Source of the record (Src)",
+    "group": "Protected areas (DRNA and PAD-US)",
+    "kind": "variable",
+    "plain": "Which source a protected-area record comes from: the DRNA's 2024 inventory (221 records in the 2026-12 snapshot) or PAD-US 4.1 (468 records).",
+    "definition": "Src names the source of each record of protected.geojson. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, and NOAA marine records not managed by a federal agency); PAD-US keeps federal land and local parks. A DRNA record still takes its designation code, GAP status and public access from the PAD-US record it replaces, when there is one.",
+    "unit": "name (text)",
+    "value_type": "code",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2025,
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
+    },
+    "method": "Set by the build when it joins the two sources (protected_areas.py).",
+    "sources": [
+      "drna_anp",
+      "padus"
+    ],
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Retrieved 9 December 2026.",
+    "how_to_read": "Use it to see whose outline and name you are reading and whom to ask about the boundary: the DRNA for DRNA records, the managing agency for PAD-US records.",
+    "caveats": [
+      "Neither source draws legal boundaries: the DRNA says its polygons are not legal boundaries, and USGS advises asking the managing agency."
+    ],
+    "see_also": [
+      "land.protected_layer",
+      "land.padus_unit_name"
+    ],
+    "where": {
+      "files": [
+        "protected.geojson:Src"
+      ],
+      "view": [
+        {
+          "label": "2D map, Map layers tab: Protected areas",
+          "href": "index.html#l=prot"
+        },
+        {
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
+          "href": "3d.html"
+        }
+      ]
+    },
+    "values": {
+      "DRNA 2024": "DRNA, Áreas Naturales Protegidas 2024 (updated to September 2024). In the 2026-12 snapshot: 221 records.",
+      "PAD-US 4.1": "USGS Protected Areas Database of the United States, version 4.1. In the 2026-12 snapshot: 468 records."
+    },
+    "domain": "environment.land",
+    "domains": ["environment.land"],
+    "added": "2026-12-09"
+  },
+  {
     "id": "land.protected_layer",
     "name": "Protected areas (map layer)",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "layer",
-    "plain": "A map layer of the US Geological Survey's protected-areas database, from El Yunque National Forest to local parks (665 records in the 2026-10 snapshot). Records overlap, so the number of records is not a count of separate areas, and 'protected' here includes recreation and military land.",
-    "definition": "The 'Protected areas' layer draws every record of the Protected Areas Database of the United States (PAD-US) in protected.geojson in green, including the proclamation outlines. Clicking a point opens a popup with the name, designation, manager, public access, acres and Gap Analysis Project (GAP) status for up to two records under the click, the same in the 2D map and the 3D view.",
+    "plain": "A map layer of protected natural areas: the DRNA's 2024 inventory joined with the US Geological Survey's protected-areas database (PAD-US), from El Yunque National Forest to local parks (689 records in the 2026-12 snapshot). Records overlap, so the number of records is not a count of separate areas, and 'protected' here includes recreation and military land.",
+    "definition": "The 'Protected areas' layer draws every record of protected.geojson in green: the DRNA inventory's protected natural areas, marine extensions and buffer zones, and the federal land and local parks of the Protected Areas Database of the United States (PAD-US), including the proclamation outlines. Clicking a point opens a popup with the name, designation, manager, public access, acres, Gap Analysis Project (GAP) status and source for up to two records under the click, the same in the 2D map and the 3D view.",
     "unit": "map polygons",
     "value_type": "geometry",
-    "geography": "Puerto Rico: 665 records in the 2026-10 snapshot, on the main island, Vieques, Culebra, Mona and nearby waters",
+    "geography": "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters",
     "coverage": {
       "timeline": "snapshot",
       "first": 2025,
       "last": 2025,
-      "frequency": "PAD-US 4.1, retrieved from a USGS-hosted service on 1 October 2026 (Snapshot 2026-10). The observatory keeps that copy until its next snapshot. 2025 is the version date (March 2025) shown by that service. USGS's overview page dates PAD-US 4.1 to 2024. USGS publishes new versions from time to time. PAD-US combines data from federal, state and local agencies and nonprofit partners, so boundaries and details differ in age by record."
+      "frequency": "Since Snapshot 2026-12: the DRNA's inventory of protected natural areas (updated to September 2024) joined with PAD-US 4.1, both retrieved on 9 December 2026. The DRNA records replace PAD-US's older Puerto Rico records (PACAT 2018, NOAA 2021); PAD-US keeps federal land and local parks. A monthly check watches both services. Boundaries and details differ in age by record."
     },
-    "method": "protected.geojson holds the PAD-US outlines simplified to about 5 m (0.00005 degrees). The 2D layer is green at 30% opacity, and the 3D layer at 35%. No record is hidden.",
+    "method": "protected.geojson holds the outlines simplified to about 5 m (0.00005 degrees). The 2D layer is green at 30% opacity, and the 3D layer at 35%. No record is hidden.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR'. Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (feature service ANP_DRNA_2024, layer 0), joined with US Geological Survey (USGS) PAD-US 4.1, feature service Protection_Mechanism_Category_PADUS, layer 0, State_Nm='PR' (protected_areas.py). Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
     "how_to_read": "Overlapping outlines are stacked, so a darker patch can be several records. Check the designation and GAP status before reading a patch as nature reserve.",
     "caveats": [
-      "In the 2026-10 snapshot the layer includes military land, national cemeteries and 411 local parks.",
+      "In the 2026-12 snapshot the layer includes military land, national cemeteries and 411 local parks.",
       "Outlines are simplified for display. Place flags use the unsimplified outlines.",
-      "The route planner in the 2D map and the 3D view counts every protected polygon, including the proclamation outlines. The place flag skips them.",
-      "PAD-US combines data from federal, state and local agencies and nonprofit partners, so the quality and age of boundaries vary. USGS advises asking the managing agency directly for authoritative boundaries.",
-      "PAD-US protected areas are not the land-use plan's 'Suelo Rústico Especialmente Protegido' class. The two come from different sources and draw different boundaries."
+      "The route planner in the 2D map and the 3D view counts every protected polygon, including the proclamation outlines and buffer zones. The place flag skips them.",
+      "PAD-US combines data from federal, state and local agencies and nonprofit partners, so the quality and age of boundaries vary. USGS advises asking the managing agency directly for authoritative boundaries, and the DRNA says its polygons are not legal boundaries.",
+      "These protected areas are not the land-use plan's 'Suelo Rústico Especialmente Protegido' class. The two come from different sources and draw different boundaries."
     ],
     "see_also": [
       "land.padus_designation",
@@ -1477,7 +1634,7 @@
           "href": "index.html#l=prot"
         },
         {
-          "label": "3D + Time, Layers tab: Protected areas, USGS PAD-US",
+          "label": "3D + Time, Layers tab: Protected areas, DRNA, USGS PAD-US",
           "href": "3d.html"
         }
       ]
@@ -1489,28 +1646,29 @@
   {
     "id": "land.protected_place_flag",
     "name": "How a place is flagged as inside a protected area",
-    "group": "Protected areas (PAD-US)",
+    "group": "Protected areas (DRNA and PAD-US)",
     "kind": "method",
-    "plain": "A tourism place counts as inside a protected area when its map point falls in a polygon (map shape) of the Protected Areas Database of the United States (PAD-US) other than a proclamation outline. If it falls in several, the strictest Gap Analysis Project (GAP) status is kept.",
-    "definition": "For every place the build tests its coordinates against the PAD-US polygons. Records with designation PROC (outlines) are skipped. If the point is in more than one other record, the record with the lowest GAP status wins. The place then carries that record's name (protected_area) and GAP status (protected_gap).",
+    "plain": "A tourism place counts as inside a protected area when its map point falls in a polygon (map shape) of the protected-area layer (the DRNA's 2024 inventory or the Protected Areas Database of the United States, PAD-US) other than a proclamation outline or a buffer zone. If it falls in several, the strictest Gap Analysis Project (GAP) status is kept.",
+    "definition": "For every place the build tests its coordinates against the polygons of the protected-area layer. Proclamation outlines (designation PROC) and buffer zones are skipped. If the point is in more than one other record, the record with the lowest GAP status wins; a record with no GAP status comes last. The place then carries that record's name (protected_area) and GAP status (protected_gap).",
     "unit": "not applicable (yes or no per place)",
     "value_type": "flag",
-    "geography": "Every place in Puerto Rico's places file. In the 2026-10 snapshot, municipality counts use the 24,209 counted places (tourism places with confidence 0.50 or higher, places of worship excluded).",
+    "geography": "Every place in Puerto Rico's places file. In the 2026-12 snapshot, municipality counts use the 24,209 counted places (tourism places with confidence 0.50 or higher, places of worship excluded).",
     "coverage": {
       "timeline": "snapshot",
       "first": 2026,
       "last": 2026,
-      "frequency": "Recalculated with each snapshot, from the PAD-US copy retrieved on 1 October 2026."
+      "frequency": "Recalculated with each snapshot; since 9 December 2026 from the DRNA inventory joined with PAD-US."
     },
-    "method": "The build tests each place with the Shapely 'within' test against the unsimplified PAD-US polygons. Municipality counts (in_protected) use counted places only: confidence 0.50 or higher, places of worship excluded.",
+    "method": "The build tests each place with the Shapely 'within' test against the unsimplified polygons. Municipality counts (in_protected) use counted places only: confidence 0.50 or higher, places of worship excluded.",
     "sources": [
+      "drna_anp",
       "overture",
       "padus"
     ],
-    "source_detail": "Overture Maps places; PAD-US 4.1 (Puerto Rico). Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 1 October 2026.",
-    "how_to_read": "'Inside a protected area' means the pin lies in a PAD-US record. It does not mean the place is in a nature reserve.",
+    "source_detail": "Overture Maps places; DRNA, Áreas Naturales Protegidas 2024, and PAD-US 4.1 (Puerto Rico). Cite as: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: USGS data release, https://doi.org/10.5066/P96WBCHS. Version 4.1 was released in March 2025; USGS cites it as a 2024 data release. Retrieved 9 December 2026.",
+    "how_to_read": "'Inside a protected area' means the pin lies in a record of the protected-area layer (DRNA or PAD-US). It does not mean the place is in a nature reserve.",
     "caveats": [
-      "Snapshot 2026-10: 869 of 24,209 counted places (3.6%) are flagged. For 465 the record kept is a local park, for 13 military land and for 15 a historic or cultural area. 509 are in GAP 4 land.",
+      "Snapshot 2026-12: 904 of 24,209 counted places (3.7%) are flagged. For 465 the record kept is a local park, for 13 military land and for 15 a historic or cultural area. 509 are in GAP 4 land, and 32 in DRNA areas with no GAP status.",
       "In the same snapshot, one 'Unknown Local Park' record that spans the island holds 117 of the flagged places.",
       "Only the pin is tested. The pin can be off the building.",
       "If two records share the lowest GAP status, the build keeps one of them and no rule chooses which. The protected_area name can be either."

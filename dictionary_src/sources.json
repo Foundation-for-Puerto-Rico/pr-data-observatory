@@ -184,13 +184,50 @@
   "licence_class": "open",
   "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
   "credit": "Source: U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: U.S. Geological Survey data release, https://doi.org/10.5066/P96WBCHS",
-  "access": "ArcGIS REST FeatureServer layer 0 (a public web service) of a hosted copy of PAD-US 4.1 (layer PADUS4_1ProtMechCat, service Protection_Mechanism_Category_PADUS, on a USGS ArcGIS Online account). The build pages through it with the filter State_Nm='PR' and reads Unit_Nm, Mang_Name, Des_Tp, GAP_Sts, Category, Pub_Access and GIS_Acres. No key is needed.",
-  "cadence": "USGS publishes PAD-US in numbered versions. As of 3 October 2026 it lists version 4.1 (released March 2025, cited by USGS as a 2024 data release) as the most recent. The observatory keeps one snapshot, downloaded on 1 October 2026, and renews it only when FPR rebuilds the data (a new snapshot).",
-  "used_for": "The protected-area outlines on the maps (protected.geojson), the protected-area name and status for each tourism place, and the share of places inside protected areas.",
-  "terms_note": "USGS says its data are in the US public domain, and USGS and its data partners disclaim liability for misuse. PAD-US combines data from federal, state and local agencies and nonprofit partners. USGS recommends it for comparing agencies and advises asking the managing agency directly for authoritative boundaries. Proclamation boundaries (designation type PROC) are drawn but do not count a place as inside a protected area. The observatory draws a simplified copy.",
+  "access": "ArcGIS REST FeatureServer layer 0 (a public web service) of a hosted copy of PAD-US 4.1 (layer PADUS4_1ProtMechCat, service Protection_Mechanism_Category_PADUS, on a USGS ArcGIS Online account). The build pages through it with the filter State_Nm='PR' and reads Unit_Nm, Loc_Nm, Mang_Name, Des_Tp, GAP_Sts, Category, Pub_Access, GIS_Acres and Agg_Src (the source each record was aggregated from). No key is needed.",
+  "cadence": "USGS publishes PAD-US in numbered versions. As of 9 December 2026 it lists version 4.1 (released March 2025, cited by USGS as a 2024 data release) as the most recent; the service's data were last edited on 4 June 2025. The observatory keeps one copy, downloaded on 9 December 2026 (first downloaded on 1 October 2026), and renews it when FPR rebuilds the data. A monthly check watches the service for a new version.",
+  "used_for": "Since December 2026, the federal protected lands (USFWS refuges, El Yunque National Forest, Department of Defense land and other federal sites), the local parks (from the Trust for Public Land's ParkServe) and the few other records the DRNA inventory does not cover, in the protected-area layer (protected.geojson); and the GAP status, public access and designation code that a DRNA area takes from the PAD-US record it replaces. With the DRNA inventory: the protected-area name and status of each tourism place, the share of places inside protected areas, and the residents and housing units inside them.",
+  "terms_note": "USGS says its data are in the US public domain, and USGS and its data partners disclaim liability for misuse. PAD-US combines data from federal, state and local agencies and nonprofit partners; its Puerto Rico Commonwealth, municipal and private conservation lands come from the PACAT inventory of December 2018 and its state marine reserves from NOAA's Marine Protected Areas inventory of 2021. The observatory replaces those 197 records with the DRNA's 2024 inventory (protected_areas.py). USGS recommends PAD-US for comparing agencies and advises asking the managing agency directly for authoritative boundaries. Proclamation boundaries (designation type PROC) are drawn but do not count a place as inside a protected area. The observatory draws a simplified copy.",
   "verified": {
-   "date": "2026-10-03",
+   "date": "2026-12-09",
    "status": "verified"
+  }
+ },
+ "drna_anp": {
+  "id": "drna_anp",
+  "kind": "data",
+  "name": "DRNA — Áreas Naturales Protegidas 2024 (inventory of protected natural areas)",
+  "publisher": "Departamento de Recursos Naturales y Ambientales de Puerto Rico (DRNA) and the Protected Areas Conservation Action Team (PACAT)",
+  "url": "https://www.arcgis.com/home/item.html?id=e365c2a327844d29ad51a794b767961f",
+  "more_links": [
+   {
+    "label": "Coastal-zone part of the same inventory, with its description (ArcGIS Online)",
+    "url": "https://www.arcgis.com/home/item.html?id=739776bfcab046488f9c75bcf2f1248a"
+   },
+   {
+    "label": "The December 2018 PACAT inventory, as the Junta de Planificación serves it",
+    "url": "https://sigejp.pr.gov/server/rest/services/Advisory_Maps/Datos_Generales/MapServer/5"
+   },
+   {
+    "label": "Data service used by the build (for developers)",
+    "url": "https://services5.arcgis.com/ac7YlntBcZYnwsSX/arcgis/rest/services/ANP_DRNA_2024/FeatureServer/0"
+   }
+  ],
+  "licence": "No data licence stated; the item says 'Propiedad de DRNA' (property of the DRNA)",
+  "licence_class": "unstated",
+  "short": {
+   "en": "DRNA inventory of protected natural areas (2024)",
+   "es": "inventario de áreas naturales protegidas del DRNA (2024)"
+  },
+  "licence_url": "https://www.arcgis.com/home/item.html?id=e365c2a327844d29ad51a794b767961f",
+  "credit": "Source: Departamento de Recursos Naturales y Ambientales (DRNA) and Protected Areas Conservation Action Team (PACAT), Áreas Naturales Protegidas, inventory updated to September 2024",
+  "access": "ArcGIS REST FeatureServer layer 0 (a public web service), service ANP_DRNA_2024, on an ArcGIS Online account that holds the DRNA's sea turtle program items. The build pages through it and reads Name, OWNERSHIP, MGMT and LOC_DESIG with the outlines. No key is needed.",
+  "cadence": "The item's description says the inventory of the areas the DRNA manages was updated with the information available in September 2024; the areas of other agencies and groups are as PACAT published them in December 2018. The service was published on 29 August 2025. The observatory downloaded it on 9 December 2026. A monthly check watches the service and the item for changes.",
+  "used_for": "The Commonwealth, municipal and private protected natural areas, the state marine reserves and their marine extensions, and the buffer zones around reserves in the protected-area layer (protected.geojson), in place of the older PACAT 2018 and NOAA 2021 records of PAD-US. With PAD-US: the protected-area name and status of each tourism place, the share of places inside protected areas, and the residents and housing units inside them.",
+  "terms_note": "The item says the polygons are not legal boundaries and must not be used in legal processes, and that they hold the most recent information available as of September 2024. It states DRNA ownership and no licence. The DRNA's federal rows (USFWS refuges and Forest Service areas) are left out because PAD-US has them from those agencies; buffer zones are drawn but do not count a place or a block as inside a protected area. An area new since 2018 has no GAP status or public-access code: those are USGS codes, not guessed here. The observatory draws a simplified copy.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
   }
  },
  "census_tiger": {
@@ -1812,7 +1849,8 @@
   "nces_ipeds": "nces_ipeds",
   "urban_crdc": "urban_crdc",
   "urban_edfacts": "urban_edfacts",
-  "cms_nppes": "cms_nppes"
+  "cms_nppes": "cms_nppes",
+  "drna_anp": "drna_anp"
  },
  "urban_ccd": {
   "id": "urban_ccd",

@@ -1295,8 +1295,8 @@
     "domains": ["economy.visitor-economy", "environment.land"],
     "group": "Protected-area exposure of tourism places",
     "kind": "variable",
-    "plain": "The name of the protected area that contains the place's pin. The names come from PAD-US, the US Geological Survey's Protected Areas Database. In the 2026-10 snapshot, about 3% of places have one.",
-    "definition": "The unit name (Unit_Nm) of the PAD-US area that contains the pin. If several areas contain it, the one with the strictest GAP (Gap Analysis Project) status is named. Proclamation boundaries, which outline whole islands or refuges, do not count. In the 2026-10 snapshot, 1,013 places have one (3.1%), 869 of them on the default basis, and 307 different names occur.",
+    "plain": "The name of the protected area that contains the place's pin. The names come from the DRNA's inventory of protected natural areas or from PAD-US, the US Geological Survey's Protected Areas Database. In the 2026-12 snapshot, about 3% of places have one.",
+    "definition": "The unit name (Unit_Nm) of the protected area (DRNA 2024 inventory or PAD-US) that contains the pin. If several areas contain it, the one with the strictest GAP (Gap Analysis Project) status is named. Proclamation boundaries, which outline whole islands or refuges, and buffer zones do not count. In the 2026-12 snapshot, 1,048 places have one (3.2%), 904 of them on the default basis, and 322 different names occur.",
     "unit": "protected area name",
     "value_type": "text",
     "geography": "Puerto Rico: point locations in all 78 municipalities",
@@ -1306,15 +1306,16 @@
       "last": 2026,
       "frequency": "Rebuilt with each snapshot"
     },
-    "method": "Point-in-polygon test of the pin against the PAD-US polygons of Puerto Rico. Of the areas that contain the pin, the one with the lowest GAP status number is used. See 'How flood, protected-area, land-use and transit flags are set'.",
+    "method": "Point-in-polygon test of the pin against the protected-area polygons of Puerto Rico. Of the areas that contain the pin, the one with the lowest GAP status number is used. See 'How flood, protected-area, land-use and transit flags are set'.",
     "sources": [
+      "drna_anp",
       "padus",
       "overture"
     ],
-    "source_detail": "USGS Protected Areas Database of the United States (PAD-US 4.1; USGS data release, digital object identifier (DOI) 10.5066/P96WBCHS), Protection Mechanism Category feature service, records with State_Nm = PR; fields Unit_Nm, Des_Tp and GAP_Sts. Downloaded on 1 October 2026. Version 4.1 was released in March 2025 and USGS cites it as a 2024 data release, so use the year given on the DOI page when you cite it.",
-    "how_to_read": "PAD-US lists land that is public or held for conservation or recreation. Being inside one does not mean the place is in a nature reserve: PAD-US also lists local parks, plazas and military land. Read the protection level (GAP status) next to it. Default basis means a confidence score of 0.50 or higher and no places of worship.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (inventory updated to September 2024), joined with the USGS Protected Areas Database of the United States (PAD-US 4.1; USGS data release, digital object identifier (DOI) 10.5066/P96WBCHS), Protection Mechanism Category feature service, records with State_Nm = PR; fields Unit_Nm, Des_Tp and GAP_Sts. Both downloaded on 9 December 2026. Version 4.1 was released in March 2025 and USGS cites it as a 2024 data release, so use the year given on the DOI page when you cite it.",
+    "how_to_read": "The protected-area layer lists land that is public or held for conservation or recreation. Being inside one does not mean the place is in a nature reserve: PAD-US also lists local parks, plazas and military land. Read the protection level (GAP status) next to it. Default basis means a confidence score of 0.50 or higher and no places of worship.",
     "caveats": [
-      "In the 2026-10 snapshot, 140 places show the name 'Unknown Local Park'. PAD-US records those local parks without a name.",
+      "In the 2026-12 snapshot, 140 places show the name 'Unknown Local Park'. PAD-US records those local parks without a name.",
       "Only one area is named even when the pin lies in several.",
       "This is a database match, not a legal or zoning finding. The land-use plan class is a separate field."
     ],
@@ -1353,7 +1354,7 @@
     "group": "Protected-area exposure of tourism places",
     "kind": "variable",
     "plain": "The protection level, from 1 (strictest) to 4 (no known mandate to protect nature), of the area named in the protected area field. The scale is the GAP status of the USGS (US Geological Survey) Gap Analysis Project.",
-    "definition": "The USGS GAP status code of the PAD-US (Protected Areas Database of the United States) area named in protected_area, written as the digit 1, 2, 3 or 4. It is published together with protected_area: in the 2026-10 snapshot, 1,013 places have both.",
+    "definition": "The USGS GAP status code of the protected area named in protected_area, written as the digit 1, 2, 3 or 4; a DRNA area takes the code of the PAD-US (Protected Areas Database of the United States) record it replaces. In the 2026-12 snapshot, 1,048 places have a protected area and 1,015 a GAP status: the other 33 are in DRNA areas new since 2018 or with no matching PAD-US record, which have none.",
     "unit": "GAP status code (1 to 4)",
     "value_type": "code",
     "geography": "Puerto Rico: point locations in all 78 municipalities",
@@ -1363,13 +1364,14 @@
       "last": 2026,
       "frequency": "Rebuilt with each snapshot"
     },
-    "method": "Copied from the GAP_Sts field of the PAD-US area chosen for protected_area, which is the area with the lowest GAP number among those containing the pin.",
+    "method": "Copied from the GAP_Sts field of the area chosen for protected_area, which is the area with the lowest GAP number among those containing the pin.",
     "sources": [
+      "drna_anp",
       "padus",
       "overture"
     ],
-    "source_detail": "USGS Protected Areas Database of the United States (PAD-US 4.1; USGS data release, digital object identifier (DOI) 10.5066/P96WBCHS), Protection Mechanism Category feature service, records with State_Nm = PR; fields Unit_Nm, Des_Tp and GAP_Sts. Downloaded on 1 October 2026. Version 4.1 was released in March 2025 and USGS cites it as a 2024 data release, so use the year given on the DOI page when you cite it.",
-    "how_to_read": "GAP 1 and 2 areas are managed for biodiversity. GAP 4 means no known mandate to protect biodiversity. In the 2026-10 snapshot, 608 of the 1,013 places with a value are GAP 4, so most places with a protected area are on land with no known biodiversity mandate. The place pop-up shows the area name only. The GAP status is in the downloaded file, in the CSV (comma-separated values) download and in the Protected areas layer pop-up.",
+    "source_detail": "DRNA, Áreas Naturales Protegidas 2024 (inventory updated to September 2024), joined with the USGS Protected Areas Database of the United States (PAD-US 4.1; USGS data release, digital object identifier (DOI) 10.5066/P96WBCHS), Protection Mechanism Category feature service, records with State_Nm = PR; fields Unit_Nm, Des_Tp and GAP_Sts. Both downloaded on 9 December 2026. Version 4.1 was released in March 2025 and USGS cites it as a 2024 data release, so use the year given on the DOI page when you cite it.",
+    "how_to_read": "GAP 1 and 2 areas are managed for biodiversity. GAP 4 means no known mandate to protect biodiversity. In the 2026-12 snapshot, 608 of the 1,015 places with a value are GAP 4, so most places with a protected area are on land with no known biodiversity mandate. The place pop-up shows the area name only. The GAP status is in the downloaded file, in the CSV (comma-separated values) download and in the Protected areas layer pop-up.",
     "caveats": [
       "GAP status describes protection of biodiversity. It does not describe public access. PAD-US has a separate access field that the observatory does not publish for each place.",
       "The descriptions in the codes below paraphrase USGS. The PAD-US data dictionary is the reference. \"Strict nature reserve\" is the map's label for code 1, not PAD-US wording.",
@@ -1382,8 +1384,8 @@
       "municipalities.in_protected"
     ],
     "values": {
-      "1": "GAP status 1: managed for biodiversity. Natural disturbance, such as fire or flooding, is allowed to happen or is imitated by management. The pop-up of the Protected areas layer labels it \"strict nature reserve\", but PAD-US does not use that term. 67 places.",
-      "2": "GAP status 2: managed for biodiversity, but natural disturbance is suppressed, for example fires are put out. The Protected areas layer pop-up calls it managed for biodiversity. 285 places.",
+      "1": "GAP status 1: managed for biodiversity. Natural disturbance, such as fire or flooding, is allowed to happen or is imitated by management. The pop-up of the Protected areas layer labels it \"strict nature reserve\", but PAD-US does not use that term. 63 places.",
+      "2": "GAP status 2: managed for biodiversity, but natural disturbance is suppressed, for example fires are put out. The Protected areas layer pop-up calls it managed for biodiversity. 291 places.",
       "3": "GAP status 3: managed for multiple uses. Extractive uses such as mining or logging, or off-highway vehicle use, may be allowed. The Protected areas layer pop-up calls it multiple use, some extraction. 53 places.",
       "4": "GAP status 4: no known requirement to protect biodiversity. The land is recorded in PAD-US (for example local parks, plazas, a national historic site and military land) but is not protected for biodiversity. The Protected areas layer pop-up calls it no known biodiversity mandate. 608 places."
     },
@@ -2333,7 +2335,7 @@
     ],
     "how_to_read": "Counts places, not visitors, rooms, seats or floor area. Each place is one listing kept after duplicates are folded (1,088 listings were folded in the 2026-10 snapshot). A listing means a source reports the place. It does not mean the place is open today. Default basis means a confidence score of 0.50 or higher and no places of worship.",
     "caveats": [
-      "In the 2026-10 snapshot, the type has only 60 places, while PAD-US (Protected Areas Database of the United States) has 665 records for Puerto Rico under 640 unit names. Many are local parks (411 of the 665 records), so the PAD-US count is not a count of nature reserves. To see protected land itself, use the Protected areas layer and the protected area field of each place."
+      "In the 2026-10 snapshot, the type has only 60 places, while the protected-area layer (the DRNA's 2024 inventory joined with PAD-US, the Protected Areas Database of the United States) has 689 records for Puerto Rico under 662 names. Many are local parks (411 of the 689 records), so the record count is not a count of nature reserves. To see protected land itself, use the Protected areas layer and the protected area field of each place."
     ],
     "see_also": [
       "places.type",
