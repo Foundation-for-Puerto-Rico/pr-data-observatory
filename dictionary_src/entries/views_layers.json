@@ -854,8 +854,8 @@
   ],
   "group": "2D map: Map layers tab",
   "kind": "layer",
-  "plain": "The 'Protected areas' switch shades the protected areas of the Protected Areas Database of the United States (PAD-US) of the US Geological Survey (USGS), from national forests to local parks. It holds 665 records in Snapshot 2026-10. Records overlap, so this is not a count of separate areas. The switch is off when the page opens.",
-  "definition": "Areas are drawn in green at 30% opacity. With the switch on, a click adds a section to the popup for up to two protected areas under the click. It gives the name, the designation (in Snapshot 2026-10 the data hold 22 codes: the card spells out 10 of them, for example National Forest or Local Park, and shows the raw code for the other 12, such as SCA, SRMA and MIL, which covers 126 of the 665 records), the manager, the public access (open access, restricted access, closed or unknown), the acres and the Gap Analysis Project (GAP) status. The GAP status is a rating from 1 to 4 of how strictly the land is managed for nature. The first time you switch it on, the page downloads protected.geojson (about 1.5 MB in Snapshot 2026-10).",
+  "plain": "The 'Protected areas' switch shades the protected areas of the DRNA's 2024 inventory and of the Protected Areas Database of the United States (PAD-US) of the US Geological Survey (USGS), from national forests to local parks. It holds 689 records in Snapshot 2026-12. Records overlap, so this is not a count of separate areas. The switch is off when the page opens.",
+  "definition": "Areas are drawn in green at 30% opacity. With the switch on, a click adds a section to the popup for up to two protected areas under the click. It gives the name, the designation (the card shows a DRNA record's own designation, such as Reserva Natural or Extensión Marina; of the 22 PAD-US codes in Snapshot 2026-12 it spells out 10, for example National Forest or Local Park, and shows the raw code for the others, such as MIL, WSR and SCA, which covers 30 of the 689 records), the manager, the public access (open access, restricted access, closed or unknown), the acres, the Gap Analysis Project (GAP) status and the source; a buffer zone says it is not counted as inside a protected area. The GAP status is a rating from 1 to 4 of how strictly the land is managed for nature. The first time you switch it on, the page downloads protected.geojson (about 1.6 MB in Snapshot 2026-12).",
   "unit": "map layer",
   "value_type": "geometry",
   "geography": "Puerto Rico",
@@ -863,19 +863,20 @@
    "timeline": "snapshot",
    "first": 2025,
    "last": 2025,
-   "frequency": "PAD-US 4.1, downloaded for each snapshot."
+   "frequency": "The DRNA inventory and PAD-US 4.1, downloaded for each snapshot."
   },
   "method": "app.js (protStyle, protPopup, padTxt, loadProt). The codes are spelled out with the lists in the PAD constant, taken from the PAD-US data dictionary.",
   "sources": [
+   "drna_anp",
    "padus"
   ],
-  "source_detail": "protected.geojson. Credit line on the map: 'Protected areas: USGS PAD-US'.",
+  "source_detail": "protected.geojson. Credit line on the map: 'Protected areas: DRNA (2024 inventory) and USGS PAD-US'.",
   "how_to_read": "Check the designation and the GAP status before you read a patch as a nature reserve.",
   "caveats": [
    "'Protected' has a wide meaning here. It includes recreation areas, local parks and military land.",
    "Overlapping areas are stacked, so a darker patch can be several records.",
-   "In Snapshot 2026-10 the card spells out the designation for 539 of the 665 records. For the other 126 records (codes such as SCA, SRMA and MIL) it shows the raw PAD-US code. Look the code up in the entry on the designation. A military area, for example, shows only 'MIL'.",
-   "In Snapshot 2026-10 two thirds of the records (440 of 665) have GAP status 4, which the card words as 'no known biodiversity mandate'. Read the GAP status before you treat a patch as a nature reserve."
+   "In Snapshot 2026-12 the card shows the DRNA designation or spells out the code for 659 of the 689 records. For the other 30 records (codes such as MIL, WSR and SCA) it shows the raw PAD-US code. Look the code up in the entry on the designation. A military area, for example, shows only 'MIL'.",
+   "In Snapshot 2026-12 most records (440 of 689) have GAP status 4, which the card words as 'no known biodiversity mandate'. Read the GAP status before you treat a patch as a nature reserve."
   ],
   "see_also": [
    "land.protected_layer",

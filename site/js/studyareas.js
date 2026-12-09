@@ -58,7 +58,7 @@ const StudyAreas = (() => {
     return extraP || (extraP = Promise.all([S.placesLoaded ? S.places : Data.json('data/places.json'), S.flood || Data.json('data/flood.geojson'), S.prot || Data.json('data/protected.geojson')]).then(([places, flood, prot]) => ({
       places: places.filter(p => isFinite(p.lng) && isFinite(p.lat)).map(p => [p.lng, p.lat]),
       flood: flood.features.filter(f => f.geometry && /Polygon/.test(f.geometry.type) && (f.properties || {}).SFHA_TF !== 'F').map(f => f.geometry),
-      protected: prot.features.filter(f => f.geometry && /Polygon/.test(f.geometry.type)).map(f => f.geometry),
+      protected: prot.features.filter(f => f.geometry && /Polygon/.test(f.geometry.type) && !(f.properties || {}).Buffer).map(f => f.geometry),   // a buffer zone is drawn, not counted (protected_areas.py)
     })).catch(e => { extraP = null; throw e; }));
   }
 
@@ -244,7 +244,7 @@ const StudyAreas = (() => {
     FILEPT('lihtc', TK('Tax-credit housing (LIHTC)'), ['name', 'type', 'municipio', 'units', 'li_units', 'year']), FILEPT('reservoirs', TK('Reservoir gauges'), ['name', 'type', 'municipio', 'usgs']), FILEPT('river_gauges', TK('River gauges'), ['name', 'type', 'municipio', 'usgs']), FILEPT('groundwater', TK('Groundwater wells'), ['name', 'type', 'municipio', 'usgs']), FILEPT('rain_gauges', TK('Rain gauges'), ['name', 'type', 'municipio', 'usgs']), FILEPT('bridges', TK('Bridges and tunnels (FHWA)'), ['name', 'type', 'municipio', 'sn', 'x', 'c', 'y', 'a', 'o', 's']), FILEPT('airports', TK('Airports and heliports (FAA)'), ['name', 'type', 'municipio', 'faa', 'cat']), FILEPT('ev_stations', TK('Public EV charging stations (AFDC)'), ['name', 'type', 'municipio', 'kind', 'ports', 'net', 'status']), FILEPT('power_plants', TK('Power plants (EIA)'), ['name', 'type', 'municipio', 'eia', 'tech', 'mw', 'bat_mw', 'status']),
     FILEPT('illegal_dumping', TK('Illegal dumping sites (FPR field survey)'), ['name', 'type', 'municipio', 'size', 'waste', 'burning']),
     FILEPOLY('flood', TK('FEMA flood hazard areas that overlap (whole outlines)'), ['FLD_ZONE', 'ZONE_SUBTY', 'SFHA_TF'], f => (f.properties || {}).SFHA_TF !== 'F'),
-    FILEPOLY('protected', TK('Protected areas that overlap (whole outlines)'), ['Unit_Nm', 'Mang_Name', 'Des_Tp', 'GAP_Sts', 'Pub_Access']),
+    FILEPOLY('protected', TK('Protected areas that overlap (whole outlines)'), ['Unit_Nm', 'Mang_Name', 'Des_Tp', 'Loc_Ds', 'GAP_Sts', 'Pub_Access', 'Buffer', 'Src']),
     FILEPOLY('watersheds', TK('Subwatersheds that overlap (whole outlines)'), ['huc12', 'name', 'basin', 'km2', 'residents']),
     FILEPOLY('barrios', TK('Barrios that overlap (whole outlines)'), ['barrio', 'municipality', 'geoid', 'km2']),
   ];

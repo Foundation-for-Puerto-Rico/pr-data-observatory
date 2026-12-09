@@ -1068,18 +1068,19 @@
   {
     "id": "data.count_protected_units",
     "name": "Protected-area records",
-    "plain": "In the 2026-10 snapshot, the observatory held 665 protected-area records for Puerto Rico from the USGS Protected Areas Database. They carry 640 different area names.",
-    "definition": "The number of polygon records of the Protected Areas Database of the United States (PAD-US 4.1), kept by the USGS (United States Geological Survey), with state PR. The count is of records, not of areas: several records can carry one unit name. Records with designation PROC are proclamation boundaries.",
+    "plain": "In the 2026-12 snapshot, the observatory held 689 protected-area records for Puerto Rico: 221 from the DRNA's 2024 inventory and 468 from the USGS Protected Areas Database. They carry 662 different area names.",
+    "definition": "The number of polygon records of protected.geojson: the DRNA's inventory of protected natural areas (updated to September 2024) joined with the Protected Areas Database of the United States (PAD-US 4.1), kept by the USGS (United States Geological Survey), with state PR. The count is of records, not of areas: several records can carry one unit name. Records with designation PROC are proclamation boundaries; records marked Buffer are buffer zones.",
     "unit": "polygon records",
     "geography": "Puerto Rico",
-    "method": "build.py requests every record of the PAD-US service where State_Nm is PR, and counts them.",
+    "method": "build.py reads every record of the DRNA service and every record of the PAD-US service where State_Nm is PR, joins them (protected_areas.py) and counts the records kept.",
     "sources": [
+      "drna_anp",
       "padus"
     ],
-    "source_detail": "USGS PAD-US 4.1, Protection Mechanism Category service, State_Nm = 'PR'",
-    "how_to_read": "A protected area is not always a closed area. Protected status describes how land is managed. The Pub_Access field of the published file says whether the public may enter. In the 2026-10 snapshot, 665 records carry 640 different unit names. Seven records are proclamation boundaries (designation PROC): five National Wildlife Refuges (Cabo Rojo, Culebra, Desecheo, Laguna Cartagena and Vieques), El Yunque National Forest and San Juan National Historic Site.",
+    "source_detail": "DRNA ANP_DRNA_2024 service; USGS PAD-US 4.1, Protection Mechanism Category service, State_Nm = 'PR'",
+    "how_to_read": "A protected area is not always a closed area. Protected status describes how land is managed. The Pub_Access field of the published file says whether the public may enter. In the 2026-12 snapshot, 689 records carry 662 different unit names. Seven records are proclamation boundaries (designation PROC): five National Wildlife Refuges (Cabo Rojo, Culebra, Desecheo, Laguna Cartagena and Vieques), El Yunque National Forest and San Juan National Historic Site.",
     "caveats": [
-      "The tourism places statistics do not count the proclamation boundaries (seven in the 2026-10 snapshot) as 'in a protected area'. The route planner's protected-area share does.",
+      "The tourism places statistics do not count the proclamation boundaries (seven in the 2026-12 snapshot) as 'in a protected area'. The route planner's protected-area share does.",
       "Several records can belong to one unit."
     ],
     "see_also": [
@@ -1342,7 +1343,7 @@
     "how_to_read": "The plan describes how land is meant to be used under the 2015 plan, not what is built there today.",
     "caveats": [
       "places_on_protected_land counts all listings, including places of worship and listings below the 0.5 confidence cut-off, not only the tourism places in the statistics.",
-      "'Protected land' here means the Junta's SREP land classes (specially protected rural land). It is not the same as the USGS protected areas (PAD-US). In the places file of the 2026-10 snapshot, 2,151 listings are in SREP classes and 1,013 listings carry a PAD-US area; do not compare the two counts.",
+      "'Protected land' here means the Junta's SREP land classes (specially protected rural land). It is not the same as the protected areas of the DRNA and PAD-US. In the places file of the 2026-12 snapshot, 2,151 listings are in SREP classes and 1,048 listings carry a protected area; do not compare the two counts.",
       "In the 2026-10 snapshot the zoning layer was not reachable at build time (calificacion.available is false, reason HTTPError), so the observatory has no zoning layer.",
       "The published polygons are simplified by about 110 m (0.001 degree) for display. Counts of listings use the full-detail polygons.",
       "The Junta states no data license (its site footer reads 'Todos los derechos reservados'). See the source record before reusing the polygons."

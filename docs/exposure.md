@@ -20,8 +20,8 @@ The code is `exposure.py`, the tests are `tests/test_exposure.py`, and the evide
 | ... category 5 (`surge_cat5`, added 2026-11-17) | 120,934 | 3.7% | 73,273 | 4.6% |
 | ... under 3 ft of water or more, category 3 (`surge_deep_cat3`) | 14,025 | 0.4% | 8,888 | 0.6% |
 | ... under 3 ft of water or more, category 5 (`surge_deep_cat5`) | 50,353 | 1.5% | 32,683 | 2.0% |
-| Inside a protected area (`protected`) | 58,220 | 1.8% | 30,778 | 1.9% |
-| Inside a strictly protected area, GAP status 1 or 2 (`protected_strict`) | 30,716 | 0.9% | 16,046 | 1.0% |
+| Inside a protected area (`protected`) | 61,143 | 1.9% | 32,286 | 2.0% |
+| Inside a strictly protected area, GAP status 1 or 2 (`protected_strict`) | 30,925 | 0.9% | 16,043 | 1.0% |
 | Within 400 m of any mapped stop (`stop_any`) | 993,493 | 30.2% | 526,249 | 32.9% |
 | ... of a stop with a timetable on file (`stop_sched`) | 925,020 | 28.2% | 487,061 | 30.5% |
 | ... of a stop with a current timetable (`stop_cur`) | 729,507 | 22.2% | 388,902 | 24.3% |
@@ -89,7 +89,7 @@ const share = d.vars.slr_10ft.pop[i] / d.total.pop[i];              // 0.151 for
 | `low_1ft` to `low_10ft` | inside a low-lying area at that height that NOAA says may flood but does not connect to the ocean. Not part of `slr_*`: no block is in both at the same height. It leaves this set when a higher water level connects it | same | full build |
 | `surge_cat1` to `surge_cat5` | on a cell of NOAA's storm surge map for a category 1 to 5 hurricane that has any water (near worst case, high tide). The categories are not strictly nested (section 9) | NOAA NHC SLOSH MOM maps (2018), read with `raster.py` | full build, or `--surge` |
 | `surge_deep_cat1` to `surge_deep_cat5` | the same, with 3 ft of water or more | same | full build, or `--surge` |
-| `protected` | inside a USGS PAD-US protected area, except a proclamation boundary (which outlines whole islands or refuges, not managed land) | PAD-US 4.1, `protected.geojson` | full build |
+| `protected` | inside a protected area of the DRNA's 2024 inventory or USGS PAD-US, except a proclamation boundary (which outlines whole islands or refuges, not managed land) or a buffer zone | DRNA 2024 and PAD-US 4.1, `protected.geojson` | full build |
 | `protected_strict` | inside such an area with GAP status 1 or 2 (strict nature reserve, or managed for biodiversity) | same | full build |
 | `stop_any` | within 400 m, in a straight line, of any mapped stop, station or terminal (ATI, municipal GTFS, OpenStreetMap) | `transport.json` | nightly |
 | `stop_sched` | within 400 m of a stop with a timetable on file (expired timetables included) | same | nightly |
@@ -112,7 +112,7 @@ Each set lies inside the one that holds it, for every block (checked at every bu
 
 - **Flood.** FEMA's layer as published in `flood.geojson`, whose outlines are simplified by about 5 m. A polygon is the 1% area when `SFHA_TF` is `T`, and the 0.2% area when its subtype says so. Unshaded zone X (minimal hazard), open water and unmapped areas are left out, exactly as for the tourism places. Florida (72054) is mapped entirely as minimal hazard, so its counts are zero: a result, not a gap. Counting from FEMA's full-resolution outlines would change the island count of residents in the 1% area by 0.3% (317,290 instead of 316,309).
 - **Sea level rise.** The polygon version of the data behind the NOAA tiles the maps draw: `PR_slr_{n}ft` and `PR_low_{n}ft` in NOAA's File Geodatabase (`PR_slr_data_dist.zip`, 23 MB, file dated 2023-09-27, data from 2017). NOAA's method is a modified bathtub that follows tides and hydrological connectivity. The observatory keeps only counts, not the polygons. `exposure.py` reads them with GDAL's faster ring handling (`OGR_ORGANIZE_POLYGONS=ONLY_CCW`, the Esri convention); the result was identical to GDAL's default on three layers (see section 5).
-- **Protected land.** PAD-US as in `protected.geojson` (665 units), with the same rules as the place flags: a proclamation boundary does not count; strict means GAP status 1 or 2.
+- **Protected land.** The DRNA's 2024 inventory joined with PAD-US, as in `protected.geojson` (689 records since 2026-12-09), with the same rules as the place flags: a proclamation boundary or a buffer zone does not count; strict means GAP status 1 or 2 (a DRNA area with no GAP status is not strict).
 - **Transit.** The six classes are `access.py`'s, on block points instead of tourism places. "Current" means the operator's feed ends on or after `as_of`. The count falls when a feed expires and rises when one is renewed, so a figure always needs its `as_of` date.
 
 ## 5. How it was checked
@@ -143,7 +143,7 @@ A block that a layer's edge cuts is counted whole in or out. `docs/analysis/expo
 | Sea level rise 1 ft | 0.3% | 0.2% | 0.0 and 1.4 points | 0.5 points | 43 points |
 | Sea level rise 3 ft | 0.7% | 0.8% | 0.1 and 3.8 points | 1.2 points | 74 points |
 | Sea level rise 10 ft | 6.3% | 6.6% | 0.1 and 11.2 points | 4.4 points | 55 points |
-| Protected area | 1.7% | 1.5% | 0.3 and 2.7 points | 3.3 points | 39 points |
+| Protected area | 1.8% | 1.5% | 0.3 and 2.7 points | 3.6 points | 70 points |
 | Strictly protected area | 0.9% | 0.8% | 0.2 and 3.0 points | 1.9 points | 66 points |
 
 "Points" are percentage points of the area's own residents. Reading: for the island and for most municipios, the two ways of counting agree to about a point. For a barrio or a tract, one in ten differs by several points and a few by a great deal. The internal-point count is lower than the area-weighted count for the flood areas (by about 1 point of the island's residents) and for sea level rise at 3 and 10 ft, and higher for protected areas and at 1 ft. It was not changed: the method is the one the plan names, it is fast and exact to reproduce, and it is the one the Transit tab already uses.
