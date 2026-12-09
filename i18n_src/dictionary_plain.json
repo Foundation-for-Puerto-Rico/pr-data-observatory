@@ -665,8 +665,8 @@
   "es": "La Base de Datos de Huracanes, 2.ª generación (HURDAT2) de NOAA (Administración Nacional Oceánica y Atmosférica) es un registro de mejor trayectoria. Se revisa después de cada temporada, muestra el viento y la posición de la propia tormenta, y no dice nada sobre lluvia, marejada ciclónica, daños ni muertes."
  },
  "land.padus_unit_name": {
-  "en": "The name of the protected area record, as the US Geological Survey lists it. In the 2026-10 snapshot, 665 records share 640 different names.",
-  "es": "El nombre del registro del área protegida, tal como lo presenta el USGS (Servicio Geológico de Estados Unidos). En el corte de datos de 2026-10, 665 registros comparten 640 nombres distintos."
+  "en": "The name of the protected area record, as the DRNA or the US Geological Survey lists it. In the 2026-12 snapshot, 689 records share 662 different names.",
+  "es": "El nombre del registro del área protegida, tal como lo presenta el DRNA o el USGS (Servicio Geológico de Estados Unidos). En el corte de datos de 2026-12, 689 registros comparten 662 nombres distintos."
  },
  "land.padus_designation": {
   "en": "A short code for the type of protected area. Examples are local park (LP), state conservation area (SCA), marine protected area (MPA) and national wildlife refuge (NWR). The codes come from PAD-US, the Protected Areas Database of the United States, kept by the US Geological Survey.",
@@ -681,20 +681,20 @@
   "es": "Un código que indica si el público puede entrar a un área protegida: abierta, restringida, cerrada o desconocida."
  },
  "land.padus_manager": {
-  "en": "A short code for the agency or group that manages the protected area. In the 2026-10 snapshot, 411 of the 665 records, all local parks, have no manager recorded.",
-  "es": "Un código corto para la agencia o el grupo que maneja el área protegida. En el corte de datos de 2026-10, 411 de los 665 registros, todos parques locales, no tienen administrador registrado."
+  "en": "The agency or group that manages the protected area: written out for the 221 DRNA records (for example Departamento de Recursos Naturales y Ambientales (DRNA) or Para la Naturaleza), a short PAD-US code for the other 468. In the 2026-12 snapshot, 411 records, all local parks, have the code UNK (no manager recorded), and 8 DRNA records name none.",
+  "es": "La agencia o el grupo que maneja el área protegida: escrito completo en los 221 registros del DRNA (por ejemplo, Departamento de Recursos Naturales y Ambientales (DRNA) o Para la Naturaleza) y como un código corto de PAD-US en los otros 468. En el corte de datos de 2026-12, 411 registros, todos parques locales, tienen el código UNK (sin administrador registrado), y 8 registros del DRNA no nombran ninguno."
  },
  "land.padus_acres": {
-  "en": "The area of the protected area record in whole acres, as the US Geological Survey calculated it. In the 2026-10 snapshot the records run from under an acre to 387,847 acres.",
-  "es": "La superficie del registro del área protegida en acres enteros, según la calculó el USGS (Servicio Geológico de Estados Unidos). En el corte de datos de 2026-10, los registros van de menos de un acre a 387,847 acres."
+  "en": "The area of the protected area record in acres: as the US Geological Survey calculated it for a PAD-US record, measured by the build for a DRNA record. In the 2026-12 snapshot the records run from under an acre to 373,795.5 acres.",
+  "es": "La superficie del registro del área protegida en acres: según la calculó el USGS (Servicio Geológico de Estados Unidos) en un registro de PAD-US, y medida por el proceso de compilación en un registro del DRNA. En el corte de datos de 2026-12, los registros van de menos de un acre a 373,795.5 acres."
  },
  "land.protected_layer": {
-  "en": "A map layer of the US Geological Survey's protected-areas database, from El Yunque National Forest to local parks (665 records in the 2026-10 snapshot). Records overlap, so the number of records is not a count of separate areas, and 'protected' here includes recreation and military land.",
-  "es": "Una capa del mapa con la base de datos de áreas protegidas del USGS (Servicio Geológico de Estados Unidos), desde el Bosque Nacional El Yunque hasta parques locales (665 registros en el corte de datos de 2026-10). Los registros se superponen, así que el número de registros no es un conteo de áreas separadas, y aquí \"protegida\" incluye terrenos recreativos y militares."
+  "en": "A map layer of protected natural areas: the DRNA's 2024 inventory joined with the US Geological Survey's protected-areas database (PAD-US), from El Yunque National Forest to local parks (689 records in the 2026-12 snapshot). Records overlap, so the number of records is not a count of separate areas, and 'protected' here includes recreation and military land.",
+  "es": "Una capa del mapa de áreas naturales protegidas: el inventario de 2024 del DRNA unido con la base de datos de áreas protegidas del USGS (PAD-US), desde el Bosque Nacional El Yunque hasta parques locales (689 registros en el corte de datos de 2026-12). Los registros se superponen, así que el número de registros no es un conteo de áreas separadas, y aquí \"protegida\" incluye terrenos recreativos y militares."
  },
  "land.protected_place_flag": {
-  "en": "A tourism place counts as inside a protected area when its map point falls in a polygon (map shape) of the Protected Areas Database of the United States (PAD-US) other than a proclamation outline. If it falls in several, the strictest Gap Analysis Project (GAP) status is kept.",
-  "es": "Un lugar turístico cuenta como dentro de un área protegida cuando su punto en el mapa cae en un polígono (figura del mapa) de PAD-US (base de datos de áreas protegidas de Estados Unidos) que no sea el contorno de una proclama. Si cae en varios, se conserva el estado GAP (Gap Analysis Project) más estricto."
+  "en": "A tourism place counts as inside a protected area when its map point falls in a polygon (map shape) of the protected-area layer (the DRNA's 2024 inventory or the Protected Areas Database of the United States, PAD-US) other than a proclamation outline or a buffer zone. If it falls in several, the strictest Gap Analysis Project (GAP) status is kept.",
+  "es": "Un lugar turístico cuenta como dentro de un área protegida cuando su punto en el mapa cae en un polígono (figura del mapa) de la capa de áreas protegidas (el inventario de 2024 del DRNA o PAD-US, la base de datos de áreas protegidas de Estados Unidos) que no sea el contorno de una proclama ni una zona de amortiguamiento. Si cae en varios, se conserva el estado GAP (Gap Analysis Project) más estricto."
  },
  "housing.population": {
   "en": "How many people live in the municipality, for each year from 2010 to the latest year (2025 in the 2026-10 snapshot). The 2010 and 2020 values are for April 1. All other years are Census Bureau estimates for July 1. Estimates before 2020 rest on the 2010 census and later ones on the 2020 census, so do not read 2019 to 2020 as one year of growth.",
@@ -993,8 +993,8 @@
   "es": "En el corte de datos de 2026-10, el observatorio tenía 4,894 polígonos de zonas inundables de Puerto Rico de FEMA (Agencia Federal para el Manejo de Emergencias). De ellos, 2,517 están en zonas de alto riesgo."
  },
  "data.count_protected_units": {
-  "en": "In the 2026-10 snapshot, the observatory held 665 protected-area records for Puerto Rico from the USGS Protected Areas Database. They carry 640 different area names.",
-  "es": "En el corte de datos de 2026-10, el observatorio tenía 665 registros de áreas protegidas de Puerto Rico de la base de datos de áreas protegidas del USGS (Servicio Geológico de Estados Unidos). Tienen 640 nombres de área distintos."
+  "en": "In the 2026-12 snapshot, the observatory held 689 protected-area records for Puerto Rico: 221 from the DRNA's 2024 inventory and 468 from the USGS Protected Areas Database. They carry 662 different area names.",
+  "es": "En el corte de datos de 2026-12, el observatorio tenía 689 registros de áreas protegidas de Puerto Rico: 221 del inventario de 2024 del DRNA y 468 de la base de datos de áreas protegidas del USGS (Servicio Geológico de Estados Unidos). Tienen 662 nombres de área distintos."
  },
  "data.count_municipalities": {
   "en": "The build covers 78 municipalities. That is every municipio of Puerto Rico.",
@@ -1389,8 +1389,8 @@
   "es": "De cada 100 lugares turísticos contados en el municipio, cuántos están en un área de alto riesgo de inundación. FEMA (Agencia Federal para el Manejo de Emergencias) marca esa área con 1% de probabilidad de inundarse cada año."
  },
  "municipalities.in_protected": {
-  "en": "How many counted tourism places have their map pin (the point where Overture places them) inside a protected area in PAD-US, the US Geological Survey's Protected Areas Database of the United States. Many of these areas are local parks.",
-  "es": "Cuántos lugares turísticos contados tienen su marcador en el mapa (el punto donde Overture los ubica) dentro de un área protegida de PAD-US, la base de datos de áreas protegidas de Estados Unidos del USGS (Servicio Geológico de Estados Unidos). Muchas de estas áreas son parques locales."
+  "en": "How many counted tourism places have their map pin (the point where Overture places them) inside a protected area of the DRNA's 2024 inventory or of PAD-US, the US Geological Survey's Protected Areas Database of the United States. Many of these areas are local parks.",
+  "es": "Cuántos lugares turísticos contados tienen su marcador en el mapa (el punto donde Overture los ubica) dentro de un área protegida del inventario de 2024 del DRNA o de PAD-US, la base de datos de áreas protegidas de Estados Unidos del USGS (Servicio Geológico de Estados Unidos). Muchas de estas áreas son parques locales."
  },
  "municipalities.counting_rules": {
   "en": "Three counts describe the tourism listings in a municipality. They differ only in whether places of worship and low-confidence listings are included. The default, assets, leaves out both.",
@@ -1781,8 +1781,8 @@
   "es": "Sí cuando el marcador está dentro de un Área Especial de Riesgo de Inundación (SFHA) de FEMA (Agencia Federal para el Manejo de Emergencias), un área con 1% de probabilidad de inundarse en cualquier año. Si no, el campo no aparece."
  },
  "places.protected_area": {
-  "en": "The name of the protected area that contains the place's pin. The names come from PAD-US, the US Geological Survey's Protected Areas Database. In the 2026-10 snapshot, about 3% of places have one.",
-  "es": "El nombre del área protegida que contiene el marcador del lugar. Los nombres vienen de PAD-US, la base de datos de áreas protegidas del USGS (Servicio Geológico de Estados Unidos). En el corte de datos de 2026-10, alrededor del 3% de los lugares tiene una."
+  "en": "The name of the protected area that contains the place's pin. The names come from the DRNA's inventory of protected natural areas or from PAD-US, the US Geological Survey's Protected Areas Database. In the 2026-12 snapshot, about 3% of places have one.",
+  "es": "El nombre del área protegida que contiene el marcador del lugar. Los nombres vienen del inventario de áreas naturales protegidas del DRNA o de PAD-US, la base de datos de áreas protegidas del USGS (Servicio Geológico de Estados Unidos). En el corte de datos de 2026-12, alrededor del 3% de los lugares tiene una."
  },
  "places.protected_gap": {
   "en": "The protection level, from 1 (strictest) to 4 (no known mandate to protect nature), of the area named in the protected area field. The scale is the GAP status of the USGS (US Geological Survey) Gap Analysis Project.",
@@ -2277,8 +2277,8 @@
   "es": "\"Mostrar radio de 400 m a pie alrededor de las paradas\" dibuja un círculo de 400 metros alrededor de cada parada, estación de guaguas, estación del Tren Urbano y terminal de lanchas. Los círculos solo aparecen al acercar el mapa y cuando la capa de paradas o la de estaciones está activada."
  },
  "layers.protected_control": {
-  "en": "The 'Protected areas' switch shades the protected areas of the Protected Areas Database of the United States (PAD-US) of the US Geological Survey (USGS), from national forests to local parks. It holds 665 records in Snapshot 2026-10. Records overlap, so this is not a count of separate areas. The switch is off when the page opens.",
-  "es": "El interruptor \"Áreas protegidas\" sombrea las áreas protegidas de PAD-US (Base de Datos de Áreas Protegidas de Estados Unidos), del USGS (Servicio Geológico de Estados Unidos), desde bosques nacionales hasta parques locales. Tiene 665 registros en el corte de datos de 2026-10. Los registros se superponen, así que no es un conteo de áreas separadas. El interruptor está desactivado al abrir la página."
+  "en": "The 'Protected areas' switch shades the protected areas of the DRNA's 2024 inventory and of the Protected Areas Database of the United States (PAD-US) of the US Geological Survey (USGS), from national forests to local parks. It holds 689 records in Snapshot 2026-12. Records overlap, so this is not a count of separate areas. The switch is off when the page opens.",
+  "es": "El interruptor \"Áreas protegidas\" sombrea las áreas protegidas del inventario de 2024 del DRNA y de PAD-US (Base de Datos de Áreas Protegidas de Estados Unidos), del USGS (Servicio Geológico de Estados Unidos), desde bosques nacionales hasta parques locales. Tiene 689 registros en el corte de datos de 2026-12. Los registros se superponen, así que no es un conteo de áreas separadas. El interruptor está desactivado al abrir la página."
  },
  "layers.landuse_control": {
   "en": "The 'Land use 2015' switch shades the whole island by the Junta de Planificación's land-use plan: urban, urbanizable, ordinary rural and specially protected rural land. It is off when the page opens.",
@@ -4471,5 +4471,17 @@
  "communities.legislative_districts": {
   "en": "The 40 representative districts and 8 senatorial districts from which the House and the Senate of Puerto Rico are elected, with each district's representative and senators, their official e-mail and telephone, and the municipios, barrios and residents inside it.",
   "es": "Los 40 distritos representativos y los 8 distritos senatoriales de los que se eligen la Cámara y el Senado de Puerto Rico, con el representante y los senadores de cada distrito, su correo electrónico y teléfono oficiales, y los municipios, barrios y residentes que contiene."
+ },
+ "land.protected_local_designation": {
+  "en": "The kind of area in the DRNA's own Spanish words, such as Reserva Natural, Bosque Estatal or Extensión Marina. It is filled for the 221 DRNA records and empty for the 468 PAD-US records.",
+  "es": "El tipo de área en las propias palabras del DRNA, como Reserva Natural, Bosque Estatal o Extensión Marina. Tiene valor en los 221 registros del DRNA y está vacío en los 468 registros de PAD-US."
+ },
+ "land.protected_buffer": {
+  "en": "Marks the 7 records of the 2026-12 snapshot that are buffer zones around a protected area. The map draws them, but a place or a home inside one is not counted as inside a protected area.",
+  "es": "Marca los 7 registros del corte de datos de 2026-12 que son zonas de amortiguamiento alrededor de un área protegida. El mapa las dibuja, pero un lugar o una vivienda dentro de una no cuenta como dentro de un área protegida."
+ },
+ "land.protected_source": {
+  "en": "Which source a protected-area record comes from: the DRNA's 2024 inventory (221 records in the 2026-12 snapshot) or PAD-US 4.1 (468 records).",
+  "es": "De qué fuente viene un registro de área protegida: el inventario de 2024 del DRNA (221 registros en el corte de datos de 2026-12) o PAD-US 4.1 (468 registros)."
  }
 }

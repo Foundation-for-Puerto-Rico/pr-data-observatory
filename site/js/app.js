@@ -587,7 +587,7 @@ const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = fa
 ['oz', 'pubhousing', 'lihtc', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
-const helpLoad = () => helpP || (helpP = allIn([I18N.load('help'), helpJs = helpJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/help.js?v=13'; s.onload = ok; s.onerror = () => { s.remove(); helpJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); })]).catch(e => { helpP = null; throw e; }));
+const helpLoad = () => helpP || (helpP = allIn([I18N.load('help'), helpJs = helpJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/help.js?v=14'; s.onload = ok; s.onerror = () => { s.remove(); helpJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); })]).catch(e => { helpP = null; throw e; }));
 document.addEventListener('click', e => { const h = e.target.closest('[data-help]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); (key.startsWith('fac_') ? facLoad() : helpLoad()).then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);
 $('#lyMuni').onchange = e => { if (muniLayer) { e.target.checked ? (map.addLayer(muniLayer), map.getZoom() >= 10 && map.addLayer(labelLayer)) : (map.removeLayer(muniLayer), map.removeLayer(labelLayer)); } writeHash(); };
 $('#lySlr').onchange = e => { setSlr(e.target.checked); writeHash(); };
@@ -744,7 +744,7 @@ $('#surfLegend').addEventListener('click', e => { const m = e.target.closest('[d
 async function loadProt() {
   if (!protLayer) {
     S.prot = await getJson('data/protected.geojson', T('protected areas'));
-    if (!protLayer) protLayer = L.geoJSON(S.prot, { interactive: false, style: protStyle, attribution: T('Protected areas: USGS PAD-US') });
+    if (!protLayer) protLayer = L.geoJSON(S.prot, { interactive: false, style: protStyle, attribution: T('Protected areas: DRNA (2024 inventory) and USGS PAD-US') });
   }
   if ($('#lyProt').checked) protLayer.addTo(map);
 }

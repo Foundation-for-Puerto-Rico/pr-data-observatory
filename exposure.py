@@ -74,7 +74,7 @@ INPUTS = {"blocks": "2020 Census blocks (TIGERweb layer 10): residents, housing 
           "flood": "FEMA National Flood Hazard Layer, as published in flood.geojson (outlines simplified by about 5 m)",
           "slr": "NOAA Office for Coastal Management, Sea Level Rise Viewer data for Puerto Rico, 1 to 10 ft above mean higher high water (2017 data, file dated 2023-09-27)",
           "surge": "NOAA National Hurricane Center, SLOSH Maximum of MEOWs storm surge maps for Puerto Rico, category 1 to 5 at high tide (maps dated November 2018)",
-          "protected": "USGS PAD-US, as published in protected.geojson",
+          "protected": "DRNA 2024 inventory joined with USGS PAD-US 4.1, as published in protected.geojson",
           "transit": "stops (transport.json) and the end date of each operator's timetable (operators.json)"}
 
 
@@ -122,8 +122,8 @@ def _families():
         f.append((f"surge_deep_cat{n}", "surge", "raster", f"Under 3 ft or more of storm surge in a category {n} hurricane (near worst case, high tide)",
                   f"Bajo 3 pies o más de marejada ciclónica en un huracán categoría {n} (casi el peor caso, marea alta)", ["nhc_slosh"]))
     f += [
-        ("protected", "protected", "polygon", "Inside a protected area", "Dentro de un área protegida", ["padus"]),
-        ("protected_strict", "protected", "polygon", "Inside a strictly protected area (GAP status 1 or 2)", "Dentro de un área de protección estricta (estado GAP 1 o 2)", ["padus"]),
+        ("protected", "protected", "polygon", "Inside a protected area", "Dentro de un área protegida", ["drna_anp", "padus"]),
+        ("protected_strict", "protected", "polygon", "Inside a strictly protected area (GAP status 1 or 2)", "Dentro de un área de protección estricta (estado GAP 1 o 2)", ["drna_anp", "padus"]),
     ]
     stops = ["ati_gtfs", "muni_gtfs", "osm"]
     f += [
@@ -228,11 +228,12 @@ def flood_polygons(fc):
 
 def protected_polygons(fc):
     """(protected areas, strictly protected areas). As for places: a proclamation boundary (Des_Tp PROC) outlines whole islands or refuges and is not managed land,
-    so it does not count; strict is GAP status 1 or 2 (managed for biodiversity)."""
+    and a buffer zone surrounds a reserve, so neither counts (protected_areas.counts); strict is GAP status 1 or 2 (managed for biodiversity)."""
+    import protected_areas
     real, strict = [], []
     for ft in fc["features"]:
         pr = ft.get("properties") or {}
-        if pr.get("Des_Tp") == "PROC" or not ft.get("geometry"):
+        if not protected_areas.counts(pr) or not ft.get("geometry"):
             continue
         g = shape(ft["geometry"])
         real.append(g)

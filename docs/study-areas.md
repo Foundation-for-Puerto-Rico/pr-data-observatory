@@ -71,7 +71,7 @@ For each area:
 | Scheduled transit stops | GTFS stops (ATI and municipal systems) inside | counted |
 | Tourism places *(on request)* | Overture places inside | counted |
 | % of the land in a FEMA flood hazard area *(on request)* | a grid of about 8,000 points over the area. Only points on land (inside a municipio) count; zones A and V only, not X | measured on a grid |
-| % of the land in a protected area *(on request)* | the same grid against PAD-US | measured on a grid |
+| % of the land in a protected area *(on request)* | the same grid against `protected.geojson` (DRNA 2024 inventory and PAD-US), buffer zones left out | measured on a grid |
 | Surface temperature, summer mornings and nights (°C) *(on request, second button)* | the mean of the same grid against the 60 m Landsat image and the ECOSTRESS image the map draws (`heat_surface.png`, `night_heat_surface.png`; `Study.raster` reads each pixel's step on the image's scale) | measured on a grid (zonal statistics) |
 | Greenness (NDVI) *(on request, second button)* | the barrio medians (`vegetation_barrio.json`), averaged by each barrio's land inside | estimate |
 | % of the land highly susceptible to landslides *(on request, second button)* | the barrio shares in the high, very high and extremely high USGS classes (`landslide_barrio.json`), averaged by each barrio's land inside | estimate |
