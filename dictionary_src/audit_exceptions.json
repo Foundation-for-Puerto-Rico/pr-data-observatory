@@ -476,6 +476,72 @@
     "en": "Comptroller's list of reports, branch Municipio, read 2026-12-09: 84 of the 1,240 reports published from 2000 to 2025 name such an entity (for example 'CONSORCIO DE LA MONTAÑA', 6 reports).",
     "es": "Lista de informes del Contralor, rama Municipio, leída el 2026-12-09: 84 de los 1,240 informes publicados de 2000 a 2025 nombran una entidad de ese tipo (por ejemplo 'CONSORCIO DE LA MONTAÑA', 6 informes)."
    }
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_year_result",
+   "periods": [
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13."
+   }
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_accumulated_result",
+   "periods": [
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2015, 2016, 2017, 2021 and 2022: 1, 1, 4, 2 and 13.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 1, 4, 2 and 13."
+   }
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_employees",
+   "periods": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8."
+   }
   }
  ]
 }

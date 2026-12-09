@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-09",
- "series": 645,
+ "series": 651,
  "places": 79,
  "rules": [
   {
@@ -89,8 +89,8 @@
     "en": "A year with values for municipios has a value for Puerto Rico too, unless the dataset has none by design or the source withholds it.",
     "es": "Un año con valores por municipio tiene también un valor para Puerto Rico, salvo que el conjunto de datos no lo tenga por diseño o la fuente lo oculte."
    },
-   "datasets": 0,
-   "explained": 0,
+   "datasets": 3,
+   "explained": 3,
    "to_fix": 0,
    "new": 0
   },
@@ -694,6 +694,87 @@
    "checked": {
     "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
     "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_accumulated_result",
+   "label": {
+    "en": "Municipal government: accumulated surplus or deficit at year end (audited statements)",
+    "es": "Gobierno municipal: superávit o déficit acumulado al cierre del año fiscal (estados auditados)"
+   },
+   "doc": "economy.muni_accumulated_result",
+   "periods": [
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2015, 2016, 2017, 2021 and 2022: 1, 1, 4, 2 and 13.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 1, 4, 2 and 13."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_employees",
+   "label": {
+    "en": "Municipal government employees",
+    "es": "Empleados del gobierno municipal"
+   },
+   "doc": "economy.muni_employees",
+   "periods": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_year_result",
+   "label": {
+    "en": "Municipal government: surplus or deficit of the fiscal year (audited statements)",
+    "es": "Gobierno municipal: exceso o deficiencia del año fiscal (estados auditados)"
+   },
+   "doc": "economy.muni_year_result",
+   "periods": [
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13."
    },
    "date": "2026-12-09"
   },
@@ -1310,8 +1391,8 @@
   }
  ],
  "facts": {
-  "facts": 901,
-  "agree": 901,
+  "facts": 913,
+  "agree": 913,
   "topics": [
    {
     "id": "population",
@@ -1341,8 +1422,8 @@
      "es": "Dinero público",
      "en": "Public money"
     },
-    "series": 50,
-    "facts": 49,
+    "series": 56,
+    "facts": 55,
     "no_figure": 1,
     "done": "2026-12-05"
    },

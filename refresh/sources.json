@@ -641,6 +641,12 @@
    "runs": [],
    "where": "local",
    "why": "The list takes about 142 requests to the Comptroller's site, ten rows each: run it by hand once a year, not on a schedule."
+  },
+  "muni": {
+   "how": "python economy_series.py --muni --refresh",
+   "runs": [],
+   "where": "local",
+   "why": "The Comptroller replaces one workbook about once a year and can move its columns. The build stops if a heading is missing; a person reads what changed before publishing."
   }
  },
  "sources": [
@@ -2481,6 +2487,19 @@
    "unit": "audits",
    "review": "human",
    "note": "Counted by full calendar year of publication: add a year once it has ended."
+  },
+  {
+   "id": "ocpr_estadisticas",
+   "name": "Comptroller municipal statistics (workbook Banco Central Municipios)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "summer"
+   },
+   "every_days": 90,
+   "hot_months": [],
+   "unit": "muni",
+   "review": "human",
+   "note": "The Comptroller says it publishes the indicators on the last Friday of August, so the check turns in October. A new workbook adds a fiscal year and can fill in earlier blanks."
   }
  ],
  "static": [

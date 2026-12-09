@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 52 'checked', 44 'blocked', 78 'live' and 0 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-09, 19 filas están en \"Candidato\", 52 en \"Verificado\", 44 en \"Bloqueado\", 78 en \"En vivo\" y 0 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 51 'checked', 44 'blocked', 79 'live' and 0 'building'.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-09, 19 filas están en \"Candidato\", 51 en \"Verificado\", 44 en \"Bloqueado\", 79 en \"En vivo\" y 0 en \"En construcción\"."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -4575,5 +4575,29 @@
  "economy.ecn_payroll": {
   "en": "How much the businesses located in each municipality paid their employees in 2022.",
   "es": "Cuánto pagaron en 2022 a sus empleados los negocios ubicados en cada municipio."
+ },
+ "economy.muni_budget_income": {
+  "en": "How much income each municipal government budgeted for the fiscal year.",
+  "es": "Cuánto ingreso presupuestó cada gobierno municipal para el año fiscal."
+ },
+ "economy.muni_budget_patentes": {
+  "en": "How much each municipal government budgeted to collect from the license tax that businesses pay (patentes).",
+  "es": "Cuánto presupuestó recaudar cada gobierno municipal por las patentes que pagan los negocios."
+ },
+ "economy.muni_budget_property_tax": {
+  "en": "How much each municipal government budgeted to receive from the property tax.",
+  "es": "Cuánto presupuestó recibir cada gobierno municipal por la contribución sobre la propiedad."
+ },
+ "economy.muni_year_result": {
+  "en": "Whether each municipal government took in more or less than it spent in the fiscal year, from its audited statements.",
+  "es": "Si cada gobierno municipal recibió más o menos de lo que gastó en el año fiscal, según sus estados auditados."
+ },
+ "economy.muni_accumulated_result": {
+  "en": "Whether each municipal government ended the fiscal year with an accumulated surplus or an accumulated deficit, from its audited statements.",
+  "es": "Si cada gobierno municipal terminó el año fiscal con un superávit o un déficit acumulado, según sus estados auditados."
+ },
+ "economy.muni_employees": {
+  "en": "How many people each municipal government employed in the fiscal year.",
+  "es": "Cuántas personas empleó cada gobierno municipal en el año fiscal."
  }
 }

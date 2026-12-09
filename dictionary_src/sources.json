@@ -4653,6 +4653,43 @@
    "status": "link-works-licence-stated"
   }
  },
+ "ocpr_estadisticas": {
+  "id": "ocpr_estadisticas",
+  "kind": "data",
+  "name": "Oficina del Contralor de Puerto Rico — Estadísticas Municipales (workbook Banco Central Municipios)",
+  "publisher": "Oficina del Contralor de Puerto Rico",
+  "url": "https://www.ocpr.pr.gov/prensa/estadisticas-municipales",
+  "more_links": [
+   {
+    "label": "The workbook the build reads",
+    "url": "https://docs.ocpr.pr.gov/portal/Estadisticas_Municipales/Banco-Central-Municipios-1.xls"
+   },
+   {
+    "label": "The Comptroller's definitions (August 2023)",
+    "url": "https://docs.ocpr.pr.gov/portal/Estadisticas_Municipales/Definiciones-de-Indicadores-Municipios-Rev.-Ago-23.pdf"
+   },
+   {
+    "label": "The Comptroller's legal notice (Aviso legal)",
+    "url": "https://www.ocpr.pr.gov/aviso-legal"
+   }
+  ],
+  "licence": "Public information: the Comptroller's legal notice says the information on its pages 'puede ser libremente divulgada, impresa o fotocopiada' and asks users to say that it comes from the Oficina del Contralor de Puerto Rico",
+  "licence_class": "open-with-conditions",
+  "short": {
+   "en": "Puerto Rico Comptroller municipal statistics",
+   "es": "estadísticas municipales del Contralor de Puerto Rico"
+  },
+  "licence_url": "https://www.ocpr.pr.gov/aviso-legal",
+  "credit": "Source: Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook Banco Central Municipios, read 2026-12-09",
+  "access": "One Excel workbook of nine sheets, no key, no login (0.9 MB). The build reads two sheets, 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading, stops if a heading or one of the 78 municipios is missing, and checks the sheet's own arithmetic (the three budgeted incomes add up to the approved budget).",
+  "cadence": "The Comptroller says it publishes the indicators on the last Friday of August. The workbook's sheets say they were updated in February 2024 (finances) and July 2023 (staff); the file on the server is dated 24 August 2026.",
+  "used_for": "Municipal budgets (total income, patentes, property tax), the year's and the accumulated surplus or deficit from audited statements, and municipal employees, by fiscal year (economy_series.json, keys muni_budget_income, muni_budget_patentes, muni_budget_property_tax, muni_year_result, muni_accumulated_result, muni_employees).",
+  "terms_note": "The Comptroller's page warns that the statistics are the data each government entity and municipio certified as complete and correct, which the Comptroller may examine in its audits. The observatory says so wherever the figures are shown. The sheet with the mayor's monthly salary is not read. Two columns are read only to check the sheet and are not published: 'Gastos Corrientes' (it equals the budget less the payroll, not what its definition says) and 'Nómina' (it differs from the Comptroller's own sheets for each municipio).",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
@@ -4727,6 +4764,7 @@
   "fomb_crim": "fomb_crim_plan",
   "ases": "ases_beneficiarios",
   "ocpr": "ocpr_informes",
-  "ecn": "econ_census_2022"
+  "ecn": "econ_census_2022",
+  "ocprstat": "ocpr_estadisticas"
  }
 }

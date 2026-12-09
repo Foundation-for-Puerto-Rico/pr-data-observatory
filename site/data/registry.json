@@ -1,7 +1,7 @@
 {
  "built": "2026-12-09",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 158989085,
+ "total_bytes": 159147575,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,14 +12,14 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 224,
-  "bytes": 158989085,
+  "bytes": 159147575,
   "records": 9030949,
-  "fields": 2838,
-  "values": 13354866,
-  "items": 1264,
+  "fields": 2844,
+  "values": 13362559,
+  "items": 1270,
   "vertices": 4474188,
   "counted_files": 183,
-  "documenting_items": 943,
+  "documenting_items": 949,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-09"
  },
@@ -495,11 +495,11 @@
   {
    "date": "2026-12-09",
    "files": 224,
-   "bytes": 158989085,
+   "bytes": 159147575,
    "records": 9030949,
-   "fields": 2838,
-   "values": 13354866,
-   "items": 1264
+   "fields": 2844,
+   "values": 13362559,
+   "items": 1270
   }
  ],
  "domain_names": {
@@ -1410,7 +1410,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 34169,
-   "gzip_bytes": 10240,
+   "gzip_bytes": 10253,
    "loaded_by": [
     {
      "route": "map",
@@ -1445,7 +1445,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 394,
+   "versions": 395,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1469,8 +1469,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 33585,
-   "gzip_bytes": 8338,
+   "bytes": 33766,
+   "gzip_bytes": 8386,
    "loaded_by": [
     {
      "route": "profile",
@@ -1493,7 +1493,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 41,
+   "versions": 42,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1503,8 +1503,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 169593,
-   "gzip_bytes": 43485,
+   "bytes": 170189,
+   "gzip_bytes": 43644,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1515,7 +1515,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1143,
+   "items": 1149,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1523,7 +1523,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 116,
+   "versions": 117,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1533,8 +1533,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 317477,
-   "gzip_bytes": 53967,
+   "bytes": 319910,
+   "gzip_bytes": 54393,
    "loaded_by": [
     {
      "route": "data",
@@ -1550,7 +1550,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1264,
+   "items": 1270,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1558,7 +1558,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 130,
+   "versions": 131,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2164,8 +2164,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 164581,
-   "gzip_bytes": 33704,
+   "bytes": 168360,
+   "gzip_bytes": 34229,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2187,7 +2187,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-09",
-   "versions": 27,
+   "versions": 29,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2197,8 +2197,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 1122859,
-   "gzip_bytes": 96506,
+   "bytes": 1137785,
+   "gzip_bytes": 97737,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2215,7 +2215,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-09",
-   "versions": 18,
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2306,8 +2306,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6143436,
-   "gzip_bytes": 1333142,
+   "bytes": 6173690,
+   "gzip_bytes": 1338094,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2318,7 +2318,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-09",
-   "items": 1264,
+   "items": 1270,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2326,7 +2326,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 293,
+   "versions": 294,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2858,8 +2858,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 274510,
-   "gzip_bytes": 45396,
+   "bytes": 293407,
+   "gzip_bytes": 47806,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -2869,7 +2869,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 65,
+   "items": 71,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2877,7 +2877,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-09",
-   "versions": 22,
+   "versions": 23,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2887,8 +2887,8 @@
   {
    "file": "dictionary_detail_public-money_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Public money domain, read when one is opened",
-   "bytes": 5328,
-   "gzip_bytes": 2181,
+   "bytes": 7791,
+   "gzip_bytes": 2812,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Dinero público, que se lee al abrir una",
    "domains": [
@@ -2898,7 +2898,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 12,
+   "items": 18,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2906,7 +2906,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-09",
-   "versions": 4,
+   "versions": 5,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2916,8 +2916,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 726184,
-   "gzip_bytes": 217636,
+   "bytes": 726585,
+   "gzip_bytes": 217770,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -2935,7 +2935,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 142,
+   "versions": 143,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2946,7 +2946,7 @@
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
    "bytes": 60244,
-   "gzip_bytes": 18941,
+   "gzip_bytes": 18940,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -2964,7 +2964,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-09",
-   "versions": 78,
+   "versions": 79,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2974,8 +2974,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2109731,
-   "gzip_bytes": 472079,
+   "bytes": 2118175,
+   "gzip_bytes": 473651,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2991,7 +2991,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-09",
-   "items": 1264,
+   "items": 1270,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2999,7 +2999,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 221,
+   "versions": 222,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3009,8 +3009,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 451004,
-   "gzip_bytes": 126130,
+   "bytes": 452415,
+   "gzip_bytes": 126534,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3033,7 +3033,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-09",
-   "versions": 109,
+   "versions": 110,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3062,7 +3062,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 156,
+   "versions": 157,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3072,8 +3072,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1428837,
-   "gzip_bytes": 377229,
+   "bytes": 1436377,
+   "gzip_bytes": 378719,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3096,7 +3096,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 71,
+   "versions": 72,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3176,8 +3176,8 @@
   {
    "file": "economy_series.json",
    "title": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
-   "bytes": 843436,
-   "gzip_bytes": 282452,
+   "bytes": 910185,
+   "gzip_bytes": 313448,
    "loaded_by": [
     {
      "route": "profile",
@@ -3197,7 +3197,7 @@
    "tier": "small",
    "geography": "municipio",
    "time": "period",
-   "datasets": 127,
+   "datasets": 133,
    "years": [
     2000,
     2027
@@ -3205,13 +3205,13 @@
    "built": "2026-10-04",
    "kind": "data",
    "records": 2210,
-   "fields": 132,
-   "values": 104027,
+   "fields": 138,
+   "values": 111720,
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 24,
-   "documented_by": 114,
+   "versions": 25,
+   "documented_by": 120,
    "review": {
     "status": "open",
     "flags": [
@@ -3271,7 +3271,7 @@
    },
    "map": {
     "e": "ecn_payroll",
-    "n": 114
+    "n": 120
    }
   },
   {
@@ -9227,8 +9227,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 217951,
-   "gzip_bytes": 64001,
+   "bytes": 218367,
+   "gzip_bytes": 64157,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -9246,7 +9246,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 85,
+   "versions": 86,
    "documented_by": 3,
    "review": {
     "status": "none",

@@ -390,7 +390,8 @@ const ADDED_SINCE_GOLDEN = new Set(['crime_type1', 'crime_violent', 'crime_prope
   'ptax_real_billed', 'ptax_real_collected', 'ptax_real_collection_rate',
   'nfip_policies', 'nfip_coverage', 'nfip_premium', 'nfip_claims', 'nfip_claims_paid',
   'vital_platino_enrolled', 'vital_enrolled', 'platino_enrolled', 'ocpr_audit_reports',
-  'ecn_establishments', 'ecn_receipts', 'ecn_employees', 'ecn_payroll']);   // series added to economy_series.json after the fingerprints were taken
+  'ecn_establishments', 'ecn_receipts', 'ecn_employees', 'ecn_payroll',
+  'muni_budget_income', 'muni_budget_patentes', 'muni_budget_property_tax', 'muni_year_result', 'muni_accumulated_result', 'muni_employees']);   // series added to economy_series.json after the fingerprints were taken
 test('engine: the same datasets, in the same order, as the Economy tab had', () => {
   assert.deepStrictEqual(E.list().map(v => v.key).filter(k => !ADDED_SINCE_GOLDEN.has(k)), golden.datasets);
   assert.deepStrictEqual(E.geo.names, golden.places);
