@@ -584,6 +584,13 @@ kbd { font: 11px ui-monospace, Consolas, monospace; background: var(--color-bg);
 .al-name small { display: block; font-size: 11px; color: var(--color-text-muted); }
 .al-all { margin: 10px 14px 0; }
 .al-note { margin: 8px 14px 0; font-size: 11.5px; line-height: 1.35; color: var(--color-text-muted); }
+.al-bar { display: flex; align-items: center; gap: 4px; padding-right: 6px; }
+.al-bar .al-h { flex: 1; }
+.al-panel.sizable .al-h { cursor: grab; user-select: none; touch-action: none; }
+.al-panel.sizable .al-h:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.al-panel.dragging, .al-panel.dragging .al-h { cursor: grabbing; }
+.al-panel.sizable { resize: both; min-width: 260px; min-height: 120px; }   /* the lower right corner resizes it (a mouse); activelayers.js keeps the size */
+.al-panel.moved { position: absolute; margin-top: 0; max-width: none; box-shadow: 0 10px 28px rgba(0,0,0,.28); }   /* put somewhere else on the map by its title */
 .al-h { margin: 4px 14px 2px; font: 700 11.5px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
 .al-dock { margin-top: 8px; padding: 6px 12px 0; border-top: 1px solid var(--color-border-light); }
 .al-dock .sec { margin-top: 8px; }

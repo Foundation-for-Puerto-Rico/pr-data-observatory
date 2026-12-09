@@ -122,17 +122,62 @@
     return Math.max(96, (soft - top >= 140 ? soft : end) - top - 8);
   }
   function mount(adapter, host) {
-    host.insertAdjacentHTML('afterbegin', `<div class="al" id="alWrap" data-no-glossary hidden><button type="button" class="al-chip" id="alChip" aria-expanded="false" aria-controls="alPanel"><span class="ms-icon" aria-hidden="true">layers</span><span class="al-n" aria-hidden="true"></span><span class="al-t"></span><span class="ms-icon al-chev" aria-hidden="true">keyboard_arrow_down</span></button><div class="al-panel" id="alPanel" hidden><p class="al-h">${esc(T('On the map'))}</p><div class="al-items"></div><div class="al-dock" id="alDock" hidden></div></div></div>`);
+    host.insertAdjacentHTML('afterbegin', `<div class="al" id="alWrap" data-no-glossary hidden><button type="button" class="al-chip" id="alChip" aria-expanded="false" aria-controls="alPanel"><span class="ms-icon" aria-hidden="true">layers</span><span class="al-n" aria-hidden="true"></span><span class="al-t"></span><span class="ms-icon al-chev" aria-hidden="true">keyboard_arrow_down</span></button><div class="al-panel" id="alPanel" hidden><div class="al-bar"><p class="al-h" id="alGrab" tabindex="0" title="${esc(T('Drag to move the panel; drag its lower right corner to resize it. The arrow keys move it too.'))}" aria-label="${esc(T('On the map. Move the panel with the arrow keys'))}">${esc(T('On the map'))}</p><button type="button" class="icon-btn small al-back" id="alBack" hidden aria-label="${esc(T('Put the panel back in its place'))}" title="${esc(T('Put the panel back in its place'))}"><span class="ms-icon" aria-hidden="true">restart_alt</span></button></div><div class="al-items"></div><div class="al-dock" id="alDock" hidden></div></div></div>`);
     const wrap = doc.getElementById('alWrap'), chip = doc.getElementById('alChip'), panel = doc.getElementById('alPanel'), box = panel.querySelector('.al-items'), dockEl = doc.getElementById('alDock');
     // On a wide screen the list stays open while a layer is on (navigation plan, decision 81: the "On the map" panel), unless folded with the chip this visit
     const wide = () => !!(root.matchMedia && root.matchMedia('(min-width: 1100px)').matches) && !(host.clientWidth && host.clientWidth < 820);   // and the map itself has the room: beside the widgets of the map workspace (css/ws.css) a 1,440 px window leaves it about 680 px, where the open list would cover half of it
     let folded = false; try { folded = root.sessionStorage.getItem('alFolded') === '1'; } catch { /* storage blocked: open by default */ }
     let queued = false, sig = null;
     stopMap(wrap);
+    // Move and resize (2026-12-09): on a screen with a mouse the panel can be dragged by its title and resized from its lower right corner (CSS resize);
+    // the arrow keys on the title move it too (WCAG 2.5.7). Where and how big it is stays for this visit (sessionStorage alPos), kept inside the map;
+    // "Put the panel back" (or a double click on the title) returns it to its place. Phones and touch screens keep the panel where it is.
+    const grab = doc.getElementById('alGrab'), back = doc.getElementById('alBack');
+    const movable = () => !!(root.matchMedia && root.matchMedia('(min-width: 700px) and (pointer: fine)').matches);
+    let pos = null; try { pos = JSON.parse(root.sessionStorage.getItem('alPos') || 'null'); } catch { /* storage blocked: not kept */ }
+    const keep = () => { try { root.sessionStorage.setItem('alPos', JSON.stringify(pos)); } catch { /* not kept */ } };
+    const place = () => {   // the panel where it was put, inside the map; or in its place
+      const on = !!pos && movable();
+      panel.classList.toggle('sizable', movable()); panel.classList.toggle('moved', on); back.hidden = !on;
+      if (!on) { panel.style.left = panel.style.top = ''; if (!pos) panel.style.width = panel.style.height = ''; return; }
+      const h = host.getBoundingClientRect(), a = wrap.getBoundingClientRect();
+      if (pos.w) panel.style.width = Math.min(pos.w, h.width - 16) + 'px';
+      if (pos.h) panel.style.height = Math.min(pos.h, h.height - 16) + 'px';
+      const x = Math.max(8, Math.min(pos.x, h.width - panel.offsetWidth - 8)), y = Math.max(8, Math.min(pos.y, h.height - 60));
+      panel.style.left = (x - (a.left - h.left)) + 'px'; panel.style.top = (y - (a.top - h.top)) + 'px';
+    };
+    const moveTo = (x, y) => { pos = { ...(pos || {}), x, y }; place(); };
+    const putBack = () => { pos = null; try { root.sessionStorage.removeItem('alPos'); } catch { /* not kept */ } place(); fit(); };
+    const here = () => { const h = host.getBoundingClientRect(), r = panel.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top }; };
+    grab.addEventListener('pointerdown', e => {
+      if (!movable() || e.button !== 0) return;
+      e.preventDefault(); const at = here(), sx = e.clientX, sy = e.clientY;
+      grab.setPointerCapture(e.pointerId); panel.classList.add('dragging');
+      const mv = ev => { moveTo(at.x + ev.clientX - sx, at.y + ev.clientY - sy); fit(); };
+      const up = () => { grab.removeEventListener('pointermove', mv); panel.classList.remove('dragging'); if (pos) keep(); };
+      grab.addEventListener('pointermove', mv); grab.addEventListener('pointerup', up, { once: true }); grab.addEventListener('pointercancel', up, { once: true });
+    });
+    grab.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || !movable()) return;
+      e.preventDefault(); const at = here(), step = e.shiftKey ? 60 : 20; moveTo(at.x + d[0] * step, at.y + d[1] * step); fit(); keep();
+    });
+    grab.addEventListener('dblclick', () => { if (pos) putBack(); });
+    panel.addEventListener('pointerdown', e => {   // a press on the resize corner of a panel in its place: it is put where it is first, so it grows to the right and down
+      if (!movable() || pos) return; const r = panel.getBoundingClientRect();
+      if (e.clientX > r.right - 18 && e.clientY > r.bottom - 18) { pos = here(); place(); }
+    });
+    back.onclick = () => { putBack(); grab.focus(); };
+    if (root.ResizeObserver) new root.ResizeObserver(() => {   // the corner dragged: its size is kept
+      if (!panel.classList.contains('sizable') || panel.hidden || !panel.style.width && !panel.style.height) return;
+      const r = panel.getBoundingClientRect(); if (!r.width) return;
+      if (!pos) { pos = here(); } pos.w = Math.round(r.width); pos.h = Math.round(r.height); keep(); place();
+    }).observe(panel);
     const isOpen = () => chip.getAttribute('aria-expanded') === 'true';
     const fit = () => {   // the open list starts below the message, if one shows (it sits under the chip), and ends above what is lower on the map
       if (!isOpen()) return;
       const t = tEl(), on = t && t.classList.contains('show');
+      place();
+      if (panel.classList.contains('moved')) { panel.style.marginTop = ''; panel.style.maxHeight = Math.max(120, host.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8) + 'px'; return; }   // put somewhere else: it ends above the map's bottom edge
       panel.style.marginTop = on ? Math.max(6, t.getBoundingClientRect().bottom - chip.getBoundingClientRect().bottom + 6) + 'px' : '';
       panel.style.maxHeight = ''; panel.style.maxHeight = room(panel, host) + 'px';
     };
