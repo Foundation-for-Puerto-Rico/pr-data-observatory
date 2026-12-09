@@ -8,6 +8,10 @@
    what is drawn outside the region stays on the map, faded, and every legend, count, ranking and download still covers all of Puerto Rico. (Cutting each layer
    to a region would change what its numbers mean in every panel; the Region tab and the regional profile already give a region's own figures.)
 
+   The same menu lists the legislative districts (decision 127): the 8 senatorial districts (sd-1 to sd-8) and the 40 representative districts (rd-1 to
+   rd-40) of the plan of 2022. Their outlines come from data/legislative_districts.geojson (legislative_districts.py), read the first time one is picked; a
+   district is not a list of whole municipios, so it is outlined by its own polygons. Its legislators are in the Legislative districts layer (Public money).
+
    The pick is kept in the address as rg=<id> (core/viewstate.js, docs/view-state.md), in both views and in their links to each other. app.js and twin3d.js load
    this file and the regions file on use: the first time the Reference group opens, or at ready when the address has rg=. */
 (function (name, root, factory) {
@@ -16,10 +20,20 @@
   if (typeof module === 'object' && module.exports) module.exports = api; else { root.Core = root.Core || {}; root.Core[name] = api; }
 })('regionfilter', typeof window !== 'undefined' ? window : globalThis, function (root, dep) {
   'use strict';
-  const { T, esc } = dep('text');
+  const { T, esc, num } = dep('text');
   const ID_RE = /^[a-z0-9-]+$/;   // the ids of regions.py: "ersv" and the crosswalk's "reg-…" codes
   const LINE = '#1d2433', VEIL = '#ffffff', VEIL_OPACITY = 0.55;
-  const KINDS = [['planning', 'FPR planning regions'], ['tourism', 'Tourism regions']];   // the optgroups, in this order (as in the Region tab)
+  const KINDS = [['planning', 'FPR planning regions'], ['tourism', 'Tourism regions'], ['senate', 'Senatorial districts'], ['house', 'Representative districts']];   // the optgroups, in this order
+  const SENATE = ['San Juan', 'Bayamón', 'Arecibo', 'Mayagüez-Aguadilla', 'Ponce', 'Guayama', 'Humacao', 'Carolina'], ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  /** The legislative districts as entries of the menu: senatorial district k holds representative districts 5k-4 to 5k (legislative_districts.py checks it). */
+  const DISTRICTS = [...SENATE.map((c, i) => ({ id: 'sd-' + (i + 1), kind: 'senate', district: { s: i + 1 }, label: ROMAN[i] + ' ' + c })),
+    ...Array.from({ length: 40 }, (_, i) => ({ id: 'rd-' + (i + 1), kind: 'house', district: { n: i + 1 } }))];
+  /** A district's representative districts and the others: { inside, outside } features of legislative_districts.geojson. */
+  function splitDistrict(features, d) {
+    const inside = [], outside = [];
+    for (const f of features || []) { const p = f.properties || {}; ((d.n ? p.n === d.n : p.s === d.s) ? inside : outside).push(f); }
+    return { inside, outside };
+  }
 
   const codeOf = (f) => String((f.properties || {}).GEOID || '').slice(0, 5);   // a municipio's county code (municipios.geojson: GEOID)
   /** The region of `id` in `regions`, or null (own ids only: an address cannot name a prototype key). */
@@ -38,10 +52,11 @@
     return w <= e && s <= n ? [[w, s], [e, n]] : null;
   }
   const lang = () => (root.I18N && root.I18N.lang === 'es' ? 'es' : 'en');
-  const nameOf = (r, l) => (r.name && (r.name[l] || r.name.en)) || r.id;
+  const nameOf = (r, l) => r.district ? (r.label || T('District {n}', { n: r.district.n })) : (r.name && (r.name[l] || r.name.en)) || r.id;
+  const longName = (r, l) => r.district ? (r.district.n ? T('Representative district {n}', { n: r.district.n }) : T('Senatorial district {r}', { r: r.label })) : nameOf(r, l);
   /** The select's options: "All of Puerto Rico", then each kind's regions in an optgroup, each with its number of municipios. */
   function options(regions, l) {
-    const opt = (r) => `<option value="${esc(r.id)}">${esc(nameOf(r, l))} (${(r.ids || []).length})</option>`;
+    const opt = (r) => `<option value="${esc(r.id)}">${esc(nameOf(r, l))}${r.ids ? ` (${r.ids.length})` : ''}</option>`;
     return `<option value="">${esc(T('All of Puerto Rico'))}</option>` + KINDS.map(([k, label]) => {
       const rs = (regions || []).filter(r => r.kind === k);
       return rs.length ? `<optgroup label="${esc(T(label))}">${rs.map(opt).join('')}</optgroup>` : '';
@@ -89,17 +104,34 @@
   }
 
   /** Wires the select: its options, its note (aria-describedby) and the drawing. o: { regions, features (municipios.geojson's), view (leaflet() or
-   *  maplibre()), value (the address's rg=), fit (frame the map on the address's region: false when the address has its own camera), onPick(id|null) }.
+   *  maplibre()), value (the address's rg=), fit (frame the map on the address's region: false when the address has its own camera), onPick(id|null),
+   *  districts (optional: a function that returns a promise of legislative_districts.geojson; with it the menu also lists the legislative districts) }.
    *  Returns { set(id) (a pasted address), value() }. */
   function control(sel, o) {
     if (!sel) return null;
     const doc = root.document, note = doc && doc.getElementById(sel.getAttribute('aria-describedby') || ''), first = note ? note.innerHTML : '';
-    sel.innerHTML = options(o.regions, lang());
+    const all = o.districts ? [...(o.regions || []), ...DISTRICTS] : o.regions;
+    let load = null, turn = 0;   // the districts file, read once; turn: only the last pick draws
+    sel.innerHTML = options(all, lang());
     const mark = () => { const G = root.Core && root.Core.glossary; if (note && G && G.mark) try { G.mark(note); } catch (e) { /* the glossary is optional */ } };
     function apply(id, fit) {
-      const r = find(o.regions, id);
+      const r = find(all, id), mine = ++turn;
       sel.value = r ? r.id : '';
       if (!r) { o.view.clear(); if (note) note.innerHTML = first; return null; }
+      if (r.district) {
+        load = load || o.districts();
+        load.then(doc => {
+          if (mine !== turn) return;
+          const parts = splitDistrict(doc.features, r.district);
+          o.view.show(parts, fit);
+          if (note) {
+            note.innerHTML = esc(T('{name}: outlined, and the rest of the island is faded; {p} residents (2020 Census). The data layers are not cut: their legends, counts and rankings still cover all of Puerto Rico. Its legislators are in the Legislative districts layer (Public money).',
+              { name: longName(r, lang()), p: num(parts.inside.reduce((a, f) => a + ((f.properties || {}).p || 0), 0)) }));
+            mark();
+          }
+        }, () => { load = null; if (mine === turn && note) note.textContent = T('The districts could not be loaded. Check your connection and reload the page.'); });
+        return r.id;
+      }
       const parts = split(o.features, r.ids);
       o.view.show(parts, fit);
       if (note) {
@@ -115,5 +147,5 @@
     return { set: (id) => apply(id, true), value: () => sel.value || null };
   }
 
-  return { find, split, bbox, options, leaflet, maplibre, control, ID_RE };
+  return { find, split, splitDistrict, bbox, options, leaflet, maplibre, control, ID_RE, DISTRICTS };
 });

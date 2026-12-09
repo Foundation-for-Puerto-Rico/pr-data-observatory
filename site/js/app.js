@@ -603,7 +603,7 @@ $('#rankBy').onchange = () => { rankDesc = true; renderRank(); }; $('#rankNorm')
 $('#dlCsv').onclick = () => downloadCsv(Object.values(S.muni), `pr_digital_twin_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`);
 initPanel(); initTabs(); initFolds($('#tab-layers'));
 const regionWanted = (/[#&]rg=([\w-]+)/.exec(location.hash) || [])[1];   // a regional profile's "Open on the map" sends #rg=<id> (docs/regions.md); read now, before the map rewrites the address
-const regionTab = !!regionWanted && !/[#&]c=/.test(location.hash);   // only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
+const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
 // The "layers on" chip at the top of the map (core/activelayers.js). Límites, the municipality boundaries, is the reference layer: it stays on and is never counted.
 Core.activelayers.mount(Core.activelayers.combine(
   Core.activelayers.switches(Object.entries(LAYER_KEYS).filter(([k]) => k !== 'muni').map(([, id]) => $('#' + id)), { walkRings: () => T('Walk rings') }, { walkRings: () => map.hasLayer(ringLayer) }),   // the rings count while they are drawn (zoom 14 and stops or stations on)
@@ -813,8 +813,8 @@ function whenShown(el, now, go) {
 }
 function startRegionFilter() {
   const fit = !/[#&]c=/.test(location.hash) || regionTab;   // an address with its own camera keeps it; the regional profile's link frames the region
-  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=1')).then(() => fetchJson('data/geo/regions.json')).then(d => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, onPick: id => { rgLink = id; writeHash(); } });
+  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=2')).then(() => fetchJson('data/geo/regions.json')).then(d => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), onPick: id => { rgLink = id; writeHash(); } });
     rgLink = rfCtl.value(); writeHash();   // an unknown region in the address is dropped
   }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }

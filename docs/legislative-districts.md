@@ -36,6 +36,10 @@ The Constitution (Article III, Section 3) sets 8 senatorial districts that elect
 
 `core/facilities.js`, layer `districts` (an `area` layer with a light fill and a dark outline; Okabe-Ito colors for the 8 senatorial districts). The pop-up gives the district, its senatorial district, its residents and municipios (with the share of a split municipio), the representative and the two senators with links to their official pages, e-mail and telephone, the count of legislators at large with links to each chamber's list, and a link to public money by municipio. **Show one district** (`distPicker`, `distCard`) draws a veil over the other districts and a dark line around the one picked (`facilities.js` and `facilities3d.js`, `distShow`), frames it, and lists residents, housing units, municipios and barrios, and its legislators; a senatorial district also lists its five representative districts.
 
+## In the Region menu
+
+The **Region** menu of the Layers tab (Reference, 2D and 3D; `core/regionfilter.js`, `docs/regions.md`) lists the 8 senatorial and 40 representative districts after the regions. Picking one frames the map on it and fades the rest of the island, like a region, with any data layer switched on; the address keeps it as `rg=sd-<k>` or `rg=rd-<n>`. The data layers are not cut.
+
 ## Checks
 
 - 2026-12-09: 3,285,874 residents; representative districts from 80,278 to 85,735 residents; senatorial districts from 403,309 (II Bayamón) to 421,536 (IV Mayagüez-Aguadilla); 29 municipios and 84 barrios split between representative districts; 53 representatives (40 by district, 13 at large) and 28 senators (16 by district, 12 at large) on the chambers' pages.

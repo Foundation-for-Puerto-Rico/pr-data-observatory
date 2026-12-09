@@ -63,3 +63,19 @@ test('the module frames and highlights only: it never reads or changes a layer s
   const src = read('site/js/core/regionfilter.js');
   assert.ok(!/getElementById\('ly|querySelector\(['"]#ly|\.checked/.test(src));
 });
+
+test('the legislative districts: 8 senatorial and 40 representative districts after the regions, each outlined by its own polygons (decision 127)', () => {
+  const d = JSON.parse(read('site/data/legislative_districts.geojson')).features;
+  assert.deepStrictEqual(RF.DISTRICTS.map(r => r.id).filter(i => i.startsWith('sd-')), ['sd-1', 'sd-2', 'sd-3', 'sd-4', 'sd-5', 'sd-6', 'sd-7', 'sd-8']);
+  assert.strictEqual(RF.DISTRICTS.filter(r => r.kind === 'house').length, 40);
+  RF.DISTRICTS.forEach(r => assert.ok(RF.ID_RE.test(r.id) && !regions.some(x => x.id === r.id), r.id));
+  assert.strictEqual(RF.splitDistrict(d, { s: 2 }).inside.map(f => f.properties.n).join(), '6,7,8,9,10');
+  const one = RF.splitDistrict(d, { n: 27 });
+  assert.deepStrictEqual([one.inside.length, one.outside.length], [1, 39]);
+  const html = RF.options([...regions, ...RF.DISTRICTS], 'en');
+  assert.ok(html.indexOf('label="Tourism regions"') < html.indexOf('label="Senatorial districts"') && html.indexOf('label="Senatorial districts"') < html.indexOf('label="Representative districts"'));
+  assert.match(html, /<option value="sd-4">IV Mayagüez-Aguadilla<\/option>/);
+  assert.match(html, /<option value="rd-40">District 40<\/option>/);
+  assert.ok(!/<option value="ersv">[^<]*<\/option>/.test(RF.options(RF.DISTRICTS, 'en')), 'without districts passed, the regions stand alone');
+  for (const js of ['site/js/app.js', 'site/js/twin3d.js']) assert.match(read(js), /districts: \(\) => (fetchJson|loadJson)\('data\/legislative_districts\.geojson'\)/, js);
+});
