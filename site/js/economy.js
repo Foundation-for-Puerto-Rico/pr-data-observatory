@@ -137,9 +137,9 @@ function ecRenderLegend() {
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
   const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
-  box.innerHTML = parts.length ? `<button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
+  box.innerHTML = parts.length ? `<div class="el-bar"><button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button>${ecLegTools()}</div><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
-  document.body.style.setProperty('--ec-stack', parts.length && !box.classList.contains('docked') ? (parseFloat(getComputedStyle(box).bottom) || 34) + box.offsetHeight + 8 + 'px' : '34px');   // where the map's own legend goes: above this one
+  ecStack();
   const t = $('#elToggle'); if (t) t.onclick = () => { EC.legendClosed = !EC.legendClosed; ecRenderLegend(); };
 }
 // "Layer by layer" (decision 123, step 5): a map read one mark at a time. The groups are the legend's blocks: the shading (one layer, or two together), each
@@ -202,12 +202,42 @@ const ecLinesLater = () => (typeof facLoad === 'function' ? facLoad() : Promise.
 document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-commute-muni]')) ecLinesLater(); });
 document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-commute-side]')) ecLinesLater(); });
 // wide screen: the legend sits at the top of the open On the map panel, else on the map
+// Move and resize (2026-12-09): with a mouse, the legend on the map drags by its handle and resizes from its corner (core/activelayers.js movable).
+// Inside the panel it moves with the panel; "Take the legend out of the panel" puts it on the map, where it can move. "Put the legend back" returns it.
+const ecLegCanDock = () => { const d = $('#alDock'), w = $('#alWrap'); return !!(d && w && w.classList.contains('pinned') && w.classList.contains('open') && !d.hidden); };
+function ecLegTools() {
+  const AL = Core.activelayers, t = AL && AL.moveTools ? AL.moveTools() : ''; if (!t) return '';
+  return `<span class="mv-tools"><button type="button" class="icon-btn small el-out" hidden aria-label="${esc(T('Take the legend out of the panel'))}" title="${esc(T('Take the legend out of the panel'))}"><span class="ms-icon" aria-hidden="true">open_in_new</span></button>${t}</span>`;
+}
+function ecStack() {   // where the map's own legend goes: above this one, while it is on the map in its place
+  const box = $('#econLegend'); if (!box) return;
+  document.body.style.setProperty('--ec-stack', box.classList.contains('show') && !box.classList.contains('docked') && !box.classList.contains('moved') ? (parseFloat(getComputedStyle(box).bottom) || 34) + box.offsetHeight + 8 + 'px' : '34px');
+}
+function ecLegButtons() {   // which of the legend's buttons show: out of the panel (docked), put back (moved, or taken out of the panel)
+  const box = $('#econLegend'); if (!box) return;
+  const out = box.querySelector('.el-out'), back = box.querySelector('.mv-back'), docked = box.classList.contains('docked');
+  // only when it changes: setting `hidden` again is a mutation, and the observer of the panel (ecPlaceLegend) would run again, without end, while the legend is docked
+  const set = (el, h) => { if (el && el.hidden !== h) el.hidden = h; };
+  set(out, !docked); set(back, docked || !(EC.legMv && EC.legMv.moved() || EC.legOut && ecLegCanDock()));
+}
 function ecPlaceLegend() {
   const box = $('#econLegend'), d = $('#alDock'), w = $('#alWrap'); if (!box || !d || !w) return;
   if (!EC.legObs) (EC.legObs = new MutationObserver(ecPlaceLegend)).observe(w, { attributes: true, subtree: true, attributeFilter: ['class', 'hidden'] });
-  const on = w.classList.contains('pinned') && w.classList.contains('open') && !d.hidden, host = on ? d : $('#map');
+  if (EC.legOut === undefined) { try { EC.legOut = sessionStorage.getItem('elOut') === '1'; } catch { EC.legOut = false; } }
+  const on = ecLegCanDock() && !EC.legOut, host = on ? d : $('#map');
   if (box.parentNode !== host) on ? d.prepend(box) : host.appendChild(box);
   box.classList.toggle('docked', on);
+  const AL = Core.activelayers;
+  if (!EC.legMv && AL && AL.movable) {
+    EC.legMv = AL.movable(box, '.mv-grab', $('#map'), { key: 'elPos', can: () => !box.classList.contains('docked'), after: () => { ecLegButtons(); ecStack(); } });
+    box.addEventListener('click', e => {
+      const set = (v) => { EC.legOut = v; try { sessionStorage.setItem('elOut', v ? '1' : '0'); } catch { /* not kept */ } };
+      if (e.target.closest('.el-out')) { set(true); ecPlaceLegend(); ecRenderLegend(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); }
+      else if (e.target.closest('.mv-back')) { set(false); EC.legMv.putBack(); ecPlaceLegend(); ecRenderLegend(); const t = $('#elToggle'); if (t) t.focus(); }
+    });
+  }
+  if (EC.legMv) EC.legMv.place();
+  ecLegButtons();
 }
 
 // ── Hover, click, inspector ──────────────────────────────────────────────────
