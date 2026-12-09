@@ -13,6 +13,7 @@ const LEFT_OUT = ['wcrp'];   // barrio values only (WCRP vulnerability ranks), s
 async function profLoad() {
   const [meta, muni, fc, catalog, doms, first] = await Promise.all([...['data/meta.json', 'data/municipalities.json', 'data/municipios.geojson', 'data/catalog.json', 'data/catalog_domains.json'].map(getJson), Core.datasets.fetchFiles(getJson, FIRST)]);
   P.regions = await getJson('data/geo/regions.json').then(d => d.regions, () => []);   // the regions of profile.html?region= (regions.py); without the file the page offers only municipios
+  P.districts = await getJson('data/geo/districts.json').then(d => d.districts.map(x => ({ ...x, plan: d.plan_of })), () => []);   // the legislative districts of profile.html?district= (district_view.py; decision 127)
   Object.assign(P, { meta, muni, fc, catalog, year: +((meta.generated_at || '').slice(0, 4)) || 2026, docs: first.docs, failed: first.failed });
   Core.datasets.apply(P.E, P.docs, muni, P.year);
   P.domainOf = new Map(Object.entries(doms.domain_of).flatMap(([d, ids]) => ids.map(id => [id, d || null])));   // catalog.py writes it from the index (catalog_index.json), which the chat fetches on first use (common.js withIndex)
@@ -117,25 +118,30 @@ async function profInit() {
   $('#snapshotLabel').innerHTML = `<b>${esc(snapshotLabel(P.meta.label))}</b>`;
   const X = E(), names = X.geo.names.slice(0, pr());
   const lg = I18N.lang === 'es' ? 'es' : 'en', regOpt = (r) => `<option value="r:${esc(r.id)}">${esc(r.name[lg] || r.name.en)}</option>`;
+  const dOpt = (d) => `<option value="d:${esc(d.id)}">${esc(d.kind === 'house' ? T('District {n}', { n: d.n }) : d.name[lg] || d.name.en)}</option>`;
   $('#pArea').innerHTML = (P.regions.length ? `<optgroup label="${esc(T('Regions'))}">${P.regions.map(regOpt).join('')}</optgroup>` : '') +
+    (P.districts.length ? `<optgroup label="${esc(T('Senatorial districts'))}">${P.districts.filter(d => d.kind === 'senate').map(dOpt).join('')}</optgroup><optgroup label="${esc(T('Representative districts'))}">${P.districts.filter(d => d.kind === 'house').map(dOpt).join('')}</optgroup>` : '') +
     `<optgroup label="${esc(T('Municipalities'))}">${names.map((n, i) => ({ n, i })).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(o => `<option value="${o.i}">${esc(o.n)}</option>`).join('')}</optgroup>`;
   const want = new URLSearchParams(location.search).get('area') || '', at = X.geo.ids.indexOf(want);
   const i = at >= 0 && at < pr() ? at : X.placeIndex('San Juan');
   if (want && at < 0) P.notice = T('There is no municipio with the code {code}; showing San Juan.', { code: want });   // render() puts it first in the note under the title
   const wantReg = new URLSearchParams(location.search).get('region'), reg = wantReg && P.regions.find(r => r.id === wantReg);
   if (wantReg && !reg) P.notice = T('There is no region with the code {code}; showing San Juan.', { code: wantReg });
+  const wantDist = !reg && new URLSearchParams(location.search).get('district'), dist = wantDist && P.districts.find(d => d.id === wantDist);
+  if (wantDist && !dist) P.notice = T('There is no legislative district with the code {code}; showing San Juan.', { code: wantDist });
   // a region of the visitor's own (Study areas › Build my region, GIS tools step 4): profile.html?ids=72029,72037,... (two or more municipio codes), pooled the same way
-  const wantIds = !reg && new URLSearchParams(location.search).get('ids'), mine = wantIds ? [...new Set(wantIds.split(',').filter(g => { const k = X.geo.ids.indexOf(g); return /^72\d{3}$/.test(g) && k >= 0 && k < pr(); }))].sort() : [];
+  const wantIds = !reg && !dist && new URLSearchParams(location.search).get('ids'), mine = wantIds ? [...new Set(wantIds.split(',').filter(g => { const k = X.geo.ids.indexOf(g); return /^72\d{3}$/.test(g) && k >= 0 && k < pr(); }))].sort() : [];
   const own = mine.length >= 2 ? { id: 'custom', kind: 'custom', ids: mine, names: mine.map(g => names[X.geo.ids.indexOf(g)]),
     name: { en: T('Your region of {n} municipios', { n: mine.length }), es: T('Your region of {n} municipios', { n: mine.length }) },
     source: { en: T('municipios chosen in Build my region'), es: T('municipios chosen in Build my region') } } : null;
   if (wantIds && !own) P.notice = T('A region needs two or more municipio codes; showing San Juan.');
   if (own) $('#pArea').insertAdjacentHTML('afterbegin', `<option value="r:custom">${esc(own.name.en)}</option>`);
-  P.area = i; P.reg = reg || own || null; draw(); if (P.reg) $('#pArea').value = 'r:' + P.reg.id;
+  P.area = i; P.reg = reg || dist || own || null; draw(); if (P.reg) $('#pArea').value = (P.reg.w ? 'd:' : 'r:') + P.reg.id;
   $('#pArea').onchange = e => { P.notice = ''; const u = new URL(location.href), val = e.target.value;
     if (val === 'r:custom') { P.reg = own; draw(); window.scrollTo(0, 0); return; }
-    if (val.startsWith('r:')) { P.reg = P.regions.find(r => r.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.set('region', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
-    const k = +val; u.searchParams.delete('region'); u.searchParams.set('area', geoidOf(k)); history.replaceState(null, '', u); render(k); window.scrollTo(0, 0); };
+    if (val.startsWith('r:')) { P.reg = P.regions.find(r => r.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.delete('district'); u.searchParams.set('region', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
+    if (val.startsWith('d:')) { P.reg = P.districts.find(d => d.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.delete('region'); u.searchParams.set('district', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
+    const k = +val; u.searchParams.delete('region'); u.searchParams.delete('district'); u.searchParams.set('area', geoidOf(k)); history.replaceState(null, '', u); render(k); window.scrollTo(0, 0); };
   $('#pCsv').onclick = async () => {   // the file holds every dataset: wait for the other files
     if (!P.complete) {
       const btn = $('#pCsv'), lbl = btn.lastChild, text = lbl.textContent;

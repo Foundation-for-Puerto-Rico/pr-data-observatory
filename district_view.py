@@ -1,7 +1,7 @@
 """Public money by legislative district, for the "My legislative district" section of the Public spending page (HANDOFF decision 127, step 4).
 
-    python district_view.py           # build site/data/spending_district.json from the published files (no network)
-    python district_view.py --check   # exit 1 when the published file is not what the published files give
+    python district_view.py           # build site/data/spending_district.json and site/data/geo/districts.json from the published files (no network)
+    python district_view.py --check   # exit 1 when a published file is not what the published files give
 
 Reads only files the observatory already publishes, so it adds no source:
 - spending_municipio.json (municipio_view.py): each municipio's capital plan (planned), disaster recovery subawards and FEMA Public Assistance
@@ -14,6 +14,10 @@ districts gives each district the share of its 2020 Census residents who live th
 (a project sits in one barrio). The file keeps, for each district and measure, the part from whole municipios ("exact") beside the total, so the page
 can say how much of each figure is estimated. The four measures are never added together: they are different stages (planned, obligated) over
 different years.
+
+It also writes site/data/geo/districts.json (decision 127, step 4, part 2): for each of the 48 districts, its municipios and the share of each municipio's
+2020 Census residents who live in it (1 for a whole municipio). The area profile (profile.html?district=rd-27, js/profile_region.js) adds up every dataset
+of the observatory with these weights: exact for a district of whole municipios, an estimate where a municipio is split.
 """
 
 import json
@@ -24,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 D = ROOT / "site" / "data"
 OUT = D / "spending_district.json"
+WEIGHTS = D / "geo" / "districts.json"
 MEASURES = ["plan", "cdbgdr", "fema", "fed"]
 
 
@@ -98,13 +103,53 @@ def build(check=False):
     return doc
 
 
+def weights(check=False):
+    """The 48 districts with their municipios and weights, for the area profile."""
+    ld = load("legislative_districts.geojson")
+    pieces = defaultdict(dict)
+    for n, x in ld["districts"].items():
+        for g, _name, p, _hu, _share in x["m"]:
+            pieces[str(g)][int(n)] = p
+    residents = {g: sum(v.values()) for g, v in pieces.items()}
+
+    def part(of):
+        rows = sorted((g, sum(p for k, p in v.items() if of(k))) for g, v in pieces.items())
+        rows = [(g, p) for g, p in rows if p]
+        return [g for g, _ in rows], [round(p / residents[g], 6) for g, p in rows], sum(p for _, p in rows)
+
+    out = []
+    for x in ld["senate"]:
+        k = x["n"]
+        ids, w, p = part(lambda d, k=k: (d + 4) // 5 == k)
+        out.append({"id": f"sd-{k}", "kind": "senate", "n": k, "name": {"en": f"Senatorial district {x['roman']} ({x['name']})", "es": f"Distrito senatorial {x['roman']} ({x['name']})"},
+                    "ids": ids, "w": w, "pop": p})
+    for k in range(1, 41):
+        ids, w, p = part(lambda d, k=k: d == k)
+        out.append({"id": f"rd-{k}", "kind": "house", "n": k, "senate": (k + 4) // 5, "name": {"en": f"Representative district {k}", "es": f"Distrito representativo {k}"},
+                    "ids": ids, "w": w, "pop": p})
+    for g in residents:   # every resident of a municipio is in exactly one district of each chamber
+        for kind in ("senate", "house"):
+            assert abs(sum(d["w"][d["ids"].index(g)] for d in out if d["kind"] == kind and g in d["ids"]) - 1) < 0.002, (g, kind)
+    doc = {"version": 1, "built": ld["built"], "plan_of": ld["notes"]["plan"], "residents_year": 2020, "districts": out}
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    if check:
+        same = WEIGHTS.exists() and json.loads(WEIGHTS.read_text(encoding="utf-8")) == json.loads(text)
+        print(f"  geo/districts.json {'is current' if same else 'differs: run python district_view.py'}")
+        return same
+    WEIGHTS.write_text(text, encoding="utf-8", newline="\n")
+    print(f"  wrote geo/districts.json: {len(out)} districts, {WEIGHTS.stat().st_size / 1e3:.1f} KB")
+    return doc
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if "--check" in argv:
-        sys.exit(0 if build(check=True) else 1)
+        a, b = build(check=True), weights(check=True)
+        sys.exit(0 if a and b else 1)
     build()
+    weights()
 
 
 if __name__ == "__main__":

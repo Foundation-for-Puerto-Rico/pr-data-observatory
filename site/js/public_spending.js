@@ -221,7 +221,7 @@
   // ── Section 10: My legislative district (public_spending_district.js and its Spanish module 'district', when the section comes near or the address has pd=; decision 127) ──
   function startDist() {
     const el = $('#district'); if (!el) return;
-    const go = () => { const s = doc.createElement('script'); s.src = 'js/public_spending_district.js?v=1'; s.onload = () => PSDist.start({ $, T, esc, big, pct, loc, fetchJson, pd: S.pd, pick: (v) => { S.pd = v; save(); } }); doc.body.appendChild(s); };
+    const go = () => { const s = doc.createElement('script'); s.src = 'js/public_spending_district.js?v=2'; s.onload = () => PSDist.start({ $, T, esc, big, pct, loc, fetchJson, pd: S.pd, pick: (v) => { S.pd = v; save(); } }); doc.body.appendChild(s); };
     const io = new IntersectionObserver((e) => { if (S.pd || e[0].isIntersecting) { io.disconnect(); I18N.load('district').then(go, go); } }, { rootMargin: '300px' }); io.observe(el);
   }
   // ── Section 8: FEMA Public Assistance by stage and age (public_spending_fema.js), once the module and the municipio outlines are here ──

@@ -83,7 +83,8 @@
     h += `<h4>${esc(kind === 'h' ? T('Representative of the district') : T('Senators of the district'))}</h4>`;
     h += r.who.length ? `<ul class="ps-p">${r.who.map(([n, url, mail]) => `<li>${esc(n)} · <a href="${esc(url)}" target="_blank" rel="noopener">${esc(T('Official page'))}</a>${mail ? ` · <a href="mailto:${esc(mail)}">${esc(mail)}</a>` : ''}</li>`).join('')}</ul>` : `<p class="ps-small">${esc(T("Not listed on the chamber's website"))}</p>`;
     h += `<p class="ps-small">${esc(T('Also elected by all of Puerto Rico: {h} representatives and {s} senators at large (por acumulación).', { h: D.at_large.h, s: D.at_large.s }))}</p>`;
-    h += `<p class="ps-p"><a href="index.html#l=districts&rg=${kind === 'h' ? 'rd' : 'sd'}-${r.n}">${esc(T('See the district on the map'))}</a></p>`;
+    const id = `${kind === 'h' ? 'rd' : 'sd'}-${r.n}`;
+    h += `<p class="ps-p"><a href="index.html#l=districts&rg=${id}">${esc(T('See the district on the map'))}</a> · <a href="profile.html?district=${id}">${esc(T('Every dataset for the district'))}</a></p>`;
     return h;
   }
 

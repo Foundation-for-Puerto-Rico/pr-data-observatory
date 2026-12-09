@@ -45,6 +45,8 @@ The **Region** menu of the Layers tab (Reference, 2D and 3D; `core/regionfilter.
 - 2026-12-09: 3,285,874 residents; representative districts from 80,278 to 85,735 residents; senatorial districts from 403,309 (II Bayamón) to 421,536 (IV Mayagüez-Aguadilla); 29 municipios and 84 barrios split between representative districts; 53 representatives (40 by district, 13 at large) and 28 senators (16 by district, 12 at large) on the chambers' pages.
 - Differences on 2026-12-09: the House's page names Salinas for district 27, but no Salinas resident lives in it (Salinas is in district 30); a representative at large and a senator of district VII have no valid official e-mail on their chamber's page (none listed, and one at a misspelled domain), so none is shown for them.
 
-## Next
+## Public money and every dataset by district (decision 127, step 4)
 
-Public money by district on the Public spending page, and Explore's datasets added up by district, follow (decision 127, step 4).
+- **Public money:** section 10 of the Public spending page, My legislative district (`public-spending.html#pd=rd-27`; `docs/spending.md`).
+- **Every dataset:** the area profile of a district (`profile.html?district=rd-27`; `docs/regions.md`), with the datasets added up from its municipios, each split municipio counted by its share of residents in the district.
+- The layer's pop-up and the card under its picker link to both.
