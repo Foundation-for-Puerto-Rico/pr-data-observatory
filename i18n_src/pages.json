@@ -1146,6 +1146,34 @@
         }
       }
     },
+    "birds": {
+      "file": "birds.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "birds",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "birds_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [

@@ -67,6 +67,7 @@ CONTRACT = {
     "ssi_gap.json": {"ssa_oact_ssi_pr": "ssa_oact_ssi_pr", "crs_in11793": "crs_in11793", "ssa_cola": "ssa_cola", "acs5": "acs5"},
     "substance_use.json": {"cdc_vsrr_overdose": "cdc_vsrr_overdose", "cdc_brfss": "cdc_brfss", "cdc_cdi": "cdc_cdi", "census_pep": "census_pep"},
     "air_travel.json": {"bts_t100_segment": "bts_t100_segment"},
+    "birds.json": {"gbif_ebird": "gbif_ebird", "gbif": "gbif", "usfws_ecos": "usfws_ecos"},
     "air_routes.json": {"bts_t100_segment": "bts_t100_segment"},
     "air_airports.json": {"bts_t100_segment": "bts_t100_segment"},
     "cancer_types.json": {"nci_scp": "nci_scp"},
