@@ -18,7 +18,7 @@ const Facilities = (() => {
         st.lineRenderer = st.lineRenderer || window.L.canvas({ pane: 'facLines' });
         const low = L0.line && L0.line.under;
         st.layers[k] = window.L.geoJSON(d, { attribution: T(L0.attribution), filter: (f) => F.areaKeep(k, f.properties, d),   // one earthquake of the shaking layer (area.events); every feature of the others
-          style: (f) => f.geometry.type === 'Point' ? {} : L0.area ? { renderer: st.renderer, pane: 'facilities', color: '#ffffff', weight: .4, opacity: .8, fillColor: F.areaSpec(k).colors[F.areaClass(k, f.properties[F.areaSpec(k).prop])] || '#e0e0e0', fillOpacity: .72, bubblingMouseEvents: false }   // areas (L0.area: the FCC's broadband hexagons), filled by class
+          style: (f) => f.geometry.type === 'Point' ? {} : L0.area ? { renderer: st.renderer, pane: 'facilities', color: L0.area.outline || '#ffffff', weight: L0.area.outline ? 1.2 : .4, opacity: L0.area.outline ? .9 : .8, fillColor: F.areaSpec(k).colors[F.areaClass(k, f.properties[F.areaSpec(k).prop])] || '#e0e0e0', fillOpacity: L0.area.fill || .72, bubblingMouseEvents: false }   // areas (L0.area: the FCC's broadband hexagons), filled by class
             : (ls => ({ renderer: low ? st.lineRenderer : st.renderer, pane: low ? 'facLines' : 'facilities', color: ls.color, weight: ls.weight, opacity: ls.opacity, dashArray: ls.dash ? ls.dash.join(' ') : null, bubblingMouseEvents: false }))(F.lineStyle(k, f.properties)),   // lines only (L0.line: FPR's traced routes, público routes, simulated connections); GeoJSON restyles every layer with it, the points too
           pointToLayer: (f, ll) => { if (!L0.sized) return window.L.circleMarker(ll, { renderer: st.renderer, pane: 'facilities', radius: 5, weight: 1.2, color: '#fff', fillColor: L0.color, fillOpacity: .95, bubblingMouseEvents: false });
             const z = F.sizedStyle(k, f.properties);   // power plants: area by MW, color by technology, a planned plant hollow and dashed (the file is sorted largest first, so small circles are drawn on top)
@@ -30,9 +30,28 @@ const Facilities = (() => {
     const on = sw(k).checked; if (on) st.layers[k].addTo(map);
     F.noteEl(k, document).hidden = !on;
     if (k === 'commute') cmRender();
+    if (k === 'districts') distShow(F.DIST.pick, false);
     if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, st.docs[k]).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]); });   // the latest USGS readings, each time the layer is switched on (at most every 10 minutes); the legend stays
   }
-  function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; if (k === 'commute') cmRender(); }
+  function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; if (k === 'commute') cmRender(); if (k === 'districts') distShow(F.DIST.pick, false); }
+
+  // ── Legislative districts (decision 127): the district picked under the layer (core/facilities.js distPicker) alone, with a light veil over the rest of the
+  // island and the map framed on it; the veil takes no click, so every district still opens its pop-up. Its card (figures, barrios, legislators) is under the picker.
+  let dVeil = null;
+  function distShow(v, fit) {
+    F.DIST.pick = v || ''; const d = st.docs.districts;
+    if (dVeil) { map.removeLayer(dVeil); dVeil = null; }
+    if (!d) return;
+    const card = document.querySelector('[data-district-card]'); if (card) card.innerHTML = F.distCard(d, F.DIST.pick);
+    const parts = F.distParts(d, F.DIST.pick); if (!parts || !sw('districts').checked) return;
+    if (!map.getPane('distveil')) { const p = map.createPane('distveil'); p.style.zIndex = 396; p.style.pointerEvents = 'none'; }
+    const renderer = window.L.svg({ pane: 'distveil' }), fc = (features) => ({ type: 'FeatureCollection', features });
+    const veil = window.L.geoJSON(fc(parts.outside), { pane: 'distveil', renderer, interactive: false, style: { stroke: false, fillColor: '#ffffff', fillOpacity: .6 } });
+    const line = window.L.geoJSON(fc(parts.inside), { pane: 'distveil', renderer, interactive: false, style: { color: '#1d2433', weight: 3, opacity: .95, fill: false } });
+    dVeil = window.L.layerGroup([veil, line]).addTo(map);
+    if (fit !== false) map.fitBounds(line.getBounds().pad(.08));
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (t && t.matches && t.matches('[data-district-pick]')) distShow(t.value); });
 
   // ── Workers on the roads (commute_roads.py, decision 123): pick a municipio to see the roads its residents take to work (home) or its workers come in by
   // (work), drawn instead of the island's lines; its file loads on the first pick. The tool sits under the layer and in the Analysis tab (#ecCommute).

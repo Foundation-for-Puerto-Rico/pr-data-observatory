@@ -38,6 +38,9 @@
     { id: 'economy', en: 'Economy', es: 'Economía', icon: 'work', rows: [
       { id: 'lyOz', domain: 'economy', also: ['communities', 'public-money'], key: 'oz', en: 'Opportunity Zones 2.0', es: 'Zonas de Oportunidad 2.0', src: { en: 'US Treasury', es: 'Tesoro de EE. UU.' }, views: B },
     ] },
+    { id: 'public-money', en: 'Public money', es: 'Dinero público', icon: 'account_balance', rows: [   // decision 127: who decides the budget, by district
+      { id: 'lyDistricts', domain: 'public-money', also: ['communities'], key: 'districts', en: 'Legislative districts', es: 'Distritos legislativos', src: { en: 'Census, House, Senate', es: 'Censo, Cámara, Senado' }, views: B },
+    ] },
     { id: 'housing', en: 'Housing', es: 'Vivienda', icon: 'home_work', rows: [
       { id: 'lyPubHousing', domain: 'housing', also: ['communities'], key: 'pubhousing', en: 'Public housing developments', es: 'Residenciales públicos', src: 'HUD', views: B },
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },

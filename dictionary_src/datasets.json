@@ -7487,6 +7487,39 @@
    "tier": "small",
    "published": "2026-12",
    "note": "Section 7 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Endorsed lodging: the Puerto Rico Tourism Company's room inventory as FPR's model keeps it (name, kind, municipio, rooms). Non-endorsed lodging: FPR's own list of hotels and inns outside that inventory (visitor_lodging_non_endorsed.csv: name and municipio; the room counts of that list in the model are placeholders and are not published). No address, no point, no rate. Short-term rentals are in neither list."
+  },
+  {
+   "id": "legislative_districts",
+   "file": "legislative_districts.geojson",
+   "title": {
+    "en": "Legislative districts of Puerto Rico, with their legislators, municipios, barrios and residents (map layer)",
+    "es": "Distritos legislativos de Puerto Rico, con sus legisladores, municipios, barrios y residentes (capa del mapa)"
+   },
+   "geography": {
+    "level": "legislative district",
+    "key": "n (representative district, 1 to 40); s (senatorial district, 1 to 8)"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2022,
+    "last": 2026
+   },
+   "tier": "medium",
+   "domains": [
+    "public-money",
+    "communities"
+   ],
+   "sources": [
+    "census_tiger_sld",
+    "census_tiger",
+    "camara_pr",
+    "senado_pr"
+   ],
+   "licence_class": "unstated",
+   "cadence": "irregular",
+   "published": "2026-12",
+   "review": [],
+   "note": "The map's Legislative districts layer, 2D and 3D (legislative_districts.py; HANDOFF decision 127). The 40 representative districts of the 2022 plan, each with its senatorial district, 2020 Census residents and housing units, municipios and barrios, and the legislators as the House and the Senate list them on their websites (official e-mail and telephone; party not kept)."
   }
  ]
 }
