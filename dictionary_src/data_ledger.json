@@ -257,10 +257,10 @@
   "catalog.json": {
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 384,
+   "versions": 385,
    "kind": "documentation",
-   "hash": "j93593fdfcc57d593",
-   "bytes": 34405,
+   "hash": "jbd378425180e5181",
+   "bytes": 34454,
    "records": null,
    "fields": null,
    "values": null,
@@ -270,10 +270,10 @@
   "catalog_domains.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 36,
+   "versions": 37,
    "kind": "documentation",
-   "hash": "jdab4f6cbefb518f4",
-   "bytes": 32956,
+   "hash": "je6b56ea41f519608",
+   "bytes": 32984,
    "records": null,
    "fields": null,
    "values": null,
@@ -296,15 +296,15 @@
   "catalog_index.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 125,
+   "versions": 126,
    "kind": "documentation",
-   "hash": "jee269104b6d67bad",
-   "bytes": 308159,
+   "hash": "j5d30f9b317626c07",
+   "bytes": 308426,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1241
+   "items": 1242
   },
   "catalog_views.json": {
    "first_published": "2026-11-05",
@@ -540,15 +540,15 @@
   "dictionary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 285,
+   "versions": 286,
    "kind": "documentation",
-   "hash": "jb4f7a6696bb63385",
-   "bytes": 6050654,
+   "hash": "jba02cd16753c7301",
+   "bytes": 6053580,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1241
+   "items": 1242
   },
   "dictionary_detail_communities.json": {
    "first_published": "2026-11-04",
@@ -787,15 +787,15 @@
   "dictionary_detail_public-money.json": {
    "first_published": "2026-11-04",
    "last_updated": "2026-12-09",
-   "versions": 20,
+   "versions": 21,
    "kind": "documentation",
-   "hash": "jaf207cb5ee89350f",
-   "bytes": 236966,
+   "hash": "je727fe0a4ff5844e",
+   "bytes": 238639,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 54
+   "items": 55
   },
   "dictionary_detail_public-money_es.json": {
    "first_published": "2026-11-04",
@@ -839,15 +839,15 @@
   "dictionary_list.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 217,
+   "versions": 218,
    "kind": "documentation",
-   "hash": "jd131f4d1e5a39db5",
-   "bytes": 2096251,
+   "hash": "j290da961fef66c5e",
+   "bytes": 2097351,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1241
+   "items": 1242
   },
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
@@ -865,9 +865,9 @@
   "dictionary_summary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 153,
+   "versions": 154,
    "kind": "documentation",
-   "hash": "jcc5fbbb16c8b603a",
+   "hash": "j3da3b3f30c90743d",
    "bytes": 84,
    "records": null,
    "fields": null,
@@ -878,10 +878,10 @@
   "dictionary_words.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 63,
+   "versions": 64,
    "kind": "documentation",
-   "hash": "j6ee46a2c186dd8ab",
-   "bytes": 1398361,
+   "hash": "j01e6a81f6896101b",
+   "bytes": 1398940,
    "records": null,
    "fields": null,
    "values": null,
@@ -2226,6 +2226,18 @@
    "values": 624,
    "vertices": null
   },
+  "spending_district.json": {
+   "first_published": "2026-12-09",
+   "last_updated": "2026-12-09",
+   "versions": 1,
+   "kind": "data",
+   "hash": "jc704e58ab54a5706",
+   "bytes": 23485,
+   "records": 48,
+   "fields": 20,
+   "values": 480,
+   "vertices": null
+  },
   "spending_federal.json": {
    "first_published": "2026-11-05",
    "last_updated": "2026-11-18",
@@ -3228,12 +3240,12 @@
   },
   {
    "date": "2026-12-09",
-   "files": 226,
-   "bytes": 158614613,
-   "records": 9030870,
-   "fields": 2835,
-   "values": 13342394,
-   "items": 1241
+   "files": 227,
+   "bytes": 158644720,
+   "records": 9030918,
+   "fields": 2855,
+   "values": 13342874,
+   "items": 1242
   }
  ]
 }

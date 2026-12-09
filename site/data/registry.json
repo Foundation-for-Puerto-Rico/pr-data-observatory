@@ -1,7 +1,7 @@
 {
  "built": "2026-12-09",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 158614613,
+ "total_bytes": 158644720,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,15 +11,15 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 226,
-  "bytes": 158614613,
-  "records": 9030870,
-  "fields": 2835,
-  "values": 13342394,
-  "items": 1241,
+  "files": 227,
+  "bytes": 158644720,
+  "records": 9030918,
+  "fields": 2855,
+  "values": 13342874,
+  "items": 1242,
   "vertices": 4474188,
-  "counted_files": 185,
-  "documenting_items": 920,
+  "counted_files": 186,
+  "documenting_items": 921,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-09"
  },
@@ -494,12 +494,12 @@
   },
   {
    "date": "2026-12-09",
-   "files": 226,
-   "bytes": 158614613,
-   "records": 9030870,
-   "fields": 2835,
-   "values": 13342394,
-   "items": 1241
+   "files": 227,
+   "bytes": 158644720,
+   "records": 9030918,
+   "fields": 2855,
+   "values": 13342874,
+   "items": 1242
   }
  ],
  "domain_names": {
@@ -1444,8 +1444,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 34405,
-   "gzip_bytes": 10328,
+   "bytes": 34454,
+   "gzip_bytes": 10334,
    "loaded_by": [
     {
      "route": "map",
@@ -1480,7 +1480,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-09",
-   "versions": 384,
+   "versions": 385,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1504,8 +1504,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 32956,
-   "gzip_bytes": 8183,
+   "bytes": 32984,
+   "gzip_bytes": 8188,
    "loaded_by": [
     {
      "route": "profile",
@@ -1528,7 +1528,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 36,
+   "versions": 37,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1568,8 +1568,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 308159,
-   "gzip_bytes": 52051,
+   "bytes": 308426,
+   "gzip_bytes": 52080,
    "loaded_by": [
     {
      "route": "data",
@@ -1585,7 +1585,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1241,
+   "items": 1242,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1593,7 +1593,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 125,
+   "versions": 126,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2341,8 +2341,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6050654,
-   "gzip_bytes": 1318151,
+   "bytes": 6053580,
+   "gzip_bytes": 1318716,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2353,7 +2353,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-09",
-   "items": 1241,
+   "items": 1242,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2361,7 +2361,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 285,
+   "versions": 286,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2893,8 +2893,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 236966,
-   "gzip_bytes": 38589,
+   "bytes": 238639,
+   "gzip_bytes": 38942,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -2904,7 +2904,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 54,
+   "items": 55,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2912,7 +2912,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-09",
-   "versions": 20,
+   "versions": 21,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3009,8 +3009,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2096251,
-   "gzip_bytes": 471143,
+   "bytes": 2097351,
+   "gzip_bytes": 471316,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3026,7 +3026,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-09",
-   "items": 1241,
+   "items": 1242,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3034,7 +3034,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-09",
-   "versions": 217,
+   "versions": 218,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3097,7 +3097,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-09",
-   "versions": 153,
+   "versions": 154,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3107,8 +3107,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1398361,
-   "gzip_bytes": 369639,
+   "bytes": 1398940,
+   "gzip_bytes": 369811,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3131,7 +3131,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-09",
-   "versions": 63,
+   "versions": 64,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7782,6 +7782,68 @@
        "es": "Subadjudicaciones de subvenciones federales de recuperación por desastres por municipio; en revisión de Cumplimiento."
       }
      }
+    ]
+   }
+  },
+  {
+   "file": "spending_district.json",
+   "title": "Public money by legislative district: capital plan, disaster recovery subawards, FEMA Public Assistance and federal awards in each district's municipios, with its legislators",
+   "bytes": 23485,
+   "gzip_bytes": 8746,
+   "loaded_by": [],
+   "title_es": "Dinero público por distrito legislativo: plan de mejoras capitales, subadjudicaciones de recuperación, Asistencia Pública de FEMA y adjudicaciones federales en los municipios de cada distrito, con sus legisladores",
+   "domains": [
+    "public-money",
+    "communities"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "polygon",
+   "time": "snapshot",
+   "built": "2026-12-09",
+   "kind": "data",
+   "records": 48,
+   "fields": 20,
+   "values": 480,
+   "vertices": null,
+   "first_published": "2026-12-09",
+   "last_updated": "2026-12-09",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "open",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "usaspending",
+      "en": "USAspending.gov",
+      "es": "USAspending.gov"
+     },
+     {
+      "id": "camara_pr",
+      "en": "Cámara de Representantes de Puerto Rico — list of representatives",
+      "es": "Cámara de Representantes de Puerto Rico — list of representatives"
+     },
+     {
+      "id": "senado_pr",
+      "en": "Senado de Puerto Rico — list of senators",
+      "es": "Senado de Puerto Rico — list of senators"
+     }
+    ],
+    "open": [
+     {
+      "type": "compliance",
+      "summary": {
+       "en": "Public money by legislative district for the My legislative district view; Compliance review of federal grant content open.",
+       "es": "Dinero público por distrito legislativo para la vista Mi distrito legislativo; revisión de Cumplimiento del contenido de subvenciones federales abierta."
+      }
+     }
+    ],
+    "cleared": "2026-12-09",
+    "cleared_types": [
+     "pii"
     ]
    }
   },
