@@ -359,7 +359,7 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   designations, so the check of `docs/health.md` against HRSA's totals needs redoing at the refresh. (3) HRSA's count changed since the map read it
   (permanent sites 120 to 119, vans 35 to 33); the site facts use municipios whose counts did not change. (4) SAMHSA's site now refuses scripts, so the
   4 treatment facility series are not checked yet and Health is not finished; moving them to a source a script can read is its own change.
-- **Education, under way 2026-12-07** (27 series: 25 with facts, 2 waiting; 50 facts, 626 in all). The ACS 2020-2024 and 2018-2022 (B15002). NCES's
+- **Education, finished 2026-12-08** (27 series, all with facts; 56 facts, 857 in all). The ACS 2020-2024 and 2018-2022 (B15002). NCES's
   own files rather than the Urban Institute's copy: IPEDS completions, directory and fall enrollment (2022-23 and 2023-24); the Common Core of Data
   school directory, membership and staff files for 2024-25 (and the directories of 2022-23 and 2023-24 for closures), placed by NCES's EDGE school
   locations. The Office for Civil Rights' own CRDC files for 2017-18 and 2021-22, read table by table from the ZIP. USAC's E-Rate entity list. All
@@ -367,7 +367,12 @@ budget tables, the layers of places) get facts as their topic's pull request fin
   read still serves the first release of 2023-24, one award short of the revision (Bayamón). `degrees.py` asks the new folder first; the correction
   is in the corrections list. (2) One school in the CRDC 2021-22 file is not in the Common Core of Data directory, and `school_conditions.py` left it
   out of Puerto Rico's figures as well as the municipios'; it now counts in Puerto Rico's (schools with a nurse 96.2% to 96.1%). The two test-score
-  series wait: the Department of Education's site refuses scripts and no other copy from the Department was found. The CRDC ZIP for 2021-22 has no
+  series: the US Department of Education's site still refuses scripts, but Puerto Rico's Department of Education, which gives the test, has its
+  school results for 2016-17 ("Resultados de pruebas META-PR para cada escuela 2016-17", public domain) on the Instituto de Estadísticas' open data site. Every one of the 1,272 schools in
+  the EDFacts file matches by its state school code (the CCD's `seasch`), and each school's reading share falls inside the range EDFacts gives it.
+  Pooled by the students EDFacts says were tested, they give Puerto Rico 48.8% in Spanish and 32.7% in math, the map's figures; municipios differ by
+  1 point or less in Spanish and 2 or less in math, because the map uses the middle of a small school's range. The facts (Puerto Rico, San Juan and
+  Ponce) allow 0.5 points. The CRDC ZIP for 2021-22 has no
   chronic absence table, so the facts check 2017-18, whose ZIP carries one.
 - **Environment, finished 2026-12-08** (35 series: 6 with facts, 29 with no published figure; 14 facts, 640 in all). EPA's TRI basic
   data file for 2024, its Facility Registry Service (current National Priorities List sites) and its LMOP landfill list, counted by the county each
