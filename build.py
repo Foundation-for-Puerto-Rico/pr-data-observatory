@@ -66,6 +66,7 @@ import cdbg_dr
 import federal_outlays
 import fema_pa_stage
 import municipio_view
+import district_view
 import cdbg_regular
 import medicare_series
 import care_series
@@ -836,6 +837,7 @@ def main():
     cdbg_dr.main(["--refresh"] if args.refresh else [])
     fema_pa_stage.main(["--refresh"] if args.refresh else [])
     municipio_view.main([])   # My municipio: one row per municipio from the files above and economy_series.json (spending_municipio.json, decision 109)   # FEMA Public Assistance by stage and age (OpenFEMA; spending_fema_pa.json, decision 109)   # disaster recovery grant subawards by municipio (USAspending; spending_cdbgdr.json, decision 89)
+    district_view.main([])   # My legislative district: the My municipio figures apportioned to the 40 representative and 8 senatorial districts (spending_district.json, decision 127)
     cdbg_regular.main(["--refresh"] if args.refresh else [])   # HUD's yearly CDBG by municipio: entitlement grants and state program subawards (USAspending; spending_cdbg.json, decision 100)
     public_money_need.main([])   # FEMA money of 2017-2025, HUD CDBG money and two measures of need by municipio (reads economy, housing, environment and hazard series and the two CDBG files; public_money_need.json is the Knowledge Area page's file)
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)

@@ -66,7 +66,7 @@
       "title": { "en": "Budget and public spending", "es": "Presupuesto y gasto público" },
       "kind": "analysis", "domains": ["public-money"], "audience": "public", "updated": "2026-11", "cite": "#sources",
       "summary": { "en": "The Government of Puerto Rico's budget by function, agency and fund: what was approved, proposed and spent, with federal money in Puerto Rico by function.", "es": "El presupuesto del Gobierno de Puerto Rico por función, agencia y fondo: lo aprobado, lo propuesto y lo gastado, con el dinero federal en Puerto Rico por función." },
-      "datasets": ["spending_state", "spending_federal", "spending_outlays", "spending_pica", "spending_cdbgdr", "spending_fema_pa", "spending_municipio"], "related": ["moneycycle", "publicmoney", "unusedfunds"], "reviewer": ["leadership"]
+      "datasets": ["spending_state", "spending_federal", "spending_outlays", "spending_pica", "spending_cdbgdr", "spending_fema_pa", "spending_municipio", "spending_district"], "related": ["moneycycle", "publicmoney", "unusedfunds"], "reviewer": ["leadership"]
     },
     {
       "id": "unusedfunds", "label": { "en": "Balances, reductions and findings", "es": "Saldos, reducciones y hallazgos" }, "icon": "hourglass_bottom", "page": "unused-funds.html", "status": "published", "review": true, "ai": true,

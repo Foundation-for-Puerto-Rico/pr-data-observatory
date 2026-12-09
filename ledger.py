@@ -438,6 +438,16 @@ def a_spending_municipio(name, doc, t):
     rows([{k: v for k, v in m.items() if k not in ("plan_top",)} for m in doc.get("municipios") or []], t, "municipios")
 
 
+def a_spending_district(name, doc, t):
+    """Public money by legislative district (spending_district.json, district_view.py): one record for each representative district and each senatorial
+    district, whose fields are its residents and, for each measure, its total and the part from municipios wholly inside it. The municipios of each
+    district, its legislators, the years and the island totals are metadata."""
+    ms = doc.get("measures") or []
+    for part in ("house", "senate"):
+        rows([{"n": r["n"], "pop": r["pop"], **{f"v.{k}": r["v"][i] for i, k in enumerate(ms)}, **{f"exact.{k}": r["exact"][i] for i, k in enumerate(ms)}}
+              for r in doc.get(part) or []], t, part)
+
+
 def a_spending_cdbgdr(name, doc, t):
     """Disaster recovery subawards by municipio (spending_cdbgdr.json, cdbg_dr.py): one record for each municipio, whose fields are its dollars in each
     federal fiscal year and its population. The grant numbers, the unplaced subawards and the totals are metadata."""
@@ -593,7 +603,7 @@ SPECIAL = {"places.json": a_places, "ssi_gap.json": lambda n, d, t: rows([dict(z
            "wcrp_social.json": a_wcrp_social, "wcrp_rvi_inputs.json": a_columns, "exposure_municipio.json": a_columns, "exposure_barrio.json": a_columns,
            "exposure_tract.json": a_columns, "route_compare.json": a_route_compare, "gii_profile.json": a_gii_profile,
            "gii_changes.json": a_gii_changes, "women_labor.json": a_women_labor, "geo/regions.json": a_regions,
-           "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
+           "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_district.json": a_spending_district, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 
 

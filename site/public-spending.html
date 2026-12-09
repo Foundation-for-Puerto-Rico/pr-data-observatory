@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,arrow_back,bar_chart,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,location_city,luggage,map,medication,menu_book,monitor_heart,payments,pie_chart,price_change,rocket_launch,route,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=69">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/public_spending.css?v=16">
+<link rel="stylesheet" href="css/public_spending.css?v=17">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=75" data-page="publicspending"></script>
@@ -36,7 +36,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="publicspending"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#budget">The budget</a><a href="#gap">Approved and spent</a><a href="#funds">Where the money comes from</a><a href="#concepts">What it pays for</a><a href="#capital">Capital projects</a><a href="#federal">Federal money</a><a href="#sector">By sector</a><a href="#recovery">Disaster recovery</a><a href="#fema">FEMA projects</a><a href="#municipio">My municipio</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#budget">The budget</a><a href="#gap">Approved and spent</a><a href="#funds">Where the money comes from</a><a href="#concepts">What it pays for</a><a href="#capital">Capital projects</a><a href="#federal">Federal money</a><a href="#sector">By sector</a><a href="#recovery">Disaster recovery</a><a href="#fema">FEMA projects</a><a href="#municipio">My municipio</a><a href="#district">My district</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -220,6 +220,11 @@
     <p class="ps-small">Why one municipio shows far more recovery money than another: besides the damage, FEMA Public Assistance is obligated project by project, for the projects an applicant requests and documents; and the large federal recovery grants to Commonwealth agencies are recorded in San Juan, where the agency is. Only what is passed on by subaward is placed where the work is reported.</p>
   </section>
 
+  <section class="block" id="district">
+    <h2><span class="ms-icon" aria-hidden="true">account_balance</span>10 · My legislative district</h2>
+    <div id="psDist"></div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>The data sheets.</b> The Office of Management and Budget (OGP) publishes one data sheet (sábana) for each approved and each proposed budget, with one line for each agency, fund, program, concept and object of expense. A newer sheet repeats earlier years; each fiscal year and stage on this page comes from the newest sheet whose lines add up to its own total, so every figure equals OGP's published total. A draft marked confidential that is posted on the budget site is not used.</div>
@@ -250,7 +255,7 @@
 <script src="js/core/knowledge.js?v=48"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
-<script src="js/public_spending.js?v=28"></script>
+<script src="js/public_spending.js?v=29"></script>
 <script src="js/chatboot.js?v=80"></script>
 </body>
 </html>

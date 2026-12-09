@@ -6217,6 +6217,61 @@
    ]
   },
   {
+   "id": "spending_district",
+   "file": "spending_district.json",
+   "title": {
+    "en": "Public money by legislative district: capital plan, disaster recovery subawards, FEMA Public Assistance and federal awards in each district's municipios, with its legislators",
+    "es": "Dinero público por distrito legislativo: plan de mejoras capitales, subadjudicaciones de recuperación, Asistencia Pública de FEMA y adjudicaciones federales en los municipios de cada distrito, con sus legisladores"
+   },
+   "domains": [
+    "public-money",
+    "communities"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "house[].n (representative district, 1 to 40); senate[].n (senatorial district, 1 to 8)"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usaspending",
+    "openfema",
+    "census_tiger_sld",
+    "camara_pr",
+    "senado_pr"
+   ],
+   "licence_class": "unstated",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "house",
+      "senate"
+     ],
+     "note": "Federal grant content by place, apportioned from spending_municipio.json, whose Compliance review of federal grant content (decision 21) is open; this file follows that review.",
+     "summary": {
+      "en": "Public money by legislative district for the My legislative district view; Compliance review of federal grant content open.",
+      "es": "Dinero público por distrito legislativo para la vista Mi distrito legislativo; revisión de Cumplimiento del contenido de subvenciones federales abierta."
+     }
+    },
+    {
+     "type": "pii",
+     "status": "cleared",
+     "fields": [
+      "email"
+     ],
+     "note": "Cleared on 2026-12-09 with legislative_districts.geojson, which this file repeats: the official office e-mail of each representative and senator as the House and the Senate publish it, so residents can reach the legislators of their district. No other contact, no party.",
+     "date": "2026-12-09"
+    }
+   ],
+   "note": "Public spending, decision 127 step 4 (district_view.py). Built only from spending_municipio.json and legislative_districts.geojson: each municipio's money goes to the districts that hold it, in proportion to its 2020 Census residents in each; the part from municipios wholly inside a district is kept beside each total. Never adds the four measures."
+  },
+  {
    "id": "spending_cdbg",
    "file": "spending_cdbg.json",
    "title": {
