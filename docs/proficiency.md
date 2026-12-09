@@ -20,13 +20,14 @@ The band is the island's figure from the bottom and the top of every range small
 The Urban Institute's Education Data Portal (ODC-By 1.0), which republishes the US Department of Education's EDFacts assessment files: `schools/edfacts/assessments/{year}/grade-99`, Puerto Rico, all-students row.
 
 - **The portal's year is the school year that starts in it.** Its 2018 file has 836 schools, the count after the 2018 closures; its 2017 file has 1,090. So 2018 is 2018-19 (tested in spring 2019).
-- **Nothing newer is readable by a script, by school** (checked 2026-11-18): the portal has no Puerto Rico rows after 2018 (2019-20 was not tested); ED Data Express answers a script with an empty page; the Department of Education's school profile (perfilescolar.dde.pr) is a Power BI report; the Instituto de Estadísticas publishes the island's 2018-19 figures only.
+- **Nothing newer is readable by a script, by school** (checked 2026-11-18): the portal has no Puerto Rico rows after 2018 (2019-20 was not tested); ED Data Express answers a script with an empty page; the Department of Education's school profile (perfilescolar.dde.pr) is a Power BI report; the Instituto de Estadísticas publishes the island's 2018-19 figures, and its open data site has the Department's school results for 2016-17 only (section 3).
 
 ## 3. Method
 
 - Each school is placed in a municipio by its NCES id in the Common Core of Data directory of the same year. Every school placed, every year.
 - A municipio's share is pooled: the sum over its schools of (share proficient × students tested) over the students tested.
 - To protect students, a small school's share comes as a range (for example 20% to 29%); the middle is used, and the notes keep the island's figure from the bottom and the top of every range.
+- Checked against Puerto Rico's Department of Education's own school results for 2016-17 (2026-12-08; decision 122): the Department's file "Resultados de pruebas META-PR para cada escuela 2016-17" on the Instituto de Estadísticas' open data site (datos.estadisticas.pr) gives each school's exact share. All 1,272 schools match by state school code, every school's Spanish share falls inside its EDFacts range, and pooled by students tested they give the island's 48.8% and 32.7%. The facts in `dictionary_src/facts.json` come from it. The Department's 2017 and 2018 school directories on the same site repeat the 2016-17 results.
 
 ## 4. Check
 
