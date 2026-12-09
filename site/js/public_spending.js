@@ -33,7 +33,7 @@
   const FUND_ORDER = ['general', 'federal', 'special'];
   const FUND_COLOR = { general: '#338CB3', federal: '#D17F00', special: '#7A5BA6' };
   const TILE = '#338CB3', TILE_DRILL = '#205D7B';
-  const S = { c: null, f: null, pm: 'per', pa: '', pg: null, fy: null, pv: 'map', sx: 'education' };
+  const S = { c: null, f: null, pm: 'per', pa: '', pg: null, fy: null, pv: 'map', sx: 'education', pd: null };
   let D, PICA, GEO, PROJ, F;
   if (doc) {   // the map's choices are read before either file arrives, because the budget section rewrites the address when it starts
     const p = new URLSearchParams(location.hash.slice(1));
@@ -43,6 +43,7 @@
     S.fy = /^20\d{2}$/.test(p.get('fy') || '') ? +p.get('fy') : null;
     if (p.get('pv') === 'hex') S.pv = 'hex';
     if (/^[a-z_]+$/.test(p.get('sx') || '')) S.sx = p.get('sx');
+    if (/^[rs]d-\d{1,2}$/.test(p.get('pd') || '')) S.pd = p.get('pd');
   }
 
   if (doc) fetchJson('data/spending_state.json').then((d) => { D = d; start(); }, (e) => {
@@ -217,6 +218,12 @@
       I18N.load('municipio').then(go, go);
     });
   }
+  // ── Section 10: My legislative district (public_spending_district.js and its Spanish module 'district', when the section comes near or the address has pd=; decision 127) ──
+  function startDist() {
+    const el = $('#district'); if (!el) return;
+    const go = () => { const s = doc.createElement('script'); s.src = 'js/public_spending_district.js?v=1'; s.onload = () => PSDist.start({ $, T, esc, big, pct, loc, fetchJson, pd: S.pd, pick: (v) => { S.pd = v; save(); } }); doc.body.appendChild(s); };
+    const io = new IntersectionObserver((e) => { if (S.pd || e[0].isIntersecting) { io.disconnect(); I18N.load('district').then(go, go); } }, { rootMargin: '300px' }); io.observe(el);
+  }
   // ── Section 8: FEMA Public Assistance by stage and age (public_spending_fema.js), once the module and the municipio outlines are here ──
   let femaStarted = false;
   function startFema() {
@@ -382,7 +389,7 @@
     $('#psPicaMeasure').addEventListener('change', (e) => { S.pm = e.target.value; save(); drawPica(); });
     $('#psPicaView').value = S.pv;
     $('#psPicaView').addEventListener('change', (e) => { S.pv = e.target.value; save(); drawPica(); });
-    age('spending_pica.json', PICA); drawSector(); startRecovery(); startFema(); startMuni();
+    age('spending_pica.json', PICA); drawSector(); startRecovery(); startFema(); startMuni(); startDist();
     $('#psPicaNote').textContent = T('The program for fiscal years {a} to {b}: {total} in project lines, of the {stated} the program states.', { total: big(PICA.total_usd), a: PICA.years[0], b: PICA.years[PICA.years.length - 1], stated: big(PICA.stated_total_usd) });
     drawPica();
   }
@@ -454,7 +461,7 @@
 
   function save() {
     if (!S.c) return;
-    const h = `c=${S.c}` + (S.f ? `&f=${S.f}` : '') + (S.pm !== 'per' ? `&pm=${S.pm}` : '') + (S.pa ? `&pa=${encodeURIComponent(S.pa)}` : '') + (S.pg ? `&pg=${S.pg}` : '') + (S.fy ? `&fy=${S.fy}` : '') + (S.pv === 'hex' ? '&pv=hex' : '') + (S.sx !== 'education' ? `&sx=${S.sx}` : '');
+    const h = `c=${S.c}` + (S.f ? `&f=${S.f}` : '') + (S.pm !== 'per' ? `&pm=${S.pm}` : '') + (S.pa ? `&pa=${encodeURIComponent(S.pa)}` : '') + (S.pg ? `&pg=${S.pg}` : '') + (S.fy ? `&fy=${S.fy}` : '') + (S.pv === 'hex' ? '&pv=hex' : '') + (S.sx !== 'education' ? `&sx=${S.sx}` : '') + (S.pd ? `&pd=${S.pd}` : '');
     if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
   }
   function load() {
