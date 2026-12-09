@@ -982,5 +982,41 @@
    "used_for": "50d98758",
    "terms_note": "a3fa22a7"
   }
+ },
+ "gbif_ebird": {
+  "access": "La API de búsqueda de registros de GBIF, sin clave: limit=0 con facetas por municipio (stateProvince), mes, año, especie y lista de cotejo (eventID), filtrada al conjunto y a Puerto Rico. Solo se leen conteos; ningún registro, punto, lugar de eBird ni observador.",
+  "cadence": "Anual: el Laboratorio de Cornell envía a GBIF una edición nueva con las listas hasta el final del año anterior (la edición del 1 de octubre de 2026 llega hasta 2025).",
+  "used_for": "Las listas de cotejo, especies y registros por municipio, mes y año, y los conteos de las aves protegidas para Puerto Rico en conjunto, en la página Aves de Puerto Rico del Área de conocimiento (birds.json).",
+  "terms_note": "Los registros son lo que los observadores decidieron informar, así que los conteos siguen el esfuerzo de observación. La API de eBird y el eBird Basic Dataset tienen sus propios términos, no comerciales, y no se usan; la copia de GBIF es CC BY 4.0. eBird retiene los registros de algunas especies sensibles antes de que lleguen a GBIF.",
+  "_en": {
+   "access": "970c84be",
+   "cadence": "d5d630b7",
+   "used_for": "232688c4",
+   "terms_note": "a5720c20"
+  }
+ },
+ "gbif": {
+  "access": "API JSON sin clave; limit=0 con una faceta de licencia da las licencias de cada registro de aves (clase Aves) que GBIF tiene de Puerto Rico en los años de la página.",
+  "cadence": "Continua: quienes publican añaden y actualizan conjuntos en cualquier momento.",
+  "used_for": "Las licencias de los registros de aves de Puerto Rico y la parte que viene de eBird, en la página Aves de Puerto Rico (birds.json).",
+  "terms_note": "Los registros con licencia CC BY-NC 4.0 no se pueden usar con fines comerciales; el observatorio los cuenta aquí y no publica ninguno.",
+  "_en": {
+   "access": "dd31aa9b",
+   "cadence": "03ad7cfe",
+   "used_for": "60eaf674",
+   "terms_note": "a30c4011"
+  }
+ },
+ "usfws_ecos": {
+  "access": "El servicio de informes de ECOS contesta JSON sin clave: cada especie o población con rango actual en Puerto Rico, su estado bajo la Ley de Especies en Peligro y su fecha.",
+  "cadence": "Cambia cuando una especie se incluye, se reclasifica o se saca de la lista.",
+  "used_for": "La lista de especies sensibles: cada taxón en peligro, amenazado o propuesto de Puerto Rico, que ningún archivo publicado puede ubicar con más detalle que Puerto Rico en conjunto; y las aves protegidas de la página Aves de Puerto Rico (birds.json).",
+  "terms_note": "La lista estatal del DRNA (Reglamento 6766) puede añadir especies; hoy un script no la puede leer (wanted.json).",
+  "_en": {
+   "access": "b029a309",
+   "cadence": "138b81ba",
+   "used_for": "37e9d799",
+   "terms_note": "ceae5a6d"
+  }
  }
 }

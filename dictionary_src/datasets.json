@@ -7643,6 +7643,38 @@
     }
    ],
    "note": "The map's Legislative districts layer, 2D and 3D (legislative_districts.py; HANDOFF decision 127). The 40 representative districts of the 2022 plan, each with its senatorial district, 2020 Census residents and housing units, municipios and barrios, and the legislators as the House and the Senate list them on their websites (official e-mail and telephone; party not kept)."
+  },
+  {
+   "id": "birds",
+   "file": "birds.json",
+   "title": {
+    "en": "Birds of Puerto Rico in eBird, 2021 to 2025: checklists, species and records by municipio and month, the listed birds and the sensitive species list",
+    "es": "Aves de Puerto Rico en eBird, de 2021 a 2025: listas de cotejo, especies y registros por municipio y mes, las aves protegidas y la lista de especies sensibles"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "municipios.ids"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird",
+    "gbif",
+    "usfws_ecos"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
   }
  ]
 }

@@ -1,0 +1,8 @@
+/* The Birds of Puerto Rico page (birds.html, Knowledge Area): what it adds to public_money.css and health_conditions.css (the map's classes .hd-c0 to
+   .hd-c4, the tables and the chart grid). The bars are the site's blue; every colour is a theme variable, so the page reads in the light and the dark theme. */
+#brMonths svg, #brYears svg { width:100%; height:auto; display:block; }
+#brMonths, #brYears { padding:10px; }
+rect.br-bar { fill:var(--ramp-4); }
+rect.br-bar:hover { fill:var(--ramp-5); }
+#brListed th[scope="row"] { white-space:normal; }
+#brListed small { color:var(--color-text-muted); font-weight:400; }
