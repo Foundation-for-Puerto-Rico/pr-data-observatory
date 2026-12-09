@@ -371,6 +371,111 @@
     "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
     "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
    }
+  },
+  {
+   "rule": "adds_up",
+   "key": "nfip_policies",
+   "periods": "all",
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "FEMA gives some records no census block group or county: they count in Puerto Rico's value and in no municipio.",
+    "es": "FEMA no da grupo de bloques censal ni condado a algunos registros: cuentan en el valor de Puerto Rico y en ningún municipio."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipPolicies v3, read 2026-12-09: 24,681 of the 315,745 Puerto Rico records have an empty censusGeoid; the share of policies in force that is placed runs from 85% to 100% by year (extras.nfip_placed_share).",
+    "es": "OpenFEMA NfipPolicies v3, leído el 2026-12-09: 24,681 de los 315,745 registros de Puerto Rico tienen el censusGeoid vacío; la parte de las pólizas vigentes que se ubica va de 85% a 100% según el año (extras.nfip_placed_share)."
+   }
+  },
+  {
+   "rule": "adds_up",
+   "key": "nfip_claims",
+   "periods": "all",
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "FEMA gives some records no census block group or county: they count in Puerto Rico's value and in no municipio.",
+    "es": "FEMA no da grupo de bloques censal ni condado a algunos registros: cuentan en el valor de Puerto Rico y en ningún municipio."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipClaims v3, read 2026-12-09: of the 2,922 claims of 2009 to 2025, the ones with neither a censusGeoid nor a countyCode of Puerto Rico are the difference in each year (extras.nfip_placed_share).",
+    "es": "OpenFEMA NfipClaims v3, leído el 2026-12-09: de las 2,922 reclamaciones de 2009 a 2025, las que no tienen ni censusGeoid ni countyCode de Puerto Rico son la diferencia de cada año (extras.nfip_placed_share)."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "nfip_policies",
+   "periods": [
+    "2012-2013",
+    "2013-2014"
+   ],
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "Policies in force fell across Puerto Rico in those years, not in one municipio: from 57,265 at the end of 2012 to 40,027 in 2013 and 14,219 in 2014. FEMA's file does not give the reason.",
+    "es": "Las pólizas vigentes bajaron en todo Puerto Rico en esos años, no en un solo municipio: de 57,265 al final de 2012 a 40,027 en 2013 y 14,219 en 2014. El archivo de FEMA no da la razón."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipPolicies v3: the count of records received equals FEMA's own count (315,745), and the island's policies in force fall in the same years as the municipios named.",
+    "es": "OpenFEMA NfipPolicies v3: el conteo de registros recibidos es igual al conteo de FEMA (315,745), y las pólizas vigentes de la isla bajan en los mismos años que los municipios señalados."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "nfip_policies",
+   "periods": [
+    "2017-2018",
+    "2023-2024",
+    "2024-2025"
+   ],
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "A condominium association policy counts one for each insured unit, so one building entering or leaving the program moves a municipio's count by tens or hundreds.",
+    "es": "Una póliza de asociación de condominio cuenta una vez por cada unidad asegurada, así que un edificio que entra o sale del programa mueve el conteo de un municipio por decenas o cientos."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipPolicies v3, policyCount of the records in force: Trujillo Alto 27 records and 27 policies at the end of 2023, 34 records and 307 policies in 2024 (one record counts 70); Isabela 26 and 26, then 42 and 255 (one counts 40); San Germán 17 and 17 in 2024, then 26 and 139 in 2025 (one counts 114). 2017-2018 was not checked record by record: policies in force doubled across the island after Hurricane María (5,275 to 11,415).",
+    "es": "OpenFEMA NfipPolicies v3, policyCount de los registros vigentes: Trujillo Alto 27 registros y 27 pólizas al final de 2023, 34 registros y 307 pólizas en 2024 (un registro cuenta 70); Isabela 26 y 26, luego 42 y 255 (uno cuenta 40); San Germán 17 y 17 en 2024, luego 26 y 139 en 2025 (uno cuenta 114). 2017-2018 no se revisó registro por registro: las pólizas vigentes se duplicaron en toda la isla después del huracán María (5,275 a 11,415)."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "nfip_claims",
+   "periods": [
+    "2009-2010",
+    "2010-2011",
+    "2011-2012",
+    "2012-2013",
+    "2013-2014",
+    "2016-2017",
+    "2017-2018"
+   ],
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "Claims follow floods: many in a year with a storm or a large flood, few in the years around it.",
+    "es": "Las reclamaciones siguen a las inundaciones: muchas en un año con una tormenta o una inundación grande, pocas en los años cercanos."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipClaims v3, Puerto Rico by yearOfLoss: 368 in 2009, 274 in 2010, 788 in 2011, 139 in 2012, 242 in 2013, 24 in 2014, 17 in 2016, 734 in 2017 (Hurricanes Irma and María) and 8 in 2018; San Juan and Carolina move with the island.",
+    "es": "OpenFEMA NfipClaims v3, Puerto Rico por yearOfLoss: 368 en 2009, 274 en 2010, 788 en 2011, 139 en 2012, 242 en 2013, 24 en 2014, 17 en 2016, 734 en 2017 (huracanes Irma y María) y 8 en 2018; San Juan y Carolina se mueven con la isla."
+   }
+  },
+  {
+   "rule": "adds_up",
+   "key": "ocpr_audit_reports",
+   "periods": "all",
+   "status": "explained",
+   "date": "2026-12-09",
+   "reason": {
+    "en": "Puerto Rico counts every report of the Comptroller's municipal branch. Reports on municipal consortia, local workforce areas and municipal corporations belong to no single municipio.",
+    "es": "Puerto Rico cuenta todos los informes de la rama municipal del Contralor. Los informes sobre consorcios municipales, áreas locales de desarrollo laboral y corporaciones municipales no pertenecen a un solo municipio."
+   },
+   "checked": {
+    "en": "Comptroller's list of reports, branch Municipio, read 2026-12-09: 84 of the 1,240 reports published from 2000 to 2025 name such an entity (for example 'CONSORCIO DE LA MONTAÑA', 6 reports).",
+    "es": "Lista de informes del Contralor, rama Municipio, leída el 2026-12-09: 84 de los 1,240 informes publicados de 2000 a 2025 nombran una entidad de ese tipo (por ejemplo 'CONSORCIO DE LA MONTAÑA', 6 informes)."
+   }
   }
  ]
 }

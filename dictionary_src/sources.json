@@ -4558,6 +4558,68 @@
    "status": "link-works-licence-unclear"
   }
  },
+ "ases_beneficiarios": {
+  "id": "ases_beneficiarios",
+  "kind": "data",
+  "name": "Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio (monthly enrollment in the government health plan)",
+  "publisher": "Administración de Seguros de Salud de Puerto Rico (ASES); listed by the Instituto de Estadísticas de Puerto Rico",
+  "url": "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios",
+  "more_links": [
+   {
+    "label": "December 2025 report (Excel)",
+    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/697371272d19741af9dd3433_ASES-beneficiarios-2025-12.xlsx"
+   },
+   {
+    "label": "ASES, the health insurance administration",
+    "url": "https://www.asespr.org/"
+   }
+  ],
+  "licence": "No license stated. The Instituto de Estadísticas page that lists the files carries '© 2025 Instituto de Estadísticas de Puerto Rico. Todos los derechos reservados'; the ASES files state no reuse terms. Official counts of a Government of Puerto Rico agency",
+  "licence_class": "unstated",
+  "short": {
+   "en": "ASES enrollment in Plan Vital and Platino",
+   "es": "beneficiarios del Plan Vital y Platino de ASES"
+  },
+  "licence_url": "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios",
+  "credit": "Source: Administración de Seguros de Salud de Puerto Rico (ASES), Beneficiarios Plan Vital y Platino por región y municipio, December 2019 to December 2025; listed by the Instituto de Estadísticas de Puerto Rico",
+  "access": "One Excel file a month since September 2019 on the Instituto de Estadísticas product page (86 files on 2026-12-09), no key, no login. The list is paged. The layout changes from month to month, so the build finds the municipio rows wherever they are and uses a file only when its 78 municipios add up to the file's own total: 81 of the 86 files pass. The five that do not (February, April, May and June 2023, May 2025) are left out; none is a December report.",
+  "cadence": "Monthly, posted one to two months after the month ends. The observatory's yearly series use the December report, so a new year arrives early in the next one: `python economy_series.py --vital --refresh`.",
+  "used_for": "People enrolled in Plan Vital and in Medicare Platino by municipio, December of each year (economy_series.json, keys vital_platino_enrolled, vital_enrolled, platino_enrolled).",
+  "terms_note": "Neither the files nor the page state reuse terms; the page footer reserves all rights for the Instituto's site. The files hold counts by municipio and sex only: no person, no name. The observatory publishes the municipio totals with credit to ASES, not the files. An open license review asks FPR to confirm with the Instituto de Estadísticas or ASES that republishing the counts is acceptable.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
+ },
+ "ocpr_informes": {
+  "id": "ocpr_informes",
+  "kind": "data",
+  "name": "Oficina del Contralor de Puerto Rico — Informes de auditoría (list of published audit reports)",
+  "publisher": "Oficina del Contralor de Puerto Rico",
+  "url": "https://iapconsulta.ocpr.gov.pr/",
+  "more_links": [
+   {
+    "label": "The Comptroller's legal notice (Aviso legal)",
+    "url": "https://www.ocpr.pr.gov/aviso-legal"
+   }
+  ],
+  "licence": "Public information: the Comptroller's legal notice says the information on its pages 'puede ser libremente divulgada, impresa o fotocopiada' and asks users to say that it comes from the Oficina del Contralor de Puerto Rico",
+  "licence_class": "open-with-conditions",
+  "short": {
+   "en": "Puerto Rico Comptroller audit report list",
+   "es": "lista de informes de auditoría del Contralor de Puerto Rico"
+  },
+  "licence_url": "https://www.ocpr.pr.gov/aviso-legal",
+  "credit": "Source: Oficina del Contralor de Puerto Rico, list of published audit reports, branch Municipio, read 2026-12-09; counted by Foundation for Puerto Rico",
+  "access": "The search page reads its list from a request that gives ten rows at a time, no key, no login. The build asks for the municipal branch only (about 142 requests, with a pause between them), keeps the report number, entity, type and publication date, and stops if it received fewer rows than the list reports. On 2026-12-09 the list held 4,147 reports, 1,405 of them distinct reports of the municipal branch.",
+  "cadence": "The Comptroller adds reports as they are published. The observatory counts full calendar years: rerun early each year with `python economy_series.py --audits --refresh`.",
+  "used_for": "Audit reports published on each municipio government by year (economy_series.json, key ocpr_audit_reports).",
+  "terms_note": "Only the list is read, never the reports themselves: no finding, no amount and no name of an official is taken or published. A report is an audit, not a finding of wrongdoing, and the observatory says so wherever the count is shown. The Comptroller's notice asks for credit, which the credit line gives.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
@@ -4629,6 +4691,8 @@
   "cms_nppes": "cms_nppes",
   "drna_anp": "drna_anp",
   "crim": "crim_tipos",
-  "fomb_crim": "fomb_crim_plan"
+  "fomb_crim": "fomb_crim_plan",
+  "ases": "ases_beneficiarios",
+  "ocpr": "ocpr_informes"
  }
 }

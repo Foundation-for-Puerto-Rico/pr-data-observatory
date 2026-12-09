@@ -629,6 +629,18 @@
    "runs": [],
    "where": "local",
    "why": "The CRIM's table is a scanned page with no text layer: a person transcribes it and the build checks the sums."
+  },
+  "vital": {
+   "how": "python economy_series.py --vital --refresh (then read the list of files it could not read)",
+   "runs": [],
+   "where": "local",
+   "why": "ASES changes the layout of the Excel file from month to month. The build uses a file only when its 78 municipios add up to its own total; a person reads which files failed before publishing."
+  },
+  "audits": {
+   "how": "python economy_series.py --audits --refresh",
+   "runs": [],
+   "where": "local",
+   "why": "The list takes about 142 requests to the Comptroller's site, ten rows each: run it by hand once a year, not on a schedule."
   }
  },
  "sources": [
@@ -2435,6 +2447,40 @@
    "unit": "ptax",
    "review": "human",
    "note": "The CRIM certifies the next fiscal year's rates in March. The file is a scan: transcribe it into crim_tax_rates.csv. License review open (confirm reuse with the CRIM)."
+  },
+  {
+   "id": "ases_beneficiarios",
+   "name": "ASES enrollment in Plan Vital and Platino (monthly Excel report)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios",
+    "pattern": "ASES-beneficiarios-(\\d{4}-\\d{2})\\.xlsx"
+   },
+   "every_days": 30,
+   "hot_months": [
+    1,
+    2,
+    3
+   ],
+   "unit": "vital",
+   "review": "human",
+   "note": "The yearly series use the December report, which the Instituto de Estadísticas posts early in the next year. License review open (confirm reuse with the Instituto or ASES)."
+  },
+  {
+   "id": "ocpr_informes",
+   "name": "Comptroller audit report list (municipal branch)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "quarter"
+   },
+   "every_days": 90,
+   "hot_months": [
+    1,
+    2
+   ],
+   "unit": "audits",
+   "review": "human",
+   "note": "Counted by full calendar year of publication: add a year once it has ended."
   }
  ],
  "static": [

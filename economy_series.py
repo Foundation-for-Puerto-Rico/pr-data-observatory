@@ -5,6 +5,9 @@ for the 78 municipalities and Puerto Rico, every year the public sources allow.
     python economy_series.py --refresh   # re-download everything
     python economy_series.py --police    # update only the Police crime series in the published file (add --refresh after a new December report)
     python economy_series.py --fema      # update only the FEMA series (Public Assistance, Hazard Mitigation) in the published file (add --refresh for a new download)
+    python economy_series.py --nfip      # update only the flood insurance (NFIP) series in the published file (add --refresh for a new download)
+    python economy_series.py --vital     # update only the government health plan (Plan Vital, Platino) series in the published file (add --refresh to look for new monthly files)
+    python economy_series.py --audits    # update only the Comptroller audit report count in the published file (add --refresh to read the list again)
     python economy_series.py --fac       # update only the Federal Audit Clearinghouse series in the published file (add --refresh to look for new audits)
     python economy_series.py --nmtc      # update only the New Markets Tax Credit series in the published file (add --refresh to look for a newer release)
     python economy_series.py --ptax      # update only the municipal property tax series in the published file (add --refresh to download the fiscal plan again)
@@ -51,6 +54,9 @@ from pathlib import Path
 import requests
 
 import housing_series as hs
+import flood_insurance
+import vital_enrollment
+import comptroller_audits
 import property_tax
 import spending
 import xlsx_read
@@ -833,6 +839,15 @@ CATALOG = [
     ("fac_other", "Public money", "Federal money spent by the municipio government: other agencies", "$", 0, "total$", ["fac"], "Federal Audit Clearinghouse, other agency prefixes", "Part of fac_expended: awards of every other federal agency (Agriculture, Labor, Transportation, Education, Justice and others). The five agency series add up to fac_expended. From the single audit the municipio government files with the Federal Audit Clearinghouse, municipal fiscal year (July to June, named by the year it ends). Only the government of the municipio: federal money spent there by Commonwealth agencies, nonprofits, universities or the municipio's own housing projects (which file apart) is not counted. A government that spent less than $750,000 of federal money files no audit ($1,000,000 from FY2026), and a year whose audit is not filed yet is blank. The Puerto Rico value adds up the municipios that filed; per resident, per km² or per 1,000 residents, it is divided by the residents or land of those municipios only.", {"family": "fac"}),
     ("nmtc_qlici", "Public money", "Investment in low-income communities: New Markets Tax Credit (QLICI)", "$", 0, "total$", ["nmtc"], "CDFI Fund NMTC public data release, QLICI amount", "Dollars of qualified low-income community investments (loans to and equity in businesses and real estate projects in low-income census tracts) that Community Development Entities made with New Markets Tax Credit allocations, in the year each investment was made. From the CDFI Fund's NMTC public data release: each qualified low-income community investment (QLICI) placed in the municipio of its own 2020 census tract (a project with investments in several municipios is counted once, in the municipio of the first one the file lists; none in Puerto Rico does in the 2026 release), in the calendar year the investment was made. A year with no investment in a municipio is 0. The tax credit is 39% of the investment, claimed by the investors over seven years; these are the investments, not the credit.", {"family": "nmtc"}),
     ("nmtc_projects", "Public money", "Investment in low-income communities: New Markets Tax Credit projects", "", 0, "count", ["nmtc"], "CDFI Fund NMTC public data release, projects", "Number of projects that received their first New Markets Tax Credit investment that year, counted in the municipio of the project's tract. From the CDFI Fund's NMTC public data release: each qualified low-income community investment (QLICI) placed in the municipio of its own 2020 census tract (a project with investments in several municipios is counted once, in the municipio of the first one the file lists; none in Puerto Rico does in the 2026 release), in the calendar year the investment was made. A year with no investment in a municipio is 0. The tax credit is 39% of the investment, claimed by the investors over seven years; these are the investments, not the credit.", {"family": "nmtc"}),
+    ("nfip_policies", "Housing · Flood insurance", "Flood insurance policies in force (NFIP)", "", 0, "count", ["openfema"], "OpenFEMA NFIP policies and claims (version 3)", "Policies of the National Flood Insurance Program in force on 31 December of the year: the policy had taken effect and had not ended or been canceled. A record is placed in a municipality by the census block group FEMA gives it; records FEMA gives no place count in Puerto Rico's value only, so the municipalities add up to less. Private flood insurance is not counted.", {"family": "nfip"}),
+    ("nfip_coverage", "Housing · Flood insurance", "Flood insurance coverage in force (NFIP)", "$", 0, "total$", ["openfema"], "OpenFEMA NFIP policies and claims (version 3)", "Building and contents coverage of the National Flood Insurance Program policies in force on 31 December of the year, in dollars of that year. A record is placed in a municipality by the census block group FEMA gives it; records FEMA gives no place count in Puerto Rico's value only, so the municipalities add up to less.", {"family": "nfip"}),
+    ("nfip_premium", "Housing · Flood insurance", "Flood insurance premiums of the policies in force (NFIP)", "$", 0, "total$", ["openfema"], "OpenFEMA NFIP policies and claims (version 3)", "Total premium of the National Flood Insurance Program policies in force on 31 December of the year, for their policy term, in dollars of that year. A record is placed in a municipality by the census block group FEMA gives it; records FEMA gives no place count in Puerto Rico's value only, so the municipalities add up to less.", {"family": "nfip"}),
+    ("nfip_claims", "Housing · Flood insurance", "Flood insurance claims (NFIP), by year of the flood", "", 0, "count", ["openfema"], "OpenFEMA NFIP policies and claims (version 3)", "Claims filed on National Flood Insurance Program policies, by the calendar year of the loss, whether or not they were paid. A record is placed in a municipality by the census block group or county FEMA gives it; records FEMA gives no place count in Puerto Rico's value only, so the municipalities add up to less.", {"family": "nfip"}),
+    ("nfip_claims_paid", "Housing · Flood insurance", "Flood insurance claims paid (NFIP), by year of the flood", "$", 0, "total$", ["openfema"], "OpenFEMA NFIP policies and claims (version 3)", "Amount the National Flood Insurance Program paid on claims, for building, contents and increased cost of compliance, by the calendar year of the loss, in dollars of that year. A record is placed in a municipality by the census block group or county FEMA gives it; records FEMA gives no place count in Puerto Rico's value only, so the municipalities add up to less.", {"family": "nfip"}),
+    ("vital_platino_enrolled", "Health · Government health plan", "People in the government health plan (Plan Vital and Platino)", "", 0, "count", ["ases"], "ASES, Beneficiarios Plan Vital y Platino por región y municipio (December report)", "People enrolled in Plan Vital or in Medicare Platino on 31 December of the year, as the Administración de Seguros de Salud (ASES) reports them by municipio. Plan Vital is Puerto Rico's government health plan, paid with Medicaid, CHIP and Puerto Rico funds. Platino plans are Medicare Advantage plans for people who have both Medicare and Medicaid. Puerto Rico is the sum of the 78 municipios, which equals the report's own total.", {"family": "vital"}),
+    ("vital_enrolled", "Health · Government health plan", "People in Plan Vital", "", 0, "count", ["ases"], "ASES, Beneficiarios Plan Vital y Platino por región y municipio (December report)", "People enrolled in Plan Vital, Puerto Rico's government health plan, on 31 December of the year, as ASES reports them by municipio. People in Medicare Platino are not in it. Through 2021 the report lists the people of its 'Virtual' region by municipio in a separate block; they are added to their municipio.", {"family": "vital"}),
+    ("platino_enrolled", "Health · Government health plan", "People in Medicare Platino", "", 0, "count", ["ases"], "ASES, Beneficiarios Plan Vital y Platino por región y municipio (December report)", "People enrolled in a Medicare Platino plan on 31 December of the year, as ASES reports them by municipio. Platino plans are Medicare Advantage plans for people who have both Medicare and Medicaid; they add the government plan's benefits to Medicare's.", {"family": "vital"}),
+    ("ocpr_audit_reports", "Public money · Comptroller audits", "Comptroller audit reports published on the municipal government", "", 0, "count", ["ocpr"], "Oficina del Contralor, list of audit reports (branch Municipio)", "Audit reports the Oficina del Contralor de Puerto Rico published on the municipio's government in the calendar year, from the Comptroller's public list of reports (branch 'Municipio'). Regular, special and investigation reports count one each. Puerto Rico also counts the reports on municipal consortia and corporations, which belong to no single municipio. A report is an audit, not a finding of wrongdoing.", {"family": "ocpr_audits"}),
     ("ptax_real_rate", "Public money · Property tax", "Property tax rate on real property (what the owner pays)", "%", 2, "rate", ["crim"], "CRIM, Tipos contributivos sobre la propiedad mueble e inmueble, column Total impuesto al contribuyente, inmueble", "Yearly tax on land and buildings, as a percent of the value the CRIM assesses that is not exempt or exonerated, for the fiscal year (July to June, named by the year it ends). It adds the Commonwealth's 1.03 points for its debt, the basic municipal rate and the municipio's special additional tax (CAE), less the 0.20 point discount the law gives the taxpayer. Each municipio sets its own rate within the law, so Puerto Rico has no single rate. The CRIM assesses property at 1957 values, far below market value, so this percent cannot be compared with rates in places that tax market value. From the table the CRIM certifies each March, transcribed by FPR from the CRIM's scanned pages and checked against the table's own sums.", {"family": "ptax", "noIsland": True}),
     ("ptax_personal_rate", "Public money · Property tax", "Property tax rate on personal property (what the business pays)", "%", 2, "rate", ["crim"], "CRIM, Tipos contributivos sobre la propiedad mueble e inmueble, column Total impuesto al contribuyente, mueble", "Yearly tax on movable property used in a business (inventory, machinery, equipment, vehicles), as a percent of its taxable value, for the fiscal year (July to June, named by the year it ends). It adds the Commonwealth's 1.03 points, the basic municipal rate and the municipio's special additional tax (CAE), less the 0.20 point discount. Each municipio sets its own rate, so Puerto Rico has no single rate. From the table the CRIM certifies each March, transcribed by FPR from the CRIM's scanned pages and checked against the table's own sums.", {"family": "ptax", "noIsland": True}),
     ("ptax_real_cae", "Public money · Property tax", "Special additional property tax for municipal debt (CAE), real property", "%", 2, "rate", ["crim"], "CRIM, Tipos contributivos sobre la propiedad mueble e inmueble, column Contribución Adicional Especial (CAE), inmueble", "The part of the real property tax rate that the municipio adds to repay its own general obligation debt (Contribución Adicional Especial, CAE), in percentage points, for the fiscal year (July to June, named by the year it ends). Part of ptax_real_rate, not in addition to it. A higher CAE means the municipio has pledged more of its property tax to debt. Each municipio sets its own, so Puerto Rico has no single value. From the table the CRIM certifies each March, transcribed by FPR and checked against the table's own sums.", {"family": "ptax", "noIsland": True}),
@@ -865,6 +880,8 @@ SOURCES = {
     "pep": {"name": "US Census Bureau — Population Estimates, municipios of Puerto Rico", "url": "https://www.census.gov/programs-surveys/popest.html", "extra": [], "license": "US Government work; cite the Census Bureau as the source", "note": ""},
     "cpi": {"name": "US Bureau of Labor Statistics — Consumer Price Index for All Urban Consumers (CPI-U), US city average", "url": "https://www.bls.gov/cpi/", "extra": [], "license": "US Government work — public domain", "note": "This is the US index, not a Puerto Rico index, so it is an approximation of the island's inflation."},
     "ppr": {"name": "Policía de Puerto Rico — Delitos Tipo I (published by the Instituto de Estadísticas de Puerto Rico)", "url": POLICE_PAGE, "extra": [["Earlier reports (2017-2025)", "https://estadisticas.pr/en/inventario-de-estadisticas/delitos_tipo_i"], ["Police NIBRS manual", "https://estadisticas.pr/files/inventario/documentos-metodologicos/PPR_Manual_NIBRS.pdf"]], "license": "No license stated (official statistics of the Government of Puerto Rico)", "note": "The municipality table of each December report, January to December. Counts of complaints (querellas) by municipality and year of occurrence."},
+    "ocpr": {"name": "Oficina del Contralor de Puerto Rico — Informes de auditoría (list of published audit reports)", "url": comptroller_audits.PAGE, "extra": [["The Comptroller's legal notice", "https://www.ocpr.pr.gov/aviso-legal"]], "license": "Public information that may be freely shared; the Comptroller asks to be credited as the source", "note": "Only the list is read (report number, entity, type, publication date), never the reports"},
+    "ases": {"name": "Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio", "url": vital_enrollment.PAGE, "license": "No license stated. The files are listed by the Instituto de Estadísticas de Puerto Rico, whose site reserves all rights", "note": "One Excel file a month since September 2019. The series use the December report of each year; a file is used only when its 78 municipios add up to its own total"},
     "crim": {"name": "Centro de Recaudación de Ingresos Municipales (CRIM) — Tipos contributivos sobre la propiedad mueble e inmueble", "url": property_tax.RATES_PAGE, "extra": [["Fiscal year 2026-27 table (scanned PDF)", "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/365.pdf"], ["The CRIM portal's terms", "https://portal.crim360.com/crimpr/CMS/18.html"]], "license": "No open license: the CRIM portal's terms reserve copyright in its contents. The rates are public acts of each municipal legislature, certified by the CRIM", "note": "Certified each March for the fiscal year that starts in July. Published as scanned pages; transcribed by FPR for fiscal years 2017-18 to 2026-27 and checked against the table's own sums."},
     "fomb_crim": {"name": "Financial Oversight and Management Board for Puerto Rico — CRIM fiscal plan as certified on 20 May 2022 (appendices 6, 9 and 10)", "url": property_tax.PLAN_URL, "extra": [["AAFAF, which publishes the certified fiscal plans", property_tax.PLAN_PAGE]], "license": "No license stated; the plan carries a disclaimer that no representation or warranty is made about its figures", "note": "One document, not a yearly series: properties, values, exemptions and exonerations by municipio (titled fiscal year 2020), fiscal 2021 billing and collections, and collection rates for fiscal 2016 to 2021. Figures come from the CRIM."},
     "overture": {"name": "Overture Maps Foundation — places (tourism supply)", "url": "https://overturemaps.org/", "extra": [], "license": "CDLA-Permissive 2.0 / Apache 2.0", "note": "Snapshot of listings, de-duplicated and classified by FPR."},
@@ -1011,6 +1028,26 @@ def build(refresh=False):
             for g, v in byg.items():
                 setv(key, y, g, v)
 
+    # Comptroller audit reports on each municipio government, by year of publication
+    for key, byy in comptroller_audits.values(names, geoids, refresh)[0].items():
+        for y, byg in byy.items():
+            for g, v in byg.items():
+                setv(key, y, g, v)
+
+    # government health plan: people in Plan Vital and in Medicare Platino, December of each year (ASES)
+    for key, byy in vital_enrollment.values(names, geoids, refresh)[0].items():
+        for y, byg in byy.items():
+            for g, v in byg.items():
+                setv(key, y, g, v)
+
+    # flood insurance: NFIP policies in force and claims (OpenFEMA)
+    nfip, nfip_share = flood_insurance.values(names, geoids, refresh)
+    for key, byy in nfip.items():
+        for y, byg in byy.items():
+            for g, v in byg.items():
+                setv(key, y, g, v)
+    extras["nfip_placed_share"] = {k: {str(y): (None if v is None else round(v, 4)) for y, v in by.items()} for k, by in nfip_share.items()}
+
     # municipal property tax: rates (CRIM) and the tax roll, billing and collections (CRIM fiscal plan)
     for key, byy in property_tax.values(names, geoids, refresh).items():
         for y, byg in byy.items():
@@ -1129,6 +1166,44 @@ def build_ptax(refresh=False):
     log(f"  updated economy_series.json: {len(new)} property tax datasets, {path.stat().st_size / 1e6:.2f} MB")
 
 
+def build_nfip(refresh=False):
+    """Replace only the flood insurance (NFIP) series in the published economy_series.json."""
+    path = OUT / "economy_series.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    names, geoids = hs.municipalities()
+    vals, share = flood_insurance.values(names, geoids, refresh)
+    new = replace_series(doc, vals, {"nfip_placed_share": {k: {str(y): (None if v is None else round(v, 4)) for y, v in by.items()} for k, by in share.items()}}, {})
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"  updated economy_series.json: {len(new)} flood insurance datasets, {path.stat().st_size / 1e6:.2f} MB")
+
+
+def build_audits(refresh=False):
+    """Replace only the Comptroller audit report count in the published economy_series.json."""
+    path = OUT / "economy_series.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    names, geoids = hs.municipalities()
+    vals, unplaced = comptroller_audits.values(names, geoids, refresh)
+    doc["sources"]["ocpr"] = SOURCES["ocpr"]
+    new = replace_series(doc, vals, {}, {})
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"  updated economy_series.json: {len(new)} audit dataset, {sum(unplaced.values())} reports on entities of no single municipio, {path.stat().st_size / 1e6:.2f} MB")
+
+
+def build_vital(refresh=False):
+    """Replace only the government health plan (Plan Vital, Platino) series in the published economy_series.json."""
+    path = OUT / "economy_series.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    names, geoids = hs.municipalities()
+    months, bad = vital_enrollment.months(names, geoids, refresh)
+    for b in bad:
+        log("  not read: " + b[:160])
+    vals, _ = vital_enrollment.values(names, geoids)
+    doc["sources"]["ases"] = SOURCES["ases"]
+    new = replace_series(doc, vals, {}, {})
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"  updated economy_series.json: {len(new)} health plan datasets from {len(months)} monthly files, {path.stat().st_size / 1e6:.2f} MB")
+
+
 def merge_extras(extras, more):
     """extras.update(more), except that the per-dataset 'statewide_share' maps of the FEMA and program builders are merged, not replaced."""
     for k, v in more.items():
@@ -1173,4 +1248,4 @@ def replace_series(doc, vals, extras, notes):
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    (build_laus if "--laus" in sys.argv else build_police if "--police" in sys.argv else build_fema if "--fema" in sys.argv else build_programs if "--programs" in sys.argv else build_fac if "--fac" in sys.argv else build_nmtc if "--nmtc" in sys.argv else build_ptax if "--ptax" in sys.argv else build)("--refresh" in sys.argv)
+    (build_laus if "--laus" in sys.argv else build_police if "--police" in sys.argv else build_fema if "--fema" in sys.argv else build_programs if "--programs" in sys.argv else build_fac if "--fac" in sys.argv else build_nmtc if "--nmtc" in sys.argv else build_ptax if "--ptax" in sys.argv else build_nfip if "--nfip" in sys.argv else build_vital if "--vital" in sys.argv else build_audits if "--audits" in sys.argv else build)("--refresh" in sys.argv)

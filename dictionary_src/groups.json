@@ -53,7 +53,8 @@
    "Survey window": "The last year of the five-year Census Bureau survey period behind the municipality housing figures, where a value of 2024 means the years 2020 to 2024.",
    "Housing methods": "How the observatory calculates the housing affordability figures (the largest loan a household with the median income could carry, compared with the median home value) and the changes since the 2008-2012 survey window.",
    "Homes exposed to hazards, protected land and transit": "How many housing units sit inside a FEMA flood hazard area, in the area flooded by 1 to 10 feet of sea level rise, inside a protected area, or within 400 m of a transit stop, for each municipio, barrio and census tract, counted from 2020 Census blocks.",
-   "Home loans": "Home loans made and denied in each municipio every year since 2018, from the lenders' reports under the Home Mortgage Disclosure Act (HMDA): counts and sums only."
+   "Home loans": "Home loans made and denied in each municipio every year since 2018, from the lenders' reports under the Home Mortgage Disclosure Act (HMDA): counts and sums only.",
+   "Flood insurance (NFIP)": "Flood insurance under the National Flood Insurance Program, the federal program FEMA runs: the policies in force at the end of each year, what they cover and cost, and the claims made and paid by the year of the flood, by municipality from 2009. Added up from FEMA's redacted records. Private insurance is not in it, so the figures show how little federal flood insurance there is, not who is uninsured."
   }
  },
  "economy": {
@@ -79,7 +80,8 @@
   "groups": {
    "Disaster recovery": "Disaster aid from the Federal Emergency Management Agency (FEMA), by municipality and by the year a disaster was declared: Public Assistance dollars for public bodies, the share of those dollars that FEMA records as statewide with no municipality named, and the households and dollars approved for individual help.",
    "Federal awards by place of performance": "Money the federal government committed to Puerto Rico, as one total and five types (contracts, grants, direct payments, loans counted at their estimated cost, and other aid), for each municipality and the whole island by federal fiscal year, with an explanation of how awards are assigned to a place.",
-   "Municipal property tax": "The property tax that funds the municipios and that the Centro de Recaudación de Ingresos Municipales (CRIM) assesses, bills and collects: the rate each municipio sets on real and personal property by fiscal year, and, from one certified fiscal plan, the properties on the tax roll, their assessed and taxable value, and how much of the tax billed was collected. Totals by municipio only; no property or owner is shown. Assessed values are in 1957 dollars, far below market value."
+   "Municipal property tax": "The property tax that funds the municipios and that the Centro de Recaudación de Ingresos Municipales (CRIM) assesses, bills and collects: the rate each municipio sets on real and personal property by fiscal year, and, from one certified fiscal plan, the properties on the tax roll, their assessed and taxable value, and how much of the tax billed was collected. Totals by municipio only; no property or owner is shown. Assessed values are in 1957 dollars, far below market value.",
+   "Comptroller audits": "How many audit reports the Puerto Rico Comptroller published on each municipal government, by year from 2000. A count from the Comptroller's public list: it says how often a municipio was audited, not what the audits found."
   }
  },
  "hazards": {
@@ -201,7 +203,8 @@
    "Deaths from heart disease and stroke": "Deaths from heart disease and from stroke for each 100,000 adults aged 35 and over, by municipio and by sex: CDC's age-adjusted rates, averaged over three years and smoothed across neighbouring municipios.",
    "Deaths by cause": "The number of residents of each municipio who died in 2017 to 2021 of all causes and of seven chronic causes, and the age-adjusted rate, counted by the observatory from the Registro Demográfico's file of registered deaths. No count under 10 is shown.",
    "Overdose and alcohol-induced deaths": "The number of residents of each municipio who died in 2017 to 2021 of a drug overdose or of an alcohol-induced cause, and the age-adjusted rate, counted by the observatory from the Registro Demográfico's file of registered deaths. No count under 10 is shown.",
-   "Opioid prescribing in Medicare Part D": "Of the prescriptions filled under Medicare Part D that prescribers in each municipio wrote, the share that were opioids and the share of those that were long-acting, and the number of opioid prescriptions, every year since 2013, from CMS. A prescription is placed where the prescriber works, not where the patient lives."
+   "Opioid prescribing in Medicare Part D": "Of the prescriptions filled under Medicare Part D that prescribers in each municipio wrote, the share that were opioids and the share of those that were long-acting, and the number of opioid prescriptions, every year since 2013, from CMS. A prescription is placed where the prescriber works, not where the patient lives.",
+   "Government health plan (Vital and Platino)": "People enrolled in Plan Vital, Puerto Rico's government health plan, and in Medicare Platino plans, by municipality on 31 December of each year from 2019. From the monthly reports of the Administración de Seguros de Salud (ASES). Enrollment only: it does not show use or quality of care, or people with other coverage."
   }
  },
  "infrastructure.energy": {

@@ -1457,15 +1457,16 @@
    "id": "economy_series",
    "file": "economy_series.json",
    "title": {
-    "en": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, Police)",
-    "es": "Variables de economía, dinero público y seguridad pública por año, 78 municipios (BLS, Censo, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, Policía)"
+    "en": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
+    "es": "Variables de economía, dinero público y seguridad pública por año, 78 municipios (BLS, Censo, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Contralor, Policía)"
    },
    "domains": [
     "economy",
     "public-money",
     "population",
     "economy.visitor-economy",
-    "infrastructure"
+    "infrastructure",
+    "health"
    ],
    "geography": {
     "level": "municipio",
@@ -1473,7 +1474,7 @@
    },
    "time": {
     "type": "period",
-    "first": 2001,
+    "first": 2000,
     "last": 2027,
     "years_path": "years"
    },
@@ -1489,7 +1490,9 @@
     "census_pep",
     "ppr_type1",
     "crim_tipos",
-    "fomb_crim_plan"
+    "fomb_crim_plan",
+    "ases_beneficiarios",
+    "ocpr_informes"
    ],
    "licence_class": "unstated",
    "cadence": "annual",
@@ -1562,6 +1565,20 @@
      "summary": {
       "en": "confirmation from the CRIM that its certified tax rates may be republished",
       "es": "confirmación del CRIM de que sus tipos contributivos certificados se pueden volver a publicar"
+     }
+    },
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "vital_platino_enrolled",
+      "vital_enrolled",
+      "platino_enrolled"
+     ],
+     "note": "The counts of people in Plan Vital and Medicare Platino come from the monthly Excel reports of the Administración de Seguros de Salud (ASES) that the Instituto de Estadísticas de Puerto Rico lists. Neither the files nor the page state reuse terms, and the page footer reserves all rights. The files hold counts by municipio and sex, no personal data, and the observatory publishes the totals with credit. Decide whether to ask the Instituto or ASES to confirm in writing that republishing the counts by municipio is acceptable.",
+     "summary": {
+      "en": "license review of the ASES enrollment counts (no reuse terms stated)",
+      "es": "revisión de licencia de los conteos de beneficiarios de ASES (no se indican términos de reutilización)"
      }
     }
    ]
