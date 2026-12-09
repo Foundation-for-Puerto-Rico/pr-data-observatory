@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-08",
- "series": 622,
+ "changed": "2026-12-09",
+ "series": 632,
  "places": 79,
  "rules": [
   {
@@ -74,8 +74,8 @@
     "en": "Every year is from 1800 to the year of the build.",
     "es": "Cada año está entre 1800 y el año de la compilación."
    },
-   "datasets": 0,
-   "explained": 0,
+   "datasets": 3,
+   "explained": 3,
    "to_fix": 0,
    "new": 0
   },
@@ -104,8 +104,8 @@
     "en": "No year has exactly the same value as the year before in all 79 places (when at least 20 municipios are not zero).",
     "es": "Ningún año tiene exactamente el mismo valor que el año anterior en los 79 lugares (cuando al menos 20 municipios no son cero)."
    },
-   "datasets": 2,
-   "explained": 2,
+   "datasets": 5,
+   "explained": 5,
    "to_fix": 0,
    "new": 0
   },
@@ -517,6 +517,72 @@
    "date": "2026-12-05"
   },
   {
+   "rule": "years",
+   "key": "ptax_personal_rate",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "periods": [
+    "2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
+    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
+   },
+   "checked": {
+    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
+    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "years",
+   "key": "ptax_real_cae",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "periods": [
+    "2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
+    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
+   },
+   "checked": {
+    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
+    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "years",
+   "key": "ptax_real_rate",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "periods": [
+    "2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
+    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
+   },
+   "checked": {
+    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
+    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
    "rule": "copied_year",
    "key": "bridges",
    "label": {
@@ -537,6 +603,84 @@
     "es": "National Bridge Inventory de la FHWA, archivos PR20 y PR21: los mismos 2,334 números de estructura, con 1,353 fechas de inspección nuevas y calificaciones de condición cambiadas, así que el archivo de 2021 es una entrega nueva."
    },
    "date": "2026-12-05"
+  },
+  {
+   "rule": "copied_year",
+   "key": "ptax_personal_rate",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "periods": [
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2024-2025",
+    "2026-2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "No municipio changed the personal property rate in those fiscal years: a municipal legislature changes it by ordinance, which is rare. The CRIM certified a new table each year with the same rates.",
+    "es": "Ningún municipio cambió el tipo sobre la propiedad mueble en esos años fiscales: la legislatura municipal lo cambia por ordenanza, lo cual es raro. El CRIM certificó una tabla nueva cada año con los mismos tipos."
+   },
+   "checked": {
+    "en": "CRIM, Tipos contributivos, the tables of fiscal years 2019-20 to 2026-27 (ten separate scanned PDFs, each transcribed on its own): the rows are equal in those pairs of years, and differ in the others (Luquillo and San Sebastián in 2019-20, Vieques in 2023-24, seven municipios in 2025-26).",
+    "es": "CRIM, Tipos contributivos, las tablas de los años fiscales 2019-20 a 2026-27 (diez PDF escaneados distintos, cada uno transcrito por separado): las filas son iguales en esos pares de años y distintas en los demás (Luquillo y San Sebastián en 2019-20, Vieques en 2023-24, siete municipios en 2025-26)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "copied_year",
+   "key": "ptax_real_cae",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "periods": [
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2024-2025",
+    "2026-2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "No municipio changed the special additional tax (CAE) on real property in those fiscal years: a municipal legislature changes it by ordinance, which is rare. The CRIM certified a new table each year with the same rates.",
+    "es": "Ningún municipio cambió la Contribución Adicional Especial (CAE) sobre la propiedad inmueble en esos años fiscales: la legislatura municipal lo cambia por ordenanza, lo cual es raro. El CRIM certificó una tabla nueva cada año con los mismos tipos."
+   },
+   "checked": {
+    "en": "CRIM, Tipos contributivos, the tables of fiscal years 2019-20 to 2026-27 (ten separate scanned PDFs, each transcribed on its own): the rows are equal in those pairs of years, and differ in the others (Luquillo and San Sebastián in 2019-20, Vieques in 2023-24, seven municipios in 2025-26).",
+    "es": "CRIM, Tipos contributivos, las tablas de los años fiscales 2019-20 a 2026-27 (diez PDF escaneados distintos, cada uno transcrito por separado): las filas son iguales en esos pares de años y distintas en los demás (Luquillo y San Sebastián en 2019-20, Vieques en 2023-24, siete municipios en 2025-26)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "copied_year",
+   "key": "ptax_real_rate",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "periods": [
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2024-2025",
+    "2026-2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "No municipio changed the real property rate in those fiscal years: a municipal legislature changes it by ordinance, which is rare. The CRIM certified a new table each year with the same rates.",
+    "es": "Ningún municipio cambió el tipo sobre la propiedad inmueble en esos años fiscales: la legislatura municipal lo cambia por ordenanza, lo cual es raro. El CRIM certificó una tabla nueva cada año con los mismos tipos."
+   },
+   "checked": {
+    "en": "CRIM, Tipos contributivos, the tables of fiscal years 2019-20 to 2026-27 (ten separate scanned PDFs, each transcribed on its own): the rows are equal in those pairs of years, and differ in the others (Luquillo and San Sebastián in 2019-20, Vieques in 2023-24, seven municipios in 2025-26).",
+    "es": "CRIM, Tipos contributivos, las tablas de los años fiscales 2019-20 a 2026-27 (diez PDF escaneados distintos, cada uno transcrito por separado): las filas son iguales en esos pares de años y distintas en los demás (Luquillo y San Sebastián en 2019-20, Vieques en 2023-24, siete municipios en 2025-26)."
+   },
+   "date": "2026-12-09"
   },
   {
    "rule": "copied_year",
@@ -997,8 +1141,8 @@
   }
  ],
  "facts": {
-  "facts": 857,
-  "agree": 857,
+  "facts": 887,
+  "agree": 887,
   "topics": [
    {
     "id": "population",
@@ -1028,8 +1172,8 @@
      "es": "Dinero público",
      "en": "Public money"
     },
-    "series": 39,
-    "facts": 39,
+    "series": 49,
+    "facts": 49,
     "no_figure": 0,
     "done": "2026-12-05"
    },

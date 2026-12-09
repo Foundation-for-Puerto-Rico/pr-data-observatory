@@ -1457,8 +1457,8 @@
    "id": "economy_series",
    "file": "economy_series.json",
    "title": {
-    "en": "Economy and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, Police)",
-    "es": "Variables de economía y seguridad pública por año, 78 municipios (BLS, Censo, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, Policía)"
+    "en": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, Police)",
+    "es": "Variables de economía, dinero público y seguridad pública por año, 78 municipios (BLS, Censo, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, Policía)"
    },
    "domains": [
     "economy",
@@ -1474,7 +1474,7 @@
    "time": {
     "type": "period",
     "first": 2001,
-    "last": 2025,
+    "last": 2027,
     "years_path": "years"
    },
    "sources": [
@@ -1487,7 +1487,9 @@
     "fac",
     "nmtc",
     "census_pep",
-    "ppr_type1"
+    "ppr_type1",
+    "crim_tipos",
+    "fomb_crim_plan"
    ],
    "licence_class": "unstated",
    "cadence": "annual",
@@ -1496,7 +1498,7 @@
    "flags": [
     "federal-grant"
    ],
-   "note": "Calendar or fiscal year values; ACS items are 5-year windows labeled by end year. The key list includes 72 (Puerto Rico as a whole).",
+   "note": "Calendar or fiscal year values; ACS items are 5-year windows labeled by end year. The key list includes 72 (Puerto Rico as a whole). The last year, 2027, is municipal fiscal year 2026-27 (July 2026 to June 2027): only the property tax rates, which the CRIM certifies before the year starts, reach it.",
    "review": [
     {
      "type": "compliance",
@@ -1546,6 +1548,20 @@
      "summary": {
       "en": "Finance and Compliance review of federal grant content",
       "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
+     }
+    },
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "ptax_real_rate",
+      "ptax_personal_rate",
+      "ptax_real_cae"
+     ],
+     "note": "The property tax rates were transcribed from the tables the CRIM certifies each year and posts on its portal as scanned PDFs. The portal's terms reserve copyright in its contents ('Copyright 2020 by CRIM y/o sus proveedores') and state no reuse terms for the tables. The rates themselves are public acts set by each municipal legislature, and the observatory publishes the figures with credit, not the scans. Decide whether to ask the CRIM to confirm in writing that republishing the rates by municipio is acceptable. Nothing comes from the Catastro Digital services, whose license forbids download (CATASTRO_ASSESSMENT_2026-10-01.md).",
+     "summary": {
+      "en": "confirmation from the CRIM that its certified tax rates may be republished",
+      "es": "confirmación del CRIM de que sus tipos contributivos certificados se pueden volver a publicar"
      }
     }
    ]

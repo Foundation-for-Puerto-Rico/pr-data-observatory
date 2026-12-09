@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-08",
+ "changed": "2026-12-09",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -25895,6 +25895,936 @@
     }
    },
    "read": "2026-12-08"
+  },
+  {
+   "id": "ptax_real_rate_72127_2027",
+   "topic": "public-money",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "place": "San Juan",
+   "year": 2027,
+   "value": 10.33,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 10.33,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2026-27, read 2026-12-09: San Juan, rate the taxpayer pays on real property 10.33.",
+    "es": "CRIM, tabla de tipos del año fiscal 2026-27, leído el 2026-12-09: San Juan, tipo que paga el contribuyente sobre la propiedad inmueble 10.33."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2026-27 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/365.pdf",
+    "where": {
+     "en": "row San Juan; column 'Total impuesto al contribuyente', Inmueble",
+     "es": "fila San Juan; columna 'Total impuesto al contribuyente', Inmueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_rate_72113_2018",
+   "topic": "public-money",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "place": "Ponce",
+   "year": 2018,
+   "value": 12.33,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 12.33,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2017-18, read 2026-12-09: Ponce, rate the taxpayer pays on real property 12.33.",
+    "es": "CRIM, tabla de tipos del año fiscal 2017-18, leído el 2026-12-09: Ponce, tipo que paga el contribuyente sobre la propiedad inmueble 12.33."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2017-18 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/105.pdf",
+    "where": {
+     "en": "row Ponce; column 'Total impuesto al contribuyente', Inmueble",
+     "es": "fila Ponce; columna 'Total impuesto al contribuyente', Inmueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_rate_72061_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "place": "Guaynabo",
+   "year": 2025,
+   "value": 10.08,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 10.08,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2024-25, read 2026-12-09: Guaynabo, rate the taxpayer pays on real property 10.08.",
+    "es": "CRIM, tabla de tipos del año fiscal 2024-25, leído el 2026-12-09: Guaynabo, tipo que paga el contribuyente sobre la propiedad inmueble 10.08."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2024-25 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/292.pdf",
+    "where": {
+     "en": "row Guaynabo; column 'Total impuesto al contribuyente', Inmueble",
+     "es": "fila Guaynabo; columna 'Total impuesto al contribuyente', Inmueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_personal_rate_72127_2027",
+   "topic": "public-money",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "place": "San Juan",
+   "year": 2027,
+   "value": 8.33,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 8.33,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2026-27, read 2026-12-09: San Juan, rate the taxpayer pays on personal property 8.33.",
+    "es": "CRIM, tabla de tipos del año fiscal 2026-27, leído el 2026-12-09: San Juan, tipo que paga el contribuyente sobre la propiedad mueble 8.33."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2026-27 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/365.pdf",
+    "where": {
+     "en": "row San Juan; column 'Total impuesto al contribuyente', Mueble",
+     "es": "fila San Juan; columna 'Total impuesto al contribuyente', Mueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_personal_rate_72113_2018",
+   "topic": "public-money",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "place": "Ponce",
+   "year": 2018,
+   "value": 8.33,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 8.33,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2017-18, read 2026-12-09: Ponce, rate the taxpayer pays on personal property 8.33.",
+    "es": "CRIM, tabla de tipos del año fiscal 2017-18, leído el 2026-12-09: Ponce, tipo que paga el contribuyente sobre la propiedad mueble 8.33."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2017-18 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/105.pdf",
+    "where": {
+     "en": "row Ponce; column 'Total impuesto al contribuyente', Mueble",
+     "es": "fila Ponce; columna 'Total impuesto al contribuyente', Mueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_personal_rate_72061_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "place": "Guaynabo",
+   "year": 2025,
+   "value": 8.08,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 8.08,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2024-25, read 2026-12-09: Guaynabo, rate the taxpayer pays on personal property 8.08.",
+    "es": "CRIM, tabla de tipos del año fiscal 2024-25, leído el 2026-12-09: Guaynabo, tipo que paga el contribuyente sobre la propiedad mueble 8.08."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2024-25 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/292.pdf",
+    "where": {
+     "en": "row Guaynabo; column 'Total impuesto al contribuyente', Mueble",
+     "es": "fila Guaynabo; columna 'Total impuesto al contribuyente', Mueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_cae_72127_2027",
+   "topic": "public-money",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "place": "San Juan",
+   "year": 2027,
+   "value": 3.5,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 3.5,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2026-27, read 2026-12-09: San Juan, special additional tax (CAE) on real property 3.50.",
+    "es": "CRIM, tabla de tipos del año fiscal 2026-27, leído el 2026-12-09: San Juan, Contribución Adicional Especial (CAE) sobre la propiedad inmueble 3.50."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2026-27 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/365.pdf",
+    "where": {
+     "en": "row San Juan; column 'Contribución Adicional Especial (CAE)', Inmueble",
+     "es": "fila San Juan; columna 'Contribución Adicional Especial (CAE)', Inmueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_cae_72113_2018",
+   "topic": "public-money",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "place": "Ponce",
+   "year": 2018,
+   "value": 5.5,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 5.5,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2017-18, read 2026-12-09: Ponce, special additional tax (CAE) on real property 5.50.",
+    "es": "CRIM, tabla de tipos del año fiscal 2017-18, leído el 2026-12-09: Ponce, Contribución Adicional Especial (CAE) sobre la propiedad inmueble 5.50."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2017-18 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/105.pdf",
+    "where": {
+     "en": "row Ponce; column 'Contribución Adicional Especial (CAE)', Inmueble",
+     "es": "fila Ponce; columna 'Contribución Adicional Especial (CAE)', Inmueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_cae_72061_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "place": "Guaynabo",
+   "year": 2025,
+   "value": 3.25,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 3.25,
+   "ok": true,
+   "says": {
+    "en": "CRIM, table of rates for fiscal year 2024-25, read 2026-12-09: Guaynabo, special additional tax (CAE) on real property 3.25.",
+    "es": "CRIM, tabla de tipos del año fiscal 2024-25, leído el 2026-12-09: Guaynabo, Contribución Adicional Especial (CAE) sobre la propiedad inmueble 3.25."
+   },
+   "source": {
+    "name": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, año fiscal 2024-25 (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/292.pdf",
+    "where": {
+     "en": "row Guaynabo; column 'Contribución Adicional Especial (CAE)', Inmueble",
+     "es": "fila Guaynabo; columna 'Contribución Adicional Especial (CAE)', Inmueble"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_parcels_72127_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Real properties on the tax roll",
+    "es": "Propiedades inmuebles en el registro contributivo"
+   },
+   "doc": "economy.ptax_real_parcels",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 142994,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 142994,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: San Juan, real properties on the roll 142,994.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: San Juan, propiedades inmuebles en el registro 142,994."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row San Juan; column 'Qualifying property counts, Total'",
+     "es": "apéndice 6; fila San Juan; columna 'Qualifying property counts, Total'"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_parcels_72113_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Real properties on the tax roll",
+    "es": "Propiedades inmuebles en el registro contributivo"
+   },
+   "doc": "economy.ptax_real_parcels",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 58073,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 58073,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Ponce, real properties on the roll 58,073.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Ponce, propiedades inmuebles en el registro 58,073."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Ponce; column 'Qualifying property counts, Total'",
+     "es": "apéndice 6; fila Ponce; columna 'Qualifying property counts, Total'"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_parcels_72_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Real properties on the tax roll",
+    "es": "Propiedades inmuebles en el registro contributivo"
+   },
+   "doc": "economy.ptax_real_parcels",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 1333715,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "",
+   "published": 1333715,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Puerto Rico, real properties on the roll 1,333,715.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Puerto Rico, propiedades inmuebles en el registro 1,333,715."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Total; column 'Qualifying property counts, Total'",
+     "es": "apéndice 6; fila Total; columna 'Qualifying property counts, Total'"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_value_72127_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Assessed value of real property (1957 values)",
+    "es": "Valor tasado de la propiedad inmueble (valores de 1957)"
+   },
+   "doc": "economy.ptax_real_value",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 3077176000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 3077176000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: San Juan, assessed value of real property $3,077,176 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: San Juan, valor tasado de la propiedad inmueble $3,077,176 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row San Juan; column 'Property values, Total' (in thousands)",
+     "es": "apéndice 6; fila San Juan; columna 'Property values, Total' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_value_72113_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Assessed value of real property (1957 values)",
+    "es": "Valor tasado de la propiedad inmueble (valores de 1957)"
+   },
+   "doc": "economy.ptax_real_value",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 838777000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 838777000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Ponce, assessed value of real property $838,777 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Ponce, valor tasado de la propiedad inmueble $838,777 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Ponce; column 'Property values, Total' (in thousands)",
+     "es": "apéndice 6; fila Ponce; columna 'Property values, Total' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_value_72_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Assessed value of real property (1957 values)",
+    "es": "Valor tasado de la propiedad inmueble (valores de 1957)"
+   },
+   "doc": "economy.ptax_real_value",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 19937181000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 19937181000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Puerto Rico, assessed value of real property $19,937,181 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Puerto Rico, valor tasado de la propiedad inmueble $19,937,181 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Total; column 'Property values, Total' (in thousands)",
+     "es": "apéndice 6; fila Total; columna 'Property values, Total' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_taxable_value_72127_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Taxable value of real property (after exemptions and exonerations)",
+    "es": "Valor tributable de la propiedad inmueble (después de exenciones y exoneraciones)"
+   },
+   "doc": "economy.ptax_real_taxable_value",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 1895480000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1895480000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: San Juan, net taxable value of real property $1,895,480 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: San Juan, valor tributable neto de la propiedad inmueble $1,895,480 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row San Juan; column 'Property values, Net taxable' (in thousands)",
+     "es": "apéndice 6; fila San Juan; columna 'Property values, Net taxable' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_taxable_value_72113_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Taxable value of real property (after exemptions and exonerations)",
+    "es": "Valor tributable de la propiedad inmueble (después de exenciones y exoneraciones)"
+   },
+   "doc": "economy.ptax_real_taxable_value",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 389826000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 389826000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Ponce, net taxable value of real property $389,826 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Ponce, valor tributable neto de la propiedad inmueble $389,826 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Ponce; column 'Property values, Net taxable' (in thousands)",
+     "es": "apéndice 6; fila Ponce; columna 'Property values, Net taxable' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_taxable_value_72_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Taxable value of real property (after exemptions and exonerations)",
+    "es": "Valor tributable de la propiedad inmueble (después de exenciones y exoneraciones)"
+   },
+   "doc": "economy.ptax_real_taxable_value",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 8649338000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 8649338000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Puerto Rico, net taxable value of real property $8,649,338 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Puerto Rico, valor tributable neto de la propiedad inmueble $8,649,338 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Total; column 'Property values, Net taxable' (in thousands)",
+     "es": "apéndice 6; fila Total; columna 'Property values, Net taxable' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_personal_taxable_value_72127_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Taxable value of personal property (after exemptions and exonerations)",
+    "es": "Valor tributable de la propiedad mueble (después de exenciones y exoneraciones)"
+   },
+   "doc": "economy.ptax_personal_taxable_value",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 1255412000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1255412000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 10, read 2026-12-09: San Juan, net taxable value of personal property $1,255,412 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 10, leído el 2026-12-09: San Juan, valor tributable neto de la propiedad mueble $1,255,412 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 10; row San Juan; column 'Property values, Net taxable' (in thousands)",
+     "es": "apéndice 10; fila San Juan; columna 'Property values, Net taxable' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_personal_taxable_value_72113_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Taxable value of personal property (after exemptions and exonerations)",
+    "es": "Valor tributable de la propiedad mueble (después de exenciones y exoneraciones)"
+   },
+   "doc": "economy.ptax_personal_taxable_value",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 257610000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 257610000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 10, read 2026-12-09: Ponce, net taxable value of personal property $257,610 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 10, leído el 2026-12-09: Ponce, valor tributable neto de la propiedad mueble $257,610 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 10; row Ponce; column 'Property values, Net taxable' (in thousands)",
+     "es": "apéndice 10; fila Ponce; columna 'Property values, Net taxable' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_personal_taxable_value_72_2020",
+   "topic": "public-money",
+   "label": {
+    "en": "Taxable value of personal property (after exemptions and exonerations)",
+    "es": "Valor tributable de la propiedad mueble (después de exenciones y exoneraciones)"
+   },
+   "doc": "economy.ptax_personal_taxable_value",
+   "place": "Puerto Rico",
+   "year": 2020,
+   "value": 5322336000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 5322336000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 10, read 2026-12-09: Puerto Rico, net taxable value of personal property $5,322,336 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 10, leído el 2026-12-09: Puerto Rico, valor tributable neto de la propiedad mueble $5,322,336 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 10; row Total; column 'Property values, Net taxable' (in thousands)",
+     "es": "apéndice 10; fila Total; columna 'Property values, Net taxable' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_billed_72127_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax billed",
+    "es": "Contribución sobre la propiedad inmueble facturada"
+   },
+   "doc": "economy.ptax_real_billed",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 169705000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 169705000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: San Juan, real property tax billed for fiscal 2021 $169,705 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: San Juan, contribución sobre la propiedad inmueble facturada para el año fiscal 2021 $169,705 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row San Juan; column 'FY2021 Billing' (in thousands)",
+     "es": "apéndice 6; fila San Juan; columna 'FY2021 Billing' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_billed_72113_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax billed",
+    "es": "Contribución sobre la propiedad inmueble facturada"
+   },
+   "doc": "economy.ptax_real_billed",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 42543000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 42543000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Ponce, real property tax billed for fiscal 2021 $42,543 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Ponce, contribución sobre la propiedad inmueble facturada para el año fiscal 2021 $42,543 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Ponce; column 'FY2021 Billing' (in thousands)",
+     "es": "apéndice 6; fila Ponce; columna 'FY2021 Billing' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_billed_72_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax billed",
+    "es": "Contribución sobre la propiedad inmueble facturada"
+   },
+   "doc": "economy.ptax_real_billed",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 839215000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 839215000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Puerto Rico, real property tax billed for fiscal 2021 $839,215 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Puerto Rico, contribución sobre la propiedad inmueble facturada para el año fiscal 2021 $839,215 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Total; column 'FY2021 Billing' (in thousands)",
+     "es": "apéndice 6; fila Total; columna 'FY2021 Billing' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_collected_72127_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax collected in the year it was billed",
+    "es": "Contribución sobre la propiedad inmueble cobrada en el año en que se facturó"
+   },
+   "doc": "economy.ptax_real_collected",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 122249000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 122249000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: San Juan, real property tax collected in fiscal 2021 $122,249 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: San Juan, contribución sobre la propiedad inmueble cobrada en el año fiscal 2021 $122,249 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row San Juan; column 'FY2021 Total tax collection' (in thousands)",
+     "es": "apéndice 6; fila San Juan; columna 'FY2021 Total tax collection' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_collected_72113_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax collected in the year it was billed",
+    "es": "Contribución sobre la propiedad inmueble cobrada en el año en que se facturó"
+   },
+   "doc": "economy.ptax_real_collected",
+   "place": "Ponce",
+   "year": 2021,
+   "value": 26737000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 26737000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Ponce, real property tax collected in fiscal 2021 $26,737 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Ponce, contribución sobre la propiedad inmueble cobrada en el año fiscal 2021 $26,737 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Ponce; column 'FY2021 Total tax collection' (in thousands)",
+     "es": "apéndice 6; fila Ponce; columna 'FY2021 Total tax collection' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_collected_72_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax collected in the year it was billed",
+    "es": "Contribución sobre la propiedad inmueble cobrada en el año en que se facturó"
+   },
+   "doc": "economy.ptax_real_collected",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 559496000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 559496000,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 6, read 2026-12-09: Puerto Rico, real property tax collected in fiscal 2021 $559,496 thousand.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 6, leído el 2026-12-09: Puerto Rico, contribución sobre la propiedad inmueble cobrada en el año fiscal 2021 $559,496 miles."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 6; row Total; column 'FY2021 Total tax collection' (in thousands)",
+     "es": "apéndice 6; fila Total; columna 'FY2021 Total tax collection' (in thousands)"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_collection_rate_72127_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax collected in the year it was billed (%)",
+    "es": "Contribución sobre la propiedad inmueble cobrada en el año en que se facturó (%)"
+   },
+   "doc": "economy.ptax_real_collection_rate",
+   "place": "San Juan",
+   "year": 2021,
+   "value": 72,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 72,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 9, read 2026-12-09: San Juan, current-year collection rate of real property tax 72%.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 9, leído el 2026-12-09: San Juan, tasa de cobro del año corriente de la contribución sobre la propiedad inmueble 72%."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 9; row San Juan; column FY2021",
+     "es": "apéndice 9; fila San Juan; columna FY2021"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_collection_rate_72113_2018",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax collected in the year it was billed (%)",
+    "es": "Contribución sobre la propiedad inmueble cobrada en el año en que se facturó (%)"
+   },
+   "doc": "economy.ptax_real_collection_rate",
+   "place": "Ponce",
+   "year": 2018,
+   "value": 64,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 64,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 9, read 2026-12-09: Ponce, current-year collection rate of real property tax 64%.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 9, leído el 2026-12-09: Ponce, tasa de cobro del año corriente de la contribución sobre la propiedad inmueble 64%."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 9; row Ponce; column FY2018",
+     "es": "apéndice 9; fila Ponce; columna FY2018"
+    }
+   },
+   "read": "2026-12-09"
+  },
+  {
+   "id": "ptax_real_collection_rate_72_2021",
+   "topic": "public-money",
+   "label": {
+    "en": "Real property tax collected in the year it was billed (%)",
+    "es": "Contribución sobre la propiedad inmueble cobrada en el año en que se facturó (%)"
+   },
+   "doc": "economy.ptax_real_collection_rate",
+   "place": "Puerto Rico",
+   "year": 2021,
+   "value": 67,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "%",
+   "published": 67,
+   "ok": true,
+   "says": {
+    "en": "CRIM fiscal plan certified 20 May 2022, appendix 9, read 2026-12-09: Puerto Rico, current-year collection rate of real property tax 67%.",
+    "es": "Plan fiscal del CRIM certificado el 20 de mayo de 2022, apéndice 9, leído el 2026-12-09: Puerto Rico, tasa de cobro del año corriente de la contribución sobre la propiedad inmueble 67%."
+   },
+   "source": {
+    "name": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022",
+    "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+    "where": {
+     "en": "appendix 9; row Average; column FY2021",
+     "es": "apéndice 9; fila Average; columna FY2021"
+    }
+   },
+   "read": "2026-12-09"
   }
  ]
 }

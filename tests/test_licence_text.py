@@ -15,7 +15,7 @@ DATA = ROOT / "site" / "data"
 
 # the key a data file uses for a source -> the id of the contract record that describes the same thing
 CONTRACT = {
-    "economy_series.json": {"qcew": "bls_qcew", "laus": "bls_laus", "acs": "acs5", "usaspending": "usaspending", "openfema": "openfema", "pep": "census_pep", "cpi": "bls_cpi", "overture": "overture", "ppr": "ppr_type1", "fac": "fac", "nmtc": "nmtc"},
+    "economy_series.json": {"qcew": "bls_qcew", "laus": "bls_laus", "acs": "acs5", "usaspending": "usaspending", "openfema": "openfema", "pep": "census_pep", "cpi": "bls_cpi", "overture": "overture", "ppr": "ppr_type1", "fac": "fac", "nmtc": "nmtc", "crim": "crim_tipos", "fomb_crim": "fomb_crim_plan"},
     "housing_series.json": {"pep": "census_pep", "census": "census_decennial", "acs": "acs5", "fema": "openfema", "derived": "fpr_method"},
     "health_series.json": {"hrsa_sites": "hrsa_sites", "hrsa_hpsa": "hrsa_hpsa"},
     "care_series.json": {"cms_provider_data": "cms_provider_data", "hrsa_sites": "hrsa_sites", "osm": "osm", "census_tiger": "census_tiger"},
@@ -76,7 +76,7 @@ CONTRACT = {
                   "put2015": "jp_put2015", "calificacion": "jp_calificacion", "osm_roads": "osm", "housing_pep": "census_pep", "housing_census": "census_decennial", "housing_acs": "acs5",
                   "housing_fema": "openfema", "housing_derived": "fpr_method",
                   "economy_qcew": "bls_qcew", "economy_laus": "bls_laus", "economy_acs": "acs5", "economy_usaspending": "usaspending", "economy_openfema": "openfema", "economy_pep": "census_pep",
-                  "economy_cpi": "bls_cpi", "economy_overture": "overture", "economy_ppr": "ppr_type1", "economy_fac": "fac", "economy_nmtc": "nmtc"},   # the last eleven: what a full build of meta.json adds from economy_series.py
+                  "economy_cpi": "bls_cpi", "economy_overture": "overture", "economy_ppr": "ppr_type1", "economy_fac": "fac", "economy_nmtc": "nmtc", "economy_crim": "crim_tipos", "economy_fomb_crim": "fomb_crim_plan"},   # the last thirteen: what a full build of meta.json adds from economy_series.py
 }
 
 

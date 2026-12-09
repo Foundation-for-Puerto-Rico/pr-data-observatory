@@ -385,11 +385,14 @@ const ADDED_SINCE_GOLDEN = new Set(['crime_type1', 'crime_violent', 'crime_prope
   'hma_approved_federal', 'hma_obligated', 'hma_pending_federal', 'hma_projects',
   'fed_prog_ss_retirement', 'fed_prog_ss_disability', 'fed_prog_ss_survivors', 'fed_prog_va_compensation', 'fed_prog_pell', 'fed_prog_head_start', 'fed_prog_pbra',
   'fac_expended', 'fac_direct', 'fac_passthrough', 'fac_hhs', 'fac_hud', 'fac_dhs', 'fac_treasury', 'fac_other',
-  'nmtc_qlici', 'nmtc_projects']);   // series added to economy_series.json after the fingerprints were taken
+  'nmtc_qlici', 'nmtc_projects',
+  'ptax_real_rate', 'ptax_personal_rate', 'ptax_real_cae', 'ptax_real_parcels', 'ptax_real_value', 'ptax_real_taxable_value', 'ptax_personal_taxable_value',
+  'ptax_real_billed', 'ptax_real_collected', 'ptax_real_collection_rate']);   // series added to economy_series.json after the fingerprints were taken
 test('engine: the same datasets, in the same order, as the Economy tab had', () => {
   assert.deepStrictEqual(E.list().map(v => v.key).filter(k => !ADDED_SINCE_GOLDEN.has(k)), golden.datasets);
   assert.deepStrictEqual(E.geo.names, golden.places);
-  assert.deepStrictEqual(E.years(), golden.years);
+  assert.deepStrictEqual(E.years().filter(y => y <= 2025), golden.years);   // 2026 and 2027 came with the property tax rates, which are certified before the fiscal year starts
+  assert.deepStrictEqual(E.years().filter(y => y > 2025), [2026, 2027]);
 });
 test('engine: every dataset offers, defaults and writes what the Economy tab did', () => {
   for (const [k, g0] of Object.entries(golden.perKey)) {

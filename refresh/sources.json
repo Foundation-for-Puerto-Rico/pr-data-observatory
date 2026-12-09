@@ -623,6 +623,12 @@
    ],
    "where": "local",
    "why": "The legislators' names, e-mail and telephone change when a seat changes; a person reads the differences the build lists before they are published."
+  },
+  "ptax": {
+   "how": "add the new year's 78 rows to crim_tax_rates.csv (the CRIM posts a scan: see docs/property-tax.md), then python economy_series.py --ptax",
+   "runs": [],
+   "where": "local",
+   "why": "The CRIM's table is a scanned page with no text layer: a person transcribes it and the build checks the sums."
   }
  },
  "sources": [
@@ -2411,6 +2417,24 @@
    "unit": "air_travel",
    "review": "human",
    "note": "A new month about three months after it ends. Rebuild by hand: python air_travel.py --refresh."
+  },
+  {
+   "id": "crim_tipos",
+   "name": "CRIM property tax rates (certified table of the fiscal year)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/details.html",
+    "pattern": "Tipos Contributivos (\\d{4}-\\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "ptax",
+   "review": "human",
+   "note": "The CRIM certifies the next fiscal year's rates in March. The file is a scan: transcribe it into crim_tax_rates.csv. License review open (confirm reuse with the CRIM)."
   }
  ],
  "static": [
@@ -2629,6 +2653,10 @@
   {
    "id": "senado_pr",
    "why": "The Senate's list of senators changes when a seat changes, which no feed announces. Rebuild by hand after a change: python legislative_districts.py --refresh, and read the differences it lists."
+  },
+  {
+   "id": "fomb_crim_plan",
+   "why": "One document, the CRIM fiscal plan the Oversight Board certified on 20 May 2022: it does not change. A later certified plan would be a new source, added by hand after checking its appendices."
   }
  ]
 }
