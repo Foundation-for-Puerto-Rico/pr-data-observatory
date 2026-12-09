@@ -623,6 +623,15 @@
    ],
    "where": "local",
    "why": "The legislators' names, e-mail and telephone change when a seat changes; a person reads the differences the build lists before they are published."
+  },
+  "birds": {
+   "how": "python birds.py --refresh (GBIF facets and the ECOS list, keyless; about 800 requests, a few minutes, GBIF slows a burst with 429s that the script retries)",
+   "runs": [],
+   "files": [
+    "birds.json"
+   ],
+   "where": "local",
+   "why": "A new eBird edition reaches GBIF once a year; a person reads the new figures and the privacy check (birds.py --check) before they are published."
   }
  },
  "sources": [
@@ -2411,6 +2420,64 @@
    "unit": "air_travel",
    "review": "human",
    "note": "A new month about three months after it ends. Rebuild by hand: python air_travel.py --refresh."
+  },
+  {
+   "id": "gbif_ebird",
+   "name": "eBird Observation Dataset through GBIF",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://api.gbif.org/v1/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e"
+    ],
+    "paths": [
+     "pubDate"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "birds",
+   "review": "human",
+   "note": "A new edition once a year (the edition of 2026-10-01 runs to 2025). Rebuild by hand: python birds.py --refresh."
+  },
+  {
+   "id": "usfws_ecos",
+   "name": "USFWS ECOS species with a range in Puerto Rico",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://ecos.fws.gov/ecp/pullreports/catalog/species/report/species/export?format=json&columns=%2Fspecies%40cn%2Csn%2Cstatus&filter=%2Fspecies%2Frange_state%40abbrev%20%3D%20%27PR%27"
+    ],
+    "paths": [
+     "data"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "birds",
+   "review": "human",
+   "note": "A listing, reclassification or delisting changes the sensitive list. Rebuild by hand: python birds.py --refresh."
+  },
+  {
+   "id": "gbif",
+   "name": "GBIF bird records of Puerto Rico (licences)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://api.gbif.org/v1/occurrence/search?country=PR&taxonKey=212&limit=0"
+    ],
+    "paths": [
+     "count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "birds",
+   "review": "human",
+   "note": "Publishers add bird records at any time; the page's licence shares change with them. Rebuild by hand: python birds.py --refresh."
   }
  ],
  "static": [

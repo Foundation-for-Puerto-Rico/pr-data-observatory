@@ -4572,5 +4572,78 @@
    "date": "2026-12-09",
    "status": "link-works-licence-unclear"
   }
+ },
+ "gbif_ebird": {
+  "id": "gbif_ebird",
+  "kind": "data",
+  "name": "eBird Observation Dataset (EOD), Cornell Lab of Ornithology, through GBIF.org",
+  "publisher": "Cornell Lab of Ornithology (eBird); published through the Global Biodiversity Information Facility (GBIF)",
+  "url": "https://doi.org/10.15468/aomfnb",
+  "more_links": [
+   {
+    "label": "The dataset in GBIF's API (edition, licence, description)",
+    "url": "https://api.gbif.org/v1/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e"
+   },
+   {
+    "label": "eBird",
+    "url": "https://ebird.org/about"
+   }
+  ],
+  "licence": "CC BY 4.0; cite the eBird Observation Dataset and GBIF.org",
+  "licence_class": "open",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Source: eBird Observation Dataset, Cornell Lab of Ornithology, through GBIF.org (doi:10.15468/aomfnb)",
+  "access": "GBIF's occurrence search API, keyless: limit=0 with facets by municipio (stateProvince), month, year, species and checklist (eventID), filtered to the dataset and to Puerto Rico. Only counts are read; no record, point, eBird location or observer.",
+  "cadence": "Yearly: the Cornell Lab sends GBIF a new edition with the checklists to the end of the year before (the edition of 2026-10-01 runs to 2025).",
+  "used_for": "Checklists, species and records by municipio, calendar month and year, and the listed birds' counts for Puerto Rico as a whole, on the Knowledge Area page Birds of Puerto Rico (birds.json).",
+  "terms_note": "The records are what birdwatchers chose to report, so counts follow observation effort. The eBird API and the eBird Basic Dataset have their own, non-commercial terms and are not used; GBIF's copy is CC BY 4.0. Records of some sensitive species are withheld by eBird before they reach GBIF.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "gbif": {
+  "id": "gbif",
+  "kind": "data",
+  "name": "GBIF.org occurrence search API",
+  "publisher": "Global Biodiversity Information Facility (GBIF) Secretariat",
+  "url": "https://techdocs.gbif.org/en/openapi/",
+  "more_links": [
+   {
+    "label": "Using GBIF data",
+    "url": "https://techdocs.gbif.org/en/data-use/"
+   }
+  ],
+  "licence": "Each record keeps its publisher's licence: CC0 1.0, CC BY 4.0 or CC BY-NC 4.0",
+  "licence_class": "open",
+  "licence_url": "https://creativecommons.org/licenses/",
+  "credit": "Source: GBIF.org occurrence search",
+  "access": "Keyless JSON API; limit=0 with a licence facet gives the licences of every bird record (class Aves) GBIF holds for Puerto Rico in the page's years.",
+  "cadence": "Continuous: publishers add and update datasets at any time.",
+  "used_for": "The licences of Puerto Rico's bird records and the share that comes from eBird, on the page Birds of Puerto Rico (birds.json).",
+  "terms_note": "Records licensed CC BY-NC 4.0 may not be used commercially; the observatory counts them here and publishes none of them.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "usfws_ecos": {
+  "id": "usfws_ecos",
+  "kind": "data",
+  "name": "US Fish and Wildlife Service, ECOS (Environmental Conservation Online System): species with a range in Puerto Rico",
+  "publisher": "US Fish and Wildlife Service (USFWS)",
+  "url": "https://ecos.fws.gov/ecp/report/species",
+  "licence": "US Government work (no US copyright)",
+  "licence_class": "open",
+  "licence_url": "https://www.usa.gov/government-copyright",
+  "credit": "Source: US Fish and Wildlife Service, ECOS",
+  "access": "The ECOS report service answers JSON with no key: every species or population with a current range in Puerto Rico, its listing status under the Endangered Species Act and its date.",
+  "cadence": "Changes when a species is listed, reclassified or delisted.",
+  "used_for": "The sensitive list: every endangered, threatened or proposed taxon of Puerto Rico, which no published file may place finer than Puerto Rico as a whole; and the listed birds on the page Birds of Puerto Rico (birds.json).",
+  "terms_note": "The state list of the DRNA (Reglamento 6766) may add species; it cannot be read by a script today (wanted.json).",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
  }
 }

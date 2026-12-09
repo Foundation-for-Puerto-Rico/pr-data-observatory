@@ -6609,6 +6609,38 @@
    "note": "The pop-up of the map's airports layer reads it the first time the layer is shown, in 2D and 3D (air_travel.py; HANDOFF decision 120). For each airport with airline passengers in the last 12 months, keyed by FAA code as the layer is (BTS's JRV is the FAA's RVR, Ceiba): passengers arriving from and leaving for outside Puerto Rico, passengers arriving on flights within Puerto Rico, and the arrivals and departures of the 12 months before. from and latest give the months."
   },
   {
+   "id": "birds",
+   "file": "birds.json",
+   "title": {
+    "en": "Birds of Puerto Rico in eBird, 2021 to 2025: checklists, species and records by municipio and month, the listed birds and the sensitive species list",
+    "es": "Aves de Puerto Rico en eBird, de 2021 a 2025: listas de cotejo, especies y registros por municipio y mes, las aves protegidas y la lista de especies sensibles"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "municipios.ids"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird",
+    "gbif",
+    "usfws_ecos"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
+  },
+  {
    "id": "cancer_types",
    "file": "cancer_types.json",
    "title": {
