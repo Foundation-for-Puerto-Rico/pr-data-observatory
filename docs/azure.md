@@ -3,7 +3,7 @@
 The observatory is served by Azure Static Web Apps at `https://observatory.foundationpr.org/`. It moved from GitHub Pages in three phases:
 
 1. **The site (this document, done 2026-11-11).** Azure serves the `site/` folder, and the old GitHub Pages address redirects to it.
-2. **Large data in Blob Storage.** Static Web Apps holds at most 500 MB for each environment on the Standard plan, and the site grows about 9 MB a week (45 MB on 2026-10-01, 82 MB on 2026-10-28). The large layers (`landuse.geojson`, `places.json`, `flood.geojson`, `roads.bin`) move to Azure Blob Storage, as planned in `docs/proposal-2026-10.md`, section E, item 6.
+2. **Large data in Blob Storage.** Static Web Apps holds at most 500 MB for each environment on the Standard plan, and the site grows about 9 MB a week (45 MB on 2026-10-01, 82 MB on 2026-10-28). The six largest layers (`soils.geojson`, `landuse.geojson`, `places.json`, `catchments.geojson`, `flood.geojson`, `roads.bin`, about 73 MB) are served from Azure Blob Storage, as planned in `docs/proposal-2026-10.md`, section E, item 6. See [Large layers in Blob Storage (phase 2)](#large-layers-in-blob-storage-phase-2).
 3. **Simulations.** A Container App that runs scenarios, linked to the site as its backend.
 
 ## Resources
@@ -12,6 +12,7 @@ The observatory is served by Azure Static Web Apps at `https://observatory.found
 |---|---|---|
 | Resource group | `rg-observatory-prod` (East US 2) | Separate from `rg-viewpr-prod`: VIEWPR is internal and on a compliance hold; the observatory is public. |
 | Static Web App | `swa-observatory-prod` | Standard plan (SLA, 500 MB for each environment). Not connected to the repository: GitHub Actions deploys it with a token. |
+| Storage account | `stobservatoryprod`, container `data` | Serves the large layers. Anonymous read of single files, no listing. Standard LRS, Hot tier. |
 
 Tags on both: `Workload=Observatory`, `env=prod`, `CostCenter=RBDG-CIH`, and `Program=RBDG-CIH`. The resource group also lists its owners in `Owner`.
 
@@ -42,6 +43,34 @@ These steps record how the site was set up, for a rebuild or a second environmen
    ```
 
    The command registers the domain, then fails with `AuthorizationFailed` while it waits, because reading the operation's status needs a role on the subscription. Follow the domain with `az staticwebapp hostname list -n swa-observatory-prod -g rg-observatory-prod` instead: it goes from `Validating` to `Adding` to `Ready` in about 15 minutes. For a few more minutes after `Ready`, some requests still get Azure's default certificate.
+
+## Large layers in Blob Storage (phase 2)
+
+The large layers stay in the repository, and the scripts that build them do not change. At publish time, each redirect to `blob.core.windows.net` in `site/staticwebapp.config.json` names one layer. The **Move large layers to Blob Storage** step uploads that file gzip-compressed and leaves it out of the Static Web App upload. A visitor's request for `/data/<file>` gets a 302 redirect to the copy in Blob Storage.
+
+To move another layer, add a redirect for it. To bring one back, remove its redirect.
+
+The **Size check** step warns at 400 MB and stops publishing at 480 MB.
+
+### Set up the storage account
+
+You need the Contributor role on the resource group.
+
+1. Create the account and the container:
+
+   ```bash
+   az storage account create -n stobservatoryprod -g rg-observatory-prod -l eastus2 --sku Standard_LRS --kind StorageV2 --access-tier Hot --min-tls-version TLS1_2 --allow-blob-public-access true --tags Workload=Observatory env=prod CostCenter=RBDG-CIH Program=RBDG-CIH
+   az storage container create -n data --account-name stobservatoryprod --public-access blob --auth-mode key
+   az storage cors add --services b --methods GET HEAD OPTIONS --origins '*' --allowed-headers '*' --max-age 3600 --account-name stobservatoryprod
+   ```
+
+2. Give the repository a write-only SAS for the container. The pipe sends it straight into the secret. It expires in one year: repeat this step before then.
+
+   ```bash
+   az storage container generate-sas -n data --account-name stobservatoryprod --permissions cw --expiry $(date -u -v+1y +%Y-%m-%d) --https-only -o tsv | gh secret set LARGE_LAYERS_SAS -R Foundation-for-Puerto-Rico/pr-data-observatory
+   ```
+
+3. Publish: run **Actions > Publish site > Run workflow**.
 
 ## How publishing works
 
