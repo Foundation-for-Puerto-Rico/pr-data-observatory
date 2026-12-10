@@ -1,7 +1,7 @@
 {
  "built": "2026-12-10",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 158893721,
+ "total_bytes": 158896346,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 231,
-  "bytes": 158893721,
+  "bytes": 158896346,
   "records": 9031958,
   "fields": 2878,
   "values": 13346522,
@@ -504,7 +504,7 @@
   {
    "date": "2026-12-10",
    "files": 231,
-   "bytes": 158893721,
+   "bytes": 158896346,
    "records": 9031958,
    "fields": 2878,
    "values": 13346522,
@@ -1489,7 +1489,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-10",
-   "versions": 393,
+   "versions": 394,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2320,8 +2320,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 147396,
-   "gzip_bytes": 30350,
+   "bytes": 150021,
+   "gzip_bytes": 30999,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2342,8 +2342,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-08",
-   "versions": 22,
+   "last_updated": "2026-12-10",
+   "versions": 23,
    "documented_by": 0,
    "review": {
     "status": "none",
