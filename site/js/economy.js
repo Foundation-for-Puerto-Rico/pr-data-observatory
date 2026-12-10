@@ -321,7 +321,7 @@ function ecRenderContext() {
 }
 function ecSetContext(on) {   // exactly these context layers stay on (the municipality outline is left as it is), so a view is not buried under 2,000 place pins
   ['lyBarrios', 'lyFlood', 'lyProt', 'lyLanduse', 'lyRoutes', 'lyPlaces', 'lyCommute'].forEach(id => { const el = $('#' + id), want = on.includes(id); if (el && el.checked !== want) { el.checked = want; el.dispatchEvent(new Event('change')); } });
-  ['lyStops', 'lyHubs', 'lyTaxi', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyOz', 'lyPowerLines', 'lyPlants', 'lyPubHousing', 'lyLihtc', 'lyReservoirs', 'lyBroadband', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric'].forEach(id => { const el = $('#' + id); if (el && on.includes(id) && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } });   // the point layers the chat names: switched on, never off, as on the 3D view (ask3d.js)
+  ['lyStops', 'lyHubs', 'lyTaxi', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyOz', 'lyPowerLines', 'lyPlants', 'lyPubHousing', 'lyLihtc', 'lyReservoirs', 'lyBroadband', 'lyBirds', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric'].forEach(id => { const el = $('#' + id); if (el && on.includes(id) && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } });   // the point layers the chat names: switched on, never off, as on the 3D view (ask3d.js)
   ecContextSync();
 }
 function ecContextSync() {

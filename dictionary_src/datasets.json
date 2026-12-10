@@ -7675,6 +7675,36 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
+  },
+  {
+   "id": "birds_hex",
+   "file": "birds_hex.geojson",
+   "title": {
+    "en": "Birds reported by hexagon of 1 km², 2021 to 2025 (eBird through GBIF), map layer",
+    "es": "Aves informadas por hexágono de 1 km², de 2021 a 2025 (eBird vía GBIF), capa del mapa"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "field:id"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
   }
  ]
 }

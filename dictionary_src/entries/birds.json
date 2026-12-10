@@ -1,0 +1,54 @@
+[
+ {
+  "kind": "layer",
+  "value_type": "geometry",
+  "unit": "hexagons of 1 km², all of equal area (the observatory's grid; longitude and latitude, WGS 84)",
+  "added": "2026-12-09",
+  "id": "layers.birds_hex",
+  "name": "Birds reported, eBird hexagons of 1 km² (map layer)",
+  "domain": "environment",
+  "domains": [
+   "environment"
+  ],
+  "group": "Birds (eBird)",
+  "plain": "A map layer of small hexagons that shows where birdwatchers reported birds to eBird: how many species, or how many checklists. It shows only hexagons with records from at least three different eBird locations, and never counts the birds that federal law protects.",
+  "definition": "birds_hex.geojson: one hexagon of the observatory's 1 km² grid for each cell whose eBird records of 2021 to 2025 come from at least three different eBird locations (2,576 of the 5,249 cells with a record). Each has id (the cell, q,r), sp (the species reported there, named to species; the species the Endangered Species Act lists in Puerto Rico are never counted), cl (the checklists that reported a bird there) and sites (how many eBird locations, as a class: 3-4, 5-9 or 10+). The drawn hexagons hold 94,375 of the 103,448 checklists (91.2%).",
+  "geography": "Hexagons of 1 km² over the island, Vieques and Culebra",
+  "coverage": {
+   "timeline": "window",
+   "first": 2021,
+   "last": 2025,
+   "frequency": "Once a year, when a new eBird edition reaches GBIF (refresh unit birds)"
+  },
+  "method": "birds_hex.py reads every eBird record of Puerto Rico of the five years from GBIF's occurrence search (keyless; by year and month), keeps the species key, the point, the eBird location code and the checklist code of each in a local cache, and counts them in the cell of the observatory's grid that holds the point (hexgrid.py, the projection and ids of js/core/hexbin.js). A cell is published when its records come from at least three eBird locations; the codes and points never leave the cache. The sensitive list is birds.json's (every listed taxon of Puerto Rico in USFWS ECOS): 5,132 records of listed species are left out of every species count. birds_hex.py --check fails the file on any point, eBird code, extra field, a hexagon of fewer than three locations or an outline that is not the grid cell's. The 2D map draws it from core/facilities.js when the layer is switched on.",
+  "sources": [
+   "gbif_ebird"
+  ],
+  "source_detail": "eBird Observation Dataset (Cornell Lab of Ornithology), through GBIF (https://doi.org/10.15468/aomfnb), CC BY 4.0, edition of 2026-10-01. The grid: the observatory's hexagons of 1 km² (hexgrid.py).",
+  "how_to_read": "Over 2021 to 2025, 2,576 hexagons hold 94,375 of Puerto Rico's 103,448 eBird checklists. Read a dark hexagon as a place where birdwatchers reported many species, and look at its checklists in the pop-up: a hexagon with few checklists can be rich in birds that nobody reported.",
+  "caveats": [
+   "The counts follow where people go to watch birds as much as where the birds are: coasts, reserves and towns with active birdwatchers stand out.",
+   "2,673 hexagons with records from only one or two eBird locations are not drawn, because a location can be a home; the map under-shows the places that few people visit.",
+   "The birds that the Endangered Species Act lists are never counted in a hexagon; the Birds of Puerto Rico page gives them for the island as a whole.",
+   "A hexagon is a fixed grid cell, not a habitat or a hotspot: it can cut across a beach, a wetland or a town."
+  ],
+  "see_also": [
+   "layers.hex_grid"
+  ],
+  "where": {
+   "files": [
+    "birds_hex.geojson:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Environment and climate, Birds reported",
+     "href": "index.html#l=birds"
+    },
+    {
+     "label": "Birds of Puerto Rico page",
+     "href": "birds.html"
+    }
+   ]
+  }
+ }
+]
