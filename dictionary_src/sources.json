@@ -4716,6 +4716,39 @@
    "status": "link-works-licence-stated"
   }
  },
+ "usfws_critical_habitat": {
+  "id": "usfws_critical_habitat",
+  "kind": "data",
+  "name": "US Fish and Wildlife Service — Critical habitat for threatened and endangered species (final designations)",
+  "publisher": "US Fish and Wildlife Service (USFWS)",
+  "url": "https://ecos.fws.gov/ecp/report/table/critical-habitat.html",
+  "more_links": [
+   {
+    "label": "Feature service used by the build, final designations (layer 0; for developers)",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/USFWS_Critical_Habitat/FeatureServer/0"
+   },
+   {
+    "label": "Proposed designations (layer 2)",
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/USFWS_Critical_Habitat/FeatureServer/2"
+   },
+   {
+    "label": "Critical habitat under the Endangered Species Act (USFWS)",
+    "url": "https://www.fws.gov/project/critical-habitat"
+   }
+  ],
+  "licence": "US federal government data (public domain); the service credits the U.S. Fish and Wildlife Service",
+  "licence_class": "open",
+  "licence_url": "https://ecos.fws.gov/ecp/report/table/critical-habitat.html",
+  "credit": "Source: US Fish and Wildlife Service, critical habitat for threatened and endangered species (final designations), read December 2026",
+  "access": "ArcGIS REST feature service USFWS_Critical_Habitat on ArcGIS Online (no key), layer 0, Final Critical Habitat Features: the build asks for the designations that intersect the box from Isla de Mona to Culebra, with their species, listing status, publication date and Federal Register citation, and the outlines in longitude and latitude. Layer 2, Proposed, is read without outlines to count the proposals.",
+  "cadence": "A designation changes only by a new rule in the Federal Register. The build reads the service again with python critical_habitat.py --refresh; a monthly check watches the layer's last edit date (refresh unit critical_habitat).",
+  "used_for": "The critical habitat map layer (critical_habitat.geojson) and the land in critical habitat, its share and the species with critical habitat in each municipio and barrio (critical_habitat_series.json, critical_habitat_barrio.json).",
+  "terms_note": "The legal boundary of a designation is the one in its Federal Register rule; the service's outlines are the USFWS's digital copy. Critical habitat limits only actions that need a federal permit, federal money or another federal action (Endangered Species Act, section 7); it does not make land a reserve or close it to the public. On 2026-12-10 the service held 12 final designations in Puerto Rico and 4 proposals (Puerto Rican skink, Culebra skink, West Indian manatee, green sea turtle), which are counted, not drawn. Critical habitat that NOAA Fisheries designates (corals) is not in this service.",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
  "crim_tipos": {
   "id": "crim_tipos",
   "kind": "data",

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "critical_habitat.ch_land_km2",
+    "name": "Land in critical habitat (USFWS, km²)",
+    "domain": "environment.land",
+    "domains": [
+      "environment.land",
+      "environment"
+    ],
+    "group": "Environment · Critical habitat (USFWS)",
+    "kind": "variable",
+    "plain": "How much land the US Fish and Wildlife Service has designated as critical habitat for a threatened or endangered species: land the species needs to survive and recover.",
+    "definition": "The land area inside at least one final critical habitat designation of the US Fish and Wildlife Service (USFWS) under the Endangered Species Act, in square kilometers. Areas where designations overlap are counted once. Water is left out.",
+    "unit": "km²",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Designations change when USFWS publishes a final rule in the Federal Register. The build checks the service for an edit every 30 days (refresh unit critical_habitat)."
+    },
+    "method": "critical_habitat.py reads the final designations that touch Puerto Rico from the USFWS Critical Habitat feature service (layer 0), projects them to the Puerto Rico State Plane (EPSG:32161), merges them into one outline and cuts it by the 2020 Census barrios (barrios.geojson). A barrio's value is the area of the merged outline inside it; a municipio's and Puerto Rico's values are the sums of their barrios. The build stops if the sum of the barrios differs from the merged outline's land area by more than 0.5 km² or 0.1%.",
+    "sources": [
+      "usfws_critical_habitat",
+      "census_tiger"
+    ],
+    "source_detail": "US Fish and Wildlife Service, Critical Habitat for Threatened and Endangered Species, feature service https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/USFWS_Critical_Habitat/FeatureServer (layer 0: final polygons), read 2026-12-10. Each designation cites its final rule in the Federal Register. Barrio and municipio outlines: US Census Bureau, TIGER/Line 2020.",
+    "how_to_read": "Snapshot 2026-12: 536.75 km² of land in Puerto Rico, 6.01% of it, in 35 municipios. Most: Cabo Rojo (77.15 km²), Lajas (65.04 km²), Mayagüez (55.09 km², nearly all of it Isla de Mona) and Arecibo (43.03 km²).",
+    "caveats": [
+      "Critical habitat applies to actions that a federal agency funds, authorizes or carries out. It is not a reserve, does not close land to the public and does not by itself limit what a private owner does without federal involvement.",
+      "Only final designations are counted. In Snapshot 2026-12 four species had a proposed designation (Puerto Rican skink, Culebra skink, West Indian manatee, green sea turtle); the file's notes count them, but they are not mapped or measured.",
+      "Species without a designation have no critical habitat here, even when they are listed as threatened or endangered.",
+      "Critical habitat designated by NOAA Fisheries (for example, for corals) is not in the USFWS service and not counted here."
+    ],
+    "see_also": [
+      "critical_habitat.ch_land_pct",
+      "critical_habitat.ch_species",
+      "layers.critical_habitat",
+      "land.protected_layer"
+    ],
+    "where": {
+      "files": [
+        "critical_habitat_series.json:ch_land_km2",
+        "critical_habitat_barrio.json:ch_land_km2"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Environment · Critical habitat (USFWS)): shade municipalities, or barrios (Settings > Area), by",
+          "href": "index.html#e=ch_land_km2.f.value.green.q.1.1.0.85.0"
+        }
+      ]
+    },
+    "added": "2026-12-10"
+  },
+  {
+    "id": "critical_habitat.ch_land_pct",
+    "name": "Share of the land in critical habitat (USFWS, %)",
+    "domain": "environment.land",
+    "domains": [
+      "environment.land",
+      "environment"
+    ],
+    "group": "Environment · Critical habitat (USFWS)",
+    "kind": "variable",
+    "plain": "What share of the land is designated critical habitat for a threatened or endangered species.",
+    "definition": "The land inside at least one final USFWS critical habitat designation, over all the land of the area (2020 Census outlines), in percent.",
+    "unit": "% of the land",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Designations change when USFWS publishes a final rule. The build checks the service for an edit every 30 days (refresh unit critical_habitat)."
+    },
+    "method": "critical_habitat.py: the land in critical habitat (critical_habitat.ch_land_km2) over the land area of the barrio, municipio or Puerto Rico, both measured in the Puerto Rico State Plane (EPSG:32161).",
+    "sources": [
+      "usfws_critical_habitat",
+      "census_tiger"
+    ],
+    "source_detail": "US Fish and Wildlife Service, Critical Habitat feature service (layer 0), read 2026-12-10; US Census Bureau, TIGER/Line 2020 barrios and municipios.",
+    "how_to_read": "Snapshot 2026-12: 6.01% of Puerto Rico's land. Highest: Lajas (41.77%), Cabo Rojo (41.26%), Ceiba (41.11%) and Guánica (30.96%).",
+    "caveats": [
+      "Critical habitat applies to actions that a federal agency funds, authorizes or carries out. It is not a reserve and does not by itself limit what a private owner does without federal involvement.",
+      "Only final designations are counted, not proposed ones."
+    ],
+    "see_also": [
+      "critical_habitat.ch_land_km2",
+      "critical_habitat.ch_species",
+      "layers.critical_habitat"
+    ],
+    "where": {
+      "files": [
+        "critical_habitat_series.json:ch_land_pct",
+        "critical_habitat_barrio.json:ch_land_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Environment · Critical habitat (USFWS)): shade municipalities, or barrios (Settings > Area), by",
+          "href": "index.html#e=ch_land_pct.f.value.green.q.1.1.0.85.0"
+        }
+      ]
+    },
+    "added": "2026-12-10"
+  },
+  {
+    "id": "critical_habitat.ch_species",
+    "name": "Species with critical habitat in the area (USFWS)",
+    "domain": "environment.land",
+    "domains": [
+      "environment.land",
+      "environment"
+    ],
+    "group": "Environment · Critical habitat (USFWS)",
+    "kind": "variable",
+    "plain": "How many threatened or endangered species have designated critical habitat in the area.",
+    "definition": "The number of species whose final USFWS critical habitat covers at least 0.01 km² (1 hectare) of the area, land or water.",
+    "unit": "species",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Designations change when USFWS publishes a final rule. The build checks the service for an edit every 30 days (refresh unit critical_habitat)."
+    },
+    "method": "critical_habitat.py cuts each species' designation by the barrios and counts the species with at least 0.01 km² in each barrio and each municipio. The threshold keeps slivers along shared borders from counting.",
+    "sources": [
+      "usfws_critical_habitat",
+      "census_tiger"
+    ],
+    "source_detail": "US Fish and Wildlife Service, Critical Habitat feature service (layer 0), read 2026-12-10; US Census Bureau, TIGER/Line 2020 barrios and municipios.",
+    "how_to_read": "Snapshot 2026-12: 12 species with final critical habitat in Puerto Rico (3 amphibians, 3 reptiles, 1 sea turtle, 2 birds, 1 insect and 2 plants). Mayagüez has the most (5), largely on Isla de Mona.",
+    "caveats": [
+      "A count of species, not of how much habitat: one small patch counts the same as a large one.",
+      "Only final designations are counted, not proposed ones."
+    ],
+    "see_also": [
+      "critical_habitat.ch_land_km2",
+      "layers.critical_habitat"
+    ],
+    "where": {
+      "files": [
+        "critical_habitat_series.json:ch_species",
+        "critical_habitat_barrio.json:ch_species"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Environment · Critical habitat (USFWS)): shade municipalities, or barrios (Settings > Area), by",
+          "href": "index.html#e=ch_species.f.value.green.q.1.1.0.85.0"
+        }
+      ]
+    },
+    "added": "2026-12-10"
+  },
+  {
+    "id": "layers.critical_habitat",
+    "name": "Critical habitat (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84; simplified to 15 m)",
+    "added": "2026-12-10",
+    "domain": "environment.land",
+    "domains": [
+      "environment.land",
+      "environment",
+      "hazards"
+    ],
+    "group": "Environment · Critical habitat (USFWS)",
+    "plain": "A map layer of the areas the US Fish and Wildlife Service has designated as critical habitat for threatened and endangered species in Puerto Rico, colored by the kind of species: amphibians, reptiles, sea turtles, birds, insects and plants.",
+    "definition": "critical_habitat.geojson: one feature per species with a final designation (12 in Snapshot 2026-12) with s (scientific name), en and es (common name in English and Spanish, when there is one), c (kind: 1 amphibians, 2 reptiles, 3 sea turtles, 4 birds, 5 insects, 6 plants), st (status: Endangered or Threatened), pub (date of the final rule), fr (Federal Register citation), km2 and land_km2 (area, all and on land), m (up to four municipios with the most habitat) and nm (how many municipios). Its notes give the totals.",
+    "geography": "Puerto Rico, including Isla de Mona, Vieques, Culebra and their waters",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Designations change when USFWS publishes a final rule. The build checks the service for an edit every 30 days (refresh unit critical_habitat)."
+    },
+    "method": "critical_habitat.py reads the final polygons from the USFWS feature service (layer 0) inside a box around Puerto Rico, joins each species' parts, simplifies them to 15 m and rounds the coordinates to 5 decimals. The 2D map (js/facilities.js) and the 3D view (js/facilities3d.js) draw it from the shared list core/facilities.js, with a legend and a pop-up.",
+    "sources": [
+      "usfws_critical_habitat",
+      "census_tiger"
+    ],
+    "source_detail": "US Fish and Wildlife Service, Critical Habitat for Threatened and Endangered Species, feature service https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/USFWS_Critical_Habitat/FeatureServer (layer 0), read 2026-12-10.",
+    "how_to_read": "A colored area is critical habitat of at least one species. Click it for the species, its status, the date and Federal Register citation of the rule, and its area. The hawksbill sea turtle's habitat is almost all water, around Isla de Mona and Monito.",
+    "caveats": [
+      "The outlines are simplified to 15 m for drawing. For a decision about a site, use the USFWS service or the maps in the final rule.",
+      "Critical habitat applies to actions that a federal agency funds, authorizes or carries out. It is not a reserve and does not close land to the public.",
+      "Proposed designations are not drawn."
+    ],
+    "see_also": [
+      "critical_habitat.ch_land_km2",
+      "critical_habitat.ch_species",
+      "land.protected_layer"
+    ],
+    "where": {
+      "files": [
+        "critical_habitat.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Environment",
+          "href": "index.html#l=habitat"
+        }
+      ]
+    }
+  }
+]
