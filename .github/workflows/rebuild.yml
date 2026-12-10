@@ -145,6 +145,8 @@ jobs:
         if: steps.changed.outputs.yes == '1'
         run: |
           python freshness.py --sync-time | tee .years_moved
+          python docs/analysis/first-at-2026-12/make_page.py   # the Knowledge Area page "Where each municipio stands out" ranks the series of many units
+          python i18n.py
           python dictionary.py
           python catalog.py
           python registry.py
@@ -171,6 +173,7 @@ jobs:
           day=$(date -u +%F)
           branch="bot/rebuild-${UNIT}-${day}-${{ github.run_id }}"
           git switch -c "$branch"
+          git add site/first-at.html i18n_src/es/first_at.json site/i18n/es.firstat.js   # the page re-ranked by make_page.py above
           git add site/data dictionary_src/datasets.json dictionary_src/data_ledger.json   # the ledger moves the last-updated date of each file whose content changed (registry.py)
           git commit -m "Rebuild ${UNIT} data ${day} (${SOURCES:-by hand})"
           git push -u origin "$branch"

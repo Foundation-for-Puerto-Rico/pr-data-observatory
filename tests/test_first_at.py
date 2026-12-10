@@ -96,6 +96,23 @@ class Page(unittest.TestCase):
         firsts = sum(1 for m, p in self.record.values() if p == 1)
         self.assertIn(f"{firsts} of the 78 municipios rank first", self.page)
 
+    def test_the_page_is_current_with_the_data(self):
+        # the page reads the series of many units: a rebuild that moves a place must regenerate it (rebuild.yml does)
+        import importlib.util   # by path: other analyses have a make_page.py of their own
+        spec = importlib.util.spec_from_file_location("first_at_make_page", ROOT / "docs" / "analysis" / "first-at-2026-12" / "make_page.py")
+        make_page = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(make_page)
+        same = lambda text: re.sub(r"\?v=\d+", "?v=", text)   # the data, not the script versions other pages raise
+        for rel, text in make_page.build(write=False).items():
+            self.assertEqual(same((ROOT / rel).read_text(encoding="utf-8")), same(text),
+                             f"{rel} lags the data: run python docs/analysis/first-at-2026-12/make_page.py, then python i18n.py")
+
+    def test_rebuilds_regenerate_the_page(self):
+        wf = (ROOT / ".github" / "workflows" / "rebuild.yml").read_text(encoding="utf-8")
+        self.assertIn("python docs/analysis/first-at-2026-12/make_page.py", wf)
+        for path in ("site/first-at.html", "i18n_src/es/first_at.json", "site/i18n/es.firstat.js"):
+            self.assertIn(path, wf, "the rebuild's pull request must carry the regenerated page")
+
     def test_the_page_does_not_describe_itself(self):
         text = re.sub(r"<[^>]+>", " ", self.page).replace("How to cite this page", "")
         self.assertNotRegex(text, r"(?i)this page|esta página")

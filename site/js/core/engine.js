@@ -63,6 +63,9 @@
       const o = E.out(L), manual = L.classes === 'manual' ? classify.parseBreaks(L.breaks, k) : null;
       return E.cache[key] = classify.make(E.pool(L, current), { method: manual ? 'manual' : L.classes === 'manual' ? 'quantile' : L.classes, k, div: o.div, center: o.center, edges: manual });
     };
+    /** The three groups of a layer shaded with another (the 3 x 3 grid): always thirds of its values (quantiles; the lowest value alone when it fills a third or more),
+        whatever the layer's own classes, which are for a map of one layer. With natural breaks the farm counts put 67 of the 78 municipios in one color (decision 132, step 1). */
+    E.gridBreaks = (L, y) => E.breaks({ ...L, classes: 'quantile' }, y, 3);
     E.ramp = (L) => palettes.ramp(L.ramp);
     /** With E.strictYears (the 2D map), a layer is drawn only at a year its dataset holds: at any other chosen year it has no values (`off`), never those of another year. */
     E.evaluate = (layers) => { const ev = {}; for (const L of layers) { let r = E.resolve(L.key); if (E.strictYears && E.year != null && r.y !== E.year) r = { y: null, exact: false, off: true }; const a = r.y == null ? null : E.calc(L, r.y); ev[L.id] = { ...r, a }; } return ev; };
@@ -96,7 +99,7 @@
     // ── Colors of a shaded layer or two, and the sizes of symbols ───────────
     /** One color for each place (island excluded) from the first visible shaded layer, or the first two together as a bivariate map (three classes each). */
     E.fillColors = (fills, evals) => {
-      const A = fills[0], B = fills[1], ea = evals[A.id], ba = E.breaks(A, ea.y), eb = B && evals[B.id], bb = B && E.breaks(B, eb.y, 3), ba3 = B && E.breaks(A, ea.y, 3);
+      const A = fills[0], B = fills[1], ea = evals[A.id], ba = E.breaks(A, ea.y), eb = B && evals[B.id], bb = B && E.gridBreaks(B, eb.y), ba3 = B && E.gridBreaks(A, ea.y);
       return Array.from({ length: E.geo.pr }, (_, i) => {
         if (B) { const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
         const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.diverging(A.ramp) : E.ramp(A))[c];
