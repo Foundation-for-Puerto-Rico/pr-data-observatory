@@ -18,6 +18,8 @@
   const cents = (v) => tr('{v}¢ per kWh', { v: fmt(v, 2) });
   const pct = (v, d = 0) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
   const monthName = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 15).toLocaleDateString(loc(), { month: 'long', year: 'numeric' });
+  const monthOnly = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 15).toLocaleDateString(loc(), { month: 'long' });
+  const dayName = (d) => new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
   const esc_ = (s) => (typeof esc === 'function' ? esc(s) : String(s));
 
   // The pieces of a bill, in the order they are drawn; f: the factor keys each one adds up (null: from the base rate)
@@ -26,7 +28,7 @@
     { id: 'energy', name: 'Base energy charge', f: null },
     { id: 'fuel', name: 'Fuel (FCA)', f: ['fca'] },
     { id: 'power', name: 'Purchased power (PPCA)', f: ['ppca'] },
-    { id: 'cilt', name: 'Municipalities (CILT)', f: ['cilta'] },
+    { id: 'cilt', name: 'Municipalities (CILTA)', f: ['cilta'] },
     { id: 'subsidy', name: 'Subsidies (SUBA)', f: ['suba_hh', 'suba_nhh'] },
     { id: 'ee', name: 'Energy efficiency (EE)', f: ['ee'] },
     { id: 'pension', name: 'Pensions (provisional)', f: ['pension'] },
@@ -74,7 +76,8 @@
 
   let D;
   const S = { rate: 'GRS', kwh: 800, p: null };
-  const periodName = (per) => per.from === per.to ? monthName(per.from) : tr('{a} to {b}', { a: monthName(per.from), b: monthName(per.to) });
+  const periodName = (per) => per.from === per.to ? monthName(per.from)   // 'October to December 2026', 'October 2019 to June 2020'
+    : tr('{a} to {b}', { a: per.from.slice(0, 4) === per.to.slice(0, 4) ? monthOnly(per.from) : monthName(per.from), b: monthName(per.to) });
   fetchJson('data/electricity_bill.json').then((d) => {
     D = d; S.p = D.factors.periods.length - 1;
     controls(); renderNow(); renderBill(); renderHistory(); renderAverage(); renderDrivers();
@@ -116,9 +119,9 @@
       shown.map(r => `<tr><th scope="row"><i class="eb-key eb-${r.x.id}" aria-hidden="true"></i>${esc_(tr(r.x.name))}</th><td class="num">${r.x.id === 'customer' ? esc_(tr('a month')) : S.kwh ? esc_(cents(100 * r.v / S.kwh)) : '—'}</td><td class="num">${usd(r.v)}</td><td class="num">${t > 0 ? pct(100 * r.v / t) : '—'}</td></tr>`).join('')}
       <tr class="eb-total"><th scope="row">${esc_(tr('Total'))}</th><td class="num">${S.kwh ? esc_(cents(100 * t / S.kwh)) : '—'}</td><td class="num"><b>${usd(t)}</b></td><td class="num">100%</td></tr></tbody></table>`;
     const fuel = parts[2] + parts[3];
-    $('#ebBillRead').textContent = tr('{who} that uses {k} kWh in {per} pays {t}. Of that, {f} ({s}) pays for fuel and for power bought from private plants, costs passed on to the customer at what they cost.', { who: S.rate === 'GRS' ? tr('A home') : tr('A small business'), k: fmt(S.kwh), per: periodName(per), t: usd(t), f: usd(fuel), s: t > 0 ? pct(100 * fuel / t) : '—' });
+    $('#ebBillRead').textContent = tr('{who} that uses {k} kWh a month, {per}, pays {t}. Of that, {f} ({s}) pays for fuel and for power bought from private plants, costs passed on to the customer at what they cost.', { who: S.rate === 'GRS' ? tr('A home') : tr('A small business'), k: fmt(S.kwh), per: periodName(per), t: usd(t), f: usd(fuel), s: t > 0 ? pct(100 * fuel / t) : '—' });
     const ref = D.reference.filter(r => r.rate === S.rate && periodOf(D, r.from) === S.p && r.kwh === S.kwh)[0];
-    $('#ebRef').textContent = ref ? tr("The Energy Bureau's order of {d} prints this bill as {v}.", { d: ref.order.slice(0, 10), v: usd(ref.dollars) }) : '';
+    $('#ebRef').textContent = ref ? tr("The Energy Bureau's order of {d} prints this bill as {v}.", { d: dayName(ref.order), v: usd(ref.dollars) }) : '';
   }
 
   /** Stacked bars: one bar per label, series [{cls, name, values}] stacked from 0 up; f formats the axis. */
