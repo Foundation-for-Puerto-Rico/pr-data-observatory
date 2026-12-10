@@ -257,10 +257,10 @@
   "catalog.json": {
    "first_published": "2026-10-06",
    "last_updated": "2026-12-10",
-   "versions": 392,
+   "versions": 393,
    "kind": "documentation",
-   "hash": "j43e87593a2c8d0b2",
-   "bytes": 34512,
+   "hash": "j847a7aeaeee80e0a",
+   "bytes": 34674,
    "records": null,
    "fields": null,
    "values": null,
@@ -269,11 +269,11 @@
   },
   "catalog_domains.json": {
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-09",
-   "versions": 37,
+   "last_updated": "2026-12-10",
+   "versions": 38,
    "kind": "documentation",
-   "hash": "je6b56ea41f519608",
-   "bytes": 32984,
+   "hash": "j4cb01694d113a55d",
+   "bytes": 33102,
    "records": null,
    "fields": null,
    "values": null,
@@ -295,16 +295,16 @@
   },
   "catalog_index.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-09",
-   "versions": 126,
+   "last_updated": "2026-12-10",
+   "versions": 127,
    "kind": "documentation",
-   "hash": "j5d30f9b317626c07",
-   "bytes": 308426,
+   "hash": "jc16ccde852d33b95",
+   "bytes": 309599,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1242
+   "items": 1246
   },
   "catalog_views.json": {
    "first_published": "2026-11-05",
@@ -463,6 +463,42 @@
    "values": 6769,
    "vertices": null
   },
+  "critical_habitat.geojson": {
+   "first_published": "2026-12-10",
+   "last_updated": "2026-12-10",
+   "versions": 1,
+   "kind": "data",
+   "hash": "ja2dc1cb96dbf1fb1",
+   "bytes": 150982,
+   "records": 12,
+   "fields": 11,
+   "values": 128,
+   "vertices": 7057
+  },
+  "critical_habitat_barrio.json": {
+   "first_published": "2026-12-10",
+   "last_updated": "2026-12-10",
+   "versions": 1,
+   "kind": "data",
+   "hash": "j66990dbf424018f4",
+   "bytes": 32254,
+   "records": 901,
+   "fields": 3,
+   "values": 2703,
+   "vertices": null
+  },
+  "critical_habitat_series.json": {
+   "first_published": "2026-12-10",
+   "last_updated": "2026-12-10",
+   "versions": 1,
+   "kind": "data",
+   "hash": "j96a4cdb130ef4160",
+   "bytes": 6074,
+   "records": 79,
+   "fields": 3,
+   "values": 237,
+   "vertices": null
+  },
   "cutoff_barrio.json": {
    "first_published": "2026-11-20",
    "last_updated": "2026-11-20",
@@ -540,15 +576,15 @@
   "dictionary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-10",
-   "versions": 288,
+   "versions": 289,
    "kind": "documentation",
-   "hash": "jedd700b89493daab",
-   "bytes": 6053468,
+   "hash": "jaeb8638f33ba3511",
+   "bytes": 6066159,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1242
+   "items": 1246
   },
   "dictionary_detail_communities.json": {
    "first_published": "2026-11-04",
@@ -630,16 +666,16 @@
   },
   "dictionary_detail_environment.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-09",
-   "versions": 23,
+   "last_updated": "2026-12-10",
+   "versions": 24,
    "kind": "documentation",
-   "hash": "jfbae6b2c07c24715",
-   "bytes": 259521,
+   "hash": "jdef3b1b5198d4008",
+   "bytes": 267571,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 102
+   "items": 106
   },
   "dictionary_detail_environment_es.json": {
    "first_published": "2026-10-21",
@@ -813,10 +849,10 @@
   "dictionary_detail_system.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 135,
+   "versions": 136,
    "kind": "documentation",
-   "hash": "jde045d98dfb3f60f",
-   "bytes": 724322,
+   "hash": "jbb55a72c944e20d1",
+   "bytes": 724607,
    "records": null,
    "fields": null,
    "values": null,
@@ -826,36 +862,36 @@
   "dictionary_detail_system_es.json": {
    "first_published": "2026-10-21",
    "last_updated": "2026-12-10",
-   "versions": 74,
+   "versions": 75,
    "kind": "documentation",
-   "hash": "j6ab6a47e4fcc979f",
-   "bytes": 60086,
+   "hash": "j542641cc3401c6ae",
+   "bytes": 59171,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 196
+   "items": 195
   },
   "dictionary_list.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 219,
+   "versions": 220,
    "kind": "documentation",
-   "hash": "jd4163a3680a8cf27",
-   "bytes": 2097351,
+   "hash": "j65200242bbcea5eb",
+   "bytes": 2103826,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1242
+   "items": 1246
   },
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
    "last_updated": "2026-12-10",
-   "versions": 107,
+   "versions": 108,
    "kind": "documentation",
-   "hash": "j8214bea6e819c6fc",
-   "bytes": 450254,
+   "hash": "jf19e43fdbe57ea31",
+   "bytes": 449826,
    "records": null,
    "fields": null,
    "values": null,
@@ -864,10 +900,10 @@
   },
   "dictionary_summary.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-09",
-   "versions": 154,
+   "last_updated": "2026-12-10",
+   "versions": 155,
    "kind": "documentation",
-   "hash": "j3da3b3f30c90743d",
+   "hash": "j83ee4d5273e1fc64",
    "bytes": 84,
    "records": null,
    "fields": null,
@@ -878,10 +914,10 @@
   "dictionary_words.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-10",
-   "versions": 65,
+   "versions": 66,
    "kind": "documentation",
-   "hash": "j2f3d7fd955f1c503",
-   "bytes": 1398940,
+   "hash": "j10b802fffeedbe68",
+   "bytes": 1402319,
    "records": null,
    "fields": null,
    "values": null,
@@ -2697,15 +2733,15 @@
   "wanted.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-10",
-   "versions": 82,
+   "versions": 83,
    "kind": "documentation",
-   "hash": "j8e48617960f40856",
-   "bytes": 212700,
+   "hash": "j6dd6ccdaf091ae3d",
+   "bytes": 213982,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 189
+   "items": 190
   },
   "watersheds.geojson": {
    "first_published": "2026-11-11",
@@ -3261,12 +3297,12 @@
   },
   {
    "date": "2026-12-10",
-   "files": 228,
-   "bytes": 158672139,
-   "records": 9030966,
-   "fields": 2861,
-   "values": 13343454,
-   "items": 1242
+   "files": 231,
+   "bytes": 158893721,
+   "records": 9031958,
+   "fields": 2878,
+   "values": 13346522,
+   "items": 1246
   }
  ]
 }
