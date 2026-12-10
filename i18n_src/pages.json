@@ -1174,6 +1174,34 @@
         }
       }
     },
+    "tourismsupply": {
+      "file": "tourism-supply.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "tourism_supply",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "tourism_supply_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [

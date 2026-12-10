@@ -1,0 +1,123 @@
+"""Tests for tourism_supply.py (the tourism places counted by category, type, municipio and tourism region; decision 131, step 1;
+docs/tourism-supply.md): the rule on the published file and on copies of it with each kind of leak or wrong sum put in, the agreement of the
+published file with places.json and municipalities.json, and the build from a small made-up set of places."""
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import tourism_supply as M  # noqa: E402
+
+DATA = Path(__file__).resolve().parent.parent / "site" / "data"
+
+
+def published():
+    return json.loads((DATA / "tourism_supply.json").read_text(encoding="utf-8"))
+
+
+class TheRule(unittest.TestCase):
+    def setUp(self):
+        self.doc = published()
+
+    def test_the_published_file_keeps_the_rule_and_is_what_a_rebuild_gives(self):
+        self.assertEqual(M.problems(self.doc), [])
+        self.assertEqual(M.build(check=True), 0)
+
+    def broken(self, change):
+        d = copy.deepcopy(self.doc)
+        change(d)
+        return M.problems(d)
+
+    def test_a_name_a_point_an_id_or_a_contact_is_caught(self):
+        for k, v in (("name", "Hotel X"), ("oid", "63dace95"), ("lat", 18.4), ("lng", -66.1), ("address", "Calle 1"), ("phone", "787"), ("email", "a@b"),
+                     ("nearest_stop", "Parada 18"), ("geometry", {"type": "Point"})):
+            self.assertTrue(self.broken(lambda d, k=k, v=v: d["pr"].update({k: v})), k)
+        self.assertTrue(self.broken(lambda d: d.update(spot=[18.45, -66.07])))
+        self.assertTrue(self.broken(lambda d: d["types"][0].update(name="Bar Y")))
+
+    def test_a_list_of_places_in_a_section_by_area_is_caught(self):
+        self.assertTrue(self.broken(lambda d: d["municipios"].update(top_places=[["a"]] * 78)))
+        self.assertTrue(self.broken(lambda d: d["regions"].update(listings=[1] * 7)))
+
+    def test_the_sources_may_name_themselves(self):
+        self.assertIn("name", self.doc["sources"]["overture"])   # a source's name and address are not a place's
+
+    def test_a_wrong_sum_is_caught(self):
+        self.assertTrue(self.broken(lambda d: d["municipios"]["places"].__setitem__(0, d["municipios"]["places"][0] + 1)))
+        self.assertTrue(self.broken(lambda d: d["regions"]["rooms"].__setitem__(0, d["regions"]["rooms"][0] + 5)))
+        self.assertTrue(self.broken(lambda d: d["pr"].update(GASTRONOMY=d["pr"]["GASTRONOMY"] - 1)))
+        self.assertTrue(self.broken(lambda d: d["types"][0].update(places=d["types"][0]["places"] + 1)))
+        self.assertTrue(self.broken(lambda d: [d["municipios"][k].pop() for k in d["municipios"]]))
+        self.assertTrue(self.broken(lambda d: d["municipios"]["with_website"].__setitem__(3, 1.5)))
+
+
+class ThePublishedFigures(unittest.TestCase):
+    def setUp(self):
+        self.doc = published()
+
+    def test_the_municipios_are_the_counts_of_the_municipality_file(self):
+        muni = json.loads((DATA / "municipalities.json").read_text(encoding="utf-8"))
+        m = self.doc["municipios"]
+        for i, name in enumerate(m["names"]):
+            self.assertEqual(m["places"][i], muni[name]["assets"], name)
+            self.assertEqual(m["with_website"][i], muni[name]["with_website"], name)
+
+    def test_the_basis_is_the_observatorys(self):
+        places = json.loads((DATA / "places.json").read_text(encoding="utf-8"))
+        core = M.counted(places)
+        self.assertEqual(self.doc["pr"]["places"], len(core))
+        self.assertFalse(any(p["type"] == M.WORSHIP or p["confidence"] < 0.5 for p in core))
+        self.assertEqual(self.doc["pr"]["withheld"], sum(1 for p in core if p.get("withheld")))
+        self.assertEqual(self.doc["basis"], {"min_confidence": 0.5, "left_out": ["Places of Worship"]})
+
+    def test_the_lodging_is_the_visitor_economy_pages(self):
+        lod = json.loads((DATA / "visitor_lodging.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.doc["pr"]["endorsed"], len(lod["endorsed"]))
+        self.assertEqual(self.doc["pr"]["rooms"], sum(e["rooms"] for e in lod["endorsed"]))
+        self.assertEqual(self.doc["lodging_snapshot"], lod["snapshot"])
+        self.assertNotIn("lodging_read", self.doc)   # a date that changes on every nightly run would rewrite the file with no new figure
+
+    def test_seven_regions_hold_the_78_municipios(self):
+        r = self.doc["regions"]
+        self.assertEqual(len(r["names"]), 7)
+        self.assertEqual(sum(r["municipios"]), 78)
+        self.assertEqual(sum(r["residents"]), self.doc["pr"]["residents"])
+
+
+class TheBuild(unittest.TestCase):
+    GEO = {"features": [{"properties": {"GEOID": "72001", "municipality": "Adjuntas", "region": "Porta Cordillera", "POP100": 100}},
+                        {"properties": {"GEOID": "72003", "municipality": "Aguada", "region": "Porta del Sol Norte", "POP100": 300}}]}
+    LODGING = {"snapshot": "2025-12", "read": "2026-12-02", "endorsed": [{"n": "Hotel Uno", "g": "72003", "m": "Aguada", "rooms": 5}, {"n": "Parador Dos", "g": "72003", "m": "Aguada", "rooms": 7}]}
+
+    def place(self, muni, cat, typ, conf=0.9, **more):
+        return {"municipality": muni, "category": cat, "type": typ, "confidence": conf, "duplicates": 0, "updated": "2026-09-01", **more}
+
+    def test_counts_by_area_category_and_type(self):
+        places = [self.place("Adjuntas", "GASTRONOMY", "Restaurants", has_website=True), self.place("Adjuntas", "GASTRONOMY", "Bars", duplicates=2),
+                  self.place("Aguada", "ATTRACTIONS", "Beaches"), self.place("Aguada", "ACCOMMODATIONS", "Vacation Properties", withheld=True),
+                  self.place("Aguada", "ATTRACTIONS", "Places of Worship"), self.place("Aguada", "GASTRONOMY", "Cafes", conf=0.49)]
+        d = M.assemble(places, self.GEO, self.LODGING)
+        self.assertEqual(d["pr"]["places"], 4)   # the place of worship and the low-confidence listing are left out; the withheld one counts
+        self.assertEqual(d["municipios"]["places"], [2, 2])
+        self.assertEqual(d["municipios"]["GASTRONOMY"], [2, 0])
+        self.assertEqual((d["pr"]["with_website"], d["pr"]["withheld"], d["pr"]["duplicates"]), (1, 1, 2))
+        self.assertEqual((d["municipios"]["endorsed"], d["municipios"]["rooms"]), ([0, 2], [0, 12]))
+        self.assertEqual(d["regions"]["names"], ["Porta Cordillera", "Porta del Sol Norte"])
+        self.assertEqual(d["regions"]["residents"], [100, 300])
+        self.assertEqual([(t["type"], t["places"]) for t in d["types"]], [("Beaches", 1), ("Bars", 1), ("Restaurants", 1), ("Vacation Properties", 1)])
+        self.assertFalse(any(n in json.dumps(d) for n in ("Hotel Uno", "Parador Dos")))   # the lodging's names do not travel
+        self.assertEqual(d["as_of"], "2026-09-01")
+
+    def test_an_unknown_category_municipio_or_lodging_code_stops_the_build(self):
+        with self.assertRaises(SystemExit):
+            M.assemble([self.place("Adjuntas", "SHOPPING", "Malls")], self.GEO, self.LODGING)
+        with self.assertRaises(SystemExit):
+            M.assemble([self.place("Atlantis", "GASTRONOMY", "Bars")], self.GEO, self.LODGING)
+        with self.assertRaises(SystemExit):
+            M.assemble([], self.GEO, {"endorsed": [{"n": "C", "g": "72999", "m": "Nowhere", "rooms": 1}]})
+
+
+if __name__ == "__main__":
+    unittest.main()

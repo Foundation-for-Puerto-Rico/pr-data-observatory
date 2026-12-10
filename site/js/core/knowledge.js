@@ -35,6 +35,7 @@
     { id: 'airtravel', label: { en: 'Air travel', es: 'Viajes en avión' }, icon: 'flight', page: 'air-travel.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'infrastructure' },
     { id: 'firstat', label: { en: 'Where each municipio stands out', es: 'En qué se destaca cada municipio' }, icon: 'diversity_3', page: 'first-at.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'communities' },
     { id: 'birds', label: { en: 'Birds', es: 'Aves' }, icon: 'raven', page: 'birds.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'environment' },
+    { id: 'tourismsupply', label: { en: 'Tourism supply', es: 'Oferta turística' }, icon: 'attractions', page: 'tourism-supply.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'economy.visitor-economy' },
   ];
   const TOPICS = { communities: { es: 'Comunidades', en: 'Communities' }, economy: { es: 'Economía', en: 'Economy' }, environment: { es: 'Ambiente y clima', en: 'Environment and climate' }, hazards: { es: 'Riesgos', en: 'Hazards' }, health: { es: 'Salud', en: 'Health' }, housing: { es: 'Vivienda', en: 'Housing' }, infrastructure: { es: 'Infraestructura y movilidad', en: 'Infrastructure and mobility' }, 'public-money': { es: 'Dinero público', en: 'Public money' } };
   const REVIEWER_NAMES = { compliance: { en: 'Compliance', es: 'Cumplimiento' }, leadership: { en: 'leadership', es: 'la dirección' } };
@@ -75,7 +76,7 @@
   // ── The header of an area page (Knowledge plan, decision 90, PR 2): it replaces the strip of tabs, so the page's own sections fit in the bar ──
   // ── The header of an area page (decision 90, PR 2), in place of the strip of tabs. TOPICS and REVIEWER_NAMES (generated above) carry no program
   // terms. The menu's panel and the foot are js/core/knowledge_more.js, loaded with js/knowledge_items.js after the page is ready. ──
-  const ITEMS_V = 33, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
+  const ITEMS_V = 34, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';
