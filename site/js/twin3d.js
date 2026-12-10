@@ -1114,6 +1114,66 @@ Core.activelayers.mount(Core.activelayers.combine(
   Core.activelayers.plan(() => Plan.root ? Plan : null),
   Core.activelayers.state(() => S.slrAuto, v => { S.slrAuto = v; }),
   Core.activelayers.state(measureSnap, measureRestore)), $('#map'));   // and the columns' keys in the address (core/viewstate.js)   // Undo: sea level rise that the year mode switched on goes off again when the mode is left
+// The legends on the map (2026-12-10). With a mouse, the legends of the layers that are on gather in one box at the map's lower left, which drags by its handle,
+// resizes from its lower right corner and goes back with its "put back" button, like the 2D map's legends (core/activelayers.js movable). Each legend moves into the
+// box whole, so its switches keep working and the code that writes it still finds it by its id; without a mouse (a phone, a touch screen) they stay under their layers.
+(function legendBox() {
+  const AL = Core.activelayers, host = $('#map'); if (!AL.movable || !AL.moveTools || !host) return;
+  const LEG = [['metricLegend', ['lyCols']], ['surfLegend', ['lySurfHeat']], ['soilLegend', ['lySoil']], ['slideLegend', ['lySlide']], ['wcrpLegend', ['lyWcrp']], ['supLegend', ['lySupRoutes', 'lySupStops']]];
+  const box = document.createElement('div'); box.className = 'map-legend legend3d'; box.id = 'legend3d';
+  box.innerHTML = `<div class="l3-bar"><button type="button" class="l3-fold" aria-expanded="true" aria-controls="l3Body"><span class="ms-icon" aria-hidden="true">layers</span><span class="l3-t"></span><span class="ms-icon l3-chev" aria-hidden="true">keyboard_arrow_up</span></button><span class="mv-tools"></span></div><div class="l3-body" id="l3Body"></div>`;
+  host.appendChild(box);
+  const body = box.querySelector('.l3-body'), fold = box.querySelector('.l3-fold');
+  const words = n => n ? [...n.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : '';   // a name's own words, without its icon or its source
+  const items = LEG.map(([id, lys]) => ({ id, lys, el: $('#' + id) })).filter(it => it.el).map(it => {
+    it.ph = document.createComment(it.id); it.el.before(it.ph);   // its place under its layer, for a window that loses the mouse
+    it.s = document.createElement('section'); it.s.className = 'l3-item'; it.s.hidden = true;
+    it.h = document.createElement('h3'); it.h.className = 'l3-name'; it.s.appendChild(it.h); body.appendChild(it.s);
+    return it;
+  });
+  const name = it => {   // the layer's name as the panel shows it (in the page's language); the hourly service, by its section's title
+    if (it.id === 'supLegend') { let n = it.ph.previousElementSibling; while (n && n.tagName !== 'H2') n = n.previousElementSibling; return words(n); }
+    const c = $('#' + it.lys[0]), l = c && c.closest('label'); return words(l && (l.querySelector('.ly-name') || l));
+  };
+  let out = false, mv = null, shown = -1, shut = false;
+  try { shut = sessionStorage.getItem('l3Shut') === '1'; } catch { /* storage blocked: open */ }
+  function spot() {   // in its place, the box ends above the map's credits (their height changes with the width and the sources shown) and starts below the 2D / 3D note
+    if (!box.classList.contains('show') || box.classList.contains('moved')) return;
+    const h = host.getBoundingClientRect(), c = host.querySelector('.maplibregl-ctrl-bottom-left'), r = c && c.getBoundingClientRect(), m = document.querySelector('.ws-mode3d'), q = m && m.getBoundingClientRect();
+    const b = Math.round(h.bottom - (r && r.height ? r.top : h.bottom - 78)) + 8, top = q && q.height && q.left < h.left + 12 + box.offsetWidth ? q.bottom + 8 : h.top + 8;
+    const px = b + 'px', mh = Math.max(120, Math.round(h.bottom - b - top)) + 'px';
+    if (box.style.bottom !== px) box.style.bottom = px;
+    if (box.style.maxHeight !== mh) box.style.maxHeight = mh;
+  }
+  function sync() {   // a legend shows while its layer is on and it has something to say; the box, while one does. Each write only when it changes (the observer below)
+    let n = 0;
+    items.forEach(it => {
+      const on = out && it.lys.some(id => { const c = $('#' + id); return !!(c && c.checked); }) && it.el.style.display !== 'none' && !!it.el.innerHTML.trim();
+      if (it.s.hidden === on) it.s.hidden = !on;
+      if (on) { n++; const t = name(it); if (it.h.textContent !== t) it.h.textContent = t; }
+    });
+    if (box.classList.contains('show') !== n > 0) box.classList.toggle('show', n > 0);
+    if (n !== shown) { shown = n; box.querySelector('.l3-t').textContent = T('Legend ({n})', { n }); }
+    if (mv) mv.place(); else spot();
+  }
+  function apply() {   // the legends go into the box with a mouse, back under their layers without one
+    const want = !!AL.moveTools(); if (want === out) return; out = want;
+    box.querySelector('.mv-tools').innerHTML = want ? AL.moveTools() : '';
+    items.forEach(it => { if (want) it.s.appendChild(it.el); else it.ph.after(it.el); });
+    if (want && !mv) mv = AL.movable(box, '.mv-grab', host, { key: 'l3Pos', can: () => out, after: on => { const b = box.querySelector('.mv-back'); if (b && b.hidden === on) b.hidden = !on; spot(); } });
+    sync();
+  }
+  const setFold = () => { fold.setAttribute('aria-expanded', String(!shut)); body.hidden = shut; box.querySelector('.l3-chev').textContent = shut ? 'keyboard_arrow_down' : 'keyboard_arrow_up'; };
+  fold.addEventListener('click', () => { shut = !shut; try { sessionStorage.setItem('l3Shut', shut ? '1' : '0'); } catch { /* not kept */ } setFold(); if (mv) mv.place(); });
+  box.addEventListener('click', e => { if (e.target.closest('.mv-back') && mv) { mv.putBack(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); } });
+  const mo = new MutationObserver(sync);   // what the layers write into their legends (their content, and display: none while off)
+  items.forEach(it => mo.observe(it.el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] }));
+  document.addEventListener('change', e => { if (e.target.type === 'checkbox') sync(); }, true);   // a layer turned on or off (capture: the switches' change events do not bubble)
+  new MutationObserver(spot).observe(document.body, { attributes: true, attributeFilter: ['class'] });   // the series panel lifts the credits
+  const corner = host.querySelector('.maplibregl-ctrl-bottom-left'); if (corner && window.ResizeObserver) new ResizeObserver(spot).observe(corner);
+  window.addEventListener('resize', () => { apply(); spot(); });
+  setFold(); apply();
+})();
 document.querySelectorAll('.tb-modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 // The time bar folds to its play button and clock (2026-11-11): by itself while nothing on the map moves in time (no vehicles, sea level or storms),
 // and by the visitor's choice, kept for the visit (sessionStorage 'tbFold': '1' folded, '0' open). Folded, its play button still works.

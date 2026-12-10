@@ -241,4 +241,16 @@ test('the icons of the panel and legends that move are in each page\'s icon font
   const icons = (f) => /icon_names=([a-z0-9_,]+)/.exec(fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8'))[1].split(',');
   for (const f of ['index.html', '3d.html']) assert.ok(icons(f).includes('restart_alt'), `${f}: the icon font lacks restart_alt (Put the panel back)`);
   for (const i of ['drag_indicator', 'open_in_new', 'restart_alt']) assert.ok(icons('index.html').includes(i), `index.html: the icon font lacks ${i} (the legends' handle and buttons)`);
+  for (const i of ['drag_indicator', 'layers', 'keyboard_arrow_up', 'keyboard_arrow_down']) assert.ok(icons('3d.html').includes(i), `3d.html: the icon font lacks ${i} (the 3D legend box)`);
+});
+
+test('the 3D legend box gathers legends and layers that are on the page (twin3d.js legendBox, 2026-12-10)', () => {
+  const fs = require('fs'), path = require('path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
+  const m = /const LEG = (\[\[.*?\]\]);/.exec(read('js/twin3d.js')); assert.ok(m, 'twin3d.js lists the legends of the box (LEG)');
+  const leg = JSON.parse(m[1].replace(/'/g, '"')), html = read('3d.html');
+  assert.ok(leg.length >= 6, 'the columns, surface heat, soils, landslides, WCRP and hourly service');
+  for (const [id, lys] of leg) {
+    assert.ok(html.includes(`id="${id}"`), `3d.html has the legend #${id}`);
+    for (const ly of lys) assert.ok(html.includes(`id="${ly}"`), `3d.html has the layer switch #${ly} of #${id}`);
+  }
 });
