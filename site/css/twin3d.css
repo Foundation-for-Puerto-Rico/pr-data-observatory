@@ -183,3 +183,8 @@ body.series-open .maplibregl-ctrl-bottom-left, body.series-open .maplibregl-ctrl
 .legend3d .l3-item + .l3-item { border-top: 1px solid var(--color-border, rgba(0,0,0,.1)); margin-top: 6px; }
 .legend3d .legend-box { background: none; padding: 0; margin: 0; }
 .legend3d:has(> .l3-body[hidden]) { height: auto !important; min-height: 0; resize: none; }
+/* The legends start under their layers (2026-12-10): with a mouse, "Legends on the map" above each one puts them in the box */
+.l3-outrow { display: flex; justify-content: flex-end; margin: 6px 0 -4px; font-size: 11.5px; }
+.l3-outrow[hidden] { display: none; }
+.l3-outrow .l3-out { gap: 4px; }
+.l3-outrow .l3-out .ms-icon { font-size: 14px; }
