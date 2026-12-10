@@ -193,6 +193,13 @@
       "kind": "analysis", "domains": ["environment", "economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "Where and when birdwatchers report birds in Puerto Rico: eBird checklists, species and records by municipio and month for the last five years, the birds the Endangered Species Act protects (for Puerto Rico as a whole, never by place) and the licenses of the island's bird records. From the eBird Observation Dataset through GBIF.", "es": "Dónde y cuándo los observadores informan aves en Puerto Rico: listas de cotejo, especies y registros de eBird por municipio y mes en los últimos cinco años, las aves que protege la Ley de Especies en Peligro (para Puerto Rico en conjunto, nunca por lugar) y las licencias de los registros de aves de la isla. Del eBird Observation Dataset a través de GBIF." },
       "datasets": ["birds"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
+    },
+    {
+      "id": "tourismsupply", "label": { "en": "Tourism supply", "es": "Oferta turística" }, "icon": "attractions", "page": "tourism-supply.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Tourism supply: what a visitor can find in Puerto Rico", "es": "Oferta turística: lo que un visitante puede encontrar en Puerto Rico" },
+      "kind": "analysis", "domains": ["economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The inventory of tourism places of Puerto Rico: attractions, places to eat and drink, accommodations and visitor services listed in Overture Maps, counted by type, by municipio and by tourism region, with the Tourism Company's endorsed lodging and its rooms beside them. Counts of listings, with no name or location of a place.", "es": "El inventario de lugares turísticos de Puerto Rico: atracciones, lugares para comer y beber, alojamientos y servicios para visitantes que aparecen en Overture Maps, contados por tipo, por municipio y por región turística, junto a las hospederías endosadas por la Compañía de Turismo y sus habitaciones. Conteos de listados, sin nombre ni ubicación de ningún lugar." },
+      "datasets": ["tourism_supply", "places"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
     }
   ]
 }
