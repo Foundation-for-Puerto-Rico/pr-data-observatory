@@ -6,6 +6,7 @@
    lq         location quotient (Puerto Rico = 1)    index      index (Puerto Rico = 100)              diff       difference from Puerto Rico
    change     change since the base year             pctile     percentile among the municipalities    shareArea  % of the area's residents (or housing units): exposure counts
    perHU      per 1,000 housing units (ACS; the latest year at or before the one shown), for counts of things that sit on housing: not jobs, not exposure counts
+   shareOf    % of the whole the count is part of (PART: farms that sold coffee as a % of the municipality's farms), in the same year
 
    A dataset is { key, type: 'count' | 'total$' | 'level$' | 'rate' | 'ratio', unit, d (decimals), family, static, noShare, prPartial, noIsland, dPer, ys, years: {year: array with the island last}, denom, residents }.
    `residents` marks the count of the residents themselves (the survey's population): per 1,000 residents would read about 1,000 everywhere, so that view is not offered and a shaded layer starts as people per km².
@@ -25,10 +26,26 @@
 
   const extensive = (v) => v.type === 'count' || v.type === 'total$';
 
+  /* Fair denominators (decision 132, step 3, 2026-12-10). A shaded count starts per 1,000 residents only when it counts people or what people use; every count
+     that defaulted to it was reviewed (docs/engine.md, "Fair denominators"). PART: a count that is part of another count of the same things starts as a share of it
+     (OF names the whole). JOBS_TOTAL: the jobs that "% of the municipality's jobs" divides by, so that view is 100% everywhere and is not offered for it.
+     HOUSING: counts of homes or households start per 1,000 housing units. LAND: counts of things spread over the land start per km². A dataset of the jobs
+     family starts as a share of the municipality's jobs. */
+  const FARMS = ['ag_small_farms', 'ag_large_farms', 'ag_farms_60k', 'ag_coffee_farms', 'ag_plantain_farms', 'ag_banana_farms', 'ag_fruit_farms', 'ag_vegetable_farms', 'ag_root_farms',
+    'ag_cattle_farms', 'ag_dairy_farms', 'ag_poultry_farms', 'ag_operator_65', 'ag_operator_female', 'ag_direct_sales'];
+  const PART = { ...Object.fromEntries(FARMS.map(k => [k, 'ag_farms'])), bld_sfha_n: 'bld_n', ballots_cast: 'voters_registered', women_in_lf: 'women_16plus' };
+  const OF = { ag_farms: "% of the municipality's farms", bld_n: "% of the municipality's buildings", voters_registered: '% of registered voters', women_16plus: '% of women 16 and over' };
+  const JOBS_TOTAL = 'qcew_jobs';
+  const HOUSING = new Set(['households', 'vacant_units', 'seasonal_units', 'other_vacant_units', 'census_vacant_units', 'fema_ia_households', 'ph_units', 'lihtc_units', 'lihtc_li_units',
+    'chas_severe_hh', 'en_bill250_n', 'nfip_policies', 'nfip_claims']);
+  const LAND = new Set(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'street_intersections', 'bld_n',
+    'fire_n', 'fire_n_12m', 'traffic_main_km']);
+
   function options(v) {
     const o = [['value', 'As published']];   // shares of the island total make no sense for a series that is near zero or negative (federal loans)
     if (v.denom) o.push(['shareArea', v.denom.label || '% of the area total']);
-    if (v.type === 'count') { if (!v.residents) o.push(['per1000', 'Per 1,000 residents']); if (v.family !== 'jobs' && !v.denom && !v.noPerHU && v.key !== 'housing_units') o.push(['perHU', 'Per 1,000 housing units']); o.push(['perkm2', 'Per km²'], ['sharePR', '% of the Puerto Rico total']); if (v.family === 'jobs') o.push(['shareJobs', "% of the municipality's jobs"], ['lq', 'Location quotient (Puerto Rico = 1)']); }
+    if (v.type === 'count' && PART[v.key]) o.push(['shareOf', OF[PART[v.key]]]);
+    if (v.type === 'count') { if (!v.residents) o.push(['per1000', 'Per 1,000 residents']); if (v.family !== 'jobs' && !v.denom && !v.noPerHU && v.key !== 'housing_units' && v.key !== 'census_housing_units') o.push(['perHU', 'Per 1,000 housing units']); o.push(['perkm2', 'Per km²'], ['sharePR', '% of the Puerto Rico total']); if (v.family === 'jobs' && v.key !== JOBS_TOTAL) o.push(['shareJobs', "% of the municipality's jobs"], ['lq', 'Location quotient (Puerto Rico = 1)']); }
     else if (v.type === 'total$') { o.push(['perCapita', '$ per resident'], ['perkm2', '$ per km²']); if (!v.noShare) o.push(['sharePR', '% of the Puerto Rico total']); }
     else if (!v.noIsland) o.push(['index', 'Index (Puerto Rico = 100)'], ['diff', 'Difference from Puerto Rico']);   // a score has no value for Puerto Rico as a whole, so nothing to compare with
     if (!v.static) o.push(['change', 'Change since the base year']);
@@ -36,11 +53,16 @@
     return o;
   }
 
-  /** The norm a layer starts with: a count or a total is shaded per resident (symbols keep the raw value); an exposure count is shaded as a share of its area. */
+  /** The norm a layer starts with: a count or a total is shaded by its fair denominator (above; per resident when nothing fairer applies), symbols keep the raw
+      value, and an exposure count is shaded as a share of its area. */
   function defaultNorm(v, mode) {
     if (mode !== 'fill') return 'value';
     if (v.denom) return 'shareArea';
     if (v.residents) return 'perkm2';
+    if (v.type === 'count') {
+      const fair = PART[v.key] ? 'shareOf' : v.family === 'jobs' && v.key !== JOBS_TOTAL ? 'shareJobs' : HOUSING.has(v.key) ? 'perHU' : LAND.has(v.key) ? 'perkm2' : null;
+      if (fair && options(v).some(o => o[0] === fair)) return fair;
+    }
     return extensive(v) ? (v.type === 'total$' ? 'perCapita' : 'per1000') : 'value';
   }
 
@@ -52,6 +74,7 @@
     if (n === 'perCapita') return { unit: '$', d: 0, div: false, suffix: ' ' + T('per resident') };
     if (n === 'sharePR') return { unit: '%', d: 2, div: false };
     if (n === 'shareJobs') return { unit: '%', d: 1, div: false };
+    if (n === 'shareOf') return { unit: '%', d: 1, div: false };
     if (n === 'shareArea') return { unit: '%', d: 1, div: false };
     if (n === 'lq') return { unit: '', d: 2, div: true, center: 1 };
     if (n === 'index') return { unit: '', d: 0, div: true, center: 100, suffix: ' (PR = 100)' };
@@ -76,6 +99,7 @@
       case 'perkm2': { const ar = den(ctx.area); return a.map((x, i) => x == null || !ar[i] ? null : x / ar[i]); }
       case 'sharePR': return a.map(x => x == null || !pr ? null : x / pr * 100);
       case 'shareJobs': { const j = ctx.jobs(y); return j ? a.map((x, i) => x == null || !j[i] ? null : x / j[i] * 100) : null; }
+      case 'shareOf': { const w = PART[v.key] && ctx.arr(PART[v.key], y); return w ? a.map((x, i) => x == null || !w[i] ? null : x / w[i] * 100) : null; }
       case 'shareArea': { const t = v.denom && v.denom.total; return t ? a.map((x, i) => x == null || !t[i] ? null : x / t[i] * 100) : null; }
       case 'lq': { const j = ctx.jobs(y); if (!j || !pr || !j[PR]) return null; return a.map((x, i) => x == null || !j[i] ? null : (x / j[i]) / (pr / j[PR])); }
       case 'index': return a.map(x => x == null || !pr ? null : x / pr * 100);
@@ -90,5 +114,5 @@
     return a;
   }
 
-  return { options, defaultNorm, describe, compute, extensive };
+  return { options, defaultNorm, describe, compute, extensive, PART };
 });
