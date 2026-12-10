@@ -134,6 +134,9 @@ test('the map page: focus is wired, loads its module on use, and old name links 
   assert.match(app, /addJs\('js\/core\/munifocus\.js\?v=\d+'\)/);
   assert.match(app, /focus: h\.mf === '1' \? 'hide' : h\.mf === 's' \? 'show' : false/, 'a link without mf= selects the municipality and leaves the island as it was');
   assert.match(app, /mf: S\.focus === 'hide' \? '1' : S\.focus === 'show' \? 's' : null/);
+  assert.match(app, /function selectMuni\(name, \{ fly = true, focus \} = \{\}\)/, 'picking a municipality does not open the focus: the old behavior stays the default');
+  assert.match(app, /setFocus\(focus === undefined \? S\.focus :/, 'with no focus option the current mode is kept');
+  assert.match(app, /\$\('#muniFocus'\)\.onclick = \(\) => selectMuni\(name, \{ focus: true \}\)/, 'the focus opens from its own button');
   assert.match(app, /if \(focusOut\(e\.latlng\)\) return;/, 'a click outside the municipality in focus opens nothing');
   const click = app.slice(app.indexOf("map.on('click', e => {"));
   assert.ok(click.indexOf('Plan.picking') < click.indexOf('focusOut(e.latlng)') && click.indexOf('ECON.claims()') < click.indexOf('focusOut(e.latlng)'), 'the route planner and the Economy tab answer their own clicks first');

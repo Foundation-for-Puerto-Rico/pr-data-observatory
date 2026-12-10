@@ -11,8 +11,8 @@ This is not "Compare two maps" (the Compare tab), which puts two datasets of the
 
 | What | How |
 |---|---|
-| Opens | a pick from the municipality selector, the search, or a boundary (`selectMuni(name)`, whose `focus` option is true unless the caller says otherwise) |
-| Does not open | an old link by name (`#Ponce`): it selects the municipality as before. A link opens the focus only with `mf=` |
+| Opens | **Focus on this municipality** in the municipality panel (`selectMuni(name, { focus: true })`), or a link with `mf=` |
+| Does not open | a pick from the municipality selector, the search or a boundary, and an old link by name (`#Ponce`): they select the municipality as before and the island stays as it was. The focus is a choice, not the default. While a focus is open, picking another municipality moves the focus to it (`focus` left out keeps the current mode) |
 | The bar | `#focusBar` on the map: a selector to change municipality, **Show surroundings** / **Hide surroundings**, **Compare municipalities**, **Back to Puerto Rico** |
 | The address | `mf=1` (the municipality alone) or `mf=s` (with its surroundings), after the municipality's name. The 3D view does not use the key and keeps it (`docs/view-state.md`) |
 | Back to Puerto Rico | clears the selection and `mf=`, fits the island. Datasets, year, layers and base map stay |

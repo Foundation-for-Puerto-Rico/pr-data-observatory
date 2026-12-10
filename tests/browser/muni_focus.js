@@ -33,7 +33,11 @@ async function focusCase() {
   const p = await openPage(`${base}/index.html?lang=en#${POV}&ey=2022`, { width: 1500, height: 950, noCache: true });
   check(await mapReady(p), 'the map is ready');
   await p.eval(`(() => { const s = document.querySelector('#muniSel'); s.value = 'Arecibo'; s.dispatchEvent(new Event('change')); })()`);
-  check(await p.waitFor(`S.focus === 'hide' && !document.querySelector('#focusBar').hidden && document.querySelectorAll('.focus-veil').length > 0`, 15000), 'picking Arecibo opens its focus: the bar shows and the cover is drawn');
+  check(await p.waitFor(`S.selected === 'Arecibo' && !!document.querySelector('#muniFocus')`, 15000), 'picking Arecibo selects it');
+  await sleep(800);
+  check(await p.eval(`S.focus === null && document.querySelector('#focusBar').hidden && !document.querySelector('.focus-veil')`), 'picking does not open the focus: the island stays as it was');
+  await p.eval(`document.querySelector('#muniFocus').click()`);
+  check(await p.waitFor(`S.focus === 'hide' && !document.querySelector('#focusBar').hidden && document.querySelectorAll('.focus-veil').length > 0`, 15000), 'Focus on this municipality opens its focus: the bar shows and the cover is drawn');
   await sleep(1200);
   check(await p.eval(framed), 'the whole of Arecibo is inside the map');
   check(await p.eval(`document.querySelector('#focusSel').value`) === 'Arecibo', 'the bar names Arecibo');

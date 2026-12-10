@@ -212,14 +212,14 @@ function muniStyle(f) {
 }
 let hexMini = '';   // the legend drawn on the map itself: the hexagons of the places
 function renderMapLegend() { const ml = $('#mapLegend'), html = hexMini; ml.innerHTML = html; ml.classList.toggle('show', !!html); }
-/** focus: true (a person picked it: the municipality alone, or with its surroundings when they were last shown), 'hide', 'show', or false (an old link: the
- *  municipality is selected and the island stays as it was). docs/municipality-focus.md */
-function selectMuni(name, { fly = true, focus = true } = {}) {
+/** focus: undefined (the default: the island stays as it was, and a focus already open moves to this municipality), true (the "Focus on this municipality"
+ *  button: the municipality alone, or with its surroundings when they were last shown), 'hide', 'show', or false (the island). docs/municipality-focus.md */
+function selectMuni(name, { fly = true, focus } = {}) {
   S.selected = name; $('#muniSel').value = name;
   if (muniLayer) muniLayer.setStyle(muniStyle);
   renderMuni(name);
   showTab('muni');
-  setFocus(focus === true ? S.focus || 'hide' : focus || null, { fly });
+  setFocus(focus === undefined ? S.focus : focus === true ? S.focus || 'hide' : focus || null, { fly });
   if (fly && !S.focus && muniLayer) {
     const f = muniLayer.getLayers().find(l => l.feature.properties.municipality === name);
     if (f) map.fitBounds(f.getBounds().pad(0.15));
@@ -354,12 +354,13 @@ function renderMuni(name) {
     <div class="chips">${topTypes.map(([t, n]) => `<span class="chip" style="background:${catMeta(categoryOfSubcategory(t)).soft};color:${catMeta(categoryOfSubcategory(t)).text}" data-type="${esc(t)}">${icon(typeIconName(t, categoryOfSubcategory(t)), { size: 15 })}${esc(typeLabel(t))} <b>${fmt(n)}</b></span>`).join('')}</div>` : ''}
     <h3 class="sec">${esc(T('Places in flood hazard area'))}</h3>
     ${!loaded ? `<div class="note">${esc(Tn(nSfha, '{n} place is in a flood hazard area. The list needs the place listings.', '{n} places are in a flood hazard area. The list needs the place listings.', { n: fmt(nSfha) }))}</div>` : liveSfha ? `${listSfha.length ? `<table class="rank"><thead><tr><th>${esc(T('Place'))}</th><th>${esc(T('Type'))}</th><th>${esc(T('Zone'))}</th></tr></thead><tbody>${listSfha.sort((a, b) => (a.name || '').localeCompare(b.name || '')).slice(0, 60).map(p => `<tr class="row" data-id="${esc(p.id)}"><td><button type="button" class="linklike" data-id="${esc(p.id)}">${esc(p.name || T('(unnamed)'))}</button></td><td>${esc(typeLabel(p.type))}</td><td>${esc(p.flood_zone)}</td></tr>`).join('')}</tbody></table>` : ''}${listSfha.length > 60 ? `<div class="note">${esc(T('Showing 60 of {n}.', { n: fmt(listSfha.length) }))}</div>` : ''}${liveSfha > listSfha.length ? `<div class="note">${esc(Tn(liveSfha - listSfha.length, '{n} more is counted, not listed (a private home or similar).', '{n} more are counted, not listed (private homes and similar).', { n: fmt(liveSfha - listSfha.length) }))}</div>` : ''}` : `<div class="note">${esc(T('None of the shown places fall inside a Special Flood Hazard Area.'))}</div>`}
-    <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button><a class="btn" id="muniCmp" href="${esc(compareHref(name))}">${icon('grid_view', { size: 16 })}${esc(T('Compare municipalities'))}</a></div>`;
+    <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button><button class="btn" id="muniFocus">${icon('filter_alt', { size: 16 })}${esc(T('Focus on this municipality'))}</button><a class="btn" id="muniCmp" href="${esc(compareHref(name))}">${icon('grid_view', { size: 16 })}${esc(T('Compare municipalities'))}</a></div>`;
   $('#muniCsv').onclick = async () => {   // the download needs the listings: fetch them first when they are not loaded yet
     try { await ensurePlaces(); } catch { return; }
     downloadCsv(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), `${name}_places.csv`);
   };
   $('#muniZoom').onclick = () => selectMuni(name);
+  $('#muniFocus').onclick = () => selectMuni(name, { focus: true });   // the focus opens only when asked: picking a municipality keeps the island as it was
   $('#muniCmp').onclick = e => { e.currentTarget.href = compareHref(name); };   // the datasets and year of the map as they are now
   $('#muniBody').querySelectorAll('[data-loadplaces]').forEach(b => b.onclick = () => ensurePlaces().catch(() => {}));
   $('#muniBody').querySelectorAll('tr.row').forEach(tr => tr.onclick = () => flyToPlace(+tr.dataset.id));
