@@ -79,3 +79,24 @@ test('the legislative districts: 8 senatorial and 40 representative districts af
   assert.ok(!/<option value="ersv">[^<]*<\/option>/.test(RF.options(RF.DISTRICTS, 'en')), 'without districts passed, the regions stand alone');
   for (const js of ['site/js/app.js', 'site/js/twin3d.js']) assert.match(read(js), /districts: \(\) => (fetchJson|loadJson)\('data\/legislative_districts\.geojson'\)/, js);
 });
+
+test('each representative district names where it is: "District 1 · San Juan (Santurce)" (data/geo/districts.json, district_view.py)', () => {
+  const places = JSON.parse(read('site/data/geo/districts.json')).districts;
+  const ds = RF.withPlaces(places), house = ds.filter(r => r.kind === 'house');
+  assert.strictEqual(house.length, 40);
+  for (const l of ['es', 'en']) assert.strictEqual(new Set(house.map(r => r.place[l])).size, 40, `${l}: one district per hint`);
+  const en = RF.options([...regions, ...ds], 'en');
+  assert.match(en, /<option value="rd-1">District 1 · San Juan \(Santurce\)<\/option>/);   // one municipio: its barrio with the most residents
+  assert.match(en, /<option value="rd-29">District 29 · Cayey and Cidra<\/option>/);         // up to three municipios: all of them
+  assert.match(en, /<option value="rd-27">District 27 · Coamo, Aibonito and 2 more<\/option>/);   // more: the two with the most residents
+  assert.match(en, /<option value="rd-32">District 32 · Caguas \(town center\)<\/option>/);  // the barrio named for its municipio is the town center
+  assert.match(en, /<option value="sd-4">IV Mayagüez-Aguadilla<\/option>/);                 // the senatorial districts keep their seat's name
+  assert.match(RF.options(RF.withPlaces(null), 'en'), /<option value="rd-40">District 40<\/option>/, 'without the file, the numbers alone');
+  assert.strictEqual(house.find(r => r.id === 'rd-27').where.es, 'Coamo, Aibonito, Santa Isabel y Juana Díaz');
+  for (const js of ['site/js/app.js', 'site/js/twin3d.js']) {
+    assert.match(read(js), /(fetchJson|loadJson)\('data\/geo\/districts\.json'\)\.catch\(\(\) => null\)\]\)\)\.then\(\(\[d, dj\]\) => \{/, `${js}: read with the regions file; the menu works without it`);
+    assert.match(read(js), /places: dj && dj\.districts, onPick/, js);
+  }
+  const routes = JSON.parse(read('dictionary_src/routes.json')).routes;
+  for (const r of ['map', '3d']) assert.ok(routes[r].on_use.includes('geo/districts.json'), r);
+});

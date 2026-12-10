@@ -85,7 +85,9 @@ const ProfRegion = (() => {
     document.title = T(dist ? '{name} · District profile · PR Data Observatory' : '{name} · Regional profile · PR Data Observatory', { name });
     $('#pTitle').textContent = name;
     const pop20 = M.reduce((t, i) => t + ((P.muni[X.geo.names[i]] || {}).population_2020 || 0), 0), land = M.reduce((t, i) => t + ((P.muni[X.geo.names[i]] || {}).land_km2 || 0), 0);
-    $('#pLede').textContent = dist ? T('{pop} residents (Census 2020) in {n} municipios, whole or in part · districts of the plan of {plan}', { pop: fmt(reg.pop), n: M.length, plan: reg.plan })
+    $('#pLede').textContent = dist ? (reg.where   // a representative district's places (district_view.py): "San Juan: Santurce, …" or "Coamo, Aibonito, …"
+      ? T('{pop} residents (Census 2020) in {where} · districts of the plan of {plan}', { pop: fmt(reg.pop), where: reg.where[lang] || reg.where.en, plan: reg.plan })
+      : T('{pop} residents (Census 2020) in {n} municipios, whole or in part · districts of the plan of {plan}', { pop: fmt(reg.pop), n: M.length, plan: reg.plan }))
       : T('Region of {n} municipios · {pop} residents (Census 2020) · {area} km² of land · {source}', { n: M.length, pop: fmt(pop20), area: fmt(land), source: reg.source[lang] || reg.source.en });
     $('#pMap').href = reg.kind === 'custom' ? 'index.html' : dist ? 'index.html#l=districts&rg=' + encodeURIComponent(reg.id) : 'index.html#rg=' + encodeURIComponent(reg.id);   // a region of the visitor's own has no map view of its own
     const fills = X.geo.names.slice(0, prIdx).map((_, k) => inM.has(k) ? (wIn(k) < 1 ? '#8CC3DD' : '#205D7B') : '#E6E6E6');

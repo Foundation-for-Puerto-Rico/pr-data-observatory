@@ -9,7 +9,8 @@
    to a region would change what its numbers mean in every panel; the Region tab and the regional profile already give a region's own figures.)
 
    The same menu lists the legislative districts (decision 127): the 8 senatorial districts (sd-1 to sd-8) and the 40 representative districts (rd-1 to
-   rd-40) of the plan of 2022. Their outlines come from data/legislative_districts.geojson (legislative_districts.py), read the first time one is picked; a
+   rd-40) of the plan of 2022, each representative district with a short hint of where it is ("District 1 · San Juan (Santurce)", from
+   data/geo/districts.json, read with the regions file). Their outlines come from data/legislative_districts.geojson (legislative_districts.py), read the first time one is picked; a
    district is not a list of whole municipios, so it is outlined by its own polygons. Its legislators are in the Legislative districts layer (Public money).
 
    The pick is kept in the address as rg=<id> (core/viewstate.js, docs/view-state.md), in both views and in their links to each other. app.js and twin3d.js load
@@ -52,8 +53,17 @@
     return w <= e && s <= n ? [[w, s], [e, n]] : null;
   }
   const lang = () => (root.I18N && root.I18N.lang === 'es' ? 'es' : 'en');
-  const nameOf = (r, l) => r.district ? (r.label || T('District {n}', { n: r.district.n })) : (r.name && (r.name[l] || r.name.en)) || r.id;
-  const longName = (r, l) => r.district ? (r.district.n ? T('Representative district {n}', { n: r.district.n }) : T('Senatorial district {r}', { r: r.label })) : nameOf(r, l);
+  /** The representative districts with the place hints of data/geo/districts.json (district_view.py): `places` is its districts list, or null when it
+   *  did not load (the menu then shows the numbers alone). A number alone tells a reader nothing of where a district is. */
+  function withPlaces(places) {
+    const by = {};
+    for (const p of places || []) if (p && p.place) by[p.id] = p;
+    return DISTRICTS.map(d => (by[d.id] ? { ...d, place: by[d.id].place, where: by[d.id].where } : d));
+  }
+  const inLang = (o, l) => (o && (o[l] || o.en)) || '';
+  const nameOf = (r, l) => r.district ? (r.label || (r.place ? T('District {n} · {place}', { n: r.district.n, place: inLang(r.place, l) }) : T('District {n}', { n: r.district.n })))
+    : (r.name && (r.name[l] || r.name.en)) || r.id;
+  const longName = (r, l) => r.district ? (r.district.n ? T('Representative district {n}', { n: r.district.n }) + (r.where ? ` (${inLang(r.where, l)})` : '') : T('Senatorial district {r}', { r: r.label })) : nameOf(r, l);
   /** The select's options: "All of Puerto Rico", then each kind's regions in an optgroup, each with its number of municipios. */
   function options(regions, l) {
     const opt = (r) => `<option value="${esc(r.id)}">${esc(nameOf(r, l))}${r.ids ? ` (${r.ids.length})` : ''}</option>`;
@@ -105,12 +115,13 @@
 
   /** Wires the select: its options, its note (aria-describedby) and the drawing. o: { regions, features (municipios.geojson's), view (leaflet() or
    *  maplibre()), value (the address's rg=), fit (frame the map on the address's region: false when the address has its own camera), onPick(id|null),
-   *  districts (optional: a function that returns a promise of legislative_districts.geojson; with it the menu also lists the legislative districts) }.
+   *  districts (optional: a function that returns a promise of legislative_districts.geojson; with it the menu also lists the legislative districts),
+   *  places (optional: the districts of data/geo/districts.json, for the place hint after each representative district's number) }.
    *  Returns { set(id) (a pasted address), value() }. */
   function control(sel, o) {
     if (!sel) return null;
     const doc = root.document, note = doc && doc.getElementById(sel.getAttribute('aria-describedby') || ''), first = note ? note.innerHTML : '';
-    const all = o.districts ? [...(o.regions || []), ...DISTRICTS] : o.regions;
+    const all = o.districts ? [...(o.regions || []), ...withPlaces(o.places)] : o.regions;
     let load = null, turn = 0;   // the districts file, read once; turn: only the last pick draws
     sel.innerHTML = options(all, lang());
     const mark = () => { const G = root.Core && root.Core.glossary; if (note && G && G.mark) try { G.mark(note); } catch (e) { /* the glossary is optional */ } };
@@ -147,5 +158,5 @@
     return { set: (id) => apply(id, true), value: () => sel.value || null };
   }
 
-  return { find, split, splitDistrict, bbox, options, leaflet, maplibre, control, ID_RE, DISTRICTS };
+  return { find, split, splitDistrict, bbox, options, withPlaces, leaflet, maplibre, control, ID_RE, DISTRICTS };
 });
