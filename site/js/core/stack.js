@@ -41,7 +41,7 @@
   const inText = (s) => { const t = s.replace(/\s*\([^)]*\)\s*$/, '').replace(/,\s*(?:%|\$).*$/, ''); return /^\p{Lu}{2}/u.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
   /** For each place (the island excluded) its square of the grid, [class of B, class of A] as palettes.BIVARIATE holds them, or null without both values. */
   function bivCells(E, A, B, ea, eb) {
-    const ba = E.breaks(A, ea.y, 3), bb = E.breaks(B, eb.y, 3);
+    const ba = E.gridBreaks(A, ea.y), bb = E.gridBreaks(B, eb.y);
     return Array.from({ length: E.geo.pr }, (_, i) => { const c = classify.classOf(ba, ea.a[i], 3), r = classify.classOf(bb, eb.a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
   }
   /** Short names for the corners of the grid, where a dataset's whole name would make a label of a hundred letters (review of the two-dataset views,
@@ -54,17 +54,20 @@
     return T('{lb} in {b}, {la} in {a}', { lb: LV(r), b: bivName(E, B), la: lv(c), a: bivName(E, A) });
   }
   const ink = (hex) => { const v = parseInt(hex.slice(1), 16); return .299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255) > 150 ? '#1d2433' : '#fff'; };   // the count on a square: dark on the pale ones, white on the dark ones
-  /** Why the three groups of a layer need not hold a third of the places each, in words; '' when they should. */
+  /** Why the three groups of a layer need not hold a third of the places each, in words; '' when they should. The grid always cuts thirds (E.gridBreaks), of the year shown unless "Same classes in every year" was chosen. */
   function bivWhy(L) {
-    if (L.classes === 'equal') return T('The groups are ranges of equal width, so they can hold different numbers of municipalities.');
-    if (L.classes === 'jenks') return T('The groups follow natural breaks in the values, so they can hold different numbers of municipalities.');
-    if (L.classes === 'manual') return T('The groups use your own limits.');
     return L.fixed ? T('The limits come from all years together ("Same classes in every year"), so in the year shown the groups can hold different numbers of municipalities.') : '';
+  }
+  /** A dataset whose lowest value fills a third of the places or more (most at 0) puts all of them in its low group, which then holds more than a third: said with their number. */
+  function bivTies(E, L, b, e, name) {
+    if (b.div || !classify.single(b, 0)) return '';
+    const n = e.a.slice(0, E.geo.pr).filter(x => x != null && x <= b.edges[0]).length;
+    return T('{name}: {n} municipalities have the lowest value, {v}, so its low group holds all of them.', { name, n, v: E.fmt(L, b.edges[0], true) });
   }
   /** `sel` is the square chosen in the legend ("r,c"): its municipalities are named under the grid and lit on the map (economy.js). */
   function bivariate(E, A, B, ea, eb, sel) {
-    const ba = E.breaks(A, ea.y, 3), bb = E.breaks(B, eb.y, 3), f = (L, x) => E.fmt(L, x, true), BIV = palettes.BIVARIATE;
-    const cut = (b, L, i) => i === 0 ? T('up to {v}', { v: f(L, b.edges[1]) }) : i === 2 ? T('above {v}', { v: f(L, b.edges[2]) }) : T('{from} to {to}', { from: f(L, b.edges[1]), to: f(L, b.edges[2]) });
+    const ba = E.gridBreaks(A, ea.y), bb = E.gridBreaks(B, eb.y), f = (L, x) => E.fmt(L, x, true), BIV = palettes.BIVARIATE;
+    const cut = (b, L, i) => i === 0 ? (classify.single(b, 0) ? f(L, b.edges[0]) : T('up to {v}', { v: f(L, b.edges[1]) })) : i === 2 ? T('above {v}', { v: f(L, b.edges[2]) }) : T('{from} to {to}', { from: f(L, b.edges[1]), to: f(L, b.edges[2]) });
     const nameA = T(E.V[A.key].label), nameB = T(E.V[B.key].label), cells = bivCells(E, A, B, ea, eb);
     const n = [0, 1, 2].map(r => [0, 1, 2].map(c => cells.filter(x => x && x[0] === r && x[1] === c).length));
     const chA = E.chip(A, ea), chB = E.chip(B, eb), one = chA === chB;
@@ -72,8 +75,8 @@
     const cell = (r, c) => { const lab = `${bivWords(E, A, B, r, c)}: ${placesLabel(n[r][c])}`, on = sel === `${r},${c}`; return `<button type="button" class="biv-c${on ? ' on' : ''}" data-ecbiv="${r},${c}" aria-pressed="${on}" style="background:${BIV[r][c]};color:${ink(BIV[r][c])}" title="${esc(lab)}" aria-label="${esc(lab)}">${n[r][c]}</button>`; };
     const grid = `${[2, 1, 0].map(r => tick(bb, B, r, 'biv-ty') + [0, 1, 2].map(c => cell(r, c)).join('')).join('')}<span></span>${[0, 1, 2].map(c => tick(ba, A, c, 'biv-tx')).join('')}<div class="biv-x">${esc(E.title(A, ea.y))} →${one ? '' : ` <small>${esc(chA)}</small>`}</div>`;
     const corners = [[2, 0], [0, 2], [2, 2], [0, 0]].map(([r, c]) => `<div class="row"><span class="sw" style="background:${BIV[r][c]}"></span>${esc(bivWords(E, A, B, r, c))}</div>`).join('');
-    const why = [...new Set([bivWhy(A), bivWhy(B)].filter(Boolean))], even = !why.length && A.classes === 'quantile' && B.classes === 'quantile';
-    const note = `<div class="el-note biv-note">${even ? esc(T('Each dataset is split into three groups (low, middle, high) with about the same number of municipalities.')) + ' ' : why.length ? esc(why.join(' ')) + ' ' : ''}${esc(T('The numbers count the municipalities of each color. Select a color to see them on the map.'))}</div>`;
+    const why = [...new Set([bivWhy(A), bivWhy(B)].filter(Boolean))], ties = [bivTies(E, A, ba, ea, nameA), bivTies(E, B, bb, eb, nameB)].filter(Boolean);
+    const note = `<div class="el-note biv-note">${esc(why.length ? why.join(' ') : T('Each dataset is split into three groups (low, middle, high) with about the same number of municipalities.'))} ${ties.length ? esc(ties.join(' ')) + ' ' : ''}${esc(T('The numbers count the municipalities of each color. Select a color to see them on the map.'))}</div>`;
     const m = /^([0-2]),([0-2])$/.exec(sel || ''), r0 = m && +m[1], c0 = m && +m[2];
     const names = m ? cells.map((x, i) => x && x[0] === r0 && x[1] === c0 ? E.geo.names[i] : null).filter(Boolean) : [];
     const picked = m ? `<div class="biv-sel" role="status"><span class="sw" style="background:${BIV[r0][c0]}"></span><div><b>${esc(bivWords(E, A, B, r0, c0))}</b>: ${esc(placesLabel(names.length))}${names.length ? ` · ${esc(names.join(', '))}` : ''} <button type="button" class="linklike" data-ecbiv="">${esc(T('Show all'))}</button></div></div>` : '';

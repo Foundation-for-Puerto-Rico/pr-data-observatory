@@ -328,6 +328,34 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(popup.hover(X, [A, B], ev, pick).includes(`<div class="eh-biv"><span class="sw" style="background:${palettes.BIVARIATE[r][c]}"></span>${stackLegend.bivWords(X, A, B, r, c)}</div>`), 'the hover card gives the color group in words');
   assert.ok(!popup.hover(X, [A], ev, pick).includes('eh-biv'), 'one shaded layer: no group');
 });
+test('legend: two datasets together are always cut in thirds, whatever their own classes; a lowest value shared by many is said (decision 132, step 1)', () => {
+  const X = realEngine(); adapters.seriesFile(X, readData('agriculture_series.json'));
+  const A = X.makeLayer('ag_coffee_farms', 'fill', {}, []), B = X.makeLayer('ag_plantain_farms', 'fill', {}, [A]); A.id = 1; B.id = 2;
+  assert.ok(A.classes === 'jenks' && B.classes === 'jenks', 'the farm counts start with natural breaks, for a map of one layer');
+  const ev = X.evaluate([A, B]), cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]), both = cells.filter(Boolean).length;
+  const fullest = (cs) => Math.max(...[0, 1, 2].flatMap(r => [0, 1, 2].map(c => cs.filter(x => x && x[0] === r && x[1] === c).length)));
+  const jb = (L, e) => X.breaks(L, e.y, 3), ja = jb(A, ev[1]), jbb = jb(B, ev[2]);
+  const old = Array.from({ length: X.geo.pr }, (_, i) => { const c = classify.classOf(ja, ev[1].a[i], 3), r = classify.classOf(jbb, ev[2].a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
+  assert.ok(fullest(cells) < fullest(old) && fullest(cells) <= both / 4, `natural breaks put ${fullest(old)} in one color; thirds put ${fullest(cells)}`);
+  const ba = X.gridBreaks(A, ev[1].y), zeros = ev[1].a.slice(0, X.geo.pr).filter(x => x != null && x <= ba.edges[0]).length, col = (c) => cells.filter(x => x && x[1] === c).length;
+  const html = stackLegend.blocks(X, [A, B], ev, false).join('');
+  if (classify.single(ba, 0)) {
+    assert.strictEqual(col(0), zeros, 'a lowest value held by a third or more: the low group holds all of them, no more');
+    assert.ok(html.includes(`: ${zeros} municipalities have the lowest value, ${X.fmt(A, ba.edges[0], true)}, so its low group holds all of them.`), 'and the legend says so');
+    assert.ok(html.includes(`<b>low</b><br>${X.fmt(A, ba.edges[0], true)}</span>`), 'the low mark names that value, not "up to" it');
+  }
+  assert.ok(html.includes('about the same number of municipalities') && !/natural breaks/.test(html), 'the note says thirds, not natural breaks');
+  const cols = X.fillColors([A, B], ev);
+  assert.ok(cells.every((x, i) => (x ? palettes.BIVARIATE[x[0]][x[1]] : palettes.NOVAL) === cols[i]), 'the map colors each place as the legend counts it');
+  const P = X.makeLayer('poverty_pct', 'fill', {}, []), U = X.makeLayer('laus_unemp_rate', 'fill', {}, [P]); P.id = 3; U.id = 4; P.fixed = U.fixed = false;
+  const e2 = X.evaluate([P, U]), c2 = stackLegend.bivCells(X, P, U, e2[3], e2[4]), n2 = c2.filter(Boolean).length;
+  const was = c2.map(String).join(); P.classes = 'equal'; U.classes = 'manual'; U.breaks = '1, 2, 3, 4';
+  assert.strictEqual(stackLegend.bivCells(X, P, U, e2[3], e2[4]).map(String).join(), was, 'equal steps or my own limits change the map of one layer, not the grid');
+  assert.ok([0, 1, 2].every(r => Math.abs(c2.filter(x => x && x[0] === r).length - n2 / 3) <= 2), 'with no shared lowest value, each row holds about a third');
+  const note = 'Shaded with another dataset, it is cut in thirds';
+  assert.ok(panel.layerCard(X, A, 0, 2, ev[1], undefined, true).includes(note), 'two shaded: the Settings box says the grid cuts thirds');
+  assert.ok(!panel.layerCard(X, A, 0, 1, ev[1]).includes(note), 'one shaded: it does not');
+});
 test('legend: with two blocks or more, each says the mark it explains; a line layer gets its own block (decision 123, step 4)', () => {
   const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), S = X.makeLayer('population', 'symbol', {}, [A]); A.id = 1; S.id = 2;
   const ev = X.evaluate([A, S]), mark = (h) => (h.match(/^<div class="el-block"><div class="el-ch">([^<]*)<\/div>/) || [])[1];

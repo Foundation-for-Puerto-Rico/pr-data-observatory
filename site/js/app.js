@@ -593,7 +593,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=31')).then(() => addJs('js/facilities.js?v=23')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=32')).then(() => addJs('js/facilities.js?v=23')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 ['oz', 'pubhousing', 'lihtc', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
@@ -823,8 +823,8 @@ function whenShown(el, now, go) {
 }
 function startRegionFilter() {
   const fit = !/[#&]c=/.test(location.hash) || regionTab;   // an address with its own camera keeps it; the regional profile's link frames the region
-  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=2')).then(() => fetchJson('data/geo/regions.json')).then(d => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), onPick: id => { rgLink = id; writeHash(); } });
+  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { rgLink = id; writeHash(); } });
     rgLink = rfCtl.value(); writeHash();   // an unknown region in the address is dropped
   }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }
