@@ -147,8 +147,8 @@
         "en": "Coffee and plantain farms"
        },
        "note": {
-        "es": "Sombreado: fincas que vendieron café en 2022. Círculos: fincas que vendieron plátanos. Son fincas, no cuerdas ni cosecha.",
-        "en": "Shading: farms that sold coffee in 2022. Circles: farms that sold plantains. These count farms, not land or harvest."
+        "es": "Dos sombreados: fincas que vendieron café en 2022 y fincas que vendieron plátanos. Son fincas, no cuerdas ni cosecha.",
+        "en": "Two shadings: farms that sold coffee in 2022, and farms that sold plantains. These count farms, not land or harvest."
        },
        "show": [
         [
@@ -160,7 +160,7 @@
         ],
         [
          "ag_plantain_farms",
-         "symbol"
+         "fill"
         ]
        ],
        "on": []
@@ -364,8 +364,8 @@
          "note": {"es": "Puntos: estaciones de bomberos y de emergencias médicas, y cuarteles de la policía.", "en": "Points: fire and EMS stations, and police stations."},
          "show": [], "on": ["fire", "police"]},
         {"id": "water", "name": {"es": "Puentes y agua potable", "en": "Bridges and drinking water"},
-         "note": {"es": "Sombreado: puentes en mala condición, como parte de los puentes. Círculos: sistemas comunitarios de agua con una violación basada en la salud (EPA ECHO).", "en": "Shading: bridges in poor condition, as a share of bridges. Circles: community water systems with a health-based violation (EPA ECHO)."},
-         "show": [["bridges_poor_pct", "fill"], ["water_health_vio", "symbol"]], "on": []}
+         "note": {"es": "Dos sombreados: puentes en mala condición, como parte de los puentes, y sistemas comunitarios de agua con una violación basada en la salud (EPA ECHO).", "en": "Two shadings: bridges in poor condition, as a share of bridges, and community water systems with a health-based violation (EPA ECHO)."},
+         "show": [["bridges_poor_pct", "fill"], ["water_health_vio", "fill"]], "on": []}
       ],
       "status": "partial", "system": false
     },

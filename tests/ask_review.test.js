@@ -324,3 +324,10 @@ test('two-word municipios misspelt (alone, with a stop word, with a real word); 
   for (const [q, lang] of [['dónde están las casas vacías', 'es'], ['where are the vacant homes', 'en']]) { const o = await ask(q, lang); assert.notStrictEqual(o.intent, 'sensitive', q); assert.ok(o.data.some(k => /vacan/.test(k)), q); }
   assert.strictEqual((await ask('direcciones de las casas vacías en Ponce')).intent, 'sensitive', 'addresses still say why');
 });
+
+test('decision 132, step 2: every dataset an answer shows starts shaded; two make the grid; a third is drawn as symbols', async () => {
+  assert.deepStrictEqual((await ask('show jobs', 'en')).modes, [['qcew_jobs', 'fill']], 'one count: shaded, not circles too');
+  assert.deepStrictEqual((await ask('coffee farms and plantain farms', 'en')).modes, [['ag_coffee_farms', 'fill'], ['ag_plantain_farms', 'fill']], 'two counts: the two-dataset grid');
+  assert.deepStrictEqual((await ask('háblame de Ponce')).modes, [['poverty_pct', 'fill'], ['qcew_jobs', 'fill']], 'a municipio profile: poverty and jobs, both shaded');
+  assert.deepStrictEqual((await ask('poverty, unemployment and jobs', 'en')).modes.map(m => m[1]), ['fill', 'fill', 'symbol'], 'a third dataset: symbols, since a map shades two at most');
+});
