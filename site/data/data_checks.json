@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-10",
- "series": 655,
+ "series": 658,
  "places": 79,
  "rules": [
   {
@@ -14,8 +14,8 @@
     "en": "For a count with a value in every municipio, the 78 values add up to Puerto Rico’s value, within 0.5%. Not applied where the source withholds small figures.",
     "es": "En un conteo con valor en cada municipio, los 78 valores suman el valor de Puerto Rico, con un margen de 0.5%. No se aplica donde la fuente oculta cifras pequeñas."
    },
-   "datasets": 16,
-   "explained": 16,
+   "datasets": 17,
+   "explained": 17,
    "to_fix": 0,
    "new": 0
   },
@@ -141,6 +141,28 @@
   }
  ],
  "flags": [
+  {
+   "rule": "adds_up",
+   "key": "ch_species",
+   "label": {
+    "en": "Species with critical habitat in the area (USFWS)",
+    "es": "Especies con hábitat crítico en el área (USFWS)"
+   },
+   "doc": "critical_habitat.ch_species",
+   "periods": [
+    "2026"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "A count of species, not of land: one species's critical habitat can cross several municipios, so it counts once in each of them and once in Puerto Rico.",
+    "es": "Un conteo de especies, no de tierra: el hábitat crítico de una especie puede cruzar varios municipios, así que cuenta una vez en cada uno y una vez en Puerto Rico."
+   },
+   "checked": {
+    "en": "critical_habitat_series.json, 2026: 12 species in Puerto Rico; 35 municipios have at least one (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo and Yauco 3 each), which add up to 55.",
+    "es": "critical_habitat_series.json, 2026: 12 especies en Puerto Rico; 35 municipios tienen al menos una (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo y Yauco 3 cada uno), que suman 55."
+   },
+   "date": "2026-12-10"
+  },
   {
    "rule": "adds_up",
    "key": "crash_walk_bike",
@@ -1510,9 +1532,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 35,
+    "series": 38,
     "facts": 6,
-    "no_figure": 29,
+    "no_figure": 32,
     "done": "2026-12-08"
    },
    {
@@ -3203,6 +3225,35 @@
     "why": {
      "en": "A count the observatory makes from the Comptroller's public list of reports (branch Municipio), by entity and year of publication. The Comptroller publishes the list and the reports, not a count by municipio and year. The build checks that it received the number of rows the list reports.",
      "es": "Un conteo que el observatorio hace de la lista pública de informes del Contralor (rama Municipio), por entidad y año de publicación. El Contralor publica la lista y los informes, no un conteo por municipio y año. La compilación comprueba que recibió el número de filas que la lista informa."
+    }
+   },
+   {
+    "label": {
+     "en": "Critical habitat by municipio (USFWS; 3 series)",
+     "es": "Hábitat crítico por municipio (USFWS; 3 series)"
+    },
+    "series": [
+     "ch_land_km2",
+     "ch_land_pct",
+     "ch_species"
+    ],
+    "labels": [
+     {
+      "en": "Land in critical habitat (USFWS), km²",
+      "es": "Tierra en hábitat crítico (USFWS), km²"
+     },
+     {
+      "en": "Land in critical habitat (USFWS), % of land",
+      "es": "Tierra en hábitat crítico (USFWS), % de la tierra"
+     },
+     {
+      "en": "Species with critical habitat in the area (USFWS)",
+      "es": "Especies con hábitat crítico en el área (USFWS)"
+     }
+    ],
+    "why": {
+     "en": "The US Fish and Wildlife Service publishes each designation as an outline, with its species and Federal Register rule, not areas by municipio or barrio. The land in critical habitat and the species counts are made by the observatory: it lays the outlines over the 2020 Census barrios and measures them (critical_habitat.py; docs/critical-habitat.md). No publisher states the result.",
+     "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada designación como un contorno, con su especie y la regla del Registro Federal, no áreas por municipio o barrio. La tierra en hábitat crítico y los conteos de especies los hace el observatorio: superpone los contornos a los barrios del Censo 2020 y los mide (critical_habitat.py; docs/critical-habitat.md). Ninguna fuente publica el resultado."
     }
    }
   ]

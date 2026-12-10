@@ -1,7 +1,7 @@
 {
  "built": "2026-12-10",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 160092624,
+ "total_bytes": 160316828,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,15 +11,15 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 230,
-  "bytes": 160092624,
-  "records": 9033855,
-  "fields": 2909,
-  "values": 13376653,
-  "items": 1276,
-  "vertices": 4492220,
-  "counted_files": 189,
-  "documenting_items": 955,
+  "files": 233,
+  "bytes": 160316828,
+  "records": 9034847,
+  "fields": 2926,
+  "values": 13379721,
+  "items": 1280,
+  "vertices": 4499277,
+  "counted_files": 192,
+  "documenting_items": 959,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-10"
  },
@@ -503,12 +503,12 @@
   },
   {
    "date": "2026-12-10",
-   "files": 230,
-   "bytes": 160092624,
-   "records": 9033855,
-   "fields": 2909,
-   "values": 13376653,
-   "items": 1276
+   "files": 233,
+   "bytes": 160316828,
+   "records": 9034847,
+   "fields": 2926,
+   "values": 13379721,
+   "items": 1280
   }
  ],
  "domain_names": {
@@ -1485,8 +1485,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 34853,
-   "gzip_bytes": 10402,
+   "bytes": 35015,
+   "gzip_bytes": 10449,
    "loaded_by": [
     {
      "route": "map",
@@ -1521,7 +1521,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-10",
-   "versions": 403,
+   "versions": 402,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1545,8 +1545,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 33922,
-   "gzip_bytes": 8419,
+   "bytes": 34040,
+   "gzip_bytes": 8451,
    "loaded_by": [
     {
      "route": "profile",
@@ -1569,7 +1569,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-10",
-   "versions": 39,
+   "versions": 40,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1609,8 +1609,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 321896,
-   "gzip_bytes": 54794,
+   "bytes": 323069,
+   "gzip_bytes": 54970,
    "loaded_by": [
     {
      "route": "data",
@@ -1626,7 +1626,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1276,
+   "items": 1280,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2158,6 +2158,118 @@
    }
   },
   {
+   "file": "critical_habitat.geojson",
+   "title": "Critical habitat of threatened and endangered species in Puerto Rico (USFWS final designations), map layer",
+   "bytes": 150982,
+   "gzip_bytes": 41921,
+   "loaded_by": [],
+   "title_es": "Hábitat crítico de especies amenazadas y en peligro de extinción en Puerto Rico (designaciones finales del USFWS), capa del mapa",
+   "domains": [
+    "environment.land",
+    "environment",
+    "hazards"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "polygon",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 12,
+   "fields": 11,
+   "values": 128,
+   "vertices": 7057,
+   "first_published": "2026-12-10",
+   "last_updated": "2026-12-10",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "habitat"
+   }
+  },
+  {
+   "file": "critical_habitat_barrio.json",
+   "title": "Critical habitat by barrio: land in critical habitat and species with critical habitat, 901 barrios (USFWS)",
+   "bytes": 32254,
+   "gzip_bytes": 9225,
+   "loaded_by": [],
+   "title_es": "Hábitat crítico por barrio: tierra en hábitat crítico y especies con hábitat crítico, 901 barrios (USFWS)",
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "barrio",
+   "time": "snapshot",
+   "datasets": 3,
+   "built": "2026-12-10",
+   "kind": "data",
+   "records": 901,
+   "fields": 3,
+   "values": 2703,
+   "vertices": null,
+   "first_published": "2026-12-10",
+   "last_updated": "2026-12-10",
+   "versions": 1,
+   "documented_by": 3,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "ch_land_km2",
+    "n": 3
+   }
+  },
+  {
+   "file": "critical_habitat_series.json",
+   "title": "Critical habitat by municipio: land in critical habitat (km² and % of land) and species with critical habitat (USFWS)",
+   "bytes": 6074,
+   "gzip_bytes": 2266,
+   "loaded_by": [
+    {
+     "route": "profile",
+     "when": "later"
+    }
+   ],
+   "title_es": "Hábitat crítico por municipio: tierra en hábitat crítico (km² y % de la tierra) y especies con hábitat crítico (USFWS)",
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "snapshot",
+   "datasets": 3,
+   "years": [
+    2026,
+    2026
+   ],
+   "built": "2026-12-10",
+   "kind": "data",
+   "records": 79,
+   "fields": 3,
+   "values": 237,
+   "vertices": null,
+   "first_published": "2026-12-10",
+   "last_updated": "2026-12-10",
+   "versions": 1,
+   "documented_by": 3,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "ch_land_km2",
+    "n": 3
+   }
+  },
+  {
    "file": "cutoff_barrio.json",
    "title": "Residents cut off from hospitals (estimate), 901 barrios",
    "bytes": 30148,
@@ -2240,8 +2352,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 170452,
-   "gzip_bytes": 34551,
+   "bytes": 173077,
+   "gzip_bytes": 35238,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2263,7 +2375,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-10",
-   "versions": 23,
+   "versions": 24,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2382,8 +2494,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6231553,
-   "gzip_bytes": 1352896,
+   "bytes": 6244244,
+   "gzip_bytes": 1355741,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2394,7 +2506,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-10",
-   "items": 1276,
+   "items": 1280,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2586,8 +2698,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 262679,
-   "gzip_bytes": 53821,
+   "bytes": 270729,
+   "gzip_bytes": 55719,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -2597,7 +2709,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 103,
+   "items": 107,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2605,7 +2717,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 24,
+   "versions": 25,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2992,8 +3104,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 726731,
-   "gzip_bytes": 217814,
+   "bytes": 727016,
+   "gzip_bytes": 217915,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3011,7 +3123,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 137,
+   "versions": 138,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3021,8 +3133,8 @@
   {
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
-   "bytes": 60086,
-   "gzip_bytes": 18879,
+   "bytes": 59171,
+   "gzip_bytes": 18621,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -3032,7 +3144,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 196,
+   "items": 195,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3040,7 +3152,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-10",
-   "versions": 75,
+   "versions": 76,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3050,8 +3162,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2151419,
-   "gzip_bytes": 483146,
+   "bytes": 2157894,
+   "gzip_bytes": 484460,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3067,7 +3179,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-10",
-   "items": 1276,
+   "items": 1280,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3085,8 +3197,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 457728,
-   "gzip_bytes": 128131,
+   "bytes": 457300,
+   "gzip_bytes": 128004,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3109,7 +3221,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-10",
-   "versions": 109,
+   "versions": 110,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3138,7 +3250,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-10",
-   "versions": 157,
+   "versions": 158,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3148,8 +3260,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1442809,
-   "gzip_bytes": 380107,
+   "bytes": 1446185,
+   "gzip_bytes": 381189,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3172,7 +3284,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-10",
-   "versions": 67,
+   "versions": 68,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9527,8 +9639,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 231778,
-   "gzip_bytes": 67635,
+   "bytes": 233060,
+   "gzip_bytes": 68012,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -9538,7 +9650,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "items": 205,
+   "items": 206,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -9546,7 +9658,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-10",
-   "versions": 83,
+   "versions": 84,
    "documented_by": 3,
    "review": {
     "status": "none",
