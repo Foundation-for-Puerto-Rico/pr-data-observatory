@@ -118,7 +118,7 @@ async function profInit() {
   $('#snapshotLabel').innerHTML = `<b>${esc(snapshotLabel(P.meta.label))}</b>`;
   const X = E(), names = X.geo.names.slice(0, pr());
   const lg = I18N.lang === 'es' ? 'es' : 'en', regOpt = (r) => `<option value="r:${esc(r.id)}">${esc(r.name[lg] || r.name.en)}</option>`;
-  const dOpt = (d) => `<option value="d:${esc(d.id)}">${esc(d.kind === 'house' ? T('District {n}', { n: d.n }) : d.name[lg] || d.name.en)}</option>`;
+  const dOpt = (d) => `<option value="d:${esc(d.id)}">${esc(d.kind === 'house' ? (d.place ? T('District {n} · {place}', { n: d.n, place: d.place[lg] || d.place.en }) : T('District {n}', { n: d.n })) : d.name[lg] || d.name.en)}</option>`;
   $('#pArea').innerHTML = (P.regions.length ? `<optgroup label="${esc(T('Regions'))}">${P.regions.map(regOpt).join('')}</optgroup>` : '') +
     (P.districts.length ? `<optgroup label="${esc(T('Senatorial districts'))}">${P.districts.filter(d => d.kind === 'senate').map(dOpt).join('')}</optgroup><optgroup label="${esc(T('Representative districts'))}">${P.districts.filter(d => d.kind === 'house').map(dOpt).join('')}</optgroup>` : '') +
     `<optgroup label="${esc(T('Municipalities'))}">${names.map((n, i) => ({ n, i })).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(o => `<option value="${o.i}">${esc(o.n)}</option>`).join('')}</optgroup>`;

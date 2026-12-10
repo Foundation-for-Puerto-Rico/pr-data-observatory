@@ -315,7 +315,7 @@
    ],
    "licence_class": "open",
    "tier": "small",
-   "note": "48 districts (8 senatorial, 40 representative; plan of 2022), each a list of municipio codes with a weight: 1 for a whole municipio, the share of its 2020 Census residents who live in the district for a split one (29 municipios are split between representative districts). Written by district_view.py from legislative_districts.geojson; no figure but residents is stored. The area profile (profile.html?district=) adds up every dataset with these weights (HANDOFF decision 127, step 4)."
+   "note": "48 districts (8 senatorial, 40 representative; plan of 2022), each a list of municipio codes with a weight: 1 for a whole municipio, the share of its 2020 Census residents who live in the district for a split one (29 municipios are split between representative districts). Written by district_view.py from legislative_districts.geojson; no figure but residents is stored. The area profile (profile.html?district=) adds up every dataset with these weights (HANDOFF decision 127, step 4). Each representative district also carries a short hint of where it is, in Spanish and English, for the menus of the map, the 3D view and the area profile: its municipio and the barrio with the most of its 2020 residents when it lies in one municipio (\"San Juan (Santurce)\"; a barrio named for its municipio is its town center, \"pueblo\"), all its municipios when it has up to three, else the two with the most residents and how many more; and its places in full for the Region menu's note."
   },
   {
    "id": "exposure_municipio",
