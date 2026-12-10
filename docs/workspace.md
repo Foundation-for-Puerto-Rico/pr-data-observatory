@@ -150,14 +150,15 @@ different years of different datasets is a separate function and is not built. T
 (the latest period at or before the year).
 
 **Datasets that share no year: "Latest of each" (10 December 2026).** Bridges in poor condition run to 2025 and the water systems with a health-based
-violation are a 2026 snapshot. They share no year, and "Latest" used to go to the last year of the timeline, 2026, where only the water was drawn: the Map
-Gallery view "Bridges and drinking water" never showed its two-dataset grid. Now "Latest" (`tlLatest()`) is the latest year every visible dataset holds
-when they end in different years and share one, as before; when they share none it is the engine's latest, each dataset at its own last year (`E.year`
-null, which `E.evaluate` does not restrict). The label then reads "Latest of each", never one year; the slider's spoken value names the years ("Latest of
-each dataset: 2025, 2026"); each chip names its dataset's own year ("2025", "snapshot 2026"); a hint says that at a year one chooses only the datasets
-with data for it are drawn; and the legend says the layers cover different periods. A year one chooses keeps the rule above: at 2026 the bridges are not
-drawn, at 2020 the water snapshot is not. When the datasets on the map change and the chosen year is not one they all hold, the map goes to this "Latest"
-(`tlBuild()`). Checked against the real datasets in `tests/workspace.test.js`: every Map Gallery view, the Analysis tab's seven views, the chat's answers
-that pair datasets with no shared year, and every pair of the map's 622 datasets (193,131 pairs, 102,833 with no shared year) open with each dataset drawn
-and a label that names no year a dataset does not show. The views that open at "Latest of each" are Bridges and drinking water (the grid: bridges 2025,
-water 2026, all nine colors, 6 to 12 municipios each) and Landslides (residents on highly susceptible land 2020, landslides mapped after María 2017, both snapshots).
+violation are a 2026 snapshot. They share no year, and "Latest" used to go to the last year of the timeline, 2026, where only the water was drawn: the
+Map Gallery view "Bridges and drinking water" never showed its two-dataset grid. Now "Latest" (`tlLatest()`) is the latest year every visible dataset
+holds when they end in different years and share one, as before; when they share none it is the engine's latest, each dataset at its own last year
+(`E.year` null, which `E.evaluate` does not restrict). The label then reads "Latest of each", never one year; the slider's spoken value names the years
+("Latest of each dataset: 2025, 2026"); each chip names its dataset's own year ("2025", "snapshot 2026"); a hint says that at a year one chooses only
+the datasets with data for it are drawn; and the legend says the layers cover different periods. A year one chooses keeps the rule above: at 2026 the
+bridges are not drawn, at 2020 the water snapshot is not. When the datasets on the map change and the chosen year is not one they all hold, the map goes
+to this "Latest" (`tlBuild()`). Checked against the real datasets in `tests/workspace.test.js`: every Map Gallery view, the Analysis tab's seven views,
+the chat's answers that pair datasets with no shared year, and every pair of the map's datasets (on 10 December 2026: 655 datasets, 214,185 pairs,
+113,191 with no shared year) open with each dataset drawn and a label that names no year a dataset does not show. The views that open at "Latest of
+each" are Bridges and drinking water (the grid: bridges 2025, water 2026, all nine colors, 6 to 12 municipios each) and Landslides (residents on highly
+susceptible land 2020, landslides mapped after María 2017, both snapshots).
