@@ -749,18 +749,13 @@ function chYearNotes(L, keys, rs, lang) {
   return out;
 }
 
-// plan which layers show a set of datasets well: rates as shading, counts as sized symbols (or shaded per resident when alone)
+// plan which layers show a set of datasets well (decision 132, step 2): every dataset shaded, a count by its fair denominator (per 1,000 residents, per resident), so two
+// datasets make the two-dataset grid; rates are shaded before counts, and a third or fourth dataset is drawn as sized symbols, since a map shades two at most
 function chPlan(keys) {
-  const api = chApi(), ms = keys.map(k => api.meta(k)), ext = (m) => m.type === 'count' || m.type === 'total$';
-  const layers = [];
-  if (keys.length === 1) {
-    layers.push({ key: keys[0], mode: 'fill', norm: chViewNorm(keys[0]) });
-    if (ext(ms[0])) layers.push({ key: keys[0], mode: 'symbol', norm: 'value' });
-    return layers;
-  }
-  let fills = 0;
-  keys.forEach((k, i) => { if (!ext(ms[i]) && fills < 2) { layers.push({ key: k, mode: 'fill', norm: 'value' }); fills++; } });
-  keys.forEach((k, i) => { if (layers.some(l => l.key === k)) return; if (ext(ms[i]) && !fills) { layers.push({ key: k, mode: 'fill', norm: chViewNorm(k) }); fills++; } else layers.push({ key: k, mode: 'symbol', norm: ext(ms[i]) ? 'value' : 'value' }); });
+  const api = chApi(), ext = (k) => { const m = api.meta(k); return m.type === 'count' || m.type === 'total$'; };
+  const shade = [...keys.filter(k => !ext(k)), ...keys.filter(ext)].slice(0, 2);
+  const layers = shade.map(k => ({ key: k, mode: 'fill', norm: ext(k) ? chViewNorm(k) : 'value' }));
+  keys.forEach(k => { if (!shade.includes(k)) layers.push({ key: k, mode: 'symbol', norm: 'value' }); });
   return layers.slice(0, 4);
 }
 
@@ -885,7 +880,7 @@ const Handlers = {
     PROFILE.forEach(([k, nm]) => { const r = chVec(k, { norm: nm }); if (!r) return; const l = chList(r.values), pos = l.findIndex(x => x.i === i) + 1; if (!pos) return; rows.push([`${chShort(chLabel(k))}${nm !== 'value' ? ' (' + chLc(chNormLabel(k, nm)) + ')' : ''} · ${r.year}`, chVal(k, r.values[i], nm, false, true), chVal(k, r.values[r.values.length - 1], nm, false, true), `${pos}/${l.length}`]); if (pos <= 5 || pos >= l.length - 4) stand.push(`${chLabel(k)} (${pos <= 5 ? (st.lang === 'es' ? 'entre los 5 más altos' : 'top 5') : (st.lang === 'es' ? 'entre los 5 más bajos' : 'bottom 5')})`); });
     let html = chP(`${B(place)}`) + chTable([st.lang === 'es' ? 'Indicador' : 'Indicator', place, t.island, t.rank], rows, st.lang) + `<p class="ch-note">${st.lang === 'es' ? 'Posición 1 = el valor más alto entre los 78 municipios.' : 'Rank 1 = the highest value among the 78 municipalities.'}</p>`;
     if (stand.length) html += chP(`${B(st.lang === 'es' ? 'Se destaca en' : 'Stands out for')}: ${esc(stand.slice(0, 5).join('; '))}.`);
-    await api.show({ layers: [{ key: 'poverty_pct', mode: 'fill' }, { key: 'qcew_jobs', mode: 'symbol' }], year: null, context: st.ctx, select: place });
+    await api.show({ layers: chPlan(['poverty_pct', 'qcew_jobs']), year: null, context: st.ctx, select: place });   // both shaded: the two-dataset grid
     CH.ctx = { keys: ['poverty_pct', 'qcew_jobs'], year: null, muni: place };
     const wants = /\b(profile|perfil|ficha|everything about|todo sobre)\b/.test(st.n), prof = chProfileAction(place, st.lang);   // the area profile: every dataset for the place (profile.html)
     return { html, actions: [...(wants && prof ? [prof] : []), { label: t.actInspect, run: () => api.benchOpen('inspect'), primary: !wants }, ...(!wants && prof ? [prof] : [])], follow: st.lang === 'es' ? [`¿Cómo ha cambiado el empleo en ${place}?`] : [`How have jobs changed in ${place}?`] };

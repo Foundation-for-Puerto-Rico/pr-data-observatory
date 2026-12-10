@@ -653,6 +653,36 @@
     "critical_habitat_barrio.json"
    ],
    "where": "ci"
+  },
+  "ptax": {
+   "how": "add the new year's 78 rows to crim_tax_rates.csv (the CRIM posts a scan: see docs/property-tax.md), then python economy_series.py --ptax",
+   "runs": [],
+   "where": "local",
+   "why": "The CRIM's table is a scanned page with no text layer: a person transcribes it and the build checks the sums."
+  },
+  "vital": {
+   "how": "python economy_series.py --vital --refresh (then read the list of files it could not read)",
+   "runs": [],
+   "where": "local",
+   "why": "ASES changes the layout of the Excel file from month to month. The build uses a file only when its 78 municipios add up to its own total; a person reads which files failed before publishing."
+  },
+  "audits": {
+   "how": "python economy_series.py --audits --refresh",
+   "runs": [],
+   "where": "local",
+   "why": "The list takes about 142 requests to the Comptroller's site, ten rows each: run it by hand once a year, not on a schedule."
+  },
+  "muni": {
+   "how": "python economy_series.py --muni --refresh",
+   "runs": [],
+   "where": "local",
+   "why": "The Comptroller replaces one workbook about once a year and can move its columns. The build stops if a heading is missing; a person reads what changed before publishing."
+  },
+  "crece": {
+   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py)",
+   "runs": [],
+   "where": "local",
+   "why": "A new school year is added by hand: a person checks that the site holds it for the 78 municipios and that the island agrees with the Department's report."
   }
  },
  "sources": [
@@ -2518,6 +2548,84 @@
    "unit": "critical_habitat",
    "review": "human",
    "note": "A designation changes only by a Federal Register rule, but the layer is edited nationwide: a person checks that the rebuild changed only Puerto Rico's designations as a rule says."
+  },
+  {
+   "id": "crim_tipos",
+   "name": "CRIM property tax rates (certified table of the fiscal year)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/details.html",
+    "pattern": "Tipos Contributivos (\\d{4}-\\d{4})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "ptax",
+   "review": "human",
+   "note": "The CRIM certifies the next fiscal year's rates in March. The file is a scan: transcribe it into crim_tax_rates.csv. License review open (confirm reuse with the CRIM)."
+  },
+  {
+   "id": "ases_beneficiarios",
+   "name": "ASES enrollment in Plan Vital and Platino (monthly Excel report)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios",
+    "pattern": "ASES-beneficiarios-(\\d{4}-\\d{2})\\.xlsx"
+   },
+   "every_days": 30,
+   "hot_months": [
+    1,
+    2,
+    3
+   ],
+   "unit": "vital",
+   "review": "human",
+   "note": "The yearly series use the December report, which the Instituto de Estadísticas posts early in the next year. License review open (confirm reuse with the Instituto or ASES)."
+  },
+  {
+   "id": "ocpr_informes",
+   "name": "Comptroller audit report list (municipal branch)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "quarter"
+   },
+   "every_days": 90,
+   "hot_months": [
+    1,
+    2
+   ],
+   "unit": "audits",
+   "review": "human",
+   "note": "Counted by full calendar year of publication: add a year once it has ended."
+  },
+  {
+   "id": "ocpr_estadisticas",
+   "name": "Comptroller municipal statistics (workbook Banco Central Municipios)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "summer"
+   },
+   "every_days": 90,
+   "hot_months": [],
+   "unit": "muni",
+   "review": "human",
+   "note": "The Comptroller says it publishes the indicators on the last Friday of August, so the check turns in October. A new workbook adds a fiscal year and can fill in earlier blanks."
+  },
+  {
+   "id": "dde_perfil_escolar",
+   "name": "Department of Education school profile: CRECE results by municipio",
+   "probe": {
+    "kind": "calendar",
+    "rule": "summer"
+   },
+   "every_days": 90,
+   "hot_months": [],
+   "unit": "crece",
+   "review": "human",
+   "note": "The Department reported the 2025-26 results in September 2026, for the island and regions; the site did not yet hold them by municipio on 2026-12-09. License review open."
   }
  ],
  "static": [
@@ -2748,6 +2856,14 @@
   {
    "id": "ssa_cola",
    "why": "The federal SSI payment changes each January with the cost-of-living adjustment, announced in October: edit FBR in ssi_gap.py and run python ssi_gap.py and the page generator (docs/ssi.md)."
+  },
+  {
+   "id": "fomb_crim_plan",
+   "why": "One document, the CRIM fiscal plan the Oversight Board certified on 20 May 2022: it does not change. A later certified plan would be a new source, added by hand after checking its appendices."
+  },
+  {
+   "id": "econ_census_2022",
+   "why": "One census, for 2022: its table does not change. The 2027 Economic Census will be a new source, added by hand when the Bureau publishes it."
   }
  ]
 }

@@ -187,6 +187,11 @@ A source is checked daily during the months a release is expected, and otherwise
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
 | USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |
+| CRIM property tax rates (certified table of the fiscal year) | every 30 days | Mar, Apr, May | by hand (local) | after a person reviews it |
+| ASES enrollment in Plan Vital and Platino (monthly Excel report) | every 30 days | Jan, Feb, Mar | by hand (local) | after a person reviews it |
+| Comptroller audit report list (municipal branch) | every 90 days | Jan, Feb | by hand (local) | after a person reviews it |
+| Comptroller municipal statistics (workbook Banco Central Municipios) | every 90 days | — | by hand (local) | after a person reviews it |
+| Department of Education school profile: CRECE results by municipio | every 90 days | — | by hand (local) | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.

@@ -225,9 +225,11 @@
       <label class="ws-for">${html(T('Figures for'))} <select id="wsFor">${state().layers.map(l => `<option value="${html(l.key)}"${l.key === L.key ? ' selected' : ''}>${html(T(meta(l.key).label))}</option>`).join('')}</select></label>`;
     // key figure
     const out = [card('figure', T('Key figure'), `<div class="ws-big">${html(f(head.v))}</div><div class="ws-sub">${html(head.how)} · ${html(per ? per.text : '')}</div>`,
-      fc ? T('A figure for part of the island is worked out from the municipal values, as the line above says. It is not an official figure for that area.') : T("Puerto Rico's own published value for this period."))];
+      fc || d.pr == null ? T('A figure for part of the island is worked out from the municipal values, as the line above says. It is not an official figure for that area.') : T("Puerto Rico's own published value for this period."))];
     // over time: Puerto Rico's own series with no filter; the same rule as the key figure with one
-    const ys = (v.ys || []).filter(y => !years.length || y >= years[0]), pts = Core.time.isFixed(v) ? [] : ys.map(y => { const dy = read(L, y); if (!dy || dy.year !== y) return null; const h = !fc && dy.pr != null ? dy.pr : aggregate(L, dy, passing(dy)).v; return h == null ? null : [y, h]; }).filter(Boolean);
+    const ys = (v.ys || []).filter(y => !years.length || y >= years[0]), all = Core.time.isFixed(v) ? [] : ys.map(y => { const dy = read(L, y); return dy && dy.year === y ? [y, dy] : null; }).filter(Boolean), own = !fc && all.some(p => p[1].pr != null);
+    // with no filter the line is Puerto Rico's own values: a year in which not every municipio reported is a gap, not a smaller sum
+    const pts = all.map(([y, dy]) => { const h = own ? dy.pr : aggregate(L, dy, passing(dy)).v; return h == null ? null : [y, h]; }).filter(Boolean);
     out.push(card('time', T('Over time'), pts.length > 1 ? `<div class="ws-chartbox" id="wsLine">${line(pts, d.year, f)}</div>` : `<p class="ws-none">${html(Core.time.isFixed(v) ? T('This dataset is a snapshot: it has one period and does not change with the timeline.') : T('This dataset has one period.'))}</p>`,
       pts.length > 1 ? (fc ? T('The filtered figure in each period. Click a point to move the timeline. Missing periods are left as gaps.') : T('Puerto Rico in each period. Click a point to move the timeline. Missing periods are left as gaps.')) + (v.time && v.time.type === 'window' ? ' ' + T('Each point is a five-year survey window named by its last year; windows that overlap share most of their answers.') : '') : ''));
     // highest and lowest
