@@ -69,6 +69,14 @@ Each dataset declares one time type (`time.js`) and the year control treats it a
 
 A mixture (jobs per employed resident is a yearly count over a survey) is not a window, and says only its year.
 
+**The 2D map: a dataset is drawn only at a year it holds.** The map sets `E.strictYears` (`economy.js`). Then `E.evaluate` gives a layer no values
+(`off`) at a chosen year its dataset does not hold: nothing is carried over from an earlier year, and a snapshot is drawn at its own year only. The year
+`null` ("Latest") is not restricted: each dataset shows its own last period, a snapshot its date. The timeline (`site/js/ws_map.js`, `docs/workspace.md`)
+decides what "Latest" means for the datasets on the map: the latest year they all hold when they end in different years and share one (one year for
+all), otherwise `null`. With no shared year (bridges to 2025 beside a 2026 snapshot of water violations) the map opens at `null`, its label reads
+"Latest of each" and names no single year, and each layer's chip names its own year, so every dataset is drawn and none at a year its label does not
+say (decided 2026-12-10). The 3D page, the profiles and the chat do not set `strictYears`: a layer there shows the latest period at or before the year.
+
 ## Rescaling (`normalize.js`)
 
 A dataset offers the views that make sense for its kind; extensive numbers (counts, dollar totals) are rescaled before they are shaded, because a shaded map of raw jobs would only show which municipality is big.

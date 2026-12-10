@@ -185,8 +185,113 @@ test('the timeline offers only the years the datasets on the map hold', () => {
   assert.doesNotMatch(s, /years = a\.years\(\)/, 'no year is offered that no dataset on the map has');
   assert.match(s, /r\.disabled = !many;/, 'one year: the slider does not move');
   assert.match(s, /T\('\{year\} only', \{ year: y \}\)/, 'and the label says so');
-  assert.match(s, /else if \(ready && y != null && !years\.includes\(y\)\)/, 'a year the map no longer has is replaced');
+  assert.match(s, /if \(ready && \(y == null \? want != null : !tlShared\(\)\.includes\(y\)\)\) a\.setYear\(want\);/, 'a year the datasets do not all hold (one removed, hidden or added) is replaced by "Latest"');
   assert.match(read('site/js/core/engine.js'), /if \(E\.strictYears && E\.year != null && r\.y !== E\.year\) r = \{ y: null, exact: false, off: true \};/, 'a layer is drawn only at a year its dataset holds');
   assert.match(read('site/js/economy.js'), /E\.strictYears = true;/, 'on the 2D map');
-  assert.match(s, /if \(ready && sh\.length && \(y == null \? tlLatest\(\) != null : !sh\.includes\(y\)\)\) a\.setYear\(tlLatest\(\)\);/, 'new datasets: the map goes to the latest year they share');
+  assert.match(s, /const sh = tlShared\(\); return sh\.length \? sh\[sh\.length - 1\] : null;/, 'new datasets: the map goes to the latest year they share, or with none to the latest of each');
+});
+
+// 2026-12-10, after decision 132, step 2: "Bridges and drinking water" never showed both datasets. Bridges end in 2025 and the water violations are a 2026
+// snapshot; on the 2D map a dataset is drawn only at a year it holds, and "Latest" went to the last year of the timeline when the datasets shared none, so
+// only the water was drawn. Now "Latest" is the latest year they share or, with none, each dataset's own last year, with the label "Latest of each" (never
+// one year) and each layer's own year beside the slider (docs/workspace.md, docs/engine.md).
+test('datasets that share no year: "Latest" draws each at its own last year and the label says so', () => {
+  const time = require(path.join(SITE, 'js', 'core', 'time.js'));
+  const series = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const V = { bridges: { ys: series(2016, 2025), time: { type: 'period' } }, water: { ys: [2026], time: { type: 'snapshot' }, static: true }, farms: { ys: [2007, 2012, 2022], time: { type: 'period' } },
+    pov: { ys: series(2010, 2024), time: { type: 'window', windowYears: 5 } }, jobs: { ys: series(2014, 2025), time: { type: 'period' } }, slides: { ys: [2017], time: { type: 'snapshot' }, static: true }, susc: { ys: [2020], time: { type: 'snapshot' }, static: true } };
+  let year = null, layers = [];
+  const ECON = { api: { meta: (k) => V[k], state: () => ({ year, layers }), places: () => [] } };
+  const ctx = load('site/js/ws_map.js', { windowProps: { ECON, Core: { time } }, ECON, Core: { time } });
+  const W = ctx.window.Workspace, on = (...keys) => { layers = keys.map(key => ({ key, visible: true })); };
+  on('bridges', 'water');
+  assert.strictEqual(W.timeline.latest(), null, 'no shared year: Latest is each dataset at its own last year, not the last year of the timeline');
+  assert.deepStrictEqual({ ...W.timeline.label() }, { text: 'Latest of each', aria: 'Latest of each dataset: 2025, 2026', each: true }, 'the label names no single year');
+  assert.deepStrictEqual([{ ...W.period('bridges') }, { ...W.period('water') }], [{ text: '2025', kind: 'exact' }, { text: 'snapshot 2026', kind: 'fixed' }], 'each layer names its own year');
+  year = 2026; assert.deepStrictEqual({ ...W.period('bridges') }, { text: 'no data for 2026, not drawn', kind: 'none' }, 'a chosen year still draws only the datasets that hold it');
+  assert.deepStrictEqual({ ...W.timeline.label() }, { text: '2026', aria: '2026', each: false });
+  year = 2020; assert.deepStrictEqual({ ...W.period('water') }, { text: 'no data for 2020, not drawn', kind: 'none' }, 'a snapshot is drawn at its own year only (or at Latest)');
+  year = null; on('slides', 'susc');
+  assert.strictEqual(W.timeline.latest(), null, 'two snapshots of different dates (the landslides view): both drawn at Latest');
+  assert.strictEqual(W.timeline.label().text, 'Latest of each');
+  on('farms', 'pov');
+  assert.strictEqual(W.timeline.latest(), 2022, 'a shared year is still the one year for all (the 2022 farm census beside a survey to 2024)');
+  on('jobs', 'bridges');
+  assert.strictEqual(W.timeline.latest(), null, 'the same last year: Latest');
+  assert.deepStrictEqual({ ...W.timeline.label() }, { text: 'Latest (2025)', aria: 'Latest available, 2025', each: false });
+  on('water');
+  assert.deepStrictEqual({ ...W.timeline.label() }, { text: '2026 only', aria: '2026 only: the data on the map has one year', each: false });
+  const s = read('site/js/ws_map.js');
+  assert.match(s, /lab\.each \? `<span class="wt-hint">\$\{html\(T\('Each dataset shows its own last year\. At a year you choose, only the datasets with data for it are drawn\.'\)\)\}/, 'and a hint beside the layers says why');
+});
+
+/** The datasets of the map, as the map loads them (core/datasets.js), with the 2D map's rule. */
+async function mapEngine() {
+  const core = (n) => require(path.join(SITE, 'js', 'core', n + '.js'));
+  const engine = core('engine'), datasets = core('datasets'); core('adapters');
+  const E = engine.create(); E.strictYears = true;
+  const data = (f) => JSON.parse(fs.readFileSync(path.join(SITE, 'data', f), 'utf8'));
+  await datasets.load(E, (p) => Promise.resolve(data(p.replace(/^data\//, ''))), data('municipalities.json'), 2026);
+  let year = null, layers = [];
+  const ECON = { api: { meta: (k) => E.V[k] || null, state: () => ({ year, layers }), places: () => [] } };
+  const time = core('time'), ctx = load('site/js/ws_map.js', { windowProps: { ECON, Core: { time } }, ECON, Core: { time } });
+  const TLm = ctx.window.Workspace.timeline;
+  /** A map of these datasets opened from an empty one, as a view, the chat or a link puts them on: the year it goes to (tlBuild), what each layer shows there, the label. */
+  const open = (shows) => {
+    layers = shows.map(([key]) => ({ key, visible: true })); year = null;
+    year = TLm.latest(); E.year = year;
+    const Ls = [], stack = [];
+    shows.forEach(([key, mode, o = {}], i) => { const L = E.makeLayer(key, mode, o, stack); if (L && !L.error) { L.id = 'l' + i; Ls.push(L); stack.push(L); } });
+    return { year, layers: Ls, ev: E.evaluate(Ls), label: TLm.label() };
+  };
+  return { E, open, time, data };
+}
+/** Every layer has values at the map's year, and a label that names one year is the year of every layer. */
+function drawnWhole(E, time, name, o) {
+  const bad = []; if (!o.layers.length) return bad;   // a view of map layers only (fire and police stations): no dataset, no year
+  for (const L of o.layers) if (!o.ev[L.id].a) bad.push(`${name}: ${L.key} not drawn at ${o.year ?? 'Latest'}`);
+  const one = /^(\d{4})$|^Latest \((\d{4})\)$|^(\d{4}) only$/.exec(o.label.text);
+  if (one) { const y = +(one[1] || one[2] || one[3]); for (const L of o.layers) if (o.ev[L.id].y !== y) bad.push(`${name}: the label says ${y}, ${L.key} shows ${o.ev[L.id].y}`); }
+  else if (o.label.text !== 'Latest of each' || o.year != null) bad.push(`${name}: label ${o.label.text} at ${o.year}`);
+  return bad;
+}
+
+test('every Map Gallery view, Analysis tab view and chat pairing is drawn whole at its opening year', async () => {
+  const { E, open, time, data } = await mapEngine(), bad = [], each = [];
+  const views = Object.entries(data('catalog_views.json').presets).flatMap(([dom, vs]) => vs.map(v => [`${dom}.${v.id}`, v.show]));
+  const P = /const P = (\[\[T\('Jobs and pay'\).*?\]\]\]);/.exec(read('site/js/economy.js'));
+  assert.ok(P, 'the Analysis tab views are read');
+  const analysis = [...P[1].matchAll(/\[T\('([^']+)'\), \[(.*?)\]\]/g)].map(m => [`analysis.${m[1]}`, [...m[2].matchAll(/\['(\w+)', '(fill|symbol)'/g)].map(x => [x[1], x[2]])]);
+  assert.strictEqual(analysis.length, 7, 'the seven views of the Analysis tab');
+  // the chat's answers in tests/ask_dev.json that put datasets sharing no year on the map (each a snapshot beside a series, or two snapshots), found on 2026-12-10
+  const chat = [['salud y pobreza', [['poverty_pct', 'fill'], ['hc_sites', 'fill']]], ['envejecientes y hospitales', [['age65_pct', 'fill'], ['cms_hospitals', 'fill']]],
+    ['derrumbes y carreteras', [['street_intersection_density', 'fill'], ['landslides_maria', 'fill']]], ['poverty and flood risk', [['poverty_pct', 'fill'], ['nri_eal_inland_flood', 'fill']]],
+    ['home values vs flood risk', [['median_home_value', 'fill'], ['nri_eal_inland_flood', 'fill']]], ['escuelas y bibliotecas en Arecibo', [['sch_open', 'fill'], ['libraries', 'fill']]],
+    ['bridges and drinking water', [['bridges', 'fill'], ['water_health_vio', 'fill']]]].map(([q, s]) => ['chat: ' + q, s]);
+  for (const [name, show] of [...views, ...analysis, ...chat]) {
+    const known = show.filter(([k]) => E.V[k]); if (known.length < show.length) bad.push(`${name}: a dataset the engine does not have`);
+    const o = open(known); bad.push(...drawnWhole(E, time, name, o)); if (o.label.each) each.push(name);
+  }
+  assert.deepStrictEqual(bad, []);
+  assert.ok(each.includes('infrastructure.water') && each.includes('hazards.landslides') && each.includes('chat: poverty and flood risk'), `the views that open at "Latest of each": ${each.join(', ')}`);
+  // Bridges and drinking water is the two-dataset grid at its opening: bridges 2025, water violations 2026, both cut in thirds
+  const w = open(views.find(([n]) => n === 'infrastructure.water')[1]), fills = w.layers.filter(L => L.mode === 'fill');
+  assert.deepStrictEqual(fills.map(L => [L.key, w.ev[L.id].y]), [['bridges_poor_pct', 2025], ['water_health_vio', 2026]]);
+  const colors = new Set(E.fillColors(fills, w.ev)); colors.delete(require(path.join(SITE, 'js', 'core', 'palettes.js')).NOVAL);
+  assert.ok(colors.size >= 6, `the grid uses ${colors.size} of its 9 colors`);
+});
+
+test('any two datasets of the map are both drawn when the map opens, and the label says their years', async () => {
+  const { E, open, time } = await mapEngine(), keys = Object.keys(E.V).filter(k => E.V[k].ys && E.V[k].ys.length), bad = [];
+  const calc = E.calc; E.calc = () => [];   // the rule is about the years: E.evaluate is asked which year each layer shows, the values are not needed
+  let n = 0, each = 0;
+  try {
+    for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) {
+      const o = open([[keys[i], 'fill'], [keys[j], 'fill']]); n++; if (o.label.each) each++;
+      if (bad.length < 10) bad.push(...drawnWhole(E, time, `${keys[i]} + ${keys[j]}`, o));
+    }
+  } finally { E.calc = calc; }
+  assert.deepStrictEqual(bad, []);
+  assert.ok(keys.length > 500 && n === keys.length * (keys.length - 1) / 2, `${n} pairs of ${keys.length} datasets`);
+  assert.ok(each > 50000, `${each} pairs share no year and open at "Latest of each"`);
 });
