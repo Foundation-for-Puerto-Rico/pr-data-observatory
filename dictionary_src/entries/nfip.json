@@ -1,0 +1,147 @@
+[
+  {
+    "id": "nfip.nfip_policies",
+    "name": "Flood insurance policies in force (NFIP, June 30)",
+    "domain": "hazards",
+    "domains": [
+      "hazards",
+      "housing"
+    ],
+    "group": "Environment · Flood insurance (NFIP)",
+    "kind": "variable",
+    "plain": "How many buildings had federal flood insurance (the National Flood Insurance Program, NFIP) on June 30 of each year.",
+    "definition": "The policies of the National Flood Insurance Program in force on June 30 of the year for buildings in the municipio: the policy counts of the records that had started by that day, had not ended and were not cancelled. A condominium association's master policy counts once for each unit it covers. Puerto Rico's figure also counts the policies FEMA does not place in a municipio.",
+    "unit": "policies",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2026,
+      "frequency": "One count a year, on June 30. FEMA refreshes the data about monthly (refresh unit nfip)."
+    },
+    "method": "nfip.py reads every Puerto Rico row of OpenFEMA's NFIP Redacted Policies (v3; 315,745 rows on 2026-12-10, the earliest starting 2009-01-01). A row goes to the municipio of the first five digits of its census block group; a row without one counts only for Puerto Rico (0% to 16.6% a year; the file's notes give each year). For each June 30 it adds the policy counts of the rows in force that day.",
+    "sources": [
+      "fema_nfip"
+    ],
+    "source_detail": "FEMA, OpenFEMA, NFIP Redacted Policies v3 (https://www.fema.gov/api/open/v3/NfipPolicies), read 2026-12-10. This product uses the FEMA OpenFEMA API but is not endorsed by FEMA.",
+    "how_to_read": "June 30, 2026: 10,964 policies in Puerto Rico. Most: San Juan (3,020), Carolina (1,823), Guaynabo (753). The count fell from 61,808 in 2010 to 3,692 in 2022. Shown per 1,000 housing units, it reads as a rough share of homes with flood insurance.",
+    "caveats": [
+      "FEMA describes the rows as policy transactions. Of the 6,527 records in force on June 30, 2026, 800 share their block group and start and end dates with another record; some may be endorsements of one policy, which would overstate the count. Check it against FEMA's own figure before quoting it.",
+      "Only federal flood insurance: private flood policies are not counted.",
+      "A policy can cover a building outside a flood zone; the file does not say which policies are in one."
+    ],
+    "see_also": [
+      "nfip.nfip_claims",
+      "nfip.nfip_paid"
+    ],
+    "where": {
+      "files": [
+        "nfip_series.json:nfip_policies"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Environment · Flood insurance (NFIP)): shade municipalities by",
+          "href": "index.html#e=nfip_policies.f.value.blue.q.1.1.0.85.0"
+        }
+      ]
+    },
+    "added": "2026-12-10"
+  },
+  {
+    "id": "nfip.nfip_claims",
+    "name": "Flood insurance claims (NFIP), by year of loss",
+    "domain": "hazards",
+    "domains": [
+      "hazards",
+      "housing"
+    ],
+    "group": "Environment · Flood insurance (NFIP)",
+    "kind": "variable",
+    "plain": "How many claims insured buildings made to federal flood insurance for floods in each year.",
+    "definition": "Claims to the National Flood Insurance Program for flood losses in the year, by the municipio of the insured building, paid or not. Puerto Rico's figure also counts the claims FEMA does not place in a municipio.",
+    "unit": "claims",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 1978,
+      "last": 2025,
+      "frequency": "By year of loss; the current year is added when it ends. FEMA refreshes the data about monthly (refresh unit nfip)."
+    },
+    "method": "nfip.py reads every Puerto Rico row of OpenFEMA's NFIP Redacted Claims (v3; 25,387 rows on 2026-12-10). A row goes to the municipio of its county code or, when that is blank, of the first five digits of its census block group; 3,966 claims (15.6%) have neither and count only for Puerto Rico.",
+    "sources": [
+      "fema_nfip"
+    ],
+    "source_detail": "FEMA, OpenFEMA, NFIP Redacted Claims v3 (https://www.fema.gov/api/open/v3/NfipClaims), read 2026-12-10. This product uses the FEMA OpenFEMA API but is not endorsed by FEMA.",
+    "how_to_read": "25,383 claims from 1978 to 2025. The largest year is 1998 (Hurricane Georges): 4,951 claims, 1,097 of them in Toa Baja. 2017 (Irma and María): 734. A year with few policies has few claims, whatever the flooding.",
+    "caveats": [
+      "Claims follow the number of insured buildings: a low count can mean few policies, not little flooding.",
+      "15.6% of the claims cannot be placed in a municipio, so the municipios add up to less than Puerto Rico."
+    ],
+    "see_also": [
+      "nfip.nfip_paid",
+      "nfip.nfip_policies"
+    ],
+    "where": {
+      "files": [
+        "nfip_series.json:nfip_claims"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Environment · Flood insurance (NFIP)): shade municipalities by",
+          "href": "index.html#e=nfip_claims.f.value.blue.q.1.1.0.85.0"
+        }
+      ]
+    },
+    "added": "2026-12-10"
+  },
+  {
+    "id": "nfip.nfip_paid",
+    "name": "Flood insurance paid on claims (NFIP), by year of loss",
+    "domain": "hazards",
+    "domains": [
+      "hazards",
+      "housing"
+    ],
+    "group": "Environment · Flood insurance (NFIP)",
+    "kind": "variable",
+    "plain": "How much federal flood insurance paid for floods in each year.",
+    "definition": "What the National Flood Insurance Program paid on the claims for flood losses in the year: on the building, on its contents and for Increased Cost of Compliance (money to elevate, move or demolish a damaged building to meet floodplain rules), in that year's dollars, not adjusted for inflation. Puerto Rico's figure also counts the claims FEMA does not place in a municipio.",
+    "unit": "dollars (the year's)",
+    "value_type": "level",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 1978,
+      "last": 2025,
+      "frequency": "By year of loss; the current year is added when it ends. FEMA refreshes the data about monthly (refresh unit nfip)."
+    },
+    "method": "nfip.py adds amountPaidOnBuildingClaim, amountPaidOnContentsClaim and amountPaidOnIncreasedCostOfComplianceClaim of the claims of the year, placed as for the claim count.",
+    "sources": [
+      "fema_nfip"
+    ],
+    "source_detail": "FEMA, OpenFEMA, NFIP Redacted Claims v3 (https://www.fema.gov/api/open/v3/NfipClaims), read 2026-12-10. This product uses the FEMA OpenFEMA API but is not endorsed by FEMA.",
+    "how_to_read": "$161.1 million paid from 1978 to 2025 (not adjusted for inflation). Largest years: 2017, $28.0 million, and 1998, $27.1 million. Over the whole period: San Juan $37.7 million, Toa Baja $18.0 million, Arecibo $11.5 million.",
+    "caveats": [
+      "Not adjusted for inflation: a dollar of 1979 is worth several of today's.",
+      "A claim can be paid over several years; the amount is counted in the year of the loss."
+    ],
+    "see_also": [
+      "nfip.nfip_claims",
+      "nfip.nfip_policies"
+    ],
+    "where": {
+      "files": [
+        "nfip_series.json:nfip_paid"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Environment · Flood insurance (NFIP)): shade municipalities by",
+          "href": "index.html#e=nfip_paid.f.value.blue.q.1.1.0.85.0"
+        }
+      ]
+    },
+    "added": "2026-12-10"
+  }
+]

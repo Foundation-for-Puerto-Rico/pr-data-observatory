@@ -7791,6 +7791,37 @@
    "published": "2026-12",
    "note": "The same 3 datasets as critical_habitat_series.json for the 901 barrios, under the same keys, in the order of geo.ids. The Analysis tab reads it the first time a layer of these datasets is shaded by barrio. Built by critical_habitat.py; docs/critical-habitat.md.",
    "review": []
+  },
+  {
+   "id": "nfip_series",
+   "file": "nfip_series.json",
+   "title": {
+    "en": "Flood insurance by municipio and year: NFIP policies in force (2010-2026) and claims and amounts paid (1978-2025)",
+    "es": "Seguro de inundación por municipio y año: pólizas del NFIP vigentes (2010-2026) y reclamaciones y montos pagados (1978-2025)"
+   },
+   "domains": [
+    "hazards",
+    "housing"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "period",
+    "first": 1978,
+    "last": 2026,
+    "years_path": "years"
+   },
+   "sources": [
+    "fema_nfip"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "3 datasets for the 78 municipios and Puerto Rico (the key list ends with 72): NFIP policies in force on June 30 (2010-2026), claims by year of loss and what they paid (1978-2025, in each year's dollars). A row goes to the municipio of its county code or census block group; rows with neither count only for Puerto Rico (15.6% of claims). Built by nfip.py from OpenFEMA's redacted datasets; docs/nfip.md.",
+   "review": []
   }
  ]
 }

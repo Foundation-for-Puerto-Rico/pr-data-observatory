@@ -653,6 +653,16 @@
     "critical_habitat_barrio.json"
    ],
    "where": "ci"
+  },
+  "nfip": {
+   "how": "python nfip.py --refresh",
+   "runs": [
+    "python nfip.py --refresh"
+   ],
+   "files": [
+    "nfip_series.json"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -2518,6 +2528,25 @@
    "unit": "critical_habitat",
    "review": "human",
    "note": "A designation changes only by a Federal Register rule, but the layer is edited nationwide: a person checks that the rebuild changed only Puerto Rico's designations as a rule says."
+  },
+  {
+   "id": "fema_nfip",
+   "name": "FEMA OpenFEMA NFIP claims and policies",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://www.fema.gov/api/open/v1/DataSets?$filter=name%20eq%20%27NfipClaims%27%20or%20name%20eq%20%27NfipPolicies%27&$select=name,version,lastRefresh&$orderby=name"
+    ],
+    "paths": [
+     "DataSets.0.lastRefresh",
+     "DataSets.1.lastRefresh"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "nfip",
+   "review": "human",
+   "note": "FEMA refreshes the redacted NFIP datasets about monthly; a person checks the rebuild before it is published."
   }
  ],
  "static": [

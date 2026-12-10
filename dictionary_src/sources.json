@@ -1781,6 +1781,39 @@
    "status": "verified"
   }
  },
+ "fema_nfip": {
+  "id": "fema_nfip",
+  "kind": "data",
+  "name": "FEMA — OpenFEMA, National Flood Insurance Program redacted claims and policies",
+  "publisher": "Federal Emergency Management Agency (FEMA)",
+  "url": "https://www.fema.gov/about/openfema/data-sets",
+  "more_links": [
+   {
+    "label": "NFIP Redacted Claims, v3 (API; for developers)",
+    "url": "https://www.fema.gov/api/open/v3/NfipClaims"
+   },
+   {
+    "label": "NFIP Redacted Policies, v3 (API; for developers)",
+    "url": "https://www.fema.gov/api/open/v3/NfipPolicies"
+   },
+   {
+    "label": "OpenFEMA terms and conditions",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions"
+   }
+  ],
+  "licence": "US federal government data (public domain); OpenFEMA's terms and conditions ask for a citation of FEMA as the source",
+  "licence_class": "open",
+  "licence_url": "https://www.fema.gov/about/openfema/terms-conditions",
+  "credit": "Source: FEMA, OpenFEMA NFIP redacted claims and policies, read December 2026. This product uses the FEMA OpenFEMA API but is not endorsed by FEMA.",
+  "access": "OpenFEMA API, no key: v3/NfipClaims filtered to state eq 'PR' (25,387 rows on 2026-12-10) and v3/NfipPolicies filtered to propertyState eq 'PR' (315,745 rows), reading only the year of loss, amounts paid, policy dates, policy count, county code and census block group. nfip.py pages through them 10,000 rows at a time.",
+  "cadence": "FEMA updates both datasets about monthly. python nfip.py --refresh reads them again; a monthly check watches their lastRefresh in OpenFEMA's dataset list (refresh unit nfip).",
+  "used_for": "Flood insurance policies in force on June 30 of each year, and claims and amounts paid by year of loss, by municipio (nfip_series.json).",
+  "terms_note": "FEMA redacts names, addresses and exact locations; the observatory publishes counts by municipio only. The NFIP is an insurance program, not a grant. FEMA says the datasets are not official federal reports. The rows are policy transactions: a record that shares its block group and dates with another may be an endorsement of the same policy (docs/nfip.md, to confirm with FEMA).",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
