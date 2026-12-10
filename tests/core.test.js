@@ -430,9 +430,13 @@ test('engine: the same datasets, in the same order, as the Economy tab had', () 
 test('engine: every dataset offers, defaults and writes what the Economy tab did', () => {
   for (const [k, g0] of Object.entries(golden.perKey)) {
     // one deliberate change since the fingerprints: the population denominator no longer offers or starts as per 1,000 residents (1,000 everywhere), but as people per km²
-    const g = k === E.denominators.pop ? { ...g0, norm: g0.norm.filter(o => o[0] !== 'per1000'), defaultFill: 'perkm2' } : g0;
-    assert.deepStrictEqual(E.normOptions(k).filter(o => o[0] !== 'perHU'), g.norm, k);   // the options the tab had; the one new option is per 1,000 housing units
-    assert.strictEqual(E.normOptions(k).some(o => o[0] === 'perHU'), E.V[k].type === 'count' && E.V[k].family !== 'jobs' && k !== 'housing_units', `${k}: per housing unit`);
+    let g = k === E.denominators.pop ? { ...g0, norm: g0.norm.filter(o => o[0] !== 'per1000'), defaultFill: 'perkm2' } : g0;
+    // and decision 132, step 3 (2026-12-10): all jobs no longer offer the share of the jobs or the location quotient (100% and 1 everywhere), and a count that
+    // started per 1,000 residents may start with a fairer denominator (the full list is checked in "fair denominators" below)
+    if (k === E.denominators.jobs) g = { ...g, norm: g.norm.filter(o => !['shareJobs', 'lq'].includes(o[0])) };
+    if (g.defaultFill === 'per1000' && FAIR_SWITCH[k]) g = { ...g, defaultFill: FAIR_SWITCH[k] };
+    assert.deepStrictEqual(E.normOptions(k).filter(o => !['perHU', 'shareOf'].includes(o[0])), g.norm, k);   // the options the tab had; the new ones are per 1,000 housing units and the share of the whole
+    assert.strictEqual(E.normOptions(k).some(o => o[0] === 'perHU'), E.V[k].type === 'count' && E.V[k].family !== 'jobs' && k !== 'housing_units' && k !== 'census_housing_units', `${k}: per housing unit`);
     assert.strictEqual(norm_default(k, 'fill'), g.defaultFill, k);
     assert.strictEqual(norm_default(k, 'symbol'), g.defaultSymbol, k);
     assert.strictEqual(E.dictId(k), g.dictId, k);
@@ -445,6 +449,35 @@ test('engine: every dataset offers, defaults and writes what the Economy tab did
   }
 });
 function norm_default(k, mode) { return normalize.defaultNorm(E.V[k], mode); }
+
+// Decision 132, step 3 (2026-12-10): every count that started per 1,000 residents was reviewed, and these 69 start with a fairer denominator (docs/engine.md,
+// "Fair denominators"). The list is the whole change: any other count that starts elsewhere than before, or one of these that does not, fails.
+const FAIR_SWITCH = {
+  ...Object.fromEntries(['ag_small_farms', 'ag_large_farms', 'ag_farms_60k', 'ag_coffee_farms', 'ag_plantain_farms', 'ag_banana_farms', 'ag_fruit_farms', 'ag_vegetable_farms', 'ag_root_farms',
+    'ag_cattle_farms', 'ag_dairy_farms', 'ag_poultry_farms', 'ag_operator_65', 'ag_operator_female', 'ag_direct_sales', 'bld_sfha_n', 'ballots_cast', 'women_in_lf'].map(k => [k, 'shareOf'])),
+  ...Object.fromEntries(['tourism_jobs', 'accommodation_jobs', 'food_service_jobs', 'qcew_private_jobs', 'qcew_gov_jobs', ...['11', '21', '22', '23', '31_33', '42', '44_45', '48_49', '51', '52', '53',
+    '54', '55', '56', '61', '62', '71', '72', '81'].map(n => 'jobs_naics_' + n)].map(k => [k, 'shareJobs'])),
+  ...Object.fromEntries(['households', 'vacant_units', 'seasonal_units', 'other_vacant_units', 'census_vacant_units', 'fema_ia_households', 'ph_units', 'lihtc_units', 'lihtc_li_units',
+    'chas_severe_hh', 'en_bill250_n', 'nfip_policies', 'nfip_claims'].map(k => [k, 'perHU'])),
+  ...Object.fromEntries(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'street_intersections', 'bld_n',
+    'fire_n', 'fire_n_12m', 'traffic_main_km'].map(k => [k, 'perkm2'])),
+};
+test('fair denominators (decision 132, step 3): exactly the reviewed counts start elsewhere than per 1,000 residents, and the share of the whole is right', async () => {
+  const datasets = core('datasets'), X = engine.create();
+  await datasets.load(X, (p) => Promise.resolve(readData(p.replace(/^data\//, ''))), readData('municipalities.json'), 2026);
+  assert.strictEqual(Object.keys(FAIR_SWITCH).length, 69);
+  const old = (v) => v.denom ? 'shareArea' : v.residents ? 'perkm2' : v.type === 'count' ? 'per1000' : v.type === 'total$' ? 'perCapita' : 'value', moved = {};
+  for (const v of Object.values(X.V)) { const n = normalize.defaultNorm(v, 'fill'); if (n !== old(v)) moved[v.key] = n; assert.ok(normalize.options(v).some(o => o[0] === n), `${v.key}: starts with a view it offers`); }
+  assert.deepStrictEqual(moved, FAIR_SWITCH);
+  for (const k of Object.keys(normalize.PART)) assert.ok(X.V[k] && X.V[normalize.PART[k]], `${k} and its whole are published`);
+  const L = { ...X.makeLayer('ag_coffee_farms', 'fill'), id: 'c' }, ev = X.evaluate([L]).c, i = X.geo.names.indexOf('Maricao');
+  assert.strictEqual(L.norm, 'shareOf'); assert.strictEqual(X.normLabel(L), "% of the municipality's farms");
+  assert.strictEqual(+ev.a[i].toFixed(1), 82.1, 'Maricao: 82% of its farms sold coffee in 2022');
+  assert.ok(Math.abs(ev.a[X.geo.pr] - X.arr('ag_coffee_farms', 2022)[X.geo.pr] / X.arr('ag_farms', 2022)[X.geo.pr] * 100) < 1e-9, 'Puerto Rico: the island total over the island total');
+  assert.ok(!normalize.options(X.V.qcew_jobs).some(o => o[0] === 'shareJobs' || o[0] === 'lq'), 'all jobs as a share of all jobs is 100% everywhere: not offered');
+  assert.strictEqual(normalize.defaultNorm(X.V.qcew_jobs, 'fill'), 'per1000');
+  assert.strictEqual(normalize.defaultNorm(X.V.ag_coffee_farms, 'symbol'), 'value', 'circles keep the count');
+});
 test('engine: every value of every dataset under every normalization, year and price basis is what the Economy tab computed', () => {
   let n = 0;
   for (const [k, g] of Object.entries(golden.perKey)) {
@@ -478,6 +511,10 @@ function stack(cfg) {
   }
   return { layers, evals: E.evaluate(layers) };
 }
+// decision 132, step 3 (2026-12-10): all jobs no longer offer the % of the municipality's jobs or the location quotient (100% and 1 everywhere); a stack that
+// shows all jobs and no other count of jobs had those two in its card's menu
+const noAllJobsShare = (layers, h) => layers.some(l => l.key === 'qcew_jobs') && !layers.some(l => l.key !== 'qcew_jobs' && E.V[l.key].family === 'jobs')
+  ? h.replace(/ % of the municipality's jobs Location quotient \(Puerto Rico = 1\)/g, '') : h;
 const noSubLine = (h) => h.replace(/ (?:Shaded|Symbols) · .*? arrow_upward/g, ' arrow_upward');   // 2026-12-03: the card's line under the name (mode · scale · period) moved to its tooltip; the legend and the Insights show them
 const configs = JSON.parse(fs.readFileSync(path.join(__dirname, 'browser', 'economy_configs.json'), 'utf8'));
 test('engine: the legend, the layer cards, the colors and the symbols of 26 layer stacks are what the Economy tab drew', () => {
@@ -486,7 +523,7 @@ test('engine: the legend, the layer cards, the colors and the symbols of 26 laye
     assert.deepStrictEqual(layers.map(l => ({ key: l.key, mode: l.mode })), g.applied.map(a => ({ key: a.key, mode: a.mode })), `${cfg.id}: layers`);
     assert.strictEqual(E.encode(layers), g.encode, `${cfg.id}: link`);
     assert.strictEqual(noWindow(flat(stripRel(stackLegend.blocks(E, layers, evals, false).join('')))), g.legend, `${cfg.id}: legend`);
-    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), noSubLine(g.cards), `${cfg.id}: layer cards`);
+    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), noAllJobsShare(layers, noSubLine(g.cards)), `${cfg.id}: layer cards`);
     const fills = layers.filter(l => l.mode === 'fill' && l.visible && evals[l.id] && evals[l.id].a);
     if (g.fills) { assert.ok(fills.length, `${cfg.id}: a shaded layer`); assert.deepStrictEqual(E.fillColors(fills, evals), g.fills, `${cfg.id}: colors`); assert.strictEqual(fills[0].opacity, g.opacity); }
     else assert.strictEqual(fills.length, 0, `${cfg.id}: no shaded layer`);
