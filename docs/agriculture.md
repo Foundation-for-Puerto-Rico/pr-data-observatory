@@ -55,8 +55,8 @@ On the map the time slider offers 2007, 2012 and 2022 for these twelve, and a da
 
 ## Ready-made views
 
-Two, shown after Economy's own: **Farms and farm sales** (shading: farms; circles: sales) and **Coffee and plantain farms** (shading: farms that sold coffee;
-circles: farms that sold plantains). With them Economy and its sub-topics have six views, so the cap for a topic with its sub-topics is six since
+Two, shown after Economy's own: **Farms and farm sales** (shading: farms per km²; circles: sales) and **Coffee and plantain farms** (both shaded, so the map
+shows the two-dataset grid: farms that sold coffee and farms that sold plantains, each as a share of the municipio's farms (decision 132, step 3); circles until decision 132, step 2, 2026-12-10). With them Economy and its sub-topics have six views, so the cap for a topic with its sub-topics is six since
 30 November 2026 (`tests/test_catalog.py`); one topic or sub-topic still has at most four (`catalog.py`).
 
 ## Rules a reader must know

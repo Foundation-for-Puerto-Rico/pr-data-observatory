@@ -59,6 +59,7 @@ import opioid_prescribing
 import air_travel
 import electricity_bill
 import birds
+import tourism_supply
 import visitor_economy
 import cancer_types
 import ogp_budget
@@ -844,6 +845,7 @@ def main():
     public_money_need.main([])   # FEMA money of 2017-2025, HUD CDBG money and two measures of need by municipio (reads economy, housing, environment and hazard series and the two CDBG files; public_money_need.json is the Knowledge Area page's file)
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
+    tourism_supply.build()   # the tourism places counted by category, type, municipio and tourism region, with the endorsed lodging (reads places.json, municipios.geojson and visitor_lodging.json; docs/tourism-supply.md)
     birds.build()   # what birdwatchers report by municipio, month and year, eBird through GBIF, and the sensitive list from USFWS ECOS (from cache/birds; docs/birds.md)
     electricity_bill.build()   # what Puerto Rico pays for electricity: the Energy Bureau's factors and the base rates (kept by hand in energy_src/), EIA's averages and the Brent price (from cache/electricity_bill; docs/electricity-bill.md)
     air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)

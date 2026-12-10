@@ -19,7 +19,7 @@ ES = {}
 MONTHS_EN = "January February March April May June July August September October November December".split()
 MONTHS_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 ICONS = ("account_tree,dark_mode,explore,grid_view,light_mode,"   # the rail and the light/dark switch (css/ws.css)
-         "account_balance,bar_chart,bolt,calculate,chat_bubble,close,commute,delete,diversity_3,download,elderly,family_restroom,home_work,hourglass_bottom,info,lightbulb,luggage,map,menu_book,"
+         "account_balance,attractions,bar_chart,bolt,calculate,chat_bubble,close,commute,delete,diversity_3,download,elderly,family_restroom,home_work,hourglass_bottom,info,lightbulb,luggage,map,menu_book,"
          "accessible,flight,medication,monitor_heart,payments,pie_chart,price_change,query_stats,raven,receipt_long,restart_alt,rocket_launch,route,savings,school,send,show_chart,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work")
 
 

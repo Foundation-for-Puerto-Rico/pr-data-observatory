@@ -328,6 +328,34 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(popup.hover(X, [A, B], ev, pick).includes(`<div class="eh-biv"><span class="sw" style="background:${palettes.BIVARIATE[r][c]}"></span>${stackLegend.bivWords(X, A, B, r, c)}</div>`), 'the hover card gives the color group in words');
   assert.ok(!popup.hover(X, [A], ev, pick).includes('eh-biv'), 'one shaded layer: no group');
 });
+test('legend: two datasets together are always cut in thirds, whatever their own classes; a lowest value shared by many is said (decision 132, step 1)', () => {
+  const X = realEngine(); adapters.seriesFile(X, readData('agriculture_series.json'));
+  const A = X.makeLayer('ag_coffee_farms', 'fill', {}, []), B = X.makeLayer('ag_plantain_farms', 'fill', {}, [A]); A.id = 1; B.id = 2;
+  assert.ok(A.classes === 'jenks' && B.classes === 'jenks', 'the farm counts start with natural breaks, for a map of one layer');
+  const ev = X.evaluate([A, B]), cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]), both = cells.filter(Boolean).length;
+  const fullest = (cs) => Math.max(...[0, 1, 2].flatMap(r => [0, 1, 2].map(c => cs.filter(x => x && x[0] === r && x[1] === c).length)));
+  const jb = (L, e) => X.breaks(L, e.y, 3), ja = jb(A, ev[1]), jbb = jb(B, ev[2]);
+  const old = Array.from({ length: X.geo.pr }, (_, i) => { const c = classify.classOf(ja, ev[1].a[i], 3), r = classify.classOf(jbb, ev[2].a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
+  assert.ok(fullest(cells) < fullest(old) && fullest(cells) <= both / 4, `natural breaks put ${fullest(old)} in one color; thirds put ${fullest(cells)}`);
+  const ba = X.gridBreaks(A, ev[1].y), zeros = ev[1].a.slice(0, X.geo.pr).filter(x => x != null && x <= ba.edges[0]).length, col = (c) => cells.filter(x => x && x[1] === c).length;
+  const html = stackLegend.blocks(X, [A, B], ev, false).join('');
+  if (classify.single(ba, 0)) {
+    assert.strictEqual(col(0), zeros, 'a lowest value held by a third or more: the low group holds all of them, no more');
+    assert.ok(html.includes(`: ${zeros} municipalities have the lowest value, ${X.fmt(A, ba.edges[0], true)}, so its low group holds all of them.`), 'and the legend says so');
+    assert.ok(html.includes(`<b>low</b><br>${X.fmt(A, ba.edges[0], true)}</span>`), 'the low mark names that value, not "up to" it');
+  }
+  assert.ok(html.includes('about the same number of municipalities') && !/natural breaks/.test(html), 'the note says thirds, not natural breaks');
+  const cols = X.fillColors([A, B], ev);
+  assert.ok(cells.every((x, i) => (x ? palettes.BIVARIATE[x[0]][x[1]] : palettes.NOVAL) === cols[i]), 'the map colors each place as the legend counts it');
+  const P = X.makeLayer('poverty_pct', 'fill', {}, []), U = X.makeLayer('laus_unemp_rate', 'fill', {}, [P]); P.id = 3; U.id = 4; P.fixed = U.fixed = false;
+  const e2 = X.evaluate([P, U]), c2 = stackLegend.bivCells(X, P, U, e2[3], e2[4]), n2 = c2.filter(Boolean).length;
+  const was = c2.map(String).join(); P.classes = 'equal'; U.classes = 'manual'; U.breaks = '1, 2, 3, 4';
+  assert.strictEqual(stackLegend.bivCells(X, P, U, e2[3], e2[4]).map(String).join(), was, 'equal steps or my own limits change the map of one layer, not the grid');
+  assert.ok([0, 1, 2].every(r => Math.abs(c2.filter(x => x && x[0] === r).length - n2 / 3) <= 2), 'with no shared lowest value, each row holds about a third');
+  const note = 'Shaded with another dataset, it is cut in thirds';
+  assert.ok(panel.layerCard(X, A, 0, 2, ev[1], undefined, true).includes(note), 'two shaded: the Settings box says the grid cuts thirds');
+  assert.ok(!panel.layerCard(X, A, 0, 1, ev[1]).includes(note), 'one shaded: it does not');
+});
 test('legend: with two blocks or more, each says the mark it explains; a line layer gets its own block (decision 123, step 4)', () => {
   const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), S = X.makeLayer('population', 'symbol', {}, [A]); A.id = 1; S.id = 2;
   const ev = X.evaluate([A, S]), mark = (h) => (h.match(/^<div class="el-block"><div class="el-ch">([^<]*)<\/div>/) || [])[1];
@@ -385,18 +413,30 @@ const ADDED_SINCE_GOLDEN = new Set(['crime_type1', 'crime_violent', 'crime_prope
   'hma_approved_federal', 'hma_obligated', 'hma_pending_federal', 'hma_projects',
   'fed_prog_ss_retirement', 'fed_prog_ss_disability', 'fed_prog_ss_survivors', 'fed_prog_va_compensation', 'fed_prog_pell', 'fed_prog_head_start', 'fed_prog_pbra',
   'fac_expended', 'fac_direct', 'fac_passthrough', 'fac_hhs', 'fac_hud', 'fac_dhs', 'fac_treasury', 'fac_other',
-  'nmtc_qlici', 'nmtc_projects']);   // series added to economy_series.json after the fingerprints were taken
+  'nmtc_qlici', 'nmtc_projects',
+  'ptax_real_rate', 'ptax_personal_rate', 'ptax_real_cae', 'ptax_real_parcels', 'ptax_real_value', 'ptax_real_taxable_value', 'ptax_personal_taxable_value',
+  'ptax_real_billed', 'ptax_real_collected', 'ptax_real_collection_rate',
+  'nfip_policies', 'nfip_coverage', 'nfip_premium', 'nfip_claims', 'nfip_claims_paid',
+  'vital_platino_enrolled', 'vital_enrolled', 'platino_enrolled', 'ocpr_audit_reports',
+  'ecn_establishments', 'ecn_receipts', 'ecn_employees', 'ecn_payroll',
+  'muni_budget_income', 'muni_budget_patentes', 'muni_budget_property_tax', 'muni_year_result', 'muni_accumulated_result', 'muni_employees',
+  'crece_spanish_pct', 'crece_math_pct', 'crece_english_pct', 'crece_science_pct']);   // series added to economy_series.json after the fingerprints were taken
 test('engine: the same datasets, in the same order, as the Economy tab had', () => {
   assert.deepStrictEqual(E.list().map(v => v.key).filter(k => !ADDED_SINCE_GOLDEN.has(k)), golden.datasets);
   assert.deepStrictEqual(E.geo.names, golden.places);
-  assert.deepStrictEqual(E.years(), golden.years);
+  assert.deepStrictEqual(E.years().filter(y => y <= 2025), golden.years);   // 2026 and 2027 came with the property tax rates, which are certified before the fiscal year starts
+  assert.deepStrictEqual(E.years().filter(y => y > 2025), [2026, 2027]);
 });
 test('engine: every dataset offers, defaults and writes what the Economy tab did', () => {
   for (const [k, g0] of Object.entries(golden.perKey)) {
     // one deliberate change since the fingerprints: the population denominator no longer offers or starts as per 1,000 residents (1,000 everywhere), but as people per km²
-    const g = k === E.denominators.pop ? { ...g0, norm: g0.norm.filter(o => o[0] !== 'per1000'), defaultFill: 'perkm2' } : g0;
-    assert.deepStrictEqual(E.normOptions(k).filter(o => o[0] !== 'perHU'), g.norm, k);   // the options the tab had; the one new option is per 1,000 housing units
-    assert.strictEqual(E.normOptions(k).some(o => o[0] === 'perHU'), E.V[k].type === 'count' && E.V[k].family !== 'jobs' && k !== 'housing_units', `${k}: per housing unit`);
+    let g = k === E.denominators.pop ? { ...g0, norm: g0.norm.filter(o => o[0] !== 'per1000'), defaultFill: 'perkm2' } : g0;
+    // and decision 132, step 3 (2026-12-10): all jobs no longer offer the share of the jobs or the location quotient (100% and 1 everywhere), and a count that
+    // started per 1,000 residents may start with a fairer denominator (the full list is checked in "fair denominators" below)
+    if (k === E.denominators.jobs) g = { ...g, norm: g.norm.filter(o => !['shareJobs', 'lq'].includes(o[0])) };
+    if (g.defaultFill === 'per1000' && FAIR_SWITCH[k]) g = { ...g, defaultFill: FAIR_SWITCH[k] };
+    assert.deepStrictEqual(E.normOptions(k).filter(o => !['perHU', 'shareOf'].includes(o[0])), g.norm, k);   // the options the tab had; the new ones are per 1,000 housing units and the share of the whole
+    assert.strictEqual(E.normOptions(k).some(o => o[0] === 'perHU'), E.V[k].type === 'count' && E.V[k].family !== 'jobs' && k !== 'housing_units' && k !== 'census_housing_units', `${k}: per housing unit`);
     assert.strictEqual(norm_default(k, 'fill'), g.defaultFill, k);
     assert.strictEqual(norm_default(k, 'symbol'), g.defaultSymbol, k);
     assert.strictEqual(E.dictId(k), g.dictId, k);
@@ -409,6 +449,35 @@ test('engine: every dataset offers, defaults and writes what the Economy tab did
   }
 });
 function norm_default(k, mode) { return normalize.defaultNorm(E.V[k], mode); }
+
+// Decision 132, step 3 (2026-12-10): every count that started per 1,000 residents was reviewed, and these 69 start with a fairer denominator (docs/engine.md,
+// "Fair denominators"). The list is the whole change: any other count that starts elsewhere than before, or one of these that does not, fails.
+const FAIR_SWITCH = {
+  ...Object.fromEntries(['ag_small_farms', 'ag_large_farms', 'ag_farms_60k', 'ag_coffee_farms', 'ag_plantain_farms', 'ag_banana_farms', 'ag_fruit_farms', 'ag_vegetable_farms', 'ag_root_farms',
+    'ag_cattle_farms', 'ag_dairy_farms', 'ag_poultry_farms', 'ag_operator_65', 'ag_operator_female', 'ag_direct_sales', 'bld_sfha_n', 'ballots_cast', 'women_in_lf'].map(k => [k, 'shareOf'])),
+  ...Object.fromEntries(['tourism_jobs', 'accommodation_jobs', 'food_service_jobs', 'qcew_private_jobs', 'qcew_gov_jobs', ...['11', '21', '22', '23', '31_33', '42', '44_45', '48_49', '51', '52', '53',
+    '54', '55', '56', '61', '62', '71', '72', '81'].map(n => 'jobs_naics_' + n)].map(k => [k, 'shareJobs'])),
+  ...Object.fromEntries(['households', 'vacant_units', 'seasonal_units', 'other_vacant_units', 'census_vacant_units', 'fema_ia_households', 'ph_units', 'lihtc_units', 'lihtc_li_units',
+    'chas_severe_hh', 'en_bill250_n', 'nfip_policies', 'nfip_claims'].map(k => [k, 'perHU'])),
+  ...Object.fromEntries(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'street_intersections', 'bld_n',
+    'fire_n', 'fire_n_12m', 'traffic_main_km'].map(k => [k, 'perkm2'])),
+};
+test('fair denominators (decision 132, step 3): exactly the reviewed counts start elsewhere than per 1,000 residents, and the share of the whole is right', async () => {
+  const datasets = core('datasets'), X = engine.create();
+  await datasets.load(X, (p) => Promise.resolve(readData(p.replace(/^data\//, ''))), readData('municipalities.json'), 2026);
+  assert.strictEqual(Object.keys(FAIR_SWITCH).length, 69);
+  const old = (v) => v.denom ? 'shareArea' : v.residents ? 'perkm2' : v.type === 'count' ? 'per1000' : v.type === 'total$' ? 'perCapita' : 'value', moved = {};
+  for (const v of Object.values(X.V)) { const n = normalize.defaultNorm(v, 'fill'); if (n !== old(v)) moved[v.key] = n; assert.ok(normalize.options(v).some(o => o[0] === n), `${v.key}: starts with a view it offers`); }
+  assert.deepStrictEqual(moved, FAIR_SWITCH);
+  for (const k of Object.keys(normalize.PART)) assert.ok(X.V[k] && X.V[normalize.PART[k]], `${k} and its whole are published`);
+  const L = { ...X.makeLayer('ag_coffee_farms', 'fill'), id: 'c' }, ev = X.evaluate([L]).c, i = X.geo.names.indexOf('Maricao');
+  assert.strictEqual(L.norm, 'shareOf'); assert.strictEqual(X.normLabel(L), "% of the municipality's farms");
+  assert.strictEqual(+ev.a[i].toFixed(1), 82.1, 'Maricao: 82% of its farms sold coffee in 2022');
+  assert.ok(Math.abs(ev.a[X.geo.pr] - X.arr('ag_coffee_farms', 2022)[X.geo.pr] / X.arr('ag_farms', 2022)[X.geo.pr] * 100) < 1e-9, 'Puerto Rico: the island total over the island total');
+  assert.ok(!normalize.options(X.V.qcew_jobs).some(o => o[0] === 'shareJobs' || o[0] === 'lq'), 'all jobs as a share of all jobs is 100% everywhere: not offered');
+  assert.strictEqual(normalize.defaultNorm(X.V.qcew_jobs, 'fill'), 'per1000');
+  assert.strictEqual(normalize.defaultNorm(X.V.ag_coffee_farms, 'symbol'), 'value', 'circles keep the count');
+});
 test('engine: every value of every dataset under every normalization, year and price basis is what the Economy tab computed', () => {
   let n = 0;
   for (const [k, g] of Object.entries(golden.perKey)) {
@@ -442,6 +511,10 @@ function stack(cfg) {
   }
   return { layers, evals: E.evaluate(layers) };
 }
+// decision 132, step 3 (2026-12-10): all jobs no longer offer the % of the municipality's jobs or the location quotient (100% and 1 everywhere); a stack that
+// shows all jobs and no other count of jobs had those two in its card's menu
+const noAllJobsShare = (layers, h) => layers.some(l => l.key === 'qcew_jobs') && !layers.some(l => l.key !== 'qcew_jobs' && E.V[l.key].family === 'jobs')
+  ? h.replace(/ % of the municipality's jobs Location quotient \(Puerto Rico = 1\)/g, '') : h;
 const noSubLine = (h) => h.replace(/ (?:Shaded|Symbols) · .*? arrow_upward/g, ' arrow_upward');   // 2026-12-03: the card's line under the name (mode · scale · period) moved to its tooltip; the legend and the Insights show them
 const configs = JSON.parse(fs.readFileSync(path.join(__dirname, 'browser', 'economy_configs.json'), 'utf8'));
 test('engine: the legend, the layer cards, the colors and the symbols of 26 layer stacks are what the Economy tab drew', () => {
@@ -450,7 +523,7 @@ test('engine: the legend, the layer cards, the colors and the symbols of 26 laye
     assert.deepStrictEqual(layers.map(l => ({ key: l.key, mode: l.mode })), g.applied.map(a => ({ key: a.key, mode: a.mode })), `${cfg.id}: layers`);
     assert.strictEqual(E.encode(layers), g.encode, `${cfg.id}: link`);
     assert.strictEqual(noWindow(flat(stripRel(stackLegend.blocks(E, layers, evals, false).join('')))), g.legend, `${cfg.id}: legend`);
-    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), noSubLine(g.cards), `${cfg.id}: layer cards`);
+    assert.strictEqual(noManual(flat(layers.map((L, k) => panel.layerCard(E, L, k, layers.length, evals[L.id])).join(''))), noAllJobsShare(layers, noSubLine(g.cards)), `${cfg.id}: layer cards`);
     const fills = layers.filter(l => l.mode === 'fill' && l.visible && evals[l.id] && evals[l.id].a);
     if (g.fills) { assert.ok(fills.length, `${cfg.id}: a shaded layer`); assert.deepStrictEqual(E.fillColors(fills, evals), g.fills, `${cfg.id}: colors`); assert.strictEqual(fills[0].opacity, g.opacity); }
     else assert.strictEqual(fills.length, 0, `${cfg.id}: no shaded layer`);

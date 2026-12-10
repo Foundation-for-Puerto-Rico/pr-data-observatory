@@ -153,7 +153,7 @@ def main():
         result["palettes"][name] = row
         n = row["normal"]
         print(f"{name:16s}" + "".join(f"{row[k]['min']:10.1f}" for k in kinds) + f"   {n['pair'][0]} ({n['pair'][1]} / {n['pair'][2]})")
-    (HERE / "colour_vision.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (HERE / "colour_vision.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print()
     for name, row in result["palettes"].items():
         for k in kinds:

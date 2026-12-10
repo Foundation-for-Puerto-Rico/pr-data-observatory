@@ -1,0 +1,645 @@
+[
+ {
+  "id": "economy.ptax_real_rate",
+  "name": "Property tax rate on real property (what the owner pays)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "The yearly tax rate on land and buildings in each municipality, as a percent of the property's taxable assessed value. Each municipality sets its own rate.",
+  "definition": "The column 'Total impuesto al contribuyente, inmueble' of the table of rates the CRIM certifies for each fiscal year: the Commonwealth's 1.03 points for its debt (Fondo de Redención Estatal), plus the basic municipal rate (6.00 in all municipios but Hatillo, 5.72), plus the municipio's special additional tax (Contribución Adicional Especial, CAE), less a 0.20 point discount to the taxpayer. It applies to the assessed value that is not exempt or exonerated.",
+  "unit": "% of taxable assessed value, fiscal year",
+  "value_type": "rate",
+  "geography": "78 municipalities (each sets its own rate, so Puerto Rico has no value)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2018,
+   "last": 2027,
+   "frequency": "One value per fiscal year, 2017-18 to 2026-27 (shown as 2018 to 2027). The CRIM certifies the next year's table each March. Earlier tables, back to 1993-94, are on the CRIM's page and are not transcribed."
+  },
+  "method": "property_tax.py, functions rate_rows and rates; economy_series.py writes the series (`python economy_series.py --ptax` updates only the property tax series). The CRIM posts each year's table as a scanned PDF with no text layer. FPR read the ten tables for fiscal years 2017-18 to 2026-27 with optical character recognition (Firecrawl, 2026-12-09) and wrote them to crim_tax_rates.csv: one row per municipio and year with the twelve rates of the table and the address of the PDF. The build does not trust the reading: for every row it checks that the basic rate plus the special additional tax (CAE) equals the municipal rate, that the Commonwealth's 1.03 points plus the municipal rate equals the combined rate, and that the combined rate less 0.20 equals the rate the taxpayer pays, for real and for personal property, and it stops if any sum fails or a year does not have 78 municipios. In four scans the reader lost the last one or two columns of some rows; those values follow from the sums, and the 24 rows of fiscal 2024-25 that lost the combined real property rate were also compared by eye with the page image. Municipios are matched by the CRIM's municipal code, which is the same every year.",
+  "sources": [
+   "crim_tipos"
+  ],
+  "source_detail": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, fiscal years 2017-18 to 2026-27, read 2026-12-09 from the CRIM documents page (portal.crim360.com); transcription in crim_tax_rates.csv.",
+  "how_to_read": "In fiscal 2026-27 the rate runs from 8.03% in Orocovis to 12.33% in Lajas, Ponce and Río Grande; 19 of the 78 municipios, San Juan among them, charge 10.33%. Rates change rarely: 67 municipios charge the same rate as in fiscal 2017-18, 11 charge more and none charges less. A higher rate does not mean a higher bill: the bill is the rate times the taxable assessed value, which is in 1957 dollars and is zero for many main homes after the $15,000 exoneration.",
+  "caveats": [
+   "The CRIM values real property at what it would have cost to build in 1957, the last time property was assessed across Puerto Rico, so assessed values are a small fraction of market value. The plan notes that the first $15,000 of this 1957 value of a main home, which is exonerated, stands for more than $215,000 of value today. Do not compare this rate with rates in places that tax market value.",
+   "Fiscal years run from July to June and are named by the year they end: 2027 is July 2026 to June 2027. Rates are certified before the year starts, so the newest year can be a year that has not ended.",
+   "Transcribed from scanned pages. Every row passes the table's own sums, which catches a misread digit in any single cell, but report a value that differs from the CRIM's PDF (each row of crim_tax_rates.csv names its PDF).",
+   "Puerto Rico has no single rate, so the island shows no value."
+  ],
+  "see_also": [
+   "economy.ptax_personal_rate",
+   "economy.ptax_real_cae",
+   "economy.ptax_real_taxable_value",
+   "economy.ptax_real_collection_rate"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_rate"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_rate.f.value.blue.q.1.1.0.85.0&ey=2027"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, fiscal 2026-27: San Juan 10.33%; Orocovis 8.03%; Ponce 12.33%.",
+  "ask": {
+   "en": [
+    "property tax",
+    "property tax rate",
+    "real estate tax",
+    "crim rate",
+    "crim tax"
+   ],
+   "es": [
+    "contribucion sobre la propiedad",
+    "tipo contributivo",
+    "tasa contributiva",
+    "impuesto sobre la propiedad",
+    "crim"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_personal_rate",
+  "name": "Property tax rate on personal property (what the business pays)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "The yearly tax rate on the movable property of businesses, such as inventory, machinery and equipment, in each municipality. Each municipality sets its own rate.",
+  "definition": "The column 'Total impuesto al contribuyente, mueble' of the table of rates the CRIM certifies for each fiscal year: the Commonwealth's 1.03 points, plus the basic municipal rate (4.00 in all municipios but Ceiba and Hatillo, 3.72), plus the municipio's special additional tax (CAE) on personal property, less a 0.20 point discount to the taxpayer. It applies to the taxable value businesses report in the personal property return they file with the CRIM.",
+  "unit": "% of taxable value, fiscal year",
+  "value_type": "rate",
+  "geography": "78 municipalities (each sets its own rate, so Puerto Rico has no value)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2018,
+   "last": 2027,
+   "frequency": "One value per fiscal year, 2017-18 to 2026-27 (shown as 2018 to 2027). The CRIM certifies the next year's table each March. Earlier tables, back to 1993-94, are on the CRIM's page and are not transcribed."
+  },
+  "method": "property_tax.py, functions rate_rows and rates; economy_series.py writes the series (`python economy_series.py --ptax` updates only the property tax series). The CRIM posts each year's table as a scanned PDF with no text layer. FPR read the ten tables for fiscal years 2017-18 to 2026-27 with optical character recognition (Firecrawl, 2026-12-09) and wrote them to crim_tax_rates.csv: one row per municipio and year with the twelve rates of the table and the address of the PDF. The build does not trust the reading: for every row it checks that the basic rate plus the special additional tax (CAE) equals the municipal rate, that the Commonwealth's 1.03 points plus the municipal rate equals the combined rate, and that the combined rate less 0.20 equals the rate the taxpayer pays, for real and for personal property, and it stops if any sum fails or a year does not have 78 municipios. In four scans the reader lost the last one or two columns of some rows; those values follow from the sums, and the 24 rows of fiscal 2024-25 that lost the combined real property rate were also compared by eye with the page image. Municipios are matched by the CRIM's municipal code, which is the same every year.",
+  "sources": [
+   "crim_tipos"
+  ],
+  "source_detail": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, fiscal years 2017-18 to 2026-27, read 2026-12-09 from the CRIM documents page (portal.crim360.com); transcription in crim_tax_rates.csv.",
+  "how_to_read": "In fiscal 2026-27 the rate runs from 5.80% in Ceiba to 10.33% in Cidra and Lajas; the most common rate is 8.33% (23 municipios, San Juan among them). Since fiscal 2017-18, 13 municipios raised it and none lowered it. The CRIM fiscal plan certified in 2022 says inventory was about 55% of the personal property tax billable in fiscal 2019.",
+  "caveats": [
+   "Fiscal years run from July to June and are named by the year they end: 2027 is July 2026 to June 2027. Rates are certified before the year starts, so the newest year can be a year that has not ended.",
+   "Transcribed from scanned pages. Every row passes the table's own sums, which catches a misread digit in any single cell, but report a value that differs from the CRIM's PDF (each row of crim_tax_rates.csv names its PDF).",
+   "Puerto Rico has no single rate, so the island shows no value.",
+   "The rate says nothing about how much is exempt: the CRIM fiscal plan certified in 2022 reports that roughly 55% of the personal property value was exempt or exonerated in fiscal 2021."
+  ],
+  "see_also": [
+   "economy.ptax_real_rate",
+   "economy.ptax_personal_taxable_value"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_personal_rate"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_personal_rate.f.value.blue.q.1.1.0.85.0&ey=2027"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, fiscal 2026-27: San Juan 8.33%; Ceiba 5.80%; Lajas 10.33%.",
+  "ask": {
+   "en": [
+    "personal property tax",
+    "inventory tax",
+    "business property tax"
+   ],
+   "es": [
+    "propiedad mueble",
+    "impuesto al inventario",
+    "contribucion mueble"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_cae",
+  "name": "Special additional property tax for municipal debt (CAE), real property",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "The part of the real property tax rate that a municipality adds to repay its own debt. It is already inside the total rate, not on top of it.",
+  "definition": "The column 'Contribución Adicional Especial (CAE)' for real property of the table of rates the CRIM certifies for each fiscal year, in percentage points. Each municipio sets its own; the money is set aside to repay the municipio's own debt.",
+  "unit": "percentage points of taxable assessed value, fiscal year",
+  "value_type": "rate",
+  "geography": "78 municipalities (each sets its own rate, so Puerto Rico has no value)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2018,
+   "last": 2027,
+   "frequency": "One value per fiscal year, 2017-18 to 2026-27 (shown as 2018 to 2027). The CRIM certifies the next year's table each March. Earlier tables, back to 1993-94, are on the CRIM's page and are not transcribed."
+  },
+  "method": "property_tax.py, functions rate_rows and rates; economy_series.py writes the series (`python economy_series.py --ptax` updates only the property tax series). The CRIM posts each year's table as a scanned PDF with no text layer. FPR read the ten tables for fiscal years 2017-18 to 2026-27 with optical character recognition (Firecrawl, 2026-12-09) and wrote them to crim_tax_rates.csv: one row per municipio and year with the twelve rates of the table and the address of the PDF. The build does not trust the reading: for every row it checks that the basic rate plus the special additional tax (CAE) equals the municipal rate, that the Commonwealth's 1.03 points plus the municipal rate equals the combined rate, and that the combined rate less 0.20 equals the rate the taxpayer pays, for real and for personal property, and it stops if any sum fails or a year does not have 78 municipios. In four scans the reader lost the last one or two columns of some rows; those values follow from the sums, and the 24 rows of fiscal 2024-25 that lost the combined real property rate were also compared by eye with the page image. Municipios are matched by the CRIM's municipal code, which is the same every year.",
+  "sources": [
+   "crim_tipos"
+  ],
+  "source_detail": "Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, fiscal years 2017-18 to 2026-27, read 2026-12-09 from the CRIM documents page (portal.crim360.com); transcription in crim_tax_rates.csv.",
+  "how_to_read": "In fiscal 2026-27 the CAE on real property runs from 1.20 points in Orocovis to 5.50 in Lajas, Ponce and Río Grande; the most common value is 3.50 (19 municipios, San Juan among them). The differences between municipios in the total rate come almost wholly from the CAE, because the Commonwealth's part is the same everywhere and the basic rate is 6.00 in all but one municipio (Hatillo, 5.72).",
+  "caveats": [
+   "A part of economy.ptax_real_rate: do not add the two.",
+   "A higher CAE shows that the municipio has pledged more property tax to debt, not how much debt it has or whether it can pay it.",
+   "Fiscal years run from July to June and are named by the year they end: 2027 is July 2026 to June 2027. Rates are certified before the year starts, so the newest year can be a year that has not ended.",
+   "Transcribed from scanned pages. Every row passes the table's own sums, which catches a misread digit in any single cell, but report a value that differs from the CRIM's PDF (each row of crim_tax_rates.csv names its PDF)."
+  ],
+  "see_also": [
+   "economy.ptax_real_rate",
+   "economy.ptax_personal_rate"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_cae"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_cae.f.value.blue.q.1.1.0.85.0&ey=2027"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, fiscal 2026-27: San Juan 3.50; Orocovis 1.20; Ponce 5.50.",
+  "ask": {
+   "en": [
+    "special additional tax",
+    "cae",
+    "property tax for municipal debt"
+   ],
+   "es": [
+    "contribucion adicional especial",
+    "cae"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_parcels",
+  "name": "Real properties on the tax roll",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "How many pieces of real property (land and buildings) the tax agency had on its roll in each municipality.",
+  "definition": "The column 'Qualifying property counts, Total' of appendix 6 of the CRIM fiscal plan certified in May 2022: real properties the CRIM had appraised and registered in each municipio.",
+  "unit": "properties (tax records)",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "One fiscal year, from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 6, FY2020 Real Property Counts and Values by Municipality; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "Puerto Rico had 1,333,715 real properties on the roll; San Juan had 142,994, Bayamón 71,532 and Carolina 65,057, and Culebra the fewest (1,486). The same table counts 770,730 properties with an exoneration and 56,610 with an exemption.",
+  "caveats": [
+   "A count of tax records, not of homes, buildings or owners. Property never registered with the CRIM is missing; the plan sets measures to find such properties.",
+   "The plan titles this table 'FY2020', but its text gives the same island totals of real property exemptions ($3.99 billion) and exonerations ($7.3 billion) as figures 'as of December 2021 (FY2022)'. The observatory files the values under 2020, as the table is titled; they may describe the roll of late 2021.",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "No property or owner is shown. Parcel-level data (boundaries, values, owners) is in the CRIM's Catastro Digital, whose license does not allow download; the observatory does not hold it."
+  ],
+  "see_also": [
+   "economy.ptax_real_value",
+   "economy.ptax_real_taxable_value",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_parcels"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_parcels.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20): Puerto Rico 1,333,715; San Juan 142,994; Culebra 1,486.",
+  "ask": {
+   "en": [
+    "properties on the tax roll",
+    "parcels",
+    "number of properties"
+   ],
+   "es": [
+    "propiedades tasadas",
+    "parcelas",
+    "propiedades en el crim"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_value",
+  "name": "Assessed value of real property (1957 values)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "The total value the tax agency gives to all land and buildings in each municipality, before any exemption. It uses 1957 values, so it is far below what property is worth today.",
+  "definition": "The column 'Property values, Total' of appendix 6 of the CRIM fiscal plan certified in May 2022: the assessed value of the real property on the roll of each municipio, before exemptions and exonerations.",
+  "unit": "US dollars of assessed value (1957 basis)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "One fiscal year, from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 6, FY2020 Real Property Counts and Values by Municipality; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "Puerto Rico's real property was assessed at $19.9 billion; San Juan's at $3.08 billion, Carolina's at $1.36 billion and Bayamón's at $1.07 billion. Of the $19.9 billion, $3.98 billion was exempt and $7.30 billion exonerated, which left $8.65 billion (43.4%) to tax. Use the figure to compare municipios with each other, or per resident, not as what the property is worth.",
+  "caveats": [
+   "The CRIM values real property at what it would have cost to build in 1957, the last time property was assessed across Puerto Rico, so assessed values are a small fraction of market value. The plan notes that the first $15,000 of this 1957 value of a main home, which is exonerated, stands for more than $215,000 of value today.",
+   "The plan titles this table 'FY2020', but its text gives the same island totals of real property exemptions ($3.99 billion) and exonerations ($7.3 billion) as figures 'as of December 2021 (FY2022)'. The observatory files the values under 2020, as the table is titled; they may describe the roll of late 2021.",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "Not adjusted for inflation: the page's inflation option would treat these as 2020 dollars, which they are not."
+  ],
+  "see_also": [
+   "economy.ptax_real_taxable_value",
+   "economy.ptax_real_parcels",
+   "economy.ptax_real_billed",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_value"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_value.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20): Puerto Rico $19,937,181,000; San Juan $3,077,176,000; Culebra $13,580,000.",
+  "ask": {
+   "en": [
+    "assessed value",
+    "property assessments",
+    "property valuation"
+   ],
+   "es": [
+    "valor tasado",
+    "tasacion",
+    "valoracion de la propiedad"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_taxable_value",
+  "name": "Taxable value of real property (after exemptions and exonerations)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "The part of the assessed value of land and buildings that a municipality can actually tax, after taking off what the law exempts and the break for main homes.",
+  "definition": "The column 'Property values, Net taxable' of appendix 6 of the CRIM fiscal plan certified in May 2022: the assessed value of real property less exemptions (property the law does not tax, such as government and nonprofit property and property under incentive decrees) and exonerations (mostly the first $15,000 of assessed value of an owner's main home).",
+  "unit": "US dollars of assessed value (1957 basis)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "One fiscal year, from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 6, FY2020 Real Property Counts and Values by Municipality; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "Puerto Rico had $8.65 billion of taxable real property value, 43.4% of the total assessed. Five municipios held 44% of it; San Juan alone had $1.90 billion. The taxable share differs widely: 11% in Juncos and 16% in Barceloneta, where much property is exempt, against 62% in San Juan and 82% in Culebra.",
+  "caveats": [
+   "The CRIM values real property at what it would have cost to build in 1957, the last time property was assessed across Puerto Rico, so assessed values are a small fraction of market value. The plan notes that the first $15,000 of this 1957 value of a main home, which is exonerated, stands for more than $215,000 of value today.",
+   "The plan titles this table 'FY2020', but its text gives the same island totals of real property exemptions ($3.99 billion) and exonerations ($7.3 billion) as figures 'as of December 2021 (FY2022)'. The observatory files the values under 2020, as the table is titled; they may describe the roll of late 2021.",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "A part of economy.ptax_real_value: do not add the two."
+  ],
+  "see_also": [
+   "economy.ptax_real_value",
+   "economy.ptax_real_rate",
+   "economy.ptax_real_billed",
+   "economy.ptax_personal_taxable_value"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_taxable_value"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_taxable_value.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20): Puerto Rico $8,649,338,000; San Juan $1,895,480,000; Maricao $7,978,000.",
+  "ask": {
+   "en": [
+    "taxable value",
+    "tax base",
+    "net taxable value"
+   ],
+   "es": [
+    "valor tributable",
+    "base contributiva"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_personal_taxable_value",
+  "name": "Taxable value of personal property (after exemptions and exonerations)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "The value of business property that can be moved, such as inventory, machinery and equipment, that each municipality can tax after exemptions.",
+  "definition": "The column 'Property values, Net taxable' of appendix 10 of the CRIM fiscal plan certified in May 2022: the value of personal property less exemptions and exonerations, by municipio. Businesses declare it in the returns they file with the CRIM.",
+  "unit": "US dollars (value declared by businesses)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "One fiscal year, from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 10, FY2020 Personal Property Counts and Values by Municipality; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "Puerto Rico had $5.32 billion of taxable personal property, 44.6% of the $11.9 billion in the table. San Juan had $1.26 billion, Bayamón $497 million and Guaynabo $433 million. It follows where businesses hold inventory and equipment, so it is concentrated in a few municipios.",
+  "caveats": [
+   "Businesses value their own property in their returns, so this is not in the 1957 values used for real property: do not add the two values.",
+   "The plan titles this table 'FY2020'; see the caution on economy.ptax_real_value about which year the plan's tables describe.",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "Totals by municipio; no business is named."
+  ],
+  "see_also": [
+   "economy.ptax_personal_rate",
+   "economy.ptax_real_taxable_value",
+   "economy.ptax_real_value"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_personal_taxable_value"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_personal_taxable_value.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20): Puerto Rico $5,322,336,000; San Juan $1,255,412,000; Maunabo $1,632,000.",
+  "ask": {
+   "en": [
+    "taxable personal property",
+    "business inventory value"
+   ],
+   "es": [
+    "valor tributable mueble",
+    "propiedad mueble tributable"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_billed",
+  "name": "Real property tax billed",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "How much real property tax the tax agency billed in each municipality for fiscal year 2021. It is what owners were asked to pay, not what they paid.",
+  "definition": "The column 'FY2021 Billing' of appendix 6 of the CRIM fiscal plan certified in May 2022: real property tax billed for fiscal year 2021 (July 2020 to June 2021), by municipio.",
+  "unit": "US dollars, fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2021,
+   "last": 2021,
+   "frequency": "One fiscal year, from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 6, FY2021 Billing and Collections; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "The CRIM billed $839.2 million of real property tax in Puerto Rico for fiscal 2021: $169.7 million in San Juan, $59.3 million in Carolina and $50.2 million in Guaynabo, and under $1 million each in Maricao, Las Marías and Culebra. Divide by residents to compare municipios of different size.",
+  "caveats": [
+   "Billed, not collected: across Puerto Rico two thirds of it was collected in the same year (economy.ptax_real_collected).",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "The rate behind the bill includes the Commonwealth's 1.03 points, so not all of it is revenue of the municipio."
+  ],
+  "see_also": [
+   "economy.ptax_real_collected",
+   "economy.ptax_real_collection_rate",
+   "economy.ptax_real_taxable_value",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_billed"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_billed.f.value.blue.q.1.1.0.85.0&ey=2021"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20), fiscal 2021: Puerto Rico $839,215,000; San Juan $169,705,000; Maricao $751,000.",
+  "ask": {
+   "en": [
+    "property tax billed",
+    "property tax bills"
+   ],
+   "es": [
+    "contribucion facturada",
+    "facturacion del crim"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_collected",
+  "name": "Real property tax collected in the year it was billed",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "How much of the real property tax billed for fiscal year 2021 was paid during that same year, in each municipality.",
+  "definition": "The column 'FY2021 Total tax collection' of appendix 6 of the CRIM fiscal plan certified in May 2022: the amount the plan divides by the fiscal 2021 billing to get the collection rate of each municipio.",
+  "unit": "US dollars, fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2021,
+   "last": 2021,
+   "frequency": "One fiscal year, from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 6, FY2021 Billing and Collections; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "The CRIM collected $559.5 million of the $839.2 million billed for fiscal 2021 (66.7%): $122.2 million in San Juan, $40.9 million in Carolina and $39.2 million in Guaynabo.",
+  "caveats": [
+   "Payments of earlier years' debt are not in it. The plan reports $147 million of past-due payments in fiscal 2021, more than a fifth of all the real property tax collected that year.",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "What is collected is shared between the municipio and the Commonwealth's debt fund, so this is not the municipio's revenue."
+  ],
+  "see_also": [
+   "economy.ptax_real_billed",
+   "economy.ptax_real_collection_rate",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_collected"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_collected.f.value.blue.q.1.1.0.85.0&ey=2021"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20), fiscal 2021: Puerto Rico $559,496,000; San Juan $122,249,000; Maricao $365,000.",
+  "ask": {
+   "en": [
+    "property tax collected",
+    "property tax collections"
+   ],
+   "es": [
+    "recaudos de contribucion sobre la propiedad",
+    "recaudos del crim"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ptax_real_collection_rate",
+  "name": "Real property tax collected in the year it was billed (%)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "economy"
+  ],
+  "group": "Municipal property tax",
+  "kind": "variable",
+  "plain": "Of every $100 of real property tax billed for a year, how many dollars were paid in that same year, in each municipality.",
+  "definition": "Appendix 9 of the CRIM fiscal plan certified in May 2022, 'Real property tax collection rate (current year)': real property tax collected in the fiscal year it was billed, as a percent of that year's billing, by municipio, for fiscal years 2016 to 2021. The Puerto Rico value is the row the plan labels 'Average', which is all collections over all billing (66.7% in fiscal 2021), not the simple average of the 78 municipios (61%, the plan says).",
+  "unit": "% of the tax billed for the fiscal year",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico (the plan's island row)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2016,
+   "last": 2021,
+   "frequency": "One value per fiscal year, 2016 to 2021, all from one document (the fiscal plan certified in May 2022)."
+  },
+  "method": "property_tax.py, functions plan_lines, plan_table, plan and roll; economy_series.py writes the series (`python economy_series.py --ptax`). The build downloads the fiscal plan (cache/economy/crim_fiscal_plan_2022.pdf), reads the words of the appendix pages with their position on the page (pdftotext -bbox, Poppler), groups them into the printed rows and keeps the rows that start with one of the 78 municipio names or with Total. It stops unless each table has 78 municipios, the 78 rows add up to the Total row in every column (exactly for counts, within $40,000 for dollar columns printed in thousands), each row's net taxable value is its total less exemptions and exonerations, each printed percent matches its two columns, and the fiscal 2021 collection rate of appendix 6 agrees with appendix 9. Dollar columns are printed in thousands and stored in dollars.",
+  "sources": [
+   "fomb_crim_plan"
+  ],
+  "source_detail": "Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendix 9, Current Year Real Property Collection Rates by Municipality; downloaded 2026-12-09 from docs.pr.gov (AAFAF).",
+  "how_to_read": "In fiscal 2021 the rate was 67% for Puerto Rico. It was highest in Guaynabo (78%), Cataño (77%) and Dorado (75%) and lowest in Guánica (41%), Las Piedras (43%) and Jayuya (45%). The island rate stayed between 65% and 68% from fiscal 2016 to 2021; the plan links the dips to Hurricanes Irma and María (fiscal 2018) and the pandemic (fiscal 2020).",
+  "caveats": [
+   "Tax paid late, in a later year, is not counted, so the rest is not all lost: part is collected later as past-due payments.",
+   "The plan prints whole percents, so two municipios one point apart may not differ.",
+   "One document, not a yearly series: there is one year of data, and a newer certified plan has not been checked.",
+   "The Oversight Board took the figures from the CRIM and makes no representation or warranty about them; the plan is not an audit.",
+   "The table does not say who owes: a low rate can come from a few large owners as much as from many households."
+  ],
+  "see_also": [
+   "economy.ptax_real_billed",
+   "economy.ptax_real_collected",
+   "economy.ptax_real_rate"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ptax_real_collection_rate"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Property tax): shade municipalities by this value",
+     "href": "index.html#e=ptax_real_collection_rate.f.value.blue.q.1.1.0.85.0&ey=2021"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12 (plan certified 2022-05-20), fiscal 2021: Puerto Rico 67%; San Juan 72%; Guánica 41%.",
+  "ask": {
+   "en": [
+    "property tax collection rate",
+    "share of property tax paid",
+    "unpaid property tax"
+   ],
+   "es": [
+    "tasa de cobro",
+    "por ciento de cobro de la contribucion",
+    "morosidad contributiva"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]

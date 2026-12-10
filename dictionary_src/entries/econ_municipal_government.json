@@ -1,0 +1,413 @@
+[
+ {
+  "id": "economy.muni_budget_income",
+  "name": "Municipal budget: total income approved",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Municipal government finances",
+  "kind": "variable",
+  "plain": "How much income each municipal government budgeted for the fiscal year.",
+  "definition": "Total income of the municipal government in its approved budget ('Ingreso total, según los presupuestos aprobados'). From the budget the municipio approved for the fiscal year, as the Comptroller's municipal statistics give it. It is the plan, not the money collected. Fiscal years run July to June and are shown by the year they end: 2022-23 is 2023.",
+  "unit": "US dollars of the fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2006,
+   "last": 2023,
+   "frequency": "One value per fiscal year, 2006 to 2023 (fiscal years 2005-06 to 2022-23). The Comptroller updates the workbook about once a year."
+  },
+  "method": "municipal_indicators.py; economy_series.py writes the series (`python economy_series.py --muni`, add --refresh to download the workbook again). The build reads the Comptroller's workbook 'Banco Central Municipios', sheets 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading and stops if a heading or a municipio is missing. A cell marked N/D or N/A, an error cell, an empty cell, and a staff count of zero are 'not reported'. A fiscal year is shown by the year it ends. Puerto Rico is the sum of the 78 municipios when all 78 reported.",
+  "sources": [
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook 'Banco Central Municipios' (sheet 'Gob Municipal'), read 2026-12-09. Definitions: the Comptroller's 'Definiciones de términos socioeconómicos para los municipios', 7 August 2023.",
+  "how_to_read": "The 78 municipal budgets added up to $2.13 billion in fiscal year 2023. The total peaked at $2.40 billion in 2013 and fell to $1.95 billion in 2019. San Juan budgeted $485.0 million in 2023, Bayamón $134.2 million and Guaynabo $130.0 million; Culebra budgeted $3.5 million. Divide by residents to compare municipalities of different size.",
+  "caveats": [
+   "A budget is a plan. What the municipio collected and spent can differ.",
+   "The workbook lists federal funds received in a separate column, which the observatory has not built.",
+   "The Comptroller compiles these figures from what each municipio certifies as complete and correct, and says it may examine them in its audits. The observatory has not checked them against each municipio's own documents.",
+   "A blank is a municipio whose figure was not available when the Comptroller last updated the workbook (the sheets say February 2024 for finances and July 2023 for staff).",
+   "Puerto Rico is the sum of the 78 municipios, given only for the years in which all 78 reported.",
+   "Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "economy.muni_budget_patentes",
+   "economy.muni_budget_property_tax",
+   "economy.muni_year_result",
+   "economy.muni_accumulated_result",
+   "economy.muni_employees",
+   "economy.ocpr_audit_reports",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:muni_budget_income"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Municipal government): shade municipalities by this value",
+     "href": "index.html#e=muni_budget_income.f.value.blue.q.1.1.0.85.0&ey=2023"
+    }
+   ]
+  },
+  "example": "Comptroller's workbook, fiscal year 2023: Puerto Rico $2,127,187,928; San Juan $484,992,768; Aguada $9,679,819.",
+  "ask": {
+   "en": [
+    "municipal budget",
+    "budget of the municipality",
+    "municipal income"
+   ],
+   "es": [
+    "presupuesto municipal",
+    "presupuesto del municipio",
+    "ingresos municipales"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.muni_budget_patentes",
+  "name": "Municipal budget: business license tax (patentes)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Municipal government finances",
+  "kind": "variable",
+  "plain": "How much each municipal government budgeted to collect from the license tax that businesses pay (patentes).",
+  "definition": "Income from the municipal license tax that businesses pay (patentes municipales), in the municipio's approved budget. From the budget the municipio approved for the fiscal year, as the Comptroller's municipal statistics give it. It is the plan, not the money collected. Fiscal years run July to June and are shown by the year they end: 2022-23 is 2023.",
+  "unit": "US dollars of the fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2006,
+   "last": 2023,
+   "frequency": "One value per fiscal year, 2006 to 2023 (fiscal years 2005-06 to 2022-23). The Comptroller updates the workbook about once a year."
+  },
+  "method": "municipal_indicators.py; economy_series.py writes the series (`python economy_series.py --muni`, add --refresh to download the workbook again). The build reads the Comptroller's workbook 'Banco Central Municipios', sheets 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading and stops if a heading or a municipio is missing. A cell marked N/D or N/A, an error cell, an empty cell, and a staff count of zero are 'not reported'. A fiscal year is shown by the year it ends. Puerto Rico is the sum of the 78 municipios when all 78 reported.",
+  "sources": [
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook 'Banco Central Municipios' (sheet 'Gob Municipal'), read 2026-12-09. Definitions: the Comptroller's 'Definiciones de términos socioeconómicos para los municipios', 7 August 2023.",
+  "how_to_read": "Municipios budgeted $547.2 million from patentes in fiscal year 2023, about a quarter of their budgets. San Juan budgeted $154.3 million, Guaynabo $49.7 million and Bayamón $36.3 million; Las Marías budgeted $150,384. Compare with the total budget to see how much a municipio depends on its businesses.",
+  "caveats": [
+   "A budget is a plan. What the municipio collected can differ.",
+   "The Comptroller compiles these figures from what each municipio certifies as complete and correct, and says it may examine them in its audits. The observatory has not checked them against each municipio's own documents.",
+   "A blank is a municipio whose figure was not available when the Comptroller last updated the workbook (the sheets say February 2024 for finances and July 2023 for staff).",
+   "Puerto Rico is the sum of the 78 municipios, given only for the years in which all 78 reported.",
+   "Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "economy.muni_budget_income",
+   "economy.muni_budget_property_tax",
+   "economy.muni_year_result",
+   "economy.muni_accumulated_result",
+   "economy.muni_employees",
+   "economy.ocpr_audit_reports",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:muni_budget_patentes"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Municipal government): shade municipalities by this value",
+     "href": "index.html#e=muni_budget_patentes.f.value.blue.q.1.1.0.85.0&ey=2023"
+    }
+   ]
+  },
+  "example": "Comptroller's workbook, fiscal year 2023: Puerto Rico $547,150,147; San Juan $154,265,977; Aguada $1,500,000.",
+  "ask": {
+   "en": [
+    "patentes",
+    "municipal license tax",
+    "business license tax"
+   ],
+   "es": [
+    "patentes municipales",
+    "patentes",
+    "ingresos por patentes"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.muni_budget_property_tax",
+  "name": "Municipal budget: property tax",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Municipal government finances",
+  "kind": "variable",
+  "plain": "How much each municipal government budgeted to receive from the property tax.",
+  "definition": "Income from the tax on real and personal property (contribución sobre la propiedad mueble e inmueble), in the municipio's approved budget. From the budget the municipio approved for the fiscal year, as the Comptroller's municipal statistics give it. It is the plan, not the money collected. Fiscal years run July to June and are shown by the year they end: 2022-23 is 2023.",
+  "unit": "US dollars of the fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2006,
+   "last": 2023,
+   "frequency": "One value per fiscal year, 2006 to 2023 (fiscal years 2005-06 to 2022-23). The Comptroller updates the workbook about once a year."
+  },
+  "method": "municipal_indicators.py; economy_series.py writes the series (`python economy_series.py --muni`, add --refresh to download the workbook again). The build reads the Comptroller's workbook 'Banco Central Municipios', sheets 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading and stops if a heading or a municipio is missing. A cell marked N/D or N/A, an error cell, an empty cell, and a staff count of zero are 'not reported'. A fiscal year is shown by the year it ends. Puerto Rico is the sum of the 78 municipios when all 78 reported.",
+  "sources": [
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook 'Banco Central Municipios' (sheet 'Gob Municipal'), read 2026-12-09. Definitions: the Comptroller's 'Definiciones de términos socioeconómicos para los municipios', 7 August 2023.",
+  "how_to_read": "Municipios budgeted $715.9 million from the property tax in fiscal year 2023, about a third of their budgets. San Juan budgeted $153.3 million, Guaynabo $44.6 million and Bayamón $42.9 million; Culebra budgeted $688,474. This is the budget: the group Public money · Property tax has what CRIM billed and collected.",
+  "caveats": [
+   "A budget is a plan. What the municipio received can differ.",
+   "The Comptroller's own sheet for Aguada, revised in March 2025, gives $3,139,588 for 2020-21 where the workbook gives $3,082,588: the workbook can be behind the sheets for each municipio.",
+   "The Comptroller compiles these figures from what each municipio certifies as complete and correct, and says it may examine them in its audits. The observatory has not checked them against each municipio's own documents.",
+   "A blank is a municipio whose figure was not available when the Comptroller last updated the workbook (the sheets say February 2024 for finances and July 2023 for staff).",
+   "Puerto Rico is the sum of the 78 municipios, given only for the years in which all 78 reported.",
+   "Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "economy.muni_budget_income",
+   "economy.muni_budget_patentes",
+   "economy.muni_year_result",
+   "economy.muni_accumulated_result",
+   "economy.muni_employees",
+   "economy.ocpr_audit_reports",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:muni_budget_property_tax"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Municipal government): shade municipalities by this value",
+     "href": "index.html#e=muni_budget_property_tax.f.value.blue.q.1.1.0.85.0&ey=2023"
+    }
+   ]
+  },
+  "example": "Comptroller's workbook, fiscal year 2023: Puerto Rico $715,900,946.42; San Juan $153,339,071; Aguada $3,532,918.",
+  "ask": {
+   "en": [
+    "budgeted property tax",
+    "property tax in the municipal budget"
+   ],
+   "es": [
+    "contribucion sobre la propiedad presupuestada",
+    "contribucion sobre la propiedad en el presupuesto"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.muni_year_result",
+  "name": "Municipal government: surplus or deficit of the fiscal year (audited statements)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Municipal government finances",
+  "kind": "variable",
+  "plain": "Whether each municipal government took in more or less than it spent in the fiscal year, from its audited statements.",
+  "definition": "Excess or deficiency of income over expenses in the fiscal year ('Exceso (deficiencia) de ingresos sobre gastos del año fiscal'), which the Comptroller's municipal statistics take from the municipio's audited financial statements. A negative value is a deficit. Fiscal years run July to June and are shown by the year they end: 2022-23 is 2023.",
+  "unit": "US dollars of the fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2006,
+   "last": 2022,
+   "frequency": "One value per fiscal year, 2006 to 2022 (fiscal years 2005-06 to 2021-22). The Comptroller updates the workbook about once a year."
+  },
+  "method": "municipal_indicators.py; economy_series.py writes the series (`python economy_series.py --muni`, add --refresh to download the workbook again). The build reads the Comptroller's workbook 'Banco Central Municipios', sheets 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading and stops if a heading or a municipio is missing. A cell marked N/D or N/A, an error cell, an empty cell, and a staff count of zero are 'not reported'. A fiscal year is shown by the year it ends. Puerto Rico is the sum of the 78 municipios when all 78 reported.",
+  "sources": [
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook 'Banco Central Municipios' (sheet 'Gob Municipal'), read 2026-12-09. Definitions: the Comptroller's 'Definiciones de términos socioeconómicos para los municipios', 7 August 2023.",
+  "how_to_read": "In fiscal year 2020, the last year with all 78 municipios, 49 closed the year with a deficit and the 78 together were $80.5 million short. San Juan had a deficit of $35.8 million; Guaynabo had a surplus of $13.8 million. For 2022, 65 municipios had reported and 25 of them had a deficit. A negative value is a deficit.",
+  "caveats": [
+   "The workbook does not say which funds the figure covers. Read the municipio's audited statements before comparing two municipios closely.",
+   "A deficit in one year is not a finding of wrongdoing or of bad management: storms, federal reimbursements that arrive late and debt payments all move it.",
+   "The Comptroller compiles these figures from what each municipio certifies as complete and correct, and says it may examine them in its audits. The observatory has not checked them against each municipio's own documents.",
+   "A blank is a municipio whose figure was not available when the Comptroller last updated the workbook (the sheets say February 2024 for finances and July 2023 for staff).",
+   "Puerto Rico is the sum of the 78 municipios, given only for the years in which all 78 reported.",
+   "Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "economy.muni_budget_income",
+   "economy.muni_budget_patentes",
+   "economy.muni_budget_property_tax",
+   "economy.muni_accumulated_result",
+   "economy.muni_employees",
+   "economy.ocpr_audit_reports",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:muni_year_result"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Municipal government): shade municipalities by this value",
+     "href": "index.html#e=muni_year_result.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Comptroller's workbook: San Juan $12,368,188 in fiscal year 2022 and -$35,760,903 in 2020; Aguada $1,052,093 in 2022.",
+  "ask": {
+   "en": [
+    "municipal deficit",
+    "municipal surplus",
+    "deficit of the municipality"
+   ],
+   "es": [
+    "deficit municipal",
+    "superavit municipal",
+    "deficit del municipio"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.muni_accumulated_result",
+  "name": "Municipal government: accumulated surplus or deficit at year end (audited statements)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Municipal government finances",
+  "kind": "variable",
+  "plain": "Whether each municipal government ended the fiscal year with an accumulated surplus or an accumulated deficit, from its audited statements.",
+  "definition": "Accumulated surplus or deficit at the close of the fiscal year ('Superávit o (déficit) al cierre del año fiscal'), which the Comptroller's municipal statistics take from the municipio's audited financial statements. A negative value is an accumulated deficit. Fiscal years run July to June and are shown by the year they end: 2022-23 is 2023.",
+  "unit": "US dollars of the fiscal year",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2006,
+   "last": 2022,
+   "frequency": "One value per fiscal year, 2006 to 2022 (fiscal years 2005-06 to 2021-22). The Comptroller updates the workbook about once a year."
+  },
+  "method": "municipal_indicators.py; economy_series.py writes the series (`python economy_series.py --muni`, add --refresh to download the workbook again). The build reads the Comptroller's workbook 'Banco Central Municipios', sheets 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading and stops if a heading or a municipio is missing. A cell marked N/D or N/A, an error cell, an empty cell, and a staff count of zero are 'not reported'. A fiscal year is shown by the year it ends. Puerto Rico is the sum of the 78 municipios when all 78 reported.",
+  "sources": [
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook 'Banco Central Municipios' (sheet 'Gob Municipal'), read 2026-12-09. Definitions: the Comptroller's 'Definiciones de términos socioeconómicos para los municipios', 7 August 2023.",
+  "how_to_read": "At the close of fiscal year 2020, the last year with all 78 municipios, 29 carried an accumulated deficit. San Juan's was $191.0 million, Mayagüez's $24.2 million and Ponce's $21.9 million; Isabela had the largest surplus, $35.1 million. For 2022, 65 municipios had reported and 10 of them carried a deficit. A negative value is a deficit.",
+  "caveats": [
+   "The workbook does not say which funds the figure covers. Read the municipio's audited statements before comparing two municipios closely.",
+   "San Juan goes from -$191.0 million in 2020 to $0.6 million in 2021 in the workbook. The observatory publishes the figures as given and has not checked this change against the financial statements.",
+   "An accumulated deficit is not a finding of wrongdoing.",
+   "The Comptroller compiles these figures from what each municipio certifies as complete and correct, and says it may examine them in its audits. The observatory has not checked them against each municipio's own documents.",
+   "A blank is a municipio whose figure was not available when the Comptroller last updated the workbook (the sheets say February 2024 for finances and July 2023 for staff).",
+   "Puerto Rico is the sum of the 78 municipios, given only for the years in which all 78 reported.",
+   "Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "economy.muni_budget_income",
+   "economy.muni_budget_patentes",
+   "economy.muni_budget_property_tax",
+   "economy.muni_year_result",
+   "economy.muni_employees",
+   "economy.ocpr_audit_reports",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:muni_accumulated_result"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Municipal government): shade municipalities by this value",
+     "href": "index.html#e=muni_accumulated_result.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Comptroller's workbook: San Juan -$190,978,067 at the close of fiscal year 2020 and $76,447,349 in 2022; Aguada $10,479,892 in 2022.",
+  "ask": {
+   "en": [
+    "accumulated deficit",
+    "accumulated surplus",
+    "municipal fund balance"
+   ],
+   "es": [
+    "deficit acumulado",
+    "superavit acumulado",
+    "deficit acumulado del municipio"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.muni_employees",
+  "name": "Municipal government employees",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Municipal government finances",
+  "kind": "variable",
+  "plain": "How many people each municipal government employed in the fiscal year.",
+  "definition": "People employed by the municipio and its dependencies in the fiscal year, as each municipio certified to the Comptroller: employees in trust (de confianza), regular, transitory and irregular posts together. Fiscal years run July to June and are shown by the year they end: 2022-23 is 2023.",
+  "unit": "employees in the fiscal year",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2013,
+   "last": 2023,
+   "frequency": "One value per fiscal year, 2013 to 2023 (fiscal years 2012-13 to 2022-23). The Comptroller updates the workbook about once a year."
+  },
+  "method": "municipal_indicators.py; economy_series.py writes the series (`python economy_series.py --muni`, add --refresh to download the workbook again). The build reads the Comptroller's workbook 'Banco Central Municipios', sheets 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading and stops if a heading or a municipio is missing. A cell marked N/D or N/A, an error cell, an empty cell, and a staff count of zero are 'not reported'. A fiscal year is shown by the year it ends. Puerto Rico is the sum of the 78 municipios when all 78 reported.",
+  "sources": [
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook 'Banco Central Municipios' (sheet 'Recursos humanos'), read 2026-12-09. Definitions: the Comptroller's 'Definiciones de términos socioeconómicos para los municipios', 7 August 2023.",
+  "how_to_read": "In fiscal year 2020, the last year with all 78 municipios, municipal governments employed 44,131 people: San Juan 5,442, Guaynabo 2,282 and Bayamón 2,118; Culebra 115. For 2023, 70 municipios had reported; San Juan was not one of them. Divide by residents to compare municipalities of different size.",
+  "caveats": [
+   "Some counts change sharply from one year to the next (Adjuntas: 239 in 2022 and 827 in 2023). The observatory publishes what the municipio certified and does not correct it.",
+   "A zero in the workbook is read as 'not reported'.",
+   "The Comptroller compiles these figures from what each municipio certifies as complete and correct, and says it may examine them in its audits. The observatory has not checked them against each municipio's own documents.",
+   "A blank is a municipio whose figure was not available when the Comptroller last updated the workbook (the sheets say February 2024 for finances and July 2023 for staff).",
+   "Puerto Rico is the sum of the 78 municipios, given only for the years in which all 78 reported."
+  ],
+  "see_also": [
+   "economy.muni_budget_income",
+   "economy.muni_budget_patentes",
+   "economy.muni_budget_property_tax",
+   "economy.muni_year_result",
+   "economy.muni_accumulated_result",
+   "economy.ocpr_audit_reports",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:muni_employees"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Municipal government): shade municipalities by this value",
+     "href": "index.html#e=muni_employees.f.value.blue.q.1.1.0.85.0&ey=2020"
+    }
+   ]
+  },
+  "example": "Comptroller's workbook: Puerto Rico 44,131 in fiscal year 2020; San Juan 4,553 in 2022; Aguada 377 in 2023.",
+  "ask": {
+   "en": [
+    "municipal employees",
+    "employees of the municipality",
+    "municipal government jobs"
+   ],
+   "es": [
+    "empleados municipales",
+    "empleados del municipio",
+    "empleo municipal"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]

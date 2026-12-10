@@ -97,7 +97,7 @@ def spanish_labels(doc):
 def write_labels(doc, path=None):
     """Write the Spanish of those names where the language tool reads it. Returns the path."""
     p = Path(path or ROOT / "i18n_src" / "es" / "labels_exposure.json")
-    p.write_text(json.dumps(spanish_labels(doc), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    p.write_text(json.dumps(spanish_labels(doc), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return p
 
 

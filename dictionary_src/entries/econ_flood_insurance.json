@@ -1,0 +1,334 @@
+[
+ {
+  "id": "economy.nfip_policies",
+  "name": "Flood insurance policies in force (NFIP)",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "hazards",
+   "public-money"
+  ],
+  "group": "Flood insurance (NFIP)",
+  "kind": "variable",
+  "plain": "How many flood insurance policies of the federal flood insurance program were active at the end of each year, in each municipality.",
+  "definition": "Policies of the National Flood Insurance Program (NFIP), the federal program that FEMA runs, in force on 31 December of the year: the policy had taken effect and had not ended or been canceled. Units insured under one condominium association policy count one each.",
+  "unit": "policies in force on 31 December",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2009,
+   "last": 2025,
+   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+  },
+  "method": "flood_insurance.py, functions fetch and policies; economy_series.py writes the series (`python economy_series.py --nfip`, add --refresh for a new download). The build asks OpenFEMA's NfipPolicies data set (version 3) for every record whose propertyState is PR, eight columns only, and checks that it received the number of records FEMA reports. A policy is in force on 31 December of a year when its effective date is on or before that day and its termination date, or its cancellation date if earlier, is after it. policyCount is added up, because one record of a condominium association policy counts every insured unit. A record is placed in a municipality by the first five digits of FEMA's censusGeoid (the census block group of the property). Between 85% and 100% of the policies in force are placed, depending on the year; the rest count in Puerto Rico's value only (economy_series.json, extras.nfip_placed_share gives the share placed each year).",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "FEMA, OpenFEMA, NFIP Policies (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipPolicies.",
+  "how_to_read": "Puerto Rico had 64,087 policies in force at the end of 2009, 5,275 at the end of 2017, the year of Hurricane María, and 10,765 at the end of 2025. The largest fall was between 2013 (40,027) and 2014 (14,219). At the end of 2025 San Juan had 3,045, Carolina 1,833, Guaynabo 754 and Ponce 494; Las Marías and Maricao had none. Compare with the homes in a flood hazard area to see how few are insured.",
+  "caveats": [
+   "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (up to 15% less for policies, depending on the year).",
+   "A condominium association policy counts once for each insured unit, so one building entering or leaving the program can move a small municipality's figure by a hundred or more.",
+   "The file starts with policies that took effect in 2009, so 2009 is the first year that can be counted. FEMA's file does not say why policies fell after 2013.",
+   "FEMA removes names and addresses and rounds coordinates, so the data cannot say whether a given home is insured. Totals by municipality only.",
+   "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
+  ],
+  "see_also": [
+   "economy.nfip_coverage",
+   "economy.nfip_premium",
+   "economy.nfip_claims",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:nfip_policies"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Flood insurance): shade municipalities by this value",
+     "href": "index.html#e=nfip_policies.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, end of 2025: Puerto Rico 10,765; San Juan 3,045; Carolina 1,833; Ponce 494.",
+  "ask": {
+   "en": [
+    "flood insurance",
+    "nfip",
+    "flood insurance policies",
+    "insured against floods"
+   ],
+   "es": [
+    "seguro de inundacion",
+    "seguro contra inundaciones",
+    "polizas de inundacion",
+    "nfip"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.nfip_coverage",
+  "name": "Flood insurance coverage in force (NFIP)",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "hazards",
+   "public-money"
+  ],
+  "group": "Flood insurance (NFIP)",
+  "kind": "variable",
+  "plain": "The total amount that the active federal flood insurance policies would cover, for buildings and their contents, in each municipality.",
+  "definition": "The sum of building coverage and contents coverage of the National Flood Insurance Program policies in force on 31 December of the year. It is the most the program would pay, not the value of the property.",
+  "unit": "US dollars of coverage in force on 31 December",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2009,
+   "last": 2025,
+   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+  },
+  "method": "flood_insurance.py, functions fetch and policies; economy_series.py writes the series (`python economy_series.py --nfip`, add --refresh for a new download). The build asks OpenFEMA's NfipPolicies data set (version 3) for every record whose propertyState is PR, eight columns only, and checks that it received the number of records FEMA reports. A policy is in force on 31 December of a year when its effective date is on or before that day and its termination date, or its cancellation date if earlier, is after it. policyCount is added up, because one record of a condominium association policy counts every insured unit. A record is placed in a municipality by the first five digits of FEMA's censusGeoid (the census block group of the property). Between 85% and 100% of the policies in force are placed, depending on the year; the rest count in Puerto Rico's value only (economy_series.json, extras.nfip_placed_share gives the share placed each year).",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "FEMA, OpenFEMA, NFIP Policies (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipPolicies.",
+  "how_to_read": "Coverage in force in Puerto Rico was $5.65 billion at the end of 2009, $0.83 billion at the end of 2017 and $2.03 billion at the end of 2025. At the end of 2025 San Juan had $678 million, Carolina $273 million and Guaynabo $145 million: about $188,000 a policy across Puerto Rico.",
+  "caveats": [
+   "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
+   "Coverage is a ceiling set by the policy, not what a flood would cost or what the home is worth. The program covers a home's building up to $250,000.",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (up to 15% less for policies, depending on the year).",
+   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on.",
+   "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
+  ],
+  "see_also": [
+   "economy.nfip_policies",
+   "economy.nfip_premium",
+   "economy.nfip_claims_paid"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:nfip_coverage"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Flood insurance): shade municipalities by this value",
+     "href": "index.html#e=nfip_coverage.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, end of 2025: Puerto Rico $2,028,554,000; San Juan $678,113,000; Carolina $273,266,000.",
+  "ask": {
+   "en": [
+    "flood insurance coverage",
+    "insured value against floods"
+   ],
+   "es": [
+    "cubierta de seguro de inundacion",
+    "cobertura de inundacion"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.nfip_premium",
+  "name": "Flood insurance premiums of the policies in force (NFIP)",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "hazards",
+   "public-money"
+  ],
+  "group": "Flood insurance (NFIP)",
+  "kind": "variable",
+  "plain": "What the holders of the active federal flood insurance policies pay in premiums for their policy term, added up for each municipality.",
+  "definition": "The sum of FEMA's field totalInsurancePremiumOfThePolicy for the National Flood Insurance Program policies in force on 31 December of the year. Fees and surcharges that FEMA lists apart from the premium are not in it.",
+  "unit": "US dollars of premium, policies in force on 31 December",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2009,
+   "last": 2025,
+   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+  },
+  "method": "flood_insurance.py, functions fetch and policies; economy_series.py writes the series (`python economy_series.py --nfip`, add --refresh for a new download). The build asks OpenFEMA's NfipPolicies data set (version 3) for every record whose propertyState is PR, eight columns only, and checks that it received the number of records FEMA reports. A policy is in force on 31 December of a year when its effective date is on or before that day and its termination date, or its cancellation date if earlier, is after it. policyCount is added up, because one record of a condominium association policy counts every insured unit. A record is placed in a municipality by the first five digits of FEMA's censusGeoid (the census block group of the property). Between 85% and 100% of the policies in force are placed, depending on the year; the rest count in Puerto Rico's value only (economy_series.json, extras.nfip_placed_share gives the share placed each year).",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "FEMA, OpenFEMA, NFIP Policies (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipPolicies.",
+  "how_to_read": "Premiums of the policies in force were $28.3 million at the end of 2009, $4.7 million at the end of 2017 and $3.1 million at the end of 2025: about $289 a policy in 2025. San Juan had $934,000, Carolina $394,000 and Toa Baja $174,000.",
+  "caveats": [
+   "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
+   "The premium of the policy term, most often one year; it is not money collected in the calendar year.",
+   "Not the full cost to the holder: FEMA's fees, assessments and surcharges are separate fields and are left out.",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (up to 15% less for policies, depending on the year).",
+   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on.",
+   "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
+  ],
+  "see_also": [
+   "economy.nfip_policies",
+   "economy.nfip_coverage"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:nfip_premium"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Flood insurance): shade municipalities by this value",
+     "href": "index.html#e=nfip_premium.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, end of 2025: Puerto Rico $3,111,970; San Juan $933,857; Carolina $394,323.",
+  "ask": {
+   "en": [
+    "flood insurance premiums",
+    "cost of flood insurance"
+   ],
+   "es": [
+    "primas de seguro de inundacion",
+    "costo del seguro de inundacion"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.nfip_claims",
+  "name": "Flood insurance claims (NFIP), by year of the flood",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "hazards",
+   "public-money"
+  ],
+  "group": "Flood insurance (NFIP)",
+  "kind": "variable",
+  "plain": "How many claims were made on federal flood insurance policies for floods that happened in each year, in each municipality.",
+  "definition": "Claims on National Flood Insurance Program policies, counted in the calendar year of the loss, whether or not the claim was paid.",
+  "unit": "claims, by calendar year of the loss",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2009,
+   "last": 2025,
+   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+  },
+  "method": "flood_insurance.py, functions fetch and claims; economy_series.py writes the series (`python economy_series.py --nfip`). The build asks OpenFEMA's NfipClaims data set (version 3) for every record whose state is PR, six columns only, and checks that it received the number of records FEMA reports. Each record is one claim, counted in the calendar year of the loss (yearOfLoss). A claim is placed in a municipality by the first five digits of FEMA's censusGeoid and, where that is missing, by FEMA's countyCode. Claims with neither count in Puerto Rico's value only (extras.nfip_placed_share gives the share placed each year; it is low in years with very few claims).",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "FEMA, OpenFEMA, NFIP Claims (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipClaims.",
+  "how_to_read": "Claims follow floods and storms: 788 in 2011, 734 in 2017 (Hurricanes Irma and María) and 174 in 2022 (Hurricane Fiona), against 8 in 2018 and 10 in 2025. From 2009 to 2025 Puerto Rico had 2,922 claims. In 2017 San Juan had 138, Toa Baja 58 and Carolina 46. Few claims does not mean little flooding: at the end of 2017 only 5,275 policies were in force on the whole island.",
+  "caveats": [
+   "A count of claims by insured holders, not of flooded homes. Most homes that flood have no NFIP policy.",
+   "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
+   "In most years most municipalities have no claim, and a municipality's count is often one or two.",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (in a year with very few claims the share placed can be low).",
+   "Recent years can still grow: a claim can be filed and recorded after the year ends.",
+   "FEMA removes names and addresses and rounds coordinates, so the data cannot say whether a given home is insured. Totals by municipality only.",
+   "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
+  ],
+  "see_also": [
+   "economy.nfip_claims_paid",
+   "economy.nfip_policies",
+   "economy.fema_ia_households"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:nfip_claims"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Flood insurance): shade municipalities by this value",
+     "href": "index.html#e=nfip_claims.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12: Puerto Rico 734 in 2017, 174 in 2022, 10 in 2025; San Juan 138 in 2017.",
+  "ask": {
+   "en": [
+    "flood insurance claims",
+    "flood claims",
+    "nfip claims"
+   ],
+   "es": [
+    "reclamaciones de seguro de inundacion",
+    "reclamaciones por inundacion"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.nfip_claims_paid",
+  "name": "Flood insurance claims paid (NFIP), by year of the flood",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "hazards",
+   "public-money"
+  ],
+  "group": "Flood insurance (NFIP)",
+  "kind": "variable",
+  "plain": "How much the federal flood insurance program paid on claims for floods that happened in each year, in each municipality.",
+  "definition": "The sum of FEMA's fields amountPaidOnBuildingClaim, amountPaidOnContentsClaim and amountPaidOnIncreasedCostOfComplianceClaim for the claims of the calendar year of the loss.",
+  "unit": "US dollars paid, by calendar year of the loss",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2009,
+   "last": 2025,
+   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+  },
+  "method": "flood_insurance.py, functions fetch and claims; economy_series.py writes the series (`python economy_series.py --nfip`). The build asks OpenFEMA's NfipClaims data set (version 3) for every record whose state is PR, six columns only, and checks that it received the number of records FEMA reports. Each record is one claim, counted in the calendar year of the loss (yearOfLoss). A claim is placed in a municipality by the first five digits of FEMA's censusGeoid and, where that is missing, by FEMA's countyCode. Claims with neither count in Puerto Rico's value only (extras.nfip_placed_share gives the share placed each year; it is low in years with very few claims).",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "FEMA, OpenFEMA, NFIP Claims (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipClaims.",
+  "how_to_read": "The program paid $28.0 million on Puerto Rico claims for 2017, $5.3 million for 2022 and $3.2 million for 2011: $50.9 million for the 17 years from 2009 to 2025. For 2017 it paid $8.0 million in San Juan, $2.9 million in Arecibo and $2.2 million in Barceloneta. Set beside FEMA's disaster aid for the same years, flood insurance paid a small part of the damage.",
+  "caveats": [
+   "Where a municipality has one or two claims in a year, the amount is the payment on those claims. FEMA publishes the same redacted records, one by one.",
+   "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
+   "Filed under the year of the flood, whenever the payment was made, so recent years can still change.",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (in a year with very few claims the share placed can be low).",
+   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on.",
+   "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
+  ],
+  "see_also": [
+   "economy.nfip_claims",
+   "economy.nfip_coverage",
+   "economy.fema_ia_amount",
+   "economy.fema_pa_obligated"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:nfip_claims_paid"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Flood insurance): shade municipalities by this value",
+     "href": "index.html#e=nfip_claims_paid.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12: Puerto Rico $28,016,446 for 2017, $5,323,677 for 2022; San Juan $8,037,168 for 2017.",
+  "ask": {
+   "en": [
+    "flood insurance payments",
+    "flood claims paid",
+    "nfip payments"
+   ],
+   "es": [
+    "pagos de seguro de inundacion",
+    "reclamaciones pagadas por inundacion"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]

@@ -195,6 +195,13 @@
       "datasets": ["birds"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
     },
     {
+      "id": "tourismsupply", "label": { "en": "Tourism supply", "es": "Oferta turística" }, "icon": "attractions", "page": "tourism-supply.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Tourism supply: what a visitor can find in Puerto Rico", "es": "Oferta turística: lo que un visitante puede encontrar en Puerto Rico" },
+      "kind": "analysis", "domains": ["economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The inventory of tourism places of Puerto Rico: attractions, places to eat and drink, accommodations and visitor services listed in Overture Maps, counted by type, by municipio and by tourism region, with the Tourism Company's endorsed lodging and its rooms beside them. Counts of listings, with no name or location of a place.", "es": "El inventario de lugares turísticos de Puerto Rico: atracciones, lugares para comer y beber, alojamientos y servicios para visitantes que aparecen en Overture Maps, contados por tipo, por municipio y por región turística, junto a las hospederías endosadas por la Compañía de Turismo y sus habitaciones. Conteos de listados, sin nombre ni ubicación de ningún lugar." },
+      "datasets": ["tourism_supply", "places"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
+    },
+    {
       "id": "electricbill", "label": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" }, "icon": "receipt_long", "page": "electricity-bill.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" },
       "kind": "analysis", "domains": ["infrastructure.energy", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
