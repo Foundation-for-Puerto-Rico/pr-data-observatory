@@ -38,7 +38,7 @@ The Constitution (Article III, Section 3) sets 8 senatorial districts that elect
 
 ## In the Region menu
 
-The **Region** menu of the Layers tab (Reference, 2D and 3D; `core/regionfilter.js`, `docs/regions.md`) lists the 8 senatorial and 40 representative districts after the regions. Picking one frames the map on it and fades the rest of the island, like a region, with any data layer switched on; the address keeps it as `rg=sd-<k>` or `rg=rd-<n>`. The data layers are not cut.
+The **Region** menu of the Layers tab (Reference, 2D and 3D; `core/regionfilter.js`, `docs/regions.md`) lists the 8 senatorial and 40 representative districts after the regions, each representative district with a short hint of where it is: its municipio and the barrio with the most of its residents when it lies in one municipio ("Distrito 1 · San Juan (Santurce)"), all its municipios when it has up to three ("Distrito 29 · Cayey y Cidra"), else the two with the most residents and how many more ("Distrito 27 · Coamo, Aibonito y 2 más"). The area profile's selector shows the same hints. Picking one frames the map on it and fades the rest of the island, like a region, with any data layer switched on; the address keeps it as `rg=sd-<k>` or `rg=rd-<n>`. The data layers are not cut.
 
 ## Checks
 

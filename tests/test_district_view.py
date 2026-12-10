@@ -54,6 +54,27 @@ class Published(unittest.TestCase):
             for w in s["who"]:
                 self.assertTrue(w[2] is None or w[2].endswith("@senado.pr.gov"), w[2])
 
+    def test_place_hints(self):
+        """Each representative district has a short hint of where it is, for menus, and its places in full, for notes (a number alone says nothing)."""
+        ds = {d["id"]: d for d in json.loads((D / "geo" / "districts.json").read_text(encoding="utf-8"))["districts"]}
+        house = [d for d in ds.values() if d["kind"] == "house"]
+        for lang in ("es", "en"):
+            self.assertEqual(len({d["place"][lang] for d in house}), 40)
+        self.assertEqual(ds["rd-1"]["place"], {"es": "San Juan (Santurce)", "en": "San Juan (Santurce)"})
+        self.assertEqual(ds["rd-27"]["place"]["es"], "Coamo, Aibonito y 2 más")
+        self.assertEqual(ds["rd-29"]["where"]["es"], "Cayey y Cidra")
+        self.assertEqual(ds["rd-32"]["place"], {"es": "Caguas (pueblo)", "en": "Caguas (town center)"})
+        self.assertTrue(ds["rd-1"]["where"]["es"].startswith("San Juan: Santurce, "))
+        self.assertNotIn("place", ds["sd-1"])
+        for d in house:   # the menu of the side panel shows the whole label, and "y 1 más" never stands for a name
+            for lang, word in (("es", "Distrito"), ("en", "District")):
+                self.assertLessEqual(len(f"{word} {d['n']} · {d['place'][lang]}"), V.ROOM, d["id"])
+                self.assertNotRegex(d["place"][lang], r"1 (más|more)$")
+        self.assertEqual(V.listed(["Isabela"], "es"), "Isabela")
+        self.assertEqual(V.listed(["Moca", "Isabela"], "es"), "Moca e Isabela")
+        self.assertEqual(V.listed(["Moca", "Hatillo"], "es"), "Moca y Hatillo")
+        self.assertEqual(V.listed(["a", "b", "c"], "en"), "a, b and c")
+
     def test_the_file_is_current(self):
         self.assertTrue(V.build(check=True))
         self.assertTrue(V.weights(check=True))   # geo/districts.json, the weights of the district profile

@@ -16,7 +16,8 @@ can say how much of each figure is estimated. The four measures are never added 
 different years.
 
 It also writes site/data/geo/districts.json (decision 127, step 4, part 2): for each of the 48 districts, its municipios and the share of each municipio's
-2020 Census residents who live in it (1 for a whole municipio). The area profile (profile.html?district=rd-27, js/profile_region.js) adds up every dataset
+2020 Census residents who live in it (1 for a whole municipio), and for each representative district a short hint of where it is, for menus
+("Distrito 1 · San Juan (Santurce)": a number alone tells a reader nothing), with its places in full for notes. The area profile (profile.html?district=rd-27, js/profile_region.js) adds up every dataset
 of the observatory with these weights: exact for a district of whole municipios, an estimate where a municipio is split.
 """
 
@@ -103,6 +104,60 @@ def build(check=False):
     return doc
 
 
+def listed(names, lang):
+    """Names joined as a reader says them: "a, b y c" (Spanish "e" before an i- sound) or "a, b and c"."""
+    if len(names) < 2:
+        return "".join(names)
+    last = names[-1]
+    word = " and " if lang == "en" else (" e " if last.lower().startswith(("i", "hi")) and not last.lower().startswith("hie") else " y ")
+    return ", ".join(names[:-1]) + word + last
+
+
+def places(x):
+    """A representative district's place hint ({es, en}) for menus and its places in full ({es, en}) for notes, from its rows of
+    legislative_districts.geojson (districts[n]: "m" municipios, "b" barrios, with their 2020 Census residents), largest first. In one municipio:
+    the municipio and its barrio with the most residents ("San Juan (Santurce)"); in more: the tries, fullest first, for fit_hints to pick from (all of
+    them, "Cayey y Cidra"; the two largest and how many more, "Coamo, Aibonito y 2 más"; the largest and how many more). A barrio that bears its
+    municipio's name is the town center: "pueblo"."""
+    ms = [r for r in x["m"] if r[2]]
+    if len(ms) == 1:
+        g, muni = ms[0][0], ms[0][1]
+        bs = sorted((r for r in x["b"] if r[2] and r[0][:5] == g), key=lambda r: (-r[2], r[1]))
+        out = {}
+        for lang, town in (("es", "pueblo"), ("en", "town center")):
+            nb = [town if r[1] == muni else r[1] for r in bs]
+            more = len(nb) - 4   # "y 1 más" says less than the name itself
+            full = listed(nb if more < 2 else nb[:4] + [("{} más" if lang == "es" else "{} more").format(more)], lang)
+            out[lang] = (f"{muni} ({nb[0]})", f"{muni}: {full}")
+        return {k: v[0] for k, v in out.items()}, {k: v[1] for k, v in out.items()}
+    names = [r[1] for r in ms]
+    short = {}
+    for lang in ("es", "en"):
+        more = "{} más" if lang == "es" else "{} more"
+        tries = [names] + [names[:k] + [more.format(len(names) - k)] for k in (2, 1) if len(names) > k + 1]   # never "y 1 más": a name says more
+        short[lang] = [listed(t, lang) for t in tries]
+    return short, {lang: listed(names, lang) for lang in ("es", "en")}
+
+
+ROOM = 41   # characters of "Distrito 20 · …" a menu of the side panel shows whole (about 296 px of its font)
+
+
+def fit_hints(house):
+    """Each representative district's hint: the fullest of its tries that fits the menu (ROOM) and names it alone. A district in one municipio has
+    one try, its municipio and barrio, which always fits."""
+    for lang in ("es", "en"):
+        taken = {}
+        for d in house:
+            tries = d["place"][lang] if isinstance(d["place"][lang], list) else [d["place"][lang]]
+            room = ROOM - len(f"Distrito {d['n']} · ")
+            fits = [t for t in tries if len(t) <= room] or tries[-1:]
+            taken[d["id"]] = fits
+        # the fullest try that fits, unless another district has the same text: then the next one down
+        for d in house:
+            pick = next((t for t in taken[d["id"]] if sum(t == (x[0]) for x in taken.values()) < 2), taken[d["id"]][-1])
+            d["place"][lang] = pick
+
+
 def weights(check=False):
     """The 48 districts with their municipios and weights, for the area profile."""
     ld = load("legislative_districts.geojson")
@@ -125,8 +180,13 @@ def weights(check=False):
                     "ids": ids, "w": w, "pop": p})
     for k in range(1, 41):
         ids, w, p = part(lambda d, k=k: d == k)
+        place, where = places(ld["districts"][str(k)])
         out.append({"id": f"rd-{k}", "kind": "house", "n": k, "senate": (k + 4) // 5, "name": {"en": f"Representative district {k}", "es": f"Distrito representativo {k}"},
-                    "ids": ids, "w": w, "pop": p})
+                    "place": place, "where": where, "ids": ids, "w": w, "pop": p})
+    fit_hints([d for d in out if d["kind"] == "house"])
+    for lang in ("es", "en"):   # a hint names one district only
+        hints = [d["place"][lang] for d in out if d["kind"] == "house"]
+        assert len(set(hints)) == len(hints), [h for h in hints if hints.count(h) > 1]
     for g in residents:   # every resident of a municipio is in exactly one district of each chamber
         for kind in ("senate", "house"):
             assert abs(sum(d["w"][d["ids"].index(g)] for d in out if d["kind"] == kind and g in d["ids"]) - 1) < 0.002, (g, kind)
