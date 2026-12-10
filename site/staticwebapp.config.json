@@ -1,7 +1,43 @@
 {
-  "platform": { "apiRuntime": "python:3.11" },
+  "platform": {
+    "apiRuntime": "python:3.11"
+  },
+  "routes": [
+    {
+      "route": "/data/landuse.geojson",
+      "redirect": "https://stobservatoryprod.blob.core.windows.net/data/landuse.geojson",
+      "statusCode": 302
+    },
+    {
+      "route": "/data/soils.geojson",
+      "redirect": "https://stobservatoryprod.blob.core.windows.net/data/soils.geojson",
+      "statusCode": 302
+    },
+    {
+      "route": "/data/places.json",
+      "redirect": "https://stobservatoryprod.blob.core.windows.net/data/places.json",
+      "statusCode": 302
+    },
+    {
+      "route": "/data/catchments.geojson",
+      "redirect": "https://stobservatoryprod.blob.core.windows.net/data/catchments.geojson",
+      "statusCode": 302
+    },
+    {
+      "route": "/data/flood.geojson",
+      "redirect": "https://stobservatoryprod.blob.core.windows.net/data/flood.geojson",
+      "statusCode": 302
+    },
+    {
+      "route": "/data/roads.bin",
+      "redirect": "https://stobservatoryprod.blob.core.windows.net/data/roads.bin",
+      "statusCode": 302
+    }
+  ],
   "responseOverrides": {
-    "404": { "rewrite": "/404.html" }
+    "404": {
+      "rewrite": "/404.html"
+    }
   },
   "mimeTypes": {
     ".geojson": "application/geo+json",
