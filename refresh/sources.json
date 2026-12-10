@@ -683,6 +683,16 @@
    "runs": [],
    "where": "local",
    "why": "A new school year is added by hand: a person checks that the site holds it for the 78 municipios and that the island agrees with the Department's report."
+  },
+  "dams": {
+   "how": "python dams.py --refresh",
+   "runs": [
+    "python dams.py --refresh"
+   ],
+   "files": [
+    "dams.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -2626,6 +2636,22 @@
    "unit": "crece",
    "review": "human",
    "note": "The Department reported the 2025-26 results in September 2026, for the island and regions; the site did not yet hold them by municipio on 2026-12-09. License review open."
+  },
+  {
+   "id": "usace_nid",
+   "name": "USACE National Inventory of Dams",
+   "probe": {
+    "kind": "head",
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+    "headers": [
+     "Content-Length"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "dams",
+   "review": "human",
+   "note": "The national CSV is about 70 MB: the check reads only its size. A person checks that a rebuild changed only Puerto Rico's dams as the NID shows them."
   }
  ],
  "static": [

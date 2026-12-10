@@ -7873,6 +7873,35 @@
    "published": "2026-12",
    "note": "145 subbarrios in 30 barrios of 23 municipios (72 in San Juan): GEOID, name, barrio, municipio, 2020 residents and housing units, land and density. Built by subbarrios.py from TIGERweb; docs/subbarrios.md.",
    "review": []
+  },
+  {
+   "id": "dams",
+   "file": "dams.geojson",
+   "title": {
+    "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points",
+    "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos"
+   },
+   "domains": [
+    "infrastructure",
+    "hazards"
+   ],
+   "geography": {
+    "level": "point",
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usace_nid",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "36 dams on 2026-12-10 (NID updated 2026-12-09): name, NID ID, municipio (by the 2020 Census outline that holds the point), river, year completed, height (feet), storage (acre-feet), purposes, owner type, condition assessment and its date, last inspection, Emergency Action Plan and hazard potential. No owner names. Built by dams.py; docs/dams.md.",
+   "review": []
   }
  ]
 }

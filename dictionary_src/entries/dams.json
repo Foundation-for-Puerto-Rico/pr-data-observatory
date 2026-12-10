@@ -1,0 +1,50 @@
+[
+  {
+    "id": "layers.dams",
+    "name": "Dams (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-10",
+    "domain": "environment",
+    "domains": [
+      "environment",
+      "infrastructure",
+      "hazards"
+    ],
+    "group": "Dams",
+    "plain": "A map layer of Puerto Rico's dams from the US Army Corps of Engineers' National Inventory of Dams, colored by the condition each one had at its last safety assessment.",
+    "definition": "dams.geojson: one point per dam (36 in Snapshot 2026-12) with name, nid (NID ID), municipio, river, year (completed), h (height, feet), s (storage, acre-feet), purpose and purposes, owner (owner type only), c (condition: S satisfactory, F fair, P poor, U unsatisfactory, N not rated), cd (date of that assessment), insp (last inspection), eap (Emergency Action Plan) and hz (hazard potential). Its notes give the counts.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "The NID changes as agencies report. The build checks the national file's size every 30 days (refresh unit dams)."
+    },
+    "method": "dams.py reads the NID's national CSV, keeps the rows whose State is Puerto Rico, repairs names the file stores in mixed encodings, and places each dam in the municipio whose 2020 Census outline holds its point. The 2D map (js/facilities.js) and the 3D view (js/facilities3d.js) draw it from the shared list core/facilities.js, with a legend and a pop-up.",
+    "sources": [
+      "usace_nid",
+      "census_tiger"
+    ],
+    "source_detail": "US Army Corps of Engineers, National Inventory of Dams, national CSV https://nid.sec.usace.army.mil/api/nation/csv (updated 2026-12-09), read 2026-12-10.",
+    "how_to_read": "36 dams, all of high hazard potential. At their last assessment 24 were satisfactory, 10 poor and 2 unsatisfactory: Garzas (Adjuntas) and Matrullas (Orocovis). Click a dam for its river, height, storage, purposes, kind of owner and dates.",
+    "caveats": [
+      "Hazard potential is what a failure would cost (a high one would probably cost lives), not how likely a failure is.",
+      "A condition assessment can be years old: the latest inspections in the file are from 2019 to 2022.",
+      "The owner's name is not shown, only the kind of owner."
+    ],
+    "see_also": [],
+    "where": {
+      "files": [
+        "dams.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Environment",
+          "href": "index.html#l=dams"
+        }
+      ]
+    }
+  }
+]
