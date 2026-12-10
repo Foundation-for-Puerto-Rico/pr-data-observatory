@@ -7705,6 +7705,92 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
+  },
+  {
+   "id": "critical_habitat",
+   "file": "critical_habitat.geojson",
+   "title": {
+    "en": "Critical habitat of threatened and endangered species in Puerto Rico (USFWS final designations), map layer",
+    "es": "Hábitat crítico de especies amenazadas y en peligro de extinción en Puerto Rico (designaciones finales del USFWS), capa del mapa"
+   },
+   "domains": [
+    "environment.land",
+    "environment",
+    "hazards"
+   ],
+   "geography": {
+    "level": "polygon"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One feature per species (12 on 2026-12-10): scientific name (s), English and Spanish common names (en, es; empty when the species has none), kind (c: 1 amphibians, 2 reptiles, 3 sea turtles, 4 birds, 5 insects, 6 plants), listing status (st), publication date of the rule (pub), Federal Register citation (fr), area (km2) and land area (land_km2, km²), the municipios with the most of its land (m) and how many it covers (nm). Outlines simplified to about 15 m, rounded to 5 decimals. Drawn by the 2D map and the 3D view (core/facilities.js, layer habitat). Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "critical_habitat_series",
+   "file": "critical_habitat_series.json",
+   "title": {
+    "en": "Critical habitat by municipio: land in critical habitat (km² and % of land) and species with critical habitat (USFWS)",
+    "es": "Hábitat crítico por municipio: tierra en hábitat crítico (km² y % de la tierra) y especies con hábitat crítico (USFWS)"
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "3 datasets for the 78 municipios and Puerto Rico (the key list ends with 72): land in the union of the USFWS final critical habitat designations (km²), its share of the land, and the species whose designation covers at least 1 ha of the area's land. Measured on the 2020 Census barrio outlines in EPSG:32161; a municipio is the sum of its barrios; Puerto Rico's species count is the number of species, not a sum. Each variable names its barrio file (barrioFile). Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "critical_habitat_barrio",
+   "file": "critical_habitat_barrio.json",
+   "title": {
+    "en": "Critical habitat by barrio: land in critical habitat and species with critical habitat, 901 barrios (USFWS)",
+    "es": "Hábitat crítico por barrio: tierra en hábitat crítico y especies con hábitat crítico, 901 barrios (USFWS)"
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The same 3 datasets as critical_habitat_series.json for the 901 barrios, under the same keys, in the order of geo.ids. The Analysis tab reads it the first time a layer of these datasets is shaded by barrio. Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
   }
  ]
 }
