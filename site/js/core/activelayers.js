@@ -117,6 +117,8 @@
   // size are kept for the visit (sessionStorage `key`, from the map's top left corner) and kept inside the map. putBack() (or a double click on the handle)
   // returns it to its place. Phones and touch screens keep the box as it was. opts.can(): it may move now (a legend inside the panel does not); opts.after(on)
   // runs after it is placed. A press on the corner of a box still in its place first fixes it where it is, so it grows to the right and down.
+  // opts.bar (2026-12-10): the box's title drags it too, as a window's does, once the pointer has moved 5 px; a press that does not move stays a click on it
+  // (a legend's title folds it), and the buttons beside it (.mv-tools) stay buttons. People reached for the title, not the small handle.
   const MOUSE = '(min-width: 700px) and (pointer: fine)';
   function movable(box, grab, host, opts = {}) {
     const ok = () => !!(root.matchMedia && root.matchMedia(MOUSE).matches) && (!opts.can || opts.can());
@@ -144,16 +146,26 @@
     const putBack = () => { pos = null; keep(); place(); };
     box.addEventListener('pointerdown', e => {
       if (!ok() || e.button !== 0) return;
-      const g = e.target.closest(grab), r = box.getBoundingClientRect();
-      if (!g) {   // the resize corner
+      const g = e.target.closest(grab), bar = !g && !!opts.bar && !!e.target.closest(opts.bar) && !e.target.closest('.mv-tools'), r = box.getBoundingClientRect();
+      if (!g && !bar) {   // the resize corner
         if (!pos && e.clientX > r.right - 18 && e.clientY > r.bottom - 18) { pos = { ...here(), w: Math.round(r.width) }; place(); }
         return;
       }
-      e.preventDefault(); const at = here(), sx = e.clientX, sy = e.clientY;
-      box.setPointerCapture(e.pointerId); box.classList.add('dragging');
-      const mv = ev => moveTo(at.x + ev.clientX - sx, at.y + ev.clientY - sy);
-      const up = () => { box.removeEventListener('pointermove', mv); box.classList.remove('dragging'); if (pos) keep(); };
-      box.addEventListener('pointermove', mv); box.addEventListener('pointerup', up, { once: true }); box.addEventListener('pointercancel', up, { once: true });
+      if (g) e.preventDefault();   // the handle selects no text; a title is a button, whose press must still give its click
+      const at = here(), sx = e.clientX, sy = e.clientY, id = e.pointerId; let going = false;
+      const start = () => { going = true; try { box.setPointerCapture(id); } catch { /* the pointer is gone */ } box.classList.add('dragging'); };
+      if (g) start();
+      const mv = ev => { if (ev.pointerId !== id) return; if (!going) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 5) return; start(); } moveTo(at.x + ev.clientX - sx, at.y + ev.clientY - sy); };
+      const up = ev => {
+        if (ev.pointerId !== id) return;
+        root.removeEventListener('pointermove', mv); root.removeEventListener('pointerup', up); root.removeEventListener('pointercancel', up);
+        box.classList.remove('dragging'); if (pos) keep();
+        if (going && bar) {   // the title was dragged: the click that follows does not fold the legend
+          const eat = c => { c.stopPropagation(); c.preventDefault(); };
+          box.addEventListener('click', eat, { capture: true, once: true }); root.setTimeout(() => box.removeEventListener('click', eat, { capture: true }), 0);
+        }
+      };
+      root.addEventListener('pointermove', mv); root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
     });
     box.addEventListener('keydown', e => {
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
