@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=14', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=35'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=15', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=35'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -1114,6 +1114,81 @@ Core.activelayers.mount(Core.activelayers.combine(
   Core.activelayers.plan(() => Plan.root ? Plan : null),
   Core.activelayers.state(() => S.slrAuto, v => { S.slrAuto = v; }),
   Core.activelayers.state(measureSnap, measureRestore)), $('#map'));   // and the columns' keys in the address (core/viewstate.js)   // Undo: sea level rise that the year mode switched on goes off again when the mode is left
+// The legends on the map (2026-12-10). With a mouse, the legends of the layers that are on gather in one box at the map's lower left, which drags by its handle,
+// resizes from its lower right corner and goes back with its "put back" button, like the 2D map's legends (core/activelayers.js movable). Each legend moves into the
+// box whole, so its switches keep working and the code that writes it still finds it by its id; without a mouse (a phone, a touch screen) they stay under their layers.
+(function legendBox() {
+  const AL = Core.activelayers, host = $('#map'); if (!AL.movable || !AL.moveTools || !host) return;
+  const LEG = [['metricLegend', ['lyCols']], ['surfLegend', ['lySurfHeat']], ['soilLegend', ['lySoil']], ['slideLegend', ['lySlide']], ['wcrpLegend', ['lyWcrp']], ['supLegend', ['lySupRoutes', 'lySupStops']]];
+  const box = document.createElement('div'); box.className = 'map-legend legend3d'; box.id = 'legend3d';
+  box.innerHTML = `<div class="l3-bar"><button type="button" class="l3-fold" aria-expanded="true" aria-controls="l3Body"><span class="ms-icon" aria-hidden="true">layers</span><span class="l3-t"></span><span class="ms-icon l3-chev" aria-hidden="true">keyboard_arrow_up</span></button><span class="mv-tools"></span></div><div class="l3-body" id="l3Body"></div>`;
+  host.appendChild(box);
+  const body = box.querySelector('.l3-body'), fold = box.querySelector('.l3-fold');
+  const words = n => n ? [...n.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : '';   // a name's own words, without its icon or its source
+  const items = LEG.map(([id, lys]) => ({ id, lys, el: $('#' + id) })).filter(it => it.el).map(it => {
+    it.ph = document.createComment(it.id); it.el.before(it.ph);   // its place under its layer, for a window that loses the mouse
+    it.s = document.createElement('section'); it.s.className = 'l3-item'; it.s.hidden = true;
+    it.h = document.createElement('h3'); it.h.className = 'l3-name'; it.s.appendChild(it.h); body.appendChild(it.s);
+    return it;
+  });
+  const name = it => {   // the layer's name as the panel shows it (in the page's language); the hourly service, by its section's title
+    if (it.id === 'supLegend') { let n = it.ph.previousElementSibling; while (n && n.tagName !== 'H2') n = n.previousElementSibling; return words(n); }
+    const c = $('#' + it.lys[0]), l = c && c.closest('label'); return words(l && (l.querySelector('.ly-name') || l));
+  };
+  // Where the legends start (2026-12-10): under their layers in the side panel, as before the box. "Legends on the map" above each one puts them all in the box,
+  // kept for the visit (sessionStorage 'l3Out'); the box's "Put the legends back in the panel" returns them.
+  let out = false, mv = null, shown = -1, shut = false, chosen = false, want = false;
+  try { shut = sessionStorage.getItem('l3Shut') === '1'; chosen = sessionStorage.getItem('l3Out') === '1'; } catch { /* storage blocked: open, in the panel */ }
+  items.forEach(it => {
+    it.row = document.createElement('div'); it.row.className = 'l3-outrow'; it.row.hidden = true;
+    it.row.innerHTML = `<button type="button" class="linklike l3-out" title="${esc(T('Put the legends in a box on the map, where it can be moved and resized'))}"><span class="ms-icon" aria-hidden="true">open_in_new</span>${esc(T('Legends on the map'))}</button>`;
+    it.ph.after(it.row);
+  });
+  function spot() {   // in its place, the box ends above the map's credits (their height changes with the width and the sources shown) and starts below the 2D / 3D note
+    if (!box.classList.contains('show') || box.classList.contains('moved')) return;
+    const h = host.getBoundingClientRect(), c = host.querySelector('.maplibregl-ctrl-bottom-left'), r = c && c.getBoundingClientRect(), m = document.querySelector('.ws-mode3d'), q = m && m.getBoundingClientRect();
+    const b = Math.round(h.bottom - (r && r.height ? r.top : h.bottom - 78)) + 8, top = q && q.height && q.left < h.left + 12 + box.offsetWidth ? q.bottom + 8 : h.top + 8;
+    const px = b + 'px', mh = Math.max(120, Math.round(h.bottom - b - top)) + 'px';
+    if (box.style.bottom !== px) box.style.bottom = px;
+    if (box.style.maxHeight !== mh) box.style.maxHeight = mh;
+  }
+  function sync() {   // a legend shows while its layer is on and it has something to say; the box, while one does. Each write only when it changes (the observer below)
+    let n = 0;
+    items.forEach(it => {
+      const vis = it.lys.some(id => { const c = $('#' + id); return !!(c && c.checked); }) && it.el.style.display !== 'none' && !!it.el.innerHTML.trim(), on = out && vis, offer = want && !out && vis;
+      if (it.s.hidden === on) it.s.hidden = !on;
+      if (it.row.hidden === offer) it.row.hidden = !offer;
+      if (on) { n++; const t = name(it); if (it.h.textContent !== t) it.h.textContent = t; }
+    });
+    if (box.classList.contains('show') !== n > 0) box.classList.toggle('show', n > 0);
+    if (n !== shown) { shown = n; box.querySelector('.l3-t').textContent = T('Legend ({n})', { n }); }
+    if (mv) mv.place(); else spot();
+  }
+  function apply() {   // the legends go into the box when chosen with a mouse; under their layers otherwise (a phone, a touch screen, a narrow window)
+    want = !!AL.moveTools(); const go = want && chosen; if (go === out) { sync(); return; } out = go;
+    const tools = box.querySelector('.mv-tools'); tools.innerHTML = go ? AL.moveTools() : '';
+    const b = tools.querySelector('.mv-back'); if (b) { b.hidden = false; b.title = T('Put the legends back in the panel'); b.setAttribute('aria-label', b.title); }   // here it returns the legends to the panel
+    items.forEach(it => { if (go) it.s.appendChild(it.el); else it.row.after(it.el); });
+    if (go && !mv) mv = AL.movable(box, '.mv-grab', host, { key: 'l3Pos', bar: '.l3-bar', can: () => out, after: spot });
+    sync();
+  }
+  const choose = (v) => { chosen = v; try { sessionStorage.setItem('l3Out', v ? '1' : '0'); } catch { /* not kept */ } };
+  const setFold = () => { fold.setAttribute('aria-expanded', String(!shut)); body.hidden = shut; box.querySelector('.l3-chev').textContent = shut ? 'keyboard_arrow_down' : 'keyboard_arrow_up'; };
+  fold.addEventListener('click', () => { shut = !shut; try { sessionStorage.setItem('l3Shut', shut ? '1' : '0'); } catch { /* not kept */ } setFold(); if (mv) mv.place(); });
+  box.addEventListener('click', e => {
+    if (!e.target.closest('.mv-back')) return;
+    choose(false); if (mv) mv.putBack(); apply();
+    const r = items.find(it => !it.el.closest('[hidden]') && it.el.offsetParent); if (r) (r.row.hidden ? r.el : r.row.querySelector('button')).focus();   // back to the first legend in sight, or its own button
+  });
+  items.forEach(it => it.row.querySelector('button').addEventListener('click', () => { choose(true); apply(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); }));
+  const mo = new MutationObserver(sync);   // what the layers write into their legends (their content, and display: none while off)
+  items.forEach(it => mo.observe(it.el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] }));
+  document.addEventListener('change', e => { if (e.target.type === 'checkbox') sync(); }, true);   // a layer turned on or off (capture: the switches' change events do not bubble)
+  new MutationObserver(spot).observe(document.body, { attributes: true, attributeFilter: ['class'] });   // the series panel lifts the credits
+  const corner = host.querySelector('.maplibregl-ctrl-bottom-left'); if (corner && window.ResizeObserver) new ResizeObserver(spot).observe(corner);
+  window.addEventListener('resize', () => { apply(); spot(); });
+  setFold(); apply();
+})();
 document.querySelectorAll('.tb-modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 // The time bar folds to its play button and clock (2026-11-11): by itself while nothing on the map moves in time (no vehicles, sea level or storms),
 // and by the visitor's choice, kept for the visit (sessionStorage 'tbFold': '1' folded, '0' open). Folded, its play button still works.
@@ -1156,7 +1231,7 @@ map.on('zoomend', () => { if ($('#walkRings').checked) Core.activelayers.changed
 // The public facilities: core/facilities.js (shared with the 2D map), js/facilities3d.js and their Spanish load the first time one of their layers or help buttons is used; each layer's file on first use
 let facP = null, facJs = null;
 const addJs = (src, integrity) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; } s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=30')).then(() => addJs('js/facilities3d.js?v=17')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=31')).then(() => addJs('js/facilities3d.js?v=17')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
 const FAC = { oz: 'lyOz', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', districts: 'lyDistricts' };
 Object.entries(FAC).forEach(([k, id]) => { $('#' + id).onchange = async e => { try { if (e.target.checked) { await facLoad(); await Facilities3D.show(k); } else if (typeof Facilities3D !== 'undefined') Facilities3D.hide(k); } catch { e.target.checked = false; refreshFolds(); toast(T('That layer could not be loaded. Check your connection and try again.'), 6000); } }; });
 document.addEventListener('click', e => { const h = e.target.closest('[data-help^="fac_"]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); facLoad().then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);   // a help text that has not arrived: load it, then press the button again
@@ -1285,9 +1360,9 @@ function whenShown(el, now, go) {
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
 function startRegionFilter() {
-  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=2')).then(() => loadJson('data/geo/regions.json')).then(d => {
+  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
     const view = Core.regionfilter.maplibre(map, { before: firstSymbolLayer, fit: b => fitTo(b, { padding: 60 }) });
-    RF.ctl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view, value: RF.id, fit: !IN.c, districts: () => loadJson('data/legislative_districts.geojson'), onPick: id => { RF.id = id; writeState(true); } });
+    RF.ctl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view, value: RF.id, fit: !IN.c, districts: () => loadJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { RF.id = id; writeState(true); } });
     RF.id = RF.ctl.value(); writeState(true);   // an unknown region in the address is dropped
   }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }

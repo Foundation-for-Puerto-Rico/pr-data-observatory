@@ -181,7 +181,7 @@ def build():
     I18N_V = 66   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "warning", "show_chart", "medication",
-                                                                                              "local_bar", "groups", "local_hospital"})
+                                                                                              "local_bar", "groups", "local_hospital", "accessible"})
 
     page = f"""<!doctype html>
 <html lang="en">

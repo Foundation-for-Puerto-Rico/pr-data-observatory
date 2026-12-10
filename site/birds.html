@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Area · Birds of Puerto Rico</title>
+<meta name="description" content="What birdwatchers report in Puerto Rico: checklists, species and records by municipio and month from the eBird Observation Dataset, and the birds the Endangered Species Act protects.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,arrow_downward,arrow_upward,attractions,bar_chart,bolt,calendar_month,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,flutter_dash,gavel,grid_on,grid_view,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,open_in_new,park,payments,price_change,raven,remove,rocket_launch,route,scatter_plot,school,send,shield,show_chart,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/public_money.css?v=3">
+<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/health_conditions.css?v=3">
+<link rel="stylesheet" href="css/birds.css?v=1">
+<link rel="stylesheet" href="css/ws.css?v=3">
+<script src="js/i18n.js?v=98" data-page="birds"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand" data-gloss="off"><b>Knowledge Area · Birds of Puerto Rico</b><span>Where and when birdwatchers report birds, municipio by municipio</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="On this page">
+  <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="birds"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#where">Where</a><a href="#when">When</a><a href="#listed">Protected birds</a><a href="#licences">Licenses</a><a href="#method">Method</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">Knowledge Area · Environment</div>
+    <h1>Birds of Puerto Rico: what birdwatchers report</h1>
+    <p class="lede">From 2021 to 2025, birdwatchers sent eBird 103,448 checklists from Puerto Rico, with 997,092 records of 294 species, from all 78 municipios. San Juan had the most checklists (12,302) and 181 species.</p>
+    <div class="note caution"><b>Reports, not a census.</b> These are counts of what people chose to report where they went birding. A municipio with few checklists may have many birds that nobody reported, and a busy birding spot raises its municipio's counts.</div>
+  </section>
+
+  <section class="block" id="where">
+    <h2><span class="ms-icon" aria-hidden="true">map</span>1 · Where birdwatchers report</h2>
+    <p class="pm-p">Each municipio is shaded by its eBird checklists from 2021 to 2025; switch to the species reported or to the records. The five classes hold about the same number of municipios. Hover over or tap a municipio for its figures.</p>
+    <div class="pm-controls" id="brControls"></div>
+    <div class="card pm-map hd-map" id="brMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="brLegend" data-t="skip"></p>
+    <p class="pm-p" id="brRead" data-t="skip" aria-live="polite"></p>
+    <h3 class="hc-h3">The municipios</h3>
+    <div class="card pm-tablebox" id="brTable" data-t="skip"></div>
+  </section>
+
+  <section class="block" id="when">
+    <h2><span class="ms-icon" aria-hidden="true">calendar_month</span>2 · When birdwatchers report</h2>
+    <p class="pm-p">The checklists, species and records of each calendar month from 2021 to 2025. Checklists and records are an average a year; species are those reported in that month in any of the five years.</p>
+    <div class="pm-controls"><label>Show <select id="brMonthBy"></select></label></div>
+    <div class="card pm-chart" id="brMonths" data-t="skip"></div>
+    <p class="pm-p" id="brMonthRead" data-t="skip" aria-live="polite"></p>
+    <details class="hc-more"><summary>See the figures by month</summary><div class="card pm-tablebox" id="brMonthTable" data-t="skip"></div></details>
+    <p class="pm-p">eBird grew fast: the records of each year show how many more reports there are now than twenty years ago, so older years are not comparable with recent ones.</p>
+    <div class="card pm-chart" id="brYears" data-t="skip"></div>
+  </section>
+
+  <section class="block" id="listed">
+    <h2><span class="ms-icon" aria-hidden="true">shield</span>3 · Protected birds</h2>
+    <p class="pm-p">10 birds of Puerto Rico are endangered or threatened under the federal Endangered Species Act. They are shown here for Puerto Rico as a whole only: the observatory never shows where a listed species was seen, on this page or on the map. The rule covers every listed species of Puerto Rico, 74 plants and animals in all, as the US Fish and Wildlife Service lists them.</p>
+    <div class="card pm-tablebox" id="brListed" data-t="skip"></div>
+    <p class="pm-small">A species is reported once on a checklist, so its checklists are its records. A listed subspecies, such as the Puerto Rican broad-winged hawk, is counted with its species. eBird itself withholds the records of some sensitive species, such as the Puerto Rican parrot, so their counts here are low or zero.</p>
+  </section>
+
+  <section class="block" id="licences">
+    <h2><span class="ms-icon" aria-hidden="true">gavel</span>4 · Who may use these records</h2>
+    <p class="pm-p">GBIF holds 1,031,392 bird records of Puerto Rico from 2021 to 2025; 97% come from eBird. Each keeps the license its publisher chose: 98% are CC BY 4.0 (use with credit), 2% are CC BY-NC 4.0, which rules out commercial use, and less than 1% are CC0 1.0 (no conditions). This page uses only the eBird Observation Dataset, which is CC BY 4.0.</p>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
+    <div class="note"><b>The data.</b> The eBird Observation Dataset (EOD) is the part of eBird that the Cornell Lab of Ornithology shares through GBIF once a year: the edition of October 1, 2026 holds the checklists up to the end of 2025. The counts were read from GBIF's search on December 9, 2026, as totals by municipio, month and year; no record was downloaded.</div>
+    <div class="note"><b>Records, species and checklists.</b> A record is one species reported on one checklist; a checklist is one outing of one or more birdwatchers. Species are counted at the species level: subspecies and forms count as their species, and reports that do not name a species are left out of the species counts.</div>
+    <div class="note"><b>Municipios.</b> Each checklist carries the municipio of its location, as eBird assigns it. The municipios add up to Puerto Rico.</div>
+    <div class="note"><b>What the page does not show.</b> No point, birding spot, checklist or observer. A protected bird is counted for Puerto Rico as a whole and never by municipio. A test of the project checks the published file for all of this before it is published.</div>
+    <div class="note"><b>More detail.</b> The full method and the code are in docs/birds.md of the project repository; the file has an entry in the data dictionary (search for 'birds').</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
+    <div class="note"><b>eBird Observation Dataset.</b> Cornell Lab of Ornithology, through GBIF.org, edition of October 1, 2026, doi:10.15468/aomfnb. CC BY 4.0.</div>
+    <div class="note"><b>GBIF.org.</b> The occurrence search, for the counts and the licenses of every bird record of Puerto Rico. Each record keeps its publisher's license.</div>
+    <div class="note"><b>US Fish and Wildlife Service.</b> ECOS, the species listed under the Endangered Species Act with a range in Puerto Rico. US Government work, public domain.</div>
+    <div class="note"><b>Data files.</b> data/birds.json (birds.py), rebuilt when a new edition reaches GBIF; data/municipios.geojson for the map.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Birds of Puerto Rico, PR Data Observatory, eBird data 2021 to 2025 (draft). Data: eBird Observation Dataset, Cornell Lab of Ornithology, through GBIF.org; US Fish and Wildlife Service, ECOS.</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v=50"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/common.js?v=22"></script>
+<script src="js/birds_page.js?v=1"></script>
+<script src="js/chatboot.js?v=83"></script>
+</body>
+</html>

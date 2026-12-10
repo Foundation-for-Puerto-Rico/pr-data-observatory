@@ -324,3 +324,26 @@ test('two-word municipios misspelt (alone, with a stop word, with a real word); 
   for (const [q, lang] of [['dónde están las casas vacías', 'es'], ['where are the vacant homes', 'en']]) { const o = await ask(q, lang); assert.notStrictEqual(o.intent, 'sensitive', q); assert.ok(o.data.some(k => /vacan/.test(k)), q); }
   assert.strictEqual((await ask('direcciones de las casas vacías en Ponce')).intent, 'sensitive', 'addresses still say why');
 });
+
+test('decision 132, step 2: every dataset an answer shows starts shaded; two make the grid; a third is drawn as symbols', async () => {
+  assert.deepStrictEqual((await ask('show jobs', 'en')).modes, [['qcew_jobs', 'fill']], 'one count: shaded, not circles too');
+  assert.deepStrictEqual((await ask('coffee farms and plantain farms', 'en')).modes, [['ag_coffee_farms', 'fill'], ['ag_plantain_farms', 'fill']], 'two counts: the two-dataset grid');
+  assert.deepStrictEqual((await ask('háblame de Ponce')).modes, [['poverty_pct', 'fill'], ['qcew_jobs', 'fill']], 'a municipio profile: poverty and jobs, both shaded');
+  assert.deepStrictEqual((await ask('poverty, unemployment and jobs', 'en')).modes.map(m => m[1]), ['fill', 'fill', 'symbol'], 'a third dataset: symbols, since a map shades two at most');
+});
+
+test('a list of one kind of thing shares its head noun, and a crop beside a crop is the crop: "fincas de café y plátanos", "café y plátanos" (2026-12-10)', async () => {
+  const shown = async (q, lang = 'es') => [...new Set((await ask(q, lang)).data)].sort();
+  const both = ['ag_coffee_farms', 'ag_plantain_farms'];
+  for (const q of ['café y plátanos', 'café y plátano', 'plátanos y café', 'café y plátanos por municipio', 'fincas de café y plátanos', 'muéstrame las fincas de café y las de plátano', 'fincas de café y de plátanos',
+    'fincas de café y fincas de plátanos', 'fincas de plátano y café', 'Fincas que vendieron café y plátanos'])
+    assert.deepStrictEqual(await shown(q), both, q);
+  for (const q of ['coffee farms and plantain farms', 'coffee and plantain farms', 'coffee farms and plantains', 'coffee and plantains']) assert.deepStrictEqual(await shown(q, 'en'), both, q);
+  const three = ['ag_banana_farms', 'ag_coffee_farms', 'ag_plantain_farms'];
+  for (const q of ['fincas de café, plátanos y guineos', 'café, guineos y plátanos']) assert.deepStrictEqual(await shown(q), three, q);
+  assert.deepStrictEqual(await shown('coffee, banana and plantain farms', 'en'), three);
+  assert.deepStrictEqual(await shown('fincas pequeñas y grandes'), ['ag_large_farms', 'ag_small_farms'], 'small and large farms');
+  // what stays: "café" alone or beside restaurants is the restaurants and bars; a word joined by "con" to the phrase before it is a word of that phrase
+  for (const q of ['café', 'cafés y restaurantes', 'restaurantes y cafés']) assert.deepStrictEqual(await shown(q), ['food_service_jobs'], q);
+  assert.deepStrictEqual(await shown('propietarios con hipoteca y mujeres'), ['acs_female_pct', 'owner_occupied_pct'], 'no mortgage loans from "con hipoteca"');
+});

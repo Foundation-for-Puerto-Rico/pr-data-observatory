@@ -800,6 +800,15 @@
           ],
           "html": []
         },
+        "district": {
+          "scopes": [
+            "public_spending_district"
+          ],
+          "scripts": [
+            "public_spending_district.js"
+          ],
+          "html": []
+        },
         "agencies": {
           "scopes": [
             "public_spending_agencies"
@@ -1197,6 +1206,62 @@
         }
       }
     },
+    "birds": {
+      "file": "birds.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "birds",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "birds_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "tourismsupply": {
+      "file": "tourism-supply.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "tourism_supply",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "tourism_supply_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "explore": {
       "file": "explore.html",
       "scopes": [
@@ -1398,6 +1463,35 @@
         "substance_deaths.js",
         "opioid_prescribing.js",
         "treatment_places.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "ssi": {
+      "file": "ssi.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "ssi",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "health_deaths.js",
+        "ssi_page.js",
         "chatboot.js"
       ],
       "pick": [

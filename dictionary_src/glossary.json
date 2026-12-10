@@ -15589,5 +15589,438 @@
   "see_also": [
    "land.protected_source"
   ]
+ },
+ {
+  "id": "ssi",
+  "term": "SSI",
+  "expansion": "Supplemental Security Income",
+  "expansion_es": "Seguridad de Ingreso Suplementario",
+  "plain": "A monthly federal payment, paid by the Social Security Administration from general federal revenues, to people with limited income and resources who are 65 or older, blind or disabled; children with a disability can qualify. It is paid in the 50 states, the District of Columbia and the Northern Mariana Islands, not in Puerto Rico. A person's other countable income lowers the payment.",
+  "plain_es": "Un pago federal mensual, que paga la Administración del Seguro Social con fondos generales del gobierno federal, a personas de ingresos y recursos limitados que tienen 65 años o más, son ciegas o tienen una discapacidad; los menores con una discapacidad pueden cualificar. Se paga en los 50 estados, el Distrito de Columbia y las Islas Marianas del Norte, no en Puerto Rico. Los demás ingresos que cuentan de una persona reducen el pago.",
+  "source": {
+   "name": "Social Security Administration, Supplemental Security Income (SSI)",
+   "url": "https://www.ssa.gov/ssi",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "SSI",
+    "Supplemental Security Income"
+   ],
+   "es": [
+    "SSI",
+    "Seguridad de Ingreso Suplementario"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "aabd",
+  "term": "AABD",
+  "expansion": "Aid to the Aged, Blind and Disabled",
+  "expansion_es": "Ayuda a Personas de Edad Avanzada, Ciegas o con Discapacidad",
+  "plain": "The cash assistance program for people with low income who are aged, blind or disabled in Puerto Rico, Guam and the US Virgin Islands, like the programs the states had before SSI began in 1974. Its federal money comes from a capped grant (the Section 1108 ceiling), so it pays as many people as the funds allow; it does not cover children, and its eligibility rules are stricter and its payments lower than SSI's.",
+  "plain_es": "El programa de asistencia económica para personas de bajos ingresos de edad avanzada, ciegas o con discapacidad en Puerto Rico, Guam y las Islas Vírgenes de EE. UU., parecido a los programas que tenían los estados antes de que empezara el SSI en 1974. Su dinero federal viene de una asignación con tope (el tope de la Sección 1108), así que paga a cuantas personas alcancen los fondos; no cubre a menores, y sus requisitos son más estrictos y sus pagos más bajos que los del SSI.",
+  "source": {
+   "name": "Social Security Administration, Office of the Chief Actuary, letter of November 8, 2024 on extending SSI to Puerto Rico",
+   "url": "https://www.ssa.gov/oact/solvency/VillafaneRamos_20241108.pdf",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "AABD",
+    "Aid to the Aged, Blind and Disabled"
+   ],
+   "es": [
+    "AABD"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "tanf",
+  "term": "TANF",
+  "expansion": "Temporary Assistance for Needy Families",
+  "expansion_es": "Asistencia Temporal para Familias Necesitadas",
+  "plain": "The federal block grant for cash assistance and services to low-income families with children, run by the states and territories under federal rules. In Puerto Rico it counts against the Section 1108 ceiling.",
+  "plain_es": "La subvención en bloque federal para asistencia económica y servicios a familias de bajos ingresos con hijos, que administran los estados y territorios bajo reglas federales. En Puerto Rico cuenta dentro del tope de la Sección 1108.",
+  "source": {
+   "name": "US Department of Health and Human Services, Administration for Children and Families, Temporary Assistance for Needy Families",
+   "url": "https://www.acf.hhs.gov/ofa/programs/tanf",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "TANF"
+   ],
+   "es": [
+    "TANF"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "section-1108-ceiling",
+  "term": "Section 1108 ceiling",
+  "term_es": "Tope de la Sección 1108",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The limit that Section 1108 of the Social Security Act puts on the federal money each territory can receive in a year for programs such as AABD, foster care and adoption assistance, with the TANF block grant counted against it. For Puerto Rico it is $107.3 million a year and has not changed since fiscal year 1997.",
+  "plain_es": "El límite que la Sección 1108 de la Ley de Seguro Social pone al dinero federal que cada territorio puede recibir en un año para programas como AABD, hogares de crianza y asistencia para adopción, con la subvención en bloque de TANF contada dentro de él. Para Puerto Rico es $107.3 millones al año y no ha cambiado desde el año fiscal 1997.",
+  "source": {
+   "name": "Social Security Act, Section 1108 (Compilation of the Social Security Laws, ssa.gov)",
+   "url": "https://www.ssa.gov/OP_Home/ssact/title11/1108.htm",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "Section 1108"
+   ],
+   "es": [
+    "Sección 1108"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "wep",
+  "term": "WEP",
+  "expansion": "Windfall Elimination Provision",
+  "expansion_es": "Disposición de Eliminación de Ganancias Imprevistas",
+  "plain": "A rule that reduced the Social Security retirement or disability benefit of a person who also received a pension from work that did not pay Social Security taxes, such as some public employment. The Social Security Fairness Act ended it for benefits payable after December 2023.",
+  "plain_es": "Una regla que reducía el beneficio de retiro o de incapacidad del Seguro Social de una persona que también recibía una pensión de un trabajo que no pagaba contribuciones al Seguro Social, como algunos empleos públicos. La Ley de Equidad del Seguro Social la eliminó para los beneficios pagaderos después de diciembre de 2023.",
+  "source": {
+   "name": "Social Security Administration, Social Security Fairness Act: Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) Update",
+   "url": "https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "WEP",
+    "Windfall Elimination Provision"
+   ],
+   "es": [
+    "WEP"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "gpo",
+  "term": "GPO",
+  "expansion": "Government Pension Offset",
+  "expansion_es": "Compensación por Pensión del Gobierno",
+  "plain": "A rule that reduced the Social Security spouse's or survivor's benefit of a person who also received a government pension from work that did not pay Social Security taxes. The Social Security Fairness Act ended it for benefits payable after December 2023.",
+  "plain_es": "Una regla que reducía el beneficio de cónyuge o de sobreviviente del Seguro Social de una persona que también recibía una pensión del gobierno por un trabajo que no pagaba contribuciones al Seguro Social. La Ley de Equidad del Seguro Social la eliminó para los beneficios pagaderos después de diciembre de 2023.",
+  "source": {
+   "name": "Social Security Administration, Social Security Fairness Act: Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) Update",
+   "url": "https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "GPO",
+    "Government Pension Offset"
+   ],
+   "es": [
+    "GPO"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "gbif",
+  "term": "GBIF",
+  "term_es": "GBIF",
+  "expansion": "Global Biodiversity Information Facility",
+  "expansion_es": "Infraestructura Mundial de Información en Biodiversidad",
+  "plain": "An open-data network, funded by governments, that gathers records of where species were found from thousands of publishers (museums, herbaria, surveys, birdwatching apps) and lets anyone search them. Each record keeps its publisher's license.",
+  "plain_es": "Una red de datos abiertos, financiada por gobiernos, que reúne registros de dónde se encontraron especies de miles de publicadores (museos, herbarios, estudios, aplicaciones de observación de aves) y permite que cualquiera los busque. Cada registro conserva la licencia de quien lo publica.",
+  "source": {
+   "name": "GBIF Secretariat, GBIF technical documentation: Using data",
+   "url": "https://techdocs.gbif.org/en/data-use/",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "GBIF",
+    "GBIF.org"
+   ],
+   "es": [
+    "GBIF",
+    "GBIF.org"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "ebird",
+  "term": "eBird",
+  "term_es": "eBird",
+  "plain": "A project of the Cornell Lab of Ornithology where birdwatchers send checklists of the birds they see and hear. The Cornell Lab shares part of the data through GBIF once a year (the eBird Observation Dataset).",
+  "plain_es": "Un proyecto del Laboratorio de Ornitología de Cornell donde los observadores de aves envían listas de cotejo de las aves que ven y oyen. El Laboratorio comparte parte de los datos a través de GBIF una vez al año (el eBird Observation Dataset).",
+  "source": {
+   "name": "Cornell Lab of Ornithology, About eBird",
+   "url": "https://ebird.org/about",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "eBird",
+    "eBird Observation Dataset"
+   ],
+   "es": [
+    "eBird",
+    "eBird Observation Dataset"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "checklist-ebird",
+  "term": "Checklist (eBird)",
+  "term_es": "Lista de cotejo (eBird)",
+  "plain": "One birding outing sent to eBird: the place, date, time and the species seen or heard, by one observer or a group. Each species on it is one record.",
+  "plain_es": "Una salida de observación enviada a eBird: el lugar, la fecha, la hora y las especies vistas u oídas, por una persona o un grupo. Cada especie en ella es un registro.",
+  "source": {
+   "name": "Cornell Lab of Ornithology, About eBird (checklists of birds)",
+   "url": "https://ebird.org/about",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "checklist",
+    "checklists"
+   ],
+   "es": [
+    "lista de cotejo",
+    "listas de cotejo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "occurrence-record",
+  "term": "Occurrence record",
+  "term_es": "Registro de presencia",
+  "plain": "A report that a species was at a place on a date: a sighting, a specimen in a collection or a sample. Darwin Core, the standard GBIF uses, calls it an occurrence.",
+  "plain_es": "Un informe de que una especie estuvo en un lugar en una fecha: un avistamiento, un espécimen de una colección o una muestra. Darwin Core, el estándar que usa GBIF, lo llama ocurrencia (occurrence).",
+  "source": {
+   "name": "Biodiversity Information Standards (TDWG), Darwin Core terms: Occurrence",
+   "url": "https://dwc.tdwg.org/terms/#occurrence",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "occurrence record",
+    "occurrence records",
+    "bird records"
+   ],
+   "es": [
+    "registro de presencia",
+    "registros de presencia",
+    "registros de aves"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "endangered-species",
+  "term": "Endangered species",
+  "term_es": "Especie en peligro",
+  "plain": "Under the federal Endangered Species Act, a species in danger of extinction in all or a significant part of its range. Listing protects it by law.",
+  "plain_es": "Según la Ley de Especies en Peligro federal, una especie en peligro de extinción en toda o en una parte importante de su área de distribución. Estar en la lista la protege por ley.",
+  "source": {
+   "name": "Endangered Species Act of 1973, section 3 (16 U.S.C. 1532), Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/16/1532",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "endangered",
+    "Endangered Species Act"
+   ],
+   "es": [
+    "en peligro",
+    "Ley de Especies en Peligro"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "threatened-species",
+  "term": "Threatened species",
+  "term_es": "Especie amenazada",
+  "plain": "Under the federal Endangered Species Act, a species likely to become endangered within the foreseeable future in all or a significant part of its range.",
+  "plain_es": "Según la Ley de Especies en Peligro federal, una especie que probablemente estará en peligro en un futuro previsible en toda o en una parte importante de su área de distribución.",
+  "source": {
+   "name": "Endangered Species Act of 1973, section 3 (16 U.S.C. 1532), Legal Information Institute",
+   "url": "https://www.law.cornell.edu/uscode/text/16/1532",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "threatened"
+   ],
+   "es": [
+    "amenazada",
+    "amenazadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
+  "id": "sensitive-species",
+  "term": "Sensitive species",
+  "term_es": "Especie sensible",
+  "plain": "A species that could be harmed if the exact places where it is found were published, for example by collecting or disturbance. The observatory counts the species the Endangered Species Act lists in Puerto Rico only for Puerto Rico as a whole.",
+  "plain_es": "Una especie que podría sufrir daño si se publicaran los lugares exactos donde se encuentra, por ejemplo por colección o perturbación. El observatorio cuenta las especies que la Ley de Especies en Peligro protege en Puerto Rico solo para Puerto Rico en conjunto.",
+  "source": {
+   "name": "Chapman, A. D. (2020), Current Best Practices for Generalizing Sensitive Species Occurrence Data, GBIF Secretariat",
+   "url": "https://doi.org/10.15468/doc-5jp4-5g10",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "sensitive species",
+    "listed species",
+    "listed bird",
+    "listed birds",
+    "protected birds"
+   ],
+   "es": [
+    "especies sensibles",
+    "especie sensible",
+    "aves protegidas",
+    "especies protegidas",
+    "especie protegida"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "cc-by-4-0",
+  "term": "CC BY 4.0",
+  "term_es": "CC BY 4.0",
+  "plain": "Creative Commons Attribution 4.0: anyone may share and adapt the work, also commercially, as long as they give credit to its source and say what they changed.",
+  "plain_es": "Creative Commons Atribución 4.0: cualquiera puede compartir y adaptar la obra, también con fines comerciales, siempre que dé crédito a su fuente e indique lo que cambió.",
+  "source": {
+   "name": "Creative Commons, Attribution 4.0 International (CC BY 4.0)",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "CC BY 4.0"
+   ],
+   "es": [
+    "CC BY 4.0"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "cc-by-nc-4-0",
+  "term": "CC BY-NC 4.0",
+  "term_es": "CC BY-NC 4.0",
+  "plain": "Creative Commons Attribution-NonCommercial 4.0: anyone may share and adapt the work with credit, but not for commercial purposes.",
+  "plain_es": "Creative Commons Atribución-NoComercial 4.0: cualquiera puede compartir y adaptar la obra dando crédito, pero no con fines comerciales.",
+  "source": {
+   "name": "Creative Commons, Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+   "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "CC BY-NC 4.0"
+   ],
+   "es": [
+    "CC BY-NC 4.0"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "endorsed-lodging",
+  "term": "Endorsed lodging",
+  "term_es": "Hospedería endosada",
+  "plain": "A hotel, guest house, parador or other place to stay that the Puerto Rico Tourism Company lists as endorsed in its room inventory, with its number of rooms. Lodging without the endorsement is not in that inventory.",
+  "plain_es": "Un hotel, casa de huéspedes, parador u otra hospedería que la Compañía de Turismo de Puerto Rico lista como endosada en su inventario de habitaciones, con su número de habitaciones. Las hospederías sin el endoso no están en ese inventario.",
+  "source": {
+   "name": "Puerto Rico Tourism Company, room inventory of endorsed lodging",
+   "url": "https://tourism.pr.gov/wp-content/uploads/2025/05/room-inventory.pdf",
+   "name_es": "Compañía de Turismo de Puerto Rico, inventario de habitaciones de hospederías endosadas",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "endorsed lodging",
+    "endorsed lodgings"
+   ],
+   "es": [
+    "hospedería endosada",
+    "hospederías endosadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "tourism-supply",
+  "term": "Tourism supply",
+  "term_es": "Oferta turística",
+  "plain": "What a place offers a visitor: its attractions, places to eat and drink, places to stay and visitor services. The observatory measures it by counting the tourism places listed in Overture Maps; it is a count of listings, not of visitors or sales.",
+  "plain_es": "Lo que un lugar ofrece a un visitante: sus atracciones, lugares para comer y beber, hospederías y servicios para visitantes. El observatorio la mide contando los lugares turísticos que aparecen en Overture Maps; es un conteo de listados, no de visitantes ni de ventas.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Which places the observatory counts (confidence 0.50 or higher, no places of worship)",
+   "url": "https://observatory.foundationpr.org/dictionary.html#places.counting_basis",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Qué lugares cuenta el observatorio (confianza de 0.50 o más, sin lugares de culto)",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "tourism supply"
+   ],
+   "es": [
+    "oferta turística"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "places.counting_basis"
+  ]
  }
 ]

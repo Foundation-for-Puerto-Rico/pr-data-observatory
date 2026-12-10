@@ -288,6 +288,36 @@
    "note": "8 regions, each a list of municipio codes and names, written by regions.py from the crosswalk (tourism regions) and FPR's list of the 15 municipios of the Eastern Region Strategic Vision (Human Capital Demographic Profile, 2025). No figure is stored: the map's Region tab, the regional area profile (profile.html?region=) and the Women in the labor force page add the municipios up. The class is the strictest of the sources (the tourism region names state no license)."
   },
   {
+   "id": "district_weights",
+   "file": "geo/districts.json",
+   "title": {
+    "en": "Legislative districts as parts of municipios: each district's municipios and the share of each municipio's 2020 residents in it",
+    "es": "Distritos legislativos como partes de municipios: los municipios de cada distrito y la parte de los residentes de 2020 de cada municipio en él"
+   },
+   "domains": [
+    "system.geography"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2020,
+    "last": 2020
+   },
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "sources": [
+    "census_tiger_sld",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "note": "48 districts (8 senatorial, 40 representative; plan of 2022), each a list of municipio codes with a weight: 1 for a whole municipio, the share of its 2020 Census residents who live in the district for a split one (29 municipios are split between representative districts). Written by district_view.py from legislative_districts.geojson; no figure but residents is stored. The area profile (profile.html?district=) adds up every dataset with these weights (HANDOFF decision 127, step 4). Each representative district also carries a short hint of where it is, in Spanish and English, for the menus of the map, the 3D view and the area profile: its municipio and the barrio with the most of its 2020 residents when it lies in one municipio (\"San Juan (Santurce)\"; a barrio named for its municipio is its town center, \"pueblo\"), all its municipios when it has up to three, else the two with the most residents and how many more; and its places in full for the Region menu's note."
+  },
+  {
    "id": "exposure_municipio",
    "file": "exposure_municipio.json",
    "title": {
@@ -6089,6 +6119,55 @@
    ]
   },
   {
+   "id": "ssi_gap",
+   "file": "ssi_gap.json",
+   "title": {
+    "en": "Supplemental Security Income (SSI) and Puerto Rico: the Social Security actuary's estimate of what SSI would pay, 2025 to 2034, split by municipio by the people below poverty whom SSI could cover (ACS)",
+    "es": "La Seguridad de Ingreso Suplementario (SSI) y Puerto Rico: el estimado del actuario del Seguro Social de lo que el SSI pagaría, de 2025 a 2034, repartido por municipio según las personas bajo el nivel de pobreza que el SSI podría cubrir (ACS)"
+   },
+   "domains": [
+    "public-money"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "rows:rows:columns:id"
+   },
+   "time": {
+    "type": "period",
+    "first": 2025,
+    "last": 2034,
+    "years_path": "letter.years"
+   },
+   "sources": [
+    "ssa_oact_ssi_pr",
+    "crs_in11793",
+    "ssa_cola",
+    "acs5"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page ssi.html (ssi_gap.py; HANDOFF decision 128; docs/ssi.md). letter: the SSA Office of the Chief Actuary's estimate of 2024-11-08, federal SSI payments by year 2025-2034 if SSI were extended to Puerto Rico from 2025-01-01 (Table 1), the cost of ending WEP and GPO for Puerto Rico pensions (Table 2) and the Section 1108 ceiling, TANF and what is left. aabd_fy2020: CRS figures for context. fbr: the 2026 federal SSI payment for one person. rows: for each municipio, ACS C18130 estimates (children under 18 and adults 18-64 with a disability below poverty, with 90% margins; everyone 65 and over below poverty), the key (their sum) and key_b (without the 65 and over with no disability), the share, the actuary's 2026 and 2025-2034 amounts split by the share, the 2026 amount per resident (B01003) and the coefficient of variation of the children estimate. The split is the Observatory's allocation of one island amount, not an SSA figure and not a count of people who would qualify. AABD is not subtracted.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "letter",
+      "aabd_fy2020",
+      "rows",
+      "island"
+     ],
+     "note": "A federal benefit program and pending legislation in Congress; decision 128 (g): the page states facts, names no bill and asks for no action.",
+     "summary": {
+      "en": "SSI estimate for Puerto Rico split by municipio; Compliance review open.",
+      "es": "Estimado del SSI para Puerto Rico repartido por municipio; revisión de Cumplimiento abierta."
+     }
+    }
+   ]
+  },
+  {
    "id": "spending_cdbgdr",
    "file": "spending_cdbgdr.json",
    "title": {
@@ -6218,6 +6297,61 @@
      }
     }
    ]
+  },
+  {
+   "id": "spending_district",
+   "file": "spending_district.json",
+   "title": {
+    "en": "Public money by legislative district: capital plan, disaster recovery subawards, FEMA Public Assistance and federal awards in each district's municipios, with its legislators",
+    "es": "Dinero público por distrito legislativo: plan de mejoras capitales, subadjudicaciones de recuperación, Asistencia Pública de FEMA y adjudicaciones federales en los municipios de cada distrito, con sus legisladores"
+   },
+   "domains": [
+    "public-money",
+    "communities"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "house[].n (representative district, 1 to 40); senate[].n (senatorial district, 1 to 8)"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usaspending",
+    "openfema",
+    "census_tiger_sld",
+    "camara_pr",
+    "senado_pr"
+   ],
+   "licence_class": "unstated",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "house",
+      "senate"
+     ],
+     "note": "Federal grant content by place, apportioned from spending_municipio.json, whose Compliance review of federal grant content (decision 21) is open; this file follows that review.",
+     "summary": {
+      "en": "Public money by legislative district for the My legislative district view; Compliance review of federal grant content open.",
+      "es": "Dinero público por distrito legislativo para la vista Mi distrito legislativo; revisión de Cumplimiento del contenido de subvenciones federales abierta."
+     }
+    },
+    {
+     "type": "pii",
+     "status": "cleared",
+     "fields": [
+      "email"
+     ],
+     "note": "Cleared on 2026-12-09 with legislative_districts.geojson, which this file repeats: the official office e-mail of each representative and senator as the House and the Senate publish it, so residents can reach the legislators of their district. No other contact, no party.",
+     "date": "2026-12-09"
+    }
+   ],
+   "note": "Public spending, decision 127 step 4 (district_view.py). Built only from spending_municipio.json and legislative_districts.geojson: each municipio's money goes to the districts that hold it, in proportion to its 2020 Census residents in each; the part from municipios wholly inside a district is kept beside each total. Never adds the four measures."
   },
   {
    "id": "spending_cdbg",
@@ -6659,6 +6793,36 @@
    "published": "2026-12",
    "review": [],
    "note": "The pop-up of the map's airports layer reads it the first time the layer is shown, in 2D and 3D (air_travel.py; HANDOFF decision 120). For each airport with airline passengers in the last 12 months, keyed by FAA code as the layer is (BTS's JRV is the FAA's RVR, Ceiba): passengers arriving from and leaving for outside Puerto Rico, passengers arriving on flights within Puerto Rico, and the arrivals and departures of the 12 months before. from and latest give the months."
+  },
+  {
+   "id": "tourism_supply",
+   "file": "tourism_supply.json",
+   "title": {
+    "en": "Tourism supply: tourism places by category, type, municipio and tourism region, with the endorsed lodging and its rooms",
+    "es": "Oferta turística: lugares turísticos por categoría, tipo, municipio y región turística, con las hospederías endosadas y sus habitaciones"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "municipios.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "tier": "small",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "overture",
+    "prtc_room_inventory",
+    "prtc_regions",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); for Puerto Rico, the places of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
   },
   {
    "id": "cancer_types",
@@ -7591,6 +7755,38 @@
     }
    ],
    "note": "The map's Legislative districts layer, 2D and 3D (legislative_districts.py; HANDOFF decision 127). The 40 representative districts of the 2022 plan, each with its senatorial district, 2020 Census residents and housing units, municipios and barrios, and the legislators as the House and the Senate list them on their websites (official e-mail and telephone; party not kept)."
+  },
+  {
+   "id": "birds",
+   "file": "birds.json",
+   "title": {
+    "en": "Birds of Puerto Rico in eBird, 2021 to 2025: checklists, species and records by municipio and month, the listed birds and the sensitive species list",
+    "es": "Aves de Puerto Rico en eBird, de 2021 a 2025: listas de cotejo, especies y registros por municipio y mes, las aves protegidas y la lista de especies sensibles"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "municipios.ids"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird",
+    "gbif",
+    "usfws_ecos"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
   }
  ]
 }

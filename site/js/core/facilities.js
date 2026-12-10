@@ -713,7 +713,7 @@
       + `<div style="margin-top:6px"><b>${esc(T('Representative of the district'))}</b></div>` + dWhoList(dMembers(d, 'h', p.n))
       + `<div style="margin-top:6px"><b>${esc(T('Senators of the district'))}</b></div>` + dWhoList(dMembers(d, 's', p.s))
       + `<div style="margin-top:6px"></div>` + dAtLarge(d)
-      + `<div class="meta"><a href="public-spending.html#municipio">${esc(T('Public money in each municipio'))}</a></div>` + dSource(d) + '</div>';
+      + dLinks('rd-' + p.n) + dSource(d) + '</div>';
   }
   /** The features of a pick: { inside, outside } of the file's representative districts ('h5': one; 's1': its five; '': none). */
   function distParts(d, pick) {
@@ -743,8 +743,11 @@
       h += `<div style="margin-top:6px"><b>${esc(T('Representative of the district'))}</b></div>` + dWhoList(dMembers(d, 'h', n));
       h += `<div style="margin-top:6px"><b>${esc(T('Senators of the district'))}</b></div>` + dWhoList(dMembers(d, 's', ds[0].s));
     }
-    return h + `<div style="margin-top:6px"></div>` + dAtLarge(d) + '</div>';
+    return h + `<div style="margin-top:6px"></div>` + dAtLarge(d) + dLinks((kind === 's' ? 'sd-' : 'rd-') + n) + '</div>';
   }
+  /** The district's public money (Public spending, section 10) and every dataset added up for it (the area profile); decision 127, step 4. */
+  const dLinks = (id) => `<div class="meta"><a href="public-spending.html#pd=${id}">${esc(T('Public money in the district'))}</a></div>`
+    + `<div class="meta"><a href="profile.html?district=${id}">${esc(T('Every dataset for the district'))}</a></div>`;
   function distPicker(d) {   // under the layer's legend: show one district alone (both views)
     const opt = (v, label) => `<option value="${v}"${DIST.pick === v ? ' selected' : ''}>${esc(label)}</option>`;
     const muniOf = (n) => (((d.districts || {})[n] || {}).m || []).map(r => r[1]).join(', ');

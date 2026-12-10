@@ -372,10 +372,10 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_balance,account_tree,arrow_back,bar_chart,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,diversity_3,download,explore,flight,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,luggage,map,medication,menu_book,monitor_heart,payments,pie_chart,price_change,rocket_launch,route,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,arrow_back,bar_chart,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,diversity_3,download,explore,flight,grid_view,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,luggage,map,medication,menu_book,monitor_heart,payments,pie_chart,price_change,rocket_launch,route,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/public_spending.css?v=16">
+<link rel="stylesheet" href="css/public_spending.css?v=17">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=66" data-page="publicspending"></script>
@@ -400,7 +400,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{T("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{T("Knowledge Area", "Área de conocimiento")}" data-ka="publicspending"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#budget">{T("The budget", "El presupuesto")}</a><a href="#gap">{T("Approved and spent", "Aprobado y gastado")}</a><a href="#funds">{T("Where the money comes from", "De dónde viene el dinero")}</a><a href="#concepts">{T("What it pays for", "Qué paga")}</a><a href="#capital">{T("Capital projects", "Mejoras capitales")}</a><a href="#federal">{T("Federal money", "Fondos federales")}</a><a href="#sector">{T("By sector", "Por sector")}</a><a href="#recovery">{T("Disaster recovery", "Recuperación por desastres")}</a><a href="#fema">{T("FEMA projects", "Proyectos de FEMA")}</a><a href="#municipio">{T("My municipio", "Mi municipio")}</a><a href="#method">{T("Method", "Método")}</a><a href="#sources">{T("Sources", "Fuentes")}</a>
+  <a href="#budget">{T("The budget", "El presupuesto")}</a><a href="#gap">{T("Approved and spent", "Aprobado y gastado")}</a><a href="#funds">{T("Where the money comes from", "De dónde viene el dinero")}</a><a href="#concepts">{T("What it pays for", "Qué paga")}</a><a href="#capital">{T("Capital projects", "Mejoras capitales")}</a><a href="#federal">{T("Federal money", "Fondos federales")}</a><a href="#sector">{T("By sector", "Por sector")}</a><a href="#recovery">{T("Disaster recovery", "Recuperación por desastres")}</a><a href="#fema">{T("FEMA projects", "Proyectos de FEMA")}</a><a href="#municipio">{T("My municipio", "Mi municipio")}</a><a href="#district">{T("My district", "Mi distrito")}</a><a href="#method">{T("Method", "Método")}</a><a href="#sources">{T("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -617,6 +617,11 @@ def build():
                            "Las cifras de un municipio son el dinero que lo nombra: gran parte del dinero se administra para toda la isla y no está en ningún municipio. El presupuesto propio del gobierno municipal no está aquí; ABRE Tu Municipio cubre sus finanzas.")}</p>
     <p class="ps-small">{T("Why one municipio shows far more recovery money than another: besides the damage, FEMA Public Assistance is obligated project by project, for the projects an applicant requests and documents; and the large federal recovery grants to Commonwealth agencies are recorded in San Juan, where the agency is. Only what is passed on by subaward is placed where the work is reported.",
                            "Por qué un municipio muestra mucho más dinero de recuperación que otro: además de los daños, la Asistencia Pública de FEMA se obliga proyecto por proyecto, para los proyectos que un solicitante pide y documenta; y las subvenciones federales grandes de recuperación a agencias del Gobierno se registran en San Juan, donde está la agencia. Solo lo que se pasa por subadjudicación se ubica donde se informa la obra.")}</p>
+  </section>
+
+  <section class="block" id="district">
+    <h2><span class="ms-icon" aria-hidden="true">account_balance</span>{T("10 · My legislative district", "10 · Mi distrito legislativo")}</h2>
+    <div id="psDist"></div>
   </section>
 
   <section class="block" id="method">

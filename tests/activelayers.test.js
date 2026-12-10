@@ -235,3 +235,31 @@ test('3D: the walk rings count while they are drawn, and a zoom that hides them 
   p.map.zoom = 15; assert.strictEqual(p.adapter.off('lyStops'), 2, 'stops off take the drawn rings with them');
   p.els.lyStops.checked = true; p.els.lyHubs.checked = true; assert.strictEqual(p.adapter.off('lyStops'), 1, 'the rings stay while stations are on');
 });
+
+test('the icons of the panel and legends that move are in each page\'s icon font (an icon missing from icon_names shows as its name, 2026-12-09)', () => {
+  const fs = require('fs'), path = require('path');
+  const icons = (f) => /icon_names=([a-z0-9_,]+)/.exec(fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8'))[1].split(',');
+  for (const f of ['index.html', '3d.html']) assert.ok(icons(f).includes('restart_alt'), `${f}: the icon font lacks restart_alt (Put the panel back)`);
+  for (const i of ['drag_indicator', 'open_in_new', 'restart_alt']) assert.ok(icons('index.html').includes(i), `index.html: the icon font lacks ${i} (the legends' handle and buttons)`);
+  for (const i of ['drag_indicator', 'layers', 'keyboard_arrow_up', 'keyboard_arrow_down', 'open_in_new']) assert.ok(icons('3d.html').includes(i), `3d.html: the icon font lacks ${i} (the 3D legend box and its link)`);
+});
+
+test('the 3D legend box gathers legends and layers that are on the page (twin3d.js legendBox, 2026-12-10)', () => {
+  const fs = require('fs'), path = require('path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
+  const m = /const LEG = (\[\[.*?\]\]);/.exec(read('js/twin3d.js')); assert.ok(m, 'twin3d.js lists the legends of the box (LEG)');
+  const leg = JSON.parse(m[1].replace(/'/g, '"')), html = read('3d.html');
+  assert.ok(leg.length >= 6, 'the columns, surface heat, soils, landslides, WCRP and hourly service');
+  for (const [id, lys] of leg) {
+    assert.ok(html.includes(`id="${id}"`), `3d.html has the legend #${id}`);
+    for (const ly of lys) assert.ok(html.includes(`id="${ly}"`), `3d.html has the layer switch #${ly} of #${id}`);
+  }
+});
+
+test('the legends drag by their title too, and the 3D legends start under their layers (2026-12-10)', () => {
+  const fs = require('fs'), path = require('path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
+  const al = read('js/core/activelayers.js'), js = read('js/twin3d.js');
+  assert.ok(al.includes('opts.bar') && al.includes('Math.hypot(ev.clientX - sx, ev.clientY - sy) < 5'), 'movable(): a title drags once the pointer has moved 5 px, so a plain click still folds');
+  for (const [f, bar] of [['js/app.js', '.legend-title'], ['js/economy.js', '.el-bar'], ['js/twin3d.js', '.l3-bar']]) assert.ok(read(f).includes(`bar: '${bar}'`), `${f}: its legend drags by its title (${bar})`);
+  assert.ok(js.includes("chosen = sessionStorage.getItem('l3Out') === '1'") && js.includes('const go = want && chosen'), 'the 3D legends go into the box only when chosen ("Legends on the map")');
+  assert.ok(read('css/twin3d.css').includes('.l3-outrow[hidden] { display: none; }'), 'the link row hides (its display: flex would show it)');
+});

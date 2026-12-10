@@ -53,9 +53,12 @@ import public_money_need
 import inflation
 import health_conditions
 import substance_use
+import ssi_gap
 import substance_deaths
 import opioid_prescribing
 import air_travel
+import birds
+import tourism_supply
 import visitor_economy
 import cancer_types
 import ogp_budget
@@ -65,6 +68,7 @@ import cdbg_dr
 import federal_outlays
 import fema_pa_stage
 import municipio_view
+import district_view
 import cdbg_regular
 import medicare_series
 import care_series
@@ -835,13 +839,17 @@ def main():
     cdbg_dr.main(["--refresh"] if args.refresh else [])
     fema_pa_stage.main(["--refresh"] if args.refresh else [])
     municipio_view.main([])   # My municipio: one row per municipio from the files above and economy_series.json (spending_municipio.json, decision 109)   # FEMA Public Assistance by stage and age (OpenFEMA; spending_fema_pa.json, decision 109)   # disaster recovery grant subawards by municipio (USAspending; spending_cdbgdr.json, decision 89)
+    district_view.main([])   # My legislative district: the My municipio figures apportioned to the 40 representative and 8 senatorial districts (spending_district.json, decision 127)
     cdbg_regular.main(["--refresh"] if args.refresh else [])   # HUD's yearly CDBG by municipio: entitlement grants and state program subawards (USAspending; spending_cdbg.json, decision 100)
     public_money_need.main([])   # FEMA money of 2017-2025, HUD CDBG money and two measures of need by municipio (reads economy, housing, environment and hazard series and the two CDBG files; public_money_need.json is the Knowledge Area page's file)
     women_labor.main(["--refresh"] if args.refresh else [])   # women's and men's labor force participation by municipio and region, three ACS windows that share no year (B23001; needs the crosswalk and economy_series.json; women_labor.json is the Knowledge Area page's file)
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
+    tourism_supply.build()   # the tourism places counted by category, type, municipio and tourism region, with the endorsed lodging (reads places.json, municipios.geojson and visitor_lodging.json; docs/tourism-supply.md)
+    birds.build()   # what birdwatchers report by municipio, month and year, eBird through GBIF, and the sensitive list from USFWS ECOS (from cache/birds; docs/birds.md)
     air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
     opioid_prescribing.build()   # opioid prescribing in Medicare Part D by municipio, 2013-2024, from CMS (cache/cms/; docs/opioid-prescribing.md)
     substance_deaths.build()   # overdose and alcohol-induced deaths by municipio, 2017-2021, counted from the death records (from cache/deaths/substance_counts.json; docs/substance-deaths.md); its check reads substance_use.json, built below
+    ssi_gap.build()   # what SSI would pay in Puerto Rico (SSA actuary, 2024-11-08) split by municipio by the people below poverty whom SSI could cover, ACS C18130 (from cache/ssi_gap; docs/ssi.md)
     substance_use.build()   # overdose deaths by month and drug (CDC VSRR), drinking, vaping and smoking of adults (BRFSS) and high school students (YRBS) (from cache/substance_use; docs/substance-use.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
     visitor_economy.main([])   # results of FPR's Visitor Economy Performance model, read from Microsoft Fabric; keeps the file it has when there is no sign-in (docs/visitor-economy.md)
