@@ -775,6 +775,8 @@ def main(argv=None):
             write(path, extra)
             print('visitor_economy: wrote %s (%d bytes)'
                   % (os.path.basename(path), os.path.getsize(path)))
+        import tourism_supply   # the Tourism supply page counts the endorsed lodging: its file follows this one (docs/tourism-supply.md)
+        tourism_supply.build()
     print('visitor_economy: wrote %s (%d bytes), years %s, held %s'
           % (args.out, os.path.getsize(args.out), out['annual']['years'],
              out['held'] or 'none'))
