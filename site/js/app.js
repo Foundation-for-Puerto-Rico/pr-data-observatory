@@ -214,10 +214,10 @@ let hexMini = '';   // the legend drawn on the map itself: the hexagons of the p
 function renderMapLegend() {
   const ml = $('#mapLegend'), html = hexMini, AL = Core.activelayers, tools = html && AL && AL.moveTools ? AL.moveTools() : '';
   ml.innerHTML = (tools ? `<span class="mv-tools">${tools}</span>` : '') + html; ml.classList.toggle('show', !!html);
-  // with a mouse it drags by its handle and resizes from its corner, like the On the map panel (core/activelayers.js movable, 2026-12-09)
+  // with a mouse it drags by its handle or its title and resizes from its corner, like the On the map panel (core/activelayers.js movable, 2026-12-09)
   if (!renderMapLegend.mv && AL && AL.movable) {
     const back = () => { const b = ml.querySelector('.mv-back'); if (b && renderMapLegend.mv && b.hidden === renderMapLegend.mv.moved()) b.hidden = !renderMapLegend.mv.moved(); };
-    renderMapLegend.mv = AL.movable(ml, '.mv-grab', $('#map'), { key: 'mlPos', after: back });
+    renderMapLegend.mv = AL.movable(ml, '.mv-grab', $('#map'), { key: 'mlPos', bar: '.legend-title', after: back });
     ml.addEventListener('click', e => { if (e.target.closest('.mv-back')) { renderMapLegend.mv.putBack(); const g = ml.querySelector('.mv-grab'); if (g) g.focus(); } });
   }
   if (renderMapLegend.mv) renderMapLegend.mv.place();

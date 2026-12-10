@@ -84,7 +84,7 @@ def main():
         "ids": list(B), "kept": kept, "by_order": by_order, "barrios": B,
         "east": {"municipios": region["names"], "bounds": [round(x, 4) for x in union.bounds], "outline": {"type": "Feature", "properties": {}, "geometry": outline}},
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     print(f"{OUT.name}: {len(B)} barrios, {out['n_model']} in the model, {OUT.stat().st_size // 1024} KB")
 
 

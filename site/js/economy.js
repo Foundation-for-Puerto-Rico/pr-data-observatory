@@ -202,7 +202,7 @@ const ecLinesLater = () => (typeof facLoad === 'function' ? facLoad() : Promise.
 document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-commute-muni]')) ecLinesLater(); });
 document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-commute-side]')) ecLinesLater(); });
 // wide screen: the legend sits at the top of the open On the map panel, else on the map
-// Move and resize (2026-12-09): with a mouse, the legend on the map drags by its handle and resizes from its corner (core/activelayers.js movable).
+// Move and resize (2026-12-09): with a mouse, the legend on the map drags by its handle or its title (2026-12-10) and resizes from its corner (core/activelayers.js movable).
 // Inside the panel it moves with the panel; "Take the legend out of the panel" puts it on the map, where it can move. "Put the legend back" returns it.
 const ecLegCanDock = () => { const d = $('#alDock'), w = $('#alWrap'); return !!(d && w && w.classList.contains('pinned') && w.classList.contains('open') && !d.hidden); };
 function ecLegTools() {
@@ -229,7 +229,7 @@ function ecPlaceLegend() {
   box.classList.toggle('docked', on);
   const AL = Core.activelayers;
   if (!EC.legMv && AL && AL.movable) {
-    EC.legMv = AL.movable(box, '.mv-grab', $('#map'), { key: 'elPos', can: () => !box.classList.contains('docked'), after: () => { ecLegButtons(); ecStack(); } });
+    EC.legMv = AL.movable(box, '.mv-grab', $('#map'), { key: 'elPos', bar: '.el-bar', can: () => !box.classList.contains('docked'), after: () => { ecLegButtons(); ecStack(); } });
     box.addEventListener('click', e => {
       const set = (v) => { EC.legOut = v; try { sessionStorage.setItem('elOut', v ? '1' : '0'); } catch { /* not kept */ } };
       if (e.target.closest('.el-out')) { set(true); ecPlaceLegend(); ecRenderLegend(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); }

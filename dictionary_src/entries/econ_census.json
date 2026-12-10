@@ -1,0 +1,265 @@
+[
+ {
+  "id": "economy.ecn_establishments",
+  "name": "Business establishments with employees (Economic Census 2022)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census 2022",
+  "kind": "variable",
+  "plain": "How many places of business with employees each municipality had in 2022.",
+  "definition": "Establishments with paid employees in 2022, all sectors the Economic Census covers, by the municipio where the establishment is. An establishment is one place of business: a company with three stores counts three times. Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.",
+  "unit": "establishments",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the Bureau's own total; the municipalities add up to it within rounding and noise)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One year, 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py; economy_series.py writes the series (`python economy_series.py --ecn`). The build downloads the Bureau's file for table IA2200BASIC01 and takes the row 'Total for all sectors' (NAICS 00) of each municipio and of Puerto Rico; it stops if it does not find all 79. Dollar figures are in thousands in the file and are published in dollars. The Bureau's noise flag for each figure is kept in economy_series.json, extras.ecn_noise.",
+  "sources": [
+   "econ_census_2022"
+  ],
+  "source_detail": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01 (Geographic Area Statistics: Summary Statistics for Puerto Rico), row 'Total for all sectors', read 2026-12-09.",
+  "how_to_read": "Puerto Rico had 48,253 establishments with employees in 2022. San Juan had 11,594, almost one in four; Bayamón 3,068, Guaynabo 2,543 and Caguas 2,497. Culebra had 56 and Maricao 25. Divide by residents to compare municipalities of different size.",
+  "caveats": [
+   "Only businesses with paid employees, in the sectors the Economic Census covers. Farms, government, and the self-employed with no employees are not counted.",
+   "The Census Bureau adds statistical noise to the dollar and employee figures so no single business can be worked out. For most municipios it is under 2%; the flags are kept with the data.",
+   "Counted where the establishment is, not where its owner or workers live.",
+   "One year, 2022. The census is taken every five years; earlier censuses are not in the observatory, so this cannot show change."
+  ],
+  "see_also": [
+   "economy.ecn_receipts",
+   "economy.ecn_employees",
+   "economy.ecn_payroll",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ecn_establishments"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census): shade municipalities by this value",
+     "href": "index.html#e=ecn_establishments.f.value.blue.q.1.1.0.85.0&ey=2022"
+    }
+   ]
+  },
+  "example": "Economic Census 2022: Puerto Rico 48,253; San Juan 11,594; Bayamón 3,068; Maricao 25.",
+  "ask": {
+   "en": [
+    "economic census",
+    "number of businesses",
+    "business establishments",
+    "how many businesses"
+   ],
+   "es": [
+    "censo economico",
+    "numero de negocios",
+    "establecimientos",
+    "cuantos negocios"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ecn_receipts",
+  "name": "Sales, shipments or revenue of businesses (Economic Census 2022)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census 2022",
+  "kind": "variable",
+  "plain": "How much money the businesses with employees in each municipality took in during 2022, from sales, shipments or revenue.",
+  "definition": "Sales, value of shipments or revenue in 2022 of the establishments with paid employees, all sectors the Economic Census covers, by the municipio where the establishment is. It is money taken in, not profit and not value added. Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars in 2022",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Bureau's own total; the municipalities add up to it within rounding and noise)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One year, 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py; economy_series.py writes the series (`python economy_series.py --ecn`). The build downloads the Bureau's file for table IA2200BASIC01 and takes the row 'Total for all sectors' (NAICS 00) of each municipio and of Puerto Rico; it stops if it does not find all 79. Dollar figures are in thousands in the file and are published in dollars. The Bureau's noise flag for each figure is kept in economy_series.json, extras.ecn_noise.",
+  "sources": [
+   "econ_census_2022"
+  ],
+  "source_detail": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01 (Geographic Area Statistics: Summary Statistics for Puerto Rico), row 'Total for all sectors', read 2026-12-09.",
+  "how_to_read": "Businesses in Puerto Rico reported $247.0 billion in sales, shipments or revenue in 2022. San Juan had $51.2 billion. Barceloneta ($31.9 billion), Guaynabo ($22.0 billion) and Juncos ($20.7 billion) come next: a few large factories ship goods worth far more than the towns' size suggests. Maunabo had $33 million.",
+  "caveats": [
+   "Sales or shipments are money taken in, not profit or value added. A factory's shipments count where the factory is, even when the product and the profit leave the island.",
+   "Only businesses with paid employees, in the sectors the Economic Census covers. Farms, government, and the self-employed with no employees are not counted.",
+   "The Census Bureau adds statistical noise to the dollar and employee figures so no single business can be worked out. For most municipios it is under 2%; the flags are kept with the data.",
+   "Counted where the establishment is, not where its owner or workers live.",
+   "One year, 2022. The census is taken every five years; earlier censuses are not in the observatory, so this cannot show change.",
+   "Dollars of 2022."
+  ],
+  "see_also": [
+   "economy.ecn_establishments",
+   "economy.ecn_employees",
+   "economy.ecn_payroll",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ecn_receipts"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census): shade municipalities by this value",
+     "href": "index.html#e=ecn_receipts.f.value.blue.q.1.1.0.85.0&ey=2022"
+    }
+   ]
+  },
+  "example": "Economic Census 2022: Puerto Rico $246,967,339,000; San Juan $51,200,500,000; Barceloneta $31,858,852,000.",
+  "ask": {
+   "en": [
+    "business sales",
+    "business revenue",
+    "value of shipments",
+    "sales by municipality"
+   ],
+   "es": [
+    "ventas de negocios",
+    "ingresos de negocios",
+    "valor de envios",
+    "ventas por municipio"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ecn_employees",
+  "name": "Employees of businesses (Economic Census 2022)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census 2022",
+  "kind": "variable",
+  "plain": "How many people worked for the businesses located in each municipality in March 2022.",
+  "definition": "Paid employees of the establishments, all sectors the Economic Census covers, in the pay period that includes March 12, 2022, by the municipio where the establishment is (where people work, not where they live). Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.",
+  "unit": "employees in March 2022",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the Bureau's own total; the municipalities add up to it within rounding and noise)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One year, 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py; economy_series.py writes the series (`python economy_series.py --ecn`). The build downloads the Bureau's file for table IA2200BASIC01 and takes the row 'Total for all sectors' (NAICS 00) of each municipio and of Puerto Rico; it stops if it does not find all 79. Dollar figures are in thousands in the file and are published in dollars. The Bureau's noise flag for each figure is kept in economy_series.json, extras.ecn_noise.",
+  "sources": [
+   "econ_census_2022"
+  ],
+  "source_detail": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01 (Geographic Area Statistics: Summary Statistics for Puerto Rico), row 'Total for all sectors', read 2026-12-09.",
+  "how_to_read": "Businesses in Puerto Rico had 707,566 employees in March 2022. San Juan had 182,562, about one in four; Guaynabo 51,356, Bayamón 42,164 and Caguas 39,743. Culebra had 311. People are counted where they work, so a municipality with many jobs can have few working residents, and the reverse.",
+  "caveats": [
+   "Only businesses with paid employees, in the sectors the Economic Census covers. Farms, government, and the self-employed with no employees are not counted.",
+   "The Census Bureau adds statistical noise to the dollar and employee figures so no single business can be worked out. For most municipios it is under 2%; the flags are kept with the data.",
+   "Counted where the establishment is, not where its owner or workers live.",
+   "One year, 2022. The census is taken every five years; earlier censuses are not in the observatory, so this cannot show change."
+  ],
+  "see_also": [
+   "economy.ecn_establishments",
+   "economy.ecn_receipts",
+   "economy.ecn_payroll",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ecn_employees"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census): shade municipalities by this value",
+     "href": "index.html#e=ecn_employees.f.value.blue.q.1.1.0.85.0&ey=2022"
+    }
+   ]
+  },
+  "example": "Economic Census 2022: Puerto Rico 707,566; San Juan 182,562; Guaynabo 51,356; Culebra 311.",
+  "ask": {
+   "en": [
+    "employees of businesses",
+    "jobs in the economic census",
+    "private employment by municipality"
+   ],
+   "es": [
+    "empleados de negocios",
+    "empleos en el censo economico",
+    "empleo privado por municipio"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.ecn_payroll",
+  "name": "Annual payroll of businesses (Economic Census 2022)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census 2022",
+  "kind": "variable",
+  "plain": "How much the businesses located in each municipality paid their employees in 2022.",
+  "definition": "Annual payroll in 2022 of the establishments with paid employees, all sectors the Economic Census covers, by the municipio where the establishment is: wages, salaries, bonuses and paid leave before deductions. Businesses with paid employees in the sectors the Economic Census covers; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars in 2022",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico (the Bureau's own total; the municipalities add up to it within rounding and noise)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "One year, 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py; economy_series.py writes the series (`python economy_series.py --ecn`). The build downloads the Bureau's file for table IA2200BASIC01 and takes the row 'Total for all sectors' (NAICS 00) of each municipio and of Puerto Rico; it stops if it does not find all 79. Dollar figures are in thousands in the file and are published in dollars. The Bureau's noise flag for each figure is kept in economy_series.json, extras.ecn_noise.",
+  "sources": [
+   "econ_census_2022"
+  ],
+  "source_detail": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01 (Geographic Area Statistics: Summary Statistics for Puerto Rico), row 'Total for all sectors', read 2026-12-09.",
+  "how_to_read": "Businesses in Puerto Rico paid $21.4 billion in payroll in 2022, about $30,300 for each employee. San Juan had $6.76 billion, Guaynabo $1.94 billion, Caguas $1.16 billion and Bayamón $1.13 billion. Culebra had $6.0 million. Divide by employees to compare pay between municipalities.",
+  "caveats": [
+   "Only businesses with paid employees, in the sectors the Economic Census covers. Farms, government, and the self-employed with no employees are not counted.",
+   "The Census Bureau adds statistical noise to the dollar and employee figures so no single business can be worked out. For most municipios it is under 2%; the flags are kept with the data.",
+   "Counted where the establishment is, not where its owner or workers live.",
+   "One year, 2022. The census is taken every five years; earlier censuses are not in the observatory, so this cannot show change.",
+   "Dollars of 2022."
+  ],
+  "see_also": [
+   "economy.ecn_establishments",
+   "economy.ecn_receipts",
+   "economy.ecn_employees",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ecn_payroll"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census): shade municipalities by this value",
+     "href": "index.html#e=ecn_payroll.f.value.blue.q.1.1.0.85.0&ey=2022"
+    }
+   ]
+  },
+  "example": "Economic Census 2022: Puerto Rico $21,446,881,000; San Juan $6,757,743,000; Guaynabo $1,938,123,000.",
+  "ask": {
+   "en": [
+    "business payroll",
+    "annual payroll",
+    "wages paid by businesses"
+   ],
+   "es": [
+    "nomina de negocios",
+    "nomina anual",
+    "salarios pagados por negocios"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]

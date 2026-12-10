@@ -15,7 +15,7 @@
   "definition": "birds_hex.geojson: one hexagon of the observatory's 1 km² grid for each cell whose eBird records of 2021 to 2025 come from at least three different eBird locations (2,576 of the 5,249 cells with a record). Each has id (the cell, q,r), sp (the species reported there, named to species; the species the Endangered Species Act lists in Puerto Rico are never counted), cl (the checklists that reported a bird there) and sites (how many eBird locations, as a class: 3-4, 5-9 or 10+). The drawn hexagons hold 94,375 of the 103,448 checklists (91.2%).",
   "geography": "Hexagons of 1 km² over the island, Vieques and Culebra",
   "coverage": {
-   "timeline": "window",
+   "timeline": "five-year window",
    "first": 2021,
    "last": 2025,
    "frequency": "Once a year, when a new eBird edition reaches GBIF (refresh unit birds)"

@@ -15994,5 +15994,58 @@
   "case_sensitive": true,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "endorsed-lodging",
+  "term": "Endorsed lodging",
+  "term_es": "Hospedería endosada",
+  "plain": "A hotel, guest house, parador or other place to stay that the Puerto Rico Tourism Company lists as endorsed in its room inventory, with its number of rooms. Lodging without the endorsement is not in that inventory.",
+  "plain_es": "Un hotel, casa de huéspedes, parador u otra hospedería que la Compañía de Turismo de Puerto Rico lista como endosada en su inventario de habitaciones, con su número de habitaciones. Las hospederías sin el endoso no están en ese inventario.",
+  "source": {
+   "name": "Puerto Rico Tourism Company, room inventory of endorsed lodging",
+   "url": "https://tourism.pr.gov/wp-content/uploads/2025/05/room-inventory.pdf",
+   "name_es": "Compañía de Turismo de Puerto Rico, inventario de habitaciones de hospederías endosadas",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "endorsed lodging",
+    "endorsed lodgings"
+   ],
+   "es": [
+    "hospedería endosada",
+    "hospederías endosadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "tourism-supply",
+  "term": "Tourism supply",
+  "term_es": "Oferta turística",
+  "plain": "What a place offers a visitor: its attractions, places to eat and drink, places to stay and visitor services. The observatory measures it by counting the tourism places listed in Overture Maps; it is a count of listings, not of visitors or sales.",
+  "plain_es": "Lo que un lugar ofrece a un visitante: sus atracciones, lugares para comer y beber, hospederías y servicios para visitantes. El observatorio la mide contando los lugares turísticos que aparecen en Overture Maps; es un conteo de listados, no de visitantes ni de ventas.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Which places the observatory counts (confidence 0.50 or higher, no places of worship)",
+   "url": "https://observatory.foundationpr.org/dictionary.html#places.counting_basis",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Qué lugares cuenta el observatorio (confianza de 0.50 o más, sin lugares de culto)",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "tourism supply"
+   ],
+   "es": [
+    "oferta turística"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "places.counting_basis"
+  ]
  }
 ]
