@@ -327,12 +327,12 @@ Plan: `docs/proposal-2026-10.md`, section G (J row 14). This file covers how the
 The parser in `site/js/chat.js` (`chConcepts`) tries four things in this order:
 
 1. **Census labels.** The full labels of the survey (ACS) datasets, as before.
-2. **"ask" phrases of two words or more.** These come from the dictionary entries, for example "bridges in poor condition" or "distancia a un centro de salud". They match whole, in order, and each word may be plural. They come before the rules because each phrase is the dataset's own name for itself: the rule for "poor" (poverty) must not take a word of "bridges in poor condition".
+2. **"ask" phrases of two words or more.** These come from the dictionary entries, for example "bridges in poor condition" or "distancia a un centro de salud". They match whole, in order, and each word may be singular or plural ("fincas de plátano" is "fincas de plátanos"; before 2026-12-10 only a plural was added). They come before the rules because each phrase is the dataset's own name for itself: the rule for "poor" (poverty) must not take a word of "bridges in poor condition". The other items of a list that shares the phrase's head noun come with it ("fincas de café y plátanos"; see "Lists of one kind of thing" below).
 3. **The rules** (`CONCEPTS`, 90 hand-written patterns), as before.
 4. **The generated lexicon.** It is used only for what the steps above left. It holds every dataset's label in English, its label in the page's Spanish (`T`), the part of each label before a comma or a parenthesis, and every `ask` phrase.
    - **Matching:** a lexicon phrase matches when all its words appear in the question in any order. A word matches itself or its plural: "puente" and "puentes" match; "médicos" does not match "medicare".
    - **When no rule named a dataset:** names of two words or more and `ask` phrases of any length count.
-   - **Beside a rule's dataset:** only `ask` phrases of two words or more count. "Students" alone is a group in "rent of students with children", not the school enrollment.
+   - **Beside a rule's dataset:** only `ask` phrases of two words or more count. "Students" alone is a group in "rent of students with children", not the school enrollment. Since 2026-12-10 a one-word phrase also counts when the question lists it with a dataset of the same group ("coffee farms and plantains", "café y plátanos"; see "Lists of one kind of thing" below).
    - **Limits:** each word is used once, and at most two datasets are found this way.
 
 A dataset added to the engine is therefore askable by its name the day it is registered. An `ask` list in its dictionary entry adds the words people use for it.
@@ -352,9 +352,32 @@ A dataset added to the engine is therefore askable by its name the day it is reg
 - **Composite builder** (`compose`). Two datasets or more and the word "index", "índice", "composite" or "compuesto" open the workbench's composite builder with those inputs. The chat does not choose the directions or the weights: each input opens with no direction, and the builder's button stays off until the person sets one for each. Example: "índice compuesto de pobreza y desempleo".
 - **Fields of the registry** (in `unknown`). When no dataset matches but the question names a field of the registry (its name in either language, such as "medio ambiente", "health" or "public money"), the chat says how many datasets the field holds and names six of them, or says that it holds none yet. The field's example questions follow. The question also goes to the wishlist, as before.
 
+### Lists of one kind of thing (2026-12-10)
+
+Decision 132, step 2 made the chat shade both datasets of a pair, so "coffee farms and plantain farms" opens the two-dataset grid. The same question in Spanish did not find both datasets:
+
+- "café y plátanos" and "café y plátano" showed the restaurant and bar jobs. The rule for restaurants reads "café" (a coffee shop), and "plátanos", a one-word `ask` phrase, was not read beside a rule's dataset.
+- "fincas de café y plátanos" and "muéstrame las fincas de café y las de plátano" showed only the coffee farms. "fincas de café" is an `ask` phrase, but "plátanos" alone was not read beside it.
+- In English, "coffee and plantain farms" showed only the plantain farms, for the same reason.
+
+Three general rules in `chConcepts` (`site/js/chat.js`) now read these questions:
+
+1. **A list shares its head noun** (`chListHead`). After a dataset's name or `ask` phrase is found whole, each item of a list that follows it (Spanish, head first) or comes before it (English, head last) takes the dataset whose name or `ask` phrase is that head with the item: "fincas de café y plátanos" is "fincas de café y fincas de plátanos"; "las fincas de café y las de plátano", "fincas de café y de plátanos", "Fincas que vendieron café y plátanos" (the dataset's Spanish name), "fincas de café, plátanos y guineos", "coffee, banana and plantain farms", "fincas pequeñas y grandes". An item is the rest of the other name, whole, after a comma or "y", "e", "o", "and", "or" (an article and "de" may follow). Only a dataset of the same group of the Economy tab counts (the same kind of thing). This runs before the rules, so "café" in "fincas de plátano y café" is the coffee farms.
+2. **A one-word `ask` phrase in a list of its own group.** Beside a rule's dataset, a one-word phrase now counts when the question lists it with a dataset of the same group: "coffee farms and plantains", "café, guineos y plátanos". Beside a dataset of another group it is still not read, as before ("pobreza y plátanos" shows poverty), because the phrase may be a word of a longer phrase ("hipoteca" in "propietarios con hipoteca y mujeres").
+3. **A word that a rule reads one way and a dictionary entry another.** "café" is a coffee shop for the rules and the coffee farms for its dictionary entry. In a list with a dataset of the entry's group it is the entry's: "café y plátanos", "plátanos y café". Alone or with anything else it stays the rule's: "café", "cafés y restaurantes" and "restaurantes y cafés" show the restaurant and bar jobs.
+
+Each word of an `ask` phrase may also be singular now (`chWordRe`): "fincas de plátano" is the phrase "fincas de plátanos".
+
+**Tests.** A case in `tests/ask_review.test.js` ("a list of one kind of thing shares its head noun…"), 22 questions: the four Spanish questions above, the same lists in other words and in English, lists of three, and what stays (café alone, cafés with restaurants, "propietarios con hipoteca y mujeres").
+
+**Measured** (against main f360d5a, which already had decision 132, step 2):
+
+- Development set (`tests/ask_dev.json`): before the four new cases ("café y plátanos", "fincas de café y plátanos", "muéstrame las fincas de café y las de plátano", "coffee and plantain farms"), 99.0% (383/387) on main and on this branch; with them, 391 cases, main 98.0% (383/391) and this branch 99.0% (387/391). Check set (`tests/ask_check.json`, 81): 98.8% (80/81) on both. The five failures are the same on main and older than this change; the data moved under their expectations: "¿dónde hay más hoyos en las carreteras?" (main roads with rough pavement now answer), "internet speed in Caguas" (broadband coverage now answers, unlabeled), "marejada ciclónica" (the residents flooded by storm surge now answer), "Número de paradas de transporte colectivo en San Juan" (the count is now 1,173, the case expects 1,186) and, in the check set, "mortalidad infantil" (the deaths by cause now answer).
+- Replay: 8,748 answers by main's chat and this branch's, over the same datasets: the 4,141 question-like strings of main's 72 test files (`tests/*.test.js`, a wider list than `tests/chat_answer_replay.js` reads), each in Spanish and in English, the 375 questions of the development set and the 77 of the check set on the 2D map, and seven questions of this report. 10 answers changed, all on purpose: the four Spanish questions above and "coffee and plantain farms", in each language, now show both farm datasets. "restaurantes y cafés" and "pobreza y plátanos" did not change.
+
 ### Not done
 
-- **Words a rule already claims.** A one-word `ask` phrase cannot take a word from a rule. In English, "hospitals" and "number of hospitals" still find the health-care jobs, as the rules always did; in Spanish, "hospitales" (which no rule claims) finds the Medicare-certified hospitals. An English phrase that a rule does not take first ("hospitals by municipality" fails too, because the rule takes "hospitals") would need a change to the rule.
+- **Words a rule already claims.** A one-word `ask` phrase cannot take a word from a rule, except in a list of its own group ("café y plátanos", below). In English, "hospitals" and "number of hospitals" still find the health-care jobs, as the rules always did; in Spanish, "hospitales" (which no rule claims) finds the Medicare-certified hospitals. An English phrase that a rule does not take first ("hospitals by municipality" fails too, because the rule takes "hospitals") would need a change to the rule.
 - **Optional, unbuilt:** the model-assisted chat (plan G) still needs a hosted proxy that FPR decides on.
 
 ## Ask and the topics (navigation plan, 2026-11; HANDOFF decision 81 (h))

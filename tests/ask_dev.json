@@ -432,6 +432,10 @@
     { "q": "take the bus to work", "lang": "en", "cat": ["vague"], "need": [["commute_transit_pct"]], "not": ["qcew_jobs"] },
     { "q": "commute by public transportation in Bayamón", "lang": "en", "cat": ["place"], "need": [["commute_transit_pct"]], "place": "Bayamón", "not": ["qcew_jobs"] },
     { "q": "trasporte colectivo al trabajo", "lang": "es", "cat": ["typo"], "need": [["commute_transit_pct"]], "not": ["qcew_jobs"] },
-    { "q": "transporte colectvo al trabajo", "lang": "es", "cat": ["typo"], "need": [["commute_transit_pct"]], "not": ["qcew_jobs"] }
+    { "q": "transporte colectvo al trabajo", "lang": "es", "cat": ["typo"], "need": [["commute_transit_pct"]], "not": ["qcew_jobs"] },
+    { "q": "café y plátanos", "lang": "es", "cat": ["multi"], "need": [["ag_coffee_farms"], ["ag_plantain_farms"]], "not": ["food_service_jobs"] },
+    { "q": "fincas de café y plátanos", "lang": "es", "cat": ["multi"], "need": [["ag_coffee_farms"], ["ag_plantain_farms"]] },
+    { "q": "muéstrame las fincas de café y las de plátano", "lang": "es", "cat": ["multi"], "need": [["ag_coffee_farms"], ["ag_plantain_farms"]] },
+    { "q": "coffee and plantain farms", "lang": "en", "cat": ["multi"], "need": [["ag_coffee_farms"], ["ag_plantain_farms"]] }
   ]
 }
