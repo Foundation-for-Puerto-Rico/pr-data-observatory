@@ -1850,7 +1850,14 @@
   "urban_crdc": "urban_crdc",
   "urban_edfacts": "urban_edfacts",
   "cms_nppes": "cms_nppes",
-  "drna_anp": "drna_anp"
+  "drna_anp": "drna_anp",
+  "crim": "crim_tipos",
+  "fomb_crim": "fomb_crim_plan",
+  "ases": "ases_beneficiarios",
+  "ocpr": "ocpr_informes",
+  "ecn": "econ_census_2022",
+  "ocprstat": "ocpr_estadisticas",
+  "crece": "dde_perfil_escolar"
  },
  "urban_ccd": {
   "id": "urban_ccd",
@@ -4707,6 +4714,223 @@
   "verified": {
    "date": "2026-12-09",
    "status": "link-works-licence-stated"
+  }
+ },
+ "crim_tipos": {
+  "id": "crim_tipos",
+  "kind": "data",
+  "name": "Centro de Recaudación de Ingresos Municipales (CRIM) — Tipos contributivos sobre la propiedad mueble e inmueble (property tax rates by municipio)",
+  "publisher": "Centro de Recaudación de Ingresos Municipales (CRIM)",
+  "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/details.html",
+  "more_links": [
+   {
+    "label": "Fiscal year 2026-27 table (scanned PDF)",
+    "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/365.pdf"
+   },
+   {
+    "label": "The CRIM portal's terms and conditions",
+    "url": "https://portal.crim360.com/crimpr/CMS/18.html"
+   }
+  ],
+  "licence": "No open license. The CRIM portal's terms say its contents are 'Copyright 2020 by CRIM y/o sus proveedores' and are offered as is; the tables themselves state no reuse terms. The rates are public acts: each municipal legislature sets them and the CRIM certifies the list",
+  "licence_class": "unstated",
+  "short": {
+   "en": "CRIM property tax rates",
+   "es": "tipos contributivos del CRIM"
+  },
+  "licence_url": "https://portal.crim360.com/crimpr/CMS/18.html",
+  "credit": "Source: Centro de Recaudación de Ingresos Municipales (CRIM), Tipos contributivos sobre la propiedad mueble e inmueble, fiscal years 2017-18 to 2026-27; transcribed by Foundation for Puerto Rico",
+  "access": "One PDF per fiscal year on the CRIM's documents page (1993-94 to 2026-27), no key. Every file is a scan with no text layer, so the build cannot read them. FPR transcribed fiscal years 2017-18 to 2026-27 once (crim_tax_rates.csv, 780 rows, each with the address of its PDF) and the build checks every row against the table's own sums. The years before 2017-18 are on the same page and are not transcribed.",
+  "cadence": "Yearly: the CRIM certifies the table in March for the fiscal year that starts in July. A new year means adding its 78 rows to crim_tax_rates.csv and running `python economy_series.py --ptax`.",
+  "used_for": "Property tax rates by municipio and fiscal year (economy_series.json, keys ptax_real_rate, ptax_personal_rate, ptax_real_cae).",
+  "terms_note": "The portal's terms reserve copyright in the site's contents and forbid overloading the site; they do not speak of the certified rate tables. The observatory publishes the rates (facts set by municipal ordinance) with credit to the CRIM, not the scanned pages. An open license review asks FPR to confirm this reading with the CRIM. This is a different CRIM product from the Catastro Digital map services, whose license forbids download and redistribution (CATASTRO_ASSESSMENT_2026-10-01.md): nothing is taken from those. No parcel, owner or taxpayer data is read.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
+ },
+ "fomb_crim_plan": {
+  "id": "fomb_crim_plan",
+  "kind": "data",
+  "name": "Financial Oversight and Management Board for Puerto Rico — CRIM fiscal plan as certified on 20 May 2022 (appendices 6, 9 and 10)",
+  "publisher": "Financial Oversight and Management Board for Puerto Rico, with figures from the Centro de Recaudación de Ingresos Municipales (CRIM); published on the document site of the Puerto Rico Fiscal Agency and Financial Advisory Authority (AAFAF)",
+  "url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+  "licence": "No license stated. The plan opens with a disclaimer: the Oversight Board makes no representation or warranty about the information, which it obtained from the CRIM and the Commonwealth, and the document is not an audit",
+  "licence_class": "unstated",
+  "short": {
+   "en": "CRIM fiscal plan (Oversight Board, 2022)",
+   "es": "plan fiscal del CRIM (Junta de Supervisión, 2022)"
+  },
+  "licence_url": "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf",
+  "credit": "Source: Financial Oversight and Management Board for Puerto Rico, 2022 Fiscal Plan for the Municipal Revenue Collection Center (CRIM), certified 20 May 2022, appendices 6, 9 and 10 (figures from the CRIM)",
+  "access": "One PDF, no key. The three appendices are tables of 78 municipios and a Puerto Rico row. The build reads them by word position with pdftotext -bbox (Poppler), because the plain text of those pages runs the columns together, and checks that the 78 rows add up to the Total row and that each row's taxable value is its total less exemptions and exonerations.",
+  "cadence": "One document, not a yearly series. Later certified CRIM fiscal plans may carry newer tables; none has been checked. `python economy_series.py --ptax --refresh` downloads it again.",
+  "used_for": "Real properties on the tax roll, assessed and taxable value, fiscal 2021 billing and collections, the current-year collection rate for fiscal 2016 to 2021, and the taxable value of personal property, by municipio (economy_series.json, keys ptax_real_parcels, ptax_real_value, ptax_real_taxable_value, ptax_personal_taxable_value, ptax_real_billed, ptax_real_collected, ptax_real_collection_rate).",
+  "terms_note": "The plan states no reuse terms and disclaims any warranty about its figures; it is not an audit. Totals by municipio only: the plan names no property, owner or taxpayer. The plan titles appendix 6 'FY2020', while its text gives the same island totals of exemptions and exonerations as 'as of December 2021 (FY2022)'; the observatory files the values under 2020, as the table is titled, and says so.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
+ },
+ "ases_beneficiarios": {
+  "id": "ases_beneficiarios",
+  "kind": "data",
+  "name": "Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio (monthly enrollment in the government health plan)",
+  "publisher": "Administración de Seguros de Salud de Puerto Rico (ASES); listed by the Instituto de Estadísticas de Puerto Rico",
+  "url": "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios",
+  "more_links": [
+   {
+    "label": "December 2025 report (Excel)",
+    "url": "https://cdn.prod.website-files.com/68f911f0119e84487100c03a/697371272d19741af9dd3433_ASES-beneficiarios-2025-12.xlsx"
+   },
+   {
+    "label": "ASES, the health insurance administration",
+    "url": "https://www.asespr.org/"
+   }
+  ],
+  "licence": "No license stated. The Instituto de Estadísticas page that lists the files carries '© 2025 Instituto de Estadísticas de Puerto Rico. Todos los derechos reservados'; the ASES files state no reuse terms. Official counts of a Government of Puerto Rico agency",
+  "licence_class": "unstated",
+  "short": {
+   "en": "ASES enrollment in Plan Vital and Platino",
+   "es": "beneficiarios del Plan Vital y Platino de ASES"
+  },
+  "licence_url": "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios",
+  "credit": "Source: Administración de Seguros de Salud de Puerto Rico (ASES), Beneficiarios Plan Vital y Platino por región y municipio, December 2019 to December 2025; listed by the Instituto de Estadísticas de Puerto Rico",
+  "access": "One Excel file a month since September 2019 on the Instituto de Estadísticas product page (86 files on 2026-12-09), no key, no login. The list is paged. The layout changes from month to month, so the build finds the municipio rows wherever they are and uses a file only when its 78 municipios add up to the file's own total: 81 of the 86 files pass. The five that do not (February, April, May and June 2023, May 2025) are left out; none is a December report.",
+  "cadence": "Monthly, posted one to two months after the month ends. The observatory's yearly series use the December report, so a new year arrives early in the next one: `python economy_series.py --vital --refresh`.",
+  "used_for": "People enrolled in Plan Vital and in Medicare Platino by municipio, December of each year (economy_series.json, keys vital_platino_enrolled, vital_enrolled, platino_enrolled).",
+  "terms_note": "Neither the files nor the page state reuse terms; the page footer reserves all rights for the Instituto's site. The files hold counts by municipio and sex only: no person, no name. The observatory publishes the municipio totals with credit to ASES, not the files. An open license review asks FPR to confirm with the Instituto de Estadísticas or ASES that republishing the counts is acceptable.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
+  }
+ },
+ "ocpr_informes": {
+  "id": "ocpr_informes",
+  "kind": "data",
+  "name": "Oficina del Contralor de Puerto Rico — Informes de auditoría (list of published audit reports)",
+  "publisher": "Oficina del Contralor de Puerto Rico",
+  "url": "https://iapconsulta.ocpr.gov.pr/",
+  "more_links": [
+   {
+    "label": "The Comptroller's legal notice (Aviso legal)",
+    "url": "https://www.ocpr.pr.gov/aviso-legal"
+   }
+  ],
+  "licence": "Public information: the Comptroller's legal notice says the information on its pages 'puede ser libremente divulgada, impresa o fotocopiada' and asks users to say that it comes from the Oficina del Contralor de Puerto Rico",
+  "licence_class": "open-with-conditions",
+  "short": {
+   "en": "Puerto Rico Comptroller audit report list",
+   "es": "lista de informes de auditoría del Contralor de Puerto Rico"
+  },
+  "licence_url": "https://www.ocpr.pr.gov/aviso-legal",
+  "credit": "Source: Oficina del Contralor de Puerto Rico, list of published audit reports, branch Municipio, read 2026-12-09; counted by Foundation for Puerto Rico",
+  "access": "The search page reads its list from a request that gives ten rows at a time, no key, no login. The build asks for the municipal branch only (about 142 requests, with a pause between them), keeps the report number, entity, type and publication date, and stops if it received fewer rows than the list reports. On 2026-12-09 the list held 4,147 reports, 1,405 of them distinct reports of the municipal branch.",
+  "cadence": "The Comptroller adds reports as they are published. The observatory counts full calendar years: rerun early each year with `python economy_series.py --audits --refresh`.",
+  "used_for": "Audit reports published on each municipio government by year (economy_series.json, key ocpr_audit_reports).",
+  "terms_note": "Only the list is read, never the reports themselves: no finding, no amount and no name of an official is taken or published. A report is an audit, not a finding of wrongdoing, and the observatory says so wherever the count is shown. The Comptroller's notice asks for credit, which the credit line gives.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "econ_census_2022": {
+  "id": "econ_census_2022",
+  "kind": "data",
+  "name": "U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01)",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/economic-census/year/2022/economic-census-2022/data/island-areas.html",
+  "more_links": [
+   {
+    "label": "The table on data.census.gov (with its notes)",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01"
+   },
+   {
+    "label": "The file the build reads",
+    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector00/IA2200BASIC01.zip"
+   }
+  ],
+  "licence": "Public domain (U.S. Government work)",
+  "licence_class": "open",
+  "short": {
+   "en": "2022 Economic Census of Island Areas",
+   "es": "Censo Económico de las Áreas Insulares de 2022"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.9 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and stops if it does not find all 79. The Census API serves the same table but needs a key and is not used.",
+  "cadence": "Every five years, for years ending in 2 and 7. The next census is for 2027.",
+  "used_for": "Establishments with employees, their sales, employees and payroll by municipio in 2022 (economy_series.json, keys ecn_establishments, ecn_receipts, ecn_employees, ecn_payroll).",
+  "terms_note": "The Bureau protects single businesses by adding statistical noise to the dollar and employee figures, and flags how much (G under 2%, H 2% to under 5%, J 5% or more). The observatory publishes the figures as the Bureau does and keeps the flags (economy_series.json, extras.ecn_noise). Nothing identifies a business.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "ocpr_estadisticas": {
+  "id": "ocpr_estadisticas",
+  "kind": "data",
+  "name": "Oficina del Contralor de Puerto Rico — Estadísticas Municipales (workbook Banco Central Municipios)",
+  "publisher": "Oficina del Contralor de Puerto Rico",
+  "url": "https://www.ocpr.pr.gov/prensa/estadisticas-municipales",
+  "more_links": [
+   {
+    "label": "The workbook the build reads",
+    "url": "https://docs.ocpr.pr.gov/portal/Estadisticas_Municipales/Banco-Central-Municipios-1.xls"
+   },
+   {
+    "label": "The Comptroller's definitions (August 2023)",
+    "url": "https://docs.ocpr.pr.gov/portal/Estadisticas_Municipales/Definiciones-de-Indicadores-Municipios-Rev.-Ago-23.pdf"
+   },
+   {
+    "label": "The Comptroller's legal notice (Aviso legal)",
+    "url": "https://www.ocpr.pr.gov/aviso-legal"
+   }
+  ],
+  "licence": "Public information: the Comptroller's legal notice says the information on its pages 'puede ser libremente divulgada, impresa o fotocopiada' and asks users to say that it comes from the Oficina del Contralor de Puerto Rico",
+  "licence_class": "open-with-conditions",
+  "short": {
+   "en": "Puerto Rico Comptroller municipal statistics",
+   "es": "estadísticas municipales del Contralor de Puerto Rico"
+  },
+  "licence_url": "https://www.ocpr.pr.gov/aviso-legal",
+  "credit": "Source: Oficina del Contralor de Puerto Rico, Estadísticas Municipales, workbook Banco Central Municipios, read 2026-12-09",
+  "access": "One Excel workbook of nine sheets, no key, no login (0.9 MB). The build reads two sheets, 'Gob Municipal' and 'Recursos humanos'. It finds each block of fiscal years by its heading, stops if a heading or one of the 78 municipios is missing, and checks the sheet's own arithmetic (the three budgeted incomes add up to the approved budget).",
+  "cadence": "The Comptroller says it publishes the indicators on the last Friday of August. The workbook's sheets say they were updated in February 2024 (finances) and July 2023 (staff); the file on the server is dated 24 August 2026.",
+  "used_for": "Municipal budgets (total income, patentes, property tax), the year's and the accumulated surplus or deficit from audited statements, and municipal employees, by fiscal year (economy_series.json, keys muni_budget_income, muni_budget_patentes, muni_budget_property_tax, muni_year_result, muni_accumulated_result, muni_employees).",
+  "terms_note": "The Comptroller's page warns that the statistics are the data each government entity and municipio certified as complete and correct, which the Comptroller may examine in its audits. The observatory says so wherever the figures are shown. The sheet with the mayor's monthly salary is not read. Two columns are read only to check the sheet and are not published: 'Gastos Corrientes' (it equals the budget less the payroll, not what its definition says) and 'Nómina' (it differs from the Comptroller's own sheets for each municipio).",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
+ },
+ "dde_perfil_escolar": {
+  "id": "dde_perfil_escolar",
+  "kind": "data",
+  "name": "Departamento de Educación de Puerto Rico — Perfil Escolar, Pruebas estandarizadas (CRECE)",
+  "publisher": "Departamento de Educación de Puerto Rico",
+  "url": "https://perfilescolar.dde.pr/",
+  "more_links": [
+   {
+    "label": "The Department's report of CRECE results 2025-2026, island and regions (Instituto de Estadísticas)",
+    "url": "https://www.estadisticas.pr.gov/productos/progreso-academico-sostenido-resultados-crece-2025-2026"
+   }
+  ],
+  "licence": "No license stated. The school profile site carries no terms of use; official results of a Government of Puerto Rico agency",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Puerto Rico Department of Education school profile (CRECE)",
+   "es": "Perfil Escolar del Departamento de Educación de Puerto Rico (CRECE)"
+  },
+  "licence_url": "https://perfilescolar.dde.pr/",
+  "credit": "Source: Departamento de Educación de Puerto Rico, Perfil Escolar, Pruebas estandarizadas (CRECE), school year 2024-25, read 2026-12-09",
+  "access": "The page 'Pruebas estandarizadas' draws its map and charts from requests that need no key and no login. The build makes eight (four subjects: the municipios, and the island's students by level), with a pause between them. It takes a year only when the island's rows carry the four CRECE levels, and stops unless it finds all 78 municipios.",
+  "cadence": "One school year at a time. On 2026-12-09 the site held CRECE for 2024-25 only; the Department's report gives 2025-26 for the island and regions.",
+  "used_for": "Share of public school students proficient or above on CRECE by municipio, in Spanish, math, English and science (economy_series.json, keys crece_spanish_pct, crece_math_pct, crece_english_pct, crece_science_pct).",
+  "terms_note": "The school profile site states no reuse terms. The observatory reads only the share for all students by municipio and subject, publishes it with credit to the Department of Education, and holds no figure about a student or a school. An open license review asks FPR to confirm with the Department that republishing the shares is acceptable. The site also gives shares by municipio for small groups of students (in foster care, homeless, children of military parents); those are not read.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-unclear"
   }
  }
 }

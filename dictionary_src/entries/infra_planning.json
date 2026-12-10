@@ -1833,7 +1833,7 @@
       "datasets": "Number of rows in the file's variable list. In the file of 2026-10-05: economy_series.json 70, housing_series.json 46.",
       "years": "[first, last] of the file's years. In the file of 2026-10-05: economy_series.json [2001, 2025], housing_series.json [2003, 2025].",
       "built": "Date stored in the file. In the file of 2026-10-05: dictionary.json 2026-10-05, economy_series.json 2026-10-04, housing_series.json 2026-10-03, operators.json 2026-10-02.",
-      "items": "Number of rows in the file's item or entry list. On 2026-10-19: gazetteer.json 48,450, wanted.json 180 (2026-12-09).",
+      "items": "Number of rows in the file's item or entry list. On 2026-10-19: gazetteer.json 48,450, wanted.json 196 (2026-12-09).",
       "gzip_bytes": "Size compressed with gzip at level 6, about what a browser downloads (docs/performance.md).",
       "loaded_by": "The pages that fetch the file without a click, as [{route, when}] with when 'first' or 'later'; an empty list when the file loads only on use.",
       "kind": "data (counted), documentation (the files whose primary domain is system.docs: the dictionary, the catalog, meta.json, wanted.json) or index (gazetteer.json).",
@@ -2188,7 +2188,7 @@
     "kind": "table",
     "plain": "A list of datasets that could be added to the observatory, with the source, the license as understood so far, and what still has to be confirmed for each. The Ask the observatory chat reads it to answer 'What data is missing?'.",
     "definition": "wanted.json holds the date of its last edit, a note, a note about the older 'theme' field, the list of five statuses and one row (item) for each dataset that could be added or that was found unavailable. A row says what has been checked and what has not.",
-    "unit": "Text (180 rows in the file of 2026-12-09)",
+    "unit": "Text (196 rows in the file of 2026-12-09)",
     "value_type": "text",
     "geography": "Whole observatory (not geographic)",
     "coverage": {
@@ -2220,7 +2220,7 @@
       "note": "Text saying that source, license, coverage and terms are confirmed before a dataset is added, that every row has a domain from the domain registry, and that status moves from candidate to checked, building, live or blocked.",
       "domain_note": "Text saying that 'theme' is the older grouping that the chat still reads and that it will be replaced by 'domain'.",
       "statuses": "The five status codes: candidate, checked, building, live, blocked.",
-      "items": "One row for each dataset: 180 rows in the file of 2026-12-09."
+      "items": "One row for each dataset: 196 rows in the file of 2026-12-09."
     },
     "where": {
       "files": [
@@ -2305,7 +2305,7 @@
     "group": "Data inventory and wish list",
     "kind": "category",
     "value_type": "code",
-    "plain": "Every candidate dataset has a status. On 2026-12-09, 22 rows are 'candidate', 46 'checked', 39 'blocked', 72 'live' and 1 'building'.",
+    "plain": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 49 'checked', 47 'blocked', 80 'live' and 1 'building'.",
     "definition": "The status says how far a candidate has moved from an idea to published data: candidate (not yet checked), checked (source, license, coverage and terms confirmed), building (Foundation for Puerto Rico (FPR) is collecting the data), live (published in the observatory) or blocked (could not be collected).",
     "unit": "Status code (5 values)",
     "geography": "Whole observatory (not geographic)",
@@ -2320,7 +2320,7 @@
       "fpr_twin"
     ],
     "source_detail": "wanted.json 'statuses' and 'items.status'; written by FPR, not taken from an external source",
-    "how_to_read": "Count of rows per status in the file of 2026-12-09: candidate 22, checked 46, building 1, live 72, blocked 39.",
+    "how_to_read": "Count of rows per status in the file of 2026-12-09: candidate 19, checked 49, building 1, live 80, blocked 47.",
     "caveats": [
       "The list is edited by hand, so a status can lag behind what the observatory already publishes. A 'live' status means the dataset is already in the observatory. In the file of 2026-10-06, four rows have that status.",
       "Blocked rows (broadband, gtfs-rt) say in their 'check' field why they could not be collected."
@@ -2330,11 +2330,11 @@
       "data.wanted_item"
     ],
     "values": {
-      "candidate": "In the file of 2026-11-30: 22 rows. An idea. Source, license, coverage and terms still have to be confirmed.",
-      "checked": "In the file of 2026-12-09: 46 rows. The source was tested by request on 2026-10-05 or later (the row's 'checked_on'); the 'check' field gives what was found and what still needs confirming. Collection has not started.",
+      "candidate": "In the file of 2026-12-09: 19 rows. An idea. Source, license, coverage and terms still have to be confirmed.",
+      "checked": "In the file of 2026-12-09: 49 rows. The source was tested by request on 2026-10-05 or later (the row's 'checked_on'); the 'check' field gives what was found and what still needs confirming. Collection has not started.",
       "building": "In the file of 2026-12-09: 1 row (GBIF species records, decision 130). FPR is collecting the dataset for the observatory.",
-      "live": "In the file of 2026-12-06: 72 rows (public EV charging stations; OpenStreetMap transmission lines; road deaths by municipio; traffic on the main roads; workers who travel between municipios; wastewater discharge permits by municipio; river flow at the USGS stream gauges; fixed broadband availability from the FCC; satellite fire detections by municipio; building footprints by barrio; hurricane tracks, through the 2025 season; the census block identifiers; the Census small-area tables; the demographics tables of the American Community Survey; HRSA health center sites; HRSA shortage-area designations; the Police's Type I crimes by municipality; NCES public schools (Common Core of Data); NCES colleges and universities (IPEDS); CMS hospitals and other facility lists; CMS Medicare enrollment; and the American Community Survey's health insurance table; EPA ECHO drinking water systems; EIA-860M power plants; and the National Bridge Inventory; the National Risk Index; the Community Resilience Estimates; earthquakes; wetlands; the landslides after Hurricane María; BTS T-100 and FAA airport passengers; and the BTS ferry census; HUD public housing developments; fire, EMS and police stations; E-Rate public libraries; and the IRS list of tax-exempt organizations; EPA's landfills (LMOP); the National Register of Historic Places; FEMA Public Assistance by damage category and Hazard Mitigation Assistance; USGS reservoir levels; NASA Black Marble night-time lights; Landsat land surface temperature; Sentinel-2 vegetation greenness; ECOSTRESS night land surface temperature; FDIC bank offices and deposits; HMDA home loans; US Drought Monitor; storm recovery from night-time light; NOAA storm surge; road distance to essentials; school results, conditions and degrees; health providers by type; the hexagon grid of 1 km²; residents cut off from hospitals; what lies upstream of each reservoir and river gauge; jobs within reach by car; net migration by age; chronic conditions of adults from CDC's BRFSS; deaths from heart disease and stroke by municipio; deaths by cause by municipio; cancer by type for the island; election turnout by municipio; drug overdose deaths by month and drug from CDC; drinking, vaping and tobacco among high school students; overdose and alcohol-induced deaths by municipio; opioid prescribing in Medicare Part D by municipio). The dataset is published in the observatory.",
-      "blocked": "In the file of 2026-12-09: 39 rows, for example hurricane shelters (no license stated), open dumps (no license stated), the locations of the water systems outside PRASA (not public), SAMHSA's live treatment locator (no license stated), the newest HUD CHAS window (HUD User refuses scripts), real-time bus and train positions and the police incident feed. The dataset could not be collected when the file was last edited (2026-10-06); the 'check' field gives the reason and 'who_to_ask' names the organization to ask in writing."
+      "live": "In the file of 2026-12-09: 80 rows (CRECE test results by municipio; the Comptroller's municipal finance indicators; the 2022 Economic Census by municipio; government health plan enrollment by municipio; Comptroller audit reports by municipio; flood insurance policies and claims by municipio; property tax rates and the property tax roll by municipio; public EV charging stations; OpenStreetMap transmission lines; road deaths by municipio; traffic on the main roads; workers who travel between municipios; wastewater discharge permits by municipio; river flow at the USGS stream gauges; fixed broadband availability from the FCC; satellite fire detections by municipio; building footprints by barrio; hurricane tracks, through the 2025 season; the census block identifiers; the Census small-area tables; the demographics tables of the American Community Survey; HRSA health center sites; HRSA shortage-area designations; the Police's Type I crimes by municipality; NCES public schools (Common Core of Data); NCES colleges and universities (IPEDS); CMS hospitals and other facility lists; CMS Medicare enrollment; and the American Community Survey's health insurance table; EPA ECHO drinking water systems; EIA-860M power plants; and the National Bridge Inventory; the National Risk Index; the Community Resilience Estimates; earthquakes; wetlands; the landslides after Hurricane María; BTS T-100 and FAA airport passengers; and the BTS ferry census; HUD public housing developments; fire, EMS and police stations; E-Rate public libraries; and the IRS list of tax-exempt organizations; EPA's landfills (LMOP); the National Register of Historic Places; FEMA Public Assistance by damage category and Hazard Mitigation Assistance; USGS reservoir levels; NASA Black Marble night-time lights; Landsat land surface temperature; Sentinel-2 vegetation greenness; ECOSTRESS night land surface temperature; FDIC bank offices and deposits; HMDA home loans; US Drought Monitor; storm recovery from night-time light; NOAA storm surge; road distance to essentials; school results, conditions and degrees; health providers by type; the hexagon grid of 1 km²; residents cut off from hospitals; what lies upstream of each reservoir and river gauge; jobs within reach by car; net migration by age; chronic conditions of adults from CDC's BRFSS; deaths from heart disease and stroke by municipio; deaths by cause by municipio; cancer by type for the island; election turnout by municipio; drug overdose deaths by month and drug from CDC; drinking, vaping and tobacco among high school students; overdose and alcohol-induced deaths by municipio; opioid prescribing in Medicare Part D by municipio). The dataset is published in the observatory.",
+      "blocked": "In the file of 2026-12-09: 47 rows, for example the CRIM parcel register (licensed, and it names owners), hurricane shelters (no license stated), open dumps (no license stated), the locations of the water systems outside PRASA (not public), SAMHSA's live treatment locator (no license stated), the newest HUD CHAS window (HUD User refuses scripts), real-time bus and train positions and the police incident feed. The dataset could not be collected when the file was last edited (2026-10-06); the 'check' field gives the reason and 'who_to_ask' names the organization to ask in writing."
     },
     "where": {
       "files": [
