@@ -212,17 +212,79 @@ function muniStyle(f) {
 }
 let hexMini = '';   // the legend drawn on the map itself: the hexagons of the places
 function renderMapLegend() { const ml = $('#mapLegend'), html = hexMini; ml.innerHTML = html; ml.classList.toggle('show', !!html); }
-function selectMuni(name, { fly = true } = {}) {
+/** focus: true (a person picked it: the municipality alone, or with its surroundings when they were last shown), 'hide', 'show', or false (an old link: the
+ *  municipality is selected and the island stays as it was). docs/municipality-focus.md */
+function selectMuni(name, { fly = true, focus = true } = {}) {
   S.selected = name; $('#muniSel').value = name;
-  writeHash();
   if (muniLayer) muniLayer.setStyle(muniStyle);
   renderMuni(name);
   showTab('muni');
-  if (fly && muniLayer) {
+  setFocus(focus === true ? S.focus || 'hide' : focus || null, { fly });
+  if (fly && !S.focus && muniLayer) {
     const f = muniLayer.getLayers().find(l => l.feature.properties.municipality === name);
     if (f) map.fitBounds(f.getBounds().pad(0.15));
   }
+  writeHash();
 }
+
+// ── One municipality in focus (js/core/munifocus.js, loaded on first use; docs/municipality-focus.md) ──────────────
+// S.focus: null (the island), 'hide' (the municipality alone: everything outside it is covered and takes no click) or 'show' (outlined, with its surroundings).
+// The cover is one polygon over every pane of the layers (markers, clusters, canvas and labels included) and under the pop-ups. It changes what the map shows
+// and nothing else: the datasets, their year, their classes and the Insights' figures stay those of the 78 municipios, and the Insights say so.
+let focusG = null, focusR = null, focusSeq = 0;
+const focusFeature = () => (S.selected && S.muniFc ? S.muniFc.features.find(f => f.properties.municipality === S.selected) : null);
+const focusOut = (ll) => { const f = S.focus === 'hide' && window.Core.munifocus ? focusFeature() : null; return !!f && !Core.munifocus.contains(f.geometry, ll.lng, ll.lat); };
+/** Room the legend takes at the foot of the map, when it is open over it and leaves most of the map free: the municipality is fitted above it. */
+const focusFoot = () => { const g = $('#econLegend'), m = map.getContainer(); if (!g || !g.classList.contains('show') || !m.contains(g)) return 0; const h = g.offsetHeight; return h && h < m.clientHeight * 0.4 ? h + 8 : 0; };
+let focusView = null, focusFootWas = 0;   // the view the last fit gave, and the legend's room then: the fit is made again when the legend opens or grows and the view is still that one
+const focusViewNow = () => { const c = map.getCenter(); return c.lat.toFixed(5) + ',' + c.lng.toFixed(5) + ',' + map.getZoom(); };
+const focusFit = (f) => { focusWatch(); focusFootWas = focusFoot(); focusView = null; map.once('moveend', () => { focusView = focusViewNow(); }); map.fitBounds(Core.munifocus.bounds(f.geometry), { paddingTopLeft: [24, $('#focusBar').offsetHeight + 64], paddingBottomRight: [24, 36 + focusFoot()], animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); };
+let focusObs = null;
+/** Watches the legend once it exists (js/economy.js makes it, and calls this). */
+function focusWatch() { if (focusObs || !window.ResizeObserver || !$('#econLegend')) return; focusObs = new ResizeObserver(() => { const f = S.focus ? focusFeature() : null; if (f && window.Core.munifocus && focusView === focusViewNow() && Math.abs(focusFoot() - focusFootWas) > 8) focusFit(f); }); focusObs.observe($('#econLegend')); }
+function setFocus(mode, { fly = true } = {}) {
+  const seq = ++focusSeq, f = mode ? focusFeature() : null;
+  S.focus = f ? mode : null;
+  if (!f) return drawFocus(null);
+  if (rgLink) { rgLink = rfCtl ? rfCtl.set(null) : null; toast(T('The region filter was turned off: the map now shows one municipality.'), 5000); }   // one scope at a time: two covers would contradict each other
+  (window.Core.munifocus ? Promise.resolve() : addJs('js/core/munifocus.js?v=1')).then(() => { if (seq === focusSeq) drawFocus(f, fly); }, () => { S.focus = null; drawFocus(null); });
+}
+function drawFocus(f, fly) {
+  const bar = $('#focusBar'), el = map.getContainer();
+  if (focusG) { map.removeLayer(focusG); focusG = null; }
+  el.classList.toggle('focus-hide', !!f && S.focus === 'hide'); el.classList.toggle('focus-on', !!f);
+  bar.hidden = !f; Core.activelayers.changed();   // the Insights name the scope
+  if (!f) return;
+  if (!focusR) { map.createPane('focusmask').style.zIndex = 645; focusR = L.svg({ pane: 'focusmask', padding: 1 }); }   // above the markers and the town names (640), under the tooltips and pop-ups
+  const m = Core.munifocus.mask(f.geometry), o = { renderer: focusR, pane: 'focusmask' };
+  focusG = L.layerGroup();
+  if (S.focus === 'hide') [m.veil, ...m.islands].forEach(r => L.polygon(r, { ...o, stroke: false, fillOpacity: 1, className: 'focus-veil', interactive: true }).addTo(focusG));   // interactive: it takes the clicks, so nothing under it answers
+  L.polygon(m.outline, { ...o, fill: false, weight: 3, color: '#FF4D38', className: 'focus-edge', interactive: false }).addTo(focusG);
+  focusG.addTo(map);
+  const sel = $('#focusSel'); if (!sel.options.length) sel.innerHTML = Object.keys(S.muni).sort((a, b) => a.localeCompare(b, 'es')).map(n => `<option>${esc(n)}</option>`).join('');
+  sel.value = S.selected;
+  const ctx = $('#focusCtx'); ctx.setAttribute('aria-pressed', String(S.focus === 'show')); ctx.querySelector('.lbl').textContent = S.focus === 'show' ? T('Hide surroundings') : T('Show surroundings');
+  if (fly) focusFit(f);
+}
+/** The comparison page's address for the municipality in focus: its GEOID, the first shaded dataset and the year of the map. */
+function compareHref(name) {
+  const id = muniGeoid(name || S.selected), P = Core.viewstate.parse(location.hash), t = (P.e || '').split(',').map(x => x.split('.')).find(x => x[1] === 'f' || x[1] === 's');
+  const ind = t && /^[A-Za-z0-9_]+$/.test(t[0]) ? t[0] + (t[2] && t[2] !== 'value' && /^[A-Za-z0-9]+$/.test(t[2]) ? '~' + t[2] : '') : '';
+  return 'compare.html' + location.search + '#m=' + id + (ind ? '&i=' + ind + '&mi=' + ind : '') + (ind && P.ey ? '&y=' + P.ey : '') + (bmLink ? '&bm=' + bmLink : '');
+}
+function backToIsland() {
+  S.selected = null; $('#muniSel').value = ''; setFocus(null);
+  if (muniLayer) muniLayer.setStyle(muniStyle);
+  map.fitBounds(PR_BOUNDS, { animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); writeHash();
+}
+(function focusWire() {
+  const bar = $('#focusBar'); if (!bar) return;
+  L.DomEvent.disableClickPropagation(bar); L.DomEvent.disableScrollPropagation(bar);
+  $('#focusSel').onchange = e => e.target.value && selectMuni(e.target.value);
+  $('#focusCtx').onclick = () => { setFocus(S.focus === 'show' ? 'hide' : 'show', { fly: false }); writeHash(); };
+  $('#focusBack').onclick = backToIsland;
+  $('#focusCmp').onclick = e => { e.currentTarget.href = compareHref(); };
+})();
 function bar(label, v, total, color, iconName, cat) {
   const pct = total ? v / total * 100 : 0;
   return `<div class="bar">${typeIcon(null, cat, 22)}<div><div style="display:flex;justify-content:space-between;font-size:12px"><span>${esc(label)}</span><em>${fmt(v)} · ${pct.toFixed(0)}%</em></div><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div></div><span></span></div>`;
@@ -292,12 +354,13 @@ function renderMuni(name) {
     <div class="chips">${topTypes.map(([t, n]) => `<span class="chip" style="background:${catMeta(categoryOfSubcategory(t)).soft};color:${catMeta(categoryOfSubcategory(t)).text}" data-type="${esc(t)}">${icon(typeIconName(t, categoryOfSubcategory(t)), { size: 15 })}${esc(typeLabel(t))} <b>${fmt(n)}</b></span>`).join('')}</div>` : ''}
     <h3 class="sec">${esc(T('Places in flood hazard area'))}</h3>
     ${!loaded ? `<div class="note">${esc(Tn(nSfha, '{n} place is in a flood hazard area. The list needs the place listings.', '{n} places are in a flood hazard area. The list needs the place listings.', { n: fmt(nSfha) }))}</div>` : liveSfha ? `${listSfha.length ? `<table class="rank"><thead><tr><th>${esc(T('Place'))}</th><th>${esc(T('Type'))}</th><th>${esc(T('Zone'))}</th></tr></thead><tbody>${listSfha.sort((a, b) => (a.name || '').localeCompare(b.name || '')).slice(0, 60).map(p => `<tr class="row" data-id="${esc(p.id)}"><td><button type="button" class="linklike" data-id="${esc(p.id)}">${esc(p.name || T('(unnamed)'))}</button></td><td>${esc(typeLabel(p.type))}</td><td>${esc(p.flood_zone)}</td></tr>`).join('')}</tbody></table>` : ''}${listSfha.length > 60 ? `<div class="note">${esc(T('Showing 60 of {n}.', { n: fmt(listSfha.length) }))}</div>` : ''}${liveSfha > listSfha.length ? `<div class="note">${esc(Tn(liveSfha - listSfha.length, '{n} more is counted, not listed (a private home or similar).', '{n} more are counted, not listed (private homes and similar).', { n: fmt(liveSfha - listSfha.length) }))}</div>` : ''}` : `<div class="note">${esc(T('None of the shown places fall inside a Special Flood Hazard Area.'))}</div>`}
-    <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button></div>`;
+    <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button><a class="btn" id="muniCmp" href="${esc(compareHref(name))}">${icon('grid_view', { size: 16 })}${esc(T('Compare municipalities'))}</a></div>`;
   $('#muniCsv').onclick = async () => {   // the download needs the listings: fetch them first when they are not loaded yet
     try { await ensurePlaces(); } catch { return; }
     downloadCsv(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), `${name}_places.csv`);
   };
   $('#muniZoom').onclick = () => selectMuni(name);
+  $('#muniCmp').onclick = e => { e.currentTarget.href = compareHref(name); };   // the datasets and year of the map as they are now
   $('#muniBody').querySelectorAll('[data-loadplaces]').forEach(b => b.onclick = () => ensurePlaces().catch(() => {}));
   $('#muniBody').querySelectorAll('tr.row').forEach(tr => tr.onclick = () => flyToPlace(+tr.dataset.id));
 }
@@ -510,6 +573,7 @@ function writeHash() {
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)
+      mf: S.focus === 'hide' ? '1' : S.focus === 'show' ? 's' : null,   // the municipality in focus: alone, or with its surroundings (docs/municipality-focus.md)
     });
     history.replaceState(null, '', hash || location.pathname + location.search);
     const l3 = document.querySelector('.views a[href^="3d.html"]'); if (l3) l3.href = '3d.html' + location.search + hash;   // the whole state (docs/view-state.md)
@@ -533,8 +597,10 @@ function applyHash() {
   if (h.slr && /^\d+$/.test(h.slr) && +h.slr >= 1 && +h.slr <= 10) { $('#slr').value = h.slr; $('#slr').dispatchEvent(new Event('input')); if ($('#lySlr').checked) setSlr(true); }
   if (h.muni) {
     const name = Object.keys(S.muni).find(k => norm(k) === norm(h.muni));
-    if (name) selectMuni(name, { fly: !h.c }); else toast(T('No municipality named "{name}". Pick one from the search box.', { name: h.muni }), 6000);
+    if (name) selectMuni(name, { fly: !h.c, focus: h.mf === '1' ? 'hide' : h.mf === 's' ? 'show' : false }); else toast(T('No municipality named "{name}". Pick one from the search box.', { name: h.muni }), 6000);
   }
+  if (!h.muni && S.focus) setFocus(null);   // a pasted address with no municipality
+  if (S.focus) h.rg = null;   // one scope at a time: the municipality in focus wins over a region in the same address
   if (rfCtl && (h.rg || null) !== rfCtl.value()) rgLink = rfCtl.set(h.rg || null);   // a pasted address with another region, or none
   if (BM_NAMES.test(h.bm || '') && h.bm !== bmLink) { bmLink = h.bm; if (bmH) { bmH.set(bmLink); bmCtl.set(bmLink); } }   // a pasted address with another base map
   const c = h.c && h.c.split(',').map(Number);
@@ -548,6 +614,7 @@ map.on('moveend', writeHash);
 map.on('click', e => {
   if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return;   // choosing a point for the route planner
   if (typeof ECON !== 'undefined' && ECON.claims()) return;   // the Economy tab answers its own clicks
+  if (focusOut(e.latlng)) return;   // outside the municipality in focus nothing is shown, so nothing answers
   const sections = [];
   if ($('#lyFlood').checked && S.flood) featuresAt(S.flood, e.latlng, floodVisible, 2).forEach(f => sections.push(floodPopup(f.properties, false)));
   if ($('#lyProt').checked && S.prot) featuresAt(S.prot, e.latlng, () => true, 2).forEach(f => sections.push(protPopup(f.properties, false)));
@@ -814,7 +881,7 @@ function whenShown(el, now, go) {
 function startRegionFilter() {
   const fit = !/[#&]c=/.test(location.hash) || regionTab;   // an address with its own camera keeps it; the regional profile's link frames the region
   whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=2')).then(() => fetchJson('data/geo/regions.json')).then(d => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), onPick: id => { rgLink = id; writeHash(); } });
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), onPick: id => { rgLink = id; if (id && S.focus) { setFocus(null); toast(T('The municipality focus was turned off: the map now shows the region.'), 5000); } writeHash(); } });
     rgLink = rfCtl.value(); writeHash();   // an unknown region in the address is dropped
   }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }

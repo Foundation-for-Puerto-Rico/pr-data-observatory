@@ -72,6 +72,7 @@ function render(i) {
   $('#pTitle').textContent = name;
   $('#pLede').textContent = T('{region} · {pop} residents (Census 2020) · {area} km² of land · code {geoid}', { region: m.region || '', pop: fmt(m.population_2020 || 0), area: fmt(m.land_km2 || 0), geoid: geoidOf(i) });
   $('#pMap').href = 'index.html#' + encodeURIComponent(name);
+  $('#pCmp').hidden = false; $('#pCmp').href = 'compare.html' + location.search.replace(/[?&](area|region)=[^&]*/g, '').replace(/^&/, '?') + '#m=' + geoidOf(i);   // this municipality first; the comparison asks for the second (docs/municipality-focus.md)
   $('#pArea').value = String(i); P.reg = null;
   const strong = new Set([i]), fills = X.geo.names.slice(0, pr()).map((_, k) => k === i ? '#205D7B' : peers.list.some(p => p.i === k) ? '#8FCAE8' : '#E6E6E6');
   P.paths = P.paths || Core.minimap.project(P.fc, X.geo.names.slice(0, pr()), 600);

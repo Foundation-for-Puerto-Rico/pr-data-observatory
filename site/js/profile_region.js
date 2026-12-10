@@ -76,6 +76,7 @@ const ProfRegion = (() => {
     $('#pTitle').textContent = name;
     const pop20 = M.reduce((t, i) => t + ((P.muni[X.geo.names[i]] || {}).population_2020 || 0), 0), land = M.reduce((t, i) => t + ((P.muni[X.geo.names[i]] || {}).land_km2 || 0), 0);
     $('#pLede').textContent = T('Region of {n} municipios · {pop} residents (Census 2020) · {area} km² of land · {source}', { n: M.length, pop: fmt(pop20), area: fmt(land), source: reg.source[lang] || reg.source.en });
+    if ($('#pCmp')) $('#pCmp').hidden = true;   // the comparison is of municipalities: a region is not one
     $('#pMap').href = reg.kind === 'custom' ? 'index.html' : 'index.html#rg=' + encodeURIComponent(reg.id);   // a region of the visitor's own has no map view of its own
     const fills = X.geo.names.slice(0, prIdx).map((_, k) => inM.has(k) ? '#205D7B' : '#E6E6E6');
     P.paths = P.paths || Core.minimap.project(P.fc, X.geo.names.slice(0, prIdx), 600);
