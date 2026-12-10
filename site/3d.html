@@ -83,6 +83,7 @@
     <div class="ctrl"><label for="regionFilter">Region</label><select id="regionFilter" aria-describedby="regionFilterNote" disabled><option value="">All of Puerto Rico</option></select><p class="note" id="regionFilterNote">Frame the map on a group of municipios or a legislative district: the Eastern Region of FPR's strategic vision, a tourism region, or a senatorial or representative district. The data layers stay whole.</p></div>
     <div class="layer nocount"><label><input type="checkbox" id="lyMuni"><span class="sw line" style="background:#205D7B"></span><span class="ly-name">Municipal boundaries <small class="src">Census 2020</small></span></label><button type="button" class="help-btn" data-help="muni" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button></div>
     <div class="layer"><label><input type="checkbox" id="lyBarrios"><span class="sw line" style="background:#205D7B"></span><span class="ly-name">Barrios <small class="src">Census 2020</small></span></label><button type="button" class="help-btn" data-help="barrios" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button></div>
+    <div class="layer"><label><input type="checkbox" id="lySubbarrios"><span class="sw" style="background:linear-gradient(90deg,#f2f0f7,#9e9ac8,#54278f);opacity:.8;outline:1px solid #3f007d"></span><span class="ly-name">Subbarrios <small class="src">Census 2020</small></span></label><button type="button" class="help-btn" data-help="fac_subbarrios" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button></div>
     <div class="layer"><label><input type="checkbox" id="lyHexgrid"><span class="sw" style="background:linear-gradient(90deg,#eff3ff,#6baed6,#08519c)"></span><span class="ly-name">Hexagon grid (1 km²) <small class="src">Census 2020</small></span></label><button type="button" class="help-btn" data-help="fac_hexgrid" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button></div>
     <div class="layer"><label><input type="checkbox" id="lyCols"><span class="ms-icon" aria-hidden="true">bar_chart</span><span class="ly-name">Columns by municipality</span></label></div>
     <div class="ctrl"><select id="metric" aria-label="Municipality column metric">
@@ -305,7 +306,7 @@
 <script src="js/core/classify.js?v=2"></script>
 <script src="js/core/legend.js?v=3"></script>
 <script src="js/core/activelayers.js?v=13"></script>
-<script src="js/core/viewstate.js?v=31"></script>
+<script src="js/core/viewstate.js?v=32"></script>
 <script src="js/core/stormtime.js?v=1"></script>
 <script src="js/core/basemap.js?v=8"></script>
 <script src="js/icons.js?v=5"></script>
@@ -314,9 +315,9 @@
 <script src="js/plan.js?v=10"></script>
 <script src="js/plan_route.js?v=2"></script>
 <script src="js/core/cleanview.js?v=1"></script>
-<script src="js/twin3d.js?v=159"></script>
+<script src="js/twin3d.js?v=161"></script>
 <script src="js/ws_mode3d.js?v=1"></script>
-<script src="js/chatboot.js?v=83"></script>
+<script src="js/chatboot.js?v=84"></script>
 <script src="js/ask3d.js?v=13"></script>
 </body>
 </html>

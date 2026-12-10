@@ -16,7 +16,7 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 | # | Group (es / en) | 2D map | 3D view |
 |---|---|---|---|
 | — | Escena 3D / 3D scene | — | Terrain, exaggeration, buildings, fly to. A setting of the view: first, not counted. |
-| 1 | Referencia / Reference | Base map, Límites municipales (Censo 2020, on, not counted), Barrios (Censo 2020) | Límites municipales and Barrios, the same; Columnas por municipio (and its measure, `#metric`) |
+| 1 | Referencia / Reference | Base map, Límites municipales (Censo 2020, on, not counted), Barrios (Censo 2020), Subbarrios (Censo 2020, by residents per km²; added 2026-12-10, docs/subbarrios.md) | Límites municipales, Barrios and Subbarrios, the same; Columnas por municipio (and its measure, `#metric`) |
 | 2 | Vivienda / Housing | Residenciales públicos (HUD), Proyectos de vivienda con crédito contributivo (HUD LIHTC) | the same two |
 | 3 | Educación / Education | Bibliotecas públicas (USAC E-Rate), Escuelas públicas (NCES; the pop-up gives students, grades and hazard flags, decision 107) | the same two |
 | 4 | Ambiente y clima / Environment and climate | Calor de la superficie, mañanas de verano (USGS Landsat, the 60 m image, decision 88). Niveles de los embalses (USGS). Suelo y áreas protegidas: Áreas protegidas (DRNA, USGS PAD-US), Hábitat crítico (USFWS, by kind of species; added 2026-12-10, docs/critical-habitat.md), Uso de terrenos 2015 (Junta de Planificación) with its classes and analysis, Suelos (USDA NRCS SSURGO) with its menu and legend | the same five (land use without its class filter and analysis, which are 2D panels) |
