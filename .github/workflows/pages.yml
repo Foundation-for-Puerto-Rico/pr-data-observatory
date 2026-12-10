@@ -46,6 +46,41 @@ jobs:
           python-version: "3.11"   # the managed function's runtime (site/staticwebapp.config.json)
       - name: Bundle the connector's data and check it
         run: bash connector/bundle_data.sh
+      # Large layers are served from Blob Storage, not from the Static Web App, which holds at most 500 MB for each
+      # environment (docs/azure.md, phase 2). They stay in the repository. Each redirect to blob.core.windows.net in
+      # site/staticwebapp.config.json names one: this step uploads it gzip-compressed, then leaves it out of the upload.
+      - name: Move large layers to Blob Storage
+        env:
+          LARGE_LAYERS_SAS: ${{ secrets.LARGE_LAYERS_SAS }}   # write-only SAS for the container (docs/azure.md)
+        run: |
+          python3 - <<'PY' > /tmp/large_layers.tsv
+          import json
+          for r in json.load(open("site/staticwebapp.config.json")).get("routes", []):
+              if ".blob.core.windows.net/" in r.get("redirect", ""):
+                  print(f"site{r['route']}\t{r['redirect']}")
+          PY
+          [ -s /tmp/large_layers.tsv ] || exit 0
+          [ -n "$LARGE_LAYERS_SAS" ] || { echo "LARGE_LAYERS_SAS is not set"; exit 1; }
+          while IFS=$'\t' read -r file url; do
+            case "$file" in
+              *.geojson) type="application/geo+json" ;;
+              *.json) type="application/json" ;;
+              *) type="application/octet-stream" ;;
+            esac
+            gzip -9 -n -c "$file" > /tmp/layer.gz   # fails, and stops publishing, when a redirected file is missing
+            curl -fsS -X PUT "$url?${LARGE_LAYERS_SAS#\?}" --data-binary @/tmp/layer.gz \
+              -H "x-ms-version: 2021-08-06" -H "x-ms-blob-type: BlockBlob" \
+              -H "x-ms-blob-content-type: $type" -H "x-ms-blob-content-encoding: gzip" \
+              -H "x-ms-blob-cache-control: public, max-age=600"
+            echo "$file -> $url ($(du -k /tmp/layer.gz | cut -f1) KB gzip)"
+            rm "$file"
+          done < /tmp/large_layers.tsv
+      - name: Size check (the Static Web App holds at most 500 MB for each environment)
+        run: |
+          mb=$(du -smc site connector | tail -1 | cut -f1)
+          echo "Upload size: ${mb} MB of 500 MB"
+          [ "$mb" -lt 480 ] || { echo "::error::Upload is ${mb} MB; move more layers to Blob Storage (docs/azure.md)"; exit 1; }
+          [ "$mb" -lt 400 ] || echo "::warning::Upload is ${mb} MB of 500 MB; plan the next layers to move to Blob Storage (docs/azure.md)"
       - uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
