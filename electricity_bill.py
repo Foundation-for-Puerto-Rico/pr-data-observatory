@@ -44,11 +44,14 @@ BILLED = [k for k in FACTORS if k != "fos"]   # FOS is a credit for qualified su
 SECTORS = ["Residential", "Commercial", "Industrial"]
 # The Energy Bureau's reference bills, as its quarterly orders print them (case NEPR-MI-2020-0001): [period start, rate, kWh, dollars, order]
 REFERENCE = [
+    # GSS Oct-Dec 2023 ($310.37 in the order of 2023-09-29) is left out: the computation gives $318.83, and the gap is 1,200 kWh x CILTA (0.007049), so the
+    # order's 2023 table seems to leave CILTA out of the small business bill.
+    ["2023-08", "GRS", 800, 160.95, "2023-09-29, Exhibit 4"], ["2023-10", "GRS", 800, 187.50, "2023-09-29, Exhibit 4"],
     ["2025-10", "GRS", 800, 220.05, "2025-12-19, Anejo 3"], ["2025-10", "GSS", 1200, 367.66, "2025-12-19, Anejo 3"],
     ["2026-01", "GRS", 800, 209.85, "2025-12-19, Tabla 2"], ["2026-01", "GSS", 1200, 352.37, "2025-12-19, Anejo 3"],
     ["2026-04", "GRS", 800, 217.84, "2026-06-30, Tabla 2"], ["2026-04", "GSS", 1200, 364.35, "2026-06-30, Anejo 4"],
     ["2026-07", "GRS", 800, 228.59, "2026-06-30, Tabla 2"], ["2026-07", "GSS", 1200, 371.82, "2026-06-30, Anejo 4"],
-    ["2026-10", "GRS", 800, 270.88, "2026-09-30"],
+    ["2026-10", "GRS", 800, 270.86, "2026-09-30, Tabla 2"], ["2026-10", "GSS", 1200, 435.24, "2026-09-30, Anejo 4"],
 ]
 
 

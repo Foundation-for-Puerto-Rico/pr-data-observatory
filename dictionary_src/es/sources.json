@@ -1023,12 +1023,12 @@
   "access": "Órdenes en PDF en la página del caso del Negociado de Energía, una cada trimestre (y una al año para los riders anuales), sin clave. LUMA recoge los factores de cada periodo en su tabla de factores, pero el sitio web de LUMA no permite el acceso automatizado (decisión 104 (d) del HANDOFF), así que los factores se copian a mano en energy_src/electricity_factors.csv, cada fila con la fecha de su orden.",
   "cadence": "Trimestral: el Negociado fija los factores de combustible y de compra de energía de cada trimestre cerca del final del trimestre anterior; los demás riders una vez al año, para julio.",
   "used_for": "Los factores de cada factura de la página ¿Qué pagamos por la luz? (electricity_bill.json: factors), desde mayo de 2019.",
-  "terms_note": "Cada orden publica una factura de referencia (800 kWh para un hogar, 1,200 kWh para un pequeño negocio); electricity_bill.py falla si su cálculo no coincide con las de octubre de 2025 a diciembre de 2026.",
+  "terms_note": "Cada orden publica una factura de referencia (800 kWh para un hogar, 1,200 kWh para un pequeño negocio); electricity_bill.py falla si su cálculo no coincide con las de octubre de 2025 a diciembre de 2026 y las de un hogar de agosto a diciembre de 2023.",
   "_en": {
    "access": "fcb74843",
    "cadence": "d6da9111",
    "used_for": "091a08c3",
-   "terms_note": "fb546f43"
+   "terms_note": "1d875d6e"
   }
  },
  "nepr_rate_review": {

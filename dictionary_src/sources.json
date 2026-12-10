@@ -4732,7 +4732,7 @@
   "access": "PDF orders on the Energy Bureau's case page, one each quarter (and one a year for the annual riders), no key. LUMA tabulates every period's factors in its table of factors (Tabla de Factores), but LUMA's own website bars automated access (HANDOFF decision 104 (d)), so the factors are copied by hand into energy_src/electricity_factors.csv, each row with the date of its order.",
   "cadence": "Quarterly: the Bureau sets each quarter's fuel and purchased power factors near the end of the quarter before; the other riders once a year, for July.",
   "used_for": "The factors of every bill on the page What we pay for electricity (electricity_bill.json: factors), from May 2019.",
-  "terms_note": "Each order prints a reference bill (800 kWh for a home, 1,200 kWh for a small business); electricity_bill.py fails if its computation does not match those of October 2025 to December 2026.",
+  "terms_note": "Each order prints a reference bill (800 kWh for a home, 1,200 kWh for a small business); electricity_bill.py fails if its computation does not match those of October 2025 to December 2026 and the home bills of August to December 2023.",
   "verified": {
    "date": "2026-12-10",
    "status": "link-works"

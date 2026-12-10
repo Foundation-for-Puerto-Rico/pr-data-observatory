@@ -35,7 +35,7 @@ customer charge + energy charge (GRS until June 2026: one price for the first 42
 
 ### The check
 
-`REFERENCE` in `electricity_bill.py` lists the reference bills the Bureau's orders print (800 kWh GRS, 1,200 kWh GSS) for October 2025 to December 2026. The build fails if the computation differs from any of them by more than 2 cents (the factors are rounded to six decimals, so a cent of difference is normal). The 2019 base rates were confirmed this way for 2025 and the first half of 2026; earlier periods use the same tariff book.
+`REFERENCE` in `electricity_bill.py` lists the reference bills the Bureau's orders print (800 kWh GRS, 1,200 kWh GSS) for October 2025 to December 2026, and the 800 kWh GRS bills of August to December 2023. The build fails if the computation differs from any of them by more than 2 cents (the factors are rounded to six decimals, so a cent of difference is normal). The 2019 base rates were confirmed this way for 2025 and the first half of 2026; earlier periods use the same tariff book. The order of 2023-09-29 prints a 1,200 kWh GSS bill of $310.37 for October to December 2023; the computation gives $318.83, and the gap is exactly 1,200 kWh × CILTA, so that table seems to leave CILTA out. It is not in `REFERENCE`.
 
 ## A new quarter (by hand)
 
