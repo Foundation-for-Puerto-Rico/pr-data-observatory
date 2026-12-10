@@ -43,3 +43,7 @@ The yearly value is the report the Instituto lists for December. The month comes
 ## Updating
 
 The Instituto posts the December report early in the next year. Run `python economy_series.py --vital --refresh`, read the list of files it could not read, then follow the checklist in `docs/adding-data.md` (dictionary `last` year, example figures, data checks).
+
+## A blank count: Arecibo, December 2022
+
+The December 2022 file leaves Arecibo's Plan Vital count blank, in the table and in its data sheet, and its total leaves those people out. The build reads a zero count as "not reported": Arecibo and Puerto Rico have no value for 2022 in `vital_enrolled` and `vital_platino_enrolled`. `platino_enrolled` is complete. Found 2026-12-10 in the browser check (the map legend started at zero).

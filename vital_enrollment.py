@@ -177,7 +177,7 @@ KEYS = (("platino_enrolled", 0), ("vital_enrolled", 1), ("vital_platino_enrolled
 
 def values(names, geoids, refresh=False):
     """The December report of each year: people in Medicare Platino, in Plan Vital, and both. "72" is the sum of the 78 municipios,
-    which read_file() has checked against the file's own total."""
+    which read_file() has checked against the file's own total; see december() for a count the file leaves blank."""
     mo, _ = months(names, geoids, refresh)
     out, urls = {k: {} for k, _ in KEYS}, {}
     for (y, m), (u, table, grand) in sorted(mo.items()):
@@ -185,9 +185,17 @@ def values(names, geoids, refresh=False):
             continue
         urls[y] = u
         for k, i in KEYS:
-            out[k][y] = {g: round(v[i]) for g, v in table.items()}
-            out[k][y]["72"] = round(sum(v[i] for v in table.values()))
+            out[k][y] = december(table, i)
     return out, urls
+
+
+def december(table, i):
+    """One series of one December table. A municipio whose Platino or Vital count is zero was left blank in the file (Arecibo's Vital
+    count in December 2022): that count and the municipio's total are not reported (None), and neither is Puerto Rico, because the
+    file's own total leaves those people out."""
+    byg = {g: None if v[i] == 0 or (i == 2 and 0 in (v[0], v[1])) else round(v[i]) for g, v in table.items()}
+    byg["72"] = None if any(x is None for x in byg.values()) else sum(byg.values())
+    return byg
 
 
 if __name__ == "__main__":

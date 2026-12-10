@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-09",
+ "changed": "2026-12-10",
  "series": 655,
  "places": 79,
  "rules": [
@@ -89,8 +89,8 @@
     "en": "A year with values for municipios has a value for Puerto Rico too, unless the dataset has none by design or the source withholds it.",
     "es": "Un año con valores por municipio tiene también un valor para Puerto Rico, salvo que el conjunto de datos no lo tenga por diseño o la fuente lo oculte."
    },
-   "datasets": 3,
-   "explained": 3,
+   "datasets": 5,
+   "explained": 5,
    "to_fix": 0,
    "new": 0
   },
@@ -777,6 +777,50 @@
     "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13."
    },
    "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "vital_enrolled",
+   "label": {
+    "en": "People in Plan Vital",
+    "es": "Personas en el Plan Vital"
+   },
+   "doc": "economy.vital_enrolled",
+   "periods": [
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "The ASES file of December 2022 leaves Arecibo's Plan Vital count blank and its total leaves those people out, so Puerto Rico has no value for that year.",
+    "es": "El archivo de ASES de diciembre de 2022 deja en blanco el conteo de Plan Vital de Arecibo y su total no incluye a esas personas, así que Puerto Rico no tiene valor para ese año."
+   },
+   "checked": {
+    "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
+    "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   },
+   "date": "2026-12-10"
+  },
+  {
+   "rule": "island_value",
+   "key": "vital_platino_enrolled",
+   "label": {
+    "en": "People in the government health plan (Plan Vital and Platino)",
+    "es": "Personas en el plan de salud del gobierno (Plan Vital y Platino)"
+   },
+   "doc": "economy.vital_platino_enrolled",
+   "periods": [
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "The ASES file of December 2022 leaves Arecibo's Plan Vital count blank and its total leaves those people out, so Puerto Rico has no value for that year.",
+    "es": "El archivo de ASES de diciembre de 2022 deja en blanco el conteo de Plan Vital de Arecibo y su total no incluye a esas personas, así que Puerto Rico no tiene valor para ese año."
+   },
+   "checked": {
+    "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
+    "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   },
+   "date": "2026-12-10"
   },
   {
    "rule": "copied_year",

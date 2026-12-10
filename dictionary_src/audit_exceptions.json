@@ -542,6 +542,40 @@
     "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8.",
     "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8."
    }
+  },
+  {
+   "rule": "island_value",
+   "key": "vital_enrolled",
+   "periods": [
+    "2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-10",
+   "reason": {
+    "en": "The ASES file of December 2022 leaves Arecibo's Plan Vital count blank and its total leaves those people out, so Puerto Rico has no value for that year.",
+    "es": "El archivo de ASES de diciembre de 2022 deja en blanco el conteo de Plan Vital de Arecibo y su total no incluye a esas personas, así que Puerto Rico no tiene valor para ese año."
+   },
+   "checked": {
+    "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
+    "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   }
+  },
+  {
+   "rule": "island_value",
+   "key": "vital_platino_enrolled",
+   "periods": [
+    "2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-10",
+   "reason": {
+    "en": "The ASES file of December 2022 leaves Arecibo's Plan Vital count blank and its total leaves those people out, so Puerto Rico has no value for that year.",
+    "es": "El archivo de ASES de diciembre de 2022 deja en blanco el conteo de Plan Vital de Arecibo y su total no incluye a esas personas, así que Puerto Rico no tiene valor para ese año."
+   },
+   "checked": {
+    "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
+    "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   }
   }
  ]
 }

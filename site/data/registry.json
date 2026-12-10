@@ -1,7 +1,7 @@
 {
- "built": "2026-12-09",
+ "built": "2026-12-10",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 159210707,
+ "total_bytes": 159213907,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,16 +12,16 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 224,
-  "bytes": 159210707,
+  "bytes": 159213907,
   "records": 9030949,
   "fields": 2848,
-  "values": 13362875,
+  "values": 13362871,
   "items": 1274,
   "vertices": 4474188,
   "counted_files": 183,
   "documenting_items": 953,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "history": [
   {
@@ -499,6 +499,15 @@
    "records": 9030949,
    "fields": 2848,
    "values": 13362875,
+   "items": 1274
+  },
+  {
+   "date": "2026-12-10",
+   "files": 224,
+   "bytes": 159213907,
+   "records": 9030949,
+   "fields": 2848,
+   "values": 13362871,
    "items": 1274
   }
  ],
@@ -1410,7 +1419,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 34170,
-   "gzip_bytes": 10246,
+   "gzip_bytes": 10244,
    "loaded_by": [
     {
      "route": "map",
@@ -1444,8 +1453,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-09",
-   "versions": 396,
+   "last_updated": "2026-12-10",
+   "versions": 397,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2164,8 +2173,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 168360,
-   "gzip_bytes": 34227,
+   "bytes": 170452,
+   "gzip_bytes": 34551,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2186,8 +2195,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-09",
-   "versions": 30,
+   "last_updated": "2026-12-10",
+   "versions": 31,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2306,8 +2315,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6193922,
-   "gzip_bytes": 1341062,
+   "bytes": 6194390,
+   "gzip_bytes": 1341161,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2317,7 +2326,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "items": 1274,
    "kind": "documentation",
    "records": null,
@@ -2325,8 +2334,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-09",
-   "versions": 295,
+   "last_updated": "2026-12-10",
+   "versions": 296,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2626,8 +2635,8 @@
   {
    "file": "dictionary_detail_health.json",
    "title": "Data dictionary page: the full entries of the Health domain, read when one is opened",
-   "bytes": 215380,
-   "gzip_bytes": 30381,
+   "bytes": 215848,
+   "gzip_bytes": 30463,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Salud, que se leen al abrir una",
    "domains": [
@@ -2644,8 +2653,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-09",
-   "versions": 13,
+   "last_updated": "2026-12-10",
+   "versions": 14,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2975,7 +2984,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 2124326,
-   "gzip_bytes": 474659,
+   "gzip_bytes": 474656,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -2990,7 +2999,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "items": 1274,
    "kind": "documentation",
    "records": null,
@@ -3025,7 +3034,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3054,7 +3063,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3072,8 +3081,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1441119,
-   "gzip_bytes": 379439,
+   "bytes": 1441294,
+   "gzip_bytes": 379484,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3088,15 +3097,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-09",
-   "versions": 73,
+   "last_updated": "2026-12-10",
+   "versions": 74,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3176,8 +3185,8 @@
   {
    "file": "economy_series.json",
    "title": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
-   "bytes": 915106,
-   "gzip_bytes": 314710,
+   "bytes": 915103,
+   "gzip_bytes": 314716,
    "loaded_by": [
     {
      "route": "profile",
@@ -3207,11 +3216,11 @@
    "kind": "data",
    "records": 2210,
    "fields": 142,
-   "values": 112036,
+   "values": 112032,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-09",
-   "versions": 26,
+   "last_updated": "2026-12-10",
+   "versions": 27,
    "documented_by": 124,
    "review": {
     "status": "open",

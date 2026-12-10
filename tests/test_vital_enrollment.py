@@ -41,5 +41,15 @@ class Table(unittest.TestCase):
         self.assertEqual(sorted(V.MONTHS.values()), list(range(1, 13)))
 
 
+class BlankCount(unittest.TestCase):
+    def test_a_count_the_file_leaves_blank_is_not_a_zero(self):
+        table = {"a": [10, 90, 100], "b": [5, 0, 5]}          # [platino, vital, both]: b has no Vital count
+        self.assertEqual(V.december(table, 0), {"a": 10, "b": 5, "72": 15})
+        self.assertEqual(V.december(table, 1), {"a": 90, "b": None, "72": None})
+        self.assertEqual(V.december(table, 2), {"a": 100, "b": None, "72": None})
+
+    def test_a_complete_table_adds_up(self):
+        self.assertEqual(V.december({"a": [10, 90, 100], "b": [5, 20, 25]}, 2), {"a": 100, "b": 25, "72": 125})
+
 if __name__ == "__main__":
     unittest.main()
