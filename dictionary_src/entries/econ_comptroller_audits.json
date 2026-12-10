@@ -1,0 +1,66 @@
+[
+ {
+  "id": "economy.ocpr_audit_reports",
+  "name": "Comptroller audit reports published on the municipal government",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Comptroller audits",
+  "kind": "variable",
+  "plain": "How many audit reports the Puerto Rico Comptroller published about each municipal government in each year.",
+  "definition": "Audit reports the Oficina del Contralor de Puerto Rico published on the municipio's government in the calendar year, from the Comptroller's public list of reports (branch 'Municipio'). Regular, special and investigation reports count one each. Puerto Rico also counts the reports on municipal consortia and corporations, which belong to no single municipio. A report is an audit, not a finding of wrongdoing.",
+  "unit": "reports published in the calendar year",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts reports on municipal consortia and corporations, so the municipalities add up to less)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2000,
+   "last": 2025,
+   "frequency": "One value per calendar year of publication, 2000 to 2025. The Comptroller adds reports through the year; the observatory adds a year once it has ended."
+  },
+  "method": "comptroller_audits.py; economy_series.py writes the series (`python economy_series.py --audits`, add --refresh to read the list again). The build asks the Comptroller's public list of audit reports for the branch 'Municipio', ten rows a request, and keeps the report number, the entity, the type and the publication date. It stops if it received fewer rows than the list reports. A report is placed by the entity's name ('MUNICIPIO DE ...') and counted in the calendar year it was published. Reports on entities of no single municipio (consortia, local workforce areas, municipal corporations: 84 of the 1,240 reports of 2000 to 2025) count for Puerto Rico only. The reports themselves are not read.",
+  "sources": [
+   "ocpr_informes"
+  ],
+  "source_detail": "Oficina del Contralor de Puerto Rico, Informes de auditoría, list of published reports, branch Municipio, read 2026-12-09 (https://iapconsulta.ocpr.gov.pr/). The Comptroller's legal notice allows the information to be shared freely and asks for credit.",
+  "how_to_read": "The Comptroller published 1,240 reports on the municipal branch from 2000 to 2025: 75 in 2006, the most in a year, and 23 in 2025. Most municipios have no report in a given year and one or two in others: in 2025, 59 of the 78 had none. Over the 26 years San Juan had 44 reports, Ponce 38, Bayamón 28 and Toa Baja 26; Dorado and Maunabo had 9 each. Larger governments are audited in more parts, so a higher count mostly follows size. To see what an audit found, open the report on the Comptroller's site.",
+  "caveats": [
+   "A count of audits, not of findings. A report can be clean or critical; the count does not say which, and it is not a measure of corruption or of how well a municipio is run.",
+   "The Comptroller audits each municipio in cycles and can split one audit into several reports, so years with no report are normal.",
+   "Counted by the year the report was published. The period audited is earlier, often by two to four years.",
+   "Reports on consortia, local workforce areas and municipal corporations count for Puerto Rico and for no municipio.",
+   "Only the list is read. The observatory holds no findings, amounts or names from the reports."
+  ],
+  "see_also": [
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:ocpr_audit_reports"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Comptroller audits): shade municipalities by this value",
+     "href": "index.html#e=ocpr_audit_reports.f.value.blue.q.1.1.0.85.0&ey=2024"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12: Puerto Rico 36 reports in 2024 and 23 in 2025; San Juan 2 in 2024, none in 2025.",
+  "ask": {
+   "en": [
+    "comptroller audits",
+    "audit reports",
+    "audits of the municipality",
+    "contralor"
+   ],
+   "es": [
+    "auditorias del contralor",
+    "informes de auditoria",
+    "informes del contralor",
+    "auditorias al municipio"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]
