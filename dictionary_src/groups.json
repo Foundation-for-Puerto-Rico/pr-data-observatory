@@ -53,7 +53,8 @@
    "Survey window": "The last year of the five-year Census Bureau survey period behind the municipality housing figures, where a value of 2024 means the years 2020 to 2024.",
    "Housing methods": "How the observatory calculates the housing affordability figures (the largest loan a household with the median income could carry, compared with the median home value) and the changes since the 2008-2012 survey window.",
    "Homes exposed to hazards, protected land and transit": "How many housing units sit inside a FEMA flood hazard area, in the area flooded by 1 to 10 feet of sea level rise, inside a protected area, or within 400 m of a transit stop, for each municipio, barrio and census tract, counted from 2020 Census blocks.",
-   "Home loans": "Home loans made and denied in each municipio every year since 2018, from the lenders' reports under the Home Mortgage Disclosure Act (HMDA): counts and sums only."
+   "Home loans": "Home loans made and denied in each municipio every year since 2018, from the lenders' reports under the Home Mortgage Disclosure Act (HMDA): counts and sums only.",
+   "Flood insurance (NFIP)": "Flood insurance under the National Flood Insurance Program, the federal program FEMA runs: the policies in force at the end of each year, what they cover and cost, and the claims made and paid by the year of the flood, by municipality from 2009. Added up from FEMA's redacted records. Private insurance is not in it, so the figures show how little federal flood insurance there is, not who is uninsured."
   }
  },
  "economy": {
@@ -71,14 +72,18 @@
    "Prices and inflation": "Consumer prices in Puerto Rico (the Department of Labor and Human Resources' index) and in the United States (the Bureau of Labor Statistics' CPI-U) by month since 2000: 12-month inflation, yearly averages, the 8 major groups, a five-year projection from expected US inflation with error bands tested on the past, median household income in constant dollars and Social Security's cost-of-living adjustments.",
    "Poverty and assistance": "The share of households that received nutrition assistance (PAN), for municipios, barrios and census tracts, and the share of children under 18 and of people 65 and older below the poverty level, for municipios; survey estimates with margins of error.",
    "Banks and deposits": "The offices of FDIC-insured banks in each municipio and the deposits booked at them, every June 30 since 2000 (FDIC Summary of Deposits). Cooperativas are not in it.",
-   "Jobs within reach": "How many jobs residents can reach within 30 and 45 minutes by car, and what share of Puerto Rico's jobs that is, by municipio (estimates)."
+   "Jobs within reach": "How many jobs residents can reach within 30 and 45 minutes by car, and what share of Puerto Rico's jobs that is, by municipio (estimates).",
+   "Economic Census 2022": "Businesses with employees in each municipality in 2022, from the Census Bureau's Economic Census of Island Areas: how many places of business, what they sold or shipped, how many people they employed and what they paid. One year only; farms and government are not in it."
   }
  },
  "public-money": {
   "summary": "This area shows federal contracts, grants, direct payments, loans and other aid recorded for each of Puerto Rico's 78 municipalities and for the island as a whole, by federal fiscal year, and disaster aid that the Federal Emergency Management Agency (FEMA) approved after the disasters declared each year. It helps you see where federal money is recorded, how that changes over time, and how much disaster aid was approved for public bodies and for households. Keep two limits in mind: the dollar figures are money promised or approved, not money spent, and none of the figures measures damage or need; and a municipality's figure counts only the money an agency recorded to that place, so San Juan's federal award figures can include money meant for the whole island, and some federal award and FEMA Public Assistance money names no municipality at all.",
   "groups": {
    "Disaster recovery": "Disaster aid from the Federal Emergency Management Agency (FEMA), by municipality and by the year a disaster was declared: Public Assistance dollars for public bodies, the share of those dollars that FEMA records as statewide with no municipality named, and the households and dollars approved for individual help.",
-   "Federal awards by place of performance": "Money the federal government committed to Puerto Rico, as one total and five types (contracts, grants, direct payments, loans counted at their estimated cost, and other aid), for each municipality and the whole island by federal fiscal year, with an explanation of how awards are assigned to a place."
+   "Federal awards by place of performance": "Money the federal government committed to Puerto Rico, as one total and five types (contracts, grants, direct payments, loans counted at their estimated cost, and other aid), for each municipality and the whole island by federal fiscal year, with an explanation of how awards are assigned to a place.",
+   "Municipal property tax": "The property tax that funds the municipios and that the Centro de Recaudación de Ingresos Municipales (CRIM) assesses, bills and collects: the rate each municipio sets on real and personal property by fiscal year, and, from one certified fiscal plan, the properties on the tax roll, their assessed and taxable value, and how much of the tax billed was collected. Totals by municipio only; no property or owner is shown. Assessed values are in 1957 dollars, far below market value.",
+   "Comptroller audits": "How many audit reports the Puerto Rico Comptroller published on each municipal government, by year from 2000. A count from the Comptroller's public list: it says how often a municipio was audited, not what the audits found.",
+   "Municipal government finances": "Each municipal government by fiscal year, from the Comptroller's municipal statistics: the income it budgeted (total, patentes, property tax), whether it closed the year and stands overall in surplus or deficit (audited statements), and how many people it employs. The municipios certify most of these figures themselves."
   }
  },
  "hazards": {
@@ -169,7 +174,8 @@
    "Education": "The share of adults 25 and over with a bachelor's degree or higher, from five-year Census Bureau surveys, as a series over time and as a single value for the latest survey period.",
    "Degrees awarded": "How many degrees and certificates the colleges in each municipio awarded every academic year since 2014-15, by level and broad field (IPEDS).",
    "School conditions": "Chronic absence, students per counselor, schools with a nurse and schools with no counselor in public schools, by municipio, from the Civil Rights Data Collection (2017-18 and 2021-22).",
-   "Test results": "The share of public school students proficient in reading (Spanish) and math on Puerto Rico's test (META-PR), by municipio, school years 2014-15 to 2018-19."
+   "Test results": "The share of public school students proficient in reading (Spanish) and math on Puerto Rico's test (META-PR), by municipio, school years 2014-15 to 2018-19.",
+   "Test results (CRECE)": "The share of public school students at proficient or above on CRECE, Puerto Rico's current standardized test, by municipio and subject, school year 2024-25. A new test: not comparable with the META-PR results of earlier years."
   }
  },
  "infrastructure": {
@@ -200,7 +206,8 @@
    "Deaths from heart disease and stroke": "Deaths from heart disease and from stroke for each 100,000 adults aged 35 and over, by municipio and by sex: CDC's age-adjusted rates, averaged over three years and smoothed across neighbouring municipios.",
    "Deaths by cause": "The number of residents of each municipio who died in 2017 to 2021 of all causes and of seven chronic causes, and the age-adjusted rate, counted by the observatory from the Registro Demográfico's file of registered deaths. No count under 10 is shown.",
    "Overdose and alcohol-induced deaths": "The number of residents of each municipio who died in 2017 to 2021 of a drug overdose or of an alcohol-induced cause, and the age-adjusted rate, counted by the observatory from the Registro Demográfico's file of registered deaths. No count under 10 is shown.",
-   "Opioid prescribing in Medicare Part D": "Of the prescriptions filled under Medicare Part D that prescribers in each municipio wrote, the share that were opioids and the share of those that were long-acting, and the number of opioid prescriptions, every year since 2013, from CMS. A prescription is placed where the prescriber works, not where the patient lives."
+   "Opioid prescribing in Medicare Part D": "Of the prescriptions filled under Medicare Part D that prescribers in each municipio wrote, the share that were opioids and the share of those that were long-acting, and the number of opioid prescriptions, every year since 2013, from CMS. A prescription is placed where the prescriber works, not where the patient lives.",
+   "Government health plan (Vital and Platino)": "People enrolled in Plan Vital, Puerto Rico's government health plan, and in Medicare Platino plans, by municipality on 31 December of each year from 2019. From the monthly reports of the Administración de Seguros de Salud (ASES). Enrollment only: it does not show use or quality of care, or people with other coverage."
   }
  },
  "infrastructure.energy": {
