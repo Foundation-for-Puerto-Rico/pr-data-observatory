@@ -275,6 +275,7 @@ unused_funds.py       builds site/data/unused_funds.json: federal grants that en
 taken_back.py         builds site/data/taken_back.json: federal grant money taken back, the net reduction of each grant by federal agency and program (USAspending)
 audit_findings.py     builds site/data/audit_findings.json: single audit findings of bodies in Puerto Rico and the findings that repeat (Federal Audit Clearinghouse)
 municipio_view.py     builds site/data/spending_municipio.json: public money in each municipio's territory for the My municipio view (from published files)
+district_view.py      builds site/data/spending_district.json: the My municipio figures apportioned to the legislative districts, for the My legislative district view
 fema_pa_stage.py      builds site/data/spending_fema_pa.json: FEMA Public Assistance by project stage and age, island-wide and by municipio (OpenFEMA)
 cdbg_dr.py            builds site/data/spending_cdbgdr.json: disaster recovery grant subawards by municipio (USAspending)
 agriculture.py        builds site/data/agriculture_series.json: farms, land, sales and operators by municipio (USDA 2022 Census of Agriculture, Table 88; docs/agriculture.md)

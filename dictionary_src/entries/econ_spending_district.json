@@ -1,0 +1,46 @@
+[
+ {
+  "id": "economy.spending_district",
+  "name": "Public money by legislative district (My legislative district)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "communities"
+  ],
+  "group": "Public spending (Gasto Público)",
+  "kind": "table",
+  "plain": "For each of the 40 representative and 8 senatorial districts: the capital plan's projects, the disaster recovery subawards, the FEMA projects and the federal awards in its municipios, in dollars and per resident, with how much of each figure is an estimate, its municipios and its legislators.",
+  "definition": "spending_district.json takes the four figures of each municipio in spending_municipio.json (capital plan for four fiscal years, CDBG-DR and CDBG-MIT subawards, FEMA Public Assistance that names the municipio, federal awards of every type in the latest federal fiscal year) and gives them to the districts that hold the municipio. A municipio wholly inside one district gives it all; a municipio split between districts gives each district the share of its 2020 Census residents who live there (legislative_districts.geojson). For each district and figure it keeps the total and the part from whole municipios, its municipios with their shares and residents, and its legislators' names, official pages and e-mails.",
+  "unit": "US dollars (not adjusted for inflation); residents",
+  "value_type": "level",
+  "geography": "Representative and senatorial districts (plan of 2022)",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2026,
+   "last": 2026,
+   "frequency": "Whenever spending_municipio.json or the districts layer is rebuilt (district_view.py)"
+  },
+  "method": "district_view.py reads the two published files; it adds no source. It checks that the districts' totals add up to the sum over the municipios, so every dollar placed in a municipio is in exactly one representative district and one senatorial district.",
+  "how_to_read": "Compare districts per resident, and read the share estimated from split municipios beside each figure: a district made of parts of large municipios is mostly an estimate. Read the four figures side by side, never added.",
+  "cautions": [
+   "The money is published by municipio, not by district; the part of a split municipio is apportioned by residents, which is an estimate, because a project sits in one place.",
+   "Money recorded in San Juan includes much that Commonwealth agencies there run for all of Puerto Rico, so the districts of San Juan show more than is spent in them.",
+   "Much public money names no municipio and is in no district: about three quarters of FEMA Public Assistance is recorded as Statewide.",
+   "Payments are not published by municipio; the figures are plans and obligations.",
+   "Never add the figures: FEMA Public Assistance and the disaster recovery subawards are also inside the federal awards."
+  ],
+  "sources": [
+   "usaspending",
+   "openfema",
+   "census_tiger_sld",
+   "camara_pr",
+   "senado_pr"
+  ],
+  "added": "2026-12-09",
+  "where": {
+   "files": [
+    "spending_district.json:*"
+   ]
+  }
+ }
+]

@@ -597,6 +597,15 @@
    "where": "local",
    "why": "A new month changes the page's headline figures, and CDC revises earlier months, which a person reads before they are published."
   },
+  "ssi_gap": {
+   "how": "python ssi_gap.py --refresh (two ACS 5-year tables, C18130 and B01003, read in byte ranges from the Census Bureau's summary files with acs_small.py; no key)",
+   "runs": [],
+   "files": [
+    "ssi_gap.json"
+   ],
+   "where": "local",
+   "why": "A new ACS window moves every municipio's share; a person reads the new split before it is published. A new actuary letter is a code edit (LETTER in ssi_gap.py)."
+  },
   "substance_deaths": {
    "how": "python substance_deaths.py --refresh (the same two CSV files of death records that deaths_cause.py reads, about 90 MB, and the Census Bureau's population by age; no key). The records stay in cache/deaths/: only counts are published.",
    "runs": [],
@@ -623,6 +632,15 @@
    ],
    "where": "local",
    "why": "The legislators' names, e-mail and telephone change when a seat changes; a person reads the differences the build lists before they are published."
+  },
+  "birds": {
+   "how": "python birds.py --refresh (GBIF facets and the ECOS list, keyless; about 800 requests, a few minutes, GBIF slows a burst with 429s that the script retries)",
+   "runs": [],
+   "files": [
+    "birds.json"
+   ],
+   "where": "local",
+   "why": "A new eBird edition reaches GBIF once a year; a person reads the new figures and the privacy check (birds.py --check) before they are published."
   },
   "ptax": {
    "how": "add the new year's 78 rows to crim_tax_rates.csv (the CRIM posts a scan: see docs/property-tax.md), then python economy_series.py --ptax",
@@ -842,7 +860,7 @@
    ],
    "unit": "housing",
    "review": "human",
-   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029)"
+   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page"
   },
   {
    "id": "census_pep",
@@ -2443,6 +2461,64 @@
    "note": "A new month about three months after it ends. Rebuild by hand: python air_travel.py --refresh."
   },
   {
+   "id": "gbif_ebird",
+   "name": "eBird Observation Dataset through GBIF",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://api.gbif.org/v1/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e"
+    ],
+    "paths": [
+     "pubDate"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "birds",
+   "review": "human",
+   "note": "A new edition once a year (the edition of 2026-10-01 runs to 2025). Rebuild by hand: python birds.py --refresh."
+  },
+  {
+   "id": "usfws_ecos",
+   "name": "USFWS ECOS species with a range in Puerto Rico",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://ecos.fws.gov/ecp/pullreports/catalog/species/report/species/export?format=json&columns=%2Fspecies%40cn%2Csn%2Cstatus&filter=%2Fspecies%2Frange_state%40abbrev%20%3D%20%27PR%27"
+    ],
+    "paths": [
+     "data"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "birds",
+   "review": "human",
+   "note": "A listing, reclassification or delisting changes the sensitive list. Rebuild by hand: python birds.py --refresh."
+  },
+  {
+   "id": "gbif",
+   "name": "GBIF bird records of Puerto Rico (licences)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://api.gbif.org/v1/occurrence/search?country=PR&taxonKey=212&limit=0"
+    ],
+    "paths": [
+     "count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "birds",
+   "review": "human",
+   "note": "Publishers add bird records at any time; the page's licence shares change with them. Rebuild by hand: python birds.py --refresh."
+  },
+  {
    "id": "crim_tipos",
    "name": "CRIM property tax rates (certified table of the fiscal year)",
    "probe": {
@@ -2737,6 +2813,18 @@
   {
    "id": "senado_pr",
    "why": "The Senate's list of senators changes when a seat changes, which no feed announces. Rebuild by hand after a change: python legislative_districts.py --refresh, and read the differences it lists."
+  },
+  {
+   "id": "ssa_oact_ssi_pr",
+   "why": "A letter of 2024-11-08: its figures do not change. A new estimate from the Office of the Chief Actuary would be a new letter: copy its tables into LETTER in ssi_gap.py and run python ssi_gap.py."
+  },
+  {
+   "id": "crs_in11793",
+   "why": "A report of 2021-11-04 on fiscal year 2020: its figures do not change. The page uses them as context only."
+  },
+  {
+   "id": "ssa_cola",
+   "why": "The federal SSI payment changes each January with the cost-of-living adjustment, announced in October: edit FBR in ssi_gap.py and run python ssi_gap.py and the page generator (docs/ssi.md)."
   },
   {
    "id": "fomb_crim_plan",

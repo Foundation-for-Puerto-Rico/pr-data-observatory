@@ -211,7 +211,17 @@ function muniStyle(f) {
   return { pane: 'muni', color: sel ? '#FF4D38' : '#205D7B', weight: sel ? 3 : 1, fillColor: 'transparent', fillOpacity: 0 };
 }
 let hexMini = '';   // the legend drawn on the map itself: the hexagons of the places
-function renderMapLegend() { const ml = $('#mapLegend'), html = hexMini; ml.innerHTML = html; ml.classList.toggle('show', !!html); }
+function renderMapLegend() {
+  const ml = $('#mapLegend'), html = hexMini, AL = Core.activelayers, tools = html && AL && AL.moveTools ? AL.moveTools() : '';
+  ml.innerHTML = (tools ? `<span class="mv-tools">${tools}</span>` : '') + html; ml.classList.toggle('show', !!html);
+  // with a mouse it drags by its handle and resizes from its corner, like the On the map panel (core/activelayers.js movable, 2026-12-09)
+  if (!renderMapLegend.mv && AL && AL.movable) {
+    const back = () => { const b = ml.querySelector('.mv-back'); if (b && renderMapLegend.mv && b.hidden === renderMapLegend.mv.moved()) b.hidden = !renderMapLegend.mv.moved(); };
+    renderMapLegend.mv = AL.movable(ml, '.mv-grab', $('#map'), { key: 'mlPos', after: back });
+    ml.addEventListener('click', e => { if (e.target.closest('.mv-back')) { renderMapLegend.mv.putBack(); const g = ml.querySelector('.mv-grab'); if (g) g.focus(); } });
+  }
+  if (renderMapLegend.mv) renderMapLegend.mv.place();
+}
 function selectMuni(name, { fly = true } = {}) {
   S.selected = name; $('#muniSel').value = name;
   writeHash();
@@ -583,7 +593,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=30')).then(() => addJs('js/facilities.js?v=23')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=31')).then(() => addJs('js/facilities.js?v=23')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 ['oz', 'pubhousing', 'lihtc', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
@@ -813,8 +823,8 @@ function whenShown(el, now, go) {
 }
 function startRegionFilter() {
   const fit = !/[#&]c=/.test(location.hash) || regionTab;   // an address with its own camera keeps it; the regional profile's link frames the region
-  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=2')).then(() => fetchJson('data/geo/regions.json')).then(d => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), onPick: id => { rgLink = id; writeHash(); } });
+  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { rgLink = id; writeHash(); } });
     rgLink = rfCtl.value(); writeHash();   // an unknown region in the address is dropped
   }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }

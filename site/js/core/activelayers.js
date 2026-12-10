@@ -111,6 +111,70 @@
   // a press here is not a press on the map (Leaflet and MapLibre listen on the map's element)
   const stopMap = el => ['click', 'dblclick', 'mousedown', 'pointerdown', 'touchstart', 'wheel', 'contextmenu'].forEach(t => el.addEventListener(t, e => e.stopPropagation()));
 
+  // ── a box on the map that moves and resizes (2026-12-09): the On the map panel, the map's legends ──
+  // On a screen with a mouse (MOUSE), the box drags by its handle (`grab`, a selector inside it, so content written again keeps working), resizes from its
+  // lower right corner (CSS resize, class .sizable), and its handle moves it with the arrow keys too (WCAG 2.5.7; Shift for bigger steps). Where it is and its
+  // size are kept for the visit (sessionStorage `key`, from the map's top left corner) and kept inside the map. putBack() (or a double click on the handle)
+  // returns it to its place. Phones and touch screens keep the box as it was. opts.can(): it may move now (a legend inside the panel does not); opts.after(on)
+  // runs after it is placed. A press on the corner of a box still in its place first fixes it where it is, so it grows to the right and down.
+  const MOUSE = '(min-width: 700px) and (pointer: fine)';
+  function movable(box, grab, host, opts = {}) {
+    const ok = () => !!(root.matchMedia && root.matchMedia(MOUSE).matches) && (!opts.can || opts.can());
+    let pos = null, busy = false, set = ''; try { pos = JSON.parse(root.sessionStorage.getItem(opts.key) || 'null'); } catch { /* storage blocked: not kept */ }
+    const keep = () => { try { pos ? root.sessionStorage.setItem(opts.key, JSON.stringify(pos)) : root.sessionStorage.removeItem(opts.key); } catch { /* not kept */ } };
+    const here = () => { const h = host.getBoundingClientRect(), r = box.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top }; };
+    function place() {
+      if (busy) return; busy = true;
+      const can = ok(), on = !!pos && can;
+      box.classList.toggle('sizable', can); box.classList.toggle('moved', on);   // toggle(name, force) changes nothing when the class is as it should be: no mutation for an observer
+      if (!on) box.style.left = box.style.top = box.style.width = box.style.height = '';
+      else {
+        const h = host.getBoundingClientRect();
+        if (pos.w) box.style.width = Math.min(pos.w, h.width - 16) + 'px';
+        if (pos.h) box.style.height = Math.min(pos.h, h.height - 16) + 'px';
+        const x = Math.max(8, Math.min(pos.x, h.width - box.offsetWidth - 8)), y = Math.max(8, Math.min(pos.y, h.height - 60));
+        const o = (box.offsetParent || host).getBoundingClientRect();
+        box.style.left = (x - (o.left - h.left)) + 'px'; box.style.top = (y - (o.top - h.top)) + 'px';
+      }
+      set = box.style.width + '|' + box.style.height;   // the size place() wrote: one the browser's resize corner writes differs (it sends the page no pointerup)
+      if (opts.after) opts.after(on);   // still busy: what it calls may place the box again (the panel's fit)
+      busy = false;
+    }
+    const moveTo = (x, y) => { pos = { w: Math.round(box.getBoundingClientRect().width), ...(pos || {}), x, y }; place(); };   // moved, it keeps the width it had in its place
+    const putBack = () => { pos = null; keep(); place(); };
+    box.addEventListener('pointerdown', e => {
+      if (!ok() || e.button !== 0) return;
+      const g = e.target.closest(grab), r = box.getBoundingClientRect();
+      if (!g) {   // the resize corner
+        if (!pos && e.clientX > r.right - 18 && e.clientY > r.bottom - 18) { pos = { ...here(), w: Math.round(r.width) }; place(); }
+        return;
+      }
+      e.preventDefault(); const at = here(), sx = e.clientX, sy = e.clientY;
+      box.setPointerCapture(e.pointerId); box.classList.add('dragging');
+      const mv = ev => moveTo(at.x + ev.clientX - sx, at.y + ev.clientY - sy);
+      const up = () => { box.removeEventListener('pointermove', mv); box.classList.remove('dragging'); if (pos) keep(); };
+      box.addEventListener('pointermove', mv); box.addEventListener('pointerup', up, { once: true }); box.addEventListener('pointercancel', up, { once: true });
+    });
+    box.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d || !ok() || !e.target.closest(grab)) return;
+      e.preventDefault(); e.stopPropagation(); const at = here(), step = e.shiftKey ? 60 : 20; moveTo(at.x + d[0] * step, at.y + d[1] * step); keep();
+    });
+    box.addEventListener('dblclick', e => { if (pos && e.target.closest(grab)) putBack(); });
+    if (root.ResizeObserver) new root.ResizeObserver(() => {   // the corner dragged: its size is kept
+      if (busy || box.style.width + '|' + box.style.height === set || !box.classList.contains('sizable') || root.getComputedStyle(box).resize === 'none') return;   // only a size the corner wrote is chosen, not the box growing with what it holds; a folded legend shows its title only
+      const r = box.getBoundingClientRect(); if (!r.width) return;
+      const w = Math.round(r.width), h = Math.round(r.height); if (pos && pos.w === w && pos.h === h) return;
+      pos = { ...(pos || here()), w, h }; keep(); place();
+    }).observe(box);
+    ['mousedown', 'pointerdown', 'touchstart', 'dblclick', 'wheel'].forEach(t => box.addEventListener(t, e => e.stopPropagation()));   // a press, drag or wheel on the box is not one on the map (the corner's drag panned it); clicks still reach the page (the glossary)
+    root.addEventListener('resize', place);
+    place();
+    return { place, putBack, moved: () => !!pos && ok(), reset: () => { pos = null; keep(); } };
+  }
+  // a legend's handle and "put back" button (the panel has its own, in mount())
+  const moveTools = () => root.matchMedia && root.matchMedia(MOUSE).matches ? `<span class="mv-grab ms-icon" tabindex="0" role="button" data-no-glossary aria-label="${esc(T('Move the legend: drag, or use the arrow keys'))}" title="${esc(T('Drag to move; drag the lower right corner to resize'))}">drag_indicator</span><button type="button" class="icon-btn small mv-back" hidden aria-label="${esc(T('Put the legend back in its place'))}" title="${esc(T('Put the legend back in its place'))}"><span class="ms-icon" aria-hidden="true">restart_alt</span></button>` : '';
+
   // ── the chip and its list (WAI-ARIA disclosure) ──
   function changed() { if (ctl) ctl.update(); }
   // The open list ends above whatever sits lower on the map in its column: the map's buttons, scale and credits, the 3D time bar (always), and a legend (when the list keeps 140 px)
@@ -129,58 +193,20 @@
     let folded = false; try { folded = root.sessionStorage.getItem('alFolded') === '1'; } catch { /* storage blocked: open by default */ }
     let queued = false, sig = null;
     stopMap(wrap);
-    // Move and resize (2026-12-09): on a screen with a mouse the panel can be dragged by its title and resized from its lower right corner (CSS resize);
-    // the arrow keys on the title move it too (WCAG 2.5.7). Where and how big it is stays for this visit (sessionStorage alPos), kept inside the map;
-    // "Put the panel back" (or a double click on the title) returns it to its place. Phones and touch screens keep the panel where it is.
-    const grab = doc.getElementById('alGrab'), back = doc.getElementById('alBack');
-    const movable = () => !!(root.matchMedia && root.matchMedia('(min-width: 700px) and (pointer: fine)').matches);
-    let pos = null; try { pos = JSON.parse(root.sessionStorage.getItem('alPos') || 'null'); } catch { /* storage blocked: not kept */ }
-    const keep = () => { try { root.sessionStorage.setItem('alPos', JSON.stringify(pos)); } catch { /* not kept */ } };
-    const place = () => {   // the panel where it was put, inside the map; or in its place
-      const on = !!pos && movable();
-      panel.classList.toggle('sizable', movable()); panel.classList.toggle('moved', on); back.hidden = !on;
-      if (!on) { panel.style.left = panel.style.top = ''; if (!pos) panel.style.width = panel.style.height = ''; return; }
-      const h = host.getBoundingClientRect(), a = wrap.getBoundingClientRect();
-      if (pos.w) panel.style.width = Math.min(pos.w, h.width - 16) + 'px';
-      if (pos.h) panel.style.height = Math.min(pos.h, h.height - 16) + 'px';
-      const x = Math.max(8, Math.min(pos.x, h.width - panel.offsetWidth - 8)), y = Math.max(8, Math.min(pos.y, h.height - 60));
-      panel.style.left = (x - (a.left - h.left)) + 'px'; panel.style.top = (y - (a.top - h.top)) + 'px';
-    };
-    const moveTo = (x, y) => { pos = { ...(pos || {}), x, y }; place(); };
-    const putBack = () => { pos = null; try { root.sessionStorage.removeItem('alPos'); } catch { /* not kept */ } place(); fit(); };
-    const here = () => { const h = host.getBoundingClientRect(), r = panel.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top }; };
-    grab.addEventListener('pointerdown', e => {
-      if (!movable() || e.button !== 0) return;
-      e.preventDefault(); const at = here(), sx = e.clientX, sy = e.clientY;
-      grab.setPointerCapture(e.pointerId); panel.classList.add('dragging');
-      const mv = ev => { moveTo(at.x + ev.clientX - sx, at.y + ev.clientY - sy); fit(); };
-      const up = () => { grab.removeEventListener('pointermove', mv); panel.classList.remove('dragging'); if (pos) keep(); };
-      grab.addEventListener('pointermove', mv); grab.addEventListener('pointerup', up, { once: true }); grab.addEventListener('pointercancel', up, { once: true });
-    });
-    grab.addEventListener('keydown', e => {
-      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || !movable()) return;
-      e.preventDefault(); const at = here(), step = e.shiftKey ? 60 : 20; moveTo(at.x + d[0] * step, at.y + d[1] * step); fit(); keep();
-    });
-    grab.addEventListener('dblclick', () => { if (pos) putBack(); });
-    panel.addEventListener('pointerdown', e => {   // a press on the resize corner of a panel in its place: it is put where it is first, so it grows to the right and down
-      if (!movable() || pos) return; const r = panel.getBoundingClientRect();
-      if (e.clientX > r.right - 18 && e.clientY > r.bottom - 18) { pos = here(); place(); }
-    });
-    back.onclick = () => { putBack(); grab.focus(); };
-    if (root.ResizeObserver) new root.ResizeObserver(() => {   // the corner dragged: its size is kept
-      if (!panel.classList.contains('sizable') || panel.hidden || !panel.style.width && !panel.style.height) return;
-      const r = panel.getBoundingClientRect(); if (!r.width) return;
-      if (!pos) { pos = here(); } pos.w = Math.round(r.width); pos.h = Math.round(r.height); keep(); place();
-    }).observe(panel);
     const isOpen = () => chip.getAttribute('aria-expanded') === 'true';
     const fit = () => {   // the open list starts below the message, if one shows (it sits under the chip), and ends above what is lower on the map
       if (!isOpen()) return;
       const t = tEl(), on = t && t.classList.contains('show');
-      place();
+      if (mv) mv.place();
       if (panel.classList.contains('moved')) { panel.style.marginTop = ''; panel.style.maxHeight = Math.max(120, host.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - 8) + 'px'; return; }   // put somewhere else: it ends above the map's bottom edge
       panel.style.marginTop = on ? Math.max(6, t.getBoundingClientRect().bottom - chip.getBoundingClientRect().bottom + 6) + 'px' : '';
       panel.style.maxHeight = ''; panel.style.maxHeight = room(panel, host) + 'px';
     };
+    // Move and resize (2026-12-09): on a screen with a mouse the panel can be dragged by its title and resized from its lower right corner;
+    // "Put the panel back" (or a double click on the title) returns it to its place. The code is movable() above, shared with the map's legends.
+    const back = doc.getElementById('alBack');
+    let mv = null; mv = movable(panel, '#alGrab', host, { key: 'alPos', after: on => { if (back.hidden !== !on) back.hidden = !on; fit(); } });
+    back.onclick = () => { mv.putBack(); doc.getElementById('alGrab').focus(); };
     // ... and fitted again when what is below it changes size while it is open: the credits grow as the layers' sources load (3D: from 40 to 100 px; 2D at 390 px
     // they push the scale up), after the list was fitted. The controls themselves are watched: a corner of Leaflet's can keep no height of its own.
     const ro = root.ResizeObserver ? new root.ResizeObserver(() => fit()) : null;
@@ -234,6 +260,6 @@
   // The Economy tab's year, layer cards and buttons move into the panel once the tab has built them, with their handlers (economy.js econBoot)
   let pend = null;
   function dock(nodes) { const d = doc && doc.getElementById('alDock'); if (!d || !ctl) { pend = nodes; return; } pend = null; d.replaceChildren(...nodes.filter(Boolean)); ctl.docked = true; ctl.update(); }
-  const api = { switches, select, econ, plan, state, combine, mount, changed, toast, hide, describe, dock };
+  const api = { switches, select, econ, plan, state, combine, mount, changed, toast, hide, describe, dock, movable, moveTools };
   return api;
 });

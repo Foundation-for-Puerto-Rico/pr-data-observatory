@@ -38,13 +38,15 @@ The Constitution (Article III, Section 3) sets 8 senatorial districts that elect
 
 ## In the Region menu
 
-The **Region** menu of the Layers tab (Reference, 2D and 3D; `core/regionfilter.js`, `docs/regions.md`) lists the 8 senatorial and 40 representative districts after the regions. Picking one frames the map on it and fades the rest of the island, like a region, with any data layer switched on; the address keeps it as `rg=sd-<k>` or `rg=rd-<n>`. The data layers are not cut.
+The **Region** menu of the Layers tab (Reference, 2D and 3D; `core/regionfilter.js`, `docs/regions.md`) lists the 8 senatorial and 40 representative districts after the regions, each representative district with a short hint of where it is: its municipio and the barrio with the most of its residents when it lies in one municipio ("Distrito 1 · San Juan (Santurce)"), all its municipios when it has up to three ("Distrito 29 · Cayey y Cidra"), else the two with the most residents and how many more ("Distrito 27 · Coamo, Aibonito y 2 más"). The area profile's selector shows the same hints. Picking one frames the map on it and fades the rest of the island, like a region, with any data layer switched on; the address keeps it as `rg=sd-<k>` or `rg=rd-<n>`. The data layers are not cut.
 
 ## Checks
 
 - 2026-12-09: 3,285,874 residents; representative districts from 80,278 to 85,735 residents; senatorial districts from 403,309 (II Bayamón) to 421,536 (IV Mayagüez-Aguadilla); 29 municipios and 84 barrios split between representative districts; 53 representatives (40 by district, 13 at large) and 28 senators (16 by district, 12 at large) on the chambers' pages.
 - Differences on 2026-12-09: the House's page names Salinas for district 27, but no Salinas resident lives in it (Salinas is in district 30); a representative at large and a senator of district VII have no valid official e-mail on their chamber's page (none listed, and one at a misspelled domain), so none is shown for them.
 
-## Next
+## Public money and every dataset by district (decision 127, step 4)
 
-Public money by district on the Public spending page, and Explore's datasets added up by district, follow (decision 127, step 4).
+- **Public money:** section 10 of the Public spending page, My legislative district (`public-spending.html#pd=rd-27`; `docs/spending.md`).
+- **Every dataset:** the area profile of a district (`profile.html?district=rd-27`; `docs/regions.md`), with the datasets added up from its municipios, each split municipio counted by its share of residents in the district.
+- The layer's pop-up and the card under its picker link to both.

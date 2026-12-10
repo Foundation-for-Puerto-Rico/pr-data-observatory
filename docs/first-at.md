@@ -6,11 +6,15 @@ place where no first place is left. Inspired by Information is Beautiful's
 the idea only, no artwork, data or text.
 
     python docs/analysis/first-at-2026-12/rank.py       print each municipio's measure and the coverage
-    python docs/analysis/first-at-2026-12/make_page.py  write site/first-at.html and i18n_src/es/first_at.json, then run python i18n.py
+    python docs/analysis/first-at-2026-12/make_page.py          write site/first-at.html and i18n_src/es/first_at.json, then run python i18n.py
+    python docs/analysis/first-at-2026-12/make_page.py --check  write nothing; exit 1 if the page is not what the data gives now
 
 The page has no script and no data file of its own. `rank.py` reads the municipio series the map already publishes (`site/data/*_series.json`)
-and the land area of `municipios.geojson`; `make_page.py` draws the map as a static SVG and writes the cards. Rerun both when a series changes:
-`tests/test_first_at.py` fails when the page no longer holds the ranking.
+and the land area of `municipios.geojson`; `make_page.py` draws the map as a static SVG and writes the cards.
+
+The page keeps up with the data by itself. Every rebuild of a unit (`.github/workflows/rebuild.yml`) runs `make_page.py` and `i18n.py`
+after the new series, and its pull request carries `site/first-at.html`, `i18n_src/es/first_at.json` and `site/i18n/es.firstat.js` with
+the data. When a series changes some other way, such as a rebuild run by hand, `tests/test_first_at.py` fails until `make_page.py` is run.
 
 ## Rules
 

@@ -66,7 +66,7 @@
       "title": { "en": "Budget and public spending", "es": "Presupuesto y gasto público" },
       "kind": "analysis", "domains": ["public-money"], "audience": "public", "updated": "2026-11", "cite": "#sources",
       "summary": { "en": "The Government of Puerto Rico's budget by function, agency and fund: what was approved, proposed and spent, with federal money in Puerto Rico by function.", "es": "El presupuesto del Gobierno de Puerto Rico por función, agencia y fondo: lo aprobado, lo propuesto y lo gastado, con el dinero federal en Puerto Rico por función." },
-      "datasets": ["spending_state", "spending_federal", "spending_outlays", "spending_pica", "spending_cdbgdr", "spending_fema_pa", "spending_municipio"], "related": ["moneycycle", "publicmoney", "unusedfunds"], "reviewer": ["leadership"]
+      "datasets": ["spending_state", "spending_federal", "spending_outlays", "spending_pica", "spending_cdbgdr", "spending_fema_pa", "spending_municipio", "spending_district"], "related": ["moneycycle", "publicmoney", "unusedfunds"], "reviewer": ["leadership"]
     },
     {
       "id": "unusedfunds", "label": { "en": "Balances, reductions and findings", "es": "Saldos, reducciones y hallazgos" }, "icon": "hourglass_bottom", "page": "unused-funds.html", "status": "published", "review": true, "ai": true,
@@ -74,6 +74,13 @@
       "kind": "analysis", "domains": ["public-money"], "audience": "public", "updated": "2026-11", "cite": "#sources",
       "summary": { "en": "What the federal record shows for grants to Puerto Rico, for every program: balances not yet paid out in grants that have ended, reductions of the amounts committed, and audit findings that repeat from one year to the next. A balance on record is not money lost.", "es": "Lo que muestra el registro federal de las subvenciones a Puerto Rico, en todos los programas: saldos sin desembolsar en subvenciones que ya vencieron, reducciones de los montos comprometidos y hallazgos de auditoría que se repiten de un año a otro. Un saldo en el registro no es dinero perdido." },
       "datasets": ["unused_funds", "taken_back", "audit_findings"], "related": ["moneycycle", "publicspending", "publicmoney"], "reviewer": ["compliance"]
+    },
+    {
+      "id": "ssi", "label": { "en": "SSI and Puerto Rico", "es": "El SSI y Puerto Rico" }, "icon": "accessible", "page": "ssi.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "SSI and Puerto Rico", "es": "El SSI y Puerto Rico" },
+      "kind": "analysis", "domains": ["public-money"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Supplemental Security Income (SSI), the federal payment for people with low income who are 65 or older, blind or disabled, is not paid in Puerto Rico, which has the smaller AABD program instead, without children. The Social Security actuary's estimate of what SSI would pay in Puerto Rico from 2025 to 2034, split by the Observatory among the 78 municipios by the people below poverty whom SSI could cover (ACS).", "es": "La Seguridad de Ingreso Suplementario (SSI), el pago federal para personas de bajos ingresos de 65 años o más, ciegas o con discapacidad, no se paga en Puerto Rico, que tiene en su lugar el programa AABD, más pequeño y sin menores. El estimado del actuario del Seguro Social de lo que el SSI pagaría en Puerto Rico de 2025 a 2034, repartido por el Observatorio entre los 78 municipios según las personas bajo el nivel de pobreza que el SSI podría cubrir (ACS)." },
+      "datasets": ["ssi_gap"], "related": ["publicmoney", "unusedfunds"], "reviewer": ["compliance"]
     },
     {
       "id": "urbanheat", "label": { "en": "Urban heat", "es": "Calor urbano" }, "icon": "thermostat", "page": "urban-heat.html", "status": "published", "review": true, "ai": true,
@@ -179,6 +186,13 @@
       "kind": "analysis", "domains": ["communities"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "For each of the 78 municipios, one measure where it ranks first in Puerto Rico, from coffee farms and bank deposits to the darkest night sky, or its best place where no first place is left. Counts are per resident, survey estimates count only when the lead beats the margin of error, and measures of harm are left out.", "es": "Para cada uno de los 78 municipios, una medida en la que ocupa el primer lugar de Puerto Rico, desde fincas de café y depósitos bancarios hasta el cielo nocturno más oscuro, o su mejor lugar donde no queda un primer lugar. Los conteos son por residente, los estimados de encuesta cuentan solo cuando la ventaja supera el margen de error, y se dejan fuera las medidas de daño." },
       "datasets": ["municipios", "housing_series", "economy_series", "population_series", "agriculture_series"], "related": ["visitoreconomy", "women"], "reviewer": []
+    },
+    {
+      "id": "birds", "label": { "en": "Birds", "es": "Aves" }, "icon": "raven", "page": "birds.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Birds of Puerto Rico: what birdwatchers report", "es": "Aves de Puerto Rico: lo que informan los observadores" },
+      "kind": "analysis", "domains": ["environment", "economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Where and when birdwatchers report birds in Puerto Rico: eBird checklists, species and records by municipio and month for the last five years, the birds the Endangered Species Act protects (for Puerto Rico as a whole, never by place) and the licenses of the island's bird records. From the eBird Observation Dataset through GBIF.", "es": "Dónde y cuándo los observadores informan aves en Puerto Rico: listas de cotejo, especies y registros de eBird por municipio y mes en los últimos cinco años, las aves que protege la Ley de Especies en Peligro (para Puerto Rico en conjunto, nunca por lugar) y las licencias de los registros de aves de la isla. Del eBird Observation Dataset a través de GBIF." },
+      "datasets": ["birds"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
     }
   ]
 }

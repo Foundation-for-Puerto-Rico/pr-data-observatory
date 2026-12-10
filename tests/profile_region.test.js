@@ -78,3 +78,36 @@ test("population change is the region's population over its population in the ba
   assert.ok(Math.abs(r.value - 100 * (M.reduce((t, i) => t + now[i], 0) / M.reduce((t, i) => t + base[i], 0) - 1)) < 1e-9);
   assert.ok(PR.LAND.test('wetland_pct') && PR.LAND.test('ls_land_high_pct') && !PR.LAND.test('ls_res_high_pct') && !PR.LAND.test('cre_risk3_pct'), 'land shares, not shares of residents');
 });
+
+// Legislative districts (data/geo/districts.json, district_view.py; HANDOFF decision 127, step 4): a split municipio counts by its share of residents.
+const DIST = read('geo/districts.json').districts;
+
+test('districts.json: 8 senatorial and 40 representative districts; every municipio adds up to one in each chamber', () => {
+  assert.strictEqual(DIST.filter(d => d.kind === 'senate').length, 8); assert.strictEqual(DIST.filter(d => d.kind === 'house').length, 40);
+  for (const kind of ['senate', 'house']) for (const g of ids.slice(0, 78)) {
+    const t = DIST.filter(d => d.kind === kind && d.ids.includes(g)).reduce((s, d) => s + d.w[d.ids.indexOf(g)], 0);
+    assert.ok(Math.abs(t - 1) < 0.002, `${kind} ${g}: ${t}`);
+  }
+  for (const d of DIST) { assert.strictEqual(d.w.length, d.ids.length); assert.ok(d.w.every(w => w > 0 && w <= 1)); }
+});
+
+test('a district of whole municipios is exact, as a region; a split municipio makes a sum an estimate with its part and no margin', () => {
+  const whole = DIST.find(d => d.w.every(w => w === 1)), M = whole.ids.map(idx), cnt = { ...V.vacant_units, type: 'count' };
+  const a = PR.agg(X, cnt, M, '2024', {}, () => 1), b = PR.agg(X, cnt, M, '2024', {});
+  assert.deepStrictEqual(a, b); assert.strictEqual(a.how, 'sum'); assert.ok(a.moe > 0);
+  const rd = DIST.find(d => d.id === 'rd-27'), Mi = rd.ids.map(idx), w = new Map(Mi.map((i, k) => [i, rd.w[k]]));
+  const r = PR.agg(X, cnt, Mi, '2024', {}, (i) => w.get(i));
+  const want = Mi.reduce((s, i) => s + V.vacant_units.years['2024'][i] * w.get(i), 0);
+  assert.strictEqual(r.how, 'sum-split'); assert.strictEqual(r.moe, null); assert.ok(Math.abs(r.value - want) < 1e-6);
+  const p = PR.agg(X, V.lfpr_women, Mi, '2024', {}, (i) => w.get(i));
+  const n = Mi.reduce((s, i) => s + V.women_in_lf.years['2024'][i] * w.get(i), 0), dd = Mi.reduce((s, i) => s + V.women_16plus.years['2024'][i] * w.get(i), 0);
+  assert.strictEqual(p.how, 'pool-split'); assert.strictEqual(p.moe, null); assert.ok(Math.abs(p.value - 100 * n / dd) < 1e-9);
+});
+
+test('a district and the rest of Puerto Rico split each municipio between them: the two sums add up to the island', () => {
+  const rd = DIST.find(d => d.id === 'rd-5'), part = new Map(rd.ids.map((g, k) => [idx(g), rd.w[k]])), all = ids.slice(0, 78).map((_, i) => i);
+  const cnt = { ...V.vacant_units, type: 'count' }, y = '2024';
+  const inD = PR.agg(X, cnt, [...part.keys()], y, {}, (i) => part.get(i)), out = PR.agg(X, cnt, all.filter(i => 1 - (part.get(i) || 0) > 0), y, {}, (i) => 1 - (part.get(i) || 0));
+  const island = all.reduce((s, i) => s + V.vacant_units.years[y][i], 0);
+  assert.ok(Math.abs(inD.value + out.value - island) < 1e-6);
+});
