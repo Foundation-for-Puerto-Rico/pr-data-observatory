@@ -1,0 +1,110 @@
+/* PR Data Observatory: municipalities side by side (compare.html, js/compare.js; docs/municipality-focus.md).
+   Loaded before ws.css, which gives the tokens of both themes. No fixed grays: every ground, line and text color is a token. The data's own colors (the
+   ramp of the maps, the lines of the chart) are not themed, so a legend keeps matching its map. */
+.cmp { max-width: 1500px; margin: 0 auto; padding: calc(var(--topbar-height, 56px) + 18px) 22px 60px; color: var(--color-text); }
+.cmp h1 { font-size: 24px; margin: 0; }
+.cmp h2 { font-size: 18px; margin: 26px 0 10px; }
+.cmp .lede { margin: 6px 0 12px; max-width: 70ch; color: var(--color-text-secondary, var(--color-text)); }
+.cmp .note { font-size: 13px; color: var(--color-text-secondary, var(--color-text)); max-width: 95ch; }
+.cmp select, .cmp input[type=search] { height: 36px; border: 1px solid var(--color-border); border-radius: var(--radius-sm, 6px); font: inherit; padding: 0 8px; background: var(--color-surface); color: var(--color-text); max-width: 100%; }
+.cmp .btn { height: 36px; text-decoration: none; white-space: nowrap; }
+.cmp :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.cmp-headrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cmp-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--color-text); color: var(--color-surface); font: 700 12px/1 var(--font-sans, inherit); vertical-align: middle; }
+
+/* the municipalities compared: always in sight */
+.cmp-places { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: sticky; top: var(--ws-top, 56px); z-index: 800; padding: 8px 0; background: var(--ws-bg, var(--color-bg)); }
+.cmp-place { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); }
+.cmp-place .cmp-name { font-weight: 700; height: 32px; border-color: transparent; max-width: 170px; }
+.cmp-place .cmp-name:hover { border-color: var(--color-border); }
+.cmp-place .icon-btn[disabled] { opacity: .3; }
+.cmp-addbox { display: flex; align-items: center; gap: 6px; }
+.cmp-addbox input { width: 200px; }
+.cmp-full { font-size: 13px; }
+.cmp-status { min-height: 20px; margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+
+.cmp-controls, .cmp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); font-size: 13px; }
+.cmp-controls label, .cmp-tools label { display: inline-flex; align-items: center; gap: 6px; }
+.cmp-controls #cmpMapInd { max-width: 340px; }
+.cmp-tools #cmpAdd { width: 300px; }
+.cmp-actions { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.cmp-check input { width: 18px; height: 18px; }
+.cmp-saved { margin-top: 8px; font-size: 13px; }
+.cmp-saved ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.cmp-pair { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cmp-pair[hidden], .cmp-maps[hidden], .cmp-saved[hidden] { display: none; }
+
+/* the maps: side by side; four as two by two, each with the number of its column in the table */
+.cmp-maps { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cmp-maps[data-n="1"] { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.cmp-maps[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cmp-map { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); overflow: hidden; }
+.cmp-map figcaption { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 15px; }
+.cmp-map figcaption .val { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cmp-map figcaption .val.miss { font-weight: 600; font-style: italic; }
+.cmp-mapbox { height: 340px; background: var(--ws-map-bg); }
+.cmp-maps[data-n="4"] .cmp-mapbox { height: 300px; }
+.cmp-mapnote { margin: 0; padding: 0 10px; font-size: 12px; }
+.cmp-mapnote:not(:empty) { padding: 6px 10px; }
+.cmp-map .leaflet-container { font: inherit; background: var(--ws-map-bg); }
+
+.cmp-legend { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); font-size: 13px; }
+.cmp-legend:empty { display: none; }
+.cmp-legend .per { margin-left: 6px; }
+.cmp-classes { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 4px; padding: 0; }
+.cmp-classes i { display: inline-block; width: 18px; height: 12px; margin-right: 6px; border: 1px solid var(--color-border); vertical-align: -1px; }
+.cmp-classes i.nov { background: transparent; border-style: dashed; }
+
+/* the table: indicators in rows, municipalities in columns */
+.cmp-tablewrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); margin-top: 10px; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmp-table th, .cmp-table td { padding: 9px 12px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.cmp-table thead th { position: sticky; top: 0; background: var(--color-surface); font-size: 13px; z-index: 1; }
+.cmp-table thead th small { display: block; font-weight: 400; }
+.cmp-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cmp-table th.ind { min-width: 230px; max-width: 340px; position: sticky; left: 0; background: var(--color-surface); z-index: 2; font-weight: 600; }
+.cmp-table th.ind .lab { display: block; }
+.cmp-table th.ind small, .cmp-table td.per small { display: block; font-weight: 400; font-size: 12px; }
+.cmp-table th.ind .more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 4px; }
+.cmp-table th.ind .src { display: inline-flex; align-items: center; gap: 3px; font-weight: 400; font-size: 12px; }
+.cmp-table th.ind .src .ms-icon { font-size: 15px; }
+.cmp-table th.ind .shown { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 12px; }
+.cmp-table th.ind .shown select { height: 28px; font-size: 12px; max-width: 200px; }
+.cmp-table td.per { white-space: nowrap; font-size: 13px; }
+.cmp-table td .v { font-weight: 700; font-size: 15px; }
+.cmp-table td .cmp-bar { display: block; height: 6px; margin-top: 5px; background: var(--color-border); border-radius: 3px; overflow: hidden; }   /* its own name: the site's .bar is another thing */
+.cmp-table td .cmp-bar .fill { display: block; height: 6px; margin-left: auto; background: var(--color-primary); border-radius: 3px; }
+.cmp-table td .diff { display: block; font-size: 12px; margin-top: 3px; }
+/* missing is said in words and set apart with a dashed frame: never a 0, never color alone */
+.cmp-table .tag, .cmp-map .val.miss { display: inline-block; padding: 1px 7px; border: 1px dashed var(--color-text); border-radius: 10px; font-size: 12px; font-style: italic; font-weight: 600; }
+.cmp-table td.none { font-style: italic; font-size: 13px; }
+.cmp-table td.pr, .cmp-table th.pr { border-left: 2px solid var(--color-border); }
+.cmp-table td.act { width: 40px; text-align: center; }
+
+.cmp-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0; padding: 0; font-size: 13px; }
+.cmp-key li { display: inline-flex; align-items: center; gap: 6px; }
+.cmp-chart { width: 100%; max-width: 900px; height: auto; display: block; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); }
+.cmp-chart .g { stroke: var(--color-border); stroke-width: 1; }
+.cmp-chart .t { fill: var(--color-text); font-size: 12px; }
+.cmp-trendh { margin: 0; }
+.cmp-trendtable { margin-top: 8px; font-size: 13px; max-width: 900px; }
+
+/* a phone: two municipalities at a time, the names of the indicators always in sight */
+@media (max-width: 760px) {
+  .cmp { padding: calc(var(--topbar-height, 56px) + 10px) 10px 80px; }
+  .cmp h1 { font-size: 20px; }
+  .cmp-places { position: static; }
+  .cmp-place .cmp-name { max-width: 130px; }
+  .cmp-addbox, .cmp-addbox input { width: 100%; }
+  .cmp-addbox { flex: 1 1 100%; }
+  .cmp-maps, .cmp-maps[data-n="3"] { grid-template-columns: minmax(0, 1fr); }
+  .cmp-mapbox, .cmp-maps[data-n="4"] .cmp-mapbox { height: 250px; }
+  .cmp-actions { margin-left: 0; }
+  .cmp-tools #cmpAdd, .cmp-controls #cmpMapInd { width: 100%; max-width: 100%; }
+  .cmp-controls label, .cmp-tools label { flex: 1 1 100%; flex-wrap: wrap; }
+  .cmp-table th.ind { min-width: 132px; max-width: 150px; font-size: 13px; }
+  .cmp-table th, .cmp-table td { padding: 8px 8px; }
+  .cmp-table td.per { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .cmp * { transition: none !important; animation: none !important; } }
+@media print { .cmp-controls, .cmp-tools, .cmp-addbox, .cmp-place .icon-btn, .cmp-table td.act, .cmp-table th.act { display: none; } }

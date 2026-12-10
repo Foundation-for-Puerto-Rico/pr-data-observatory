@@ -89,6 +89,7 @@ const ProfRegion = (() => {
       ? T('{pop} residents (Census 2020) in {where} · districts of the plan of {plan}', { pop: fmt(reg.pop), where: reg.where[lang] || reg.where.en, plan: reg.plan })
       : T('{pop} residents (Census 2020) in {n} municipios, whole or in part · districts of the plan of {plan}', { pop: fmt(reg.pop), n: M.length, plan: reg.plan }))
       : T('Region of {n} municipios · {pop} residents (Census 2020) · {area} km² of land · {source}', { n: M.length, pop: fmt(pop20), area: fmt(land), source: reg.source[lang] || reg.source.en });
+    if ($('#pCmp')) $('#pCmp').hidden = true;   // the comparison is of municipalities: a region is not one
     $('#pMap').href = reg.kind === 'custom' ? 'index.html' : dist ? 'index.html#l=districts&rg=' + encodeURIComponent(reg.id) : 'index.html#rg=' + encodeURIComponent(reg.id);   // a region of the visitor's own has no map view of its own
     const fills = X.geo.names.slice(0, prIdx).map((_, k) => inM.has(k) ? (wIn(k) < 1 ? '#8CC3DD' : '#205D7B') : '#E6E6E6');
     P.paths = P.paths || Core.minimap.project(P.fc, X.geo.names.slice(0, prIdx), 600);
