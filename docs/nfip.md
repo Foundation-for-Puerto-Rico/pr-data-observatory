@@ -39,6 +39,12 @@ FEMA, OpenFEMA API, no key:
 - **Possible double counting of policies.** FEMA describes the rows as policy transactions. Of the 6,527 records in force on June 30, 2026, 800 share their block group and start and end dates with another record. Some may be endorsements of one policy, which would overstate the count. FEMA's NFIP data FAQ, which would settle it, no longer answers at its address. The numbers should be checked against FEMA's own policies-in-force figure for Puerto Rico before they are quoted.
 - The drop from about 60,000 policies (2010 to 2012) to about 6,000 (2016 to 2017) is in FEMA's records; this guide does not explain it.
 
+## Data checks and facts
+
+- `dictionary_src/audit_exceptions.json` explains the flags of the data checks for this file: the municipios add up to less than Puerto Rico (rows not placed), claims jump with flood years, and policies jump when the island total does or when a condominium's master policy starts or ends.
+- `dictionary_src/facts.json` has no fact for these series yet. Its `no_figure` entry says why: FEMA's own statistics for Puerto Rico have not been compared with this file. Two facts from FEMA would replace it.
+- The file adds a row to `registry.json`, which the Data management page loads first: its data budget goes from 37 to 38 KB, as it did for `birds.json`.
+
 ## Refresh
 
 Unit `nfip` in `refresh/sources.json`: monthly, the freshness check reads OpenFEMA's dataset list for the `lastRefresh` of NfipClaims and NfipPolicies; a change asks a person to run `python nfip.py --refresh` and review the diff.

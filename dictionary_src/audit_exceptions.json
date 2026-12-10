@@ -2,6 +2,34 @@
  "about": "The flags of the data checks (node tests/data_checks.js; decision 122; docs/data-management.md, \"Data checks\") that a person reviewed, each with its reason and what was checked, in English and Spanish. A flag listed here does not stop a change; a new flag does, until it is fixed or added here. periods: \"all\" when the reason holds for every period of the dataset (a rule of the source or of the method), or the periods reviewed (a year, or two years joined by a dash for a change between them). status: \"explained\" (the numbers are as the source gives them, for the reason stated) or \"to_fix\" (a difference from the source that a later change corrects). An entry that no longer matches a flag fails the check until it is removed.",
  "exceptions": [
   {
+   "rule": "adds_up", "key": "nfip_policies", "periods": "all", "status": "explained", "date": "2026-12-10",
+   "reason": {"en": "FEMA's policy rows give no county code; a row goes to a municipio by its census block group, and rows without one count in Puerto Rico's value and in no municipio.",
+              "es": "Las filas de pólizas de FEMA no traen código de condado; una fila va a un municipio por su grupo de bloques censal, y las filas sin uno cuentan en el valor de Puerto Rico y en ningún municipio."},
+   "checked": {"en": "nfip_series.json notes (policies_unplaced_pct): 0% to 16.6% a year; 2013, 48,122 in the municipios against 52,449 in Puerto Rico (8.2% not placed).",
+               "es": "Notas de nfip_series.json (policies_unplaced_pct): de 0% a 16.6% al año; 2013, 48,122 en los municipios frente a 52,449 en Puerto Rico (8.2% sin ubicar)."}
+  },
+  {
+   "rule": "adds_up", "key": "nfip_claims", "periods": "all", "status": "explained", "date": "2026-12-10",
+   "reason": {"en": "Some claim rows have neither a county code nor a census block group: they count in Puerto Rico's value and in no municipio.",
+              "es": "Algunas filas de reclamaciones no traen ni código de condado ni grupo de bloques censal: cuentan en el valor de Puerto Rico y en ningún municipio."},
+   "checked": {"en": "nfip_series.json notes: 3,966 of 25,383 claims (15.6%) not placed; 1998, 4,508 in the municipios against 4,951 in Puerto Rico.",
+               "es": "Notas de nfip_series.json: 3,966 de 25,383 reclamaciones (15.6%) sin ubicar; 1998, 4,508 en los municipios frente a 4,951 en Puerto Rico."}
+  },
+  {
+   "rule": "jumps", "key": "nfip_claims", "periods": "all", "status": "explained", "date": "2026-12-10",
+   "reason": {"en": "Claims are counted by year of loss: a flood year has hundreds of claims in a municipio and the next year almost none.",
+              "es": "Las reclamaciones se cuentan por año de la pérdida: un año de inundación tiene cientos de reclamaciones en un municipio y el año siguiente casi ninguna."},
+   "checked": {"en": "OpenFEMA NfipClaims, read 2026-12-10: the island's largest year is 1998 (4,951 claims, 1,097 in Toa Baja); 1999 has far fewer, as the source gives them.",
+               "es": "NfipClaims de OpenFEMA, leído el 2026-12-10: el año mayor de la isla es 1998 (4,951 reclamaciones, 1,097 en Toa Baja); 1999 tiene muchas menos, como las da la fuente."}
+  },
+  {
+   "rule": "jumps", "key": "nfip_policies", "periods": "all", "status": "explained", "date": "2026-12-10",
+   "reason": {"en": "The counts are as FEMA's policy rows give them. Puerto Rico's total falls with the municipios' from 2013 to 2015, and a condominium association's master policy counts every unit it covers, so one policy starting or ending moves a municipio by hundreds.",
+              "es": "Los conteos son como los dan las filas de pólizas de FEMA. El total de Puerto Rico baja con los municipios de 2013 a 2015, y la póliza maestra de una asociación de condómines cuenta cada unidad que cubre, así que una póliza que empieza o termina mueve un municipio por cientos."},
+   "checked": {"en": "nfip_series.json: Puerto Rico 52,449 policies on June 30, 2013 and 11,870 in 2015. FEMA's reason for the fall is not checked yet (docs/nfip.md).",
+               "es": "nfip_series.json: Puerto Rico 52,449 pólizas el 30 de junio de 2013 y 11,870 en 2015. La razón de FEMA para la baja no se ha comprobado aún (docs/nfip.md)."}
+  },
+  {
    "rule": "adds_up", "key": "ch_species", "periods": "all", "status": "explained", "date": "2026-12-10",
    "reason": {"en": "A count of species, not of land: one species's critical habitat can cross several municipios, so it counts once in each of them and once in Puerto Rico.",
               "es": "Un conteo de especies, no de tierra: el hábitat crítico de una especie puede cruzar varios municipios, así que cuenta una vez en cada uno y una vez en Puerto Rico."},

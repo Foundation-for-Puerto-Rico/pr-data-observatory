@@ -21646,6 +21646,21 @@
     "en": "The US Fish and Wildlife Service publishes each designation as an outline, with its species and Federal Register rule, not areas by municipio or barrio. The land in critical habitat and the species counts are made by the observatory: it lays the outlines over the 2020 Census barrios and measures them (critical_habitat.py; docs/critical-habitat.md). No publisher states the result.",
     "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada designación como un contorno, con su especie y la regla del Registro Federal, no áreas por municipio o barrio. La tierra en hábitat crítico y los conteos de especies los hace el observatorio: superpone los contornos a los barrios del Censo 2020 y los mide (critical_habitat.py; docs/critical-habitat.md). Ninguna fuente publica el resultado."
    }
+  },
+  {
+   "label": {
+    "en": "Flood insurance by municipio (FEMA NFIP; 3 series)",
+    "es": "Seguro de inundación por municipio (NFIP de FEMA; 3 series)"
+   },
+   "series": [
+    "nfip_policies",
+    "nfip_claims",
+    "nfip_paid"
+   ],
+   "why": {
+    "en": "FEMA publishes the NFIP's redacted policy and claim rows, not counts by municipio: the observatory places each row by its county code or census block group and adds them up (nfip.py; docs/nfip.md). FEMA's own statistics for Puerto Rico have not yet been compared with this file; until a person reads them and records two facts, this is the reason the series has none.",
+    "es": "FEMA publica las filas anonimizadas de pólizas y reclamaciones del NFIP, no conteos por municipio: el observatorio ubica cada fila por su código de condado o su grupo de bloques censal y las suma (nfip.py; docs/nfip.md). Las estadísticas propias de FEMA para Puerto Rico aún no se han comparado con este archivo; hasta que una persona las lea y registre dos datos, esta es la razón por la que la serie no tiene ninguno."
+   }
   }
  ]
 }
