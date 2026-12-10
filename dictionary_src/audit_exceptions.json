@@ -2,6 +2,13 @@
  "about": "The flags of the data checks (node tests/data_checks.js; decision 122; docs/data-management.md, \"Data checks\") that a person reviewed, each with its reason and what was checked, in English and Spanish. A flag listed here does not stop a change; a new flag does, until it is fixed or added here. periods: \"all\" when the reason holds for every period of the dataset (a rule of the source or of the method), or the periods reviewed (a year, or two years joined by a dash for a change between them). status: \"explained\" (the numbers are as the source gives them, for the reason stated) or \"to_fix\" (a difference from the source that a later change corrects). An entry that no longer matches a flag fails the check until it is removed.",
  "exceptions": [
   {
+   "rule": "adds_up", "key": "ch_species", "periods": "all", "status": "explained", "date": "2026-12-10",
+   "reason": {"en": "A count of species, not of land: one species's critical habitat can cross several municipios, so it counts once in each of them and once in Puerto Rico.",
+              "es": "Un conteo de especies, no de tierra: el hábitat crítico de una especie puede cruzar varios municipios, así que cuenta una vez en cada uno y una vez en Puerto Rico."},
+   "checked": {"en": "critical_habitat_series.json, 2026: 12 species in Puerto Rico; 35 municipios have at least one (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo and Yauco 3 each), which add up to 55.",
+               "es": "critical_habitat_series.json, 2026: 12 especies en Puerto Rico; 35 municipios tienen al menos una (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo y Yauco 3 cada uno), que suman 55."}
+  },
+  {
    "rule": "adds_up", "key": "qcew_private_jobs", "periods": "all", "status": "explained", "date": "2026-12-05",
    "reason": {"en": "BLS counts some employers in an area called \"Unknown or undefined, Puerto Rico\": their jobs count in Puerto Rico's value and in no municipio.",
               "es": "El BLS cuenta algunos patronos en un área llamada \"Desconocida o no definida, Puerto Rico\": sus empleos cuentan en el valor de Puerto Rico y en ningún municipio."},

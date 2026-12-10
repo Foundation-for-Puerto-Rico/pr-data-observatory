@@ -186,6 +186,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
+| USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |
 | CRIM property tax rates (certified table of the fiscal year) | every 30 days | Mar, Apr, May | by hand (local) | after a person reviews it |
 | ASES enrollment in Plan Vital and Platino (monthly Excel report) | every 30 days | Jan, Feb, Mar | by hand (local) | after a person reviews it |
 | Comptroller audit report list (municipal branch) | every 90 days | Jan, Feb | by hand (local) | after a person reviews it |

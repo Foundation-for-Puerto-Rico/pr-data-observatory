@@ -136,7 +136,7 @@ class Routes(unittest.TestCase):
         html = (SITE / "3d.html").read_text(encoding="utf-8")
         js = (SITE / "js" / "twin3d.js").read_text(encoding="utf-8")
         files = re.findall(r"file: '([\w.]+)'", (SITE / "js" / "core" / "facilities.js").read_text(encoding="utf-8")) + ["barrios.geojson", "population_blocks.json"]
-        self.assertEqual(len(files), 32)   # public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121); commute_roads.geojson (decision 123); legislative_districts.geojson (decision 127)
+        self.assertEqual(len(files), 33)   # critical_habitat.geojson (docs/critical-habitat.md); public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121); commute_roads.geojson (decision 123); legislative_districts.geojson (decision 127)
         start = js[js.index("async function start()"):]
         for f in files:
             self.assertIn(f, r["on_use"])
