@@ -186,6 +186,9 @@ A source is checked daily during the months a release is expected, and otherwise
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
+| Energy Bureau orders on the bill's factors (NEPR-MI-2020-0001) | every 30 days | Mar, Jun, Sep, Dec | by hand (local) | after a person reviews it |
+| EIA Electric Power Annual (Puerto Rico tables 12.1 to 12.4) | every 30 days | Oct, Nov | by hand (local) | after a person reviews it |
+| EIA Brent spot price, monthly | every 30 days | — | by hand (local) | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.

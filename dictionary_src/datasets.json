@@ -7705,6 +7705,39 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
+  },
+  {
+   "id": "electricity_bill",
+   "file": "electricity_bill.json",
+   "title": {
+    "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
+    "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
+   },
+   "geography": {
+    "level": "island",
+    "key": "none (Puerto Rico as a whole)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2015,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure.energy",
+    "economy"
+   ],
+   "sources": [
+    "nepr_factors",
+    "nepr_rate_review",
+    "eia_epa",
+    "eia_brent"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page electricity-bill.html, which loads it (electricity_bill.py; docs/electricity-bill.md). factors: every period of the Energy Bureau's orders since May 2019 (case NEPR-MI-2020-0001) with its order date and the factors FCA, PPCA, FOS, CILTA, SUBA-HH, SUBA-NHH, EE, pension and provisional in dollars per kWh, and for each month the period in force (the later order where two overlap); base: the customer and energy charges of the GRS and GSS rates from the 2019 and FY2027 tariff books; reference: the Bureau's reference bills that the computation must match; eia: Puerto Rico's customers, sales (MWh), revenue (thousand dollars) and average price (cents per kWh) for homes, businesses and industry each year since 2015, with the United States' average price; brent: the monthly Brent price since 2015. The factors and base rates are kept by hand in energy_src/ (LUMA's site bars scripts)."
   }
  ]
 }

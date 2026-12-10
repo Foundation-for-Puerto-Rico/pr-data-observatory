@@ -1475,6 +1475,34 @@
           ]
         }
       }
+    },
+    "electricitybill": {
+      "file": "electricity-bill.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "electricity_bill",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "electricity_bill_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
     }
   },
   "data_labels": [
