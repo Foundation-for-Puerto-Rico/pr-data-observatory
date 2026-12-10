@@ -11,8 +11,9 @@ What is read (published files of this repository, no network):
   site/data/municipios.geojson the 78 municipios with their Census code, tourism region, residents and land area (2020 Census)
   site/data/visitor_lodging.json  the Tourism Company's room inventory of endorsed lodging (visitor_economy.py)
 What is published (tourism_supply.json): counts only.
-  For Puerto Rico, each municipio and each tourism region: the places counted, by the four categories; the places whose listing had a website; the
-  places that are counted and never drawn; the endorsed lodging and its rooms. For Puerto Rico: the places of each of the types, and the duplicate
+  For Puerto Rico, each municipio and each tourism region: the places counted, by the four categories; the places whose listing had a website, a telephone or a social account, and the places with none, one, two or
+  all three of those signs (digital presence); the
+  places that are counted and never drawn; the endorsed lodging and its rooms. For Puerto Rico: the places and the digital presence of each of the types, and the duplicate
   listings folded into another record.
 The basis is the observatory's one basis (build.py): Overture's confidence of 0.50 or more, places of worship left out, withheld places counted.
 The rule (places_privacy.py, owner rule of 2026-10-18): this file carries no name of a place, no point, no Overture id and no contact detail.
@@ -31,7 +32,9 @@ OUT = DATA / "tourism_supply.json"
 MIN_CONFIDENCE = 0.5
 WORSHIP = "Places of Worship"
 CATEGORIES = ["ATTRACTIONS", "GASTRONOMY", "ACCOMMODATIONS", "VISITOR_SERVICES"]
-COLUMNS = ["places", *CATEGORIES, "with_website", "withheld", "endorsed", "rooms"]   # one whole number each, for Puerto Rico, a municipio or a region
+SIGNS = ["with_website", "with_phone", "with_social"]   # the three signs of digital presence a listing can carry (decision 131, step 2)
+LEVELS = ["presence0", "presence1", "presence2", "presence3"]   # the places with none, one, two or all three of the signs
+COLUMNS = ["places", *CATEGORIES, *SIGNS, *LEVELS, "withheld", "endorsed", "rooms"]   # one whole number each, for Puerto Rico, a municipio or a region
 SOURCES = {
     "overture": {"name": "Overture Maps Foundation, Places", "url": "https://overturemaps.org/",
                  "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0",
@@ -54,10 +57,22 @@ def counted(places):
     return [p for p in places if (p.get("confidence") or 0) >= MIN_CONFIDENCE and p.get("type") != WORSHIP]
 
 
+def signs(p):
+    """How many of the three signs a listing carries: a website, a telephone, a social account (0 to 3)."""
+    return bool(p.get("has_website")) + bool(p.get("has_phone")) + bool(p.get("has_social"))
+
+
+def presence(rows):
+    """The digital presence columns of a set of places: the places with each sign, and the places at each level."""
+    lv = Counter(signs(p) for p in rows)
+    return {"with_website": sum(1 for p in rows if p.get("has_website")), "with_phone": sum(1 for p in rows if p.get("has_phone")),
+            "with_social": sum(1 for p in rows if p.get("has_social")), **{k: lv.get(i, 0) for i, k in enumerate(LEVELS)}}
+
+
 def tally(rows, lodging=()):
     """The columns of one area from its counted places and its endorsed lodging."""
     by = Counter(p["category"] for p in rows)
-    return {"places": len(rows), **{c: by.get(c, 0) for c in CATEGORIES}, "with_website": sum(1 for p in rows if p.get("has_website")),
+    return {"places": len(rows), **{c: by.get(c, 0) for c in CATEGORIES}, **presence(rows),
             "withheld": sum(1 for p in rows if p.get("withheld")), "endorsed": len(lodging), "rooms": sum(int(e.get("rooms") or 0) for e in lodging)}
 
 
@@ -87,13 +102,16 @@ def assemble(places, geo, lodging):
         reg_rows.append({**{k: sum(rows[i][k] for i in idx) for k in COLUMNS}, "municipios": len(idx),
                          "residents": sum(feats[i]["properties"]["POP100"] for i in idx)})
     types = Counter((p["category"], p["type"]) for p in core)
+    of_type = {}
+    for p in core:
+        of_type.setdefault((p["category"], p["type"]), []).append(p)
     return {
         "as_of": max((p.get("updated") or "") for p in places), "basis": {"min_confidence": MIN_CONFIDENCE, "left_out": [WORSHIP]},
         "lodging_snapshot": lodging.get("snapshot"),
         "categories": CATEGORIES,
         "pr": {**tally(core, lodging["endorsed"]), "duplicates": sum(int(p.get("duplicates") or 0) for p in core),
                "residents": sum(f["properties"]["POP100"] for f in feats)},
-        "types": [{"category": c, "type": t, "places": n} for (c, t), n in sorted(types.items(), key=lambda kv: (CATEGORIES.index(kv[0][0]), -kv[1], kv[0][1]))],
+        "types": [{"category": c, "type": t, "places": n, **presence(of_type[(c, t)])} for (c, t), n in sorted(types.items(), key=lambda kv: (CATEGORIES.index(kv[0][0]), -kv[1], kv[0][1]))],
         "municipios": {"ids": [f["properties"]["GEOID"] for f in feats], "names": names, "region": [f["properties"]["region"] for f in feats],
                        "residents": [f["properties"]["POP100"] for f in feats], **{k: [r[k] for r in rows] for k in COLUMNS}},
         "regions": {"names": regions, "municipios": [r["municipios"] for r in reg_rows], "residents": [r["residents"] for r in reg_rows],
@@ -130,8 +148,8 @@ def problems(doc):
         if extra:
             bad.append(f"{sec}: fields {sorted(extra)} beyond the counts by area")
     for t in doc.get("types", []):
-        if set(t) - {"category", "type", "places"}:
-            bad.append(f"types: fields {sorted(set(t) - {'category', 'type', 'places'})} beyond the count of a type")
+        if set(t) - {"category", "type", "places", *SIGNS, *LEVELS}:
+            bad.append(f"types: fields {sorted(set(t) - {'category', 'type', 'places', *SIGNS, *LEVELS})} beyond the counts of a type")
     P, M, R = doc.get("pr", {}), doc.get("municipios", {}), doc.get("regions", {})
     for k in COLUMNS:
         if any(not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in M.get(k, [None])):
@@ -144,9 +162,14 @@ def problems(doc):
         bad.append("pr: the four categories do not add up to the places")
     if P and sum(t["places"] for t in doc.get("types", [])) != P.get("places"):
         bad.append("types: the types do not add up to the places")
+    for k in (*SIGNS, *LEVELS):
+        if P and sum(t.get(k, 0) for t in doc.get("types", [])) != P.get(k):
+            bad.append(f"types: {k} does not add up to Puerto Rico")
     for i, n in enumerate(M.get("names", [])):
-        if any(M[k][i] > M["places"][i] for k in ("with_website", "withheld")):
-            bad.append(f"{n}: more places with a website or withheld than places")
+        if any(M[k][i] > M["places"][i] for k in (*SIGNS, "withheld")):
+            bad.append(f"{n}: more places with a sign of digital presence or withheld than places")
+        if sum(M[k][i] for k in LEVELS) != M["places"][i] or sum(j * M[k][i] for j, k in enumerate(LEVELS)) != sum(M[k][i] for k in SIGNS):
+            bad.append(f"{n}: the presence levels do not agree with the places or with the three signs")
     return bad
 
 
