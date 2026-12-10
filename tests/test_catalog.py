@@ -314,8 +314,8 @@ class PublishedCatalog(unittest.TestCase):
         room for about two hundred more entries. On 2026-11-16 the index reached 256 KB raw (42.7 KB compressed) with the public schools layer (decision 107,
         step 3), so its raw budget is 288 KB; what a visitor downloads is the compressed size. On 2026-11-18 the Spanish words reached 40.1 KB compressed with the
         degrees entries (decision 107, step 7), so their compressed budget is 44 KB. On 2026-11-30 the index reached 48.1 KB compressed with the 25 agriculture entries
-        (docs/agriculture.md), so its compressed budget is 52 KB. On 2026-12-01 the index reached 293 KB raw (49.1 KB compressed) with the 16 deaths by cause entries (decision 114, step 3), so its raw budget is 320 KB. On 2026-12-04 the Spanish words reached 160.3 KB raw (41.0 KB compressed) with the election turnout entries (decision 119), so their raw budget is 176 KB. Both load on first use of the catalog's search, not with the map."""
-        for name, raw_kb, gz_kb in (("catalog_index.json", 320, 52), ("catalog_es.json", 176, 44)):
+        (docs/agriculture.md), so its compressed budget is 52 KB. On 2026-12-01 the index reached 293 KB raw (49.1 KB compressed) with the 16 deaths by cause entries (decision 114, step 3), so its raw budget is 320 KB. On 2026-12-04 the Spanish words reached 160.3 KB raw (41.0 KB compressed) with the election turnout entries (decision 119), so their raw budget is 176 KB. Both load on first use of the catalog's search, not with the map. On 2026-12-09 the index reached 52.2 KB compressed with the government health plan entries (docs/health-plan.md), so its compressed budget is 56 KB."""
+        for name, raw_kb, gz_kb in (("catalog_index.json", 320, 56), ("catalog_es.json", 176, 44)):
             raw = (DATA / name).read_bytes()
             self.assertLessEqual(len(raw), raw_kb * 1024, name)
             self.assertLessEqual(len(gzip.compress(raw, 6)), gz_kb * 1024, name)
