@@ -776,7 +776,12 @@
    "title": "Farms, land in farms, sales and farm operators by municipio (USDA 2022 Census of Agriculture)",
    "bytes": 37323,
    "gzip_bytes": 12484,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Fincas, terreno en fincas, ventas y operadores de fincas por municipio (Censo de Agricultura 2022 del USDA)",
    "domains": [
     "economy.agriculture",
@@ -1108,6 +1113,10 @@
     {
      "route": "profile",
      "when": "later"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     }
    ],
    "title_es": "Puentes de carretera y su condición cada año desde 2016, por municipio (Inventario Nacional de Puentes de la FHWA)",
@@ -1226,6 +1235,10 @@
    "gzip_bytes": 6536,
    "loaded_by": [
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "broadband",
      "when": "first"
     }
@@ -1332,7 +1345,12 @@
    "title": "Buildings by municipio: counts, buildings per km², land under roofs, median footprint, buildings in a FEMA Special Flood Hazard Area and the share traced by machine learning (Overture)",
    "bytes": 14556,
    "gzip_bytes": 3769,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Edificios por municipio: conteos, edificios por km², terreno bajo techo, huella mediana, edificios en un Área Especial de Riesgo de Inundación de FEMA y la proporción trazada con aprendizaje automático (Overture)",
    "domains": [
     "housing",
@@ -1411,6 +1429,10 @@
      "when": "later"
     },
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "wcrp",
      "when": "first"
     }
@@ -1454,7 +1476,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35014,
-   "gzip_bytes": 10447,
+   "gzip_bytes": 10449,
    "loaded_by": [
     {
      "route": "map",
@@ -1489,7 +1511,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-10",
-   "versions": 402,
+   "versions": 403,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1713,7 +1735,12 @@
    "title": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP)",
    "bytes": 19311,
    "gzip_bytes": 6050,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP)",
    "domains": [
     "infrastructure.mobility",
@@ -1756,6 +1783,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     },
     {
@@ -1877,6 +1908,10 @@
     {
      "route": "profile",
      "when": "first"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     }
    ],
    "title_es": "Población diurna y viajes al trabajo por municipio, calculados con los flujos de viaje al trabajo de 2016-2020 del Negociado del Censo y el Censo 2020",
@@ -2006,6 +2041,10 @@
     {
      "route": "profile",
      "when": "first"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     }
    ],
    "title_es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en auto a un hospital general",
@@ -2052,7 +2091,12 @@
    "title": "Road deaths by municipio and year: fatal crashes, people killed, pedestrians and bicyclists, motorcyclists, deaths per 100,000 residents and per 100 million vehicle-km (NHTSA FARS), counts only",
    "bytes": 11366,
    "gzip_bytes": 3565,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Muertes en las carreteras por municipio y año: choques fatales, personas muertas, peatones y ciclistas, motociclistas, muertes por cada 100,000 residentes y por cada 100 millones de vehículo-km (FARS de la NHTSA), solo conteos",
    "domains": [
     "infrastructure.mobility",
@@ -2091,7 +2135,12 @@
    "title": "Insured bank offices and deposits (2000-2026) and home loans made and denied (2018-2025), by municipio and year (FDIC Summary of Deposits; HMDA)",
    "bytes": 47080,
    "gzip_bytes": 16925,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Oficinas y depósitos de bancos asegurados (2000-2026) y préstamos hipotecarios otorgados y denegados (2018-2025), por municipio y año (Resumen de Depósitos de la FDIC; HMDA)",
    "domains": [
     "economy",
@@ -2282,7 +2331,12 @@
    "title": "Residents cut off from every hospital when flooded roads or bridges in poor condition close (estimate), by municipio",
    "bytes": 11895,
    "gzip_bytes": 3492,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Residentes incomunicados de todos los hospitales cuando cierran las carreteras inundables o los puentes en malas condiciones (estimado), por municipio",
    "domains": [
     "hazards",
@@ -2385,6 +2439,10 @@
    "gzip_bytes": 5757,
    "loaded_by": [
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "healthconditions",
      "when": "later"
     }
@@ -2426,7 +2484,12 @@
    "title": "Degrees and certificates awarded by colleges, by level and broad field, by municipio",
    "bytes": 35844,
    "gzip_bytes": 8583,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Títulos y certificados otorgados por las universidades, por nivel y campo amplio, por municipio",
    "domains": [
     "education"
@@ -3264,7 +3327,12 @@
    "title": "Drought by municipio and year, 2000-2026 (US Drought Monitor)",
    "bytes": 25058,
    "gzip_bytes": 5279,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Sequía por municipio y año, 2000-2026 (Monitor de Sequía de EE. UU.)",
    "domains": [
     "hazards",
@@ -3337,6 +3405,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "first"
+    },
+    {
+     "route": "compare",
      "when": "first"
     }
    ],
@@ -3451,6 +3523,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     }
    ],
@@ -3575,7 +3651,12 @@
    "title": "Energy by municipio: home and business batteries, electricity sales, smart meters (LUMA) and households paying $250 or more a month for electricity (ACS)",
    "bytes": 19732,
    "gzip_bytes": 7698,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Energía por municipio: baterías en hogares y negocios, ventas de electricidad, contadores inteligentes (LUMA) y hogares que pagan $250 o más al mes de electricidad (ACS)",
    "domains": [
     "infrastructure.energy",
@@ -3626,6 +3707,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     }
    ],
@@ -3707,7 +3792,12 @@
    "title": "Road distance to a supermarket, food store, pharmacy, bank or cooperativa, library and fire or EMS station (estimate), by municipio",
    "bytes": 16209,
    "gzip_bytes": 4225,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Distancia por carretera a un supermercado, tienda de alimentos, farmacia, banco o cooperativa, biblioteca y estación de bomberos o emergencias médicas (estimado), por municipio",
    "domains": [
     "communities",
@@ -3841,6 +3931,10 @@
      "when": "first"
     },
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "wcrp",
      "when": "first"
     }
@@ -3956,7 +4050,12 @@
    "title": "Public facilities, public school students and main roads inside FEMA's 1% flood area, NOAA's 3 ft sea level rise area and the USGS high landslide susceptibility classes, by municipio (overlaid from the observatory's layers)",
    "bytes": 24576,
    "gzip_bytes": 4855,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Instalaciones públicas, estudiantes de escuelas públicas y carreteras principales dentro del área de inundación de 1% de FEMA, el área de aumento del nivel del mar de 3 pies de NOAA y las clases de alta susceptibilidad a deslizamientos del USGS, por municipio (superposición de capas del observatorio)",
    "domains": [
     "hazards",
@@ -4047,6 +4146,10 @@
     {
      "route": "profile",
      "when": "first"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     },
     {
      "route": "wcrp",
@@ -4175,7 +4278,12 @@
    "title": "Vegetation fire detections from satellite by municipio: each year since 2019, per 100 km² of land, and the last 12 months (NASA FIRMS, NOAA-20)",
    "bytes": 9342,
    "gzip_bytes": 3250,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Detecciones de fuegos de vegetación por satélite por municipio: cada año desde 2019, por 100 km² de terreno y los últimos 12 meses (NASA FIRMS, NOAA-20)",
    "domains": [
     "hazards",
@@ -4282,6 +4390,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     }
    ],
@@ -4695,6 +4807,10 @@
      "when": "later"
     },
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "housing",
      "when": "later"
     },
@@ -4903,6 +5019,10 @@
     {
      "route": "profile",
      "when": "later"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     }
    ],
    "title_es": "Resiliencia comunitaria (2019-2024), terremotos (2000-2025) y eventos de tormenta (1996-2025), por municipio (Censo CRE, USGS ComCat, NOAA Storm Events)",
@@ -4983,6 +5103,10 @@
      "when": "later"
     },
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "wcrp",
      "when": "first"
     }
@@ -5037,6 +5161,10 @@
    "bytes": 33177,
    "gzip_bytes": 10389,
    "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    },
     {
      "route": "healthconditions",
      "when": "later"
@@ -5116,7 +5244,12 @@
    "title": "Surface heat by municipio: daytime land surface temperature on clear summer mornings, and land and residents among Puerto Rico's hottest tenth (Landsat 8 and 9)",
    "bytes": 15340,
    "gzip_bytes": 4211,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Calor de superficie por municipio: temperatura diurna de la superficie terrestre en mañanas despejadas de verano, y terreno y residentes entre la décima parte más caliente de Puerto Rico (Landsat 8 y 9)",
    "domains": [
     "environment",
@@ -5358,6 +5491,10 @@
      "when": "first"
     },
     {
+     "route": "compare",
+     "when": "first"
+    },
+    {
      "route": "housing",
      "when": "first"
     }
@@ -5559,6 +5696,10 @@
      "when": "later"
     },
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "wcrp",
      "when": "first"
     }
@@ -5600,7 +5741,12 @@
    "title": "Jobs within 30 and 45 minutes by car (estimate), by municipio",
    "bytes": 9256,
    "gzip_bytes": 3148,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Empleos a 30 y 45 minutos en carro (estimado), por municipio",
    "domains": [
     "economy",
@@ -5643,6 +5789,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     }
    ],
@@ -5722,6 +5872,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     }
    ],
@@ -6003,6 +6157,10 @@
     {
      "route": "profile",
      "when": "later"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     }
    ],
    "title_es": "Inscripción en Medicare cada año desde 2013, por municipio (CMS)",
@@ -6056,6 +6214,10 @@
      "when": "first"
     },
     {
+     "route": "compare",
+     "when": "first"
+    },
+    {
      "route": "housing",
      "when": "first"
     },
@@ -6102,6 +6264,10 @@
     },
     {
      "route": "profile",
+     "when": "first"
+    },
+    {
+     "route": "compare",
      "when": "first"
     },
     {
@@ -6195,6 +6361,10 @@
      "when": "first"
     },
     {
+     "route": "compare",
+     "when": "first"
+    },
+    {
      "route": "housing",
      "when": "first"
     },
@@ -6279,6 +6449,10 @@
     {
      "route": "profile",
      "when": "first"
+    },
+    {
+     "route": "compare",
+     "when": "later"
     }
    ],
    "title_es": "Migración neta por edad, 2010-2020 (estimado), por municipio",
@@ -6356,7 +6530,12 @@
    "title": "Night surface heat by municipio: land surface temperature on clear summer nights, and land and residents among Puerto Rico's warmest tenth at night (NASA ECOSTRESS)",
    "bytes": 15306,
    "gzip_bytes": 3718,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Calor de superficie de noche por municipio: temperatura de la superficie terrestre en noches despejadas de verano, y terreno y residentes entre la décima parte más cálida de Puerto Rico de noche (NASA ECOSTRESS)",
    "domains": [
     "environment",
@@ -6531,7 +6710,12 @@
    "title": "Night-time light by municipio and year, 2012-2025: mean radiance and the share of pixels of poor quality (NASA Black Marble VNP46A3)",
    "bytes": 16570,
    "gzip_bytes": 6333,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Luz nocturna por municipio y año, 2012-2025: radiancia media y proporción de píxeles de calidad baja (NASA Black Marble VNP46A3)",
    "domains": [
     "economy",
@@ -6573,6 +6757,10 @@
    "loaded_by": [
     {
      "route": "profile",
+     "when": "later"
+    },
+    {
+     "route": "compare",
      "when": "later"
     }
    ],
@@ -6660,6 +6848,10 @@
    "bytes": 23297,
    "gzip_bytes": 8388,
    "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    },
     {
      "route": "substanceuse",
      "when": "later"
@@ -6978,6 +7170,10 @@
     {
      "route": "profile",
      "when": "first"
+    },
+    {
+     "route": "compare",
+     "when": "first"
     }
    ],
    "title_es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS)",
@@ -7083,7 +7279,12 @@
    "title": "Public school students proficient in reading (Spanish) and math, META-PR, by municipio, 2014-15 to 2018-19",
    "bytes": 9493,
    "gzip_bytes": 3433,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Estudiantes de escuelas públicas proficientes en lectura (español) y matemáticas, META-PR, por municipio, 2014-15 a 2018-19",
    "domains": [
     "education"
@@ -7158,7 +7359,12 @@
    "title": "Health care providers registered in each municipio, by type (NPPES registry)",
    "bytes": 11128,
    "gzip_bytes": 2764,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Proveedores de servicios de salud registrados en cada municipio, por tipo (registro NPPES)",
    "domains": [
     "health"
@@ -7616,7 +7822,12 @@
    "title": "Public school conditions from the Civil Rights Data Collection (chronic absence, counselors, nurses), by municipio",
    "bytes": 9569,
    "gzip_bytes": 2561,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Condiciones de las escuelas públicas según la Recopilación de Datos de Derechos Civiles (ausentismo crónico, consejeros, enfermeros), por municipio",
    "domains": [
     "education"
@@ -7767,7 +7978,12 @@
    "title": "Slope of the land by municipio: land steeper than 15% and than 30%, and the mean slope (USGS 3DEP 10 m)",
    "bytes": 6902,
    "gzip_bytes": 2513,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Pendiente del terreno por municipio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio (USGS 3DEP 10 m)",
    "domains": [
     "environment.land",
@@ -8438,7 +8654,12 @@
    "title": "Months for night-time light to come back after Hurricanes María (2017) and Fiona (2022), by municipio",
    "bytes": 8832,
    "gzip_bytes": 3068,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Meses para que volviera la luz nocturna tras los huracanes María (2017) y Fiona (2022), por municipio",
    "domains": [
     "hazards",
@@ -8542,6 +8763,10 @@
    "gzip_bytes": 3056,
    "loaded_by": [
     {
+     "route": "compare",
+     "when": "later"
+    },
+    {
      "route": "substanceuse",
      "when": "later"
     }
@@ -8617,7 +8842,12 @@
    "title": "Social Vulnerability Index by municipio: the overall rank and three themes, ranked among the 78 municipios (CDC/ATSDR SVI 2022)",
    "bytes": 7708,
    "gzip_bytes": 2644,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Índice de Vulnerabilidad Social por municipio: el rango general y tres temas, entre los 78 municipios (CDC/ATSDR SVI 2022)",
    "domains": [
     "hazards",
@@ -8899,7 +9129,12 @@
    "title": "Traffic, main roads and pavement by municipio: daily vehicle-kilometers, per resident, km of arterials and major collectors, the busiest count, trucks and rough pavement (FHWA HPMS)",
    "bytes": 8364,
    "gzip_bytes": 3315,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Tránsito, carreteras principales y pavimento por municipio: vehículo-kilómetros diarios, por residente, km de arterias y colectoras principales, el conteo más alto, camiones y pavimento áspero (HPMS de la FHWA)",
    "domains": [
     "infrastructure.mobility",
@@ -9257,7 +9492,12 @@
    "title": "Election turnout by municipio: registered voters, ballots and turnout in the general elections of 2016, 2020 and 2024 (Comisión Estatal de Elecciones)",
    "bytes": 13346,
    "gzip_bytes": 4782,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Participación electoral por municipio: electores inscritos, papeletas y participación en las elecciones generales de 2016, 2020 y 2024 (Comisión Estatal de Elecciones)",
    "domains": [
     "communities"
@@ -9461,7 +9701,12 @@
    "title": "Vegetation by municipio: greenness (NDVI) on clear summer days, land with dense vegetation and with little or none, and residents on land with little or none (Sentinel-2)",
    "bytes": 14098,
    "gzip_bytes": 3668,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Vegetación por municipio: verdor (NDVI) en días despejados de verano, terreno con vegetación densa y con poca o ninguna, y residentes en terreno con poca o ninguna (Sentinel-2)",
    "domains": [
     "environment.land",
