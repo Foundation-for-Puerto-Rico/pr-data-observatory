@@ -167,3 +167,19 @@ body.series-open .maplibregl-ctrl-bottom-left, body.series-open .maplibregl-ctrl
 #stormNote:empty { display: none; }
 .storm[aria-current="true"] { background: var(--tint-blue-bg); }
 @media (max-width: 860px) { .storm-badge { bottom: 150px; font-size: 12px; } }
+/* The legends on the map (twin3d.js legendBox, 2026-12-10): one box at the map's lower left, above the credits (the script sets its bottom); with a mouse it moves and resizes (twin.css .map-legend.sizable, .moved) */
+.legend3d { width: 280px; max-width: calc(100% - 24px); overflow: auto; padding: 6px 10px 8px; font-size: 12px; }
+.legend3d.show { display: flex; flex-direction: column; }   /* the title bar (fold, handle, put back) stays; the legends scroll under it */
+.legend3d .l3-bar { flex: none; }
+.legend3d .l3-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.legend3d .l3-bar { display: flex; align-items: center; gap: 4px; margin: -2px -4px 2px 0; }
+.legend3d .l3-fold { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; text-align: left; }
+.legend3d .l3-fold .ms-icon { font-size: 16px; }
+.legend3d .l3-fold:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+.legend3d .l3-chev { margin-left: auto; color: var(--color-text-muted); }
+.legend3d .mv-tools { float: none; margin: 0; }
+.legend3d .l3-name { margin: 8px 0 2px; font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+.legend3d .l3-item:first-child .l3-name { margin-top: 2px; }
+.legend3d .l3-item + .l3-item { border-top: 1px solid var(--color-border, rgba(0,0,0,.1)); margin-top: 6px; }
+.legend3d .legend-box { background: none; padding: 0; margin: 0; }
+.legend3d:has(> .l3-body[hidden]) { height: auto !important; min-height: 0; resize: none; }
