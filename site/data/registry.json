@@ -1,7 +1,7 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164007691,
+ "total_bytes": 164027646,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 237,
-  "bytes": 164007691,
-  "records": 9054947,
-  "fields": 2980,
-  "values": 13557003,
+  "files": 238,
+  "bytes": 164027646,
+  "records": 9058359,
+  "fields": 2982,
+  "values": 13563816,
   "items": 1283,
   "vertices": 4520083,
-  "counted_files": 196,
+  "counted_files": 197,
   "documenting_items": 962,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-11"
@@ -512,11 +512,11 @@
   },
   {
    "date": "2026-12-11",
-   "files": 237,
-   "bytes": 164007691,
-   "records": 9054947,
-   "fields": 2980,
-   "values": 13557003,
+   "files": 238,
+   "bytes": 164027646,
+   "records": 9058359,
+   "fields": 2982,
+   "values": 13563816,
    "items": 1283
   }
  ],
@@ -1516,8 +1516,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35315,
-   "gzip_bytes": 10540,
+   "bytes": 35357,
+   "gzip_bytes": 10554,
    "loaded_by": [
     {
      "route": "map",
@@ -1552,7 +1552,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-11",
-   "versions": 418,
+   "versions": 421,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1675,8 +1675,8 @@
   {
    "file": "catalog_views.json",
    "title": "Catalog: the ready-made views of each topic",
-   "bytes": 15786,
-   "gzip_bytes": 5148,
+   "bytes": 15102,
+   "gzip_bytes": 4921,
    "loaded_by": [
     {
      "route": "explore",
@@ -1698,8 +1698,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-12-10",
-   "versions": 14,
+   "last_updated": "2026-12-11",
+   "versions": 15,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2566,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6265745,
-   "gzip_bytes": 1361011,
+   "bytes": 6265772,
+   "gzip_bytes": 1360766,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2586,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 304,
+   "versions": 306,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2654,8 +2654,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 896725,
-   "gzip_bytes": 171486,
+   "bytes": 896664,
+   "gzip_bytes": 171458,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -2673,7 +2673,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 39,
+   "versions": 40,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2770,8 +2770,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 271580,
-   "gzip_bytes": 55828,
+   "bytes": 272460,
+   "gzip_bytes": 55894,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -2789,7 +2789,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 27,
+   "versions": 28,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2800,7 +2800,7 @@
    "file": "dictionary_detail_environment_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Environment and climate domain, read when one is opened",
    "bytes": 21180,
-   "gzip_bytes": 5407,
+   "gzip_bytes": 5406,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Ambiente y clima, que se lee al abrir una",
    "domains": [
@@ -2818,7 +2818,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-11",
-   "versions": 15,
+   "versions": 16,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3060,8 +3060,8 @@
   {
    "file": "dictionary_detail_population.json",
    "title": "Data dictionary page: the full entries of the Population and households domain, read when one is opened",
-   "bytes": 163001,
-   "gzip_bytes": 26327,
+   "bytes": 162950,
+   "gzip_bytes": 26323,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Población y hogares, que se leen al abrir una",
    "domains": [
@@ -3078,8 +3078,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-11-25",
-   "versions": 13,
+   "last_updated": "2026-12-11",
+   "versions": 14,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3118,8 +3118,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 295080,
-   "gzip_bytes": 48218,
+   "bytes": 295000,
+   "gzip_bytes": 48190,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -3136,8 +3136,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-10",
-   "versions": 22,
+   "last_updated": "2026-12-11",
+   "versions": 23,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3176,8 +3176,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 729030,
-   "gzip_bytes": 218558,
+   "bytes": 728999,
+   "gzip_bytes": 218513,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3195,7 +3195,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 140,
+   "versions": 141,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3234,8 +3234,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2167944,
-   "gzip_bytes": 487402,
+   "bytes": 2167314,
+   "gzip_bytes": 487203,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3259,7 +3259,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 231,
+   "versions": 233,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3332,8 +3332,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1450051,
-   "gzip_bytes": 382335,
+   "bytes": 1450461,
+   "gzip_bytes": 382366,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3356,7 +3356,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-11",
-   "versions": 74,
+   "versions": 75,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5435,10 +5435,42 @@
    }
   },
   {
+   "file": "heat_water.json",
+   "title": "Surface heat and vegetation: the 60 m cells that are water",
+   "bytes": 19855,
+   "gzip_bytes": 7765,
+   "loaded_by": [],
+   "title_es": "Calor de la superficie y vegetación: las celdas de 60 m que son agua",
+   "domains": [
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "built": "2026-12-11",
+   "kind": "data",
+   "records": 3412,
+   "fields": 2,
+   "values": 6824,
+   "vertices": null,
+   "first_published": "2026-12-11",
+   "last_updated": "2026-12-11",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "surfheat"
+   }
+  },
+  {
    "file": "hex_grid.geojson",
    "title": "Residents, housing units, buildings and residents in the flood area, by hexagon of 1 km² (map layer)",
-   "bytes": 2893505,
-   "gzip_bytes": 429933,
+   "bytes": 2893515,
+   "gzip_bytes": 429884,
    "loaded_by": [],
    "title_es": "Residentes, unidades de vivienda, edificios y residentes en el área de inundación, por hexágono de 1 km² (capa del mapa)",
    "domains": [
@@ -5453,11 +5485,11 @@
    "kind": "data",
    "records": 9398,
    "fields": 9,
-   "values": 81727,
+   "values": 81716,
    "vertices": 65786,
    "first_published": "2026-11-20",
    "last_updated": "2026-12-11",
-   "versions": 3,
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -9747,8 +9779,8 @@
   {
    "file": "urban_heat.json",
    "title": "Urban heat: summer surface heat (morning and night) and greenness beside measures of the residents, 901 barrios (Landsat, ECOSTRESS, Sentinel-2, Census)",
-   "bytes": 94217,
-   "gzip_bytes": 33215,
+   "bytes": 94220,
+   "gzip_bytes": 33216,
    "loaded_by": [
     {
      "route": "urbanheat",
@@ -9772,7 +9804,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-11",
-   "versions": 2,
+   "versions": 3,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9782,8 +9814,8 @@
   {
    "file": "vegetation_barrio.json",
    "title": "Vegetation by barrio: greenness (NDVI) on clear summer days, land with dense vegetation and with little or none, and residents on land with little or none, 901 barrios (Sentinel-2)",
-   "bytes": 31732,
-   "gzip_bytes": 10610,
+   "bytes": 31729,
+   "gzip_bytes": 10578,
    "loaded_by": [],
    "title_es": "Vegetación por barrio: verdor (NDVI) en días despejados de verano, terreno con vegetación densa y con poca o ninguna, y residentes en terreno con poca o ninguna, 901 barrios (Sentinel-2)",
    "domains": [
@@ -9795,15 +9827,15 @@
    "geography": "barrio",
    "time": "snapshot",
    "datasets": 5,
-   "built": "2026-11-04",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 901,
    "fields": 5,
    "values": 4500,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-04",
-   "versions": 1,
+   "last_updated": "2026-12-11",
+   "versions": 2,
    "documented_by": 5,
    "review": {
     "status": "none",
@@ -9817,8 +9849,8 @@
   {
    "file": "vegetation_series.json",
    "title": "Vegetation by municipio: greenness (NDVI) on clear summer days, land with dense vegetation and with little or none, and residents on land with little or none (Sentinel-2)",
-   "bytes": 14098,
-   "gzip_bytes": 3667,
+   "bytes": 14366,
+   "gzip_bytes": 3778,
    "loaded_by": [
     {
      "route": "compare",
@@ -9847,7 +9879,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-11",
-   "versions": 3,
+   "versions": 4,
    "documented_by": 5,
    "review": {
     "status": "none",

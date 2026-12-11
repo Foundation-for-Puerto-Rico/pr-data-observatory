@@ -81,6 +81,14 @@ function ecFills() { return EC.layers.filter(l => l.mode === 'fill' && l.visible
 const ecAside = () => ecFills().slice(2);   // shaded, but not on this map: the map shades the first two together; side by side shows them (decision 132, step 4)
 // the color chosen in the two-dataset legend ("r,c", core/stack.js): kept for the same two shaded layers only
 function ecBivSel() { const f = ecFills(); return EC.biv && f.length >= 2 && EC.biv.pair === f[0].id + '|' + f[1].id ? EC.biv.cell : null; }
+// the two-dataset legend's "Swap" (decision 133, step 2): the two shaded layers trade places in the stack, so the dataset read to the right is read upward; a chosen color stays chosen
+function ecBivSwap() {
+  const f = ecFills(); if (f.length < 2) return;
+  const i = EC.layers.indexOf(f[0]), j = EC.layers.indexOf(f[1]), c = ecBivSel();
+  [EC.layers[i], EC.layers[j]] = [EC.layers[j], EC.layers[i]];
+  EC.biv = c ? { pair: f[1].id + '|' + f[0].id, cell: c.split(',').reverse().join() } : null;
+  ecRender(); const k = $('#econLegend [data-ecbivswap]'); if (k) k.focus();
+}
 function ecRenderMap() {
   ecPanes();
   let fills = ecFills();
@@ -269,7 +277,7 @@ function ecSelect(i, latlng, openBench) {
 // ── Panel ────────────────────────────────────────────────────────────────────
 const ecGroupsOrder = () => Core.datasets.sortGroups(E.list().map(v => v.group));   // the themes of the layer menu, the visitor economy last (core/datasets.js sortGroups)
 function ecSkeleton() {
-  return `<div class="note ec-lede">${esc(T("Analyze the data on the map: shade municipalities by a rate, size symbols by a count, and combine as many layers as you like. Start from a view, or find datasets by topic in Home. Click the map for every layer's value at that place."))}</div>
+  return `<div class="note ec-lede">${esc(T("Analyze the data on the map: shade municipalities by any dataset (a count per resident, per km² or as a share), shade two together to compare them, and combine as many layers as you like. Start from a view, or find datasets by topic in Home. Click the map for every layer's value at that place."))}</div>
     <div class="ec-year" role="group" aria-label="${esc(T('Year for all layers'))}"><span class="ec-yl">${esc(T('Year'))}</span><button type="button" class="icon-btn small" id="ecPrev" aria-label="${esc(T('Previous year'))}"><span class="ms-icon" aria-hidden="true">chevron_left</span></button><select id="ecYear" aria-label="${esc(T('Year'))}"></select><button type="button" class="icon-btn small" id="ecNext" aria-label="${esc(T('Next year'))}"><span class="ms-icon" aria-hidden="true">chevron_right</span></button><button type="button" class="btn small" id="ecPlay"><span class="ms-icon" aria-hidden="true">play_arrow</span><span>${esc(T('Play'))}</span></button></div>
     <input type="range" id="ecRange" aria-label="${esc(T('Year slider'))}" class="ec-range">
     <div class="ec-year ec-base"><label for="ecBase">${esc(T('Change measured from'))}</label><select id="ecBase"></select></div>
@@ -289,7 +297,8 @@ function ecSkeleton() {
     <h2 class="sec">${esc(T('Sources'))}</h2><div id="ecSources"></div>`;
 }
 function ecRenderPresets() {
-  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'symbol', {}]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}], ['laus_unemployed', 'symbol', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', { ramp: 'purple' }], ['qcew_jobs', 'symbol', { color: Core.palettes.SYMBOLS[1] }]], ['lyCommute']], [T('Long commutes'), [['commute_45plus_pct', 'fill', {}], ['workers_16plus', 'symbol', {}]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }], ['fema_pa_obligated', 'symbol', {}]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }], ['accommodation_jobs', 'symbol', {}]], ['lyPlaces']]];   // the visitor economy last, as everywhere
+  // the Analysis tab's ready-made views: every dataset shaded, as the Map Gallery's (decision 133, step 1; the same choices, docs/adding-data.md "presets" and tests/presets.test.js)
+  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'fill', { norm: 'per1000' }]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', { ramp: 'purple' }]], ['lyCommute']], [T('Long commutes'), [['commute_45plus_pct', 'fill', {}], ['workers_16plus', 'fill', { norm: 'per1000' }]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }]], ['lyPlaces']]];   // the visitor economy last, as everywhere
   $('#ecPresets').innerHTML = P.map((p, i) => `<button type="button" class="chip" data-preset="${i}" style="background:#BDE0F2;color:#205D7B">${esc(p[0])}</button>`).join('');
   $('#ecPresets').onclick = e => { const b = e.target.closest('[data-preset]'); if (!b) return; const p = P[+b.dataset.preset]; ecIxApply(null); EC.layers = []; p[1].forEach(([k, m, o]) => { if (EC.V[k]) ecAdd(k, m, o); }); ecSetContext(p[2] || []); ecRender(); toast(Tn(EC.layers.length, '{name}: {n} layer. Click the map to see them all at a place.', '{name}: {n} layers. Click the map to see them all at a place.', { name: p[0] }), 5000); };
 }
@@ -718,6 +727,7 @@ function econInit() {
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
     if (e.target.closest('#econLegend [data-ecside]')) ecSideToggle();   // the legend's "See them side by side" (a card's is handled by #ecLayers)
     if (e.target.closest('#econLegend [data-ecrel]')) ecRelation();   // and its "See the relation"
+    if (e.target.closest('#econLegend [data-ecbivswap]')) ecBivSwap();   // and its "Swap"
     const sp = e.target.closest('[data-ecstep]'); if (sp) { const v = sp.dataset.ecstep; v === 'start' ? ecStepStart() : v === 'end' ? ecStepEnd() : ecStepGo(EC.step ? EC.step.at + (v === 'next' ? 1 : -1) : 1); const k = $(`#econLegend [data-ecstep="${v}"]`) || $('#econLegend [data-ecstep]'); if (k) k.focus(); }
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };

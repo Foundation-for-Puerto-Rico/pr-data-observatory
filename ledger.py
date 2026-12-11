@@ -611,6 +611,8 @@ SPECIAL = {"places.json": a_places, "federal_civil.json": lambda n, d, t: rows([
            "exposure_tract.json": a_columns, "route_compare.json": a_route_compare, "gii_profile.json": a_gii_profile,
            "gii_changes.json": a_gii_changes, "women_labor.json": a_women_labor, "geo/regions.json": a_regions, "geo/districts.json": a_district_weights,
            "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_district.json": a_spending_district, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
+# heat_water.json (heat.py): the water cells of the 60 m grid as runs; each run is a record (cells to skip, cells that are water)
+SPECIAL["heat_water.json"] = lambda n, d, t: rows([{"skip": a, "water": b} for a, b in zip(d["runs"][::2], d["runs"][1::2])], t, "runs")
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 
 
