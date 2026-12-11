@@ -17,19 +17,19 @@ Landsat passes Puerto Rico at about **10:30 local time**. The figures are mid-mo
 
 **Elevation cools the land.** The Cordillera's barrios are cooler than the coast's because they are higher, as well as because of their trees. Compare places at similar heights.
 
-## The figures (build of 2026-11-04)
+## The figures (build of 2026-12-11)
 
 | Key | What | Puerto Rico |
 |---|---|---|
 | `heat_lst_med` | Median land surface temperature, summer mornings (°C) | 33.4 |
 | `heat_lst_p90` | 90th percentile: the hottest tenth of the land starts here (°C) | 40.5 |
 | `heat_hot_land_pct` | Share of land above Puerto Rico's 90th percentile (%) | 10.0, by construction |
-| `heat_res_hot` | 2020 residents on that land (estimate) | 1,236,030 |
-| `heat_res_hot_pct` | The same, as a share of residents (estimate, %) | 37.6 |
+| `heat_res_hot` | 2020 residents on that land (estimate) | 1,231,532 |
+| `heat_res_hot_pct` | The same, as a share of residents (estimate, %) | 37.5 |
 
-- **Hottest municipios:** the dry south coast and the San Juan area. By median: Santa Isabel (42.8 °C), Salinas (41.0), San Juan (40.9), Lajas (40.7), Guánica (40.0) and Cataño (39.9).
+- **Hottest municipios:** the dry south coast and the San Juan area. By median: Santa Isabel (42.8 °C), Salinas (41.1), San Juan (41.0), Lajas (40.7), Guánica (40.1) and Cataño (40.1).
 - **Coolest municipios:** the Cordillera. Jayuya (29.5 °C), Maricao (29.6) and Adjuntas (29.7).
-- **Residents on hot land:** 37.6% of residents live on the hottest tenth of the land. That is far above 10% because people live on the warmer lowland and urban land. Santa Isabel (91.1%), Salinas (80.1%) and Ponce (75.7%) have the highest shares. Lares, Maricao and Orocovis have none.
+- **Residents on hot land:** 37.5% of residents live on the hottest tenth of the land. That is far above 10% because people live on the warmer lowland and urban land. Santa Isabel (91.1%), Salinas (80.1%) and Ponce (75.7%) have the highest shares. Lares, Maricao and Orocovis have none.
 
 ## How it is made
 
@@ -54,8 +54,14 @@ Landsat passes Puerto Rico at about **10:30 local time**. The figures are mid-mo
 
 There are 83.8 million clear observations in all.
 
+**Water.** A cell is water, and has no value, when QA_PIXEL calls it water in at least half of its cloud-free views (`WATER_SHARE`). The cloud-free views are the clear land observations above plus the views that differ from them only by the water bit.
+- **Why the rule exists.** The water bit fails on murky water in some scenes. Before this rule (builds up to 2026-11-05) those few views counted as land, three were enough for a value, and the lagoons and reservoirs were drawn as the coolest ground: in Laguna San José the typical cell had 17 views of water and 5 wrongly called land. 92.6% of the cells that are water by this rule had a value then, with a median of 30.7 °C.
+- **What it removes.** 11,832 cells, 0.48% of the grid: the lagoons of the San Juan area (San José, Los Corozos, La Torrecilla, Piñones, Condado), the reservoirs and the wide river mouths. Puerto Rico's median (33.4 °C) and 90th percentile (40.5 °C) did not move at one decimal. Ten municipios' medians rose by 0.1 or 0.2 °C (Carolina 35.3 to 35.5, Cataño 39.9 to 40.1), and 62 of the 901 barrios' medians changed, the most where a lagoon fills part of the barrio (one barrio of Carolina, 39.7 to 41.4 °C). The hottest tenth of the land now leaves the water out of its count, so its threshold rose a little and the residents on it went from 1,236,030 to 1,231,532.
+- **What it keeps.** A cell seen as water in fewer than half of its views keeps its land observations: a shore, a river bank, the exposed bed of a reservoir at low level, a bridge over a lagoon. Its value comes only from the views the quality band calls land.
+- The test `test_a_cell_seen_as_water_in_half_of_its_views_has_no_value` covers the rule.
+
 **Composite.** Each cell's value is the **median** of its clear views. A thin cloud edge that the flags miss reads cold, and a median barely moves because of it.
-- The typical cell has 30 views. A cell needs at least 3; every cell has a value in this build.
+- The typical cell has 30 views. A cell needs at least 3; every land cell has a value in this build.
 - The median is exact: all observations are kept in memory.
 - A mean clipped at 2.5 standard deviations was tried first and dropped. With fewer than 8 views, one outlier widens the spread so much that it can never be clipped. The test `test_composite_median_and_minimum_views` covers this case.
 
@@ -67,7 +73,7 @@ There are 83.8 million clear observations in all.
 
 **Residents.** Each 2020 census block with residents counts whole on the cell under its internal point.
 - It counts in the barrio that the geography crosswalk gives it (`network.load_block_table` and `geo.block_barrios`, the rule of `exposure.py`). So the barrios' residents never exceed the crosswalk's and add up to the municipios'.
-- 1,983 residents live in blocks whose point falls on water or off the generalized outlines. They count as not on hot land.
+- 3,038 residents live in blocks whose point falls on a water cell (1,061, in 14 blocks) or off the generalized outlines (1,977). They count as not on hot land.
 - These are estimates, rough for a barrio, where the edge of hot land can cut a block.
 
 ## Where USGS has no surface temperature (the gap fill)
@@ -95,13 +101,13 @@ So there, and only there, `heat.py` computes the surface temperature itself with
 | LC08_L2SP_005048_20260926 | 79,867 | −0.24 | 1.00 |
 | LC09_L2SP_006048_20250704 | 1,850 | +0.21 | 0.48 |
 
-- **What changes for a reader.** 13.5% of the cells are mostly filled. A cell's value is the median of about 30 views, and a barrio's of many cells, so the spread shrinks; the bias, a few tenths of a degree, stays. By comparison, the municipios range from 29.5 to 42.8 °C. The files record how much of each municipio was filled (`notes.gap_fill`): Aguada 99.8%, Aguadilla 99.6%, Rincón 95.0%, Moca 83.0%, Isabela 56.3%, Maricao 41.8%, Añasco 40.5%, Lares 35.0%, Las Marías 34.5%, Luquillo 29.0%, Fajardo 28.8%, San Sebastián 28.0%. Each dataset's caveats say so.
+- **What changes for a reader.** 13.5% of the cells are mostly filled. A cell's value is the median of about 30 views, and a barrio's of many cells, so the spread shrinks; the bias, a few tenths of a degree, stays. By comparison, the municipios range from 29.5 to 42.8 °C. The files record how much of each municipio was filled (`notes.gap_fill`): Aguada 99.8%, Aguadilla 99.7%, Rincón 95.2%, Moca 83.0%, Isabela 56.3%, Maricao 41.8%, Añasco 40.5%, Lares 35.0%, Las Marías 34.5%, Luquillo 29.0%, Fajardo 29.0%, San Sebastián 28.2%. Each dataset's caveats say so.
 
 ## The surface on the map (HANDOFF decision 88, prototype)
 
 The 60 m composite is also drawn as one picture, so a visitor sees every cell, not only the averages by area. In the 3D view it is draped on the terrain under the 3D buildings, which gives the look of a city's heat map seen at an angle; on the 2D map it lies under every other layer. Switch: Explore › Map layers › Environment and climate › "Surface heat, summer mornings" (`l=surfheat`), and the same row in the 3D view's Layers tab.
 
-- **Files.** `heat.py` writes `heat_surface.png` (an indexed PNG of 64 color steps, transparent where there is no value; about 1.1 MB) and `heat_surface.json` (its corners, size, pixel size and scale), with `surface_image.py`. Both pages read them only when the switch is turned on.
+- **Files.** `heat.py` writes `heat_surface.png` (an indexed PNG of 64 color steps, transparent where there is no value, which includes the water cells; about 1.1 MB) and `heat_surface.json` (its corners, size, pixel size and scale), with `surface_image.py`. Both pages read them only when the switch is turned on.
 - **Pixels.** One pixel is about one 60 m cell, in Web Mercator (the projection both maps stretch an image in). Each pixel takes the cell under its center, so nothing is invented between cells. The image is 3,649 × 1,210 pixels, under the 4,096 that every phone's WebGL can hold as one texture; Mona, Monito and Desecheo are left out because the sea between them and the main island would make it wider.
 - **Scale.** Diverging, from `core/palettes.js` DIVERGING: gray at Puerto Rico's median (33.4 °C in this build), dark blue and dark red at the median minus and plus the larger distance to the 2nd and 98th percentiles, rounded up (21.4 to 45.4 °C); values beyond are drawn at the ends. A rainbow scale like many city heat maps was not used: it is hard to read for people with color blindness and has no neutral middle.
 - **Colors that follow the view (decision 88, 2026-11-06).** By default the colors are recomputed for the land in view after each move (`site/js/core/surfscale.js`, loaded with the image): gray at the median of the land in view, the darkest blue and red at the larger distance from it to the 2nd and 98th percentiles (at least 1 °C). Over San Juan, where most land is above the island's median, the city then shows its own hot and cool places instead of one red. In the 3D view the ground in view is the lower 60% of the screen, so a tilted camera's horizon does not count. The legend's switch goes back to Puerto Rico's fixed scale, and its numbers always say which scale is drawn. No value changes: each pixel keeps its measured step (64 steps of 0.38 °C); only the color given to a step changes. `tests/surfscale.test.js` checks that the page reads the steps with the image's own palette.
@@ -114,9 +120,9 @@ The 60 m composite is also drawn as one picture, so a visitor sees every cell, n
 The build stops when any of these fails:
 
 - Puerto Rico's median is between 25 and 45 °C (33.4).
-- San Juan's median is above Puerto Rico's (40.9): urban heat.
+- San Juan's median is above Puerto Rico's (41.0): urban heat.
 - Jayuya's (29.5) and Adjuntas's (29.7) medians are below Puerto Rico's: the Cordillera.
-- At least 95% of the cells have a value (100%).
+- At least 95% of the land cells (the cells that are not water) have a value (100%).
 - At least 150 scenes are found (246).
 - The gap fill matches USGS (above).
 
@@ -125,6 +131,7 @@ The build stops when any of these fails:
 - **The scene reader, on small Landsat-like scenes written in the test:** each QA flag, the scale to °C, cells outside a scene, and a zone-19 scene landing on the right cells.
 - **The gap fill:** it recovers a known temperature from radiance made with the forward model.
 - **The median:** odd, even and empty cells, and a cold outlier.
+- **The water rule:** a cell seen as water in half of its cloud-free views has no value; one seen as water less often keeps its land views.
 - **The published files:** shapes, ranges, residents that add up, Puerto Rico's 10%, and the physics above.
 
 ## Refresh
