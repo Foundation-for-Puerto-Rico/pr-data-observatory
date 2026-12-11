@@ -101,7 +101,7 @@
    "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
    "Coverage is a ceiling set by the policy, not what a flood would cost or what the home is worth. The program covers a home's building up to $250,000.",
    "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (up to 15% less for policies, depending on the year).",
-   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on.",
+   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on. The option uses the US consumer price index back to 1978, not a Puerto Rico index.",
    "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
   ],
   "see_also": [
@@ -166,7 +166,7 @@
    "The premium of the policy term, most often one year; it is not money collected in the calendar year.",
    "Not the full cost to the holder: FEMA's fees, assessments and surcharges are separate fields and are left out.",
    "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (up to 15% less for policies, depending on the year).",
-   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on.",
+   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on. The option uses the US consumer price index back to 1978, not a Puerto Rico index.",
    "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
   ],
   "see_also": [
@@ -215,21 +215,21 @@
   "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
   "coverage": {
    "timeline": "annual",
-   "first": 2009,
+   "first": 1978,
    "last": 2025,
-   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+   "frequency": "One value per calendar year, 1978 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
   },
   "method": "flood_insurance.py, functions fetch and claims; economy_series.py writes the series (`python economy_series.py --nfip`). The build asks OpenFEMA's NfipClaims data set (version 3) for every record whose state is PR, six columns only, and checks that it received the number of records FEMA reports. Each record is one claim, counted in the calendar year of the loss (yearOfLoss). A claim is placed in a municipality by the first five digits of FEMA's censusGeoid and, where that is missing, by FEMA's countyCode. Claims with neither count in Puerto Rico's value only (extras.nfip_placed_share gives the share placed each year; it is low in years with very few claims).",
   "sources": [
    "openfema"
   ],
-  "source_detail": "FEMA, OpenFEMA, NFIP Claims (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipClaims.",
-  "how_to_read": "Claims follow floods and storms: 788 in 2011, 734 in 2017 (Hurricanes Irma and María) and 174 in 2022 (Hurricane Fiona), against 8 in 2018 and 10 in 2025. From 2009 to 2025 Puerto Rico had 2,922 claims. In 2017 San Juan had 138, Toa Baja 58 and Carolina 46. Few claims does not mean little flooding: at the end of 2017 only 5,275 policies were in force on the whole island.",
+  "source_detail": "FEMA, OpenFEMA, NFIP Claims (version 3), records with Puerto Rico as the state, read 2026-12-10. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipClaims.",
+  "how_to_read": "Claims follow floods and storms. The largest year is 1998 (Hurricane Georges), with 4,951 claims, 1,097 of them in Toa Baja. Other large years are 1979 (2,558), 1985 (2,468; Vega Baja 485, Arecibo 354, Barceloneta 276) and 1996 (1,797; Hurricane Hortense). Since 2009 the largest are 2011 (788) and 2017 (734; Hurricanes Irma and María). From 1978 to 2025 Puerto Rico had 25,383 claims, 22,461 of them before 2009. Few claims does not mean little flooding: at the end of 2017 only 5,275 policies were in force on the whole island.",
   "caveats": [
    "A count of claims by insured holders, not of flooded homes. Most homes that flood have no NFIP policy.",
    "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
    "In most years most municipalities have no claim, and a municipality's count is often one or two.",
-   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (in a year with very few claims the share placed can be low).",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (in a year with very few claims the share placed can be low, and from 1978 to 1989 only 60% to 79% of the claims are placed).",
    "Recent years can still grow: a claim can be filed and recorded after the year ends.",
    "FEMA removes names and addresses and rounds coordinates, so the data cannot say whether a given home is insured. Totals by municipality only.",
    "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
@@ -282,22 +282,22 @@
   "geography": "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)",
   "coverage": {
    "timeline": "annual",
-   "first": 2009,
+   "first": 1978,
    "last": 2025,
-   "frequency": "One value per calendar year, 2009 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
+   "frequency": "One value per calendar year, 1978 to 2025. FEMA updates its file through the year; the observatory adds a year once it has ended."
   },
   "method": "flood_insurance.py, functions fetch and claims; economy_series.py writes the series (`python economy_series.py --nfip`). The build asks OpenFEMA's NfipClaims data set (version 3) for every record whose state is PR, six columns only, and checks that it received the number of records FEMA reports. Each record is one claim, counted in the calendar year of the loss (yearOfLoss). A claim is placed in a municipality by the first five digits of FEMA's censusGeoid and, where that is missing, by FEMA's countyCode. Claims with neither count in Puerto Rico's value only (extras.nfip_placed_share gives the share placed each year; it is low in years with very few claims).",
   "sources": [
    "openfema"
   ],
-  "source_detail": "FEMA, OpenFEMA, NFIP Claims (version 3), records with Puerto Rico as the state, read 2026-12-09. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipClaims.",
-  "how_to_read": "The program paid $28.0 million on Puerto Rico claims for 2017, $5.3 million for 2022 and $3.2 million for 2011: $50.9 million for the 17 years from 2009 to 2025. For 2017 it paid $8.0 million in San Juan, $2.9 million in Arecibo and $2.2 million in Barceloneta. Set beside FEMA's disaster aid for the same years, flood insurance paid a small part of the damage.",
+  "source_detail": "FEMA, OpenFEMA, NFIP Claims (version 3), records with Puerto Rico as the state, read 2026-12-10. FEMA asks that the endpoint and the access date be cited: https://www.fema.gov/api/open/v3/NfipClaims.",
+  "how_to_read": "The program paid $161.1 million on Puerto Rico claims from 1978 to 2025, in dollars of each year: $110.2 million before 2009. The largest years are 2017 ($28.0 million), 1998 ($27.1 million; $7.9 million in Toa Baja) and 1996 ($20.9 million; $8.3 million in San Juan). With the inflation option on, 1998 is the largest: $53.5 million in 2025 dollars. Set beside FEMA's disaster aid for the same years, flood insurance paid a small part of the damage.",
   "caveats": [
    "Where a municipality has one or two claims in a year, the amount is the payment on those claims. FEMA publishes the same redacted records, one by one.",
    "Only the National Flood Insurance Program. Private flood insurance and other property insurance are not in FEMA's file, so a home without an NFIP policy is not shown to be uninsured.",
    "Filed under the year of the flood, whenever the payment was made, so recent years can still change.",
-   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (in a year with very few claims the share placed can be low).",
-   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on.",
+   "Some records have no place in FEMA's file. They count for Puerto Rico and for no municipality, so the municipalities add up to less than Puerto Rico (in a year with very few claims the share placed can be low, and from 1978 to 1989 only 60% to 79% of the claims are placed).",
+   "Dollars of each year, not adjusted for inflation unless you switch the page's inflation option on. The option uses the US consumer price index back to 1978, not a Puerto Rico index.",
    "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. FEMA can correct or withdraw records, so a new download can change past years."
   ],
   "see_also": [
