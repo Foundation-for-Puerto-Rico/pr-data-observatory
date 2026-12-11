@@ -1,7 +1,7 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164016864,
+ "total_bytes": 164059682,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 237,
-  "bytes": 164016864,
+  "bytes": 164059682,
   "records": 9058321,
-  "fields": 2961,
-  "values": 13563018,
+  "fields": 2971,
+  "values": 13563046,
   "items": 1283,
   "vertices": 4520083,
   "counted_files": 196,
@@ -513,10 +513,10 @@
   {
    "date": "2026-12-11",
    "files": 237,
-   "bytes": 164016864,
+   "bytes": 164059682,
    "records": 9058321,
-   "fields": 2961,
-   "values": 13563018,
+   "fields": 2971,
+   "values": 13563046,
    "items": 1283
   }
  ],
@@ -1517,7 +1517,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35206,
-   "gzip_bytes": 10502,
+   "gzip_bytes": 10505,
    "loaded_by": [
     {
      "route": "map",
@@ -1552,7 +1552,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-11",
-   "versions": 420,
+   "versions": 421,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2566,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6262799,
-   "gzip_bytes": 1360021,
+   "bytes": 6262968,
+   "gzip_bytes": 1360067,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2586,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 305,
+   "versions": 306,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2770,8 +2770,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 272460,
-   "gzip_bytes": 55894,
+   "bytes": 272629,
+   "gzip_bytes": 55942,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -2789,7 +2789,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 28,
+   "versions": 29,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3332,8 +3332,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1450464,
-   "gzip_bytes": 382366,
+   "bytes": 1450522,
+   "gzip_bytes": 382387,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3356,7 +3356,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-11",
-   "versions": 74,
+   "versions": 75,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5329,8 +5329,8 @@
   {
    "file": "heat_surface.json",
    "title": "Surface heat image: its corners, size and color scale",
-   "bytes": 724,
-   "gzip_bytes": 502,
+   "bytes": 893,
+   "gzip_bytes": 566,
    "loaded_by": [],
    "title_es": "Imagen del calor de la superficie: sus esquinas, su tamaño y su escala de color",
    "domains": [
@@ -5343,12 +5343,12 @@
    "built": "2026-12-11",
    "kind": "data",
    "records": 1,
-   "fields": 16,
-   "values": 25,
+   "fields": 21,
+   "values": 39,
    "vertices": null,
    "first_published": "2026-11-05",
    "last_updated": "2026-12-11",
-   "versions": 2,
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -5361,8 +5361,8 @@
   {
    "file": "heat_surface.png",
    "title": "Surface heat image: median land surface temperature of clear summer mornings, 60 m cells, as one Web Mercator picture (Landsat 8 and 9)",
-   "bytes": 1159353,
-   "gzip_bytes": 1158518,
+   "bytes": 1180042,
+   "gzip_bytes": 1179259,
    "loaded_by": [],
    "title_es": "Imagen del calor de la superficie: temperatura mediana de la superficie terrestre en mañanas despejadas de verano, celdas de 60 m, en una sola imagen Web Mercator (Landsat 8 y 9)",
    "domains": [
@@ -5381,7 +5381,7 @@
    "vertices": null,
    "first_published": "2026-11-05",
    "last_updated": "2026-12-11",
-   "versions": 3,
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -6647,8 +6647,8 @@
   {
    "file": "night_heat_surface.json",
    "title": "Night surface heat image: its corners, size and color scale",
-   "bytes": 746,
-   "gzip_bytes": 508,
+   "bytes": 915,
+   "gzip_bytes": 568,
    "loaded_by": [],
    "title_es": "Imagen del calor de la superficie de noche: sus esquinas, su tamaño y su escala de color",
    "domains": [
@@ -6658,15 +6658,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-06",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 1,
-   "fields": 17,
-   "values": 26,
+   "fields": 22,
+   "values": 40,
    "vertices": null,
    "first_published": "2026-11-09",
-   "last_updated": "2026-11-09",
-   "versions": 1,
+   "last_updated": "2026-12-11",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -6679,8 +6679,8 @@
   {
    "file": "night_heat_surface.png",
    "title": "Night surface heat image: median land surface temperature of clear summer nights, 60 m cells, as one Web Mercator picture (ECOSTRESS)",
-   "bytes": 1230372,
-   "gzip_bytes": 1228091,
+   "bytes": 1251767,
+   "gzip_bytes": 1249477,
    "loaded_by": [],
    "title_es": "Imagen del calor de la superficie de noche: temperatura mediana de la superficie terrestre en noches despejadas de verano, celdas de 60 m, en una sola imagen Web Mercator (ECOSTRESS)",
    "domains": [
@@ -6698,8 +6698,8 @@
    "values": 2465176,
    "vertices": null,
    "first_published": "2026-11-09",
-   "last_updated": "2026-11-09",
-   "versions": 1,
+   "last_updated": "2026-12-11",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
