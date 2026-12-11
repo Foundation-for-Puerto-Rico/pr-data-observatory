@@ -367,7 +367,7 @@ function renderMuni(name) {
     <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button><button class="btn" id="muniFocus">${icon('filter_alt', { size: 16 })}${esc(T('Focus on this municipality'))}</button><a class="btn" id="muniCmp" href="${esc(compareHref(name))}">${icon('grid_view', { size: 16 })}${esc(T('Compare municipalities'))}</a></div>`;
   $('#muniCsv').onclick = async () => {   // the download needs the listings: fetch them first when they are not loaded yet
     try { await ensurePlaces(); } catch { return; }
-    downloadCsv(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), `${name}_places.csv`);
+    downloadCsv(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), `${name}_places.csv`, placeTerms());
   };
   $('#muniZoom').onclick = () => selectMuni(name);
   $('#muniFocus').onclick = () => selectMuni(name, { focus: true });   // the focus opens only when asked: picking a municipality keeps the island as it was
@@ -426,13 +426,20 @@ function flattenRow(m) {
   }
   return o;
 }
-function downloadCsv(rows, filename) {
+// Each place keeps the license of the contributor that Overture names for it (meta.json, places.by_source), and the address of the notice that says how to
+// reuse the list: the licenses ask that their text travels with the data (docs/overture-licences.md).
+function placeTerms() {
+  const pl = S.meta.places || {}, lic = Object.fromEntries((pl.by_source || []).map(r => [r[0], r[1]]));
+  const credit = `Overture Maps Foundation, overturemaps.org, release ${pl.release || ''}`, terms = new URL(pl.notice || 'licenses/', location.href).href;
+  return p => ({ license: lic[p.source] || '', credit, terms_of_reuse: terms });
+}
+function downloadCsv(rows, filename, extra) {
   if (!rows.length) { toast(T('Nothing to export: no places match the current filters.')); return; }
-  const flat = rows.map(flattenRow);
+  const flat = rows.map(flattenRow), more = extra ? rows.map(extra) : [], last = Object.keys(more[0] || {});   // the columns of `extra` come last
   const cols = [...flat.reduce((a, r) => { Object.keys(r).forEach(k => a.add(k)); return a; }, new Set())].filter(k => !CSV_SKIP.has(k));
   // Cells that start with = + - @ would run as formulas in Excel; a leading apostrophe keeps them text.
   const q = v => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && !(typeof v === 'number')) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const csv = '﻿' + [cols.join(','), ...flat.map(r => cols.map(k => q(r[k])).join(','))].join('\n');
+  const csv = '﻿' + [[...cols, ...last].join(','), ...flat.map((r, i) => [...cols.map(k => q(r[k])), ...last.map(k => q(more[i][k]))].join(','))].join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = filename; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
