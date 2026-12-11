@@ -77,6 +77,14 @@ JS = [   # the strings of site/js/tourism_supply_page.js
     ("{name}: of {n} tourism places, {w} had a website, {p} a telephone and {s} a social account", "{name}: de {n} lugares turísticos, {w} tenía sitio web, {p} teléfono y {s} cuenta en redes sociales"),
     ("Digital presence by type of place: select a heading to sort", "Presencia digital por tipo de lugar: seleccione un encabezado para ordenar"),
     ("Type", "Tipo"),
+    ("Places per km²", "Lugares por km²"), ("Places per 1,000 residents", "Lugares por cada 1,000 residentes"), ("Effective number of types", "Número efectivo de tipos"),
+    ("Share in the busiest barrio", "Proporción en el barrio con más lugares"),
+    ("{name}: {d} places per km², {r} per 1,000 residents; {t} types, as varied as {e} equally common types; {s} of its places in {b}",
+     "{name}: {d} lugares por km², {r} por cada 1,000 residentes; {t} tipos, tan variada como {e} tipos igual de comunes; {s} de sus lugares en {b}"),
+    ("Density, variety and concentration of tourism places by municipio: select a heading to sort", "Densidad, variedad y concentración de los lugares turísticos por municipio: seleccione un encabezado para ordenar"),
+    ("Per km²", "Por km²"), ("Per 1,000 residents", "Por cada 1,000 residentes"), ("Types present", "Tipos presentes"), ("Busiest barrio", "Barrio con más lugares"),
+    ("Its share", "Su proporción"), ("Barrios that hold half", "Barrios que reúnen la mitad"),
+    ("Density and variety of tourism places by tourism region", "Densidad y variedad de los lugares turísticos por región turística"),
 ]
 for en, es in JS + TYPES:
     t(en, es)
@@ -107,6 +115,12 @@ def build():
     low = min(range(78), key=lambda i: M["places"][i])
     with_lodging = sum(1 for v in M["endorsed"] if v > 0)
     asof_en, asof_es = day(D["as_of"])
+    dens = [M["places"][i] / M["km2"][i] for i in range(78)]
+    per1k = [1000 * M["places"][i] / M["residents"][i] for i in range(78)]
+    d_hi, r_hi = max(range(78), key=lambda i: dens[i]), max(range(78), key=lambda i: per1k[i])
+    v_hi, v_lo = max(range(78), key=lambda i: M["diversity"][i]), min(range(78), key=lambda i: M["diversity"][i])
+    one_barrio = sum(1 for v in M["barrios_half"] if v == 1)
+    f1 = lambda v: f"{v:,.1f}"
     pw, pp, ps, p3, p0 = (pct(P[k]) for k in ("with_website", "with_phone", "with_social", "presence3", "presence0"))
     cat = {c: {k: sum(x[k] for x in D["types"] if x["category"] == c) for k in ("places", "with_website")} for c in D["categories"]}
     web = lambda c: f"{100 * cat[c]['with_website'] / cat[c]['places']:.0f}"
@@ -114,10 +128,10 @@ def build():
     n_types = len(D["types"])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 100   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 101   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
-                                                                                              "travel_explore", "hotel", "bar_chart", "language"})
+                                                                                              "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -160,7 +174,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="tourismsupply"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -223,6 +237,22 @@ def build():
     <p class="pm-small">{t("Each figure says only whether a listing had the sign. The web address, the telephone number and the account are never published.", "Cada cifra dice solo si un listado tenía la señal. La dirección web, el número de teléfono y la cuenta nunca se publican.")}</p>
   </section>
 
+  <section class="block" id="shape">
+    <h2><span class="ms-icon" aria-hidden="true">scatter_plot</span>{t("6 · Density, variety and concentration", "6 · Densidad, variedad y concentración")}</h2>
+    <p class="pm-p">{t(f"A count says how much a municipio has; three other measures say what its offer is like. Puerto Rico has {f1(P['places'] / P['km2'])} tourism places per km² of land and {f1(1000 * P['places'] / P['residents'])} per 1,000 residents. {M['names'][d_hi]} is the densest ({f1(dens[d_hi])} per km²); {M['names'][r_hi]} has the most for its size ({f1(per1k[r_hi])} per 1,000 residents).", f"Un conteo dice cuánto tiene un municipio; otras tres medidas dicen cómo es su oferta. Puerto Rico tiene {f1(P['places'] / P['km2'])} lugares turísticos por km² de tierra y {f1(1000 * P['places'] / P['residents'])} por cada 1,000 residentes. {M['names'][d_hi]} es el más denso ({f1(dens[d_hi])} por km²); {M['names'][r_hi]} tiene más para su tamaño ({f1(per1k[r_hi])} por cada 1,000 residentes).")}</p>
+    <p class="pm-p">{t(f"Variety is the effective number of types: how many equally common types would make an offer as varied. Puerto Rico's {P['types_n']} types are as varied as {f1(P['diversity'])}, because restaurants, bars and cafes are most of the places. {M['names'][v_hi]} has the most varied offer ({f1(M['diversity'][v_hi])}) and {M['names'][v_lo]} the least ({f1(M['diversity'][v_lo])}). Concentration is the share of a municipio's places in its busiest barrio: in {one_barrio} municipios one barrio holds half the places or more.", f"La variedad es el número efectivo de tipos: cuántos tipos igual de comunes harían una oferta tan variada. Los {P['types_n']} tipos de Puerto Rico son tan variados como {f1(P['diversity'])}, porque los restaurantes, bares y cafés son la mayoría de los lugares. {M['names'][v_hi]} tiene la oferta más variada ({f1(M['diversity'][v_hi])}) y {M['names'][v_lo]} la menos variada ({f1(M['diversity'][v_lo])}). La concentración es la proporción de los lugares de un municipio en su barrio con más lugares: en {one_barrio} municipios un solo barrio reúne la mitad de los lugares o más.")}</p>
+    <div class="pm-controls" id="tsSControls"></div>
+    <div class="card pm-map hd-map" id="tsSMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="tsSLegend" data-t="skip"></p>
+    <p class="pm-p" id="tsSRead" data-t="skip" aria-live="polite"></p>
+    <p class="pm-p"><a href="index.html#&l=places&pv=hex2">{t("See the places counted in hexagons of 2 km² on the map", "Ver los lugares contados en hexágonos de 2 km² en el mapa")}</a></p>
+    <h3 class="hc-h3">{t("The municipios", "Los municipios")}</h3>
+    <div class="card pm-tablebox" id="tsShapeTable" data-t="skip"></div>
+    <h3 class="hc-h3">{t("The tourism regions", "Las regiones turísticas")}</h3>
+    <div class="card pm-tablebox" id="tsShapeRegions" data-t="skip"></div>
+    <p class="pm-small">{t("Places per 1,000 residents runs high where few people live and many visit, as in Culebra and Vieques: it compares supply with the resident population, not with visitors. The busiest barrio is measured on the places that have a barrio; a place on the shore outside every barrio outline has none.", "Los lugares por cada 1,000 residentes suben donde vive poca gente y visita mucha, como en Culebra y Vieques: comparan la oferta con la población residente, no con los visitantes. El barrio con más lugares se mide con los lugares que tienen barrio; un lugar en la costa fuera de todo límite de barrio no tiene ninguno.")}</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The data.", "Los datos.")}</b> {t(f"Overture Maps publishes an open file of places that joins listings from Meta, Microsoft, Foursquare and others. The newest listing in the file used here is dated {asof_en}.", f"Overture Maps publica un archivo abierto de lugares que une listados de Meta, Microsoft, Foursquare y otros. El listado más reciente del archivo usado aquí tiene fecha del {asof_es}.")}</div>
@@ -230,6 +260,7 @@ def build():
     <div class="note"><b>{t("Duplicate listings.", "Listados duplicados.")}</b> {t(f"The same place is often listed more than once. Listings in the same municipio and category with matching names and a short distance between them are counted as one place; {num(P['duplicates'])} duplicate listings were folded into another this way.", f"El mismo lugar aparece muchas veces más de una vez. Los listados del mismo municipio y categoría con nombres que coinciden y poca distancia entre ellos se cuentan como un solo lugar; así se unieron {num(P['duplicates'])} listados duplicados a otro.")}</div>
     <div class="note"><b>{t("Places that are counted and not shown.", "Lugares que se cuentan y no se muestran.")}</b> {t(f"{num(P['withheld'])} of the places are private homes, holiday rentals of an entire home, or care and shelter services. They are in the counts of their municipio, and the map never draws or names them.", f"{num(P['withheld'])} de los lugares son hogares privados, alquileres vacacionales de una vivienda completa o servicios de cuido y albergue. Están en los conteos de su municipio, y el mapa nunca los dibuja ni los nombra.")}</div>
     <div class="note"><b>{t("Digital presence.", "Presencia digital.")}</b> {t("A place has a sign when its Overture listing carried a website, a telephone or a social account. A listing can lack a website that the business does have, so the shares are a floor. About one in ten of the websites listed is a page on Facebook, Instagram or another service and not the business's own site. The measure counts signs; it does not judge the quality of a website or how active an account is.", "Un lugar tiene una señal cuando su listado en Overture traía un sitio web, un teléfono o una cuenta en redes sociales. A un listado le puede faltar un sitio web que el negocio sí tiene, así que las proporciones son un mínimo. Cerca de uno de cada diez sitios web listados es una página en Facebook, Instagram u otro servicio y no el sitio propio del negocio. La medida cuenta señales; no juzga la calidad de un sitio web ni cuán activa está una cuenta.")}</div>
+    <div class="note"><b>{t("Density, variety and concentration.", "Densidad, variedad y concentración.")}</b> {t("Density divides the places by the land area of the 2020 Census and by its residents. The effective number of types is the exponential of the Shannon entropy of the shares of the types (a Hill number of order 1): one type alone gives 1, and all types in equal shares give the number of types. Concentration counts the places of each barrio.", "La densidad divide los lugares entre el área de tierra del Censo 2020 y entre sus residentes. El número efectivo de tipos es la exponencial de la entropía de Shannon de las proporciones de los tipos (un número de Hill de orden 1): un solo tipo da 1, y todos los tipos en partes iguales dan el número de tipos. La concentración cuenta los lugares de cada barrio.")}</div>
     <div class="note"><b>{t("What the figures cannot say.", "Lo que las cifras no pueden decir.")}</b> {t("Whether a place is open, how big it is, how many people visit it, or how visitors rate it. Overture carries none of that.", "Si un lugar está abierto, qué tamaño tiene, cuántas personas lo visitan o cómo lo califican los visitantes. Overture no trae nada de eso.")}</div>
     <div class="note"><b>{t("More detail.", "Más detalle.")}</b> {t("The full method and the code are in docs/tourism-supply.md of the project repository; the file has an entry in the data dictionary (search for 'tourism supply').", "El método completo y el código están en docs/tourism-supply.md del repositorio del proyecto; el archivo tiene una entrada en el diccionario de datos (busque «oferta turística»).")}</div>
   </section>
@@ -246,7 +277,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=2"></script>
+<script src="js/tourism_supply_page.js?v=3"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

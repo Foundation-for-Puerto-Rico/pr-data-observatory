@@ -16131,5 +16131,28 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "effective-number-of-types",
+  "term": "Effective number of types",
+  "term_es": "Número efectivo de tipos",
+  "plain": "A measure of variety: the number of equally common types that would make a set as varied as the one measured. It is the exponential of the Shannon entropy of the shares (a Hill number of order 1). A few very common types pull it well below the count of types.",
+  "plain_es": "Una medida de variedad: el número de tipos igual de comunes que harían un conjunto tan variado como el que se mide. Es la exponencial de la entropía de Shannon de las proporciones (un número de Hill de orden 1). Unos pocos tipos muy comunes lo bajan muy por debajo del conteo de tipos.",
+  "source": {
+   "name": "Jost, L. (2006). Entropy and diversity. Oikos 113(2): 363-375",
+   "url": "https://doi.org/10.1111/j.2006.0030-1299.14714.x",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "effective number of types"
+   ],
+   "es": [
+    "número efectivo de tipos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

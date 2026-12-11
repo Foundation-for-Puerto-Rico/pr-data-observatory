@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 and 2)
+# Tourism supply (decision 131, steps 1 to 3)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -34,6 +34,18 @@ Figures of 2026-12-10, on the counted places: a website 7,210 (30%), a telephone
 The places already published got `has_phone` and `has_social` from the Overture download they were built from, without a full build: `docs/analysis/tourism-supply-2026-12/backfill_presence.py <the Overture file>` runs the first stage of `build.py` again, checks that it gives the 32,541 places published, copies the two flags (a drawn place by its Overture id, a withheld place by its municipio, category, type, Overture category, confidence step and website flag), and `python places_privacy.py` then puts the withheld rows back in their published order. A full build writes both flags by itself.
 
 **Not done in this step: the newest Overture release.** Reading it means a full build, which changes every count of places on the site (the map, the municipio statistics and the series that use Overture). It is left for a pull request of its own.
+
+## Density, variety and concentration (step 3)
+
+Three measures that say what the offer of a municipio is like, beside how much there is.
+
+- **Density.** The places divided by the land area (`km2`, the Census Bureau's AREALAND of 2020) and by the residents of the 2020 Census. The page computes both from the counts. Places per 1,000 residents compares supply with the resident population, not with visitors: it runs high in Culebra and Vieques.
+- **Variety.** `types_n` is the number of types present. `diversity` is the effective number of types: the exponential of the Shannon entropy of the shares of the types (a Hill number of order 1; Jost 2006). One type alone gives 1; all types in equal shares give the number of types. Puerto Rico's 26 types are as varied as 8.3, because restaurants, bars and cafes are most of the places.
+- **Concentration** (municipios only). Over the places that have a barrio: `top_barrio`, the barrio with the most places; `top_barrio_share`, its share of them in percent; `barrios_half`, the fewest barrios that together hold half. 325 of the 24,209 counted places have no barrio (a point on the shore outside every barrio outline) and are left out of this measure.
+
+The supply density by hexagon is the map's own view of the places (`index.html#&l=places&pv=hex2`, with hexagons of 2, 10 or 50 km²; `core/hexbin.js`), which counts the places that are drawn. The page links to it and adds no hexagon file: a count of the withheld places by small hexagon would place homes and holiday rentals to within a kilometer or two.
+
+`tourism_supply.py --check` also fails when the effective number of types is not between 1 and the types present, when the busiest barrio's share and the barrios that hold half disagree, or when the land areas do not add up.
 
 ## What is published
 

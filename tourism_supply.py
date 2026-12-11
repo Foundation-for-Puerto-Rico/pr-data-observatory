@@ -13,7 +13,8 @@ What is read (published files of this repository, no network):
 What is published (tourism_supply.json): counts only.
   For Puerto Rico, each municipio and each tourism region: the places counted, by the four categories; the places whose listing had a website, a telephone or a social account, and the places with none, one, two or
   all three of those signs (digital presence); the
-  places that are counted and never drawn; the endorsed lodging and its rooms. For Puerto Rico: the places and the digital presence of each of the types, and the duplicate
+  places that are counted and never drawn; the endorsed lodging and its rooms. The land area, the types present, the effective number of types and, for a municipio, the busiest
+  barrio with its share of the places and the fewest barrios that hold half of them (step 3). For Puerto Rico: the places and the digital presence of each of the types, and the duplicate
   listings folded into another record.
 The basis is the observatory's one basis (build.py): Overture's confidence of 0.50 or more, places of worship left out, withheld places counted.
 The rule (places_privacy.py, owner rule of 2026-10-18): this file carries no name of a place, no point, no Overture id and no contact detail.
@@ -21,6 +22,7 @@ The rule (places_privacy.py, owner rule of 2026-10-18): this file carries no nam
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter
 from datetime import date
@@ -35,6 +37,8 @@ CATEGORIES = ["ATTRACTIONS", "GASTRONOMY", "ACCOMMODATIONS", "VISITOR_SERVICES"]
 SIGNS = ["with_website", "with_phone", "with_social"]   # the three signs of digital presence a listing can carry (decision 131, step 2)
 LEVELS = ["presence0", "presence1", "presence2", "presence3"]   # the places with none, one, two or all three of the signs
 COLUMNS = ["places", *CATEGORIES, *SIGNS, *LEVELS, "withheld", "endorsed", "rooms"]   # one whole number each, for Puerto Rico, a municipio or a region
+SHAPE = ["types_n", "diversity"]   # how varied the offer of an area is (decision 131, step 3): the types present, and the effective number of types
+SPREAD = ["top_barrio", "top_barrio_share", "barrios_half"]   # how concentrated a municipio's places are in its barrios
 SOURCES = {
     "overture": {"name": "Overture Maps Foundation, Places", "url": "https://overturemaps.org/",
                  "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0",
@@ -69,6 +73,34 @@ def presence(rows):
             "with_social": sum(1 for p in rows if p.get("has_social")), **{k: lv.get(i, 0) for i, k in enumerate(LEVELS)}}
 
 
+def variety(rows):
+    """The types present among the places, and the effective number of types: exp of the Shannon entropy of the shares of the types (Hill number of
+    order 1). It is the number of equally common types that would be as varied: 26 types in equal shares give 26, one type alone gives 1."""
+    n = Counter(p["type"] for p in rows)
+    total = sum(n.values())
+    if not total:
+        return {"types_n": 0, "diversity": None}
+    h = -sum(v / total * math.log(v / total) for v in n.values())
+    return {"types_n": len(n), "diversity": round(math.exp(h), 1)}
+
+
+def spread(rows):
+    """How concentrated the places of a municipio are in its barrios, over the places that have a barrio: the busiest barrio, its share of the places
+    (percent, one decimal), and the fewest barrios that together hold half the places."""
+    n = Counter(p["barrio"] for p in rows if p.get("barrio"))
+    total = sum(n.values())
+    if not total:
+        return {"top_barrio": None, "top_barrio_share": None, "barrios_half": None}
+    order = sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))
+    half, run = 0, 0
+    for _, v in order:
+        half += 1
+        run += v
+        if 2 * run >= total:
+            break
+    return {"top_barrio": order[0][0], "top_barrio_share": round(100 * order[0][1] / total, 1), "barrios_half": half}
+
+
 def tally(rows, lodging=()):
     """The columns of one area from its counted places and its endorsed lodging."""
     by = Counter(p["category"] for p in rows)
@@ -95,12 +127,15 @@ def assemble(places, geo, lodging):
     for e in lodging["endorsed"]:
         lod_m[e["g"]].append(e)
     rows = [tally(by_m[f["properties"]["municipality"]], lod_m[f["properties"]["GEOID"]]) for f in feats]
+    shape = [{**variety(by_m[f["properties"]["municipality"]]), **spread(by_m[f["properties"]["municipality"]])} for f in feats]
+    km2 = [round(f["properties"]["AREALAND"] / 1e6, 1) for f in feats]
     regions = sorted({f["properties"]["region"] for f in feats})
     reg_rows = []
     for g in regions:
         idx = [i for i, f in enumerate(feats) if f["properties"]["region"] == g]
         reg_rows.append({**{k: sum(rows[i][k] for i in idx) for k in COLUMNS}, "municipios": len(idx),
-                         "residents": sum(feats[i]["properties"]["POP100"] for i in idx)})
+                         "residents": sum(feats[i]["properties"]["POP100"] for i in idx), "km2": round(sum(feats[i]["properties"]["AREALAND"] for i in idx) / 1e6, 1),
+                         **variety([p for i in idx for p in by_m[names[i]]])})
     types = Counter((p["category"], p["type"]) for p in core)
     of_type = {}
     for p in core:
@@ -110,12 +145,13 @@ def assemble(places, geo, lodging):
         "lodging_snapshot": lodging.get("snapshot"),
         "categories": CATEGORIES,
         "pr": {**tally(core, lodging["endorsed"]), "duplicates": sum(int(p.get("duplicates") or 0) for p in core),
-               "residents": sum(f["properties"]["POP100"] for f in feats)},
+               "residents": sum(f["properties"]["POP100"] for f in feats), "km2": round(sum(f["properties"]["AREALAND"] for f in feats) / 1e6, 1), **variety(core)},
         "types": [{"category": c, "type": t, "places": n, **presence(of_type[(c, t)])} for (c, t), n in sorted(types.items(), key=lambda kv: (CATEGORIES.index(kv[0][0]), -kv[1], kv[0][1]))],
         "municipios": {"ids": [f["properties"]["GEOID"] for f in feats], "names": names, "region": [f["properties"]["region"] for f in feats],
-                       "residents": [f["properties"]["POP100"] for f in feats], **{k: [r[k] for r in rows] for k in COLUMNS}},
+                       "residents": [f["properties"]["POP100"] for f in feats], "km2": km2, **{k: [r[k] for r in rows] for k in COLUMNS},
+                       **{k: [r[k] for r in shape] for k in (*SHAPE, *SPREAD)}},
         "regions": {"names": regions, "municipios": [r["municipios"] for r in reg_rows], "residents": [r["residents"] for r in reg_rows],
-                    **{k: [r[k] for r in reg_rows] for k in COLUMNS}},
+                    "km2": [r["km2"] for r in reg_rows], **{k: [r[k] for r in reg_rows] for k in (*COLUMNS, *SHAPE)}},
         "sources": SOURCES,
     }
 
@@ -123,7 +159,8 @@ def assemble(places, geo, lodging):
 # --- the rules on the published file --------------------------------------------------------------------------------------------------------------------
 FORBIDDEN_KEYS = {"name", "oid", "id", "lat", "lng", "lon", "latitude", "longitude", "coordinates", "geometry", "address", "website_url", "url", "phone",
                   "telephone", "email", "social", "socials", "nearest_stop", "n"}
-AREA_FIELDS = {"municipios": {"ids", "names", "region", "residents", *COLUMNS}, "regions": {"names", "municipios", "residents", *COLUMNS}}
+AREA_FIELDS = {"municipios": {"ids", "names", "region", "residents", "km2", *COLUMNS, *SHAPE, *SPREAD},
+               "regions": {"names", "municipios", "residents", "km2", *COLUMNS, *SHAPE}}
 
 
 def problems(doc):
@@ -156,6 +193,14 @@ def problems(doc):
             bad.append(f"municipios.{k}: a count that is not a whole number")
         if sum(M.get(k, [])) != P.get(k) or sum(R.get(k, [])) != P.get(k):
             bad.append(f"{k}: the municipios ({sum(M.get(k, []))}) or the regions ({sum(R.get(k, []))}) do not add up to Puerto Rico ({P.get(k)})")
+    for i, n in enumerate(M.get("names", [])):   # the measures of step 3 stay inside what they can be
+        t, d, share, half = (M.get(k, [None] * 78)[i] for k in ("types_n", "diversity", "top_barrio_share", "barrios_half"))
+        if M["places"][i] and not (isinstance(d, (int, float)) and 1 <= d <= t <= len(doc.get("types", []))):
+            bad.append(f"{n}: the effective number of types ({d}) is not between 1 and the types present ({t})")
+        if share is not None and not (0 < share <= 100 and isinstance(half, int) and half >= 1 and (share < 50) == (half > 1)):
+            bad.append(f"{n}: the busiest barrio's share ({share}) and the barrios that hold half the places ({half}) disagree")
+    if abs(sum(M.get("km2", [])) - (P.get("km2") or 0)) > 1 or abs(sum(R.get("km2", [])) - (P.get("km2") or 0)) > 1:
+        bad.append("km2: the municipios or the regions do not add up to Puerto Rico's land area")
     if len(M.get("ids", [])) != 78 or len(set(M.get("ids", []))) != 78:
         bad.append(f"municipios: {len(M.get('ids', []))} rows, not the 78 municipios")
     if P and sum(P.get(c, 0) for c in doc.get("categories", [])) != P.get("places"):
