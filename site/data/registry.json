@@ -1,7 +1,7 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 162933502,
+ "total_bytes": 162931377,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 236,
-  "bytes": 162933502,
-  "records": 9060257,
+  "bytes": 162931377,
+  "records": 9049298,
   "fields": 2959,
-  "values": 13513859,
+  "values": 13502887,
   "items": 1283,
   "vertices": 4518156,
   "counted_files": 195,
@@ -513,10 +513,10 @@
   {
    "date": "2026-12-11",
    "files": 236,
-   "bytes": 162933502,
-   "records": 9060257,
+   "bytes": 162931377,
+   "records": 9049298,
    "fields": 2959,
-   "values": 13513859,
+   "values": 13502887,
    "items": 1283
   }
  ],
@@ -1517,7 +1517,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35164,
-   "gzip_bytes": 10490,
+   "gzip_bytes": 10483,
    "loaded_by": [
     {
      "route": "map",
@@ -2566,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6256175,
-   "gzip_bytes": 1358492,
+   "bytes": 6256970,
+   "gzip_bytes": 1358560,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2586,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 302,
+   "versions": 303,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2770,8 +2770,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 270729,
-   "gzip_bytes": 55719,
+   "bytes": 271524,
+   "gzip_bytes": 55795,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -2788,8 +2788,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-10",
-   "versions": 25,
+   "last_updated": "2026-12-11",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2800,7 +2800,7 @@
    "file": "dictionary_detail_environment_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Environment and climate domain, read when one is opened",
    "bytes": 21180,
-   "gzip_bytes": 5413,
+   "gzip_bytes": 5407,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Ambiente y clima, que se lee al abrir una",
    "domains": [
@@ -2817,8 +2817,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-10",
-   "versions": 14,
+   "last_updated": "2026-12-11",
+   "versions": 15,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3332,8 +3332,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1449002,
-   "gzip_bytes": 382053,
+   "bytes": 1449309,
+   "gzip_bytes": 382103,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3355,8 +3355,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-10",
-   "versions": 71,
+   "last_updated": "2026-12-11",
+   "versions": 72,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5246,8 +5246,8 @@
   {
    "file": "heat_barrio.json",
    "title": "Surface heat by barrio: daytime land surface temperature on clear summer mornings, and land and residents among Puerto Rico's hottest tenth, 901 barrios (Landsat 8 and 9)",
-   "bytes": 31957,
-   "gzip_bytes": 10444,
+   "bytes": 31952,
+   "gzip_bytes": 10431,
    "loaded_by": [],
    "title_es": "Calor de superficie por barrio: temperatura diurna de la superficie terrestre en mañanas despejadas de verano, y terreno y residentes entre la décima parte más caliente de Puerto Rico, 901 barrios (Landsat 8 y 9)",
    "domains": [
@@ -5261,15 +5261,15 @@
    "geography": "barrio",
    "time": "snapshot",
    "datasets": 5,
-   "built": "2026-11-04",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 901,
    "fields": 5,
    "values": 4500,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-04",
-   "versions": 2,
+   "last_updated": "2026-12-11",
+   "versions": 3,
    "documented_by": 5,
    "review": {
     "status": "none",
@@ -5283,8 +5283,8 @@
   {
    "file": "heat_series.json",
    "title": "Surface heat by municipio: daytime land surface temperature on clear summer mornings, and land and residents among Puerto Rico's hottest tenth (Landsat 8 and 9)",
-   "bytes": 15340,
-   "gzip_bytes": 4211,
+   "bytes": 15496,
+   "gzip_bytes": 4258,
    "loaded_by": [
     {
      "route": "compare",
@@ -5307,15 +5307,15 @@
     2026,
     2026
    ],
-   "built": "2026-11-04",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 79,
    "fields": 5,
    "values": 395,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-25",
-   "versions": 3,
+   "last_updated": "2026-12-11",
+   "versions": 4,
    "documented_by": 5,
    "review": {
     "status": "none",
@@ -5330,7 +5330,7 @@
    "file": "heat_surface.json",
    "title": "Surface heat image: its corners, size and color scale",
    "bytes": 724,
-   "gzip_bytes": 503,
+   "gzip_bytes": 502,
    "loaded_by": [],
    "title_es": "Imagen del calor de la superficie: sus esquinas, su tamaño y su escala de color",
    "domains": [
@@ -5340,15 +5340,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-05",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 1,
    "fields": 16,
    "values": 25,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-11-05",
-   "versions": 1,
+   "last_updated": "2026-12-11",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -5361,8 +5361,8 @@
   {
    "file": "heat_surface.png",
    "title": "Surface heat image: median land surface temperature of clear summer mornings, 60 m cells, as one Web Mercator picture (Landsat 8 and 9)",
-   "bytes": 1163526,
-   "gzip_bytes": 1162672,
+   "bytes": 1159353,
+   "gzip_bytes": 1158518,
    "loaded_by": [],
    "title_es": "Imagen del calor de la superficie: temperatura mediana de la superficie terrestre en mañanas despejadas de verano, celdas de 60 m, en una sola imagen Web Mercator (Landsat 8 y 9)",
    "domains": [
@@ -5375,13 +5375,13 @@
    "geography": "raster",
    "time": "snapshot",
    "kind": "data",
-   "records": 2476308,
+   "records": 2465349,
    "fields": 1,
-   "values": 2476308,
+   "values": 2465349,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-11-05",
-   "versions": 2,
+   "last_updated": "2026-12-11",
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -5394,8 +5394,8 @@
   {
    "file": "hex_grid.geojson",
    "title": "Residents, housing units, buildings and residents in the flood area, by hexagon of 1 km² (map layer)",
-   "bytes": 2893504,
-   "gzip_bytes": 429962,
+   "bytes": 2893505,
+   "gzip_bytes": 429933,
    "loaded_by": [],
    "title_es": "Residentes, unidades de vivienda, edificios y residentes en el área de inundación, por hexágono de 1 km² (capa del mapa)",
    "domains": [
@@ -5410,11 +5410,11 @@
    "kind": "data",
    "records": 9398,
    "fields": 9,
-   "values": 81740,
+   "values": 81727,
    "vertices": 65786,
    "first_published": "2026-11-20",
-   "last_updated": "2026-11-20",
-   "versions": 2,
+   "last_updated": "2026-12-11",
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -9704,8 +9704,8 @@
   {
    "file": "urban_heat.json",
    "title": "Urban heat: summer surface heat (morning and night) and greenness beside measures of the residents, 901 barrios (Landsat, ECOSTRESS, Sentinel-2, Census)",
-   "bytes": 94218,
-   "gzip_bytes": 33211,
+   "bytes": 94217,
+   "gzip_bytes": 33215,
    "loaded_by": [
     {
      "route": "urbanheat",
@@ -9721,15 +9721,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-11-04",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 901,
    "fields": 13,
    "values": 11539,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-04",
-   "versions": 1,
+   "last_updated": "2026-12-11",
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9775,7 +9775,7 @@
    "file": "vegetation_series.json",
    "title": "Vegetation by municipio: greenness (NDVI) on clear summer days, land with dense vegetation and with little or none, and residents on land with little or none (Sentinel-2)",
    "bytes": 14098,
-   "gzip_bytes": 3668,
+   "gzip_bytes": 3667,
    "loaded_by": [
     {
      "route": "compare",
@@ -9796,15 +9796,15 @@
     2026,
     2026
    ],
-   "built": "2026-11-04",
+   "built": "2026-12-11",
    "kind": "data",
    "records": 79,
    "fields": 5,
    "values": 395,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-25",
-   "versions": 2,
+   "last_updated": "2026-12-11",
+   "versions": 3,
    "documented_by": 5,
    "review": {
     "status": "none",
