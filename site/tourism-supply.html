@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/tourism_supply.css?v=2">
+<link rel="stylesheet" href="css/tourism_supply.css?v=3">
 <link rel="stylesheet" href="css/ws.css?v=3">
-<script src="js/i18n.js?v=101" data-page="tourismsupply"></script>
+<script src="js/i18n.js?v=102" data-page="tourismsupply"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -48,15 +48,20 @@
   <section class="hero" id="now">
     <div class="eyebrow">Knowledge Area · Visitor economy</div>
     <h1>Tourism supply: what a visitor can find in Puerto Rico</h1>
-    <p class="lede">Overture Maps lists 24,209 tourism places in Puerto Rico, in all 78 municipios: 17,170 places to eat and drink (71%), 4,591 attractions, 1,831 accommodations and 617 visitor services. San Juan has the most (3,424) and Maricao the fewest (36).</p>
-    <div class="note caution"><b>Listings, not a census of businesses.</b> A place is here because someone listed it in a map service that feeds Overture Maps. A business that nobody listed is missing, and a listing can outlive a business that closed. Municipios where fewer people use those services are undercounted.</div>
   </section>
 
   <section class="block" id="what">
     <h2><span class="ms-icon" aria-hidden="true">donut_small</span>1 · What there is</h2>
-    <p class="pm-p">Every tourism place belongs to one of four categories and one of 26 types. The ring shows the four categories as parts of the whole; the bars show the types, from the most to the fewest places.</p>
-    <div class="card" id="tsRing" data-t="skip"></div>
-    <div class="pm-controls"><label>Show the types of <select id="tsTypeBy"></select></label></div>
+    <div class="pm-controls ts-filters" id="tsFilters" data-t="skip"></div>
+    <div class="ts-explore">
+      <div class="card ts-pinmap" role="region" aria-label="Map of the tourism places"><div id="tsPins" data-t="skip"></div></div>
+      <div class="card" id="tsRing" data-t="skip"></div>
+    </div>
+    <p class="hc-key hd-legend" id="tsPinLegend" data-t="skip"></p>
+    <p class="pm-p" id="tsFRead" data-t="skip" aria-live="polite"></p>
+    <p class="pm-p">Each pin is a tourism place, in the color of its category. Every place belongs to one of four categories and one of 26 types. Choose a tourism region, a municipio, the categories or one type: the map, the ring and the bars follow the choice.</p>
+    <p class="lede">Overture Maps lists 24,209 tourism places in Puerto Rico, in all 78 municipios: 17,170 places to eat and drink (71%), 4,591 attractions, 1,831 accommodations and 617 visitor services. San Juan has the most (3,424) and Maricao the fewest (36).</p>
+    <div class="note caution"><b>Listings, not a census of businesses.</b> A place is here because someone listed it in a map service that feeds Overture Maps. A business that nobody listed is missing, and a listing can outlive a business that closed. Municipios where fewer people use those services are undercounted.</div>
     <div class="card pm-chart" id="tsTypes" data-t="skip"></div>
   </section>
 
@@ -110,7 +115,7 @@
     <div class="card pm-map hd-map" id="tsSMap" data-t="skip"></div>
     <p class="hc-key hd-legend" id="tsSLegend" data-t="skip"></p>
     <p class="pm-p" id="tsSRead" data-t="skip" aria-live="polite"></p>
-    <p class="pm-p"><a href="index.html#&l=places&pv=hex2">See the places counted in hexagons of 2 km² on the map</a></p>
+    <p class="pm-p"><a href="#what">See the places counted in hexagons on the map of this page</a></p>
     <h3 class="hc-h3">The municipios</h3>
     <div class="card pm-tablebox" id="tsShapeTable" data-t="skip"></div>
     <h3 class="hc-h3">The tourism regions</h3>
@@ -142,7 +147,7 @@
 <script src="js/core/knowledge.js?v=50"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
-<script src="js/tourism_supply_page.js?v=3"></script>
+<script src="js/tourism_supply_page.js?v=4"></script>
 <script src="js/chatboot.js?v=89"></script>
 </body>
 </html>

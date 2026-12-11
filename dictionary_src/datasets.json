@@ -6880,6 +6880,34 @@
    "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, a telephone or a social account and the places with none, one, two or all three of those signs (digital presence, step 2), the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); the land area, the types present and the effective number of types (exp of the Shannon entropy of the type shares), and for each municipio the busiest barrio, its share of the places and the fewest barrios that hold half of them (step 3); for Puerto Rico, the places and the digital presence of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
   },
   {
+   "id": "tourism_places",
+   "file": "tourism_places.json",
+   "title": {
+    "en": "Tourism supply: the tourism places drawn on the page's map, with their type, municipio and signs of digital presence",
+    "es": "Oferta turística: los lugares turísticos que dibuja el mapa de la página, con su tipo, municipio y señales de presencia digital"
+   },
+   "geography": {
+    "level": "point",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "tier": "medium",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "overture",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "note": "The pins of the map of the Knowledge Area page tourism-supply.html, which loads it after the page has drawn its figures (tourism_supply.py; HANDOFF decision 131; docs/tourism-supply.md). One row, in columns, for each place of places.json that is counted on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out) and that the map may draw: its name as listed, its type and municipio (positions in the lists 'types' and 'municipios', those of tourism_supply.json), its point to five decimals (lat5 and lng5 are the latitude and longitude times 100,000) and its signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added). It holds no withheld place, no Overture id and no contact detail: a private home, a holiday rental of an entire home and a care or shelter service are counted in tourism_supply.json and never drawn. tourism_supply.py --check fails when a pin is not a counted place of its municipio and type, or when the places with no pin are not the withheld ones."
+  },
+  {
    "id": "cancer_types",
    "file": "cancer_types.json",
    "title": {

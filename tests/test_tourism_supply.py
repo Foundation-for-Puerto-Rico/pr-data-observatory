@@ -123,6 +123,53 @@ class ThePublishedFigures(unittest.TestCase):
         self.assertTrue(all(v is None or 0 < v <= 100 for v in m["top_barrio_share"]))
         self.assertEqual(set(d["regions"]) & set(M.SPREAD), set(), "concentration is a municipio's measure")
 
+    def test_the_types_of_each_municipio_add_up(self):
+        d, m = self.doc, self.doc["municipios"]
+        self.assertEqual((len(m["type_counts"]), {len(r) for r in m["type_counts"]}), (78, {len(d["types"])}))
+        self.assertEqual([sum(r) for r in m["type_counts"]], m["places"])
+        self.assertEqual([sum(r[j] for r in m["type_counts"]) for j in range(len(d["types"]))], [t["places"] for t in d["types"]])
+        x = json.loads(json.dumps(d))
+        x["municipios"]["type_counts"][0][0] += 1
+        self.assertTrue(M.problems(x), "a count that no longer adds up is caught")
+
+    def test_the_pins_are_the_counted_places_that_are_drawn(self):
+        pin = json.loads((DATA / "tourism_places.json").read_text(encoding="utf-8"))
+        d = self.doc
+        self.assertEqual(M.pin_problems(pin, d), [])
+        self.assertEqual(pin["places"], d["pr"]["places"] - d["pr"]["withheld"])
+        self.assertEqual(set(pin) - M.PIN_FIELDS, set())
+        places = json.loads((DATA / "places.json").read_text(encoding="utf-8"))
+        drawn = [p for p in M.counted(places) if not p.get("withheld")]
+        self.assertEqual(len(drawn), pin["places"])
+        self.assertEqual(sorted(pin["names"]), sorted(p.get("name") or "" for p in drawn))
+        withheld = {(p["municipality"], p["type"]) for p in M.counted(places) if p.get("withheld")}
+        self.assertTrue(withheld, "the test needs withheld places to mean something")
+        self.assertEqual(M.pins(places, d), pin, "python tourism_supply.py rebuilds the same file")
+
+    def test_the_rules_on_the_pins_catch_what_they_should(self):
+        pin = json.loads((DATA / "tourism_places.json").read_text(encoding="utf-8"))
+        d = self.doc
+
+        def broken(change):
+            x = json.loads(json.dumps(pin))
+            change(x)
+            return M.pin_problems(x, d)
+
+        self.assertTrue(broken(lambda x: x.update(oid=["a"] * x["places"])))   # a field beyond the pins
+        self.assertTrue(broken(lambda x: x["names"].pop()))   # columns of different lengths
+        self.assertTrue(broken(lambda x: x["lat5"].__setitem__(0, 4_000_000)))   # a point outside Puerto Rico
+        self.assertTrue(broken(lambda x: x["signs"].__setitem__(0, 9)))
+        self.assertTrue(broken(lambda x: x["types"].reverse()))   # not the order of the counts
+        i = next(k for k, w in enumerate(d["municipios"]["withheld"]) if w)   # a withheld place drawn as a pin: one pin too many in its municipio
+        j = next(k for k, v in enumerate(d["municipios"]["type_counts"][i]) if v)
+
+        def add(x):
+            for k, v in (("names", "x"), ("type", j), ("municipio", i), ("lat5", 1_820_000), ("lng5", -6_650_000), ("signs", 0)):
+                x[k].append(v)
+            x["places"] += 1
+
+        self.assertTrue(broken(add))
+
     def test_seven_regions_hold_the_78_municipios(self):
         r = self.doc["regions"]
         self.assertEqual(len(r["names"]), 7)
@@ -160,6 +207,7 @@ class TheBuild(unittest.TestCase):
         self.assertEqual((d["municipios"]["km2"], d["pr"]["km2"], d["regions"]["km2"]), ([172.0, 80.0], 252.0, [172.0, 80.0]))
         self.assertEqual((d["municipios"]["types_n"], d["municipios"]["diversity"]), ([2, 2], [2.0, 2.0]))
         self.assertEqual(d["municipios"]["top_barrio"], [None, None])   # the made-up places carry no barrio
+        self.assertEqual([sum(r) for r in d["municipios"]["type_counts"]], d["municipios"]["places"])
         self.assertFalse(any(n in json.dumps(d) for n in ("Hotel Uno", "Parador Dos")))   # the lodging's names do not travel
         self.assertEqual(d["as_of"], "2026-09-01")
 
