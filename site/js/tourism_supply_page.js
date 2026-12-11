@@ -4,7 +4,8 @@
      1 the four categories as parts of a whole, and the types of each,
      2 a map of the 78 municipios shaded by a category, and their table,
      3 the seven tourism regions, category by category,
-     4 the places to stay: Overture's listings beside the endorsed lodging and its rooms.
+     4 the places to stay: Overture's listings beside the endorsed lodging and its rooms,
+     5 digital presence: the places whose listing had a website, a telephone or a social account, by category, municipio and type.
    The file holds counts only: no name, point or contact detail of a place (tourism_supply.py --check). */
 (function (root) {
   'use strict';
@@ -17,6 +18,9 @@
   const CAT_LABEL = { ATTRACTIONS: 'Attractions', GASTRONOMY: 'Gastronomy', ACCOMMODATIONS: 'Accommodations', VISITOR_SERVICES: 'Visitor Services' };
   const CAT_CLASS = { ATTRACTIONS: 'ts-a', GASTRONOMY: 'ts-g', ACCOMMODATIONS: 'ts-l', VISITOR_SERVICES: 'ts-v' };
   const MEASURES = [['places', 'All tourism places'], ...CATS.map(c => [c, CAT_LABEL[c]])];
+  const SIGNS = [['with_website', 'With a website'], ['with_phone', 'With a telephone'], ['with_social', 'With a social account'], ['presence3', 'With all three']];
+  const LEVELS = ['presence0', 'presence1', 'presence2', 'presence3'];
+  const LEVEL_LABEL = ['None of the three', 'One', 'Two', 'All three'];
 
   /** Four cuts that split the values into five classes of about the same size, rounded to whole numbers. */
   function quintiles(values) {
@@ -29,6 +33,13 @@
   const classOf = (v, cuts) => v == null || !isFinite(v) ? -1 : cuts.filter(c => v >= c).length;
   /** The share of a part in a whole as a percent, or null when the whole is zero. */
   const share = (part, whole) => (whole > 0 ? 100 * part / whole : null);
+  /** The digital presence of the four categories and of all places, summed from the types: [{ key, places, with_website, ..., presence3 }], all places first. */
+  function presenceByCategory(types) {
+    const keys = ['places', ...SIGNS.map(x => x[0]).filter(k => k !== 'presence3'), ...LEVELS], zero = () => Object.fromEntries(keys.map(k => [k, 0]));
+    const all = { key: 'all', ...zero() }, by = Object.fromEntries(CATS.map(c => [c, { key: c, ...zero() }]));
+    types.forEach(t => keys.forEach(k => { by[t.category][k] += t[k] || 0; all[k] += t[k] || 0; }));
+    return [all, ...CATS.map(c => by[c])];
+  }
   /** The rows of a section by area (municipios or regions), in the order asked. */
   function rows(sec, sort) {
     const keys = Object.keys(sec).filter(k => k !== 'names' && k !== 'ids');
@@ -58,16 +69,16 @@
     const path = (g) => rings(g).map(p => p.map(r => { let last = '', s = ''; r.forEach(c => { const q = pt(c); if (q !== last) { s += (s ? 'L' : 'M') + q; last = q; } }); return s + 'Z'; }).join('')).join('');
     return { W, H, paths: geo.features.map(f => ({ id: f.properties.GEOID, d: path(f.geometry) })) };
   }
-  root.TourismSupplyPage = { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, CATS, CAT_LABEL };
+  root.TourismSupplyPage = { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, CATS, CAT_LABEL, SIGNS, LEVELS };
   if (!doc || !$('#tsMap')) return;
 
-  let D, PROJ, S = { measure: 'places', sort: ['places', -1], typeCat: 'all' };
+  let D, PROJ, S = { measure: 'places', sort: ['places', -1], typeCat: 'all', sign: 'with_website', psort: ['with_website', -1] };
   const fail = (el, e) => { el.innerHTML = `<p class="pm-p">${esc_(tr('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`; };
   const catName = (c) => tr(CAT_LABEL[c]);
   const key = (c) => `<i class="${CAT_CLASS[c]}"></i>`;
   fetchJson('data/tourism_supply.json').then((d) => {
-    D = d; ring(); typeControls(); types(); table(); regions(); stay();
-    fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); mapControls(); map(); }, (e) => fail($('#tsMap'), e));
+    D = d; ring(); typeControls(); types(); table(); regions(); stay(); signs(); levels(); typePresence();
+    fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); mapControls(); map(); presenceControls(); presenceMap(); }, (e) => fail($('#tsMap'), e));
   }, (e) => fail($('#tsRing'), e));
 
   // 1 the four categories as parts of a whole
@@ -101,18 +112,23 @@
     $('#tsControls').innerHTML = `<label>${esc_(tr('Shade by'))} <select id="tsMeasure">${MEASURES.map(([k, l]) => `<option value="${k}"${k === S.measure ? ' selected' : ''}>${esc_(tr(l))}</option>`).join('')}</select></label>`;
     $('#tsMeasure').onchange = (e) => { S.measure = e.target.value; map(); };
   }
-  function map() {
-    const k = S.measure, what = tr(MEASURES.find(m => m[0] === k)[1]), R = rows(D.municipios, [k, -1]), byId = new Map(R.map(r => [r.id, r])), cuts = quintiles(R.map(r => r[k]));
-    const title = tr('Map of the 78 municipios shaded by {what}', { what });
+  /** A map of the municipios shaded in classes of about the same size: value(row) gives the figure, show(v) writes it, tip(row) the line of a municipio. */
+  function shaded(box, legend, title, what, value, show, tip) {
+    const R = rows(D.municipios, ['name', 1]), byId = new Map(R.map(r => [r.id, r])), cuts = quintiles(R.map(value));
     const top = 4 - cuts.length;   // with fewer than four cuts the classes use the darker end, so the top class is always the darkest
-    $('#tsMap').innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="img" aria-label="${esc_(title)}"><g>${PROJ.paths.map(p => {
-      const r = byId.get(p.id) || {}, c = classOf(r[k], cuts);
-      const tip = tr('{name}: {n} tourism places ({a} attractions, {g} gastronomy, {l} accommodations, {v} visitor services)', { name: r.name || p.id, n: fmt(r.places), a: fmt(r.ATTRACTIONS), g: fmt(r.GASTRONOMY), l: fmt(r.ACCOMMODATIONS), v: fmt(r.VISITOR_SERVICES) });
-      return `<path d="${p.d}" class="${c < 0 ? 'hd-na' : 'hd-c' + (c + top)}"><title>${esc_(tip)}</title></path>`;
+    box.innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="img" aria-label="${esc_(title)}"><g>${PROJ.paths.map(p => {
+      const r = byId.get(p.id), c = r ? classOf(value(r), cuts) : -1;
+      return `<path d="${p.d}" class="${c < 0 ? 'hd-na' : 'hd-c' + (c + top)}"><title>${esc_(r ? tip(r) : p.id)}</title></path>`;
     }).join('')}</g></svg>`;
-    tapTip($('#tsMap'));
-    const lab = cuts.length ? [tr('under {a}', { a: fmt(cuts[0]) }), ...cuts.slice(0, -1).map((c, i) => tr('{a} to under {b}', { a: fmt(c), b: fmt(cuts[i + 1]) })), tr('{a} or more', { a: fmt(cuts[cuts.length - 1]) })] : [];
-    $('#tsLegend').innerHTML = `<span>${esc_(what)}:</span>` + lab.map((l, i) => `<span><i class="hd-c${i + top}"></i>${esc_(l)}</span>`).join('');
+    tapTip(box);
+    const lab = cuts.length ? [tr('under {a}', { a: show(cuts[0]) }), ...cuts.slice(0, -1).map((c, i) => tr('{a} to under {b}', { a: show(c), b: show(cuts[i + 1]) })), tr('{a} or more', { a: show(cuts[cuts.length - 1]) })] : [];
+    legend.innerHTML = `<span>${esc_(what)}:</span>` + lab.map((l, i) => `<span><i class="hd-c${i + top}"></i>${esc_(l)}</span>`).join('');
+    return R.filter(r => value(r) != null).sort((p, q) => value(q) - value(p) || p.name.localeCompare(q.name, 'es'));
+  }
+  function map() {
+    const k = S.measure, what = tr(MEASURES.find(m => m[0] === k)[1]);
+    const R = shaded($('#tsMap'), $('#tsLegend'), tr('Map of the 78 municipios shaded by {what}', { what }), what, (r) => r[k], (v) => fmt(v),
+      (r) => tr('{name}: {n} tourism places ({a} attractions, {g} gastronomy, {l} accommodations, {v} visitor services)', { name: r.name, n: fmt(r.places), a: fmt(r.ATTRACTIONS), g: fmt(r.GASTRONOMY), l: fmt(r.ACCOMMODATIONS), v: fmt(r.VISITOR_SERVICES) }));
     const hi = R[0], zero = R.filter(r => r[k] === 0).length, lo = R[R.length - 1];
     $('#tsRead').textContent = zero
       ? tr('{hi} has the most ({hv}); {z} municipios have none listed.', { hi: hi.name, hv: fmt(hi[k]), z: fmt(zero) })
@@ -163,5 +179,44 @@
     $('#tsStay').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Places to stay by tourism region: listings in Overture Maps, and endorsed lodging with its rooms'))}</caption>
       <thead><tr><th scope="col">${esc_(tr('Tourism region'))}</th><th scope="col" class="num">${esc_(tr('Accommodation listings (Overture)'))}</th><th scope="col" class="num">${esc_(tr('Endorsed lodging'))}</th><th scope="col" class="num">${esc_(tr('Rooms in endorsed lodging'))}</th></tr></thead>
       <tbody>${R.map(r => line(r.name, r)).join('')}${line(tr('Puerto Rico'), P, 1)}</tbody></table>`;
+  }
+
+  // 5 digital presence: the three signs by category, the levels, the municipios and the types
+  const pc = (part, whole) => (whole > 0 ? fmt(share(part, whole), 0) + '%' : '—');
+  const barCell = (part, whole) => `<td class="num ts-barcell"><span class="ts-bar"><i style="width:${whole > 0 ? (100 * part / whole).toFixed(1) : 0}%"></i></span>${pc(part, whole)}</td>`;
+  const rowName = (r) => (r.key === 'all' ? tr('All tourism places') : catName(r.key));
+  function signs() {
+    const R = presenceByCategory(D.types);
+    $('#tsSigns').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Share of tourism places whose listing had each sign of digital presence, by category'))}</caption>
+      <thead><tr><th scope="col">${esc_(tr('Category'))}</th><th scope="col" class="num">${esc_(tr('Places'))}</th>${SIGNS.map(([, l]) => `<th scope="col" class="num">${esc_(tr(l))}</th>`).join('')}</tr></thead>
+      <tbody>${R.map(r => `<tr${r.key === 'all' ? ' class="hd-pr"' : ''}><th scope="row">${r.key === 'all' ? '' : key(r.key)}${esc_(rowName(r))}</th><td class="num">${fmt(r.places)}</td>${SIGNS.map(([k]) => barCell(r[k], r.places)).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function levels() {
+    const R = presenceByCategory(D.types), W = 720, L = 190, Rm = 12, rowH = 30, H = R.length * rowH + 8, title = tr('Tourism places by how many of the three signs their listing had');
+    $('#tsLevels').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(title)}">${R.map((r, i) => {
+      const y = 4 + i * rowH; let x = L;
+      const parts = LEVELS.map((k, j) => { const w = r.places > 0 ? (W - L - Rm) * r[k] / r.places : 0, t = `<rect class="hd-c${j + 1}" x="${x.toFixed(1)}" y="${y + 3}" width="${w.toFixed(1)}" height="${rowH - 10}"><title>${esc_(tr('{name}, {level}: {n} places, {p}', { name: rowName(r), level: tr(LEVEL_LABEL[j]), n: fmt(r[k]), p: pc(r[k], r.places) }))}</title></rect>`; x += w; return t; }).join('');
+      return `<text class="lab" x="${L - 8}" y="${y + 18}" text-anchor="end">${esc_(rowName(r))}</text>${parts}`;
+    }).join('')}</svg></div><p class="hc-key">${LEVELS.map((k, j) => `<span><i class="hd-c${j + 1}"></i>${esc_(tr(LEVEL_LABEL[j]))}</span>`).join('')}</p>`;
+  }
+  function presenceControls() {
+    $('#tsPControls').innerHTML = `<label>${esc_(tr('Shade by the share'))} <select id="tsSign">${SIGNS.map(([k, l]) => `<option value="${k}"${k === S.sign ? ' selected' : ''}>${esc_(tr(l))}</option>`).join('')}</select></label>`;
+    $('#tsSign').onchange = (e) => { S.sign = e.target.value; presenceMap(); };
+  }
+  function presenceMap() {
+    const k = S.sign, what = tr(SIGNS.find(x => x[0] === k)[1]), val = (r) => share(r[k], r.places);
+    const R = shaded($('#tsPMap'), $('#tsPLegend'), tr('Map of the 78 municipios shaded by the share of tourism places: {what}', { what }), what, val, (v) => fmt(v, 0) + '%',
+      (r) => tr('{name}: of {n} tourism places, {w} had a website, {p} a telephone and {s} a social account', { name: r.name, n: fmt(r.places), w: pc(r.with_website, r.places), p: pc(r.with_phone, r.places), s: pc(r.with_social, r.places) }));
+    const hi = R[0], lo = R[R.length - 1];
+    $('#tsPRead').textContent = tr('From {hi} ({hv}) to {lo} ({lv}).', { hi: hi.name, hv: fmt(val(hi), 0) + '%', lo: lo.name, lv: fmt(val(lo), 0) + '%' });
+  }
+  function typePresence() {
+    const [k, dir] = S.psort, val = (t) => (k === 'type' ? null : k === 'places' ? t.places : share(t[k], t.places));
+    const T0 = D.types.slice().sort((a, b) => (k === 'type' ? tr(a.type).localeCompare(tr(b.type), 'es') : val(a) - val(b)) * dir || tr(a.type).localeCompare(tr(b.type), 'es'));
+    const th = (c, l, num) => { const on = k === c; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${c}">${esc_(l)}${on ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
+    $('#tsTypePresence').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Digital presence by type of place: select a heading to sort'))}</caption>
+      <thead><tr>${th('type', tr('Type'))}${th('places', tr('Places'), 1)}${SIGNS.map(([c, l]) => th(c, tr(l), 1)).join('')}</tr></thead>
+      <tbody>${T0.map(t => `<tr><th scope="row">${key(t.category)}${esc_(tr(t.type))}</th><td class="num">${fmt(t.places)}</td>${SIGNS.map(([c]) => barCell(t[c], t.places)).join('')}</tr>`).join('')}</tbody></table>`;
+    $('#tsTypePresence').querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => { const c = b.dataset.k; S.psort = [c, S.psort[0] === c ? -S.psort[1] : (c === 'type' ? 1 : -1)]; typePresence(); }; });
   }
 })(typeof window !== 'undefined' ? window : globalThis);
