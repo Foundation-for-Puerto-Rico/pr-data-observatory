@@ -137,7 +137,7 @@ def build():
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
 <link rel="stylesheet" href="css/tourism_supply.css?v=2">
-<link rel="stylesheet" href="css/ws.css?v=2">
+<link rel="stylesheet" href="css/ws.css?v={ver("css/ws.css")}">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
 <body class="research">

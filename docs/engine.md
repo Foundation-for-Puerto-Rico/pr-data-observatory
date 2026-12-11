@@ -86,16 +86,26 @@ A dataset offers the views that make sense for its kind; extensive numbers (coun
 | `value` | As published | everything | |
 | `shareArea` | % of the area's residents or housing units | exposure counts | the area's own total is missing or zero |
 | `per1000` | Per 1,000 residents | counts (not the residents themselves, `residents: true`) | no population |
-| `perHU` | Per 1,000 housing units | counts of things that sit on housing (not jobs, not exposure, not housing units themselves) | no housing units (ACS, the latest year at or before) |
+| `perHU` | Per 1,000 housing units | counts of things that sit on housing (not jobs, not exposure, not housing units themselves: `housing_units`, `census_housing_units`) | no housing units (ACS, the latest year at or before) |
 | `perkm2` | Per km² | counts and dollar totals | no land area |
 | `perCapita` | $ per resident | dollar totals | no population |
 | `sharePR` | % of the Puerto Rico total | counts and dollar totals (not federal loans) | the island value is zero |
-| `shareJobs`, `lq` | % of the municipality's jobs; location quotient | counts of jobs | no jobs |
+| `shareJobs`, `lq` | % of the municipality's jobs; location quotient | counts of jobs (not all jobs, `qcew_jobs`, which they divide by: 100% and 1 everywhere) | no jobs |
+| `shareOf` | % of the municipality's farms (buildings, registered voters, women 16 and over) | a count that is part of another count of the same things (`PART` in `normalize.js`) | the whole is missing or zero in that year |
 | `index`, `diff` | Index (Puerto Rico = 100); difference from Puerto Rico | rates, levels and ratios | |
 | `change` | change since the base year | everything that moves | at or before the base year |
 | `pctile` | percentile among the municipalities | everything | |
 
-A new shaded count starts as `per1000`, a new shaded dollar total as `perCapita`, an exposure count as `shareArea`, and everything else, including every layer of symbols, as published.
+A new shaded dollar total starts as `perCapita`, an exposure count as `shareArea`, the residents themselves as `perkm2`, and everything else that is not a count, including every layer of symbols, as published. A shaded count starts with its fair denominator, below.
+
+**Fair denominators** (decision 132, step 3, 2026-12-10). "Per 1,000 residents" is fair for counts of people and of what people use, and misleading for the rest: coffee farms per 1,000 residents mostly say how few people live in a municipio. Every count that started per 1,000 residents (244) was reviewed; 69 now start with a fairer denominator, set in `normalize.js` (`PART`, `HOUSING`, `LAND`, the jobs family):
+
+- **Share of the whole they are part of (`shareOf`, 18).** Farm counts as a % of the municipality's farms: farms under 10 cuerdas, of 100 cuerdas or more, with sales of $60,000 or more, that sold coffee, plantains, bananas, fruit, vegetables, root crops, cattle, dairy or poultry, that sold directly to consumers, and whose principal operator was 65 or older or a woman (each counts farms, never more than the farms of the municipio, same census years). Buildings in a flood hazard area as a % of the buildings; ballots cast as a % of registered voters; women in the labor force as a % of women 16 and over.
+- **Share of the municipality's jobs (`shareJobs`, 24).** Every count of the jobs family but all jobs: the sectors, tourism, accommodation and food service, private and government jobs. All jobs stay per 1,000 residents.
+- **Per 1,000 housing units (`perHU`, 13).** Households, vacant, seasonal and other vacant units (ACS and census), households approved for FEMA housing assistance, public housing and LIHTC units, households with severe housing problems, households paying $250 or more for electricity, and flood insurance policies and claims.
+- **Per km² (`perkm2`, 14).** What is spread over the land: farms, land in farms, harvested cropland and pasture, earthquakes (2.5+ and 4.0+), landslides after María, wetlands and mangroves, street intersections, buildings, vegetation fire detections (all and the last 12 months) and the km of arterials and major collectors.
+
+The other 175 stay per 1,000 residents: people (age groups, workers, enrollees, voters registered, residents exposed to a hazard), and what people use or are served by (health care providers and facilities, schools, colleges and degrees, nonprofits, libraries, fire and police stations, banks, transit stops, tourism places, passengers, utilities and regulated facilities, crimes, crashes and deaths). Choosing another view on the card still works for every dataset; a link or a ready-made view that names its scale keeps it.
 
 ## Classes (`classify.js`)
 

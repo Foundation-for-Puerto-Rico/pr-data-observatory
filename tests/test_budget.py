@@ -130,13 +130,15 @@ class Routes(unittest.TestCase):
         for layer in ("routes-line", "routes-inferred", "routes-approx", "routes-ferry"):
             self.assertRegex(next(l for l in js.splitlines() if f"id: '{layer}'" in l), r"slotBefore\('routes-'\)\);$")
 
+    ONLY_2D = ("birds_hex.geojson",)   # the shared layer config names it, but only the 2D map draws it (decision 130, step 2; docs/layers.md)
+
     def test_the_3d_view_loads_the_layers_it_shares_with_the_map_on_use(self):
         """Phase B of the layer menus (docs/layers.md): the layers the 3D view gained from the 2D map start switched off and load the first time they are used."""
         r = self.R["routes"]["3d"]
         html = (SITE / "3d.html").read_text(encoding="utf-8")
         js = (SITE / "js" / "twin3d.js").read_text(encoding="utf-8")
-        files = re.findall(r"file: '([\w.]+)'", (SITE / "js" / "core" / "facilities.js").read_text(encoding="utf-8")) + ["barrios.geojson", "population_blocks.json"]
-        self.assertEqual(len(files), 32)   # public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121); commute_roads.geojson (decision 123); legislative_districts.geojson (decision 127)
+        files = [f for f in re.findall(r"file: '([\w.]+)'", (SITE / "js" / "core" / "facilities.js").read_text(encoding="utf-8")) if f not in self.ONLY_2D] + ["barrios.geojson", "population_blocks.json"]
+        self.assertEqual(len(files), 33)   # critical_habitat.geojson (docs/critical-habitat.md); public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121); commute_roads.geojson (decision 123); legislative_districts.geojson (decision 127)
         start = js[js.index("async function start()"):]
         for f in files:
             self.assertIn(f, r["on_use"])

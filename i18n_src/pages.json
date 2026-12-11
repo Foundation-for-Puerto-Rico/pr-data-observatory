@@ -479,6 +479,66 @@
         }
       }
     },
+    "compare": {
+      "file": "compare.html",
+      "scopes": [
+        "common",
+        "map",
+        "transit",
+        "access",
+        "economy",
+        "reliability",
+        "compare",
+        "labels_places",
+        "labels_economy",
+        "labels_exposure",
+        "labels_health",
+        "labels_housing",
+        "labels_population",
+        "labels_education",
+        "labels_infrastructure",
+        "labels_environment",
+        "labels_facilities",
+        "labels_conditions",
+        "labels_community",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/text.js",
+        "core/palettes.js",
+        "core/stats.js",
+        "core/classify.js",
+        "core/time.js",
+        "core/format.js",
+        "core/normalize.js",
+        "core/reliability.js",
+        "core/engine.js",
+        "core/hexbin.js",
+        "core/adapters.js",
+        "core/datasets.js",
+        "core/munifocus.js",
+        "core/compare.js",
+        "compare.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat",
+        "map",
+        "transit",
+        "access"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "wcrp": {
       "file": "wcrp.html",
       "scopes": [
@@ -1977,6 +2037,17 @@
       "modules": {
         "wcrp": "vuln"
       }
+    },
+    {
+      "file": "critical_habitat_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit"
+      ],
+      "pages": [
+        "map"
+      ]
     },
     {
       "file": "heat_series.json",
