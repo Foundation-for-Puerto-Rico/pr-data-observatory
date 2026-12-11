@@ -22,6 +22,10 @@ How it is made (docs/vegetation.md):
   - Clear pixels: an observation counts when SCL says vegetation (4) or not vegetated (5), and both reflectances are above zero. Clouds, cirrus, cloud shadow, dark
     or terrain shadow, water, unclassified and saturated pixels are left out.
   - One view per pass: where two MGRS tiles of the same pass overlap, the cell keeps one value (the first tile in name order), so a pass is not counted twice.
+  - Water: the cells that heat.py finds to be water (site/data/heat_water.json: Landsat's QA_PIXEL calls them water in at least half of their cloud-free views)
+    have no value, so the two layers leave out the same lagoons, reservoirs and river mouths. Sentinel-2's own water class (SCL 6) is not used for this: read
+    the same way, it marks city cells as water (dark roofs and shadows) and misses most of the murky lagoon water, which it reads as "not vegetated" and which
+    then counted as land with little or no vegetation (docs/vegetation.md, "Water").
   - Composite: each cell's value is the median of its clear views, exact (computed in eight blocks of cells to bound memory). Cells with fewer than 3 views have
     no value.
   - The cache keeps, for each scene, the cells it saw clear and their NDVI (cache/vegetation/values/, about 1 MB a scene), not the image tiles: a rebuild reads
@@ -31,7 +35,7 @@ How it is made (docs/vegetation.md):
     roofs). The pixel size matters: a 40 m pixel mixes a roof, a yard and a tree, so a city street lined with trees reads in between.
   - Residents: each 2020 census block with residents counts whole on the cell under its internal point, in the barrio the crosswalk gives it (heat.block_cells).
   - Checks that stop the build: Puerto Rico's median NDVI between 0.4 and 0.9; San Juan's median below Puerto Rico's; Jayuya's and Adjuntas's above it; at least
-    95% of the cells with a value; and, across the barrios, greener means cooler in heat_barrio.json (a Spearman rank correlation of -0.3 or less) when that file
+    95% of the land cells with a value; and, across the barrios, greener means cooler in heat_barrio.json (a Spearman rank correlation of -0.3 or less) when that file
     is there.
 No personal data: the files hold indexes, shares and counts of residents.
 """
@@ -254,6 +258,12 @@ def composite(scs, xy, n_cells, offline=False, parallel=4):
 
 # ── Build ────────────────────────────────────────────────────────────────────
 
+def leave_out_water(ndvi, water):
+    """The composite without the water cells: (NDVI with no value on water, the number of water cells that had a value)."""
+    import numpy as np
+    return np.where(water, np.nan, ndvi), int((water & np.isfinite(ndvi)).sum())
+
+
 def ranks(x):
     """Average ranks (ties share their mean rank)."""
     import numpy as np
@@ -303,9 +313,11 @@ def compute(refresh=False, offline=False, today=None):
     per_year = ", ".join(f"{y}: {sum(s['date'][:4] == str(y) for s in scs)}" for y in years)
     log(f"  {len(scs)} scenes ({per_year}); {len(lab):,} cells of {heat.RES:.0f} m in {nb} barrios")
     ndvi, nobs, used, npass, total = composite(scs, xy, len(lab), offline)
+    water = heat.water_cells(len(lab), shape, gtr)             # the cells heat.py finds to be water: no value here either
+    ndvi, wet_seen = leave_out_water(ndvi, water)
     heat.save_cells(heat.cells_file(CACHE, scs), X, Y, ndvi)   # every cell's value, for hexgrid.py (cache only)
     have = np.isfinite(ndvi)
-    cover = float(have.mean())
+    cover = float(have[~water].mean())                         # of the land: water has no value by rule, not for lack of views
     dense = have & (ndvi >= DENSE)
     sparse = have & (ndvi < SPARSE)
     pop_sparse, pop_unknown = heat.residents_on(sparse, have, *heat.block_cells(B, shape, gtr, labgrid, len(lab)), nb)
@@ -335,12 +347,12 @@ def compute(refresh=False, offline=False, today=None):
         if mrows[f] is None or mrows[f]["med"] <= isl["med"]:
             bad.append(f"{f}'s median NDVI ({mrows[f] and mrows[f]['med']}) is not above Puerto Rico's ({isl['med']})")
     if cover < CHECK_COVER:
-        bad.append(f"only {cover:.1%} of the cells have {MIN_OBS} or more clear views")
+        bad.append(f"only {cover:.1%} of the land cells have {MIN_OBS} or more clear views")
     if link is not None and link["spearman"] > CHECK_HEAT_RHO:
         bad.append(f"across {link['barrios']} barrios, greener is not cooler: Spearman {link['spearman']} (expected {CHECK_HEAT_RHO} or less)")
     if bad:
         raise SystemExit("vegetation: the composite fails its checks:\n  " + "\n  ".join(bad))
-    log(f"  composite: {cover:.1%} of cells with a value; median NDVI {isl['med']}, dense {isl['dense']}%, little or none {isl['sparse']}%; San Juan "
+    log(f"  composite: {int(water.sum()):,} water cells left out ({wet_seen:,} had clear views); {cover:.1%} of the land cells with a value; median NDVI {isl['med']}, dense {isl['dense']}%, little or none {isl['sparse']}%; San Juan "
         f"{mrows[SAN_JUAN]['med']}, Jayuya {mrows['72073']['med']}, Adjuntas {mrows['72001']['med']}; {total:,} clear observations from {used} passes; "
         f"heat link {link}")
     Y_ = str(years[-1])
@@ -381,7 +393,11 @@ def compute(refresh=False, offline=False, today=None):
               "notes": {"areas": nb, "source": "vegetation.py; the municipio values and the method are in vegetation_series.json", "estimates": ["veg_res_sparse", "veg_res_sparse_pct"]}}
     notes = {"window": {"summers": years, "months": list(MONTHS), "max_scene_cloud_pct": MAX_CLOUD, "scenes_found": len(scs), "passes": npass, "passes_with_clear_cells": used,
                         "first": scs[0]["date"], "last": scs[-1]["date"]},
-             "grid": {"epsg": EPSG, "cell_m": heat.RES, "read_at_m": 40, "cells": int(len(lab)), "cells_with_value_pct": round(cover * 100, 1), "median_views": isl["obs"]},
+             "grid": {"epsg": EPSG, "cell_m": heat.RES, "read_at_m": 40, "cells": int(len(lab)), "water_cells": int(water.sum()),
+                      "cells_with_value_pct": round(cover * 100, 1), "median_views": isl["obs"]},
+             "water": {"rule": f"a cell that the surface heat build finds to be water has no value ({heat.OUT_WATER.name}: Landsat's QA_PIXEL calls it water in at "
+                               f"least {heat.WATER_SHARE:.0%} of its cloud-free views)",
+                       "cells": int(water.sum()), "cells_pct": round(float(water.mean()) * 100, 2), "cells_with_clear_views_left_out": wet_seen},
              "composite": {"clear_observations": total, "statistic": "median of the clear views, one per pass", "min_views": MIN_OBS, "clear_classes_scl": list(CLEAR_SCL)},
              "classes": {"dense_ndvi_at_least": DENSE, "little_or_none_ndvi_below": SPARSE},
              "checks": {"pr_median": isl["med"], "san_juan_median": mrows[SAN_JUAN]["med"], "jayuya_median": mrows["72073"]["med"], "adjuntas_median": mrows["72001"]["med"],
