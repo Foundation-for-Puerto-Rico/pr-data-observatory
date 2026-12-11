@@ -1,7 +1,8 @@
 # Flood insurance (NFIP)
 
 Five series in `economy_series.json`, group **Housing · Flood insurance**, built by `flood_insurance.py` and written by
-`python economy_series.py --nfip` (add `--refresh` for a new download). One value a year from 2009, by municipio.
+`python economy_series.py --nfip` (add `--refresh` for a new download). One value a year by municipio: the policies from 2009,
+the claims from 1978.
 
 | Series | What it is |
 |---|---|
@@ -26,9 +27,12 @@ the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by F
   date, or its cancellation date if earlier, is after it. The file starts with policies effective in 2009.
 - **Units, not records.** `policyCount` is added up: a condominium association policy counts once for each insured
   unit, so one building can move a small municipio's figure by a hundred or more.
+- **Claims back to 1978.** FEMA's claims file starts with losses in 1978, so the two claims series start there. The policy
+  file starts in 2009, so claims before 2009 cannot be set beside the policies in force. The CPI in the file (`deflator`)
+  goes back to 1978 so the inflation option can adjust every year of the amount paid.
 - **Place.** The first five digits of FEMA's `censusGeoid`; for a claim without one, FEMA's `countyCode`. Records with
   neither count for Puerto Rico only, so the municipios add up to less than the island. `extras.nfip_placed_share`
-  gives the share placed for each series and year (85% to 100% for policies).
+  gives the share placed for each series and year (85% to 100% for policies; 60% to 79% for the claims of 1978 to 1989).
 
 ## Cautions
 
