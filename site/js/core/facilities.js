@@ -553,7 +553,7 @@
   }
   // ── Subbarrios (subbarrios.py): a Census subbarrio with its barrio, municipio, 2020 residents and housing units, land and density ──
   function subPopup(p, d) {
-    return `<div class="pop"><h4>${ic('subbarrios')}${esc(T('Subbarrio {n}', { n: p.n }))}</h4><div class="meta">${esc(T('Barrio {b}', { b: p.b }))} · ${esc(p.m)}</div>`
+    return `<div class="pop"><h4>${ic('subbarrios')}${esc(T('Subbarrio {n}', { n: p.n }))}</h4><div class="meta">${esc(p.b === p.m ? T('Barrio-pueblo of {m}', { m: p.m }) : T('Barrio {b}', { b: p.b }))} · ${esc(p.m)}</div>`
       + `<div><b>${esc(T('{n} residents (2020 Census)', { n: num(p.p) }))}</b></div>`
       + `<div class="meta">${esc(T('{n} housing units', { n: num(p.h) }))} · ${esc(T('{a} km² of land', { a: num(p.a, 2) }))}</div>`
       + `<div class="meta">${esc(T('{d} residents per km² of land', { d: num(p.d) }))}</div>`
@@ -599,7 +599,7 @@
     if (k === 'oz') return `${ozKind(p)} · ${T('Census tract {t}', { t: p.t })}, ${p.m}`;
     if (k === 'birds') { const a = areaSpec(k); return `${T(a.title)}: ${num(p[a.prop])}`; }
     if (k === 'habitat') return `${T('Critical habitat')}: ${habName(p) || p.s}`;
-    if (k === 'subbarrios') return `${T('Subbarrio {n}', { n: p.n })} · ${p.b}, ${p.m}`;
+    if (k === 'subbarrios') return p.b === p.m ? `${T('Subbarrio {n}', { n: p.n })} · ${T('Barrio-pueblo of {m}', { m: p.m })}` : `${T('Subbarrio {n}', { n: p.n })} · ${p.b}, ${p.m}`;
     if (k === 'hexgrid') { const a = areaSpec(k), v = p[a.prop]; return `${T(a.title)}: ${v == null ? '—' : num(v, a.d != null ? a.d : a.prop === 'bf' || a.prop === 'pf' ? 1 : 0)}`; }
     return T('{v}% below 100/20 Mbps', { v: num(p[LAYERS[k].area.prop], 1) });
   }

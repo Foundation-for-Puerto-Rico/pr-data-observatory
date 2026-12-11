@@ -2365,6 +2365,66 @@
   ]
  },
  {
+  "id": "subbarrio",
+  "term": "Subbarrio",
+  "expansion": "",
+  "plain": "A legal subdivision of a barrio-pueblo or of some barrios of Puerto Rico. The Census Bureau publishes the same kinds of figures for subbarrios as for barrios. Only some municipios have them, and the United States has nothing like them.",
+  "plain_es": "Subdivisión legal de un barrio pueblo o de algunos barrios de Puerto Rico. El Negociado del Censo publica para los subbarrios las mismas clases de cifras que para los barrios. Solo algunos municipios los tienen, y en Estados Unidos no hay nada equivalente.",
+  "source": {
+   "name": "US Census Bureau, Geography glossary (Puerto Rico: Barrio, Barrio-Pueblo, and Subbarrio)",
+   "url": "https://www.census.gov/programs-surveys/geography/about/glossary.html",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "subbarrio",
+    "subbarrios"
+   ],
+   "es": [
+    "subbarrio",
+    "subbarrios"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.subbarrios"
+  ]
+ },
+ {
+  "id": "barrio-pueblo",
+  "term": "Barrio-pueblo",
+  "term_es": "Barrio pueblo",
+  "expansion": "",
+  "plain": "With the barrios, one of the primary legal divisions of a municipio that the Census Bureau recognizes. In most municipios it carries the municipio's name (the barrio-pueblo of Arecibo is called Arecibo). Many of Puerto Rico's subbarrios divide a barrio-pueblo.",
+  "plain_es": "Junto con los barrios, una de las divisiones legales principales de un municipio que reconoce el Negociado del Censo. En la mayoría de los municipios lleva el nombre del municipio (el barrio pueblo de Arecibo se llama Arecibo). Muchos de los subbarrios de Puerto Rico dividen un barrio pueblo.",
+  "source": {
+   "name": "US Census Bureau, Geography glossary (Puerto Rico: Barrio, Barrio-Pueblo, and Subbarrio)",
+   "url": "https://www.census.gov/programs-surveys/geography/about/glossary.html",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "barrio-pueblo",
+    "barrios-pueblo",
+    "town-center barrio"
+   ],
+   "es": [
+    "barrio pueblo",
+    "barrio-pueblo",
+    "barrios pueblo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.subbarrios",
+   "boundaries.barrios"
+  ]
+ },
+ {
   "id": "calificacion",
   "term": "Calificación",
   "expansion": "",
