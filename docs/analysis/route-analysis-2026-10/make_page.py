@@ -209,7 +209,7 @@ def main():
     title = t("Knowledge Area · Public transit route profile: crossings at high-volume intersections", "Área de conocimiento · Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular")
     desc = ("An exploratory, comparative analysis of the bus routes of the ATI and of the municipal systems of the San Juan metro area and "
             "eastern Puerto Rico: service, route, peak-hour intersections, connections and nearby residents.")
-    icons = "accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,flight,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,price_change,rocket_launch,route,school,send,thermostat,timer,view_in_ar,warning,water,wifi,woman,work"
+    icons = "accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,flight,gavel,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,price_change,rocket_launch,route,school,send,thermostat,timer,view_in_ar,warning,water,wifi,woman,work"
     page = f"""<!doctype html>
 <html lang="en">
 <head>
