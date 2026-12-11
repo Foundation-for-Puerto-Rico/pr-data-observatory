@@ -1,0 +1,12 @@
+/* Federal civil cases (federal-civil-cases.html): the static bar chart of cases filed by year and the notes under a row's name. */
+.fc-bar-a { fill:var(--ramp-2); }
+.fc-bar-b { fill:var(--ramp-5); }
+.fc-grid { stroke:var(--ws-n-line); stroke-width:1; stroke-dasharray:2 3; }
+.fc-base { stroke:var(--ws-n-line); stroke-width:1; }
+.fc-ax { font-size:12px; text-anchor:middle; fill:var(--color-text-muted); }
+.fc-ax-y { text-anchor:end; }
+.hc-key i.fc-k-a { background:var(--ramp-2); }
+.hc-key i.fc-k-b { background:var(--ramp-5); }
+.fc-table th[scope="row"] { min-width:11em; }
+.fc-what { display:block; font-weight:400; color:var(--color-text-muted); margin-top:2px; }
+.fc-box { max-height:none; }   /* short tables: every row and the total in view */

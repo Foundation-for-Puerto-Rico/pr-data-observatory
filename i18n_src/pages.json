@@ -1573,6 +1573,33 @@
           ]
         }
       }
+    },
+    "fedcivil": {
+      "file": "federal-civil-cases.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "fedcivil",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
     }
   },
   "data_labels": [
