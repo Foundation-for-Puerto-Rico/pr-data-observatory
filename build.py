@@ -159,8 +159,9 @@ SOURCES = {
     "overture": {
         "name": "Overture Maps Foundation - Places",
         "url": "https://overturemaps.org/",
-        "license": "CDLA-Permissive 2.0 (Meta, Microsoft and others) / Apache 2.0 (Foursquare)",
-        "credit": "Place data © Overture Maps Foundation contributors (Meta, Microsoft, Foursquare and others)",
+        "license": "CDLA-Permissive-2.0 (Meta, Microsoft and others) / Apache 2.0 (Foursquare) / CC0 1.0 (AllThePlaces)",
+        "credit": "Place data © Overture Maps Foundation contributors (Meta, Microsoft, Foursquare, AllThePlaces and others). Foursquare records: © Foursquare Labs, Inc., Apache License 2.0",
+        "licence_texts": "licenses/",   # site/licenses/: the three licence texts, Foursquare's notice and FPR's notice of changes (docs/overture-licences.md)
     },
     "fema": {
         "name": "FEMA National Flood Hazard Layer (NFHL)",

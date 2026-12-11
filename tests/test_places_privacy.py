@@ -426,7 +426,10 @@ class Published(unittest.TestCase):
 REGISTERS = ["site/data/" + f for f in ("gazetteer.json", "barrios.geojson", "comunidades.geojson", "public_housing.geojson", "housing.json", "municipios.geojson",
              "protected.geojson", "transport.json", "libraries.geojson", "historic_places.geojson", "town_halls.geojson", "fire_stations.geojson",
              "police_stations.geojson", "wcrp.geojson", "operators.json", "transit_routes.geojson", "geo/crosswalk.json",
-             "lihtc.geojson")] + ["wcrp_comunidades.csv"]   # lihtc: HUD's register of tax credit housing; its care homes are never drawn (test_facilities)
+             "lihtc.geojson", "publicos.geojson", "visitor_lodging.json")] + ["wcrp_comunidades.csv"]
+# lihtc: HUD's register of tax credit housing; its care homes are never drawn (test_facilities). publicos: the route names of the público register name
+# the barrios and neighborhoods a route serves. visitor_lodging: the Tourism Company's inventory of endorsed lodging, which are public businesses
+# (both added 2026-12-11, with Overture release 2026-11-18.0).
 
 
 def ngrams(words, wanted, firsts, longest):
@@ -480,8 +483,11 @@ class HiddenNames(unittest.TestCase):
                 text = (ROOT / f).read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue   # not a text file
-            hit = ngrams(pp.norm(text).split(), private, firsts, longest)
-            hit = sorted(oid for oid in (private[n] for n in hit) if oid not in WCRP_REGISTER_RUNS.get(f, ()))
+            if f == NAME_LIST:   # one name after another: read each name alone, so that the end of one and the start of the next are not read as a run
+                hit = set().union(*(ngrams(pp.norm(n).split(), private, firsts, longest) for n in json.loads(text)["names"]))
+            else:
+                hit = ngrams(pp.norm(text).split(), private, firsts, longest)
+            hit = sorted(oid for oid in (private[n] for n in hit) if oid not in WCRP_REGISTER_RUNS.get(f, ()) and oid not in PUBLIC_RUNS.get(f, ()))
             if hit:
                 found[f] = hit
         self.assertEqual(found, {}, "names of withheld places (listed by Overture id) are written in these files: replace them with invented examples")
@@ -491,6 +497,23 @@ class HiddenNames(unittest.TestCase):
 # WCRP files write from the Junta de Planificación's public register of Comunidades Especiales: a community's register name next to its municipio or barrio
 # (wcrp_social.json keys each community "municipio|nombre|barrio"; wcrp_ce_assets.csv writes "nombre_lista,municipio,barrio_lista"). The text is the register's,
 # not the listing's. The same run in any other tracked file still fails.
+NAME_LIST = "site/data/tourism_places.json"   # the names of the drawn places, as one list (tourism_supply.py --check: no withheld place is in it)
+
+# Accepted only in these files, by Overture id (reviewed 2026-12-11, with Overture release 2026-11-18.0). Each id is a withheld listing that has no name of
+# its own: its name is public geography, and the file writes that geography from a public source. The same run in any other tracked file still fails.
+_BARRIO_THEN_MUNICIPIO = {   # the Census name of a barrio, then its municipio (columns barrio, municipio)
+    "650ee0c0-5e00-4f6f-b6e0-201af690861f", "4905cba1-412b-4b29-a50a-0998c417e775", "073e9dcc-c2ef-4ff4-8451-e0cff235f69e",
+    "11a4211d-db34-44fc-9759-eb1eca6706a8", "7ca408bd-8a40-4d5a-b36c-d24b700447e1", "debac1c6-f7d5-437d-a14b-1feaf886f298",
+    "fc388399-e8ff-488f-b62b-7e601082455d",
+}
+PUBLIC_RUNS = {
+    "docs/analysis/landslides-maria-2026-11/barrios.csv": _BARRIO_THEN_MUNICIPIO,
+    "docs/analysis/transit-needs-2026-11/barrios.csv": _BARRIO_THEN_MUNICIPIO,
+    "site/data/simulated_links.geojson": {"26b2ae16-cf06-4cb5-9022-a98069b32ea2"},   # two municipios, the ends of a connection
+    "site/data/watersheds.geojson": {"9190eceb-fa16-4359-8eb2-4959b0db23b8"},        # the USGS name of a watershed, which names a public dam
+    "site/data/ev_stations.geojson": {"99f78dd9-d3b2-4787-bd3d-502123f7bb52"},       # the name of a charging station in the federal register of stations
+}
+
 WCRP_REGISTER_RUNS = {
     "site/data/wcrp_social.json": {
         "6358dbda-f509-4dd2-875a-cba62b727018",   # municipio, then the community's register name
@@ -500,6 +523,7 @@ WCRP_REGISTER_RUNS = {
         "bb3b2e0a-df3e-4be6-b088-79b919cc60d7",   # municipio, then the first word of the register name
         "8f733fab-7c19-4f79-a8aa-67e9924a03df",   # register name, then its barrio
         "23ee0486-2854-487f-9475-c67e99785feb",   # register name, then its barrio
+        "208e8c7f-f7f1-49b6-ae36-2512f526f2ad",   # register name, then the first word of its barrio (2026-12-11)
     },
     "wcrp_ce_assets.csv": {   # columns nombre_lista, municipio, barrio_lista, nombre_jp, barrio_jp
         "6358dbda-f509-4dd2-875a-cba62b727018",   # municipio, then the barrio of the list
@@ -510,6 +534,8 @@ WCRP_REGISTER_RUNS = {
         "65b8c451-eede-4e1c-b186-bf23de5c69c7",   # register name, then its municipio
         "7ca408bd-8a40-4d5a-b36c-d24b700447e1",   # register name, then its municipio
         "ad3355df-9fc8-466b-b45e-1ab3599e3da1",   # register name, then its municipio
+        "208e8c7f-f7f1-49b6-ae36-2512f526f2ad",   # register name, then its municipio (2026-12-11)
+        "80827777-b39c-4ccf-af1b-36cc9e3c11c5",   # register name, then its municipio (2026-12-11)
         "e2bacb69-654d-4d8e-b3a7-26312f6181f9",   # register name, then its municipio
         "e4c2dacc-9c92-41de-93d9-dc22b1ecf158",   # register name, then its municipio
         "e8672556-5d28-4ffd-a8f1-068d6f5dad84",   # register name, then its municipio

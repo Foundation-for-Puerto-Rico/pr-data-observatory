@@ -1,6 +1,6 @@
 {
  "about": "Reviewed list for places_privacy.py (owner rule of 2026-10-18; docs/places-privacy.md). Private residences, residential buildings, listings whose name is a street address, house, lot or unit number, care, shelter and treatment services, and holiday rentals (decision 48) are counted in their municipio but not drawn: their row in places.json keeps only what the counts need. 'categories' says what a name pattern means in each Overture category (with the reason); 'public' lists the listings drawn although their name matches a pattern (name, reason and, for the lodging businesses reviewed on 2026-10-18, the source checked: these are public places); 'withheld' lists listings not drawn although no pattern matches, by Overture id only, never by name. A listing in neither list is decided by the patterns, so an unreviewed match is withheld. Overture ids can change between releases: a refreshed listing then falls back to the patterns, and tests/test_places_privacy.py reports review entries that no longer match a listing.",
- "reviewed": "2026-10-18",
+ "reviewed": "2026-12-11",
  "categories": {
   "about": "ambiguous: categories Meta users file homes, condominiums, housing estates and subdivisions under; there a home word (Casa, Residencia, Hacienda, Villa, Finca, Home...), an estate or building word, a lot or house number or a postcode withholds the listing unless an accommodation word or a public venue is also named. rental: businesses that rent rooms or units; there home and estate words name the business (a guest house called 'Casa ...'), but a unit or house number, a postcode or 'Urb. ...' first still withholds it. residential: always housing. home_business: services usually run from a home under the owner's name (withheld as residences). holiday_rental: holiday rentals (an entire home, cabin, cottage or apartment rented for short stays; HANDOFF decision 48): always withheld, unless 'public' lists the listing as a hotel, guest house, inn or B&B. lodging_names: the lodging categories, where a rental, stay or getaway word in the name ('... Rentals', '... Stays') names a holiday rental unless a lodging business (hotel, guest house, inn, B&B, hostel, posada, parador, resort) is also named; a holiday-rental phrase ('Vacation Rental', 'Beach House', 'Airbnb', 'Short Term Rental', 'Tiny House') names one there and in the ambiguous and rental categories. sensitive: care, shelter or treatment services (none in the tourism categories today; the name patterns catch them). Every other category is a business or public venue: only a sensitive word, a street address or unit number, or a housing word at the start of the name ('Urb. ...', 'Residencial ...', 'Parcelas ...') withholds it. unit_names: the categories hotels, B&Bs, hostels and campgrounds are filed under, where a name that rents a unit ('... Apartment', 'Casita ...', 'Penthouse ...', 'Villa 12', '... House', '... Home', '... Villa'), a run of units ('... Apartments', 'Condominio ...') or a house called 'Casa' or 'Villa' and one word, alone or followed by a town, barrio or municipio, names a holiday rental unless a lodging business is also named (real aparthotels, rental offices and guest houses are listed in 'public'). Guest houses and inns are left out: the category names the business.",
   "sensitive": [],
@@ -148,10 +148,6 @@
    "name": "Torre De Observaciones. Reservacion Forestal Guajataca",
    "reason": "an observation tower in a state forest"
   },
-  "83b7eac1-0233-4aec-9546-5593da676477": {
-   "name": "Torre De Observaciones, Maricao, Pr",
-   "reason": "an observation tower in a state forest"
-  },
   "d28a692e-778b-4660-874e-8f0af7940d77": {
    "name": "El Yunque Tower Trail - Halfway Point",
    "reason": "a trail in El Yunque National Forest"
@@ -166,10 +162,6 @@
   },
   "942acd6b-af68-49c0-a8a8-0cd5eae277ea": {
    "name": "Isabelle Guest House",
-   "reason": "names a guest house or hotel: a lodging business, drawn under decision 48 although filed as a holiday rental"
-  },
-  "1d926ab7-5130-4e2a-add0-f8367489dd0a": {
-   "name": "Ella Guest House",
    "reason": "names a guest house or hotel: a lodging business, drawn under decision 48 although filed as a holiday rental"
   },
   "f68d32d9-926c-4ba5-a727-640ac641e153": {
@@ -190,10 +182,6 @@
   },
   "fcbddbd2-e5de-4734-b9e9-df7d8ac79d32": {
    "name": "Casa Maria Guesthouse ",
-   "reason": "names a guest house or hotel: a lodging business, drawn under decision 48 although filed as a holiday rental"
-  },
-  "1067de2b-1c4f-454b-970a-da1389a46103": {
-   "name": "Mareo’s Guest House",
    "reason": "names a guest house or hotel: a lodging business, drawn under decision 48 although filed as a holiday rental"
   },
   "b5c6705d-d09a-4e34-ae0a-e6c02b849a43": {
@@ -328,7 +316,20 @@
   "c6941472-bcc8-4f34-b120-431e5589642d": "residential",
   "c361eaea-9f1d-4b30-b13f-99de12d7969b": "residential",
   "6da52f85-ddd6-437b-a052-677a3db585d3": "residential",
-  "9b0a61fa-f0ce-442d-9331-f59cc111f00a": "residence"
+  "9b0a61fa-f0ce-442d-9331-f59cc111f00a": "residence",
+  "cd94dcff-fa92-4d96-bf13-3a8ad0647c38": "holiday_rental",
+  "b9dd8e2f-7663-40bf-87f6-2299c3413194": "holiday_rental",
+  "b0187fcf-00ca-4164-96f0-1a47e537c403": "address",
+  "8f4e7279-aec2-4fd1-875f-49b6f29449c7": "residential",
+  "413e4c1e-64f0-4836-989b-56bfa95a1aa8": "holiday_rental",
+  "ccca943b-30ca-4db9-bb98-62390f0380c5": "holiday_rental",
+  "51ec5de4-4d22-486b-819f-7f9ecb16460f": "holiday_rental",
+  "4a820ab4-d4b2-4505-ade9-05adb78bf4fe": "holiday_rental",
+  "59ad72bc-543c-4bbe-8f39-a0c5b571ff4f": "holiday_rental",
+  "fabfbc40-f708-4e1e-854c-2a3f11e6fda8": "residential",
+  "35f5fe21-4592-42f6-99d1-b509ece09552": "holiday_rental",
+  "dbbf6041-4b93-4189-b8ed-1e55881160bf": "residential",
+  "ec5cd268-79b1-48d7-9ef5-47976f8a10d4": "holiday_rental"
  },
  "withheld_notes": {
   "about": "Why each 'withheld' entry is there, by Overture id (no names).",
@@ -371,6 +372,19 @@
   "c6941472-bcc8-4f34-b120-431e5589642d": "an apartment building named as such, filed as lodging; no holiday-rental or booking-site presence found (search, 2026-10-18): long-term apartments (borderline)",
   "c361eaea-9f1d-4b30-b13f-99de12d7969b": "an apartment building named as such, filed as lodging; no holiday-rental or booking-site presence found (search, 2026-10-18): long-term apartments (borderline)",
   "6da52f85-ddd6-437b-a052-677a3db585d3": "an apartment building named as such near a university campus, filed as lodging; its website no longer resolves and no holiday-rental or booking-site presence found (search, 2026-10-18): long-term apartments (borderline)",
-  "9b0a61fa-f0ce-442d-9331-f59cc111f00a": "a home-services business (not lodging) filed as lodging, at a rural road address with no storefront: a service run from a home, like the home_business categories (review of PR #62 follow-up, 2026-10-18)"
+  "9b0a61fa-f0ce-442d-9331-f59cc111f00a": "a home-services business (not lodging) filed as lodging, at a rural road address with no storefront: a service run from a home, like the home_business categories (review of PR #62 follow-up, 2026-10-18)",
+  "cd94dcff-fa92-4d96-bf13-3a8ad0647c38": "a house named 'Casa' and a town with two people's names, filed as a hotel: a holiday home, and a person's name is never drawn (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "b9dd8e2f-7663-40bf-87f6-2299c3413194": "a private pool for rent ('alquiler') under a person's first name, filed as a historic site (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "b0187fcf-00ca-4164-96f0-1a47e537c403": "a condominium's name and a unit number, filed as a historic site (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "8f4e7279-aec2-4fd1-875f-49b6f29449c7": "housing for the elderly, named as such, filed as a historic site (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "413e4c1e-64f0-4836-989b-56bfa95a1aa8": "its name says private villas ('Villas Privadas') in a condominium resort, filed as a hotel: units rented by their owners (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "ccca943b-30ca-4db9-bb98-62390f0380c5": "a house called 'Casa' and a beach word written as one word, then the place, filed as a hotel: the pattern for 'Casa' and one word does not read the joined word (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "51ec5de4-4d22-486b-819f-7f9ecb16460f": "its name says 'Luxury Residence', filed as a hotel: a residence rented for stays (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "4a820ab4-d4b2-4505-ade9-05adb78bf4fe": "a holiday-rental advertisement as a name ('... Beach Retreat in' and the town), filed as lodging (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "59ad72bc-543c-4bbe-8f39-a0c5b571ff4f": "a surname and 'Beach Front Retreat', filed as lodging: a holiday home under its owner's name (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "fabfbc40-f708-4e1e-854c-2a3f11e6fda8": "a gated residential community of condominiums inside a resort, filed as a hotel; real-estate listings and holiday rentals of single units, no lodging business (search, 2026-12-11) (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "35f5fe21-4592-42f6-99d1-b509ece09552": "an apartment building whose units are rented for short stays on booking sites, filed as a hotel (search, 2026-12-11): holiday rentals, decision 48 (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "dbbf6041-4b93-4189-b8ed-1e55881160bf": "a numbered section of a housing subdivision, filed as a historic site (review of the Overture release 2026-11-18.0, 2026-12-11)",
+  "ec5cd268-79b1-48d7-9ef5-47976f8a10d4": "filed as a cabin in the release before and withheld then as a holiday rental; refiled as a hotel with the same name: kept as it was (review of the Overture release 2026-11-18.0, 2026-12-11)"
  }
 }

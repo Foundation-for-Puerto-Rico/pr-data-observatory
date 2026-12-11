@@ -4,7 +4,7 @@ The Knowledge Area page `tourism-supply.html`: the inventory of tourism places o
 
 ## Sources
 
-- **Overture Maps Foundation, Places**, as `build.py` reads, classifies, de-duplicates and places it (`site/data/places.json`; dictionary entries `places.pipeline`, `places.dedup`, `places.counting_basis`). The license varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0.
+- **Overture Maps Foundation, Places**, as `build.py` reads, classifies, de-duplicates and places it (`site/data/places.json`; dictionary entries `places.pipeline`, `places.dedup`, `places.counting_basis`). The license varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0; `docs/overture-licences.md` says what each asks and where the site does it, and the page links to the license texts and to the notice for readers who reuse the list (`site/licenses/`).
 - **Puerto Rico Tourism Company, room inventory of endorsed lodging**, as `visitor_economy.py` publishes it (`site/data/visitor_lodging.json`). No license stated.
 - **Puerto Rico Tourism Company, tourism regions**, and the **2020 Census** municipios and residents (`site/data/municipios.geojson`).
 
@@ -31,9 +31,9 @@ A place has a sign of digital presence when its Overture listing carried a websi
 
 Figures of 2026-12-10, on the counted places: a website 7,210 (30%), a telephone 18,207 (75%), a social account 23,777 (98%); all three 6,249, none 50. Almost every listing has a social account because most of Overture's listings in Puerto Rico come from Meta, where a listing is a Facebook page: the website and the telephone are what tells places apart. About one in ten of the listed websites is a page on a social or map service (dictionary entry `places.has_website`).
 
-The places already published got `has_phone` and `has_social` from the Overture download they were built from, without a full build: `docs/analysis/tourism-supply-2026-12/backfill_presence.py <the Overture file>` runs the first stage of `build.py` again, checks that it gives the 32,541 places published, copies the two flags (a drawn place by its Overture id, a withheld place by its municipio, category, type, Overture category, confidence step and website flag), and `python places_privacy.py` then puts the withheld rows back in their published order. A full build writes both flags by itself.
+The places already published got `has_phone` and `has_social` from the Overture download they were built from, without a full build: `docs/analysis/tourism-supply-2026-12/backfill_presence.py <the Overture file>` runs the first stage of `build.py` again, checks that it gives the places published (32,541 then, from Overture release 2026-09-23.1), copies the two flags (a drawn place by its Overture id, a withheld place by its municipio, category, type, Overture category, confidence step and website flag), and `python places_privacy.py` then puts the withheld rows back in their published order. A full build writes both flags by itself, and so does a refresh of the places (`places_refresh.py`).
 
-**Not done in this step: the newest Overture release.** Reading it means a full build, which changes every count of places on the site (the map, the municipio statistics and the series that use Overture). It is left for a pull request of its own.
+**The Overture release.** Step 2 kept the release the site had (2026-09-23.1). The places were renewed on 2026-12-11 with release 2026-11-18.0 by `places_refresh.py`, which rebuilds only the place files (the map, the municipio and barrio counts and this page's two files) and leaves every other file as it was.
 
 ## Density, variety and concentration (step 3)
 
@@ -41,7 +41,7 @@ Three measures that say what the offer of a municipio is like, beside how much t
 
 - **Density.** The places divided by the land area (`km2`, the Census Bureau's AREALAND of 2020) and by the residents of the 2020 Census. The page computes both from the counts. Places per 1,000 residents compares supply with the resident population, not with visitors: it runs high in Culebra and Vieques.
 - **Variety.** `types_n` is the number of types present. `diversity` is the effective number of types: the exponential of the Shannon entropy of the shares of the types (a Hill number of order 1; Jost 2006). One type alone gives 1; all types in equal shares give the number of types. Puerto Rico's 26 types are as varied as 8.3, because restaurants, bars and cafes are most of the places.
-- **Concentration** (municipios only). Over the places that have a barrio: `top_barrio`, the barrio with the most places; `top_barrio_share`, its share of them in percent; `barrios_half`, the fewest barrios that together hold half. 325 of the 24,209 counted places have no barrio (a point on the shore outside every barrio outline) and are left out of this measure.
+- **Concentration** (municipios only). Over the places that have a barrio: `top_barrio`, the barrio with the most places; `top_barrio_share`, its share of them in percent; `barrios_half`, the fewest barrios that together hold half. 350 of the 25,643 counted places have no barrio (a point on the shore outside every barrio outline) and are left out of this measure.
 
 The supply density by hexagon is a view of the page's own map of section 1 (hexagons of 2 or 10 km²; `core/hexbin.js`), which counts the places that are drawn. No hexagon file is published: a count of the withheld places by small hexagon would place homes and holiday rentals to within a kilometer or two.
 
@@ -52,7 +52,7 @@ The supply density by hexagon is a view of the page's own map of section 1 (hexa
 Section 1 opens with a map of the places, one pin each, in the color of its category. A tourism region, a municipio, the categories and one type can be chosen; the map, the ring of the four categories and the bars of the types follow the choice. The places can also be shown counted in hexagons of 2 or 10 km² (`core/hexbin.js`, the main map's grid), in five classes of about the same size.
 
 - **The counts** come from `type_counts` in `tourism_supply.json`: for each municipio, the places of each type, in the order of `types`. Every figure of the ring and the bars is a sum of those numbers, so it includes the withheld places and always agrees with the rest of the page.
-- **The pins** come from `tourism_places.json`: the counted places that the map may draw (23,467 of the 24,209), as columns: the name as listed, the type, the municipio, the point to five decimals, and the signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added). Everything in it is already in `places.json`; it is the part the page needs, about a seventh of the weight. It holds no withheld place, no Overture id and no contact detail.
+- **The pins** come from `tourism_places.json`: the counted places that the map may draw (24,824 of the 25,643), as columns: the name as listed, the type, the municipio, the point to five decimals, and the signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added). Everything in it is already in `places.json`; it is the part the page needs, about a seventh of the weight. It holds no withheld place, no Overture id and no contact detail.
 - **What is counted and not drawn.** Under the map the page writes the places of the choice and, when some have no pin, how many: the private homes, holiday rentals of an entire home, and care and shelter services (`places_privacy.py`). The hexagons count the pins only, and their legend says "places drawn".
 - **Loading.** Leaflet, its marker clusters, `js/tourism_supply_map.js`, the base map and `tourism_places.json` load after the page has drawn its figures (the route's `deferred` and `later` lists in `dictionary_src/routes.json`), so the first load stays light. The filters work from the first moment, on the counts.
 
@@ -73,17 +73,17 @@ The file carries no name of a place, no point, no Overture id and no contact det
 
 `tests/test_tourism_supply.py` puts each of these into a copy of the file and checks that the rule catches it.
 
-## Checks (2026-12-10)
+## Checks (2026-12-11, Overture release 2026-11-18.0)
 
-- 24,209 counted places: 17,170 gastronomy, 4,591 attractions, 1,831 accommodations, 617 visitor services; 26 types; all 78 municipios, from San Juan (3,424) to Maricao (36).
-- The municipio counts are the `assets` of `municipalities.json`, municipio by municipio, and the places with a website (7,210) are its `with_website`.
-- 742 counted places are withheld (726 of them accommodations); 863 duplicate listings were folded.
+- 25,643 counted places: 18,240 gastronomy, 4,832 attractions, 1,920 accommodations, 651 visitor services; 26 types; all 78 municipios, from San Juan (3,549) to Maricao (36). With release 2026-09-23.1 (checks of 2026-12-10): 24,209 places, 17,170, 4,591, 1,831 and 617.
+- The municipio counts are the `assets` of `municipalities.json`, municipio by municipio, and the places with a website (7,027; 7,210 with the release before) are its `with_website`.
+- 819 counted places are withheld (802 of them accommodations); 1,407 duplicate listings were folded. With the release before: 742 (726) and 863.
 - 151 endorsed lodgings with 14,446 rooms in 34 municipios (the inventory of December 2025), as on the Visitor economy page.
 
 ## Limits
 
 - A listing is not a business: a place nobody listed is missing, and a listing can outlive a place that closed. Overture has no field for whether a place is open, its size, its visits or its ratings.
-- The newest listing in the file is dated 2026-09-14 (Overture release 2026-09-23.1). Reading the newest release needs a full build and is a pull request of its own.
+- The newest listing in the file is dated 2026-11-09 (Overture release 2026-11-18.0, downloaded on 2026-12-11). `tourism_supply.json` and `tourism_places.json` name the release and the day of the download (`sources.overture`). A new release is read with `python places_refresh.py --download` (refresh unit `places`), after a person reads the new listings against `docs/places-privacy.md`.
 - A listing can lack a website that the business has, so the shares of digital presence are a floor; a sign says nothing about the quality of a site or how active an account is.
 - The Overture accommodations and the endorsed lodging are two lists made in different ways; they are not matched to each other.
 - The refresh of the Visitor economy files rebuilds this file too, because the endorsed lodging is one of its inputs: `visitor_economy.py` calls `tourism_supply.build()` after it writes its files, and the file is listed in the unit `visitor_economy` of `refresh/sources.json`.
