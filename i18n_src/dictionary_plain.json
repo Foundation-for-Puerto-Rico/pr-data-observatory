@@ -4623,5 +4623,37 @@
  "places.has_social": {
   "en": "Whether Overture lists a social media account for the place. The account itself is not published.",
   "es": "Si Overture da una cuenta en redes sociales para el lugar. La cuenta no se publica."
+ },
+ "methods.std_overview": {
+  "en": "The observatory brings together figures from more than a hundred sources, each with its own codes, dates and definitions. It gives them one form (standardization) and, where it can, one meaning (harmonization), so that two figures can be compared. This group lists the rules.",
+  "es": "El observatorio reúne cifras de más de cien fuentes, cada una con sus propios códigos, fechas y definiciones. Les da una misma forma (estandarización) y, donde es posible, un mismo significado (armonización), para que dos cifras se puedan comparar. Este grupo enumera las reglas."
+ },
+ "methods.std_places": {
+  "en": "Every area has a code from the Census Bureau, and the observatory joins data by that code, not by name. All areas are those of the 2020 Census: 78 municipios, 901 barrios, 981 census tracts and 2,555 block groups.",
+  "es": "Cada área tiene un código del Negociado del Censo, y el observatorio une los datos por ese código, no por el nombre. Todas las áreas son las del Censo 2020: 78 municipios, 901 barrios, 981 sectores censales y 2,555 grupos de bloques."
+ },
+ "methods.std_periods": {
+  "en": "A year label can mean different things. A figure may cover a calendar year, a fiscal year, five survey years together, or the day the source was read. Each entry says which. Two figures with different kinds of period do not describe the same moment.",
+  "es": "La etiqueta de un año puede significar cosas distintas. Una cifra puede cubrir un año natural, un año fiscal, cinco años de encuesta juntos o el día en que se leyó la fuente. Cada ficha indica cuál. Dos cifras con tipos de período distintos no describen el mismo momento."
+ },
+ "methods.std_units": {
+  "en": "Every figure has a unit and a value type. A count can be added across places. A rate, a median or an average cannot: for a larger area it is worked out again from its parts.",
+  "es": "Cada cifra tiene una unidad y un tipo de valor. Un conteo se puede sumar entre lugares. Una tasa, una mediana o un promedio no: para un área mayor se calcula de nuevo a partir de sus partes."
+ },
+ "methods.std_dollars": {
+  "en": "Dollar figures are stored as each source reports them: dollars of the year they were earned or spent. To compare years, tick 'Inflation-adjusted', which restates them in the dollars of the latest year with one US price index.",
+  "es": "Las cifras en dólares se guardan como las informa cada fuente: dólares del año en que se ganaron o se gastaron. Para comparar años, marque \"Ajustado por inflación\", que los expresa en dólares del año más reciente con un índice de precios de Estados Unidos."
+ },
+ "methods.std_missing": {
+  "en": "A blank is not a zero. A value can be blank because the source has no figure, because the source withholds it to protect privacy, or because it does not apply. A zero means that none were counted.",
+  "es": "Un espacio en blanco no es un cero. Un valor puede estar en blanco porque la fuente no tiene la cifra, porque la fuente la retiene para proteger la privacidad o porque no aplica. Un cero significa que no se contó ninguno."
+ },
+ "methods.std_formats": {
+  "en": "The observatory publishes its data as JSON and GeoJSON text files that any program can read. Dates are written year, month, day. Coordinates are longitude and latitude in WGS 84. Place codes are text.",
+  "es": "El observatorio publica sus datos como archivos de texto JSON y GeoJSON que cualquier programa puede leer. Las fechas se escriben año, mes, día. Las coordenadas son longitud y latitud en WGS 84. Los códigos de lugar son texto."
+ },
+ "methods.std_documentation": {
+  "en": "No file is published without a record of where it came from. Each one names its sources and their license, its areas and its period, and how often it is updated. Every field in it has an entry in this dictionary.",
+  "es": "No se publica ningún archivo sin un registro de su origen. Cada uno nombra sus fuentes y la licencia de estas, sus áreas y su período, y cada cuánto se actualiza. Cada campo tiene una ficha en este diccionario."
  }
 }

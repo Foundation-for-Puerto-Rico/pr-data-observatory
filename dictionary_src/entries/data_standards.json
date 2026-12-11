@@ -1,0 +1,334 @@
+[
+ {
+  "id": "methods.std_overview",
+  "name": "Data standards: how the observatory makes its sources comparable",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "The observatory brings together figures from more than a hundred sources, each with its own codes, dates and definitions. It gives them one form (standardization) and, where it can, one meaning (harmonization), so that two figures can be compared. This group lists the rules.",
+  "definition": "Standardization gives every published file the same form: Census codes for places, one way to write a date, a unit and a missing value. Harmonization makes figures from different sources mean the same thing: the same boundaries, the same kind of period, the same kind of dollars, the same definition. The observatory harmonizes after the fact: each publisher collected its data by its own rules, and the observatory converts the published figures. Where a source cannot be converted without an assumption, the figure is labeled an estimate or is left as published, and its entry says what differs.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "Each rule of this group names the code or the file that keeps it. python contract.py checks the data contract (dictionary_src/datasets.json) at every build and stops it on a violation: a file with no record, an unknown source, a license class laxer than its sources, more than 1% of place codes unmatched, years that disagree with the file. The data checks (tests/data_checks.js, tests/facts.js) compare the figures with each other and with what each publisher states. The rules, the measured gaps and the steps to close them are in docs/data-standards-plan-2026-12.md.",
+  "sources": [
+   "fpr_twin"
+  ],
+  "source_detail": "PR Data Observatory: the data contract (dictionary_src/datasets.json, contract.py) and docs/data-standards-plan-2026-12.md, which lists the published standards the rules follow.",
+  "how_to_read": "Before you compare two figures, check four things in their entries: the areas, the period and kind of year, the unit, and what is counted. If all four match, the comparison is sound. If one differs, the entries say how.",
+  "caveats": [
+   "A program does not check every rule yet. Units, the kind of year and the kind of dollars are written in the text of each entry, not in a field.",
+   "Harmonization cannot remove a difference in what two sources measure. Jobs counted where people work and workers counted where they live stay two different figures."
+  ],
+  "see_also": [
+   "methods.std_places",
+   "methods.std_periods",
+   "methods.std_units",
+   "methods.std_dollars",
+   "methods.std_missing",
+   "methods.std_formats",
+   "methods.std_documentation"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_places",
+  "name": "Places: Census codes and one set of boundaries",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "Every area has a code from the Census Bureau, and the observatory joins data by that code, not by name. All areas are those of the 2020 Census: 78 municipios, 901 barrios, 981 census tracts and 2,555 block groups.",
+  "definition": "A place is identified by its Census GEOID, kept as text: 72 for Puerto Rico, 5 digits for a municipio, 10 for a barrio, 11 for a census tract and 12 for a block group. A code contains the code of the area it sits in. The areas are the 2020 Census areas of the geography crosswalk (geo/crosswalk.json). Counts add up from smaller areas to larger ones. Barrios and census tracts do not fit one inside the other: a count is moved between them with weights based on 2020 housing units, and the result is an estimate.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. The rules are in docs/geography.md.",
+  "sources": [
+   "census_decennial",
+   "census_tiger",
+   "fpr_twin"
+  ],
+  "source_detail": "US Census Bureau, 2020 Census blocks and area codes (GEOIDs); the observatory's geography crosswalk (geo.py, docs/geography.md).",
+  "how_to_read": "Use the code to join the observatory's files with your own data. Keep it as text, as the files do.",
+  "caveats": [
+   "Some older files name the municipio in each row instead of giving its code. The data contract matches the name, or its form without accents, to the code.",
+   "Sources on the 2010 areas are not converted. American Community Survey windows that end in 2020 or earlier use the 2010 census tracts and block groups, and the small-area files do not read them.",
+   "Regions are the Tourism Company's seven tourism regions. Other groupings, such as legislative districts and the Eastern Region, are identified by their own numbers or by a list of municipios."
+  ],
+  "see_also": [
+   "geo.crosswalk",
+   "geo.weights_barrio_tract",
+   "boundaries.municipio_geoid",
+   "boundaries.barrio_geoid",
+   "geo.regions",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_periods",
+  "name": "Periods: calendar years, fiscal years, windows and snapshots",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "A year label can mean different things. A figure may cover a calendar year, a fiscal year, five survey years together, or the day the source was read. Each entry says which. Two figures with different kinds of period do not describe the same moment.",
+  "definition": "The data contract gives every file one time type: point, period, window, vintage, snapshot, event or static. A calendar-year series is labeled by its year. A fiscal year is named by the year it ends: Puerto Rico's runs from July to June and the federal one from October to September. An American Community Survey 5-year window is labeled by its last year (2024 is 2020-2024). A snapshot is the source as it stood on the date it was read. Dates are written year, month, day (ISO 8601).",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "time.type in dictionary_src/datasets.json; python contract.py compares the first and last year of the record with the file when the record gives years_path. The year control (Core.time) shows, for a yearly series, the latest year at or before the one chosen; a window names its five years; a snapshot is always the current one. When the layers on the map cover different periods, the legend says so (site/js/core/stack.js). The public spending files state their fiscal-year basis in a field (docs/spending.md).",
+  "sources": [
+   "fpr_twin",
+   "acs5"
+  ],
+  "source_detail": "PR Data Observatory, data contract (time types) and docs/spending.md (fiscal years); US Census Bureau, American Community Survey 5-year estimates (windows).",
+  "how_to_read": "Check the kind of period before you set two figures side by side. Compare survey windows that do not overlap, for example 2014, 2019 and 2024. Do not add a federal fiscal year to a Puerto Rico fiscal year of the same name: they share only nine months.",
+  "caveats": [
+   "Outside the public spending files, the kind of year is stated in the text of the entry, not in a field.",
+   "A snapshot date is as precise as its source allows: a day, a month or a year."
+  ],
+  "see_also": [
+   "methods.acs_windows",
+   "methods.snapshot_labelling",
+   "methods.latest_year",
+   "measures.nearest_year_rule",
+   "methods.population_vintage_break",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_units",
+  "name": "Units and value types: what a number counts and whether it adds up",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "Every figure has a unit and a value type. A count can be added across places. A rate, a median or an average cannot: for a larger area it is worked out again from its parts.",
+  "definition": "Each dictionary entry states the unit and who or what is counted. Each series the map loads has a type: count, dollar total, dollar level, rate, ratio or level. The type decides which rescalings the map offers (per 1,000 residents, per km², share, index, change, percentile) and how a group of municipios gets its figure. A count or a dollar total is the sum of its municipios. A share whose numerator and base are both published is the sum of the numerators over the sum of the bases. For any other rate, ratio, median or level, the Region tab shows the range of the municipios, and the regional profile shows their average weighted by residents, marked as an estimate.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "The series catalogs give each series its unit, decimals and type (docs/adding-data.md, section 6). POOL in site/js/profile_region.js lists the shares that are pooled, and tests/profile_region.test.js checks that count ÷ base × 100 equals the published rate (docs/regions.md). Data check 9 (tests/data_checks.js) flags a figure named as a highest value, a median, an average or a rate that is typed as a count.",
+  "sources": [
+   "fpr_twin"
+  ],
+  "source_detail": "PR Data Observatory: the series catalogs and the engine's value types (docs/engine.md, docs/adding-data.md); the pooling rules of docs/regions.md.",
+  "how_to_read": "Add counts. For a rate over several municipios, add the numerators, add the denominators and divide. Do not average percentages and do not add medians.",
+  "caveats": [
+   "Units are written as text, and the same unit can be worded in more than one way across entries.",
+   "For most count series, the word for what is counted is in the name of the series, not in its unit.",
+   "An average of medians weighted by residents is not the median of the group; it is shown as an estimate, with no margin of error."
+  ],
+  "see_also": [
+   "measures.show_as",
+   "measures.margin_of_error",
+   "methods.rounding_display",
+   "methods.std_dollars",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_dollars",
+  "name": "Dollars: stored as reported, adjusted in one place",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "Dollar figures are stored as each source reports them: dollars of the year they were earned or spent. To compare years, tick 'Inflation-adjusted', which restates them in the dollars of the latest year with one US price index.",
+  "definition": "Dollar series hold nominal dollars: the dollars of each data year, with no adjustment. Figures from an American Community Survey 5-year window are in the dollars of the window's last year, as the Census Bureau publishes them. The map's 'Inflation-adjusted' option is the one place where dollars are restated: value × (CPI of the latest year ÷ CPI of the data year), with the Bureau of Labor Statistics CPI-U, US city average. Public spending is never added across two fiscal-year bases, two stages (proposed, approved, spent) or two sources that report the same dollars.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "E.setDeflator (site/js/core/adapters.js) loads the CPI table of economy_series.json; the option appears on datasets whose type is a dollar total or a dollar level (measures.inflation_adjustment). spending.py holds the one schema of the public spending records (docs/spending.md).",
+  "sources": [
+   "bls_cpi",
+   "acs5",
+   "fpr_twin"
+  ],
+  "source_detail": "BLS, Consumer Price Index for All Urban Consumers (CPI-U), US city average; US Census Bureau, American Community Survey 5-year estimates; PR Data Observatory, docs/spending.md.",
+  "how_to_read": "Read a dollar figure as dollars of its own year unless you ticked 'Inflation-adjusted'. To compare 2015 with 2025, tick the option first.",
+  "caveats": [
+   "The map's adjustment uses a price index for the United States, not one for Puerto Rico, so adjusted figures are an approximation.",
+   "No field says which dollars a series holds; the text of its entry does."
+  ],
+  "see_also": [
+   "measures.inflation_adjustment",
+   "methods.acs_windows",
+   "methods.std_periods",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_missing",
+  "name": "Missing, withheld and zero",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "A blank is not a zero. A value can be blank because the source has no figure, because the source withholds it to protect privacy, or because it does not apply. A zero means that none were counted.",
+  "definition": "A missing value is stored as null (a blank), never as zero. The Census Bureau fills empty survey cells with negative codes; the build turns them into blanks. Some publishers withhold small figures so that no single employer can be identified (the Bureau of Labor Statistics does in its jobs by industry); those cells stay blank. A survey estimate whose 90% margin of error is more than 30% of the estimate is marked less reliable wherever it is shown. Figures that the observatory estimates are labeled as estimates.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "acs_small.py turns every Census Bureau code at or below -222222222 into null, and a negative margin into null (docs/geography.md). A series gives the engine its 90% margins and says whether its source withholds small cells; the engine then labels less reliable values (docs/adding-data.md, section 6). Data check 4 (tests/data_checks.js) requires every value to be a number or a blank, and check 1 is not applied where the source withholds small figures.",
+  "sources": [
+   "acs5",
+   "bls_qcew",
+   "fpr_twin"
+  ],
+  "source_detail": "US Census Bureau, American Community Survey 5-year estimates (codes for empty values, margins of error at 90% confidence); BLS QCEW (withheld figures); PR Data Observatory, docs/geography.md and docs/data-management.md.",
+  "how_to_read": "Do not read a blank as zero. A total over a column with blanks is short; the observatory leaves out the figure of a group of municipios when one of them has no value.",
+  "caveats": [
+   "One distance field uses a code inside its numbers: 99,999 meters means beyond the search limit, not a distance.",
+   "The reason a value is blank is recorded in different fields for different sources, and not every blank says why."
+  ],
+  "see_also": [
+   "measures.margin_of_error",
+   "municipalities.acs_reliability",
+   "data.registry_withheld",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_formats",
+  "name": "File formats, dates and coordinates",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "The observatory publishes its data as JSON and GeoJSON text files that any program can read. Dates are written year, month, day. Coordinates are longitude and latitude in WGS 84. Place codes are text.",
+  "definition": "Published data files are JSON, or GeoJSON for shapes (RFC 7946: WGS 84 coordinates, longitude before latitude). Build dates are written YYYY-MM-DD (ISO 8601). Field names are lower case with underscores in almost all files. Place codes are text, not numbers. Five files have other formats, each with its own entry: the road network is a binary file (roads.bin), one file holds map tiles (PMTiles) and three are PNG images.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "The build scripts write the files. python contract.py requires a record for each one and checks its size tier (small up to 1 MB, medium up to 8 MB, large up to 50 MB). ledger.py counts the records, fields and values of each file by its family (docs/data-management.md, section 2).",
+  "sources": [
+   "fpr_twin"
+  ],
+  "source_detail": "IETF RFC 7946 (GeoJSON) and ISO 8601 (dates), as applied by the observatory's build; docs/data-management.md.",
+  "how_to_read": "Open a file with any JSON reader. In a spreadsheet, import the place codes as text. Coordinates are [longitude, latitude], in that order.",
+  "caveats": [
+   "Coordinates are rounded (3 to 6 decimals) to keep files small, and many outlines are simplified. Take areas from the published figures (km²), not from the shapes.",
+   "A few files use another style of field name, and files differ in the names they give to their own dates and sources."
+  ],
+  "see_also": [
+   "data.registry",
+   "data.records_fields_values",
+   "geo.crosswalk",
+   "methods.std_documentation",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ },
+ {
+  "id": "methods.std_documentation",
+  "name": "What every published file carries: source, license, dates and definitions",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Data standards",
+  "kind": "method",
+  "plain": "No file is published without a record of where it came from. Each one names its sources and their license, its areas and its period, and how often it is updated. Every field in it has an entry in this dictionary.",
+  "definition": "Each published file has one record in the data contract: its domains, the level of its areas and where its place codes are, its time type, its sources, a license class (open, open with conditions, own, unstated, or licensed and not open) that is never laxer than that of its sources, how often it is updated, and any open review. Every field of every file is claimed by a dictionary entry with a unit, a definition, a method and its sources. The Data management page lists each file with the date it was first published and the date it was last updated.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Applies to every published file"
+  },
+  "method": "python contract.py stops the build when a file has no record, a record names an unknown source or domain, a license class is laxer than its sources, or a column looks like personal or business contact data. python dictionary.py --coverage lists any published field that no entry documents. registry.py keeps the ledger of dates, versions and content hashes (docs/data-management.md, section 4).",
+  "sources": [
+   "fpr_twin"
+  ],
+  "source_detail": "PR Data Observatory: dictionary_src/README.md (the data contract and license classes) and docs/data-management.md.",
+  "how_to_read": "To cite or reuse a figure, open its entry for the source and the method, then the Data management page for the file's dates and license class. The license is what the source states: check the source's terms before you reuse the data.",
+  "caveats": [
+   "A license class of 'unstated' means that the source publishes the data but states no license.",
+   "The records are in the observatory's own format, not in a catalog format that other data catalogs read."
+  ],
+  "see_also": [
+   "data.registry",
+   "data.file_dates",
+   "data.compliance_review",
+   "data.dictionary",
+   "methods.std_formats",
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-11"
+ }
+]
