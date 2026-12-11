@@ -195,6 +195,101 @@
     "source_detail": "Overture Maps Foundation, Places theme, release 2026-09-23.1 (downloaded 1 October 2026); websites[0], published only as true or missing."
   },
   {
+    "id": "places.has_phone",
+    "name": "Listed with a telephone",
+    "domain": "economy.visitor-economy",
+    "domains": [
+      "economy.visitor-economy"
+    ],
+    "group": "Tourism places: identity and location",
+    "kind": "variable",
+    "plain": "Whether Overture lists a telephone for the place. The number itself is not published.",
+    "definition": "true when the Overture record lists a telephone; missing otherwise. In the 2026-10 snapshot, 24,077 of 32,541 places (74.0%) are true, and 18,207 of 24,209 places on the default basis (75.2%).",
+    "unit": "flag (true, or missing)",
+    "value_type": "flag",
+    "geography": "Puerto Rico: point locations in all 78 municipalities",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Rebuilt with each snapshot"
+    },
+    "method": "Set by the build from the first telephone of the Overture record (phones[0]). The numbers are not written to the file: the observatory publishes no business contact detail (owner rule of 2026-10-18; see Fields the observatory does not publish). Added on 2026-12-10 for the Tourism supply page (decision 131, step 2); the places already published got the flag from the same Overture download (docs/analysis/tourism-supply-2026-12/backfill_presence.py).",
+    "sources": [
+      "overture"
+    ],
+    "how_to_read": "A telephone means at least one source lists a number for the place. It does not mean the number works or that the place is open. Default basis means a confidence score of 0.50 or higher and no places of worship.",
+    "caveats": [
+      "A place that is withheld has no Overture id in the file, so the flag reached it by matching a withheld place of the same municipio, category, type, Overture category, confidence step and website flag. The counts by municipio, category and type are exact; which of two withheld places alike in all of that carries the flag is arbitrary."
+    ],
+    "see_also": [
+      "places.has_website",
+      "places.not_published",
+      "places.counting_basis"
+    ],
+    "where": {
+      "files": [
+        "places.json:has_phone"
+      ],
+      "view": [
+        {
+          "label": "Knowledge Area, Tourism supply: digital presence",
+          "href": "tourism-supply.html#presence"
+        }
+      ]
+    },
+    "added": "2026-12-10",
+    "source_detail": "Overture Maps Foundation, Places theme, release 2026-09-23.1 (downloaded 1 October 2026); phones[0], published only as true or missing."
+  },
+  {
+    "id": "places.has_social",
+    "name": "Listed with a social account",
+    "domain": "economy.visitor-economy",
+    "domains": [
+      "economy.visitor-economy"
+    ],
+    "group": "Tourism places: identity and location",
+    "kind": "variable",
+    "plain": "Whether Overture lists a social media account for the place. The account itself is not published.",
+    "definition": "true when the Overture record lists at least one social account; missing otherwise. In the 2026-10 snapshot, 32,104 of 32,541 places (98.7%) are true, and 23,777 of 24,209 places on the default basis (98.2%).",
+    "unit": "flag (true, or missing)",
+    "value_type": "flag",
+    "geography": "Puerto Rico: point locations in all 78 municipalities",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Rebuilt with each snapshot"
+    },
+    "method": "Set by the build from the social accounts of the Overture record (socials). The accounts are not written to the file: the observatory publishes no business contact detail (owner rule of 2026-10-18; see Fields the observatory does not publish). Added on 2026-12-10 for the Tourism supply page (decision 131, step 2); the places already published got the flag from the same Overture download (docs/analysis/tourism-supply-2026-12/backfill_presence.py).",
+    "sources": [
+      "overture"
+    ],
+    "how_to_read": "Almost every place has the flag, because most of Overture's listings in Puerto Rico come from Meta, where a listing is a Facebook page. The flag therefore says little about a place; the website and the telephone tell places apart. Default basis means a confidence score of 0.50 or higher and no places of worship.",
+    "caveats": [
+      "The flag does not say that the account is active or that the business runs it.",
+      "A place that is withheld has no Overture id in the file, so the flag reached it by matching a withheld place of the same municipio, category, type, Overture category, confidence step and website flag. The counts by municipio, category and type are exact; which of two withheld places alike in all of that carries the flag is arbitrary."
+    ],
+    "see_also": [
+      "places.has_website",
+      "places.not_published",
+      "places.counting_basis"
+    ],
+    "where": {
+      "files": [
+        "places.json:has_social"
+      ],
+      "view": [
+        {
+          "label": "Knowledge Area, Tourism supply: digital presence",
+          "href": "tourism-supply.html#presence"
+        }
+      ]
+    },
+    "added": "2026-12-10",
+    "source_detail": "Overture Maps Foundation, Places theme, release 2026-09-23.1 (downloaded 1 October 2026); socials, published only as true or missing."
+  },
+  {
     "id": "places.withheld",
     "name": "Counted but not drawn: the reason",
     "domain": "economy.visitor-economy",
