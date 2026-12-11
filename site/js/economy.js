@@ -668,9 +668,9 @@ const ecApi = {
     try { if (v.barrioFile) await ecLoadLevelFile(v.barrioFile); else if (!v.level) await ecLoadLevel(level); } catch { return null; }
     return E.series({ key, norm: 'value', real: false }, year, level);
   },
-  benchOpen: ecBenchOpen, info: ecInfo,
+  benchOpen: ecBenchOpen, info: ecInfo, trendPlaces(list) { list.forEach(n => { const i = ecApi.placeIndex(n); if (i >= 0) EC.trend.add(i); }); },
   side(on = true) { return on ? ecSideOpen() : Promise.resolve(EC.side ? (ecSideClose(), false) : false); },   // side by side open (the chat's "See them side by side") or closed
-  actions() { return EC.ready && ecVisible().length >= 2 ? [{ label: T('Side by side'), icon: 'grid_view', on: !!EC.side, run: ecSideToggle }] : []; },   // the On the map panel's buttons (core/activelayers.js) trendPlaces(list) { list.forEach(n => { const i = ecApi.placeIndex(n); if (i >= 0) EC.trend.add(i); }); },
+  actions() { return EC.ready && ecVisible().length >= 2 ? [{ label: T('Side by side'), icon: 'grid_view', on: !!EC.side, run: ecSideToggle }] : []; },   // the On the map panel's buttons (core/activelayers.js)
 };
 
 // ── Start ────────────────────────────────────────────────────────────────────
