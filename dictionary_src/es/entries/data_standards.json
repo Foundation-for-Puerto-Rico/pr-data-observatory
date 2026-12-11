@@ -1,0 +1,66 @@
+{
+ "methods.std_overview": {
+  "name": "Estándares de datos: cómo el observatorio hace comparables sus fuentes",
+  "how_to_read": "Antes de comparar dos cifras, verifique cuatro cosas en sus fichas: las áreas, el período y el tipo de año, la unidad y lo que se cuenta. Si las cuatro coinciden, la comparación es válida. Si una difiere, las fichas indican en qué.",
+  "_en": {
+   "name": "a22e0696",
+   "how_to_read": "503e624d"
+  }
+ },
+ "methods.std_places": {
+  "name": "Lugares: códigos del Censo y un solo conjunto de límites",
+  "how_to_read": "Use el código para unir los archivos del observatorio con sus propios datos. Manténgalo como texto, como lo hacen los archivos.",
+  "_en": {
+   "name": "bba44e1f",
+   "how_to_read": "eb471431"
+  }
+ },
+ "methods.std_periods": {
+  "name": "Períodos: años naturales, años fiscales, ventanas y cortes de datos",
+  "how_to_read": "Verifique el tipo de período antes de poner dos cifras una al lado de la otra. Compare ventanas de encuesta que no se solapen, por ejemplo 2014, 2019 y 2024. No sume un año fiscal federal con un año fiscal de Puerto Rico del mismo nombre: solo comparten nueve meses.",
+  "_en": {
+   "name": "850d4cce",
+   "how_to_read": "14aa190e"
+  }
+ },
+ "methods.std_units": {
+  "name": "Unidades y tipos de valor: qué cuenta una cifra y si se puede sumar",
+  "how_to_read": "Sume los conteos. Para una tasa de varios municipios, sume los numeradores, sume los denominadores y divida. No promedie porcentajes ni sume medianas.",
+  "_en": {
+   "name": "b178ad98",
+   "how_to_read": "233f6644"
+  }
+ },
+ "methods.std_dollars": {
+  "name": "Dólares: guardados como se informan, ajustados en un solo lugar",
+  "how_to_read": "Lea una cifra en dólares como dólares de su propio año, a menos que haya marcado \"Ajustado por inflación\". Para comparar 2015 con 2025, marque primero la opción.",
+  "_en": {
+   "name": "51cbbdcc",
+   "how_to_read": "995bc029"
+  }
+ },
+ "methods.std_missing": {
+  "name": "Valores faltantes, retenidos y cero",
+  "how_to_read": "No lea un espacio en blanco como cero. Un total de una columna con espacios en blanco queda incompleto; el observatorio omite la cifra de un grupo de municipios cuando uno de ellos no tiene valor.",
+  "_en": {
+   "name": "724706dd",
+   "how_to_read": "3a95d619"
+  }
+ },
+ "methods.std_formats": {
+  "name": "Formatos de archivo, fechas y coordenadas",
+  "how_to_read": "Abra un archivo con cualquier lector de JSON. En una hoja de cálculo, importe los códigos de lugar como texto. Las coordenadas son [longitud, latitud], en ese orden.",
+  "_en": {
+   "name": "4bc570d3",
+   "how_to_read": "0fedf929"
+  }
+ },
+ "methods.std_documentation": {
+  "name": "Lo que lleva cada archivo publicado: fuente, licencia, fechas y definiciones",
+  "how_to_read": "Para citar o reutilizar una cifra, abra su ficha para ver la fuente y el método, y luego la página Gestión de datos para ver las fechas del archivo y su clase de licencia. La licencia es la que declara la fuente: verifique los términos de la fuente antes de reutilizar los datos.",
+  "_en": {
+   "name": "be116d1d",
+   "how_to_read": "5627cc0d"
+  }
+ }
+}
