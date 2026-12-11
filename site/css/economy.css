@@ -114,16 +114,40 @@ table.ec-tbl td.unrel b, table.ec-tbl td.unrel, .eh-row b.unrel { font-style: it
 .el-sizes .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .el-sizes i { display: block; border-radius: 50%; opacity: .75; border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
 .el-sizes small { color: var(--color-text-muted); }
-/* two datasets together (stack.js bivariate; decision 123): the names and the low / middle / high marks sit on the grid, each color counts its municipalities and can be chosen */
-.biv { display: grid; grid-template-columns: max-content repeat(3, 50px); grid-auto-rows: auto; gap: 2px; align-items: center; margin: 2px 0; }
-.biv-y, .biv-x { font-size: 11px; font-weight: 600; line-height: 1.25; }
-.biv-y { margin-top: 4px; }   /* above the grid, not in it: a long name must not widen the grid's first column */
-.biv-x { grid-column: 2 / -1; margin-top: 1px; }
-.biv-y small, .biv-x small { font-weight: 400; color: var(--color-text-muted); }
+/* two datasets together (stack.js bivariate; decision 123): the names and the low / middle / high marks sit on the grid, each color counts its municipalities and can be chosen.
+   Decision 133, step 2: each dataset has an axis bar of its three colors ending in an arrowhead (upward in pink, to the right in teal) and its name in a chip edged with
+   that color; the marks recede. --biv-a and --biv-b are the axis colors for lines and text marks: the grid's teal is darkened on a light background to keep 3:1 against it
+   (WCAG 1.4.11, measured: #2b8f8f is 3.9:1 on white and #be64ac 3.7:1, both above 3:1 on the light box over a gray map, #ececec; on the dark box, #161b20, #5ac8c8 is 8.7:1 and #be64ac 4.6:1). */
+.biv-block { --biv-a: #2b8f8f; --biv-b: #be64ac; }
+html[data-theme=dark] .biv-block { --biv-a: #5ac8c8; }
+.biv-block > .el-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.biv-swap { margin-left: auto; font-size: 11.5px; white-space: nowrap; }
+.biv { display: grid; grid-template-columns: 14px max-content repeat(3, minmax(36px, 50px)); grid-auto-rows: auto; gap: 2px; align-items: center; margin: 2px 0; }   /* the colors narrow on a phone's legend */
+.biv-n { margin: 4px 0 3px; line-height: 1.25; }
+.biv-nb { --biv-c: var(--biv-b); }
+.biv-na { --biv-c: var(--biv-a); grid-column: 2 / -1; width: 0; min-width: 100%; margin: 3px 0 0; }   /* in the grid, under the marks of its bar; a long name wraps in the grid's width and never widens the column of the marks (width 0 to size the grid, then its whole span) */
+.biv-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 7px; border: 1.5px solid var(--biv-c); border-radius: 5px; font-size: 13px; font-weight: 600; color: var(--color-text); }
+.biv-chip .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.biv-n small { display: block; margin: 1px 0 0 2px; font-size: 11px; font-weight: 400; color: var(--color-text-muted); }
+.biv-bar { display: block; position: relative; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+html[data-theme=dark] .biv-bar { box-shadow: none; }
+.biv-bb { grid-row: 1 / span 3; grid-column: 1; justify-self: center; align-self: stretch; width: 6px; margin-top: 10px; }   /* upward: room above for its arrowhead */
+.biv-bb::before { content: ''; position: absolute; left: -4px; top: -10px; border: 7px solid transparent; border-top: 0; border-bottom: 10px solid var(--biv-b); }
+.biv-ba { grid-column: span 3; height: 6px; margin: 4px 10px 2px 0; }   /* to the right: room after it for its arrowhead */
+.biv-ba::after { content: ''; position: absolute; right: -10px; top: -4px; border: 7px solid transparent; border-right: 0; border-left: 10px solid var(--biv-a); }
 .biv-ty, .biv-tx { font-size: 10.5px; line-height: 1.15; color: var(--color-text-muted); }
 .biv-ty { text-align: right; padding-right: 4px; }
 .biv-tx { text-align: center; align-self: start; }
-.biv-ty b, .biv-tx b { color: var(--color-text); font-weight: 600; }
+.biv-wb, .biv-wa { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }   /* a name in the key, underlined in its axis color */
+.biv-wb { text-decoration-color: var(--biv-b); }
+.biv-wa { text-decoration-color: var(--biv-a); }
+/* pointing links the parts: a name, its bar and its marks light one another; a mark lights its row or column of colors (the others fade); a color lights its two marks */
+.biv-block:has(:is(.biv-nb, .biv-bb, .biv-ty):hover) .biv-nb .biv-chip, .biv-block:has(:is(.biv-na, .biv-ba, .biv-tx):hover) .biv-na .biv-chip { box-shadow: 0 0 0 1.5px var(--biv-c); }
+.biv-block:has(.biv-nb:hover) .biv-ty, .biv-block:has(.biv-na:hover) .biv-tx { color: var(--color-text); }
+.biv:has(.biv-ty[data-r="0"]:hover) .biv-c:not([data-ecbiv^="0,"]), .biv:has(.biv-ty[data-r="1"]:hover) .biv-c:not([data-ecbiv^="1,"]), .biv:has(.biv-ty[data-r="2"]:hover) .biv-c:not([data-ecbiv^="2,"]),
+.biv:has(.biv-tx[data-c="0"]:hover) .biv-c:not([data-ecbiv$=",0"]), .biv:has(.biv-tx[data-c="1"]:hover) .biv-c:not([data-ecbiv$=",1"]), .biv:has(.biv-tx[data-c="2"]:hover) .biv-c:not([data-ecbiv$=",2"]) { opacity: .25; }
+.biv:has(.biv-c[data-ecbiv^="0,"]:is(:hover, :focus-visible)) .biv-ty[data-r="0"], .biv:has(.biv-c[data-ecbiv^="1,"]:is(:hover, :focus-visible)) .biv-ty[data-r="1"], .biv:has(.biv-c[data-ecbiv^="2,"]:is(:hover, :focus-visible)) .biv-ty[data-r="2"],
+.biv:has(.biv-c[data-ecbiv$=",0"]:is(:hover, :focus-visible)) .biv-tx[data-c="0"], .biv:has(.biv-c[data-ecbiv$=",1"]:is(:hover, :focus-visible)) .biv-tx[data-c="1"], .biv:has(.biv-c[data-ecbiv$=",2"]:is(:hover, :focus-visible)) .biv-tx[data-c="2"] { color: var(--color-text); font-weight: 600; }
 .biv-c { height: 34px; min-height: 0; padding: 0; border: 0; border-radius: 3px; font: 600 12.5px/1 inherit; cursor: pointer; }
 .biv-c:hover { box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
 .biv-c.on { outline: 2px solid var(--color-text); outline-offset: 1px; }
