@@ -280,12 +280,12 @@
   "id": "cdla",
   "term": "CDLA",
   "expansion": "Community Data License Agreement",
-  "plain": "A family of licenses for sharing data. Much of Overture's places data is under the permissive 2.0 version, which allows reuse and sharing. Check the license text for its conditions.",
-  "plain_es": "Familia de licencias para compartir datos. Gran parte de los datos de lugares de Overture está bajo la versión permisiva 2.0, que permite reusar y redistribuir; las condiciones están en el texto de la licencia.",
+  "plain": "A family of licenses for sharing data. Much of Overture's places data is under the permissive 2.0 version: anyone may use, change and share the data, as long as the text of the license goes with the data they share. It sets no conditions on the results of an analysis.",
+  "plain_es": "Familia de licencias para compartir datos. Gran parte de los datos de lugares de Overture está bajo la versión permisiva 2.0: cualquiera puede usar, modificar y compartir los datos, siempre que el texto de la licencia acompañe a los datos que comparte. No pone condiciones a los resultados de un análisis.",
   "source": {
    "name": "Community Data License Agreement, Permissive 2.0",
    "url": "https://cdla.dev/permissive-2-0/",
-   "checked": "2026-10-19"
+   "checked": "2026-12-11"
   },
   "match": {
    "en": [
@@ -16006,6 +16006,32 @@
    ]
   },
   "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "apache-2-0",
+  "term": "Apache 2.0",
+  "term_es": "Apache 2.0",
+  "expansion": "Apache License, Version 2.0",
+  "plain": "An open license written for software and also used for data, such as Foursquare's places in Overture. Anyone may use, change and share the work, also commercially, as long as they pass on a copy of the license, keep the notices of its author and say what they changed.",
+  "plain_es": "Licencia abierta escrita para programas y usada también para datos, como los lugares de Foursquare en Overture. Cualquiera puede usar, modificar y compartir la obra, también con fines comerciales, siempre que entregue una copia de la licencia, conserve los avisos de su autor e indique lo que cambió.",
+  "source": {
+   "name": "Apache Software Foundation, Apache License, Version 2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "Apache 2.0",
+    "Apache License 2.0"
+   ],
+   "es": [
+    "Apache 2.0",
+    "Apache License 2.0"
+   ]
+  },
+  "case_sensitive": true,
   "highlight": true,
   "priority": 2
  },
