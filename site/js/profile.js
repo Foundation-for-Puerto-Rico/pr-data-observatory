@@ -48,10 +48,14 @@ function peersOf(i) {
 
 /** One row of a dataset for place i, or null when the place has no value and the dataset gives no meaning to an empty place. */
 function rowOf(v, i) {
-  const X = E(), raw = X.values(v.key, {}); if (!raw) return null;
-  const L0 = { key: v.key, norm: 'value' }, val = raw.values[i], miss = val == null ? X.missing(L0, i) : null;
+  const X = E(), L0 = { key: v.key, norm: 'value' }; let raw = X.values(v.key, {}); if (!raw) return null;
+  const miss = raw.values[i] == null ? X.missing(L0, i) : null;
+  if (raw.values[i] == null && !miss && !v.static) {   // nothing in the dataset's latest year (a municipio that did not report it): the latest year this place has a value, and the row says that year
+    for (const y of v.ys.filter(y => y < raw.year).reverse()) { const a = X.values(v.key, { year: y }); if (a && a.year === y && a.values[i] != null) { raw = a; break; } }
+  }
+  const val = raw.values[i];
   if (val == null && !miss) return null;
-  const n = Core.normalize.defaultNorm(v, 'fill'), L = { key: v.key, norm: n }, cmp = n === 'value' ? raw : X.values(v.key, { norm: n });
+  const n = Core.normalize.defaultNorm(v, 'fill'), L = { key: v.key, norm: n }, cmp = n === 'value' ? raw : X.values(v.key, { norm: n, year: raw.year });
   const moe = X.moe(L0, raw.year), rk = cmp ? Core.stats.rank(cmp.values, i, pr()) : null;
   const trend = v.static ? null : v.ys.slice(-15).map(y => { const a = X.calc(L, y); return a ? [y, a[i]] : [y, null]; }).filter(p => p[1] != null);
   const dom = P.parent.get(P.domainOf.get(X.dictId(v.key))) || 'other';

@@ -93,7 +93,8 @@ The result is a dataset of the engine (`user_composite`, a snapshot of the year 
   - the rank among the municipios with a value (1 is the highest, `Core.stats.rank`);
   - Puerto Rico's value on the same measure;
   - an SVG trend line of up to 15 years.
-- Datasets with no value for the place are left out, and the page counts them. The exception is a dataset that gives an empty place a meaning (a shortage area): it shows that meaning instead.
+- When a place has no value in a dataset's latest year (a municipio that did not report that year), the row shows the latest year the place does have, with that year on the row; its rank and Puerto Rico's value are of that same year.
+- Datasets with no value for the place in any year are left out, and the page counts them. The exception is a dataset that gives an empty place a meaning (a shortage area): it shows that meaning instead.
 
 **Peers:** the five municipios nearest on the logarithms of population and of residents per km², each put on z-scores across the 78 (`Core.stats.peers`). The page states this method next to the list. A small map marks the place and its peers.
 
