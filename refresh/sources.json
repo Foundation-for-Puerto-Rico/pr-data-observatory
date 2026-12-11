@@ -93,6 +93,19 @@
    "runs": [],
    "where": "local"
   },
+  "places": {
+   "how": "python places_refresh.py --download (downloads the newest Overture places, about 130 MB, and rebuilds only the place files; the flood zones and the land-use plan are read from cache/, about 1.3 GB, downloaded when missing). Then python places_privacy.py --check and python places_refresh.py --check, node tests/browser/golden_places.js (the place counts in the golden file of the map engine), python learn.py, the page of the Tourism supply area, i18n.py, dictionary.py, catalog.py and registry.py, and the tests (docs/overture-licences.md lists the steps). A person reads the new places against docs/places-privacy.md and Overture's attribution page against docs/overture-licences.md before publishing.",
+   "runs": [],
+   "files": [
+    "places.json",
+    "place_access.json",
+    "municipalities.json",
+    "barrios.geojson",
+    "meta.json"
+   ],
+   "where": "local",
+   "why": "New listings can be private homes or sensitive sites, which the patterns of places_privacy.py do not always catch, and a new contributor can bring another licence. Both are read by a person."
+  },
   "exposure": {
    "how": "python exposure.py --refresh",
    "runs": [],
@@ -752,9 +765,9 @@
    },
    "every_days": 7,
    "hot_months": [],
-   "unit": "build",
+   "unit": "places",
    "review": "human",
-   "note": "A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh)."
+   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh)."
   },
   {
    "id": "fema_nfhl",

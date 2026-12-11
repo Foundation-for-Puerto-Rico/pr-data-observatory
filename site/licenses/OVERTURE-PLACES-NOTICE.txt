@@ -1,0 +1,122 @@
+Places from the Overture Maps Foundation in the PR Data Observatory
+Licences, credits and how to reuse the data
+
+WHAT THIS NOTICE COVERS
+
+The PR Data Observatory (Foundation for Puerto Rico) publishes a list of
+tourism places of Puerto Rico in two files: data/places.json and
+data/tourism_places.json. The records come from the Places theme of the
+Overture Maps Foundation (overturemaps.org), release 2026-11-18.0,
+downloaded on 2026-12-11.
+
+WHO THE RECORDS COME FROM, AND UNDER WHICH LICENCE
+
+Overture joins records from several contributors. Each record keeps its own
+licence. Of the 34,668 listings published:
+
+  Meta                  34,099  Community Data License Agreement - Permissive - Version 2.0
+  Microsoft                239  Community Data License Agreement - Permissive - Version 2.0
+  Foursquare               220  Apache License, Version 2.0
+  AllThePlaces             100  CC0 1.0 Universal (public domain dedication)
+  Uberall                    6  Community Data License Agreement - Permissive - Version 2.0
+  OpenTravel Alliance        4  Community Data License Agreement - Permissive - Version 2.0
+
+In data/places.json the field "source" names the contributor of each record.
+The full texts are in this folder: CDLA-Permissive-2.0.txt, Apache-2.0.txt and
+CC0-1.0.txt. Foursquare's notice is in FOURSQUARE-NOTICE.txt.
+
+WHAT FOUNDATION FOR PUERTO RICO CHANGED
+
+- It kept only the records inside a box around Puerto Rico that fit its four
+  tourism categories, and folded duplicate listings into one.
+- It gave each record a category and a type, and added the municipio, the
+  barrio, the flood zone, the protected area, the land-use class and the
+  distance to public transit of its point.
+- It removed websites, telephone numbers, e-mail addresses and social-media
+  links, and kept only whether a record had one.
+- It removed the name and the location of private homes, holiday rentals and
+  sensitive sites.
+
+IF YOU COPY OR SHARE THE LIST OF PLACES
+
+1. Give credit: "Overture Maps Foundation, overturemaps.org", with the release
+   or the date, and "PR Data Observatory, Foundation for Puerto Rico". For
+   Foursquare records, keep "(c) Foursquare Labs, Inc." and its notice.
+2. Pass on this folder with the data, or a link to it: the three licence
+   texts and Foursquare's notice.
+3. Say what you changed.
+
+The data come as they are, with no warranty of any kind.
+
+IF YOU USE ONLY COUNTS, CHARTS OR MAPS MADE FROM THE LIST
+
+The CDLA-Permissive-2.0 sets no conditions on the results of an analysis
+(its section 3). Please still credit the PR Data Observatory and the Overture
+Maps Foundation.
+
+This notice is a summary in plain language. It is not legal advice. The
+licence texts govern.
+
+======================================================================
+
+Lugares de Overture Maps Foundation en el Observatorio de Datos de PR
+Licencias, créditos y cómo reutilizar los datos
+
+QUÉ CUBRE ESTE AVISO
+
+El Observatorio de Datos de PR (Foundation for Puerto Rico) publica una lista
+de lugares turísticos de Puerto Rico en dos archivos: data/places.json y
+data/tourism_places.json. Los registros vienen del tema Places de Overture
+Maps Foundation (overturemaps.org), versión 2026-11-18.0, descargada el
+2026-12-11.
+
+DE QUIÉN VIENEN LOS REGISTROS Y BAJO QUÉ LICENCIA
+
+Overture une registros de varios contribuyentes. Cada registro conserva su
+propia licencia. De los 34,668 listados publicados:
+
+  Meta                  34,099  Community Data License Agreement - Permissive - Version 2.0
+  Microsoft                239  Community Data License Agreement - Permissive - Version 2.0
+  Foursquare               220  Apache License, Version 2.0
+  AllThePlaces             100  CC0 1.0 Universal (dedicación al dominio público)
+  Uberall                    6  Community Data License Agreement - Permissive - Version 2.0
+  OpenTravel Alliance        4  Community Data License Agreement - Permissive - Version 2.0
+
+En data/places.json, el campo "source" nombra al contribuyente de cada
+registro. Los textos completos están en esta carpeta, en inglés, su idioma
+oficial: CDLA-Permissive-2.0.txt, Apache-2.0.txt y CC0-1.0.txt. El aviso de
+Foursquare está en FOURSQUARE-NOTICE.txt.
+
+QUÉ CAMBIÓ FOUNDATION FOR PUERTO RICO
+
+- Conservó solo los registros dentro de un recuadro alrededor de Puerto Rico
+  que caen en sus cuatro categorías turísticas, y unió los listados
+  duplicados en uno.
+- Dio a cada registro una categoría y un tipo, y añadió el municipio, el
+  barrio, la zona de inundación, el área protegida, la clase de uso de suelo
+  y la distancia al transporte público de su punto.
+- Quitó sitios web, números de teléfono, correos electrónicos y enlaces a
+  redes sociales, y conservó solo si el registro tenía alguno.
+- Quitó el nombre y la ubicación de hogares privados, alquileres vacacionales
+  y lugares sensibles.
+
+SI USTED COPIA O COMPARTE LA LISTA DE LUGARES
+
+1. Dé crédito: "Overture Maps Foundation, overturemaps.org", con la versión o
+   la fecha, y "Observatorio de Datos de PR, Foundation for Puerto Rico". En
+   los registros de Foursquare, conserve "(c) Foursquare Labs, Inc." y su
+   aviso.
+2. Entregue esta carpeta junto con los datos, o un enlace a ella: los tres
+   textos de licencia y el aviso de Foursquare.
+3. Indique qué cambió.
+
+Los datos se ofrecen tal como están, sin garantía de ningún tipo.
+
+SI USTED USA SOLO CONTEOS, GRÁFICAS O MAPAS HECHOS CON LA LISTA
+
+La CDLA-Permissive-2.0 no pone condiciones a los resultados de un análisis
+(su sección 3). Aun así, dé crédito al Observatorio de Datos de PR y a
+Overture Maps Foundation.
+
+Este aviso es un resumen en lenguaje sencillo. No es asesoría legal. Rigen
+los textos de las licencias.
