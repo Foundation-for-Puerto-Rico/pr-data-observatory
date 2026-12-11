@@ -303,10 +303,19 @@ function ecRenderLayers() {
 }
 const ecOn = (key, mode) => EC.layers.some(l => l.key === key && l.mode === mode);
 // ── Side by side (decision 132, step 4): the datasets on the map as maps of the same area, one beside the other, in js/sidebyside.js (loaded on first use) ──
-function ecSideLegend() {   // the legend's switch, and which shaded datasets the map leaves to it
-  const aside = ecAside();
+function ecSideLegend() {   // the legend's switch, which shaded datasets the map leaves to it, and the relation of the two it shades (decision 132, steps 4 and 6)
+  const aside = ecAside(), two = ecFills().length >= 2, many = ecVisible().length >= 2;
   return (aside.length ? `<div class="el-note el-aside" role="note">${esc(T('Also shaded, not on this map: {list}. A map shades two datasets together.', { list: aside.map(l => T(EC.V[l.key].label)).join('; ') }))}</div>` : '')
-    + (ecVisible().length >= 2 ? `<button type="button" class="linklike el-sbs" data-ecside>${esc(EC.side ? T('Back to the map') : T('See them side by side'))}</button>` : '');
+    + (many ? `<div class="el-acts"><button type="button" class="linklike el-sbs" data-ecside>${esc(EC.side ? T('Back to the map') : T('See them side by side'))}</button>`
+      + (two ? `<button type="button" class="linklike el-rel" data-ecrel>${esc(T('See the relation (scatter plot)'))}</button>` : '') + `</div>` : '');
+}
+// "See the relation" (decision 132, step 6): the workbench's Scatter view of the two datasets the map shades together, the first across and the second up, as the
+// arrows of the two-dataset legend place them (→ and ↑). A click on a dot selects its municipio on the map (workbench.js).
+function ecRelation() {
+  const f = ecFills(); if (f.length < 2) return;
+  if (EC.side) ecSideClose();
+  EC.sc = Object.assign(EC.sc || { log: false, size: false }, { x: f[0].id, y: f[1].id });
+  ecBenchOpen('scatter');
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
@@ -708,6 +717,7 @@ function econInit() {
   map.on('click', e => { if (!ecClaims()) return; if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return; if (typeof focusOut === 'function' && focusOut(e.latlng)) return;   /* outside the municipality in focus nothing answers (docs/municipality-focus.md) */ const f = featuresAt(S.muniFc, e.latlng, () => true, 1)[0]; if (f) ecSelect(EC.NM.indexOf(f.properties.municipality), e.latlng, false); });
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
     if (e.target.closest('#econLegend [data-ecside]')) ecSideToggle();   // the legend's "See them side by side" (a card's is handled by #ecLayers)
+    if (e.target.closest('#econLegend [data-ecrel]')) ecRelation();   // and its "See the relation"
     const sp = e.target.closest('[data-ecstep]'); if (sp) { const v = sp.dataset.ecstep; v === 'start' ? ecStepStart() : v === 'end' ? ecStepEnd() : ecStepGo(EC.step ? EC.step.at + (v === 'next' ? 1 : -1) : 1); const k = $(`#econLegend [data-ecstep="${v}"]`) || $('#econLegend [data-ecstep]'); if (k) k.focus(); }
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };

@@ -31,6 +31,10 @@ Each map has a **Condition** menu. When at least one map has a condition, one mo
 - **The link** keeps the conditions: `sw=` with one code per map, in their order (`hi`, `lo`, `gt`, `lt`, or `-` for none), for example `sw=hi.-.lt`.
 - **With no condition**, a line says how to start, and nothing else changes.
 
+## See the relation (decision 132, step 6)
+
+With two datasets shaded together, the map legend offers **"See the relation (scatter plot)"** beside "See them side by side". It opens the workbench's Scatter view of those two datasets (`economy.js` `ecRelation`): the first across and the second up, as the arrows of the two-dataset legend place them (→ and ↑). A click on a dot already selects its municipality on the map (`workbench.js`) [20, 21]. If side by side is open, it closes first.
+
 ## On a phone
 
 One map at a time (below 640 px wide), with a tab for each dataset. The arrow keys, Home and End move between tabs.
@@ -49,11 +53,13 @@ Before this step, a third shaded dataset was refused ("A map can shade two datas
 
 ## Sources
 
-The plan, `VIEWPR/MULTI_DATASET_MAP_PLAN_2026-12-10.md` (steps 4 and 5), gives the reasons: beyond two datasets, put the maps side by side or filter, rather than stack more marks [11]; readers without training in maps prefer one dataset per map [8]; small multiples stay for many maps and for years; and for many datasets, a map of the places where every condition holds [13]. The numbers are those of the plan's list of sources.
+The plan, `VIEWPR/MULTI_DATASET_MAP_PLAN_2026-12-10.md` (steps 4 and 5), gives the reasons: beyond two datasets, put the maps side by side or filter, rather than stack more marks [11]; readers without training in maps prefer one dataset per map [8]; small multiples stay for many maps and for years; and for many datasets, a map of the places where every condition holds [13]; a scatter plot linked to the map shows how strongly two datasets are related [20, 21]. The numbers are those of the plan's list of sources.
 
 - [8] Korycka-Skorupa, J. (2025). *Abstracts of the ICA* 10:151. https://doi.org/10.5194/ica-abs-10-151-2025
 - [11] Gleicher, M. et al. (2011). Visual comparison for information visualization. *Information Visualization* 10(4). https://doi.org/10.1177/1473871611416549
 - [13] PolicyMap. Making a Multi-Layer Map. https://policymap.helpdocs.io/multi-layer-map/making-a-multi-map
+- [20] Anselin, L., Syabri, I. and Kho, Y. (2006). GeoDa. *Geographical Analysis* 38(1).
+- [21] Monmonier, M. (1989). Geographic brushing. *Geographical Analysis* 21. https://doi.org/10.1111/j.1538-4632.1989.tb00879.x
 
 ## Tests
 
