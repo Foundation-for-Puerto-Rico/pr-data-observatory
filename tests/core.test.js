@@ -321,7 +321,7 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(!/tercile/i.test(html), 'no jargon in the legend');
   assert.ok(html.includes('High in both') && html.includes('Low in both'), 'the corners in words');
   assert.ok(html.includes('High in unemployment rate, low in poverty'), 'a name inside a sentence: no closing remark in parentheses, a small first letter, or the short name of a long one');
-  assert.ok(html.includes('<b>high</b><br>above ') && html.includes('<b>low</b><br>up to '), 'the low and high marks give their limits');
+  assert.ok(html.includes('>high<br>above ') && html.includes('>low<br>up to '), 'the low and high marks give their limits');
   assert.ok(A.fixed && html.includes('The limits come from all years together'), 'classes held across years: the groups are not said to be thirds');
   A.fixed = B.fixed = false; ev = X.evaluate([A, B]);
   assert.ok(stackLegend.blocks(X, [A, B], ev, false).join('').includes('about the same number of municipalities'), 'classes of the year shown: about a third in each group');
@@ -334,6 +334,26 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(chosen.includes('data-ecbiv="">Show all</button>'), 'and a way back to all');
   assert.ok(popup.hover(X, [A, B], ev, pick).includes(`<div class="eh-biv"><span class="sw" style="background:${palettes.BIVARIATE[r][c]}"></span>${stackLegend.bivWords(X, A, B, r, c)}</div>`), 'the hover card gives the color group in words');
   assert.ok(!popup.hover(X, [A], ev, pick).includes('eh-biv'), 'one shaded layer: no group');
+});
+test('legend: two datasets together give each dataset an axis bar in its colors, its name in a chip of that color, and a swap (decision 133, step 2)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); A.id = 1; B.id = 2;
+  const ev = X.evaluate([A, B]), html = stackLegend.blocks(X, [A, B], ev, false).join(''), BIV = palettes.BIVARIATE;
+  const bar = (cls) => (html.match(new RegExp(`<i class="biv-bar ${cls}" aria-hidden="true" style="background:linear-gradient\\(to (\\w+),(#\\w+) 0 33.34%,(#\\w+) 0 66.67%,(#\\w+) 0\\)">`)) || []).slice(1);
+  assert.deepStrictEqual(bar('biv-bb'), ['top', BIV[0][0], BIV[1][0], BIV[2][0]], 'the dataset read upward: a bar of its three colors alone, the grid\'s first column, from low to high');
+  assert.deepStrictEqual(bar('biv-ba'), ['right', ...BIV[0]], 'the dataset read to the right: the grid\'s bottom row');
+  const chip = (cls) => (html.match(new RegExp(`<div class="biv-n ${cls}"><span class="biv-chip"><span class="sw" style="background:(#\\w+)"></span>([^<]+)</span>`)) || []).slice(1);
+  assert.deepStrictEqual(chip('biv-nb'), [BIV[2][0], X.title(B, ev[2].y)], 'its name in a chip with the full color of its bar');
+  assert.deepStrictEqual(chip('biv-na'), [BIV[0][2], X.title(A, ev[1].y)], 'and the other\'s in its own');
+  assert.ok(!/[↑→]/.test(html), 'no arrows made of letters');
+  assert.ok(/data-r="2" title="above [^"]+">high<br>above /.test(html) && /data-c="0" title="[^"]+">low<br>/.test(html), 'each mark says its row or column, which the stylesheet lights');
+  assert.ok(html.includes('<span class="biv-wb">unemployment rate</span>') && html.includes('<span class="biv-wa">poverty</span>'), 'the key underlines each name in its axis color');
+  const nm = (L) => X.V[L.key].label.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  assert.ok(html.includes(`data-ecbivswap title="Swap: ${nm(B)} across, ${nm(A)} up"`), 'a swap, which says what it will do');
+  const cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]), swapped = stackLegend.bivCells(X, B, A, ev[2], ev[1]);
+  assert.ok(cells.every((x, i) => (x === null) === (swapped[i] === null) && (!x || (x[0] === swapped[i][1] && x[1] === swapped[i][0]))), 'swapped, each place moves to the mirrored color, so economy.js keeps a chosen color by reversing it');
+  const C = X.makeLayer('qcew_jobs', 'symbol', {}, [A, B]); C.id = 3;
+  const three = stackLegend.blocks(X, [A, B, C], X.evaluate([A, B, C]), false);
+  assert.ok(three[0].startsWith('<div class="el-block biv-block"><div class="el-ch">Color</div>'), 'with circles too, the grid still opens with the mark it explains');
 });
 test('legend: two datasets together are always cut in thirds, whatever their own classes; a lowest value shared by many is said (decision 132, step 1)', () => {
   const X = realEngine(); adapters.seriesFile(X, readData('agriculture_series.json'));
@@ -349,7 +369,7 @@ test('legend: two datasets together are always cut in thirds, whatever their own
   if (classify.single(ba, 0)) {
     assert.strictEqual(col(0), zeros, 'a lowest value held by a third or more: the low group holds all of them, no more');
     assert.ok(html.includes(`: ${zeros} municipalities have the lowest value, ${X.fmt(A, ba.edges[0], true)}, so its low group holds all of them.`), 'and the legend says so');
-    assert.ok(html.includes(`<b>low</b><br>${X.fmt(A, ba.edges[0], true)}</span>`), 'the low mark names that value, not "up to" it');
+    assert.ok(html.includes(`>low<br>${X.fmt(A, ba.edges[0], true)}</span>`), 'the low mark names that value, not "up to" it');
   }
   assert.ok(html.includes('about the same number of municipalities') && !/natural breaks/.test(html), 'the note says thirds, not natural breaks');
   const cols = X.fillColors([A, B], ev);
