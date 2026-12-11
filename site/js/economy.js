@@ -310,7 +310,7 @@ function ecSideLegend() {   // the legend's switch, and which shaded datasets th
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
-  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=1'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=2'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
 }
 function ecSideOpen() {
   if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }
@@ -685,7 +685,7 @@ function econBoot() {
     if (h.ix && Core.composite) ecIxApply(Core.composite.decode(safeDecode(h.ix), k => k !== IX && !!EC.V[k]), false);   // the composite first: the layers of the link may shade it
     if (h.e) { ecRestore(safeDecode(h.e), h.ey, h.eb); $('#ecBase').value = String(EC.base); if (EC.year != null) { $('#ecYear').value = String(EC.year); $('#ecRange').value = EC.year; } }
     ecRender();
-    if (h.sv === '1') ecSideOpen();   // a link copied while side by side was open
+    if (h.sv === '1') { EC.sideSwLink = h.sw || null; ecSideOpen(); }   // a link copied while side by side was open, with its conditions (sw=, decision 132, step 5)
     if (/^(inspect|table|scatter|trend|composite)$/.test(h.wb || '')) ecBenchOpen(h.wb);   // a link from the 3D view's chat opens that workbench view
     else if (h.wc) ecApi.compose(safeDecode(h.wc).split(','));   // or the composite builder with those inputs (ecApi.compose keeps the known datasets)
     return true;
@@ -715,7 +715,7 @@ function econInit() {
   $('#econLegend').addEventListener('click', e => { ecClick(e); e.stopPropagation(); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)
   const fromLink = !(window.ECON && window.ECON.shell) || !!window.ECON.fromLink;   // loaded for the link the page opened with, not later by another tab's need
   EC.pending = window.ECON && window.ECON.shell && window.ECON.opened ? window.ECON.opened : parseHash();   // the address the page opened with (js/econ_shell.js read it before the map rewrote it)
-  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : ''].filter(Boolean) };
+  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : ''].filter(Boolean) };
   if (fromLink && (EC.pending.e || EC.pending.ix || EC.pending.sc || EC.pending.wb || EC.pending.wc)) { showTab('economy', { open: false }); }
   else if (typeof SHADE_DS !== 'undefined' && Core.viewstate.has(SHADE_DS, EC.pending.s)) {   // an old link of the retired shading menu (app.js SHADE_DS, decision 81 (d)): its dataset, shaded
     const [key, norm = 'value'] = SHADE_DS[EC.pending.s];

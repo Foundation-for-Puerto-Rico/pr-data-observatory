@@ -17,6 +17,7 @@ Before this change, the 2D→3D link carried only the camera's center and zoom (
 | Economy year | the year bar | the columns' Year menu (`#engY`) | `ey=` | both ways |
 | Dollars' base year, composite, scenario | yes | none | `eb=`, `ix=`, `sc=` | 2D only; kept by 3D |
 | The datasets side by side (decision 132, step 4) | yes | none | `sv=1` | 2D only; kept by 3D; taken out when it closes |
+| Their conditions (step 5) | yes | none | `sw=` (one code per map: `hi`, `lo`, `gt`, `lt`, `-`) | 2D only; kept by 3D; written while side by side is open |
 | Places view | pins or hexagons | none (points or heat map, not in the address) | `pv=` | 2D only; kept by 3D |
 | Route plan | yes | yes | `r=` | both ways (unchanged) |
 | Sea level rise | feet, 1 to 10 | NOAA year and scenario | `slr=` | 2D only; kept by 3D. The 3D view's year and scenario are not in the address: they do not convert to one height |
