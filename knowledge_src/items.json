@@ -200,6 +200,13 @@
       "kind": "analysis", "domains": ["economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "The inventory of tourism places of Puerto Rico: attractions, places to eat and drink, accommodations and visitor services listed in Overture Maps, counted by type, by municipio and by tourism region, with the Tourism Company's endorsed lodging and its rooms beside them. Counts of listings, with no name or location of a place.", "es": "El inventario de lugares turísticos de Puerto Rico: atracciones, lugares para comer y beber, alojamientos y servicios para visitantes que aparecen en Overture Maps, contados por tipo, por municipio y por región turística, junto a las hospederías endosadas por la Compañía de Turismo y sus habitaciones. Conteos de listados, sin nombre ni ubicación de ningún lugar." },
       "datasets": ["tourism_supply", "places"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
+    },
+    {
+      "id": "fedcivil", "label": { "en": "Federal civil cases", "es": "Casos civiles federales" }, "icon": "gavel", "page": "federal-civil-cases.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Federal civil cases filed in Puerto Rico", "es": "Casos civiles federales presentados en Puerto Rico" },
+      "kind": "analysis", "domains": ["communities", "public-money"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The civil cases filed each year since 1988 in the U.S. District Court for the District of Puerto Rico, by type of case and by the basis on which the federal court hears them, counted from the Federal Judicial Center's database. Counts for Puerto Rico as a whole, with no names; a case filed is a claim made, not a claim proved.", "es": "Los casos civiles presentados cada año desde 1988 en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, por tipo de caso y por la base sobre la cual el tribunal federal los atiende, contados de la base de datos del Federal Judicial Center. Conteos para todo Puerto Rico, sin nombres; un caso presentado es una reclamación hecha, no una reclamación probada." },
+      "datasets": ["federal_civil"], "related": [], "reviewer": ["compliance"]
     }
   ]
 }

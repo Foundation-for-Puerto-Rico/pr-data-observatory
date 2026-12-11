@@ -1,7 +1,7 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164059682,
+ "total_bytes": 164070464,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 237,
-  "bytes": 164059682,
-  "records": 9058321,
-  "fields": 2971,
-  "values": 13563046,
+  "files": 238,
+  "bytes": 164070464,
+  "records": 9058359,
+  "fields": 2992,
+  "values": 13563844,
   "items": 1283,
   "vertices": 4520083,
-  "counted_files": 196,
+  "counted_files": 197,
   "documenting_items": 962,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-11"
@@ -512,11 +512,11 @@
   },
   {
    "date": "2026-12-11",
-   "files": 237,
-   "bytes": 164059682,
-   "records": 9058321,
-   "fields": 2971,
-   "values": 13563046,
+   "files": 238,
+   "bytes": 164070464,
+   "records": 9058359,
+   "fields": 2992,
+   "values": 13563844,
    "items": 1283
   }
  ],
@@ -1516,8 +1516,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35206,
-   "gzip_bytes": 10505,
+   "bytes": 35357,
+   "gzip_bytes": 10553,
    "loaded_by": [
     {
      "route": "map",
@@ -1552,7 +1552,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-11",
-   "versions": 421,
+   "versions": 422,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2566,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6262968,
-   "gzip_bytes": 1360067,
+   "bytes": 6265941,
+   "gzip_bytes": 1360817,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2586,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 306,
+   "versions": 307,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3176,8 +3176,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 728949,
-   "gzip_bytes": 218480,
+   "bytes": 728999,
+   "gzip_bytes": 218513,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3195,7 +3195,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 140,
+   "versions": 141,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3234,8 +3234,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2165709,
-   "gzip_bytes": 486717,
+   "bytes": 2167314,
+   "gzip_bytes": 487203,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3259,7 +3259,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 232,
+   "versions": 233,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3269,8 +3269,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 458501,
-   "gzip_bytes": 128417,
+   "bytes": 459603,
+   "gzip_bytes": 128795,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3293,7 +3293,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-11",
-   "versions": 113,
+   "versions": 114,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3304,7 +3304,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 84,
-   "gzip_bytes": 93,
+   "gzip_bytes": 94,
    "loaded_by": [],
    "title_es": "Diccionario de datos: cifras para la pestaña Info",
    "domains": [
@@ -3322,7 +3322,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 162,
+   "versions": 163,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3332,7 +3332,7 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1450522,
+   "bytes": 1450519,
    "gzip_bytes": 382387,
    "loaded_by": [
     {
@@ -3356,7 +3356,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-11",
-   "versions": 75,
+   "versions": 76,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4247,6 +4247,45 @@
    }
   },
   {
+   "file": "federal_civil.json",
+   "title": "Federal civil cases filed in the U.S. District Court for the District of Puerto Rico, 1988 to 2025, by year, nature of suit and basis of jurisdiction (Federal Judicial Center)",
+   "bytes": 4740,
+   "gzip_bytes": 2361,
+   "loaded_by": [],
+   "title_es": "Casos civiles federales presentados en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, de 1988 a 2025, por año, naturaleza del pleito y base de jurisdicción (Federal Judicial Center)",
+   "domains": [
+    "communities",
+    "public-money"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "island",
+   "time": "period",
+   "built": "2026-12-11",
+   "kind": "data",
+   "records": 38,
+   "fields": 21,
+   "values": 798,
+   "vertices": null,
+   "first_published": "2026-12-11",
+   "last_updated": "2026-12-11",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "open",
+    "flags": [],
+    "open": [
+     {
+      "type": "compliance",
+      "summary": {
+       "en": "Counts of federal civil cases filed in Puerto Rico by year; review open.",
+       "es": "Conteos de casos civiles federales presentados en Puerto Rico por año; revisión abierta."
+      }
+     }
+    ]
+   }
+  },
+  {
    "file": "ferry_routes.geojson",
    "title": "Ferry crossings with passengers, vehicles and trips (BTS National Census of Ferry Operators 2024), lines",
    "bytes": 1868,
@@ -4957,6 +4996,10 @@
     },
     {
      "route": "ssi",
+     "when": "later"
+    },
+    {
+     "route": "fedcivil",
      "when": "later"
     },
     {
@@ -9991,8 +10034,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 234034,
-   "gzip_bytes": 68297,
+   "bytes": 234198,
+   "gzip_bytes": 68348,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -10009,8 +10052,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-10",
-   "versions": 85,
+   "last_updated": "2026-12-11",
+   "versions": 86,
    "documented_by": 3,
    "review": {
     "status": "none",
