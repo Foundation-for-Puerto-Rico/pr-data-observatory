@@ -305,7 +305,7 @@ class PublishedCatalog(unittest.TestCase):
         whole catalog 100-200 KB; since the index left it, the first read has a budget of its own, so that growing past it is a decision (docs/performance.md)."""
         raw = (DATA / "catalog.json").read_bytes()
         self.assertNotIn(b'"index"', raw, "the index of the dictionary is read on first use, from catalog_index.json")
-        self.assertLessEqual(len(raw), 34 * 1024)   # 32 KB until 2026-12-02, when the 15-minute reach page and its file took it to 32.1 KB
+        self.assertLessEqual(len(raw), 36 * 1024)   # 32 KB until 2026-12-02, when the 15-minute reach page and its file took it to 32.1 KB; 34 KB until 2026-12-10, when tourism supply (#155) and critical habitat (#154) took it to 34,968 bytes
         self.assertLessEqual(len(gzip.compress(raw, 6)), 10.5 * 1024)   # 10 KB until 2026-12-09, when the legislative districts file (decision 127) took it to 10.0 KB
 
     def test_the_files_read_on_first_use_stay_inside_their_budget(self):

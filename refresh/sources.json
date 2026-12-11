@@ -560,7 +560,8 @@
    "files": [
     "visitor_economy.json",
     "visitor_air.json",
-    "visitor_lodging.json"
+    "visitor_lodging.json",
+    "tourism_supply.json"
    ],
    "where": "ci",
    "ignore": [
@@ -634,13 +635,14 @@
    "why": "The legislators' names, e-mail and telephone change when a seat changes; a person reads the differences the build lists before they are published."
   },
   "birds": {
-   "how": "python birds.py --refresh (GBIF facets and the ECOS list, keyless; about 800 requests, a few minutes, GBIF slows a burst with 429s that the script retries)",
+   "how": "python birds.py --refresh (GBIF facets and the ECOS list, keyless; about 800 requests, a few minutes, GBIF slows a burst with 429s that the script retries), then python birds_hex.py --refresh (every eBird record of the five years, about 3,400 pages of 300, about 30 minutes)",
    "runs": [],
    "files": [
-    "birds.json"
+    "birds.json",
+    "birds_hex.geojson"
    ],
    "where": "local",
-   "why": "A new eBird edition reaches GBIF once a year; a person reads the new figures and the privacy check (birds.py --check) before they are published."
+   "why": "A new eBird edition reaches GBIF once a year; a person reads the new figures and the privacy checks (birds.py --check, birds_hex.py --check) before they are published."
   },
   "critical_habitat": {
    "how": "python critical_habitat.py --refresh",

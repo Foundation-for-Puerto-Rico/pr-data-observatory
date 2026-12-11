@@ -36,7 +36,7 @@ REQUIRED = ["id", "name", "domain", "domains", "group", "kind", "plain", "defini
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
 FILEREF_RE = re.compile(r"^[A-Za-z0-9_.\-/]+:(\*|\S.*)$")
 FILE_LEVEL = {"buildings_gap.pmtiles", "visitor_economy.json", "visitor_regions.json", "visitor_air.json", "visitor_lodging.json", "operators.json", "trips.json", "trips_sa.json", "trips_su.json", "population_blocks.json", "gazetteer.json", "roads.bin",
-              "housing.json", "meta.json", "registry.json", "wanted.json", "catalog.json", "catalog_index.json", "catalog_domains.json", "facility_hazards.json", "catalog_es.json", "catalog_views.json", "geo/crosswalk.json", "transit_supply.json", "population_age.json", "women_labor.json", "nightlights_monthly.json", "inflation.json", "health_conditions.json", "air_travel.json", "air_routes.json", "air_airports.json", "birds.json", "cancer_types.json"}   # documented as whole files (file:*), or field by field if an author prefers
+              "housing.json", "meta.json", "registry.json", "wanted.json", "catalog.json", "catalog_index.json", "catalog_domains.json", "facility_hazards.json", "catalog_es.json", "catalog_views.json", "geo/crosswalk.json", "transit_supply.json", "population_age.json", "women_labor.json", "nightlights_monthly.json", "inflation.json", "health_conditions.json", "air_travel.json", "air_routes.json", "air_airports.json", "birds.json", "tourism_supply.json", "cancer_types.json"}   # documented as whole files (file:*), or field by field if an author prefers
 SKIP_FILES = {"dictionary.json", "dictionary_summary.json"}   # and the files of the dictionary page made from dictionary.json (is_page_file), and the highlighter's (GLOSSARY_FILES)
 
 # series variables that no author has covered yet get a domain from their catalog group (registry ids; see dictionary_src/domains.json)
@@ -936,7 +936,7 @@ def check_links():
                 continue
             page, _, rest = h.partition("#")
             page, _, query = page.partition("?")
-            if page not in ("index.html", "3d.html", "housing.html", "wcrp.html", "route-analysis.html", "gii.html", "women-labor.html", "public-money.html", "public-spending.html", "unused-funds.html", "money-cycle.html", "reservoirs.html", "health-conditions.html", "air-travel.html", "birds.html", "broadband.html", "opportunity-zones.html", "transit-links.html", "transit-reach.html", "reach-15.html", "knowledge.html", "learn.html", "dictionary.html", "about.html", "profile.html", "data-management.html", ""):
+            if page not in ("index.html", "3d.html", "housing.html", "wcrp.html", "route-analysis.html", "gii.html", "women-labor.html", "public-money.html", "public-spending.html", "unused-funds.html", "money-cycle.html", "reservoirs.html", "health-conditions.html", "air-travel.html", "birds.html", "tourism-supply.html", "broadband.html", "opportunity-zones.html", "transit-links.html", "transit-reach.html", "reach-15.html", "knowledge.html", "learn.html", "dictionary.html", "about.html", "profile.html", "data-management.html", ""):
                 no("unknown page")
                 continue
             if page == "data-management.html":   # the Data management page: a part of the page (#files, #growth, #withheld, #definitions)

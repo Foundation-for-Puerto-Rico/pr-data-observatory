@@ -531,49 +531,106 @@ function chLexicon() {
   CH_LEX_SIG = sig; CH_LEX = out;
   return out;
 }
-function chLexHits(w, askOnly = false) {   // the longest names whose words all appear in what is left of the question (each word used once); at most two datasets. askOnly: only the words of the dictionary entries (a rule already named a dataset)
+// the words between two items of a list: a comma or a connector, then an article and "de" ("café y plátanos", "las fincas de café y las de plátano", "coffee, banana and plantain farms")
+const CH_LIST_GAP = '\\s*(?:[,;&+/]\\s*(?:(?:y|e|and)\\s+)?|(?:y|e|and|o|or|u)\\s+)(?:(?:el|la|los|las|the)\\s+)?(?:(?:de|del|of)\\s+)?', CH_LISTED = new RegExp('^' + CH_LIST_GAP + '$');
+const chListed = (n, x, hits) => hits.some(h => h !== x && ((h.end <= x.pos && CH_LISTED.test(n.slice(h.end, x.pos))) || (x.end <= h.pos && CH_LISTED.test(n.slice(x.end, h.pos)))));   // x stands in a list beside one of the hits
+// one word of a phrase, singular or plural: "plátano" and "plátanos", "hospital" and "hospitales", "vehicle" and "vehicles" (the text holds only letters, digits and single spaces, chLexicon)
+const chWordRe = (x) => x.length > 5 && /[lrndz]es$/.test(x) ? x.slice(0, -2) + '(?:es|s|e)?' : x.length > 3 && /[^s]s$/.test(x) ? x.slice(0, -1) + '(?:s|es)?' : x + '(?:s|es)?';
+const chPhraseRe = (ws) => ws.map(chWordRe).join('[ -]+');   // the question (norm) can keep a hyphen ("non-PRASA")
+const chGroupOf = (k) => { const api = chApi(), m = api && api.meta(k); return (m && m.group) || ''; };
+function chLexHits(w, askOnly = false, near = null) {   // the longest names whose words all appear in what is left of the question (each word used once); at most two datasets. askOnly: only the words of the dictionary entries (a rule already named a dataset)
   const words = [], re = /[a-z0-9ñ]+/g; let m;
   while ((m = re.exec(w))) if (m[0].length > 2 && !STOP.has(m[0])) words.push({ s: m[0], pos: m.index, end: m.index + m[0].length, used: false });
   const hits = [];
   if (!words.length) return hits;
-  for (const L of chLexicon()) {
-    if ((askOnly && (!L.alias || L.stems.length < 2)) || hits.some(h => h.key === L.key)) continue;   // beside a rule's dataset only an "ask" phrase of two words or more ("students" alone is a group in "rent of students")
-    const take = [];
-    for (const s of L.stems) { const x = words.find(c => !c.used && !take.includes(c) && chSame(c.s, s)); if (!x) break; take.push(x); }
-    if (take.length !== L.stems.length) continue;
-    take.forEach(x => { x.used = true; });
-    hits.push({ key: L.key, pos: Math.min(...take.map(x => x.pos)), end: Math.max(...take.map(x => x.end)), words: take });
-    if (hits.length >= 2) break;
+  for (let again = true; again && hits.length < 2;) {   // again: an item listed after one found in this pass ("café, guineos y plátanos")
+    again = false;
+    for (const L of chLexicon()) {
+      if ((askOnly && (!L.alias || (L.stems.length < 2 && !near))) || hits.some(h => h.key === L.key)) continue;   // beside a rule's dataset only an "ask" phrase of two words or more ("students" alone is a group in "rent of students"), or of one word listed with a dataset (near)
+      const take = [];
+      for (const s of L.stems) { const x = words.find(c => !c.used && !take.includes(c) && chSame(c.s, s)); if (!x) break; take.push(x); }
+      if (take.length !== L.stems.length) continue;
+      if (askOnly && L.stems.length < 2) {   // "coffee farms and plantains", "café y plátanos": an item of a list of the same kind (a dataset of its group, or a word a rule took that names one: "café")
+        const grp = chGroupOf(L.key);
+        if (!grp || !chListed(near.n, take[0], [...near.hits, ...hits].filter(h => chKinds(near.n, h).includes(grp)))) continue;
+      }
+      take.forEach(x => { x.used = true; });
+      hits.push({ key: L.key, pos: Math.min(...take.map(x => x.pos)), end: Math.max(...take.map(x => x.end)), words: take });
+      again = !!near;
+      if (hits.length >= 2) break;
+    }
   }
   return hits;
 }
+/** The dataset whose "ask" phrase is this one word, other than the dataset not (the coffee farms for "café", which a rule reads as restaurants and bars). */
+const chAlias1 = (word, not) => chLexicon().find(L => L.alias && L.stems.length === 1 && L.key !== not && chSame(word, L.stems[0])) || null;
+/** The groups a hit may name: its dataset's, and, for one word a rule took, the group of that word's "ask" phrase ("café": restaurants and bars, or the coffee farms). */
+const chKinds = (n, h) => { const w = n.slice(h.pos, h.end), a = h.rule && /^[a-z0-9ñ]+$/.test(w) ? chAlias1(w, h.key) : null; return [chGroupOf(h.key), ...(a ? [chGroupOf(a.key)] : [])].filter(Boolean); };
 /** The "ask" phrases of two words or more that stand whole in the question ("bridges in poor condition", "distancia a un centro de salud"), before the rules: such a phrase is
-    the dataset's own name for it, so a rule must not take one of its words ("poor" is poverty elsewhere). Each word may be plural. Longest first; each phrase's text is blanked. */
+    the dataset's own name for it, so a rule must not take one of its words ("poor" is poverty elsewhere). Each word may be singular or plural. Longest first; each phrase's text is blanked. */
 function chAskPhrases(w) {
   const hits = [];
   for (const L of chLexicon()) {
     if (!L.alias || L.stems.length < 2 || hits.some(h => h.key === L.key)) continue;
-    const re = new RegExp('(?:^|[^a-z0-9ñ])(' + L.text.split(' ').map(x => x + '(?:s|es)?').join('[ -]+') + ')(?![a-z0-9ñ])');   // the text holds only letters, digits and single spaces (chLexicon); the question (norm) can keep a hyphen ("non-PRASA")
-    const m = re.exec(w); if (!m) continue;
+    const m = new RegExp('(?:^|[^a-z0-9ñ])(' + chPhraseRe(L.text.split(' ')) + ')(?![a-z0-9ñ])').exec(w); if (!m) continue;
     const pos = m.index + m[0].length - m[1].length, end = pos + m[1].length;
-    hits.push({ key: L.key, pos, end });
+    hits.push({ key: L.key, pos, end, text: L.text });
     w = w.slice(0, pos) + ' '.repeat(end - pos) + w.slice(end);
+  }
+  return { hits, w };
+}
+/** A list of one kind of thing names its head noun once: "fincas de café y plátanos", "las fincas de café y las de plátano", "Fincas que vendieron café y plátanos",
+    "coffee and plantain farms". After a name or an "ask" phrase found whole (a hit with its text), each item of the list takes the dataset whose name or "ask" phrase is
+    that head with the item: the head first (Spanish) or last (English). Only a dataset of the same group of the Economy tab (the same kind of thing), and only the rest of
+    its name whole after a word of the list. Each item's text is blanked, before the rules, so "café" is the coffee farms here, not the restaurants. */
+function chListHead(w, found) {
+  const hits = [], lex = chLexicon().filter(L => L.stems.length >= 2), free = (k) => !found.some(h => h.key === k) && !hits.some(h => h.key === k);
+  const headLen = (p, q, dir) => {   // the words p and q share at their start (dir 1) or their end (dir -1), with a word of each left over; 0 unless a real word is shared
+    const at = (a, i) => dir > 0 ? a[i] : a[a.length - 1 - i]; let k = 0;
+    while (k < p.length - 1 && k < q.length - 1 && at(p, k) === at(q, k)) k++;
+    return (dir > 0 ? p.slice(0, k) : p.slice(p.length - k)).some(x => x.length > 2 && !STOP.has(x)) ? k : 0;
+  };
+  for (const h of found) {
+    if (!h.text) continue;
+    const p = h.text.split(/[^a-z0-9ñ]+/).filter(Boolean), grp = chGroupOf(h.key);
+    if (!grp) continue;
+    for (const dir of [1, -1]) for (let at = dir > 0 ? h.end : h.pos, more = true; more;) {
+      more = false;
+      for (const Q of lex) {
+        if (!free(Q.key) || chGroupOf(Q.key) !== grp) continue;
+        const q = Q.text.split(' '), k = headLen(p, q, dir); if (!k) continue;
+        const tail = chPhraseRe(dir > 0 ? q.slice(k) : q.slice(0, q.length - k));
+        const m = dir > 0 ? new RegExp('^(' + CH_LIST_GAP + ')(' + tail + ')(?![a-z0-9ñ])').exec(w.slice(at)) : new RegExp('(?:^|[^a-z0-9ñ])(' + tail + ')(' + CH_LIST_GAP + ')$').exec(w.slice(0, at));
+        if (!m) continue;
+        const a = dir > 0 ? at + m[1].length : at - m[2].length - m[1].length, b = a + (dir > 0 ? m[2] : m[1]).length;
+        hits.push({ key: Q.key, pos: a, end: b }); w = w.slice(0, a) + ' '.repeat(b - a) + w.slice(b);
+        at = dir > 0 ? b : a; more = true; break;
+      }
+    }
   }
   return { hits, w };
 }
 function chConcepts(n) {
   let w = n; const hits = [];
-  for (const [lab, key] of chLabelList()) { const i = w.indexOf(lab); if (i < 0 || /[a-z0-9]/.test(w[i - 1] || ' ') || /[a-z0-9]/.test(w[i + lab.length] || ' ')) continue; hits.push({ key, pos: i, end: i + lab.length, named: true }); w = w.slice(0, i) + ' '.repeat(lab.length) + w.slice(i + lab.length); }
+  for (const [lab, key] of chLabelList()) { const i = w.indexOf(lab); if (i < 0 || /[a-z0-9]/.test(w[i - 1] || ' ') || /[a-z0-9]/.test(w[i + lab.length] || ' ')) continue; hits.push({ key, pos: i, end: i + lab.length, named: true, text: lab }); w = w.slice(0, i) + ' '.repeat(lab.length) + w.slice(i + lab.length); }
   { const a = chAskPhrases(w); hits.push(...a.hits); w = a.w; }   // a dataset's own multi-word phrase first (plan item 14)
+  { const a = chListHead(w, hits); hits.push(...a.hits); w = a.w; }   // and the items of its list, which share its head noun ("fincas de café y plátanos")
   for (let [re, val] of CONCEPTS) {
     if ((typeof val === 'string' && (val.startsWith('jobs_naics') || ['tourism_jobs', 'accommodation_jobs', 'food_service_jobs', 'qcew_private_jobs'].includes(val))) || re.source.includes('government')) re = JOBWORDS(re);   // "tourism jobs", "jobs in retail": the word jobs belongs to the industry
     const m = re.exec(w); if (!m) continue;
     const key = typeof val === 'function' ? val(n, m) : val; if (key == null) continue;   // a rule can step aside (null) or take its words and name nothing new (false: the question names the dataset another way)
-    if (key !== false) hits.push({ key, pos: m.index, end: m.index + m[0].length });
+    if (key !== false) hits.push({ key, pos: m.index, end: m.index + m[0].length, rule: true });
     w = w.slice(0, m.index) + ' '.repeat(m[0].length) + w.slice(m.index + m[0].length);
     w = w.slice(0, m.index) + ' '.repeat(m[0].length) + w.slice(m.index + m[0].length);
   }
-  for (const h of chLexHits(w, hits.length > 0)) { if (hits.some(x => x.key === h.key)) continue; hits.push({ key: h.key, pos: h.pos, end: h.end }); for (const x of h.words) w = w.slice(0, x.pos) + ' '.repeat(x.end - x.pos) + w.slice(x.end); }   // the generated lexicon: a dataset's names when no rule named one, and the words of its dictionary entry in any case (its words are blanked; the rest of the question stays for the intent)
+  for (const h of chLexHits(w, hits.length > 0, hits.length ? { n, hits } : null)) { if (hits.some(x => x.key === h.key)) continue; hits.push({ key: h.key, pos: h.pos, end: h.end }); for (const x of h.words) w = w.slice(0, x.pos) + ' '.repeat(x.end - x.pos) + w.slice(x.end); }   // the generated lexicon: a dataset's names when no rule named one, and the words of its dictionary entry in any case (its words are blanked; the rest of the question stays for the intent)
+  // a word that a rule reads one way and a dictionary entry another ("café": restaurants and bars, or the coffee farms) is the entry's when the question lists it with a dataset of
+  // the entry's group ("café y plátanos", "plátanos y café"); alone, or listed with anything else ("cafés y restaurantes"), it stays the rule's
+  for (const h of hits) {
+    if (!h.rule || !/^[a-z0-9ñ]+$/.test(n.slice(h.pos, h.end))) continue;
+    const L = chAlias1(n.slice(h.pos, h.end), h.key), grp = L && chGroupOf(L.key);
+    if (grp && !hits.some(x => x.key === L.key) && chListed(n, h, hits.filter(x => x !== h && chGroupOf(x.key) === grp))) h.key = L.key;
+  }
   hits.sort((a, b) => a.pos - b.pos);
   if (hits.some(h => chLevel(h.key) < 3)) for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (h.key === 'population' && (/\b(?:general|rest of the|resto de la)\s+$/.test(n.slice(0, h.pos)) || /^\s+(?:(?:en|in)\s+)?general\b/.test(n.slice(h.end)))) { const g = n.slice(0, h.pos).search(/\b(?:general|rest of the|resto de la)\s+$/); (hits.removed = hits.removed || []).push({ ...h, pos: g >= 0 ? g : h.pos }); hits.splice(i, 1); } }   // "women and the general population": the counterpart of a group, not the dataset; the removed range starts at the word that names it
   const qs = chQualifiers(n, hits, w), dropped = qs.out.map(h => ({ key: h.key, pos: h.pos, end: h.end, text: n.slice(h.pos, h.end).trim() })), gone = new Set(dropped.map(d => d.key));
@@ -1046,7 +1103,7 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=20') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=28').catch(() => null) : null]));
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=20') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=29').catch(() => null) : null]));
     if (typeof Ask === 'undefined') await chScript('js/ask.js?v=20');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)

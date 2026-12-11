@@ -6795,6 +6795,36 @@
    "note": "The pop-up of the map's airports layer reads it the first time the layer is shown, in 2D and 3D (air_travel.py; HANDOFF decision 120). For each airport with airline passengers in the last 12 months, keyed by FAA code as the layer is (BTS's JRV is the FAA's RVR, Ceiba): passengers arriving from and leaving for outside Puerto Rico, passengers arriving on flights within Puerto Rico, and the arrivals and departures of the 12 months before. from and latest give the months."
   },
   {
+   "id": "tourism_supply",
+   "file": "tourism_supply.json",
+   "title": {
+    "en": "Tourism supply: tourism places by category, type, municipio and tourism region, with the endorsed lodging and its rooms",
+    "es": "Oferta turística: lugares turísticos por categoría, tipo, municipio y región turística, con las hospederías endosadas y sus habitaciones"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "municipios.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "tier": "small",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "overture",
+    "prtc_room_inventory",
+    "prtc_regions",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, a telephone or a social account and the places with none, one, two or all three of those signs (digital presence, step 2), the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); for Puerto Rico, the places and the digital presence of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
+  },
+  {
    "id": "cancer_types",
    "file": "cancer_types.json",
    "title": {
@@ -7853,7 +7883,8 @@
    },
    "domains": [
     "system.geography",
-    "population"
+    "population",
+    "housing"
    ],
    "geography": {
     "level": "polygon"
@@ -7873,6 +7904,36 @@
    "published": "2026-12",
    "note": "145 subbarrios in 30 barrios of 23 municipios (72 in San Juan): GEOID, name, barrio, municipio, 2020 residents and housing units, land and density. Built by subbarrios.py from TIGERweb; docs/subbarrios.md.",
    "review": []
+  },
+  {
+   "id": "birds_hex",
+   "file": "birds_hex.geojson",
+   "title": {
+    "en": "Birds reported by hexagon of 1 km², 2021 to 2025 (eBird through GBIF), map layer",
+    "es": "Aves informadas por hexágono de 1 km², de 2021 a 2025 (eBird vía GBIF), capa del mapa"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "field:id"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
   },
   {
    "id": "dams",
