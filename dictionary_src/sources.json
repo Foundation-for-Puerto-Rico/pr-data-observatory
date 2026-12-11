@@ -1781,6 +1781,30 @@
    "status": "verified"
   }
  },
+ "usace_nid": {
+  "id": "usace_nid",
+  "kind": "data",
+  "name": "US Army Corps of Engineers — National Inventory of Dams (NID)",
+  "publisher": "US Army Corps of Engineers (USACE)",
+  "url": "https://nid.sec.usace.army.mil/",
+  "more_links": [
+   {
+    "label": "NID national CSV (about 70 MB; for developers)",
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv"
+   }
+  ],
+  "licence": "US Government work, public domain",
+  "licence_class": "open",
+  "credit": "Source: US Army Corps of Engineers, National Inventory of Dams, read December 2026.",
+  "access": "The NID's national CSV, no key (69.9 MB on 2026-12-10; its first line gives the date the inventory was last updated, 2026-12-09). dams.py keeps the rows whose State is Puerto Rico (36) and only the fields it publishes.",
+  "cadence": "USACE updates the NID continually as states and federal agencies report; the freshness check reads the CSV's size every 30 days (refresh unit dams).",
+  "used_for": "The Dams map layer (dams.geojson): each dam's condition assessment, hazard potential, height, storage, purposes, kind of owner and Emergency Action Plan.",
+  "terms_note": "The observatory publishes the owner type only, never the owner's name (3 dams in Puerto Rico are privately owned). Hazard potential says what a failure would cost, not how likely one is. Condition assessments come from the state or federal agency that regulates the dam and can be years old (the latest inspections in the file are from 2019 to 2022).",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",

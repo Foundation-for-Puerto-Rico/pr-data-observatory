@@ -16131,5 +16131,175 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "condition-assessment-dam",
+  "term": "Condition assessment (dam)",
+  "term_es": "Evaluación de la condición (represa)",
+  "expansion": "",
+  "plain": "The rating that best describes a dam's condition from the information available, which the state or federal regulator records in the National Inventory of Dams: satisfactory, fair, poor, unsatisfactory or not rated. It is the rating at the dam's last assessment.",
+  "plain_es": "La clasificación que mejor describe la condición de una represa con la información disponible, que el regulador estatal o federal registra en el Inventario Nacional de Represas: satisfactoria, regular, mala, insatisfactoria o sin evaluar. Es la clasificación de la última evaluación de la represa.",
+  "source": {
+   "name": "FEMA, Glossary of Terms for Dam Safety (FEMA P-148): Condition Assessment as Used in the National Inventory of Dams",
+   "url": "https://www.fema.gov/grants/mitigation/learn/dam-safety/federal-guidelines/glossary",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "condition assessment",
+    "satisfactory condition",
+    "unsatisfactory condition"
+   ],
+   "es": [
+    "evaluación de la condición",
+    "condición satisfactoria",
+    "condición insatisfactoria"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "hazard-potential-dam",
+  "term": "Hazard potential (dam)",
+  "term_es": "Potencial de riesgo (represa)",
+  "expansion": "",
+  "plain": "How much harm a dam's failure would cause downstream, not how likely the dam is to fail. High means a failure would probably cost lives; significant means it would not necessarily cost lives but could cause large economic losses.",
+  "plain_es": "Cuánto daño causaría la falla de una represa aguas abajo, no qué tan probable es que falle. Alto quiere decir que una falla probablemente costaría vidas; significativo, que no necesariamente costaría vidas pero podría causar grandes pérdidas económicas.",
+  "source": {
+   "name": "Association of State Dam Safety Officials, Dams 101",
+   "url": "https://damsafety.org/dams101",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "hazard potential"
+   ],
+   "es": [
+    "potencial de riesgo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "emergency-action-plan-dam",
+  "term": "Emergency Action Plan (dam)",
+  "term_es": "Plan de Acción de Emergencia (represa)",
+  "expansion": "",
+  "plain": "A formal document that names the emergencies that could happen at a dam and the steps to take to limit the loss of life and property damage. Dam owners and emergency managers use it together.",
+  "plain_es": "Un documento formal que nombra las emergencias que podrían ocurrir en una represa y los pasos que se deben seguir para limitar la pérdida de vidas y los daños a la propiedad. Los dueños de represas y las agencias de manejo de emergencias lo usan juntos.",
+  "source": {
+   "name": "FEMA, Federal Guidelines for Dam Safety: Emergency Action Planning for Dams (FEMA P-64, 2013), page 1",
+   "url": "https://www.fema.gov/sites/default/files/2020-08/fema_dam-safety_emergency-action-planning_P-64.pdf",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "Emergency Action Plan"
+   ],
+   "es": [
+    "Plan de Acción de Emergencia"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "acre-foot",
+  "term": "Acre-foot",
+  "term_es": "Acre-pie",
+  "expansion": "",
+  "plain": "The volume of water that covers one acre of land (43,560 square feet) one foot deep: 325,851 gallons, or 1,233 cubic meters.",
+  "plain_es": "El volumen de agua que cubre un acre de terreno (43,560 pies cuadrados) a un pie de profundidad: 325,851 galones, o 1,233 metros cúbicos.",
+  "source": {
+   "name": "US Geological Survey, Water Science School: Water Science Glossary",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-science-glossary",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "acre-foot",
+    "acre-feet"
+   ],
+   "es": [
+    "acre-pie",
+    "acres-pie"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "nid",
+  "term": "NID",
+  "expansion": "National Inventory of Dams",
+  "expansion_es": "Inventario Nacional de Represas",
+  "plain": "The US Army Corps of Engineers' inventory of the dams of the United States, with more than 90,000 dams: their height, storage, purposes, hazard potential and condition.",
+  "plain_es": "El inventario de las represas de Estados Unidos del Cuerpo de Ingenieros del Ejército de EE. UU., con más de 90,000 represas: su altura, almacenamiento, usos, potencial de riesgo y condición.",
+  "source": {
+   "name": "US Army Corps of Engineers, National Inventory of Dams",
+   "url": "https://nid.sec.usace.army.mil/",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "National Inventory of Dams"
+   ],
+   "es": [
+    "Inventario Nacional de Represas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "usace",
+  "term": "USACE",
+  "expansion": "US Army Corps of Engineers",
+  "expansion_es": "Cuerpo de Ingenieros del Ejército de EE. UU.",
+  "plain": "The engineering agency of the US Army. It keeps the National Inventory of Dams.",
+  "plain_es": "La agencia de ingeniería del Ejército de EE. UU. Mantiene el Inventario Nacional de Represas.",
+  "source": {
+   "name": "US Army Corps of Engineers, National Inventory of Dams",
+   "url": "https://nid.sec.usace.army.mil/",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "USACE",
+    "US Army Corps of Engineers",
+    "Army Corps of Engineers"
+   ],
+   "es": [
+    "Cuerpo de Ingenieros del Ejército"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
  }
 ]

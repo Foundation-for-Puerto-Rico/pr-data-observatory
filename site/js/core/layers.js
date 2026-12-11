@@ -53,6 +53,7 @@
     { id: 'environment', en: 'Environment and climate', es: 'Ambiente y clima', icon: 'forest', rows: [
       { id: 'lySurfHeat', domain: 'environment', also: ['health', 'hazards'], key: 'surfheat', en: 'Surface heat, summer mornings and nights', es: 'Calor de la superficie, mañanas y noches de verano', src: 'USGS Landsat', views: B },   // the 60 m image of heat.py (decision 88)
       { id: 'lyReservoirs', domain: 'environment', also: ['infrastructure', 'hazards'], key: 'reservoirs', en: 'Reservoir levels', es: 'Niveles de los embalses', src: 'USGS', views: B },
+      { id: 'lyDams', domain: 'environment', also: ['infrastructure', 'hazards'], key: 'dams', en: 'Dams', es: 'Represas', src: 'USACE NID', views: B },   // dams.py (geodatos MiPR plan, group D)
       { id: 'lyRivers', domain: 'environment', also: ['hazards', 'infrastructure'], key: 'rivers', en: 'River flow', es: 'Caudal de los ríos', src: 'USGS', views: B },
       { id: 'lyGroundwater', domain: 'environment', also: ['infrastructure', 'hazards'], key: 'groundwater', en: 'Groundwater levels', es: 'Niveles del agua subterránea', src: 'USGS', views: B },
       { id: 'lyRain', domain: 'environment', also: ['hazards'], key: 'rain', en: 'Rainfall', es: 'Lluvia', src: 'USGS', views: B },

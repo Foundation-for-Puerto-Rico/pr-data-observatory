@@ -7934,6 +7934,35 @@
    "published": "2026-12",
    "review": [],
    "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
+  },
+  {
+   "id": "dams",
+   "file": "dams.geojson",
+   "title": {
+    "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points",
+    "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos"
+   },
+   "domains": [
+    "infrastructure",
+    "hazards"
+   ],
+   "geography": {
+    "level": "point",
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usace_nid",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "36 dams on 2026-12-10 (NID updated 2026-12-09): name, NID ID, municipio (by the 2020 Census outline that holds the point), river, year completed, height (feet), storage (acre-feet), purposes, owner type, condition assessment and its date, last inspection, Emergency Action Plan and hazard potential. No owner names. Built by dams.py; docs/dams.md.",
+   "review": []
   }
  ]
 }
