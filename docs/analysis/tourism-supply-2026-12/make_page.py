@@ -123,6 +123,9 @@ def build():
     low = min(range(78), key=lambda i: M["places"][i])
     with_lodging = sum(1 for v in M["endorsed"] if v > 0)
     asof_en, asof_es = day(D["as_of"])
+    ov = D["sources"]["overture"]   # the Overture release and the day of its download (places_refresh.py), and where the licence texts are
+    rel = ov["release"]
+    got_en, got_es = day(ov["accessed"])
     dens = [M["places"][i] / M["km2"][i] for i in range(78)]
     per1k = [1000 * M["places"][i] / M["residents"][i] for i in range(78)]
     d_hi, r_hi = max(range(78), key=lambda i: dens[i]), max(range(78), key=lambda i: per1k[i])
@@ -136,7 +139,12 @@ def build():
     n_types = len(D["types"])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 102   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    lt = ov["licence_texts"]
+    lic = lambda lead, how, fsq: (f'{lead} <a href="{ov["notice"]}">{how}</a> · <a href="{lt}CDLA-Permissive-2.0.txt">CDLA-Permissive-2.0</a> · <a href="{lt}Apache-2.0.txt">Apache 2.0</a> · '
+                                  f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
+    lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
+    ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
+    I18N_V = 104   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -280,7 +288,8 @@ def build():
 
   <section class="block" id="sources">
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
-    <div class="note"><b>{t("Overture Maps Foundation, Places.", "Overture Maps Foundation, Places.")}</b> {t("The listings. The license varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0.", "Los listados. La licencia varía según quien contribuye: CDLA-Permissive-2.0, Apache 2.0 o CC0 1.0.")}</div>
+    <div class="note"><b>{t("Overture Maps Foundation, Places.", "Overture Maps Foundation, Places.")}</b> {t(f"The listings, release {rel}, downloaded on {got_en}. The license varies by contributor: CDLA-Permissive-2.0 (Meta, Microsoft and others), Apache 2.0 (Foursquare, © Foursquare Labs, Inc.) or CC0 1.0 (AllThePlaces).", f"Los listados, versión {rel}, descargada el {got_es}. La licencia varía según quien contribuye: CDLA-Permissive-2.0 (Meta, Microsoft y otros), Apache 2.0 (Foursquare, © Foursquare Labs, Inc.) o CC0 1.0 (AllThePlaces).")}</div>
+    <p class="pm-small ts-lic">{lic_line}</p>
     <div class="note"><b>{t("Puerto Rico Tourism Company.", "Compañía de Turismo de Puerto Rico.")}</b> {t(f"The room inventory of endorsed lodging, {lod_en}, and the seven tourism regions. No license stated.", f"El inventario de habitaciones de hospederías endosadas, {lod_es}, y las siete regiones turísticas. Sin licencia declarada.")}</div>
     <div class="note"><b>{t("US Census Bureau.", "Negociado del Censo de EE. UU.")}</b> {t("The municipios and their residents, 2020 Census. US Government work, public domain.", "Los municipios y sus residentes, Censo 2020. Obra del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/tourism_supply.json (tourism_supply.py), counted from data/places.json; data/municipios.geojson for the map.", "data/tourism_supply.json (tourism_supply.py), contado de data/places.json; data/municipios.geojson para el mapa.")}</div>
