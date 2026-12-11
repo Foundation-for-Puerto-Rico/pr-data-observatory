@@ -189,7 +189,14 @@ test('minimap: every municipio gets an outline inside the frame, in the order as
   assert.ok(Math.min(...nums) >= 0 && Math.max(...nums) <= 600.1, 'inside the frame');
   assert.ok(P.h > 100 && P.h < 300, 'the island is wide and low');
   const svg = minimap.svg(P, names.map(() => '#123456'), { label: 'x', strong: new Set([3]), titles: names });
-  assert.strictEqual((svg.match(/<path /g) || []).length, 78, 'a place with a dark outline is drawn once, on top');
+  assert.strictEqual((svg.match(/<path [^>]*data-i=/g) || []).length, 78, 'every place once, with its index (a click on it picks it, sidebyside.js)');
+  assert.strictEqual((svg.match(/<path /g) || []).length, 79, 'and the place picked out gets its dark outline on top, with no fill over what is drawn on it');
+  // decision 132, step 4: hatching for less reliable values and circles for a layer of symbols, at their place on the small map
+  const [x, y] = minimap.point(P, 18.2, -66.5);
+  assert.ok(x > 0 && x < 600 && y > 0 && y < P.h, 'a point of the island falls inside the frame');
+  const sym = minimap.svg(P, [], { id: 't', hatch: new Set([2, 5]), circles: [{ i: 7, x, y, r: 6, fill: '#205D7B', dash: true }], titles: names });
+  assert.match(sym, /<pattern id="mmh-t"/); assert.strictEqual((sym.match(/fill="url\(#mmh-t\)"/g) || []).length, 1);
+  assert.match(sym, /<circle cx="[\d.]+" cy="[\d.]+" r="6.0" fill="#205D7B"[^>]*stroke-dasharray="3 3" data-i="7"><title>/, 'a less reliable circle is dashed, and carries its place');
 });
 
 // ── formats ─────────────────────────────────────────────────────────────────
@@ -538,7 +545,9 @@ test('engine: a layer stack survives the trip through a link', () => {
     assert.deepStrictEqual(back.map(l => [l.key, l.mode, l.norm, l.ramp, l.classes, l.visible, l.fixed, l.real, l.opacity, l.color]), layers.map(l => [l.key, l.mode, l.norm, l.ramp, l.classes, l.visible, l.fixed, l.real, l.opacity, l.color]), cfg.id);
   }
   assert.deepStrictEqual(E.restore('nope.f.value.blue.q.1.1.0.85.0'), [], 'a dataset the engine does not have is skipped');
-  assert.strictEqual(E.restore('qcew_jobs.f.sharePR.blue.q.1.1.0.85.0,qcew_jobs.f.lq.blue.q.1.1.0.85.0,qcew_jobs.f.value.blue.q.1.1.0.85.0').length, 2, 'a third shaded layer is left out');
+  const five = ['sharePR', 'lq', 'value', 'per1000', 'perkm2'].map(n => `jobs_naics_72.f.${n}.blue.q.1.1.0.85.0`).join(',');
+  assert.strictEqual(E.restore(five).length, E.MAX_FILLS, 'a fifth shaded layer is left out (decision 132, step 4: four shaded, the map shades the first two, side by side shows all)');
+  assert.strictEqual(E.MAX_FILLS, 4);
   assert.strictEqual(E.restore('poverty_pct.f.lq.blue.q.1.1.0.85.0')[0].norm, 'value', 'a normalization the dataset does not offer becomes "as published"');
   const m = E.restore('poverty_pct.f.value.blue.m.1.1.0.85.0.1~2~3~4');
   assert.deepStrictEqual([m[0].classes, m[0].breaks], ['manual', '1, 2, 3, 4']);
@@ -550,15 +559,21 @@ test('engine: a layer stack survives the trip through a link', () => {
   const card = (L) => panel.layerCard(E, L, 0, 1, {});
   assert.ok(!card(b[0]).includes('data-f="level"'), 'no Area choice unless economy.js says the dataset has barrios');
   assert.ok(card({ ...b[0], levels: ['barrio'] }).includes('<option value="barrio" selected>'), 'the Area choice shows the barrio level when it is on');
-  // the card's Shaded and Symbol switches: what `on` says (the dataset list's checkboxes), the layer's own mode without it; with two shaded layers the Shaded tooltip says why not a third
+  // the card's Shaded and Symbol switches: what `on` says (the dataset list's checkboxes), the layer's own mode without it; with four shaded layers the Shaded tooltip
+  // says why not a fifth (decision 132, step 4: a third and a fourth are shaded and shown side by side)
   const sw = (h) => [...h.matchAll(/data-mode="(\w+)" aria-pressed="(\w+)" title="([^"]*)"/g)].map(m => [m[1], m[2], m[3]]);
   assert.deepStrictEqual(sw(card(b[0])).map(s => s.slice(0, 2)), [['fill', 'true'], ['symbol', 'false']]);
   const both = sw(panel.layerCard(E, b[0], 0, 1, {}, () => true));
   assert.deepStrictEqual(both, [['fill', 'true', 'Turn the shading off'], ['symbol', 'true', 'Turn the symbols off']]);
-  const sym = { ...b[0], mode: 'symbol' }, full = sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', true));
-  assert.deepStrictEqual(full.map(s => s.slice(0, 2)), [['fill', 'false'], ['symbol', 'true']]);
-  assert.ok(/bivariate/.test(full[0][2]), full[0][2]);
+  const sym = { ...b[0], mode: 'symbol' }, capped = sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', true, { capped: true }));
+  assert.deepStrictEqual(capped.map(s => s.slice(0, 2)), [['fill', 'false'], ['symbol', 'true']]);
+  assert.ok(/Four datasets are shaded already/.test(capped[0][2]), capped[0][2]);
+  assert.strictEqual(sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', true))[0][2], 'Shade the map by this dataset', 'two or three shaded: a third or fourth is welcome');
   assert.strictEqual(sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', false))[0][2], 'Shade the map by this dataset');
+  // a third shaded layer: the card says it is not on this map and offers side by side; it is not cut in thirds, so no thirds note
+  const third = panel.layerCard(E, b[0], 2, 3, {}, undefined, true, { aside: true }), first = panel.layerCard(E, b[0], 0, 3, {}, undefined, true);
+  assert.match(third, /class="note ec-aside">Shaded, but not on this map[^<]*<button type="button" class="linklike" data-ecside>See it side by side<\/button>/);
+  assert.ok(!third.includes('cut in thirds') && first.includes('cut in thirds') && !first.includes('ec-aside'));
 });
 test('engine: the contract returns ids, names, values, margins and flags', () => {
   const s = E.series({ key: 'median_gross_rent' }, 2020);

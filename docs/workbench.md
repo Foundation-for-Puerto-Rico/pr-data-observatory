@@ -43,7 +43,7 @@ The tab takes up to eight visible layers, each as the map shows it (year, rescal
 - The classes come from every year together, the same rule as "Hold classes fixed across years". A color therefore means the same in each map.
 - The Puerto Rico value is under each map.
 
-**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps.
+**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps. For two to four datasets, "Side by side" on the map itself (decision 132, step 4, `docs/side-by-side.md`) shows larger maps, each with its legend; the small multiples stay for five to eight datasets and for one dataset across the years.
 
 **Swipe view:** two layers on one SVG; the second is clipped at the divider.
 
