@@ -1,7 +1,7 @@
 {
  "built": "2026-12-10",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 160316828,
+ "total_bytes": 160337798,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 233,
-  "bytes": 160316828,
-  "records": 9034847,
+  "bytes": 160337798,
+  "records": 9036585,
   "fields": 2926,
-  "values": 13379721,
+  "values": 13384619,
   "items": 1280,
   "vertices": 4499277,
   "counted_files": 192,
@@ -504,10 +504,10 @@
   {
    "date": "2026-12-10",
    "files": 233,
-   "bytes": 160316828,
-   "records": 9034847,
+   "bytes": 160337798,
+   "records": 9036585,
    "fields": 2926,
-   "values": 13379721,
+   "values": 13384619,
    "items": 1280
   }
  ],
@@ -1508,7 +1508,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35015,
-   "gzip_bytes": 10450,
+   "gzip_bytes": 10446,
    "loaded_by": [
     {
      "route": "map",
@@ -1543,7 +1543,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-10",
-   "versions": 403,
+   "versions": 405,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1632,7 +1632,7 @@
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
    "bytes": 323069,
-   "gzip_bytes": 54970,
+   "gzip_bytes": 54980,
    "loaded_by": [
     {
      "route": "data",
@@ -1656,7 +1656,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 129,
+   "versions": 130,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2406,8 +2406,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 173077,
-   "gzip_bytes": 35238,
+   "bytes": 174406,
+   "gzip_bytes": 35615,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2429,7 +2429,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-10",
-   "versions": 24,
+   "versions": 25,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2557,8 +2557,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6244244,
-   "gzip_bytes": 1355741,
+   "bytes": 6245131,
+   "gzip_bytes": 1356045,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2577,7 +2577,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-10",
-   "versions": 295,
+   "versions": 296,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2935,8 +2935,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 300706,
-   "gzip_bytes": 56537,
+   "bytes": 301329,
+   "gzip_bytes": 56722,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -2954,7 +2954,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 18,
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2964,8 +2964,8 @@
   {
    "file": "dictionary_detail_housing_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Housing domain, read when one is opened",
-   "bytes": 30037,
-   "gzip_bytes": 8008,
+   "bytes": 30301,
+   "gzip_bytes": 8144,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Vivienda, que se lee al abrir una",
    "domains": [
@@ -2983,7 +2983,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-10",
-   "versions": 9,
+   "versions": 10,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3226,7 +3226,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 2157894,
-   "gzip_bytes": 484460,
+   "gzip_bytes": 484473,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3250,7 +3250,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-10",
-   "versions": 225,
+   "versions": 226,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3260,8 +3260,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 457300,
-   "gzip_bytes": 128004,
+   "bytes": 457420,
+   "gzip_bytes": 128055,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3284,7 +3284,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-10",
-   "versions": 110,
+   "versions": 111,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3323,8 +3323,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1446185,
-   "gzip_bytes": 381189,
+   "bytes": 1446470,
+   "gzip_bytes": 381327,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3347,7 +3347,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-10",
-   "versions": 68,
+   "versions": 69,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3432,8 +3432,8 @@
   {
    "file": "economy_series.json",
    "title": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
-   "bytes": 915103,
-   "gzip_bytes": 314716,
+   "bytes": 932565,
+   "gzip_bytes": 321007,
    "loaded_by": [
     {
      "route": "profile",
@@ -3460,18 +3460,18 @@
    "time": "period",
    "datasets": 137,
    "years": [
-    2000,
+    1978,
     2027
    ],
    "built": "2026-10-04",
    "kind": "data",
-   "records": 2210,
+   "records": 3948,
    "fields": 142,
-   "values": 112032,
+   "values": 116930,
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-10",
-   "versions": 19,
+   "versions": 20,
    "documented_by": 124,
    "review": {
     "status": "open",
