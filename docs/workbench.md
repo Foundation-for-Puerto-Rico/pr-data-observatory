@@ -24,6 +24,8 @@ New shared modules in `site/js/core/`:
 **Trend view and the keyboard (2026-10-27):** the Trend chart is a slider (`ecTrendKeys` in workbench.js): with the focus on it, Left and Down go one year back, Right and Up one year on, Page Down and Page Up five years, Home and End to the ends. The chosen year opens the chart's own tooltip for every visible line, and a screen reader hears the year and each line's value (`aria-valuetext`). The tooltip closes when the focus leaves. `tests/browser/usability.js` checks it.
 - **`stats.js`** gained ranks, Spearman correlation, pairwise-complete correlation, the matrix, z-scores and peers.
 
+**From the legend (decision 132, step 6):** with two datasets shaded together, "See the relation (scatter plot)" in the map legend opens the Scatter view with the first across and the second up, as in the two-dataset legend (`docs/side-by-side.md`).
+
 ## Correlations
 
 The tab takes up to eight visible layers, each as the map shows it (year, rescaling, settings).
@@ -43,7 +45,7 @@ The tab takes up to eight visible layers, each as the map shows it (year, rescal
 - The classes come from every year together, the same rule as "Hold classes fixed across years". A color therefore means the same in each map.
 - The Puerto Rico value is under each map.
 
-**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps.
+**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps. For two to four datasets, "Side by side" on the map itself (decision 132, step 4, `docs/side-by-side.md`) shows larger maps, each with its legend; the small multiples stay for five to eight datasets and for one dataset across the years.
 
 **Swipe view:** two layers on one SVG; the second is clipped at the divider.
 

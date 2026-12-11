@@ -26,7 +26,8 @@ function fakePlan() {
 }
 
 // ── the 2D map ────────────────────────────────────────────────────────────
-function page2d() {
+const ECON_ACTIONS = {};   // the Economy tab's buttons for the panel (economy.js ecApi.actions), when a test gives some
+function page2d(actions = null) {
   const app = src('app.js'), LAYER_KEYS = eval('(' + app.match(/const LAYER_KEYS = (\{[^}]*\});/)[1] + ')');
   const els = {}; Object.values(LAYER_KEYS).forEach(id => { els[id] = box(id, id === 'lyMuni'); });
   els.choro = { id: 'choro', value: '', options: [''],   // the shading menu was retired (decision 81 (d)): it stays empty, and the chip lists no shading
@@ -34,6 +35,7 @@ function page2d() {
   // the Economy tab (economy.js ecApi): layers with ids, the composite and the scenario
   const EC = { layers: [], ix: null, scenario: null, seq: 0 };
   const api = { active: () => EC.layers.map(l => ({ id: l.id, name: l.key, group: 'Economy' })), remove(id) { EC.layers = EC.layers.filter(l => l.id !== id); }, snap: () => ({ layers: EC.layers.slice(), ix: EC.ix, sc: EC.scenario }), restore(s) { EC.layers = s.layers.slice(); EC.ix = s.ix; EC.scenario = s.sc; }, clear(o = {}) { EC.layers = []; EC.ix = null; if (o.scenario) EC.scenario = null; } };
+  if (actions) api.actions = actions;
   const Plan = fakePlan(), ECON = { api };
   let adapter = null;
   const Core = { activelayers: { ...AL, mount: (a) => { adapter = a; } } }, $ = (q) => els[q.slice(1)], T = (s) => s;
@@ -262,4 +264,15 @@ test('the legends drag by their title too, and the 3D legends start under their 
   for (const [f, bar] of [['js/app.js', '.legend-title'], ['js/economy.js', '.el-bar'], ['js/twin3d.js', '.l3-bar']]) assert.ok(read(f).includes(`bar: '${bar}'`), `${f}: its legend drags by its title (${bar})`);
   assert.ok(js.includes("chosen = sessionStorage.getItem('l3Out') === '1'") && js.includes('const go = want && chosen'), 'the 3D legends go into the box only when chosen ("Legends on the map")');
   assert.ok(read('css/twin3d.css').includes('.l3-outrow[hidden] { display: none; }'), 'the link row hides (its display: flex would show it)');
+});
+
+test('2D: the panel\'s buttons come from the Economy tab: Side by side with two datasets on the map, none before it loads (decision 132, step 4)', () => {
+  const p = page2d();
+  assert.deepStrictEqual(p.adapter.actions(), [], 'the Economy tab\'s api has no actions: no button');
+  let side = false, runs = 0;
+  ECON_ACTIONS.on = () => [{ label: 'Side by side', icon: 'grid_view', on: side, run: () => { runs++; side = !side; } }];
+  const q = page2d(ECON_ACTIONS.on), a = q.adapter.actions();
+  assert.deepStrictEqual(a.map(x => [x.label, x.icon, x.on]), [['Side by side', 'grid_view', false]]);
+  a[0].run(); assert.deepStrictEqual([runs, q.adapter.actions()[0].on], [1, true], 'pressed: the button says it is on');
+  assert.deepStrictEqual(AL.combine({ list: () => [] }, { list: () => [], actions: () => [{ label: 'x' }] }).actions().map(x => x.label), ['x'], 'parts without actions add none');
 });

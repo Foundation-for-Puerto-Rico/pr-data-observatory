@@ -42,7 +42,7 @@ A **dataset** is what a published series becomes in the browser:
 
 **Arrays carry the island.** A value for each of the 78 municipalities in the order of `E.geo.ids` and, last, the value for Puerto Rico as a whole (index `E.geo.pr`). A dataset that has finer levels (barrio, tract, block group, hexagon) says so in `levels` (`levels[level] = { ids, ys, series(E, layer, resolved, period) }`) and answers through the contract below. `residents: true` marks the count of the residents themselves (the survey's population): it is not offered per 1,000 residents and starts shaded as people per km². `E.add` sets it on the population denominator (`E.denominators.pop`) too. A link asking for a view a dataset does not offer gets the dataset's own start (`E.restore`, and the Economy tab's link reader).
 
-A **layer** is what a person puts on the map, and holds no data: `{ id, key, mode: 'fill' | 'symbol', norm, ramp, classes: 'quantile' | 'equal' | 'jenks' | 'manual', breaks, fixed, opacity, visible, real, color }`. The shading menu of the 2D map, the Housing page and the 3D view keep their own small state and use the same classification, palettes and legends.
+A **layer** is what a person puts on the map, and holds no data: `{ id, key, mode: 'fill' | 'symbol', norm, ramp, classes: 'quantile' | 'equal' | 'jenks' | 'manual', breaks, fixed, opacity, visible, real, color }`. A stack holds up to `E.MAX_FILLS` (4) shaded layers; `E.makeLayer` returns `{ error: 'max-fills' }` for a fifth, and a link with more keeps the first four. The map shades the first two together (`E.fillColors`); a third and a fourth are shown side by side (decision 132, step 4, `docs/side-by-side.md`). The shading menu of the 2D map, the Housing page and the 3D view keep their own small state and use the same classification, palettes and legends.
 
 ## The contract
 
@@ -168,7 +168,7 @@ They return markup and own no behavior: the page wires the buttons by their attr
 
 ## Links
 
-The Economy tab keeps its state in the address (`e=`): layers joined by commas, each `key.mode.norm.ramp.classes.visible.fixed.real.opacity.colour[.limits]`, with `ey=` for the year and `eb=` for the base year. A link made before this build opens the same layers; a dataset the engine no longer has is skipped, and a rescaling a dataset does not offer becomes "as published". The 2D map's other state: `s=` (shading menu), `pv=` (places as hexagons), `l=` (layers), `c=` (view).
+The Economy tab keeps its state in the address (`e=`): layers joined by commas, each `key.mode.norm.ramp.classes.visible.fixed.real.opacity.colour[.limits]`, with `ey=` for the year, `eb=` for the base year and `sv=1` when the side-by-side view is open. A link made before this build opens the same layers; a dataset the engine no longer has is skipped, and a rescaling a dataset does not offer becomes "as published". The 2D map's other state: `s=` (shading menu), `pv=` (places as hexagons), `l=` (layers), `c=` (view).
 
 ## How it is checked
 

@@ -70,7 +70,8 @@ class Routes(unittest.TestCase):
         chat = (SITE / "js" / "chat.js").read_text(encoding="utf-8")
         called = set(re.findall(r"\bapi\.([a-zA-Z]+)\b", chat)) | set(re.findall(r"chApi\(\)\.([a-zA-Z]+)\b", chat))
         only_mapless = {"mapless", "page"}   # what a page without a map adds (askpage.js); chat.js reads both only when api.mapless is set
-        for page, src, start, end, optional in (("3D", "ask3d.js", "const api = {", "\n  };", only_mapless), ("2D", "economy.js", "const ecApi = {", "\n};", only_mapless),
+        only_2d = {"side"}   # side by side is a view of the 2D map (decision 132, step 4); chat.js offers it only when api.side exists
+        for page, src, start, end, optional in (("3D", "ask3d.js", "const api = {", "\n  };", only_mapless | only_2d),("2D", "economy.js", "const ecApi = {", "\n};", only_mapless),
                                                 ("without a map", "askpage.js", "const api = {", "\n  };", {"page"})):
             js = (SITE / "js" / src).read_text(encoding="utf-8")
             api = js[js.index(start):]
