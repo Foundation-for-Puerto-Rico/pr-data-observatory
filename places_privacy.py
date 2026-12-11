@@ -10,7 +10,7 @@ and treatment services, and holiday rentals (an entire home or apartment rented 
 counted in their municipio but never drawn: their row in places.json keeps only what the counts need (municipio,
 barrio, category, type, confidence, flood, protected-area and land-use flags, the distance to the nearest stop) and loses its name, Overture id,
 point and the name of its nearest stop. No published place carries a street address, a website, a telephone, an e-mail or a social account ("never publish business
-contact details or any personal data"); `has_website` says only whether the listing had a website, for the count the Municipality tab shows.
+contact details or any personal data"); `has_website`, `has_phone` and `has_social` say only whether the listing had a website, a telephone or a social account, for the counts of the Municipality tab and of the Tourism supply page (decision 131, step 2).
 
 Overture has no ownership or use field, and its 'lodging' and 'historic_site' categories hold many homes, condominiums, housing estates and
 subdivisions that Meta users filed there. So name patterns pick the listings, and the categories decide what a match means:
@@ -477,6 +477,8 @@ def public_row(p):
     drop = CONTACT_FIELDS | (MASKED_DROP if p.get("withheld") else {"withheld", "hub_400m"})
     row = {k: v for k, v in p.items() if k not in drop and k != "region"}
     row["has_website"] = bool(p.get("website") or p.get("has_website"))
+    row["has_phone"] = bool(p.get("phone") or p.get("has_phone"))        # yes or no only, like has_website: the number and the accounts are never published
+    row["has_social"] = bool(p.get("socials") or p.get("has_social"))
     if not p.get("withheld"):
         row["name"] = scrub_name(p.get("name"))
     else:

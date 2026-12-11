@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'tourism_supply_page.js'));
-const { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, CATS, CAT_LABEL } = globalThis.TourismSupplyPage;
+const { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, CATS, CAT_LABEL, SIGNS, LEVELS } = globalThis.TourismSupplyPage;
 const file = path.join(__dirname, '..', 'site', 'data', 'tourism_supply.json');
 
 test('classes of about the same size; equal cuts are one cut', () => {
@@ -65,4 +65,28 @@ test('the published file: four categories, 78 municipios, seven regions, and the
   assert.strictEqual(rows(d.municipios, ['places', -1]).length, 78);
   const txt = fs.readFileSync(file, 'utf8');
   assert.ok(!/"(lat|lng|oid|phone|email|address)"/.test(txt), 'counts only');
+});
+
+test('digital presence by category is the sum of its types, all places first', () => {
+  const types = [{ category: 'GASTRONOMY', type: 'Bars', places: 4, with_website: 1, with_phone: 3, with_social: 4, presence0: 0, presence1: 1, presence2: 2, presence3: 1 },
+    { category: 'GASTRONOMY', type: 'Cafes', places: 2, with_website: 2, with_phone: 2, with_social: 2, presence0: 0, presence1: 0, presence2: 0, presence3: 2 },
+    { category: 'ATTRACTIONS', type: 'Beaches', places: 3, with_website: 0, with_phone: 0, with_social: 2, presence0: 1, presence1: 2, presence2: 0, presence3: 0 }];
+  const R = presenceByCategory(types);
+  assert.deepStrictEqual(R.map(r => r.key), ['all', ...CATS]);
+  assert.deepStrictEqual([R[0].places, R[0].with_website, R[0].with_phone, R[0].with_social, R[0].presence3], [9, 3, 5, 8, 3]);
+  const g = R.find(r => r.key === 'GASTRONOMY');
+  assert.deepStrictEqual([g.places, g.with_website, g.presence2, g.presence3], [6, 3, 2, 3]);
+  assert.strictEqual(R.find(r => r.key === 'VISITOR_SERVICES').places, 0, 'a category with no type is a row of zeros');
+});
+
+test('the published file: the three signs and the four levels agree for every area and type', () => {
+  const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const signs = SIGNS.map(x => x[0]).filter(k => k !== 'presence3');
+  assert.deepStrictEqual(signs, ['with_website', 'with_phone', 'with_social']);
+  const ok = (r) => LEVELS.reduce((s, k) => s + r[k], 0) === r.places && LEVELS.reduce((s, k, i) => s + i * r[k], 0) === signs.reduce((s, k) => s + r[k], 0);
+  assert.ok(ok(d.pr));
+  assert.ok(d.types.every(ok));
+  assert.ok(rows(d.municipios, ['name', 1]).every(ok));
+  const all = presenceByCategory(d.types)[0];
+  for (const k of ['places', ...signs, ...LEVELS]) assert.strictEqual(all[k], d.pr[k], k);
 });
