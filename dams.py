@@ -84,6 +84,7 @@ def tidy(s):
     """A name as the NID writes it, without its non-breaking spaces and the stray characters left around some of them."""
     s = re.sub("[âÂ]+ ", " ", s or "")   # the remains of a broken UTF-8 sequence before a non-breaking space ('Ana Mariaâ Ii')
     s = s.replace(" ", " ").replace("�", "")
+    s = re.sub(r"\b(?:Ii|Iii|Iv|Vi|Vii|Viii|Ix)\b", lambda m: m.group(0).upper(), s)   # the NID's title case writes 'Comerio Ii Dam': Roman numerals stay upper case
     return " ".join(s.split())
 
 
