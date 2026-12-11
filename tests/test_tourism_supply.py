@@ -54,6 +54,10 @@ class TheRule(unittest.TestCase):
         self.assertTrue(self.broken(lambda d: d["pr"].update(presence3=d["pr"]["presence3"] + 1, presence2=d["pr"]["presence2"] - 1)))   # the levels still add up, the signs do not
         self.assertTrue(self.broken(lambda d: d["types"][0].update(with_phone=d["types"][0]["with_phone"] + 1)))
         self.assertTrue(self.broken(lambda d: d["types"][0].update(phone="787-555-0100")))
+        self.assertTrue(self.broken(lambda d: d["municipios"]["diversity"].__setitem__(0, 40.0)))   # more varied than the types present
+        self.assertTrue(self.broken(lambda d: d["municipios"]["barrios_half"].__setitem__(0, 9 if d["municipios"]["top_barrio_share"][0] >= 50 else 1)))
+        self.assertTrue(self.broken(lambda d: d["municipios"]["km2"].__setitem__(0, d["municipios"]["km2"][0] + 50)))
+        self.assertTrue(self.broken(lambda d: d["municipios"].update(top_places=["x"] * 78)))
 
 
 class ThePublishedFigures(unittest.TestCase):
@@ -93,6 +97,32 @@ class ThePublishedFigures(unittest.TestCase):
             self.assertEqual(sum(t[k] for k in M.LEVELS), t["places"], t["type"])
         self.assertGreater(P["with_phone"], P["with_website"])   # the flags are in the file (a file without them would count none)
 
+    def test_variety_and_concentration(self):
+        one = [{"type": "Bars", "barrio": "Pueblo"}] * 4
+        self.assertEqual(M.variety(one), {"types_n": 1, "diversity": 1.0})   # one type alone
+        even = [{"type": t} for t in ("Bars", "Cafes", "Hotels", "Parks")] * 3
+        self.assertEqual(M.variety(even), {"types_n": 4, "diversity": 4.0})   # equal shares give the number of types
+        skew = [{"type": "Bars"}] * 9 + [{"type": "Cafes"}]
+        self.assertEqual(M.variety(skew)["types_n"], 2)
+        self.assertTrue(1 < M.variety(skew)["diversity"] < 2)   # a rare second type adds less than one
+        self.assertEqual(M.variety([]), {"types_n": 0, "diversity": None})
+        self.assertEqual(M.spread(one), {"top_barrio": "Pueblo", "top_barrio_share": 100.0, "barrios_half": 1})
+        rows = [{"barrio": "A"}] * 3 + [{"barrio": "B"}] * 3 + [{"barrio": "C"}] * 2 + [{"barrio": "D"}] * 2 + [{"type": "x"}] * 5
+        self.assertEqual(M.spread(rows), {"top_barrio": "A", "top_barrio_share": 30.0, "barrios_half": 2})   # ties by name; places with no barrio are left out
+        self.assertEqual(M.spread([{"type": "x"}]), {"top_barrio": None, "top_barrio_share": None, "barrios_half": None})
+
+    def test_the_published_density_variety_and_concentration(self):
+        d, m = self.doc, self.doc["municipios"]
+        self.assertAlmostEqual(sum(m["km2"]), d["pr"]["km2"], delta=1)
+        self.assertEqual(d["pr"]["types_n"], len(d["types"]))
+        places = M.counted(json.loads((DATA / "places.json").read_text(encoding="utf-8")))
+        i = m["names"].index("San Juan")
+        mine = [p for p in places if p["municipality"] == "San Juan"]
+        self.assertEqual({k: m[k][i] for k in (*M.SHAPE, *M.SPREAD)}, {**M.variety(mine), **M.spread(mine)})
+        self.assertTrue(all(1 <= m["diversity"][j] <= m["types_n"][j] for j in range(78)))
+        self.assertTrue(all(v is None or 0 < v <= 100 for v in m["top_barrio_share"]))
+        self.assertEqual(set(d["regions"]) & set(M.SPREAD), set(), "concentration is a municipio's measure")
+
     def test_seven_regions_hold_the_78_municipios(self):
         r = self.doc["regions"]
         self.assertEqual(len(r["names"]), 7)
@@ -101,8 +131,8 @@ class ThePublishedFigures(unittest.TestCase):
 
 
 class TheBuild(unittest.TestCase):
-    GEO = {"features": [{"properties": {"GEOID": "72001", "municipality": "Adjuntas", "region": "Porta Cordillera", "POP100": 100}},
-                        {"properties": {"GEOID": "72003", "municipality": "Aguada", "region": "Porta del Sol Norte", "POP100": 300}}]}
+    GEO = {"features": [{"properties": {"GEOID": "72001", "municipality": "Adjuntas", "region": "Porta Cordillera", "POP100": 100, "AREALAND": 172_000_000}},
+                        {"properties": {"GEOID": "72003", "municipality": "Aguada", "region": "Porta del Sol Norte", "POP100": 300, "AREALAND": 80_000_000}}]}
     LODGING = {"snapshot": "2025-12", "read": "2026-12-02", "endorsed": [{"n": "Hotel Uno", "g": "72003", "m": "Aguada", "rooms": 5}, {"n": "Parador Dos", "g": "72003", "m": "Aguada", "rooms": 7}]}
 
     def place(self, muni, cat, typ, conf=0.9, **more):
@@ -127,6 +157,9 @@ class TheBuild(unittest.TestCase):
         self.assertEqual(d["regions"]["residents"], [100, 300])
         self.assertEqual([(t["type"], t["places"]) for t in d["types"]], [("Beaches", 1), ("Bars", 1), ("Restaurants", 1), ("Vacation Properties", 1)])
         self.assertEqual(d["types"][0]["presence2"], 1)
+        self.assertEqual((d["municipios"]["km2"], d["pr"]["km2"], d["regions"]["km2"]), ([172.0, 80.0], 252.0, [172.0, 80.0]))
+        self.assertEqual((d["municipios"]["types_n"], d["municipios"]["diversity"]), ([2, 2], [2.0, 2.0]))
+        self.assertEqual(d["municipios"]["top_barrio"], [None, None])   # the made-up places carry no barrio
         self.assertFalse(any(n in json.dumps(d) for n in ("Hotel Uno", "Parador Dos")))   # the lodging's names do not travel
         self.assertEqual(d["as_of"], "2026-09-01")
 

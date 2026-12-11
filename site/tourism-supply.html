@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
 <link rel="stylesheet" href="css/tourism_supply.css?v=2">
 <link rel="stylesheet" href="css/ws.css?v=3">
-<script src="js/i18n.js?v=100" data-page="tourismsupply"></script>
+<script src="js/i18n.js?v=101" data-page="tourismsupply"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -39,7 +39,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="tourismsupply"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#what">What there is</a><a href="#where">Where</a><a href="#regions">Regions</a><a href="#stay">Places to stay</a><a href="#presence">Digital presence</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#what">What there is</a><a href="#where">Where</a><a href="#regions">Regions</a><a href="#stay">Places to stay</a><a href="#presence">Digital presence</a><a href="#shape">Density and variety</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -102,6 +102,22 @@
     <p class="pm-small">Each figure says only whether a listing had the sign. The web address, the telephone number and the account are never published.</p>
   </section>
 
+  <section class="block" id="shape">
+    <h2><span class="ms-icon" aria-hidden="true">scatter_plot</span>6 · Density, variety and concentration</h2>
+    <p class="pm-p">A count says how much a municipio has; three other measures say what its offer is like. Puerto Rico has 2.7 tourism places per km² of land and 7.4 per 1,000 residents. San Juan is the densest (27.6 per km²); Culebra has the most for its size (75.9 per 1,000 residents).</p>
+    <p class="pm-p">Variety is the effective number of types: how many equally common types would make an offer as varied. Puerto Rico's 26 types are as varied as 8.3, because restaurants, bars and cafes are most of the places. Vieques has the most varied offer (11.0) and Corozal the least (4.3). Concentration is the share of a municipio's places in its busiest barrio: in 9 municipios one barrio holds half the places or more.</p>
+    <div class="pm-controls" id="tsSControls"></div>
+    <div class="card pm-map hd-map" id="tsSMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="tsSLegend" data-t="skip"></p>
+    <p class="pm-p" id="tsSRead" data-t="skip" aria-live="polite"></p>
+    <p class="pm-p"><a href="index.html#&l=places&pv=hex2">See the places counted in hexagons of 2 km² on the map</a></p>
+    <h3 class="hc-h3">The municipios</h3>
+    <div class="card pm-tablebox" id="tsShapeTable" data-t="skip"></div>
+    <h3 class="hc-h3">The tourism regions</h3>
+    <div class="card pm-tablebox" id="tsShapeRegions" data-t="skip"></div>
+    <p class="pm-small">Places per 1,000 residents runs high where few people live and many visit, as in Culebra and Vieques: it compares supply with the resident population, not with visitors. The busiest barrio is measured on the places that have a barrio; a place on the shore outside every barrio outline has none.</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>The data.</b> Overture Maps publishes an open file of places that joins listings from Meta, Microsoft, Foursquare and others. The newest listing in the file used here is dated September 14, 2026.</div>
@@ -109,6 +125,7 @@
     <div class="note"><b>Duplicate listings.</b> The same place is often listed more than once. Listings in the same municipio and category with matching names and a short distance between them are counted as one place; 863 duplicate listings were folded into another this way.</div>
     <div class="note"><b>Places that are counted and not shown.</b> 742 of the places are private homes, holiday rentals of an entire home, or care and shelter services. They are in the counts of their municipio, and the map never draws or names them.</div>
     <div class="note"><b>Digital presence.</b> A place has a sign when its Overture listing carried a website, a telephone or a social account. A listing can lack a website that the business does have, so the shares are a floor. About one in ten of the websites listed is a page on Facebook, Instagram or another service and not the business's own site. The measure counts signs; it does not judge the quality of a website or how active an account is.</div>
+    <div class="note"><b>Density, variety and concentration.</b> Density divides the places by the land area of the 2020 Census and by its residents. The effective number of types is the exponential of the Shannon entropy of the shares of the types (a Hill number of order 1): one type alone gives 1, and all types in equal shares give the number of types. Concentration counts the places of each barrio.</div>
     <div class="note"><b>What the figures cannot say.</b> Whether a place is open, how big it is, how many people visit it, or how visitors rate it. Overture carries none of that.</div>
     <div class="note"><b>More detail.</b> The full method and the code are in docs/tourism-supply.md of the project repository; the file has an entry in the data dictionary (search for 'tourism supply').</div>
   </section>
@@ -125,7 +142,7 @@
 <script src="js/core/knowledge.js?v=50"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
-<script src="js/tourism_supply_page.js?v=2"></script>
+<script src="js/tourism_supply_page.js?v=3"></script>
 <script src="js/chatboot.js?v=89"></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
      2 a map of the 78 municipios shaded by a category, and their table,
      3 the seven tourism regions, category by category,
      4 the places to stay: Overture's listings beside the endorsed lodging and its rooms,
-     5 digital presence: the places whose listing had a website, a telephone or a social account, by category, municipio and type.
+     5 digital presence: the places whose listing had a website, a telephone or a social account, by category, municipio and type,
+     6 density, variety and concentration: places per km² and per 1,000 residents, the effective number of types, and the busiest barrio.
    The file holds counts only: no name, point or contact detail of a place (tourism_supply.py --check). */
 (function (root) {
   'use strict';
@@ -20,19 +21,26 @@
   const MEASURES = [['places', 'All tourism places'], ...CATS.map(c => [c, CAT_LABEL[c]])];
   const SIGNS = [['with_website', 'With a website'], ['with_phone', 'With a telephone'], ['with_social', 'With a social account'], ['presence3', 'With all three']];
   const LEVELS = ['presence0', 'presence1', 'presence2', 'presence3'];
+  const SHAPES = [['per_km2', 'Places per km²', 1], ['per_1000', 'Places per 1,000 residents', 1], ['diversity', 'Effective number of types', 1], ['top_barrio_share', 'Share in the busiest barrio', 0]];
   const LEVEL_LABEL = ['None of the three', 'One', 'Two', 'All three'];
 
-  /** Four cuts that split the values into five classes of about the same size, rounded to whole numbers. */
-  function quintiles(values) {
+  /** Four cuts that split the values into five classes of about the same size, rounded to whole numbers or to `digits` decimals. */
+  function quintiles(values, digits = 0) {
     const a = values.filter(v => v != null && isFinite(v)).sort((p, q) => p - q);
     if (!a.length) return [];
-    const at = (p) => { const x = (a.length - 1) * p, i = Math.floor(x), f = x - i; return Math.round(a[i] + (i + 1 < a.length ? (a[i + 1] - a[i]) * f : 0)); };
+    const k = Math.pow(10, digits);
+    const at = (p) => { const x = (a.length - 1) * p, i = Math.floor(x), f = x - i; return Math.round((a[i] + (i + 1 < a.length ? (a[i + 1] - a[i]) * f : 0)) * k) / k; };
     return [...new Set([0.2, 0.4, 0.6, 0.8].map(at))];   // equal cuts (many municipios with the same small count) are one cut
   }
   /** The class of a value, 0 (lowest) upward: the number of cuts it reaches; -1 when there is no value. */
   const classOf = (v, cuts) => v == null || !isFinite(v) ? -1 : cuts.filter(c => v >= c).length;
   /** The share of a part in a whole as a percent, or null when the whole is zero. */
   const share = (part, whole) => (whole > 0 ? 100 * part / whole : null);
+  /** A count per km² of land, and per 1,000 residents; null where there is no land or nobody. */
+  const perKm2 = (n, km2) => (km2 > 0 ? n / km2 : null);
+  const per1000 = (n, residents) => (residents > 0 ? 1000 * n / residents : null);
+  /** An area row with its two densities added: { ...row, per_km2, per_1000 }. */
+  const withDensity = (r) => ({ ...r, per_km2: perKm2(r.places, r.km2), per_1000: per1000(r.places, r.residents) });
   /** The digital presence of the four categories and of all places, summed from the types: [{ key, places, with_website, ..., presence3 }], all places first. */
   function presenceByCategory(types) {
     const keys = ['places', ...SIGNS.map(x => x[0]).filter(k => k !== 'presence3'), ...LEVELS], zero = () => Object.fromEntries(keys.map(k => [k, 0]));
@@ -69,16 +77,16 @@
     const path = (g) => rings(g).map(p => p.map(r => { let last = '', s = ''; r.forEach(c => { const q = pt(c); if (q !== last) { s += (s ? 'L' : 'M') + q; last = q; } }); return s + 'Z'; }).join('')).join('');
     return { W, H, paths: geo.features.map(f => ({ id: f.properties.GEOID, d: path(f.geometry) })) };
   }
-  root.TourismSupplyPage = { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, CATS, CAT_LABEL, SIGNS, LEVELS };
+  root.TourismSupplyPage = { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, perKm2, per1000, withDensity, CATS, CAT_LABEL, SIGNS, LEVELS, SHAPES };
   if (!doc || !$('#tsMap')) return;
 
-  let D, PROJ, S = { measure: 'places', sort: ['places', -1], typeCat: 'all', sign: 'with_website', psort: ['with_website', -1] };
+  let D, PROJ, S = { measure: 'places', sort: ['places', -1], typeCat: 'all', sign: 'with_website', psort: ['with_website', -1], shape: 'per_km2', ssort: ['per_km2', -1] };
   const fail = (el, e) => { el.innerHTML = `<p class="pm-p">${esc_(tr('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`; };
   const catName = (c) => tr(CAT_LABEL[c]);
   const key = (c) => `<i class="${CAT_CLASS[c]}"></i>`;
   fetchJson('data/tourism_supply.json').then((d) => {
-    D = d; ring(); typeControls(); types(); table(); regions(); stay(); signs(); levels(); typePresence();
-    fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); mapControls(); map(); presenceControls(); presenceMap(); }, (e) => fail($('#tsMap'), e));
+    D = d; ring(); typeControls(); types(); table(); regions(); stay(); signs(); levels(); typePresence(); shapeTable(); shapeRegions();
+    fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); mapControls(); map(); presenceControls(); presenceMap(); shapeControls(); shapeMap(); }, (e) => fail($('#tsMap'), e));
   }, (e) => fail($('#tsRing'), e));
 
   // 1 the four categories as parts of a whole
@@ -113,8 +121,8 @@
     $('#tsMeasure').onchange = (e) => { S.measure = e.target.value; map(); };
   }
   /** A map of the municipios shaded in classes of about the same size: value(row) gives the figure, show(v) writes it, tip(row) the line of a municipio. */
-  function shaded(box, legend, title, what, value, show, tip) {
-    const R = rows(D.municipios, ['name', 1]), byId = new Map(R.map(r => [r.id, r])), cuts = quintiles(R.map(value));
+  function shaded(box, legend, title, what, value, show, tip, digits = 0) {
+    const R = rows(D.municipios, ['name', 1]).map(withDensity), byId = new Map(R.map(r => [r.id, r])), cuts = quintiles(R.map(value), digits);
     const top = 4 - cuts.length;   // with fewer than four cuts the classes use the darker end, so the top class is always the darkest
     box.innerHTML = `<svg viewBox="0 0 ${PROJ.W} ${PROJ.H}" width="100%" role="img" aria-label="${esc_(title)}"><g>${PROJ.paths.map(p => {
       const r = byId.get(p.id), c = r ? classOf(value(r), cuts) : -1;
@@ -218,5 +226,39 @@
       <thead><tr>${th('type', tr('Type'))}${th('places', tr('Places'), 1)}${SIGNS.map(([c, l]) => th(c, tr(l), 1)).join('')}</tr></thead>
       <tbody>${T0.map(t => `<tr><th scope="row">${key(t.category)}${esc_(tr(t.type))}</th><td class="num">${fmt(t.places)}</td>${SIGNS.map(([c]) => barCell(t[c], t.places)).join('')}</tr>`).join('')}</tbody></table>`;
     $('#tsTypePresence').querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => { const c = b.dataset.k; S.psort = [c, S.psort[0] === c ? -S.psort[1] : (c === 'type' ? 1 : -1)]; typePresence(); }; });
+  }
+
+  // 6 density, variety and concentration
+  const shapeOf = (k) => SHAPES.find(x => x[0] === k);
+  const showShape = (k, v) => (v == null ? '—' : fmt(v, shapeOf(k)[2]) + (k === 'top_barrio_share' ? '%' : ''));
+  function shapeControls() {
+    $('#tsSControls').innerHTML = `<label>${esc_(tr('Shade by'))} <select id="tsShape">${SHAPES.map(([k, l]) => `<option value="${k}"${k === S.shape ? ' selected' : ''}>${esc_(tr(l))}</option>`).join('')}</select></label>`;
+    $('#tsShape').onchange = (e) => { S.shape = e.target.value; shapeMap(); };
+  }
+  function shapeMap() {
+    const k = S.shape, what = tr(shapeOf(k)[1]), val = (r) => r[k];
+    const R = shaded($('#tsSMap'), $('#tsSLegend'), tr('Map of the 78 municipios shaded by {what}', { what }), what, val, (v) => showShape(k, v),
+      (r) => tr('{name}: {d} places per km², {r} per 1,000 residents; {t} types, as varied as {e} equally common types; {s} of its places in {b}',
+        { name: r.name, d: fmt(r.per_km2, 1), r: fmt(r.per_1000, 1), t: fmt(r.types_n), e: fmt(r.diversity, 1), s: showShape('top_barrio_share', r.top_barrio_share), b: r.top_barrio || '—' }), shapeOf(k)[2]);
+    const hi = R[0], lo = R[R.length - 1];
+    $('#tsSRead').textContent = tr('From {hi} ({hv}) to {lo} ({lv}).', { hi: hi.name, hv: showShape(k, val(hi)), lo: lo.name, lv: showShape(k, val(lo)) });
+  }
+  function shapeTable() {
+    const [k, dir] = S.ssort, text = (k === 'name' || k === 'top_barrio');
+    const R = rows(D.municipios, ['name', 1]).map(withDensity).sort((p, q) => (text ? String(p[k] || '').localeCompare(String(q[k] || ''), 'es') : ((p[k] == null ? -Infinity : p[k]) - (q[k] == null ? -Infinity : q[k]))) * dir || p.name.localeCompare(q.name, 'es'));
+    const th = (c, l, num) => { const on = k === c; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${c}">${esc_(l)}${on ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
+    const P = withDensity(D.pr);
+    const line = (nm, r, pr) => `<tr${pr ? ' class="hd-pr"' : ''}><th scope="row">${esc_(nm)}</th><td class="num">${fmt(r.places)}</td><td class="num">${fmt(r.per_km2, 1)}</td><td class="num">${fmt(r.per_1000, 1)}</td><td class="num">${fmt(r.types_n)}</td><td class="num">${fmt(r.diversity, 1)}</td><td>${pr ? '' : esc_(r.top_barrio || '—')}</td><td class="num">${pr ? '' : showShape('top_barrio_share', r.top_barrio_share)}</td><td class="num">${pr ? '' : fmt(r.barrios_half)}</td></tr>`;
+    $('#tsShapeTable').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Density, variety and concentration of tourism places by municipio: select a heading to sort'))}</caption>
+      <thead><tr>${th('name', tr('Municipio'))}${th('places', tr('Places'), 1)}${th('per_km2', tr('Per km²'), 1)}${th('per_1000', tr('Per 1,000 residents'), 1)}${th('types_n', tr('Types present'), 1)}${th('diversity', tr('Effective number of types'), 1)}${th('top_barrio', tr('Busiest barrio'))}${th('top_barrio_share', tr('Its share'), 1)}${th('barrios_half', tr('Barrios that hold half'), 1)}</tr></thead>
+      <tbody>${line(tr('Puerto Rico'), P, 1)}${R.map(r => line(r.name, r)).join('')}</tbody></table>`;
+    $('#tsShapeTable').querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => { const c = b.dataset.k; S.ssort = [c, S.ssort[0] === c ? -S.ssort[1] : (c === 'name' || c === 'top_barrio' ? 1 : -1)]; shapeTable(); }; });
+  }
+  function shapeRegions() {
+    const R = rows(D.regions, ['name', 1]).map(withDensity).sort((p, q) => q.per_km2 - p.per_km2), P = withDensity(D.pr);
+    const line = (nm, r, pr) => `<tr${pr ? ' class="hd-pr"' : ''}><th scope="row">${esc_(nm)}</th><td class="num">${fmt(r.places)}</td><td class="num">${fmt(r.per_km2, 1)}</td><td class="num">${fmt(r.per_1000, 1)}</td><td class="num">${fmt(r.types_n)}</td><td class="num">${fmt(r.diversity, 1)}</td></tr>`;
+    $('#tsShapeRegions').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Density and variety of tourism places by tourism region'))}</caption>
+      <thead><tr><th scope="col">${esc_(tr('Tourism region'))}</th><th scope="col" class="num">${esc_(tr('Places'))}</th><th scope="col" class="num">${esc_(tr('Per km²'))}</th><th scope="col" class="num">${esc_(tr('Per 1,000 residents'))}</th><th scope="col" class="num">${esc_(tr('Types present'))}</th><th scope="col" class="num">${esc_(tr('Effective number of types'))}</th></tr></thead>
+      <tbody>${R.map(r => line(r.name, r)).join('')}${line(tr('Puerto Rico'), P, 1)}</tbody></table>`;
   }
 })(typeof window !== 'undefined' ? window : globalThis);

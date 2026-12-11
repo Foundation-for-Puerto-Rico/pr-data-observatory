@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'tourism_supply_page.js'));
-const { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, CATS, CAT_LABEL, SIGNS, LEVELS } = globalThis.TourismSupplyPage;
+const { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, perKm2, per1000, withDensity, CATS, CAT_LABEL, SIGNS, LEVELS, SHAPES } = globalThis.TourismSupplyPage;
 const file = path.join(__dirname, '..', 'site', 'data', 'tourism_supply.json');
 
 test('classes of about the same size; equal cuts are one cut', () => {
@@ -89,4 +89,26 @@ test('the published file: the three signs and the four levels agree for every ar
   assert.ok(rows(d.municipios, ['name', 1]).every(ok));
   const all = presenceByCategory(d.types)[0];
   for (const k of ['places', ...signs, ...LEVELS]) assert.strictEqual(all[k], d.pr[k], k);
+});
+
+test('density per km² and per 1,000 residents; cuts of a fractional measure keep a decimal', () => {
+  assert.strictEqual(perKm2(10, 4), 2.5);
+  assert.strictEqual(perKm2(10, 0), null);
+  assert.strictEqual(per1000(10, 2000), 5);
+  assert.strictEqual(per1000(10, 0), null);
+  assert.deepStrictEqual(withDensity({ places: 10, km2: 4, residents: 2000 }), { places: 10, km2: 4, residents: 2000, per_km2: 2.5, per_1000: 5 });
+  assert.deepStrictEqual(quintiles([0.4, 1.2, 2.5, 3.3, 5.5, 11.9, 27.6], 1), [1.5, 2.8, 4.6, 10.6]);
+  assert.deepStrictEqual(quintiles([0.4, 1.2, 2.5, 3.3, 5.5, 11.9, 27.6]), [1, 3, 5, 11], 'whole numbers when no digits are asked');
+});
+
+test('the published file carries what the four measures of section 6 need', () => {
+  const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.deepStrictEqual(SHAPES.map(x => x[0]), ['per_km2', 'per_1000', 'diversity', 'top_barrio_share']);
+  const R = rows(d.municipios, ['name', 1]).map(withDensity);
+  assert.strictEqual(R.length, 78);
+  assert.ok(R.every(r => r.per_km2 > 0 && r.per_1000 > 0 && r.diversity >= 1 && r.diversity <= r.types_n));
+  assert.ok(R.every(r => r.top_barrio_share == null || (r.top_barrio && r.barrios_half >= 1)));
+  const P = withDensity(d.pr);
+  assert.ok(Math.abs(P.per_km2 - d.pr.places / d.pr.km2) < 1e-9);
+  assert.ok(rows(d.regions, ['name', 1]).map(withDensity).every(r => r.per_km2 > 0 && r.diversity >= 1));
 });
