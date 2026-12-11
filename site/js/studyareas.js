@@ -67,9 +67,9 @@ const StudyAreas = (() => {
   let landP = null;
   function land() {
     return landP || (landP = (async () => {
-      if (!(window.Core && Core.surfscale)) await addJs('js/core/surfscale.js?v=4');
+      if (!(window.Core && Core.surfscale)) await addJs('js/core/surfscale.js?v=5');
       const [day, night, fc, ...zs] = await Promise.all([surfOpen('day'), surfOpen('night'), S.barrios || Data.json('data/barrios.geojson'), ...LAND.map(z => Data.json(z.file))]);
-      const surf = (key, o) => ({ key, at: ST.raster(o.steps(), o.W, o.H, o.meta.bounds, o.meta.scale.low, o.meta.scale.high, Core.surfscale.STEPS), meta: o.meta });
+      const surf = (key, o) => ({ key, at: ST.raster(o.steps(), o.W, o.H, o.meta.bounds, o.stored.low, o.stored.high, o.stored.steps), meta: o.meta });
       const feats = fc.features.filter(f => f.geometry && /Polygon/.test(f.geometry.type)), vals = {}, years = {};
       LAND.forEach((z, k) => {
         const d = zs[k], v = d.vars.find(x => x.key === z.v), y = Object.keys(v.years).sort().pop(), at = new Map(d.geo.ids.map((id, i) => [id, v.years[y][i]]));

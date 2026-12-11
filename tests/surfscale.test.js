@@ -22,8 +22,24 @@ function plte(file) {
 for (const name of ['heat_surface.json', 'night_heat_surface.json']) test(`${name}: the palette rebuilt from the scale is the image's own, step for step (index 0 transparent)`, () => {
   const meta = JSON.parse(fs.readFileSync(path.join(SITE, 'data', name), 'utf8'));
   const pal = plte(path.join(SITE, 'data', meta.image));
-  assert.strictEqual(pal.length, SS.STEPS + 1);
-  for (let k = 0; k < SS.STEPS; k++) assert.deepStrictEqual(SS.at(meta.scale.stops, k / (SS.STEPS - 1)).map(SS.roundEven), pal[k + 1], `step ${k + 1}`);
+  const st = meta.stored || { steps: SS.STEPS, stops: meta.scale.stops };   // an image that stores more than its scale says so (surface_image.py, reach)
+  assert.strictEqual(pal.length, st.steps + 1);
+  for (let k = 0; k < st.steps; k++) assert.deepStrictEqual(SS.at(st.stops, k / (st.steps - 1)).map(SS.roundEven), pal[k + 1], `step ${k + 1}`);
+  assert.strictEqual(new Set(pal.slice(1).map(c => c.join())).size, st.steps, 'every step has its own color');
+});
+
+test('heat_surface.json: the stored range reaches beyond the scale, and a stored step on the scale has the scale\'s color', () => {
+  const meta = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'heat_surface.json'), 'utf8')), sc = meta.scale, st = meta.stored;
+  assert.ok(st && st.low < sc.low && st.high > sc.high && st.steps <= 255);
+  let on = 0;
+  for (let k = 1; k <= st.steps; k++) {
+    const v = st.low + (k - 1) / (st.steps - 1) * (st.high - st.low), t = (v - sc.low) / (sc.high - sc.low);
+    if (t < 0 || t > 1) continue;
+    on++;
+    const a = SS.at(st.stops, (k - 1) / (st.steps - 1)), b = SS.at(sc.stops, t);
+    for (let j = 0; j < 3; j++) assert.ok(Math.abs(a[j] - b[j]) < 1e-6, `step ${k}`);
+  }
+  assert.ok(on >= SS.STEPS - 1);
 });
 
 test('roundEven is Python\'s round(): halves go to the even neighbor', () => {
