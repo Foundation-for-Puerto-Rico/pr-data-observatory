@@ -26,7 +26,7 @@ POLICY_COLS = ["policyCount", "policyEffectiveDate", "policyTerminationDate", "c
                "totalBuildingInsuranceCoverage", "totalContentsInsuranceCoverage", "totalInsurancePremiumOfThePolicy"]
 CLAIM_COLS = ["yearOfLoss", "countyCode", "censusGeoid", "amountPaidOnBuildingClaim", "amountPaidOnContentsClaim", "amountPaidOnIncreasedCostOfComplianceClaim"]
 FIRST_POLICY_YEAR = 2009   # FEMA's file holds policies that took effect from 2009-01-01, so 31 December 2009 is the first complete day
-FIRST_CLAIM_YEAR = 2009    # claims go back to 1978; the series starts where the policies start
+FIRST_CLAIM_YEAR = 1978    # FEMA's claims file starts with losses in 1978; the policies start in 2009
 
 
 def fetch(entity, state_field, cols, refresh=False):
