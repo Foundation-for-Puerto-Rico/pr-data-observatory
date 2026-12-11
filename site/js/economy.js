@@ -81,6 +81,14 @@ function ecFills() { return EC.layers.filter(l => l.mode === 'fill' && l.visible
 const ecAside = () => ecFills().slice(2);   // shaded, but not on this map: the map shades the first two together; side by side shows them (decision 132, step 4)
 // the color chosen in the two-dataset legend ("r,c", core/stack.js): kept for the same two shaded layers only
 function ecBivSel() { const f = ecFills(); return EC.biv && f.length >= 2 && EC.biv.pair === f[0].id + '|' + f[1].id ? EC.biv.cell : null; }
+// the two-dataset legend's "Swap" (decision 133, step 2): the two shaded layers trade places in the stack, so the dataset read to the right is read upward; a chosen color stays chosen
+function ecBivSwap() {
+  const f = ecFills(); if (f.length < 2) return;
+  const i = EC.layers.indexOf(f[0]), j = EC.layers.indexOf(f[1]), c = ecBivSel();
+  [EC.layers[i], EC.layers[j]] = [EC.layers[j], EC.layers[i]];
+  EC.biv = c ? { pair: f[1].id + '|' + f[0].id, cell: c.split(',').reverse().join() } : null;
+  ecRender(); const k = $('#econLegend [data-ecbivswap]'); if (k) k.focus();
+}
 function ecRenderMap() {
   ecPanes();
   let fills = ecFills();
@@ -719,6 +727,7 @@ function econInit() {
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
     if (e.target.closest('#econLegend [data-ecside]')) ecSideToggle();   // the legend's "See them side by side" (a card's is handled by #ecLayers)
     if (e.target.closest('#econLegend [data-ecrel]')) ecRelation();   // and its "See the relation"
+    if (e.target.closest('#econLegend [data-ecbivswap]')) ecBivSwap();   // and its "Swap"
     const sp = e.target.closest('[data-ecstep]'); if (sp) { const v = sp.dataset.ecstep; v === 'start' ? ecStepStart() : v === 'end' ? ecStepEnd() : ecStepGo(EC.step ? EC.step.at + (v === 'next' ? 1 : -1) : 1); const k = $(`#econLegend [data-ecstep="${v}"]`) || $('#econLegend [data-ecstep]'); if (k) k.focus(); }
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };

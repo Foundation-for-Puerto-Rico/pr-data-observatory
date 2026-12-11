@@ -5,6 +5,9 @@
      Stack.mini(title, rows)                the same rows without the note (the legend on the map itself)
      Stack.bivCells(E, A, B, ea, eb)        two shaded layers together: each place's square of the 3 x 3 grid, [class of B, class of A], or null
      Stack.bivWords(E, A, B, r, c)          a square in words ("High in both"), for the legend and the hover card (core/popup.js)
+   Two datasets together (decision 133, step 2): each dataset has an axis bar in its own colors, the one read upward in pink and the one read to the right in teal, ending
+   in an arrowhead, and its name in a chip edged with that color; the low / middle / high marks recede, and pointing at a name, a mark or a color lights the parts that go
+   with it (css/economy.css). "Swap" (data-ecbivswap, economy.js) puts the other dataset upward.
    With two blocks or more, each block opens with the mark it explains (Color, Circles, Lines: decision 123, step 4), so a map of three or four layers reads as one legend. */
 (function (name, root, factory) {
   const dep = (n) => (typeof module === 'object' && module.exports ? require('./' + n + '.js') : root.Core[n]);   // the other core modules, in Node or in a page
@@ -53,6 +56,13 @@
     if (r === c) return r === 0 ? T('Low in both') : r === 1 ? T('Middle in both') : T('High in both');
     return T('{lb} in {b}, {la} in {a}', { lb: LV(r), b: bivName(E, B), la: lv(c), a: bivName(E, A) });
   }
+  /** The same words with each dataset's name marked in its axis color, for the legend's key and the chosen color (decision 133, step 2): HTML, escaped here. */
+  function bivWordsHtml(E, A, B, r, c) {
+    if (r === c) return esc(bivWords(E, A, B, r, c));
+    return T('{lb} in {b}, {la} in {a}', { lb: esc(LV(r)), b: `<span class="biv-wb">${esc(bivName(E, B))}</span>`, la: esc(lv(c)), a: `<span class="biv-wa">${esc(bivName(E, A))}</span>` });
+  }
+  /** An axis bar: the three colors of one dataset alone (the grid's first column or bottom row), from low to high, toward its arrowhead. */
+  const axisBar = (cls, cols, dir) => `<i class="biv-bar ${cls}" aria-hidden="true" style="background:linear-gradient(to ${dir},${cols[0]} 0 33.34%,${cols[1]} 0 66.67%,${cols[2]} 0)"></i>`;
   const ink = (hex) => { const v = parseInt(hex.slice(1), 16); return .299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255) > 150 ? '#1d2433' : '#fff'; };   // the count on a square: dark on the pale ones, white on the dark ones
   /** Why the three groups of a layer need not hold a third of the places each, in words; '' when they should. The grid always cuts thirds (E.gridBreaks), of the year shown unless "Same classes in every year" was chosen. */
   function bivWhy(L) {
@@ -71,17 +81,21 @@
     const nameA = T(E.V[A.key].label), nameB = T(E.V[B.key].label), cells = bivCells(E, A, B, ea, eb);
     const n = [0, 1, 2].map(r => [0, 1, 2].map(c => cells.filter(x => x && x[0] === r && x[1] === c).length));
     const chA = E.chip(A, ea), chB = E.chip(B, eb), one = chA === chB;
-    const tick = (b, L, i, cls) => `<span class="${cls}" title="${esc(cut(b, L, i))}"><b>${esc(lv(i))}</b>${i === 1 ? '' : `<br>${esc(cut(b, L, i))}`}</span>`;
+    const tick = (b, L, i, cls) => `<span class="${cls}" data-${cls === 'biv-ty' ? 'r' : 'c'}="${i}" title="${esc(cut(b, L, i))}">${esc(lv(i))}${i === 1 ? '' : `<br>${esc(cut(b, L, i))}`}</span>`;
     const cell = (r, c) => { const lab = `${bivWords(E, A, B, r, c)}: ${placesLabel(n[r][c])}`, on = sel === `${r},${c}`; return `<button type="button" class="biv-c${on ? ' on' : ''}" data-ecbiv="${r},${c}" aria-pressed="${on}" style="background:${BIV[r][c]};color:${ink(BIV[r][c])}" title="${esc(lab)}" aria-label="${esc(lab)}">${n[r][c]}</button>`; };
-    const grid = `${[2, 1, 0].map(r => tick(bb, B, r, 'biv-ty') + [0, 1, 2].map(c => cell(r, c)).join('')).join('')}<span></span>${[0, 1, 2].map(c => tick(ba, A, c, 'biv-tx')).join('')}<div class="biv-x">${esc(E.title(A, ea.y))} →${one ? '' : ` <small>${esc(chA)}</small>`}</div>`;
-    const corners = [[2, 0], [0, 2], [2, 2], [0, 0]].map(([r, c]) => `<div class="row"><span class="sw" style="background:${BIV[r][c]}"></span>${esc(bivWords(E, A, B, r, c))}</div>`).join('');
+    // a dataset's name in a chip edged with its axis color, a square of that color, and its unit under it when the two differ
+    const name = (L, e, ch, cls, hue) => `<div class="biv-n ${cls}"><span class="biv-chip"><span class="sw" style="background:${hue}"></span>${esc(E.title(L, e.y))}</span>${one || !ch ? '' : `<small>${esc(ch)}</small>`}</div>`;
+    const barB = axisBar('biv-bb', [BIV[0][0], BIV[1][0], BIV[2][0]], 'top'), barA = axisBar('biv-ba', BIV[0], 'right');
+    const grid = `${barB}${[2, 1, 0].map(r => tick(bb, B, r, 'biv-ty') + [0, 1, 2].map(c => cell(r, c)).join('')).join('')}<span></span><span></span>${barA}<span></span><span></span>${[0, 1, 2].map(c => tick(ba, A, c, 'biv-tx')).join('')}${name(A, ea, chA, 'biv-na', BIV[0][2])}`;
+    const corners = [[2, 0], [0, 2], [2, 2], [0, 0]].map(([r, c]) => `<div class="row"><span class="sw" style="background:${BIV[r][c]}"></span><span>${bivWordsHtml(E, A, B, r, c)}</span></div>`).join('');
     const why = [...new Set([bivWhy(A), bivWhy(B)].filter(Boolean))], ties = [bivTies(E, A, ba, ea, nameA), bivTies(E, B, bb, eb, nameB)].filter(Boolean);
     const note = `<div class="el-note biv-note">${esc(why.length ? why.join(' ') : T('Each dataset is split into three groups (low, middle, high) with about the same number of municipalities.'))} ${ties.length ? esc(ties.join(' ')) + ' ' : ''}${esc(T('The numbers count the municipalities of each color. Select a color to see them on the map.'))}</div>`;
     const m = /^([0-2]),([0-2])$/.exec(sel || ''), r0 = m && +m[1], c0 = m && +m[2];
     const names = m ? cells.map((x, i) => x && x[0] === r0 && x[1] === c0 ? E.geo.names[i] : null).filter(Boolean) : [];
-    const picked = m ? `<div class="biv-sel" role="status"><span class="sw" style="background:${BIV[r0][c0]}"></span><div><b>${esc(bivWords(E, A, B, r0, c0))}</b>: ${esc(placesLabel(names.length))}${names.length ? ` · ${esc(names.join(', '))}` : ''} <button type="button" class="linklike" data-ecbiv="">${esc(T('Show all'))}</button></div></div>` : '';
+    const picked = m ? `<div class="biv-sel" role="status"><span class="sw" style="background:${BIV[r0][c0]}"></span><div><b>${bivWordsHtml(E, A, B, r0, c0)}</b>: ${esc(placesLabel(names.length))}${names.length ? ` · ${esc(names.join(', '))}` : ''} <button type="button" class="linklike" data-ecbiv="">${esc(T('Show all'))}</button></div></div>` : '';
     const nod = cells.filter((x, i) => !x && !(E.V[A.key].noValue && ea.a[i] == null) && !(E.V[B.key].noValue && eb.a[i] == null)).length;
-    return `<div class="el-block"><div class="el-t">${esc(T('Two datasets together'))}${one && chA ? ` <small>${esc(chA)}</small>` : ''}</div><div class="biv-y">↑ ${esc(E.title(B, eb.y))}${one ? '' : ` <small>${esc(chB)}</small>`}</div><div class="biv" role="group" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${grid}</div>${picked}<div class="biv-keys">${corners}</div>${note}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T('No data'))}<small>${nod}</small></div>` : ''}${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
+    const swap = `<button type="button" class="linklike biv-swap" data-ecbivswap title="${esc(T('Swap: {b} across, {a} up', { a: nameA, b: nameB }))}" aria-label="${esc(T('Swap: {b} across, {a} up', { a: nameA, b: nameB }))}"><span aria-hidden="true">⇄</span> ${esc(T('Swap'))}</button>`;
+    return `<div class="el-block biv-block"><div class="el-t">${esc(T('Two datasets together'))}${one && chA ? ` <small>${esc(chA)}</small>` : ''}${swap}</div>${name(B, eb, chB, 'biv-nb', BIV[2][0])}<div class="biv" role="group" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${grid}</div>${picked}<div class="biv-keys">${corners}</div>${note}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T('No data'))}<small>${nod}</small></div>` : ''}${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
   }
   function single(E, L, e) {
     const b = E.breaks(L, e.y), cols = b.div ? palettes.diverging(L.ramp) : E.ramp(L), vals = e.a.slice(0, E.geo.pr), n = counts(b, vals);
@@ -97,7 +111,7 @@
   }
   // the mark a block explains, said first when the legend has two blocks or more
   const MARK = { fill: 'Color', symbol: 'Circles', ring: 'Circles, hollow', line: 'Lines' };
-  const marked = (html, mark) => html.replace('<div class="el-block">', `<div class="el-block"><div class="el-ch">${esc(T(MARK[mark]))}</div>`);
+  const marked = (html, mark) => html.replace(/^<div class="el-block[^"]*">/, (m) => `${m}<div class="el-ch">${esc(T(MARK[mark]))}</div>`);
   /** A block for a line layer shown with the stack (the workers on the roads, the traffic counts): its title, the rows of its classes as `{ color, width, label }`, and a note. */
   function lines(title, rows, note) {
     return `<div class="el-block"><div class="el-t">${esc(title)}</div>${rows.map(r => `<div class="row"><i class="el-line" style="border-top:${r.width}px solid ${r.color}"></i>${esc(r.label)}</div>`).join('')}${note ? `<div class="el-note">${esc(note)}</div>` : ''}</div>`;
