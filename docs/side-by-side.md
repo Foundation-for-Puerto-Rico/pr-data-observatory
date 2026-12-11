@@ -1,0 +1,50 @@
+# Side by side on the map (decision 132, step 4, 2026-12-10)
+
+With two datasets or more on the 2D map, "Side by side" shows each one as its own map of Puerto Rico, one beside the other. It answers "where is each of these high?" for three or four datasets, which one map cannot: a map shades two datasets together (the two-dataset grid, cut in thirds), and a third color scale on top would hide the first two.
+
+- **Code:** `site/js/sidebyside.js`, with `core/minimap.js` for the small maps. `economy.js` loads both, and their Spanish (`es.map.sidebyside.js`), the first time it opens (`ecSideLib`). The map's first load does not grow.
+- **Opened from:** the map legend ("See them side by side", under the blocks), the On the map panel ("Side by side", a button that stays pressed while it is open), a layer card that is shaded but not on the map ("See it side by side"), the notice shown when a third shaded dataset is added, the chat's answer for three or four datasets ("See them side by side") and a link with `sv=1`.
+- **Closed by:** "Back to the map", the same panel button, Escape, or turning datasets off until fewer than two are on.
+
+## What it shows
+
+- **Up to four maps**, one for each dataset on the map, in the order of the layer cards (the first two are the ones the map shades together).
+- **Each map shows its dataset alone**, the way the map would show it by itself: a shaded dataset with its own five classes and colors, a dataset of symbols as its circles at each municipio's center. Its size key is drawn at the small map's scale, so a circle in the key is as big as a circle of the same value in the map beside it (the map's own key is for the map's larger pixels). A less reliable value is hatched (shaded) or dashed (circles), as on the map (`core/reliability.js`).
+- **Each map has its own legend**: the block the map's legend shows for that dataset alone (`Core.stack.blocks`).
+- **A note says the classes differ**: compare where values are high or low, not one map's colors with another's.
+- **The year, the base year and every setting** of a layer (rescaling, classes, colors, opacity) follow the map: changing them redraws the maps.
+- **A dataset with no value for the year shown** is left out, as on the map (each layer shows the year on the year bar), and the note names it.
+- **A fifth to eighth dataset** is not drawn here; the note says how many are left out and points to the workbench's Small multiples, which show up to eight, and one dataset across the years.
+
+## One place in every map
+
+A click on a municipio in any small map, or the Place menu, picks it out in every map with a dark outline and gives its value under each map. It is also selected on the map below, so "Back to the map" returns to it.
+
+## On a phone
+
+One map at a time (below 640 px wide), with a tab for each dataset. The arrow keys, Home and End move between tabs.
+
+## Layout
+
+The view covers the map (`#map`), under the On the map panel (z-index 860 against the panel's 870), so the panel and its button stay usable. With the panel pinned open on a wide screen, the view leaves room for it on the right. While it is open, the map's own legend, hover box and zoom buttons are hidden.
+
+## A third and fourth shaded dataset
+
+Before this step, a third shaded dataset was refused ("A map can shade two datasets together"), and the chat turned a third dataset into circles. Now:
+
+- **The engine allows four shaded layers** (`E.MAX_FILLS = 4`, `docs/engine.md`). A fifth is refused, with "Four datasets are shaded already, the most side by side can show".
+- **The map shades the first two** (`E.fillColors` uses the first two shaded layers). The others are listed in the legend ("Also shaded, not on this map") and their cards say so, each with a button to the side-by-side view.
+- **The chat shades up to four datasets** (`chPlan`), rates first, and its answer marks the third and fourth "shaded, side by side" and offers "See them side by side" first. The 3D view still shows two datasets, as height and color.
+
+## Sources
+
+The plan, `VIEWPR/MULTI_DATASET_MAP_PLAN_2026-12-10.md` (steps 4 and 5), gives the reasons: beyond two datasets, put the maps side by side or filter, rather than stack more marks [11]; readers without training in maps prefer one dataset per map [8]; small multiples stay for many maps and for years.
+
+8. Korycka-Skorupa, J. (2025). *Abstracts of the ICA* 10:151. https://doi.org/10.5194/ica-abs-10-151-2025
+11. Gleicher, M. et al. (2011). Visual comparison for information visualization. *Information Visualization* 10(4). https://doi.org/10.1177/1473871611416549
+
+## Tests
+
+- `tests/core.test.js`: the small map gives every place its index (`data-i`), the place picked out an outline on top, hatching and circles at their place; the engine keeps four shaded layers from a link and drops a fifth; a layer card that is shaded but not on the map says so and offers side by side.
+- `tests/ask_review.test.js`: three datasets in an answer are all shaded, the third is marked "shaded, side by side", and the answer offers side by side first; two datasets offer the scatter first; the 3D view offers no side by side.
+- `tests/activelayers.test.js`: the On the map panel shows the Economy tab's buttons, none before it loads.

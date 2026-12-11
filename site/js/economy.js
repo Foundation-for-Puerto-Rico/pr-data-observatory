@@ -57,7 +57,7 @@ const ecRampColors = (L) => E.ramp(L);
 // ── Layers ───────────────────────────────────────────────────────────────────
 function ecAdd(key, mode, opts = {}) {
   const L = E.makeLayer(key, mode, opts, EC.layers); if (!L) return null;
-  if (L.error) { toast(T('A map can shade two datasets together (a bivariate map). Remove one shaded layer first, or show this one as symbols.'), 6000); return null; }
+  if (L.error) { toast(T('Four datasets are shaded already, the most side by side can show. Remove one first, or show this one as symbols.'), 6000); return null; }
   L.id = ++EC.seq; EC.layers.push(L); return L;
 }
 const ecTitle = (L, y) => E.title(L, y);
@@ -66,7 +66,7 @@ function ecRender() {
   ecStepDrop();   // Layer by layer: a changed stack ends it
   E.gridClasses(EC.layers);   // two shaded datasets: groups of the year shown, unless chosen
   if (EC.ix) ecIxApply(EC.ix, false);   // the composite follows the year control: its inputs are read again
-  ecEval(); ecRenderMap(); ecRenderLegend(); ecRenderLayers(); ecSyncBrowse(); ecRenderBench(); ecWriteHash();
+  ecEval(); ecRenderMap(); ecRenderLegend(); ecRenderLayers(); ecSyncBrowse(); ecRenderBench(); if (EC.side) ecSideDraw(); ecWriteHash();
   const n = EC.layers.length, s = $('#ecStatus'); if (s) s.textContent = n ? Tn(n, '{n} layer on the map', '{n} layers on the map') : T('No layers on the map');
   Core.activelayers.changed();   // the "layers on" chip
   document.body.classList.toggle('econ-on', EC.layers.some(l => l.visible)); document.body.classList.toggle('econ-fill', EC.layers.some(l => l.visible && l.mode === 'fill')); document.body.classList.toggle('econ-active', ecClaims());
@@ -78,6 +78,7 @@ function ecPanes() {
   EC.symGroup = L.layerGroup().addTo(map);
 }
 function ecFills() { return EC.layers.filter(l => l.mode === 'fill' && l.visible && EC.eval[l.id] && EC.eval[l.id].a); }
+const ecAside = () => ecFills().slice(2);   // shaded, but not on this map: the map shades the first two together; side by side shows them (decision 132, step 4)
 // the color chosen in the two-dataset legend ("r,c", core/stack.js): kept for the same two shaded layers only
 function ecBivSel() { const f = ecFills(); return EC.biv && f.length >= 2 && EC.biv.pair === f[0].id + '|' + f[1].id ? EC.biv.cell : null; }
 function ecRenderMap() {
@@ -137,7 +138,7 @@ function ecRenderLegend() {
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
   const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
-  box.innerHTML = parts.length ? `<div class="el-bar"><button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button>${ecLegTools()}</div><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${parts.join('')}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
+  box.innerHTML = parts.length ? `<div class="el-bar"><button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button>${ecLegTools()}</div><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${parts.join('')}${ecSideLegend()}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
   ecStack();
   const t = $('#elToggle'); if (t) t.onclick = () => { EC.legendClosed = !EC.legendClosed; ecRenderLegend(); };
@@ -297,14 +298,34 @@ function ecRenderLayers() {
   $('#ecCount').textContent = EC.layers.length ? `(${EC.layers.length})` : '';
   if (!EC.layers.length) { box.innerHTML = `<div class="empty">${esc(T('No layers yet. Pick a view above or add a dataset below.'))}</div>`; return; }
   EC.layers.forEach(L => { L.levels = L.mode === 'fill' && (areaHas(L.key, 'barrio') || (EC.V[L.key] || {}).barrioFile || (EC.V[L.key] || {}).level) ? ['barrio'] : null; if (!L.levels) L.level = ''; });   // js/econ_level.js; barrioFile: a dataset with its own barrio file (docs/conditions.md); level: a dataset with barrio values only, loaded with the others (WCRP, docs/wcrp.md)
-  box.innerHTML = EC.layers.map((L, k) => Core.panel.layerCard(E, L, k, EC.layers.length, EC.eval[L.id], ecOn, EC.layers.filter(l => l.mode === 'fill').length >= 2)).join('');   // the card's Shaded and Symbol switches are the dataset list's two checkboxes
+  const nf = EC.layers.filter(l => l.mode === 'fill').length, aside = new Set(ecAside().map(l => l.id));
+  box.innerHTML = EC.layers.map((L, k) => Core.panel.layerCard(E, L, k, EC.layers.length, EC.eval[L.id], ecOn, nf >= 2, { capped: nf >= E.MAX_FILLS, aside: aside.has(L.id) })).join('');   // the card's Shaded and Symbol switches are the dataset list's two checkboxes
 }
 const ecOn = (key, mode) => EC.layers.some(l => l.key === key && l.mode === mode);
-function ecToggle(k, mode, on, at) {   // dataset k on the map as shading or symbols ('fill', 'symbol'), or that taken off: the dataset list and the Shaded and Symbol switches of the cards; a new layer from a card goes under it (at). False when a third shaded layer was refused (ecAdd says why)
+// ── Side by side (decision 132, step 4): the datasets on the map as maps of the same area, one beside the other, in js/sidebyside.js (loaded on first use) ──
+function ecSideLegend() {   // the legend's switch, and which shaded datasets the map leaves to it
+  const aside = ecAside();
+  return (aside.length ? `<div class="el-note el-aside" role="note">${esc(T('Also shaded, not on this map: {list}. A map shades two datasets together.', { list: aside.map(l => T(EC.V[l.key].label)).join('; ') }))}</div>` : '')
+    + (ecVisible().length >= 2 ? `<button type="button" class="linklike el-sbs" data-ecside>${esc(EC.side ? T('Back to the map') : T('See them side by side'))}</button>` : '');
+}
+function ecSideLib() {
+  if (EC.sbOk) return Promise.resolve();
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=1'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+}
+function ecSideOpen() {
+  if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }
+  if (isMobile()) setPanel(false);
+  return ecSideLib().then(() => { EC.side = true; ecSideDraw(); ecRenderLegend(); ecWriteHash(); Core.activelayers.changed(); const c = $('#sbsClose'); if (c) c.focus(); return true; },
+    () => { toast(T('Side by side could not be loaded. Check your connection and try again.'), 6000); return false; });
+}
+const ecSideToggle = () => (EC.side ? ecSideClose() : ecSideOpen());
+function ecToggle(k, mode, on, at) {   // dataset k on the map as shading or symbols ('fill', 'symbol'), or that taken off: the dataset list and the Shaded and Symbol switches of the cards; a new layer from a card goes under it (at). False when a fifth shaded layer was refused (ecAdd says why)
   const name = T(EC.V[k].label);
-  if (on && !ecOn(k, mode)) { const L = ecAdd(k, mode); if (!L) { ecRender(); return false; } if (at != null) EC.layers.splice(at, 0, EC.layers.pop()); }
+  let L = null;
+  if (on && !ecOn(k, mode)) { L = ecAdd(k, mode); if (!L) { ecRender(); return false; } if (at != null) EC.layers.splice(at, 0, EC.layers.pop()); }
   if (!on) EC.layers = EC.layers.filter(l => !(l.key === k && l.mode === mode));
   ecRender();   // then the message, which ecRender would overwrite with the layer count
+  if (L && !EC.side && ecAside().includes(L)) Core.activelayers.toast(T('{name} is shaded, but not on this map: a map shades two datasets together.', { name }), 10000, { label: T('See them side by side'), run: ecSideOpen });
   const st = $('#ecStatus'); if (st) st.textContent = !on ? T('Removed {name} from the map.', { name }) : mode === 'fill' ? T('Added {name} as a shaded layer.', { name }) : T('Added {name} as symbols.', { name });
   return true;
 }
@@ -354,7 +375,7 @@ function ecWire() {
     if (!ecToggle(ds.dataset.key, c.dataset.add, c.checked)) { c.checked = false; return; }
     if (c.checked && isMobile()) toast(T('Added {name}. Close the panel to see the map.', { name: T(EC.V[ds.dataset.key].label) }), 4000);
   };
-  $('#ecLayers').addEventListener('click', e => { const card = e.target.closest('.ec-layer'); if (!card) return; const i = EC.layers.findIndex(l => l.id === +card.dataset.id), L = EC.layers[i]; const b = e.target.closest('[data-act]'); if (!b || !L) return;
+  $('#ecLayers').addEventListener('click', e => { if (e.target.closest('[data-ecside]')) { ecSideOpen(); return; } const card = e.target.closest('.ec-layer'); if (!card) return; const i = EC.layers.findIndex(l => l.id === +card.dataset.id), L = EC.layers[i]; const b = e.target.closest('[data-act]'); if (!b || !L) return;
     const act = b.dataset.act, byKeyboard = e.detail === 0;   // Enter or Space on a button is a click without a pointer
     if (({ vis: () => { L.visible = !L.visible; }, up: () => { if (i > 0) [EC.layers[i - 1], EC.layers[i]] = [EC.layers[i], EC.layers[i - 1]]; }, down: () => { if (i < EC.layers.length - 1) [EC.layers[i + 1], EC.layers[i]] = [EC.layers[i], EC.layers[i + 1]]; }, del: () => { EC.layers.splice(i, 1); }, info: () => { ecInfo(L.key); return 'noRender'; }, mode: () => { ecToggle(L.key, b.dataset.mode, b.getAttribute('aria-pressed') !== 'true', i + 1); return 'noRender'; } })[act]() === 'noRender') { if (act === 'mode') {   // the card was rebuilt, or went with its layer: focus goes to the same switch of the dataset's card that is left
       const at = EC.layers.find(l => l.key === L.key), to = at && document.querySelector(`#ecLayers .ec-layer[data-id="${at.id}"] [data-mode="${b.dataset.mode}"]`); (to || $('#ecBenchBtn')).focus(); } return; }
@@ -432,7 +453,7 @@ function ecNeedChart(tab) {
 const WB_VIEWS = new Set(['scatter', 'trend', 'matrix', 'multiples', 'swipe', 'composite']);
 function ecWorkbenchLib() {
   if (EC.wbOk) return Promise.resolve();
-  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=1', CX_JS, 'js/workbench.js?v=3'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
+  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=2', CX_JS, 'js/workbench.js?v=3'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
 }
 function ecBenchLater(tab) {   // "Loading…" until the view's script is in, then the view; a message when it could not be loaded
   const body = $('#ebBody');
@@ -612,7 +633,7 @@ const ecApi = {
     for (const l of spec.layers || []) {
       const v = EC.V[l.key]; if (!v) { skipped.push({ key: l.key, reason: 'unknown dataset' }); continue; }
       let mode = l.mode || 'fill';
-      if (mode === 'fill' && EC.layers.filter(x => x.mode === 'fill').length >= 2) mode = 'symbol';
+      if (mode === 'fill' && EC.layers.filter(x => x.mode === 'fill').length >= E.MAX_FILLS) mode = 'symbol';   // a third and a fourth stay shaded: side by side shows them
       const opts = { ramp: l.ramp, real: !!l.real, classes: l.classes, fixed: l.fixed, level: l.level };
       if (l.norm && ecNormOptions(v).some(o => o[0] === l.norm)) opts.norm = l.norm;
       const L = ecAdd(l.key, mode, opts);
@@ -639,6 +660,8 @@ const ecApi = {
     return E.series({ key, norm: 'value', real: false }, year, level);
   },
   benchOpen: ecBenchOpen, info: ecInfo, trendPlaces(list) { list.forEach(n => { const i = ecApi.placeIndex(n); if (i >= 0) EC.trend.add(i); }); },
+  side(on = true) { return on ? ecSideOpen() : Promise.resolve(EC.side ? (ecSideClose(), false) : false); },   // side by side open (the chat's "See them side by side") or closed
+  actions() { return EC.ready && ecVisible().length >= 2 ? [{ label: T('Side by side'), icon: 'grid_view', on: !!EC.side, run: ecSideToggle }] : []; },   // the On the map panel's buttons (core/activelayers.js)
 };
 
 // ── Start ────────────────────────────────────────────────────────────────────
@@ -662,6 +685,7 @@ function econBoot() {
     if (h.ix && Core.composite) ecIxApply(Core.composite.decode(safeDecode(h.ix), k => k !== IX && !!EC.V[k]), false);   // the composite first: the layers of the link may shade it
     if (h.e) { ecRestore(safeDecode(h.e), h.ey, h.eb); $('#ecBase').value = String(EC.base); if (EC.year != null) { $('#ecYear').value = String(EC.year); $('#ecRange').value = EC.year; } }
     ecRender();
+    if (h.sv === '1') ecSideOpen();   // a link copied while side by side was open
     if (/^(inspect|table|scatter|trend|composite)$/.test(h.wb || '')) ecBenchOpen(h.wb);   // a link from the 3D view's chat opens that workbench view
     else if (h.wc) ecApi.compose(safeDecode(h.wc).split(','));   // or the composite builder with those inputs (ecApi.compose keeps the known datasets)
     return true;
@@ -683,6 +707,7 @@ function econInit() {
   map.on('mouseout', () => { const h = $('#econHover'); if (h) h.classList.remove('show'); });
   map.on('click', e => { if (!ecClaims()) return; if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return; if (typeof focusOut === 'function' && focusOut(e.latlng)) return;   /* outside the municipality in focus nothing answers (docs/municipality-focus.md) */ const f = featuresAt(S.muniFc, e.latlng, () => true, 1)[0]; if (f) ecSelect(EC.NM.indexOf(f.properties.municipality), e.latlng, false); });
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
+    if (e.target.closest('#econLegend [data-ecside]')) ecSideToggle();   // the legend's "See them side by side" (a card's is handled by #ecLayers)
     const sp = e.target.closest('[data-ecstep]'); if (sp) { const v = sp.dataset.ecstep; v === 'start' ? ecStepStart() : v === 'end' ? ecStepEnd() : ecStepGo(EC.step ? EC.step.at + (v === 'next' ? 1 : -1) : 1); const k = $(`#econLegend [data-ecstep="${v}"]`) || $('#econLegend [data-ecstep]'); if (k) k.focus(); }
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };
@@ -690,7 +715,7 @@ function econInit() {
   $('#econLegend').addEventListener('click', e => { ecClick(e); e.stopPropagation(); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)
   const fromLink = !(window.ECON && window.ECON.shell) || !!window.ECON.fromLink;   // loaded for the link the page opened with, not later by another tab's need
   EC.pending = window.ECON && window.ECON.shell && window.ECON.opened ? window.ECON.opened : parseHash();   // the address the page opened with (js/econ_shell.js read it before the map rewrote it)
-  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : ''].filter(Boolean) };
+  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : ''].filter(Boolean) };
   if (fromLink && (EC.pending.e || EC.pending.ix || EC.pending.sc || EC.pending.wb || EC.pending.wc)) { showTab('economy', { open: false }); }
   else if (typeof SHADE_DS !== 'undefined' && Core.viewstate.has(SHADE_DS, EC.pending.s)) {   // an old link of the retired shading menu (app.js SHADE_DS, decision 81 (d)): its dataset, shaded
     const [key, norm = 'value'] = SHADE_DS[EC.pending.s];

@@ -113,11 +113,13 @@
     };
 
     // ── Making layers, and writing them to and reading them from a link ──────
-    /** A new layer for dataset `key`, with the defaults of the stack it joins (`layers`); { error: 'two-fills' } when the stack already shades two datasets. */
+    /** A new layer for dataset `key`, with the defaults of the stack it joins (`layers`); { error: 'max-fills' } when the stack already shades E.MAX_FILLS datasets.
+        The map shades the first two together (the two-dataset grid); a third and a fourth are shown side by side (decision 132, step 4: sidebyside.js). */
+    E.MAX_FILLS = 4;
     E.makeLayer = (key, mode, opts = {}, layers = []) => {
       const v = E.V[key]; if (!v) return null;
       const fills = layers.filter(l => l.mode === 'fill').length, syms = layers.filter(l => l.mode === 'symbol').length;
-      if (mode === 'fill' && fills >= 2) return { error: 'two-fills' };
+      if (mode === 'fill' && fills >= E.MAX_FILLS) return { error: 'max-fills' };
       const L = { key, mode, norm: opts.norm || norm.defaultNorm(v, mode), ramp: opts.ramp || palettes.RAMP_ORDER[fills % palettes.RAMP_ORDER.length], classes: opts.classes || v.classes || 'quantile', fixed: opts.fixed !== false, opacity: opts.opacity ?? (mode === 'fill' ? .85 : .75), visible: opts.visible !== false, real: !!opts.real, color: opts.color || palettes.SYMBOLS[syms % palettes.SYMBOLS.length] };
       if (opts.breaks) L.breaks = opts.breaks;
       const lv = opts.level || v.level; if (lv && mode === 'fill') L.level = lv;   // a dataset with barrio values only (WCRP) starts by barrio
