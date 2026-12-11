@@ -80,7 +80,7 @@ Measured on `main` at `05b8858` (2026-12-11) by three scripts that read the publ
 | 6 | **The boundary year is not recorded.** | Every file uses the 2020 areas by convention; no record says so, and nothing would catch a file built on 2010 tracts. |
 | 7 | **Files describe themselves unevenly.** | Sources at the top of the file: `sources` in 66 files and `source` in 43; the rest carry none there (the contract has the sources of all 237). 21 older files carry neither a build date nor a source. |
 | 8 | **Missing, withheld and estimated values are marked in several ways.** | Separate fields for margins, withheld cells, estimates and partial island totals; one distance uses the code 99,999 for "beyond the search limit". |
-| 9 | **Lists of classes are not registered.** | Age groups, industry sectors, flood zones, land-use classes and road classes each follow their source; no list says which revision is in use (NAICS has changed in 2007, 2012, 2017 and 2022). |
+| 9 | **Lists of classes are not registered.** | Age groups, industry sectors, flood zones, land-use classes and road classes each follow their source; no list says which revision is in use (NAICS was revised in 2002, 2007, 2012, 2017 and 2022). |
 | 10 | **The map can say that two datasets differ in period, but not how.** | The legend already warns when the layers on the map cover different periods. No field holds the kind of year or what is counted, so it cannot say that one layer is a fiscal year and the other a calendar year, or that one counts jobs where people work and the other where they live. |
 | 11 | **No catalog in a standard vocabulary.** | The catalog and the registry are the observatory's own JSON. No page carries schema.org or DCAT metadata, and there is no schema file a program could use to read a download. |
 
@@ -158,4 +158,4 @@ Each step is its own pull request, merged only on the project lead's word. No st
 
 **Not read.** These refused a script or had moved on 2026-12-11, so nothing in this plan rests on them: the Cross-Cultural Survey Guidelines chapter on data harmonization (University of Michigan), the UK Government Statistical Service's harmonisation pages, and the 2024 revision of the federal standard for race and ethnicity data. The SDMX page lists its code lists but not their codes; step 6 reads the code list file before it uses a code.
 
-**Measurements.** The three scripts were kept outside the repository (`C:/t/audit_tools/harmon/`). Step 2 turns them into the standards check.
+**Measurements.** The three scripts were kept outside the repository. Step 2 turns them into the standards check.
