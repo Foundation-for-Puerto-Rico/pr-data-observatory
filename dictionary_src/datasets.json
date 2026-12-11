@@ -687,6 +687,61 @@
    ]
   },
   {
+   "id": "wcrp_poligonos",
+   "file": "wcrp_poligonos.geojson",
+   "title": {
+    "en": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps",
+    "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes"
+   },
+   "domains": [
+    "communities",
+    "hazards",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:municipio",
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "fpr_wcrp"
+   ],
+   "licence_class": "own",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "flags": [
+    "federal-grant"
+   ],
+   "note": "The area each WCRP community's plan draws, for 60 communities: each plan's PDF map was georeferenced to Census TIGER streets, roads, water or barrio lines at the map's own scale (wcrp.py, wcrp_poligonos.geojson). Each outline names the plan page (fuente), the method (metodo) and an estimated error in meters (error_estimado_m; empty where the outline is a whole Census barrio). Sector Josefa Domingo stays a point: its plan draws a line, not an area. Draft: held for FPR review before publication.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "comunidad",
+      "municipio",
+      "estado",
+      "fuente",
+      "metodo",
+      "error_estimado_m",
+      "area_ha"
+     ],
+     "note": "Outlines of the same communities as wcrp.geojson (cleared 2026-10-19), from the approved plans' maps. The WCRP team reviews each outline and FPR approves before this file is merged.",
+     "date": "2026-12-11",
+     "summary": {
+      "en": "Draft community outlines: the program team is checking each one against its plan's map before publication.",
+      "es": "Contornos en borrador: el equipo del programa revisa cada uno contra el mapa de su plan antes de publicarlos."
+     }
+    }
+   ]
+  },
+  {
    "id": "wcrp_rvi_barrio",
    "file": "wcrp_rvi_barrio.json",
    "title": {
