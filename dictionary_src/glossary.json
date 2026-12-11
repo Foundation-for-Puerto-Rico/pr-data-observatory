@@ -16237,5 +16237,125 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "harmonization",
+  "term": "Harmonization",
+  "term_es": "Armonización",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Converting figures that different sources collected by different rules to a common meaning (the same areas, kind of period, units and definition) so that they can be compared or combined. When it is done after the data were collected, it is retrospective, and each conversion rests on a stated assumption.",
+  "plain_es": "Conversión de cifras que distintas fuentes recopilaron con reglas distintas a un significado común (las mismas áreas, tipo de período, unidades y definición) para poder compararlas o combinarlas. Cuando se hace después de recopilados los datos es retrospectiva, y cada conversión descansa en un supuesto declarado.",
+  "source": {
+   "name": "Fortier et al. (2017). Maelstrom Research guidelines for rigorous retrospective data harmonization. International Journal of Epidemiology 46(1): 103-105",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5407152/",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "harmonization",
+    "harmonizes",
+    "harmonize"
+   ],
+   "es": [
+    "armonización",
+    "armoniza",
+    "armonizar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_overview"
+  ]
+ },
+ {
+  "id": "standardization",
+  "term": "Standardization",
+  "term_es": "Estandarización",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Giving every data file the same form: the same codes for places, the same way to write a date, a unit and a missing value, in a standard machine-readable format. It changes how a figure is written, not what it means.",
+  "plain_es": "Dar a cada archivo de datos la misma forma: los mismos códigos de lugar, la misma manera de escribir una fecha, una unidad y un valor faltante, en un formato estándar legible por máquina. Cambia cómo se escribe una cifra, no lo que significa.",
+  "source": {
+   "name": "W3C, Data on the Web Best Practices (Recommendation, 31 January 2017), best practices 12, 13 and 15",
+   "url": "https://www.w3.org/TR/dwbp/",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "standardization"
+   ],
+   "es": [
+    "estandarización"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_overview"
+  ]
+ },
+ {
+  "id": "crosswalk",
+  "term": "Crosswalk",
+  "term_es": "Tabla de equivalencias",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A table that links the units of one classification or set of areas to those of another, with a weight for each link when a unit is split. The observatory's geography crosswalk lists every area with its code and the area it sits in, and the weights that move counts between barrios and census tracts.",
+  "plain_es": "Tabla que enlaza las unidades de una clasificación o de un conjunto de áreas con las de otra, con un peso para cada enlace cuando una unidad se divide. La tabla de equivalencias geográficas del observatorio enumera cada área con su código y el área que la contiene, y los pesos que trasladan conteos entre barrios y sectores censales.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Geography crosswalk",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Tabla de equivalencias geográficas",
+   "url": "https://observatory.foundationpr.org/dictionary.html#geo.crosswalk",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "crosswalk",
+    "crosswalks"
+   ],
+   "es": [
+    "tabla de equivalencias",
+    "tablas de equivalencias"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "geo.crosswalk",
+   "methods.std_places"
+  ]
+ },
+ {
+  "id": "metadata",
+  "term": "Metadata",
+  "term_es": "Metadatos",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Data that describe other data: what a file holds, its source, license, dates, units and structure. People use them to judge a dataset, and programs use them to find and read it.",
+  "plain_es": "Datos que describen otros datos: qué contiene un archivo, su fuente, licencia, fechas, unidades y estructura. Las personas los usan para evaluar un conjunto de datos, y los programas para encontrarlo y leerlo.",
+  "source": {
+   "name": "W3C, Data on the Web Best Practices (Recommendation, 31 January 2017), best practices 1 to 3",
+   "url": "https://www.w3.org/TR/dwbp/",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "metadata"
+   ],
+   "es": [
+    "metadatos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 3,
+  "see_also": [
+   "methods.std_documentation"
+  ]
  }
 ]

@@ -117,7 +117,10 @@ class Page(unittest.TestCase):
                 continue
             page, _, anchor = href.partition("#")
             target = read("site/" + (page or "governance.html"))   # "#principles" is a link within the page
-            if anchor:
+            if anchor and page == "dictionary.html" and "." in anchor:   # an entry of the data dictionary, opened by its id (dictionary.js, openFromHash)
+                entries = {e["id"] for e in json.loads(read("site/data/dictionary_list.json"))["entries"]}
+                self.assertIn(anchor, entries, href)
+            elif anchor:
                 self.assertRegex(target, rf'id="{re.escape(anchor)}"', href)
 
     def test_about_and_data_management_link_to_the_page(self):

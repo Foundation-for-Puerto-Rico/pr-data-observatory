@@ -149,7 +149,7 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | FPR has not stated a license for its own figures and text. The source register says "FPR work; no license stated". The code is under the MIT License (`LICENSE`), which does not cover the data. | 2 |
 | No rule says how often a source's terms are read again. For 65 of the 154 data sources the last check recorded that the link works, and no more. | 3 |
 | 25 data sources state no license. FPR has not yet taken a position on them. | 4 |
-| The standards are spread over several guides, and the catalog is not in a format other catalogs read. | 5 (decision 135) |
+| The data dictionary states the standards for readers (group "Data standards", decision 135, step 1). Most are still text, not fields a program checks, and the catalog is not in a format other catalogs read. | 5 (decision 135) |
 | A second person's approval is optional, also for changes to sources and licenses. | 6 |
 | No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
 | The open reviews have no owner and no target date, and there is no review calendar. | 8 |
