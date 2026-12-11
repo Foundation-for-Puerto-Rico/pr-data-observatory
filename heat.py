@@ -597,7 +597,7 @@ def compute(refresh=False, offline=False, today=None):
     # the surface on the maps (surface_image.py): every cell, colored around Puerto Rico's median; the ends of the scale hold 2% of the land each side
     v = lst[have]
     half = float(math.ceil(max(isl["med"] - np.percentile(v, 2), np.percentile(v, 98) - isl["med"])))
-    png, meta = surface_image.mercator_png(lst, X, Y, EPSG, RES, isl["med"], half, min_lon=SURFACE_MIN_LON)
+    png, meta = surface_image.mercator_png(lst, X, Y, EPSG, RES, isl["med"], half, min_lon=SURFACE_MIN_LON, reach=surface_image.REACH)
     surface = {"png": png, "meta": {"what": "Median land surface temperature of summer mornings, by 60 m cell (Landsat 8 and 9)", "image": OUT_SURFACE_PNG.name,
                                      "window": win, "summers": [years[0], years[-1]], "unit": "°C", **meta, "source": REF}}
     log(f"  surface: {meta['size'][0]} x {meta['size'][1]} px of {meta['pixel_m']} m, scale {meta['scale']['low']} to {meta['scale']['high']} °C, {len(png) / 1024:.0f} KB")
