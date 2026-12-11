@@ -1,7 +1,7 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 161446502,
+ "total_bytes": 161845573,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 234,
-  "bytes": 161446502,
-  "records": 9036730,
-  "fields": 2943,
-  "values": 13442573,
+  "files": 235,
+  "bytes": 161845573,
+  "records": 9036790,
+  "fields": 2950,
+  "values": 13442990,
   "items": 1283,
-  "vertices": 4502104,
-  "counted_files": 193,
+  "vertices": 4518156,
+  "counted_files": 194,
   "documenting_items": 962,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-11"
@@ -508,6 +508,15 @@
    "records": 9036730,
    "fields": 2943,
    "values": 13442573,
+   "items": 1283
+  },
+  {
+   "date": "2026-12-11",
+   "files": 235,
+   "bytes": 161845573,
+   "records": 9036790,
+   "fields": 2950,
+   "values": 13442990,
    "items": 1283
   }
  ],
@@ -1507,8 +1516,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35062,
-   "gzip_bytes": 10460,
+   "bytes": 35114,
+   "gzip_bytes": 10478,
    "loaded_by": [
     {
      "route": "map",
@@ -1542,8 +1551,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-10",
-   "versions": 410,
+   "last_updated": "2026-12-11",
+   "versions": 411,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2557,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6255807,
-   "gzip_bytes": 1358364,
+   "bytes": 6256048,
+   "gzip_bytes": 1358429,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2568,7 +2577,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-10",
+   "built": "2026-12-11",
    "items": 1283,
    "kind": "documentation",
    "records": null,
@@ -2576,8 +2585,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-10",
-   "versions": 298,
+   "last_updated": "2026-12-11",
+   "versions": 299,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3226,7 +3235,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 2162936,
-   "gzip_bytes": 485722,
+   "gzip_bytes": 485723,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3241,7 +3250,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-10",
+   "built": "2026-12-11",
    "items": 1283,
    "kind": "documentation",
    "records": null,
@@ -3276,7 +3285,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-10",
+   "built": "2026-12-11",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3305,7 +3314,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-10",
+   "built": "2026-12-11",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3339,7 +3348,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-10",
+   "built": "2026-12-11",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -10013,6 +10022,47 @@
     "cleared": "2026-10-19",
     "cleared_types": [
      "compliance"
+    ]
+   }
+  },
+  {
+   "file": "wcrp_poligonos.geojson",
+   "title": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps",
+   "bytes": 398778,
+   "gzip_bytes": 105016,
+   "loaded_by": [],
+   "title_es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes",
+   "domains": [
+    "communities",
+    "hazards",
+    "public-money"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "polygon",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 60,
+   "fields": 7,
+   "values": 417,
+   "vertices": 16052,
+   "first_published": "2026-12-11",
+   "last_updated": "2026-12-11",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "open",
+    "flags": [
+     "federal-grant"
+    ],
+    "open": [
+     {
+      "type": "compliance",
+      "summary": {
+       "en": "Draft community outlines: the program team is checking each one against its plan's map before publication.",
+       "es": "Contornos en borrador: el equipo del programa revisa cada uno contra el mapa de su plan antes de publicarlos."
+      }
+     }
     ]
    }
   },

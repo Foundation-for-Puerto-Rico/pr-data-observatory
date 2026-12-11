@@ -780,7 +780,7 @@ async function loadComunidades() {
 const WCRP_PIN = Object.fromEntries([['done', 'img/wcrp-pin.svg'], ['open', 'img/wcrp-pin-open.svg']].map(([k, url]) => [k, L.icon({ iconUrl: url, iconSize: [26, 33], iconAnchor: [13, 31] })]));
 async function loadWcrp() {
   if (!wcrpLayer) {
-    const fc = await getJson('data/wcrp.geojson', T('WCRP communities'));
+    const [fc, outlines] = await Promise.all([getJson('data/wcrp.geojson', T('WCRP communities')), fetchJson('data/wcrp_poligonos.geojson').catch(() => null)]);
     if (wcrpLayer) return;
     const at = new Map();   // group plans that share a point, so every one of them can be clicked
     fc.features.forEach(f => { const k = f.geometry.coordinates.join(); at.set(k, [...(at.get(k) || []), f.properties]); });
@@ -790,6 +790,9 @@ async function loadWcrp() {
       return L.marker([lat, lng], { icon: list.some(p => p.estado === 'plan_aprobado') ? WCRP_PIN.done : WCRP_PIN.open, alt: names, zIndexOffset: 1000 })
         .bindTooltip(names, { direction: 'top', offset: [0, -28] }).bindPopup(() => wcrpPopup(list), { maxWidth: 320, offset: [0, -24] });
     }), { attribution: T('WCRP communities: Foundation for Puerto Rico') });
+    // the area each plan's map draws (wcrp.py, wcrp_poligonos.geojson), under the pins; a community without one keeps only its pin
+    if (outlines) wcrpLayer.addLayer(L.geoJSON(outlines, { style: f => ({ color: '#0F6E5C', weight: 1.6, fillColor: '#0F6E5C', fillOpacity: f.properties.estado === 'plan_aprobado' ? .18 : .08, dashArray: f.properties.estado === 'plan_aprobado' ? null : '4 3' }),
+      onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.comunidad), { sticky: true }) }));
   }
   if ($('#lyWcrp').checked) wcrpLayer.addTo(map);
 }
