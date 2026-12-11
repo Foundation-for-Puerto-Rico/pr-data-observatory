@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-Estas reglas aplican a todas las personas con acceso al repo. Son pocas a propósito.
+Estas reglas aplican a todas las personas con acceso al repo. Son pocas a propósito. Las reglas sobre los datos (fuentes y licencias, privacidad, calidad, correcciones) están en `docs/governance.md`.
 
 ## Reglas
 

@@ -1424,6 +1424,34 @@
         }
       }
     },
+    "governance": {
+      "file": "governance.html",
+      "scopes": [
+        "common",
+        "governance",
+        "about_page",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "governance_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "about_page",
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "healthconditions": {
       "file": "health-conditions.html",
       "scopes": [
