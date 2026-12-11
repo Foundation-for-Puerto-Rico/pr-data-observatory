@@ -49,7 +49,9 @@ SPREAD = ["top_barrio", "top_barrio_share", "barrios_half"]   # how concentrated
 SOURCES = {
     "overture": {"name": "Overture Maps Foundation, Places", "url": "https://overturemaps.org/",
                  "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0",
-                 "note": "The listings, classified into four categories and their types by FPR, de-duplicated, and placed in their municipio (build.py)."},
+                 "note": "The listings, classified into four categories and their types by FPR, de-duplicated, and placed in their municipio (build.py).",
+                 # what someone who copies the list needs to follow the licences (docs/overture-licences.md)
+                 "licence_texts": "licenses/", "notice": "licenses/OVERTURE-PLACES-NOTICE.txt"},
     "prtc_room_inventory": {"name": "Puerto Rico Tourism Company, room inventory of endorsed lodging", "url": "https://tourism.pr.gov/",
                             "license": "No license stated", "note": "The endorsed lodging and its rooms by municipio (visitor_lodging.json)."},
     "prtc_regions": {"name": "Puerto Rico Tourism Company, tourism regions", "url": "https://tourism.pr.gov/regions/", "license": "No license stated",
@@ -115,7 +117,16 @@ def tally(rows, lodging=()):
             "withheld": sum(1 for p in rows if p.get("withheld")), "endorsed": len(lodging), "rooms": sum(int(e.get("rooms") or 0) for e in lodging)}
 
 
-def assemble(places, geo, lodging):
+def release():
+    """The Overture release of the places and the day of its download, from meta.json (places_refresh.py writes them); {} for a snapshot from before."""
+    try:
+        doc = json.loads((DATA / "meta.json").read_text(encoding="utf-8")).get("places") or {}
+    except (OSError, ValueError):
+        return {}
+    return {k: doc[k] for k in ("release", "accessed") if doc.get(k)}
+
+
+def assemble(places, geo, lodging, release=None):
     core = counted(places)
     unknown = sorted({p["category"] for p in core} - set(CATEGORIES))
     if unknown:
@@ -161,7 +172,7 @@ def assemble(places, geo, lodging):
                        **{k: [r[k] for r in shape] for k in (*SHAPE, *SPREAD)}, "type_counts": [[c[k] for k, _ in order] for c in cube]},
         "regions": {"names": regions, "municipios": [r["municipios"] for r in reg_rows], "residents": [r["residents"] for r in reg_rows],
                     "km2": [r["km2"] for r in reg_rows], **{k: [r[k] for r in reg_rows] for k in (*COLUMNS, *SHAPE)}},
-        "sources": SOURCES,
+        "sources": {**SOURCES, "overture": {**SOURCES["overture"], **(release or {})}},
     }
 
 
@@ -247,7 +258,7 @@ def pins(places, doc):
     return {"as_of": doc["as_of"], "basis": doc["basis"], "types": [t["type"] for t in doc["types"]], "categories": [t["category"] for t in doc["types"]],
             "municipios": doc["municipios"]["ids"], "places": len(rows),
             "names": [r[2] for r in rows], "type": [r[1] for r in rows], "municipio": [r[0] for r in rows], "lat5": [r[3] for r in rows], "lng5": [r[4] for r in rows],
-            "signs": [r[5] for r in rows], "sources": {k: SOURCES[k] for k in ("overture", "census_tiger")}}
+            "signs": [r[5] for r in rows], "sources": {k: doc["sources"][k] for k in ("overture", "census_tiger")}}
 
 
 PIN_FIELDS = {"as_of", "basis", "types", "categories", "municipios", "places", *PIN_COLUMNS, "sources"}
@@ -296,7 +307,7 @@ def read_inputs():
 
 def build(check=False):
     places, geo, lodging = read_inputs()
-    doc = assemble(places, geo, lodging)
+    doc = assemble(places, geo, lodging, release())
     if check:
         if not OUT.exists():
             log("tourism_supply: site/data/tourism_supply.json is missing")

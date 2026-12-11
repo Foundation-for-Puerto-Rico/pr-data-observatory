@@ -1,23 +1,23 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 162935932,
+ "total_bytes": 163999034,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.155,
+ "used_fraction": 0.156,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 236,
-  "bytes": 162935932,
-  "records": 9060257,
+  "bytes": 163999034,
+  "records": 9065868,
   "fields": 2959,
-  "values": 13513859,
+  "values": 13567177,
   "items": 1283,
-  "vertices": 4518156,
+  "vertices": 4520083,
   "counted_files": 195,
   "documenting_items": 962,
   "first_published": "2026-10-01",
@@ -513,10 +513,10 @@
   {
    "date": "2026-12-11",
    "files": 236,
-   "bytes": 162935932,
-   "records": 9060257,
+   "bytes": 163999034,
+   "records": 9065868,
    "fields": 2959,
-   "values": 13513859,
+   "values": 13567177,
    "items": 1283
   }
  ],
@@ -601,18 +601,18 @@
  "withheld": [
   {
    "id": "places_not_drawn",
-   "count": 1005,
-   "of": 32541,
+   "count": 1205,
+   "of": 34668,
    "parts": {
-    "address": 34,
-    "holiday_rental": 971
+    "address": 56,
+    "holiday_rental": 1149
    },
    "file": "places.json",
    "doc": "places.withheld"
   },
   {
    "id": "not_tourism",
-   "count": 2577,
+   "count": 2646,
    "file": "meta.json",
    "doc": "places.withheld"
   },
@@ -997,8 +997,8 @@
   {
    "file": "barrios.geojson",
    "title": "Barrio boundaries (Census 2020)",
-   "bytes": 1093987,
-   "gzip_bytes": 271126,
+   "bytes": 1094056,
+   "gzip_bytes": 271284,
    "loaded_by": [
     {
      "route": "treach",
@@ -1028,8 +1028,8 @@
    "values": 11713,
    "vertices": 39965,
    "first_published": "2026-10-01",
-   "last_updated": "2026-10-18",
-   "versions": 6,
+   "last_updated": "2026-12-11",
+   "versions": 7,
    "documented_by": 13,
    "review": {
     "status": "unstated",
@@ -1517,7 +1517,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35164,
-   "gzip_bytes": 10489,
+   "gzip_bytes": 10496,
    "loaded_by": [
     {
      "route": "map",
@@ -1552,7 +1552,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-11",
-   "versions": 415,
+   "versions": 417,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2566,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6257048,
-   "gzip_bytes": 1358769,
+   "bytes": 6261977,
+   "gzip_bytes": 1360165,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2586,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 301,
+   "versions": 303,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2654,8 +2654,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 895182,
-   "gzip_bytes": 171016,
+   "bytes": 896725,
+   "gzip_bytes": 171486,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -2672,8 +2672,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-10",
-   "versions": 38,
+   "last_updated": "2026-12-11",
+   "versions": 39,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2770,8 +2770,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 270729,
-   "gzip_bytes": 55719,
+   "bytes": 270785,
+   "gzip_bytes": 55751,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -2788,8 +2788,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-10",
-   "versions": 25,
+   "last_updated": "2026-12-11",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3234,8 +3234,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2163912,
-   "gzip_bytes": 486107,
+   "bytes": 2166339,
+   "gzip_bytes": 486917,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3259,7 +3259,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 229,
+   "versions": 230,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3269,8 +3269,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 457598,
-   "gzip_bytes": 128103,
+   "bytes": 458501,
+   "gzip_bytes": 128417,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3292,8 +3292,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-10",
-   "versions": 112,
+   "last_updated": "2026-12-11",
+   "versions": 113,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3322,7 +3322,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 161,
+   "versions": 162,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3332,8 +3332,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1449002,
-   "gzip_bytes": 382053,
+   "bytes": 1449747,
+   "gzip_bytes": 382291,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3355,8 +3355,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-10",
-   "versions": 71,
+   "last_updated": "2026-12-11",
+   "versions": 72,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3441,8 +3441,8 @@
   {
    "file": "economy_series.json",
    "title": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
-   "bytes": 932565,
-   "gzip_bytes": 321007,
+   "bytes": 932598,
+   "gzip_bytes": 321020,
    "loaded_by": [
     {
      "route": "profile",
@@ -3479,8 +3479,8 @@
    "values": 116930,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-10",
-   "versions": 20,
+   "last_updated": "2026-12-11",
+   "versions": 21,
    "documented_by": 124,
    "review": {
     "status": "open",
@@ -3831,8 +3831,8 @@
   {
    "file": "essentials_series.json",
    "title": "Road distance to a supermarket, food store, pharmacy, bank or cooperativa, library and fire or EMS station (estimate), by municipio",
-   "bytes": 16209,
-   "gzip_bytes": 4225,
+   "bytes": 16222,
+   "gzip_bytes": 4235,
    "loaded_by": [
     {
      "route": "compare",
@@ -3861,8 +3861,8 @@
    "values": 552,
    "vertices": null,
    "first_published": "2026-11-18",
-   "last_updated": "2026-11-25",
-   "versions": 2,
+   "last_updated": "2026-12-11",
+   "versions": 3,
    "documented_by": 7,
    "review": {
     "status": "none",
@@ -4748,8 +4748,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 224306,
-   "gzip_bytes": 76603,
+   "bytes": 224841,
+   "gzip_bytes": 76786,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4766,7 +4766,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 108,
+   "versions": 109,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4776,8 +4776,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 242792,
-   "gzip_bytes": 84809,
+   "bytes": 243371,
+   "gzip_bytes": 85020,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4794,7 +4794,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 108,
+   "versions": 109,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4804,8 +4804,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 30901,
-   "gzip_bytes": 9762,
+   "bytes": 30958,
+   "gzip_bytes": 9780,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -4822,7 +4822,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 104,
+   "versions": 105,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4832,8 +4832,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 31870,
-   "gzip_bytes": 11219,
+   "bytes": 31927,
+   "gzip_bytes": 11240,
    "loaded_by": [
     {
      "route": "map",
@@ -5011,7 +5011,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 104,
+   "versions": 105,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5780,8 +5780,8 @@
   {
    "file": "jobs_reach_series.json",
    "title": "Jobs within 30 and 45 minutes by car (estimate), by municipio",
-   "bytes": 9256,
-   "gzip_bytes": 3148,
+   "bytes": 9269,
+   "gzip_bytes": 3154,
    "loaded_by": [
     {
      "route": "compare",
@@ -5810,8 +5810,8 @@
    "values": 316,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-11-24",
-   "versions": 1,
+   "last_updated": "2026-12-11",
+   "versions": 2,
    "documented_by": 4,
    "review": {
     "status": "none",
@@ -6239,8 +6239,8 @@
   {
    "file": "meta.json",
    "title": "Build information and source list",
-   "bytes": 13774,
-   "gzip_bytes": 4617,
+   "bytes": 14294,
+   "gzip_bytes": 4808,
    "loaded_by": [
     {
      "route": "map",
@@ -6281,8 +6281,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-09",
-   "versions": 20,
+   "last_updated": "2026-12-11",
+   "versions": 21,
    "documented_by": 24,
    "review": {
     "status": "none",
@@ -6292,8 +6292,8 @@
   {
    "file": "municipalities.json",
    "title": "Municipality statistics (tourism, exposure, transit, housing indicators)",
-   "bytes": 165385,
-   "gzip_bytes": 22801,
+   "bytes": 165414,
+   "gzip_bytes": 22927,
    "loaded_by": [
     {
      "route": "map",
@@ -6337,8 +6337,8 @@
    "values": 7340,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-09",
-   "versions": 17,
+   "last_updated": "2026-12-11",
+   "versions": 18,
    "documented_by": 94,
    "review": {
     "status": "unstated",
@@ -7002,8 +7002,8 @@
   {
    "file": "place_access.json",
    "title": "Access of tourism places to transit stops with a current timetable (columns)",
-   "bytes": 608801,
-   "gzip_bytes": 108952,
+   "bytes": 648292,
+   "gzip_bytes": 110890,
    "loaded_by": [],
    "title_es": "Acceso de los lugares turísticos a paradas con horario vigente (columnas)",
    "domains": [
@@ -7016,13 +7016,13 @@
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
    "kind": "data",
-   "records": 32541,
+   "records": 34668,
    "fields": 7,
-   "values": 196456,
+   "values": 209282,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-10",
-   "versions": 8,
+   "last_updated": "2026-12-11",
+   "versions": 9,
    "documented_by": 7,
    "review": {
     "status": "unstated",
@@ -7041,8 +7041,8 @@
   {
    "file": "places.json",
    "title": "Tourism places (Overture Maps), classified",
-   "bytes": 15077339,
-   "gzip_bytes": 2173882,
+   "bytes": 16024317,
+   "gzip_bytes": 2271754,
    "loaded_by": [],
    "title_es": "Lugares turísticos (Overture Maps), clasificados",
    "domains": [
@@ -7056,13 +7056,13 @@
    "geography": "point",
    "time": "snapshot",
    "kind": "data",
-   "records": 32541,
+   "records": 34668,
    "fields": 26,
-   "values": 574685,
-   "vertices": 31536,
+   "values": 611106,
+   "vertices": 33463,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-10",
-   "versions": 11,
+   "last_updated": "2026-12-11",
+   "versions": 12,
    "documented_by": 26,
    "review": {
     "status": "open",
@@ -9052,8 +9052,8 @@
   {
    "file": "tourism_places.json",
    "title": "Tourism supply: the tourism places drawn on the page's map, with their type, municipio and signs of digital presence",
-   "bytes": 1079826,
-   "gzip_bytes": 332079,
+   "bytes": 1143795,
+   "gzip_bytes": 344104,
    "loaded_by": [
     {
      "route": "tourismsupply",
@@ -9069,13 +9069,13 @@
    "geography": "point",
    "time": "snapshot",
    "kind": "data",
-   "records": 23467,
+   "records": 24824,
    "fields": 3,
-   "values": 70401,
+   "values": 74472,
    "vertices": null,
    "first_published": "2026-12-11",
    "last_updated": "2026-12-11",
-   "versions": 2,
+   "versions": 3,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9085,8 +9085,8 @@
   {
    "file": "tourism_supply.json",
    "title": "Tourism supply: tourism places by category, type, municipio and tourism region, with the endorsed lodging and its rooms",
-   "bytes": 21584,
-   "gzip_bytes": 7631,
+   "bytes": 21740,
+   "gzip_bytes": 7717,
    "loaded_by": [
     {
      "route": "tourismsupply",
@@ -9109,7 +9109,7 @@
    "vertices": null,
    "first_published": "2026-12-10",
    "last_updated": "2026-12-11",
-   "versions": 4,
+   "versions": 5,
    "documented_by": 0,
    "review": {
     "status": "unstated",
