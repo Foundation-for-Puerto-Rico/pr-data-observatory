@@ -67,6 +67,16 @@ JS = [   # the strings of site/js/tourism_supply_page.js
      "Hospederías por región turística: listados en Overture Maps y hospederías endosadas con sus habitaciones"),
     ("Accommodation listings (Overture)", "Listados de alojamiento (Overture)"), ("Endorsed lodging", "Hospederías endosadas"),
     ("Rooms in endorsed lodging", "Habitaciones en hospederías endosadas"),
+    ("With a website", "Con sitio web"), ("With a telephone", "Con teléfono"), ("With a social account", "Con cuenta en redes sociales"), ("With all three", "Con las tres"),
+    ("None of the three", "Ninguna de las tres"), ("One", "Una"), ("Two", "Dos"), ("All three", "Las tres"),
+    ("Share of tourism places whose listing had each sign of digital presence, by category", "Proporción de lugares turísticos cuyo listado tenía cada señal de presencia digital, por categoría"),
+    ("Tourism places by how many of the three signs their listing had", "Lugares turísticos según cuántas de las tres señales tenía su listado"),
+    ("{name}, {level}: {n} places, {p}", "{name}, {level}: {n} lugares, {p}"),
+    ("Shade by the share", "Colorear por la proporción"),
+    ("Map of the 78 municipios shaded by the share of tourism places: {what}", "Mapa de los 78 municipios coloreados según la proporción de lugares turísticos: {what}"),
+    ("{name}: of {n} tourism places, {w} had a website, {p} a telephone and {s} a social account", "{name}: de {n} lugares turísticos, {w} tenía sitio web, {p} teléfono y {s} cuenta en redes sociales"),
+    ("Digital presence by type of place: select a heading to sort", "Presencia digital por tipo de lugar: seleccione un encabezado para ordenar"),
+    ("Type", "Tipo"),
 ]
 for en, es in JS + TYPES:
     t(en, es)
@@ -97,14 +107,17 @@ def build():
     low = min(range(78), key=lambda i: M["places"][i])
     with_lodging = sum(1 for v in M["endorsed"] if v > 0)
     asof_en, asof_es = day(D["as_of"])
+    pw, pp, ps, p3, p0 = (pct(P[k]) for k in ("with_website", "with_phone", "with_social", "presence3", "presence0"))
+    cat = {c: {k: sum(x[k] for x in D["types"] if x["category"] == c) for k in ("places", "with_website")} for c in D["categories"]}
+    web = lambda c: f"{100 * cat[c]['with_website'] / cat[c]['places']:.0f}"
     lod_en, lod_es = month(D["lodging_snapshot"])
     n_types = len(D["types"])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 99   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 100   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
-                                                                                              "travel_explore", "hotel", "bar_chart"})
+                                                                                              "travel_explore", "hotel", "bar_chart", "language"})
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -123,8 +136,8 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/tourism_supply.css?v=1">
-<link rel="stylesheet" href="css/ws.css?v=2">
+<link rel="stylesheet" href="css/tourism_supply.css?v=2">
+<link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
 <body class="research">
@@ -147,7 +160,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="tourismsupply"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -194,12 +207,29 @@ def build():
     <p class="pm-small">{t("Endorsed lodging is lodging the Tourism Company has endorsed; lodging without the endorsement is not in its inventory. Overture has no count of rooms.", "Una hospedería endosada es una que la Compañía de Turismo ha endosado; las hospederías sin el endoso no están en su inventario. Overture no tiene conteo de habitaciones.")}</p>
   </section>
 
+  <section class="block" id="presence">
+    <h2><span class="ms-icon" aria-hidden="true">language</span>{t("5 · Digital presence", "5 · Presencia digital")}</h2>
+    <p class="pm-p">{t(f"A visitor finds a place online through its website, its telephone or its social account. Of the {num(P['places'])} tourism places, {pw}% had a website in their listing, {pp}% a telephone and {ps}% a social account; {p3}% had all three and {num(P['presence0'])} places had none. Accommodations lead in websites ({web('ACCOMMODATIONS')}%) and attractions trail ({web('ATTRACTIONS')}%).", f"Un visitante encuentra un lugar en línea por su sitio web, su teléfono o su cuenta en redes sociales. De los {num(P['places'])} lugares turísticos, el {pw} % tenía sitio web en su listado, el {pp} % teléfono y el {ps} % cuenta en redes sociales; el {p3} % tenía las tres y {num(P['presence0'])} lugares no tenían ninguna. Los alojamientos van al frente en sitios web ({web('ACCOMMODATIONS')} %) y las atracciones van detrás ({web('ATTRACTIONS')} %).")}</p>
+    <div class="note caution"><b>{t("Almost every listing has a social account.", "Casi todos los listados tienen cuenta en redes sociales.")}</b> {t("Most of Overture's listings in Puerto Rico come from Meta, where a listing is a Facebook page, so a social account says little about a place. The website and the telephone tell places apart.", "La mayoría de los listados de Overture en Puerto Rico vienen de Meta, donde un listado es una página de Facebook, así que la cuenta en redes sociales dice poco sobre un lugar. El sitio web y el teléfono son lo que distingue a los lugares.")}</div>
+    <div class="card pm-tablebox" id="tsSigns" data-t="skip"></div>
+    <div class="card pm-chart" id="tsLevels" data-t="skip"></div>
+    <h3 class="hc-h3">{t("By municipio", "Por municipio")}</h3>
+    <div class="pm-controls" id="tsPControls"></div>
+    <div class="card pm-map hd-map" id="tsPMap" data-t="skip"></div>
+    <p class="hc-key hd-legend" id="tsPLegend" data-t="skip"></p>
+    <p class="pm-p" id="tsPRead" data-t="skip" aria-live="polite"></p>
+    <h3 class="hc-h3">{t("By type of place", "Por tipo de lugar")}</h3>
+    <div class="card pm-tablebox" id="tsTypePresence" data-t="skip"></div>
+    <p class="pm-small">{t("Each figure says only whether a listing had the sign. The web address, the telephone number and the account are never published.", "Cada cifra dice solo si un listado tenía la señal. La dirección web, el número de teléfono y la cuenta nunca se publican.")}</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The data.", "Los datos.")}</b> {t(f"Overture Maps publishes an open file of places that joins listings from Meta, Microsoft, Foursquare and others. The newest listing in the file used here is dated {asof_en}.", f"Overture Maps publica un archivo abierto de lugares que une listados de Meta, Microsoft, Foursquare y otros. El listado más reciente del archivo usado aquí tiene fecha del {asof_es}.")}</div>
     <div class="note"><b>{t("Which places count.", "Qué lugares cuentan.")}</b> {t("A listing counts when Overture's confidence score is 0.50 or more and its Overture category fits one of FPR's four categories. Places of worship are left out of the counts. A place belongs to the municipio its point falls in.", "Un listado cuenta cuando la puntuación de confianza de Overture es 0.50 o más y su categoría de Overture cabe en una de las cuatro categorías de FPR. Los lugares de culto quedan fuera de los conteos. Un lugar pertenece al municipio donde cae su punto.")}</div>
     <div class="note"><b>{t("Duplicate listings.", "Listados duplicados.")}</b> {t(f"The same place is often listed more than once. Listings in the same municipio and category with matching names and a short distance between them are counted as one place; {num(P['duplicates'])} duplicate listings were folded into another this way.", f"El mismo lugar aparece muchas veces más de una vez. Los listados del mismo municipio y categoría con nombres que coinciden y poca distancia entre ellos se cuentan como un solo lugar; así se unieron {num(P['duplicates'])} listados duplicados a otro.")}</div>
     <div class="note"><b>{t("Places that are counted and not shown.", "Lugares que se cuentan y no se muestran.")}</b> {t(f"{num(P['withheld'])} of the places are private homes, holiday rentals of an entire home, or care and shelter services. They are in the counts of their municipio, and the map never draws or names them.", f"{num(P['withheld'])} de los lugares son hogares privados, alquileres vacacionales de una vivienda completa o servicios de cuido y albergue. Están en los conteos de su municipio, y el mapa nunca los dibuja ni los nombra.")}</div>
+    <div class="note"><b>{t("Digital presence.", "Presencia digital.")}</b> {t("A place has a sign when its Overture listing carried a website, a telephone or a social account. A listing can lack a website that the business does have, so the shares are a floor. About one in ten of the websites listed is a page on Facebook, Instagram or another service and not the business's own site. The measure counts signs; it does not judge the quality of a website or how active an account is.", "Un lugar tiene una señal cuando su listado en Overture traía un sitio web, un teléfono o una cuenta en redes sociales. A un listado le puede faltar un sitio web que el negocio sí tiene, así que las proporciones son un mínimo. Cerca de uno de cada diez sitios web listados es una página en Facebook, Instagram u otro servicio y no el sitio propio del negocio. La medida cuenta señales; no juzga la calidad de un sitio web ni cuán activa está una cuenta.")}</div>
     <div class="note"><b>{t("What the figures cannot say.", "Lo que las cifras no pueden decir.")}</b> {t("Whether a place is open, how big it is, how many people visit it, or how visitors rate it. Overture carries none of that.", "Si un lugar está abierto, qué tamaño tiene, cuántas personas lo visitan o cómo lo califican los visitantes. Overture no trae nada de eso.")}</div>
     <div class="note"><b>{t("More detail.", "Más detalle.")}</b> {t("The full method and the code are in docs/tourism-supply.md of the project repository; the file has an entry in the data dictionary (search for 'tourism supply').", "El método completo y el código están en docs/tourism-supply.md del repositorio del proyecto; el archivo tiene una entrada en el diccionario de datos (busque «oferta turística»).")}</div>
   </section>
@@ -216,7 +246,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=1"></script>
+<script src="js/tourism_supply_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

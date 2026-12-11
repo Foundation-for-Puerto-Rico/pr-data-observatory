@@ -15,3 +15,10 @@
 #tsTypes, #tsRegions { padding:12px 14px; }
 @media (max-width: 640px) { .ts-ring { grid-template-columns:1fr; } .ts-ring svg { max-width:220px; margin:0 auto; } }
 .ts-ring .tick { font-size:11px; fill:var(--color-text-muted); }
+.ts-barcell { white-space:nowrap; }
+.ts-bar { display:inline-block; width:64px; height:8px; border-radius:4px; background:color-mix(in srgb, var(--color-text) 14%, var(--color-surface)); margin-right:8px; vertical-align:middle; overflow:hidden; }
+.ts-bar i { display:block; height:100%; background:var(--ramp-4); }
+#tsLevels svg { width:100%; height:auto; display:block; }
+#tsLevels { padding:12px 14px; }
+#tsSigns th i, #tsTypePresence th i, #tsLevels .hc-key i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+@media (max-width: 640px) { .ts-bar { width:36px; } }

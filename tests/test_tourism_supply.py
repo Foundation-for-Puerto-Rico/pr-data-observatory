@@ -51,6 +51,9 @@ class TheRule(unittest.TestCase):
         self.assertTrue(self.broken(lambda d: d["types"][0].update(places=d["types"][0]["places"] + 1)))
         self.assertTrue(self.broken(lambda d: [d["municipios"][k].pop() for k in d["municipios"]]))
         self.assertTrue(self.broken(lambda d: d["municipios"]["with_website"].__setitem__(3, 1.5)))
+        self.assertTrue(self.broken(lambda d: d["pr"].update(presence3=d["pr"]["presence3"] + 1, presence2=d["pr"]["presence2"] - 1)))   # the levels still add up, the signs do not
+        self.assertTrue(self.broken(lambda d: d["types"][0].update(with_phone=d["types"][0]["with_phone"] + 1)))
+        self.assertTrue(self.broken(lambda d: d["types"][0].update(phone="787-555-0100")))
 
 
 class ThePublishedFigures(unittest.TestCase):
@@ -79,6 +82,17 @@ class ThePublishedFigures(unittest.TestCase):
         self.assertEqual(self.doc["lodging_snapshot"], lod["snapshot"])
         self.assertNotIn("lodging_read", self.doc)   # a date that changes on every nightly run would rewrite the file with no new figure
 
+    def test_digital_presence_is_counted_from_the_three_flags(self):
+        places = M.counted(json.loads((DATA / "places.json").read_text(encoding="utf-8")))
+        P = self.doc["pr"]
+        self.assertEqual(P["with_phone"], sum(1 for p in places if p.get("has_phone")))
+        self.assertEqual(P["with_social"], sum(1 for p in places if p.get("has_social")))
+        self.assertEqual(sum(P[k] for k in M.LEVELS), P["places"])
+        self.assertEqual(sum(i * P[k] for i, k in enumerate(M.LEVELS)), sum(P[k] for k in M.SIGNS))   # each sign is counted once in its level
+        for t in self.doc["types"]:
+            self.assertEqual(sum(t[k] for k in M.LEVELS), t["places"], t["type"])
+        self.assertGreater(P["with_phone"], P["with_website"])   # the flags are in the file (a file without them would count none)
+
     def test_seven_regions_hold_the_78_municipios(self):
         r = self.doc["regions"]
         self.assertEqual(len(r["names"]), 7)
@@ -96,17 +110,23 @@ class TheBuild(unittest.TestCase):
 
     def test_counts_by_area_category_and_type(self):
         places = [self.place("Adjuntas", "GASTRONOMY", "Restaurants", has_website=True), self.place("Adjuntas", "GASTRONOMY", "Bars", duplicates=2),
-                  self.place("Aguada", "ATTRACTIONS", "Beaches"), self.place("Aguada", "ACCOMMODATIONS", "Vacation Properties", withheld=True),
+                  self.place("Aguada", "ATTRACTIONS", "Beaches", has_phone=True, has_social=True),
+                  self.place("Aguada", "ACCOMMODATIONS", "Vacation Properties", withheld=True, has_website=True, has_phone=True, has_social=True),
                   self.place("Aguada", "ATTRACTIONS", "Places of Worship"), self.place("Aguada", "GASTRONOMY", "Cafes", conf=0.49)]
         d = M.assemble(places, self.GEO, self.LODGING)
         self.assertEqual(d["pr"]["places"], 4)   # the place of worship and the low-confidence listing are left out; the withheld one counts
         self.assertEqual(d["municipios"]["places"], [2, 2])
         self.assertEqual(d["municipios"]["GASTRONOMY"], [2, 0])
-        self.assertEqual((d["pr"]["with_website"], d["pr"]["withheld"], d["pr"]["duplicates"]), (1, 1, 2))
+        self.assertEqual((d["pr"]["with_website"], d["pr"]["withheld"], d["pr"]["duplicates"]), (2, 1, 2))
+        self.assertEqual((d["pr"]["with_phone"], d["pr"]["with_social"]), (2, 2))
+        self.assertEqual([d["pr"][k] for k in M.LEVELS], [1, 1, 1, 1])   # a bar with none, a restaurant with a website, a beach with two, a rental with all three
+        self.assertEqual([d["municipios"][k] for k in M.LEVELS], [[1, 0], [1, 0], [0, 1], [0, 1]])
+        self.assertEqual(M.signs({"has_website": True, "has_social": True}), 2)
         self.assertEqual((d["municipios"]["endorsed"], d["municipios"]["rooms"]), ([0, 2], [0, 12]))
         self.assertEqual(d["regions"]["names"], ["Porta Cordillera", "Porta del Sol Norte"])
         self.assertEqual(d["regions"]["residents"], [100, 300])
         self.assertEqual([(t["type"], t["places"]) for t in d["types"]], [("Beaches", 1), ("Bars", 1), ("Restaurants", 1), ("Vacation Properties", 1)])
+        self.assertEqual(d["types"][0]["presence2"], 1)
         self.assertFalse(any(n in json.dumps(d) for n in ("Hotel Uno", "Parador Dos")))   # the lodging's names do not travel
         self.assertEqual(d["as_of"], "2026-09-01")
 
