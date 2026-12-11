@@ -1,7 +1,7 @@
 {
  "built": "2026-12-11",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 163996909,
+ "total_bytes": 164028918,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 236,
-  "bytes": 163996909,
-  "records": 9054909,
-  "fields": 2959,
-  "values": 13556205,
+  "files": 237,
+  "bytes": 164028918,
+  "records": 9055126,
+  "fields": 2987,
+  "values": 13557192,
   "items": 1283,
   "vertices": 4520083,
-  "counted_files": 195,
+  "counted_files": 196,
   "documenting_items": 962,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-11"
@@ -512,11 +512,11 @@
   },
   {
    "date": "2026-12-11",
-   "files": 236,
-   "bytes": 163996909,
-   "records": 9054909,
-   "fields": 2959,
-   "values": 13556205,
+   "files": 237,
+   "bytes": 164028918,
+   "records": 9055126,
+   "fields": 2987,
+   "values": 13557192,
    "items": 1283
   }
  ],
@@ -1516,8 +1516,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35164,
-   "gzip_bytes": 10497,
+   "bytes": 35480,
+   "gzip_bytes": 10564,
    "loaded_by": [
     {
      "route": "map",
@@ -1552,7 +1552,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-11",
-   "versions": 417,
+   "versions": 418,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2566,8 +2566,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6262772,
-   "gzip_bytes": 1360216,
+   "bytes": 6271636,
+   "gzip_bytes": 1362678,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2586,7 +2586,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 303,
+   "versions": 304,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3176,8 +3176,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 728980,
-   "gzip_bytes": 218523,
+   "bytes": 729085,
+   "gzip_bytes": 218553,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3194,8 +3194,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-10",
-   "versions": 139,
+   "last_updated": "2026-12-11",
+   "versions": 140,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3234,8 +3234,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2166339,
-   "gzip_bytes": 486917,
+   "bytes": 2172164,
+   "gzip_bytes": 488423,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3259,7 +3259,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 230,
+   "versions": 231,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3269,8 +3269,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 458501,
-   "gzip_bytes": 128417,
+   "bytes": 461177,
+   "gzip_bytes": 129232,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3293,7 +3293,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-11",
-   "versions": 113,
+   "versions": 114,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3304,7 +3304,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 84,
-   "gzip_bytes": 93,
+   "gzip_bytes": 94,
    "loaded_by": [],
    "title_es": "Diccionario de datos: cifras para la pestaña Info",
    "domains": [
@@ -3322,7 +3322,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 162,
+   "versions": 163,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3332,8 +3332,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1450054,
-   "gzip_bytes": 382335,
+   "bytes": 1450087,
+   "gzip_bytes": 382350,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3356,7 +3356,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-11",
-   "versions": 73,
+   "versions": 74,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3601,6 +3601,55 @@
    "map": {
     "e": "he_inst",
     "n": 7
+   }
+  },
+  {
+   "file": "electricity_bill.json",
+   "title": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
+   "bytes": 14190,
+   "gzip_bytes": 3718,
+   "loaded_by": [
+    {
+     "route": "electricitybill",
+     "when": "first"
+    }
+   ],
+   "title_es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo",
+   "domains": [
+    "infrastructure.energy",
+    "economy"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "island",
+   "time": "period",
+   "built": "2026-09-30",
+   "kind": "data",
+   "records": 217,
+   "fields": 28,
+   "values": 987,
+   "vertices": null,
+   "first_published": "2026-12-11",
+   "last_updated": "2026-12-11",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "unstated",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "nepr_factors",
+      "en": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)",
+      "es": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)"
+     },
+     {
+      "id": "nepr_rate_review",
+      "en": "Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books",
+      "es": "Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books"
+     }
+    ]
    }
   },
   {
@@ -4937,6 +4986,10 @@
     },
     {
      "route": "healthconditions",
+     "when": "later"
+    },
+    {
+     "route": "electricitybill",
      "when": "later"
     },
     {

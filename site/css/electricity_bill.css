@@ -1,0 +1,38 @@
+/* The page "What we pay for electricity" (electricity-bill.html, Knowledge Area): what it adds to public_money.css and health_conditions.css.
+   One colour per piece of the bill, the same in the calculator and the charts: the base rate in the site's blues, fuel orange, purchased power purple,
+   the riders for municipalities, subsidies and efficiency in greens, the 2025-26 provisional charges in red. */
+#ebHistory svg, #ebAvgChart svg, #ebUsChart svg, #ebFuel svg, #ebOil svg { width:100%; height:auto; display:block; }
+#ebHistory, #ebAvgChart, #ebUsChart, #ebFuel, #ebOil, #ebBill { padding:10px; }
+.eb-customer { --c:var(--ramp-3); }
+.eb-energy { --c:var(--ramp-5); }
+.eb-g-base { --c:var(--ramp-4); }
+.eb-fuel, .eb-g-fuel { --c:#d9822b; }
+.eb-power, .eb-g-power { --c:#8e6bbf; }
+.eb-cilt, .eb-g-other { --c:#3f9a7f; }
+.eb-subsidy { --c:#7cc2a8; }
+.eb-ee { --c:#b9dfcf; }
+.eb-pension, .eb-g-prov { --c:#c44e52; }
+.eb-provisional { --c:#e3999b; }
+rect[class^="eb-g-"] { fill:var(--c); stroke:none; }
+.hc-key i[class^="eb-g-"] { background:var(--c); }
+.hc-key i.eb-g-base-k { background:var(--ramp-4); } .hc-key i.eb-g-fuel-k { background:#d9822b; } .hc-key i.eb-g-power-k { background:#8e6bbf; }
+.hc-key i.eb-g-other-k { background:#3f9a7f; } .hc-key i.eb-g-prov-k { background:#c44e52; }
+.eb-stack { display:flex; height:28px; border-radius:6px; overflow:hidden; margin:4px 0 12px; background:var(--ws-n-line, #ddd); }
+.eb-stack i { display:block; height:100%; background:var(--c); }
+.eb-key { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--c); }
+.eb-table th[scope="row"] { white-space:normal; }
+.eb-table .eb-total th, .eb-table .eb-total td { border-top:2px solid var(--color-text-muted); font-weight:600; }
+.eb-controls input[type="number"] { font:inherit; font-size:13px; width:110px; padding:4px 6px; border-radius:6px; border:1px solid var(--ws-n-line); min-height:28px; }
+rect.eb-res { fill:var(--ramp-5); stroke:none; }
+.eb-l-pr { fill:none; stroke:var(--ramp-5); stroke-width:2.4; }
+.eb-l-us { fill:none; stroke:var(--ramp-5); stroke-width:1.8; stroke-dasharray:5 4; }
+.eb-l-prc { fill:none; stroke:#d9822b; stroke-width:2.4; }
+.eb-l-usc { fill:none; stroke:#d9822b; stroke-width:1.8; stroke-dasharray:5 4; }
+.eb-l-fuel { fill:none; stroke:#d9822b; stroke-width:2.2; }
+.eb-l-ppca { fill:none; stroke:#8e6bbf; stroke-width:2.2; }
+.eb-l-oil { fill:none; stroke:var(--color-text-muted); stroke-width:2; }
+.hc-key i.eb-l-pr-k { background:var(--ramp-5); } .hc-key i.eb-l-prc-k { background:#d9822b; }
+.hc-key i.eb-l-us-k { height:0; border-top:2px dashed var(--ramp-5); border-radius:0; } .hc-key i.eb-l-usc-k { height:0; border-top:2px dashed #d9822b; border-radius:0; }
+.hc-key i.eb-l-fuel-k { background:#d9822b; } .hc-key i.eb-l-ppca-k { background:#8e6bbf; } .hc-key i.eb-l-oil-k { background:var(--color-text-muted); }
+.eb-ptable td, .eb-ptable th { font-size:12px; white-space:nowrap; }
+@media (max-width: 560px) { .eb-table td:nth-child(2) { display:none; } .eb-table th:nth-child(2) { display:none; } }

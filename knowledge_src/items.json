@@ -200,6 +200,13 @@
       "kind": "analysis", "domains": ["economy.visitor-economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "The inventory of tourism places of Puerto Rico: attractions, places to eat and drink, accommodations and visitor services listed in Overture Maps, counted by type, by municipio and by tourism region, with the Tourism Company's endorsed lodging and its rooms beside them. Counts of listings, with no name or location of a place.", "es": "El inventario de lugares turísticos de Puerto Rico: atracciones, lugares para comer y beber, alojamientos y servicios para visitantes que aparecen en Overture Maps, contados por tipo, por municipio y por región turística, junto a las hospederías endosadas por la Compañía de Turismo y sus habitaciones. Conteos de listados, sin nombre ni ubicación de ningún lugar." },
       "datasets": ["tourism_supply", "places"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
+    },
+    {
+      "id": "electricbill", "label": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" }, "icon": "receipt_long", "page": "electricity-bill.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" },
+      "kind": "analysis", "domains": ["infrastructure.energy", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The electricity bill of Puerto Rico taken apart: what each charge pays for, each charge month by month since May 2019, what homes and businesses pay on average since 2015 beside the United States, and what moves the price (fuel, purchased power, the rate review, pensions and the old debt), with a bill calculator. From the Energy Bureau's orders, the tariff books and EIA.", "es": "La factura de luz de Puerto Rico parte por parte: para qué es cada cargo, cada cargo mes a mes desde mayo de 2019, cuánto pagan en promedio los hogares y los negocios desde 2015 frente a Estados Unidos, y qué mueve el precio (el combustible, la compra de energía, la revisión tarifaria, las pensiones y la deuda vieja), con una calculadora de la factura. De las órdenes del Negociado de Energía, los libros de tarifas y la EIA." },
+      "datasets": ["electricity_bill"], "related": ["energy", "inflation"], "reviewer": []
     }
   ]
 }

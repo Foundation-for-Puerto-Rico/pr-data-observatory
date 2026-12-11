@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Area · What we pay for electricity</title>
+<meta name="description" content="The electricity bill of Puerto Rico taken apart: what each charge pays for, how each one changed since 2019, what homes and businesses pay on average and what moves the price, with a bill calculator.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,arrow_downward,arrow_upward,attractions,bolt,calculate,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,oil_barrel,open_in_new,park,payments,price_change,raven,receipt_long,remove,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,timer,view_in_ar,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/public_money.css?v=3">
+<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/health_conditions.css?v=1">
+<link rel="stylesheet" href="css/electricity_bill.css?v=1">
+<link rel="stylesheet" href="css/ws.css?v=2">
+<script src="js/i18n.js?v=112" data-page="electricitybill"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand" data-gloss="off"><b>Knowledge Area · What we pay for electricity</b><span>Each charge of the electricity bill, how it changed and why</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="On this page">
+  <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="electricbill"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#bill">Your bill</a><a href="#history">Since 2019</a><a href="#average">Averages</a><a href="#drivers">What moves the price</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">Knowledge Area · Infrastructure</div>
+    <h1>What we pay for electricity</h1>
+    <p class="lede">The electricity bill in Puerto Rico has several charges, and most of them change every three months. This page takes the bill apart: what each charge pays for, how each one has changed since 2019, what homes and businesses pay on average, and what makes the price go up or down. Every figure comes from the orders of the Puerto Rico Energy Bureau, the tariff books and the US Energy Information Administration (EIA).</p>
+    <p class="pm-p" id="ebNow" data-t="skip" aria-live="polite"></p>
+    <div class="note caution"><b>A model bill, not your bill.</b> The bills on this page apply the rates the Energy Bureau approved. Your own bill can differ: it may include a subsidy or a credit, net metering for rooftop solar, a late charge, an adjustment for an earlier month, or a reading that covers more or fewer than 30 days.</div>
+  </section>
+
+  <section class="block" id="bill">
+    <h2><span class="ms-icon" aria-hidden="true">calculate</span>1 · Your bill, piece by piece</h2>
+    <p class="pm-p">Choose who pays, how much electricity they use in a month and the months. The calculator applies the rates the Energy Bureau approved for those months. The bill counts electricity in kilowatt-hours (kWh): a 1,000-watt microwave oven on for one hour uses 1 kWh.</p>
+    <div class="pm-controls eb-controls"><label>Who pays <select id="ebRate"><option value="GRS">A home (GRS rate)</option><option value="GSS">A small business (GSS rate)</option></select></label> <label>kWh in the month <input id="ebKwh" type="number" min="0" max="100000" step="10" value="800" inputmode="numeric"></label> <label>Months <select id="ebPeriod"></select></label> <button class="pm-btn" id="ebAvg" type="button" data-t="skip"></button></div>
+    <div class="card" id="ebBill" data-t="skip"></div>
+    <p class="pm-p" id="ebBillRead" data-t="skip" aria-live="polite"></p>
+    <p class="pm-small" id="ebRef" data-t="skip"></p>
+    <h3 class="hc-h3">What each charge pays for</h3>
+    <div class="note"><b>Customer charge.</b> A fixed amount each month, however much you use: $4 for a home and $5 for a small business from 2019 to June 2026; $8 and $25 since July 2026.</div>
+    <div class="note"><b>Base energy charge.</b> A price for each kWh that pays the costs of running the system other than fuel and purchased power: the Electric Power Authority (AEE, PREPA in English), which owns the system; LUMA Energy, which runs the lines and customer service; and Genera PR, which runs the Authority's power plants. It changes only in a rate review; the last one ended on April 15, 2026.</div>
+    <div class="note"><b>Fuel (FCA).</b> The fuel burned in the Authority's power plants: oil, natural gas and diesel. The Energy Bureau sets it every three months from the fuel expected for those months, plus or minus what was over- or under-collected before, so that it recovers what the fuel cost.</div>
+    <div class="note"><b>Purchased power (PPCA).</b> The power the Authority buys from private plants, such as the AES coal plant, the EcoEléctrica natural gas plant and the solar and wind farms under contract. It is set the same way, every three months.</div>
+    <div class="note"><b>Municipalities (CILTA).</b> The contribution in lieu of taxes: the municipalities do not pay for the electricity they use, and its cost is spread over every kWh that customers buy.</div>
+    <div class="note"><b>Subsidies (SUBA).</b> SUBA-HH pays for the discounts to people: life-preserving equipment, the flat rate of public housing, the fuel subsidy and municipal street lighting. SUBA-NHH pays for the other discounts: churches and social welfare organizations, farms, hotels, rural aqueducts and small businesses in town centers.</div>
+    <div class="note"><b>Energy efficiency (EE).</b> The energy efficiency programs the Energy Bureau approves.</div>
+    <div class="note"><b>Pensions and provisional rate.</b> From September 2025 to June 2026, two provisional charges that the Energy Bureau set on July 31, 2025, while it decided the rate review: 1.9191¢ per kWh for the pensions of the Authority's retirees and 1.4931¢ for other costs. Since July 2026 those costs are in the base rate.</div>
+    <div class="note"><b>Fuel subsidy (FOS).</b> A credit, not a charge, for homes on a subsidized rate (people with disabilities, older adults and university students, the special residential rate and public housing) that use up to 500 kWh a month. The bills on this page leave it out, as the Energy Bureau's reference bills do.</div>
+  </section>
+
+  <section class="block" id="history">
+    <h2><span class="ms-icon" aria-hidden="true">show_chart</span>2 · Each charge since 2019</h2>
+    <p class="pm-p">The bill of a home that uses 800 kWh a month, the amount the Energy Bureau uses for its reference bill, in cents for each kWh and split by charge. Each bar is a month.</p>
+    <div class="card pm-chart" id="ebHistory" data-t="skip"></div>
+    <p class="pm-p" id="ebHistoryRead" data-t="skip" aria-live="polite"></p>
+    <details class="hc-more"><summary>See the factors of each period</summary><div class="card pm-tablebox" id="ebPeriods" data-t="skip"></div>
+    <p class="pm-small">In cents per kWh. FOS is a credit for qualified homes only and is not in the bill. Where two periods overlap (a correction), the later order applies.</p></details>
+  </section>
+
+  <section class="block" id="average">
+    <h2><span class="ms-icon" aria-hidden="true">payments</span>3 · What homes and businesses pay on average</h2>
+    <p class="pm-p">What the average customer paid each month, from what the utility reports to EIA: the revenue of each year divided by its customers and by 12. A business is any commercial customer, from a corner store to a mall, so its average is much larger than a small business's bill.</p>
+    <div class="card pm-chart" id="ebAvgChart" data-t="skip"></div>
+    <div class="card pm-chart" id="ebUsChart" data-t="skip"></div>
+    <p class="pm-p" id="ebAvgRead" data-t="skip" aria-live="polite"></p>
+    <details class="hc-more"><summary>See the figures by year</summary><div class="card pm-tablebox" id="ebAvgTable" data-t="skip"></div></details>
+    <p class="pm-small">2017 is low because of Hurricane María: many customers had no service for months, so they used and paid less.</p>
+  </section>
+
+  <section class="block" id="drivers">
+    <h2><span class="ms-icon" aria-hidden="true">oil_barrel</span>4 · What moves the price</h2>
+    <p class="pm-p">Most of Puerto Rico's electricity is made by burning oil, natural gas and coal brought by ship, so the bill follows world fuel prices. In December 2026, fuel and purchased power were 65% of an 800 kWh home bill.</p>
+    <div class="card pm-chart" id="ebFuel" data-t="skip"></div>
+    <div class="card pm-chart" id="ebOil" data-t="skip"></div>
+    <p class="pm-p" id="ebFuelRead" data-t="skip" aria-live="polite"></p>
+    <div class="note"><b>The base rate.</b> It did not change from 2019 to June 2026. In the rate review (case NEPR-AP-2023-0003), LUMA asked on July 3, 2025, on behalf of the three companies, for about 75% more base-rate revenue; the Energy Bureau rejected that request and approved a smaller amount in its final order of April 15, 2026. Since July 2026 a home's customer charge is $8 instead of $4, and the energy charge is one price per kWh instead of two blocks. In fiscal year (FY) 2028, from July 2027, the order raises the home customer charge to $16 and lowers the energy charge by about 3.3¢ per kWh.</div>
+    <div class="note"><b>Pensions.</b> The pensions of the Authority's retirees are now paid from what customers pay: from September 2025 to June 2026 through a provisional charge, and since July 2026 through the base rate. The Energy Bureau's final order says the new rates let the Authority keep paying its pensioners.</div>
+    <div class="note"><b>The Authority's old debt.</b> The Authority has been in bankruptcy under Title III of PROMESA since July 2017 and, for now, pays nothing on its old bonds. The Energy Bureau's final order did not put that debt in the rates; it approved an empty legacy debt charge that stays at zero until the Title III court decides how much is to be repaid. If that decision has customers pay, the charge would be added to the bill.</div>
+    <div class="note"><b>Who does what.</b> Since June 2021 LUMA Energy runs the transmission and distribution lines and customer service, and since July 2023 Genera PR runs the Authority's power plants. The Authority still owns the system, and the Energy Bureau sets the rates and the factors.</div>
+    <p class="pm-small"><a href="energy.html">Where the electricity comes from, rooftop solar and reliability: the Energy page</a></p>
+  </section>
+
+  <section class="block" id="limits">
+    <h2><span class="ms-icon" aria-hidden="true">warning</span>Limits</h2>
+    <div class="note"><b>The newest quarter.</b> The factors run to December 2026 (the Energy Bureau's order of September 30, 2026). The Bureau sets each quarter's factors near the end of the quarter before; they are added to this page by hand from its order.</div>
+    <div class="note"><b>Before May 2019.</b> The table of factors starts in May 2019, so the bills of section 1 and 2 start then. EIA's averages start in 2015 and run to 2025.</div>
+    <div class="note"><b>Averages hide differences.</b> EIA's averages mix homes that use little with homes that run air conditioning all day, and every season: summer bills are higher. They include every subsidy and credit.</div>
+    <div class="note"><b>Rounding.</b> The computed bill can differ by a cent from the one the Energy Bureau prints, because the factors are rounded to six decimals.</div>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>How it is computed</h2>
+    <div class="note"><b>The bill.</b> As the tariff book says: the customer charge, plus the energy charge for each kWh (for a home, one price for the first 425 kWh and another above them until June 2026), plus the kWh times the sum of the factors in force in the month: FCA, PPCA, CILTA, SUBA-HH, SUBA-NHH, EE and, from September 2025 to June 2026, the pension and provisional charges. Where two periods cover a month, the factors of the later order apply.</div>
+    <div class="note"><b>Checked against the orders.</b> The page's bill matches, to the cent, the 800 kWh home bill and the 1,200 kWh small business bill that the Energy Bureau's orders print for each quarter from October 2025 to December 2026, and the home bill of August 2023 to December 2023. Earlier quarters use the same tariff book and formula.</div>
+    <div class="note"><b>The averages.</b> For each year and sector, EIA's revenue from sales divided by its number of customers and by 12 (the bill) and its sales in kWh divided the same way (the use). The price is EIA's average: revenue divided by sales.</div>
+    <div class="note"><b>More detail.</b> The code is electricity_bill.py and js/electricity_bill_page.js in the project repository; the factors and the base rates are kept by hand in energy_src/electricity_factors.csv and energy_src/electricity_base_rates.csv, each row with its source.</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
+    <div class="note"><b>Factors.</b> Puerto Rico Energy Bureau, quarterly and annual orders on the factors of the adjustment clauses (case NEPR-MI-2020-0001), as LUMA tabulates them in its table of factors. Public documents.</div>
+    <div class="note"><b>Base rates.</b> The Electric Power Authority's tariff book of 2019 (revised by the Energy Bureau's order of May 17, 2019 and approved by its order of May 28, 2019) and LUMA's tariff book for FY2027; the Energy Bureau's final order on electricity rates of April 15, 2026 (case NEPR-AP-2023-0003) and its executive summary. Public documents.</div>
+    <div class="note"><b>Averages and prices.</b> US Energy Information Administration (EIA), Electric Power Annual, tables 12.1 to 12.4 (Puerto Rico) and 2.4 (United States); Europe Brent spot price, monthly. Works of the US Government, in the public domain.</div>
+    <div class="note"><b>Data file.</b> data/electricity_bill.json (electricity_bill.py).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: What we pay for electricity, PR Data Observatory, factors to December 2026. Data: Puerto Rico Energy Bureau; US Energy Information Administration.</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v=51"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/common.js?v=22"></script>
+<script src="js/electricity_bill_page.js?v=1"></script>
+<script src="js/chatboot.js?v=89"></script>
+</body>
+</html>

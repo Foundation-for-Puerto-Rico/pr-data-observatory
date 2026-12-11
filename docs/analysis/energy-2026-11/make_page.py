@@ -184,7 +184,7 @@ def build():
     km38 = D["lines_km"]["38"]
     heat = (ROOT / "site" / "broadband.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 71   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 112   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "bolt", "solar_power", "battery_charging_full", "eco", "payments", "flood", "show_chart",
                                                                                                "table_view", "info", "menu_book", "location_city", "map"})
     mixes = ", ".join
@@ -290,6 +290,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">payments</span>{t("5 · Price", "5 · Precio")}</h2>
     <p class="pm-p">{t("The average residential price: what residential customers paid in the month divided by the electricity they bought, from what utilities report to EIA. It includes the fuel charge, which moves with oil and gas prices.", "El precio residencial promedio: lo que pagaron los clientes residenciales en el mes dividido entre la electricidad que compraron, según lo que las empresas eléctricas informan a la EIA. Incluye el cargo por combustible, que varía con los precios del petróleo y el gas.")}</p>
     <div class="card" id="enPrice" data-t="skip"></div>
+    <p class="pm-small"><a href="electricity-bill.html">{t("What each charge of the bill pays for, how each one changed since 2019 and a bill calculator: What we pay for electricity", "Para qué es cada cargo de la factura, cómo cambió cada uno desde 2019 y una calculadora de la factura: ¿Qué pagamos por la luz?")}</a></p>
   </section>
 
   <section class="block" id="hazards">

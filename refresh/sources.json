@@ -699,6 +699,15 @@
    "runs": [],
    "where": "local",
    "why": "A new school year is added by hand: a person checks that the site holds it for the 78 municipios and that the island agrees with the Department's report."
+  },
+  "electricity_bill": {
+   "how": "python electricity_bill.py --refresh (five EIA Excel files and the Brent file, about 120 KB; no key), then python docs/analysis/electricity-bill-2026-12/make_page.py and python i18n.py",
+   "runs": [],
+   "files": [
+    "electricity_bill.json"
+   ],
+   "where": "local",
+   "why": "A new quarter's factors are copied by hand from the Energy Bureau's order into energy_src/electricity_factors.csv (LUMA's site bars scripts); a person checks the reference bill before publishing."
   }
  },
  "sources": [
@@ -2642,6 +2651,57 @@
    "unit": "crece",
    "review": "human",
    "note": "The Department reported the 2025-26 results in September 2026, for the island and regions; the site did not yet hold them by municipio on 2026-12-09. License review open."
+  },
+  {
+   "id": "nepr_factors",
+   "name": "Energy Bureau orders on the bill's factors (NEPR-MI-2020-0001)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "quarter"
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    6,
+    9,
+    12
+   ],
+   "unit": "electricity_bill",
+   "review": "human",
+   "note": "The Bureau sets each quarter's factors near the end of the quarter before. Add a row to energy_src/electricity_factors.csv from the order (and its reference bill to REFERENCE in electricity_bill.py), then rebuild."
+  },
+  {
+   "id": "eia_epa",
+   "name": "EIA Electric Power Annual (Puerto Rico tables 12.1 to 12.4)",
+   "probe": {
+    "kind": "head",
+    "url": "https://www.eia.gov/electricity/annual/xls/epa_12_04.xlsx",
+    "headers": [
+     "Last-Modified",
+     "Content-Length"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    10,
+    11
+   ],
+   "unit": "electricity_bill",
+   "review": "human",
+   "note": "A new year each autumn. Rebuild by hand: python electricity_bill.py --refresh."
+  },
+  {
+   "id": "eia_brent",
+   "name": "EIA Brent spot price, monthly",
+   "probe": {
+    "kind": "calendar",
+    "rule": "month"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "electricity_bill",
+   "review": "human",
+   "note": "Rebuilt with the page: python electricity_bill.py --refresh."
   }
  ],
  "static": [
@@ -2880,6 +2940,10 @@
   {
    "id": "econ_census_2022",
    "why": "One census, for 2022: its table does not change. The 2027 Economic Census will be a new source, added by hand when the Bureau publishes it."
+  },
+  {
+   "id": "nepr_rate_review",
+   "why": "The base rates change only with a rate review. The final order of 2026-04-15 (NEPR-AP-2023-0003) also sets FY2028 (from July 2027): before then, add the GRS and GSS rows of LUMA's FY2028 tariff book to energy_src/electricity_base_rates.csv."
   }
  ]
 }

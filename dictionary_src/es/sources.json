@@ -1018,5 +1018,49 @@
    "used_for": "37e9d799",
    "terms_note": "ceae5a6d"
   }
+ },
+ "nepr_factors": {
+  "access": "Órdenes en PDF en la página del caso del Negociado de Energía, una cada trimestre (y una al año para los riders anuales), sin clave. LUMA recoge los factores de cada periodo en su tabla de factores, pero el sitio web de LUMA no permite el acceso automatizado (decisión 104 (d) del HANDOFF), así que los factores se copian a mano en energy_src/electricity_factors.csv, cada fila con la fecha de su orden.",
+  "cadence": "Trimestral: el Negociado fija los factores de combustible y de compra de energía de cada trimestre cerca del final del trimestre anterior; los demás riders una vez al año, para julio.",
+  "used_for": "Los factores de cada factura de la página ¿Qué pagamos por la luz? (electricity_bill.json: factors), desde mayo de 2019.",
+  "terms_note": "Cada orden publica una factura de referencia (800 kWh para un hogar, 1,200 kWh para un pequeño negocio); electricity_bill.py falla si su cálculo no coincide con las de octubre de 2025 a diciembre de 2026 y las de un hogar de agosto a diciembre de 2023.",
+  "_en": {
+   "access": "fcb74843",
+   "cadence": "d6da9111",
+   "used_for": "091a08c3",
+   "terms_note": "1d875d6e"
+  }
+ },
+ "nepr_rate_review": {
+  "access": "Documentos en PDF, sin clave. El cargo por cliente y el cargo por energía de las tarifas residencial (GRS) y de pequeño comercio (GSS) se copian a mano en energy_src/electricity_base_rates.csv, cada fila con su libro de tarifas y su hoja: el libro de tarifas de 2019 (de mayo de 2019 a junio de 2026) y el libro de tarifas de LUMA para el AF 2027, en español (desde julio de 2026).",
+  "cadence": "Solo cambia con una revisión tarifaria; la orden final del 15 de abril de 2026 también fija las tarifas del AF 2028 (desde julio de 2027).",
+  "used_for": "La tarifa base de cada factura de la página ¿Qué pagamos por la luz? (electricity_bill.json: base), y lo que la página explica de la revisión tarifaria, el cargo de pensiones y la deuda heredada.",
+  "terms_note": "La orden final oficial está en inglés; el resumen ejecutivo en español del Negociado es solo informativo.",
+  "_en": {
+   "access": "3de7f0f0",
+   "cadence": "509a55df",
+   "used_for": "ec4d2683",
+   "terms_note": "73e80e58"
+  }
+ },
+ "eia_epa": {
+  "access": "Un archivo de Excel por tabla (epa_12_01.xlsx a epa_12_04.xlsx, epa_02_04.xlsx), sin clave: los clientes, las ventas, los ingresos y el precio promedio de Puerto Rico por sector cada año desde 2015, y el precio promedio de Estados Unidos por sector.",
+  "cadence": "Anual, en otoño, para el año anterior.",
+  "used_for": "La factura, el uso y el precio mensual promedio de hogares y negocios en la página ¿Qué pagamos por la luz? (electricity_bill.json: eia).",
+  "_en": {
+   "access": "6c513a36",
+   "cadence": "bec77e5d",
+   "used_for": "12346ace"
+  }
+ },
+ "eia_brent": {
+  "access": "El archivo de Excel RBRTEm.xls (hoja Data 1), sin clave.",
+  "cadence": "Mensual.",
+  "used_for": "El precio del petróleo junto al cargo de combustible en la página ¿Qué pagamos por la luz? (electricity_bill.json: brent).",
+  "_en": {
+   "access": "ad6c8d40",
+   "cadence": "a3c26d6f",
+   "used_for": "13dc6ce8"
+  }
  }
 }

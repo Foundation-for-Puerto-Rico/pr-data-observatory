@@ -4985,5 +4985,111 @@
    "date": "2026-12-09",
    "status": "link-works-licence-unclear"
   }
+ },
+ "nepr_factors": {
+  "id": "nepr_factors",
+  "kind": "data",
+  "name": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)",
+  "publisher": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico), on filings by LUMA Energy",
+  "url": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2020-0001",
+  "more_links": [
+   {
+    "label": "Order of 2026-06-30 on the factors of July to September 2026 (PDF)",
+    "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/06/20260630-MI20200001-Resolucion-y-Orden.pdf"
+   },
+   {
+    "label": "Order of 2025-12-19 on the factors of January to March 2026 (PDF)",
+    "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/12/20251219-MI20200001-Resolucion-y-Orden.pdf"
+   }
+  ],
+  "licence": "No license stated (public orders of the Energy Bureau)",
+  "licence_class": "unstated",
+  "licence_url": "https://energia.pr.gov/",
+  "credit": "Source: Puerto Rico Energy Bureau, orders in case NEPR-MI-2020-0001",
+  "access": "PDF orders on the Energy Bureau's case page, one each quarter (and one a year for the annual riders), no key. LUMA tabulates every period's factors in its table of factors (Tabla de Factores), but LUMA's own website bars automated access (HANDOFF decision 104 (d)), so the factors are copied by hand into energy_src/electricity_factors.csv, each row with the date of its order.",
+  "cadence": "Quarterly: the Bureau sets each quarter's fuel and purchased power factors near the end of the quarter before; the other riders once a year, for July.",
+  "used_for": "The factors of every bill on the page What we pay for electricity (electricity_bill.json: factors), from May 2019.",
+  "terms_note": "Each order prints a reference bill (800 kWh for a home, 1,200 kWh for a small business); electricity_bill.py fails if its computation does not match those of October 2025 to December 2026 and the home bills of August to December 2023.",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
+ "nepr_rate_review": {
+  "id": "nepr_rate_review",
+  "kind": "data",
+  "name": "Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books",
+  "publisher": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico); tariff books of the Puerto Rico Electric Power Authority and LUMA Energy",
+  "url": "https://energia.pr.gov/en/dockets/?docket=nepr-ap-2023-0003",
+  "more_links": [
+   {
+    "label": "Executive summary of the final order of 2026-04-15, in Spanish (PDF)",
+    "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2026/04/20260415-AP20230003-Resolucion-Resumen-Ejecutivo-1.pdf"
+   },
+   {
+    "label": "Tariff book of 2019, revised by order of 2019-05-17 and approved by order of 2019-05-28 (PDF, copy at OpenEI)",
+    "url": "https://openei.org/w/images/0/02/Tariff-Book-Electric-Service-Rates-and-Riders-Revised-by-Order-05172019-Approved-by-Order-05282019.pdf"
+   }
+  ],
+  "licence": "No license stated (public orders and tariffs)",
+  "licence_class": "unstated",
+  "licence_url": "https://energia.pr.gov/",
+  "credit": "Source: Puerto Rico Energy Bureau, case NEPR-AP-2023-0003; PREPA and LUMA tariff books",
+  "access": "PDF documents, no key. The customer charge and energy charge of the residential (GRS) and small commercial (GSS) rates are copied by hand into energy_src/electricity_base_rates.csv, each row with its tariff book and sheet: the 2019 tariff book (May 2019 to June 2026) and LUMA's FY2027 tariff book, in Spanish (from July 2026).",
+  "cadence": "Changes only with a rate review; the final order of 2026-04-15 also sets the rates of FY2028 (from July 2027).",
+  "used_for": "The base rate of every bill on the page What we pay for electricity (electricity_bill.json: base), and the page's account of the rate review, the pension charge and the legacy debt.",
+  "terms_note": "The official final order is in English; the Bureau's executive summary in Spanish is informative only.",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
+ "eia_epa": {
+  "id": "eia_epa",
+  "kind": "data",
+  "name": "EIA — Electric Power Annual, tables 12.1 to 12.4 (Puerto Rico) and 2.4 (United States)",
+  "publisher": "US Energy Information Administration (EIA)",
+  "url": "https://www.eia.gov/electricity/annual/",
+  "more_links": [
+   {
+    "label": "Table 12.4, Puerto Rico average price by sector (Excel)",
+    "url": "https://www.eia.gov/electricity/annual/xls/epa_12_04.xlsx"
+   }
+  ],
+  "licence": "US federal government data (public domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.eia.gov/about/copyrights_reuse.php",
+  "credit": "Source: US Energy Information Administration, Electric Power Annual",
+  "access": "One Excel file per table (epa_12_01.xlsx to epa_12_04.xlsx, epa_02_04.xlsx), no key: Puerto Rico's customers, sales, revenue and average price by sector each year since 2015, and the United States' average price by sector.",
+  "cadence": "Yearly, in the autumn, for the year before.",
+  "used_for": "The average monthly bill, use and price of homes and businesses on the page What we pay for electricity (electricity_bill.json: eia).",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
+ "eia_brent": {
+  "id": "eia_brent",
+  "kind": "data",
+  "name": "EIA — Europe Brent spot price FOB, monthly (RBRTE)",
+  "publisher": "US Energy Information Administration (EIA)",
+  "url": "https://www.eia.gov/dnav/pet/hist/RBRTEm.htm",
+  "more_links": [
+   {
+    "label": "The series as an Excel file",
+    "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEm.xls"
+   }
+  ],
+  "licence": "US federal government data (public domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.eia.gov/about/copyrights_reuse.php",
+  "credit": "Source: US Energy Information Administration, Europe Brent spot price FOB",
+  "access": "The Excel file RBRTEm.xls (sheet Data 1), no key.",
+  "cadence": "Monthly.",
+  "used_for": "The price of oil beside the fuel charge on the page What we pay for electricity (electricity_bill.json: brent).",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
  }
 }
