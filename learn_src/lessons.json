@@ -483,7 +483,7 @@
  "figures": {
   "_about": "What learn.py reads to compute the figures. Every file is one that only the local build writes (refresh/sources.json lists the files the automated rebuilds write: none of these), so a figure cannot go stale behind a bot's pull request; tests/test_learn.py checks it. The nightly transit refresh rewrites three of them, but not what learn.py reads: places.json (only its transit columns; the names, points, types and confidence stay), municipalities.json (only its transit part; the places, residents and flood counts stay) and population_blocks.json (only its fourth column, meters to the nearest stop).",
   "near": {
-   "place": "Plaza Pública de Ponce Federico Degetau",
+   "place": "Plaza Publica de Ponce Federico Degetau",
    "municipality": "Ponce",
    "metres": [
     400,
