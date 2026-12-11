@@ -164,6 +164,35 @@ class SceneReader(unittest.TestCase):
         self.assertAlmostEqual(med[2], 3.0)                              # 1 3 5
         self.assertTrue(np.isnan(med[1]) and np.isnan(med[3]))
 
+    def test_water_cells_go_to_runs_and_back(self):
+        for cells in ([], [0], [9], [0, 1, 2], [2, 3, 7, 8, 9], [0, 2, 4, 6, 8], list(range(10))):
+            mask = np.zeros(10, bool); mask[cells] = True
+            runs = heat.runs_of(mask)
+            self.assertEqual(len(runs) % 2, 0)
+            np.testing.assert_array_equal(heat.cells_of(runs, 10), mask)
+        self.assertEqual(heat.runs_of(np.array([0, 0, 1, 1, 0, 0, 0, 1, 1, 1], bool)), [2, 2, 3, 3])   # skip 2, water 2, skip 3, water 3
+        with self.assertRaises(ValueError):
+            heat.cells_of([2, 2, 3, 4], 10)           # runs longer than the grid
+        with self.assertRaises(ValueError):
+            heat.cells_of([2, 2, 3], 10)              # a run without its length
+
+    def test_the_water_file_is_read_only_for_its_own_grid(self):
+        shape, gtr = (2, 5), (60.0, 0.0, 100020.0, 0.0, -60.0, 2050020.0)
+        mask = np.array([0, 1, 1, 0, 0, 0, 0, 1], bool)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "heat_water.json"
+            with self.assertRaises(SystemExit):
+                heat.water_cells(8, shape, gtr, p)    # no file: the build stops, it does not go on without the water
+            p.write_text(json.dumps({"grid": heat.grid_id(8, shape, gtr), "cells": 3, "runs": heat.runs_of(mask)}), encoding="utf-8")
+            np.testing.assert_array_equal(heat.water_cells(8, shape, gtr, p), mask)
+            with self.assertRaises(SystemExit):
+                heat.water_cells(9, shape, gtr, p)    # another number of cells
+            with self.assertRaises(SystemExit):
+                heat.water_cells(8, shape, (60.0, 0.0, 100080.0, 0.0, -60.0, 2050020.0), p)   # another corner
+            p.write_text(json.dumps({"grid": heat.grid_id(8, shape, gtr), "cells": 4, "runs": heat.runs_of(mask)}), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                heat.water_cells(8, shape, gtr, p)    # the runs are not the cells it declares
+
     def test_summers(self):
         self.assertEqual(heat.summers(date(2026, 11, 4)), [2024, 2025, 2026])
         self.assertEqual(heat.summers(date(2026, 9, 30)), [2023, 2024, 2025])
@@ -185,6 +214,18 @@ class PublishedFiles(unittest.TestCase):
 
     def col(self, key, level="m"):
         return (self.sv if level == "m" else self.bv)[key]["years"][self.Y]
+
+    def test_the_water_file_holds_the_water_cells_of_the_composite(self):
+        w = json.loads((DATA / "heat_water.json").read_text(encoding="utf-8"))
+        g = self.s["notes"]["grid"]
+        self.assertEqual((w["grid"]["cells"], w["grid"]["cell_m"], w["grid"]["epsg"]), (g["cells"], g["cell_m"], g["epsg"]))
+        self.assertEqual(w["cells"], g["water_cells"])
+        self.assertEqual(w["cells"], self.s["notes"]["water"]["cells"])
+        self.assertEqual(w["rule"], self.s["notes"]["water"]["rule"])
+        mask = heat.cells_of(w["runs"], w["grid"]["cells"])
+        self.assertEqual(int(mask.sum()), w["cells"])
+        self.assertTrue(all(n > 0 for n in w["runs"][1:]))               # no empty run, no two runs that touch
+        self.assertEqual(w["summers"], [self.s["notes"]["window"]["summers"][0], self.s["notes"]["window"]["summers"][-1]])
 
     def test_shape(self):
         self.assertEqual(self.b["geo"]["ids"], self.bids)

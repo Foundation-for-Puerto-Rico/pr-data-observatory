@@ -4910,6 +4910,33 @@
    "note": "The corners (west, south, east, north), size, pixel size and color scale (low, center and high in °C, steps and color stops) of heat_surface.png, with the window and source of the composite. Built by heat.py; docs/heat.md."
   },
   {
+   "id": "heat_water",
+   "file": "heat_water.json",
+   "title": {
+    "en": "Surface heat and vegetation: the 60 m cells that are water",
+    "es": "Calor de la superficie y vegetación: las celdas de 60 m que son agua"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usgs_landsat_c2_st"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The cells of heat.py's 60 m grid that Landsat's quality band calls water in at least half of their cloud-free views (lagoons, reservoirs, river mouths), as runs along the grid's cell order, with the grid's corner, size and number of cells. These cells have no surface temperature (heat.py) and no greenness (vegetation.py reads this file). No page loads it. Built by heat.py; docs/heat.md."
+  },
+  {
    "id": "night_heat_surface_png",
    "file": "night_heat_surface.png",
    "title": {
@@ -8017,6 +8044,50 @@
    "published": "2026-12",
    "review": [],
    "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
+  },
+  {
+   "id": "federal_civil",
+   "file": "federal_civil.json",
+   "title": {
+    "en": "Federal civil cases filed in the U.S. District Court for the District of Puerto Rico, 1988 to 2025, by year, nature of suit and basis of jurisdiction (Federal Judicial Center)",
+    "es": "Casos civiles federales presentados en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, de 1988 a 2025, por año, naturaleza del pleito y base de jurisdicción (Federal Judicial Center)"
+   },
+   "domains": [
+    "communities",
+    "public-money"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 1988,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "fjc_idb_civil"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page federal-civil-cases.html (federal_civil.py; docs/federal-civil.md). One row for each calendar year of filing: the cases filed in the District of Puerto Rico (every record of the Federal Judicial Center's Integrated Database with a filing date in the year, reopened cases included), split by the nature of suit marked on the civil cover sheet (form JS 44, under the sheet's headings, foreclosure apart) and by the basis of jurisdiction. Counts only: the build never keeps the two columns that name the parties, and no docket number. Puerto Rico as a whole: the file's county column (the first plaintiff's county of residence) is not reliable for Puerto Rico, so nothing is published by municipio. A case filed is a claim made, not a claim proved.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "rows"
+     ],
+     "note": "Counts of court cases, with no names. Added at the project lead's request on 2026-12-11; the page states counts, names no party and no case, and draws no conclusion about any place or group.",
+     "summary": {
+      "en": "Counts of federal civil cases filed in Puerto Rico by year; review open.",
+      "es": "Conteos de casos civiles federales presentados en Puerto Rico por año; revisión abierta."
+     }
+    }
+   ]
   }
  ]
 }

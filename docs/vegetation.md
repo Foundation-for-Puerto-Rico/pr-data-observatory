@@ -15,19 +15,19 @@ They are shaded on the map's Economy tab, in the group "Environment · Vegetatio
 
 Sentinel-2 passes at about 10:30 local solar time (about 11:00 Atlantic Standard Time). The figures are the vegetation of **clear** days of **June to September of the last three complete summers** (2024–2026 in this build), the window of the heat figures. A drought, a dry season or a hurricane lowers NDVI; this window does not show those.
 
-## The figures (build of 2026-11-04)
+## The figures (build of 2026-12-11)
 
 | Key | What | Puerto Rico |
 |---|---|---|
 | `veg_ndvi_med` | Median NDVI of the land on clear summer days | 0.78 |
-| `veg_dense_pct` | Share of land with dense vegetation, NDVI 0.6 or more (%) | 75.7 |
-| `veg_sparse_pct` | Share of land with little or no vegetation, NDVI below 0.2 (%) | 4.2 |
-| `veg_res_sparse` | 2020 residents on land with little or no vegetation (estimate) | 875,584 |
+| `veg_dense_pct` | Share of land with dense vegetation, NDVI 0.6 or more (%) | 75.8 |
+| `veg_sparse_pct` | Share of land with little or no vegetation, NDVI below 0.2 (%) | 4.1 |
+| `veg_res_sparse` | 2020 residents on land with little or no vegetation (estimate) | 875,420 |
 | `veg_res_sparse_pct` | The same, as a share of residents (estimate, %) | 26.6 |
 
 - **Greenest municipios:** the western Cordillera. Las Marías (0.87), Utuado (0.85) and Maricao (0.85); Maricao has 97.4% of its land densely vegetated.
-- **Least green:** San Juan (0.31), Cataño (0.37) and Santa Isabel (0.41). The dry south coast (Santa Isabel, Lajas, Guánica) has the least dense vegetation; San Juan and Cataño have the most land with little or none (36%).
-- **Residents:** 26.6% of residents live on land with little or no vegetation, though it is 4.2% of the land, because people live where the land is built. The highest shares are Santa Isabel (53.1%), San Juan (49.9%) and Cataño (49.1%).
+- **Least green:** San Juan (0.31), Cataño (0.37) and Santa Isabel (0.41). The dry south coast (Santa Isabel, Lajas, Guánica) has the least dense vegetation; San Juan (35.8%) and Cataño (35.4%) have the most land with little or none.
+- **Residents:** 26.6% of residents live on land with little or no vegetation, though it is 4.1% of the land, because people live where the land is built. The highest shares are Santa Isabel (53.0%), San Juan (49.9%) and Cataño (49.1%).
 - **Greener is cooler.** Across the 901 barrios, the rank correlation between median NDVI and median morning surface temperature (`heat_barrio.json`) is −0.89. Shade and evaporation cool the land, and elevation adds to it: the Cordillera is both greener and higher, so this is not a measure of how much trees alone cool a place.
 
 ## How it is made
@@ -46,6 +46,13 @@ Sentinel-2 passes at about 10:30 local solar time (about 11:00 Atlantic Standard
 **Clear observations.** An observation counts when the scene classification says **vegetation (4)** or **not vegetated (5)** and both reflectances are above zero. Clouds (8, 9), thin cirrus (10), cloud shadow (3), dark area or terrain shadow (2), water (6), unclassified (7), saturated or defective (1) and no data (0) are left out.
 
 **One view per pass.** Where two MGRS tiles of the same pass overlap (the same satellite on the same day), a cell keeps one value, from the first tile in name order, so a pass is not counted twice.
+
+**Water.** The cells that `heat.py` finds to be water have no value: 11,832 cells, 0.48% of the grid. They are the cells Landsat's quality band calls water in at least half of their cloud-free views (`docs/heat.md`, "Water"). `heat.py` writes them to `site/data/heat_water.json` and `vegetation.py` reads that file, so the two layers leave out the same lagoons, reservoirs and river mouths.
+- **Why the rule exists.** On some passes the scene classification reads murky lagoon water as "not vegetated". Before this rule (builds up to 2026-11-04), 3,332 of the water cells had three or more such views and so a value (median NDVI −0.03), and 2,661 of them counted as land with little or no vegetation.
+- **What it changed.** Puerto Rico's median stayed at 0.78. Dense vegetation went from 75.7% to 75.8% of the land and little or no vegetation from 4.2% to 4.1%. The largest change in a municipio is Cataño's land with little or no vegetation, from 36.2% to 35.4%. Residents on land with little or no vegetation went from 875,584 to 875,420.
+- **Why Sentinel-2's own water class is not used** (measured on the 984 scenes, 2026-12-11). The same rule on the classification's water class (6) marks 18,397 cells. Landsat never calls 4,194 of them water, and the points of blocks with 19,824 residents fall on them: dark roofs and shadows in the cities are classified as water. It also misses 2,481 of the 3,332 lagoon cells, which the classification calls water in few of their views (13% in the typical cell).
+- **What it costs.** 671 of the 3,332 cells had an NDVI of 0.2 or more (185 of them 0.6 or more): shore cells where the 40 m Sentinel-2 pixel holds mangrove or bank vegetation and the Landsat pixel is water. They have no value now.
+- The build stops when `heat_water.json` is missing or was made for another grid.
 
 **Composite.** Each cell's value is the **median** of its clear views, exact, as in `heat.py`. A cell needs at least 3 views. The median is computed in eight blocks of cells, so the build never holds all the observations in memory at once.
 
@@ -68,7 +75,7 @@ The build stops when any of these fails:
 - Puerto Rico's median NDVI is between 0.4 and 0.9 (0.78).
 - San Juan's median is below Puerto Rico's (0.31).
 - Jayuya's (0.84) and Adjuntas's (0.84) medians are above Puerto Rico's.
-- At least 95% of the cells have a value (99.4%; the typical cell has 30 views; 11,079 residents live in blocks whose point falls on no cell with a value and count as not on bare land).
+- At least 95% of the land cells (the cells that are not water) have a value (99.7%; the typical cell has 30 views; 11,260 residents live in blocks whose point falls on no cell with a value, 181 of them on water cells, and count as not on bare land).
 - At least 600 scenes are found (984).
 - Greener barrios are cooler: across the barrios, the Spearman rank correlation of median NDVI with median surface temperature in `heat_barrio.json` is −0.3 or less (−0.895), when that file is there.
 
@@ -78,12 +85,13 @@ The build stops when any of these fails:
 - **The cache:** it gives back what was read and answers offline; a missing scene stops an offline rebuild.
 - **One view per pass** and the grouping of tiles by pass.
 - **The composite:** the median, the minimum of three views, an overlapping tile that must not add a view, and the same answer in one block or three.
+- **Water:** the water cells lose their value and the land keeps its own; the published notes count the same water cells as `heat_water.json` and `heat_series.json`.
 - **The published files:** shapes, ranges, residents that add up, and the checks above.
 
 ## Refresh
 
 - **Unit `vegetation`** in `refresh/sources.json` runs `python vegetation.py --refresh`.
-- **When it changes.** The source check (`copernicus_sentinel2_l2a`, calendar rule `summer`) turns each October, when a new summer is complete, as heat's does. Rebuild heat first: the vegetation build checks itself against the heat file.
+- **When it changes.** The source check (`copernicus_sentinel2_l2a`, calendar rule `summer`) turns each October, when a new summer is complete, as heat's does. Rebuild heat first: the vegetation build leaves out the heat build's water cells (`heat_water.json`) and checks itself against the heat file.
 - **Review.** A person reads the rebuild (review `human`), because a new summer moves every barrio's figures.
 - **Cache.** `rebuild.yml` caches `cache/vegetation`, so a run reads only the new summer's scenes.
 

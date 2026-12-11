@@ -19,6 +19,7 @@ How it is made (docs/heat.md):
   - Clear pixels: an observation counts when QA_PIXEL says clear (bit 6), not cloud shadow (bit 4), not water (bit 7), not fill (bit 0), and the surface temperature is set.
   - Water: a cell that QA_PIXEL calls water in at least half of its cloud-free views is water and has no value (a lagoon, a reservoir, a river mouth). Without this
     rule the few views where the water flag fails on murky water gave such a cell three "land" observations, and the lagoons were drawn as the coolest ground.
+    The water cells are written to site/data/heat_water.json, and vegetation.py leaves out the same cells (water_cells).
   - Composite: each cell's value is the median of its clear observations, so a thin cloud edge the flags miss (it reads cold) or a hot outlier moves it little; the
     median is exact (all clear observations are kept in memory, about 60 million). Cells with fewer than 3 clear observations have no value. (A mean clipped at 2.5
     standard deviations was tried first and dropped on 2026-11-04: with fewer than 8 views one outlier inflates the spread so much that it can never be clipped.)
@@ -56,6 +57,7 @@ OUT = hs.OUT
 OUT_SERIES = OUT / "heat_series.json"
 OUT_SURFACE = OUT / "heat_surface.json"   # the surface on the maps: its corners and scale
 OUT_SURFACE_PNG = OUT / "heat_surface.png"
+OUT_WATER = OUT / "heat_water.json"       # the cells the composite finds to be water, for the builds that share the grid (vegetation.py)
 SURFACE_MIN_LON = -67.35                         # Mona, Monito and Desecheo are left out of the image (open sea would widen it past 4,096 px)
 OUT_BARRIO = OUT / "heat_barrio.json"
 UA = {"User-Agent": "pr-digital-twin/1.0 (Foundation for Puerto Rico; open-data build)"}
@@ -206,6 +208,56 @@ def grid(B):
         sub[inside & (sub < 0)] = i            # a center on a shared edge goes to the lower index (the crosswalk's order)
     rows, cols = np.nonzero(lab >= 0)
     return lab[rows, cols], x0 + (cols + 0.5) * RES, y0 - (rows + 0.5) * RES, (H, W), (RES, 0.0, x0, 0.0, -RES, y0), lab
+
+
+# ── The water cells, for the builds that share the grid ─────────────────────────
+
+def runs_of(mask):
+    """A set of cells as runs along the grid's cell order: [cells to skip, cells in the run, cells to skip, cells in the run, ...]. A lagoon is a few hundred
+    runs, so 12,000 water cells take about 20 KB."""
+    import numpy as np
+    i = np.flatnonzero(mask)
+    if not i.size:
+        return []
+    br = np.flatnonzero(np.diff(i) != 1)
+    starts = np.concatenate([i[:1], i[br + 1]])
+    ends = np.concatenate([i[br], i[-1:]]) + 1
+    gaps = starts - np.concatenate([[0], ends[:-1]])
+    return np.column_stack([gaps, ends - starts]).ravel().tolist()
+
+
+def cells_of(runs, n_cells):
+    """The cells of runs_of's list, as a mask."""
+    import numpy as np
+    mask = np.zeros(n_cells, dtype=bool)
+    pos = 0
+    for gap, n in zip(runs[::2], runs[1::2]):
+        pos += gap
+        mask[pos:pos + n] = True
+        pos += n
+    if len(runs) % 2 or pos > n_cells:
+        raise ValueError("the runs do not fit the grid")
+    return mask
+
+
+def grid_id(n_cells, shape, gtr):
+    """What says two builds work on one grid: its projection, cell size, north-west corner, size and number of cells in barrios."""
+    return {"epsg": EPSG, "cell_m": RES, "origin": [gtr[2], gtr[5]], "size": [int(shape[1]), int(shape[0])], "cells": int(n_cells)}
+
+
+def water_cells(n_cells, shape, gtr, path=None):
+    """Which cells of the grid are water, from the published heat_water.json (heat.py writes it; build.py runs heat.py first). For vegetation.py, so that the
+    two layers leave out the same water. Stops when the file is missing or was made for another grid: a build without it would count lagoons as land."""
+    path = path or OUT_WATER
+    if not path.exists():
+        raise SystemExit(f"{path.name} is missing: python heat.py writes it (the cells that are water)")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if d["grid"] != grid_id(n_cells, shape, gtr):
+        raise SystemExit(f"{path.name} was made for another grid ({d['grid']}): run python heat.py again")
+    mask = cells_of(d["runs"], n_cells)
+    if int(mask.sum()) != d["cells"]:
+        raise SystemExit(f"{path.name}: its runs hold {int(mask.sum())} cells, not the {d['cells']} it declares")
+    return mask
 
 
 # ── Cells for the hexagon grid ───────────────────────────────────────────────
@@ -549,11 +601,15 @@ def compute(refresh=False, offline=False, today=None):
     surface = {"png": png, "meta": {"what": "Median land surface temperature of summer mornings, by 60 m cell (Landsat 8 and 9)", "image": OUT_SURFACE_PNG.name,
                                      "window": win, "summers": [years[0], years[-1]], "unit": "°C", **meta, "source": REF}}
     log(f"  surface: {meta['size'][0]} x {meta['size'][1]} px of {meta['pixel_m']} m, scale {meta['scale']['low']} to {meta['scale']['high']} °C, {len(png) / 1024:.0f} KB")
-    return series, barrio, surface
+    wet = {"what": "The 60 m cells of the surface heat grid that are water: they have no surface temperature, and no greenness in vegetation.py",
+           "rule": notes["water"]["rule"], "window": win, "summers": [years[0], years[-1]], "grid": grid_id(len(lab), shape, gtr),
+           "order": "the cells whose center is in a barrio, numbered row by row from the north-west corner (heat.grid)",
+           "cells": int(water.sum()), "runs_are": "cells to skip, then cells that are water, and so on along that order", "runs": runs_of(water), "source": REF}
+    return series, barrio, surface, wet
 
 
 def build(refresh=False, check=False):
-    series, barrio, surface = compute(refresh, offline=check)
+    series, barrio, surface, wet = compute(refresh, offline=check)
     status = 0
     if check:
         same = OUT_SURFACE_PNG.exists() and OUT_SURFACE_PNG.read_bytes() == surface["png"] and OUT_SURFACE.exists()             and {**json.loads(OUT_SURFACE.read_text(encoding="utf-8")), "built": None} == {**json.loads(json.dumps(surface["meta"], ensure_ascii=False)), "built": None}
@@ -563,7 +619,7 @@ def build(refresh=False, check=False):
         OUT_SURFACE_PNG.write_bytes(surface["png"])
         OUT_SURFACE.write_text(json.dumps({"built": date.today().isoformat(), **surface["meta"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         log(f"wrote {OUT_SURFACE_PNG.name} ({OUT_SURFACE_PNG.stat().st_size / 1024:.0f} KB) and {OUT_SURFACE.name}")
-    for path, d in ((OUT_SERIES, series), (OUT_BARRIO, barrio)):
+    for path, d in ((OUT_SERIES, series), (OUT_BARRIO, barrio), (OUT_WATER, wet)):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
             if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
@@ -573,7 +629,7 @@ def build(refresh=False, check=False):
                 print(f"{path.name} matches the cache")
             continue
         path.write_text(json.dumps({"built": date.today().isoformat(), **d}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        log(f"wrote {path.name}: {len(d['vars'])} variables, {path.stat().st_size / 1024:.1f} KB")
+        log(f"wrote {path.name}: " + (f"{len(d['vars'])} variables" if "vars" in d else f"{d['cells']:,} water cells") + f", {path.stat().st_size / 1024:.1f} KB")
     return status
 
 

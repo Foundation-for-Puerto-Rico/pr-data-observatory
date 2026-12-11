@@ -4985,5 +4985,30 @@
    "date": "2026-12-09",
    "status": "link-works-licence-unclear"
   }
+ },
+ "fjc_idb_civil": {
+  "id": "fjc_idb_civil",
+  "kind": "data",
+  "name": "Federal Judicial Center, Integrated Database (IDB): civil cases filed, terminated and pending, 1988 to present",
+  "publisher": "Federal Judicial Center (FJC)",
+  "url": "https://www.fjc.gov/research/idb",
+  "more_links": [
+   {
+    "label": "The civil file, tab-delimited (cv88on.zip, 333 MB)",
+    "url": "https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip"
+   }
+  ],
+  "licence": "US Government work; no copyright in the United States",
+  "licence_class": "open",
+  "licence_url": "https://www.fjc.gov/research/idb",
+  "credit": "Source: Federal Judicial Center, Integrated Database",
+  "access": "One tab-delimited file for every federal district (cv88on.zip, 333 MB zipped, about 2 GB unzipped; no key, no login). federal_civil.py reads it as a stream, keeps the rows of the District of Puerto Rico (district code 04) and seven coded columns, and never keeps the two columns that name the parties. The file read was dated 2026-11-24 and held 57,946 rows for Puerto Rico.",
+  "cadence": "Quarterly.",
+  "used_for": "The cases filed each year in the District of Puerto Rico, by nature of suit and basis of jurisdiction, on the Knowledge Area page Federal civil cases (federal_civil.json).",
+  "terms_note": "One record for each case as the court's clerks coded it; a reopened case is a new record. The county column is the first listed plaintiff's county of residence and is not reliable for Puerto Rico, so the Observatory publishes nothing by municipio. A case filed is a claim made, not a claim proved.",
+  "verified": {
+   "date": "2026-12-09",
+   "status": "link-works-licence-stated"
+  }
  }
 }
