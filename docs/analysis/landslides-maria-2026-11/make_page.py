@@ -103,7 +103,7 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,bar_chart,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,grid_on,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,bar_chart,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,gavel,grid_on,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,park,payments,price_change,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css" integrity="sha384-K282sW/zFjTkrjR/+yr1H+gCukuy4OEYrkXRybV88g7pk+kZZYpNV6SAV59NcgFg" crossorigin="anonymous">
 <link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">

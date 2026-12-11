@@ -1018,5 +1018,17 @@
    "used_for": "37e9d799",
    "terms_note": "ceae5a6d"
   }
+ },
+ "fjc_idb_civil": {
+  "access": "Un solo archivo delimitado por tabulaciones para todos los distritos federales (cv88on.zip, 333 MB comprimido, unos 2 GB sin comprimir; sin clave ni cuenta). federal_civil.py lo lee de corrido, conserva las filas del Distrito de Puerto Rico (código de distrito 04) y siete columnas codificadas, y nunca conserva las dos columnas que nombran a las partes. El archivo leído tenía fecha del 2026-11-24 y contenía 57,946 filas de Puerto Rico.",
+  "cadence": "Trimestral.",
+  "used_for": "Los casos presentados cada año en el Distrito de Puerto Rico, por naturaleza del pleito y base de jurisdicción, en la página del Área de conocimiento Casos civiles federales (federal_civil.json).",
+  "terms_note": "Un registro por cada caso, según lo codificó la secretaría del tribunal; un caso reabierto es un registro nuevo. La columna de condado es el condado de residencia de la primera parte demandante de la lista y no es confiable para Puerto Rico, por lo que el Observatorio no publica nada por municipio. Un caso presentado es una reclamación hecha, no una reclamación probada.",
+  "_en": {
+   "access": "99a8bf36",
+   "cadence": "007bc8fa",
+   "used_for": "e6b6885e",
+   "terms_note": "c82fb03d"
+  }
  }
 }
