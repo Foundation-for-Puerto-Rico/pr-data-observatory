@@ -1505,7 +1505,7 @@
    },
    "time": {
     "type": "period",
-    "first": 2000,
+    "first": 1978,
     "last": 2027,
     "years_path": "years"
    },
@@ -7872,6 +7872,37 @@
    "tier": "small",
    "published": "2026-12",
    "note": "The same 3 datasets as critical_habitat_series.json for the 901 barrios, under the same keys, in the order of geo.ids. The Analysis tab reads it the first time a layer of these datasets is shaded by barrio. Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "subbarrios",
+   "file": "subbarrios.geojson",
+   "title": {
+    "en": "Subbarrios of the 2020 Census with residents, housing units and density, map layer",
+    "es": "Subbarrios del Censo 2020 con residentes, unidades de vivienda y densidad, capa del mapa"
+   },
+   "domains": [
+    "system.geography",
+    "population",
+    "housing"
+   ],
+   "geography": {
+    "level": "polygon"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2020,
+    "last": 2020
+   },
+   "sources": [
+    "census_tiger",
+    "census_decennial"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "145 subbarrios in 30 barrios of 23 municipios (72 in San Juan): GEOID, name, barrio, municipio, 2020 residents and housing units, land and density. Built by subbarrios.py from TIGERweb; docs/subbarrios.md.",
    "review": []
   },
   {

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "layers.subbarrios",
+    "name": "Subbarrios (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84; simplified to about 10 m)",
+    "added": "2026-12-10",
+    "domain": "system.geography",
+    "domains": [
+      "system.geography",
+      "population",
+      "housing"
+    ],
+    "group": "Barrios",
+    "plain": "A map layer of the Census Bureau's subbarrios: the parts some barrios are divided into, mostly in San Juan. Each is colored by how many people live in it for each square kilometer of land, from the 2020 Census.",
+    "definition": "subbarrios.geojson: one feature per subbarrio (145 in Snapshot 2026-12) with g (Census GEOID), n (name), b (barrio), m (municipio), p (residents, 2020 Census), h (housing units, 2020 Census), a (land, km²), d (residents per km² of land) and c (class of d: 1 under 1,000, 2 from 1,000, 3 from 2,500, 4 from 5,000, 5 at 10,000 or more). Its notes give the totals.",
+    "geography": "The 30 barrios, in 23 municipios, that the Census Bureau divides into subbarrios",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2020,
+      "last": 2020,
+      "frequency": "The outlines and counts are those of the 2020 Census; they change with the next census."
+    },
+    "method": "subbarrios.py reads layer 23 (Subbarrios) of the Census Bureau's TIGERweb service Places_CouSub_ConCity_SubMCD with the 2020 Census counts POP100 and HU100, simplifies the outlines to about 10 m and works out the density from the land area. The 2D map (js/facilities.js) and the 3D view (js/facilities3d.js) draw it from the shared list core/facilities.js, with a legend and a pop-up.",
+    "sources": [
+      "census_tiger",
+      "census_decennial"
+    ],
+    "source_detail": "US Census Bureau, TIGERweb, Places_CouSub_ConCity_SubMCD MapServer layer 23 (https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/23), with 2020 Census counts, read 2026-12-10.",
+    "how_to_read": "Most of Puerto Rico has no subbarrios: only 30 barrios do. 72 of the 145 are in San Juan, 40 of them in Santurce, where the densest are María Moczó (11,995 residents per km²), Minillas and Herrera. A click gives the subbarrio's residents, housing units and land.",
+    "caveats": [
+      "Counts of the 2020 Census: they do not show the change since then.",
+      "A subbarrio with few residents can still have a high density if its land is small."
+    ],
+    "see_also": [
+      "boundaries.barrios"
+    ],
+    "where": {
+      "files": [
+        "subbarrios.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Reference",
+          "href": "index.html#l=subbarrios"
+        }
+      ]
+    }
+  }
+]
