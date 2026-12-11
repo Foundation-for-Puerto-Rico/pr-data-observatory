@@ -57,6 +57,7 @@
       { id: 'lyGroundwater', domain: 'environment', also: ['infrastructure', 'hazards'], key: 'groundwater', en: 'Groundwater levels', es: 'Niveles del agua subterránea', src: 'USGS', views: B },
       { id: 'lyRain', domain: 'environment', also: ['hazards'], key: 'rain', en: 'Rainfall', es: 'Lluvia', src: 'USGS', views: B },
       { id: 'lyWatersheds', domain: 'environment', also: ['hazards'], key: 'watersheds', en: 'Watersheds and streams', es: 'Cuencas y quebradas', src: 'USGS WBD, NHDPlus HR', views: D2, why: 'a preview on the 2D map first: the 3D view has no watershed layer yet' },
+      { id: 'lyBirds', domain: 'environment', also: ['economy.visitor-economy'], key: 'birds', en: 'Birds reported (eBird, hexagons of 1 km²)', es: 'Aves informadas (eBird, hexágonos de 1 km²)', src: { en: 'eBird through GBIF', es: 'eBird vía GBIF' }, views: D2, why: 'a preview on the 2D map first (decision 130, step 2): the 3D view adds nothing to a shaded hexagon' },
       { id: 'lyDumping', domain: 'environment', also: ['infrastructure'], key: 'dumping', en: 'Illegal dumping sites', es: 'Vertederos clandestinos', src: { en: 'FPR field survey', es: 'Encuesta de campo de FPR' }, views: B },
       { head: { en: 'Land and protected areas', es: 'Suelo y áreas protegidas' } },
       { id: 'lyProt', domain: 'environment.land', key: 'prot', en: 'Protected areas', es: 'Áreas protegidas', src: 'DRNA, USGS PAD-US', views: B },

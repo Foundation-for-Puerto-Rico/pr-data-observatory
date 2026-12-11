@@ -7903,6 +7903,36 @@
    "published": "2026-12",
    "note": "145 subbarrios in 30 barrios of 23 municipios (72 in San Juan): GEOID, name, barrio, municipio, 2020 residents and housing units, land and density. Built by subbarrios.py from TIGERweb; docs/subbarrios.md.",
    "review": []
+  },
+  {
+   "id": "birds_hex",
+   "file": "birds_hex.geojson",
+   "title": {
+    "en": "Birds reported by hexagon of 1 km², 2021 to 2025 (eBird through GBIF), map layer",
+    "es": "Aves informadas por hexágono de 1 km², de 2021 a 2025 (eBird vía GBIF), capa del mapa"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "field:id"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
   }
  ]
 }

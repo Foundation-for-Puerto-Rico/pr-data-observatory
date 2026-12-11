@@ -15818,6 +15818,31 @@
   "priority": 1
  },
  {
+  "id": "ebird-location",
+  "term": "eBird location",
+  "term_es": "Lugar de eBird",
+  "plain": "The place where an eBird checklist was made: either a public hotspot that many birdwatchers visit, or a personal location that one birdwatcher marks anywhere on the map.",
+  "plain_es": "El sitio donde se hizo una lista de cotejo de eBird: un punto público (hotspot) que visitan muchos observadores, o un lugar personal que un observador marca en cualquier punto del mapa.",
+  "source": {
+   "name": "eBird Help Center, Choosing and Managing Locations in eBird",
+   "url": "https://support.ebird.org/en/support/solutions/articles/48000850891-choosing-and-managing-locations-in-ebird",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "eBird location",
+    "eBird locations"
+   ],
+   "es": [
+    "lugar de eBird",
+    "lugares de eBird"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
   "id": "occurrence-record",
   "term": "Occurrence record",
   "term_es": "Registro de presencia",
