@@ -687,6 +687,61 @@
    ]
   },
   {
+   "id": "wcrp_poligonos",
+   "file": "wcrp_poligonos.geojson",
+   "title": {
+    "en": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps",
+    "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes"
+   },
+   "domains": [
+    "communities",
+    "hazards",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:municipio",
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "fpr_wcrp"
+   ],
+   "licence_class": "own",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "flags": [
+    "federal-grant"
+   ],
+   "note": "The area each WCRP community's plan draws, for 60 communities: each plan's PDF map was georeferenced to Census TIGER streets, roads, water or barrio lines at the map's own scale (wcrp.py, wcrp_poligonos.geojson). Each outline names the plan page (fuente), the method (metodo) and an estimated error in meters (error_estimado_m; empty where the outline is a whole Census barrio). Sector Josefa Domingo stays a point: its plan draws a line, not an area. Draft: held for FPR review before publication.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "comunidad",
+      "municipio",
+      "estado",
+      "fuente",
+      "metodo",
+      "error_estimado_m",
+      "area_ha"
+     ],
+     "note": "Outlines of the same communities as wcrp.geojson (cleared 2026-10-19), from the approved plans' maps. The WCRP team reviews each outline and FPR approves before this file is merged.",
+     "date": "2026-12-11",
+     "summary": {
+      "en": "Draft community outlines: the program team is checking each one against its plan's map before publication.",
+      "es": "Contornos en borrador: el equipo del programa revisa cada uno contra el mapa de su plan antes de publicarlos."
+     }
+    }
+   ]
+  },
+  {
    "id": "wcrp_rvi_barrio",
    "file": "wcrp_rvi_barrio.json",
    "title": {
@@ -1505,7 +1560,7 @@
    },
    "time": {
     "type": "period",
-    "first": 2000,
+    "first": 1978,
     "last": 2027,
     "years_path": "years"
    },
@@ -6822,7 +6877,35 @@
    "cadence": "snapshot",
    "published": "2026-12",
    "review": [],
-   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); for Puerto Rico, the places of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
+   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, a telephone or a social account and the places with none, one, two or all three of those signs (digital presence, step 2), the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); the land area, the types present and the effective number of types (exp of the Shannon entropy of the type shares), and for each municipio the busiest barrio, its share of the places and the fewest barrios that hold half of them (step 3); for Puerto Rico, the places and the digital presence of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
+  },
+  {
+   "id": "tourism_places",
+   "file": "tourism_places.json",
+   "title": {
+    "en": "Tourism supply: the tourism places drawn on the page's map, with their type, municipio and signs of digital presence",
+    "es": "Oferta turística: los lugares turísticos que dibuja el mapa de la página, con su tipo, municipio y señales de presencia digital"
+   },
+   "geography": {
+    "level": "point",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "tier": "medium",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "overture",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "note": "The pins of the map of the Knowledge Area page tourism-supply.html, which loads it after the page has drawn its figures (tourism_supply.py; HANDOFF decision 131; docs/tourism-supply.md). One row, in columns, for each place of places.json that is counted on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out) and that the map may draw: its name as listed, its type and municipio (positions in the lists 'types' and 'municipios', those of tourism_supply.json), its point to five decimals (lat5 and lng5 are the latitude and longitude times 100,000) and its signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added). It holds no withheld place, no Overture id and no contact detail: a private home, a holiday rental of an entire home and a care or shelter service are counted in tourism_supply.json and never drawn. tourism_supply.py --check fails when a pin is not a counted place of its municipio and type, or when the places with no pin are not the withheld ones."
   },
   {
    "id": "cancer_types",
@@ -7787,6 +7870,153 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
+  },
+  {
+   "id": "critical_habitat",
+   "file": "critical_habitat.geojson",
+   "title": {
+    "en": "Critical habitat of threatened and endangered species in Puerto Rico (USFWS final designations), map layer",
+    "es": "Hábitat crítico de especies amenazadas y en peligro de extinción en Puerto Rico (designaciones finales del USFWS), capa del mapa"
+   },
+   "domains": [
+    "environment.land",
+    "environment",
+    "hazards"
+   ],
+   "geography": {
+    "level": "polygon"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One feature per species (12 on 2026-12-10): scientific name (s), English and Spanish common names (en, es; empty when the species has none), kind (c: 1 amphibians, 2 reptiles, 3 sea turtles, 4 birds, 5 insects, 6 plants), listing status (st), publication date of the rule (pub), Federal Register citation (fr), area (km2) and land area (land_km2, km²), the municipios with the most of its land (m) and how many it covers (nm). Outlines simplified to about 15 m, rounded to 5 decimals. Drawn by the 2D map and the 3D view (core/facilities.js, layer habitat). Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "critical_habitat_series",
+   "file": "critical_habitat_series.json",
+   "title": {
+    "en": "Critical habitat by municipio: land in critical habitat (km² and % of land) and species with critical habitat (USFWS)",
+    "es": "Hábitat crítico por municipio: tierra en hábitat crítico (km² y % de la tierra) y especies con hábitat crítico (USFWS)"
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "3 datasets for the 78 municipios and Puerto Rico (the key list ends with 72): land in the union of the USFWS final critical habitat designations (km²), its share of the land, and the species whose designation covers at least 1 ha of the area's land. Measured on the 2020 Census barrio outlines in EPSG:32161; a municipio is the sum of its barrios; Puerto Rico's species count is the number of species, not a sum. Each variable names its barrio file (barrioFile). Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "critical_habitat_barrio",
+   "file": "critical_habitat_barrio.json",
+   "title": {
+    "en": "Critical habitat by barrio: land in critical habitat and species with critical habitat, 901 barrios (USFWS)",
+    "es": "Hábitat crítico por barrio: tierra en hábitat crítico y especies con hábitat crítico, 901 barrios (USFWS)"
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The same 3 datasets as critical_habitat_series.json for the 901 barrios, under the same keys, in the order of geo.ids. The Analysis tab reads it the first time a layer of these datasets is shaded by barrio. Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "subbarrios",
+   "file": "subbarrios.geojson",
+   "title": {
+    "en": "Subbarrios of the 2020 Census with residents, housing units and density, map layer",
+    "es": "Subbarrios del Censo 2020 con residentes, unidades de vivienda y densidad, capa del mapa"
+   },
+   "domains": [
+    "system.geography",
+    "population",
+    "housing"
+   ],
+   "geography": {
+    "level": "polygon"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2020,
+    "last": 2020
+   },
+   "sources": [
+    "census_tiger",
+    "census_decennial"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "145 subbarrios in 30 barrios of 23 municipios (72 in San Juan): GEOID, name, barrio, municipio, 2020 residents and housing units, land and density. Built by subbarrios.py from TIGERweb; docs/subbarrios.md.",
+   "review": []
+  },
+  {
+   "id": "birds_hex",
+   "file": "birds_hex.geojson",
+   "title": {
+    "en": "Birds reported by hexagon of 1 km², 2021 to 2025 (eBird through GBIF), map layer",
+    "es": "Aves informadas por hexágono de 1 km², de 2021 a 2025 (eBird vía GBIF), capa del mapa"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "field:id"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
   },
   {
    "id": "electricity_bill",

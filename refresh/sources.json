@@ -561,7 +561,8 @@
     "visitor_economy.json",
     "visitor_air.json",
     "visitor_lodging.json",
-    "tourism_supply.json"
+    "tourism_supply.json",
+    "tourism_places.json"
    ],
    "where": "ci",
    "ignore": [
@@ -635,13 +636,26 @@
    "why": "The legislators' names, e-mail and telephone change when a seat changes; a person reads the differences the build lists before they are published."
   },
   "birds": {
-   "how": "python birds.py --refresh (GBIF facets and the ECOS list, keyless; about 800 requests, a few minutes, GBIF slows a burst with 429s that the script retries)",
+   "how": "python birds.py --refresh (GBIF facets and the ECOS list, keyless; about 800 requests, a few minutes, GBIF slows a burst with 429s that the script retries), then python birds_hex.py --refresh (every eBird record of the five years, about 3,400 pages of 300, about 30 minutes)",
    "runs": [],
    "files": [
-    "birds.json"
+    "birds.json",
+    "birds_hex.geojson"
    ],
    "where": "local",
-   "why": "A new eBird edition reaches GBIF once a year; a person reads the new figures and the privacy check (birds.py --check) before they are published."
+   "why": "A new eBird edition reaches GBIF once a year; a person reads the new figures and the privacy checks (birds.py --check, birds_hex.py --check) before they are published."
+  },
+  "critical_habitat": {
+   "how": "python critical_habitat.py --refresh",
+   "runs": [
+    "python critical_habitat.py --refresh"
+   ],
+   "files": [
+    "critical_habitat.geojson",
+    "critical_habitat_series.json",
+    "critical_habitat_barrio.json"
+   ],
+   "where": "ci"
   },
   "ptax": {
    "how": "add the new year's 78 rows to crim_tax_rates.csv (the CRIM posts a scan: see docs/property-tax.md), then python economy_series.py --ptax",
@@ -2527,6 +2541,25 @@
    "unit": "birds",
    "review": "human",
    "note": "Publishers add bird records at any time; the page's licence shares change with them. Rebuild by hand: python birds.py --refresh."
+  },
+  {
+   "id": "usfws_critical_habitat",
+   "name": "USFWS critical habitat (final designations)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/USFWS_Critical_Habitat/FeatureServer/0?f=json"
+    ],
+    "paths": [
+     "editingInfo.dataLastEditDate",
+     "name"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "critical_habitat",
+   "review": "human",
+   "note": "A designation changes only by a Federal Register rule, but the layer is edited nationwide: a person checks that the rebuild changed only Puerto Rico's designations as a rule says."
   },
   {
    "id": "crim_tipos",

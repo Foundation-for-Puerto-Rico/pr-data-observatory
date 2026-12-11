@@ -1,6 +1,7 @@
 """WCRP communities layer for the PR Data Observatory: one point per community in FPR's Whole Community Resilience Planning program.
 
     python wcrp.py     # place the rows of wcrp_comunidades.csv that have no point yet, then build site/data/wcrp.geojson
+                       # and site/data/wcrp_poligonos.geojson (the outlines in wcrp_poligonos.geojson)
 
 Source: wcrp_comunidades.csv, one row per community (name, municipality, WCRP region, plan status, subrecipient). 69 rows are
 the WCRP-RAG list_comunidades list of 2026-10-06 (72 less the three population plans). The other 7, led by UPR Mayagüez, come from FPR's Smartsheet tracker
@@ -16,6 +17,13 @@ is points, not outlines, and each point says where it comes from (column ubicaci
 
 Plans for a population group rather than an area (people without a home in Ponce, immigrant and vulnerable populations in
 Río Piedras) are not in the CSV: on 2026-11-23 FPR decided that groups of people are not points on a public map.
+
+Outlines (wcrp_poligonos.geojson, 2026-12): 60 communities also have the area their plan draws. Each map in the plan PDF was
+georeferenced to Census TIGER streets, roads, water or barrio lines at the map's own scale; where the plan says the community is
+a whole Census barrio and its map agrees, the outline is that barrio. Each feature names the plan page (fuente), the method
+(metodo) and an estimated error in meters (error_estimado_m; empty for a Census barrio, whose error is the Census line's).
+Sector Josefa Domingo stays a point: its plan draws a line along the road, not an area. The outlines were made outside this
+repository (FPR project files, capa-comunidades); the WCRP team reviews them before this layer is published.
 
 A row placed by hand keeps the ubicacion of the place its point comes from, and nota says why that place and cites the plan.
 
@@ -38,6 +46,8 @@ from municipalities import MUNICIPALITY_NAMES
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site" / "data"
 CSV = ROOT / "wcrp_comunidades.csv"
+POLYS = ROOT / "wcrp_poligonos.geojson"
+POLY_KEYS = ["comunidad", "municipio", "fuente", "metodo", "error_estimado_m", "area_ha"]
 COLS = ["comunidad", "municipio", "region", "estado", "subrecipiente", "ubicacion", "referencia", "lat", "lng", "nota"]
 UBICACION = {"comunidad_especial", "osm", "barrio_censo", "pueblo", "manual"}
 PUBLISH = ["comunidad", "municipio", "region", "estado", "subrecipiente", "ubicacion", "referencia"]
@@ -119,6 +129,28 @@ def build():
     print(f"  {len(feats)} of {len(rows)} communities on the map ({placed} placed this run): {by}")
     if missing:
         print(f"  not placed, fill by hand in {CSV.name}: {', '.join(missing)}")
+    build_outlines(rows, munis)
+
+
+def build_outlines(rows, munis):
+    """site/data/wcrp_poligonos.geojson: the outlines, each matched to its CSV row by name and checked against its municipio."""
+    by = {r["comunidad"]: r for r in rows}
+    feats = json.loads(POLYS.read_text(encoding="utf-8"))["features"]
+    seen = set()
+    for f in feats:
+        p = f["properties"]
+        assert list(p) == POLY_KEYS, f"{POLYS.name}: {p.get('comunidad')!r} must have the properties {POLY_KEYS}"
+        r = by.get(p["comunidad"])
+        assert r, f"{POLYS.name}: {p['comunidad']!r} is not a row of {CSV.name}"
+        assert p["comunidad"] not in seen, f"{POLYS.name}: {p['comunidad']!r} twice"
+        seen.add(p["comunidad"])
+        g = shape(f["geometry"])
+        assert g.is_valid and g.geom_type in ("Polygon", "MultiPolygon"), f"{p['comunidad']!r}: not a valid polygon"
+        # most of the outline must fall in its municipio (Ceiba Carmelita crosses into Vega Baja; coastal ones touch the sea)
+        assert g.intersection(munis[r["municipio"]]).area > 0.5 * g.area, f"{p['comunidad']!r} is mostly outside {r['municipio']}"
+        p["estado"] = r["estado"]
+    OUT.joinpath("wcrp_poligonos.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"  {len(feats)} outlines; points only: {', '.join(r['comunidad'] for r in rows if r['comunidad'] not in seen and r['estado'] == 'plan_aprobado') or 'none'}")
 
 
 if __name__ == "__main__":

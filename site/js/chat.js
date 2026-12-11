@@ -38,7 +38,7 @@ const TX = {
     caveat: 'That is a pattern across places, not proof that one causes the other. Large places, small samples and survey noise can drive it.',
     outliers: (l) => `Biggest exceptions: ${l}.`,
     sources: 'Sources', defn: 'What it measures', years: 'Years', open: 'Open the full source details',
-    actWorkbench: 'Open the workbench', actScatter: 'Show the scatter plot', actTrend: 'Show the trend chart', actInspect: 'Compare with Puerto Rico', actShow: 'Show on the map', actSources: 'Sources and definition', actCopy: 'Copy wishlist', actIssue: 'Open as a GitHub issue (review the text first)', actWish: 'Add to the wishlist',
+    actWorkbench: 'Open the workbench', actScatter: 'Show the scatter plot', actSide: 'See them side by side', sideBy: 'shaded, side by side', actTrend: 'Show the trend chart', actInspect: 'Compare with Puerto Rico', actShow: 'Show on the map', actSources: 'Sources and definition', actCopy: 'Copy wishlist', actIssue: 'Open as a GitHub issue (review the text first)', actWish: 'Add to the wishlist',
     wishAdded: 'Added to the wishlist.', wishEmpty: 'The wishlist is empty.',
     table: 'Table, scrollable', copied: 'Copied.', copyFail: 'Copy did not work here; select the list in the chat instead.', noWanted: 'The wanted-data list did not load.', noInventory: 'The data inventory did not load.',
     oops: (m) => `Something went wrong (${m}). Try rephrasing, or open Explore directly.`,
@@ -63,7 +63,7 @@ const TX = {
     caveat: 'Es un patrón entre lugares, no prueba de que uno cause el otro. Los municipios grandes, las muestras pequeñas y la imprecisión de las encuestas pueden explicarlo.',
     outliers: (l) => `Mayores excepciones: ${l}.`,
     sources: 'Fuentes', defn: 'Qué mide', years: 'Años', open: 'Abrir los detalles de la fuente',
-    actWorkbench: 'Abrir la mesa de trabajo', actScatter: 'Ver el diagrama de dispersión', actTrend: 'Ver la tendencia', actInspect: 'Comparar con Puerto Rico', actShow: 'Mostrar en el mapa', actSources: 'Fuentes y definición', actCopy: 'Copiar la lista', actIssue: 'Abrir como issue de GitHub (revise el texto)', actWish: 'Agregar a la lista',
+    actWorkbench: 'Abrir la mesa de trabajo', actScatter: 'Ver el diagrama de dispersión', actSide: 'Verlos lado a lado', sideBy: 'sombreado, lado a lado', actTrend: 'Ver la tendencia', actInspect: 'Comparar con Puerto Rico', actShow: 'Mostrar en el mapa', actSources: 'Fuentes y definición', actCopy: 'Copiar la lista', actIssue: 'Abrir como issue de GitHub (revise el texto)', actWish: 'Agregar a la lista',
     wishAdded: 'Agregado a la lista.', wishEmpty: 'La lista está vacía.',
     table: 'Tabla, desplazable', copied: 'Copiado.', copyFail: 'Aquí no funcionó la copia; seleccione la lista en el chat.', noWanted: 'No se pudo cargar la lista de datos deseados.', noInventory: 'No se pudo cargar el inventario de datos.',
     oops: (m) => `Algo salió mal (${m === 'data' ? 'datos' : m}). Reformule la pregunta o abra Explorar directamente.`,
@@ -806,14 +806,12 @@ function chYearNotes(L, keys, rs, lang) {
   return out;
 }
 
-// plan which layers show a set of datasets well (decision 132, step 2): every dataset shaded, a count by its fair denominator (per 1,000 residents, per resident), so two
-// datasets make the two-dataset grid; rates are shaded before counts, and a third or fourth dataset is drawn as sized symbols, since a map shades two at most
+// plan which layers show a set of datasets well (decision 132, steps 2 and 4): every dataset shaded, a count by its fair denominator (docs/engine.md, "Fair
+// denominators"), rates before counts. The map shades the first two together (the two-dataset grid); a third and a fourth are shaded too and shown side by side
+// (js/sidebyside.js), which the answer offers. The 3D view keeps the first two, as height and color.
 function chPlan(keys) {
   const api = chApi(), ext = (k) => { const m = api.meta(k); return m.type === 'count' || m.type === 'total$'; };
-  const shade = [...keys.filter(k => !ext(k)), ...keys.filter(ext)].slice(0, 2);
-  const layers = shade.map(k => ({ key: k, mode: 'fill', norm: ext(k) ? chViewNorm(k) : 'value' }));
-  keys.forEach(k => { if (!shade.includes(k)) layers.push({ key: k, mode: 'symbol', norm: 'value' }); });
-  return layers.slice(0, 4);
+  return [...keys.filter(k => !ext(k)), ...keys.filter(ext)].slice(0, 4).map(k => ({ key: k, mode: 'fill', norm: ext(k) ? chViewNorm(k) : 'value' }));
 }
 
 const Handlers = {
@@ -824,7 +822,8 @@ const Handlers = {
     const res = await api.show(spec);
     CH.ctx = { keys, year, muni: st.places[0] || null };
     const rs = keys.map(k => chVec(k, { year })), notes = chYearNotes({ years: year ? [year] : [] }, keys, rs, st.lang);
-    let html = chP(`${B(t.showing)}:`) + `<ul class="ch-ul">${res.applied.map(a => `<li>${esc(chLabel(a.key))} <small>${chMapless() ? '' : '· ' + (a.mode === 'fill' ? (st.lang === 'es' ? 'sombreado' : 'shaded') : (st.lang === 'es' ? 'símbolos' : 'symbols'))}${a.norm !== 'value' ? ' · ' + esc(chLc(chNormLabel(a.key, a.norm))) : ''}</small></li>`).join('')}</ul>`;
+    const sideBy = res.applied.filter(a => a.mode === 'fill').slice(2);   // shaded, but left to side by side: the map shades the first two together (decision 132, step 4)
+    let html = chP(`${B(t.showing)}:`) + `<ul class="ch-ul">${res.applied.map(a => `<li>${esc(chLabel(a.key))} <small>${chMapless() ? '' : '· ' + (a.mode === 'fill' ? (sideBy.includes(a) ? t.sideBy : st.lang === 'es' ? 'sombreado' : 'shaded') : (st.lang === 'es' ? 'símbolos' : 'symbols'))}${a.norm !== 'value' ? ' · ' + esc(chLc(chNormLabel(a.key, a.norm))) : ''}</small></li>`).join('')}</ul>`;
     if (notes.length) html += `<p class="ch-note">${notes.map(esc).join(' ')}</p>`;
     // a first finding for the lead dataset
     const k0 = keys[0], lead = res.applied.find(a => a.key === k0) || res.applied[0];
@@ -832,7 +831,8 @@ const Handlers = {
     if (keys.some(k => (api.meta(k) || {}).moe)) html += `<p class="ch-note">${chMoeNote(st.lang)}</p>`;
     if (keys.length >= 2 && chAsksRelation(keys, st)) { const c = Tools.correlate({ a: keys[0], b: keys[1], year }); if (!c.error && Math.abs(c.r) >= .3) html += chP(esc(t.corr(c.r, c.n, chLabel(keys[0]), chLabel(keys[1]), c.r > 0 ? t.together : t.apart))); }
     const actions = [{ label: t.actWorkbench, run: () => api.benchOpen('table') }];
-    if (keys.length >= 2) actions.unshift({ label: t.actScatter, run: () => api.benchOpen('scatter'), primary: true });
+    if (keys.length >= 2) actions.unshift({ label: t.actScatter, run: () => api.benchOpen('scatter'), primary: !sideBy.length });
+    if (sideBy.length && api.side) actions.unshift({ label: t.actSide, run: () => api.side(true), primary: true });   // three or four datasets: all of them, one map each
     else { const m = api.meta(k0); if (!m.snapshot && m.years.length > 1) actions.unshift({ label: t.actTrend, run: () => api.benchOpen('trend') }); }
     actions.push({ label: t.actSources, run: () => api.info(k0) });
     const tp = chTopic(k0, st.lang); if (tp) actions.push(tp);
@@ -1103,8 +1103,8 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=19') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=25').catch(() => null) : null]));
-    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=19');
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=20') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=28').catch(() => null) : null]));
+    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=20');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)
     const idx = typeof S !== 'undefined' && S.catalog ? withIndex(S.catalog).catch(() => null) : null;

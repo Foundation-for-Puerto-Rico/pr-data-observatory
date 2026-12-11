@@ -184,7 +184,7 @@ def build():
     km38 = D["lines_km"]["38"]
     heat = (ROOT / "site" / "broadband.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 102   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 112   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "bolt", "solar_power", "battery_charging_full", "eco", "payments", "flood", "show_chart",
                                                                                                "table_view", "info", "menu_book", "location_city", "map"})
     mixes = ", ".join

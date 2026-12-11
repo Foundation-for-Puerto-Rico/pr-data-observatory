@@ -2365,6 +2365,66 @@
   ]
  },
  {
+  "id": "subbarrio",
+  "term": "Subbarrio",
+  "expansion": "",
+  "plain": "A legal subdivision of a barrio-pueblo or of some barrios of Puerto Rico. The Census Bureau publishes the same kinds of figures for subbarrios as for barrios. Only some municipios have them, and the United States has nothing like them.",
+  "plain_es": "Subdivisión legal de un barrio pueblo o de algunos barrios de Puerto Rico. El Negociado del Censo publica para los subbarrios las mismas clases de cifras que para los barrios. Solo algunos municipios los tienen, y en Estados Unidos no hay nada equivalente.",
+  "source": {
+   "name": "US Census Bureau, Geography glossary (Puerto Rico: Barrio, Barrio-Pueblo, and Subbarrio)",
+   "url": "https://www.census.gov/programs-surveys/geography/about/glossary.html",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "subbarrio",
+    "subbarrios"
+   ],
+   "es": [
+    "subbarrio",
+    "subbarrios"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.subbarrios"
+  ]
+ },
+ {
+  "id": "barrio-pueblo",
+  "term": "Barrio-pueblo",
+  "term_es": "Barrio pueblo",
+  "expansion": "",
+  "plain": "With the barrios, one of the primary legal divisions of a municipio that the Census Bureau recognizes. In most municipios it carries the municipio's name (the barrio-pueblo of Arecibo is called Arecibo). Many of Puerto Rico's subbarrios divide a barrio-pueblo.",
+  "plain_es": "Junto con los barrios, una de las divisiones legales principales de un municipio que reconoce el Negociado del Censo. En la mayoría de los municipios lleva el nombre del municipio (el barrio pueblo de Arecibo se llama Arecibo). Muchos de los subbarrios de Puerto Rico dividen un barrio pueblo.",
+  "source": {
+   "name": "US Census Bureau, Geography glossary (Puerto Rico: Barrio, Barrio-Pueblo, and Subbarrio)",
+   "url": "https://www.census.gov/programs-surveys/geography/about/glossary.html",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "barrio-pueblo",
+    "barrios-pueblo",
+    "town-center barrio"
+   ],
+   "es": [
+    "barrio pueblo",
+    "barrio-pueblo",
+    "barrios pueblo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.subbarrios",
+   "boundaries.barrios"
+  ]
+ },
+ {
   "id": "calificacion",
   "term": "Calificación",
   "expansion": "",
@@ -15818,6 +15878,31 @@
   "priority": 1
  },
  {
+  "id": "ebird-location",
+  "term": "eBird location",
+  "term_es": "Lugar de eBird",
+  "plain": "The place where an eBird checklist was made: either a public hotspot that many birdwatchers visit, or a personal location that one birdwatcher marks anywhere on the map.",
+  "plain_es": "El sitio donde se hizo una lista de cotejo de eBird: un punto público (hotspot) que visitan muchos observadores, o un lugar personal que un observador marca en cualquier punto del mapa.",
+  "source": {
+   "name": "eBird Help Center, Choosing and Managing Locations in eBird",
+   "url": "https://support.ebird.org/en/support/solutions/articles/48000850891-choosing-and-managing-locations-in-ebird",
+   "checked": "2026-12-09"
+  },
+  "match": {
+   "en": [
+    "eBird location",
+    "eBird locations"
+   ],
+   "es": [
+    "lugar de eBird",
+    "lugares de eBird"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1
+ },
+ {
   "id": "occurrence-record",
   "term": "Occurrence record",
   "term_es": "Registro de presencia",
@@ -16022,5 +16107,52 @@
   "see_also": [
    "places.counting_basis"
   ]
+ },
+ {
+  "id": "digital-presence",
+  "term": "Digital presence",
+  "term_es": "Presencia digital",
+  "plain": "Whether a place can be found and reached online. The observatory measures it by three signs in a place's Overture Maps listing: a website, a telephone and a social account. It counts the signs; it does not judge their quality.",
+  "plain_es": "Si un lugar se puede encontrar y contactar en línea. El observatorio la mide con tres señales en el listado del lugar en Overture Maps: un sitio web, un teléfono y una cuenta en redes sociales. Cuenta las señales; no juzga su calidad.",
+  "source": {
+   "name": "Overture Maps Foundation, Places schema reference (websites, phones, socials)",
+   "url": "https://docs.overturemaps.org/schema/reference/places/place/",
+   "name_es": "Overture Maps Foundation, referencia del esquema de lugares (websites, phones, socials)",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "digital presence"
+   ],
+   "es": [
+    "presencia digital"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "effective-number-of-types",
+  "term": "Effective number of types",
+  "term_es": "Número efectivo de tipos",
+  "plain": "A measure of variety: the number of equally common types that would make a set as varied as the one measured. It is the exponential of the Shannon entropy of the shares (a Hill number of order 1). A few very common types pull it well below the count of types.",
+  "plain_es": "Una medida de variedad: el número de tipos igual de comunes que harían un conjunto tan variado como el que se mide. Es la exponencial de la entropía de Shannon de las proporciones (un número de Hill de orden 1). Unos pocos tipos muy comunes lo bajan muy por debajo del conteo de tipos.",
+  "source": {
+   "name": "Jost, L. (2006). Entropy and diversity. Oikos 113(2): 363-375",
+   "url": "https://doi.org/10.1111/j.2006.0030-1299.14714.x",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "effective number of types"
+   ],
+   "es": [
+    "número efectivo de tipos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
  }
 ]

@@ -8,7 +8,7 @@
    "this" or "here" read as that entry's dataset or the profile's municipio. Nothing typed leaves the browser. */
 const AskPage = (() => {
   const PG = (document.querySelector('script[data-page]') || { dataset: {} }).dataset.page || '';
-  const ENGINE_JS = ['core/text.js?v=1', 'core/palettes.js?v=4', 'core/classify.js?v=2', 'core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=4', 'core/engine.js?v=15', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=35'];   // the versions index.html loads, so the browser can reuse them
+  const ENGINE_JS = ['core/text.js?v=1', 'core/palettes.js?v=4', 'core/classify.js?v=2', 'core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=4', 'core/engine.js?v=17', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=36'];   // the versions index.html loads, so the browser can reuse them
   const G = { E: null, loading: null, failed: [] }, cur = { layers: [], select: null, year: null };
   // what chat.js needs from a map page and a page without a map lacks: one download per file (plan.js Data), the page's message (activelayers.js toast), the catalog (S.catalog)
   if (typeof Data === 'undefined') window.Data = (() => { const cache = {}; return { json(p) { if (!cache[p]) cache[p] = fetchJson(p).catch(e => { delete cache[p]; throw e; }); return cache[p]; } }; })();
@@ -45,7 +45,7 @@ const AskPage = (() => {
   function link2d(tab, compose) {
     const E = En(), ls = [];
     cur.layers.forEach(l => { const L = E.makeLayer(l.key, l.mode, { norm: l.norm, real: l.real }, ls); if (L && !L.error) ls.push(L); });
-    const parts = [cur.select ? encodeURIComponent(cur.select) : '', ls.length ? 'e=' + encodeURIComponent(E.encode(ls)) : '', cur.year != null ? 'ey=' + cur.year : '', E.base !== 2014 ? 'eb=' + E.base : '', compose ? 'wc=' + encodeURIComponent(compose.join(',')) : tab ? 'wb=' + tab : ''];
+    const parts = [cur.select ? encodeURIComponent(cur.select) : '', ls.length ? 'e=' + encodeURIComponent(E.encode(ls)) : '', cur.year != null ? 'ey=' + cur.year : '', E.base !== 2014 ? 'eb=' + E.base : '', compose ? 'wc=' + encodeURIComponent(compose.join(',')) : tab === 'side' ? 'sv=1' : tab ? 'wb=' + tab : ''];   // side: the datasets side by side (sidebyside.js)
     return 'index.html' + location.search + '#' + parts.filter(Boolean).join('&');
   }
   function open2d(tab, compose) {
@@ -96,6 +96,7 @@ const AskPage = (() => {
     clear() { cur.layers = []; cur.select = null; },
     setYear(y) { cur.year = y == null ? null : y; },
     benchOpen: (tab) => { open2d(tab); },
+    side: () => open2d('side'),
     compose(keys, now) { if (now) open2d('composite', keys.filter(k => En().V[k])); return false; },   // false: not opened while the answer is built; the answer offers a button (chat.js)
     trendPlaces() { /* the trend chart is on the 2D map */ },
     info(key) {   // the dictionary entry: here on the dictionary, in a new tab elsewhere

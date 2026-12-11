@@ -59,6 +59,7 @@ import opioid_prescribing
 import air_travel
 import electricity_bill
 import birds
+import birds_hex
 import tourism_supply
 import visitor_economy
 import cancer_types
@@ -848,6 +849,7 @@ def main():
     tourism_supply.build()   # the tourism places counted by category, type, municipio and tourism region, with the endorsed lodging (reads places.json, municipios.geojson and visitor_lodging.json; docs/tourism-supply.md)
     birds.build()   # what birdwatchers report by municipio, month and year, eBird through GBIF, and the sensitive list from USFWS ECOS (from cache/birds; docs/birds.md)
     electricity_bill.build()   # what Puerto Rico pays for electricity: the Energy Bureau's factors and the base rates (kept by hand in energy_src/), EIA's averages and the Brent price (from cache/electricity_bill; docs/electricity-bill.md)
+    birds_hex.build()   # birds by hexagon of 1 km² for the 2D map, after birds.json (its years and sensitive list); hexagons of 3 or more eBird locations only (from cache/birds/points; docs/birds.md)
     air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
     opioid_prescribing.build()   # opioid prescribing in Medicare Part D by municipio, 2013-2024, from CMS (cache/cms/; docs/opioid-prescribing.md)
     substance_deaths.build()   # overdose and alcohol-induced deaths by municipio, 2017-2021, counted from the death records (from cache/deaths/substance_counts.json; docs/substance-deaths.md); its check reads substance_use.json, built below

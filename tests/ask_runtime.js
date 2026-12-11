@@ -86,7 +86,7 @@ function makeApi(X, view, rec, T, catalog) {
         for (const l of spec.layers || []) {
           const v = X.V[l.key]; if (!v) { skipped.push({ key: l.key, reason: 'unknown dataset' }); continue; }
           let mode = l.mode || 'fill';
-          if (mode === 'fill' && layers.filter(x => x.mode === 'fill').length >= 2) mode = 'symbol';
+          if (mode === 'fill' && layers.filter(x => x.mode === 'fill').length >= X.MAX_FILLS) mode = 'symbol';   // economy.js: a third and a fourth stay shaded (side by side)
           const opts = { real: !!l.real };
           if (l.norm && normalize.options(v).some(o => o[0] === l.norm)) opts.norm = l.norm;
           const L = X.makeLayer(l.key, mode, opts, layers);
@@ -119,6 +119,7 @@ function makeApi(X, view, rec, T, catalog) {
     },
     setYear(y) { st.year = y == null ? null : y; },
     benchOpen: (tab) => { rec.calls.push(['bench', tab]); if (view !== '3d' || !rec.busy()) rec.bench = tab; },
+    ...(view === '3d' ? {} : { side: (on = true) => { rec.calls.push(['side', on]); rec.side = on; } }),   // economy.js and askpage.js: side by side (the 3D view has none)
     compose(keys, now) { rec.calls.push(['compose', keys, !!now]); if (view === '3d') return false; rec.compose = keys; },
     trendPlaces() {},
     info(key) { rec.calls.push(['info', key]); },

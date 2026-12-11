@@ -167,6 +167,9 @@ LAUS_MEASURES = ("03", "04", "05", "06")
 LAUS_KEYS = {"03": "laus_unemp_rate", "04": "laus_unemployed", "05": "laus_employed", "06": "laus_labor_force"}
 
 
+CPI_FIRST = 1978   # the earliest year of any dollar series (NFIP claims paid), so every year can be adjusted for inflation
+
+
 def bls_all(series, y0, y1, refresh=False):
     out = {}
     for lo in range(y0, y1 + 1, 10):
@@ -979,7 +982,7 @@ def build(refresh=False):
     series += [ISLAND_LAUS + m for m in LAUS_MEASURES]   # rate, unemployed, employed, labor force: 26 keyless queries from an empty cache, so a first run takes two days
     log(f"  LAUS {ys[0]}-{ys[-1]}: {len(series)} series ...")
     laus = bls_all(series, ys[0], ys[-1], refresh)
-    cpi = bls_all(["CUUR0000SA0"], 2000, ys[-1], refresh).get("CUUR0000SA0", {})   # back to 2000 so the FEMA declaration years 2001-2009 can be adjusted too
+    cpi = bls_all(["CUUR0000SA0"], CPI_FIRST, ys[-1], refresh).get("CUUR0000SA0", {})
     for g in ids:
         code = ISLAND_LAUS if g == "72" else f"LAUCN72{g[2:]}00000000"
         for y, rate in laus.get(code + "03", {}).items():
@@ -1215,6 +1218,11 @@ def build_nfip(refresh=False):
     names, geoids = hs.municipalities()
     vals, share = flood_insurance.values(names, geoids, refresh)
     new = replace_series(doc, vals, {"nfip_placed_share": {k: {str(y): (None if v is None else round(v, 4)) for y, v in by.items()} for k, by in share.items()}}, {})
+    cpi = doc["deflator"]["cpi"]
+    first = min(map(int, cpi))
+    if first > CPI_FIRST:   # the claims go back to 1978: add the earlier CPI years so the inflation option can adjust them (the full build reads them all)
+        old = bls_all(["CUUR0000SA0"], CPI_FIRST, first - 1, refresh).get("CUUR0000SA0", {})
+        doc["deflator"]["cpi"] = {str(y): v for y, v in sorted({**{int(y): v for y, v in cpi.items()}, **old}.items())}
     path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"  updated economy_series.json: {len(new)} flood insurance datasets, {path.stat().st_size / 1e6:.2f} MB")
 

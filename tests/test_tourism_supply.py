@@ -51,6 +51,13 @@ class TheRule(unittest.TestCase):
         self.assertTrue(self.broken(lambda d: d["types"][0].update(places=d["types"][0]["places"] + 1)))
         self.assertTrue(self.broken(lambda d: [d["municipios"][k].pop() for k in d["municipios"]]))
         self.assertTrue(self.broken(lambda d: d["municipios"]["with_website"].__setitem__(3, 1.5)))
+        self.assertTrue(self.broken(lambda d: d["pr"].update(presence3=d["pr"]["presence3"] + 1, presence2=d["pr"]["presence2"] - 1)))   # the levels still add up, the signs do not
+        self.assertTrue(self.broken(lambda d: d["types"][0].update(with_phone=d["types"][0]["with_phone"] + 1)))
+        self.assertTrue(self.broken(lambda d: d["types"][0].update(phone="787-555-0100")))
+        self.assertTrue(self.broken(lambda d: d["municipios"]["diversity"].__setitem__(0, 40.0)))   # more varied than the types present
+        self.assertTrue(self.broken(lambda d: d["municipios"]["barrios_half"].__setitem__(0, 9 if d["municipios"]["top_barrio_share"][0] >= 50 else 1)))
+        self.assertTrue(self.broken(lambda d: d["municipios"]["km2"].__setitem__(0, d["municipios"]["km2"][0] + 50)))
+        self.assertTrue(self.broken(lambda d: d["municipios"].update(top_places=["x"] * 78)))
 
 
 class ThePublishedFigures(unittest.TestCase):
@@ -79,6 +86,90 @@ class ThePublishedFigures(unittest.TestCase):
         self.assertEqual(self.doc["lodging_snapshot"], lod["snapshot"])
         self.assertNotIn("lodging_read", self.doc)   # a date that changes on every nightly run would rewrite the file with no new figure
 
+    def test_digital_presence_is_counted_from_the_three_flags(self):
+        places = M.counted(json.loads((DATA / "places.json").read_text(encoding="utf-8")))
+        P = self.doc["pr"]
+        self.assertEqual(P["with_phone"], sum(1 for p in places if p.get("has_phone")))
+        self.assertEqual(P["with_social"], sum(1 for p in places if p.get("has_social")))
+        self.assertEqual(sum(P[k] for k in M.LEVELS), P["places"])
+        self.assertEqual(sum(i * P[k] for i, k in enumerate(M.LEVELS)), sum(P[k] for k in M.SIGNS))   # each sign is counted once in its level
+        for t in self.doc["types"]:
+            self.assertEqual(sum(t[k] for k in M.LEVELS), t["places"], t["type"])
+        self.assertGreater(P["with_phone"], P["with_website"])   # the flags are in the file (a file without them would count none)
+
+    def test_variety_and_concentration(self):
+        one = [{"type": "Bars", "barrio": "Pueblo"}] * 4
+        self.assertEqual(M.variety(one), {"types_n": 1, "diversity": 1.0})   # one type alone
+        even = [{"type": t} for t in ("Bars", "Cafes", "Hotels", "Parks")] * 3
+        self.assertEqual(M.variety(even), {"types_n": 4, "diversity": 4.0})   # equal shares give the number of types
+        skew = [{"type": "Bars"}] * 9 + [{"type": "Cafes"}]
+        self.assertEqual(M.variety(skew)["types_n"], 2)
+        self.assertTrue(1 < M.variety(skew)["diversity"] < 2)   # a rare second type adds less than one
+        self.assertEqual(M.variety([]), {"types_n": 0, "diversity": None})
+        self.assertEqual(M.spread(one), {"top_barrio": "Pueblo", "top_barrio_share": 100.0, "barrios_half": 1})
+        rows = [{"barrio": "A"}] * 3 + [{"barrio": "B"}] * 3 + [{"barrio": "C"}] * 2 + [{"barrio": "D"}] * 2 + [{"type": "x"}] * 5
+        self.assertEqual(M.spread(rows), {"top_barrio": "A", "top_barrio_share": 30.0, "barrios_half": 2})   # ties by name; places with no barrio are left out
+        self.assertEqual(M.spread([{"type": "x"}]), {"top_barrio": None, "top_barrio_share": None, "barrios_half": None})
+
+    def test_the_published_density_variety_and_concentration(self):
+        d, m = self.doc, self.doc["municipios"]
+        self.assertAlmostEqual(sum(m["km2"]), d["pr"]["km2"], delta=1)
+        self.assertEqual(d["pr"]["types_n"], len(d["types"]))
+        places = M.counted(json.loads((DATA / "places.json").read_text(encoding="utf-8")))
+        i = m["names"].index("San Juan")
+        mine = [p for p in places if p["municipality"] == "San Juan"]
+        self.assertEqual({k: m[k][i] for k in (*M.SHAPE, *M.SPREAD)}, {**M.variety(mine), **M.spread(mine)})
+        self.assertTrue(all(1 <= m["diversity"][j] <= m["types_n"][j] for j in range(78)))
+        self.assertTrue(all(v is None or 0 < v <= 100 for v in m["top_barrio_share"]))
+        self.assertEqual(set(d["regions"]) & set(M.SPREAD), set(), "concentration is a municipio's measure")
+
+    def test_the_types_of_each_municipio_add_up(self):
+        d, m = self.doc, self.doc["municipios"]
+        self.assertEqual((len(m["type_counts"]), {len(r) for r in m["type_counts"]}), (78, {len(d["types"])}))
+        self.assertEqual([sum(r) for r in m["type_counts"]], m["places"])
+        self.assertEqual([sum(r[j] for r in m["type_counts"]) for j in range(len(d["types"]))], [t["places"] for t in d["types"]])
+        x = json.loads(json.dumps(d))
+        x["municipios"]["type_counts"][0][0] += 1
+        self.assertTrue(M.problems(x), "a count that no longer adds up is caught")
+
+    def test_the_pins_are_the_counted_places_that_are_drawn(self):
+        pin = json.loads((DATA / "tourism_places.json").read_text(encoding="utf-8"))
+        d = self.doc
+        self.assertEqual(M.pin_problems(pin, d), [])
+        self.assertEqual(pin["places"], d["pr"]["places"] - d["pr"]["withheld"])
+        self.assertEqual(set(pin) - M.PIN_FIELDS, set())
+        places = json.loads((DATA / "places.json").read_text(encoding="utf-8"))
+        drawn = [p for p in M.counted(places) if not p.get("withheld")]
+        self.assertEqual(len(drawn), pin["places"])
+        self.assertEqual(sorted(pin["names"]), sorted(p.get("name") or "" for p in drawn))
+        withheld = {(p["municipality"], p["type"]) for p in M.counted(places) if p.get("withheld")}
+        self.assertTrue(withheld, "the test needs withheld places to mean something")
+        self.assertEqual(M.pins(places, d), pin, "python tourism_supply.py rebuilds the same file")
+
+    def test_the_rules_on_the_pins_catch_what_they_should(self):
+        pin = json.loads((DATA / "tourism_places.json").read_text(encoding="utf-8"))
+        d = self.doc
+
+        def broken(change):
+            x = json.loads(json.dumps(pin))
+            change(x)
+            return M.pin_problems(x, d)
+
+        self.assertTrue(broken(lambda x: x.update(oid=["a"] * x["places"])))   # a field beyond the pins
+        self.assertTrue(broken(lambda x: x["names"].pop()))   # columns of different lengths
+        self.assertTrue(broken(lambda x: x["lat5"].__setitem__(0, 4_000_000)))   # a point outside Puerto Rico
+        self.assertTrue(broken(lambda x: x["signs"].__setitem__(0, 9)))
+        self.assertTrue(broken(lambda x: x["types"].reverse()))   # not the order of the counts
+        i = next(k for k, w in enumerate(d["municipios"]["withheld"]) if w)   # a withheld place drawn as a pin: one pin too many in its municipio
+        j = next(k for k, v in enumerate(d["municipios"]["type_counts"][i]) if v)
+
+        def add(x):
+            for k, v in (("names", "x"), ("type", j), ("municipio", i), ("lat5", 1_820_000), ("lng5", -6_650_000), ("signs", 0)):
+                x[k].append(v)
+            x["places"] += 1
+
+        self.assertTrue(broken(add))
+
     def test_seven_regions_hold_the_78_municipios(self):
         r = self.doc["regions"]
         self.assertEqual(len(r["names"]), 7)
@@ -87,8 +178,8 @@ class ThePublishedFigures(unittest.TestCase):
 
 
 class TheBuild(unittest.TestCase):
-    GEO = {"features": [{"properties": {"GEOID": "72001", "municipality": "Adjuntas", "region": "Porta Cordillera", "POP100": 100}},
-                        {"properties": {"GEOID": "72003", "municipality": "Aguada", "region": "Porta del Sol Norte", "POP100": 300}}]}
+    GEO = {"features": [{"properties": {"GEOID": "72001", "municipality": "Adjuntas", "region": "Porta Cordillera", "POP100": 100, "AREALAND": 172_000_000}},
+                        {"properties": {"GEOID": "72003", "municipality": "Aguada", "region": "Porta del Sol Norte", "POP100": 300, "AREALAND": 80_000_000}}]}
     LODGING = {"snapshot": "2025-12", "read": "2026-12-02", "endorsed": [{"n": "Hotel Uno", "g": "72003", "m": "Aguada", "rooms": 5}, {"n": "Parador Dos", "g": "72003", "m": "Aguada", "rooms": 7}]}
 
     def place(self, muni, cat, typ, conf=0.9, **more):
@@ -96,17 +187,27 @@ class TheBuild(unittest.TestCase):
 
     def test_counts_by_area_category_and_type(self):
         places = [self.place("Adjuntas", "GASTRONOMY", "Restaurants", has_website=True), self.place("Adjuntas", "GASTRONOMY", "Bars", duplicates=2),
-                  self.place("Aguada", "ATTRACTIONS", "Beaches"), self.place("Aguada", "ACCOMMODATIONS", "Vacation Properties", withheld=True),
+                  self.place("Aguada", "ATTRACTIONS", "Beaches", has_phone=True, has_social=True),
+                  self.place("Aguada", "ACCOMMODATIONS", "Vacation Properties", withheld=True, has_website=True, has_phone=True, has_social=True),
                   self.place("Aguada", "ATTRACTIONS", "Places of Worship"), self.place("Aguada", "GASTRONOMY", "Cafes", conf=0.49)]
         d = M.assemble(places, self.GEO, self.LODGING)
         self.assertEqual(d["pr"]["places"], 4)   # the place of worship and the low-confidence listing are left out; the withheld one counts
         self.assertEqual(d["municipios"]["places"], [2, 2])
         self.assertEqual(d["municipios"]["GASTRONOMY"], [2, 0])
-        self.assertEqual((d["pr"]["with_website"], d["pr"]["withheld"], d["pr"]["duplicates"]), (1, 1, 2))
+        self.assertEqual((d["pr"]["with_website"], d["pr"]["withheld"], d["pr"]["duplicates"]), (2, 1, 2))
+        self.assertEqual((d["pr"]["with_phone"], d["pr"]["with_social"]), (2, 2))
+        self.assertEqual([d["pr"][k] for k in M.LEVELS], [1, 1, 1, 1])   # a bar with none, a restaurant with a website, a beach with two, a rental with all three
+        self.assertEqual([d["municipios"][k] for k in M.LEVELS], [[1, 0], [1, 0], [0, 1], [0, 1]])
+        self.assertEqual(M.signs({"has_website": True, "has_social": True}), 2)
         self.assertEqual((d["municipios"]["endorsed"], d["municipios"]["rooms"]), ([0, 2], [0, 12]))
         self.assertEqual(d["regions"]["names"], ["Porta Cordillera", "Porta del Sol Norte"])
         self.assertEqual(d["regions"]["residents"], [100, 300])
         self.assertEqual([(t["type"], t["places"]) for t in d["types"]], [("Beaches", 1), ("Bars", 1), ("Restaurants", 1), ("Vacation Properties", 1)])
+        self.assertEqual(d["types"][0]["presence2"], 1)
+        self.assertEqual((d["municipios"]["km2"], d["pr"]["km2"], d["regions"]["km2"]), ([172.0, 80.0], 252.0, [172.0, 80.0]))
+        self.assertEqual((d["municipios"]["types_n"], d["municipios"]["diversity"]), ([2, 2], [2.0, 2.0]))
+        self.assertEqual(d["municipios"]["top_barrio"], [None, None])   # the made-up places carry no barrio
+        self.assertEqual([sum(r) for r in d["municipios"]["type_counts"]], d["municipios"]["places"])
         self.assertFalse(any(n in json.dumps(d) for n in ("Hotel Uno", "Parador Dos")))   # the lodging's names do not travel
         self.assertEqual(d["as_of"], "2026-09-01")
 
