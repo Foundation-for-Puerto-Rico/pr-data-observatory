@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 to 3)
+# Tourism supply (decision 131, steps 1 to 3, with the map of the places)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -43,9 +43,20 @@ Three measures that say what the offer of a municipio is like, beside how much t
 - **Variety.** `types_n` is the number of types present. `diversity` is the effective number of types: the exponential of the Shannon entropy of the shares of the types (a Hill number of order 1; Jost 2006). One type alone gives 1; all types in equal shares give the number of types. Puerto Rico's 26 types are as varied as 8.3, because restaurants, bars and cafes are most of the places.
 - **Concentration** (municipios only). Over the places that have a barrio: `top_barrio`, the barrio with the most places; `top_barrio_share`, its share of them in percent; `barrios_half`, the fewest barrios that together hold half. 325 of the 24,209 counted places have no barrio (a point on the shore outside every barrio outline) and are left out of this measure.
 
-The supply density by hexagon is the map's own view of the places (`index.html#&l=places&pv=hex2`, with hexagons of 2, 10 or 50 km²; `core/hexbin.js`), which counts the places that are drawn. The page links to it and adds no hexagon file: a count of the withheld places by small hexagon would place homes and holiday rentals to within a kilometer or two.
+The supply density by hexagon is a view of the page's own map of section 1 (hexagons of 2 or 10 km²; `core/hexbin.js`), which counts the places that are drawn. No hexagon file is published: a count of the withheld places by small hexagon would place homes and holiday rentals to within a kilometer or two.
 
 `tourism_supply.py --check` also fails when the effective number of types is not between 1 and the types present, when the busiest barrio's share and the barrios that hold half disagree, or when the land areas do not add up.
+
+## The map of the places and the filters
+
+Section 1 opens with a map of the places, one pin each, in the color of its category. A tourism region, a municipio, the categories and one type can be chosen; the map, the ring of the four categories and the bars of the types follow the choice. The places can also be shown counted in hexagons of 2 or 10 km² (`core/hexbin.js`, the main map's grid), in five classes of about the same size.
+
+- **The counts** come from `type_counts` in `tourism_supply.json`: for each municipio, the places of each type, in the order of `types`. Every figure of the ring and the bars is a sum of those numbers, so it includes the withheld places and always agrees with the rest of the page.
+- **The pins** come from `tourism_places.json`: the counted places that the map may draw (23,467 of the 24,209), as columns: the name as listed, the type, the municipio, the point to five decimals, and the signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added). Everything in it is already in `places.json`; it is the part the page needs, about a seventh of the weight. It holds no withheld place, no Overture id and no contact detail.
+- **What is counted and not drawn.** Under the map the page writes the places of the choice and, when some have no pin, how many: the private homes, holiday rentals of an entire home, and care and shelter services (`places_privacy.py`). The hexagons count the pins only, and their legend says "places drawn".
+- **Loading.** Leaflet, its marker clusters, `js/tourism_supply_map.js`, the base map and `tourism_places.json` load after the page has drawn its figures (the route's `deferred` and `later` lists in `dictionary_src/routes.json`), so the first load stays light. The filters work from the first moment, on the counts.
+
+`tourism_supply.py --check` also fails when the types of a municipio do not add up to its places and categories, when a pin is not a counted place of its municipio and type, or when the places of a municipio with no pin are not its withheld places.
 
 ## What is published
 

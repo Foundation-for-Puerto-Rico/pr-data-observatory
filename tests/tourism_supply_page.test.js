@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'tourism_supply_page.js'));
-const { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, perKm2, per1000, withDensity, CATS, CAT_LABEL, SIGNS, LEVELS, SHAPES } = globalThis.TourismSupplyPage;
+const { quintiles, classOf, share, rows, arcs, ringPath, projectGeo, presenceByCategory, perKm2, per1000, withDensity, tallyCube, pickPins, CATS, CAT_LABEL, SIGNS, LEVELS, SHAPES } = globalThis.TourismSupplyPage;
 const file = path.join(__dirname, '..', 'site', 'data', 'tourism_supply.json');
 
 test('classes of about the same size; equal cuts are one cut', () => {
@@ -111,4 +111,52 @@ test('the published file carries what the four measures of section 6 need', () =
   const P = withDensity(d.pr);
   assert.ok(Math.abs(P.per_km2 - d.pr.places / d.pr.km2) < 1e-9);
   assert.ok(rows(d.regions, ['name', 1]).map(withDensity).every(r => r.per_km2 > 0 && r.diversity >= 1));
+});
+
+test('the filters count from the places of each type in each municipio', () => {
+  const D = { types: [{ category: 'GASTRONOMY', type: 'Bars' }, { category: 'GASTRONOMY', type: 'Cafes' }, { category: 'ATTRACTIONS', type: 'Parks' }],
+    municipios: { ids: ['72001', '72003', '72005'], region: ['East', 'East', 'West'], type_counts: [[5, 1, 2], [0, 3, 4], [7, 0, 0]] } };
+  const all = tallyCube(D, { cats: CATS, type: '', region: '', muni: '' });
+  assert.deepStrictEqual([all.places, all.cats.GASTRONOMY, all.cats.ATTRACTIONS, all.types], [22, 16, 6, [12, 4, 6]]);
+  assert.strictEqual(tallyCube(D, { cats: CATS, type: '', region: 'East', muni: '' }).places, 15);
+  assert.strictEqual(tallyCube(D, { cats: CATS, type: '', region: '', muni: '72005' }).places, 7);
+  assert.deepStrictEqual(tallyCube(D, { cats: ['ATTRACTIONS'], type: '', region: 'East', muni: '' }).types, [0, 0, 6]);
+  assert.strictEqual(tallyCube(D, { cats: CATS, type: 'Cafes', region: '', muni: '72003' }).places, 3);
+  assert.strictEqual(tallyCube(D, { cats: [], type: '', region: '', muni: '' }).places, 0, 'no category ticked: nothing');
+  assert.strictEqual(tallyCube(D, { cats: CATS, type: '', region: 'West', muni: '72001' }).places, 0, 'a municipio outside the region: nothing');
+});
+
+test('the pins that pass a filter are the rows of the same municipio, region, category and type', () => {
+  const P = { places: 5, types: ['Bars', 'Cafes', 'Parks'], categories: ['GASTRONOMY', 'GASTRONOMY', 'ATTRACTIONS'], municipios: ['72001', '72003', '72005'],
+    municipio: [0, 0, 1, 2, 2], type: [0, 2, 1, 0, 2] }, regions = ['East', 'East', 'West'];
+  assert.deepStrictEqual(pickPins(P, regions, { cats: CATS, type: '', region: '', muni: '' }), [0, 1, 2, 3, 4]);
+  assert.deepStrictEqual(pickPins(P, regions, { cats: CATS, type: '', region: 'East', muni: '' }), [0, 1, 2]);
+  assert.deepStrictEqual(pickPins(P, regions, { cats: ['ATTRACTIONS'], type: '', region: '', muni: '' }), [1, 4]);
+  assert.deepStrictEqual(pickPins(P, regions, { cats: CATS, type: 'Bars', region: '', muni: '72005' }), [3]);
+  assert.deepStrictEqual(pickPins(P, regions, { cats: [], type: '', region: '', muni: '' }), []);
+});
+
+test('on the published files, the pins of every filter are the counted places less the withheld ones', () => {
+  const d = JSON.parse(fs.readFileSync(file, 'utf8')), P = JSON.parse(fs.readFileSync(path.join(path.dirname(file), 'tourism_places.json'), 'utf8'));
+  const none = { cats: CATS, type: '', region: '', muni: '' };
+  assert.strictEqual(tallyCube(d, none).places, d.pr.places);
+  assert.strictEqual(pickPins(P, d.municipios.region, none).length, d.pr.places - d.pr.withheld);
+  d.municipios.ids.forEach((id, i) => {
+    const f = { ...none, muni: id };
+    assert.strictEqual(tallyCube(d, f).places, d.municipios.places[i]);
+    assert.strictEqual(tallyCube(d, f).places - pickPins(P, d.municipios.region, f).length, d.municipios.withheld[i], d.municipios.names[i]);
+  });
+  d.regions.names.forEach((g, i) => assert.strictEqual(tallyCube(d, { ...none, region: g }).places, d.regions.places[i]));
+  CATS.forEach(c => assert.strictEqual(tallyCube(d, { ...none, cats: [c] }).places, d.pr[c]));
+  d.types.forEach(t => assert.ok(pickPins(P, d.municipios.region, { ...none, type: t.type }).length <= t.places));
+});
+
+test('the map script reads the signs of a pin and the area of a filter', () => {
+  const Map = require(path.join(__dirname, '..', 'site', 'js', 'tourism_supply_map.js'));
+  assert.deepStrictEqual(Map.signsOf(0), []);
+  assert.deepStrictEqual(Map.signsOf(5), ['With a website', 'With a social account']);
+  assert.deepStrictEqual(Map.signsOf(7).length, 3);
+  assert.strictEqual(Map.inArea({ GEOID: '72001', region: 'East' }, { muni: '', region: '' }), false);
+  assert.strictEqual(Map.inArea({ GEOID: '72001', region: 'East' }, { muni: '', region: 'East' }), true);
+  assert.strictEqual(Map.inArea({ GEOID: '72001', region: 'East' }, { muni: '72003', region: 'East' }), false);
 });

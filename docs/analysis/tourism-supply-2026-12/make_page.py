@@ -7,7 +7,7 @@ The inventory of tourism places of Puerto Rico from Overture Maps, counted by ca
 endorsed lodging beside it. HANDOFF decision 131, step 1: the dashboard of FPR's VIEWPR application carried over to open data (no figure from Google).
 It follows the pattern of the page "Birds of Puerto Rico" (docs/analysis/birds-2026-12/make_page.py): every string is written once, as an
 (English, Spanish) pair, and every figure in the static text is read from the data file; the charts' figures are the script's
-(js/tourism_supply_page.js). No name, point or contact detail of a place is shown. Prepared with Claude (AI) for FPR, 2026-12-10.
+(js/tourism_supply_page.js). The map of section 1 draws the places the main map draws (js/tourism_supply_map.js); no withheld place and no contact detail is shown. Prepared with Claude (AI) for FPR, 2026-12-10.
 """
 import html
 import json
@@ -43,11 +43,19 @@ JS = [   # the strings of site/js/tourism_supply_page.js
     ("The data could not be loaded ({error}). Check your connection and reload.", "No se pudieron cargar los datos ({error}). Verifique su conexión y vuelva a cargar la página."),
     ("Attractions", "Atracciones"), ("Gastronomy", "Gastronomía"), ("Accommodations", "Alojamientos"), ("Visitor Services", "Servicios para visitantes"),
     ("All tourism places", "Todos los lugares turísticos"), ("tourism places", "lugares turísticos"),
-    ("The {n} tourism places of Puerto Rico by category", "Los {n} lugares turísticos de Puerto Rico por categoría"),
+    ("The {n} tourism places of {area} by category", "Los {n} lugares turísticos de {area} por categoría"),
+    ("All regions", "Todas las regiones"), ("All municipios", "Todos los municipios"), ("All types", "Todos los tipos"), ("Show as", "Mostrar como"),
+    ("Pins", "Marcadores"), ("Hexagons of 2 km²", "Hexágonos de 2 km²"), ("Hexagons of 10 km²", "Hexágonos de 10 km²"), ("Reset filters", "Restablecer filtros"),
+    ("Tourism places in {area}: {n}.", "Lugares turísticos en {area}: {n}."),
+    ("Counted and not drawn (private homes, holiday rentals of an entire home, or care and shelter services): {w}.",
+     "Contados y no dibujados (hogares privados, alquileres vacacionales de un hogar completo, o servicios de cuidado y albergue): {w}."),
+    ("No place passes this choice.", "Ningún lugar cumple con esta selección."),
+    ("(unnamed)", "(sin nombre)"),
+    ("Places © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>", "Lugares © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>"),
+    ("{n} places drawn in this hexagon", "{n} lugares dibujados en este hexágono"),
+    ("Places drawn in each hexagon of {a} km²", "Lugares dibujados en cada hexágono de {a} km²"),
     ("{what}: {n} places, {p}% of all", "{what}: {n} lugares, {p} % del total"),
     ("Category", "Categoría"), ("Places", "Lugares"), ("Share", "Proporción"),
-    ("All four categories", "Las cuatro categorías"),
-    ("Tourism places by type, all four categories", "Lugares turísticos por tipo, las cuatro categorías"),
     ("Tourism places by type: {what}", "Lugares turísticos por tipo: {what}"),
     ("{type} ({what}): {n} places", "{type} ({what}): {n} lugares"),
     ("Shade by", "Colorear por"),
@@ -128,7 +136,7 @@ def build():
     n_types = len(D["types"])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 101   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 102   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -150,7 +158,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/tourism_supply.css?v=2">
+<link rel="stylesheet" href="css/tourism_supply.css?v=3">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
@@ -183,15 +191,20 @@ def build():
   <section class="hero" id="now">
     <div class="eyebrow">{t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")}</div>
     <h1>{t("Tourism supply: what a visitor can find in Puerto Rico", "Oferta turística: lo que un visitante puede encontrar en Puerto Rico")}</h1>
-    <p class="lede">{t(f"Overture Maps lists {num(P['places'])} tourism places in Puerto Rico, in all 78 municipios: {num(P['GASTRONOMY'])} places to eat and drink ({pct(P['GASTRONOMY'])}%), {num(P['ATTRACTIONS'])} attractions, {num(P['ACCOMMODATIONS'])} accommodations and {num(P['VISITOR_SERVICES'])} visitor services. {M['names'][top]} has the most ({num(M['places'][top])}) and {M['names'][low]} the fewest ({num(M['places'][low])}).", f"Overture Maps tiene {num(P['places'])} lugares turísticos en Puerto Rico, en los 78 municipios: {num(P['GASTRONOMY'])} lugares para comer y beber ({pct(P['GASTRONOMY'])} %), {num(P['ATTRACTIONS'])} atracciones, {num(P['ACCOMMODATIONS'])} alojamientos y {num(P['VISITOR_SERVICES'])} servicios para visitantes. {M['names'][top]} tiene el mayor número ({num(M['places'][top])}) y {M['names'][low]} el menor ({num(M['places'][low])}).")}</p>
-    <div class="note caution"><b>{t("Listings, not a census of businesses.", "Listados, no un censo de negocios.")}</b> {t("A place is here because someone listed it in a map service that feeds Overture Maps. A business that nobody listed is missing, and a listing can outlive a business that closed. Municipios where fewer people use those services are undercounted.", "Un lugar aparece aquí porque alguien lo listó en un servicio de mapas que alimenta a Overture Maps. Un negocio que nadie listó no aparece, y un listado puede durar más que un negocio que cerró. Los municipios donde menos personas usan esos servicios quedan subcontados.")}</div>
   </section>
 
   <section class="block" id="what">
     <h2><span class="ms-icon" aria-hidden="true">donut_small</span>{t("1 · What there is", "1 · Qué hay")}</h2>
-    <p class="pm-p">{t(f"Every tourism place belongs to one of four categories and one of {n_types} types. The ring shows the four categories as parts of the whole; the bars show the types, from the most to the fewest places.", f"Cada lugar turístico pertenece a una de cuatro categorías y a uno de {n_types} tipos. El anillo muestra las cuatro categorías como partes del total; las barras muestran los tipos, del que más lugares tiene al que menos.")}</p>
-    <div class="card" id="tsRing" data-t="skip"></div>
-    <div class="pm-controls"><label>{t("Show the types of", "Mostrar los tipos de")} <select id="tsTypeBy"></select></label></div>
+    <div class="pm-controls ts-filters" id="tsFilters" data-t="skip"></div>
+    <div class="ts-explore">
+      <div class="card ts-pinmap" role="region" aria-label="{t("Map of the tourism places", "Mapa de los lugares turísticos")}"><div id="tsPins" data-t="skip"></div></div>
+      <div class="card" id="tsRing" data-t="skip"></div>
+    </div>
+    <p class="hc-key hd-legend" id="tsPinLegend" data-t="skip"></p>
+    <p class="pm-p" id="tsFRead" data-t="skip" aria-live="polite"></p>
+    <p class="pm-p">{t(f"Each pin is a tourism place, in the color of its category. Every place belongs to one of four categories and one of {n_types} types. Choose a tourism region, a municipio, the categories or one type: the map, the ring and the bars follow the choice.", f"Cada marcador es un lugar turístico, con el color de su categoría. Cada lugar pertenece a una de cuatro categorías y a uno de {n_types} tipos. Elija una región turística, un municipio, las categorías o un tipo: el mapa, el anillo y las barras siguen la selección.")}</p>
+    <p class="lede">{t(f"Overture Maps lists {num(P['places'])} tourism places in Puerto Rico, in all 78 municipios: {num(P['GASTRONOMY'])} places to eat and drink ({pct(P['GASTRONOMY'])}%), {num(P['ATTRACTIONS'])} attractions, {num(P['ACCOMMODATIONS'])} accommodations and {num(P['VISITOR_SERVICES'])} visitor services. {M['names'][top]} has the most ({num(M['places'][top])}) and {M['names'][low]} the fewest ({num(M['places'][low])}).", f"Overture Maps tiene {num(P['places'])} lugares turísticos en Puerto Rico, en los 78 municipios: {num(P['GASTRONOMY'])} lugares para comer y beber ({pct(P['GASTRONOMY'])} %), {num(P['ATTRACTIONS'])} atracciones, {num(P['ACCOMMODATIONS'])} alojamientos y {num(P['VISITOR_SERVICES'])} servicios para visitantes. {M['names'][top]} tiene el mayor número ({num(M['places'][top])}) y {M['names'][low]} el menor ({num(M['places'][low])}).")}</p>
+    <div class="note caution"><b>{t("Listings, not a census of businesses.", "Listados, no un censo de negocios.")}</b> {t("A place is here because someone listed it in a map service that feeds Overture Maps. A business that nobody listed is missing, and a listing can outlive a business that closed. Municipios where fewer people use those services are undercounted.", "Un lugar aparece aquí porque alguien lo listó en un servicio de mapas que alimenta a Overture Maps. Un negocio que nadie listó no aparece, y un listado puede durar más que un negocio que cerró. Los municipios donde menos personas usan esos servicios quedan subcontados.")}</div>
     <div class="card pm-chart" id="tsTypes" data-t="skip"></div>
   </section>
 
@@ -245,7 +258,7 @@ def build():
     <div class="card pm-map hd-map" id="tsSMap" data-t="skip"></div>
     <p class="hc-key hd-legend" id="tsSLegend" data-t="skip"></p>
     <p class="pm-p" id="tsSRead" data-t="skip" aria-live="polite"></p>
-    <p class="pm-p"><a href="index.html#&l=places&pv=hex2">{t("See the places counted in hexagons of 2 km² on the map", "Ver los lugares contados en hexágonos de 2 km² en el mapa")}</a></p>
+    <p class="pm-p"><a href="#what">{t("See the places counted in hexagons on the map of this page", "Ver los lugares contados en hexágonos en el mapa de esta página")}</a></p>
     <h3 class="hc-h3">{t("The municipios", "Los municipios")}</h3>
     <div class="card pm-tablebox" id="tsShapeTable" data-t="skip"></div>
     <h3 class="hc-h3">{t("The tourism regions", "Las regiones turísticas")}</h3>
@@ -277,7 +290,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=3"></script>
+<script src="js/tourism_supply_page.js?v=4"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

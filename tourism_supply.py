@@ -2,7 +2,7 @@
 Tourism Company's endorsed lodging beside it. HANDOFF decision 131, step 1; docs/tourism-supply.md. The data of the Knowledge Area page
 tourism-supply.html. The page carries over the dashboard of FPR's VIEWPR application on open data: no figure comes from Google.
 
-    python tourism_supply.py           # build site/data/tourism_supply.json from the published files (no network)
+    python tourism_supply.py           # build site/data/tourism_supply.json and site/data/tourism_places.json from the published files (no network)
     python tourism_supply.py --check   # the rules on the published file, then rebuild and exit 1 when the published file is not what the rebuild gives
                                        # (no network, nothing written; the tests run it)
 
@@ -16,8 +16,13 @@ What is published (tourism_supply.json): counts only.
   places that are counted and never drawn; the endorsed lodging and its rooms. The land area, the types present, the effective number of types and, for a municipio, the busiest
   barrio with its share of the places and the fewest barrios that hold half of them (step 3). For Puerto Rico: the places and the digital presence of each of the types, and the duplicate
   listings folded into another record.
+  For each municipio, the places of each type (type_counts, in the order of "types"): what the page's filters count from.
+What is published (tourism_places.json): the pins of the page's map. One row for each counted place that the map may draw (never a withheld place):
+  its name as listed, its type, its municipio, its point to five decimals, and whether its listing had a website, a telephone or a social account
+  (yes or no, never the address or the number). Every one of these is already in places.json; this file is the part of it the page needs.
 The basis is the observatory's one basis (build.py): Overture's confidence of 0.50 or more, places of worship left out, withheld places counted.
-The rule (places_privacy.py, owner rule of 2026-10-18): this file carries no name of a place, no point, no Overture id and no contact detail.
+The rule (places_privacy.py, owner rule of 2026-10-18): tourism_supply.json carries no name of a place, no point, no Overture id and no contact detail;
+tourism_places.json carries no withheld place, no Overture id and no contact detail.
 """
 
 import argparse
@@ -31,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
 OUT = DATA / "tourism_supply.json"
+OUT_PINS = DATA / "tourism_places.json"
+PIN_COLUMNS = ["names", "type", "municipio", "lat5", "lng5", "signs"]   # one value for each drawn place
 MIN_CONFIDENCE = 0.5
 WORSHIP = "Places of Worship"
 CATEGORIES = ["ATTRACTIONS", "GASTRONOMY", "ACCOMMODATIONS", "VISITOR_SERVICES"]
@@ -140,16 +147,18 @@ def assemble(places, geo, lodging):
     of_type = {}
     for p in core:
         of_type.setdefault((p["category"], p["type"]), []).append(p)
+    order = sorted(types.items(), key=lambda kv: (CATEGORIES.index(kv[0][0]), -kv[1], kv[0][1]))
+    cube = [Counter((p["category"], p["type"]) for p in by_m[n]) for n in names]
     return {
         "as_of": max((p.get("updated") or "") for p in places), "basis": {"min_confidence": MIN_CONFIDENCE, "left_out": [WORSHIP]},
         "lodging_snapshot": lodging.get("snapshot"),
         "categories": CATEGORIES,
         "pr": {**tally(core, lodging["endorsed"]), "duplicates": sum(int(p.get("duplicates") or 0) for p in core),
                "residents": sum(f["properties"]["POP100"] for f in feats), "km2": round(sum(f["properties"]["AREALAND"] for f in feats) / 1e6, 1), **variety(core)},
-        "types": [{"category": c, "type": t, "places": n, **presence(of_type[(c, t)])} for (c, t), n in sorted(types.items(), key=lambda kv: (CATEGORIES.index(kv[0][0]), -kv[1], kv[0][1]))],
+        "types": [{"category": c, "type": t, "places": n, **presence(of_type[(c, t)])} for (c, t), n in order],
         "municipios": {"ids": [f["properties"]["GEOID"] for f in feats], "names": names, "region": [f["properties"]["region"] for f in feats],
                        "residents": [f["properties"]["POP100"] for f in feats], "km2": km2, **{k: [r[k] for r in rows] for k in COLUMNS},
-                       **{k: [r[k] for r in shape] for k in (*SHAPE, *SPREAD)}},
+                       **{k: [r[k] for r in shape] for k in (*SHAPE, *SPREAD)}, "type_counts": [[c[k] for k, _ in order] for c in cube]},
         "regions": {"names": regions, "municipios": [r["municipios"] for r in reg_rows], "residents": [r["residents"] for r in reg_rows],
                     "km2": [r["km2"] for r in reg_rows], **{k: [r[k] for r in reg_rows] for k in (*COLUMNS, *SHAPE)}},
         "sources": SOURCES,
@@ -159,7 +168,7 @@ def assemble(places, geo, lodging):
 # --- the rules on the published file --------------------------------------------------------------------------------------------------------------------
 FORBIDDEN_KEYS = {"name", "oid", "id", "lat", "lng", "lon", "latitude", "longitude", "coordinates", "geometry", "address", "website_url", "url", "phone",
                   "telephone", "email", "social", "socials", "nearest_stop", "n"}
-AREA_FIELDS = {"municipios": {"ids", "names", "region", "residents", "km2", *COLUMNS, *SHAPE, *SPREAD},
+AREA_FIELDS = {"municipios": {"ids", "names", "region", "residents", "km2", *COLUMNS, *SHAPE, *SPREAD, "type_counts"},
                "regions": {"names", "municipios", "residents", "km2", *COLUMNS, *SHAPE}}
 
 
@@ -210,11 +219,69 @@ def problems(doc):
     for k in (*SIGNS, *LEVELS):
         if P and sum(t.get(k, 0) for t in doc.get("types", [])) != P.get(k):
             bad.append(f"types: {k} does not add up to Puerto Rico")
+    cube, T = M.get("type_counts", []), doc.get("types", [])
+    if len(cube) != len(M.get("names", [])) or any(len(r) != len(T) or any(not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in r) for r in cube):
+        bad.append("type_counts: not one whole number for each type in each municipio")
+    else:
+        for i, n in enumerate(M.get("names", [])):
+            if sum(cube[i]) != M["places"][i] or any(sum(v for v, t in zip(cube[i], T) if t["category"] == c) != M[c][i] for c in doc.get("categories", [])):
+                bad.append(f"{n}: the types do not add up to its places or to its categories")
+        for j, t in enumerate(T):
+            if sum(r[j] for r in cube) != t["places"]:
+                bad.append(f"{t['type']}: the municipios do not add up to the places of the type")
     for i, n in enumerate(M.get("names", [])):
         if any(M[k][i] > M["places"][i] for k in (*SIGNS, "withheld")):
             bad.append(f"{n}: more places with a sign of digital presence or withheld than places")
         if sum(M[k][i] for k in LEVELS) != M["places"][i] or sum(j * M[k][i] for j, k in enumerate(LEVELS)) != sum(M[k][i] for k in SIGNS):
             bad.append(f"{n}: the presence levels do not agree with the places or with the three signs")
+    return bad
+
+
+def pins(places, doc):
+    """The file of the page's pin map: the counted places that are drawn, as columns. A row is sorted by municipio, type, name and point, so the same
+    places always give the same file. signs adds 1 for a website, 2 for a telephone and 4 for a social account."""
+    ti = {(t["category"], t["type"]): i for i, t in enumerate(doc["types"])}
+    mi = {n: i for i, n in enumerate(doc["municipios"]["names"])}
+    rows = sorted((mi[p["municipality"]], ti[(p["category"], p["type"])], p.get("name") or "", round(p["lat"] * 1e5), round(p["lng"] * 1e5),
+                   bool(p.get("has_website")) + 2 * bool(p.get("has_phone")) + 4 * bool(p.get("has_social"))) for p in counted(places) if not p.get("withheld"))
+    return {"as_of": doc["as_of"], "basis": doc["basis"], "types": [t["type"] for t in doc["types"]], "categories": [t["category"] for t in doc["types"]],
+            "municipios": doc["municipios"]["ids"], "places": len(rows),
+            "names": [r[2] for r in rows], "type": [r[1] for r in rows], "municipio": [r[0] for r in rows], "lat5": [r[3] for r in rows], "lng5": [r[4] for r in rows],
+            "signs": [r[5] for r in rows], "sources": {k: SOURCES[k] for k in ("overture", "census_tiger")}}
+
+
+PIN_FIELDS = {"as_of", "basis", "types", "categories", "municipios", "places", *PIN_COLUMNS, "sources"}
+
+
+def pin_problems(pin, doc):
+    """What breaks the rule or the arithmetic in the file of the pins, read beside the counts (tourism_supply.json): a list of sentences."""
+    bad = []
+    if set(pin) - PIN_FIELDS:
+        bad.append(f"tourism_places: fields {sorted(set(pin) - PIN_FIELDS)} beyond the pins")
+    n = pin.get("places")
+    if any(len(pin.get(k, [])) != n for k in PIN_COLUMNS):
+        bad.append("tourism_places: the columns do not all have one value for each place")
+        return bad
+    T, M = doc.get("types", []), doc.get("municipios", {})
+    if pin.get("types") != [t["type"] for t in T] or pin.get("categories") != [t["category"] for t in T] or pin.get("municipios") != M.get("ids"):
+        bad.append("tourism_places: the types or the municipios are not those of tourism_supply.json, in its order")
+        return bad
+    if any(not isinstance(v, str) for v in pin["names"]) or any(not isinstance(v, int) or isinstance(v, bool) for k in PIN_COLUMNS[1:] for v in pin[k]):
+        bad.append("tourism_places: a name that is not text or a value that is not a whole number")
+        return bad
+    if any(not 0 <= v < 8 for v in pin["signs"]) or any(not 0 <= v < len(T) for v in pin["type"]) or any(not 0 <= v < len(M.get("ids", [])) for v in pin["municipio"]):
+        bad.append("tourism_places: a type, a municipio or a sign outside its range")
+        return bad
+    if any(not (17.6e5 < y < 18.7e5 and -68.2e5 < x < -65.1e5) for y, x in zip(pin["lat5"], pin["lng5"])):
+        bad.append("tourism_places: a point outside Puerto Rico")
+    drawn = Counter(zip(pin["municipio"], pin["type"]))
+    cube = M.get("type_counts", [])
+    over = [(M["names"][i], T[j]["type"]) for (i, j), v in drawn.items() if v > cube[i][j]]
+    if over:
+        bad.append(f"tourism_places: more pins than counted places in {over[:3]}")
+    for i, name in enumerate(M.get("names", [])):   # what is counted and not drawn is exactly the withheld places of the municipio
+        if M["places"][i] - sum(v for (m, _), v in drawn.items() if m == i) != M["withheld"][i]:
+            bad.append(f"{name}: the places with no pin are not its withheld places")
     return bad
 
 
@@ -228,7 +295,8 @@ def read_inputs():
 
 
 def build(check=False):
-    doc = assemble(*read_inputs())
+    places, geo, lodging = read_inputs()
+    doc = assemble(places, geo, lodging)
     if check:
         if not OUT.exists():
             log("tourism_supply: site/data/tourism_supply.json is missing")
@@ -239,7 +307,16 @@ def build(check=False):
             log("  RULE: " + b)
         same = {**pub, "built": None} == {**json.loads(dump(doc)), "built": None}
         log(f"  tourism_supply.json: {'matches' if same else 'DIFFERS from a rebuild'}")
-        return 1 if bad or not same else 0
+        if not OUT_PINS.exists():
+            log("tourism_supply: site/data/tourism_places.json is missing")
+            return 1
+        pub_pins = json.loads(OUT_PINS.read_text(encoding="utf-8"))
+        bad_pins = pin_problems(pub_pins, pub)
+        for b in bad_pins:
+            log("  RULE: " + b)
+        same_pins = pub_pins == json.loads(dump(pins(places, doc)))
+        log(f"  tourism_places.json: {'matches' if same_pins else 'DIFFERS from a rebuild'}")
+        return 1 if bad or bad_pins or not same or not same_pins else 0
     bad = problems(doc)
     if bad:
         raise SystemExit("tourism_supply: the file would break a rule: " + "; ".join(bad))
@@ -249,6 +326,12 @@ def build(check=False):
         if {**old, "built": None} == {**json.loads(dump(doc)), "built": None}:
             built = old.get("built", built)
     OUT.write_text(dump({"built": built, **doc}), encoding="utf-8", newline="\n")
+    pin = pins(places, doc)
+    bad = pin_problems(pin, doc)
+    if bad:
+        raise SystemExit("tourism_supply: the file of the pins would break a rule: " + "; ".join(bad))
+    OUT_PINS.write_text(dump(pin), encoding="utf-8", newline="\n")
+    log(f"wrote {OUT_PINS.name} ({OUT_PINS.stat().st_size / 1024:.0f} KB): {pin['places']:,} places drawn as pins")
     p = doc["pr"]
     log(f"wrote {OUT.name} ({OUT.stat().st_size / 1024:.1f} KB): {p['places']:,} places ({', '.join(f'{c.lower()} {p[c]:,}' for c in CATEGORIES)}), "
         f"{len(doc['types'])} types, {p['withheld']:,} counted and not drawn, {p['duplicates']:,} duplicates folded, {p['endorsed']} endorsed lodging with {p['rooms']:,} rooms")

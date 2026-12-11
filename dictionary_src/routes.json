@@ -3,6 +3,8 @@
   "tiles_at_mb": 5,
   "external": {
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js": 36851,
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css": 2622,
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css": 180,
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js": 7801,
     "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js": 60109,
     "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js": 175241,
@@ -37,7 +39,7 @@
     "moneycycle": {"page": "money-cycle.html", "first": [], "later": ["glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 36, "data_kb": 10}},
     "healthconditions": {"page": "health-conditions.html", "deferred": ["js/health_deaths.js", "js/health_causes.js", "js/health_cancer.js"], "deferred_kb": 12, "first": ["health_conditions.json"], "later": ["heart_stroke_series.json", "deaths_cause_series.json", "cancer_types.json", "municipios.geojson", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 48, "data_kb": 20}},
     "airtravel": {"page": "air-travel.html", "first": ["air_travel.json"], "later": ["air_routes.json", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 35, "data_kb": 35}},
-    "tourismsupply": {"page": "tourism-supply.html", "first": ["tourism_supply.json"], "later": ["municipios.geojson", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 37, "data_kb": 10}},
+    "tourismsupply": {"page": "tourism-supply.html", "deferred": ["https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js", "js/tourism_supply_map.js", "js/core/hexbin.js", "js/core/basemap.js", "vendor/maplibre-gl-leaflet/0.1.4/leaflet-maplibre-gl.js", "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js", "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css"], "first": ["tourism_supply.json"], "later": ["municipios.geojson", "tourism_places.json", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 40, "data_kb": 12}, "deferred_kb": 260},
     "birds": {"page": "birds.html", "first": ["birds.json"], "later": ["municipios.geojson", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 36, "data_kb": 10}},
     "substanceuse": {"page": "substance-use.html", "deferred": ["js/health_deaths.js", "js/substance_deaths.js", "js/opioid_prescribing.js", "js/treatment_places.js"], "deferred_kb": 18, "first": ["substance_use.json"], "later": ["substance_deaths_series.json", "opioid_prescribing_series.json", "community_series.json", "municipios.geojson", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 38, "data_kb": 25}},
     "ssi": {"page": "ssi.html", "first": ["ssi_gap.json"], "later": ["municipios.geojson", "glossary_forms_es.json"], "on_use": ["glossary_defs_es.json"], "budget": {"script_kb": 40, "data_kb": 25}},

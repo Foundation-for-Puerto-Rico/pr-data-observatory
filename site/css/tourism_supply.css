@@ -22,3 +22,34 @@
 #tsLevels { padding:12px 14px; }
 #tsSigns th i, #tsTypePresence th i, #tsLevels .hc-key i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
 @media (max-width: 640px) { .ts-bar { width:36px; } }
+/* Section 1: the filters, and the pin map beside the ring (js/tourism_supply_map.js). The ring's table is the key of the pins' colours. */
+.ts-filters { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:flex-end; }
+.ts-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.ts-chip { display:inline-flex; align-items:center; gap:2px; padding:5px 11px; border-radius:999px; border:1px solid var(--color-border, color-mix(in srgb, var(--color-text) 25%, transparent)); background:transparent; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+.ts-chip i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; }
+.ts-chip b { margin-left:5px; font-variant-numeric:tabular-nums; }
+.ts-chip[aria-pressed="false"] { opacity:.55; text-decoration:line-through; }
+.ts-chip[aria-pressed="false"] i { background:transparent; outline:1.5px solid currentColor; outline-offset:-1.5px; }
+.ts-explore { display:grid; grid-template-columns:minmax(0, 2fr) minmax(250px, 1fr); gap:14px; align-items:start; }
+.ts-explore .ts-ring { grid-template-columns:1fr; }
+.ts-explore .ts-ring svg { max-width:230px; margin:0 auto; }
+.ts-pinmap { padding:0; overflow:hidden; }
+#tsPins { height:540px; background:color-mix(in srgb, var(--color-text) 6%, var(--color-surface)); }
+#tsPins > p { padding:14px; }
+@media (max-width: 900px) { .ts-explore { grid-template-columns:1fr; } #tsPins { height:420px; } }
+.ts-pin-wrap { background:none; border:0; }
+.ts-pin { display:block; width:16px; height:16px; box-sizing:border-box; border-radius:50%; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.5); }
+.ts-pop h4 { margin:0 0 4px; font-size:14px; }
+.ts-pop p { margin:2px 0; font-size:12.5px; }
+.ts-pop .ts-pin { display:inline-block; width:11px; height:11px; border-width:1px; box-shadow:none; vertical-align:-1px; }
+.ts-out { stroke:#6b7785; stroke-width:.7; stroke-opacity:.8; fill:none; }
+.ts-out.on { stroke:var(--color-primary-strong); stroke-width:2.6; stroke-opacity:1; }
+.ts-hex { stroke:#fff; stroke-opacity:.6; }
+@media (max-width: 640px) { .ts-filters label { flex:1 1 44%; min-width:0; } .ts-filters select { width:100%; max-width:100%; } }
+/* On a phone the map comes first, then the filters, then the ring (the order on the screen only: the filters stay first for a keyboard and a screen reader). */
+@media (max-width: 640px) {
+  #what { display:flex; flex-direction:column; } #what > * { order:6; } #what > h2 { order:0; }
+  #what .ts-explore { display:contents; } #what .ts-pinmap { order:1; margin-bottom:10px; } #what #tsRing { order:5; margin-bottom:10px; }
+  #what #tsFilters { order:2; } #what #tsPinLegend { order:3; } #what #tsFRead { order:4; }
+  #tsPins { height:380px; }
+}
