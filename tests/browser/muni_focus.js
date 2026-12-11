@@ -132,8 +132,9 @@ async function compareCase() {
   check(await p.eval(`[...document.querySelectorAll('#cmpMaps .cmp-map .cmp-n')].map(e => e.textContent).join() === [...document.querySelectorAll('#cmpTable thead .cmp-n')].map(e => e.textContent).join()`), 'the number on each map is the number of its column');
   await shot(p, 'compare_four_en');
   // one indicator for one period; Arecibo's Plan Vital of 2022
-  await p.eval(`(() => { const i = document.querySelector('#cmpAdd'); i.value = 'People in Plan Vital'; i.dispatchEvent(new Event('change')); })()`); await sleep(500);
-  check(await p.eval(`CMP.s.rows.some(r => r.key === 'vital_enrolled')`), 'Add indicator adds People in Plan Vital');
+  await p.eval(`(() => { const i = document.querySelector('#cmpFind'); i.value = 'People in Plan Vital'; i.dispatchEvent(new Event('input')); })()`); await sleep(300);
+  await p.eval(`document.querySelector('#cmpBrowse .ec-ds[data-key="vital_enrolled"] input[data-act="row"]').click()`); await sleep(500);
+  check(await p.eval(`CMP.s.rows.some(r => r.key === 'vital_enrolled')`), 'the data panel adds People in Plan Vital');
   await p.eval(`(() => { const s = document.querySelector('#cmpMapInd'); s.value = 'vital_enrolled'; s.dispatchEvent(new Event('change')); })()`); await sleep(300);
   await p.eval(`(() => { const s = document.querySelector('#cmpYear'); s.value = '2022'; s.dispatchEvent(new Event('change')); })()`); await sleep(700);
   const row = await p.eval(`(() => { const tr = [...document.querySelectorAll('#cmpTable tbody tr')].find(t => /People in Plan Vital/.test(t.querySelector('th').textContent)); const tds = [...tr.querySelectorAll('td')]; return { per: tds[0].textContent.trim(), a: tds[1].textContent.trim(), aMiss: tds[1].classList.contains('miss'), b: tds[2].textContent.trim() }; })()`);

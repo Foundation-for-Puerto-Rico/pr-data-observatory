@@ -39,12 +39,21 @@
   }
 
   /** The datasets that match the search text `q`, grouped, as <details> blocks; the groups in `order` come first. `on(key, mode)` says whether
-      that dataset is on the map as shading ('fill') or symbols ('symbol'): each is a checkbox, so a dataset can be shaded, symbols, both or neither. Returns { html, n }. */
-  function browse(E, q, order, openGroup, on = () => false) {
-    const query = plain(q), groups = {};
-    E.list().forEach(v => { if (query && !plain(`${T(v.label)} ${T(v.group)} ${v.ref} ${v.definition}`).includes(query)) return; (groups[v.group] = groups[v.group] || []).push(v); });
+      that dataset is on the map as shading ('fill') or symbols ('symbol'): each is a checkbox, so a dataset can be shaded, symbols, both or neither. Returns { html, n }.
+      `o` is for a page that lists the same datasets for another use (the comparison of municipalities, js/compare.js): the main map passes none of it.
+        o.filter(v)    false leaves a dataset out (one this page cannot use);
+        o.actions(v)   the controls of one dataset, in place of the Shade and Symbols checkboxes; o.extra(v) is markup after its line;
+        o.state(v)     a class for its line (what the page has done with it);
+        o.open         the groups that are open (a Set of group names), in place of `openGroup`;
+        o.empty        the text when nothing matches. */
+  function actions(v, on) {
+    return `<label class="ec-pick fill" title="${esc(T('Shade the map by this dataset'))}"><input type="checkbox" data-add="fill"${on(v.key, 'fill') ? ' checked' : ''} aria-label="${esc(T('Shade the map by {name}', { name: T(v.label) }))}">${esc(T('Shade'))}</label><label class="ec-pick sym" title="${esc(T('Show as sized symbols'))}"><input type="checkbox" data-add="symbol"${on(v.key, 'symbol') ? ' checked' : ''} aria-label="${esc(T('Show {name} as symbols', { name: T(v.label) }))}">${esc(T('Symbols'))}</label><button type="button" class="icon-btn small" data-act="info" aria-label="${esc(T('Sources and definition of {name}', { name: T(v.label) }))}" title="${esc(T('Sources and definition'))}"><span class="ms-icon" aria-hidden="true">info</span></button>`;
+  }
+  function browse(E, q, order, openGroup, on = () => false, o = {}) {
+    const query = plain(q), groups = {}, isOpen = (g) => !!query || (o.open ? o.open.has(g) : g === openGroup);
+    E.list().forEach(v => { if (o.filter && !o.filter(v)) return; if (query && !plain(`${T(v.label)} ${T(v.group)} ${v.ref} ${v.definition}`).includes(query)) return; (groups[v.group] = groups[v.group] || []).push(v); });
     let n = 0;
-    const html = [...order.filter(g => groups[g]), ...Object.keys(groups).filter(g => !order.includes(g))].map(g => `<details class="ec-grp" ${query || g === openGroup ? 'open' : ''}><summary>${esc(T(g))} <small>${groups[g].length}</small></summary>${groups[g].map(v => { n++; const yrs = v.static ? T('snapshot {year}', { year: v.ys[0] }) : v.ys.length > 1 ? `${v.ys[0]}–${v.ys[v.ys.length - 1]}` : `${v.ys[0]}`; return `<div class="ec-ds" data-key="${esc(v.key)}"><div class="ec-dn"><span>${esc(T(v.label))}</span><small>${esc(yrs)}${v.moe ? ' · ' + esc(T('± margins')) : ''}</small></div><div class="ec-da"><label class="ec-pick fill" title="${esc(T('Shade the map by this dataset'))}"><input type="checkbox" data-add="fill"${on(v.key, 'fill') ? ' checked' : ''} aria-label="${esc(T('Shade the map by {name}', { name: T(v.label) }))}">${esc(T('Shade'))}</label><label class="ec-pick sym" title="${esc(T('Show as sized symbols'))}"><input type="checkbox" data-add="symbol"${on(v.key, 'symbol') ? ' checked' : ''} aria-label="${esc(T('Show {name} as symbols', { name: T(v.label) }))}">${esc(T('Symbols'))}</label><button type="button" class="icon-btn small" data-act="info" aria-label="${esc(T('Sources and definition of {name}', { name: T(v.label) }))}" title="${esc(T('Sources and definition'))}"><span class="ms-icon" aria-hidden="true">info</span></button></div></div>`; }).join('')}</details>`).join('') || `<div class="empty">${esc(T('No dataset matches.'))}</div>`;
+    const html = [...order.filter(g => groups[g]), ...Object.keys(groups).filter(g => !order.includes(g))].map(g => `<details class="ec-grp" data-group="${esc(g)}" ${isOpen(g) ? 'open' : ''}><summary>${esc(T(g))} <small>${groups[g].length}</small></summary>${groups[g].map(v => { n++; const yrs = v.static ? T('snapshot {year}', { year: v.ys[0] }) : v.ys.length > 1 ? `${v.ys[0]}–${v.ys[v.ys.length - 1]}` : `${v.ys[0]}`, st = o.state ? o.state(v) : ''; return `<div class="ec-ds${st ? ' ' + esc(st) : ''}" data-key="${esc(v.key)}"><div class="ec-dn"><span>${esc(T(v.label))}</span><small>${esc(yrs)}${v.moe ? ' · ' + esc(T('± margins')) : ''}</small></div><div class="ec-da">${o.actions ? o.actions(v) : actions(v, on)}</div></div>${o.extra ? o.extra(v) : ''}`; }).join('')}</details>`).join('') || `<div class="empty">${esc(o.empty || T('No dataset matches.'))}</div>`;
     return { html, n };
   }
 

@@ -257,7 +257,7 @@ function setFocus(mode, { fly = true } = {}) {
   S.focus = f ? mode : null;
   if (!f) return drawFocus(null);
   if (rgLink) { rgLink = rfCtl ? rfCtl.set(null) : null; toast(T('The region filter was turned off: the map now shows one municipality.'), 5000); }   // one scope at a time: two covers would contradict each other
-  (window.Core.munifocus ? Promise.resolve() : addJs('js/core/munifocus.js?v=1')).then(() => { if (seq === focusSeq) drawFocus(f, fly); }, () => { S.focus = null; drawFocus(null); });
+  (window.Core.munifocus ? Promise.resolve() : addJs('js/core/munifocus.js?v=2')).then(() => { if (seq === focusSeq) drawFocus(f, fly); }, () => { S.focus = null; drawFocus(null); });
 }
 function drawFocus(f, fly) {
   const bar = $('#focusBar'), el = map.getContainer();
