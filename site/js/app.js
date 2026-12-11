@@ -582,6 +582,7 @@ function writeHash() {
       e: econ || null, ey: econ ? ex.ey || null : null, eb: econ ? ex.eb || null : null,   // a composite or a scenario is kept even with no layer on the map
       ix: ex.ix || null, sc: ex.sc || null,
       sv: ex.sv || null,   // the datasets side by side (decision 132, step 4, sidebyside.js): written while open, taken out when closed
+      sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt or -
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)

@@ -20,6 +20,17 @@ With two datasets or more on the 2D map, "Side by side" shows each one as its ow
 
 A click on a municipio in any small map, or the Place menu, picks it out in every map with a dark outline and gives its value under each map. It is also selected on the map below, so "Back to the map" returns to it.
 
+## Where all conditions hold (decision 132, step 5)
+
+Each map has a **Condition** menu. When at least one map has a condition, one more map, above the others, shades only the municipalities that meet every condition, in one color, and lists them; a name in the list picks it out in every map. It answers "where do all of these hold?" in one map and one color, as PolicyMap's multi-layer maps do [13].
+
+- **High** and **Low** are the top and bottom thirds that the map uses when two datasets are shaded together (`E.gridBreaks`: the year shown, unless "Same classes in every year" is chosen; the lowest value alone when it fills a third or more). So "high" here is "high" in the two-dataset legend. A value on a limit is in the lower group, as in the grid. The menu gives the limit: "High: above 51.8%", "Low: up to 45.0%".
+- **Above Puerto Rico** and **Below Puerto Rico** compare with the value for the whole island, which the menu gives. A value equal to it is neither. A dataset without a value for the whole island (`noIsland`, such as the property tax rates) offers neither.
+- **Counts:** how many meet every condition, how many do not, and how many have no value for one of the datasets (left out, in white).
+- **Hatched:** a municipality that meets every condition but where at least one of its values is less reliable (`core/reliability.js`).
+- **The link** keeps the conditions: `sw=` with one code per map, in their order (`hi`, `lo`, `gt`, `lt`, or `-` for none), for example `sw=hi.-.lt`.
+- **With no condition**, a line says how to start, and nothing else changes.
+
 ## On a phone
 
 One map at a time (below 640 px wide), with a tab for each dataset. The arrow keys, Home and End move between tabs.
@@ -38,13 +49,15 @@ Before this step, a third shaded dataset was refused ("A map can shade two datas
 
 ## Sources
 
-The plan, `VIEWPR/MULTI_DATASET_MAP_PLAN_2026-12-10.md` (steps 4 and 5), gives the reasons: beyond two datasets, put the maps side by side or filter, rather than stack more marks [11]; readers without training in maps prefer one dataset per map [8]; small multiples stay for many maps and for years.
+The plan, `VIEWPR/MULTI_DATASET_MAP_PLAN_2026-12-10.md` (steps 4 and 5), gives the reasons: beyond two datasets, put the maps side by side or filter, rather than stack more marks [11]; readers without training in maps prefer one dataset per map [8]; small multiples stay for many maps and for years; and for many datasets, a map of the places where every condition holds [13]. The numbers are those of the plan's list of sources.
 
-8. Korycka-Skorupa, J. (2025). *Abstracts of the ICA* 10:151. https://doi.org/10.5194/ica-abs-10-151-2025
-11. Gleicher, M. et al. (2011). Visual comparison for information visualization. *Information Visualization* 10(4). https://doi.org/10.1177/1473871611416549
+- [8] Korycka-Skorupa, J. (2025). *Abstracts of the ICA* 10:151. https://doi.org/10.5194/ica-abs-10-151-2025
+- [11] Gleicher, M. et al. (2011). Visual comparison for information visualization. *Information Visualization* 10(4). https://doi.org/10.1177/1473871611416549
+- [13] PolicyMap. Making a Multi-Layer Map. https://policymap.helpdocs.io/multi-layer-map/making-a-multi-map
 
 ## Tests
 
 - `tests/core.test.js`: the small map gives every place its index (`data-i`), the place picked out an outline on top, hatching and circles at their place; the engine keeps four shaded layers from a link and drops a fifth; a layer card that is shaded but not on the map says so and offers side by side.
 - `tests/ask_review.test.js`: three datasets in an answer are all shaded, the third is marked "shaded, side by side", and the answer offers side by side first; two datasets offer the scatter first; the 3D view offers no side by side.
 - `tests/activelayers.test.js`: the On the map panel shows the Economy tab's buttons, none before it loads.
+- `tests/sidebyside.test.js` (step 5): for 300 random sets of two to four datasets, each with a condition or none, the municipalities named are exactly those a direct comparison finds, and the counts, colors and link codes agree; each condition gives its limit; a value equal to Puerto Rico's is neither above nor below, and a value on the upper limit is not high; no Puerto Rico condition without an island value. Three deliberately broken versions of the rules each fail it.
