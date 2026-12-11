@@ -776,7 +776,7 @@ $('#lySoil').onchange = guarded(async e => { $('#soilLegend').style.display = e.
 $('#lySlide').onchange = guarded(async e => { $('#slideLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await soilLoad(); slideOn(); } else if (typeof slideOff === 'function') slideOff(); });
 // Slope and Contour lines: js/terrain.js, loaded on first use (GIS tools step 2; docs/slope.md)
 let terrP = null;
-const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=3')]).catch(e => { terrP = null; throw e; }));
+const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=4')]).catch(e => { terrP = null; throw e; }));
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 async function loadComunidades() {
   if (!ceLayer) {
@@ -817,7 +817,7 @@ let surfLayer = null, surfMode = 'view', surfTime = 'day';
 const surfs = {}, SURF_FILE = { day: 'data/heat_surface.json', night: 'data/night_heat_surface.json' };
 const surfOpen = (t) => surfs[t] || (surfs[t] = (async () => { const m = await getJson(SURF_FILE[t], T('surface heat')), o = await Core.surfscale.open('data/' + m.image, m); o.meta = m; return o; })().catch(e => { delete surfs[t]; throw e; }));
 async function loadSurf() {
-  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=4');
+  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=5');
   const o = await surfOpen(surfTime), [w, s, e, n] = o.meta.bounds;
   if (!surfLayer) { surfLayer = L.imageOverlay('data/' + o.meta.image, [[s, w], [n, e]], { pane: 'surfheat', opacity: .8, interactive: false, attribution: T('Surface heat: USGS Landsat, NASA ECOSTRESS') }); map.on('moveend', surfPaint); }
   if ($('#lySurfHeat').checked) { surfLayer.addTo(map); surfPaint(); }
