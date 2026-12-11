@@ -23,14 +23,14 @@
       },
       "presets": [
         {"id": "change", "name": {"es": "Población y su cambio", "en": "Population and its change"},
-         "note": {"es": "Sombreado: cambio de población desde el censo de 2020. Círculos: residentes.", "en": "Shading: population change since the 2020 census. Circles: residents."},
-         "show": [["pop_change_since_2020_pct", "fill"], ["population", "symbol"]], "on": []},
+         "note": {"es": "Dos sombreados: cambio de población desde el censo de 2020 y residentes por km².", "en": "Two shadings: population change since the 2020 census, and residents per km²."},
+         "show": [["pop_change_since_2020_pct", "fill"], ["population", "fill", {"norm": "perkm2"}]], "on": []},
         {"id": "age", "name": {"es": "Residentes mayores y jóvenes", "en": "Older and younger residents"},
          "note": {"es": "Dos sombreados: personas de 65 años o más y menores de 18, cada uno como parte de toda la población.", "en": "Two shadings: people 65 and older, and people under 18, each as a share of all people."},
          "show": [["acs_age65plus_pct", "fill"], ["acs_under18_pct", "fill"]], "on": []},
         {"id": "home_work", "name": {"es": "Hogar y trabajo", "en": "Home and work"},
-         "note": {"es": "Sombreado: cambio de población de día por el viaje al trabajo, morado donde se vacía y anaranjado donde se llena. Círculos: empleos. Líneas: trabajadores en las carreteras de camino al trabajo (estimado).", "en": "Shading: daytime change in population from commuting, purple where it empties and orange where it fills. Circles: jobs. Lines: workers on the roads on their way to work (estimate)."},
-         "show": [["daytime_change_pct", "fill", {"ramp": "purple"}], ["qcew_jobs", "symbol"]], "on": ["commute"]}
+         "note": {"es": "Sombreado: cambio de población de día por el viaje al trabajo, morado donde se vacía y anaranjado donde se llena. Líneas: trabajadores en las carreteras de camino al trabajo (estimado).", "en": "Shading: daytime change in population from commuting, purple where it empties and orange where it fills. Lines: workers on the roads on their way to work (estimate)."},
+         "show": [["daytime_change_pct", "fill", {"ramp": "purple"}]], "on": ["commute"]}
       ],
       "status": "active", "system": false
     },
@@ -49,14 +49,14 @@
       },
       "presets": [
         {"id": "jobs", "name": {"es": "Empleos y paga", "en": "Jobs and pay"},
-         "note": {"es": "Sombreado: paga anual promedio por empleo. Círculos: empleos de todos los patronos.", "en": "Shading: average annual pay per job. Circles: jobs at all employers."},
-         "show": [["qcew_avg_pay", "fill"], ["qcew_jobs", "symbol"]], "on": []},
+         "note": {"es": "Dos sombreados: paga anual promedio por empleo y empleos de todos los patronos por cada 1,000 residentes.", "en": "Two shadings: average annual pay per job, and jobs at all employers per 1,000 residents."},
+         "show": [["qcew_avg_pay", "fill"], ["qcew_jobs", "fill", {"norm": "per1000"}]], "on": []},
         {"id": "poverty", "name": {"es": "Pobreza y desempleo", "en": "Poverty and unemployment"},
-         "note": {"es": "Dos sombreados: personas bajo el nivel de pobreza y la tasa de desempleo. Círculos: residentes desempleados.", "en": "Two shadings: people below the poverty level and the unemployment rate. Circles: unemployed residents."},
-         "show": [["poverty_pct", "fill"], ["laus_unemp_rate", "fill"], ["laus_unemployed", "symbol"]], "on": []},
+         "note": {"es": "Dos sombreados: personas bajo el nivel de pobreza y la tasa de desempleo.", "en": "Two shadings: people below the poverty level and the unemployment rate."},
+         "show": [["poverty_pct", "fill"], ["laus_unemp_rate", "fill"]], "on": []},
         {"id": "long_commutes", "name": {"es": "Viajes largos al trabajo", "en": "Long commutes"},
-         "note": {"es": "Sombreado: trabajadores cuyo viaje al trabajo toma 45 minutos o más. Círculos: residentes con empleo.", "en": "Shading: workers whose trip to work takes 45 minutes or more. Circles: employed residents."},
-         "show": [["commute_45plus_pct", "fill"], ["workers_16plus", "symbol"]], "on": []}
+         "note": {"es": "Dos sombreados: trabajadores cuyo viaje al trabajo toma 45 minutos o más y residentes con empleo por cada 1,000 residentes.", "en": "Two shadings: workers whose trip to work takes 45 minutes or more, and employed residents per 1,000 residents."},
+         "show": [["commute_45plus_pct", "fill"], ["workers_16plus", "fill", {"norm": "per1000"}]], "on": []}
       ],
       "status": "active", "system": false
     },
@@ -75,8 +75,8 @@
       },
       "presets": [
         {"id": "tourism", "name": {"es": "Economía del turismo", "en": "Tourism economy"},
-         "note": {"es": "Sombreado: empleos relacionados con el turismo como parte de todos los empleos. Círculos: empleos de alojamiento. Puntos: lugares turísticos.", "en": "Shading: tourism-related jobs as a share of all jobs. Circles: accommodation jobs. Points: tourism places."},
-         "show": [["tourism_jobs", "fill", {"norm": "shareJobs"}], ["accommodation_jobs", "symbol"]], "on": ["places"]}
+         "note": {"es": "Sombreado: empleos relacionados con el turismo como parte de todos los empleos. Puntos: lugares turísticos.", "en": "Shading: tourism-related jobs as a share of all jobs. Points: tourism places."},
+         "show": [["tourism_jobs", "fill", {"norm": "shareJobs"}]], "on": ["places"]}
       ],
       "status": "active", "system": false
     },
@@ -122,8 +122,8 @@
         "en": "Farms and farm sales"
        },
        "note": {
-        "es": "Sombreado: fincas por km² en 2022. Círculos: ventas de productos agrícolas en dólares. Un municipio sin círculo tiene la cifra retenida por el USDA.",
-        "en": "Shading: farms per km² in 2022. Circles: sales of farm products in dollars. A municipality with no circle has its figure withheld by USDA."
+        "es": "Dos sombreados: fincas por km² en 2022 y ventas de productos agrícolas por residente. Un municipio sin valor de ventas tiene la cifra retenida por el USDA.",
+        "en": "Two shadings: farms per km² in 2022, and sales of farm products per resident. A municipality with no sales value has its figure withheld by USDA."
        },
        "show": [
         [
@@ -135,7 +135,10 @@
         ],
         [
          "ag_sales",
-         "symbol"
+         "fill",
+         {
+          "norm": "perCapita"
+         }
         ]
        ],
        "on": []
@@ -184,11 +187,11 @@
       },
       "presets": [
         {"id": "per_resident", "name": {"es": "Fondos federales por residente", "en": "Federal money per resident"},
-         "note": {"es": "Sombreado: adjudicaciones federales de todo tipo por residente (USAspending). Círculos: Asistencia Pública de FEMA, fondos obligados (parte federal).", "en": "Shading: federal awards of all types per resident (USAspending). Circles: FEMA Public Assistance obligated (federal share)."},
-         "show": [["fed_awards_total", "fill", {"norm": "perCapita"}], ["fema_pa_obligated", "symbol"]], "on": []},
+         "note": {"es": "Sombreado: adjudicaciones federales de todo tipo por residente (USAspending).", "en": "Shading: federal awards of all types per resident (USAspending)."},
+         "show": [["fed_awards_total", "fill", {"norm": "perCapita"}]], "on": []},
         {"id": "fema", "name": {"es": "Fondos de FEMA por desastres", "en": "FEMA disaster funding"},
-         "note": {"es": "Sombreado: Asistencia Pública de FEMA, fondos obligados (parte federal), por residente. Círculos: Asistencia Individual de FEMA aprobada para los hogares.", "en": "Shading: FEMA Public Assistance obligated (federal share), per resident. Circles: FEMA Individual Assistance approved for households."},
-         "show": [["fema_pa_obligated", "fill", {"norm": "perCapita"}], ["fema_ia_amount", "symbol"]], "on": []},
+         "note": {"es": "Dos sombreados, por residente: Asistencia Pública de FEMA, fondos obligados (parte federal), y Asistencia Individual de FEMA aprobada para los hogares.", "en": "Two shadings, per resident: FEMA Public Assistance obligated (federal share), and FEMA Individual Assistance approved for households."},
+         "show": [["fema_pa_obligated", "fill", {"norm": "perCapita"}], ["fema_ia_amount", "fill", {"norm": "perCapita"}]], "on": []},
         {"id": "municipio_spent", "name": {"es": "Fondos federales gastados por el gobierno municipal", "en": "Federal money spent by the municipio government"},
          "note": {"es": "Sombreado: fondos federales gastados que el gobierno municipal informó en su auditoría única, por residente (Federal Audit Clearinghouse).", "en": "Shading: federal awards the municipio government reported as spent in its single audit, per resident (Federal Audit Clearinghouse)."},
          "show": [["fac_expended", "fill", {"norm": "perCapita"}]], "on": []}
@@ -213,8 +216,8 @@
          "note": {"es": "Dos sombreados: la renta bruta mediana y el ingreso mediano de los hogares inquilinos. Donde la renta es alta y el ingreso bajo, pagar la renta pesa más.", "en": "Two shadings: the median gross rent and the median income of renter households. Where rent is high and income is low, rent weighs most."},
          "show": [["median_gross_rent", "fill"], ["median_renter_income", "fill"]], "on": []},
         {"id": "vacant", "name": {"es": "Viviendas vacantes", "en": "Vacant homes"},
-         "note": {"es": "Sombreado: la tasa de vacantes. Círculos: unidades de vivienda vacantes.", "en": "Shading: the vacancy rate. Circles: vacant housing units."},
-         "show": [["vacancy_pct", "fill"], ["vacant_units", "symbol"]], "on": []},
+         "note": {"es": "Sombreado: la tasa de vacantes.", "en": "Shading: the vacancy rate."},
+         "show": [["vacancy_pct", "fill"]], "on": []},
         {"id": "public", "name": {"es": "Residenciales públicos", "en": "Public housing"},
          "note": {"es": "Sombreado: hogares con uno o más problemas graves de vivienda. Puntos: residenciales públicos.", "en": "Shading: households with one or more severe housing problems. Points: public housing developments."},
          "show": [["chas_severe_pct", "fill"]], "on": ["pubhousing"]}
@@ -236,11 +239,11 @@
       },
       "presets": [
         {"id": "primary", "name": {"es": "Acceso a atención primaria", "en": "Access to primary care"},
-         "note": {"es": "Sombreado: tiempo en carro al centro de salud más cercano. Círculos: la puntuación de prioridad HPSA para atención primaria, solo en los municipios con escasez designada.", "en": "Shading: drive time to the nearest health center. Circles: the HPSA priority score for primary care, only in the municipios with a designated shortage."},
-         "show": [["hc_drive_min", "fill"], ["hpsa_pc_score", "symbol"]], "on": []},
+         "note": {"es": "Sombreado: tiempo en carro al centro de salud más cercano.", "en": "Shading: drive time to the nearest health center."},
+         "show": [["hc_drive_min", "fill"]], "on": []},
         {"id": "hospital", "name": {"es": "Distancia a un hospital", "en": "Distance to a hospital"},
-         "note": {"es": "Sombreado: tiempo en carro al hospital general más cercano. Círculos: hospitales con sala de emergencias.", "en": "Shading: drive time to the nearest general hospital. Circles: hospitals with an emergency department."},
-         "show": [["hosp_drive_min", "fill"], ["cms_hospitals_er", "symbol"]], "on": []},
+         "note": {"es": "Sombreado: tiempo en carro al hospital general más cercano.", "en": "Shading: drive time to the nearest general hospital."},
+         "show": [["hosp_drive_min", "fill"]], "on": []},
         {"id": "insurance", "name": {"es": "Seguro de salud", "en": "Health insurance"},
          "note": {"es": "Sombreado: personas sin seguro de salud, como parte de las personas fuera de instituciones.", "en": "Shading: people without health insurance, as a share of people outside institutions."},
          "show": [["acs_uninsured_pct", "fill"]], "on": []}
@@ -262,8 +265,8 @@
       },
       "presets": [
         {"id": "schools", "name": {"es": "Escuelas públicas", "en": "Public schools"},
-         "note": {"es": "Sombreado: estudiantes por maestro en las escuelas públicas. Círculos: estudiantes de escuelas públicas.", "en": "Shading: students per teacher in public schools. Circles: students in public schools."},
-         "show": [["sch_ptr", "fill"], ["sch_enroll", "symbol"]], "on": []},
+         "note": {"es": "Dos sombreados: estudiantes por maestro en las escuelas públicas y estudiantes de escuelas públicas por cada 1,000 residentes.", "en": "Two shadings: students per teacher in public schools, and students in public schools per 1,000 residents."},
+         "show": [["sch_ptr", "fill"], ["sch_enroll", "fill", {"norm": "per1000"}]], "on": []},
         {"id": "attainment", "name": {"es": "Nivel educativo de los adultos", "en": "Education level of adults"},
          "note": {"es": "Dos sombreados: adultos de 25 años o más con bachillerato o más, y sin diploma de escuela superior.", "en": "Two shadings: adults 25 and older with a bachelor's degree or higher, and without a high school diploma."},
          "show": [["bachelors_pct", "fill"], ["acs_no_hs_pct", "fill"]], "on": []}
@@ -288,8 +291,8 @@
          "note": {"es": "Dos sombreados: la temperatura mediana de la superficie en mañanas de verano (Landsat) y en noches de verano (ECOSTRESS).", "en": "Two shadings: the median land surface temperature on summer mornings (Landsat) and on summer nights (ECOSTRESS)."},
          "show": [["heat_lst_med", "fill"], ["night_lst_med", "fill"]], "on": []},
         {"id": "green", "name": {"es": "Cobertura verde", "en": "Green cover"},
-         "note": {"es": "Sombreado: terreno con vegetación densa en verano (Sentinel-2). Círculos: residentes en terreno con poca o ninguna vegetación.", "en": "Shading: land with dense vegetation in summer (Sentinel-2). Circles: residents on land with little or no vegetation."},
-         "show": [["veg_dense_pct", "fill", {"ramp": "green"}], ["veg_res_sparse", "symbol"]], "on": []},
+         "note": {"es": "Dos sombreados: terreno con vegetación densa en verano (Sentinel-2) y residentes en terreno con poca o ninguna vegetación por cada 1,000 residentes.", "en": "Two shadings: land with dense vegetation in summer (Sentinel-2), and residents on land with little or no vegetation per 1,000 residents."},
+         "show": [["veg_dense_pct", "fill", {"ramp": "green"}], ["veg_res_sparse", "fill", {"norm": "per1000"}]], "on": []},
         {"id": "protected", "name": {"es": "Terreno protegido", "en": "Protected land"},
          "note": {"es": "Sombreado: terreno clasificado como Suelo Rústico Especialmente Protegido (SREP) en el Plan de Uso de Terrenos 2015. Áreas: áreas protegidas.", "en": "Shading: land classed SREP (specially protected rural) in the Plan de Uso de Terrenos 2015. Areas: protected areas."},
          "show": [["protected_land_pct", "fill", {"ramp": "green"}]], "on": ["prot"]}
@@ -335,8 +338,8 @@
          "note": {"es": "Sombreado: residentes en el área que inundaría la marejada ciclónica de un huracán de categoría 3 (casi el peor caso, marea alta; NOAA), como parte de los residentes del área.", "en": "Shading: residents in the area a category 3 hurricane's storm surge would flood (near worst case, high tide; NOAA), as a share of the area's residents."},
          "show": [["exp_surge_cat3_pop", "fill", {"norm": "shareArea"}]], "on": []},
         {"id": "landslides", "name": {"es": "Deslizamientos", "en": "Landslides"},
-         "note": {"es": "Sombreado: residentes en terreno de alta susceptibilidad a deslizamientos. Círculos: deslizamientos documentados después del huracán María.", "en": "Shading: residents on land of high landslide susceptibility. Circles: landslides mapped after Hurricane María."},
-         "show": [["ls_res_high_pct", "fill"], ["landslides_maria", "symbol"]], "on": []}
+         "note": {"es": "Dos sombreados: residentes en terreno de alta susceptibilidad a deslizamientos y deslizamientos documentados después del huracán María por km².", "en": "Two shadings: residents on land of high landslide susceptibility, and landslides mapped after Hurricane María per km²."},
+         "show": [["ls_res_high_pct", "fill"], ["landslides_maria", "fill", {"norm": "perkm2"}]], "on": []}
       ],
       "status": "active", "system": false
     },
@@ -355,8 +358,8 @@
       },
       "presets": [
         {"id": "broadband", "name": {"es": "Dónde falta banda ancha", "en": "Where broadband is needed"},
-         "note": {"es": "Sombreado: ubicaciones sin servicio (menos de 25/3 Mbps por una tecnología confiable), como parte de las ubicaciones del área. Círculos: ubicaciones por debajo de 100/20 Mbps, las que BEAD puede financiar. Hexágonos: la proporción por debajo de 100/20 Mbps en celdas de unos 0.74 km² (FCC, junio).", "en": "Shading: unserved locations (below 25/3 Mbps over a reliable technology), as a share of the area's locations. Circles: locations below 100/20 Mbps, the ones BEAD can fund. Hexagons: the share below 100/20 Mbps in cells of about 0.74 km² (FCC, June)."},
-         "show": [["bb_unserved_pct", "fill", {"ramp": "red"}], ["bb_below100_n", "symbol"]], "on": ["broadband"]},
+         "note": {"es": "Sombreado: ubicaciones sin servicio (menos de 25/3 Mbps por una tecnología confiable), como parte de las ubicaciones del área. Hexágonos: la proporción por debajo de 100/20 Mbps, la velocidad que BEAD puede financiar, en celdas de unos 0.74 km² (FCC, junio).", "en": "Shading: unserved locations (below 25/3 Mbps over a reliable technology), as a share of the area's locations. Hexagons: the share below 100/20 Mbps, the speeds BEAD can fund, in cells of about 0.74 km² (FCC, June)."},
+         "show": [["bb_unserved_pct", "fill", {"ramp": "red"}]], "on": ["broadband"]},
         {"id": "transit", "name": {"es": "Cobertura del transporte colectivo", "en": "Transit coverage"},
          "note": {"es": "Sombreado: residentes a 400 m o menos a pie de una parada con horario vigente. Líneas y puntos: rutas y paradas.", "en": "Shading: residents within a 400 m walk of a stop with a current timetable. Lines and points: routes and stops."},
          "show": [["pop_walk_active_pct", "fill"]], "on": ["routes", "stops"]},
