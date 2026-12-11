@@ -65,3 +65,29 @@ python birds.py --refresh
 python docs/analysis/birds-2026-12/make_page.py
 python i18n.py
 ```
+
+# Birds reported by hexagon (decision 130, step 2)
+
+A 2D map layer, **Birds reported (eBird, hexagons of 1 km²)** (`#l=birds`), built by `birds_hex.py` into `site/data/birds_hex.geojson`. It is not in the 3D view.
+
+## How it is built
+
+- Every eBird record of Puerto Rico of 2021 to 2025 from GBIF's occurrence search (eBird Observation Dataset, keyless; month by month, because an offset stops at 100,000). For each record the local cache keeps the species key, the point, the eBird location code and the checklist code, one gzip file per month under `cache/birds/points/` (outside the published data).
+- Each point falls in one cell of the observatory's grid of 1 km² (`hexgrid.py`, the same projection and ids as `js/core/hexbin.js`).
+- A cell is published only when its records come from at least three distinct eBird locations, because a personal location can be a home. Each published hexagon has `id` (the cell), `sp` (species reported, named to species), `cl` (checklists) and `sites` (a class: 3-4, 5-9 or 10+). It has no points, codes, dates or observers.
+- The species that the Endangered Species Act lists in Puerto Rico (the sensitive list in `birds.json`) are never counted in a hexagon.
+- The legend breaks (species 15, 25, 35, 50; checklists 5, 10, 20, 50) are rounded quintiles of the 2021-2025 file.
+
+## Checks (2026-12-10)
+
+- 997,092 records in 5,249 cells; 2,576 cells published, holding 94,375 of 103,448 checklists (91.2%); 285 species; 5,132 records of listed species left out. eBird edition of 2026-10-01.
+- `python birds_hex.py --check` fails the file on any field other than id, sp, cl and sites, a sites class that is not one of the three, a count that is not whole, an outline that is not the grid cell's, any point or location field, or any eBird code (`L…`, `S…`, `obsr…`). `tests/test_birds_hex.py` tests each failure and the assembly on a made-up cache.
+
+## Rebuild
+
+```
+python birds_hex.py --refresh
+python birds_hex.py --check
+```
+
+`--refresh` pulls the months again (about 2.5 seconds per page of 300 records; the five years take a few hours) and rebuilds the file; without it the file is rebuilt from the cache.

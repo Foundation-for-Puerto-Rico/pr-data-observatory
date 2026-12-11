@@ -1,0 +1,205 @@
+[
+ {
+  "id": "economy.vital_platino_enrolled",
+  "name": "People in the government health plan (Plan Vital and Platino)",
+  "domain": "health",
+  "domains": [
+   "health",
+   "population"
+  ],
+  "group": "Government health plan (Vital and Platino)",
+  "kind": "variable",
+  "plain": "How many people in each municipality get their health coverage through the government: Plan Vital, or a Medicare Platino plan.",
+  "definition": "People enrolled in Plan Vital or in a Medicare Platino plan on 31 December of the year, as the Administración de Seguros de Salud (ASES) reports them by municipio. Plan Vital is Puerto Rico's government health plan, paid with Medicaid, CHIP and Puerto Rico funds. Platino plans are Medicare Advantage plans for people who have both Medicare and Medicaid.",
+  "unit": "people enrolled on 31 December",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the sum of the municipalities, which equals the report's own total)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2019,
+   "last": 2025,
+   "frequency": "One value per year, the count on 31 December, 2019 to 2025. ASES reports every month; the observatory adds a year when its December report is posted."
+  },
+  "method": "vital_enrollment.py; economy_series.py writes the series (`python economy_series.py --vital`, add --refresh to look for new files). The build reads the list of monthly Excel files on the Instituto de Estadísticas page and downloads each one. In each file it finds the rows that name one of the 78 municipios and takes the seven figures beside the name (Platino women, men and total; Vital women, men and total; both), accepting a row only when its three sums hold. Through 2021 the report lists the people of its 'Virtual' region by municipio in a separate block: those rows are added to the municipio. A file is used only when the 78 municipios add up to the file's own total; 81 of the 86 files pass and the other five are left out. The yearly value is the report the Instituto lists for December, which gives the count on 31 December.",
+  "sources": [
+   "ases_beneficiarios"
+  ],
+  "source_detail": "Administración de Seguros de Salud de Puerto Rico (ASES), Beneficiarios Plan Vital y Platino por región y municipio, the reports of December 2019 to December 2025, as listed by the Instituto de Estadísticas de Puerto Rico and read 2026-12-09.",
+  "how_to_read": "Puerto Rico had 1,311,278 people in the two plans at the end of 2019, 1,554,231 at the end of 2021 and 1,366,877 at the end of 2025. At the end of 2025 San Juan had 97,290, Ponce 63,925, Bayamón 63,541 and Caguas 46,183; Culebra had 609. Divide by residents to compare municipalities: the count alone follows population.",
+  "caveats": [
+   "December 2022: the ASES file leaves Arecibo's Plan Vital count blank. Arecibo and Puerto Rico have no value for that year here, because the file's own total leaves those people out (about 34,000, going by the years on either side).",
+   "Enrollment, not use or quality of care, and not everyone with health coverage: private plans, Medicare without Platino and the uninsured are not in the report.",
+   "One day a year: the count on 31 December. Enrollment moves during the year; the monthly reports are on the source page (the latest read is October 2026: 1,387,647 people in both plans).",
+   "Plan Vital fell from 1,270,011 people in December 2023 to 1,089,752 in December 2024, in every municipio. The report does not give the reason.",
+   "A person counts in the municipio ASES has on file for them, which can lag behind a move.",
+   "ASES changes the file's layout from month to month. A report is used only when its 78 municipios add up to its own total; every December report from 2019 to 2025 passes.",
+   "The report states no license. The observatory publishes the totals by municipio with credit to ASES; a license review is open."
+  ],
+  "see_also": [
+   "economy.vital_enrolled",
+   "economy.platino_enrolled",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:vital_platino_enrolled"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Health · Government health plan): shade municipalities by this value",
+     "href": "index.html#e=vital_platino_enrolled.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, 31 December 2025: Puerto Rico 1,366,877; San Juan 97,290; Ponce 63,925; Culebra 609.",
+  "ask": {
+   "en": [
+    "government health plan",
+    "plan vital",
+    "medicaid enrollment",
+    "reforma",
+    "health coverage from the government"
+   ],
+   "es": [
+    "plan de salud del gobierno",
+    "plan vital",
+    "la reforma",
+    "beneficiarios de medicaid",
+    "tarjeta de salud"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.vital_enrolled",
+  "name": "People in Plan Vital",
+  "domain": "health",
+  "domains": [
+   "health",
+   "population"
+  ],
+  "group": "Government health plan (Vital and Platino)",
+  "kind": "variable",
+  "plain": "How many people in each municipality are in Plan Vital, the government health plan for people with low incomes.",
+  "definition": "People enrolled in Plan Vital, Puerto Rico's government health plan, on 31 December of the year, as ASES reports them by municipio. People in Medicare Platino are counted apart. Through 2021 the report lists the people of its 'Virtual' region by municipio in a separate block; they are added to their municipio.",
+  "unit": "people enrolled on 31 December",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the sum of the municipalities, which equals the report's own total)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2019,
+   "last": 2025,
+   "frequency": "One value per year, the count on 31 December, 2019 to 2025. ASES reports every month; the observatory adds a year when its December report is posted."
+  },
+  "method": "vital_enrollment.py; economy_series.py writes the series (`python economy_series.py --vital`, add --refresh to look for new files). The build reads the list of monthly Excel files on the Instituto de Estadísticas page and downloads each one. In each file it finds the rows that name one of the 78 municipios and takes the seven figures beside the name (Platino women, men and total; Vital women, men and total; both), accepting a row only when its three sums hold. Through 2021 the report lists the people of its 'Virtual' region by municipio in a separate block: those rows are added to the municipio. A file is used only when the 78 municipios add up to the file's own total; 81 of the 86 files pass and the other five are left out. The yearly value is the report the Instituto lists for December, which gives the count on 31 December.",
+  "sources": [
+   "ases_beneficiarios"
+  ],
+  "source_detail": "Administración de Seguros de Salud de Puerto Rico (ASES), Beneficiarios Plan Vital y Platino por región y municipio, the reports of December 2019 to December 2025, as listed by the Instituto de Estadísticas de Puerto Rico and read 2026-12-09.",
+  "how_to_read": "Plan Vital had 1,115,339 people at the end of 2019, rose to 1,270,011 at the end of 2023 and fell to 1,077,458 at the end of 2025. At the end of 2025 San Juan had 83,089, Bayamón 51,467, Ponce 50,901, Caguas 36,248 and Carolina 34,605. Divide by residents to see where the largest share of people depends on the plan.",
+  "caveats": [
+   "December 2022: the ASES file leaves Arecibo's Plan Vital count blank. Arecibo and Puerto Rico have no value for that year here, because the file's own total leaves those people out (about 34,000, going by the years on either side).",
+   "Enrollment, not use or quality of care, and not everyone with health coverage: private plans, Medicare without Platino and the uninsured are not in the report.",
+   "One day a year: the count on 31 December. Enrollment moves during the year; the monthly reports are on the source page (the latest read is October 2026: 1,387,647 people in both plans).",
+   "Plan Vital fell from 1,270,011 people in December 2023 to 1,089,752 in December 2024, in every municipio. The report does not give the reason.",
+   "A person counts in the municipio ASES has on file for them, which can lag behind a move.",
+   "ASES changes the file's layout from month to month. A report is used only when its 78 municipios add up to its own total; every December report from 2019 to 2025 passes.",
+   "The report states no license. The observatory publishes the totals by municipio with credit to ASES; a license review is open."
+  ],
+  "see_also": [
+   "economy.vital_platino_enrolled",
+   "economy.platino_enrolled",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:vital_enrolled"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Health · Government health plan): shade municipalities by this value",
+     "href": "index.html#e=vital_enrolled.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, 31 December 2025: Puerto Rico 1,077,458; San Juan 83,089; Bayamón 51,467; Culebra 545.",
+  "ask": {
+   "en": [
+    "plan vital",
+    "people in plan vital",
+    "vital enrollment"
+   ],
+   "es": [
+    "plan vital",
+    "personas en el plan vital",
+    "beneficiarios del plan vital"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.platino_enrolled",
+  "name": "People in Medicare Platino",
+  "domain": "health",
+  "domains": [
+   "health",
+   "population"
+  ],
+  "group": "Government health plan (Vital and Platino)",
+  "kind": "variable",
+  "plain": "How many people in each municipality are in a Medicare Platino plan: people who have both Medicare and Medicaid.",
+  "definition": "People enrolled in a Medicare Platino plan on 31 December of the year, as ASES reports them by municipio. Platino plans are Medicare Advantage plans for people who have both Medicare and Medicaid; they add the government plan's benefits to Medicare's.",
+  "unit": "people enrolled on 31 December",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico (the sum of the municipalities, which equals the report's own total)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2019,
+   "last": 2025,
+   "frequency": "One value per year, the count on 31 December, 2019 to 2025. ASES reports every month; the observatory adds a year when its December report is posted."
+  },
+  "method": "vital_enrollment.py; economy_series.py writes the series (`python economy_series.py --vital`, add --refresh to look for new files). The build reads the list of monthly Excel files on the Instituto de Estadísticas page and downloads each one. In each file it finds the rows that name one of the 78 municipios and takes the seven figures beside the name (Platino women, men and total; Vital women, men and total; both), accepting a row only when its three sums hold. Through 2021 the report lists the people of its 'Virtual' region by municipio in a separate block: those rows are added to the municipio. A file is used only when the 78 municipios add up to the file's own total; 81 of the 86 files pass and the other five are left out. The yearly value is the report the Instituto lists for December, which gives the count on 31 December.",
+  "sources": [
+   "ases_beneficiarios"
+  ],
+  "source_detail": "Administración de Seguros de Salud de Puerto Rico (ASES), Beneficiarios Plan Vital y Platino por región y municipio, the reports of December 2019 to December 2025, as listed by the Instituto de Estadísticas de Puerto Rico and read 2026-12-09.",
+  "how_to_read": "Medicare Platino had 195,939 people at the end of 2019, 299,663 at the end of 2022 and 289,419 at the end of 2025. At the end of 2025 San Juan had 14,201, Ponce 13,024, Bayamón 12,074, Caguas 9,935 and Arecibo 9,200. People qualify for Medicare by age or disability, and for Medicaid by low income.",
+  "caveats": [
+   "Only Platino plans. People with Medicare who are not in a Platino plan are not in this count.",
+   "One day a year: the count on 31 December. Enrollment moves during the year; the monthly reports are on the source page (the latest read is October 2026: 1,387,647 people in both plans).",
+   "A person counts in the municipio ASES has on file for them, which can lag behind a move.",
+   "ASES changes the file's layout from month to month. A report is used only when its 78 municipios add up to its own total; every December report from 2019 to 2025 passes.",
+   "The report states no license. The observatory publishes the totals by municipio with credit to ASES; a license review is open."
+  ],
+  "see_also": [
+   "economy.vital_platino_enrolled",
+   "economy.vital_enrolled",
+   "measures.per_resident"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:platino_enrolled"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Health · Government health plan): shade municipalities by this value",
+     "href": "index.html#e=platino_enrolled.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Snapshot 2026-12, 31 December 2025: Puerto Rico 289,419; San Juan 14,201; Ponce 13,024; Culebra 64.",
+  "ask": {
+   "en": [
+    "medicare platino",
+    "platino",
+    "dual eligible"
+   ],
+   "es": [
+    "medicare platino",
+    "platino",
+    "personas en platino"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]

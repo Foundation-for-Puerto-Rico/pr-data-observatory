@@ -489,3 +489,15 @@ body.ws-map .tabs { grid-template-columns: repeat(3, 1fr); }
 .tour-step p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ws-ink-2); max-width: 70ch; }
 .tour-step[hidden] { display: none; }
 .ws-draft { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--ws-line); border-left: 4px solid #B26A00; border-radius: 8px; background: var(--ws-surface); color: var(--ws-ink-2); font-size: 13.5px; line-height: 1.5; }
+
+/* One municipality in focus (app.js setFocus, docs/municipality-focus.md). The cover outside it takes the map's ground, so the municipality stands alone in
+   either theme; the bar over the map names it and holds the three ways out. */
+.focus-veil { fill: var(--ws-map-bg); cursor: default; }
+.focus-edge { stroke: #FF4D38; }
+.focus-bar { position: absolute; z-index: 950; top: 58px; left: 12px; right: 12px; margin: 0 auto; width: fit-content; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-width: calc(100% - 24px); padding: 6px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-md); }
+.focus-bar[hidden] { display: none; }
+.focus-bar .focus-name { font: 700 15px/1.2 var(--font-sans, inherit); color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm, 6px); height: 34px; padding: 0 8px; max-width: 220px; }
+.focus-bar .btn { height: 34px; white-space: nowrap; text-decoration: none; }
+.focus-bar .btn[aria-pressed=true] { border-color: var(--color-primary); }
+.focus-bar :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+@media (max-width: 700px) { .focus-bar { top: 50px; gap: 4px; padding: 5px; } .focus-bar .btn .lbl { font-size: 12px; } .focus-bar .focus-name { max-width: 150px; font-size: 14px; } }

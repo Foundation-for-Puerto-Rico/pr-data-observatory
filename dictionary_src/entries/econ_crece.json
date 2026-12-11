@@ -1,0 +1,266 @@
+[
+ {
+  "id": "economy.crece_spanish_pct",
+  "name": "Students proficient in Spanish (CRECE, 2024-25)",
+  "domain": "education",
+  "domains": [
+   "education"
+  ],
+  "group": "Test results (CRECE)",
+  "kind": "variable",
+  "plain": "What share of public school students reached the level 'proficient' or higher in Spanish on the CRECE test in 2024-25.",
+  "definition": "Share of public school students who scored at the level 'Proficiente' or 'Sobresaliente' in Spanish on CRECE, Puerto Rico's standardized test, in the school year 2024-25, all tested grades together, as the Department of Education's Perfil Escolar gives it for the schools of each municipio. Puerto Rico is the share of the 125,668 students the site counts for the island.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2025,
+   "frequency": "One school year, 2024-25 (stored as 2025). The test is given every spring; a year is added when the site holds it by municipio."
+  },
+  "method": "crece_results.py; economy_series.py writes the series (`python economy_series.py --crece`). The build asks the Department of Education's school profile site for the share of all students at proficient or above, by municipio and subject, and for the island's students at each level. It takes the year only when the island's levels are the four of CRECE (Principiante, Aprendiz, Proficiente, Sobresaliente), so results of the earlier test, META-PR, are never mixed in. Shares are rounded to one decimal. The school year 2024-25 is stored as 2025.",
+  "sources": [
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "Departamento de Educación de Puerto Rico, Perfil Escolar, 'Pruebas estandarizadas', subject Español, school year 2024-25, all students, read 2026-12-09 (https://perfilescolar.dde.pr/). The island's shares agree with the Department's report 'Progreso académico sostenido: Resultados CRECE 2025-2026'.",
+  "how_to_read": "In Puerto Rico 50.6% of the 125,668 students tested reached proficient or higher in Spanish in 2024-25. Barranquitas had 75.5%, Morovis 74.9% and Aibonito 71.4%; Ceiba had 33.5% and Maunabo 30.3%. 39 of the 78 municipios are above the island's share. The site gives no count of students by municipio, so a small municipio's share can rest on few students.",
+  "caveats": [
+   "One school year. CRECE is a new test: do not compare these shares with the META-PR results of earlier years, which the observatory shows in another group.",
+   "Puerto Rico sets its own test and its own line for 'proficient': do not compare these shares with a state's.",
+   "Public schools of the Department of Education, grouped by municipio as the Department's site gives them. Private schools are not in it.",
+   "The site gives no count of students by municipio. In a small municipio a few students move the share.",
+   "The site states no license. The observatory publishes the shares with credit to the Department; a license review is open.",
+   "The Department has reported 2025-26 for the island (it is not yet on the site by municipio)."
+  ],
+  "see_also": [
+   "economy.crece_math_pct",
+   "economy.crece_english_pct",
+   "economy.crece_science_pct",
+   "proficiency.prof_read_pct"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:crece_spanish_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Education · Test results (CRECE, 2024-25)): shade municipalities by this value",
+     "href": "index.html#e=crece_spanish_pct.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Perfil Escolar, school year 2024-25, Spanish: Puerto Rico 50.6%; Barranquitas 75.5%; Maunabo 30.3%.",
+  "ask": {
+   "en": [
+    "crece spanish",
+    "proficient in spanish",
+    "crece results"
+   ],
+   "es": [
+    "crece español",
+    "resultados crece",
+    "prueba crece"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.crece_math_pct",
+  "name": "Students proficient in math (CRECE, 2024-25)",
+  "domain": "education",
+  "domains": [
+   "education"
+  ],
+  "group": "Test results (CRECE)",
+  "kind": "variable",
+  "plain": "What share of public school students reached the level 'proficient' or higher in math on the CRECE test in 2024-25.",
+  "definition": "Share of public school students who scored at the level 'Proficiente' or 'Sobresaliente' in math on CRECE, Puerto Rico's standardized test, in the school year 2024-25, all tested grades together, as the Department of Education's Perfil Escolar gives it for the schools of each municipio. Puerto Rico is the share of the 125,852 students the site counts for the island.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2025,
+   "frequency": "One school year, 2024-25 (stored as 2025). The test is given every spring; a year is added when the site holds it by municipio."
+  },
+  "method": "crece_results.py; economy_series.py writes the series (`python economy_series.py --crece`). The build asks the Department of Education's school profile site for the share of all students at proficient or above, by municipio and subject, and for the island's students at each level. It takes the year only when the island's levels are the four of CRECE (Principiante, Aprendiz, Proficiente, Sobresaliente), so results of the earlier test, META-PR, are never mixed in. Shares are rounded to one decimal. The school year 2024-25 is stored as 2025.",
+  "sources": [
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "Departamento de Educación de Puerto Rico, Perfil Escolar, 'Pruebas estandarizadas', subject Matemáticas, school year 2024-25, all students, read 2026-12-09 (https://perfilescolar.dde.pr/). The island's shares agree with the Department's report 'Progreso académico sostenido: Resultados CRECE 2025-2026'.",
+  "how_to_read": "In Puerto Rico 42.9% of the 125,852 students tested reached proficient or higher in math in 2024-25. Barranquitas had 77.6%, Aibonito 71.9% and Manatí 66.2%; Ceiba had 20.8% and Maunabo 19.9%. 37 of the 78 municipios are above the island's share. The site gives no count of students by municipio, so a small municipio's share can rest on few students.",
+  "caveats": [
+   "One school year. CRECE is a new test: do not compare these shares with the META-PR results of earlier years, which the observatory shows in another group.",
+   "Puerto Rico sets its own test and its own line for 'proficient': do not compare these shares with a state's.",
+   "Public schools of the Department of Education, grouped by municipio as the Department's site gives them. Private schools are not in it.",
+   "The site gives no count of students by municipio. In a small municipio a few students move the share.",
+   "The site states no license. The observatory publishes the shares with credit to the Department; a license review is open.",
+   "The Department has reported 2025-26 for the island (it is not yet on the site by municipio)."
+  ],
+  "see_also": [
+   "economy.crece_spanish_pct",
+   "economy.crece_english_pct",
+   "economy.crece_science_pct",
+   "proficiency.prof_read_pct"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:crece_math_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Education · Test results (CRECE, 2024-25)): shade municipalities by this value",
+     "href": "index.html#e=crece_math_pct.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Perfil Escolar, school year 2024-25, math: Puerto Rico 42.9%; Barranquitas 77.6%; Maunabo 19.9%.",
+  "ask": {
+   "en": [
+    "crece math",
+    "proficient in math",
+    "crece results"
+   ],
+   "es": [
+    "crece matematicas",
+    "resultados crece",
+    "prueba crece"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.crece_english_pct",
+  "name": "Students proficient in English (CRECE, 2024-25)",
+  "domain": "education",
+  "domains": [
+   "education"
+  ],
+  "group": "Test results (CRECE)",
+  "kind": "variable",
+  "plain": "What share of public school students reached the level 'proficient' or higher in English on the CRECE test in 2024-25.",
+  "definition": "Share of public school students who scored at the level 'Proficiente' or 'Sobresaliente' in English on CRECE, Puerto Rico's standardized test, in the school year 2024-25, all tested grades together, as the Department of Education's Perfil Escolar gives it for the schools of each municipio. Puerto Rico is the share of the 125,688 students the site counts for the island.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2025,
+   "frequency": "One school year, 2024-25 (stored as 2025). The test is given every spring; a year is added when the site holds it by municipio."
+  },
+  "method": "crece_results.py; economy_series.py writes the series (`python economy_series.py --crece`). The build asks the Department of Education's school profile site for the share of all students at proficient or above, by municipio and subject, and for the island's students at each level. It takes the year only when the island's levels are the four of CRECE (Principiante, Aprendiz, Proficiente, Sobresaliente), so results of the earlier test, META-PR, are never mixed in. Shares are rounded to one decimal. The school year 2024-25 is stored as 2025.",
+  "sources": [
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "Departamento de Educación de Puerto Rico, Perfil Escolar, 'Pruebas estandarizadas', subject Inglés, school year 2024-25, all students, read 2026-12-09 (https://perfilescolar.dde.pr/). The island's shares agree with the Department's report 'Progreso académico sostenido: Resultados CRECE 2025-2026'.",
+  "how_to_read": "In Puerto Rico 39.4% of the 125,688 students tested reached proficient or higher in English in 2024-25. Barranquitas had 71.5%, Culebra 69.0% and Morovis 67.7%; Adjuntas had 22.1% and Maunabo 20.2%. 37 of the 78 municipios are above the island's share. The site gives no count of students by municipio, so a small municipio's share can rest on few students.",
+  "caveats": [
+   "One school year. CRECE is a new test: do not compare these shares with the META-PR results of earlier years, which the observatory shows in another group.",
+   "Puerto Rico sets its own test and its own line for 'proficient': do not compare these shares with a state's.",
+   "Public schools of the Department of Education, grouped by municipio as the Department's site gives them. Private schools are not in it.",
+   "The site gives no count of students by municipio. In a small municipio a few students move the share.",
+   "The site states no license. The observatory publishes the shares with credit to the Department; a license review is open.",
+   "The Department has reported 2025-26 for the island (it is not yet on the site by municipio)."
+  ],
+  "see_also": [
+   "economy.crece_spanish_pct",
+   "economy.crece_math_pct",
+   "economy.crece_science_pct",
+   "proficiency.prof_read_pct"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:crece_english_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Education · Test results (CRECE, 2024-25)): shade municipalities by this value",
+     "href": "index.html#e=crece_english_pct.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Perfil Escolar, school year 2024-25, English: Puerto Rico 39.4%; Barranquitas 71.5%; Maunabo 20.2%.",
+  "ask": {
+   "en": [
+    "crece english",
+    "proficient in english",
+    "crece results"
+   ],
+   "es": [
+    "crece ingles",
+    "resultados crece",
+    "prueba crece"
+   ]
+  },
+  "added": "2026-12-09"
+ },
+ {
+  "id": "economy.crece_science_pct",
+  "name": "Students proficient in science (CRECE, 2024-25)",
+  "domain": "education",
+  "domains": [
+   "education"
+  ],
+  "group": "Test results (CRECE)",
+  "kind": "variable",
+  "plain": "What share of public school students reached the level 'proficient' or higher in science on the CRECE test in 2024-25.",
+  "definition": "Share of public school students who scored at the level 'Proficiente' or 'Sobresaliente' in science on CRECE, Puerto Rico's standardized test, in the school year 2024-25, all tested grades together, as the Department of Education's Perfil Escolar gives it for the schools of each municipio. Puerto Rico is the share of the 55,064 students the site counts for the island.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2025,
+   "frequency": "One school year, 2024-25 (stored as 2025). The test is given every spring; a year is added when the site holds it by municipio."
+  },
+  "method": "crece_results.py; economy_series.py writes the series (`python economy_series.py --crece`). The build asks the Department of Education's school profile site for the share of all students at proficient or above, by municipio and subject, and for the island's students at each level. It takes the year only when the island's levels are the four of CRECE (Principiante, Aprendiz, Proficiente, Sobresaliente), so results of the earlier test, META-PR, are never mixed in. Shares are rounded to one decimal. The school year 2024-25 is stored as 2025.",
+  "sources": [
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "Departamento de Educación de Puerto Rico, Perfil Escolar, 'Pruebas estandarizadas', subject Ciencias, school year 2024-25, all students, read 2026-12-09 (https://perfilescolar.dde.pr/). The island's shares agree with the Department's report 'Progreso académico sostenido: Resultados CRECE 2025-2026'.",
+  "how_to_read": "In Puerto Rico 50.9% of the 55,064 students tested reached proficient or higher in science in 2024-25. Culebra had 80.0%, Barranquitas 75.6% and Morovis 75.3%; Guaynabo had 33.1% and Ceiba 31.4%. 40 of the 78 municipios are above the island's share. The site gives no count of students by municipio, so a small municipio's share can rest on few students.",
+  "caveats": [
+   "One school year. CRECE is a new test: do not compare these shares with the META-PR results of earlier years, which the observatory shows in another group.",
+   "Puerto Rico sets its own test and its own line for 'proficient': do not compare these shares with a state's.",
+   "Public schools of the Department of Education, grouped by municipio as the Department's site gives them. Private schools are not in it.",
+   "The site gives no count of students by municipio. In a small municipio a few students move the share.",
+   "The site states no license. The observatory publishes the shares with credit to the Department; a license review is open.",
+   "The Department has reported 2025-26 for the island (it is not yet on the site by municipio)."
+  ],
+  "see_also": [
+   "economy.crece_spanish_pct",
+   "economy.crece_math_pct",
+   "economy.crece_english_pct",
+   "proficiency.prof_read_pct"
+  ],
+  "where": {
+   "files": [
+    "economy_series.json:crece_science_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Education · Test results (CRECE, 2024-25)): shade municipalities by this value",
+     "href": "index.html#e=crece_science_pct.f.value.blue.q.1.1.0.85.0&ey=2025"
+    }
+   ]
+  },
+  "example": "Perfil Escolar, school year 2024-25, science: Puerto Rico 50.9%; Culebra 80.0%; Ceiba 31.4%.",
+  "ask": {
+   "en": [
+    "crece science",
+    "proficient in science",
+    "crece results"
+   ],
+   "es": [
+    "crece ciencias",
+    "resultados crece",
+    "prueba crece"
+   ]
+  },
+  "added": "2026-12-09"
+ }
+]

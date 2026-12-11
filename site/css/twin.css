@@ -591,6 +591,9 @@ kbd { font: 11px ui-monospace, Consolas, monospace; background: var(--color-bg);
 .mv-grab:hover { color: var(--color-text); background: var(--color-bg); }
 .mv-grab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
 .dragging, .dragging .mv-grab { cursor: grabbing; }
+/* the title drags the legend too (2026-12-10, opts.bar); a press that does not move still folds it */
+.econ-legend.sizable .el-toggle, .map-legend.sizable .legend-title, .legend3d.sizable .l3-fold { cursor: grab; user-select: none; touch-action: none; }
+.dragging .el-toggle, .dragging .legend-title, .dragging .l3-fold { cursor: grabbing; }
 .map-legend .mv-tools { float: right; margin: -4px -6px 2px 8px; }
 .map-legend.sizable { resize: both; overflow: auto; min-width: 160px; min-height: 60px; }
 .map-legend.moved { bottom: auto !important; max-width: calc(100% - 24px); max-height: calc(100% - 16px) !important; box-shadow: 0 10px 28px rgba(0,0,0,.28); }

@@ -89,7 +89,7 @@ def build():
     n_sens = len(D["sensitive"]["taxa"])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 98   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 99   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "flutter_dash", "table_view", "calendar_month",
                                                                                               "shield", "gavel", "bar_chart"})
@@ -155,6 +155,7 @@ def build():
     <div class="card pm-map hd-map" id="brMap" data-t="skip"></div>
     <p class="hc-key hd-legend" id="brLegend" data-t="skip"></p>
     <p class="pm-p" id="brRead" data-t="skip" aria-live="polite"></p>
+    <p class="pm-small"><a href="index.html#l=birds">{t("See the species and checklists by hexagon of 1 km² on the map", "Ver las especies y las listas de cotejo por hexágono de 1 km² en el mapa")}</a></p>
     <h3 class="hc-h3">{t("The municipios", "Los municipios")}</h3>
     <div class="card pm-tablebox" id="brTable" data-t="skip"></div>
   </section>

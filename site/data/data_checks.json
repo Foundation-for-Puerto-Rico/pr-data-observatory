@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-08",
- "series": 622,
+ "changed": "2026-12-10",
+ "series": 658,
  "places": 79,
  "rules": [
   {
@@ -14,8 +14,8 @@
     "en": "For a count with a value in every municipio, the 78 values add up to Puerto Rico’s value, within 0.5%. Not applied where the source withholds small figures.",
     "es": "En un conteo con valor en cada municipio, los 78 valores suman el valor de Puerto Rico, con un margen de 0.5%. No se aplica donde la fuente oculta cifras pequeñas."
    },
-   "datasets": 13,
-   "explained": 13,
+   "datasets": 17,
+   "explained": 17,
    "to_fix": 0,
    "new": 0
   },
@@ -74,8 +74,8 @@
     "en": "Every year is from 1800 to the year of the build.",
     "es": "Cada año está entre 1800 y el año de la compilación."
    },
-   "datasets": 0,
-   "explained": 0,
+   "datasets": 3,
+   "explained": 3,
    "to_fix": 0,
    "new": 0
   },
@@ -89,8 +89,8 @@
     "en": "A year with values for municipios has a value for Puerto Rico too, unless the dataset has none by design or the source withholds it.",
     "es": "Un año con valores por municipio tiene también un valor para Puerto Rico, salvo que el conjunto de datos no lo tenga por diseño o la fuente lo oculte."
    },
-   "datasets": 0,
-   "explained": 0,
+   "datasets": 5,
+   "explained": 5,
    "to_fix": 0,
    "new": 0
   },
@@ -104,8 +104,8 @@
     "en": "No year has exactly the same value as the year before in all 79 places (when at least 20 municipios are not zero).",
     "es": "Ningún año tiene exactamente el mismo valor que el año anterior en los 79 lugares (cuando al menos 20 municipios no son cero)."
    },
-   "datasets": 2,
-   "explained": 2,
+   "datasets": 5,
+   "explained": 5,
    "to_fix": 0,
    "new": 0
   },
@@ -119,8 +119,8 @@
     "en": "No count in a municipio grows or falls to a fifth or less, or five times or more, from one year to the next (when it is at least 100 in one of the two years).",
     "es": "Ningún conteo de un municipio sube o baja a la quinta parte o menos, o a cinco veces o más, de un año al siguiente (cuando es al menos 100 en uno de los dos años)."
    },
-   "datasets": 19,
-   "explained": 19,
+   "datasets": 21,
+   "explained": 21,
    "to_fix": 0,
    "new": 0
   },
@@ -141,6 +141,28 @@
   }
  ],
  "flags": [
+  {
+   "rule": "adds_up",
+   "key": "ch_species",
+   "label": {
+    "en": "Species with critical habitat in the area (USFWS)",
+    "es": "Especies con hábitat crítico en el área (USFWS)"
+   },
+   "doc": "critical_habitat.ch_species",
+   "periods": [
+    "2026"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "A count of species, not of land: one species's critical habitat can cross several municipios, so it counts once in each of them and once in Puerto Rico.",
+    "es": "Un conteo de especies, no de tierra: el hábitat crítico de una especie puede cruzar varios municipios, así que cuenta una vez en cada uno y una vez en Puerto Rico."
+   },
+   "checked": {
+    "en": "critical_habitat_series.json, 2026: 12 species in Puerto Rico; 35 municipios have at least one (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo and Yauco 3 each), which add up to 55.",
+    "es": "critical_habitat_series.json, 2026: 12 especies en Puerto Rico; 35 municipios tienen al menos una (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo y Yauco 3 cada uno), que suman 55."
+   },
+   "date": "2026-12-10"
+  },
   {
    "rule": "adds_up",
    "key": "crash_walk_bike",
@@ -231,6 +253,109 @@
   },
   {
    "rule": "adds_up",
+   "key": "nfip_claims",
+   "label": {
+    "en": "Flood insurance claims (NFIP), by year of the flood",
+    "es": "Reclamaciones al seguro de inundación (NFIP), por año de la inundación"
+   },
+   "doc": "economy.nfip_claims",
+   "periods": [
+    "1978",
+    "1979",
+    "1980",
+    "1981",
+    "1982",
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2020",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "FEMA gives some records no census block group or county: they count in Puerto Rico's value and in no municipio.",
+    "es": "FEMA no da grupo de bloques censal ni condado a algunos registros: cuentan en el valor de Puerto Rico y en ningún municipio."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipClaims v3, read 2026-12-09: of the 25,383 claims of 1978 to 2025, the ones with neither a censusGeoid nor a countyCode of Puerto Rico are the difference in each year (extras.nfip_placed_share).",
+    "es": "OpenFEMA NfipClaims v3, leído el 2026-12-09: de las 25,383 reclamaciones de 1978 a 2025, las que no tienen ni censusGeoid ni countyCode de Puerto Rico son la diferencia de cada año (extras.nfip_placed_share)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "adds_up",
+   "key": "nfip_policies",
+   "label": {
+    "en": "Flood insurance policies in force (NFIP)",
+    "es": "Pólizas de seguro de inundación vigentes (NFIP)"
+   },
+   "doc": "economy.nfip_policies",
+   "periods": [
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "FEMA gives some records no census block group or county: they count in Puerto Rico's value and in no municipio.",
+    "es": "FEMA no da grupo de bloques censal ni condado a algunos registros: cuentan en el valor de Puerto Rico y en ningún municipio."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipPolicies v3, read 2026-12-09: 24,681 of the 315,745 Puerto Rico records have an empty censusGeoid; the share of policies in force that is placed runs from 85% to 100% by year (extras.nfip_placed_share).",
+    "es": "OpenFEMA NfipPolicies v3, leído el 2026-12-09: 24,681 de los 315,745 registros de Puerto Rico tienen el censusGeoid vacío; la parte de las pólizas vigentes que se ubica va de 85% a 100% según el año (extras.nfip_placed_share)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "adds_up",
    "key": "nrhp_places",
    "label": {
     "en": "Places on the National Register of Historic Places (NPS)",
@@ -250,6 +375,49 @@
     "es": "La definición del conjunto de datos."
    },
    "date": "2026-12-05"
+  },
+  {
+   "rule": "adds_up",
+   "key": "ocpr_audit_reports",
+   "label": {
+    "en": "Comptroller audit reports published on the municipal government",
+    "es": "Informes de auditoría del Contralor publicados sobre el gobierno municipal"
+   },
+   "doc": "economy.ocpr_audit_reports",
+   "periods": [
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2023",
+    "2025"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico counts every report of the Comptroller's municipal branch. Reports on municipal consortia, local workforce areas and municipal corporations belong to no single municipio.",
+    "es": "Puerto Rico cuenta todos los informes de la rama municipal del Contralor. Los informes sobre consorcios municipales, áreas locales de desarrollo laboral y corporaciones municipales no pertenecen a un solo municipio."
+   },
+   "checked": {
+    "en": "Comptroller's list of reports, branch Municipio, read 2026-12-09: 84 of the 1,240 reports published from 2000 to 2025 name such an entity (for example 'CONSORCIO DE LA MONTAÑA', 6 reports).",
+    "es": "Lista de informes del Contralor, rama Municipio, leída el 2026-12-09: 84 de los 1,240 informes publicados de 2000 a 2025 nombran una entidad de ese tipo (por ejemplo 'CONSORCIO DE LA MONTAÑA', 6 informes)."
+   },
+   "date": "2026-12-09"
   },
   {
    "rule": "adds_up",
@@ -517,6 +685,197 @@
    "date": "2026-12-05"
   },
   {
+   "rule": "years",
+   "key": "ptax_personal_rate",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "periods": [
+    "2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
+    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
+   },
+   "checked": {
+    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
+    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "years",
+   "key": "ptax_real_cae",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "periods": [
+    "2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
+    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
+   },
+   "checked": {
+    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
+    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "years",
+   "key": "ptax_real_rate",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "periods": [
+    "2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
+    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
+   },
+   "checked": {
+    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
+    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_accumulated_result",
+   "label": {
+    "en": "Municipal government: accumulated surplus or deficit at year end (audited statements)",
+    "es": "Gobierno municipal: superávit o déficit acumulado al cierre del año fiscal (estados auditados)"
+   },
+   "doc": "economy.muni_accumulated_result",
+   "periods": [
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2015, 2016, 2017, 2021 and 2022: 1, 1, 4, 2 and 13.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 1, 4, 2 and 13."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_employees",
+   "label": {
+    "en": "Municipal government employees",
+    "es": "Empleados del gobierno municipal"
+   },
+   "doc": "economy.muni_employees",
+   "periods": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2013 to 2017 and 2021 to 2023: 7, 10, 4, 12, 3, 1, 18 and 8."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "muni_year_result",
+   "label": {
+    "en": "Municipal government: surplus or deficit of the fiscal year (audited statements)",
+    "es": "Gobierno municipal: exceso o deficiencia del año fiscal (estados auditados)"
+   },
+   "doc": "economy.muni_year_result",
+   "periods": [
+    "2015",
+    "2016",
+    "2017",
+    "2021",
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Puerto Rico is the sum of the 78 municipios and is given only when all 78 reported. In these fiscal years the Comptroller's workbook has no figure for at least one municipio, so a sum would understate Puerto Rico.",
+    "es": "Puerto Rico es la suma de los 78 municipios y se da solo cuando los 78 informaron. En estos años fiscales el libro del Contralor no tiene cifra para al menos un municipio, así que una suma daría de menos para Puerto Rico."
+   },
+   "checked": {
+    "en": "Comptroller's workbook Banco Central Municipios, read 2026-12-09: municipios with no figure in 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13.",
+    "es": "Libro Banco Central Municipios del Contralor, leído el 2026-12-09: municipios sin cifra en 2015, 2016, 2017, 2021 and 2022: 1, 5, 5, 2 and 13."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "island_value",
+   "key": "vital_enrolled",
+   "label": {
+    "en": "People in Plan Vital",
+    "es": "Personas en el Plan Vital"
+   },
+   "doc": "economy.vital_enrolled",
+   "periods": [
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "The ASES file of December 2022 leaves Arecibo's Plan Vital count blank and its total leaves those people out, so Puerto Rico has no value for that year.",
+    "es": "El archivo de ASES de diciembre de 2022 deja en blanco el conteo de Plan Vital de Arecibo y su total no incluye a esas personas, así que Puerto Rico no tiene valor para ese año."
+   },
+   "checked": {
+    "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
+    "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   },
+   "date": "2026-12-10"
+  },
+  {
+   "rule": "island_value",
+   "key": "vital_platino_enrolled",
+   "label": {
+    "en": "People in the government health plan (Plan Vital and Platino)",
+    "es": "Personas en el plan de salud del gobierno (Plan Vital y Platino)"
+   },
+   "doc": "economy.vital_platino_enrolled",
+   "periods": [
+    "2022"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "The ASES file of December 2022 leaves Arecibo's Plan Vital count blank and its total leaves those people out, so Puerto Rico has no value for that year.",
+    "es": "El archivo de ASES de diciembre de 2022 deja en blanco el conteo de Plan Vital de Arecibo y su total no incluye a esas personas, así que Puerto Rico no tiene valor para ese año."
+   },
+   "checked": {
+    "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
+    "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   },
+   "date": "2026-12-10"
+  },
+  {
    "rule": "copied_year",
    "key": "bridges",
    "label": {
@@ -537,6 +896,84 @@
     "es": "National Bridge Inventory de la FHWA, archivos PR20 y PR21: los mismos 2,334 números de estructura, con 1,353 fechas de inspección nuevas y calificaciones de condición cambiadas, así que el archivo de 2021 es una entrega nueva."
    },
    "date": "2026-12-05"
+  },
+  {
+   "rule": "copied_year",
+   "key": "ptax_personal_rate",
+   "label": {
+    "en": "Property tax rate on personal property (what the business pays)",
+    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
+   },
+   "doc": "economy.ptax_personal_rate",
+   "periods": [
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2024-2025",
+    "2026-2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "No municipio changed the personal property rate in those fiscal years: a municipal legislature changes it by ordinance, which is rare. The CRIM certified a new table each year with the same rates.",
+    "es": "Ningún municipio cambió el tipo sobre la propiedad mueble en esos años fiscales: la legislatura municipal lo cambia por ordenanza, lo cual es raro. El CRIM certificó una tabla nueva cada año con los mismos tipos."
+   },
+   "checked": {
+    "en": "CRIM, Tipos contributivos, the tables of fiscal years 2019-20 to 2026-27 (ten separate scanned PDFs, each transcribed on its own): the rows are equal in those pairs of years, and differ in the others (Luquillo and San Sebastián in 2019-20, Vieques in 2023-24, seven municipios in 2025-26).",
+    "es": "CRIM, Tipos contributivos, las tablas de los años fiscales 2019-20 a 2026-27 (diez PDF escaneados distintos, cada uno transcrito por separado): las filas son iguales en esos pares de años y distintas en los demás (Luquillo y San Sebastián en 2019-20, Vieques en 2023-24, siete municipios en 2025-26)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "copied_year",
+   "key": "ptax_real_cae",
+   "label": {
+    "en": "Special additional property tax for municipal debt (CAE), real property",
+    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
+   },
+   "doc": "economy.ptax_real_cae",
+   "periods": [
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2024-2025",
+    "2026-2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "No municipio changed the special additional tax (CAE) on real property in those fiscal years: a municipal legislature changes it by ordinance, which is rare. The CRIM certified a new table each year with the same rates.",
+    "es": "Ningún municipio cambió la Contribución Adicional Especial (CAE) sobre la propiedad inmueble en esos años fiscales: la legislatura municipal lo cambia por ordenanza, lo cual es raro. El CRIM certificó una tabla nueva cada año con los mismos tipos."
+   },
+   "checked": {
+    "en": "CRIM, Tipos contributivos, the tables of fiscal years 2019-20 to 2026-27 (ten separate scanned PDFs, each transcribed on its own): the rows are equal in those pairs of years, and differ in the others (Luquillo and San Sebastián in 2019-20, Vieques in 2023-24, seven municipios in 2025-26).",
+    "es": "CRIM, Tipos contributivos, las tablas de los años fiscales 2019-20 a 2026-27 (diez PDF escaneados distintos, cada uno transcrito por separado): las filas son iguales en esos pares de años y distintas en los demás (Luquillo y San Sebastián en 2019-20, Vieques en 2023-24, siete municipios en 2025-26)."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "copied_year",
+   "key": "ptax_real_rate",
+   "label": {
+    "en": "Property tax rate on real property (what the owner pays)",
+    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
+   },
+   "doc": "economy.ptax_real_rate",
+   "periods": [
+    "2020-2021",
+    "2021-2022",
+    "2022-2023",
+    "2024-2025",
+    "2026-2027"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "No municipio changed the real property rate in those fiscal years: a municipal legislature changes it by ordinance, which is rare. The CRIM certified a new table each year with the same rates.",
+    "es": "Ningún municipio cambió el tipo sobre la propiedad inmueble en esos años fiscales: la legislatura municipal lo cambia por ordenanza, lo cual es raro. El CRIM certificó una tabla nueva cada año con los mismos tipos."
+   },
+   "checked": {
+    "en": "CRIM, Tipos contributivos, the tables of fiscal years 2019-20 to 2026-27 (ten separate scanned PDFs, each transcribed on its own): the rows are equal in those pairs of years, and differ in the others (Luquillo and San Sebastián in 2019-20, Vieques in 2023-24, seven municipios in 2025-26).",
+    "es": "CRIM, Tipos contributivos, las tablas de los años fiscales 2019-20 a 2026-27 (diez PDF escaneados distintos, cada uno transcrito por separado): las filas son iguales en esos pares de años y distintas en los demás (Luquillo y San Sebastián en 2019-20, Vieques en 2023-24, siete municipios en 2025-26)."
+   },
+   "date": "2026-12-09"
   },
   {
    "rule": "copied_year",
@@ -952,6 +1389,75 @@
   },
   {
    "rule": "jumps",
+   "key": "nfip_claims",
+   "label": {
+    "en": "Flood insurance claims (NFIP), by year of the flood",
+    "es": "Reclamaciones al seguro de inundación (NFIP), por año de la inundación"
+   },
+   "doc": "economy.nfip_claims",
+   "periods": [
+    "1978-1979",
+    "1979-1980",
+    "1980-1981",
+    "1984-1985",
+    "1985-1986",
+    "1986-1987",
+    "1991-1992",
+    "1995-1996",
+    "1996-1997",
+    "1997-1998",
+    "1998-1999",
+    "2003-2004",
+    "2004-2005",
+    "2007-2008",
+    "2008-2009",
+    "2009-2010",
+    "2010-2011",
+    "2011-2012",
+    "2012-2013",
+    "2013-2014",
+    "2016-2017",
+    "2017-2018"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Claims follow floods: many in a year with a storm or a large flood, few in the years around it.",
+    "es": "Las reclamaciones siguen a las inundaciones: muchas en un año con una tormenta o una inundación grande, pocas en los años cercanos."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipClaims v3, read 2026-12-10, Puerto Rico by yearOfLoss: 258 in 1978, 2,558 in 1979, 307 in 1980, 1,261 in 1981, 182 in 1984, 2,468 in 1985, 974 in 1986, 1,141 in 1987, 33 in 1991, 600 in 1992, 93 in 1995, 1,797 in 1996 (Hurricane Hortense), 63 in 1997, 4,951 in 1998 (Hurricane Georges), 180 in 1999, 671 in 2003, 927 in 2004, 315 in 2005, 145 in 2007, 796 in 2008, 368 in 2009, 274 in 2010, 788 in 2011, 139 in 2012, 242 in 2013, 24 in 2014, 17 in 2016, 734 in 2017 (Hurricanes Irma and María) and 8 in 2018. The municipios named move with the island in the same years.",
+    "es": "OpenFEMA NfipClaims v3, leído el 2026-12-10, Puerto Rico por yearOfLoss: 258 en 1978, 2,558 en 1979, 307 en 1980, 1,261 en 1981, 182 en 1984, 2,468 en 1985, 974 en 1986, 1,141 en 1987, 33 en 1991, 600 en 1992, 93 en 1995, 1,797 en 1996 (huracán Hortense), 63 en 1997, 4,951 en 1998 (huracán Georges), 180 en 1999, 671 en 2003, 927 en 2004, 315 en 2005, 145 en 2007, 796 en 2008, 368 en 2009, 274 en 2010, 788 en 2011, 139 en 2012, 242 en 2013, 24 en 2014, 17 en 2016, 734 en 2017 (huracanes Irma y María) y 8 en 2018. Los municipios señalados se mueven con la isla en los mismos años."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "jumps",
+   "key": "nfip_policies",
+   "label": {
+    "en": "Flood insurance policies in force (NFIP)",
+    "es": "Pólizas de seguro de inundación vigentes (NFIP)"
+   },
+   "doc": "economy.nfip_policies",
+   "periods": [
+    "2012-2013",
+    "2013-2014",
+    "2017-2018",
+    "2023-2024",
+    "2024-2025"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Policies in force fell across Puerto Rico in those years, not in one municipio: from 57,265 at the end of 2012 to 40,027 in 2013 and 14,219 in 2014. FEMA's file does not give the reason.",
+    "es": "Las pólizas vigentes bajaron en todo Puerto Rico en esos años, no en un solo municipio: de 57,265 al final de 2012 a 40,027 en 2013 y 14,219 en 2014. El archivo de FEMA no da la razón."
+   },
+   "checked": {
+    "en": "OpenFEMA NfipPolicies v3: the count of records received equals FEMA's own count (315,745), and the island's policies in force fall in the same years as the municipios named.",
+    "es": "OpenFEMA NfipPolicies v3: el conteo de registros recibidos es igual al conteo de FEMA (315,745), y las pólizas vigentes de la isla bajan en los mismos años que los municipios señalados."
+   },
+   "date": "2026-12-09"
+  },
+  {
+   "rule": "jumps",
    "key": "opioid_rx_claims",
    "label": {
     "en": "Opioid prescriptions filled in Medicare Part D (number)",
@@ -997,8 +1503,8 @@
   }
  ],
  "facts": {
-  "facts": 857,
-  "agree": 857,
+  "facts": 921,
+  "agree": 921,
   "topics": [
    {
     "id": "population",
@@ -1017,8 +1523,8 @@
      "es": "Economía",
      "en": "Economy"
     },
-    "series": 127,
-    "facts": 103,
+    "series": 131,
+    "facts": 107,
     "no_figure": 24,
     "done": "2026-12-05"
    },
@@ -1028,9 +1534,9 @@
      "es": "Dinero público",
      "en": "Public money"
     },
-    "series": 39,
-    "facts": 39,
-    "no_figure": 0,
+    "series": 56,
+    "facts": 55,
+    "no_figure": 1,
     "done": "2026-12-05"
    },
    {
@@ -1039,9 +1545,9 @@
      "es": "Vivienda",
      "en": "Housing"
     },
-    "series": 48,
+    "series": 53,
     "facts": 41,
-    "no_figure": 7,
+    "no_figure": 12,
     "done": "2026-12-06"
    },
    {
@@ -1050,8 +1556,8 @@
      "es": "Salud",
      "en": "Health"
     },
-    "series": 66,
-    "facts": 57,
+    "series": 69,
+    "facts": 60,
     "no_figure": 5,
     "done": null
    },
@@ -1061,8 +1567,8 @@
      "es": "Educación",
      "en": "Education"
     },
-    "series": 27,
-    "facts": 27,
+    "series": 31,
+    "facts": 31,
     "no_figure": 0,
     "done": "2026-12-08"
    },
@@ -1072,9 +1578,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 35,
+    "series": 38,
     "facts": 6,
-    "no_figure": 29,
+    "no_figure": 32,
     "done": "2026-12-08"
    },
    {
@@ -2707,6 +3213,93 @@
     "why": {
      "en": "EPA's Facility Registry Service marked which Risk Management Plan registrations were current until it reloaded them in April 2026; it now marks all 157 Puerto Rico records active. ECHO lists 156 Puerto Rico facilities with an RMP ID and no status, and EPA's RMP Public Data Tool is offline. The map keeps the 33 that the registry marked active on 17 October 2026; EPA's RMP database through 2025, released under the Freedom of Information Act, has 32 not deregistered. No publisher now states the current count.",
      "es": "El Facility Registry Service de la EPA marcaba cuáles registros del Plan de Manejo de Riesgos estaban vigentes hasta que los recargó en abril de 2026; ahora marca activos los 157 registros de Puerto Rico. ECHO lista 156 instalaciones de Puerto Rico con un identificador RMP y sin estado, y la herramienta pública de datos RMP de la EPA está fuera de servicio. El mapa conserva las 33 que el registro marcaba activas el 17 de octubre de 2026; la base de datos RMP de la EPA hasta 2025, divulgada bajo la Ley de Libertad de Información, tiene 32 sin baja. Ninguna fuente publica hoy el conteo vigente."
+    }
+   },
+   {
+    "label": {
+     "en": "Flood insurance (NFIP) by municipio (5 series)",
+     "es": "Seguro de inundación (NFIP) por municipio (5 series)"
+    },
+    "series": [
+     "nfip_policies",
+     "nfip_coverage",
+     "nfip_premium",
+     "nfip_claims",
+     "nfip_claims_paid"
+    ],
+    "labels": [
+     {
+      "en": "Flood insurance policies in force (NFIP)",
+      "es": "Pólizas de seguro de inundación vigentes (NFIP)"
+     },
+     {
+      "en": "Flood insurance coverage in force (NFIP)",
+      "es": "Cubierta de seguro de inundación vigente (NFIP)"
+     },
+     {
+      "en": "Flood insurance premiums of the policies in force (NFIP)",
+      "es": "Primas de las pólizas de seguro de inundación vigentes (NFIP)"
+     },
+     {
+      "en": "Flood insurance claims (NFIP), by year of the flood",
+      "es": "Reclamaciones al seguro de inundación (NFIP), por año de la inundación"
+     },
+     {
+      "en": "Flood insurance claims paid (NFIP), by year of the flood",
+      "es": "Reclamaciones pagadas por el seguro de inundación (NFIP), por año de la inundación"
+     }
+    ],
+    "why": {
+     "en": "Totals the observatory adds up from FEMA's redacted policy and claim records: policies in force on 31 December and claims by year of loss, placed by census block group. FEMA publishes the records, not totals by municipio or year for Puerto Rico; its table of residential penetration rates has no Puerto Rico rows (checked 2026-12-09). The build checks that it received the number of records FEMA reports.",
+     "es": "Totales que el observatorio suma de los registros redactados de pólizas y reclamaciones de FEMA: pólizas vigentes al 31 de diciembre y reclamaciones por año de la pérdida, ubicadas por grupo de bloques censal. FEMA publica los registros, no totales por municipio o año para Puerto Rico; su tabla de tasas de penetración residencial no tiene filas de Puerto Rico (verificado el 2026-12-09). La compilación comprueba que recibió el número de registros que FEMA informa."
+    }
+   },
+   {
+    "label": {
+     "en": "Comptroller audit reports by municipio (1 series)",
+     "es": "Informes de auditoría del Contralor por municipio (1 serie)"
+    },
+    "series": [
+     "ocpr_audit_reports"
+    ],
+    "labels": [
+     {
+      "en": "Comptroller audit reports published on the municipal government",
+      "es": "Informes de auditoría del Contralor publicados sobre el gobierno municipal"
+     }
+    ],
+    "why": {
+     "en": "A count the observatory makes from the Comptroller's public list of reports (branch Municipio), by entity and year of publication. The Comptroller publishes the list and the reports, not a count by municipio and year. The build checks that it received the number of rows the list reports.",
+     "es": "Un conteo que el observatorio hace de la lista pública de informes del Contralor (rama Municipio), por entidad y año de publicación. El Contralor publica la lista y los informes, no un conteo por municipio y año. La compilación comprueba que recibió el número de filas que la lista informa."
+    }
+   },
+   {
+    "label": {
+     "en": "Critical habitat by municipio (USFWS; 3 series)",
+     "es": "Hábitat crítico por municipio (USFWS; 3 series)"
+    },
+    "series": [
+     "ch_land_km2",
+     "ch_land_pct",
+     "ch_species"
+    ],
+    "labels": [
+     {
+      "en": "Land in critical habitat (USFWS), km²",
+      "es": "Tierra en hábitat crítico (USFWS), km²"
+     },
+     {
+      "en": "Land in critical habitat (USFWS), % of land",
+      "es": "Tierra en hábitat crítico (USFWS), % de la tierra"
+     },
+     {
+      "en": "Species with critical habitat in the area (USFWS)",
+      "es": "Especies con hábitat crítico en el área (USFWS)"
+     }
+    ],
+    "why": {
+     "en": "The US Fish and Wildlife Service publishes each designation as an outline, with its species and Federal Register rule, not areas by municipio or barrio. The land in critical habitat and the species counts are made by the observatory: it lays the outlines over the 2020 Census barrios and measures them (critical_habitat.py; docs/critical-habitat.md). No publisher states the result.",
+     "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada designación como un contorno, con su especie y la regla del Registro Federal, no áreas por municipio o barrio. La tierra en hábitat crítico y los conteos de especies los hace el observatorio: superpone los contornos a los barrios del Censo 2020 y los mide (critical_habitat.py; docs/critical-habitat.md). Ninguna fuente publica el resultado."
     }
    }
   ]

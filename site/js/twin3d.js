@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=7', 'core/reliability.js?v=4', 'core/engine.js?v=15', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=35'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=4', 'core/engine.js?v=15', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=36'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -1108,7 +1108,7 @@ initTabs(); initPanel(); initFolds($('#tab-layers'));
 // the camera are settings of the view, not data, so they are not counted and "Turn all off" leaves them as they are. Límites (the municipal lines) is the reference layer, as on
 // the 2D map: on when the view opens, never counted. The walk rings count while they are drawn (zoom 14, and stops or stations on).
 Core.activelayers.mount(Core.activelayers.combine(
-  Core.activelayers.switches(['lyBarrios', 'lyCols', 'lyOz', 'lyDistricts', 'lySurfHeat', 'lyFlood', 'lySlr', 'lyProt', 'lyDumping', 'lyBroadband', 'lyHexgrid', 'lyPowerLines', 'lyPlants', 'lyReservoirs', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyLanduse', 'lySoil', 'lySlide', 'lyPubHousing', 'lyLihtc', 'lyRoutes', 'lyFprRoutes', 'lyPublicos', 'lyLinks', 'lyTraffic', 'lyCommute', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyQuakes', 'lyShaking', 'lyStops', 'lyHubs', 'lyTaxi', 'walkRings', 'lyTrips', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric', 'lyComunidades', 'lyWcrp', 'lyPlaces', 'lySupRoutes', 'lySupStops', 'lyStorms', 'lyGaps', 'lyXfer'].map(id => $('#' + id)),
+  Core.activelayers.switches(['lyBarrios', 'lyCols', 'lyOz', 'lyHabitat', 'lySubbarrios', 'lyDistricts', 'lySurfHeat', 'lyFlood', 'lySlr', 'lyProt', 'lyDumping', 'lyBroadband', 'lyHexgrid', 'lyPowerLines', 'lyPlants', 'lyReservoirs', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyLanduse', 'lySoil', 'lySlide', 'lyPubHousing', 'lyLihtc', 'lyRoutes', 'lyFprRoutes', 'lyPublicos', 'lyLinks', 'lyTraffic', 'lyCommute', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyQuakes', 'lyShaking', 'lyStops', 'lyHubs', 'lyTaxi', 'walkRings', 'lyTrips', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric', 'lyComunidades', 'lyWcrp', 'lyPlaces', 'lySupRoutes', 'lySupStops', 'lyStorms', 'lyGaps', 'lyXfer'].map(id => $('#' + id)),
     { lyCols: () => $('#metric').value === '__any' ? (ENG.E && ENG.E.V[ENG.h] ? T(ENG.E.V[ENG.h].label) : '') : $('#metric').selectedOptions[0].text, walkRings: () => T('Walk rings') },   // the columns by their measure
     { walkRings: () => ringsDrawn() }),
   Core.activelayers.plan(() => Plan.root ? Plan : null),
@@ -1135,8 +1135,15 @@ Core.activelayers.mount(Core.activelayers.combine(
     if (it.id === 'supLegend') { let n = it.ph.previousElementSibling; while (n && n.tagName !== 'H2') n = n.previousElementSibling; return words(n); }
     const c = $('#' + it.lys[0]), l = c && c.closest('label'); return words(l && (l.querySelector('.ly-name') || l));
   };
-  let out = false, mv = null, shown = -1, shut = false;
-  try { shut = sessionStorage.getItem('l3Shut') === '1'; } catch { /* storage blocked: open */ }
+  // Where the legends start (2026-12-10): under their layers in the side panel, as before the box. "Legends on the map" above each one puts them all in the box,
+  // kept for the visit (sessionStorage 'l3Out'); the box's "Put the legends back in the panel" returns them.
+  let out = false, mv = null, shown = -1, shut = false, chosen = false, want = false;
+  try { shut = sessionStorage.getItem('l3Shut') === '1'; chosen = sessionStorage.getItem('l3Out') === '1'; } catch { /* storage blocked: open, in the panel */ }
+  items.forEach(it => {
+    it.row = document.createElement('div'); it.row.className = 'l3-outrow'; it.row.hidden = true;
+    it.row.innerHTML = `<button type="button" class="linklike l3-out" title="${esc(T('Put the legends in a box on the map, where it can be moved and resized'))}"><span class="ms-icon" aria-hidden="true">open_in_new</span>${esc(T('Legends on the map'))}</button>`;
+    it.ph.after(it.row);
+  });
   function spot() {   // in its place, the box ends above the map's credits (their height changes with the width and the sources shown) and starts below the 2D / 3D note
     if (!box.classList.contains('show') || box.classList.contains('moved')) return;
     const h = host.getBoundingClientRect(), c = host.querySelector('.maplibregl-ctrl-bottom-left'), r = c && c.getBoundingClientRect(), m = document.querySelector('.ws-mode3d'), q = m && m.getBoundingClientRect();
@@ -1148,24 +1155,32 @@ Core.activelayers.mount(Core.activelayers.combine(
   function sync() {   // a legend shows while its layer is on and it has something to say; the box, while one does. Each write only when it changes (the observer below)
     let n = 0;
     items.forEach(it => {
-      const on = out && it.lys.some(id => { const c = $('#' + id); return !!(c && c.checked); }) && it.el.style.display !== 'none' && !!it.el.innerHTML.trim();
+      const vis = it.lys.some(id => { const c = $('#' + id); return !!(c && c.checked); }) && it.el.style.display !== 'none' && !!it.el.innerHTML.trim(), on = out && vis, offer = want && !out && vis;
       if (it.s.hidden === on) it.s.hidden = !on;
+      if (it.row.hidden === offer) it.row.hidden = !offer;
       if (on) { n++; const t = name(it); if (it.h.textContent !== t) it.h.textContent = t; }
     });
     if (box.classList.contains('show') !== n > 0) box.classList.toggle('show', n > 0);
     if (n !== shown) { shown = n; box.querySelector('.l3-t').textContent = T('Legend ({n})', { n }); }
     if (mv) mv.place(); else spot();
   }
-  function apply() {   // the legends go into the box with a mouse, back under their layers without one
-    const want = !!AL.moveTools(); if (want === out) return; out = want;
-    box.querySelector('.mv-tools').innerHTML = want ? AL.moveTools() : '';
-    items.forEach(it => { if (want) it.s.appendChild(it.el); else it.ph.after(it.el); });
-    if (want && !mv) mv = AL.movable(box, '.mv-grab', host, { key: 'l3Pos', can: () => out, after: on => { const b = box.querySelector('.mv-back'); if (b && b.hidden === on) b.hidden = !on; spot(); } });
+  function apply() {   // the legends go into the box when chosen with a mouse; under their layers otherwise (a phone, a touch screen, a narrow window)
+    want = !!AL.moveTools(); const go = want && chosen; if (go === out) { sync(); return; } out = go;
+    const tools = box.querySelector('.mv-tools'); tools.innerHTML = go ? AL.moveTools() : '';
+    const b = tools.querySelector('.mv-back'); if (b) { b.hidden = false; b.title = T('Put the legends back in the panel'); b.setAttribute('aria-label', b.title); }   // here it returns the legends to the panel
+    items.forEach(it => { if (go) it.s.appendChild(it.el); else it.row.after(it.el); });
+    if (go && !mv) mv = AL.movable(box, '.mv-grab', host, { key: 'l3Pos', bar: '.l3-bar', can: () => out, after: spot });
     sync();
   }
+  const choose = (v) => { chosen = v; try { sessionStorage.setItem('l3Out', v ? '1' : '0'); } catch { /* not kept */ } };
   const setFold = () => { fold.setAttribute('aria-expanded', String(!shut)); body.hidden = shut; box.querySelector('.l3-chev').textContent = shut ? 'keyboard_arrow_down' : 'keyboard_arrow_up'; };
   fold.addEventListener('click', () => { shut = !shut; try { sessionStorage.setItem('l3Shut', shut ? '1' : '0'); } catch { /* not kept */ } setFold(); if (mv) mv.place(); });
-  box.addEventListener('click', e => { if (e.target.closest('.mv-back') && mv) { mv.putBack(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); } });
+  box.addEventListener('click', e => {
+    if (!e.target.closest('.mv-back')) return;
+    choose(false); if (mv) mv.putBack(); apply();
+    const r = items.find(it => !it.el.closest('[hidden]') && it.el.offsetParent); if (r) (r.row.hidden ? r.el : r.row.querySelector('button')).focus();   // back to the first legend in sight, or its own button
+  });
+  items.forEach(it => it.row.querySelector('button').addEventListener('click', () => { choose(true); apply(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); }));
   const mo = new MutationObserver(sync);   // what the layers write into their legends (their content, and display: none while off)
   items.forEach(it => mo.observe(it.el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] }));
   document.addEventListener('change', e => { if (e.target.type === 'checkbox') sync(); }, true);   // a layer turned on or off (capture: the switches' change events do not bubble)
@@ -1216,8 +1231,8 @@ map.on('zoomend', () => { if ($('#walkRings').checked) Core.activelayers.changed
 // The public facilities: core/facilities.js (shared with the 2D map), js/facilities3d.js and their Spanish load the first time one of their layers or help buttons is used; each layer's file on first use
 let facP = null, facJs = null;
 const addJs = (src, integrity) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; } s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=31')).then(() => addJs('js/facilities3d.js?v=17')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
-const FAC = { oz: 'lyOz', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', districts: 'lyDistricts' };
+const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=34')).then(() => addJs('js/facilities3d.js?v=17')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
+const FAC = { oz: 'lyOz', habitat: 'lyHabitat', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', districts: 'lyDistricts' };
 Object.entries(FAC).forEach(([k, id]) => { $('#' + id).onchange = async e => { try { if (e.target.checked) { await facLoad(); await Facilities3D.show(k); } else if (typeof Facilities3D !== 'undefined') Facilities3D.hide(k); } catch { e.target.checked = false; refreshFolds(); toast(T('That layer could not be loaded. Check your connection and try again.'), 6000); } }; });
 document.addEventListener('click', e => { const h = e.target.closest('[data-help^="fac_"]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); facLoad().then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);   // a help text that has not arrived: load it, then press the button again
 // Soils and Landslide susceptibility: js/soil.js (the 2D map's tables, legends and pop-up), js/soil3d.js and their Spanish, loaded the first time either layer or its help is used

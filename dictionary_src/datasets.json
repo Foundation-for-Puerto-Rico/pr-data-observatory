@@ -1542,15 +1542,17 @@
    "id": "economy_series",
    "file": "economy_series.json",
    "title": {
-    "en": "Economy and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, Police)",
-    "es": "Variables de economía y seguridad pública por año, 78 municipios (BLS, Censo, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, Policía)"
+    "en": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
+    "es": "Variables de economía, dinero público y seguridad pública por año, 78 municipios (BLS, Censo, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Contralor, Policía)"
    },
    "domains": [
     "economy",
     "public-money",
     "population",
     "economy.visitor-economy",
-    "infrastructure"
+    "infrastructure",
+    "health",
+    "education"
    ],
    "geography": {
     "level": "municipio",
@@ -1558,8 +1560,8 @@
    },
    "time": {
     "type": "period",
-    "first": 2001,
-    "last": 2025,
+    "first": 1978,
+    "last": 2027,
     "years_path": "years"
    },
    "sources": [
@@ -1572,7 +1574,14 @@
     "fac",
     "nmtc",
     "census_pep",
-    "ppr_type1"
+    "ppr_type1",
+    "crim_tipos",
+    "fomb_crim_plan",
+    "ases_beneficiarios",
+    "ocpr_informes",
+    "econ_census_2022",
+    "ocpr_estadisticas",
+    "dde_perfil_escolar"
    ],
    "licence_class": "unstated",
    "cadence": "annual",
@@ -1581,7 +1590,7 @@
    "flags": [
     "federal-grant"
    ],
-   "note": "Calendar or fiscal year values; ACS items are 5-year windows labeled by end year. The key list includes 72 (Puerto Rico as a whole).",
+   "note": "Calendar or fiscal year values; ACS items are 5-year windows labeled by end year. The key list includes 72 (Puerto Rico as a whole). The last year, 2027, is municipal fiscal year 2026-27 (July 2026 to June 2027): only the property tax rates, which the CRIM certifies before the year starts, reach it.",
    "review": [
     {
      "type": "compliance",
@@ -1631,6 +1640,49 @@
      "summary": {
       "en": "Finance and Compliance review of federal grant content",
       "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
+     }
+    },
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "ptax_real_rate",
+      "ptax_personal_rate",
+      "ptax_real_cae"
+     ],
+     "note": "The property tax rates were transcribed from the tables the CRIM certifies each year and posts on its portal as scanned PDFs. The portal's terms reserve copyright in its contents ('Copyright 2020 by CRIM y/o sus proveedores') and state no reuse terms for the tables. The rates themselves are public acts set by each municipal legislature, and the observatory publishes the figures with credit, not the scans. Decide whether to ask the CRIM to confirm in writing that republishing the rates by municipio is acceptable. Nothing comes from the Catastro Digital services, whose license forbids download (CATASTRO_ASSESSMENT_2026-10-01.md).",
+     "summary": {
+      "en": "confirmation from the CRIM that its certified tax rates may be republished",
+      "es": "confirmación del CRIM de que sus tipos contributivos certificados se pueden volver a publicar"
+     }
+    },
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "vital_platino_enrolled",
+      "vital_enrolled",
+      "platino_enrolled"
+     ],
+     "note": "The counts of people in Plan Vital and Medicare Platino come from the monthly Excel reports of the Administración de Seguros de Salud (ASES) that the Instituto de Estadísticas de Puerto Rico lists. Neither the files nor the page state reuse terms, and the page footer reserves all rights. The files hold counts by municipio and sex, no personal data, and the observatory publishes the totals with credit. Decide whether to ask the Instituto or ASES to confirm in writing that republishing the counts by municipio is acceptable.",
+     "summary": {
+      "en": "license review of the ASES enrollment counts (no reuse terms stated)",
+      "es": "revisión de licencia de los conteos de beneficiarios de ASES (no se indican términos de reutilización)"
+     }
+    },
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "crece_spanish_pct",
+      "crece_math_pct",
+      "crece_english_pct",
+      "crece_science_pct"
+     ],
+     "note": "The CRECE shares by municipio come from the Department of Education's school profile site (perfilescolar.dde.pr), which states no reuse terms. The observatory reads only the share for all students by municipio and subject, no figure about a student or a school, and publishes it with credit. Decide whether to ask the Department to confirm in writing that republishing the shares is acceptable.",
+     "summary": {
+      "en": "license review of the CRECE results by municipio (no reuse terms stated)",
+      "es": "revisión de licencia de los resultados de CRECE por municipio (no se indican términos de reutilización)"
      }
     }
    ]
@@ -6798,6 +6850,36 @@
    "note": "The pop-up of the map's airports layer reads it the first time the layer is shown, in 2D and 3D (air_travel.py; HANDOFF decision 120). For each airport with airline passengers in the last 12 months, keyed by FAA code as the layer is (BTS's JRV is the FAA's RVR, Ceiba): passengers arriving from and leaving for outside Puerto Rico, passengers arriving on flights within Puerto Rico, and the arrivals and departures of the 12 months before. from and latest give the months."
   },
   {
+   "id": "tourism_supply",
+   "file": "tourism_supply.json",
+   "title": {
+    "en": "Tourism supply: tourism places by category, type, municipio and tourism region, with the endorsed lodging and its rooms",
+    "es": "Oferta turística: lugares turísticos por categoría, tipo, municipio y región turística, con las hospederías endosadas y sus habitaciones"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "municipios.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "tier": "small",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "overture",
+    "prtc_room_inventory",
+    "prtc_regions",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, a telephone or a social account and the places with none, one, two or all three of those signs (digital presence, step 2), the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); for Puerto Rico, the places and the digital presence of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
+  },
+  {
    "id": "cancer_types",
    "file": "cancer_types.json",
    "title": {
@@ -7760,6 +7842,153 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page birds.html, which loads it (birds.py; HANDOFF decision 130, step 1; docs/birds.md). From the eBird Observation Dataset through GBIF, counts only: for Puerto Rico and each municipio, checklists (eBird's eventID), species and records of the last five full years of the edition; by calendar month, records, checklists and species; records by year since 2000; the licences of every bird record GBIF holds for Puerto Rico in those years; the birds the Endangered Species Act lists, for Puerto Rico as a whole; and the sensitive list (every listed taxon of Puerto Rico in USFWS ECOS, with its GBIF species key). No point, eBird location, checklist id or observer, and no listed species by place: birds.py --check fails the file otherwise."
+  },
+  {
+   "id": "critical_habitat",
+   "file": "critical_habitat.geojson",
+   "title": {
+    "en": "Critical habitat of threatened and endangered species in Puerto Rico (USFWS final designations), map layer",
+    "es": "Hábitat crítico de especies amenazadas y en peligro de extinción en Puerto Rico (designaciones finales del USFWS), capa del mapa"
+   },
+   "domains": [
+    "environment.land",
+    "environment",
+    "hazards"
+   ],
+   "geography": {
+    "level": "polygon"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One feature per species (12 on 2026-12-10): scientific name (s), English and Spanish common names (en, es; empty when the species has none), kind (c: 1 amphibians, 2 reptiles, 3 sea turtles, 4 birds, 5 insects, 6 plants), listing status (st), publication date of the rule (pub), Federal Register citation (fr), area (km2) and land area (land_km2, km²), the municipios with the most of its land (m) and how many it covers (nm). Outlines simplified to about 15 m, rounded to 5 decimals. Drawn by the 2D map and the 3D view (core/facilities.js, layer habitat). Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "critical_habitat_series",
+   "file": "critical_habitat_series.json",
+   "title": {
+    "en": "Critical habitat by municipio: land in critical habitat (km² and % of land) and species with critical habitat (USFWS)",
+    "es": "Hábitat crítico por municipio: tierra en hábitat crítico (km² y % de la tierra) y especies con hábitat crítico (USFWS)"
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "3 datasets for the 78 municipios and Puerto Rico (the key list ends with 72): land in the union of the USFWS final critical habitat designations (km²), its share of the land, and the species whose designation covers at least 1 ha of the area's land. Measured on the 2020 Census barrio outlines in EPSG:32161; a municipio is the sum of its barrios; Puerto Rico's species count is the number of species, not a sum. Each variable names its barrio file (barrioFile). Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "critical_habitat_barrio",
+   "file": "critical_habitat_barrio.json",
+   "title": {
+    "en": "Critical habitat by barrio: land in critical habitat and species with critical habitat, 901 barrios (USFWS)",
+    "es": "Hábitat crítico por barrio: tierra en hábitat crítico y especies con hábitat crítico, 901 barrios (USFWS)"
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfws_critical_habitat",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The same 3 datasets as critical_habitat_series.json for the 901 barrios, under the same keys, in the order of geo.ids. The Analysis tab reads it the first time a layer of these datasets is shaded by barrio. Built by critical_habitat.py; docs/critical-habitat.md.",
+   "review": []
+  },
+  {
+   "id": "subbarrios",
+   "file": "subbarrios.geojson",
+   "title": {
+    "en": "Subbarrios of the 2020 Census with residents, housing units and density, map layer",
+    "es": "Subbarrios del Censo 2020 con residentes, unidades de vivienda y densidad, capa del mapa"
+   },
+   "domains": [
+    "system.geography",
+    "population",
+    "housing"
+   ],
+   "geography": {
+    "level": "polygon"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2020,
+    "last": 2020
+   },
+   "sources": [
+    "census_tiger",
+    "census_decennial"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "145 subbarrios in 30 barrios of 23 municipios (72 in San Juan): GEOID, name, barrio, municipio, 2020 residents and housing units, land and density. Built by subbarrios.py from TIGERweb; docs/subbarrios.md.",
+   "review": []
+  },
+  {
+   "id": "birds_hex",
+   "file": "birds_hex.geojson",
+   "title": {
+    "en": "Birds reported by hexagon of 1 km², 2021 to 2025 (eBird through GBIF), map layer",
+    "es": "Aves informadas por hexágono de 1 km², de 2021 a 2025 (eBird vía GBIF), capa del mapa"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": "field:id"
+   },
+   "time": {
+    "type": "window",
+    "first": 2021,
+    "last": 2025
+   },
+   "tier": "small",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "gbif_ebird"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
   }
  ]
 }

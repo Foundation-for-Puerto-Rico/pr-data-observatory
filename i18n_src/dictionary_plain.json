@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-05, 22 rows are 'candidate', 49 'checked', 36 'blocked', 70 'live' and 0 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-05, 22 filas están en \"Candidato\", 49 en \"Verificado\", 36 en \"Bloqueado\", 70 en \"En vivo\" y 0 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 50 'checked', 44 'blocked', 80 'live' and 0 'building'.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-09, 19 filas están en \"Candidato\", 50 en \"Verificado\", 44 en \"Bloqueado\", 80 en \"En vivo\" y 0 en \"En construcción\"."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -4483,5 +4483,145 @@
  "land.protected_source": {
   "en": "Which source a protected-area record comes from: the DRNA's 2024 inventory (221 records in the 2026-12 snapshot) or PAD-US 4.1 (468 records).",
   "es": "De qué fuente viene un registro de área protegida: el inventario de 2024 del DRNA (221 registros en el corte de datos de 2026-12) o PAD-US 4.1 (468 registros)."
+ },
+ "economy.ptax_real_rate": {
+  "en": "The yearly tax rate on land and buildings in each municipality, as a percent of the property's taxable assessed value. Each municipality sets its own rate.",
+  "es": "El tipo contributivo anual sobre terrenos y edificios en cada municipio, como por ciento del valor tasado tributable de la propiedad. Cada municipio fija el suyo."
+ },
+ "economy.ptax_personal_rate": {
+  "en": "The yearly tax rate on the movable property of businesses, such as inventory, machinery and equipment, in each municipality. Each municipality sets its own rate.",
+  "es": "El tipo contributivo anual sobre la propiedad mueble de los negocios, como inventario, maquinaria y equipo, en cada municipio. Cada municipio fija el suyo."
+ },
+ "economy.ptax_real_cae": {
+  "en": "The part of the real property tax rate that a municipality adds to repay its own debt. It is already inside the total rate, not on top of it.",
+  "es": "La parte del tipo contributivo sobre la propiedad inmueble que un municipio añade para pagar su propia deuda. Ya está dentro del tipo total; no se suma a este."
+ },
+ "economy.ptax_real_parcels": {
+  "en": "How many pieces of real property (land and buildings) the tax agency had on its roll in each municipality.",
+  "es": "Cuántas propiedades inmuebles (terrenos y edificios) tenía la agencia de contribuciones en su registro en cada municipio."
+ },
+ "economy.ptax_real_value": {
+  "en": "The total value the tax agency gives to all land and buildings in each municipality, before any exemption. It uses 1957 values, so it is far below what property is worth today.",
+  "es": "El valor total que la agencia de contribuciones asigna a todos los terrenos y edificios de cada municipio, antes de cualquier exención. Usa valores de 1957, así que está muy por debajo de lo que vale la propiedad hoy."
+ },
+ "economy.ptax_real_taxable_value": {
+  "en": "The part of the assessed value of land and buildings that a municipality can actually tax, after taking off what the law exempts and the break for main homes.",
+  "es": "La parte del valor tasado de terrenos y edificios que un municipio realmente puede tributar, después de restar lo que la ley exime y el alivio para la residencia principal."
+ },
+ "economy.ptax_personal_taxable_value": {
+  "en": "The value of business property that can be moved, such as inventory, machinery and equipment, that each municipality can tax after exemptions.",
+  "es": "El valor de la propiedad de los negocios que se puede mover, como inventario, maquinaria y equipo, que cada municipio puede tributar después de las exenciones."
+ },
+ "economy.ptax_real_billed": {
+  "en": "How much real property tax the tax agency billed in each municipality for fiscal year 2021. It is what owners were asked to pay, not what they paid.",
+  "es": "Cuánta contribución sobre la propiedad inmueble facturó la agencia de contribuciones en cada municipio para el año fiscal 2021. Es lo que se les pidió pagar a los dueños, no lo que pagaron."
+ },
+ "economy.ptax_real_collected": {
+  "en": "How much of the real property tax billed for fiscal year 2021 was paid during that same year, in each municipality.",
+  "es": "Cuánto de la contribución sobre la propiedad inmueble facturada para el año fiscal 2021 se pagó durante ese mismo año, en cada municipio."
+ },
+ "economy.ptax_real_collection_rate": {
+  "en": "Of every $100 of real property tax billed for a year, how many dollars were paid in that same year, in each municipality.",
+  "es": "De cada $100 de contribución sobre la propiedad inmueble facturados para un año, cuántos dólares se pagaron en ese mismo año, en cada municipio."
+ },
+ "economy.nfip_policies": {
+  "en": "How many flood insurance policies of the federal flood insurance program were active at the end of each year, in each municipality.",
+  "es": "Cuántas pólizas del programa federal de seguro de inundación estaban activas al final de cada año, en cada municipio."
+ },
+ "economy.nfip_coverage": {
+  "en": "The total amount that the active federal flood insurance policies would cover, for buildings and their contents, in each municipality.",
+  "es": "La cantidad total que cubrirían las pólizas activas del seguro federal de inundación, para edificios y su contenido, en cada municipio."
+ },
+ "economy.nfip_premium": {
+  "en": "What the holders of the active federal flood insurance policies pay in premiums for their policy term, added up for each municipality.",
+  "es": "Lo que pagan en primas, por el término de su póliza, quienes tienen las pólizas activas del seguro federal de inundación, sumado para cada municipio."
+ },
+ "economy.nfip_claims": {
+  "en": "How many claims were made on federal flood insurance policies for floods that happened in each year, in each municipality.",
+  "es": "Cuántas reclamaciones se hicieron a pólizas del seguro federal de inundación por inundaciones ocurridas en cada año, en cada municipio."
+ },
+ "economy.nfip_claims_paid": {
+  "en": "How much the federal flood insurance program paid on claims for floods that happened in each year, in each municipality.",
+  "es": "Cuánto pagó el programa federal de seguro de inundación en reclamaciones por inundaciones ocurridas en cada año, en cada municipio."
+ },
+ "economy.vital_platino_enrolled": {
+  "en": "How many people in each municipality get their health coverage through the government: Plan Vital, or a Medicare Platino plan.",
+  "es": "Cuántas personas en cada municipio reciben su cubierta de salud por medio del gobierno: el Plan Vital o un plan Medicare Platino."
+ },
+ "economy.vital_enrolled": {
+  "en": "How many people in each municipality are in Plan Vital, the government health plan for people with low incomes.",
+  "es": "Cuántas personas en cada municipio están en el Plan Vital, el plan de salud del gobierno para personas de bajos ingresos."
+ },
+ "economy.platino_enrolled": {
+  "en": "How many people in each municipality are in a Medicare Platino plan: people who have both Medicare and Medicaid.",
+  "es": "Cuántas personas en cada municipio están en un plan Medicare Platino: personas que tienen Medicare y Medicaid a la vez."
+ },
+ "economy.ocpr_audit_reports": {
+  "en": "How many audit reports the Puerto Rico Comptroller published about each municipal government in each year.",
+  "es": "Cuántos informes de auditoría publicó el Contralor de Puerto Rico sobre cada gobierno municipal en cada año."
+ },
+ "economy.ecn_establishments": {
+  "en": "How many places of business with employees each municipality had in 2022.",
+  "es": "Cuántos lugares de negocio con empleados tenía cada municipio en 2022."
+ },
+ "economy.ecn_receipts": {
+  "en": "How much money the businesses with employees in each municipality took in during 2022, from sales, shipments or revenue.",
+  "es": "Cuánto dinero recibieron en 2022 los negocios con empleados de cada municipio, por ventas, envíos o ingresos."
+ },
+ "economy.ecn_employees": {
+  "en": "How many people worked for the businesses located in each municipality in March 2022.",
+  "es": "Cuántas personas trabajaban para los negocios ubicados en cada municipio en marzo de 2022."
+ },
+ "economy.ecn_payroll": {
+  "en": "How much the businesses located in each municipality paid their employees in 2022.",
+  "es": "Cuánto pagaron en 2022 a sus empleados los negocios ubicados en cada municipio."
+ },
+ "economy.muni_budget_income": {
+  "en": "How much income each municipal government budgeted for the fiscal year.",
+  "es": "Cuánto ingreso presupuestó cada gobierno municipal para el año fiscal."
+ },
+ "economy.muni_budget_patentes": {
+  "en": "How much each municipal government budgeted to collect from the license tax that businesses pay (patentes).",
+  "es": "Cuánto presupuestó recaudar cada gobierno municipal por las patentes que pagan los negocios."
+ },
+ "economy.muni_budget_property_tax": {
+  "en": "How much each municipal government budgeted to receive from the property tax.",
+  "es": "Cuánto presupuestó recibir cada gobierno municipal por la contribución sobre la propiedad."
+ },
+ "economy.muni_year_result": {
+  "en": "Whether each municipal government took in more or less than it spent in the fiscal year, from its audited statements.",
+  "es": "Si cada gobierno municipal recibió más o menos de lo que gastó en el año fiscal, según sus estados auditados."
+ },
+ "economy.muni_accumulated_result": {
+  "en": "Whether each municipal government ended the fiscal year with an accumulated surplus or an accumulated deficit, from its audited statements.",
+  "es": "Si cada gobierno municipal terminó el año fiscal con un superávit o un déficit acumulado, según sus estados auditados."
+ },
+ "economy.muni_employees": {
+  "en": "How many people each municipal government employed in the fiscal year.",
+  "es": "Cuántas personas empleó cada gobierno municipal en el año fiscal."
+ },
+ "economy.crece_spanish_pct": {
+  "en": "What share of public school students reached the level 'proficient' or higher in Spanish on the CRECE test in 2024-25.",
+  "es": "Qué proporción de los estudiantes de escuela pública alcanzó el nivel 'proficiente' o más en español en la prueba CRECE en 2024-25."
+ },
+ "economy.crece_math_pct": {
+  "en": "What share of public school students reached the level 'proficient' or higher in math on the CRECE test in 2024-25.",
+  "es": "Qué proporción de los estudiantes de escuela pública alcanzó el nivel 'proficiente' o más en matemáticas en la prueba CRECE en 2024-25."
+ },
+ "economy.crece_english_pct": {
+  "en": "What share of public school students reached the level 'proficient' or higher in English on the CRECE test in 2024-25.",
+  "es": "Qué proporción de los estudiantes de escuela pública alcanzó el nivel 'proficiente' o más en inglés en la prueba CRECE en 2024-25."
+ },
+ "economy.crece_science_pct": {
+  "en": "What share of public school students reached the level 'proficient' or higher in science on the CRECE test in 2024-25.",
+  "es": "Qué proporción de los estudiantes de escuela pública alcanzó el nivel 'proficiente' o más en ciencias en la prueba CRECE en 2024-25."
+ },
+ "places.has_phone": {
+  "en": "Whether Overture lists a telephone for the place. The number itself is not published.",
+  "es": "Si Overture da un teléfono para el lugar. El número no se publica."
+ },
+ "places.has_social": {
+  "en": "Whether Overture lists a social media account for the place. The account itself is not published.",
+  "es": "Si Overture da una cuenta en redes sociales para el lugar. La cuenta no se publica."
  }
 }

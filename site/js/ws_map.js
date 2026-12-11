@@ -45,17 +45,30 @@
     state().layers.filter(l => l.visible !== false).forEach(l => { const v = meta(l.key); if (v && v.ys) v.ys.forEach(y => s.add(y)); });   // every year a dataset holds, the 2007 farm census too
     return [...s].sort((p, q) => p - q);
   }
+  /** The visible datasets on the map that have years. */
+  const tlData = () => state().layers.filter(l => l.visible !== false).map(l => meta(l.key)).filter(v => v && v.ys && v.ys.length);
   /** The years every visible dataset on the map holds. */
   function tlShared() {
-    const sets = state().layers.filter(l => l.visible !== false).map(l => meta(l.key)).filter(v => v && v.ys && v.ys.length).map(v => new Set(v.ys));
-    return years.filter(y => sets.every(s => s.has(y)));
+    const sets = tlData().map(v => new Set(v.ys));
+    return tlYears().filter(y => sets.every(s => s.has(y)));
   }
-  /** What "Latest" means on this map: null (the engine's latest) when every dataset ends in the same year; otherwise the latest year they all hold, or with
-   *  no such year the last year of the timeline. A year, so that no dataset is drawn at a latest year of its own that the label does not say. */
+  /** The last year of each visible dataset, once each (2025, 2026 for bridges to 2025 beside a 2026 snapshot of water violations). */
+  const tlLasts = () => [...new Set(tlData().map(v => v.ys[v.ys.length - 1]))].sort((p, q) => p - q);
+  /** What "Latest" means on this map. The latest year every dataset holds, when they end in different years and share one (2022 for the 2022 farm figures beside
+   *  a series that runs to 2024): one year for all. Otherwise null, the engine's latest: each dataset at its own last year. That is one year when they all end
+   *  in the same year; when they share no year (bridges to 2025 beside a 2026 snapshot) it is "Latest of each" and the label says so, never one year,
+   *  and each layer names its own year beside the slider. So every dataset on the map is drawn, and none at a year its label does not say. */
   function tlLatest() {
-    const last = state().layers.filter(l => l.visible !== false).map(l => meta(l.key)).filter(v => v && v.ys && v.ys.length).map(v => v.ys[v.ys.length - 1]);
-    if (new Set(last).size <= 1) return null;
-    const sh = tlShared(); return sh.length ? sh[sh.length - 1] : maxYear();
+    if (tlLasts().length <= 1) return null;
+    const sh = tlShared(); return sh.length ? sh[sh.length - 1] : null;
+  }
+  /** The timeline's label and the slider's spoken value. "Latest of each" when the map is on Latest and its datasets end in different years. */
+  function tlLabel() {
+    const ys = tlYears(), on = ys.length > 0, latest = state().year == null, y = state().year == null ? ys[ys.length - 1] : state().year, one = ys.length === 1, lasts = tlLasts(), each = latest && lasts.length > 1;
+    if (!on) return { text: T('Timeline'), aria: T('No dataset with years on the map'), each: false };
+    if (one) return { text: T('{year} only', { year: y }), aria: T('{year} only: the data on the map has one year', { year: y }), each: false };
+    if (each) return { text: T('Latest of each'), aria: T('Latest of each dataset: {years}', { years: lasts.join(', ') }), each: true };
+    return latest ? { text: T('Latest ({year})', { year: y }), aria: T('Latest available, {year}', { year: y }), each: false } : { text: String(y), aria: String(y), each: false };
   }
   const tlSig = () => tlYears().join() + '|' + state().layers.filter(l => l.visible !== false).map(l => l.key).join();   // the datasets shown and their years: when either changes the timeline is built again
   function tlBuild() {
@@ -63,13 +76,10 @@
     years = tlYears(); ready = years.length > 0; TL.sig = tlSig();
     const many = years.length > 1, r = el('wtRange'); r.min = 0; r.max = Math.max(0, years.length - 1); r.step = 1; r.disabled = !many;
     ['wtPrev', 'wtNext', 'wtPlay', 'wtLatest', 'wtSpeed'].forEach(id => { el(id).disabled = !many; });
-    // The datasets changed. Each is drawn only at a year it holds, so the map goes to a year they all hold when the chosen one is not such a year: the
-    // latest they share (2022 for the 2022 farm figures beside a series that runs to 2024). With no shared year, a year the map no longer has becomes the
-    // nearest one at or before it.
-    const y = state().year, sh = tlShared();
-    if (ready && sh.length && (y == null ? tlLatest() != null : !sh.includes(y))) a.setYear(tlLatest());
-    else if (ready && y == null && tlLatest() != null) a.setYear(tlLatest());
-    else if (ready && y != null && !years.includes(y)) { const at = years.filter(x => x <= y).pop(); a.setYear(at == null ? years[0] : at); }
+    // The datasets changed. Each is drawn only at a year it holds, so when the chosen year is not one they all hold the map goes to "Latest" (tlLatest): the
+    // latest year they share (2022 for the 2022 farm figures beside a series that runs to 2024) or, with no shared year, each dataset's own last year.
+    const y = state().year, want = tlLatest();
+    if (ready && (y == null ? want != null : !tlShared().includes(y))) a.setYear(want);
     tlTicks(); tlSync();
   }
   /** Ticks under the slider: one for each year the datasets on the map have, a label on as many as fit. */
@@ -82,10 +92,9 @@
   function tlSync() {
     const st = state(), latest = st.year == null, y = shownYear(), r = el('wtRange');
     if (ready) { const i = Math.max(0, years.indexOf(y) < 0 ? years.findIndex(x => x >= y) : years.indexOf(y)); if (!TL.pending) r.value = i < 0 ? years.length - 1 : i; }
-    const one = ready && years.length === 1;
-    const text = !ready ? T('Timeline') : one ? T('{year} only', { year: y }) : latest ? T('Latest ({year})', { year: y }) : String(y);
-    el('wtLabel').textContent = text;
-    r.setAttribute('aria-valuetext', ready ? (one ? T('{year} only: the data on the map has one year', { year: y }) : latest ? T('Latest available, {year}', { year: y }) : String(y)) : T('No dataset with years on the map'));
+    const one = ready && years.length === 1, lab = tlLabel();
+    el('wtLabel').textContent = lab.text;
+    r.setAttribute('aria-valuetext', lab.aria);
     el('wtLatest').setAttribute('aria-pressed', String(ready && latest));
     el('wtPrev').disabled = !ready || one || y <= minYear(); el('wtNext').disabled = !ready || one || y >= maxYear();
     // each layer's real period: a 2020–2024 survey estimate is never called a 2026 observation
@@ -94,6 +103,7 @@
     else if (!moving.length) box.innerHTML = `<span class="wt-hint">${html(T('No dataset on the map yet. The timeline sets the year of every dataset you add.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
     else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
       + (one ? `<span class="wt-hint">${html(T('The data on the map has one year, so the timeline stays on it.'))}</span>` : '')
+      + (lab.each ? `<span class="wt-hint">${html(T('Each dataset shows its own last year. At a year you choose, only the datasets with data for it are drawn.'))}</span>` : '')
       + (moving.some(l => { const p = period(l.key); return p && p.kind === 'none'; }) ? `<span class="wt-hint">${html(T('A dataset is drawn only at a year it has data for. Nothing is carried over or estimated between years.'))}</span>` : '');
     const c = el('wtChoose'); if (c) c.onclick = () => { if (typeof showTab === 'function') showTab('economy'); };
     tlModes();
@@ -219,15 +229,17 @@
     const scope = fc ? T('{n} of {m} municipios', { n: idx.length, m: n }) : T('All {m} municipios', { m: n });
     // the filter line: what the figures count, always visible, with a way back
     bar.innerHTML = `<div class="ws-scope">${icon('filter_alt')}<b>${html(scope)}</b>${fc ? `<button type="button" class="linklike" id="wsClear">${icon('restart_alt')}${html(T('Clear filters'))}</button>` : ''}</div>
-      <p class="ws-how">${html(fc ? T('The figures below count only these municipios. The map and the workbench still show all of them.') : T('Click a region or drag across the histogram to filter the figures below.'))}</p>
+      <p class="ws-how">${html(fc ? T('The figures below count only these municipios. The map and the workbench still show all of them.') : T('Click a region or drag across the histogram to filter the figures below.'))}</p>${typeof S !== 'undefined' && S.focus === 'hide' && S.selected ? `<p class="ws-how ws-focusnote">${html(T('The map shows {name} alone. The figures below still cover the municipios named above: they are not figures for {name}.', { name: S.selected }))}</p>` : ''}
       <div class="ws-chips">${[...W.regions].map(r => `<button type="button" class="ws-chip" data-unregion="${html(r)}">${html(r)} ${icon('close')}</button>`).join('')}${W.range ? `<button type="button" class="ws-chip" data-unrange="1">${html(T('{lo} to {hi}', { lo: f(W.range[0]), hi: f(W.range[1]) }))} ${icon('close')}</button>` : ''}</div>
       <label class="ws-switch"><input type="checkbox" id="wsView"${W.view ? ' checked' : ''}><span></span>${html(T('Only what the map shows'))}</label>
       <label class="ws-for">${html(T('Figures for'))} <select id="wsFor">${state().layers.map(l => `<option value="${html(l.key)}"${l.key === L.key ? ' selected' : ''}>${html(T(meta(l.key).label))}</option>`).join('')}</select></label>`;
     // key figure
     const out = [card('figure', T('Key figure'), `<div class="ws-big">${html(f(head.v))}</div><div class="ws-sub">${html(head.how)} · ${html(per ? per.text : '')}</div>`,
-      fc ? T('A figure for part of the island is worked out from the municipal values, as the line above says. It is not an official figure for that area.') : T("Puerto Rico's own published value for this period."))];
+      fc || d.pr == null ? T('A figure for part of the island is worked out from the municipal values, as the line above says. It is not an official figure for that area.') : T("Puerto Rico's own published value for this period."))];
     // over time: Puerto Rico's own series with no filter; the same rule as the key figure with one
-    const ys = (v.ys || []).filter(y => !years.length || y >= years[0]), pts = Core.time.isFixed(v) ? [] : ys.map(y => { const dy = read(L, y); if (!dy || dy.year !== y) return null; const h = !fc && dy.pr != null ? dy.pr : aggregate(L, dy, passing(dy)).v; return h == null ? null : [y, h]; }).filter(Boolean);
+    const ys = (v.ys || []).filter(y => !years.length || y >= years[0]), all = Core.time.isFixed(v) ? [] : ys.map(y => { const dy = read(L, y); return dy && dy.year === y ? [y, dy] : null; }).filter(Boolean), own = !fc && all.some(p => p[1].pr != null);
+    // with no filter the line is Puerto Rico's own values: a year in which not every municipio reported is a gap, not a smaller sum
+    const pts = all.map(([y, dy]) => { const h = own ? dy.pr : aggregate(L, dy, passing(dy)).v; return h == null ? null : [y, h]; }).filter(Boolean);
     out.push(card('time', T('Over time'), pts.length > 1 ? `<div class="ws-chartbox" id="wsLine">${line(pts, d.year, f)}</div>` : `<p class="ws-none">${html(Core.time.isFixed(v) ? T('This dataset is a snapshot: it has one period and does not change with the timeline.') : T('This dataset has one period.'))}</p>`,
       pts.length > 1 ? (fc ? T('The filtered figure in each period. Click a point to move the timeline. Missing periods are left as gaps.') : T('Puerto Rico in each period. Click a point to move the timeline. Missing periods are left as gaps.')) + (v.time && v.time.type === 'window' ? ' ' + T('Each point is a five-year survey window named by its last year; windows that overlap share most of their answers.') : '') : ''));
     // highest and lowest
@@ -379,6 +391,6 @@
     });
     if (engine()) { tlBuild(); onChange(); }
   }
-  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync }, widgets, filters: W, history: H, period, _test: { aggregate, median } };
+  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync, latest: tlLatest, label: tlLabel }, widgets, filters: W, history: H, period, _test: { aggregate, median } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

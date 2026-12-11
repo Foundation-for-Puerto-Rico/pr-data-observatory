@@ -202,7 +202,7 @@ const ecLinesLater = () => (typeof facLoad === 'function' ? facLoad() : Promise.
 document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-commute-muni]')) ecLinesLater(); });
 document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-commute-side]')) ecLinesLater(); });
 // wide screen: the legend sits at the top of the open On the map panel, else on the map
-// Move and resize (2026-12-09): with a mouse, the legend on the map drags by its handle and resizes from its corner (core/activelayers.js movable).
+// Move and resize (2026-12-09): with a mouse, the legend on the map drags by its handle or its title (2026-12-10) and resizes from its corner (core/activelayers.js movable).
 // Inside the panel it moves with the panel; "Take the legend out of the panel" puts it on the map, where it can move. "Put the legend back" returns it.
 const ecLegCanDock = () => { const d = $('#alDock'), w = $('#alWrap'); return !!(d && w && w.classList.contains('pinned') && w.classList.contains('open') && !d.hidden); };
 function ecLegTools() {
@@ -229,7 +229,7 @@ function ecPlaceLegend() {
   box.classList.toggle('docked', on);
   const AL = Core.activelayers;
   if (!EC.legMv && AL && AL.movable) {
-    EC.legMv = AL.movable(box, '.mv-grab', $('#map'), { key: 'elPos', can: () => !box.classList.contains('docked'), after: () => { ecLegButtons(); ecStack(); } });
+    EC.legMv = AL.movable(box, '.mv-grab', $('#map'), { key: 'elPos', bar: '.el-bar', can: () => !box.classList.contains('docked'), after: () => { ecLegButtons(); ecStack(); } });
     box.addEventListener('click', e => {
       const set = (v) => { EC.legOut = v; try { sessionStorage.setItem('elOut', v ? '1' : '0'); } catch { /* not kept */ } };
       if (e.target.closest('.el-out')) { set(true); ecPlaceLegend(); ecRenderLegend(); const g = box.querySelector('.mv-grab'); if (g) g.focus(); }
@@ -321,7 +321,7 @@ function ecRenderContext() {
 }
 function ecSetContext(on) {   // exactly these context layers stay on (the municipality outline is left as it is), so a view is not buried under 2,000 place pins
   ['lyBarrios', 'lyFlood', 'lyProt', 'lyLanduse', 'lyRoutes', 'lyPlaces', 'lyCommute'].forEach(id => { const el = $('#' + id), want = on.includes(id); if (el && el.checked !== want) { el.checked = want; el.dispatchEvent(new Event('change')); } });
-  ['lyStops', 'lyHubs', 'lyTaxi', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyOz', 'lyPowerLines', 'lyPlants', 'lyPubHousing', 'lyLihtc', 'lyReservoirs', 'lyBroadband', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric'].forEach(id => { const el = $('#' + id); if (el && on.includes(id) && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } });   // the point layers the chat names: switched on, never off, as on the 3D view (ask3d.js)
+  ['lyStops', 'lyHubs', 'lyTaxi', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyOz', 'lyPowerLines', 'lyPlants', 'lyPubHousing', 'lyLihtc', 'lyReservoirs', 'lyBroadband', 'lyBirds', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric'].forEach(id => { const el = $('#' + id); if (el && on.includes(id) && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } });   // the point layers the chat names: switched on, never off, as on the 3D view (ask3d.js)
   ecContextSync();
 }
 function ecContextSync() {
@@ -676,11 +676,12 @@ function econShown(name) {
 function econInit() {
   const m = $('#map');
   m.insertAdjacentHTML('beforeend', `<div class="econ-legend" id="econLegend" aria-label="${esc(T('Economy layers legend'))}"></div><div class="econ-hover" id="econHover" aria-hidden="true"></div>`);
+  if (typeof focusWatch === 'function') focusWatch();   // the map page fits a municipality in focus above the legend (app.js)
   document.body.insertAdjacentHTML('beforeend', `<section class="econ-bench" id="econBench" aria-label="${esc(T('Economy workbench'))}" hidden></section><dialog id="ecDlg" class="data-dlg" aria-labelledby="ecDlgTitle"><div class="dlg-head"><h2 id="ecDlgTitle"></h2><button type="button" class="icon-btn" id="ecDlgClose" aria-label="${esc(T('Close'))}"><span class="ms-icon" aria-hidden="true">close</span></button></div><div class="dlg-body" id="ecDlgBody"></div></dialog>`);
   $('#ecDlgClose').onclick = () => $('#ecDlg').close(); $('#ecDlg').addEventListener('click', e => { if (e.target === $('#ecDlg')) $('#ecDlg').close(); });
   map.on('mousemove', e => { if (EC.raf) return; EC.raf = requestAnimationFrame(() => { EC.raf = null; ecHover(e); }); });
   map.on('mouseout', () => { const h = $('#econHover'); if (h) h.classList.remove('show'); });
-  map.on('click', e => { if (!ecClaims()) return; if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return; const f = featuresAt(S.muniFc, e.latlng, () => true, 1)[0]; if (f) ecSelect(EC.NM.indexOf(f.properties.municipality), e.latlng, false); });
+  map.on('click', e => { if (!ecClaims()) return; if (typeof Plan !== 'undefined' && (Plan.picking >= 0 || Plan.clickMode)) return; if (typeof focusOut === 'function' && focusOut(e.latlng)) return;   /* outside the municipality in focus nothing answers (docs/municipality-focus.md) */ const f = featuresAt(S.muniFc, e.latlng, () => true, 1)[0]; if (f) ecSelect(EC.NM.indexOf(f.properties.municipality), e.latlng, false); });
   const ecClick = e => { const y = e.target.closest('[data-ecyear]'); if (y) EC.setYear(+y.dataset.ecyear);   // the legend's "Match periods" (core/stack.js)
     const sp = e.target.closest('[data-ecstep]'); if (sp) { const v = sp.dataset.ecstep; v === 'start' ? ecStepStart() : v === 'end' ? ecStepEnd() : ecStepGo(EC.step ? EC.step.at + (v === 'next' ? 1 : -1) : 1); const k = $(`#econLegend [data-ecstep="${v}"]`) || $('#econLegend [data-ecstep]'); if (k) k.focus(); }
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
