@@ -107,10 +107,10 @@
     'linear listan listar llanos llegan llenar llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers ' +
     'matias mediation medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagadas pagados paints pajilla palmar palomas ' +
     'panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas pointy policiales polluters ' +
-    'ponche prados preciso precisos principles programado propia proyectados puerca puerco qualify quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale resiliency restate rinon rivera ' +
-    'rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden ' +
-    'toledo topics traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vegano vencen vender ventaja viales viendo writes writing ' +
-    'yaguez').split(' '));
+    'ponche prados preciso precisos principles programado propia proyectados puerca puerco qualify quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale resiliency restate retirarlos rinon ' +
+    'rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination ' +
+    'tienden toledo topics traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vegano vencen vender ventaja viales viendo writes ' +
+    'writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
