@@ -138,6 +138,14 @@ class SceneReader(unittest.TestCase):
         finally:
             veg.BLOCKS = old
 
+    def test_water_cells_have_no_value(self):
+        # a murky lagoon cell reads as "not vegetated" on some passes and gets an NDVI near zero: the heat build's water cells take it out
+        ndvi = np.array([0.8, -0.03, np.nan, 0.1])
+        out, seen = veg.leave_out_water(ndvi, np.array([False, True, True, False]))
+        np.testing.assert_array_equal(np.isnan(out), [False, True, True, False])
+        self.assertEqual((out[0], out[3], seen), (0.8, 0.1, 1))          # one water cell had a value; the land keeps its own
+        np.testing.assert_array_equal(ndvi[:2], [0.8, -0.03])            # the composite it was given is not changed
+
     def test_ranks_and_spearman(self):
         np.testing.assert_allclose(veg.ranks([10, 20, 20, 5]), [2, 3.5, 3.5, 1])
         self.assertAlmostEqual(veg.spearman([1, 2, 3, 4], [40, 30, 20, 10]), -1.0)
@@ -191,6 +199,17 @@ class PublishedFiles(unittest.TestCase):
             if x is not None:
                 self.assertEqual(x, sum(y for bid, y in zip(self.bids, bres) if bid[:5] == f and y is not None), f)
         self.assertEqual(self.col("veg_res_sparse")[-1], sum(x for x in bres if x is not None))
+
+    def test_the_water_left_out_is_the_surface_heat_builds(self):
+        w = json.loads((DATA / "heat_water.json").read_text(encoding="utf-8"))
+        hs = json.loads((DATA / "heat_series.json").read_text(encoding="utf-8"))
+        n = self.s["notes"]
+        self.assertEqual(n["grid"]["cells"], w["grid"]["cells"])
+        self.assertEqual(n["grid"]["water_cells"], w["cells"])
+        self.assertEqual(n["water"]["cells"], hs["notes"]["water"]["cells"])
+        self.assertLessEqual(n["water"]["cells_with_clear_views_left_out"], n["water"]["cells"])
+        self.assertIn("heat_water.json", n["water"]["rule"])
+        self.assertGreaterEqual(n["grid"]["cells_with_value_pct"], 95)
 
     def test_the_checks_hold(self):
         med = dict(zip(self.s["geo"]["ids"], self.col("veg_ndvi_med")))

@@ -4910,6 +4910,33 @@
    "note": "The corners (west, south, east, north), size, pixel size and color scale (low, center and high in °C, steps and color stops) of heat_surface.png, with the window and source of the composite. Built by heat.py; docs/heat.md."
   },
   {
+   "id": "heat_water",
+   "file": "heat_water.json",
+   "title": {
+    "en": "Surface heat and vegetation: the 60 m cells that are water",
+    "es": "Calor de la superficie y vegetación: las celdas de 60 m que son agua"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usgs_landsat_c2_st"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The cells of heat.py's 60 m grid that Landsat's quality band calls water in at least half of their cloud-free views (lagoons, reservoirs, river mouths), as runs along the grid's cell order, with the grid's corner, size and number of cells. These cells have no surface temperature (heat.py) and no greenness (vegetation.py reads this file). No page loads it. Built by heat.py; docs/heat.md."
+  },
+  {
    "id": "night_heat_surface_png",
    "file": "night_heat_surface.png",
    "title": {
