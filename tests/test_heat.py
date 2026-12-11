@@ -4,7 +4,8 @@
 
 The scene reader is checked on small Landsat-like scenes written here (a ST_B10 and a QA_PIXEL GeoTIFF on a 60 m grid): only clear land pixels count, each flag of
 QA_PIXEL removes a pixel, the scale and offset give degrees Celsius, cells outside the scene are skipped, and a scene in another UTM zone lands on the right cells.
-The composite is checked for its median (odd, even and empty cells, and a cold outlier) and its minimum of three views. The published files are checked without the cache: the 901
+The composite is checked for its median (odd, even and empty cells, and a cold outlier), its minimum of three views and its water rule (a cell seen as water in
+at least half of its cloud-free views has no value; one seen as water less often keeps its land views). The published files are checked without the cache: the 901
 barrios in the crosswalk's order, temperatures in a plausible range, the 90th percentile never below the median, shares between 0 and 100, residents never above
 the area's, municipios' residents as the sums of their barrios', Puerto Rico's share of hot land close to 10% by construction, and the physics the build checks
 (San Juan hotter, Jayuya and Adjuntas cooler than Puerto Rico).
@@ -66,15 +67,16 @@ class SceneReader(unittest.TestCase):
         qa[1, 0] = 1 << 3                # cloud (not clear)
         sc = scene(self.dir.name, "a", st, qa)
         X, Y = self.cells()
-        idx, t, filled = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
+        idx, t, filled, wet = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
         self.assertEqual(sorted(idx.tolist()), [0] + list(range(5, 16)))
+        self.assertEqual(wet.tolist(), [3])                             # the water view is counted, apart from the land observations
         self.assertFalse(filled.any())
         np.testing.assert_allclose(t, 35.0, atol=0.01)
 
     def test_cells_outside_the_scene_are_skipped(self):
         sc = scene(self.dir.name, "b", np.full((4, 4), K(30.0)), np.full((4, 4), CLEAR))
         X, Y = self.cells(6)                 # a 6 x 6 grid over a 4 x 4 scene
-        idx, _, _ = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
+        idx, _, _, _ = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
         self.assertEqual(len(idx), 16)
         self.assertTrue(all(i % 6 < 4 and i // 6 < 4 for i in idx))
         far = (X + 1e6, Y)
@@ -87,7 +89,7 @@ class SceneReader(unittest.TestCase):
         x0, y0 = math.floor(min(X19) / 60) * 60 - 600, math.ceil(max(Y19) / 60) * 60 + 600
         st = np.array([[K(20.0 + c) for c in range(40)] for _ in range(30)])
         sc = scene(self.dir.name, "z19", st, np.full(st.shape, CLEAR), x0=x0, y0=y0, epsg=32619)
-        idx, t, _ = heat.scene_values(sc, {32620: (X20, Y20), 32619: (X19, Y19)}, lambda: "", None, False)
+        idx, t, _, _ = heat.scene_values(sc, {32620: (X20, Y20), 32619: (X19, Y19)}, lambda: "", None, False)
         want = [20.0 + math.floor((x - x0) / 60) for x in X19]
         np.testing.assert_allclose(t, want, atol=0.01)
 
@@ -99,7 +101,8 @@ class SceneReader(unittest.TestCase):
             st = np.array([[K(a), K(b)], [K(30), K(30)]])
             qa = np.array([[CLEAR, CLEAR], [CLEAR if k < 2 else 1 << 3, 1 << 3]])  # cell 2 has two clear views only; cell 3 none
             scs.append(scene(self.dir.name, f"s{k}", st, qa))
-        lst, n, nfill, used, total, check = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, nfill, used, total, check, water = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        self.assertFalse(water.any())
         self.assertEqual(list(nfill), [0, 0, 0, 0])
         self.assertEqual(list(n), [6, 6, 2, 0])
         self.assertAlmostEqual(lst[0], 30.0, places=2)                   # median of 12, 29, 30, 30, 31, 31: the cold view barely moves it (the mean would be 27.2)
@@ -107,6 +110,29 @@ class SceneReader(unittest.TestCase):
         self.assertTrue(np.isnan(lst[2]))                                # fewer than three views: no value
         self.assertTrue(np.isnan(lst[3]))
         self.assertEqual((total, len(used)), (14, 6))
+
+    def test_a_cell_seen_as_water_in_half_of_its_views_has_no_value(self):
+        # a murky lagoon: the water flag holds on most cloud-free views and fails on a few, which read as cool "land"
+        X, Y = self.cells(2)
+        WATER = CLEAR | (1 << 7)
+        flags = [[WATER, WATER, CLEAR, WATER], [WATER, WATER, CLEAR, WATER], [WATER, CLEAR, CLEAR, WATER], [CLEAR, CLEAR, CLEAR, WATER],
+                 [CLEAR, CLEAR, CLEAR, WATER], [CLEAR, CLEAR, CLEAR, 1 << 3], [CLEAR, 1 << 3, WATER, 1 << 3], [CLEAR, 1 << 3, 1 << 3, 1 << 3]]
+        scs = [scene(self.dir.name, f"w{k}", np.full((2, 2), K(30.0)), np.array(f).reshape(2, 2)) for k, f in enumerate(flags)]
+        lst, n, nfill, used, total, check, water = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        self.assertEqual(list(n), [5, 4, 6, 0])                          # the land observations
+        self.assertEqual(list(water), [False, False, False, True])       # water on 3 of 8, 2 of 6, 1 of 7 and 5 of 5 cloud-free views
+        self.assertAlmostEqual(lst[0], 30.0, places=2)
+        self.assertTrue(np.isnan(lst[3]))
+        # half is enough: a fourth water view on cell 1 (2 of 6 becomes 4 of 8) makes it water, and its four land views no longer give a value
+        more = [scene(self.dir.name, f"x{k}", np.full((2, 2), K(30.0)), np.array([CLEAR, WATER, CLEAR, 1 << 3]).reshape(2, 2)) for k in range(2)]
+        lst, n, _, _, _, _, water = heat.composite(scs + more, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        self.assertEqual((int(n[1]), bool(water[1])), (4, True))
+        self.assertTrue(np.isnan(lst[1]))
+        self.assertAlmostEqual(lst[0], 30.0, places=2)
+        # a scene that sees only water still counts its views
+        only = scene(self.dir.name, "only", np.full((2, 2), K(30.0)), np.full((2, 2), WATER))
+        v = heat.scene_values(only, {32620: (X, Y)}, lambda: "", None, False)
+        self.assertEqual((len(v[0]), sorted(v[3].tolist())), (0, [0, 1, 2, 3]))
 
     def test_gap_fill_recovers_a_known_temperature_where_usgs_has_none(self):
         # forward model: TOA radiance from a known surface temperature, emissivity from NDVI on heat's table, and an atmosphere; ST_B10 empty (0)
@@ -124,7 +150,7 @@ class SceneReader(unittest.TestCase):
         st = np.array([[0, 0], [0, K(31.0)]])                   # USGS has a value for one cell only
         sc = scene(self.dir.name, "fill", st, np.full((2, 2), CLEAR), extra=extra)
         X, Y = self.cells(2)
-        idx, t, filled = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
+        idx, t, filled, _ = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
         order = np.argsort(idx)
         self.assertEqual(list(filled[order]), [True, True, True, False])
         np.testing.assert_allclose(t[order], temps.ravel(), atol=0.05)   # the rounding of the bands' integers, not the method
