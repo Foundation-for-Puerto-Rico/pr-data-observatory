@@ -16180,5 +16180,34 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "weighted-average",
+  "term": "Weighted average",
+  "term_es": "Promedio ponderado",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "An average in which each value counts in proportion to a weight: each value times its weight, added up, then divided by the sum of the weights. A region's rate or median whose parts are not published is the average of its municipios weighted by their residents (by their land, for a share of land), so a large municipio counts more than a small one. It is an estimate: a median of medians, for example, is not the region's median.",
+  "plain_es": "Un promedio en el que cada valor cuenta en proporción a un peso: cada valor por su peso, sumados, y divididos entre la suma de los pesos. La tasa o la mediana de una región cuyas partes no se publican es el promedio de sus municipios ponderado por sus residentes (por su superficie, para una proporción de terreno), de modo que un municipio grande cuenta más que uno pequeño. Es una estimación: una mediana de medianas, por ejemplo, no es la mediana de la región.",
+  "source": {
+   "name": "PR Data Observatory, regional profile: how each value of a region is built",
+   "name_es": "Observatorio de Datos de PR, perfil regional: cómo se construye cada valor de una región",
+   "url": "https://observatory.foundationpr.org/profile.html?region=reg-caribe",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "weighted by residents",
+    "weighted average"
+   ],
+   "es": [
+    "ponderado por residentes",
+    "promedio ponderado"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
  }
 ]

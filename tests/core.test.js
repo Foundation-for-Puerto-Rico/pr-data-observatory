@@ -355,6 +355,52 @@ test('legend: two datasets together give each dataset an axis bar in its colors,
   const three = stackLegend.blocks(X, [A, B, C], X.evaluate([A, B, C]), false);
   assert.ok(three[0].startsWith('<div class="el-block biv-block"><div class="el-ch">Color</div>'), 'with circles too, the grid still opens with the mark it explains');
 });
+test('legend: groups within a region are thirds of its municipios alone; the others are outside it, not "No data"; the menu lists the regions (decision 133, step 3a)', () => {
+  const X = realEngine(), regions = readData('geo/regions.json').regions, PRn = X.geo.pr;
+  const list = regions.map(r => ({ id: r.id, kind: r.kind, name: r.name.en, n: r.ids.length }));
+  const pairs = [['poverty_pct', 'laus_unemp_rate'], ['median_hh_income', 'gov_job_share_pct'], ['qcew_avg_pay', 'per_capita_income']].filter(p => p.every(k => X.V[k]));
+  assert.strictEqual(pairs.length, 3, 'the three pairs are published');
+  let checked = 0, hatched = 0;
+  for (const [ka, kb] of pairs) for (const r of regions) {
+    const A = X.makeLayer(ka, 'fill', {}, []), B = X.makeLayer(kb, 'fill', {}, [A]); A.id = 1; B.id = 2;
+    X.gridClasses([A, B]);   // as economy.js does: the grid's groups are of the year shown
+    const idx = new Set(r.ids.map(g => X.geo.ids.indexOf(g)));
+    assert.ok([...idx].every(i => i >= 0 && i < PRn) && idx.size === r.ids.length, `${r.id}: every municipio of the region is a place of the engine`);
+    X.within = null; const ev = X.evaluate([A, B]), island = X.gridBreaks(A, ev[1].y);
+    X.within = { id: r.id, name: r.name.en, idx };
+    for (const [L, e] of [[A, ev[1]], [B, ev[2]]]) {   // the groups' limits: the thirds of the region's values, written apart from the engine's pool
+      const vals = [...idx].map(i => e.a[i]).filter(x => x != null && isFinite(x)).sort((p, q) => p - q), o = X.out(L);
+      assert.deepStrictEqual(X.gridBreaks(L, e.y).edges, classify.make(vals, { method: 'quantile', k: 3, div: o.div, center: o.center }).edges, `${ka}/${kb} ${r.id}: ${L.key}'s thirds are cut from the region's ${vals.length} values`);
+    }
+    const cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]), colors = X.fillColors([A, B], ev);
+    for (let i = 0; i < PRn; i++) {
+      if (!idx.has(i)) { assert.strictEqual(cells[i], null); assert.strictEqual(colors[i], X.OUTSIDE, `${X.geo.names[i]} is outside ${r.id}: its own color`); }
+      else if (cells[i]) assert.strictEqual(colors[i], palettes.BIVARIATE[cells[i][0]][cells[i][1]]);
+    }
+    const html = stackLegend.blocks(X, [A, B], ev, false, { region: { list } }).join('');
+    const counted = [...html.matchAll(/data-ecbiv="\d,\d"[^>]*>(\d*)</g)].reduce((t, m) => t + (+m[1] || 0), 0), nod = (html.match(/No data<small>(\d+)<\/small>/) || [0, 0])[1];
+    assert.strictEqual(counted + +nod, idx.size, `${r.id}: the squares and "No data" count the region's ${idx.size} municipios`);
+    assert.ok(html.includes(`Outside ${r.name.en}: no group<small>${PRn - idx.size}</small>`), 'and the rest are counted as outside it');
+    assert.ok(html.includes(`within ${r.name.en}: about ${Math.round(idx.size / 3)} of its ${idx.size} municipalities in each.`), 'the note says where the groups come from');
+    assert.ok(html.includes(`<select data-ecwithin class="on">`) && html.includes(`<option value="${r.id}" selected>${r.name.en} (${idx.size})</option>`), 'the menu shows the region in use');
+    for (const [L, e] of [[A, ev[1]], [B, ev[2]]]) {   // what is hatched as less reliable is counted in the region too
+      const m = reliability.assess(X, L, e).moe, want = m ? [...idx].filter(i => m[i]).length : 0, name = X.V[L.key].label.replace(/&/g, '&amp;');
+      const row = html.match(new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: Hatched: margin of error above 30% of the estimate<small>(\\d+)</small>`, 'i'));
+      if (want) { assert.ok(row, `${r.id} ${L.key}: a hatched row`); assert.strictEqual(+row[1], want, `${r.id} ${L.key}: ${want} of the region's municipios hatched`); hatched++; }
+      else assert.ok(!row, `${r.id} ${L.key}: none hatched in the region, no row`);
+    }
+    X.within = null;
+    assert.deepStrictEqual(X.gridBreaks(A, ev[1].y), island, 'back to all of Puerto Rico, the island\'s thirds again (the cache keeps them apart)');
+    checked++;
+  }
+  assert.strictEqual(checked, pairs.length * regions.length);
+  assert.ok(hatched >= 2, `hatched rows checked: ${hatched}`);   // poverty in the regions where a municipio has a wide margin
+  const A = X.makeLayer('poverty_pct', 'fill', {}, []), B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); A.id = 1; B.id = 2; X.gridClasses([A, B]);
+  const ev = X.evaluate([A, B]), plain = stackLegend.blocks(X, [A, B], ev, false).join(''), offered = stackLegend.blocks(X, [A, B], ev, false, { region: { list } }).join('');
+  assert.ok(!plain.includes('data-ecwithin') && !plain.includes('Outside'), 'without the regions (loading, or a page that has none), the legend is as before');
+  assert.ok(offered.includes('<select data-ecwithin><option value="">All of Puerto Rico</option><optgroup label="FPR planning regions"><option value="ersv">') && offered.includes('<optgroup label="Tourism regions">'), 'all of Puerto Rico first, chosen: the default');
+  assert.strictEqual(offered.replace(/<label class="biv-scope">.*?<\/label>/, ''), plain, 'and the menu is all it adds');
+});
 test('legend: two datasets together are always cut in thirds, whatever their own classes; a lowest value shared by many is said (decision 132, step 1)', () => {
   const X = realEngine(); adapters.seriesFile(X, readData('agriculture_series.json'));
   const A = X.makeLayer('ag_coffee_farms', 'fill', {}, []), B = X.makeLayer('ag_plantain_farms', 'fill', {}, [A]); A.id = 1; B.id = 2;

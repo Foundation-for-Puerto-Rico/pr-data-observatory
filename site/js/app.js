@@ -256,7 +256,7 @@ function setFocus(mode, { fly = true } = {}) {
   const seq = ++focusSeq, f = mode ? focusFeature() : null;
   S.focus = f ? mode : null;
   if (!f) return drawFocus(null);
-  if (rgLink) { rgLink = rfCtl ? rfCtl.set(null) : null; toast(T('The region filter was turned off: the map now shows one municipality.'), 5000); }   // one scope at a time: two covers would contradict each other
+  if (rgLink) { rgLink = rfCtl ? rfCtl.set(null) : null; regionChanged(); toast(T('The region filter was turned off: the map now shows one municipality.'), 5000); }   // one scope at a time: two covers would contradict each other
   (window.Core.munifocus ? Promise.resolve() : addJs('js/core/munifocus.js?v=1')).then(() => { if (seq === focusSeq) drawFocus(f, fly); }, () => { S.focus = null; drawFocus(null); });
 }
 function drawFocus(f, fly) {
@@ -589,7 +589,8 @@ function writeHash() {
       e: econ || null, ey: econ ? ex.ey || null : null, eb: econ ? ex.eb || null : null,   // a composite or a scenario is kept even with no layer on the map
       ix: ex.ix || null, sc: ex.sc || null,
       sv: ex.sv || null,   // the datasets side by side (decision 132, step 4, sidebyside.js): written while open, taken out when closed
-      sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt or -
+      sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt, rg, rl or -
+      gw: ex.gw || null,   // the two-dataset grid's groups cut within the region of rg= (decision 133, step 3a)
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)
@@ -621,7 +622,7 @@ function applyHash() {
   }
   if (!h.muni && S.focus) setFocus(null);   // a pasted address with no municipality
   if (S.focus) h.rg = null;   // one scope at a time: the municipality in focus wins over a region in the same address
-  if (rfCtl && (h.rg || null) !== rfCtl.value()) rgLink = rfCtl.set(h.rg || null);   // a pasted address with another region, or none
+  if (rfCtl && (h.rg || null) !== rfCtl.value()) { rgLink = rfCtl.set(h.rg || null); regionChanged(); }   // a pasted address with another region, or none
   if (BM_NAMES.test(h.bm || '') && h.bm !== bmLink) { bmLink = h.bm; if (bmH) { bmH.set(bmLink); bmCtl.set(bmLink); } }   // a pasted address with another base map
   const c = h.c && h.c.split(',').map(Number);
   if (c && c.length === 3 && c.every(Number.isFinite)) { const h = mapHome.split(',').map(Number); map.setView([c[0], c[1]], c[2], { animate: false }); if (c[2] === h[2] && Math.abs(c[0] - h[0]) < 1e-3) mapHome = viewKey(); }   // a link at the whole-island view (perhaps shifted beside the panel) is still home
@@ -901,13 +902,30 @@ function whenShown(el, now, go) {
   const mo = new MutationObserver(() => { if (!body.hidden) { mo.disconnect(); go(); } });
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
+let rfP = null;
+/** The region filter's menu and outlines, made once: when the Reference group is first opened, at once for an address with a region, or when the two-dataset
+    legend's "Groups within" picks a region (setRegionFilter). Resolves when the control is ready. */
+function regionLoad(fit) {
+  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
+    rgLink = rfCtl.value(); writeHash(); regionChanged();   // an unknown region in the address is dropped
+  }, () => { rfP = null; $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
+}
 function startRegionFilter() {
   const fit = !/[#&]c=/.test(location.hash) || regionTab;   // an address with its own camera keeps it; the regional profile's link frames the region
-  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { rgLink = id; if (id && S.focus) { setFocus(null); toast(T('The municipality focus was turned off: the map now shows the region.'), 5000); } writeHash(); } });
-    rgLink = rfCtl.value(); writeHash();   // an unknown region in the address is dropped
-  }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
+  whenShown($('#regionFilter'), rgLink, () => regionLoad(fit));
 }
+function regionPicked(id) {
+  rgLink = id;
+  if (id && S.focus) { setFocus(null); toast(T('The municipality focus was turned off: the map now shows the region.'), 5000); }
+  writeHash(); regionChanged();
+}
+/** The two-dataset legend's "Groups within" (economy.js, decision 133, step 3a): the region it picks is the region of Reference too, outlined and framed. */
+function setRegionFilter(id) {
+  if (!rfCtl) rgLink = id;   // the menu is made with it, so its first report is this region, not none
+  return regionLoad(false).then(() => { if (rfCtl) regionPicked(rfCtl.set(id)); });
+}
+function regionChanged() { if (window.ECON && typeof ECON.region === 'function') ECON.region(); }   // the shaded layers' groups follow the region (economy.js ecRegionChanged)
 // The OSM inspector: the "Inspect map" toggle under the base map; core/osminspect.js and its Spanish load the first time it is used (docs/basemap.md, section 8).
 // It works only while an OpenStreetMap base map is drawn (not the USGS pictures); while it is on it takes the map's clicks before the observatory's layers.
 let osmiP = null, osmiM = null;
