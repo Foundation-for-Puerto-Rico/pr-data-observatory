@@ -114,17 +114,17 @@ test('a trend keeps a missing year as a gap', () => {
 
 test('the CSV names ids, units, periods and whether each cell is a value or missing', () => {
   const ids = [ARECIBO, PONCE], rows = [CP.row(E, { key: 'vital_enrolled' }, 2022, ids.map(AT)), CP.row(E, { key: 'poverty_pct' }, 2022, ids.map(AT)), CP.row(E, { key: 'crece_math_pct' }, 2022, ids.map(AT))];
-  const lines = CP.csv(rows, ids, ['Arecibo', 'Ponce']).trim().split('\r\n');
-  assert.strictEqual(lines[0], 'municipality_id,municipality,indicator_id,indicator,rescaling,value,unit,period,period_type,status,note');
+  const lines = CP.table(rows, ids, ['Arecibo', 'Ponce']);
+  assert.strictEqual(lines[0].join(','), 'municipality_id,municipality,indicator_id,indicator,rescaling,value,unit,period,period_type,status,note');
   assert.strictEqual(lines.length, 1 + 6);
   const parse = (l) => { const out = []; let cur = '', q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === ',') { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
-  const cells = lines.slice(1).map(parse);
+  const cells = lines.slice(1).map(r => Array.from(r, x => String(x == null ? '' : x)));
   const a = cells.find(c => c[0] === ARECIBO && c[2] === 'vital_enrolled');
   assert.strictEqual(a[5], '', 'the missing value is an empty cell, not 0'); assert.strictEqual(a[9], 'missing'); assert.strictEqual(a[7], '2022');
   const p = cells.find(c => c[0] === PONCE && c[2] === 'vital_enrolled'); assert.ok(+p[5] > 50000); assert.strictEqual(p[9], 'value');
   assert.strictEqual(cells.find(c => c[2] === 'poverty_pct')[8], 'window');
   assert.strictEqual(cells.find(c => c[2] === 'crece_math_pct')[9], 'no data for the period');
-  assert.match(CP.csv([{ key: 'k', label: 'a "quoted", name', norm: 'value', unit: '', period: '2020', cells: [{ status: 'value', value: 1 }] }], ['72001'], ['Adjuntas']), /"a ""quoted"", name"/);
+  assert.strictEqual(CP.table([{ key: 'k', label: 'a "quoted", name', norm: 'value', unit: '', period: '2020', cells: [{ status: 'value', value: 1 }] }], ['72001'], ['Adjuntas'])[1][3], 'a "quoted", name', 'the table holds the text as it is: js/download.js quotes the cells');
 });
 
 test('the overview and the topics come from the datasets themselves', () => {

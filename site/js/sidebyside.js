@@ -148,7 +148,7 @@ function ecSideDraw() {
   if (!EC.sideCond) EC.sideCond = {};
   if (EC.sideSwLink) { const codes = EC.sideSwLink.split('.'); vis.forEach((M, k) => { if (SBS_CONDS.includes(codes[k])) EC.sideCond[M.id] = codes[k]; }); EC.sideSwLink = null; }   // a link's conditions (sw=), by the maps' order
   if (EC.regions && !ecRegion()) for (const id of Object.keys(EC.sideCond)) if (sbsRegional(EC.sideCond[id])) delete EC.sideCond[id];   // the region was taken off: its conditions go with it
-  if (ecRegion() && typeof ProfRegion === 'undefined' && !EC.prP) EC.prP = ecScripts(['js/profile_region.js?v=6']).then(() => { if (EC.side) ecSideDraw(); }, () => { EC.prP = null; });   // the region's values (sbsRegionValue)
+  if (ecRegion() && typeof ProfRegion === 'undefined' && !EC.prP) EC.prP = ecScripts(['js/profile_region.js?v=7']).then(() => { if (EC.side) ecSideDraw(); }, () => { EC.prP = null; });   // the region's values (sbsRegionValue)
   const had = box.contains(document.activeElement) ? document.activeElement.id : null;
   box.innerHTML = `<div class="sbs-head"><h2 id="sbsTitle"><span class="ms-icon" aria-hidden="true">grid_view</span>${esc(T('Side by side'))}</h2>`
     + `<label class="sbs-place">${esc(T('Place'))} <select id="sbsPlace"><option value="">${esc(T('Choose a municipality…'))}</option>${EC.NM.slice(0, EC.PR).map((n, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`

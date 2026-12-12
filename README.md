@@ -74,6 +74,7 @@ The **Transit** tab of the 2D map is a planning view of every public transit sys
 - **The policy:** `docs/governance.md` is the one place where the rules about data are stated; the other guides hold the detail of each rule.
 - **The figures:** `python governance.py` counts the sources by license class and by the last check of their terms, and the published files by class and review. `dictionary.py` writes the counts into `site/data/dictionary_summary.json`, which the page reads with `data_checks.json`.
 - **Licenses and reuse:** `dictionary_src/licences.json` records, for each source that is open with conditions, what its license asks, where the observatory meets it and what a person who reuses the data must do. `governance.py` builds `site/data/licences.json` from it for the page, and `contract.py` fails when a record is missing. The official texts kept with the site are in `site/licenses/`.
+- **Saved files:** every file a page saves (a table as CSV, a route or features as GeoJSON) names the sources of its data with the license or terms and the credit line of each, the date and the address of the page. Pages call `saveFile` (`site/js/common.js`), which loads `site/js/download.js`; the sources come from `site/data/credits.json`, which `governance.py` builds from the source register and the data contract. `tests/download.test.js` fails when a script saves a file another way or does not say where its data come from (`docs/adding-data.md`, section 7).
 
 ## Domains and the data contract
 
@@ -315,7 +316,7 @@ tests/core.test.js    the engine's Node tests (golden file of the Economy tab, a
 dictionary.py         builds site/data/dictionary.json from dictionary_src/ and checks that every published field is documented
 dictionary_src/       the domain registry (domains.json), data contract (datasets.json), the data dictionary's entries, sources and glossary (rules in its README.md)
 site/dictionary.html  the data dictionary page (js/dictionary.js, css/dictionary.css)
-governance.py         counts the registers for the Data governance page (docs/governance.md): sources by license class and last check, files by class and review
+governance.py         counts the registers for the Data governance page (docs/governance.md): sources by license class and last check, files by class and review; builds licences.json and credits.json (what a saved file says about its sources)
 dictionary_src/licences.json  the register of licenses: what the license of each source with conditions asks, where the Observatory meets it and what a re-user must do (docs/governance.md, rule 4.1)
 site/governance.html  the Data governance page: the policy (version 0.1, in review), the roles, the rules and the state of the registers (js/governance_page.js)
 site/data-management.html  the Data management page: every published file with its counts, dates and compliance review, the growth of the data, what is not published (js/datamgmt.js, css/datamgmt.css)

@@ -505,12 +505,20 @@ def validate_licences(src):
     return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src)]
 
 
+def validate_credits(src=None, datasets=None):
+    """What a saved file says about its sources (site/data/credits.json; docs/governance.md, rule 4.1): every source of a published file is in the
+    register with a name and its license or terms, and the words of the block exist in both languages. `src` is sources.json whole, with its
+    "_aliases"; both are read from dictionary_src when not given. The messages come from governance.py."""
+    import governance
+    return [("error", "credits.json", i, msg) for i, msg in governance.credit_problems(src, datasets)]
+
+
 def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     reg = load_registry()
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src)
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits()
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 

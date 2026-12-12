@@ -158,8 +158,8 @@ function wire() {
   };
   add.onchange = addGo; add.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); addGo(); } };
   $('#cmpCsv').onclick = () => {
-    const pos = CMP.s.m.map((_, k) => k), rows = rowsNow(pos).filter(r => !r.pending), ids = CMP.s.m, blob = new Blob(['﻿' + CP.csv(rows, ids, ids.map(nameOf))], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'compare_' + ids.join('_') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const pos = CMP.s.m.map((_, k) => k), rows = rowsNow(pos).filter(r => !r.pending), ids = CMP.s.m;
+    saveFile({ name: 'compare_' + ids.join('_') + '.csv', rows: CP.table(rows, ids, ids.map(nameOf)), from: rows.flatMap(r => r.key === CP.AREA ? ['census_tiger'] : CMP.E.from(r.key)) });
   };
   $('#cmpLink').onclick = () => { const done = () => say(T('Link copied. It opens this comparison as it is now.')); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(done, () => say(T('Copy the address from the address bar: this browser did not allow the copy.'))); };
   $('#cmpSave').onclick = saveView;

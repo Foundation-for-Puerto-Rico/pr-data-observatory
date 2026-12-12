@@ -42,14 +42,6 @@ const DM = (() => {
       bytes: sum('bytes'), documented_by: sum('documented_by'), first_published: fp[0] || null, last_updated: lu[lu.length - 1] || null };
   }
 
-  /** One CSV cell: quoted when it holds a comma, a quote or a line end; a text that a spreadsheet would run as a formula starts with an apostrophe. */
-  function csvCell(v) {
-    if (v == null) return '';
-    let s = String(v);
-    if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
-    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  }
-  const csvText = (head, rows) => '﻿' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
 
   /** Clean axis ticks from 0 to at least max: steps of 1, 2 or 5 times a power of ten. */
   function ticks(max, n = 4) {
@@ -106,7 +98,7 @@ const DM = (() => {
     return { grew: fell.length === 0, fell, drop };
   }
 
-  return { sortRows, reviewKey, reviewMatch, domainMatch, domainOptions, sortChoice, sortParse, mapHref, growthFacts, totalsOf, csvCell, csvText, ticks, stepPath, dayNo, RANK };
+  return { sortRows, reviewKey, reviewMatch, domainMatch, domainOptions, sortChoice, sortParse, mapHref, growthFacts, totalsOf, ticks, stepPath, dayNo, RANK };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = DM;
@@ -216,9 +208,7 @@ else (() => {
     const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
     const body = rows.map(f => [f.file, title(f), (f.domains || []).map(dname).join('; '), T(KIND[f.kind] || ''), f.records, f.fields, f.values, f.vertices, f.bytes, f.first_published, f.last_updated, f.versions, f.documented_by, reviewText(f), f.licence_class, base + 'data/' + f.file]);
     body.push([Tn(t.files, 'Total: {n} file', 'Total: {n} files'), '', '', '', t.records, t.fields, t.values, t.vertices, t.bytes, t.first_published, t.last_updated, '', t.documented_by, '', '', '']);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([DM.csvText(head, body)], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'pr_digital_twin_data_files.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    saveFile({ name: 'pr_digital_twin_data_files.csv', rows: [head, ...body], from: ['registry.json'] });
   }
 
   // ── Growth: one measure at a time, a step line with a crosshair ──────────

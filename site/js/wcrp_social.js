@@ -183,14 +183,12 @@ const Social = (() => {
     $('#scMatch').textContent = T('{rows} communities in the list; {matched} matched to a polygon of the Junta\'s 2006 delimitation ({exact} by the same name, {barrio} by name and barrio, {close} by a close name in the same barrio); {polys} of its {all} polygons have flags.', { rows: fmt(m.rows), matched: fmt(m.matched_rows), exact: fmt(m.by_rule.exacto || 0), barrio: fmt(m.by_rule.barrio || 0), close: fmt(m.by_rule.parecido || 0), polys: fmt(m.polygons_matched), all: fmt(m.polygons) });
   }
   function saveCsv() {
-    const q = v => { if (v == null) return ''; const s = String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const D = S.d, A = D.assets, names = D.geo.names;
     const R0 = rows(0);
     const head = [T('Municipio'), ...R0.filter(r => !r.wcrpOnly).flatMap(r => [`${r.label} (${r.src})`, `${r.label}: ${T('per 1,000 residents')}`]), T('Comunidades Especiales in the WCRP list'), ...A.flags.map(f => T(FLAG[f])), T('Residents ({year} estimate)', { year: D.population.year })];
     const out = names.map((n, i) => { const R = rows(i).filter(r => !r.wcrpOnly); return [i === names.length - 1 ? T('Puerto Rico') : n, ...R.flatMap(r => [r.n, r.rate == null ? null : +r.rate.toFixed(3)]), A.listed[i], ...A.flags.map(f => A.yes[f][i]), D.population.values[i]]; });
     const note = [T('Sources: HUD, USGS, OpenStreetMap contributors (ODbL), USAC, NPS, CMS, HRSA, SAMHSA, EPA ECHO, DRNA (protected natural areas, 2024), USGS PAD-US, Junta de Planificación (2006), Census Bureau; community assets: WCRP Social Capital Mapping list (PRDOH and FPR, date not stated, about 2019–2021). In review.')];
-    const csv = '﻿' + [head, ...out, [], note].map(r => r.map(q).join(',')).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'pr_municipios_wcrp_social_capital.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    saveFile({ name: 'pr_municipios_wcrp_social_capital.csv', rows: [head, ...out], from: ['wcrp_social.json', ...FILES], note: note[0] });
   }
 
   // ── Start ────────────────────────────────────────────────────────────────

@@ -2804,7 +2804,7 @@ test('study areas: Area around a point opens from Tools > Map tools (decision 97
 test('study areas: the view loads on first use and every text has Spanish', () => {
   const eco = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'economy.js'), 'utf8'), index = fs.readFileSync(path.join(__dirname, '..', 'site', 'index.html'), 'utf8');
   assert.match(eco, /\['study', T\('Study areas'\)\]/);
-  assert.match(eco, /'js\/core\/study\.js\?v=8', 'js\/studyareas\.js\?v=19'/);
+  assert.match(eco, /'js\/core\/study\.js\?v=8', 'js\/studyareas\.js\?v=20'/);
   assert.ok(!/studyareas\.js|core\/study\.js/.test(index), 'not in the first load of the map');
   const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', 'studyareas.json'), 'utf8'));
   const sa = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'studyareas.js'), 'utf8'), block = sa.slice(sa.indexOf('const METHOD = {'), sa.indexOf('};', sa.indexOf('const METHOD = {')));

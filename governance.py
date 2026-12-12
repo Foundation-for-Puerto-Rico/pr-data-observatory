@@ -160,7 +160,91 @@ def licences(sources=None, reg=None):
     return {"sources": len(need), "licences": out}
 
 
+DOWNLOAD_LABELS = ("sources", "licence", "credit", "url", "from", "none", "note")   # the words site/js/download.js writes into a saved file
+
+
+def _resolve(sid, sources, alias):
+    return sid if isinstance(sources.get(sid), dict) and sid != "_aliases" else alias.get(sid)
+
+
+def credits(sources=None, datasets=None, reg=None):
+    """What a saved file says about its sources (site/js/download.js; docs/governance.md, rule 4.1): for each published file the ids of its sources,
+    and for each of those sources its name (n), license or terms (l), credit line (c) and the address of the license (u). `alias` gives the id of
+    the register for the ids the series files use for their sources, `groups` the sources behind an id that stands for several of them
+    (licences.json, `download.groups`: each item is a source or a published file), and `labels` the words of the block in each language."""
+    sources = _load(SRC / "sources.json") if sources is None else sources
+    datasets = _load(SRC / "datasets.json") if datasets is None else datasets
+    reg = _load(LICENCES) if reg is None else reg
+    alias = sources.get("_aliases") or {}
+    files, used = {}, []
+    for r in datasets["datasets"]:
+        ids = []
+        for sid in r.get("sources", []):
+            k = _resolve(sid, sources, alias)
+            if k and k not in ids:
+                ids.append(k)
+        files[r["file"]] = ids
+        used += [k for k in ids if k not in used]
+    used += [k for k in alias.values() if k not in used and isinstance(sources.get(k), dict) and sources[k].get("kind") == "data"]
+    down, groups = reg.get("download") or {}, {}
+    for gid, items in (down.get("groups") or {}).items():
+        ids = []
+        for it in items:
+            for k in (files[it] if it in files else [_resolve(it, sources, alias)]):
+                if k and k not in ids:
+                    ids.append(k)
+        groups[gid] = ids
+        used += [k for k in ids if k not in used]
+    order = [sid for sid in sources if sid in used]
+    out = {}
+    for sid in order:
+        x = sources[sid]
+        rec = {"n": x.get("name"), "l": x.get("licence")}
+        rec.update({k: x[f] for k, f in (("c", "credit"), ("u", "licence_url")) if x.get(f)})
+        out[sid] = rec
+    return {"labels": {lang: down[lang] for lang in LANGS if lang in down}, "sources": out, "alias": {a: k for a, k in alias.items() if a != k and k in out},
+            "groups": groups, "files": files}
+
+
+def credit_problems(sources=None, datasets=None, reg=None):
+    """What stops a saved file from naming its sources: a file whose record lists a source the register does not have, a source of a published
+    file with no name or no license text, or a word of the block missing in a language. A list of (id, message); empty when nothing is missing."""
+    sources = _load(SRC / "sources.json") if sources is None else sources
+    datasets = _load(SRC / "datasets.json") if datasets is None else datasets
+    reg = _load(LICENCES) if reg is None else reg
+    alias, out = sources.get("_aliases") or {}, []
+    for r in datasets["datasets"]:
+        for sid in r.get("sources", []):
+            if not _resolve(sid, sources, alias):
+                out.append((r.get("file"), f"its source '{sid}' is not in sources.json, so a file saved from it cannot name that source"))
+    known = {r.get("file") for r in datasets["datasets"]}
+    for gid, items in ((reg.get("download") or {}).get("groups") or {}).items():
+        for it in items if isinstance(items, list) else [None]:
+            if not (it in known or (isinstance(it, str) and _resolve(it, sources, alias))):
+                out.append((gid, f"its item '{it}' is neither a published file nor a source of sources.json (licences.json, download.groups)"))
+        if _resolve(gid, sources, alias):
+            out.append((gid, "is an id of sources.json already: a group needs an id of its own (licences.json, download.groups)"))
+    c = credits(sources, datasets, reg)
+    for sid, x in c["sources"].items():
+        for k, what in (("n", "name"), ("l", "licence")):
+            if not (isinstance(x.get(k), str) and x[k].strip()):
+                out.append((sid, f"has no {what}: a saved file names each source with its license or terms"))
+    labels = reg.get("download")
+    for lang in LANGS:
+        for k in DOWNLOAD_LABELS:
+            if not (isinstance(labels, dict) and isinstance((labels.get(lang) or {}).get(k), str) and labels[lang][k].strip()):
+                out.append(("download", f"the word '{k}' of the block a saved file carries is missing in '{lang}' (licences.json, download)"))
+    return out
+
+
 def main(argv):
+    if "--credits" in argv:
+        bad = credit_problems()
+        for i, msg in bad:
+            print(f"  {i}: {msg}")
+        c = credits()
+        print(f"credits for saved files: {len(c['files'])} published files, {len(c['sources'])} sources, {len(bad)} problems")
+        return 1 if bad else 0
     if "--licences" in argv:
         bad = licence_problems()
         for i, msg in bad:

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <style>.gv-tbl th[scope=row] { width: 30%; min-width: 150px; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 700; color: var(--ws-ink); vertical-align: top; } .gv-tbl td { font-size: 14px; line-height: 1.55; color: var(--ws-ink-2); vertical-align: top; } .gv-lic { border: 1px solid var(--ws-line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: var(--ws-surface); } .gv-lic > summary { cursor: pointer; font-size: 14.5px; color: var(--ws-ink); } .gv-lic .gv-n { color: var(--ws-ink-2); font-size: 13px; margin-left: 4px; } .gv-lic .gv-open { font-size: 12px; font-weight: 700; border: 1px solid var(--ws-line-2); border-radius: 10px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; } .gv-lic p { font-size: 14px; line-height: 1.55; } .gv-credit { display: block; margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; } @media (max-width: 640px) { .tbl-wrap table.gv-tbl { min-width: 0; } .gv-tbl th[scope=row] { width: 36%; min-width: 0; } }</style>
-<script src="js/i18n.js?v=1" data-page="governance"></script>
+<script src="js/i18n.js?v=2" data-page="governance"></script>
 </head>
 <body class="research ws-page">
 <a class="skip" href="#main">Skip to the content</a>
@@ -130,7 +130,7 @@
 
   <section class="ws-sec ws-prose" id="licenses" aria-labelledby="gvH7"><h2 id="gvH7">Licenses and reuse</h2>
     <p>Some data sources are open with conditions: their license or terms ask something of whoever copies or shares the data.</p>
-    <p>The official text of each license is what counts. Only the download of the list of tourism places is confirmed to carry its credit line. For other downloads, copy the credit line below or from the source's card in the data dictionary.</p>
+    <p>The official text of each license is what counts. A file that a page saves, such as the table behind a chart or a route drawn on the map, names each source of its data with its license or terms and its credit line, and gives the date and the address of the page. A data file saved whole is saved as published: its sources and licenses are in the data dictionary.</p>
     <noscript><p>The list is in data/licences.json.</p></noscript>
     <div id="govLic"></div>
     <p id="govLicWait" role="status" aria-live="polite"></p>
@@ -139,7 +139,7 @@
   <section class="ws-sec ws-prose" id="gaps" aria-labelledby="gvH5"><h2 id="gvH5">Not in place yet</h2>
     <ul class="about-list">
       <li>Foundation for Puerto Rico has not adopted the policy, and the roles are not assigned in writing.</li>
-      <li>Only the download of tourism places is confirmed to carry the license and credit of its sources. The other downloads have not been checked one by one.</li>
+      <li>A data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file that a page makes from the data does.</li>
       <li>FPR has not stated a license for its own figures and text.</li>
       <li>No rule says how often the terms of a source are read again.</li>
       <li>Some sources state no license. FPR has not yet taken a position on them. The Data management page names them file by file.</li>
@@ -167,8 +167,8 @@
 </main>
 
 <script>I18N.apply();</script>
-<script src="js/common.js?v=22"></script>
+<script src="js/common.js?v=23"></script>
 <script src="js/governance_page.js?v=2"></script>
-<script src="js/chatboot.js?v=93"></script>
+<script src="js/chatboot.js?v=94"></script>
 </body>
 </html>

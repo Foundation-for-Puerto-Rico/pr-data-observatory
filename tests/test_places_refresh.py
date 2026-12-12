@@ -184,8 +184,9 @@ class Published(unittest.TestCase):
     def test_the_places_a_reader_downloads_from_the_map_carry_their_licence(self):
         """The municipio download is a copy of the list: each row names its licence, the credit and where the notice is."""
         app = (ROOT / "site" / "js" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("_places.csv`, placeTerms());", app)
-        fn = app[app.index("function placeTerms()"):app.index("function downloadCsv(")]
+        self.assertIn("placeDrawn(p)), placeTerms());", app)
+        self.assertIn("saveFile({ name: `${name}_places.csv`, rows: t, from: ['places.json'] });", app, "the file also names the sources of the list (js/download.js)")
+        fn = app[app.index("function placeTerms()"):app.index("function csvTable(")]
         for word in ("pl.by_source", "pl.release", "pl.notice", "license: lic[p.source]", "credit", "terms_of_reuse"):
             self.assertIn(word, fn)
         doc = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))["places"]
