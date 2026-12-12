@@ -77,7 +77,7 @@ The build stops when any of these fails:
 - Jayuya's (0.84) and Adjuntas's (0.84) medians are above Puerto Rico's.
 - At least 95% of the land cells (the cells that are not water) have a value (99.7%; the typical cell has 30 views; 11,260 residents live in blocks whose point falls on no cell with a value, 181 of them on water cells, and count as not on bare land).
 - At least 600 scenes are found (984).
-- Greener barrios are cooler: across the barrios, the Spearman rank correlation of median NDVI with median surface temperature in `heat_barrio.json` is −0.3 or less (−0.895), when that file is there.
+- Greener barrios are cooler: across the barrios, the Spearman rank correlation of median NDVI with median surface temperature in `heat_barrio.json` is −0.3 or less (−0.896), when that file is there.
 
 `tests/test_vegetation.py` checks the scene reader, the cache, the composite and the published files:
 

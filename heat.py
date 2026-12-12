@@ -20,6 +20,9 @@ How it is made (docs/heat.md):
   - Water: a cell that QA_PIXEL calls water in at least half of its cloud-free views is water and has no value (a lagoon, a reservoir, a river mouth). Without this
     rule the few views where the water flag fails on murky water gave such a cell three "land" observations, and the lagoons were drawn as the coolest ground.
     The water cells are written to site/data/heat_water.json, and vegetation.py leaves out the same cells (water_cells).
+  - Cloud the flags miss: a clear observation colder than 0 C (MIN_GROUND_C) is cloud, not ground, and is left out. QA_PIXEL's clear bit does not look at its
+    cirrus flag, so high thin cloud passes as clear and reads far below freezing. The median absorbs such a view where a cell has many; where it had 4 views and 2
+    of them were cloud (244 cells around Pico del Este, up to 2026-12-11), the cell's value was -50 to -17 C. Such a cell now has too few views and no value.
   - Composite: each cell's value is the median of its clear observations, so a thin cloud edge the flags miss (it reads cold) or a hot outlier moves it little; the
     median is exact (all clear observations are kept in memory, about 60 million). Cells with fewer than 3 clear observations have no value. (A mean clipped at 2.5
     standard deviations was tried first and dropped on 2026-11-04: with fewer than 8 views one outlier inflates the spread so much that it can never be clipped.)
@@ -77,6 +80,7 @@ LEVEL = 1                                        # the first overview of the 30 
 ST_SCALE, ST_OFFSET = 0.00341802, 149.0          # USGS Collection 2 Level-2: ST in kelvin = DN x scale + offset
 MIN_OBS = 3
 WATER_SHARE = 0.5                                # a cell is water when QA_PIXEL calls it water in at least this share of its cloud-free views
+MIN_GROUND_C = 0.0                               # a clear view colder than this is cloud the quality band missed (no ground in Puerto Rico is frozen on a summer morning): left out
 # Gap fill (decided 2026-11-04, docs/heat.md "Where USGS has no surface temperature"): USGS leaves ST_B10 empty where ASTER GED, the emissivity it needs, has no
 # value (parts of the northwest and the east, in every scene). There the build computes the surface temperature itself from the scene's own thermal radiance and
 # atmosphere bands (ST_TRAD, ST_URAD, ST_DRAD, ST_ATRAN), with an emissivity read from NDVI (SR_B4, SR_B5) on the table below: the median of USGS's own
@@ -420,19 +424,26 @@ def median_by_cell(idx, t, n_cells):
 
 def composite(scs, xy, n_cells, offline, tok=None, parallel=3, check_fill=True):
     """Per cell: the median of its clear observations (nan below MIN_OBS views, and nan on water), the number of views, how many of them the gap fill computed,
-    the scenes that gave a clear cell, the number of observations, the gap fill's check against USGS, and which cells are water: the ones the quality band calls
-    water in at least WATER_SHARE of their cloud-free views (clear land observations plus views of water)."""
+    the scenes that gave a clear cell, the number of observations the quality band calls clear, the gap fill's check against USGS, which cells are water (the
+    ones the quality band calls water in at least WATER_SHARE of their cloud-free views: clear land observations plus views of water), and how many clear
+    observations were left out as cloud. A clear observation colder than MIN_GROUND_C is cloud the quality band missed (most carry its cirrus flag, which the
+    clear bit does not look at): it gives no temperature of the ground and is not a view of the cell. The water rule counts the views as the quality band
+    gives them, so it does not move with this rule."""
     import numpy as np
     from concurrent.futures import ThreadPoolExecutor
     session = requests.Session()
     session.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=48))
     tok = tok or Token(session)
-    parts, used, wets = [], [], []
+    parts, used, wets, total, seen = [], [], [], 0, np.zeros(n_cells, np.int64)
     with ThreadPoolExecutor(parallel) as ex:          # a few scenes at once; each reads its tiles in parallel too
         for k, (sc, v) in enumerate(zip(scs, ex.map(lambda sc: scene_values(sc, xy, tok, session, offline), scs))):
             if v is not None and v[0].size:
-                parts.append((v[0].astype(np.int32), v[1].astype(np.float32), v[2]))
-                used.append(sc["id"])
+                total += int(v[0].size)
+                seen += np.bincount(v[0], minlength=n_cells)       # every view the quality band calls clear land, for the water rule
+                g = v[1] >= MIN_GROUND_C
+                if g.any():
+                    parts.append((v[0][g].astype(np.int32), v[1][g].astype(np.float32), v[2][g]))
+                    used.append(sc["id"])
             if v is not None and v[3].size:
                 wets.append(v[3].astype(np.int32))
             if (k + 1) % 25 == 0:
@@ -444,10 +455,10 @@ def composite(scs, xy, n_cells, offline, tok=None, parallel=3, check_fill=True):
     nfill = np.bincount(idx[np.concatenate([p[2] for p in parts])], minlength=n_cells)
     med, n = median_by_cell(idx, t, n_cells)
     nwet = np.bincount(np.concatenate(wets), minlength=n_cells) if wets else np.zeros(n_cells, np.int64)
-    water = (nwet > 0) & (nwet >= WATER_SHARE * (nwet + n))
+    water = (nwet > 0) & (nwet >= WATER_SHARE * (nwet + seen))
     lst = np.where((n >= MIN_OBS) & ~water, med, np.nan)
     check = fill_check(scs, xy, session, tok, offline) if check_fill else []
-    return lst, n, nfill, used, int(idx.size), check, water
+    return lst, n, nfill, used, total, check, water, total - int(idx.size)
 
 
 # ── Residents ────────────────────────────────────────────────────────────────
@@ -501,7 +512,7 @@ def compute(refresh=False, offline=False, today=None):
         xy[epsg] = raster.transform_points(X, Y, EPSG, epsg)
     per_year = ", ".join(f"{y}: {sum(s['date'][:4] == str(y) for s in scs)}" for y in years)
     log(f"  {len(scs)} scenes ({per_year}); {len(lab):,} cells of {RES:.0f} m in {nb} barrios")
-    lst, nobs, nfill, used, total, fcheck, water = composite(scs, xy, len(lab), offline)
+    lst, nobs, nfill, used, total, fcheck, water, cold = composite(scs, xy, len(lab), offline)
     save_cells(cells_file(CACHE, scs), X, Y, lst)   # every cell's value, for hexgrid.py (cache only)
     have = np.isfinite(lst)
     cover = float(have[~water].mean())              # of the land: water has no value by rule, not for lack of views
@@ -584,7 +595,10 @@ def compute(refresh=False, offline=False, today=None):
                       "median_views": isl["obs"]},
              "water": {"rule": f"a cell that QA_PIXEL calls water in at least {WATER_SHARE:.0%} of its cloud-free views has no value", "cells": int(water.sum()),
                        "cells_pct": round(float(water.mean()) * 100, 2)},
-             "composite": {"clear_observations": total, "statistic": "median of the clear views", "min_views": MIN_OBS},
+             "composite": {"clear_observations": total, "statistic": "median of the clear views", "min_views": MIN_OBS,
+                           "cloud_floor": {"rule": f"a clear view colder than {MIN_GROUND_C:g} °C is cloud that QA_PIXEL missed and is left out", "min_c": MIN_GROUND_C,
+                                           "views_left_out": cold, "views_left_out_pct": round(cold / total * 100, 2),
+                                           "land_cells_without_value": int((~have & ~water).sum())}},
              "gap_fill": {"why": "USGS leaves surface temperature empty where ASTER GED has no emissivity (parts of the northwest and the east); there heat.py computes it from the scene's radiance and atmosphere bands with an emissivity from NDVI",
                           "cells_mostly_filled_pct": isl["filled_pct"],
                           "municipios_mostly_filled_pct": {B.names[k]: mrows[f]["filled_pct"] for k, f in enumerate(B.mids) if mrows[f] and mrows[f]["filled_pct"] >= 1},

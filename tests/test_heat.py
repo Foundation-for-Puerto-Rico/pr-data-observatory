@@ -101,7 +101,7 @@ class SceneReader(unittest.TestCase):
             st = np.array([[K(a), K(b)], [K(30), K(30)]])
             qa = np.array([[CLEAR, CLEAR], [CLEAR if k < 2 else 1 << 3, 1 << 3]])  # cell 2 has two clear views only; cell 3 none
             scs.append(scene(self.dir.name, f"s{k}", st, qa))
-        lst, n, nfill, used, total, check, water = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, nfill, used, total, check, water, cold = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertFalse(water.any())
         self.assertEqual(list(nfill), [0, 0, 0, 0])
         self.assertEqual(list(n), [6, 6, 2, 0])
@@ -111,6 +111,26 @@ class SceneReader(unittest.TestCase):
         self.assertTrue(np.isnan(lst[3]))
         self.assertEqual((total, len(used)), (14, 6))
 
+    def test_a_clear_view_colder_than_freezing_is_cloud_and_is_left_out(self):
+        # the quality band calls a cloud clear on some days (cirrus is not in its clear bit); it reads far below freezing, which no ground in Puerto Rico does
+        X, Y = self.cells(2)
+        WATER = CLEAR | (1 << 7)
+        temps = [[22, 28, 30, 30], [23, 29, 30, 30], [-80, 30, -70, 30], [-95, -60, -70, 30]]   # cell 0: two views of four are cloud, like the cells at Pico del Este
+        flags = [[CLEAR, CLEAR, WATER, CLEAR], [CLEAR, CLEAR, WATER, CLEAR], [CLEAR, CLEAR, CLEAR, CLEAR], [CLEAR, CLEAR, CLEAR, CLEAR]]
+        scs = [scene(self.dir.name, f"c{k}", np.array([K(x) for x in t]).reshape(2, 2), np.array(f).reshape(2, 2)) for k, (t, f) in enumerate(zip(temps, flags))]
+        lst, n, nfill, used, total, check, water, cold = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        self.assertEqual(list(n), [2, 3, 0, 4])                          # the views that are ground
+        self.assertTrue(np.isnan(lst[0]))                                # two views left: no value, not the -28.5 C their median with the cloud gave
+        self.assertAlmostEqual(lst[1], 29.0, places=2)                   # the median of 28, 29 and 30, not of those and -60
+        self.assertEqual((total, cold), (14, 5))                         # what the quality band calls clear, and how much of it was cloud
+        self.assertEqual(list(water), [False, False, True, False])       # cell 2: water on 2 of its 4 cloud-free views, counted as the quality band gives them
+        self.assertGreater(heat.MIN_GROUND_C, -5)
+        self.assertLessEqual(heat.MIN_GROUND_C, 5)                       # below any ground of a summer morning here; the coolest cell of the build is above 20 C
+        # just above the floor a view stays, just below it goes
+        one = scene(self.dir.name, "edge", np.array([K(0.5), K(-0.5), K(-40), K(-40)]).reshape(2, 2), np.full((2, 2), CLEAR))
+        lst, n, _, used, total, _, _, cold = heat.composite([one], {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        self.assertEqual((list(n), total, cold, len(used)), ([1, 0, 0, 0], 4, 3, 1))
+
     def test_a_cell_seen_as_water_in_half_of_its_views_has_no_value(self):
         # a murky lagoon: the water flag holds on most cloud-free views and fails on a few, which read as cool "land"
         X, Y = self.cells(2)
@@ -118,14 +138,14 @@ class SceneReader(unittest.TestCase):
         flags = [[WATER, WATER, CLEAR, WATER], [WATER, WATER, CLEAR, WATER], [WATER, CLEAR, CLEAR, WATER], [CLEAR, CLEAR, CLEAR, WATER],
                  [CLEAR, CLEAR, CLEAR, WATER], [CLEAR, CLEAR, CLEAR, 1 << 3], [CLEAR, 1 << 3, WATER, 1 << 3], [CLEAR, 1 << 3, 1 << 3, 1 << 3]]
         scs = [scene(self.dir.name, f"w{k}", np.full((2, 2), K(30.0)), np.array(f).reshape(2, 2)) for k, f in enumerate(flags)]
-        lst, n, nfill, used, total, check, water = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, nfill, used, total, check, water, cold = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual(list(n), [5, 4, 6, 0])                          # the land observations
         self.assertEqual(list(water), [False, False, False, True])       # water on 3 of 8, 2 of 6, 1 of 7 and 5 of 5 cloud-free views
         self.assertAlmostEqual(lst[0], 30.0, places=2)
         self.assertTrue(np.isnan(lst[3]))
         # half is enough: a fourth water view on cell 1 (2 of 6 becomes 4 of 8) makes it water, and its four land views no longer give a value
         more = [scene(self.dir.name, f"x{k}", np.full((2, 2), K(30.0)), np.array([CLEAR, WATER, CLEAR, 1 << 3]).reshape(2, 2)) for k in range(2)]
-        lst, n, _, _, _, _, water = heat.composite(scs + more, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, _, _, _, _, water, _ = heat.composite(scs + more, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual((int(n[1]), bool(water[1])), (4, True))
         self.assertTrue(np.isnan(lst[1]))
         self.assertAlmostEqual(lst[0], 30.0, places=2)
@@ -273,6 +293,18 @@ class PublishedFiles(unittest.TestCase):
         n = self.s["notes"]
         self.assertGreaterEqual(n["grid"]["cells_with_value_pct"], heat.CHECK_COVER * 100)
         self.assertGreaterEqual(n["window"]["scenes_with_clear_cells"], heat.FLOOR_SCENES)
+
+    def test_no_cell_of_the_image_holds_a_cloud_for_ground(self):
+        # 2026-12-11: 244 cells around Pico del Este were published at -50 to -17 C, the median of four views of which two or more were cloud
+        f = self.s["notes"]["composite"]["cloud_floor"]
+        self.assertEqual(f["min_c"], heat.MIN_GROUND_C)
+        self.assertGreater(f["views_left_out"], 0)
+        self.assertLess(f["views_left_out_pct"], 3)                       # a few scenes' cirrus, not a share of the data
+        self.assertLess(f["land_cells_without_value"], 0.001 * self.s["notes"]["grid"]["cells"])
+        m = json.loads((DATA / "heat_surface.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["stored"]["beyond_pct"][0], 0.0)               # nothing colder than the image can hold
+        for level in ("m", "b"):
+            self.assertGreater(min(v for v in self.col("heat_lst_med", level) if v is not None), 15)
 
 
 if __name__ == "__main__":
