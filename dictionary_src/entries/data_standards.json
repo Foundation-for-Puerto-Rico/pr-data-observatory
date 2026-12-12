@@ -17,7 +17,7 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "Each rule of this group names the code or the file that keeps it. python contract.py checks the data contract (dictionary_src/datasets.json) at every build and stops it on a violation: a file with no record, an unknown source, a license class laxer than its sources, more than 1% of place codes unmatched, years that disagree with the file. The data checks (tests/data_checks.js, tests/facts.js) compare the figures with each other and with what each publisher states. The rules, the measured gaps and the steps to close them are in docs/data-standards-plan-2026-12.md.",
+  "method": "Each rule of this group names the code or the file that keeps it. python contract.py checks the data contract (dictionary_src/datasets.json) at every build and stops it on a violation: a file with no record, an unknown source, a license class laxer than its sources, more than 1% of place codes unmatched, years that disagree with the file. The data checks (tests/data_checks.js, tests/facts.js) compare the figures with each other and with what each publisher states. node tests/data_standards.js measures each rule on every published JSON and GeoJSON file and on every series the map loads, on every proposed change; the Data management page shows the result under \"Data standards\", with the files that differ and the reason for each. The rules, the measured gaps and the steps to close them are in docs/data-standards-plan-2026-12.md.",
   "sources": [
    "fpr_twin"
   ],
@@ -236,7 +236,7 @@
   "source_detail": "US Census Bureau, American Community Survey 5-year estimates (codes for empty values, margins of error at 90% confidence); BLS QCEW (withheld figures); PR Data Observatory, docs/geography.md and docs/data-management.md.",
   "how_to_read": "Do not read a blank as zero. A total over a column with blanks is short; the observatory leaves out the figure of a group of municipios when one of them has no value.",
   "caveats": [
-   "One distance field uses a code inside its numbers: 99,999 meters means beyond the search limit, not a distance.",
+   "Two distance fields hold a number that is not a distance. In the distances from a place to its nearest transit stop, 99,999 meters means beyond the search limit. The distance from a block to its nearest stop is capped: 9,999 means 9,999 meters or more.",
    "The reason a value is blank is recorded in different fields for different sources, and not every blank says why."
   ],
   "see_also": [

@@ -1,0 +1,32 @@
+{
+  "{a} of {b} files": "{a} de {b} archivos",
+  "{a} of {b} series": "{a} de {b} series",
+  "{a} of {b} file records": "{a} de {b} registros de archivos",
+  "{a} of {b} source records": "{a} de {b} registros de fuentes",
+  "The data standards could not be loaded ({error}). Check your connection and reload.": "No se pudieron cargar los estándares de datos ({error}). Revise su conexión y vuelva a cargar la página.",
+  "Met": "Cumplido",
+  "None registered": "Ninguna registrada",
+  "Counted, not yet required": "Se cuenta; aún no se exige",
+  "Some have no stated reason yet": "Algunos aún no tienen una razón indicada",
+  "{n} with a stated reason": [
+    "{n} con una razón indicada",
+    "{n} con una razón indicada"
+  ],
+  "{n} series": [
+    "{n} serie",
+    "{n} series"
+  ],
+  "{n} file": [
+    "{n} archivo",
+    "{n} archivos"
+  ],
+  "No reason stated yet.": "Aún no se indica una razón.",
+  "{n} standards make figures from different sources comparable: the same codes for places, and one way to write a date, a unit and a missing value. A check measures each standard on the {files} published JSON and GeoJSON files and on the {series} series the map loads, on every proposed change to the observatory. {c} standards are required today: a file that breaks one stops the change until the file is fixed or its reason is stated here. The other {o} are counted until every file has the field they need.": "{n} estándares hacen comparables las cifras de fuentes distintas: los mismos códigos para los lugares y una sola manera de escribir una fecha, una unidad y un valor faltante. Una verificación mide cada estándar en los {files} archivos JSON y GeoJSON publicados y en las {series} series que carga el mapa, en cada cambio propuesto al observatorio. Hoy se exigen {c} estándares: un archivo que incumple uno detiene el cambio hasta que el archivo se corrija o su razón se indique aquí. Los otros {o} se cuentan hasta que todos los archivos tengan el campo que necesitan.",
+  "Results last changed on {date}. Every file and series meets {a} of the {c} required standards. In the other {b}, some files differ, each for a reason stated in the table.": "Los resultados cambiaron por última vez el {date}. Todos los archivos y series cumplen {a} de los {c} estándares exigidos. En los otros {b}, algunos archivos difieren, cada uno por una razón indicada en la tabla.",
+  "The data dictionary explains each standard:": "El diccionario de datos explica cada estándar:",
+  "The data standards and how many files meet each": "Los estándares de datos y cuántos archivos cumplen cada uno",
+  "Standard": "Estándar",
+  "What it asks": "Qué pide",
+  "Result": "Resultado",
+  "What differs": "Qué difiere"
+}
