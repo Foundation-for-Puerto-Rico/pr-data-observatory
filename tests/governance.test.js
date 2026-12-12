@@ -12,11 +12,11 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const fill = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s);
 
 /** The script in a bare context, with the helpers common.js and i18n.js give a page. No document: nothing is drawn. */
-function load() {
+function load(lang) {
   const ctx = {
     T: fill, Tn: (n, one, other, v) => fill(n === 1 ? one : other, { n, ...(v || {}) }), Th: fill,
     esc: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), fmt: (n) => String(n),
-    I18N: { date: (d, o) => (d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` : String(d)), raw: (h) => h },
+    I18N: { lang: lang || 'en', date: (d, o) => (d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` : String(d)), raw: (h) => h },
     LICENCE_LABEL: () => ({ open: 'Open license', 'open-with-conditions': 'Open license, with conditions', own: "FPR's own", unstated: 'License not stated', 'licensed-not-open': 'Licensed, not open' }),
     REPORT_URL: 'https://example.org/report', fetchJson: async () => ({}), console,
   };
@@ -90,4 +90,39 @@ test('the page loads its script after common.js and shows the policy without it'
   assert.match(html, /<script src="js\/common\.js\?v=\d+"><\/script>\r?\n<script src="js\/governance_page\.js\?v=\d+"><\/script>/);
   assert.match(html, /<table class="pt gv-tbl" id="govState" hidden>/, 'the table of figures stays hidden until it is filled');
   for (const id of ['what', 'principles', 'roles', 'rules', 'state', 'gaps', 'related']) assert.match(html, new RegExp(`<section class="ws-sec ws-prose" id="${id}"`), id);
+});
+
+// "Licenses and reuse" (data governance plan, step 2): one block for each license or set of terms, with the sources under it.
+const LIST = { sources: 2, licences: [
+  { id: 'a', name: 'License <A>', url: 'https://example.org/a', text: 'licenses/A.txt', read: '2026-12-11', asks: { en: 'Ask EN', es: 'Pide ES' }, reuse: { en: 'Reuse EN', es: 'Reusar ES' },
+    sources: [{ id: 's1', name: 'Source one', credit: 'Source: One & co', met: { en: 'Met EN', es: 'Cumple ES' }, also: { en: 'Also EN', es: 'Además ES' }, open: { en: 'Open EN', es: 'Abierto ES' } }] },
+  { id: 'b', name: 'Terms B', name_es: 'Términos B', url: 'https://example.org/b', read: '2026-12-11', asks: { en: 'Ask B' }, reuse: { en: 'Reuse B' }, sources: [{ id: 's2', name: 'Source two', met: { en: 'Met B' } }, { id: 's3', name: 'Source three', met: { en: 'Met C' } }] },
+] };
+
+test('the list of licenses shows what each one asks, how to reuse the data and where each source meets it', () => {
+  const html = G.licenceBlocks(LIST), a = html.slice(0, html.indexOf('data-lic="b"')), b = html.slice(html.indexOf('data-lic="b"'));
+  assert.strictEqual((html.match(/<details/g) || []).length, 2);
+  assert.ok(a.includes('License &lt;A>') && !a.includes('License <A>'), 'the name is escaped');
+  assert.ok(a.includes('href="https://example.org/a"') && a.includes('href="licenses/A.txt"'));
+  assert.ok(a.includes('href="dictionary.html#src-s1"'));
+  for (const t of ['1 source', 'Read on 2026-12-11.', 'What it asks. Ask EN', 'To reuse the data. Reuse EN', 'Met EN', 'Its publisher also asks. Also EN', 'Not settled. Open EN', 'Credit line. Source: One &amp; co']) assert.ok(text(a).includes(t), t);
+  assert.ok(a.includes('class="gv-open"'), 'a license with an open point is marked in its summary');
+  assert.ok(text(b).includes('2 sources') && !b.includes('gv-open') && !b.includes('Copy kept with the Observatory') && !b.includes('Credit line'));
+});
+
+test('the list is in Spanish on the Spanish page, and in English where a record has no Spanish', () => {
+  const html = text(load('es').licenceBlocks(LIST));
+  for (const t of ['Pide ES', 'Reusar ES', 'Cumple ES', 'Además ES', 'Abierto ES', 'Ask B', 'Met B', 'Términos B', 'License &lt;A>']) assert.ok(html.includes(t), t);
+  assert.ok(!html.includes('Ask EN') && !html.includes('Met EN') && !html.includes('Terms B'));
+  assert.ok(text(G.licenceBlocks(LIST)).includes('Terms B'), 'the English page keeps the English name');
+});
+
+test('the published list draws every source that is open with conditions once', () => {
+  const t = JSON.parse(read('site/data/licences.json')), html = G.licenceBlocks(t);
+  const ids = [...html.matchAll(/data-source="([^"]+)"/g)].map(m => m[1]);
+  assert.strictEqual(ids.length, t.sources);
+  assert.strictEqual(new Set(ids).size, ids.length);
+  assert.strictEqual((html.match(/<details/g) || []).length, t.licences.length);
+  for (const l of t.licences) for (const k of ['asks', 'reuse']) for (const lang of ['en', 'es']) assert.ok(l[k][lang], `${l.id}.${k}.${lang}`);
+  for (const l of t.licences) if (l.text) assert.ok(fs.existsSync(path.join(ROOT, 'site', l.text)), l.text);
 });

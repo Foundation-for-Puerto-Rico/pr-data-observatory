@@ -498,12 +498,19 @@ def validate_sources(src):
     return P
 
 
+def validate_licences(src):
+    """The register of licenses (dictionary_src/licences.json; docs/governance.md, rule 4.1): every data source that is open with conditions needs a
+    record of what its license asks, where the Observatory meets it and what a re-user must do, in both languages."""
+    import governance
+    return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src)]
+
+
 def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     reg = load_registry()
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src)
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src)
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 
