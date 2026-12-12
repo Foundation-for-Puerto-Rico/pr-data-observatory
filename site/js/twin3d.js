@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=4', 'core/engine.js?v=17', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=36'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=6', 'core/engine.js?v=19', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=36'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -1360,7 +1360,7 @@ function whenShown(el, now, go) {
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
 function startRegionFilter() {
-  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
     const view = Core.regionfilter.maplibre(map, { before: firstSymbolLayer, fit: b => fitTo(b, { padding: 60 }) });
     RF.ctl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view, value: RF.id, fit: !IN.c, districts: () => loadJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { RF.id = id; writeState(true); } });
     RF.id = RF.ctl.value(); writeState(true);   // an unknown region in the address is dropped

@@ -63,6 +63,7 @@ function ecAdd(key, mode, opts = {}) {
 const ecTitle = (L, y) => E.title(L, y);
 function ecEval() { EC.eval = E.evaluate(EC.layers); }   // each layer's year and values for this render
 function ecRender() {
+  ecWithin();   // the grid's groups: within the region, or all of Puerto Rico
   ecStepDrop();   // Layer by layer: a changed stack ends it
   E.gridClasses(EC.layers);   // two shaded datasets: groups of the year shown, unless chosen
   if (EC.ix) ecIxApply(EC.ix, false);   // the composite follows the year control: its inputs are read again
@@ -81,6 +82,36 @@ function ecFills() { return EC.layers.filter(l => l.mode === 'fill' && l.visible
 const ecAside = () => ecFills().slice(2);   // shaded, but not on this map: the map shades the first two together; side by side shows them (decision 132, step 4)
 // the color chosen in the two-dataset legend ("r,c", core/stack.js): kept for the same two shaded layers only
 function ecBivSel() { const f = ecFills(); return EC.biv && f.length >= 2 && EC.biv.pair === f[0].id + '|' + f[1].id ? EC.biv.cell : null; }
+// ── Groups within a region (decision 133, step 3a; docs/regions.md) ──────────
+// The regions of whole municipios (data/geo/regions.json: the ERSV and the tourism regions) are read the first time two datasets are shaded together. A region
+// picked in the legend's "Groups within" becomes the region of Reference too (app.js setRegionFilter: outlined, the rest of the island faded), and the grid's
+// groups are cut from its municipios (E.within). They follow the Reference region while it is one of these; a legislative district or no region puts them back
+// on all of Puerto Rico. The link keeps the choice as gw=1, with the region in rg=.
+function ecRegions() {
+  if (!EC.regions && !EC.regionsP) EC.regionsP = fetchJson('data/geo/regions.json').then(d => { EC.regions = (d.regions || []).filter(r => Array.isArray(r.ids)); if (EC.ready) ecRender(); }, () => { EC.regionsP = null; });
+  return EC.regions || null;
+}
+const ecRegionName = (r) => (I18N.lang === 'es' ? r.name.es : r.name.en) || r.name.en;
+function ecRegion() {   // the Reference region as { id, name, idx (the indexes of its municipios) } when it is a region of whole municipios; else null
+  const id = typeof rgLink !== 'undefined' ? rgLink : null, r = id && EC.regions ? EC.regions.find(x => x.id === id) : null; if (!r) return null;
+  const key = id + '|' + I18N.lang;
+  if (!EC.rgC || EC.rgC.key !== key) EC.rgC = { key, v: { id, name: ecRegionName(r), idx: new Set(r.ids.map(g => EC.ids.indexOf(g)).filter(i => i >= 0 && i < EC.PR)) } };
+  return EC.rgC.v;
+}
+function ecWithin() { if (EC.within && !EC.regions) ecRegions(); E.within = EC.within ? ecRegion() : null; }
+function ecWithinList() { const rs = ecFills().length >= 2 ? ecRegions() : null; return rs ? { list: rs.map(r => ({ id: r.id, kind: r.kind, name: ecRegionName(r), n: r.ids.length })) } : null; }
+function ecWithinPick(id) {
+  EC.biv = null;   // a chosen color names other municipalities once the groups change
+  EC.within = !!id;
+  const back = () => { const k = $('#econLegend [data-ecwithin]'); if (k) k.focus(); };
+  if (id && typeof setRegionFilter === 'function') setRegionFilter(id).then(back, back);   // app.js: outlines the region, then ECON.region draws again
+  else { ecRender(); back(); }
+}
+function ecRegionChanged() {   // the Reference region changed (app.js): the groups follow it, or go back to all of Puerto Rico when it is not a region of whole municipios
+  if (!EC.ready) return;
+  if (EC.within && EC.regions && !ecRegion()) EC.within = false;
+  if (ecFills().length >= 2 || EC.side) ecRender();
+}
 // the two-dataset legend's "Swap" (decision 133, step 2): the two shaded layers trade places in the stack, so the dataset read to the right is read upward; a chosen color stays chosen
 function ecBivSwap() {
   const f = ecFills(); if (f.length < 2) return;
@@ -104,7 +135,7 @@ function ecRenderMap() {
     EC.fillLayer.setStyle(f => { const on = !lit || lit.has(f.properties.municipality); return { color: lit && on ? '#2A2E2E' : '#fff', weight: lit && on ? 1.6 : .8, fillColor: colors[f.properties.municipality] || Core.palettes.NOVAL, fillOpacity: on ? fills[0].opacity : .12 }; });
     if (lit) EC.fillLayer.eachLayer(l => { if (lit.has(l.feature.properties.municipality)) l.bringToFront(); });
   } else if (EC.fillLayer && map.hasLayer(EC.fillLayer)) map.removeLayer(EC.fillLayer);
-  ecHatch(fills.length ? E.flagged(fills.slice(0, 2), EC.eval) : []);   // places whose value is less reliable are hatched over their color
+  ecHatch(fills.length ? E.flagged(fills.slice(0, 2), EC.eval).filter(i => fills.length < 2 || !E.outside(i)) : []);   // places whose value is less reliable are hatched over their color; outside the region of the grid's groups, none
   // symbols
   EC.symGroup.clearLayers();
   EC.layers.filter(l => l.mode === 'symbol' && l.visible && EC.eval[l.id] && EC.eval[l.id].a).forEach(L => {
@@ -144,7 +175,7 @@ const ecChip = (L) => E.chip(L, EC.eval[L.id]);
 function ecRenderLegend() {
   const box = $('#econLegend'); if (!box) return;
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
-  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks() }), bar = ecBar();
+  const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks(), region: ecWithinList() }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
   box.innerHTML = parts.length ? `<div class="el-bar"><button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button>${ecLegTools()}</div><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${parts.join('')}${ecSideLegend()}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
   box.classList.toggle('show', !!parts.length); ecPlaceLegend();
@@ -328,7 +359,7 @@ function ecRelation() {
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
-  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=2'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=4'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
 }
 function ecSideOpen() {
   if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }
@@ -702,6 +733,7 @@ function econBoot() {
     if (h.ix) { try { await ecScripts([CX_JS]); } catch { /* offline: the link opens without its composite */ } }
     if (h.ix && Core.composite) ecIxApply(Core.composite.decode(safeDecode(h.ix), k => k !== IX && !!EC.V[k]), false);   // the composite first: the layers of the link may shade it
     if (h.e) { ecRestore(safeDecode(h.e), h.ey, h.eb); $('#ecBase').value = String(EC.base); if (EC.year != null) { $('#ecYear').value = String(EC.year); $('#ecRange').value = EC.year; } }
+    if (h.gw === '1') EC.within = true;   // groups within the region of rg= (decision 133, step 3a)
     ecRender();
     if (h.sv === '1') { EC.sideSwLink = h.sw || null; ecSideOpen(); }   // a link copied while side by side was open, with its conditions (sw=, decision 132, step 5)
     if (/^(inspect|table|scatter|trend|composite)$/.test(h.wb || '')) ecBenchOpen(h.wb);   // a link from the 3D view's chat opens that workbench view
@@ -732,10 +764,11 @@ function econInit() {
     const bv = e.target.closest('[data-ecbiv]'); if (bv) { const f = ecFills(), c = bv.dataset.ecbiv; EC.biv = c && f.length >= 2 && ecBivSel() !== c ? { pair: f[0].id + '|' + f[1].id, cell: c } : null; ecRenderMap(); ecRenderLegend(); const k = $(`#econLegend [data-ecbiv="${c}"]`); if (k) k.focus(); }   // a color of the two-dataset legend: light its municipalities; again, or "Show all", lights them all
     const b = e.target.closest('[data-ecbench]'); if (b) { map.closePopup(); const v = b.dataset.ecbench; if (isMobile()) setPanel(false); ecBenchOpen(v === 'table' || v === 'study' ? v : 'inspect'); } const i = e.target.closest('[data-ecinfo]'); if (i && !e.target.closest('#econBench')) ecInfo(i.dataset.ecinfo); };
   document.addEventListener('click', ecClick);
-  $('#econLegend').addEventListener('click', e => { ecClick(e); e.stopPropagation(); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)
+  $('#econLegend').addEventListener('click', e => { ecClick(e); e.stopPropagation(); });
+  $('#econLegend').addEventListener('change', e => { const s = e.target.closest('[data-ecwithin]'); if (s) ecWithinPick(s.value); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)
   const fromLink = !(window.ECON && window.ECON.shell) || !!window.ECON.fromLink;   // loaded for the link the page opened with, not later by another tab's need
   EC.pending = window.ECON && window.ECON.shell && window.ECON.opened ? window.ECON.opened : parseHash();   // the address the page opened with (js/econ_shell.js read it before the map rewrote it)
-  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : ''].filter(Boolean) };
+  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : '', EC.within ? 'gw=1' : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : '', EC.pending.gw ? 'gw=' + EC.pending.gw : ''].filter(Boolean), region: ecRegionChanged };
   if (fromLink && (EC.pending.e || EC.pending.ix || EC.pending.sc || EC.pending.wb || EC.pending.wc)) { showTab('economy', { open: false }); }
   else if (typeof SHADE_DS !== 'undefined' && Core.viewstate.has(SHADE_DS, EC.pending.s)) {   // an old link of the retired shading menu (app.js SHADE_DS, decision 81 (d)): its dataset, shaded
     const [key, norm = 'value'] = SHADE_DS[EC.pending.s];

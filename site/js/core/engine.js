@@ -53,19 +53,25 @@
     E.calc = (L, y, base = E.base) => norm.compute(E.V[L.key], L, y, E.ctx(base));
     E.fmt = (L, x, short) => format.value(E.V[L.key], E.out(L), x, short);
     E.missing = (L, i) => { const v = E.V[L.key]; return v && v.noValue && i !== E.geo.pr ? T(v.noValue) : null; };   // what an empty place means when the dataset says so (a shortage area: "No area shortage designation"); Puerto Rico is empty for another reason
-    E.pool = (L, current) => {   // the values the classes are cut from: every year at once when the classes are held fixed, else the year shown
-      const v = E.V[L.key], ys = L.fixed && !v.static ? v.ys : [current], out = [];
-      for (const y of ys) { const a = E.calc(L, y); if (a) for (let i = 0; i < E.geo.pr; i++) if (a[i] != null && isFinite(a[i])) out.push(a[i]); }
+    E.pool = (L, current) => {   // the values the classes are cut from: every year at once when the classes are held fixed, else the year shown; a layer of the grid
+      const v = E.V[L.key], ys = L.fixed && !v.static ? v.ys : [current], out = [], inside = L.within && E.within && E.within.id === L.within ? E.within.idx : null;   // cut within a region: its municipios only
+      for (const y of ys) { const a = E.calc(L, y); if (a) for (let i = 0; i < E.geo.pr; i++) if (a[i] != null && isFinite(a[i]) && (!inside || inside.has(i))) out.push(a[i]); }
       return out.sort((p, q) => p - q);
     };
     E.breaks = (L, current, k = 5) => {
-      const key = [L.key, L.norm, L.real, E.base, L.classes, L.breaks || '', L.fixed ? 'f' : current, k].join('|'); if (E.cache[key]) return E.cache[key];
+      const key = [L.key, L.norm, L.real, E.base, L.classes, L.breaks || '', L.fixed ? 'f' : current, k, L.within || ''].join('|'); if (E.cache[key]) return E.cache[key];
       const o = E.out(L), manual = L.classes === 'manual' ? classify.parseBreaks(L.breaks, k) : null;
       return E.cache[key] = classify.make(E.pool(L, current), { method: manual ? 'manual' : L.classes === 'manual' ? 'quantile' : L.classes, k, div: o.div, center: o.center, edges: manual });
     };
     /** The three groups of a layer shaded with another (the 3 x 3 grid): always thirds of its values (quantiles; the lowest value alone when it fills a third or more),
         whatever the layer's own classes, which are for a map of one layer. With natural breaks the farm counts put 67 of the 78 municipios in one color (decision 132, step 1). */
-    E.gridBreaks = (L, y) => E.breaks({ ...L, classes: 'quantile' }, y, 3);
+    E.gridBreaks = (L, y) => E.breaks({ ...L, classes: 'quantile', within: E.within ? E.within.id : '' }, y, 3);
+    /** "Groups within the region" (decision 133, step 3a): null, the default, cuts the grid's groups from all of Puerto Rico; { id, name, idx (a Set of the indexes of
+        the region's municipios) } cuts them from the region's municipios alone, and the places outside it take no group (E.outside). Only the grid: one shaded layer,
+        circles and every other count keep the whole island. economy.js sets it from the region picked in Reference, when its switch is on. */
+    E.within = null;
+    E.outside = (i) => !!(E.within && i < E.geo.pr && !E.within.idx.has(i));
+    E.OUTSIDE = '#F4F4F4';   // the color of a place outside the region while the groups are cut within it: not a group, and not "No data"
     E.ramp = (L) => palettes.ramp(L.ramp);
     /** With E.strictYears (the 2D map), a layer is drawn only at a year its dataset holds: at any other chosen year it has no values (`off`), never those of another year. */
     E.evaluate = (layers) => { const ev = {}; for (const L of layers) { let r = E.resolve(L.key); if (E.strictYears && E.year != null && r.y !== E.year) r = { y: null, exact: false, off: true }; const a = r.y == null ? null : E.calc(L, r.y); ev[L.id] = { ...r, a }; } return ev; };
@@ -101,7 +107,7 @@
     E.fillColors = (fills, evals) => {
       const A = fills[0], B = fills[1], ea = evals[A.id], ba = E.breaks(A, ea.y), eb = B && evals[B.id], bb = B && E.gridBreaks(B, eb.y), ba3 = B && E.gridBreaks(A, ea.y);
       return Array.from({ length: E.geo.pr }, (_, i) => {
-        if (B) { const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
+        if (B) { if (E.outside(i)) return E.OUTSIDE; const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
         const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.diverging(A.ramp) : E.ramp(A))[c];
       });
     };

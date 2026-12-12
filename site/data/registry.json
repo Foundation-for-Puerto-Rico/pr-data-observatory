@@ -1,7 +1,7 @@
 {
- "built": "2026-12-11",
+ "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164156499,
+ "total_bytes": 164161022,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 238,
-  "bytes": 164156499,
+  "bytes": 164161022,
   "records": 9058072,
   "fields": 2992,
   "values": 13563557,
@@ -21,7 +21,7 @@
   "counted_files": 197,
   "documenting_items": 962,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-11"
+  "last_updated": "2026-12-12"
  },
  "history": [
   {
@@ -513,7 +513,16 @@
   {
    "date": "2026-12-11",
    "files": 238,
-   "bytes": 164156499,
+   "bytes": 164159864,
+   "records": 9058359,
+   "fields": 2992,
+   "values": 13563844,
+   "items": 1291
+  },
+  {
+   "date": "2026-12-12",
+   "files": 238,
+   "bytes": 164161022,
    "records": 9058072,
    "fields": 2992,
    "values": 13563557,
@@ -1517,7 +1526,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35359,
-   "gzip_bytes": 10558,
+   "gzip_bytes": 10562,
    "loaded_by": [
     {
      "route": "map",
@@ -1551,8 +1560,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-11",
-   "versions": 425,
+   "last_updated": "2026-12-12",
+   "versions": 428,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2570,8 +2579,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6297961,
-   "gzip_bytes": 1370611,
+   "bytes": 6299481,
+   "gzip_bytes": 1371051,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2581,7 +2590,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "items": 1291,
    "kind": "documentation",
    "records": null,
@@ -2589,8 +2598,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-11",
-   "versions": 310,
+   "last_updated": "2026-12-12",
+   "versions": 311,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2792,7 +2801,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 30,
    "documented_by": 0,
    "review": {
@@ -2821,7 +2830,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 17,
    "documented_by": 0,
    "review": {
@@ -3238,8 +3247,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2179728,
-   "gzip_bytes": 490726,
+   "bytes": 2181248,
+   "gzip_bytes": 491190,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3254,7 +3263,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "items": 1291,
    "kind": "documentation",
    "records": null,
@@ -3263,7 +3272,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-11",
-   "versions": 235,
+   "versions": 236,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3289,7 +3298,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3308,7 +3317,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 830,
-   "gzip_bytes": 397,
+   "gzip_bytes": 398,
    "loaded_by": [
     {
      "route": "governance",
@@ -3323,7 +3332,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3331,7 +3340,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-11",
-   "versions": 165,
+   "versions": 166,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3357,14 +3366,14 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 78,
    "documented_by": 0,
    "review": {
@@ -4259,7 +4268,7 @@
    "file": "federal_civil.json",
    "title": "Federal civil cases filed in the U.S. District Court for the District of Puerto Rico, 1988 to 2025, by year, nature of suit and basis of jurisdiction (Federal Judicial Center)",
    "bytes": 4740,
-   "gzip_bytes": 2361,
+   "gzip_bytes": 2357,
    "loaded_by": [],
    "title_es": "Casos civiles federales presentados en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, de 1988 a 2025, por año, naturaleza del pleito y base de jurisdicción (Federal Judicial Center)",
    "domains": [
@@ -4278,7 +4287,7 @@
    "vertices": null,
    "first_published": "2026-12-11",
    "last_updated": "2026-12-11",
-   "versions": 1,
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "open",
@@ -4796,8 +4805,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 227665,
-   "gzip_bytes": 77791,
+   "bytes": 228303,
+   "gzip_bytes": 78018,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4814,7 +4823,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 111,
+   "versions": 112,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4824,8 +4833,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 246489,
-   "gzip_bytes": 86297,
+   "bytes": 247185,
+   "gzip_bytes": 86542,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4842,7 +4851,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 111,
+   "versions": 112,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4852,8 +4861,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 31248,
-   "gzip_bytes": 9840,
+   "bytes": 31320,
+   "gzip_bytes": 9861,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -4870,7 +4879,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 107,
+   "versions": 108,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4880,8 +4889,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 32268,
-   "gzip_bytes": 11321,
+   "bytes": 32345,
+   "gzip_bytes": 11348,
    "loaded_by": [
     {
      "route": "map",
@@ -5067,7 +5076,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-11",
-   "versions": 107,
+   "versions": 108,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5324,7 +5333,7 @@
    "values": 4500,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 4,
    "documented_by": 5,
    "review": {
@@ -5370,7 +5379,7 @@
    "values": 395,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 5,
    "documented_by": 5,
    "review": {
@@ -5403,7 +5412,7 @@
    "values": 39,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 4,
    "documented_by": 1,
    "review": {
@@ -5436,7 +5445,7 @@
    "values": 2465062,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 5,
    "documented_by": 1,
    "review": {
@@ -5501,7 +5510,7 @@
    "values": 81716,
    "vertices": 65786,
    "first_published": "2026-11-20",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 5,
    "documented_by": 1,
    "review": {
@@ -9816,7 +9825,7 @@
    "values": 11539,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 4,
    "documented_by": 0,
    "review": {
@@ -9891,7 +9900,7 @@
    "values": 395,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-11",
+   "last_updated": "2026-12-12",
    "versions": 5,
    "documented_by": 5,
    "review": {
