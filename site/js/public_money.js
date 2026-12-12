@@ -194,8 +194,7 @@
       ...HCOLS.slice(1).map(([, l]) => T(l)), ...UCOLS.slice(3, 5).map(([, l]) => T(l) + ' ($)')]];
     ids().forEach((g, i) => out.push([name(i), g, D.population[i], ...MONEY.map(([k]) => moneyTotal(k, i)), ...MONEY.map(([k]) => money(i, k).toFixed(2)),
       D.need.eal[i], need(i, 'eal').toFixed(2), D.need.cre3[i], C.cell[i][0] + 1, C.cell[i][1] + 1, ...HCOLS.slice(1).map(([k]) => { const v = hval(k, i); return v == null ? '' : k === 'share' ? v.toFixed(1) : v; }), ...UCOLS.slice(3, 5).map(([k]) => uval(k, i))]));
-    const text = out.map(r => r.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\n');
-    const a = doc.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = `public_money_need_${S.m}_${S.n}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveFile({ name: `public_money_need_${S.m}_${S.n}.csv`, rows: out, from: ['public_money_need.json'] });
   }
 
   function writeHash() { history.replaceState(null, '', `#m=${S.m}&n=${S.n}${S.g ? '&g=' + S.g : ''}`); }

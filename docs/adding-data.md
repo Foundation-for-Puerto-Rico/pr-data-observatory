@@ -99,3 +99,18 @@ The shared engine (`site/js/core/`, `docs/engine.md`) reads a published file thr
 - **A new kind of file** needs a new adapter (a function in `adapters.js` that calls `E.add`), a Node test on the real file in `tests/core.test.js`, and an entry in the golden harness if the Economy tab's output changes (`tests/browser/README.md`).
 
 What every dataset on the stack must say about itself: unit and decimals, the sources (ids in `sources.json`), a definition, `dictId` (the dictionary entry its "Full entry" link opens), whether the source **withholds** small cells (the QCEW sector series do), and, if it is rescaled in the browser, nothing else: the engine labels rescaled, derived and less reliable values as what they are.
+
+## 7. A file the page saves (a download button)
+
+A page never builds a file for the visitor on its own. It calls `saveFile` (`site/js/common.js`), which loads `site/js/download.js` on the first save:
+
+```js
+saveFile({ name: 'my_table.csv', rows: [head, ...rows], from: ['my_file.json'] });
+```
+
+- `rows` is a table saved as CSV, `data` an object saved as JSON or GeoJSON, `text` a CSV already written in the "#" format the map reads back.
+- `from` says where the data come from: names of published files, or the ids of sources (those of `dictionary_src/sources.json`, or the ids a series gives its datasets; `E.from(keys)` gives them for datasets of the engine). The saved file then names each source with its license or terms and its credit line, the date and the address of the page.
+- `note` is a sentence about the figures that should travel with the file.
+- `own: true` is only for the visitor's own work that the site opens again (a saved map, a scenario, drawn areas): it is saved as it is.
+
+The sources come from `site/data/credits.json`, which `python dictionary.py` rebuilds from the source register and the data contract, so a new file or source needs no other step. An id that stands for several sources goes in `dictionary_src/licences.json` under `download.groups`. `tests/download.test.js` fails when a script saves a file another way, when a call has no `from`, or when a name in `from` is not a published file or a source. Raise the `?v=` of the script you changed.

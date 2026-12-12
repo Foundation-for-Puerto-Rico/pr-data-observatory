@@ -115,12 +115,10 @@ function render(i) {
 
 function csv() {
   const X = E(), i = P.area, name = X.geo.names[i];
-  const q = v => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), T('Value'), T('Margin of error'), T('Compared as'), T('Compared value'), T('Rank among the 78'), T('Puerto Rico')];
   const dn = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
   const rows = P.rows.map(r => [dn(r.dom), T(r.v.group), T(r.v.label), r.chip, r.val, r.moe, X.normLabel(r.L), r.cmp, r.rk ? r.rk.rank : null, r.prv]);
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
-  a.download = `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  saveFile({ name: `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
 }
 
 async function profInit() {

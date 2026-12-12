@@ -165,6 +165,8 @@
     // ── What other code reads: the chat, the workbench, the pages ────────────
     E.info = () => E.list().map(v => ({ key: v.key, label: v.label, group: v.group, unit: v.unit, type: v.type, family: v.family || null, sources: v.sources || [], years: v.ys, snapshot: time.isFixed(v), definition: v.definition, ref: v.ref, moe: !!v.moe }));
     E.dictId = (key) => { const v = E.V[key]; return v ? (v.dictId || ((v.housing || v.from === 'housing') ? 'housing.' : 'economy.') + key) : null; };
+    /** The ids of the sources of the datasets `keys` (one key or a list): what a file saved from them names (js/download.js). */
+    E.from = (keys) => [].concat(keys).flatMap(k => (E.V[k] || {}).sources || []);
     E.values = (key, { year = null, norm: n = 'value', real = false, base = null } = {}) => {
       const v = E.V[key]; if (!v) return null;
       const L = { id: -1, key, mode: 'fill', norm: n, real, ramp: 'blue', classes: 'quantile', fixed: true, opacity: .85, visible: true, color: palettes.SYMBOLS[0] };

@@ -223,7 +223,7 @@ async function focusRoute(f) {
 // ── Start ────────────────────────────────────────────────────────────────────
 /** The route planner (plan_route.js) loads on first use: the Plan a route section, a link with r=, Route from / to here. Its Spanish is in the map's bundle (scope map). */
 let planP = null;
-const planLoad = () => planP || (planP = (typeof Plan !== 'undefined' ? Promise.resolve() : addJs('js/plan_route.js?v=2')).then(() => {
+const planLoad = () => planP || (planP = (typeof Plan !== 'undefined' ? Promise.resolve() : addJs('js/plan_route.js?v=3')).then(() => {
   if (!Plan.root) { $('#planBox').innerHTML = planMarkup(); planWire($('#planBox')); Plan.init(planHost, $('#planBox')); }
 }).catch(e => { planP = null; throw e; }));
 const planInLink = parseHash().r;   // read now: the map rewrites the address (without the plan, not drawn yet) before the operators arrive below

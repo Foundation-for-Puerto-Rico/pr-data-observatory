@@ -51,12 +51,12 @@
   // ── Running ─────────────────────────────────────────────────────────────────
   /** Run the steps in order. Each gives { rows | table, text } or { error }; a step after an error does not run. A run started later replaces an earlier one still loading. */
   async function run() {
-    const mine = ++S.run; S.running = true; S.results = []; render(); let rows = null, table = null; const results = [];
+    const mine = ++S.run; S.running = true; S.results = []; render(); let rows = null, table = null; const results = [], used = [];
     for (const stp of S.W.steps) {
       let res;
       try {
         if (stp.op === 'source') {
-          const def = S.sources.find(s => s.file === stp.ref); if (!def) throw new Error(T('Choose a set of places.'));
+          const def = S.sources.find(s => s.file === stp.ref); if (!def) throw new Error(T('Choose a set of places.')); used.push(def.file);
           const g = await file(def.file), fs = (g.features || []).filter(f => f.geometry && f.geometry.type === 'Point');
           if (!fs.length) throw new Error(T('This file has no points to count.'));
           rows = fs.map(f => ({ x: f.geometry.coordinates[0], y: f.geometry.coordinates[1], p: f.properties || {}, g: muniOf(f.geometry.coordinates[0], f.geometry.coordinates[1]) })); table = null;
@@ -70,7 +70,7 @@
           rows = rows.filter(r => { const x = val(r); return cmp === '>' ? +x > n : cmp === '<' ? +x < n : cmp === 'has' ? flat(x).includes(flat(v)) : flat(x) === flat(v); });
           res = { rows, text: T('{n} of {m} places kept.', { n: fmt(rows.length), m: fmt(before) }) };
         } else if (stp.op === 'within') {
-          const a = S.areas.find(x => x[0] === stp.area); if (!a) throw new Error(T('Choose the areas.'));
+          const a = S.areas.find(x => x[0] === stp.area); if (!a) throw new Error(T('Choose the areas.')); used.push(a[2]);
           const g = await file(a[2]), ix = index((g.features || []).filter(f => a[3](f.properties || {}))); let n = 0; const near = [];
           rows = rows.map(r => { const h = hit(ix, r.x, r.y); if (h) n++; if (edge(ix, r.x, r.y, 5) <= 5) near.push(String(r.p.name || r.p.NAME || '?')); return Object.assign({}, r, { inside: !!h, zone: h ? String(a[4](h.p)) : '' }); });
           res = { rows, text: T('{n} of {m} places lie inside: {area} ({k} outlines tested). Each place got two new columns, "inside" and "zone".', { n: fmt(n), m: fmt(rows.length), area: a[1], k: fmt(ix.length) })
@@ -78,7 +78,7 @@
         } else if (stp.op === 'group') {
           const by = {}, fld = stp.sum || null, marked = rows.length > 0 && 'inside' in rows[0];
           rows.forEach(r => { if (!r.g) return; const o = by[r.g] || (by[r.g] = { n: 0, n_in: 0, sum: 0, sum_in: 0 }); o.n++; const v = fld ? +r.p[fld] : 0, ok = fld && isFinite(v); if (ok) o.sum += v; if (r.inside) { o.n_in++; if (ok) o.sum_in += v; } });
-          table = { by, fld, marked, lost: rows.filter(r => !r.g).length };
+          table = { by, fld, marked, lost: rows.filter(r => !r.g).length, from: [...used, 'municipios.geojson'] };
           const tot = Object.values(by).reduce((p, o) => ({ n: p.n + o.n, n_in: p.n_in + o.n_in, sum: p.sum + o.sum, sum_in: p.sum_in + o.sum_in }), { n: 0, n_in: 0, sum: 0, sum_in: 0 });
           res = { table, tot, text: Tn(Object.keys(by).length, '{n} municipio has at least one place.', '{n} municipios have at least one place.') + ' ' + T('In all: {n} places.', { n: fmt(tot.n) }) + (marked ? ' ' + T('{n} inside.', { n: fmt(tot.n_in) }) : '')
             + (fld ? ' ' + T('{column}: {sum}.', { column: fld, sum: fmt(tot.sum) }) + (marked ? ' ' + T('{sum} of it at the places inside.', { sum: fmt(tot.sum_in) }) : '') : '') + (table.lost ? ' ' + Tn(table.lost, '{n} place in no municipio was left out.', '{n} places in no municipio were left out.') : '') };
@@ -93,19 +93,18 @@
     S.results = results; S.running = false; render();
   }
   const csvCell = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
   const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'workflow';
   function plainCsv(t, name) {
     const head = ['geoid', 'municipio', 'places'].concat(t.marked ? ['places_inside'] : [], t.fld ? [t.fld] : [], t.fld && t.marked ? [t.fld + '_at_places_inside'] : []);
     const rows = Object.entries(t.by).sort((a, b) => muniName(a[0]).localeCompare(muniName(b[0]))).map(([id, o]) => [id, muniName(id), o.n].concat(t.marked ? [o.n_in] : [], t.fld ? [o.sum] : [], t.fld && t.marked ? [o.sum_in] : []));
-    download(slug(name) + '.csv', '﻿' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n');
+    saveFile({ name: slug(name) + '.csv', rows: [head, ...rows], from: t.from });
   }
   /** The same table in the file form the map reads (docs/scenarios.md, "Model outputs"): open it on the map under Tools, Scenarios, "Add a model output". The map labels it as computed, not observed. */
   function mapCsv(t, name) {
     const yr = new Date().getFullYear(), v = (s) => (name + ' ' + s).replace(/[^A-Za-z0-9_ .\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
-    const lines = ['# model_name: ' + name.replace(/[\r\n#]/g, ' ').slice(0, 100), '# model_version: 1', '# run_id: ' + new Date().toISOString().slice(0, 10), '# date: ' + new Date().toISOString().slice(0, 10), '# assumptions_url: https://observatory.foundationpr.org/workflows.html', '# license: as the source files', '# contact_label: PR Data Observatory workflow', 'geography_key,geography_level,period,variable,value,unit'];
+    const lines = ['# model_name: ' + name.replace(/[\r\n#]/g, ' ').slice(0, 100), '# model_version: 1', '# run_id: ' + new Date().toISOString().slice(0, 10), '# date: ' + new Date().toISOString().slice(0, 10), '# assumptions_url: https://observatory.foundationpr.org/workflows.html', '# licence: as the source files', '# contact_label: PR Data Observatory workflow', 'geography_key,geography_level,period,variable,value,unit'];
     Object.entries(t.by).forEach(([id, o]) => { lines.push([id, 'municipio', yr, v('places'), o.n, 'places'].map(csvCell).join(',')); if (t.marked) lines.push([id, 'municipio', yr, v('places inside'), o.n_in, 'places'].map(csvCell).join(',')); if (t.fld) lines.push([id, 'municipio', yr, v(t.fld), o.sum, ''].map(csvCell).join(',')); });
-    download(slug(name) + '-for-the-map.csv', lines.join('\n') + '\n');
+    saveFile({ name: slug(name) + '-for-the-map.csv', text: lines.join('\n') + '\n', from: t.from });
   }
 
   // ── Drawing ─────────────────────────────────────────────────────────────────
@@ -170,6 +169,6 @@
     S.areas = AREAS().filter(a => have.has(a[2]));
     wire(); render();
   }
-  window.Workflows = { state: S, run, _test: { inPoly, index, hit, edge } };
+  window.Workflows = { state: S, run, _test: { inPoly, index, hit, edge, plainCsv, mapCsv } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

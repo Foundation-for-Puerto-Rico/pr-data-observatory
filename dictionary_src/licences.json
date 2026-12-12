@@ -1,5 +1,68 @@
 {
- "_about": "What the license or terms of each source with conditions ask, where the Observatory meets them and what a person who copies or shares the figures must do (docs/governance.md, rule 4.1; data governance plan, step 2). `licences`: one record for each license or set of terms: its name (`name_es` when the name is a description and not a license's own name), the address of its official text (`url`), the copy kept in site/licenses/ when there is one (`text`), the date the text was last read (`read`), what it asks (`asks`) and what to do when reusing the data (`reuse`). `sources`: one record for each source of sources.json whose licence_class is open-with-conditions: its license (`licence`), where the Observatory meets it (`met`), what its publisher asks beyond the license (`also`, optional) and what is not settled or not yet in place (`open`, optional). governance.py builds site/data/licences.json from this file and sources.json, and contract.py fails when a source with conditions has no complete record. Write only what was read on the publisher's own page: never a condition from memory.",
+ "_about": "What the license or terms of each source with conditions ask, where the Observatory meets them and what a person who copies or shares the figures must do (docs/governance.md, rule 4.1; data governance plan, step 2). `licences`: one record for each license or set of terms: its name (`name_es` when the name is a description and not a license's own name), the address of its official text (`url`), the copy kept in site/licenses/ when there is one (`text`), the date the text was last read (`read`), what it asks (`asks`) and what to do when reusing the data (`reuse`). `sources`: one record for each source of sources.json whose licence_class is open-with-conditions: its license (`licence`), where the Observatory meets it (`met`), what its publisher asks beyond the license (`also`, optional) and what is not settled or not yet in place (`open`, optional). `download`: the words of the block that every file saved from the site carries (site/js/download.js), in each language, and `groups`: the ids that a script or a series file uses for its sources and sources.json does not hold, each with the sources or the published files it stands for; governance.py builds site/data/credits.json with them. governance.py builds site/data/licences.json from this file and sources.json, and contract.py fails when a source with conditions has no complete record. Write only what was read on the publisher's own page: never a condition from memory.",
+ "download": {
+  "en": {
+   "sources": "Sources of the data",
+   "licence": "License or terms",
+   "credit": "Credit line",
+   "url": "License address",
+   "from": "Downloaded from the PR Data Observatory",
+   "none": "The sources of these data and their licenses are listed in the data dictionary",
+   "note": "Note"
+  },
+  "es": {
+   "sources": "Fuentes de los datos",
+   "licence": "Licencia o términos",
+   "credit": "Crédito",
+   "url": "Dirección de la licencia",
+   "from": "Descargado del Observatorio de Datos de PR",
+   "none": "Las fuentes de estos datos y sus licencias aparecen en el diccionario de datos",
+   "note": "Nota"
+  },
+  "groups": {
+   "census_2020": [
+    "census_decennial"
+   ],
+   "commuting_flows": [
+    "census_commuting_flows"
+   ],
+   "hs_census": [
+    "census_decennial"
+   ],
+   "hs_derived": [
+    "fpr_method"
+   ],
+   "exp_blocks": [
+    "census_tiger"
+   ],
+   "exp_flood": [
+    "fema_nfhl"
+   ],
+   "exp_slr": [
+    "noaa_slr"
+   ],
+   "exp_protected": [
+    "drna_anp",
+    "padus"
+   ],
+   "exp_transit": [
+    "ati_gtfs",
+    "muni_gtfs",
+    "osm"
+   ],
+   "fx_layers": [
+    "fire_stations.geojson",
+    "police_stations.geojson",
+    "town_halls.geojson",
+    "libraries.geojson",
+    "public_housing.geojson",
+    "power_plants.geojson",
+    "airports.geojson",
+    "public_schools.geojson",
+    "traffic_roads.geojson"
+   ]
+  }
+ },
  "licences": {
   "overture-places": {
    "name": "Overture Places: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0, by contributor",

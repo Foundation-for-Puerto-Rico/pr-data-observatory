@@ -250,6 +250,95 @@ class Licences(unittest.TestCase):
         self.assertNotRegex(blob, r"@[A-Za-z0-9.-]+\.[a-z]{2,}")   # no e-mail address: the register is public
 
 
+class Credits(unittest.TestCase):
+    """What a saved file says about its sources (site/data/credits.json, site/js/download.js; decision 134, step 2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = json.loads(read("dictionary_src/sources.json"))
+        cls.datasets = json.loads(read("dictionary_src/datasets.json"))
+        cls.reg = json.loads(read("dictionary_src/licences.json"))
+
+    def problems(self, sources=None, datasets=None, reg=None):
+        return governance.credit_problems(sources or self.sources, datasets or self.datasets, reg or self.reg)
+
+    def test_the_committed_registers_lack_nothing(self):
+        self.assertEqual(governance.credit_problems(), [])
+
+    def test_the_published_copy_is_current(self):
+        self.assertEqual(json.loads(read("site/data/credits.json")), governance.credits(), "run python dictionary.py")
+
+    def test_every_published_file_names_sources_the_register_has(self):
+        c = governance.credits()
+        files = [r["file"] for r in self.datasets["datasets"]]
+        self.assertEqual(sorted(c["files"]), sorted(files))
+        self.assertIn("credits.json", files)
+        named = 0
+        for f, ids in c["files"].items():
+            for sid in ids:
+                self.assertIn(sid, c["sources"], f)
+                named += 1
+        self.assertGreater(named, len(files))
+        for sid, x in c["sources"].items():
+            self.assertTrue(x["n"].strip() and x["l"].strip(), sid)
+            self.assertEqual(x["l"], self.sources[sid]["licence"], sid)
+            self.assertEqual(x.get("c"), self.sources[sid].get("credit") or None, sid)
+        self.assertEqual(sorted(c["labels"]), ["en", "es"])
+        for lang in ("en", "es"):
+            self.assertEqual(sorted(c["labels"][lang]), sorted(governance.DOWNLOAD_LABELS))
+
+    def test_an_id_the_pages_use_stands_for_its_sources(self):
+        c = governance.credits()
+        self.assertEqual(c["alias"]["acs"], "acs5")
+        self.assertEqual(c["groups"]["exp_protected"], ["drna_anp", "padus"])
+        want = set(c["files"]["fire_stations.geojson"]) | set(c["files"]["traffic_roads.geojson"])
+        self.assertTrue(want <= set(c["groups"]["fx_layers"]), "a group that lists files takes the sources of those files")
+        for g, ids in c["groups"].items():
+            self.assertTrue(ids and all(i in c["sources"] for i in ids), g)
+            self.assertNotIn(g, c["sources"])
+
+    def test_a_file_whose_source_is_not_in_the_register_is_a_problem(self):
+        ds = copy.deepcopy(self.datasets)
+        ds["datasets"][0]["sources"] = ds["datasets"][0]["sources"] + ["nobody_knows"]
+        bad = self.problems(datasets=ds)
+        self.assertEqual([i for i, _ in bad], [ds["datasets"][0]["file"]])
+        self.assertIn("nobody_knows", bad[0][1])
+
+    def test_a_source_with_no_license_text_or_no_name_is_a_problem(self):
+        used = next(sid for r in self.datasets["datasets"] for sid in r["sources"] if sid in self.sources)
+        for field, word in (("licence", "no licence"), ("name", "no name")):
+            src = copy.deepcopy(self.sources)
+            src[used][field] = " "
+            bad = self.problems(sources=src)
+            self.assertTrue(any(i == used and word in m for i, m in bad), bad)
+
+    def test_a_word_missing_in_a_language_is_a_problem(self):
+        reg = copy.deepcopy(self.reg)
+        del reg["download"]["es"]["credit"]
+        bad = self.problems(reg=reg)
+        self.assertEqual(bad, [("download", bad[0][1])])
+        self.assertIn("'credit'", bad[0][1])
+        self.assertIn("'es'", bad[0][1])
+
+    def test_a_group_must_name_files_or_sources_and_have_an_id_of_its_own(self):
+        reg = copy.deepcopy(self.reg)
+        reg["download"]["groups"]["exp_flood"] = ["fema_nfhl", "no_such_thing"]
+        reg["download"]["groups"]["acs5"] = ["acs5"]
+        bad = self.problems(reg=reg)
+        self.assertEqual(sorted(i for i, _ in bad), ["acs5", "exp_flood"])
+
+    def test_the_contract_fails_with_the_same_words(self):
+        import contract
+        self.assertEqual(contract.validate_credits(), [])
+        ds = copy.deepcopy(self.datasets)
+        ds["datasets"][0]["sources"] = ["nobody_knows"]
+        bad = contract.validate_credits(copy.deepcopy(self.sources), ds)
+        self.assertEqual([(sev, f, i) for sev, f, i, _ in bad], [("error", "credits.json", ds["datasets"][0]["file"])])
+
+    def test_the_dictionary_build_writes_the_file(self):
+        self.assertRegex(read("dictionary.py"), r'"credits\.json"\)\.write_text\(json\.dumps\(governance\.credits\(\)')
+
+
 class Glossary(unittest.TestCase):
     def test_the_words_of_the_page_are_defined_with_a_source(self):
         terms = {t["id"]: t for t in json.loads(read("dictionary_src/glossary.json"))}

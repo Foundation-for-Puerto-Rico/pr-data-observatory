@@ -55,7 +55,7 @@ const LanduseView = (() => {
     $$('luBy').onchange = e => { st.by = e.target.value; render(); };
     $$('luSort').onchange = e => { st.sort = e.target.value; render(); };
     $$('luSel').onchange = e => pick(e.target.value === PR ? null : e.target.value);
-    $$('luCsv').onclick = () => downloadCsv([PR, ...names].map(n => { const x = shares(areasOf(n)); return Object.assign({ area: n, land_km2: +x.land.toFixed(3) }, ...x.rows.map(r => ({ [`${r.key}_km2`]: +r.km2.toFixed(3), [`${r.key}_pct`]: +r.pct.toFixed(2) }))); }), `land_use_${st.by === 'group' ? 'groups' : 'classes'}_put2015.csv`);
+    $$('luCsv').onclick = () => saveFile({ name: `land_use_${st.by === 'group' ? 'groups' : 'classes'}_put2015.csv`, rows: csvTable([PR, ...names].map(n => { const x = shares(areasOf(n)); return Object.assign({ area: n, land_km2: +x.land.toFixed(3) }, ...x.rows.map(r => ({ [`${r.key}_km2`]: +r.km2.toFixed(3), [`${r.key}_pct`]: +r.pct.toFixed(2) }))); })), from: ['landuse_summary.json'] });
     if ($$('luMuni')) $$('luMuni').onclick = () => selectMuni(sel);
     st.box.querySelector('.lu-list').onclick = e => { const b = e.target.closest('[data-lu-muni]'); if (b) pick(b.dataset.luMuni); };
   }

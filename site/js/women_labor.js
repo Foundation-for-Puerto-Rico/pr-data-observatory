@@ -295,8 +295,7 @@
     const put = (name, w, m) => [["Women's labor force participation", m.lfpr_f], ['Women 25 to 54 (prime working age)', m.lfpr_f_prime], ['Men 16 and over', m.lfpr_m], ['Unemployment rate, women', m.unemp_f], ['Women 16 and over in the area', m.women16], ['Women in the labor force', m.women_lf]]
       .forEach(([k, e]) => out.push([name, D.windows[D.window_ends.indexOf(w)], T(k), e ? e[0].toFixed(k.startsWith('Women 16') || k.startsWith('Women in') ? 0 : 1) : '', e ? e[1].toFixed(1) : '']));
     D.window_ends.forEach(w => { put(areaName(), w, measures(areaRec([...S.sel], w))); if (S.sel.size < 78) put(T('Rest of Puerto Rico'), w, measures(areaRec(restIds(), w))); [...S.sel].forEach(g => put(D.names[g], w, measures(rec(g, w)))); });
-    const text = out.map(r => r.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\n');
-    const a = doc.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = 'women_labor_force.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveFile({ name: 'women_labor_force.csv', rows: out, from: ['women_labor.json'] });
   }
 
   function writeHash() {
