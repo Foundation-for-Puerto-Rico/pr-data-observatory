@@ -4,7 +4,7 @@
    Turn all off has nothing to take off, and any other call to ECON.api loads the engine and then answers. Once economy.js runs it puts the
    real window.ECON in place (econInit) and its own econShown replaces the one below; a caller that kept ECON.api from before reaches the
    real methods through the proxy. docs/performance.md, "Make room 4". */
-const ECON_JS = ['js/core/time.js?v=1', 'js/core/format.js?v=2', 'js/core/normalize.js?v=8', 'js/core/reliability.js?v=6', 'js/core/engine.js?v=19', 'js/core/adapters.js?v=17', 'js/core/datasets.js?v=36', 'js/core/popup.js?v=8', 'js/core/panel.js?v=11', 'js/economy.js?v=110'];   // in the order the page loaded them
+const ECON_JS = ['js/core/time.js?v=1', 'js/core/format.js?v=2', 'js/core/normalize.js?v=8', 'js/core/reliability.js?v=8', 'js/core/engine.js?v=19', 'js/core/adapters.js?v=17', 'js/core/datasets.js?v=36', 'js/core/popup.js?v=8', 'js/core/panel.js?v=13', 'js/economy.js?v=112'];   // in the order the page loaded them
 function ecCentroid(g) {   // also used before the tab loads (mapextras.js town names): area-weighted centroid of the largest polygon, so islands and detached parts do not drag the point into the sea
   const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; let best = null, bestA = -1;
   for (const p of polys) { const r = p[0]; let a = 0, cx = 0, cy = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const f = r[j][0] * r[i][1] - r[i][0] * r[j][1]; a += f; cx += (r[j][0] + r[i][0]) * f; cy += (r[j][1] + r[i][1]) * f; } a /= 2; if (Math.abs(a) > bestA) { bestA = Math.abs(a); best = a ? [cy / (6 * a), cx / (6 * a)] : [r[0][1], r[0][0]]; } }
@@ -35,7 +35,7 @@ window.ECON = (() => {
     shell: true, opened: first, api, claims: () => false,
     loadLevel: (...a) => econLoad().then(E => E.loadLevel(...a)), loadLevelFile: (...a) => econLoad().then(E => E.loadLevelFile(...a)),
     encode: () => (pending().e ? dec(pending().e) : ''),
-    extra: () => { const h = pending(); return [h.ey ? 'ey=' + h.ey : '', h.eb ? 'eb=' + h.eb : '', h.ix ? 'ix=' + h.ix : '', h.sc ? 'sc=' + h.sc : '', h.sv ? 'sv=' + h.sv : '', h.sw ? 'sw=' + h.sw : '', h.gw ? 'gw=' + h.gw : ''].filter(Boolean); },
+    extra: () => { const h = pending(); return [h.ey ? 'ey=' + h.ey : '', h.eb ? 'eb=' + h.eb : '', h.ix ? 'ix=' + h.ix : '', h.sc ? 'sc=' + h.sc : '', h.sv ? 'sv=' + h.sv : '', h.sw ? 'sw=' + h.sw : '', h.gw ? 'gw=' + h.gw : '', h.mb ? 'mb=' + h.mb : ''].filter(Boolean); },
   };
 })();
 function econShown(name) {   // app.js calls it on every tab change; economy.js replaces it with its own when it runs
