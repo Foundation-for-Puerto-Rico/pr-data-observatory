@@ -668,6 +668,8 @@ def build(write=True):
     (DATA / "dictionary_summary.json").write_text(json.dumps(summary), encoding="utf-8")
     # ... and the page's "Licenses and reuse" list, from the register of licenses (dictionary_src/licences.json) and the credit lines of sources.json
     (DATA / "licences.json").write_text(json.dumps(governance.licences(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # ... and what a file saved from the site says about its sources (site/js/download.js): the sources of each published file, with their credit lines
+    (DATA / "credits.json").write_text(json.dumps(governance.credits(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return merged, problems, miss
 
 

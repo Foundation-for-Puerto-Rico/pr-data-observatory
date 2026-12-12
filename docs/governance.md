@@ -71,6 +71,12 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - The official text of a license is kept in `site/licenses/` when its publisher offers a plain text and says how the text may be copied
   (the Creative Commons 4.0 licenses, besides the texts of `docs/overture-licences.md`). For the others the register gives the address of
   the official text: those licenses accept a link in place of a copy.
+- Every file a page saves for a visitor names the sources of its data, with the license or terms and the credit line of each, and gives the
+  date and the address of the page. One function writes it (`saveFile` in `site/js/common.js`, `site/js/download.js`) from
+  `site/data/credits.json`, which `governance.py` builds from the source register and the data contract. A script that saves a file another
+  way, or does not say where its data come from, fails the tests (`tests/download.test.js`). Three kinds of file are saved as they are: the
+  visitor's own work (saved maps, scenarios, drawn areas), the map image, which draws the map's credit line itself, and a published data
+  file saved whole.
 
 ### 4.2 Privacy
 
@@ -127,6 +133,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Sources | `dictionary_src/sources.json` | Every source with its license, class, credit, terms note and last check |
 | Licenses and reuse | `dictionary_src/licences.json` | For every source that is open with conditions: what its license asks, where the Observatory meets it and what a re-user must do |
 | Data contract | `dictionary_src/datasets.json` | Every published file with its sources, class, reviews and flags |
+| Credits for saved files | `site/data/credits.json` (generated) | For every published file its sources, and for each source its name, license or terms, credit line and license address: what a saved file says |
 | Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
 | Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
 | Glossary | `dictionary_src/glossary.json` | Every technical term with its definition and source |
@@ -152,7 +159,7 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | Gap | Step |
 |---|---|
 | FPR has not adopted the policy, and the roles are not assigned in writing. | 1 and 6 |
-| Only the download of tourism places is confirmed to carry the license and credit of its sources. The other downloads have not been checked one by one. | 2 |
+| A published data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file a page makes from the data does (rule 4.1). | 2 |
 | FPR has not stated a license for its own figures and text. The source register says "FPR work; no license stated". The code is under the MIT License (`LICENSE`), which does not cover the data. | 2 |
 | No rule says how often a source's terms are read again. For 61 of the 154 data sources the last check recorded that the link works, and no more. | 3 |
 | 25 data sources state no license. FPR has not yet taken a position on them. | 4 |
@@ -180,9 +187,15 @@ The counts are those of `python governance.py` on 2026-12-11.
   credit lines of the source register, `dictionary.py` writes it, and the page reads it after the figures are drawn. `licence_problems()` is
   the check that `contract.py` runs; `python governance.py --licences` prints what the register lacks.
 - `site/js/governance_page.js` draws the three. Without it the page still shows the policy.
+- **Saved files** are not drawn on the page, but rule 4.1 rests on them. `credits()` in `governance.py` builds `site/data/credits.json`;
+  `credit_problems()` is the check that `contract.py` runs, and `python governance.py --credits` prints what a saved file could not name.
+  The words of the block, in both languages, and the ids that stand for several sources are in `dictionary_src/licences.json` under
+  `download`.
 - **Links to the page:** the About page (section "Data governance") and the Data management page.
 - **Tests:** `tests/test_governance.py` (the summary agrees with the registers, the page and this guide carry the same version, the page names
-  no person, the register of licenses lacks nothing and the license texts are the official ones) and `tests/governance.test.js` (the page's script).
+  no person, the register of licenses lacks nothing, the license texts are the official ones and the credits file is current),
+  `tests/governance.test.js` (the page's script) and `tests/download.test.js` (every file a script saves goes through `saveFile` and says
+  where its data come from).
 
 To adopt the policy: set `POLICY` in `governance.py` to the new version, status `adopted` and date, change the status line of this guide and of
 the page, remove the draft marker and the `noindex` line of the page, and run `python dictionary.py` and `python i18n.py`.

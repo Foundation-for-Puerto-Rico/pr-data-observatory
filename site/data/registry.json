@@ -1,7 +1,7 @@
 {
  "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164405090,
+ "total_bytes": 164496779,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,8 +11,8 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 241,
-  "bytes": 164405090,
+  "files": 242,
+  "bytes": 164496779,
   "records": 9058087,
   "fields": 2994,
   "values": 13563587,
@@ -521,8 +521,8 @@
   },
   {
    "date": "2026-12-12",
-   "files": 241,
-   "bytes": 164405090,
+   "files": 242,
+   "bytes": 164496779,
    "records": 9058087,
    "fields": 2994,
    "values": 13563587,
@@ -1525,8 +1525,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35492,
-   "gzip_bytes": 10598,
+   "bytes": 35532,
+   "gzip_bytes": 10609,
    "loaded_by": [
     {
      "route": "map",
@@ -1561,7 +1561,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-12",
-   "versions": 431,
+   "versions": 432,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2225,6 +2225,34 @@
    }
   },
   {
+   "file": "credits.json",
+   "title": "Credits for saved files: the sources of each published file",
+   "bytes": 77166,
+   "gzip_bytes": 19841,
+   "loaded_by": [],
+   "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-12-12",
+   "last_updated": "2026-12-12",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "critical_habitat.geojson",
    "title": "Critical habitat of threatened and endangered species in Puerto Rico (USFWS final designations), map layer",
    "bytes": 150982,
@@ -2490,7 +2518,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 14864,
-   "gzip_bytes": 4890,
+   "gzip_bytes": 4888,
    "loaded_by": [
     {
      "route": "datamgmt",
@@ -2512,7 +2540,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-12",
-   "versions": 1,
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2612,8 +2640,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6300340,
-   "gzip_bytes": 1371467,
+   "bytes": 6314823,
+   "gzip_bytes": 1374262,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2632,7 +2660,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 314,
+   "versions": 315,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3373,7 +3401,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 169,
+   "versions": 170,
    "documented_by": 0,
    "review": {
     "status": "none",

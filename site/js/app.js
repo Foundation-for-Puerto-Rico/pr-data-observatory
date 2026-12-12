@@ -367,7 +367,8 @@ function renderMuni(name) {
     <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button><button class="btn" id="muniFocus">${icon('filter_alt', { size: 16 })}${esc(T('Focus on this municipality'))}</button><a class="btn" id="muniCmp" href="${esc(compareHref(name))}">${icon('grid_view', { size: 16 })}${esc(T('Compare municipalities'))}</a></div>`;
   $('#muniCsv').onclick = async () => {   // the download needs the listings: fetch them first when they are not loaded yet
     try { await ensurePlaces(); } catch { return; }
-    downloadCsv(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), `${name}_places.csv`, placeTerms());
+    const t = csvTable(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), placeTerms());
+    if (t) saveFile({ name: `${name}_places.csv`, rows: t, from: ['places.json'] });
   };
   $('#muniZoom').onclick = () => selectMuni(name);
   $('#muniFocus').onclick = () => selectMuni(name, { focus: true });   // the focus opens only when asked: picking a municipality keeps the island as it was
@@ -433,15 +434,12 @@ function placeTerms() {
   const credit = `Overture Maps Foundation, overturemaps.org, release ${pl.release || ''}`, terms = new URL(pl.notice || 'licenses/', location.href).href;
   return p => ({ license: lic[p.source] || '', credit, terms_of_reuse: terms });
 }
-function downloadCsv(rows, filename, extra) {
-  if (!rows.length) { toast(T('Nothing to export: no places match the current filters.')); return; }
+/** The table of a CSV from a list of records: the heading row, then one row for each record. null, with a message, when the list is empty. */
+function csvTable(rows, extra) {
+  if (!rows.length) { toast(T('Nothing to export: no places match the current filters.')); return null; }
   const flat = rows.map(flattenRow), more = extra ? rows.map(extra) : [], last = Object.keys(more[0] || {});   // the columns of `extra` come last
   const cols = [...flat.reduce((a, r) => { Object.keys(r).forEach(k => a.add(k)); return a; }, new Set())].filter(k => !CSV_SKIP.has(k));
-  // Cells that start with = + - @ would run as formulas in Excel; a leading apostrophe keeps them text.
-  const q = v => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && !(typeof v === 'number')) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const csv = '﻿' + [[...cols, ...last].join(','), ...flat.map((r, i) => [...cols.map(k => q(r[k])), ...last.map(k => q(more[i][k]))].join(','))].join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = filename; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return [[...cols, ...last], ...flat.map((r, i) => [...cols.map(k => r[k]), ...last.map(k => more[i][k])])];
 }
 
 // ── Search ─────────────────────────────────────────────────────────────────
@@ -537,7 +535,7 @@ function openToolLink(spec) {
 }
 function onTabShown(name) { if (name === 'muni' && !S.selected && !$('#lyMuni').checked) $('#lyMuni').click();   // show where to click
   if (name === 'region') regionOpen(); else if (typeof Region !== 'undefined') Region.hide();
-  if (name === 'rank') renderRank(); if (name === 'maptools') mtP = mtP || addJs('js/maptools.js?v=5').catch(() => { mtP = null; $('#tab-maptools').removeAttribute('data-t-wait'); }); if (typeof econShown === 'function') econShown(name); if (typeof Catalog !== 'undefined') Catalog.shown(name); }
+  if (name === 'rank') renderRank(); if (name === 'maptools') mtP = mtP || addJs('js/maptools.js?v=6').catch(() => { mtP = null; $('#tab-maptools').removeAttribute('data-t-wait'); }); if (typeof econShown === 'function') econShown(name); if (typeof Catalog !== 'undefined') Catalog.shown(name); }
 function toast(msg, ms = 3500) { Core.activelayers.toast(msg, ms); }   // core/activelayers.js: the same message, which can also carry an Undo button
 initHelp(k => HELP[k]);
 
@@ -689,7 +687,7 @@ $('#lyTaxi').onchange = guarded(async e => { if (e.target.checked) { await loadT
 $('#walkRings').onchange = guarded(async () => { await loadTransport(); updateRings(); });
 map.on('zoomend', updateRings);
 $('#rankBy').onchange = () => { rankDesc = true; renderRank(); }; $('#rankNorm').onchange = renderRank; $('#rankMap').onclick = rankToMap;
-$('#dlCsv').onclick = () => downloadCsv(Object.values(S.muni), `pr_digital_twin_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`);
+$('#dlCsv').onclick = () => { const t = csvTable(Object.values(S.muni)); if (t) saveFile({ name: `pr_digital_twin_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`, rows: t, from: ['municipalities.json'] }); };
 initPanel(); initTabs(); initFolds($('#tab-layers'));
 const regionWanted = (/[#&]rg=([\w-]+)/.exec(location.hash) || [])[1];   // a regional profile's "Open on the map" sends #rg=<id> (docs/regions.md); read now, before the map rewrites the address
 const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
@@ -751,7 +749,7 @@ let luViewP = null, luJs = null;
 function openLanduse() {
   if (typeof ecBenchClose === 'function' && typeof EC !== 'undefined' && EC.bench && EC.bench.open) ecBenchClose();
   let box = $('#luBench'); if (!box) { document.body.insertAdjacentHTML('beforeend', `<section class="econ-bench lu-bench" id="luBench" aria-label="${esc(T('Land-use analysis'))}" hidden></section>`); box = $('#luBench'); }
-  luJs = luJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/landuse_view.js?v=3'; s.onload = ok; s.onerror = () => { s.remove(); luJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); });   // kept once it has run: only its Spanish is tried again
+  luJs = luJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/landuse_view.js?v=4'; s.onload = ok; s.onerror = () => { s.remove(); luJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); });   // kept once it has run: only its Spanish is tried again
   luViewP = luViewP || allIn([I18N.load('landuse'), luJs]).catch(e => { luViewP = null; throw e; });
   luViewP.then(() => LanduseView.open(box), () => toast(T('The land-use analysis could not be loaded. Check your connection and try again.')));
 }

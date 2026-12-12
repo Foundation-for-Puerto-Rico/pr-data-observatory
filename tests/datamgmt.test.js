@@ -63,15 +63,6 @@ test('the growth note: what never fell, and the largest fall of the size', () =>
   assert.ok(real.drop && real.drop.date === '2026-10-09', 'the size fell on 2026-10-09');
 });
 
-test('a CSV cell is quoted when it must be and a formula is not run', () => {
-  assert.strictEqual(DM.csvCell('a,b'), '"a,b"');
-  assert.strictEqual(DM.csvCell('say "x"'), '"say ""x"""');
-  assert.strictEqual(DM.csvCell('=1+1'), "'=1+1");
-  assert.strictEqual(DM.csvCell(-5), '-5', 'a number is not a formula');
-  assert.strictEqual(DM.csvCell(null), '');
-  assert.strictEqual(DM.csvText(['a', 'b'], [[1, 'x,y']]), '﻿a,b\n1,"x,y"');
-});
-
 test('axis ticks are clean steps from zero past the maximum', () => {
   assert.deepStrictEqual(DM.ticks(3520446), [0, 1e6, 2e6, 3e6, 4e6]);
   assert.deepStrictEqual(DM.ticks(77), [0, 20, 40, 60, 80]);

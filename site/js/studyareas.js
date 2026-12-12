@@ -13,7 +13,7 @@
    "Download what's inside" (GIS tools step 5): for every area of the set summarized, the points of a dataset inside it or the outlines that overlap it, as
    GeoJSON or CSV, each row naming its area and source.
    "Walking time" (GIS tools step 6): the area within a walk of 5 to 20 minutes along mapped roads from a point, as a study area.
-   Uses the Economy tab's engine (E, EC, ecSaveCsv), the map's state (S, map, Data) and Core.study. Text goes through T / Tn / Th. */
+   Uses the Economy tab's engine (E, EC), the map's state (S, map, Data) and Core.study. Text goes through T / Tn / Th. */
 const StudyAreas = (() => {
   const DB = 'pr-twin-studyareas', STORE = 'sets', ST = Core.study;
   let mem = null;   // when the browser keeps no IndexedDB (a private window), the sets of this visit only
@@ -214,7 +214,7 @@ const StudyAreas = (() => {
     const P = st.pts, by = P && P.by; if (!by) return;
     const rows = [...by.bar].map(([id, n]) => [T('Barrio'), id, by.names.bar.get(id) || id, n < MIN_SHOWN ? T('fewer than {n}', { n: MIN_SHOWN }) : n])
       .concat([...by.muni].map(([id, n]) => [T('Municipio'), id, by.names.muni.get(id) || id, n < MIN_SHOWN ? T('fewer than {n}', { n: MIN_SHOWN }) : n]));
-    ecSaveCsv('pr_my_points_counts.csv', [T('Level'), T('Code'), T('Name'), T('Points')], rows);
+    saveFile({ name: 'pr_my_points_counts.csv', rows: [[T('Level'), T('Code'), T('Name'), T('Points')], ...rows], from: ['barrios.geojson', 'municipios.geojson'] });
   }
   async function pointsBox(body) {
     const box = body.querySelector('#saPtsRes'); if (!box) return;
@@ -265,11 +265,11 @@ const StudyAreas = (() => {
     const stem = `pr_${norm(set.name).replace(/[^a-z0-9]+/g, '_').slice(0, 30) || 'areas'}_${d.id}`, source = T('PR Data Observatory, data/{file}; license and credit in the data dictionary (dictionary.html)', { file: d.file });
     if (kind === 'csv') {
       const keys = rows.length ? Object.keys(rows[0].f.p) : [];
-      ecSaveCsv(stem + '.csv', [T('Area'), ...keys, ...(d.kind === 'pt' ? ['lat', 'lon'] : []), T('Source')], rows.map(({ area, f }) => [area, ...keys.map(k => f.p[k]), ...(d.kind === 'pt' ? [f.lat, f.lng] : []), source]));
+      saveFile({ name: stem + '.csv', rows: [[T('Area'), ...keys, ...(d.kind === 'pt' ? ['lat', 'lon'] : []), T('Source')], ...rows.map(({ area, f }) => [area, ...keys.map(k => f.p[k]), ...(d.kind === 'pt' ? [f.lat, f.lng] : []), source])], from: [d.file] });
     } else {
       const fc = { type: 'FeatureCollection', name: stem, source, note: d.kind === 'pt' ? T('The points inside each area of "{set}".', { set: set.name }) : T('The outlines that overlap each area of "{set}", whole (not cut at the area\'s edge).', { set: set.name }),
         features: rows.map(({ area, f }) => ({ type: 'Feature', properties: { area, ...f.p }, geometry: d.kind === 'pt' ? { type: 'Point', coordinates: [f.lng, f.lat] } : f.g })) };
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(fc)], { type: 'application/geo+json' })); a.download = stem + '.geojson'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      saveFile({ name: stem + '.geojson', data: fc, from: [d.file] });
     }
     return Tn(rows.length, 'Downloaded {n} feature of "{data}".', 'Downloaded {n} features of "{data}".', { data: T(d.label) });
   }
@@ -490,7 +490,7 @@ const StudyAreas = (() => {
       const set = all.find(x => x.id === (b.dataset.sum || b.dataset.show || b.dataset.export || b.dataset.del)); if (!set) return;
       if (b.dataset.sum) { if (st.sel !== set.id) { st.sel = set.id; st.res = null; st.extra = false; st.page = 0; } render(body); return; }
       if (b.dataset.show) { show(st.shown === set.id ? null : set); render(body); return; }
-      if (b.dataset.export) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(ST.toGeoJSON(set))], { type: 'application/geo+json' })); a.download = `pr_study_areas_${norm(set.name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) || 'set'}.geojson`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return; }
+      if (b.dataset.export) { saveFile({ name: `pr_study_areas_${norm(set.name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) || 'set'}.geojson`, data: ST.toGeoJSON(set), own: true }); return; }
       if (b.dataset.del && window.confirm(T('Delete the study areas "{name}" from this browser?', { name: set.name }))) { await remove(set.id); if (st.shown === set.id) show(null); if (st.sel === set.id) { st.sel = ''; st.res = null; } say(T('Deleted "{name}".', { name: set.name })); }
     };
   }
@@ -598,7 +598,7 @@ const StudyAreas = (() => {
         [T('% of the land highly susceptible to landslides, estimated from the barrios covered'), c.land.years.slide, ...c.held.map(m => m.zone && m.zone.slide.value != null ? +m.zone.slide.value.toFixed(2) : null), T('barrio values weighted by their land inside (estimate)')]] : []),
       ...c.est.map(({ v, e }) => [T(v.label), (e.find(Boolean) || {}).y, ...e.map(x => x == null ? null : +x.value.toPrecision(8)), [...new Set(e.filter(Boolean).map(x => T(METHOD[x.method])))].join('; ') + (v.moe ? ' · ' + T('survey: margins of error not carried') : '')]),
     ];
-    ecSaveCsv(`pr_study_areas_${norm(set.name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) || 'set'}.csv`, [T('Measure'), T('Year'), ...names, T('Method')], rows);
+    saveFile({ name: `pr_study_areas_${norm(set.name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) || 'set'}.csv`, rows: [[T('Measure'), T('Year'), ...names, T('Method')], ...rows], from: ['population_blocks.json', 'transport.json', ...(st.extra ? ['places.json', 'flood.geojson', 'protected.geojson'] : []), ...(st.land && c.land ? ['heat_surface.json', 'night_heat_surface.json', 'vegetation_barrio.json', 'landslide_barrio.json'] : []), ...E.from(c.est.map(x => x.v.key))] });
   }
   return { render, list, save, remove, show, addDrawn };
 })();
