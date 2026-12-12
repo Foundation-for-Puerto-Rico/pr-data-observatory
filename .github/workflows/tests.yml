@@ -31,6 +31,12 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r requirements.txt
+      - name: TEMPORARY (removed before review) what a GitHub runner is served for each terms page
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python source_terms.py --marks
+          echo "::notice::Temporary measurement only: the rest of the job is skipped on purpose."
+          exit 1
       - name: Python tests
         run: python -m unittest discover -s tests
       - name: Browser-code tests (Node)
