@@ -349,6 +349,7 @@ class Registers(unittest.TestCase):
         st.renew(["a"], "verified", date(2027, 1, 1), self.http, self.tmp, log=lambda s: None)
         self.assertEqual(self.load("sources.json")["a"]["verified"]["date"], "2027-01-01", "the reading is recorded")
         self.assertEqual(self.load("terms_pages.json")["pages"]["https://x.example/t"], rec, "and the reference waits for --accept")
+        self.assertNotIn("https://a.example/terms", self.load("terms_pages.json")["pages"], "the record of an address no source names any more is removed")
         self.http.answers["https://x.example/t"] = Exception("ReadTimeout")
         self.assertEqual(st.record(["https://x.example/t"], date(2027, 1, 2), self.http, self.tmp, log=lambda s: None), 1, "a timeout is a failure")
         self.assertEqual(self.load("terms_pages.json")["pages"]["https://x.example/t"]["mark"], "0123456789abcdef", "and the record stays as it was")

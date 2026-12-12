@@ -46,6 +46,8 @@ test('the clock counts, on the reader\'s day, the checks in date, those that run
   assert.deepStrictEqual(on(2027, 10, 3), [154, 104, 0, '2027-10-03'], 'the last day the oldest checks count');
   assert.deepStrictEqual(on(2027, 10, 4), [84, 34, 70, '2027-11-10'], 'the day after, they have run out');
   assert.deepStrictEqual(on(2028, 1, 1), [0, 0, 154, null]);
+  const mixed = G.clock({ months: 12, warn_days: 60, by_day: { '2026-12-12': 1, '2026-10-03': 1, '2026-11-10': 1 } }, new Date(2026, 11, 12));
+  assert.strictEqual(ymd(mixed.first), '2027-10-03', 'the first day is the earliest, whatever the order of the days');
   const empty = G.clock({ months: 12, warn_days: 60, by_day: {} }, new Date());
   assert.deepStrictEqual([empty.ok, empty.soon, empty.out, empty.first], [0, 0, 0, null]);
   assert.strictEqual(G.clock(undefined, new Date()).ok, 0);
