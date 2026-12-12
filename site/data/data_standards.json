@@ -1,0 +1,380 @@
+{
+ "about": "Written by node tests/data_standards.js (decision 135, step 2; docs/data-management.md, \"Data standards\"). The twelve data standards, how many files, series or records meet each, and the files that break a checked standard with the reason stated in dictionary_src/standards_exceptions.json. \"changed\" is the date a result last changed.",
+ "changed": "2026-12-12",
+ "files": 237,
+ "series": 658,
+ "rules": [
+  {
+   "id": "places",
+   "n": 1,
+   "name": {
+    "en": "Places are joined by code",
+    "es": "Los lugares se unen por código"
+   },
+   "what": {
+    "en": "A file that names municipios also carries their Census code (GEOID), as text.",
+    "es": "Un archivo que nombra municipios lleva también su código del Censo (GEOID), como texto."
+   },
+   "unit": "files",
+   "checked": true,
+   "met": 128,
+   "of": 143,
+   "exceptions": [
+    {
+     "reason": {
+      "en": "These files identify municipios by name, without the Census code. To join them with other data, match the names, ignoring accents and capital letters.",
+      "es": "Estos archivos identifican los municipios por su nombre, sin el código del Censo. Para unirlos con otros datos, haga coincidir los nombres sin tomar en cuenta los acentos ni las mayúsculas."
+     },
+     "items": [
+      "air_travel.json",
+      "comunidades.geojson",
+      "earthquakes.geojson",
+      "energy.json",
+      "housing.json",
+      "landslides_maria.json",
+      "landuse.geojson",
+      "landuse_summary.json",
+      "municipalities.json",
+      "operators.json",
+      "places.json",
+      "reach15.json",
+      "transport.json",
+      "wcrp.geojson",
+      "wcrp_poligonos.geojson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boundaries",
+   "n": 2,
+   "name": {
+    "en": "Boundaries have a year",
+    "es": "Los límites tienen un año"
+   },
+   "what": {
+    "en": "The record of a file with Census areas states the year of its boundaries.",
+    "es": "El registro de un archivo con áreas del Censo indica el año de sus límites."
+   },
+   "unit": "records",
+   "checked": false,
+   "met": 0,
+   "of": 102,
+   "open": {
+    "en": "No record states the boundary year. The files are built on the 2020 Census areas, and the data contract stops a file when more than 1% of its codes match no 2020 area.",
+    "es": "Ningún registro indica el año de los límites. Los archivos se construyen sobre las áreas del Censo de 2020, y el contrato de datos detiene un archivo cuando más del 1% de sus códigos no corresponde a un área de 2020."
+   }
+  },
+  {
+   "id": "period",
+   "n": 3,
+   "name": {
+    "en": "Each figure states its kind of period",
+    "es": "Cada cifra indica su tipo de período"
+   },
+   "what": {
+    "en": "A series states whether it covers a year, a survey window of several years or the day the source was read.",
+    "es": "Una serie indica si cubre un año, una ventana de encuesta de varios años o el día en que se leyó la fuente."
+   },
+   "unit": "series",
+   "checked": false,
+   "met": 380,
+   "of": 658,
+   "open": {
+    "en": "The other series are yearly, and no field states the kind of year: calendar year, Puerto Rico fiscal year (July to June) or federal fiscal year (October to September).",
+    "es": "Las demás series son anuales, y ningún campo indica el tipo de año: año natural, año fiscal de Puerto Rico (julio a junio) o año fiscal federal (octubre a septiembre)."
+   }
+  },
+  {
+   "id": "dates",
+   "n": 4,
+   "name": {
+    "en": "Dates are written one way",
+    "es": "Las fechas se escriben de una sola manera"
+   },
+   "what": {
+    "en": "The dates at the top of a file (when it was built, the date it refers to) are written year, month, day (ISO 8601): 2026-12-11, 2026-12 or 2026.",
+    "es": "Las fechas al inicio de un archivo (cuándo se compiló, la fecha a la que se refiere) se escriben año, mes, día (ISO 8601): 2026-12-11, 2026-12 o 2026."
+   },
+   "unit": "files",
+   "checked": true,
+   "met": 233,
+   "of": 237,
+   "exceptions": [
+    {
+     "reason": {
+      "en": "The field for the date of the data holds a five-year survey window written as a range (2016-2020), not a date.",
+      "es": "El campo de la fecha de los datos contiene una ventana de encuesta de cinco años escrita como un rango (2016-2020), no una fecha."
+     },
+     "items": [
+      "commute_roads.geojson",
+      "commute_roads_municipios.json",
+      "simulated_links.geojson"
+     ]
+    },
+    {
+     "reason": {
+      "en": "The year of the data is stored as a number (2024), not as text.",
+      "es": "El año de los datos está guardado como un número (2024), no como texto."
+     },
+     "items": [
+      "ssi_gap.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "n": 5,
+   "name": {
+    "en": "A count says what it counts",
+    "es": "Un conteo dice qué cuenta"
+   },
+   "what": {
+    "en": "A count series names what it counts in its unit field: people, jobs, housing units.",
+    "es": "Una serie de conteo nombra lo que cuenta en su campo de unidad: personas, empleos, unidades de vivienda."
+   },
+   "unit": "series",
+   "checked": false,
+   "met": 38,
+   "of": 332,
+   "open": {
+    "en": "In the other count series the word is only in the name of the series. There is no single list of units yet, so the same unit can be written in more than one way.",
+    "es": "En las demás series de conteo la palabra está solo en el nombre de la serie. Todavía no existe una lista única de unidades, así que una misma unidad puede estar escrita de más de una manera."
+   }
+  },
+  {
+   "id": "dollars",
+   "n": 6,
+   "name": {
+    "en": "Dollar figures say which dollars",
+    "es": "Las cifras en dólares dicen qué dólares son"
+   },
+   "what": {
+    "en": "A dollar series has a field that says whether its figures are dollars of each year or adjusted for inflation.",
+    "es": "Una serie en dólares tiene un campo que indica si sus cifras son dólares de cada año o están ajustadas por inflación."
+   },
+   "unit": "series",
+   "checked": false,
+   "met": 0,
+   "of": 75,
+   "open": {
+    "en": "No series has the field yet. Dollar figures are stored as each source reports them; the map can adjust a series for inflation.",
+    "es": "Ninguna serie tiene el campo todavía. Las cifras en dólares se guardan como las informa cada fuente; el mapa puede ajustar una serie por inflación."
+   }
+  },
+  {
+   "id": "value_type",
+   "n": 7,
+   "name": {
+    "en": "Each figure has a value type",
+    "es": "Cada cifra tiene un tipo de valor"
+   },
+   "what": {
+    "en": "A series is a count, a rate, a dollar total, a dollar level, a ratio or a level. The type decides whether the map may add it up across places.",
+    "es": "Una serie es un conteo, una tasa, un total en dólares, un nivel en dólares, una razón o un nivel. El tipo decide si el mapa puede sumarla entre lugares."
+   },
+   "unit": "series",
+   "checked": true,
+   "met": 658,
+   "of": 658,
+   "exceptions": []
+  },
+  {
+   "id": "missing",
+   "n": 8,
+   "name": {
+    "en": "Missing values are blank, not a code",
+    "es": "Los valores faltantes están en blanco, no son un código"
+   },
+   "what": {
+    "en": "No file holds a code among its numbers: not a survey code for \"no estimate\", and not a number made of nines that repeats.",
+    "es": "Ningún archivo guarda un código entre sus números: ni un código de encuesta para \"sin estimado\", ni un número hecho de nueves que se repite."
+   },
+   "unit": "files",
+   "checked": true,
+   "met": 191,
+   "of": 193,
+   "exceptions": [
+    {
+     "reason": {
+      "en": "Among the distances from each place to its nearest transit stop, 99,999 is a code for a place beyond the search limit, not a distance in meters. The file names the code in its field cap_m.",
+      "es": "Entre las distancias de cada lugar a su parada de transporte más cercana, 99,999 es un código para un lugar fuera del límite de búsqueda, no una distancia en metros. El archivo nombra el código en su campo cap_m."
+     },
+     "items": [
+      "place_access.json"
+     ]
+    },
+    {
+     "reason": {
+      "en": "The distance from each block to its nearest transit stop is capped: 9,999 means 9,999 meters or more.",
+      "es": "La distancia de cada bloque a su parada de transporte más cercana tiene un tope: 9,999 significa 9,999 metros o más."
+     },
+     "items": [
+      "population_blocks.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "n": 9,
+   "name": {
+    "en": "Lists of classes name their revision",
+    "es": "Las listas de clases indican su revisión"
+   },
+   "what": {
+    "en": "A list of classes (industry sectors, age groups, flood zones, land uses) names its source and its revision.",
+    "es": "Una lista de clases (sectores de industria, grupos de edad, zonas de inundación, usos del terreno) indica su fuente y su revisión."
+   },
+   "unit": "lists",
+   "checked": false,
+   "met": 0,
+   "of": 0,
+   "open": {
+    "en": "No list of classes is registered yet. Each one follows its source, and the dictionary entry of each figure names that source.",
+    "es": "Todavía no hay ninguna lista de clases registrada. Cada una sigue a su fuente, y la ficha del diccionario de cada cifra nombra esa fuente."
+   }
+  },
+  {
+   "id": "formats",
+   "n": 10,
+   "name": {
+    "en": "Files use standard formats",
+    "es": "Los archivos usan formatos estándar"
+   },
+   "what": {
+    "en": "Field names are lower case with underscores. Map files use the standard reference system (WGS 84), longitude before latitude, with no more than six decimals.",
+    "es": "Los nombres de los campos van en minúsculas con guiones bajos. Los archivos de mapa usan el sistema de referencia estándar (WGS 84), longitud antes que latitud, con seis decimales como máximo."
+   },
+   "unit": "files",
+   "checked": true,
+   "met": 137,
+   "of": 193,
+   "exceptions": [
+    {
+     "reason": {
+      "en": "Each series file carries settings that the map reads by name, written with a capital letter inside the word (noPerHU, noIsland, noValue, noShare, noValueWhy, dPer, barrioFile). They are settings of the map, not data fields.",
+      "es": "Cada archivo de series lleva ajustes que el mapa lee por su nombre, escritos con una mayúscula dentro de la palabra (noPerHU, noIsland, noValue, noShare, noValueWhy, dPer, barrioFile). Son ajustes del mapa, no campos de datos."
+     },
+     "items": [
+      "agriculture_series.json",
+      "bridges_series.json",
+      "broadband_series.json",
+      "buildings_series.json",
+      "care_series.json",
+      "climb_series.json",
+      "community_series.json",
+      "commuting_series.json",
+      "conditions_series.json",
+      "crashes_series.json",
+      "credit_series.json",
+      "critical_habitat_series.json",
+      "cutoff_series.json",
+      "deaths_cause_series.json",
+      "drought_series.json",
+      "economy_series.json",
+      "education_series.json",
+      "energy_series.json",
+      "environment_series.json",
+      "essentials_series.json",
+      "facility_exposure_series.json",
+      "facility_series.json",
+      "fires_series.json",
+      "gateway_series.json",
+      "hazard_series.json",
+      "health_series.json",
+      "heart_stroke_series.json",
+      "heat_barrio.json",
+      "heat_series.json",
+      "infrastructure_series.json",
+      "jobs_reach_series.json",
+      "landslide_barrio.json",
+      "landslide_series.json",
+      "medicare_series.json",
+      "netmig_age_series.json",
+      "night_heat_barrio.json",
+      "night_heat_series.json",
+      "nightlights_series.json",
+      "nonprofit_series.json",
+      "opioid_prescribing_series.json",
+      "proficiency_series.json",
+      "school_conditions_series.json",
+      "slope_series.json",
+      "storm_recovery_series.json",
+      "substance_deaths_series.json",
+      "svi_series.json",
+      "traffic_series.json",
+      "turnout_series.json",
+      "vegetation_barrio.json",
+      "vegetation_series.json",
+      "wcrp_rvi_barrio.json"
+     ]
+    },
+    {
+     "reason": {
+      "en": "These files keep field names as the publisher of the data writes them (the Census Bureau, FEMA, the Protected Areas Database of the United States, an ArcGIS service), so they match the publisher's documentation.",
+      "es": "Estos archivos conservan los nombres de los campos tal como los escribe el publicador de los datos (el Negociado del Censo, FEMA, la base de datos de áreas protegidas de Estados Unidos, un servicio de ArcGIS), de modo que coinciden con la documentación del publicador."
+     },
+     "items": [
+      "flood.geojson",
+      "geo/blockgroups.geojson",
+      "geo/tracts.geojson",
+      "municipios.geojson",
+      "protected.geojson",
+      "wcrp_rvi_barrio.json"
+     ]
+    },
+    {
+     "reason": {
+      "en": "Two fields that the observatory adds to the protected areas (Buffer, Src) are written like the publisher's fields in the same file, with a capital letter.",
+      "es": "Dos campos que el observatorio añade a las áreas protegidas (Buffer, Src) están escritos como los campos del publicador en el mismo archivo, con mayúscula inicial."
+     },
+     "items": [
+      "protected.geojson"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "description",
+   "n": 11,
+   "name": {
+    "en": "Files describe themselves",
+    "es": "Los archivos se describen a sí mismos"
+   },
+   "what": {
+    "en": "A file states at its top when it was built and its sources.",
+    "es": "Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes."
+   },
+   "unit": "files",
+   "checked": false,
+   "met": 100,
+   "of": 193,
+   "open": {
+    "en": "The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.",
+    "es": "Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo."
+   }
+  },
+  {
+   "id": "comparability",
+   "n": 12,
+   "name": {
+    "en": "Sources say which one to rely on",
+    "es": "Las fuentes dicen en cuál confiar"
+   },
+   "what": {
+    "en": "A source record says who has the authority over the figure and which publisher it came through.",
+    "es": "El registro de una fuente indica quién tiene la autoridad sobre la cifra y por cuál publicador llegó."
+   },
+   "unit": "sources",
+   "checked": false,
+   "met": 10,
+   "of": 169,
+   "open": {
+    "en": "The other source records name the publisher and the license, but not which source to rely on when two measure the same subject.",
+    "es": "Los demás registros de fuentes nombran al publicador y la licencia, pero no en cuál fuente confiar cuando dos miden un mismo tema."
+   }
+  }
+ ]
+}

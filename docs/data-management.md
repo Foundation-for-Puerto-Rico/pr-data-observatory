@@ -228,6 +228,9 @@ node tests/facts.js --list           each fact, what the source says and what is
 node tests/spot_check.js draw YYYY-MM  draw a month of the spot check (section 12; once a month)
 node tests/spot_check.js --check     every month of the spot check is valid
 node --test tests/facts.test.js
+node tests/data_standards.js --check  every file that differs from a required standard has its reason and data_standards.json is current (section 14)
+node tests/data_standards.js --list   each file that differs, with what was found
+node --test tests/data_standards.test.js
 ```
 
 ## 10. Data checks
@@ -472,3 +475,56 @@ The Data checks section loads after the page is ready (`js/datachecks.js` and it
 **First entries (2026-12-04 and 2026-12-05):** the storm distance and category (PR #77), the Federal Audit Clearinghouse figure per resident for
 Puerto Rico (PR #76), the three fixes of the data checks (PR #83: Puerto Rico's electricity sales in 2022, the busiest road, rent change and Uber
 listings) and the BLS unemployed and employed counts (PR #84).
+
+## 14. Data standards
+
+Decision 135, step 2 (the plan is `docs/data-standards-plan-2026-12.md`; the dictionary group "Data standards" explains each standard to users). On the page: the
+section "Data standards" (`#standards`), after the data checks.
+
+| Piece | What it does |
+|---|---|
+| `tests/data_standards.js` | Measures the twelve standards on every published JSON and GeoJSON file (235 on 2026-12-11) and on every series the map's engine loads (658). `node tests/data_standards.js` writes `site/data/data_standards.json`; `--check` fails when a file breaks a required standard with no stated reason, when a stated reason matches nothing, or when the file is not current; `--list` prints what was found. |
+| `dictionary_src/standards_exceptions.json` | The files that differ from a required standard, in groups: the standard, the reason in English and Spanish, and the items (`"file: part"`, or `"*: part"` for a part that every file may have). A group with `"ok": true` and a `note` holds items a person reviewed that do not break the standard (a field of transit operators named after towns); the page does not show those. |
+| `site/data/data_standards.json` | What the page shows: each standard with its name and what it asks in both languages, how many files, series or records meet it, and the files that differ under each reason. It holds no values, so a refresh that breaks no standard leaves it as it is; `changed` is the date the results last changed. Contract record `data_standards` (`system.docs`). |
+| `site/js/datastandards.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `standards` (`i18n_src/es/datastandards.json`); route `datamgmt` lists both under `deferred` and the file under `later`. |
+| `tests/data_standards.test.js` | Runs the check on the published data; tests each detection on small files, the matching of reasons, and the page's helpers. Part of `node --test tests/*.test.js`, so every pull request runs it. |
+
+**Two kinds of standard.** Five are **required** today, because the observatory already has the standard: a file that breaks one fails its pull request
+until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Seven are **counted**: they need a field that the contract or the
+series do not have yet, so the check counts how many have it and stops nothing. A counted standard becomes required in the step of the plan that adds its field.
+
+| # | Standard | Kind | What the check reads | 2026-12-11 |
+|---|---|---|---|---|
+| 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. | 128 of 143 files that name municipios |
+| 2 | Boundaries have a year | counted | `geography.boundary_year` in the contract record of a file with Census areas. | 0 of 102 records |
+| 3 | Each figure states its kind of period | counted | The series' time type; a yearly series does not say which kind of year. | 380 of 658 series |
+| 4 | Dates are written one way | required | The top-level fields `built`, `generated`, `generated_at`, `snapshot_built`, `updated`, `as_of`, `asof`, `vintage`, `accessed`, `retrieved` and `release`: text in ISO 8601 (`YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a date and time). | 231 of 235 files |
+| 5 | A count says what it counts | counted | The unit of a count series. | 38 of 332 count series |
+| 6 | Dollar figures say which dollars | counted | The field `dollars` of a dollar series (dollars of each year, or of one base year). | 0 of 75 series |
+| 7 | Each figure has a value type | required | `count`, `rate`, `total$`, `level$`, `ratio` or `level`. | 658 of 658 series |
+| 8 | Missing values are blank, not a code | required | No Census survey code (-222222222 to -999999999) anywhere, and no number made of nines (9999, 99999, 999999, 9999999, -999, -9999) that repeats ten times or more outside a geometry. | 190 of 192 files |
+| 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
+| 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
+| 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records |
+
+Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
+settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
+
+**When the check fails.** Fix the file in its build script. When the difference has a sound reason (a publisher's field name that a user needs to match the
+publisher's documentation; a code the file itself names), add the item to `standards_exceptions.json` under an existing reason or a new one, in both languages,
+then run `node tests/data_standards.js` and commit `data_standards.json`. A reason is for users: it says what differs and what to do about it, not who decided it.
+When a file is fixed, its item becomes stale and the check asks to remove it.
+
+**First run (2026-12-11).** No file was changed. The check found, and the page lists with reasons: 15 files that identify municipios by name with no code
+(18 fields); four files whose date of the data is a five-year range or a number; two distance fields that hold a code or a cap (99,999 in `place_access.json`,
+9,999 in `population_blocks.json`); and 56 files with field names that are not in lower case with underscores (51 series files with settings the map reads by
+name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them. Numbers that look
+like codes and are not were reviewed and left: -99 is a longitude in the hurricane tracks, and the few single values of 9,999 or 999,999 are real figures, which
+is why a number made of nines counts only when it repeats ten times.
+
+**Weight** (`python budget.py`, 2026-12-12, compressed). The section loads after the page is ready, like the data checks: route `datamgmt` lists
+`js/datastandards.js` (2.2 KB) and its Spanish module (1.2 KB) under `deferred`, and `data_standards.json` (4.8 KB) under `later`. With them the scripts the page
+adds after it is ready are 10.5 KB, so `deferred_kb` went from 8 to 11. Before the page is ready, the section adds its heading, its link in the list of sections
+and two Spanish strings: scripts 36.0 of 36 KB (36,831 bytes; the check trips above 36,915), and `registry.json` gained the row of `data_standards.json`
+(data 39.2 of 40 KB with the licenses file of the same day). The script line is full: the next string on this page needs room made or the budget raised.

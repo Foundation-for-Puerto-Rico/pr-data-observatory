@@ -318,6 +318,37 @@
    "note": "48 districts (8 senatorial, 40 representative; plan of 2022), each a list of municipio codes with a weight: 1 for a whole municipio, the share of its 2020 Census residents who live in the district for a split one (29 municipios are split between representative districts). Written by district_view.py from legislative_districts.geojson; no figure but residents is stored. The area profile (profile.html?district=) adds up every dataset with these weights (HANDOFF decision 127, step 4). Each representative district also carries a short hint of where it is, in Spanish and English, for the menus of the map, the 3D view and the area profile: its municipio and the barrio with the most of its 2020 residents when it lies in one municipio (\"San Juan (Santurce)\"; a barrio named for its municipio is its town center, \"pueblo\"), all its municipios when it has up to three, else the two with the most residents and how many more; and its places in full for the Region menu's note."
   },
   {
+   "id": "mapby_outlines",
+   "file": "geo/mapby.geojson",
+   "title": {
+    "en": "Outlines of the tourism regions and the senatorial districts, for the map by region or district",
+    "es": "Contornos de las regiones turísticas y los distritos senatoriales, para el mapa por región o distrito"
+   },
+   "domains": [
+    "system.geography"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2020,
+    "last": 2020
+   },
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "sources": [
+    "census_tiger",
+    "census_tiger_sld",
+    "prtc_regions"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "note": "15 outlines, written by mapby_geo.py from files the observatory already publishes: each of the 7 tourism regions as the union of its municipios (municipios.geojson, regions.json) and each of the 8 senatorial districts of the plan of 2022 as the union of its 5 representative districts (legislative_districts.geojson), to 4 decimals. No figure is stored. The 2D map draws them when Settings > Area picks tourism regions or senatorial districts (decision 133, step 3b; docs/map-by.md); the representative districts are drawn from legislative_districts.geojson. The class is the strictest of the sources: the tourism region list states no license."
+  },
+  {
    "id": "exposure_municipio",
    "file": "exposure_municipio.json",
    "title": {
@@ -1875,6 +1906,33 @@
    "published": "2026-12",
    "generated": true,
    "note": "Medium tier since 2026-12-08: the facts of the data audit (decision 122) took the file just over 1 MB, and it grows with each topic. It loads only when the list of every fact is opened on the Data management page.",
+   "review": []
+  },
+  {
+   "id": "data_standards",
+   "file": "data_standards.json",
+   "title": {
+    "en": "Data standards: the twelve standards and how many files meet each",
+    "es": "Estándares de datos: los doce estándares y cuántos archivos cumplen cada uno"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
    "review": []
   },
   {

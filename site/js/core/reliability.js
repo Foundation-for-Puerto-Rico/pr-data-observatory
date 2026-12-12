@@ -33,6 +33,7 @@
     const pr = E.geo.pr, out = { moe: null, small: null, flagged: new Array(pr).fill(false), withheld: 0, notCarried: false, n: { moe: 0, small: 0, flagged: 0 } };
     if (!ev || !ev.a || ev.y == null) return out;
     const v = E.V[L.key], y = ev.y, a = ev.a;
+    if (E.units) { if (v.withheld) out.withheld = a.slice(0, pr).filter(x => x == null).length; return out; }   // the areas of the map by region or district (mapby.js): a municipio's margin or count says nothing of an area, so none is flagged
     if (v.moe && v.moe[y] && v.years[y]) {
       const val = v.years[y], m = v.moe[y], yb = L.norm === 'change' ? baseYear(v, E.base) : null, vb = yb != null ? v.years[yb] : null, mb = yb != null ? v.moe[yb] : null;   // a change is as uncertain as the less certain of its two years
       out.moe = Array.from({ length: pr }, (_, i) => a[i] != null && (isUnreliable(val[i], m[i]) || !!(mb && vb && isUnreliable(vb[i], mb[i]))));

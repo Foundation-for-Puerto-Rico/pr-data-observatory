@@ -125,6 +125,15 @@
             "econ_level.js"
           ]
         },
+        "mapby": {
+          "scopes": [
+            "mapby"
+          ],
+          "scripts": [
+            "core/mapby.js",
+            "econ_mapby.js"
+          ]
+        },
         "facilities": {
           "scopes": [
             "facilities"
@@ -424,6 +433,14 @@
           ],
           "scripts": [
             "datachecks.js"
+          ]
+        },
+        "standards": {
+          "scopes": [
+            "datastandards"
+          ],
+          "scripts": [
+            "datastandards.js"
           ]
         }
       }
