@@ -8,6 +8,7 @@ the one it kept from last time (the state file), and writes what changed.
     python freshness.py                    # run the checks that are due; write the state, a report and the list of changes
     python freshness.py --all              # run every check now
     python freshness.py --only acs5,bls_cpi
+    python freshness.py --no-terms         # leave out the check of source terms (below)
     python freshness.py --sync-time        # after a rebuild: move dictionary_src/datasets.json time.last forward to the year the files now reach
     python freshness.py --review UNIT [source ...]   # print "auto" or "human" for a rebuild of UNIT ("auto" only when every source the unit reads is routine
                                                      # and no file of the unit's "human_if_changed" changed)
@@ -16,6 +17,10 @@ the one it kept from last time (the state file), and writes what changed.
     python freshness.py --check-doc        # exit 1 when docs/automation.md does not hold the current schedule table
 
 The first answer a check gets is its baseline, not a change. A check that fails (a server down) is reported and tried again next time.
+
+Each run also checks the terms of the sources (source_terms.py; docs/governance.md, rule 4.1): it reads the page of every license or set of terms
+and compares it with the reference kept in dictionary_src/terms_pages.json, and lists the checks of terms that have run out or run out soon. That
+part of the report is "Source terms"; what it keeps between runs is under "_terms" in the state file.
 """
 import json
 import os
@@ -366,6 +371,18 @@ def doc_table(schedule):
     return "\n".join(L)
 
 
+def source_terms_part(state, today, skip=False, http=None):
+    """The check of source terms (source_terms.daily): (markdown for the report, how many things are new today, the result). What it keeps between
+    runs goes under "_terms" in `state`. A failure of this part is reported and does not stop the checks of new releases."""
+    if skip:
+        return "", 0, None
+    try:
+        import source_terms
+        return source_terms.daily(http or Http(tries=2, wait=(3,), timeout=25), state.setdefault("_terms", {}), today)
+    except Exception as e:
+        return f"## Source terms\n\nThe check of source terms could not run: {type(e).__name__}: {str(e)[:200]}\n", 0, None
+
+
 DOC_START, DOC_END = "<!-- schedule:start (python freshness.py --doc) -->", "<!-- schedule:end -->"
 
 
@@ -396,12 +413,17 @@ def main(argv=None):
     today = date.fromisoformat(os.environ["FRESHNESS_TODAY"]) if os.environ.get("FRESHNESS_TODAY") else date.today()
     state = load_state()
     changes, failures, checked = run(sched, state, today, Http(), force="--all" in argv, only=only)
+    terms_md, terms_news, terms = source_terms_part(state, today, skip="--no-terms" in argv or bool(only))
     OUT.mkdir(parents=True, exist_ok=True); STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    notify = len(changes) + sum(1 for f in failures if f["new"])   # a known failure is reported every day but notifies once
-    (OUT / "changes.json").write_text(json.dumps({"changes": changes, "failures": failures, "notify": notify, "rebuild": rebuildable(changes)}, indent=1) + "\n", encoding="utf-8")
-    (OUT / "report.md").write_text(report(changes, failures, checked, sched, state, today), encoding="utf-8")
+    notify = len(changes) + sum(1 for f in failures if f["new"]) + terms_news   # a known failure is reported every day but notifies once
+    (OUT / "changes.json").write_text(json.dumps({"changes": changes, "failures": failures, "notify": notify, "rebuild": rebuildable(changes), "terms": terms}, indent=1) + "\n", encoding="utf-8")
+    (OUT / "report.md").write_text(report(changes, failures, checked, sched, state, today) + ("\n" + terms_md if terms_md else ""), encoding="utf-8")
     print(f"freshness: {len(checked)} checked, {len(changes)} new release(s), {len(failures)} failed")
+    if terms:
+        print(f"source terms: {terms['same']} pages unchanged, {len(terms['changed'])} changed, {len(terms['failed'])} could not be read, {terms['left']} left for the next run")
+        for c in terms["changed"]:
+            print(f"  TERMS PAGE CHANGED {c['address']}: read it again")
     for c in changes:
         print(f"  NEW {c['id']}: {c['old'][:50]} -> {c['new'][:50]}")
     for f in failures:

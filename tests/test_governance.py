@@ -33,10 +33,11 @@ class Summary(unittest.TestCase):
         self.assertEqual(sum(so["by_class"].values()), len(data))
         self.assertEqual(sum(so["checks"].values()), len(data))
         dated = [s["verified"]["date"] for s in data if (s.get("verified") or {}).get("date")]
-        self.assertEqual(sum(so["checked_by_month"].values()), len(dated))
+        self.assertEqual(sum(so["clock"]["by_day"].values()), len(dated))
+        self.assertEqual(so["clock"]["none"], len(data) - len(dated))
         self.assertEqual((so["oldest_check"], so["latest_check"]), (min(dated), max(dated)))
-        for m in so["checked_by_month"]:
-            self.assertRegex(m, r"^\d{4}-\d{2}$")
+        for d in so["clock"]["by_day"]:
+            self.assertRegex(d, r"^\d{4}-\d{2}-\d{2}$")
 
     def test_the_classes_and_the_checks_are_known_words(self):
         """A new class or a new kind of check needs a label on the page (governance_page.js) before it is counted."""
@@ -71,7 +72,14 @@ class Summary(unittest.TestCase):
                            {"licence_class": "open", "review": []}]}
         s = governance.summary(src, ds)
         self.assertEqual(s["sources"], {"data": 2, "by_class": {"open": 1, "unstated": 1}, "checks": {"verified": 1, "none": 1},
-                                        "checked_by_month": {"2026-01": 1}, "oldest_check": "2026-01-15", "latest_check": "2026-01-15"})
+                                        "oldest_check": "2026-01-15", "latest_check": "2026-01-15",
+                                        "clock": {"months": 12, "warn_days": 60, "by_day": {"2026-01-15": 1}, "none": 1},
+                                        "watch": {"pages": 0, "compared": 0, "not_compared": 0, "no_page": 2}})
+        src["a"]["licence_url"] = "https://a.example/terms#x"
+        pages = {"pages": {"https://a.example/terms": {"taken": "2026-01-15", "watch": False, "why": "refused"}}}
+        self.assertEqual(governance.summary(src, ds, {}, pages)["sources"]["watch"], {"pages": 1, "compared": 0, "not_compared": 1, "no_page": 1})
+        pages["pages"]["https://a.example/terms"] = {"taken": "2026-01-15", "kind": "text", "mark": "abc", "size": 900}
+        self.assertEqual(governance.summary(src, ds, {}, pages)["sources"]["watch"], {"pages": 1, "compared": 1, "not_compared": 0, "no_page": 1})
         self.assertEqual(s["files"], {"records": 2, "by_class": {"open": 1, "unstated": 1}, "reviews": {"open": {"licence": 1}, "cleared": {"pii": 1}}, "flags": {"counts-only": 1}})
 
     def test_the_published_copy_is_current(self):

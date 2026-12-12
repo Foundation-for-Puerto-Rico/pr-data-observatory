@@ -76,6 +76,36 @@ The issue **"Data freshness"** always holds the latest report. It gets a comment
   - or a runner cannot reach it (OpenStreetMap's Overpass, the Police reports' server).
 - **Needs a code edit first:** a few scripts name their years in the code (for example `small_area.VINTAGES`). The report names the edit.
 
+### Source terms: the clock and the daily watch
+
+The same morning run also looks after the terms of the sources (`source_terms.py`; the rule is `docs/governance.md`, 4.1). Its part of the
+report is headed "Source terms".
+
+- **The daily watch.** For the address of each license or set of terms, `dictionary_src/terms_pages.json` keeps a mark of what the page
+  said on the day its reference was taken: a short SHA-256 of the page's readable words (scripts, styles and tags left out), or the size of
+  a file such as a PDF. The run reads every page again and lists each terms page whose mark differs, under "Terms pages that changed: read
+  them again". A page stays in that list every day until a person records a new reading, so nothing depends on the Actions cache. The cache
+  only remembers which changes and failures were already announced: a changed page or a page that starts failing notifies once.
+- **The clock.** The report lists the checks of terms that have run out or run out within 60 days. The contract fails once a check is
+  older than 12 months, so these are the ones to read first.
+- **Time.** The watch stops after 8 minutes and starts the next day with the pages it checked longest ago.
+
+What a person does when a terms page changed, or a check runs out:
+
+1. Read the page, and the source's own page if the terms moved. If the terms no longer allow the use, the data come down (principle 1).
+2. If the license, the credit line or a condition changed, edit the source's record in `dictionary_src/sources.json`, and its record in
+   `dictionary_src/licences.json` when the source is open with conditions.
+3. Record the reading: `python source_terms.py --renew ID --found verified|stated|unclear`. It dates the check, writes what the reading
+   found and takes the page's reference again. For a license of the register: `python source_terms.py --read LICENCE`.
+4. Run `python dictionary.py` and open a pull request like any other change.
+
+A page whose server refuses a person's computer and answers the daily check keeps its record when `--renew` cannot read it. After reading
+the page in a browser, copy the mark and size the report gives under "Now": `python source_terms.py --accept ADDRESS MARK SIZE`.
+
+**A new year of data.** When a rebuild moves a file's last year, the Tests workflow asks for a reading of the terms of one of the file's
+sources from the last 30 days (`python source_terms.py --vintage`). The `[review]` pull request of the rebuild says so: read the terms of
+the source that brought the new year, run `--renew` on that branch and push.
+
 ### The schedule
 
 A source is checked daily during the months a release is expected, and otherwise every so many days. The table is generated from `refresh/sources.json` with `python freshness.py --doc`, and a test fails when the two differ.
@@ -206,7 +236,8 @@ Some sources are never checked, because they do not change or are not downloaded
 
 - Actions → **Data freshness** → Run workflow. Tick "all" to run every check now.
 - Actions → **Rebuild a data source** → Run workflow, and choose the unit.
-- On a computer: `python freshness.py --all`. The answers go to `.freshness/`, which git ignores.
+- On a computer: `python freshness.py --all`. The answers go to `.freshness/`, which git ignores. `--no-terms` leaves out the check of source terms.
+- The terms alone: `python source_terms.py` prints the clock, `python source_terms.py --watch` reads every terms page now and compares it, and `python source_terms.py --marks` prints what each page says now.
 
 ### Tested on a clean runner
 
@@ -221,4 +252,8 @@ Two units stay local:
 - **HRSA:** it remakes its files every day, so the file size is the only steady sign of a change. A change in content that keeps the same size is missed until the next size change.
 - **OpenStreetMap:** it changes every day, so it is renewed by hand once a quarter instead of on a signal.
 - **A failed rebuild:** the daily check records the new answer before the rebuild runs, so a rebuild that fails is not started again by itself. The new release stays in the issue, and the failed run shows in Actions; run "Rebuild a data source" by hand.
-- **Lost answers:** a check compares with its last answer. If the Actions cache is lost (it is deleted after 7 days unused), the next run takes new baselines and reports nothing that day.
+- **Lost answers:** a check compares with its last answer. If the Actions cache is lost (it is deleted after 7 days unused), the next run takes new baselines and reports nothing that day. The watch of terms pages does not have this limit: its references are in the repository.
+- **Terms pages a program cannot compare:** 18 of the 84 on 2026-12-12. Their servers refuse programs, they show their text only in a browser, their certificate cannot be verified, or their text changes between two readings. Each record of `dictionary_src/terms_pages.json` gives the reason. A person reads these pages when the source's check runs out.
+- **Terms pages read from one place only:** FEMA's two pages, the Fish and Wildlife Service's and the IMF's answer GitHub's runner and refuse other computers (measured on 2026-12-12), so their references are the runner's own readings. The NRCS page is the opposite and is not compared.
+- **What the watch sees:** the words of one page. It does not see terms that moved to another address, a change inside a PDF that keeps its size, or words that a script adds in the browser. The 12-month reading covers those.
+- **A date can stop the build:** the clock counts days, so the Tests workflow, the rebuilds and the nightly transit refresh fail once a check is older than 12 months, even when nothing else changed. The warnings start 60 days before.

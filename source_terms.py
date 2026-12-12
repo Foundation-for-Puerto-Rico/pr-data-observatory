@@ -19,6 +19,9 @@ Three checks keep the terms of the sources from going unread.
     python source_terms.py --renew ID… --found verified|stated|unclear
                                                 after reading a source's terms: today's date, what the reading found, a new reference (network)
     python source_terms.py --read LICENCE…      after reading a license of licences.json again: today's date, a new reference (network)
+    python source_terms.py --accept ADDRESS MARK SIZE
+                                                after reading a page that refuses this computer: its reference becomes the mark and size
+                                                the daily report gives under "Now"
     python source_terms.py --vintage [REF]      the files whose last year moved since REF (default origin/main); exit 1 when one lacks its check
 
 The 12 months, the 60 days and the 30 days are the Observatory's own choices: no standard the plan found sets them.
@@ -413,7 +416,13 @@ def record(urls, today, http, root=ROOT, log=print):
     bad = 0
     for u in (urls or [u for u in want if u not in have]):
         try:
-            have[u] = take(http, u, today)
+            new = take(http, u, today)
+            if new.get("watch") is False and (have.get(u) or {}).get("note") == BY_THE_CHECK:
+                # this computer is refused and the daily check is not: its reference stays, and the daily report keeps the page listed if it changed
+                log(f"  {u}: this computer cannot read it ({new['why']}) Its reference, the daily check's own reading, stays as it was. "
+                    "If the daily report lists the page as changed, read it in a browser and copy the mark: python source_terms.py --accept ADDRESS MARK SIZE")
+                continue
+            have[u] = new
             log(f"  {u}: " + ("not compared: " + have[u]["why"] if have[u].get("watch") is False else f"{have[u]['kind']}, {have[u]['mark']}, {have[u]['size']}"))
         except Exception as x:
             bad += 1
@@ -428,6 +437,26 @@ ABOUT = ("What the page of each license or set of terms said on the day its refe
          "short SHA-256 of the page's readable words and 'size' their length in characters. kind 'file' (a PDF): 'mark' and 'size' are its size in "
          "bytes. 'watch': false with 'why': a program cannot compare the page. freshness.py reads every page each morning and reports a page whose "
          "mark differs: a person then reads it and takes the reference again (--renew, --read).")
+
+
+BY_THE_CHECK = "The reference is the daily check's own reading: this server refuses programs on other computers."
+
+
+def accept(url, mark, size, today, root=ROOT, log=print):
+    """The reference of a page that this computer cannot read (its server refuses it) and the daily check can: the mark and the size the daily
+    report gives for it under "Now", copied after a person read the page in a browser."""
+    sources, reg = _load(root / "dictionary_src" / "sources.json"), _load(root / "dictionary_src" / "licences.json")
+    if url not in pages(sources, reg):
+        raise SystemExit(f"{url} is not the address of the license or terms of a data source or of a license of the register")
+    if not str(size).isdigit() or not mark:
+        raise SystemExit("give the mark and the size as the daily report prints them under \"Now\": MARK (SIZE)")
+    p = root / "dictionary_src" / "terms_pages.json"
+    ref = _load(p)
+    ref["pages"][url] = {"taken": today.isoformat(), "kind": "file" if mark.endswith(" bytes") else "text", "mark": mark, "size": int(size), "note": BY_THE_CHECK}
+    ref["pages"] = {u: ref["pages"][u] for u in sorted(ref["pages"])}
+    _save(p, ref)
+    log(f"  {url}: {mark}, {size}")
+    return 0
 
 
 def renew(ids, found, today, http, root=ROOT, log=print):
@@ -489,6 +518,11 @@ def main(argv=None):
         return 1 if read_again(rest("--read"), today, _http()) else 0
     if "--record" in argv:
         return 1 if record(rest("--record"), today, _http()) else 0
+    if "--accept" in argv:
+        a = argv[argv.index("--accept") + 1:argv.index("--accept") + 4]
+        if len(a) != 3:
+            raise SystemExit("--accept ADDRESS MARK SIZE")
+        return accept(a[0], a[1], a[2], today)
     sources, reg = _load(SRC / "sources.json"), _load(SRC / "licences.json")
     if "--marks" in argv:   # what every page says now, whatever its record: to see what a given computer is served
         http, out = _http(), {}

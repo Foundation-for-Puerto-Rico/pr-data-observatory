@@ -1,6 +1,6 @@
 /* PR Data Observatory: the Data governance page (governance.html; docs/governance.md, section 8). The policy is the page's own text; this fills
    "Where the rules stand" from two published files: the state of the registers that dictionary.py writes into data/dictionary_summary.json
-   ("governance", counted by governance.py) and the data checks of data/data_checks.json. It then fills "Licenses and reuse" from
+   ("governance", counted by governance.py; the clock on source terms is counted here, on the reader's day) and the data checks of data/data_checks.json. It then fills "Licenses and reuse" from
    data/licences.json (governance.py, from the register of licenses). Without this script the page still shows the policy. */
 const Governance = (function () {
   'use strict';
@@ -10,15 +10,25 @@ const Governance = (function () {
     'link-works-licence-unclear': T('Link works; license wording unclear'), unreachable: T('Link did not respond when checked'), unchecked: T('Not yet checked'), none: T('No check recorded') });
   const REVIEW_LABEL = () => ({ compliance: T('Compliance'), licence: T('License'), pii: T('Personal data') });
 
-  /** How many checks, counted by month ("2026-10": 77), fall in the 12 months that end with the month of `today`. */
-  function recent(byMonth, today) {
-    const end = today.getFullYear() * 12 + today.getMonth();
-    let n = 0;
-    for (const [m, c] of Object.entries(byMonth || {})) {
-      const k = +m.slice(0, 4) * 12 + (+m.slice(5, 7) - 1);
-      if (k > end - 12 && k <= end) n += c;
+  /** The last day a check made on `day` ("2026-10-03") counts: the same day `months` later, or the 28th when that month has no such day
+      (source_terms.py, runs_out). */
+  function runsOut(day, months) {
+    const y = +day.slice(0, 4), m = +day.slice(5, 7) - 1 + months, d = +day.slice(8, 10), t = new Date(y, m, d);
+    return t.getDate() === d ? t : new Date(y, m, 28);
+  }
+  /** The clock on source terms on the reader's day. `c` is { months, warn_days, by_day: { "2026-10-03": 70 } }: the checks counted by their day.
+      Returns how many are in date (`ok`), how many of those run out within `warn_days` (`soon`), how many have run out (`out`), and the first
+      day one of the checks in date runs out (`first`, a Date, or null). */
+  function clock(c, today) {
+    const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate()), r = { ok: 0, soon: 0, out: 0, first: null };
+    for (const [day, n] of Object.entries((c && c.by_day) || {})) {
+      const due = runsOut(day, c.months), left = Math.round((due - t0) / 864e5);
+      if (left < 0) { r.out += n; continue; }
+      r.ok += n;
+      if (left <= c.warn_days) r.soon += n;
+      if (!r.first || due < r.first) r.first = due;
     }
-    return n;
+    return r;
   }
   /** "Label: 12 · Other label: 3", in the order given, then any other key; a count of zero is left out. */
   function parts(counts, labels, order) {
@@ -32,9 +42,24 @@ const Governance = (function () {
     const s = g.sources, f = g.files, lic = LICENCE_LABEL(), rev = REVIEW_LABEL(), rows = [];
     rows.push({ id: 'sources', label: T('Data sources, by license class'),
       html: `${esc(Tn(s.data, '{n} data source', '{n} data sources'))}. ${parts(s.by_class, lic)}. ${link('dictionary.html#sources', T('Sources and licenses'))}` });
-    const checked = recent(s.checked_by_month, today), span = s.oldest_check ? ' ' + esc(T('The checks on record run from {first} to {last}.', { first: I18N.date(s.oldest_check), last: I18N.date(s.latest_check) })) : '';
-    rows.push({ id: 'checks', label: T('Last check of each source\'s link and terms'),
-      html: `${parts(s.checks, CHECK_LABEL(), CHECK_ORDER)}. ${esc(T('{n} of {m} were checked in the last 12 months.', { n: fmt(checked), m: fmt(s.data) }))}${span}` });
+    const span = s.oldest_check ? ' ' + esc(T('The checks on record run from {first} to {last}.', { first: I18N.date(s.oldest_check), last: I18N.date(s.latest_check) })) : '';
+    rows.push({ id: 'checks', label: T('Last check of each source\'s link and terms'), html: `${parts(s.checks, CHECK_LABEL(), CHECK_ORDER)}.${span}` });
+    if (s.clock) {   // the 12-month rule, counted on the reader's day (docs/governance.md, rule 4.1)
+      const k = clock(s.clock, today), none = s.clock.none || 0;
+      rows.push({ id: 'clock', label: T('Clock on source terms'),
+        html: esc(T('A check counts for {n} months.', { n: fmt(s.clock.months) })) + ' ' + esc(T('{n} of {m} checks are in date.', { n: fmt(k.ok), m: fmt(s.data) }))
+          + (k.first ? ' ' + esc(T('The first runs out on {date}.', { date: I18N.date(k.first) })) : '')
+          + (k.soon ? ' ' + esc(Tn(k.soon, '{n} runs out in the next {d} days.', '{n} run out in the next {d} days.', { d: fmt(s.clock.warn_days) })) : '')
+          + (k.out ? ' <b>' + esc(Tn(k.out, '{n} check has run out.', '{n} checks have run out.')) + '</b>' : '')
+          + (none ? ' <b>' + esc(Tn(none, '{n} source has no check on record.', '{n} sources have no check on record.')) + '</b>' : '') });
+    }
+    if (s.watch) {   // the daily comparison of each terms page with what it said when last recorded (source_terms.py)
+      const w = s.watch;
+      rows.push({ id: 'watch', label: T('Terms pages compared each day'),
+        html: esc(T('{n} of {m} pages of licenses and terms are compared each day with what they said when last recorded.', { n: fmt(w.compared), m: fmt(w.pages) }))
+          + (w.not_compared ? ' ' + esc(Tn(w.not_compared, '{n} page refuses programs or shows its text only in a browser: a person reads it.', '{n} pages refuse programs or show their text only in a browser: a person reads them.')) : '')
+          + (w.no_page ? ' ' + esc(Tn(w.no_page, '{n} source names no such page.', '{n} sources name no such page.')) : '') });
+    }
     rows.push({ id: 'files', label: T('Published files, by license class'),
       html: `${esc(Tn(f.records, '{n} file', '{n} files'))}. ${parts(f.by_class, lic)}. ${link('data-management.html#files', T('Data management'))}` });
     const open = parts(f.reviews.open, rev), cleared = parts(f.reviews.cleared, rev);
@@ -111,5 +136,5 @@ const Governance = (function () {
     catch (e) { document.getElementById('govLicWait').textContent = T('The list could not be loaded. Reload the page to try again.'); }
   }
   if (typeof document !== 'undefined' && document.getElementById && document.getElementById('govRows')) draw().then(drawLicences, drawLicences);
-  return { recent, parts, registerRows, checkRows, licenceBlocks, draw, drawLicences };
+  return { runsOut, clock, parts, registerRows, checkRows, licenceBlocks, draw, drawLicences };
 })();

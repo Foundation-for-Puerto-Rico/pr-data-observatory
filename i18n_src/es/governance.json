@@ -1,5 +1,5 @@
 {
- "_about": "governance.html and js/governance_page.js (decision 134, steps 1 and 2; docs/governance.md). Spanish drafted with Claude: it needs a native speaker's review.",
+ "_about": "governance.html and js/governance_page.js (decision 134, steps 1 to 3; docs/governance.md). Spanish drafted with Claude: it needs a native speaker's review.",
  "Data governance · PR Data Observatory": "Gobernanza de datos · Observatorio de Datos de PR",
  "How Foundation for Puerto Rico governs the data of the PR Data Observatory: the principles, the roles, the rules, and what the registers and the checks say today.": "Cómo Foundation for Puerto Rico gobierna los datos del Observatorio de Datos de PR: los principios, los roles, las reglas, y lo que dicen hoy los registros y las verificaciones.",
  "Data governance": "Gobernanza de datos",
@@ -71,7 +71,6 @@
  "Foundation for Puerto Rico has not adopted the policy, and the roles are not assigned in writing.": "Foundation for Puerto Rico no ha adoptado la política, y los roles no están asignados por escrito.",
  "A data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file that a page makes from the data does.": "Un archivo de datos que se guarda completo, desde la página Gestión de datos o el diccionario de datos, no lleva dentro la licencia y el crédito de sus fuentes. Un archivo que una página crea a partir de los datos sí los lleva.",
  "FPR has not stated a license for its own figures and text.": "FPR no ha indicado una licencia para sus propias cifras y textos.",
- "No rule says how often the terms of a source are read again.": "Ninguna regla dice cada cuánto se vuelven a leer los términos de una fuente.",
  "Some sources state no license. FPR has not yet taken a position on them. The Data management page names them file by file.": "Algunas fuentes no indican licencia. FPR aún no ha tomado una posición sobre ellas. La página Gestión de datos las nombra archivo por archivo.",
  "Most data standards are written as text, not as fields that a program checks, and the catalog is not in a format that other catalogs read.": "La mayoría de los estándares de datos están escritos como texto, no como campos que un programa verifique, y el catálogo no está en un formato que otros catálogos lean.",
  "A second person's approval of a change is optional, also for changes to sources and licenses.": "La aprobación de un cambio por una segunda persona es opcional, también para cambios a fuentes y licencias.",
@@ -99,7 +98,6 @@
  "Sources and licenses": "Fuentes y licencias",
  "The checks on record run from {first} to {last}.": "Las verificaciones registradas van del {first} al {last}.",
  "Last check of each source's link and terms": "Última verificación del enlace y los términos de cada fuente",
- "{n} of {m} were checked in the last 12 months.": "{n} de {m} se verificaron en los últimos 12 meses.",
  "Published files, by license class": "Archivos publicados, por clase de licencia",
  "Data management": "Gestión de datos",
  "Reviews of published files": "Revisiones de los archivos publicados",
@@ -168,5 +166,37 @@
  "{n} source": [
   "{n} fuente",
   "{n} fuentes"
+ ],
+ "The link and terms of every source are checked again at least every 12 months. When a check has run out, no change reaches the site until the terms are read again.": "El enlace y los términos de cada fuente se verifican de nuevo al menos cada 12 meses. Cuando una verificación ha vencido, ningún cambio llega al sitio hasta que se lean de nuevo los términos.",
+ "Each morning a program compares the page of each license or set of terms with what the page said when it was last recorded. A person reads again a page that changed.": "Cada mañana un programa compara la página de cada licencia o conjunto de términos con lo que la página decía cuando se registró por última vez. Una persona vuelve a leer la página que cambió.",
+ "A change that brings a new year of data needs a check of its source's terms made in the 30 days before.": "Un cambio que trae un año nuevo de datos necesita una verificación de los términos de su fuente hecha en los 30 días anteriores.",
+ "A check made before 13 December 2026 may say only that the link worked. Those checks count until they run out. From that day a check says what the reading of the terms found.": "Una verificación hecha antes del 13 de diciembre de 2026 puede decir solo que el enlace funcionaba. Esas verificaciones cuentan hasta que vencen. Desde ese día, una verificación dice qué se encontró al leer los términos.",
+ "Some pages of terms refuse programs, or show their text only in a browser. The daily comparison leaves them out, and a person reads them when their check runs out.": "Algunas páginas de términos rechazan los programas, o muestran su texto solo en un navegador. La comparación diaria las deja fuera, y una persona las lee cuando vence su verificación.",
+ "The daily comparison began on 12 December 2026, from what each page said that day. It does not show a change made between a source's last check and that day.": "La comparación diaria comenzó el 12 de diciembre de 2026, a partir de lo que cada página decía ese día. No muestra un cambio hecho entre la última verificación de una fuente y ese día.",
+ "Clock on source terms": "Reloj de los términos de las fuentes",
+ "A check counts for {n} months.": "Una verificación cuenta por {n} meses.",
+ "{n} of {m} checks are in date.": "{n} de {m} verificaciones están vigentes.",
+ "The first runs out on {date}.": "La primera vence el {date}.",
+ "{n} runs out in the next {d} days.": [
+  "{n} vence en los próximos {d} días.",
+  "{n} vencen en los próximos {d} días."
+ ],
+ "{n} check has run out.": [
+  "{n} verificación ha vencido.",
+  "{n} verificaciones han vencido."
+ ],
+ "{n} source has no check on record.": [
+  "{n} fuente no tiene verificación registrada.",
+  "{n} fuentes no tienen verificación registrada."
+ ],
+ "Terms pages compared each day": "Páginas de términos comparadas cada día",
+ "{n} of {m} pages of licenses and terms are compared each day with what they said when last recorded.": "{n} de {m} páginas de licencias y términos se comparan cada día con lo que decían cuando se registraron por última vez.",
+ "{n} page refuses programs or shows its text only in a browser: a person reads it.": [
+  "{n} página rechaza los programas o muestra su texto solo en un navegador: la lee una persona.",
+  "{n} páginas rechazan los programas o muestran su texto solo en un navegador: las lee una persona."
+ ],
+ "{n} source names no such page.": [
+  "{n} fuente no indica una página así.",
+  "{n} fuentes no indican una página así."
  ]
 }
