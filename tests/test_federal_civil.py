@@ -22,7 +22,7 @@ def raw(rows):
 class Groups(unittest.TestCase):
     def test_a_code_goes_to_the_heading_of_the_cover_sheet(self):
         for code, group in (("220", "foreclosure"), ("110", "contract"), ("152", "contract"), ("210", "real_property"), ("290", "real_property"),
-                            ("360", "torts"), ("385", "torts"), ("440", "civil_rights"), ("448", "civil_rights"), ("463", "prisoner"), ("510", "prisoner"),
+                            ("360", "torts"), ("385", "torts"), ("375", "other"), ("376", "other"), ("440", "civil_rights"), ("448", "civil_rights"), ("463", "prisoner"), ("510", "prisoner"),
                             ("560", "prisoner"), ("710", "labor"), ("791", "labor"), ("863", "social_security"), ("690", "forfeiture"), ("422", "bankruptcy"),
                             ("820", "property_rights"), ("880", "property_rights"), ("870", "tax"), ("462", "immigration"), ("465", "immigration"),
                             ("890", "other"), ("410", "other"), ("950", "other"), ("", "other"), ("-8", "other")):

@@ -42,7 +42,7 @@ GROUPS = (
     ("foreclosure", lambda n: n == 220),
     ("contract", lambda n: 110 <= n <= 199),
     ("real_property", lambda n: 210 <= n <= 290),
-    ("torts", lambda n: 310 <= n <= 385),
+    ("torts", lambda n: 310 <= n <= 385 and n not in (375, 376)),   # 375 False Claims Act and 376 Qui Tam are under the sheet's "Other statutes"
     ("civil_rights", lambda n: 440 <= n <= 448),
     ("prisoner", lambda n: n == 463 or 510 <= n <= 560),
     ("labor", lambda n: 710 <= n <= 799),
