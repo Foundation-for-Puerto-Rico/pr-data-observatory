@@ -126,6 +126,13 @@ html[data-theme=dark] .biv-block { --biv-a: #5ac8c8; }
 .biv-scope { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; font-size: 12px; color: var(--color-text-muted); }
 .biv-scope select { height: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; font-size: 12px; padding: 0 6px; background: var(--color-surface); color: var(--color-text); min-width: 0; max-width: 100%; flex: 1 1 140px; }
 .biv-scope select.on { border-color: var(--color-primary-dark); box-shadow: inset 3px 0 0 var(--color-primary-dark); }
+/* the map by region or district (decision 133, step 3b; econ_mapby.js): which areas, the way back, and the values of seven or eight areas in order */
+.mb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 6px; padding: 4px 8px; border-left: 3px solid var(--color-primary-dark); background: rgba(127,127,127,.08); font-size: 12px; font-weight: 600; }
+.mb-list { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 6px 0 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mb-list th, .mb-list td { padding: 2px 4px; overflow-wrap: break-word; border-bottom: 1px solid var(--color-border); text-align: right; vertical-align: top; }
+.mb-list th[scope="row"], .mb-list thead th:first-child { width: 56%; text-align: left; font-weight: 500; }
+.mb-list thead th { font-weight: 600; color: var(--color-text-muted); }
+.mb-list thead .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; }
 .biv { display: grid; grid-template-columns: 14px max-content repeat(3, minmax(36px, 50px)); grid-auto-rows: auto; gap: 2px; align-items: center; margin: 2px 0; }   /* the colors narrow on a phone's legend */
 .biv-n { margin: 4px 0 3px; line-height: 1.25; }
 .biv-nb { --biv-c: var(--biv-b); }

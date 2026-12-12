@@ -589,6 +589,7 @@ function writeHash() {
       sv: ex.sv || null,   // the datasets side by side (decision 132, step 4, sidebyside.js): written while open, taken out when closed
       sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt, rg, rl or -
       gw: ex.gw || null,   // the two-dataset grid's groups cut within the region of rg= (decision 133, step 3a)
+      mb: ex.mb || null,   // the map shaded by tourism region or legislative district: tourism, senate or house (step 3b)
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)

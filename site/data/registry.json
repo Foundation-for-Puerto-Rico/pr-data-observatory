@@ -1,7 +1,7 @@
 {
  "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164291316,
+ "total_bytes": 164480754,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 240,
-  "bytes": 164291316,
-  "records": 9058072,
-  "fields": 2992,
-  "values": 13563557,
+  "files": 241,
+  "bytes": 164480754,
+  "records": 9058087,
+  "fields": 2994,
+  "values": 13563587,
   "items": 1291,
-  "vertices": 4520083,
-  "counted_files": 197,
+  "vertices": 4530053,
+  "counted_files": 198,
   "documenting_items": 962,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-12"
@@ -521,11 +521,11 @@
   },
   {
    "date": "2026-12-12",
-   "files": 240,
-   "bytes": 164291316,
-   "records": 9058072,
-   "fields": 2992,
-   "values": 13563557,
+   "files": 241,
+   "bytes": 164480754,
+   "records": 9058087,
+   "fields": 2994,
+   "values": 13563587,
    "items": 1291
   }
  ],
@@ -1525,8 +1525,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35440,
-   "gzip_bytes": 10585,
+   "bytes": 35486,
+   "gzip_bytes": 10597,
    "loaded_by": [
     {
      "route": "map",
@@ -1561,7 +1561,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-12",
-   "versions": 430,
+   "versions": 432,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2227,8 +2227,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 77060,
-   "gzip_bytes": 19813,
+   "bytes": 77131,
+   "gzip_bytes": 19835,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2607,8 +2607,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6314272,
-   "gzip_bytes": 1374105,
+   "bytes": 6314353,
+   "gzip_bytes": 1374124,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2627,7 +2627,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 313,
+   "versions": 315,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3345,7 +3345,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 830,
-   "gzip_bytes": 399,
+   "gzip_bytes": 400,
    "loaded_by": [
     {
      "route": "governance",
@@ -3368,7 +3368,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 168,
+   "versions": 169,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4683,6 +4683,43 @@
    "review": {
     "status": "none",
     "flags": []
+   }
+  },
+  {
+   "file": "geo/mapby.geojson",
+   "title": "Outlines of the tourism regions and the senatorial districts, for the map by region or district",
+   "bytes": 189240,
+   "gzip_bytes": 46467,
+   "loaded_by": [],
+   "title_es": "Contornos de las regiones turísticas y los distritos senatoriales, para el mapa por región o distrito",
+   "domains": [
+    "system.geography"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "none",
+   "time": "static",
+   "kind": "data",
+   "records": 15,
+   "fields": 2,
+   "values": 30,
+   "vertices": 9970,
+   "first_published": "2026-12-12",
+   "last_updated": "2026-12-12",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "unstated",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "prtc_regions",
+      "en": "Tourism Company regions",
+      "es": "regiones de la Compañía de Turismo"
+     }
+    ]
    }
   },
   {
