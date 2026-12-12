@@ -194,4 +194,4 @@ jobs:
           title="Rebuild ${UNIT} data ${day}"; [ "$review" = "auto" ] || title="[review] ${title}"
           gh pr create --base main --head "$branch" --title "$title" \
             --body "New release of: ${SOURCES:-(started by hand)}. Rebuilt by rebuild.yml (run ${{ github.run_id }}) on a clean runner; the data changed beyond the build date, the declared years were moved forward where a file now reaches a later year, and the contract passed. ${note}"
-          if [ "$review" = "auto" ]; then gh pr merge "$branch" --auto --merge; fi
+          if [ "$review" = "auto" ]; then bash .github/bot-merge.sh "$branch"; fi   # waits for the checks, then merges as the App

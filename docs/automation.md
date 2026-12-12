@@ -8,7 +8,7 @@ How the observatory keeps its data current without a person running builds (the 
 
 1. A job refreshes a source and runs its data checks.
 2. If the data changed, it pushes a `bot/...` branch and opens a pull request **as the App**.
-3. That pull request starts `tests.yml` like anyone's, and the job turns on **auto-merge**: GitHub merges it only when the required "checks" pass. If they fail, it stays open for a person.
+3. That pull request starts `tests.yml` like anyone's. The job then merges it **as the App** once the required "checks" pass (`.github/bot-merge.sh`, which tries every minute for up to 45 minutes). If they fail, it turns on auto-merge and the pull request stays open for a person. It does not rely on auto-merge alone: a second ruleset on `main` asks for an approval from people with write access, and the App's exemption from it applies only to a direct merge, not to auto-merge (2026-12-12).
 4. The merge publishes the site (`pages.yml` runs on every push to `main` that touches `site/`).
 
 Until the App exists, the jobs push their branch and say in the run summary that a pull request must be opened by hand.
