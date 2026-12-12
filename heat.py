@@ -30,6 +30,9 @@ How it is made (docs/heat.md):
     Moca, Isabela) and the east, in every scene. There the build computes it from the same scene's thermal radiance and atmosphere bands with an emissivity from NDVI,
     fitted on USGS's own emissivity; every build checks the method against USGS where both exist and stops if the bias passes 0.5 K or the spread 1.2 K (see
     EMIS_NDVI and fill_check). The files say how much of each municipio was filled (notes.gap_fill).
+  - Emissivity floor: in fixed blocks USGS's emissivity (ST_EMIS) is 0.62 to 0.90 over dense vegetation (about 0.98 is right; an ASTER GED error), and its surface
+    temperature there is 4 to 30 K too high in every scene (blocks of 36 to 53 C inside the forest of El Yunque, up to 2026-12-12). On a view where ST_EMIS is
+    below 0.90 and the scene's NDVI is at least 0.6 the build uses the gap fill's calculation and not USGS's value (EMIS_FLOOR, EMIS_GREEN_NDVI; notes.emissivity_floor).
   - Areas: a cell belongs to the barrio whose outline (site/data/barrios.geojson) holds its center (the rule of landslide.py). Municipios and Puerto Rico pool the cells of
     their barrios (not an average of barrio figures).
   - Hot land: the cells above Puerto Rico's 90th percentile of the composite (all barrios). A barrio's share of hot land is its cells above that threshold over its cells
@@ -81,6 +84,13 @@ ST_SCALE, ST_OFFSET = 0.00341802, 149.0          # USGS Collection 2 Level-2: ST
 MIN_OBS = 3
 WATER_SHARE = 0.5                                # a cell is water when QA_PIXEL calls it water in at least this share of its cloud-free views
 MIN_GROUND_C = 0.0                               # a clear view colder than this is cloud the quality band missed (no ground in Puerto Rico is frozen on a summer morning): left out
+# Emissivity floor (decided 2026-12-12, docs/heat.md "Where USGS's emissivity is wrong"): in fixed blocks USGS's emissivity (ST_EMIS, from ASTER GED) reads 0.62 to
+# 0.90 over dense vegetation, whose emissivity is about 0.98, and its surface temperature there is 4 to 30 K too high in every scene. On a view where ST_EMIS is
+# below EMIS_FLOOR and the scene's own NDVI is at least EMIS_GREEN_NDVI, the build uses its own calculation (computed_st, the gap fill's method) and not USGS's value.
+EMIS_SCALE = 0.0001                              # USGS Collection 2 Level-2: emissivity = ST_EMIS x scale
+EMIS_FLOOR = 0.90                                # below the 1st percentile of USGS's own emissivity on vegetated cells (0.93)
+EMIS_GREEN_NDVI = 0.6                            # vegetated: the table below gives 0.98 or more from here up
+USGS, GAP, EMIS = 0, 1, 2                        # how a view got its temperature: USGS's ST_B10, the gap fill, the emissivity floor
 # Gap fill (decided 2026-11-04, docs/heat.md "Where USGS has no surface temperature"): USGS leaves ST_B10 empty where ASTER GED, the emissivity it needs, has no
 # value (parts of the northwest and the east, in every scene). There the build computes the surface temperature itself from the scene's own thermal radiance and
 # atmosphere bands (ST_TRAD, ST_URAD, ST_DRAD, ST_ATRAN), with an emissivity read from NDVI (SR_B4, SR_B5) on the table below: the median of USGS's own
@@ -323,9 +333,9 @@ def clear_cells(qa, col, row):
     return view_cells(qa, col, row)[0]
 
 
-def computed_st(sc, cols, rows, session, tok, offline):
+def computed_st(sc, cols, rows, session, tok, offline, with_ndvi=False):
     """Surface temperature in C at pixels of overview LEVEL, computed from the scene's radiance and atmosphere bands and an emissivity from NDVI
-    (the gap fill); nan where a band is missing."""
+    (the gap fill); nan where a band is missing. With `with_ndvi`, also the NDVI it read the emissivity from."""
     import numpy as np
     q = "?" + tok() if sc["st"].startswith("http") and not offline else ""
     v = {}
@@ -342,7 +352,8 @@ def computed_st(sc, cols, rows, session, tok, offline):
         surf = ((tr - ur) / at - (1 - eps) * dr) / eps                                  # surface-leaving blackbody radiance
         K1, K2 = K_TIRS[sc["id"][:4]]
         t = K2 / np.log(K1 / surf + 1) - 273.15
-    return np.where(ok & np.isfinite(t), t, np.nan)
+    t = np.where(ok & np.isfinite(t), t, np.nan)
+    return (t, np.where(ok, ndvi, np.nan)) if with_ndvi else t
 
 
 def open_pair(sc, session, tok, offline):
@@ -362,27 +373,38 @@ def pixels(cog, xy):
 
 
 def scene_values(sc, xy, tok, session, offline):
-    """(cell indexes, surface temperatures in C, filled, cells seen as water) of one scene, or None when the scene has no cloud-free view of a cell. The first
-    three describe the clear land observations; `filled` marks the ones the build computed itself because USGS has no surface temperature there (the gap fill).
-    The fourth lists the cells this scene's quality band calls water on a cloud-free view (composite() decides from all scenes which cells are water). Only the
+    """(cell indexes, surface temperatures in C, how, cells seen as water) of one scene, or None when the scene has no cloud-free view of a cell. The first
+    three describe the clear land observations; `how` says where each temperature comes from: USGS (0) is USGS's ST_B10; GAP (1) is the build's own calculation
+    where USGS has no surface temperature (the gap fill); EMIS (2) is the same calculation where USGS has a value but its emissivity is below EMIS_FLOOR on
+    vegetation (NDVI of the scene at least EMIS_GREEN_NDVI), which no vegetation has: USGS's value there is too high. The fourth lists the cells this scene's quality band calls water on a cloud-free view (composite() decides from all scenes which cells are water). Only the
     tiles under the grid's cells are read (raster.COG.values_at), not the sea around them."""
     import numpy as np
     st, qa = open_pair(sc, session, tok, offline)
     col, row = pixels(st, xy)
     idx, wet = view_cells(qa, col, row)
     if not idx.size:
-        return (idx, np.zeros(0), np.zeros(0, bool), wet) if wet.size else None
+        return (idx, np.zeros(0), np.zeros(0, np.int8), wet) if wet.size else None
     s, _ = st.values_at(col[idx], row[idx], LEVEL)      # the temperature band only where QA_PIXEL says clear land
     t = np.where(s > 0, s.astype(np.float64) * ST_SCALE + ST_OFFSET - 273.15, np.nan)
     gap = s == 0
-    filled = np.zeros(len(idx), bool)
+    how = np.full(len(idx), USGS, np.int8)
     if gap.any():                                       # USGS has no surface temperature here (no ASTER GED emissivity): compute it
         t[gap] = computed_st(sc, col[idx][gap], row[idx][gap], session, tok, offline)
-        filled[gap] = True
+        how[gap] = GAP
+    if not gap.all():                                   # USGS has one: is its emissivity possible for what the scene sees?
+        q = "?" + tok() if sc["st"].startswith("http") and not offline else ""
+        em = raster.COG(band(sc, "ST_EMIS") + q, cache=CACHE / "tiles", session=session, offline=offline, workers=12)
+        e, _ = em.values_at(col[idx], row[idx], LEVEL)
+        low = np.flatnonzero(~gap & (e > 0) & (e * EMIS_SCALE < EMIS_FLOOR))
+        if low.size:
+            mine, ndvi = computed_st(sc, col[idx][low], row[idx][low], session, tok, offline, with_ndvi=True)
+            swap = np.isfinite(mine) & (ndvi >= EMIS_GREEN_NDVI)
+            t[low[swap]] = mine[swap]
+            how[low[swap]] = EMIS
     ok = np.isfinite(t)
     if not ok.any() and not wet.size:
         return None
-    return idx[ok], t[ok], filled[ok], wet
+    return idx[ok], t[ok], how[ok], wet
 
 
 def fill_check(scs, xy, session, tok, offline):
@@ -425,8 +447,8 @@ def median_by_cell(idx, t, n_cells):
 def composite(scs, xy, n_cells, offline, tok=None, parallel=3, check_fill=True):
     """Per cell: the median of its clear observations (nan below MIN_OBS views, and nan on water), the number of views, how many of them the gap fill computed,
     the scenes that gave a clear cell, the number of observations the quality band calls clear, the gap fill's check against USGS, which cells are water (the
-    ones the quality band calls water in at least WATER_SHARE of their cloud-free views: clear land observations plus views of water), and how many clear
-    observations were left out as cloud. A clear observation colder than MIN_GROUND_C is cloud the quality band missed (most carry its cirrus flag, which the
+    ones the quality band calls water in at least WATER_SHARE of their cloud-free views: clear land observations plus views of water), how many clear
+    observations were left out as cloud, and per cell how many of its views the emissivity floor computed (scene_values, EMIS). A clear observation colder than MIN_GROUND_C is cloud the quality band missed (most carry its cirrus flag, which the
     clear bit does not look at): it gives no temperature of the ground and is not a view of the cell. The water rule counts the views as the quality band
     gives them, so it does not move with this rule."""
     import numpy as np
@@ -452,13 +474,15 @@ def composite(scs, xy, n_cells, offline, tok=None, parallel=3, check_fill=True):
         raise SystemExit("heat: no scene has a clear cell")
     idx = np.concatenate([p[0] for p in parts])
     t = np.concatenate([p[1] for p in parts])
-    nfill = np.bincount(idx[np.concatenate([p[2] for p in parts])], minlength=n_cells)
+    how = np.concatenate([p[2] for p in parts])
+    nfill = np.bincount(idx[how == GAP], minlength=n_cells)
+    nemis = np.bincount(idx[how == EMIS], minlength=n_cells)
     med, n = median_by_cell(idx, t, n_cells)
     nwet = np.bincount(np.concatenate(wets), minlength=n_cells) if wets else np.zeros(n_cells, np.int64)
     water = (nwet > 0) & (nwet >= WATER_SHARE * (nwet + seen))
     lst = np.where((n >= MIN_OBS) & ~water, med, np.nan)
     check = fill_check(scs, xy, session, tok, offline) if check_fill else []
-    return lst, n, nfill, used, total, check, water, total - int(idx.size)
+    return lst, n, nfill, used, total, check, water, total - int(idx.size), nemis
 
 
 # ── Residents ────────────────────────────────────────────────────────────────
@@ -512,7 +536,7 @@ def compute(refresh=False, offline=False, today=None):
         xy[epsg] = raster.transform_points(X, Y, EPSG, epsg)
     per_year = ", ".join(f"{y}: {sum(s['date'][:4] == str(y) for s in scs)}" for y in years)
     log(f"  {len(scs)} scenes ({per_year}); {len(lab):,} cells of {RES:.0f} m in {nb} barrios")
-    lst, nobs, nfill, used, total, fcheck, water, cold = composite(scs, xy, len(lab), offline)
+    lst, nobs, nfill, used, total, fcheck, water, cold, nemis = composite(scs, xy, len(lab), offline)
     save_cells(cells_file(CACHE, scs), X, Y, lst)   # every cell's value, for hexgrid.py (cache only)
     have = np.isfinite(lst)
     cover = float(have[~water].mean())              # of the land: water has no value by rule, not for lack of views
@@ -603,6 +627,10 @@ def compute(refresh=False, offline=False, today=None):
                           "cells_mostly_filled_pct": isl["filled_pct"],
                           "municipios_mostly_filled_pct": {B.names[k]: mrows[f]["filled_pct"] for k, f in enumerate(B.mids) if mrows[f] and mrows[f]["filled_pct"] >= 1},
                           "check_against_usgs": fcheck, "max_bias_k": FILL_MAX_BIAS, "max_sd_k": FILL_MAX_SD},
+             "emissivity_floor": {"why": "in fixed blocks USGS's emissivity (ST_EMIS, from ASTER GED) is far below what vegetation has, and its surface temperature there is too high in every scene",
+                                  "rule": f"on a view where ST_EMIS is below {EMIS_FLOOR:g} and the scene's NDVI is at least {EMIS_GREEN_NDVI:g}, heat.py computes the surface temperature itself (the gap fill's method)",
+                                  "min_emissivity": EMIS_FLOOR, "min_ndvi": EMIS_GREEN_NDVI, "views_computed": int(nemis.sum()),
+                                  "cells_with_a_computed_view": int((have & (nemis > 0)).sum()), "cells_mostly_computed": int((have & (nemis * 2 > nobs)).sum())},
              "hot_threshold_c": round(thr, 1),
              "checks": {"pr_median_c": isl["med"], "san_juan_median_c": mrows[SAN_JUAN]["med"], "jayuya_median_c": mrows["72073"]["med"], "adjuntas_median_c": mrows["72001"]["med"]},
              "residents_on_cells_without_value": int(pop_unknown),
