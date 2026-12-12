@@ -325,10 +325,11 @@ else (() => {
     $('#dmMeasure').addEventListener('click', (e) => { const b = e.target.closest('[data-measure]'); if (!b) return; S.measure = b.dataset.measure; renderMeasure(); renderChart(); });
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderChart, 150); });
   }
-  // ── Data checks (datachecks.js and its Spanish module 'checks', after the page is ready; decision 122) ──
+  // ── Data checks and data standards (datachecks.js and datastandards.js, each with its Spanish module, after the page is ready; decisions 122, 135) ──
   function startChecks() {
-    const go = () => { const s = document.createElement('script'); s.src = 'js/datachecks.js?v=5'; s.onload = () => DataChecks.start(); document.body.appendChild(s); };
-    I18N.load('checks').then(go, go);
+    const later = (spanish, src, start) => { const go = () => { const s = document.createElement('script'); s.src = 'js/' + src; s.onload = start; document.body.appendChild(s); }; spanish.then(go, go); };
+    later(I18N.load('checks'), 'datachecks.js?v=5', () => DataChecks.start());
+    later(I18N.load('standards'), 'datastandards.js?v=1', () => DataStandards.start());
   }
   async function boot() {
     try { S.reg = await fetchJson('data/registry.json'); } catch (e) { $('#dmTbl').innerHTML = `<tbody><tr><td>${esc(T('The list of files could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; return; }

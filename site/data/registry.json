@@ -1,7 +1,7 @@
 {
  "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164480754,
+ "total_bytes": 164496779,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,8 +11,8 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 241,
-  "bytes": 164480754,
+  "files": 242,
+  "bytes": 164496779,
   "records": 9058087,
   "fields": 2994,
   "values": 13563587,
@@ -521,8 +521,8 @@
   },
   {
    "date": "2026-12-12",
-   "files": 241,
-   "bytes": 164480754,
+   "files": 242,
+   "bytes": 164496779,
    "records": 9058087,
    "fields": 2994,
    "values": 13563587,
@@ -1525,8 +1525,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35486,
-   "gzip_bytes": 10597,
+   "bytes": 35532,
+   "gzip_bytes": 10609,
    "loaded_by": [
     {
      "route": "map",
@@ -2227,8 +2227,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 77131,
-   "gzip_bytes": 19835,
+   "bytes": 77166,
+   "gzip_bytes": 19841,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2515,6 +2515,39 @@
    }
   },
   {
+   "file": "data_standards.json",
+   "title": "Data standards: the twelve standards and how many files meet each",
+   "bytes": 14864,
+   "gzip_bytes": 4888,
+   "loaded_by": [
+    {
+     "route": "datamgmt",
+     "when": "later"
+    }
+   ],
+   "title_es": "Estándares de datos: los doce estándares y cuántos archivos cumplen cada uno",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-12-12",
+   "last_updated": "2026-12-12",
+   "versions": 2,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "deaths_cause_series.json",
    "title": "Deaths by cause by municipio, 2017-2021: number and age-adjusted rate (death records of the Registro Demográfico)",
    "bytes": 28262,
@@ -2607,8 +2640,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6314353,
-   "gzip_bytes": 1374124,
+   "bytes": 6314823,
+   "gzip_bytes": 1374262,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3217,8 +3250,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 747953,
-   "gzip_bytes": 224211,
+   "bytes": 748364,
+   "gzip_bytes": 224330,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3235,8 +3268,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-11",
-   "versions": 142,
+   "last_updated": "2026-12-12",
+   "versions": 143,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3368,7 +3401,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 169,
+   "versions": 170,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3378,8 +3411,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1458804,
-   "gzip_bytes": 385115,
+   "bytes": 1459003,
+   "gzip_bytes": 385185,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3402,7 +3435,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-12",
-   "versions": 78,
+   "versions": 79,
    "documented_by": 0,
    "review": {
     "status": "none",

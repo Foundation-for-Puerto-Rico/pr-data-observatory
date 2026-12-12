@@ -1,0 +1,146 @@
+{
+ "about": "The stated exceptions to the data standards (decision 135, step 2; docs/data-management.md, \"Data standards\"; node tests/data_standards.js --list prints what the check finds). Each group names a rule, a reason in English and Spanish that the Data management page shows, and the items it covers: \"file: part\", or \"*: part\" for that part in any file. A group with \"ok\": true holds items a person reviewed and found not to break the rule; its note is for maintainers and is not shown. An item that matches nothing fails the check: remove it when its file is fixed.",
+ "groups": [
+  {
+   "rule": "places",
+   "reason": {
+    "en": "These files identify municipios by name, without the Census code. To join them with other data, match the names, ignoring accents and capital letters.",
+    "es": "Estos archivos identifican los municipios por su nombre, sin el código del Censo. Para unirlos con otros datos, haga coincidir los nombres sin tomar en cuenta los acentos ni las mayúsculas."
+   },
+   "items": [
+    "places.json: [].municipality",
+    "municipalities.json: the file (keys)",
+    "landuse.geojson: features[].municipio",
+    "landuse_summary.json: names",
+    "landuse_summary.json: municipios (keys)",
+    "wcrp.geojson: features[].municipio",
+    "wcrp_poligonos.geojson: features[].municipio",
+    "comunidades.geojson: features[].municipio",
+    "transport.json: [].municipality",
+    "operators.json: operators[].municipality",
+    "operators.json: coverage (keys)",
+    "housing.json: lihtc[].municipality",
+    "landslides_maria.json: east.municipios",
+    "energy.json: exposure.plants_sfha_list[] column 1",
+    "air_travel.json: airports[].municipio",
+    "reach15.json: systems[] column 0",
+    "reach15.json: area.municipios",
+    "earthquakes.geojson: features[].mu"
+   ]
+  },
+  {
+   "rule": "places",
+   "ok": true,
+   "note": "Names of transit operators: a municipal system carries its town's name. The key of each row is the operator's id, and an operator is not a Census area.",
+   "items": [
+    "route_compare.json: operators[].operator_name"
+   ]
+  },
+  {
+   "rule": "places",
+   "ok": true,
+   "note": "LUMA's 16 operating districts carry the name of a town and cover several municipios. They are not municipios, so no Census code applies.",
+   "items": [
+    "energy.json: saidi.saifi_districts (keys)",
+    "energy.json: saidi.districts (keys)"
+   ]
+  },
+  {
+   "rule": "dates",
+   "reason": {
+    "en": "The field for the date of the data holds a five-year survey window written as a range (2016-2020), not a date.",
+    "es": "El campo de la fecha de los datos contiene una ventana de encuesta de cinco años escrita como un rango (2016-2020), no una fecha."
+   },
+   "items": [
+    "commute_roads.geojson: vintage",
+    "commute_roads_municipios.json: vintage",
+    "simulated_links.geojson: vintage"
+   ]
+  },
+  {
+   "rule": "dates",
+   "reason": {
+    "en": "The year of the data is stored as a number (2024), not as text.",
+    "es": "El año de los datos está guardado como un número (2024), no como texto."
+   },
+   "items": [
+    "ssi_gap.json: vintage"
+   ]
+  },
+  {
+   "rule": "missing",
+   "reason": {
+    "en": "Among the distances from each place to its nearest transit stop, 99,999 is a code for a place beyond the search limit, not a distance in meters. The file names the code in its field cap_m.",
+    "es": "Entre las distancias de cada lugar a su parada de transporte más cercana, 99,999 es un código para un lugar fuera del límite de búsqueda, no una distancia en metros. El archivo nombra el código en su campo cap_m."
+   },
+   "items": [
+    "place_access.json: 99999"
+   ]
+  },
+  {
+   "rule": "missing",
+   "reason": {
+    "en": "The distance from each block to its nearest transit stop is capped: 9,999 means 9,999 meters or more.",
+    "es": "La distancia de cada bloque a su parada de transporte más cercana tiene un tope: 9,999 significa 9,999 metros o más."
+   },
+   "items": [
+    "population_blocks.json: 9999"
+   ]
+  },
+  {
+   "rule": "formats",
+   "reason": {
+    "en": "Each series file carries settings that the map reads by name, written with a capital letter inside the word (noPerHU, noIsland, noValue, noShare, noValueWhy, dPer, barrioFile). They are settings of the map, not data fields.",
+    "es": "Cada archivo de series lleva ajustes que el mapa lee por su nombre, escritos con una mayúscula dentro de la palabra (noPerHU, noIsland, noValue, noShare, noValueWhy, dPer, barrioFile). Son ajustes del mapa, no campos de datos."
+   },
+   "items": [
+    "*: noPerHU",
+    "*: noIsland",
+    "*: noValue",
+    "*: noShare",
+    "*: noValueWhy",
+    "*: dPer",
+    "*: barrioFile"
+   ]
+  },
+  {
+   "rule": "formats",
+   "reason": {
+    "en": "These files keep field names as the publisher of the data writes them (the Census Bureau, FEMA, the Protected Areas Database of the United States, an ArcGIS service), so they match the publisher's documentation.",
+    "es": "Estos archivos conservan los nombres de los campos tal como los escribe el publicador de los datos (el Negociado del Censo, FEMA, la base de datos de áreas protegidas de Estados Unidos, un servicio de ArcGIS), de modo que coinciden con la documentación del publicador."
+   },
+   "items": [
+    "municipios.geojson: AREALAND",
+    "municipios.geojson: GEOID",
+    "municipios.geojson: HU100",
+    "municipios.geojson: NAME",
+    "municipios.geojson: POP100",
+    "geo/tracts.geojson: GEOID",
+    "geo/blockgroups.geojson: GEOID",
+    "flood.geojson: FLD_ZONE",
+    "flood.geojson: SFHA_TF",
+    "flood.geojson: ZONE_SUBTY",
+    "protected.geojson: Des_Tp",
+    "protected.geojson: GAP_Sts",
+    "protected.geojson: GIS_Acres",
+    "protected.geojson: Loc_Ds",
+    "protected.geojson: Mang_Name",
+    "protected.geojson: Pub_Access",
+    "protected.geojson: Unit_Nm",
+    "wcrp_rvi_barrio.json: accessInformation",
+    "wcrp_rvi_barrio.json: licenseInfo"
+   ]
+  },
+  {
+   "rule": "formats",
+   "reason": {
+    "en": "Two fields that the observatory adds to the protected areas (Buffer, Src) are written like the publisher's fields in the same file, with a capital letter.",
+    "es": "Dos campos que el observatorio añade a las áreas protegidas (Buffer, Src) están escritos como los campos del publicador en el mismo archivo, con mayúscula inicial."
+   },
+   "items": [
+    "protected.geojson: Buffer",
+    "protected.geojson: Src"
+   ]
+  }
+ ]
+}
