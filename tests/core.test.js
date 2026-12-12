@@ -2797,14 +2797,14 @@ test('study areas: Area around a point opens from Tools > Map tools (decision 97
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'maptools.js'), 'utf8'), /ecBenchOpen\(view\)/, 'the entry opens the Study areas view');
   assert.match(eco, /v === 'table' \|\| v === 'study'/, 'a link in a pop-up still opens the Study areas view');
   const sa = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'studyareas.js'), 'utf8');
-  assert.match(sa, /addJs\('js\/core\/surfscale\.js\?v=4'\)/, 'the heat images load with the map\'s own reader, on request');
-  assert.match(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'app.js'), 'utf8'), /addJs\('js\/core\/surfscale\.js\?v=4'\)/, 'the same version as the map, so the file is not loaded twice');
+  assert.match(sa, /addJs\('js\/core\/surfscale\.js\?v=5'\)/, 'the heat images load with the map\'s own reader, on request');
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'app.js'), 'utf8'), /addJs\('js\/core\/surfscale\.js\?v=5'\)/, 'the same version as the map, so the file is not loaded twice');
 });
 
 test('study areas: the view loads on first use and every text has Spanish', () => {
   const eco = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'economy.js'), 'utf8'), index = fs.readFileSync(path.join(__dirname, '..', 'site', 'index.html'), 'utf8');
   assert.match(eco, /\['study', T\('Study areas'\)\]/);
-  assert.match(eco, /'js\/core\/study\.js\?v=8', 'js\/studyareas\.js\?v=18'/);
+  assert.match(eco, /'js\/core\/study\.js\?v=8', 'js\/studyareas\.js\?v=19'/);
   assert.ok(!/studyareas\.js|core\/study\.js/.test(index), 'not in the first load of the map');
   const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', 'studyareas.json'), 'utf8'));
   const sa = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'studyareas.js'), 'utf8'), block = sa.slice(sa.indexOf('const METHOD = {'), sa.indexOf('};', sa.indexOf('const METHOD = {')));

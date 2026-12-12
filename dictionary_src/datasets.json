@@ -4911,7 +4911,7 @@
    "tier": "medium",
    "published": "2026-11",
    "review": [],
-   "note": "The 60 m composite of heat.py drawn as an indexed PNG (64 color steps of a blue-gray-red scale around Puerto Rico's median; transparent where there is no value). About one cell per pixel, Web Mercator, under 4,096 pixels wide. Mona, Monito and Desecheo are left out. Its corners and scale are in heat_surface.json. The 2D map and the 3D view draw it when its switch is on. Built by heat.py with surface_image.py; docs/heat.md. Over 1 MB, so the medium tier."
+   "note": "The 60 m composite of heat.py drawn as an indexed PNG (127 color steps: a blue-gray-red scale around Puerto Rico's median, stored out to twice the distance the scale draws; transparent where there is no value). About one cell per pixel, Web Mercator, under 4,096 pixels wide. Mona, Monito and Desecheo are left out. Its corners and scale are in heat_surface.json. The 2D map and the 3D view draw it when its switch is on. Built by heat.py with surface_image.py; docs/heat.md. Over 1 MB, so the medium tier."
   },
   {
    "id": "heat_surface",
@@ -4994,7 +4994,7 @@
    "tier": "medium",
    "published": "2026-11",
    "review": [],
-   "note": "The night composite of ecostress.py (ECOSTRESS read at 70 m onto heat.py's 60 m grid) drawn as an indexed PNG (64 color steps of a blue-gray-red scale around Puerto Rico's night median; transparent where there is no value), like heat_surface.png. Its corners and scale are in night_heat_surface.json. The maps show it when the surface heat layer's legend is switched to Night. Built by ecostress.py with surface_image.py; docs/ecostress.md."
+   "note": "The night composite of ecostress.py (ECOSTRESS read at 70 m onto heat.py's 60 m grid) drawn as an indexed PNG (127 color steps: a blue-gray-red scale around Puerto Rico's night median, stored out to twice the distance the scale draws; transparent where there is no value), like heat_surface.png. Its corners and scale are in night_heat_surface.json. The maps show it when the surface heat layer's legend is switched to Night. Built by ecostress.py with surface_image.py; docs/ecostress.md."
   },
   {
    "id": "night_heat_surface",

@@ -7269,6 +7269,63 @@
   "section": "sources"
  },
  {
+  "id": "data-governance",
+  "term": "Data governance",
+  "term_es": "Gobernanza de datos",
+  "expansion": "",
+  "plain": "The set of decision rights and processes by which an organization manages its data: who may decide what about the data, under which rules, and how it is checked that the rules are followed. In the observatory it has seven parts: a policy, roles, standards, procedures, registers, checks and a regular review.",
+  "plain_es": "Conjunto de derechos de decisión y procesos con los que una organización maneja sus datos: quién puede decidir qué sobre los datos, bajo qué reglas y cómo se verifica que las reglas se cumplan. En el observatorio tiene siete partes: una política, roles, estándares, procedimientos, registros, verificaciones y una revisión periódica.",
+  "source": {
+   "name": "NIST Computer Security Resource Center, Glossary: data governance (from CNSSI 4009-2022)",
+   "url": "https://csrc.nist.gov/glossary/term/data_governance",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "data governance"
+   ],
+   "es": [
+    "gobernanza de datos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "data.registry",
+   "data.compliance_review"
+  ]
+ },
+ {
+  "id": "data-steward",
+  "term": "Data steward",
+  "term_es": "Administrador de datos",
+  "expansion": "",
+  "plain": "The person or group that answers for a set of data through its life: keeps its definitions and quality rules, sees that legal and policy requirements are met, and resolves quality problems. In the observatory's draft policy, the data steward approves new sources and standards, keeps the registers and signs the corrections.",
+  "plain_es": "Persona o grupo que responde por un conjunto de datos a lo largo de su vida: mantiene sus definiciones y reglas de calidad, vela por que se cumplan los requisitos legales y de política, y resuelve los problemas de calidad. En el borrador de política del observatorio, el administrador de datos (data steward) aprueba las fuentes y los estándares nuevos, mantiene los registros y firma las correcciones.",
+  "source": {
+   "name": "NIST Computer Security Resource Center, Glossary: data steward (from CNSSI 4009-2022)",
+   "url": "https://csrc.nist.gov/glossary/term/data_steward",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "data steward",
+    "data stewards"
+   ],
+   "es": [
+    "administrador de datos",
+    "administradores de datos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "data.registry"
+  ]
+ },
+ {
   "id": "public-domain",
   "term": "Public domain",
   "term_es": "Dominio público",

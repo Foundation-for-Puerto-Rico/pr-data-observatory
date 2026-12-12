@@ -23,6 +23,7 @@ from datetime import date
 from pathlib import Path
 
 import contract
+import governance
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "dictionary_src"
@@ -661,7 +662,9 @@ def build(write=True):
     write_page_files(out)
     write_glossary_files(glossary)
     # a small file for pages that only need the size of the dictionary (the About tab)
-    summary = {"built": out["built"], "entries": len(out_entries), "data_sources": sum(1 for x in sources.values() if x.get("kind") == "data"), "glossary_terms": len(glossary)}
+    # ... and the state of the registers, for the Data governance page (governance.py; docs/governance.md)
+    summary = {"built": out["built"], "entries": len(out_entries), "data_sources": sum(1 for x in sources.values() if x.get("kind") == "data"), "glossary_terms": len(glossary),
+               "governance": governance.summary()}
     (DATA / "dictionary_summary.json").write_text(json.dumps(summary), encoding="utf-8")
     return merged, problems, miss
 

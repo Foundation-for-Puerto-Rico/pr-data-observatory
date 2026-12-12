@@ -436,7 +436,7 @@ const surfOpen = (t) => surfs[t] || (surfs[t] = (async () => { const m = await l
 const surfCorners = (m) => { const [w, s, e, n] = m.bounds; return [[w, n], [e, n], [e, s], [w, s]]; };
 async function addSurfHeat() {
   if (map.getSource('surfheat')) return;
-  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=4');
+  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=5');
   const o = await surfOpen(surfTime);
   map.addSource('surfheat', { type: 'image', url: 'data/' + o.meta.image, coordinates: surfCorners(o.meta) });
   map.addLayer({ id: 'surfheat-img', type: 'raster', source: 'surfheat', paint: { 'raster-opacity': .8, 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, map.getLayer('buildings-3d') ? 'buildings-3d' : areaBefore('landuse-fill'));
