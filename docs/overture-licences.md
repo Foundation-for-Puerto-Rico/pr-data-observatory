@@ -2,7 +2,7 @@
 
 The tourism places of the site come from the Places theme of the Overture Maps Foundation. This page says which licences apply, what each one asks,
 where the site meets each condition, and what the refresh checks. Code: `places_refresh.py`. Texts and notices: `site/licenses/`. Tests:
-`tests/test_places_refresh.py`.
+`tests/test_places_refresh.py`. The policy this rule belongs to is `docs/governance.md` (principle 1).
 
 The rule of the project: read the terms of a source before using it. If the terms do not allow the use, the data are not used. If they allow it with
 conditions, the site meets them and gives its readers what they need to meet them too.
