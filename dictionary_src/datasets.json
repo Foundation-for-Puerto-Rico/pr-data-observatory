@@ -1823,6 +1823,33 @@
    "review": []
   },
   {
+   "id": "licences",
+   "file": "licences.json",
+   "title": {
+    "en": "Licenses and reuse of the sources with conditions",
+    "es": "Licencias y reutilización de las fuentes con condiciones"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
    "id": "data_facts",
    "file": "data_facts.json",
    "title": {
@@ -6725,7 +6752,24 @@
    "tier": "small",
    "published": "2026-11",
    "note": "The data of the Knowledge Area page inflation.html, which loads it (inflation.py; HANDOFF decision 95, docs/inflation-plan-2026-11.md). Puerto Rico's consumer price index (DTRH, all items and 8 major groups, base December 2006 = 100) and the US CPI-U and CPI-W (BLS): 12-month rates by month from January 2000 (monthly), calendar-year averages (annual), the 8 groups with their basket weights (groups), the projection to December five years after the latest month with 80% and 95% bands (projection: the Cleveland Fed's expected US inflation as the central path; the bands are the method's own root mean square errors in a backtest), the backtest of five methods over 44 origins (backtest), the ARDL estimates (ardl), purchasing power (power), median household income from the ACS 1-year in current and constant dollars (income), and Social Security's cost-of-living adjustments computed from the CPI-W (cola). Index values, rates and medians only.",
-   "review": []
+   "review": [
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "monthly",
+      "annual",
+      "groups",
+      "projection",
+      "sources"
+     ],
+     "summary": {
+      "en": "DTRH's site asks for authorization for this use; the Cleveland Fed's figures are share-alike (CC BY-SA 4.0)",
+      "es": "el sitio del DTRH pide autorización para este uso; las cifras del Banco de Cleveland son de compartir igual (CC BY-SA 4.0)"
+     },
+     "note": "Terms read again on 2026-12-11 (docs/governance.md, rule 4.1). (1) DTRH: the index from January 2007 and its 8 groups are read from DTRH's labor market site, whose terms of use allow internal, non-commercial use and say that other uses need the copyright holder's authorization; no authorization is on record. The copy on indicadores.pr is under Creative Commons Attribution, but it ends in April 2026 and has no groups. FPR to decide: a basis in law for the use, the indicadores.pr copy only, or withdrawal. (2) Cleveland Fed: the indicator's page licenses the work under CC BY-SA 4.0; the file holds its expected inflation (projection.expected) and a projection built from it, and does not say that they are shared under that license. (3) The file's own list of sources still names the license of the Cleveland Fed and of the Philadelphia Fed as 'Free to use with citation' and DTRH's as 'Government of Puerto Rico public information'; inflation.py and a rebuild correct it once (1) and (2) are decided."
+    }
+   ]
   },
   {
    "id": "health_conditions",

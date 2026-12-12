@@ -65,6 +65,12 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - Data that a source licenses and does not open carry a license review that says what permission is needed. They stay flagged until the
   review is cleared.
 - A new source is added only after its terms are read (`docs/adding-data.md`, section 3).
+- A source that is open with conditions has a record in the register of licenses (`dictionary_src/licences.json`): what its license or terms
+  ask, where the Observatory meets it and what a person who reuses its data must do, in English and Spanish, with the date the text was
+  read. Only what was read on the publisher's own page goes in the register. The build fails without the record.
+- The official text of a license is kept in `site/licenses/` when its publisher offers a plain text and says how the text may be copied
+  (the Creative Commons 4.0 licenses, besides the texts of `docs/overture-licences.md`). For the others the register gives the address of
+  the official text: those licenses accept a link in place of a copy.
 
 ### 4.2 Privacy
 
@@ -119,6 +125,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Register | File | What it holds |
 |---|---|---|
 | Sources | `dictionary_src/sources.json` | Every source with its license, class, credit, terms note and last check |
+| Licenses and reuse | `dictionary_src/licences.json` | For every source that is open with conditions: what its license asks, where the Observatory meets it and what a re-user must do |
 | Data contract | `dictionary_src/datasets.json` | Every published file with its sources, class, reviews and flags |
 | Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
 | Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
@@ -147,7 +154,7 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | FPR has not adopted the policy, and the roles are not assigned in writing. | 1 and 6 |
 | Only the download of tourism places is confirmed to carry the license and credit of its sources. The other downloads have not been checked one by one. | 2 |
 | FPR has not stated a license for its own figures and text. The source register says "FPR work; no license stated". The code is under the MIT License (`LICENSE`), which does not cover the data. | 2 |
-| No rule says how often a source's terms are read again. For 65 of the 154 data sources the last check recorded that the link works, and no more. | 3 |
+| No rule says how often a source's terms are read again. For 61 of the 154 data sources the last check recorded that the link works, and no more. | 3 |
 | 25 data sources state no license. FPR has not yet taken a position on them. | 4 |
 | The data dictionary states the standards for readers (group "Data standards", decision 135, step 1). Most are still text, not fields a program checks, and the catalog is not in a format other catalogs read. | 5 (decision 135) |
 | A second person's approval is optional, also for changes to sources and licenses. | 6 |
@@ -169,10 +176,13 @@ The counts are those of `python governance.py` on 2026-12-11.
   it is stale. It holds no date of its own: the page works out "checked in the last 12 months" from the months of the checks.
 - **The data checks** (rules, flags, facts, the month's spot check and the corrections) are read from `site/data/data_checks.json` after the
   page is drawn.
-- `site/js/governance_page.js` draws both. Without it the page still shows the policy.
+- **Licenses and reuse** comes from `governance.py` too. `licences()` builds `site/data/licences.json` from the register of licenses and the
+  credit lines of the source register, `dictionary.py` writes it, and the page reads it after the figures are drawn. `licence_problems()` is
+  the check that `contract.py` runs; `python governance.py --licences` prints what the register lacks.
+- `site/js/governance_page.js` draws the three. Without it the page still shows the policy.
 - **Links to the page:** the About page (section "Data governance") and the Data management page.
 - **Tests:** `tests/test_governance.py` (the summary agrees with the registers, the page and this guide carry the same version, the page names
-  no person) and `tests/governance.test.js` (the page's script).
+  no person, the register of licenses lacks nothing and the license texts are the official ones) and `tests/governance.test.js` (the page's script).
 
 To adopt the policy: set `POLICY` in `governance.py` to the new version, status `adopted` and date, change the status line of this guide and of
 the page, remove the draft marker and the `noindex` line of the page, and run `python dictionary.py` and `python i18n.py`.

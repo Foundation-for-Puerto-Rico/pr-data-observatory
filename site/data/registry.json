@@ -1,7 +1,7 @@
 {
- "built": "2026-12-11",
+ "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164159864,
+ "total_bytes": 164198643,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,8 +11,8 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 238,
-  "bytes": 164159864,
+  "files": 239,
+  "bytes": 164198643,
   "records": 9058359,
   "fields": 2992,
   "values": 13563844,
@@ -21,7 +21,7 @@
   "counted_files": 197,
   "documenting_items": 962,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-11"
+  "last_updated": "2026-12-12"
  },
  "history": [
   {
@@ -514,6 +514,15 @@
    "date": "2026-12-11",
    "files": 238,
    "bytes": 164159864,
+   "records": 9058359,
+   "fields": 2992,
+   "values": 13563844,
+   "items": 1291
+  },
+  {
+   "date": "2026-12-12",
+   "files": 239,
+   "bytes": 164198643,
    "records": 9058359,
    "fields": 2992,
    "values": 13563844,
@@ -1516,8 +1525,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35359,
-   "gzip_bytes": 10557,
+   "bytes": 35400,
+   "gzip_bytes": 10570,
    "loaded_by": [
     {
      "route": "map",
@@ -1551,8 +1560,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-11",
-   "versions": 426,
+   "last_updated": "2026-12-12",
+   "versions": 427,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2570,8 +2579,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6298746,
-   "gzip_bytes": 1370991,
+   "bytes": 6299122,
+   "gzip_bytes": 1371263,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2581,7 +2590,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "items": 1291,
    "kind": "documentation",
    "records": null,
@@ -2589,8 +2598,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-11",
-   "versions": 310,
+   "last_updated": "2026-12-12",
+   "versions": 311,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3238,8 +3247,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2181248,
-   "gzip_bytes": 491189,
+   "bytes": 2181606,
+   "gzip_bytes": 491432,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3254,7 +3263,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "items": 1291,
    "kind": "documentation",
    "records": null,
@@ -3262,8 +3271,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-11",
-   "versions": 236,
+   "last_updated": "2026-12-12",
+   "versions": 237,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3289,7 +3298,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3308,7 +3317,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 830,
-   "gzip_bytes": 396,
+   "gzip_bytes": 400,
    "loaded_by": [
     {
      "route": "governance",
@@ -3323,15 +3332,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-11",
-   "versions": 166,
+   "last_updated": "2026-12-12",
+   "versions": 167,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3342,7 +3351,7 @@
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
    "bytes": 1458525,
-   "gzip_bytes": 385082,
+   "gzip_bytes": 385080,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3357,7 +3366,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-11",
+   "built": "2026-12-12",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -5774,8 +5783,17 @@
    "versions": 1,
    "documented_by": 1,
    "review": {
-    "status": "none",
-    "flags": []
+    "status": "open",
+    "flags": [],
+    "open": [
+     {
+      "type": "licence",
+      "summary": {
+       "en": "DTRH's site asks for authorization for this use; the Cleveland Fed's figures are share-alike (CC BY-SA 4.0)",
+       "es": "el sitio del DTRH pide autorización para este uso; las cifras del Banco de Cleveland son de compartir igual (CC BY-SA 4.0)"
+      }
+     }
+    ]
    }
   },
   {
@@ -6233,6 +6251,39 @@
    },
    "map": {
     "l": "libraries"
+   }
+  },
+  {
+   "file": "licences.json",
+   "title": "Licenses and reuse of the sources with conditions",
+   "bytes": 38004,
+   "gzip_bytes": 10948,
+   "loaded_by": [
+    {
+     "route": "governance",
+     "when": "later"
+    }
+   ],
+   "title_es": "Licencias y reutilización de las fuentes con condiciones",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-12-12",
+   "last_updated": "2026-12-12",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {
