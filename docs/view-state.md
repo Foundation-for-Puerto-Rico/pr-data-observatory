@@ -19,6 +19,7 @@ Before this change, the 2D→3D link carried only the camera's center and zoom (
 | The datasets side by side (decision 132, step 4) | yes | none | `sv=1` | 2D only; kept by 3D; taken out when it closes |
 | Their conditions (step 5) | yes | none | `sw=` (one code per map: `hi`, `lo`, `gt`, `lt`, `rg`, `rl`, `-`) | 2D only; kept by 3D; written while side by side is open |
 | The two-dataset groups within the region (decision 133, step 3a) | yes | none | `gw=1` (the region is `rg=`) | 2D only; kept by 3D; taken out when the groups go back to all of Puerto Rico |
+| The map by region or district (decision 133, step 3b; `docs/map-by.md`) | yes | municipios | `mb=tourism`, `mb=senate` or `mb=house` | 2D only; kept by 3D; taken out when the map goes back to municipios |
 | Places view | pins or hexagons | none (points or heat map, not in the address) | `pv=` | 2D only; kept by 3D |
 | Route plan | yes | yes | `r=` | both ways (unchanged) |
 | Sea level rise | feet, 1 to 10 | NOAA year and scenario | `slr=` | 2D only; kept by 3D. The 3D view's year and scenario are not in the address: they do not convert to one height |

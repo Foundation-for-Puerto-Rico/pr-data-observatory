@@ -571,7 +571,7 @@ test('engine: every value of every dataset under every normalization, year and p
 // the stacks of layers, as api.show builds them
 const stripRel = (h) => h.replace(/<div class="el-hist"[^>]*>.*?<\/div>/g, '').replace(/box-sizing:border-box;opacity:1;background:none;border:2px solid (#[0-9A-Fa-f]+);box-shadow:0 0 0 1\.5px #fff/g, 'background:$1').replace(/<div class="row rel">.*?<\/div>/g, '').replace(/<div class="el-note">.*?<\/div>/g, '').replace(/<div class="el-note el-period"[^>]*>.*?<\/div>/g, '');   // the lines reliability.js adds under a layer, and the note on layers of different periods (added 2026-11-10)
 const noWindow = (h) => h.replace(/\b(\d{4})–(\d{4})\b/g, (m, a, b) => +b - +a === 4 ? b : m);   // a survey year is now written as its window
-const noManual = (h) => noWindow(h).replace(/ Teal Purple Sunset: yellow to purple Pink to turquoise Yellow to blue/g, '').replace(/ My own limits/g, '').replace(/ Per 1,000 housing units/g, '').replace(/ close Shaded Symbol /g, ' close ');   // the two options the menus gained and the card's Shaded / Symbol switches (the golden is the text of the card)
+const noManual = (h) => noWindow(h).replace(/ Teal Purple Sunset: yellow to purple Pink to turquoise Yellow to blue/g, '').replace(/ My own limits/g, '').replace(/ Per 1,000 housing units/g, '').replace(/ close Shaded Symbol /g, ' close ').replace(/ Area {selected} Municipalities Tourism regions \(7\) Senatorial districts \(8\) Representative districts \(40\)/g, '');   // the Area menu every shaded card has since decision 133, step 3b; the two options the menus gained and the card's Shaded / Symbol switches (the golden is the text of the card)
 function stack(cfg) {
   E.year = cfg.year; E.base = cfg.base; E.cache = {};
   const layers = []; let seq = 0;
@@ -623,7 +623,9 @@ test('engine: a layer stack survives the trip through a link', () => {
   assert.strictEqual(E.encode(b), 'poverty_pct.b.value.blue.q.1.1.0.85.0');
   assert.strictEqual(E.restore('poverty_pct.f.value.blue.q.1.1.0.85.0')[0].level, undefined);
   const card = (L) => panel.layerCard(E, L, 0, 1, {});
-  assert.ok(!card(b[0]).includes('data-f="level"'), 'no Area choice unless economy.js says the dataset has barrios');
+  assert.ok(card(b[0]).includes('data-f="level"') && !card(b[0]).includes('value="barrio"'), 'a shaded card always has its Area menu (the larger areas of decision 133, step 3b); the barrios only when economy.js says the dataset has them');
+  assert.ok(panel.layerCard(E, b[0], 0, 1, {}, undefined, false, { mapBy: 'house' }).includes('<option value="house" selected>'), 'the map shaded by representative district shows it in the Area menu');
+  assert.ok(!card({ ...b[0], mode: 'symbol' }).includes('data-f="level"'), 'a layer of circles has no Area menu: circles stay at the municipios');
   assert.ok(card({ ...b[0], levels: ['barrio'] }).includes('<option value="barrio" selected>'), 'the Area choice shows the barrio level when it is on');
   // the card's Shaded and Symbol switches: what `on` says (the dataset list's checkboxes), the layer's own mode without it; with four shaded layers the Shaded tooltip
   // says why not a fifth (decision 132, step 4: a third and a fourth are shaded and shown side by side)
