@@ -1,0 +1,382 @@
+{
+ "_about": "What the license or terms of each source with conditions ask, where the Observatory meets them and what a person who copies or shares the figures must do (docs/governance.md, rule 4.1; data governance plan, step 2). `licences`: one record for each license or set of terms: its name (`name_es` when the name is a description and not a license's own name), the address of its official text (`url`), the copy kept in site/licenses/ when there is one (`text`), the date the text was last read (`read`), what it asks (`asks`) and what to do when reusing the data (`reuse`). `sources`: one record for each source of sources.json whose licence_class is open-with-conditions: its license (`licence`), where the Observatory meets it (`met`), what its publisher asks beyond the license (`also`, optional) and what is not settled or not yet in place (`open`, optional). governance.py builds site/data/licences.json from this file and sources.json, and contract.py fails when a source with conditions has no complete record. Write only what was read on the publisher's own page: never a condition from memory.",
+ "licences": {
+  "overture-places": {
+   "name": "Overture Places: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0, by contributor",
+   "name_es": "Overture Places: CDLA-Permissive-2.0, Apache 2.0 o CC0 1.0, según quién aportó el registro",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "text": "OVERTURE-PLACES-NOTICE.txt",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The license depends on who contributed each record. CDLA-Permissive-2.0 (Meta, Microsoft and others): whoever shares the data makes the text of the license available with them; it sets no conditions on the results of an analysis, such as counts. Apache 2.0 (Foursquare): keep the credit to Foursquare with its notice, give a copy of the license and mark any change. CC0 1.0 (AllThePlaces): no conditions.",
+    "es": "La licencia depende de quién aportó cada registro. CDLA-Permissive-2.0 (Meta, Microsoft y otros): quien comparte los datos pone el texto de la licencia a disposición junto con ellos; no pone condiciones a los resultados de un análisis, como los conteos. Apache 2.0 (Foursquare): mantener el crédito a Foursquare con su aviso, entregar una copia de la licencia y marcar todo cambio. CC0 1.0 (AllThePlaces): sin condiciones."
+   },
+   "reuse": {
+    "en": "To copy or share the list of places, give the credit line, pass on the license texts and Foursquare's notice, and say what you changed.",
+    "es": "Para copiar o compartir la lista de lugares, dé el crédito, entregue los textos de las licencias y el aviso de Foursquare, e indique qué cambió."
+   }
+  },
+  "odbl-1.0": {
+   "name": "Open Database License (ODbL) 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Credit the source and say that the data are under the ODbL. A database built from the data may be shared only under the ODbL or a license it names as compatible, with a copy of the license or a link to it, and with the notices kept. Whoever publishes such a database, or a map, chart or table made from it, also offers the database or the changes made to it in a form a program can read. A map, chart or table says where its data come from and that they are under the ODbL. No terms or technical locks may limit these rights.",
+    "es": "Dar crédito a la fuente e indicar que los datos están bajo la ODbL. Una base de datos construida con los datos solo puede compartirse bajo la ODbL o una licencia que esta nombre como compatible, con una copia de la licencia o un enlace a ella, y con los avisos intactos. Quien publica una base de datos así, o un mapa, una gráfica o una tabla hechos con ella, ofrece también la base de datos o los cambios que le hizo en un formato que un programa pueda leer. Un mapa, una gráfica o una tabla indica de dónde vienen sus datos y que están bajo la ODbL. Ningún término ni candado técnico puede limitar estos derechos."
+   },
+   "reuse": {
+    "en": "To copy or share these files, keep the credit line, say that the data are under the ODbL and link to the license. To publish a database changed or built from them, share it under the ODbL and offer it, or your changes, in a form a program can read. A map or a chart needs the credit line and the mention of the ODbL.",
+    "es": "Para copiar o compartir estos archivos, mantenga el crédito, indique que los datos están bajo la ODbL y enlace la licencia. Para publicar una base de datos cambiada o construida a partir de ellos, compártala bajo la ODbL y ofrézcala, o sus cambios, en un formato que un programa pueda leer. Un mapa o una gráfica necesita el crédito y la mención de la ODbL."
+   }
+  },
+  "odc-by-1.0": {
+   "name": "Open Data Commons Attribution License (ODC-By) 1.0",
+   "url": "https://opendatacommons.org/licenses/by/1-0/",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Credit the source and say that the data are under the ODC Attribution License, with a copy of the license or a link to it, and keep the notices. A chart or a table made from the data says where they come from and that they are under this license. The license does not ask to share under the same license. The Urban Institute, which publishes these datasets, asks to cite both its portal and the dataset, with the portal's version and the date of access.",
+    "es": "Dar crédito a la fuente e indicar que los datos están bajo la licencia ODC Attribution, con una copia de la licencia o un enlace a ella, y mantener los avisos. Una gráfica o una tabla hecha con los datos indica de dónde vienen y que están bajo esta licencia. La licencia no pide compartir bajo la misma licencia. El Urban Institute, que publica estos conjuntos de datos, pide citar tanto su portal como el conjunto de datos, con la versión del portal y la fecha de acceso."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, credit the Urban Institute's Education Data Portal and the federal dataset, as the credit line does, say that the data are under the ODC Attribution License and link to it.",
+    "es": "Para copiar o compartir estas cifras, dé crédito al Education Data Portal del Urban Institute y al conjunto de datos federal, como lo hace el crédito, indique que los datos están bajo la licencia ODC Attribution y enlácela."
+   }
+  },
+  "cc-by-4.0": {
+   "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+   "text": "CC-BY-4.0.txt",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Credit the creator, keep the copyright and license notices, link to the source where practical, say whether the material was changed, and say that it is under this license, with its text or a link to it. The use must not suggest that the licensor endorses it. No added terms may limit what the license allows.",
+    "es": "Dar crédito al creador, mantener los avisos de derechos de autor y de licencia, enlazar la fuente cuando sea práctico, indicar si el material se cambió e indicar que está bajo esta licencia, con su texto o un enlace a él. El uso no debe sugerir que el licenciante lo respalda. Ningún término agregado puede limitar lo que la licencia permite."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, give the credit line, say what was changed, name the license and link to it.",
+    "es": "Para copiar o compartir estas cifras, dé el crédito, indique qué se cambió, nombre la licencia y enlácela."
+   }
+  },
+  "cc-by-unversioned": {
+   "name": "Creative Commons Attribution, no version stated (open data portals of Puerto Rico)",
+   "name_es": "Creative Commons Attribution, sin versión indicada (portales de datos abiertos de Puerto Rico)",
+   "url": "http://www.opendefinition.org/licenses/cc-by",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The dataset's page names the license as Creative Commons Attribution, with no version. Its link leads to a page of the Open Definition that points to version 4.0. Every version asks for credit to the source.",
+    "es": "La página del conjunto de datos nombra la licencia como Creative Commons Attribution, sin versión. Su enlace lleva a una página de Open Definition que apunta a la versión 4.0. Todas las versiones piden dar crédito a la fuente."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, give the credit line, say what was changed, name the license and link to it, as version 4.0 asks.",
+    "es": "Para copiar o compartir estas cifras, dé el crédito, indique qué se cambió, nombre la licencia y enlácela, como pide la versión 4.0."
+   }
+  },
+  "cc-by-sa-4.0": {
+   "name": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+   "text": "CC-BY-SA-4.0.txt",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Credit the creator, keep the notices, link to the source where practical, say whether the material was changed, and say that it is under this license, with its text or a link to it. Material adapted from the original may be shared only under this license or one that Creative Commons lists as compatible. The use must not suggest that the licensor endorses it.",
+    "es": "Dar crédito al creador, mantener los avisos, enlazar la fuente cuando sea práctico, indicar si el material se cambió e indicar que está bajo esta licencia, con su texto o un enlace a él. El material adaptado del original solo puede compartirse bajo esta licencia o una que Creative Commons liste como compatible. El uso no debe sugerir que el licenciante lo respalda."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, give the credit line, say what was changed, name the license and link to it. To share something adapted from them, put it under CC BY-SA 4.0.",
+    "es": "Para copiar o compartir estas cifras, dé el crédito, indique qué se cambió, nombre la licencia y enlácela. Para compartir algo adaptado de ellas, póngalo bajo CC BY-SA 4.0."
+   }
+  },
+  "cc-by-3.0-igo": {
+   "name": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+   "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Keep the copyright notices, credit the organization as it asks, give the title of the work and, where practical, its link, and include a copy of the license or a link to it. An adaptation says how the original was used. The use must not suggest that the organization endorses or sponsors it.",
+    "es": "Mantener los avisos de derechos de autor, dar crédito a la organización como esta lo pide, dar el título de la obra y, cuando sea práctico, su enlace, e incluir una copia de la licencia o un enlace a ella. Una adaptación indica cómo se usó el original. El uso no debe sugerir que la organización lo respalda o lo patrocina."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, cite the United Nations as the credit line does, name the license and link to it, and say that the figures are an estimate built with the UN's tables.",
+    "es": "Para copiar o compartir estas cifras, cite a las Naciones Unidas como lo hace el crédito, nombre la licencia y enlácela, e indique que las cifras son un estimado construido con las tablas de la ONU."
+   }
+  },
+  "cc-by-nc-nd-3.0-igo": {
+   "name": "Creative Commons Attribution-NonCommercial-NoDerivs 3.0 IGO (CC BY-NC-ND 3.0 IGO)",
+   "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/igo/legalcode",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Credit the authors, keep the notices and include a copy of the license or a link to it. The work may be copied and shared as it is, not adapted. No use mainly intended for commercial advantage or payment. The report says that the third-party data in it are outside the license.",
+    "es": "Dar crédito a los autores, mantener los avisos e incluir una copia de la licencia o un enlace a ella. La obra puede copiarse y compartirse tal como está, no adaptarse. Ningún uso dirigido principalmente a una ventaja comercial o a un pago. El informe indica que los datos de terceros que contiene quedan fuera de la licencia."
+   },
+   "reuse": {
+    "en": "The 2020 report may be copied and shared whole, with credit, for non-commercial use. It may not be adapted without WIPO's permission.",
+    "es": "El informe de 2020 puede copiarse y compartirse completo, con crédito, para uso no comercial. No puede adaptarse sin permiso de la OMPI."
+   }
+  },
+  "ati-terms": {
+   "name": "ATI open data: terms and guidelines for the use of data",
+   "name_es": "Datos abiertos de ATI: términos y directrices para el uso de datos",
+   "url": "https://www.ati.pr.gov/relaciones-comunidad?tab=DatosAbiertos",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The data come as they are, with no guarantee that they are exact, available or up to date. The agencies keep their rights over the data, and their use must follow the laws that apply. Agency logos may not be used without permission. An application built on the data makes clear that it is not affiliated with or sponsored by ATI, unless there is an explicit agreement.",
+    "es": "Los datos se ofrecen tal como están, sin garantía de que sean exactos, estén disponibles o estén al día. Las agencias conservan sus derechos sobre los datos, y su uso debe respetar las leyes aplicables. Los logotipos de las agencias no pueden usarse sin autorización. Una aplicación construida con los datos deja claro que no está afiliada ni patrocinada por ATI, a menos que exista un acuerdo explícito."
+   },
+   "reuse": {
+    "en": "To build on these files, use no agency logo and say that your work is not affiliated with or sponsored by ATI. Compare a timetable with ATI's own before relying on it.",
+    "es": "Para construir sobre estos archivos, no use logotipos de las agencias e indique que su trabajo no está afiliado ni patrocinado por ATI. Compare un itinerario con el de ATI antes de depender de él."
+   }
+  },
+  "ocpr-notice": {
+   "name": "Oficina del Contralor de Puerto Rico: legal notice",
+   "name_es": "Oficina del Contralor de Puerto Rico: aviso legal",
+   "url": "https://www.ocpr.pr.gov/aviso-legal",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The notice says the public information on the Office's pages may be freely shared, printed or photocopied, and asks users to say that it comes from the Oficina del Contralor de Puerto Rico. It forbids showing the Office's pages inside a frame that makes them look like part of another site.",
+    "es": "El aviso dice que la información pública de las páginas de la Oficina puede divulgarse, imprimirse o fotocopiarse libremente, y pide indicar que proviene de la Oficina del Contralor de Puerto Rico. Prohíbe presentar las páginas de la Oficina dentro de un marco que las haga parecer parte de otro sitio."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, say that they come from the Oficina del Contralor de Puerto Rico.",
+    "es": "Para copiar o compartir estas cifras, indique que provienen de la Oficina del Contralor de Puerto Rico."
+   }
+  },
+  "imf-terms": {
+   "name": "International Monetary Fund: copyright and usage terms",
+   "name_es": "Fondo Monetario Internacional: términos de derechos de autor y de uso",
+   "url": "https://www.imf.org/en/About/copyright-and-terms",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The terms allow anyone to copy, publish and build on IMF data with this credit: Source: International Monetary Fund, the name of the database and a link to it. A material change to the data must be stated. Commercial reuse needs the IMF's permission, and so does bulk download by a program. The use must not suggest that the IMF endorses it. Whoever passes the data on makes a reasonable effort to tell its users about these terms.",
+    "es": "Los términos permiten copiar, publicar y construir sobre los datos del FMI con este crédito: Fuente: Fondo Monetario Internacional, el nombre de la base de datos y un enlace a ella. Todo cambio material a los datos debe indicarse. El uso comercial requiere permiso del FMI, igual que la descarga masiva por un programa. El uso no debe sugerir que el FMI lo respalda. Quien pasa los datos a otros hace un esfuerzo razonable por informar estos términos a sus usuarios."
+   },
+   "reuse": {
+    "en": "To copy or share these figures, credit the IMF as the credit line does, with the link, and say whether the figures were changed. Commercial reuse needs the IMF's permission.",
+    "es": "Para copiar o compartir estas cifras, dé crédito al FMI como lo hace el crédito, con el enlace, e indique si las cifras se cambiaron. El uso comercial requiere permiso del FMI."
+   }
+  },
+  "nci-data-use": {
+   "name": "State Cancer Profiles: data use restrictions",
+   "name_es": "State Cancer Profiles: restricciones de uso de los datos",
+   "url": "https://statecancerprofiles.cancer.gov/help/data-use.html",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "Use the data only for statistical reporting and analysis. Make no attempt to learn the identity of any person or establishment in the data. If an identity is found by accident, make no use of it and tell the agency that provided the data.",
+    "es": "Usar los datos solo para informes y análisis estadísticos. No intentar conocer la identidad de ninguna persona o establecimiento incluido en los datos. Si se descubre una identidad por accidente, no usarla y avisar a la agencia que proveyó los datos."
+   },
+   "reuse": {
+    "en": "The same restrictions apply to whoever uses these figures: statistical use only, and no attempt to identify anyone.",
+    "es": "Las mismas restricciones aplican a quien use estas cifras: solo uso estadístico y ningún intento de identificar a alguien."
+   }
+  },
+  "frbp-terms": {
+   "name": "Federal Reserve Bank of Philadelphia: online terms of use (no license stated)",
+   "name_es": "Banco de la Reserva Federal de Filadelfia: términos de uso en línea (sin licencia indicada)",
+   "url": "https://www.philadelphiafed.org/about-us/privacy-notice",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The survey's pages state no license. The Bank's online terms say the content of its site may be used for informational, educational and research purposes only, that copyrighted material needs its owner's permission, and that the Bank's name may not be used in advertising or as an endorsement.",
+    "es": "Las páginas de la encuesta no indican una licencia. Los términos en línea del Banco dicen que el contenido de su sitio puede usarse solo con fines informativos, educativos y de investigación, que el material con derechos de autor requiere permiso de su dueño y que el nombre del Banco no puede usarse en publicidad ni como respaldo."
+   },
+   "reuse": {
+    "en": "Use the figures for information, education or research, credit the Bank, and do not use its name to promote anything.",
+    "es": "Use las cifras con fines informativos, educativos o de investigación, dé crédito al Banco y no use su nombre para promover algo."
+   }
+  },
+  "dtrh-terms": {
+   "name": "DTRH consumer price index: terms of use of DTRH's site, and Creative Commons Attribution for the copy on indicadores.pr",
+   "name_es": "Índice de precios al consumidor del DTRH: términos de uso del sitio del DTRH, y Creative Commons Attribution para la copia en indicadores.pr",
+   "url": "https://www.mercadolaboral.pr.gov/LMI_Footer/Termino.aspx",
+   "read": "2026-12-11",
+   "asks": {
+    "en": "The index is published in two places. The copy on indicadores.pr is under Creative Commons Attribution, with no version stated: credit the source. The terms of use of DTRH's labor market site say that the product is under copyright, that an organization or a person may use it internally for non-commercial purposes, and that other uses need the copyright holder's authorization.",
+    "es": "El índice se publica en dos lugares. La copia en indicadores.pr está bajo Creative Commons Attribution, sin versión indicada: dar crédito a la fuente. Los términos de uso del sitio de mercado laboral del DTRH dicen que el producto tiene derechos de autor, que una organización o una persona puede usarlo internamente con fines no comerciales y que otros usos requieren la autorización del tenedor de los derechos de autor."
+   },
+   "reuse": {
+    "en": "Credit DTRH as the credit line does. The terms of use of DTRH's site also apply to whoever reuses the figures that come from it.",
+    "es": "Dé crédito al DTRH como lo hace el crédito. Los términos de uso del sitio del DTRH también aplican a quien reutilice las cifras que vienen de él."
+   }
+  }
+ },
+ "sources": {
+  "overture": {
+   "licence": "overture-places",
+   "met": {
+    "en": "The download of the list carries the credit, the release and a link to the license texts. The licenses folder holds the three license texts, Foursquare's notice and FPR's notice of changes. A refresh stops when a record carries another license. Telephone numbers, e-mail addresses and social media links are not published.",
+    "es": "La descarga de la lista lleva el crédito, la versión y un enlace a los textos de las licencias. La carpeta de licencias contiene los tres textos de licencia, el aviso de Foursquare y el aviso de cambios de FPR. Una actualización se detiene cuando un registro trae otra licencia. No se publican números de teléfono, direcciones de correo electrónico ni enlaces a redes sociales."
+   }
+  },
+  "overture_buildings": {
+   "licence": "odbl-1.0",
+   "met": {
+    "en": "The files hold counts and shares by area, and nothing per building. They are offered under the ODbL. The credit line names OpenStreetMap's contributors, Overture Maps Foundation, the release, Google Open Buildings and Microsoft ML Buildings.",
+    "es": "Los archivos contienen conteos y proporciones por área, y nada por edificio. Se ofrecen bajo la ODbL. El crédito nombra a los colaboradores de OpenStreetMap, a Overture Maps Foundation, la versión, Google Open Buildings y Microsoft ML Buildings."
+   }
+  },
+  "osm": {
+   "licence": "odbl-1.0",
+   "met": {
+    "en": "The base map's credit names OpenStreetMap's contributors and the ODbL, with a link to OpenStreetMap's copyright page. The files built from OpenStreetMap are offered under the ODbL: the OpenStreetMap parts of transport.json and transit_routes.geojson, roads.bin, gazetteer.json, police_stations.geojson, town_halls.geojson and the junction and footbridge counts of route_compare.json.",
+    "es": "El crédito del mapa base nombra a los colaboradores de OpenStreetMap y la ODbL, con un enlace a la página de derechos de autor de OpenStreetMap. Los archivos construidos con OpenStreetMap se ofrecen bajo la ODbL: las partes de OpenStreetMap de transport.json y transit_routes.geojson, roads.bin, gazetteer.json, police_stations.geojson, town_halls.geojson y los conteos de intersecciones y puentes peatonales de route_compare.json."
+   }
+  },
+  "ati_gtfs": {
+   "licence": "ati-terms",
+   "met": {
+    "en": "The credit line names ATI and says that the PR Data Observatory is not affiliated with or sponsored by ATI. The site uses no agency logo. The Observatory shows scheduled service, not the live position of vehicles.",
+    "es": "El crédito nombra a ATI e indica que el Observatorio de Datos de PR no está afiliado ni patrocinado por ATI. El sitio no usa logotipos de las agencias. El Observatorio muestra el servicio programado, no la posición en vivo de los vehículos."
+   }
+  },
+  "ntd": {
+   "licence": "cc-by-4.0",
+   "met": {
+    "en": "The list of agencies is the Federal Transit Administration's, a US Government work. The copy the Observatory reads is kept by the Transitland Atlas under CC BY 4.0. Its README asks for a link to the repository or to www.transit.land, which the credit line gives.",
+    "es": "La lista de agencias es de la Administración Federal de Tránsito, una obra del Gobierno de EE. UU. La copia que lee el Observatorio la mantiene Transitland Atlas bajo CC BY 4.0. Su README pide un enlace al repositorio o a www.transit.land, que el crédito da."
+   }
+  },
+  "urban_crdc": {
+   "licence": "odc-by-1.0",
+   "met": {
+    "en": "The credit line names the Urban Institute's Education Data Portal, the federal collection and the license. It does not give the portal's version.",
+    "es": "El crédito nombra el Education Data Portal del Urban Institute, la recopilación federal y la licencia. No da la versión del portal."
+   }
+  },
+  "urban_edfacts": {
+   "licence": "odc-by-1.0",
+   "met": {
+    "en": "The credit line names the Urban Institute's Education Data Portal, the federal collection and the license. It does not give the portal's version.",
+    "es": "El crédito nombra el Education Data Portal del Urban Institute, la recopilación federal y la licencia. No da la versión del portal."
+   }
+  },
+  "urban_ccd": {
+   "licence": "odc-by-1.0",
+   "met": {
+    "en": "The credit line names the Urban Institute's Education Data Portal, the federal collection, the month of download and the license. It does not give the portal's version.",
+    "es": "El crédito nombra el Education Data Portal del Urban Institute, la recopilación federal, el mes de descarga y la licencia. No da la versión del portal."
+   }
+  },
+  "urban_ipeds": {
+   "licence": "odc-by-1.0",
+   "met": {
+    "en": "The credit line names the Urban Institute's Education Data Portal, the federal collection, the month of download and the license. It does not give the portal's version.",
+    "es": "El crédito nombra el Education Data Portal del Urban Institute, la recopilación federal, el mes de descarga y la licencia. No da la versión del portal."
+   }
+  },
+  "wipo_gii2020": {
+   "licence": "cc-by-nc-nd-3.0-igo",
+   "met": {
+    "en": "The Global Innovation Index page uses the report's structure and definitions, and publishes no other economy's data from it. It shows Puerto Rico's values and the ranks FPR printed in 2021.",
+    "es": "La página del Índice Global de Innovación usa la estructura y las definiciones del informe, y no publica datos de otras economías tomados de él. Muestra los valores de Puerto Rico y las posiciones que FPR publicó en 2021."
+   },
+   "open": {
+    "en": "FPR's ranks place Puerto Rico's value among the values of the 2020 edition, so they derive from it. A license review of those ranks is open.",
+    "es": "Las posiciones de FPR ubican el valor de Puerto Rico entre los valores de la edición de 2020, por lo que derivan de ella. Hay una revisión de licencia abierta sobre esas posiciones."
+   }
+  },
+  "wipo_gii2026": {
+   "licence": "cc-by-4.0",
+   "also": {
+    "en": "WIPO's license leaves out the third-party data in the database.",
+    "es": "La licencia de la OMPI deja fuera los datos de terceros que contiene la base de datos."
+   },
+   "met": {
+    "en": "The Global Innovation Index page gives counts, the data year, three percentiles and Puerto Rico's indicative place. No economy's values are republished and no economy is named. The credit line names WIPO and the license, and says that FPR adapted the data and that WIPO is not responsible for the adaptation.",
+    "es": "La página del Índice Global de Innovación da conteos, el año de los datos, tres percentiles y la posición indicativa de Puerto Rico. No se republican valores de ninguna economía ni se nombra a ninguna. El crédito nombra a la OMPI y la licencia, e indica que FPR adaptó los datos y que la OMPI no es responsable de la adaptación."
+   }
+  },
+  "unesco_uis": {
+   "licence": "cc-by-sa-4.0",
+   "also": {
+    "en": "UIS asks for this credit: Source: UNESCO Institute for Statistics (UIS), the complete URL and the date of extraction, with \"Adapted from\" when the data were changed. It asks users not to imply its endorsement.",
+    "es": "El UIS pide este crédito: Fuente: Instituto de Estadística de la UNESCO (UIS), la URL completa y la fecha de extracción, con «Adaptado de» cuando los datos se cambiaron. Pide no sugerir su respaldo."
+   },
+   "met": {
+    "en": "The Global Innovation Index page shows the UIS values of six indicators, each with UIS as its source. The credit line gives the address, the release, the month of extraction and the license.",
+    "es": "La página del Índice Global de Innovación muestra los valores del UIS de seis indicadores, cada uno con el UIS como su fuente. El crédito da la dirección, la edición, el mes de extracción y la licencia."
+   },
+   "open": {
+    "en": "The file gii_profile.json still names the license as CC BY-SA 3.0 IGO, which the UIS site stated before. The terms read on 11 December 2026 name version 4.0.",
+    "es": "El archivo gii_profile.json todavía nombra la licencia como CC BY-SA 3.0 IGO, la que el sitio del UIS indicaba antes. Los términos leídos el 11 de diciembre de 2026 nombran la versión 4.0."
+   }
+  },
+  "imf_weo": {
+   "licence": "imf-terms",
+   "met": {
+    "en": "The Global Innovation Index page uses two IMF series for Puerto Rico, GDP in PPP dollars and real GDP growth, and names the IMF as their source. The build reads those two series from the IMF's DataMapper service. The credit line names the IMF, the database, its edition and its address.",
+    "es": "La página del Índice Global de Innovación usa dos series del FMI para Puerto Rico, el PIB en dólares PPA y el crecimiento real del PIB, y nombra al FMI como su fuente. La construcción lee esas dos series del servicio DataMapper del FMI. El crédito nombra al FMI, la base de datos, su edición y su dirección."
+   }
+  },
+  "dtrh_cpi": {
+   "licence": "dtrh-terms",
+   "met": {
+    "en": "The credit line names DTRH and its Negociado de Estadísticas del Trabajo. The index for 1999 to 2006 and the basket weights come from the copy on indicadores.pr.",
+    "es": "El crédito nombra al DTRH y su Negociado de Estadísticas del Trabajo. El índice de 1999 a 2006 y los pesos de la canasta vienen de la copia en indicadores.pr."
+   },
+   "open": {
+    "en": "The index from January 2007 and its 8 groups come from DTRH's site, whose terms ask for authorization for uses other than internal, non-commercial ones. The Observatory has no authorization on record. A license review of the file inflation.json is open.",
+    "es": "El índice desde enero de 2007 y sus 8 grupos vienen del sitio del DTRH, cuyos términos piden autorización para usos que no sean internos y no comerciales. El Observatorio no tiene una autorización registrada. Hay una revisión de licencia abierta sobre el archivo inflation.json."
+   }
+  },
+  "frbc_inflation_expectations": {
+   "licence": "cc-by-sa-4.0",
+   "met": {
+    "en": "The credit line names the Federal Reserve Bank of Cleveland, the dataset with its DOI, and the license.",
+    "es": "El crédito nombra al Banco de la Reserva Federal de Cleveland, el conjunto de datos con su DOI, y la licencia."
+   },
+   "open": {
+    "en": "The file inflation.json holds the Cleveland Fed's expected inflation for the coming years and a projection built from it. The file does not yet say that these figures are shared under CC BY-SA 4.0, and it names the license as \"Free to use with citation\". A license review of the file is open.",
+    "es": "El archivo inflation.json contiene la inflación esperada del Banco de la Reserva Federal de Cleveland para los próximos años y una proyección construida con ella. El archivo aún no indica que estas cifras se comparten bajo CC BY-SA 4.0, y nombra la licencia como «Free to use with citation». Hay una revisión de licencia abierta sobre el archivo."
+   }
+  },
+  "frbp_spf": {
+   "licence": "frbp-terms",
+   "met": {
+    "en": "The Inflation page quotes two of the survey's median forecasts as a cross-check, with the Bank as their source.",
+    "es": "La página de Inflación cita dos medianas de los pronósticos de la encuesta como comparación, con el Banco como su fuente."
+   },
+   "open": {
+    "en": "The file inflation.json names the license as \"Free to use with citation\"; the Bank's pages state no license. The license review of the file covers it.",
+    "es": "El archivo inflation.json nombra la licencia como «Free to use with citation»; las páginas del Banco no indican una licencia. La revisión de licencia del archivo lo cubre."
+   }
+  },
+  "iepr_publicos": {
+   "licence": "cc-by-unversioned",
+   "met": {
+    "en": "The credit line names the Instituto de Estadísticas de Puerto Rico and the Autoridad de Carreteras y Transportación, the date the map was published and the license. The layer is shown as a record of 2020, not as current service.",
+    "es": "El crédito nombra al Instituto de Estadísticas de Puerto Rico y a la Autoridad de Carreteras y Transportación, la fecha en que se publicó el mapa y la licencia. La capa se muestra como un registro de 2020, no como servicio actual."
+   }
+  },
+  "un_wpp": {
+   "licence": "cc-by-3.0-igo",
+   "met": {
+    "en": "The credit line gives the citation the United Nations suggests and the license. The Observatory's estimate of net migration by age is built with the UN's life table and checked against the UN's own net migration.",
+    "es": "El crédito da la cita que sugieren las Naciones Unidas y la licencia. El estimado del Observatorio de la migración neta por edad se construye con la tabla de vida de la ONU y se compara con la migración neta de la propia ONU."
+   }
+  },
+  "pr_death_records": {
+   "licence": "cc-by-unversioned",
+   "met": {
+    "en": "The credit line names the Registro Demográfico and the Instituto de Estadísticas de Puerto Rico, the license, and that the Observatory counted the records. Only counts are published: none under 10, and no rate from fewer than 20 deaths.",
+    "es": "El crédito nombra al Registro Demográfico y al Instituto de Estadísticas de Puerto Rico, la licencia, y que el Observatorio contó los registros. Solo se publican conteos: ninguno menor de 10, y ninguna tasa calculada con menos de 20 muertes."
+   }
+  },
+  "nci_scp": {
+   "licence": "nci-data-use",
+   "met": {
+    "en": "The Health conditions page gives new cases and deaths by type of cancer and sex, for Puerto Rico and the United States. Figures the source withholds stay withheld. The credit line names the National Cancer Institute, CDC and the registries behind the figures.",
+    "es": "La página de Condiciones de salud da los casos nuevos y las muertes por tipo de cáncer y sexo, para Puerto Rico y Estados Unidos. Las cifras que la fuente retiene siguen retenidas. El crédito nombra al Instituto Nacional del Cáncer, a los CDC y a los registros de donde salen las cifras."
+   }
+  },
+  "ocpr_informes": {
+   "licence": "ocpr-notice",
+   "met": {
+    "en": "Only the list of reports is read and counted: no finding, amount or name of an official is published. The credit line names the Office.",
+    "es": "Solo se lee y se cuenta la lista de informes: no se publica ningún hallazgo, cantidad ni nombre de funcionario. El crédito nombra a la Oficina."
+   }
+  },
+  "ocpr_estadisticas": {
+   "licence": "ocpr-notice",
+   "met": {
+    "en": "The credit line names the Office and its workbook. Where the figures are shown, the page says that each municipio certified its own figures.",
+    "es": "El crédito nombra a la Oficina y su libro de Excel. Donde se muestran las cifras, la página indica que cada municipio certificó sus propias cifras."
+   }
+  }
+ }
+}

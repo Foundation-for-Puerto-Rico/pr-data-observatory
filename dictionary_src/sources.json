@@ -108,14 +108,14 @@
   "licence": "Open Database License (ODbL) 1.0",
   "licence_class": "open-with-conditions",
   "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-  "credit": "© OpenStreetMap contributors, Overture Maps Foundation (overturemaps.org), Buildings theme, release 2026-10-21.0, ODbL 1.0",
+  "credit": "© OpenStreetMap contributors, Overture Maps Foundation (overturemaps.org), Buildings theme, release 2026-10-21.0, ODbL 1.0; includes Google Open Buildings (CC BY 4.0) and Microsoft ML Buildings (ODbL)",
   "access": "The overturemaps package reads the Buildings theme from Overture's public GeoParquet files for a box around Puerto Rico (west -67.97, south 17.85, east -65.20, north 18.57), about 3.5 minutes. The build keeps, for each building, one point inside its outline, its footprint area, its first source and its height (cache/buildings/, not published). The site never calls Overture.",
   "cadence": "Overture releases every month; the refresh checks every 30 days and rebuilds with the newest release (refresh unit buildings).",
   "used_for": "The number of buildings, buildings per km², the land under roofs, the median footprint, the buildings in a FEMA Special Flood Hazard Area and the share traced by machine learning, for the 78 municipios, the 901 barrios and Puerto Rico (buildings_series.json, buildings_barrio.json).",
   "terms_note": "ODbL 1.0 because the theme holds OpenStreetMap data: attribution as above, and share-alike for a derived database. The observatory's buildings files are counts and shares derived from it, so they are offered under ODbL 1.0 too. In release 2026-10-21.0, Puerto Rico's 2,157,363 buildings come from OpenStreetMap (1,500,399), Google Open Buildings (536,571) and Microsoft ML Buildings (120,393); 203,060 have a height. Footprints traced by machine learning can include sheds and miss buildings under trees. Most buildings are homes: nothing is published per building.",
   "verified": {
-   "date": "2026-11-09",
-   "status": "link-works"
+   "date": "2026-12-11",
+   "status": "verified"
   }
  },
  "nasa_firms": {
@@ -837,7 +837,7 @@
   "used_for": "Bus stops, stations, terminals, taxi stands, bicycle rental, EV charging and aerodromes (transport.json); públicos (shared taxi and van routes) and other routes (transit_routes.geojson); the road network for snapping and planning routes (roads.bin); and the place-name index for search (gazetteer.json); police stations (police_stations.geojson) and their count in each municipio (facility_series.json: police_stations); city halls (town_halls.geojson, amenity=townhall, read by community_assets.py on 2026-10-18); and the signalized junctions, roundabouts and pedestrian bridges counted along each bus route in the Route analysis (route_compare.json, from road_features.geojson in docs/analysis/route-analysis-2026-10/, Geofabrik extract of 2026-10-15); and the transmission lines of 230, 115 and 38 kV, simplified, with the substations counted by municipio (power_lines.geojson, read by power_lines.py on 2026-11-14). Also the roads that the distance to essentials follows, and the check of Overture's shops: OpenStreetMap's supermarkets, pharmacies, banks and fire stations that Overture or USGS lack are added (essentials_series.json, essentials_barrio.json). Also the roads and hospitals of the estimate of residents cut off from hospitals when flooded roads or poor bridges close (cutoff_series.json, cutoff_barrio.json).",
   "terms_note": "OpenStreetMap's copyright page says the data may be copied, distributed, transmitted and adapted 'as long as you credit OpenStreetMap and its contributors', and that anyone who alters or builds on the data may distribute the result only under the same license. Files in the observatory built from OpenStreetMap are the OpenStreetMap parts of transport.json and transit_routes.geojson, roads.bin, gazetteer.json, police_stations.geojson, town_halls.geojson and the junction and footbridge counts of route_compare.json. Check the license text before reusing them. OpenStreetMap is edited by volunteers, so a missing stop or route may simply be unmapped.",
   "verified": {
-   "date": "2026-10-03",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -866,7 +866,7 @@
   "used_for": "Tren Urbano, AMA, Metrobús and AcuaExpreso routes, stops and timetables (transit_routes.geojson, transport.json, trips.json, trips_sa.json, trips_su.json) and the service coverage figures.",
   "terms_note": "ATI's terms say that neither ATI nor its contractors guarantee the data are fully accurate, that the data are provided 'as is', and that ATI does not guarantee they are always available or up to date. They say the agencies keep their rights over the data, that using the data gives no rights over it and that users must follow applicable laws. They also say agency logos are reserved for official use, and that an app built on the data must make clear it is not affiliated with or sponsored by ATI unless there is an explicit agreement. ATI's page says 'Nos encontramos en el desarrollo del GTFS-RT' (it is developing GTFS-RT, the real-time feed), so the observatory shows scheduled service, not live vehicle positions.",
   "verified": {
-   "date": "2026-10-03",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -932,7 +932,7 @@
   "used_for": "The checklist of Puerto Rico transit agencies that report to FTA. On 2 October 2026 the observatory kept 39 of them: 36 municipal systems, AMA, the maritime transport authority and the públicos authority. The Operators list adds ATI, three municipalities that publish feeds but are not on the checklist, and the OpenStreetMap routes (44 entries in the 2026-10 snapshot). The checklist also feeds the fields that say whether a municipality has a system.",
   "terms_note": "The Transitland Atlas repository is licensed CC BY 4.0, and its README asks users to link to the repository or to www.transit.land. A listing here shows that an agency reports to FTA, not that it publishes a public feed. For operators with no feed, the Weblink column of the FTA list is copied into operators.json as the feed link (one operator in the 2026-10 snapshot). It points to a web page, not to a GTFS feed. A link into a person's own cloud storage is not published.",
   "verified": {
-   "date": "2026-10-03",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -1737,13 +1737,13 @@
   "licence": "Open Data Commons Attribution License (ODC-By 1.0) for the portal, which asks to credit the Urban Institute and the original source; the NCES data are US federal (public domain)",
   "licence_class": "open-with-conditions",
   "licence_url": "https://educationdata.urban.org/documentation/#terms",
-  "credit": "Source: Urban Institute, Education Data Portal, Civil Rights Data Collection, US Department of Education Office for Civil Rights",
+  "credit": "Source: Urban Institute, Education Data Portal, Civil Rights Data Collection, US Department of Education Office for Civil Rights, under the ODC Attribution License",
   "access": "The Urban Institute's Education Data Portal API, no key, Puerto Rico's all-students rows only: schools/crdc/enrollment/{year}/race/sex, schools/crdc/chronic-absenteeism/{year}/race/sex and schools/crdc/teachers-staff/{year}, with fips=72 and race, sex, disability, English learner and homeless set to 99 (total). school_conditions.py keeps the counts of each school only in its cache and publishes municipio totals.",
   "cadence": "The Civil Rights Data Collection runs every two years; 2019-20 was not collected (the pandemic). The observatory holds 2017-18 and 2021-22; 2023-24 is the next. The portal was slow on 2026-11-18 (requests timed out); the script tries each page up to six times.",
   "used_for": "Chronic absence, students per counselor, schools with a nurse and schools with no counselor, by municipio, school years 2017-18 and 2021-22 (school_conditions_series.json).",
   "terms_note": "The portal is under the Open Data Commons Attribution License (ODC-By 1.0) and asks to credit the Urban Institute and the original source; the CRDC is a US Government work. Schools report their own figures to the Office for Civil Rights; the office does not audit them, and how a school counts an absence can differ.",
   "verified": {
-   "date": "2026-11-18",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -1762,13 +1762,13 @@
   "licence": "Open Data Commons Attribution License (ODC-By 1.0) for the portal, which asks to credit the Urban Institute and the original source; the NCES data are US federal (public domain)",
   "licence_class": "open-with-conditions",
   "licence_url": "https://educationdata.urban.org/documentation/#terms",
-  "credit": "Source: Urban Institute, Education Data Portal, EDFacts state assessments, US Department of Education",
+  "credit": "Source: Urban Institute, Education Data Portal, EDFacts state assessments, US Department of Education, under the ODC Attribution License",
   "access": "The Urban Institute's Education Data Portal API, no key: schools/edfacts/assessments/{year}/grade-99 with fips=72 and every subgroup set to 99 (all students). proficiency.py keeps each school's students tested and share proficient only in its cache and publishes municipio shares.",
   "cadence": "The portal holds Puerto Rico's school results for 2009-10 to 2018-19; 2019-20 was not tested, and later years are not there. ED Data Express answers a script with an empty page and the Department of Education's school profile is a Power BI report, so 2018-19 is the newest result by school a script can read (checked 2026-11-18). The island figures for later years appear in the press and in the Department's reports, not by municipio.",
   "used_for": "Students proficient in reading (Spanish) and math, by municipio, school years 2014-15 to 2018-19 (proficiency_series.json).",
   "terms_note": "The portal is under the Open Data Commons Attribution License (ODC-By 1.0) and asks to credit the Urban Institute and the original source; EDFacts is a US Government work. To protect students, a small school's share comes as a range; the observatory uses its middle and keeps the island's lowest and highest possible figures in the notes.",
   "verified": {
-   "date": "2026-11-18",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -1896,10 +1896,10 @@
   "licence_url": "https://educationdata.urban.org/documentation/#terms",
   "cadence": "NCES publishes each school year about two years after it starts; the portal adds it after. The observatory renews the series when FPR rebuilds the data (python education_series.py).",
   "verified": {
-   "date": "2026-10-14",
-   "status": "link-works"
+   "date": "2026-12-11",
+   "status": "verified"
   },
-  "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026",
+  "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key), one request per school year for Puerto Rico (fips=72). The build keeps ten columns (school id, year, county, status, type, level, students, teachers, charter, virtual) and drops names, addresses, telephone numbers and coordinates before anything is written to disk.",
   "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed)."
  },
@@ -1920,10 +1920,10 @@
   "licence_url": "https://educationdata.urban.org/documentation/#terms",
   "cadence": "NCES publishes each school year about two years after it starts; the portal adds it after. The observatory renews the series when FPR rebuilds the data (python education_series.py).",
   "verified": {
-   "date": "2026-10-14",
-   "status": "link-works"
+   "date": "2026-12-11",
+   "status": "verified"
   },
-  "credit": "Source: Urban Institute, Education Data Portal, Integrated Postsecondary Education Data System (IPEDS) directory and fall enrollment, National Center for Education Statistics; downloaded October 2026",
+  "credit": "Source: Urban Institute, Education Data Portal, Integrated Postsecondary Education Data System (IPEDS) directory and fall enrollment, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key): the directory and the undergraduate and graduate fall enrollment totals for Puerto Rico (fips=72), one request each per year. The build keeps the institution id, county, sector and enrollment and drops names, addresses, telephone numbers, web addresses and officers' names before anything is written to disk.",
   "used_for": "Postsecondary institutions and their fall enrollment in each municipality (education_series.json: he_inst, he_enroll)."
  },
@@ -3061,20 +3061,20 @@
     "url": "https://api.uis.unesco.org/api/public/documentation/"
    }
   ],
-  "licence": "Creative Commons Attribution-ShareAlike 3.0 IGO (CC BY-SA 3.0 IGO)",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
   "licence_class": "open-with-conditions",
-  "licence_url": "https://www.uis.unesco.org/en/terms-use",
+  "licence_url": "https://databrowser.uis.unesco.org/terms-and-conditions",
   "short": {
    "en": "UNESCO UIS",
    "es": "UIS de la UNESCO"
   },
-  "credit": "Source: UNESCO Institute for Statistics (UIS), UIS Data API, February 2026 release, CC BY-SA 3.0 IGO",
+  "credit": "Source: UNESCO Institute for Statistics (UIS), UIS Data API, https://databrowser.uis.unesco.org/, February 2026 release, extracted October 2026, CC BY-SA 4.0",
   "access": "UIS Data API, no key: api.uis.unesco.org/api/public/data/indicators?indicator={code}&geoUnit=PRI, read by gii.py and cached in cache/gii/.",
   "cadence": "Data releases about twice a year (February 2026 for the series used).",
   "used_for": "The updated values of indicators 2.1.1 (XGDP.FSGOV), 2.1.3 (SLE.1T8), 2.1.5 (PTRHC.2T3.QUALIFIED), 2.2.1 (GER.5T8), 2.2.2 (FOSGP.5T8.F500600700) and 2.2.3 (MOR.5T8.40510) of the Global Innovation Index page (gii_profile.json).",
   "terms_note": "Share-alike: an adaptation must carry the same license. The series are revised between releases, so the printed 2021 values may differ from the current ones for the same year. Inbound mobility for Puerto Rico is a UIS estimate.",
   "verified": {
-   "date": "2026-10-23",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -3090,20 +3090,20 @@
     "url": "https://www.imf.org/external/datamapper/api/help"
    }
   ],
-  "licence": "IMF copyright and usage terms: free reuse with attribution",
+  "licence": "IMF copyright and usage terms: reuse with attribution; commercial reuse needs the IMF's permission",
   "licence_class": "open-with-conditions",
   "licence_url": "https://www.imf.org/en/About/copyright-and-terms",
   "short": {
    "en": "IMF WEO",
    "es": "WEO del FMI"
   },
-  "credit": "Source: International Monetary Fund, World Economic Outlook (October 2026), DataMapper",
+  "credit": "Source: International Monetary Fund, World Economic Outlook (October 2026), https://www.imf.org/external/datamapper/",
   "access": "IMF DataMapper API, no key: imf.org/external/datamapper/api/v1/PPPGDP and NGDP_RPCH, read by gii.py and cached in cache/gii/ (the server refuses this project's User-Agent, so that request goes with the library's default).",
   "cadence": "Twice a year (April and October); the latest years are IMF estimates and the following ones projections, which gii.py leaves out.",
   "used_for": "The updated value of indicator 4.3.3 (GDP in PPP dollars) and the real GDP growth of the FPR estimate of 6.2.1 (gii_profile.json).",
   "terms_note": "The IMF allows reuse of its data with attribution, under its copyright and usage terms. Values are revised between editions: 2019 GDP in PPP dollars is 119.6 billion in the current edition, against the 126.9 billion FPR took from the October 2019 edition.",
   "verified": {
-   "date": "2026-10-23",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -3602,16 +3602,16 @@
     "url": "https://www.mercadolaboral.pr.gov/lmi/pdf/Default/IPC/Indice%20de%20Precios%20al%20Consumidor.pdf"
    }
   ],
-  "licence": "Government of Puerto Rico public information; the indicadores.pr copy is published under Creative Commons Attribution",
+  "licence": "The copy on indicadores.pr: Creative Commons Attribution. DTRH's own site: internal, non-commercial use; other uses need authorization",
   "licence_class": "open-with-conditions",
-  "licence_url": "https://indicadores.pr/dataset/indice-de-precios-al-consumidor",
+  "licence_url": "https://www.mercadolaboral.pr.gov/LMI_Footer/Termino.aspx",
   "credit": "Source: Departamento del Trabajo y Recursos Humanos de Puerto Rico, Negociado de Estadísticas del Trabajo, Índice de Precios al Consumidor para todas las familias en Puerto Rico (base diciembre 2006 = 100, revisión 2010).",
   "access": "The workbook 'Serie Histórica Índice de Precios al Consumidor' (.xls, one sheet per year from 2007, all items and the 8 major groups), a plain download from mercadolaboral.pr.gov, no key; and the CKAN dataset on indicadores.pr (package_show API), whose CSV carries the index concatenated to 1984 and whose basket file carries the 2000-01 weights. inflation.py reads 1999 to 2006 from the CSV and 2007 on from the workbook.",
   "cadence": "Monthly, about four weeks after the month (September 2026 was published on 26 October 2026). The indicadores.pr copy lags by several months.",
   "used_for": "The Inflation page of the Knowledge Area (inflation.html): Puerto Rico's 12-month inflation since 2000, the 8 major groups, the budget calculator and income in constant dollars.",
-  "terms_note": "Published by the Government of Puerto Rico for public use; cite DTRH. April and May 2020 were imputed by DTRH (no field collection during the COVID-19 closure). The two DTRH files agreed in 230 of 231 shared months when checked on 2026-11-10.",
+  "terms_note": "Cite DTRH. A license review of inflation.json is open. April and May 2020 were imputed by DTRH (no field collection during the COVID-19 closure). The two DTRH files agreed in 230 of 231 shared months when checked on 2026-11-10.",
   "verified": {
-   "date": "2026-11-10",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -3631,16 +3631,16 @@
     "url": "https://doi.org/10.26509/frbc-infexp"
    }
   ],
-  "licence": "Free to use with citation of the Federal Reserve Bank of Cleveland and the dataset DOI",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
   "licence_class": "open-with-conditions",
-  "licence_url": "https://doi.org/10.26509/frbc-infexp",
-  "credit": "Source: Federal Reserve Bank of Cleveland, Inflation Expectations (doi 10.26509/frbc-infexp).",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Source: Federal Reserve Bank of Cleveland, Inflation Expectations, https://doi.org/10.26509/frbc-infexp, CC BY-SA 4.0.",
   "access": "The model's workbook, sheet 'Expected Inflation': expected CPI inflation over 1 to 30 years, monthly from January 1982, a plain download, no key.",
   "cadence": "Monthly, in the middle of the month.",
   "used_for": "The central path of the projection on the Inflation page and the US input of every method in its backtest.",
-  "terms_note": "The model is re-estimated with all data each month, so its past values are close to, but not exactly, what was expected at the time.",
+  "terms_note": "Share-alike: an adaptation must carry the same license. The model is re-estimated with all data each month, so its past values are close to, but not exactly, what was expected at the time.",
   "verified": {
-   "date": "2026-11-10",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -3656,16 +3656,16 @@
     "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/historical-data/Inflation.xlsx"
    }
   ],
-  "licence": "Free to use with citation of the Federal Reserve Bank of Philadelphia",
+  "licence": "No license stated; the Bank's online terms of use allow informational, educational and research use",
   "licence_class": "open-with-conditions",
-  "licence_url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
+  "licence_url": "https://www.philadelphiafed.org/about-us/privacy-notice",
   "credit": "Source: Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters.",
   "access": "The workbook Inflation.xlsx: the median forecast of CPI inflation over the next year (INFCPI1YR) and the next ten years (INFCPI10YR), each quarter; a plain download, no key.",
   "cadence": "Quarterly (mid-February, May, August and November).",
   "used_for": "A cross-check quoted beside the Cleveland Fed's expectations on the Inflation page.",
   "terms_note": "Medians of the forecasters' answers; quarterly, so it can be up to three months older than the Cleveland Fed's figure.",
   "verified": {
-   "date": "2026-11-10",
+   "date": "2026-12-11",
    "status": "verified"
   }
  },
@@ -3859,8 +3859,8 @@
   "used_for": "The map layer Público routes (2020 list), and whether a público route joined each pair of municipios (transit_links.json).",
   "terms_note": "The list has no timetable, fares, operators or dates: a route on it may no longer run and newer routes are missing. The observatory shows it as a record of 2020, never as current service. Credit both the Instituto and ACT.",
   "verified": {
-   "date": "2026-11-13",
-   "status": "link-works"
+   "date": "2026-12-11",
+   "status": "verified"
   },
   "authority": "authoritative",
   "lineage": {
@@ -4113,14 +4113,14 @@
   "licence": "CC BY 3.0 IGO",
   "licence_class": "open-with-conditions",
   "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
-  "credit": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024.",
+  "credit": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition. CC BY 3.0 IGO.",
   "access": "Two public CSV files, no key: the abridged life tables (WPP2024_Life_Table_Abridged_Medium_1950-2023.csv.gz, about 145 MB) and the demographic indicators (about 17 MB); the build streams them and keeps Puerto Rico's rows (location 630).",
   "cadence": "A new revision every two years (the next in 2026); interim corrections between revisions.",
   "used_for": "Puerto Rico's life table by sex, 2010-2019, for the estimate of net migration by age (netmig_age_series.json), and the UN's net migration for its check.",
   "terms_note": "The UN's figures for Puerto Rico are its own estimates; they differ from the Census Bureau's.",
   "verified": {
-   "date": "2026-11-24",
-   "status": "link-works-licence-stated"
+   "date": "2026-12-11",
+   "status": "verified"
   }
  },
  "usda_agcensus_pr": {
@@ -4300,8 +4300,8 @@
   "used_for": "The number of deaths and the age-adjusted death rate by cause and municipio, 2017 to 2021 (deaths_cause_series.json), in the Analysis tab, the profiles and the Knowledge Area page Health conditions; and the overdose and alcohol-induced deaths by municipio, 2017 to 2021 (substance_deaths_series.json), in the Analysis tab, the profiles and the Knowledge Area page Substance use.",
   "terms_note": "Rows about individual people: the observatory publishes counts only, none under 10, and no rate from fewer than 20 deaths. 2022 is not used (the file ends in November and is preliminary).",
   "verified": {
-   "date": "2026-12-01",
-   "status": "link-works-licence-stated"
+   "date": "2026-12-11",
+   "status": "verified"
   }
  },
  "nci_scp": {
@@ -4333,8 +4333,8 @@
   "used_for": "New cases and deaths by type of cancer and sex, Puerto Rico and the United States, on the Knowledge Area page Health conditions (cancer_types.json).",
   "terms_note": "For statistical reporting and analysis only. The source suppresses any figure from fewer than 16 cases or deaths. It has no figures by municipio; the Puerto Rico Central Cancer Registry does, and is linked, not copied.",
   "verified": {
-   "date": "2026-12-01",
-   "status": "link-works-licence-stated"
+   "date": "2026-12-11",
+   "status": "verified"
   }
  },
  "fpr_vep": {
@@ -4883,8 +4883,8 @@
   "used_for": "Audit reports published on each municipio government by year (economy_series.json, key ocpr_audit_reports).",
   "terms_note": "Only the list is read, never the reports themselves: no finding, no amount and no name of an official is taken or published. A report is an audit, not a finding of wrongdoing, and the observatory says so wherever the count is shown. The Comptroller's notice asks for credit, which the credit line gives.",
   "verified": {
-   "date": "2026-12-09",
-   "status": "link-works-licence-stated"
+   "date": "2026-12-11",
+   "status": "verified"
   }
  },
  "econ_census_2022": {
@@ -4953,8 +4953,8 @@
   "used_for": "Municipal budgets (total income, patentes, property tax), the year's and the accumulated surplus or deficit from audited statements, and municipal employees, by fiscal year (economy_series.json, keys muni_budget_income, muni_budget_patentes, muni_budget_property_tax, muni_year_result, muni_accumulated_result, muni_employees).",
   "terms_note": "The Comptroller's page warns that the statistics are the data each government entity and municipio certified as complete and correct, which the Comptroller may examine in its audits. The observatory says so wherever the figures are shown. The sheet with the mayor's monthly salary is not read. Two columns are read only to check the sheet and are not published: 'Gastos Corrientes' (it equals the budget less the payroll, not what its definition says) and 'Nómina' (it differs from the Comptroller's own sheets for each municipio).",
   "verified": {
-   "date": "2026-12-09",
-   "status": "link-works-licence-stated"
+   "date": "2026-12-11",
+   "status": "verified"
   }
  },
  "dde_perfil_escolar": {
