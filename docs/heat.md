@@ -17,19 +17,19 @@ Landsat passes Puerto Rico at about **10:30 local time**. The figures are mid-mo
 
 **Elevation cools the land.** The Cordillera's barrios are cooler than the coast's because they are higher, as well as because of their trees. Compare places at similar heights.
 
-## The figures (build of 2026-12-11)
+## The figures (build of 2026-12-12)
 
 | Key | What | Puerto Rico |
 |---|---|---|
 | `heat_lst_med` | Median land surface temperature, summer mornings (°C) | 33.4 |
-| `heat_lst_p90` | 90th percentile: the hottest tenth of the land starts here (°C) | 40.6 |
+| `heat_lst_p90` | 90th percentile: the hottest tenth of the land starts here (°C) | 40.5 |
 | `heat_hot_land_pct` | Share of land above Puerto Rico's 90th percentile (%) | 10.0, by construction |
-| `heat_res_hot` | 2020 residents on that land (estimate) | 1,235,026 |
-| `heat_res_hot_pct` | The same, as a share of residents (estimate, %) | 37.6 |
+| `heat_res_hot` | 2020 residents on that land (estimate) | 1,239,940 |
+| `heat_res_hot_pct` | The same, as a share of residents (estimate, %) | 37.7 |
 
-- **Hottest municipios:** the dry south coast and the San Juan area. By median: Santa Isabel (42.8 °C), Salinas (41.1), San Juan (41.0), Lajas (40.7), Guánica (40.1) and Cataño (40.1).
+- **Hottest municipios:** the dry south coast and the San Juan area. By median: Santa Isabel (42.8 °C), Salinas (41.1), San Juan (41.0), Lajas (40.6), Cataño (40.1) and Guánica (40.0).
 - **Coolest municipios:** the Cordillera. Jayuya (29.5 °C), Maricao (29.6) and Adjuntas (29.7).
-- **Residents on hot land:** 37.6% of residents live on the hottest tenth of the land. That is far above 10% because people live on the warmer lowland and urban land. Santa Isabel (91.1%), Salinas (80.1%) and Ponce (75.7%) have the highest shares. Lares and Maricao have none, and Orocovis has 10 residents.
+- **Residents on hot land:** 37.7% of residents live on the hottest tenth of the land. That is far above 10% because people live on the warmer lowland and urban land. Santa Isabel (91.1%), Salinas (80.1%) and Ponce (75.7%) have the highest shares. Lares and Maricao have none, and Orocovis has 10 residents.
 
 ## How it is made
 
@@ -56,7 +56,7 @@ There are 83.8 million clear observations in all.
 
 **Cloud the flags miss (2026-12-11).** A clear observation colder than 0 °C is left out (`MIN_GROUND_C`): it is cloud, not ground. No ground in Puerto Rico is frozen on a summer morning, and the coolest cell of the build is at 22.0 °C.
 - **Why the rule exists.** QA_PIXEL's clear bit looks at its cloud and dilated cloud flags, not at its cirrus flag, so high thin cloud can pass as clear and reads far below freezing. Up to this rule the median absorbed such views in most cells. It could not where a cell had few views: 244 cells around Pico del Este, in the El Yunque forest (barrios of Ceiba and Naguabo), had 4 views each, 2 or more of them cloud, and medians of -50 to -17 °C.
-- **What it removes.** 768,564 observations, 0.92% of the clear ones, from 47 scenes. Two scenes of 2025-09-24 over the east hold 723,652 of them (72% and 70% of what those two scenes called clear). 63% of the removed observations carry the cirrus flag, against 0.3% of the rest.
+- **What it removes.** 768,564 observations, 0.92% of the clear ones, from 47 scenes (768,610 since the emissivity floor of 2026-12-12 below: 46 views it computes read below 0 °C). Two scenes of 2025-09-24 over the east hold 723,652 of them (72% and 70% of what those two scenes called clear). 63% of the removed observations carry the cirrus flag, against 0.3% of the rest.
 - **What it changes.** 283 cells are left with fewer than 3 views and have no value, the 244 among them; 488 land cells in all have none. 444,392 cells' medians moved, 16,623 of them by more than 0.5 °C and 177 by more than 2 °C (8.0 °C at most), all upward. Puerto Rico's median stays at 33.4 °C; its 90th percentile went from 40.5 to 40.6 °C. 19 municipios' medians rose by 0.1 or 0.2 °C (Vieques 33.8 to 34.0) and 147 of the 901 barrios' medians changed, by 0.3 °C at most. The residents on the hottest tenth of the land went from 1,231,532 to 1,235,026 (Gurabo: 36.3% to 41.1% of its residents).
 - **What it does not do.** Cloud that reads between 0 °C and the ground's temperature stays in; the median handles it as before. The water rule counts the views as the quality band gives them, so the water cells did not change.
 - The test `test_a_clear_view_colder_than_freezing_is_cloud_and_is_left_out` covers the rule, and `notes.composite.cloud_floor` in `heat_series.json` records what it removed.
@@ -77,7 +77,7 @@ There are 83.8 million clear observations in all.
 - A cell belongs to the barrio whose outline (`barrios.geojson`) holds its center, as in `landslide.py`.
 - Municipios and Puerto Rico **pool the cells** of their barrios. They are not averages of barrio figures.
 
-**Hot land.** The cells above Puerto Rico's 90th percentile of the composite: 40.6 °C in this build.
+**Hot land.** The cells above Puerto Rico's 90th percentile of the composite: 40.5 °C in this build.
 
 **Residents.** Each 2020 census block with residents counts whole on the cell under its internal point.
 - It counts in the barrio that the geography crosswalk gives it (`network.load_block_table` and `geo.block_barrios`, the rule of `exposure.py`). So the barrios' residents never exceed the crosswalk's and add up to the municipios'.
@@ -111,6 +111,26 @@ So there, and only there, `heat.py` computes the surface temperature itself with
 
 - **What changes for a reader.** 13.5% of the cells are mostly filled. A cell's value is the median of about 30 views, and a barrio's of many cells, so the spread shrinks; the bias, a few tenths of a degree, stays. By comparison, the municipios range from 29.5 to 42.8 °C. The files record how much of each municipio was filled (`notes.gap_fill`): Aguada 99.8%, Aguadilla 99.7%, Rincón 95.2%, Moca 83.0%, Isabela 56.3%, Maricao 41.8%, Añasco 40.5%, Lares 35.0%, Las Marías 34.5%, Luquillo 29.0%, Fajardo 29.0%, San Sebastián 28.2%. Each dataset's caveats say so.
 
+## Where USGS's emissivity is wrong (the emissivity floor, 2026-12-12)
+
+USGS has a surface temperature at these places, but it is too high, in every scene.
+
+- **What was seen.** Small blocks of 36 to 53 °C inside the forest of El Yunque, which reads about 30 °C around them. The hottest, at −65.7782, 18.2703, read 52.7 °C.
+- **The cause is emissivity again.** In those blocks USGS's emissivity band (ST_EMIS, from ASTER GED) is 0.62 to 0.90. Dense vegetation has an emissivity near 0.98: the median of ST_EMIS on this grid's cells with NDVI of 0.8 or more is 0.986, and its first percentile on cells with NDVI of 0.6 to 0.8 is 0.932. With an emissivity that low, the same radiance gives a much higher temperature. The hottest cell has an emissivity of 0.71 and an NDVI of 0.87.
+- **How far off.** On three clear scenes over El Yunque (LC09_L2SP_004047_20240921, LC09_L2SP_004048_20260826, LC08_L2SP_004047_20260903), USGS's temperature minus this build's own calculation, by USGS's emissivity: below 0.90, +6.8 to +9.3 K at the median (30 K at most); 0.90 to 0.93, +3.8 to +4.2 K; 0.98 and above, −0.1 to −0.2 K. USGS was never more than 2 K below.
+- **It is not cloud and not the gap fill.** The values are the same in every scene, and of the views of the 142 cells above 36 °C around Pico del Este, 89% were USGS's own.
+
+**The rule.** On a view where ST_EMIS is below 0.90 (`EMIS_FLOOR`) and the scene's own NDVI is at least 0.6 (`EMIS_GREEN_NDVI`), the build uses its own calculation, the gap fill's method above, and not USGS's value. NDVI comes from the same scene's red and near infrared bands, so the rule asks of each view: does the scene see vegetation here?
+
+- **Why 0.90 and 0.6.** 0.90 is below the first percentile of USGS's own emissivity on vegetated cells, so the rule leaves USGS's value wherever its emissivity is merely low. From an NDVI of 0.6 up, the build's emissivity table gives 0.98 or more. Below 0.6 a low emissivity can be real (bare rock, metal roofs), and USGS's value stays.
+- **What it changes.** 145,981 views are computed (`notes.emissivity_floor`), on 7,007 cells; 4,287 cells have most of their views computed. 6,693 cells' values changed, 6,692 of them downward: 5,467 by more than 2 °C, 3,953 by more than 5 °C, 839 by more than 10 °C, 23.6 °C at most. More than half (3,854) are in the south, below latitude 18.15° N; 375 are around El Yunque. The 52.7 °C cell reads 29.9 °C.
+- **Check against the neighbors.** 5,084 of the cells lowered by more than 2 °C have three or more vegetated cells within 200 m that the rule did not touch. Before, they read 6.1 °C above those neighbors at the median; now 0.2 °C below (10th to 90th percentile: −2.3 to +1.5 °C).
+- **What it changes in the figures.** Puerto Rico's median stays at 33.4 °C. Its 90th percentile went from 40.55 to 40.52 °C, which rounds to 40.5 and not 40.6. Seven municipios' medians fell by 0.1 °C (Cabo Rojo, Fajardo, Guánica, Lajas, Sabana Grande, San Germán, Trujillo Alto), and 44 barrios' medians changed, by 0.3 °C at most. Cells above 45.4 °C went from 29,706 to 28,931, and cells above 50 °C from 980 to 814.
+- **Residents on hot land.** The lower threshold puts more cells just above it, so the residents on the hottest tenth of the land went from 1,235,026 to 1,239,940 (37.6% to 37.7%). A barrio whose residents sit on cells near the threshold can move a lot: Barceloneta went from 17.6% to 21.3% of its residents. Three barrios lost all their residents on hot land (31, 216 and 159 residents) because their hot cells were this error.
+- **What it does not do.** A view with an emissivity of 0.90 to 0.93 keeps USGS's value, about 4 K high on vegetation in the El Yunque check. Land that is not vegetated keeps USGS's value whatever its emissivity: of the 814 cells above 50 °C, many have a low emissivity and a low NDVI, and this build does not decide whether those are real.
+- **Cost.** The build reads one more band (ST_EMIS) of every scene, and the gap fill's six bands under the views it computes. The first build after this change downloads them; `cache/heat` keeps them.
+- **Test.** `tests/test_heat.py`, "where USGS emissivity is impossible for vegetation the build computes the temperature": a forest at a known temperature, with USGS's value made from an emissivity of 0.71, comes back at the known temperature; bare ground and a view at 0.901 keep USGS's value.
+
 ## The surface on the map (HANDOFF decision 88, prototype)
 
 The 60 m composite is also drawn as one picture, so a visitor sees every cell, not only the averages by area. In the 3D view it is draped on the terrain under the 3D buildings, which gives the look of a city's heat map seen at an angle; on the 2D map it lies under every other layer. Switch: Explore › Map layers › Environment and climate › "Surface heat, summer mornings" (`l=surfheat`), and the same row in the 3D view's Layers tab.
@@ -118,7 +138,7 @@ The 60 m composite is also drawn as one picture, so a visitor sees every cell, n
 - **Files.** `heat.py` writes `heat_surface.png` (an indexed PNG of 127 color steps, transparent where there is no value, which includes the water cells; about 1.2 MB) and `heat_surface.json` (its corners, size, pixel size and scale), with `surface_image.py`. Both pages read them only when the switch is turned on.
 - **Pixels.** One pixel is about one 60 m cell, in Web Mercator (the projection both maps stretch an image in). Each pixel takes the cell under its center, so nothing is invented between cells. The image is 3,649 × 1,210 pixels, under the 4,096 that every phone's WebGL can hold as one texture; Mona, Monito and Desecheo are left out because the sea between them and the main island would make it wider.
 - **Scale.** Diverging, from `core/palettes.js` DIVERGING: gray at Puerto Rico's median (33.4 °C in this build), dark blue and dark red at the median minus and plus the larger distance to the 2nd and 98th percentiles, rounded up (21.4 to 45.4 °C); on this scale values beyond are drawn in the end colors. A rainbow scale like many city heat maps was not used: it is hard to read for people with color blindness and has no neutral middle.
-- **Stored range (2026-12-11).** The image keeps more than the scale draws: its steps run to twice the scale's distance from the median (9.4 to 57.4 °C in this build), in steps of the same size (0.38 °C, 127 of them), and `heat_surface.json` says so under `stored`. Before, a cell above 45.4 °C was stored at 45.4, so the colors for a city in view could not tell its hottest ground apart: 29,706 cells, 1.20% of the land with a value, and 3.8% of a view of San Juan. The stored colors continue the scale's own into a darker blue and a darker red, so each step has its own color and the steps inside the scale keep the scale's colors. Values outside the stored range are stored at its ends, and `stored.beyond_pct` gives their share: 11 cells above 57.4 °C and none below 9.4 °C in this build.
+- **Stored range (2026-12-11).** The image keeps more than the scale draws: its steps run to twice the scale's distance from the median (9.4 to 57.4 °C in this build), in steps of the same size (0.38 °C, 127 of them), and `heat_surface.json` says so under `stored`. Before, a cell above 45.4 °C was stored at 45.4, so the colors for a city in view could not tell its hottest ground apart: 29,706 cells then, 1.20% of the land with a value, and 3.8% of a view of San Juan (28,931 cells, 1.17%, in this build). The stored colors continue the scale's own into a darker blue and a darker red, so each step has its own color and the steps inside the scale keep the scale's colors. Values outside the stored range are stored at its ends, and `stored.beyond_pct` gives their share: 11 cells above 57.4 °C and none below 9.4 °C in this build.
 - **Colors that follow the view (decision 88, 2026-11-06).** By default the colors are recomputed for the land in view after each move (`site/js/core/surfscale.js`, loaded with the image): gray at the median of the land in view, the darkest blue and red at the larger distance from it to the 2nd and 98th percentiles (at least 1 °C). Over San Juan, where most land is above the island's median, the city then shows its own hot and cool places instead of one red. In the 3D view the ground in view is the lower 60% of the screen, so a tilted camera's horizon does not count. The legend's switch goes back to Puerto Rico's fixed scale, and its numbers always say which scale is drawn. No value changes: each pixel keeps its measured step (0.38 °C each); only the color given to a step changes. `tests/surfscale.test.js` checks that the page reads the steps with the image's own palette.
 - **Morning and night (decision 88, 2026-11-06).** The legend's "Hora: Mañana / Noche" switch shows the night composite of `ecostress.py` instead: `night_heat_surface.png` and `.json`, drawn the same way on the same grid (ECOSTRESS read at 70 m), with its own scale around Puerto Rico's night median (24.0 °C; 19 to 29 °C; stored from 14 to 34 °C in 127 steps of 0.16 °C). At night elevation dominates: the Cordillera and El Yunque stay coolest, the coasts and the San Juan metro area warmest. The Colors switch works on either image. `ecostress.py --from-cache` writes the night image without the NASA token, and the ECOSTRESS workflow keeps it with its files.
 - **What the picture cannot show.** Landsat's thermal sensor sees about 100 m, so a street or a single roof is not resolved; a 10 m estimate by thermal sharpening with Sentinel-2 was tried (branch `data/heat-sharpen`, `heat_sharpen.py`) and not published: degrading the measured heat and sharpening it back beat plain smoothing only for targets of 180 m and coarser, so detail under that is not supported by the data (decision 88).
@@ -139,6 +159,7 @@ The build stops when any of these fails:
 
 - **The scene reader, on small Landsat-like scenes written in the test:** each QA flag, the scale to °C, cells outside a scene, and a zone-19 scene landing on the right cells.
 - **The gap fill:** it recovers a known temperature from radiance made with the forward model.
+- **The emissivity floor:** where USGS's emissivity is below 0.90 on vegetation, the build's own calculation replaces USGS's value; bare ground and views at the floor or above keep it.
 - **The median:** odd, even and empty cells, and a cold outlier.
 - **The water rule:** a cell seen as water in half of its cloud-free views has no value; one seen as water less often keeps its land views.
 - **The published files:** shapes, ranges, residents that add up, Puerto Rico's 10%, and the physics above.

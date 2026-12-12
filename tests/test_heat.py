@@ -4,7 +4,7 @@
 
 The scene reader is checked on small Landsat-like scenes written here (a ST_B10 and a QA_PIXEL GeoTIFF on a 60 m grid): only clear land pixels count, each flag of
 QA_PIXEL removes a pixel, the scale and offset give degrees Celsius, cells outside the scene are skipped, and a scene in another UTM zone lands on the right cells.
-The composite is checked for its median (odd, even and empty cells, and a cold outlier), its minimum of three views and its water rule (a cell seen as water in
+Where USGS's emissivity is impossible for vegetation the build's own calculation replaces USGS's temperature (the emissivity floor). The composite is checked for its median (odd, even and empty cells, and a cold outlier), its minimum of three views and its water rule (a cell seen as water in
 at least half of its cloud-free views has no value; one seen as water less often keeps its land views). The published files are checked without the cache: the 901
 barrios in the crosswalk's order, temperatures in a plausible range, the 90th percentile never below the median, shares between 0 and 100, residents never above
 the area's, municipios' residents as the sums of their barrios', Puerto Rico's share of hot land close to 10% by construction, and the physics the build checks
@@ -343,6 +343,15 @@ class PublishedFiles(unittest.TestCase):
         self.assertEqual(m["stored"]["beyond_pct"][0], 0.0)               # nothing colder than the image can hold
         for level in ("m", "b"):
             self.assertGreater(min(v for v in self.col("heat_lst_med", level) if v is not None), 15)
+
+    def test_the_views_usgs_computed_with_an_impossible_emissivity_are_replaced(self):
+        # 2026-12-12: blocks of forest in El Yunque were published at 36 to 53 C; USGS's emissivity there is 0.62 to 0.90, and vegetation's is about 0.98
+        f = self.s["notes"]["emissivity_floor"]
+        self.assertEqual((f["min_emissivity"], f["min_ndvi"]), (heat.EMIS_FLOOR, heat.EMIS_GREEN_NDVI))
+        self.assertGreater(f["views_computed"], 0)
+        self.assertLessEqual(f["cells_mostly_computed"], f["cells_with_a_computed_view"])
+        self.assertLess(f["cells_with_a_computed_view"], 0.01 * self.s["notes"]["grid"]["cells"])   # fixed blocks, not a share of the island
+        self.assertLess(f["views_computed"], 0.01 * self.s["notes"]["composite"]["clear_observations"])
 
 
 if __name__ == "__main__":
