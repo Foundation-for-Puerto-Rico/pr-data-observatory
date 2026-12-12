@@ -46,11 +46,16 @@ function peersOf(i) {
   return { list: Core.stats.peers(i, [pop.map(lg), pop.map((x, k) => area[k] ? lg(x / area[k]) : null)], pr(), 5), year: r.year };
 }
 
+/** Series where an empty latest year means "the municipio did not report it": the Comptroller's municipal finance and staff series (muni_*).
+    Only these fall back to the place's latest reported year. Elsewhere an empty year means something else (no FEMA money that year, a figure
+    the federal statistics agency withheld), and an older year would read as the current one, so the row is left out as before. */
+const UNREPORTED_GAP = /^muni_/;
+
 /** One row of a dataset for place i, or null when the place has no value and the dataset gives no meaning to an empty place. */
 function rowOf(v, i) {
   const X = E(), L0 = { key: v.key, norm: 'value' }; let raw = X.values(v.key, {}); if (!raw) return null;
   const miss = raw.values[i] == null ? X.missing(L0, i) : null;
-  if (raw.values[i] == null && !miss && !v.static) {   // nothing in the dataset's latest year (a municipio that did not report it): the latest year this place has a value, and the row says that year
+  if (raw.values[i] == null && !miss && !v.static && UNREPORTED_GAP.test(v.key)) {   // a series where an empty year means the municipio did not report it: the latest year this place has a value, and the row says that year
     for (const y of v.ys.filter(y => y < raw.year).reverse()) { const a = X.values(v.key, { year: y }); if (a && a.year === y && a.values[i] != null) { raw = a; break; } }
   }
   const val = raw.values[i];
