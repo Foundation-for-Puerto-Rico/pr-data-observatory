@@ -50,8 +50,11 @@
   }
 
   /** The lines under a layer in a legend. A shaded layer is hatched where it is flagged, a layer of symbols has a dashed outline; both are also written, so color is never the only cue. */
-  function notes(E, L, ev) {
-    const r = assess(E, L, ev), fill = L.mode !== 'symbol', swatch = fill ? 'hatch' : 'dash', out = [];
+  /** `keep(i)`, optional: count only these places (the two-dataset grid with its groups cut within a region counts the region's municipios; decision 133, step 3a). */
+  function notes(E, L, ev, keep) {
+    const r0 = assess(E, L, ev), fill = L.mode !== 'symbol', swatch = fill ? 'hatch' : 'dash', out = [];
+    const cnt = (f) => (f ? f.filter((x, i) => x && keep(i)).length : 0);
+    const r = !keep ? r0 : { ...r0, n: { moe: cnt(r0.moe), small: cnt(r0.small), flagged: cnt(r0.flagged) }, withheld: r0.withheld ? ev.a.slice(0, E.geo.pr).filter((x, i) => x == null && keep(i)).length : 0 };
     if (r.n.moe) out.push({ kind: 'moe', n: r.n.moe, swatch, label: fill ? T('Hatched: margin of error above 30% of the estimate') : T('Dashed outline: margin of error above 30% of the estimate') });
     if (r.n.small) out.push({ kind: 'small', n: r.n.small, swatch, label: fill ? T('Hatched: fewer than 10 counted') : T('Dashed outline: fewer than 10 counted') });
     if (r.n.flagged && r.notCarried) out.push({ kind: 'notCarried', n: 0, swatch: null, label: T('Margins of error are not carried through this view; the flags use the published estimates') });

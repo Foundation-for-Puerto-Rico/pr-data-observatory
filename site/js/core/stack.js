@@ -8,6 +8,9 @@
    Two datasets together (decision 133, step 2): each dataset has an axis bar in its own colors, the one read upward in pink and the one read to the right in teal, ending
    in an arrowhead, and its name in a chip edged with that color; the low / middle / high marks recede, and pointing at a name, a mark or a color lights the parts that go
    with it (css/economy.css). "Swap" (data-ecbivswap, economy.js) puts the other dataset upward.
+   Groups within a region (decision 133, step 3a): "Groups within" (data-ecwithin, economy.js) offers All of Puerto Rico (the default) and each region of whole
+   municipios (data/geo/regions.json: the ERSV, the tourism regions); a region cuts the grid's groups from its municipios alone (E.within), and the others are
+   drawn and counted as outside it, not as "No data".
    With two blocks or more, each block opens with the mark it explains (Color, Circles, Lines: decision 123, step 4), so a map of three or four layers reads as one legend. */
 (function (name, root, factory) {
   const dep = (n) => (typeof module === 'object' && module.exports ? require('./' + n + '.js') : root.Core[n]);   // the other core modules, in Node or in a page
@@ -20,8 +23,8 @@
   const counts = legend.counts;
 
   /** Under the rows of a layer: what is flagged less reliable and why (hatched, or a dashed outline), and the note about withheld figures. `prefix` names the layer when two share a block. */
-  function reliable(E, L, e, prefix = '') {
-    return reliability().notes(E, L, e).map(n => n.swatch ? `<div class="row rel"><span class="sw ${n.swatch}"></span>${esc(prefix + n.label)}<small>${n.n}</small></div>` : `<div class="el-note">${esc(prefix + n.label)}</div>`).join('');
+  function reliable(E, L, e, prefix = '', keep) {   // keep(i): count only these places (the grid's groups within a region)
+    return reliability().notes(E, L, e, keep).map(n => n.swatch ? `<div class="row rel"><span class="sw ${n.swatch}"></span>${esc(prefix + n.label)}<small>${n.n}</small></div>` : `<div class="el-note">${esc(prefix + n.label)}</div>`).join('');
   }
   /** A line that says what an empty place means, for a dataset that says (a shortage area: "No area shortage designation") and has empty places; the single legend has its own. `prefix` names the layer when two share a block. */
   function empty(E, L, e, prefix = '') {
@@ -45,7 +48,7 @@
   /** For each place (the island excluded) its square of the grid, [class of B, class of A] as palettes.BIVARIATE holds them, or null without both values. */
   function bivCells(E, A, B, ea, eb) {
     const ba = E.gridBreaks(A, ea.y), bb = E.gridBreaks(B, eb.y);
-    return Array.from({ length: E.geo.pr }, (_, i) => { const c = classify.classOf(ba, ea.a[i], 3), r = classify.classOf(bb, eb.a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
+    return Array.from({ length: E.geo.pr }, (_, i) => { if (E.outside && E.outside(i)) return null; const c = classify.classOf(ba, ea.a[i], 3), r = classify.classOf(bb, eb.a[i], 3); return c < 0 || r < 0 ? null : [r, c]; });
   }
   /** Short names for the corners of the grid, where a dataset's whole name would make a label of a hundred letters (review of the two-dataset views,
       2026-12-06); any other dataset is named by inText(). */
@@ -71,11 +74,12 @@
   /** A dataset whose lowest value fills a third of the places or more (most at 0) puts all of them in its low group, which then holds more than a third: said with their number. */
   function bivTies(E, L, b, e, name) {
     if (b.div || !classify.single(b, 0)) return '';
-    const n = e.a.slice(0, E.geo.pr).filter(x => x != null && x <= b.edges[0]).length;
+    const n = e.a.slice(0, E.geo.pr).filter((x, i) => x != null && x <= b.edges[0] && !(E.outside && E.outside(i))).length;
     return T('{name}: {n} municipalities have the lowest value, {v}, so its low group holds all of them.', { name, n, v: E.fmt(L, b.edges[0], true) });
   }
-  /** `sel` is the square chosen in the legend ("r,c"): its municipalities are named under the grid and lit on the map (economy.js). */
-  function bivariate(E, A, B, ea, eb, sel) {
+  /** `sel` is the square chosen in the legend ("r,c"): its municipalities are named under the grid and lit on the map (economy.js). `region`: { list: [{ id, kind,
+      name, n }] }, the regions of whole municipios the groups can be cut within (the one in use is E.within); null while they load. */
+  function bivariate(E, A, B, ea, eb, sel, region) {
     const ba = E.gridBreaks(A, ea.y), bb = E.gridBreaks(B, eb.y), f = (L, x) => E.fmt(L, x, true), BIV = palettes.BIVARIATE;
     const cut = (b, L, i) => i === 0 ? (classify.single(b, 0) ? f(L, b.edges[0]) : T('up to {v}', { v: f(L, b.edges[1]) })) : i === 2 ? T('above {v}', { v: f(L, b.edges[2]) }) : T('{from} to {to}', { from: f(L, b.edges[1]), to: f(L, b.edges[2]) });
     const nameA = T(E.V[A.key].label), nameB = T(E.V[B.key].label), cells = bivCells(E, A, B, ea, eb);
@@ -89,13 +93,20 @@
     const grid = `${barB}${[2, 1, 0].map(r => tick(bb, B, r, 'biv-ty') + [0, 1, 2].map(c => cell(r, c)).join('')).join('')}<span></span><span></span>${barA}<span></span><span></span>${[0, 1, 2].map(c => tick(ba, A, c, 'biv-tx')).join('')}${name(A, ea, chA, 'biv-na', BIV[0][2])}`;
     const corners = [[2, 0], [0, 2], [2, 2], [0, 0]].map(([r, c]) => `<div class="row"><span class="sw" style="background:${BIV[r][c]}"></span><span>${bivWordsHtml(E, A, B, r, c)}</span></div>`).join('');
     const why = [...new Set([bivWhy(A), bivWhy(B)].filter(Boolean))], ties = [bivTies(E, A, ba, ea, nameA), bivTies(E, B, bb, eb, nameB)].filter(Boolean);
-    const note = `<div class="el-note biv-note">${esc(why.length ? why.join(' ') : T('Each dataset is split into three groups (low, middle, high) with about the same number of municipalities.'))} ${ties.length ? esc(ties.join(' ')) + ' ' : ''}${esc(T('The numbers count the municipalities of each color. Select a color to see them on the map.'))}</div>`;
+    const inside = E.within ? E.within.idx.size : 0, nOut = E.within ? E.geo.pr - inside : 0, inRegion = E.within ? (i) => !E.outside(i) : undefined;
+    const cutFrom = E.within ? T('Each dataset is split into three groups (low, middle, high) within {name}: about {k} of its {n} municipalities in each.', { name: E.within.name, k: Math.round(inside / 3), n: inside })
+      : T('Each dataset is split into three groups (low, middle, high) with about the same number of municipalities.');
+    const note = `<div class="el-note biv-note">${esc(why.length ? why.join(' ') : cutFrom)} ${ties.length ? esc(ties.join(' ')) + ' ' : ''}${esc(T('The numbers count the municipalities of each color. Select a color to see them on the map.'))}</div>`;
+    // where the groups are cut from: all of Puerto Rico (the default) or a region; a region of 9 to 15 municipios holds 3 to 5 in each group
+    const on = E.within ? E.within.id : '', grp = (k, label) => { const rs = region.list.filter(r => r.kind === k); return rs.length ? `<optgroup label="${esc(T(label))}">${rs.map(r => `<option value="${esc(r.id)}"${r.id === on ? ' selected' : ''}>${esc(r.name)} (${r.n})</option>`).join('')}</optgroup>` : ''; };
+    const scope = region && region.list.length ? `<label class="biv-scope">${esc(T('Groups within'))} <select data-ecwithin${on ? ' class="on"' : ''}><option value="">${esc(T('All of Puerto Rico'))}</option>${grp('planning', 'FPR planning regions')}${grp('tourism', 'Tourism regions')}</select></label>` : '';
+    const outRow = nOut ? `<div class="row"><span class="sw" style="background:${E.OUTSIDE}"></span>${esc(T('Outside {name}: no group', { name: E.within.name }))}<small>${nOut}</small></div>` : '';
     const m = /^([0-2]),([0-2])$/.exec(sel || ''), r0 = m && +m[1], c0 = m && +m[2];
     const names = m ? cells.map((x, i) => x && x[0] === r0 && x[1] === c0 ? E.geo.names[i] : null).filter(Boolean) : [];
     const picked = m ? `<div class="biv-sel" role="status"><span class="sw" style="background:${BIV[r0][c0]}"></span><div><b>${bivWordsHtml(E, A, B, r0, c0)}</b>: ${esc(placesLabel(names.length))}${names.length ? ` · ${esc(names.join(', '))}` : ''} <button type="button" class="linklike" data-ecbiv="">${esc(T('Show all'))}</button></div></div>` : '';
-    const nod = cells.filter((x, i) => !x && !(E.V[A.key].noValue && ea.a[i] == null) && !(E.V[B.key].noValue && eb.a[i] == null)).length;
+    const nod = cells.filter((x, i) => !x && !(E.outside && E.outside(i)) && !(E.V[A.key].noValue && ea.a[i] == null) && !(E.V[B.key].noValue && eb.a[i] == null)).length;
     const swap = `<button type="button" class="linklike biv-swap" data-ecbivswap title="${esc(T('Swap: {b} across, {a} up', { a: nameA, b: nameB }))}" aria-label="${esc(T('Swap: {b} across, {a} up', { a: nameA, b: nameB }))}"><span aria-hidden="true">⇄</span> ${esc(T('Swap'))}</button>`;
-    return `<div class="el-block biv-block"><div class="el-t">${esc(T('Two datasets together'))}${one && chA ? ` <small>${esc(chA)}</small>` : ''}${swap}</div>${name(B, eb, chB, 'biv-nb', BIV[2][0])}<div class="biv" role="group" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${grid}</div>${picked}<div class="biv-keys">${corners}</div>${note}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T('No data'))}<small>${nod}</small></div>` : ''}${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ')}${reliable(E, B, eb, nameB + ': ')}</div>`;
+    return `<div class="el-block biv-block"><div class="el-t">${esc(T('Two datasets together'))}${one && chA ? ` <small>${esc(chA)}</small>` : ''}${swap}</div>${scope}${name(B, eb, chB, 'biv-nb', BIV[2][0])}<div class="biv" role="group" aria-label="${esc(T('Bivariate legend: {a} increases to the right, {b} increases upward', { a: nameA, b: nameB }))}">${grid}</div>${picked}<div class="biv-keys">${corners}</div>${note}${outRow}${nod ? `<div class="row"><span class="sw" style="background:${palettes.NOVAL}"></span>${esc(T('No data'))}<small>${nod}</small></div>` : ''}${flat(E, ea, nameA + ': ')}${flat(E, eb, nameB + ': ')}${empty(E, A, ea, nameA + ': ')}${empty(E, B, eb, nameB + ': ')}${reliable(E, A, ea, nameA + ': ', inRegion)}${reliable(E, B, eb, nameB + ': ', inRegion)}</div>`;
   }
   function single(E, L, e) {
     const b = E.breaks(L, e.y), cols = b.div ? palettes.diverging(L.ramp) : E.ramp(L), vals = e.a.slice(0, E.geo.pr), n = counts(b, vals);
@@ -117,10 +128,10 @@
     return `<div class="el-block"><div class="el-t">${esc(title)}</div>${rows.map(r => `<div class="row"><i class="el-line" style="border-top:${r.width}px solid ${r.color}"></i>${esc(r.label)}</div>`).join('')}${note ? `<div class="el-note">${esc(note)}</div>` : ''}</div>`;
   }
   /** The blocks of the legend for the visible layers that have values: shaded layers first (one, or two as a bivariate map), then symbols, then the line layers of
-      `o.lines` (blocks made by lines()). `o.biv` is the square chosen in a two-layer legend ("r,c"). */
+      `o.lines` (blocks made by lines()). `o.biv` is the square chosen in a two-layer legend ("r,c"); `o.region` the region it can cut its groups from (bivariate()). */
   function blocks(E, layers, evals, small, o = {}) {
     const vis = layers.filter(l => l.visible && evals[l.id] && evals[l.id].a), fills = vis.filter(l => l.mode === 'fill'), parts = [], marks = [];
-    if (fills.length >= 2) { parts.push(bivariate(E, fills[0], fills[1], evals[fills[0].id], evals[fills[1].id], o.biv)); marks.push('fill'); }
+    if (fills.length >= 2) { parts.push(bivariate(E, fills[0], fills[1], evals[fills[0].id], evals[fills[1].id], o.biv, o.region)); marks.push('fill'); }
     else if (fills.length === 1) { parts.push(single(E, fills[0], evals[fills[0].id])); marks.push('fill'); }
     vis.filter(l => l.mode === 'symbol').forEach(L => { parts.push(symbols(E, L, evals[L.id], small, fills.length > 0)); marks.push(fills.length ? 'ring' : 'symbol'); });
     (o.lines || []).forEach(h => { parts.push(h); marks.push('line'); });
