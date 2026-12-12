@@ -57,7 +57,7 @@ const Governance = (function () {
       const w = s.watch;
       rows.push({ id: 'watch', label: T('Terms pages compared each day'),
         html: esc(T('{n} of {m} pages of licenses and terms are compared each day with what they said when last recorded.', { n: fmt(w.compared), m: fmt(w.pages) }))
-          + (w.not_compared ? ' ' + esc(Tn(w.not_compared, '{n} page refuses programs or shows its text only in a browser: a person reads it.', '{n} pages refuse programs or show their text only in a browser: a person reads them.')) : '')
+          + (w.not_compared ? ' ' + esc(Tn(w.not_compared, 'A program cannot compare {n} page: a person reads it.', 'A program cannot compare {n} pages: a person reads them.')) : '')
           + (w.no_page ? ' ' + esc(Tn(w.no_page, '{n} source names no such page.', '{n} sources name no such page.')) : '') });
     }
     rows.push({ id: 'files', label: T('Published files, by license class'),

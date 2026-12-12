@@ -74,7 +74,7 @@ test('the rows of the registers say what the published summary holds', () => {
   assert.ok(!/run out in the next|run out\.|no check on record/.test(text(now.clock.html)), 'on the day of the latest check nothing has run out or runs out soon');
   const w = g.sources.watch;
   assert.ok(text(by.watch.html).startsWith(`${w.compared} of ${w.pages} pages of licenses and terms are compared each day with what they said when last recorded.`), text(by.watch.html));
-  if (w.not_compared) assert.ok(text(by.watch.html).includes(`${w.not_compared} pages refuse programs or show their text only in a browser: a person reads them.`));
+  if (w.not_compared) assert.ok(text(by.watch.html).includes(`A program cannot compare ${w.not_compared} pages: a person reads them.`));
   if (w.no_page) assert.ok(text(by.watch.html).includes(`${w.no_page} sources name no such page.`));
   assert.ok(text(by.files.html).startsWith(`${g.files.records} files. `));
   const open = Object.values(g.files.reviews.open).reduce((a, b) => a + b, 0);
@@ -98,7 +98,7 @@ test('the clock row says what runs out soon, what has run out and which sources 
   const by = Object.fromEntries(G.registerRows(g, new Date(2027, 0, 15)).map(r => [r.id, r]));
   assert.strictEqual(text(by.clock.html), 'A check counts for 12 months. 3 of 6 checks are in date. The first runs out on 2027-02. 1 runs out in the next 60 days. 2 checks have run out. 1 source has no check on record.');
   assert.ok(by.clock.html.includes('<b>2 checks have run out.</b>') && by.clock.html.includes('<b>1 source has no check on record.</b>'), 'what has run out stands out');
-  assert.strictEqual(text(by.watch.html), '3 of 4 pages of licenses and terms are compared each day with what they said when last recorded. 1 page refuses programs or shows its text only in a browser: a person reads it. 1 source names no such page.');
+  assert.strictEqual(text(by.watch.html), '3 of 4 pages of licenses and terms are compared each day with what they said when last recorded. A program cannot compare 1 page: a person reads it. 1 source names no such page.');
   const calm = Object.fromEntries(G.registerRows(g, new Date(2026, 0, 20)).map(r => [r.id, r]));
   assert.ok(!calm.clock.html.includes('have run out') && !calm.clock.html.includes('in the next'));
 });

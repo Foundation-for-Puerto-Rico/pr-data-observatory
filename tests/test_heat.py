@@ -4,7 +4,7 @@
 
 The scene reader is checked on small Landsat-like scenes written here (a ST_B10 and a QA_PIXEL GeoTIFF on a 60 m grid): only clear land pixels count, each flag of
 QA_PIXEL removes a pixel, the scale and offset give degrees Celsius, cells outside the scene are skipped, and a scene in another UTM zone lands on the right cells.
-The composite is checked for its median (odd, even and empty cells, and a cold outlier), its minimum of three views and its water rule (a cell seen as water in
+Where USGS's emissivity is impossible for vegetation the build's own calculation replaces USGS's temperature (the emissivity floor). The composite is checked for its median (odd, even and empty cells, and a cold outlier), its minimum of three views and its water rule (a cell seen as water in
 at least half of its cloud-free views has no value; one seen as water less often keeps its land views). The published files are checked without the cache: the 901
 barrios in the crosswalk's order, temperatures in a plausible range, the 90th percentile never below the median, shares between 0 and 100, residents never above
 the area's, municipios' residents as the sums of their barrios', Puerto Rico's share of hot land close to 10% by construction, and the physics the build checks
@@ -33,11 +33,12 @@ K = lambda c: int(round((c + 273.15 - heat.ST_OFFSET) / heat.ST_SCALE))   # degr
 
 
 def scene(d, name, st, qa, x0=500000.0, y0=2050000.0, epsg=32620, extra=None):
-    """A Landsat-like scene: ST and QA (and any `extra` bands, {suffix: array}) at 30 m with a 60 m overview (level 1), named as the USGS files are."""
+    """A Landsat-like scene: ST and QA (and any `extra` bands, {suffix: array}) at 30 m with a 60 m overview (level 1), named as the USGS files are. USGS's
+    emissivity band (ST_EMIS) is 0.98 everywhere unless `extra` gives it."""
     kw = dict(tiepoint=(0, 0, 0, x0, y0, 0), scale=(30.0, 30.0, 0), epsg=epsg, tile=16)
     name = name if name.startswith("LC0") else "LC09_" + name
     paths = {}
-    for suffix, arr in {"ST_B10": st, "QA_PIXEL": qa, **(extra or {})}.items():
+    for suffix, arr in {"ST_B10": st, "QA_PIXEL": qa, "ST_EMIS": np.full(np.shape(st), 9800), **(extra or {})}.items():
         arr = np.asarray(arr, np.uint16)
         paths[suffix] = write_tiff(Path(d) / f"{name}_{suffix}.TIF", [arr.repeat(2, 0).repeat(2, 1), arr], nodata=None if suffix == "QA_PIXEL" else 0, **kw)
     return {"id": name, "date": "2026-07-01", "epsg": epsg, "cloud": 10, "st": str(paths["ST_B10"]), "qa": str(paths["QA_PIXEL"])}
@@ -101,7 +102,7 @@ class SceneReader(unittest.TestCase):
             st = np.array([[K(a), K(b)], [K(30), K(30)]])
             qa = np.array([[CLEAR, CLEAR], [CLEAR if k < 2 else 1 << 3, 1 << 3]])  # cell 2 has two clear views only; cell 3 none
             scs.append(scene(self.dir.name, f"s{k}", st, qa))
-        lst, n, nfill, used, total, check, water, cold = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, nfill, used, total, check, water, cold, nemis = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertFalse(water.any())
         self.assertEqual(list(nfill), [0, 0, 0, 0])
         self.assertEqual(list(n), [6, 6, 2, 0])
@@ -118,7 +119,7 @@ class SceneReader(unittest.TestCase):
         temps = [[22, 28, 30, 30], [23, 29, 30, 30], [-80, 30, -70, 30], [-95, -60, -70, 30]]   # cell 0: two views of four are cloud, like the cells at Pico del Este
         flags = [[CLEAR, CLEAR, WATER, CLEAR], [CLEAR, CLEAR, WATER, CLEAR], [CLEAR, CLEAR, CLEAR, CLEAR], [CLEAR, CLEAR, CLEAR, CLEAR]]
         scs = [scene(self.dir.name, f"c{k}", np.array([K(x) for x in t]).reshape(2, 2), np.array(f).reshape(2, 2)) for k, (t, f) in enumerate(zip(temps, flags))]
-        lst, n, nfill, used, total, check, water, cold = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, nfill, used, total, check, water, cold, nemis = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual(list(n), [2, 3, 0, 4])                          # the views that are ground
         self.assertTrue(np.isnan(lst[0]))                                # two views left: no value, not the -28.5 C their median with the cloud gave
         self.assertAlmostEqual(lst[1], 29.0, places=2)                   # the median of 28, 29 and 30, not of those and -60
@@ -128,7 +129,7 @@ class SceneReader(unittest.TestCase):
         self.assertLessEqual(heat.MIN_GROUND_C, 5)                       # below any ground of a summer morning here; the coolest cell of the build is above 20 C
         # just above the floor a view stays, just below it goes
         one = scene(self.dir.name, "edge", np.array([K(0.5), K(-0.5), K(-40), K(-40)]).reshape(2, 2), np.full((2, 2), CLEAR))
-        lst, n, _, used, total, _, _, cold = heat.composite([one], {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, _, used, total, _, _, cold, _ = heat.composite([one], {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual((list(n), total, cold, len(used)), ([1, 0, 0, 0], 4, 3, 1))
 
     def test_a_cell_seen_as_water_in_half_of_its_views_has_no_value(self):
@@ -138,14 +139,14 @@ class SceneReader(unittest.TestCase):
         flags = [[WATER, WATER, CLEAR, WATER], [WATER, WATER, CLEAR, WATER], [WATER, CLEAR, CLEAR, WATER], [CLEAR, CLEAR, CLEAR, WATER],
                  [CLEAR, CLEAR, CLEAR, WATER], [CLEAR, CLEAR, CLEAR, 1 << 3], [CLEAR, 1 << 3, WATER, 1 << 3], [CLEAR, 1 << 3, 1 << 3, 1 << 3]]
         scs = [scene(self.dir.name, f"w{k}", np.full((2, 2), K(30.0)), np.array(f).reshape(2, 2)) for k, f in enumerate(flags)]
-        lst, n, nfill, used, total, check, water, cold = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, nfill, used, total, check, water, cold, nemis = heat.composite(scs, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual(list(n), [5, 4, 6, 0])                          # the land observations
         self.assertEqual(list(water), [False, False, False, True])       # water on 3 of 8, 2 of 6, 1 of 7 and 5 of 5 cloud-free views
         self.assertAlmostEqual(lst[0], 30.0, places=2)
         self.assertTrue(np.isnan(lst[3]))
         # half is enough: a fourth water view on cell 1 (2 of 6 becomes 4 of 8) makes it water, and its four land views no longer give a value
         more = [scene(self.dir.name, f"x{k}", np.full((2, 2), K(30.0)), np.array([CLEAR, WATER, CLEAR, 1 << 3]).reshape(2, 2)) for k in range(2)]
-        lst, n, _, _, _, _, water, _ = heat.composite(scs + more, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        lst, n, _, _, _, _, water, _, _ = heat.composite(scs + more, {32620: (X, Y)}, 4, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual((int(n[1]), bool(water[1])), (4, True))
         self.assertTrue(np.isnan(lst[1]))
         self.assertAlmostEqual(lst[0], 30.0, places=2)
@@ -170,10 +171,47 @@ class SceneReader(unittest.TestCase):
         st = np.array([[0, 0], [0, K(31.0)]])                   # USGS has a value for one cell only
         sc = scene(self.dir.name, "fill", st, np.full((2, 2), CLEAR), extra=extra)
         X, Y = self.cells(2)
-        idx, t, filled, _ = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
+        idx, t, how, _ = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
         order = np.argsort(idx)
-        self.assertEqual(list(filled[order]), [True, True, True, False])
+        self.assertEqual(list(how[order]), [heat.GAP, heat.GAP, heat.GAP, heat.USGS])
         np.testing.assert_allclose(t[order], temps.ravel(), atol=0.05)   # the rounding of the bands' integers, not the method
+
+    def test_where_usgs_emissivity_is_impossible_for_vegetation_the_build_computes_the_temperature(self):
+        # a forest at 28 C. USGS computed cells 1, 2 and 3 with an emissivity far too low, so its ST_B10 there is far too high (the blocks of El Yunque).
+        K1, K2 = heat.K_TIRS["LC09"]
+        temp = 28.0
+        red, nir = np.array([0.03, 0.03, 0.03, 0.12, 0.03, 0.03]), np.array([0.40, 0.40, 0.40, 0.18, 0.40, 0.40])   # cell 3 is bare (NDVI 0.2), the rest forest (0.86)
+        ndvi = (nir - red) / (nir + red)
+        eps = np.interp(ndvi, *heat.EMIS_NDVI)
+        at, ur, dr = 0.82, 1.15, 1.95
+        toa = at * (eps * K1 / (np.exp(K2 / (temp + 273.15)) - 1) + (1 - eps) * dr) + ur
+        usgs_eps = np.array([0.985, 0.71, 0.899, 0.71, 0.901, 0.0])          # cell 5: USGS has neither emissivity nor temperature (the gap)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            usgs = K2 / np.log(K1 / (((toa - ur) / at - (1 - usgs_eps) * dr) / usgs_eps) + 1) - 273.15   # what USGS's emissivity makes of the same radiance
+        self.assertGreater(usgs[1] - temp, 15)                              # 0.71 over forest: more than 15 K too hot
+        DN = lambda x, sc, off=0.0: np.round((x - off) / sc)
+        grid = lambda a: np.concatenate([a, a[:2]]).reshape(2, 4)           # 2 x 4 cells; the last two repeat cells 0 and 1
+        st = np.array([K(x) if np.isfinite(x) else 0 for x in usgs])
+        extra = {"ST_TRAD": grid(DN(toa, 0.001)), "ST_URAD": np.full((2, 4), DN(ur, 0.001)), "ST_DRAD": np.full((2, 4), DN(dr, 0.001)),
+                 "ST_ATRAN": np.full((2, 4), DN(at, 0.0001)), "SR_B4": grid(DN(red, 0.0000275, -0.2)), "SR_B5": grid(DN(nir, 0.0000275, -0.2)),
+                 "ST_EMIS": grid(DN(usgs_eps, 0.0001))}
+        sc = scene(self.dir.name, "emis", grid(st), np.full((2, 4), CLEAR), extra=extra)
+        cc, rr = np.meshgrid(np.arange(4), np.arange(2))
+        X, Y = 500000.0 + (cc.ravel() + 0.5) * 60, 2050000.0 - (rr.ravel() + 0.5) * 60
+        idx, t, how, _ = heat.scene_values(sc, {32620: (X, Y)}, lambda: "", None, False)
+        order = np.argsort(idx)
+        t, how = t[order][:6], how[order][:6]
+        self.assertEqual(list(how), [heat.USGS, heat.EMIS, heat.EMIS, heat.USGS, heat.USGS, heat.GAP])
+        np.testing.assert_allclose(t[[0, 1, 2, 5]], temp, atol=0.1)          # the forest reads 28 C whether USGS, the floor or the gap fill gave it
+        self.assertAlmostEqual(t[3], usgs[3], delta=0.01)                    # bare ground keeps USGS's value: a low emissivity can be real there
+        self.assertAlmostEqual(t[4], usgs[4], delta=0.01)                    # at the floor or above it, USGS's value stays
+        self.assertGreater(t[4] - temp, 3)
+        # the composite counts the views the floor computed, apart from the gap fill's
+        lst, n, nfill, _, _, _, _, _, nemis = heat.composite([sc] * 3, {32620: (X, Y)}, 8, offline=False, tok=lambda: "", parallel=2, check_fill=False)
+        self.assertEqual((list(nemis[:6]), list(nfill[:6])), ([0, 3, 3, 0, 0, 0], [0, 0, 0, 0, 0, 3]))
+        np.testing.assert_allclose(lst[[1, 2, 5]], temp, atol=0.1)
+        self.assertLess(heat.EMIS_FLOOR, 0.93)                              # below the first percentile of USGS's emissivity on vegetated cells
+        self.assertGreaterEqual(np.interp(heat.EMIS_GREEN_NDVI, *heat.EMIS_NDVI), 0.975)   # from that NDVI up the build's emissivity is vegetation's
 
     def test_median_by_cell_odd_even_and_empty(self):
         idx = np.array([2, 0, 2, 0, 2, 0, 0], np.int32)
@@ -305,6 +343,15 @@ class PublishedFiles(unittest.TestCase):
         self.assertEqual(m["stored"]["beyond_pct"][0], 0.0)               # nothing colder than the image can hold
         for level in ("m", "b"):
             self.assertGreater(min(v for v in self.col("heat_lst_med", level) if v is not None), 15)
+
+    def test_the_views_usgs_computed_with_an_impossible_emissivity_are_replaced(self):
+        # 2026-12-12: blocks of forest in El Yunque were published at 36 to 53 C; USGS's emissivity there is 0.62 to 0.90, and vegetation's is about 0.98
+        f = self.s["notes"]["emissivity_floor"]
+        self.assertEqual((f["min_emissivity"], f["min_ndvi"]), (heat.EMIS_FLOOR, heat.EMIS_GREEN_NDVI))
+        self.assertGreater(f["views_computed"], 0)
+        self.assertLessEqual(f["cells_mostly_computed"], f["cells_with_a_computed_view"])
+        self.assertLess(f["cells_with_a_computed_view"], 0.01 * self.s["notes"]["grid"]["cells"])   # fixed blocks, not a share of the island
+        self.assertLess(f["views_computed"], 0.01 * self.s["notes"]["composite"]["clear_observations"])
 
 
 if __name__ == "__main__":

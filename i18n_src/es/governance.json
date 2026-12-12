@@ -171,7 +171,7 @@
  "Each morning a program compares the page of each license or set of terms with what the page said when it was last recorded. A person reads again a page that changed.": "Cada mañana un programa compara la página de cada licencia o conjunto de términos con lo que la página decía cuando se registró por última vez. Una persona vuelve a leer la página que cambió.",
  "A change that brings a new year of data needs a check of its source's terms made in the 30 days before.": "Un cambio que trae un año nuevo de datos necesita una verificación de los términos de su fuente hecha en los 30 días anteriores.",
  "A check made before 13 December 2026 may say only that the link worked. Those checks count until they run out. From that day a check says what the reading of the terms found.": "Una verificación hecha antes del 13 de diciembre de 2026 puede decir solo que el enlace funcionaba. Esas verificaciones cuentan hasta que vencen. Desde ese día, una verificación dice qué se encontró al leer los términos.",
- "Some pages of terms refuse programs, or show their text only in a browser. The daily comparison leaves them out, and a person reads them when their check runs out.": "Algunas páginas de términos rechazan los programas, o muestran su texto solo en un navegador. La comparación diaria las deja fuera, y una persona las lee cuando vence su verificación.",
+ "A program cannot compare some pages of terms: most of them refuse programs or show their text only in a browser. The daily comparison leaves them out, and a person reads them when their check runs out.": "Un programa no puede comparar algunas páginas de términos: la mayoría rechaza los programas o muestra su texto solo en un navegador. La comparación diaria las deja fuera, y una persona las lee cuando vence su verificación.",
  "The daily comparison began on 12 December 2026, from what each page said that day. It does not show a change made between a source's last check and that day.": "La comparación diaria comenzó el 12 de diciembre de 2026, a partir de lo que cada página decía ese día. No muestra un cambio hecho entre la última verificación de una fuente y ese día.",
  "Clock on source terms": "Reloj de los términos de las fuentes",
  "A check counts for {n} months.": "Una verificación cuenta por {n} meses.",
@@ -191,9 +191,9 @@
  ],
  "Terms pages compared each day": "Páginas de términos comparadas cada día",
  "{n} of {m} pages of licenses and terms are compared each day with what they said when last recorded.": "{n} de {m} páginas de licencias y términos se comparan cada día con lo que decían cuando se registraron por última vez.",
- "{n} page refuses programs or shows its text only in a browser: a person reads it.": [
-  "{n} página rechaza los programas o muestra su texto solo en un navegador: la lee una persona.",
-  "{n} páginas rechazan los programas o muestran su texto solo en un navegador: las lee una persona."
+ "A program cannot compare {n} page: a person reads it.": [
+  "Un programa no puede comparar {n} página: la lee una persona.",
+  "Un programa no puede comparar {n} páginas: las lee una persona."
  ],
  "{n} source names no such page.": [
   "{n} fuente no indica una página así.",
