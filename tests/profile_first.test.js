@@ -70,3 +70,17 @@ test('a municipio with no value in the latest year of a dataset gets its own lat
   }
   assert.ok(older > 0, 'some municipio did not report the latest year');
 });
+
+test('only the Comptroller series (muni_*) fall back to an older year; every other row is of its dataset\'s latest year', () => {
+  const p = profile(Core.datasets.FILES.map(f => f.name)), X = p.P.E, pr = X.geo.pr;
+  let rows = 0;
+  for (const v of X.list().filter(v => !/^muni_/.test(v.key) && !v.static)) {
+    const last = X.values(v.key, {}); if (!last) continue;
+    for (let i = 0; i < pr; i++) {
+      const r = p.rowOf(v, i); if (!r) continue;
+      assert.strictEqual(r.year, last.year, `${X.geo.names[i]} ${v.key}: a row of an older year`);
+      rows++;
+    }
+  }
+  assert.ok(rows > 0, 'some rows were checked');
+});
