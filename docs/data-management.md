@@ -523,8 +523,8 @@ name, six files with the publisher's field names, one with two added fields writ
 like codes and are not were reviewed and left: -99 is a longitude in the hurricane tracks, and the few single values of 9,999 or 999,999 are real figures, which
 is why a number made of nines counts only when it repeats ten times.
 
-**Weight** (`python budget.py`, 2026-12-11, compressed). The section loads after the page is ready, like the data checks: route `datamgmt` lists
+**Weight** (`python budget.py`, 2026-12-12, compressed). The section loads after the page is ready, like the data checks: route `datamgmt` lists
 `js/datastandards.js` (2.2 KB) and its Spanish module (1.3 KB) under `deferred`, and `data_standards.json` (4.8 KB) under `later`. With them the scripts the page
 adds after it is ready are 10.5 KB, so `deferred_kb` went from 8 to 11. Before the page is ready, the section adds its heading, its link in the list of sections
-and two Spanish strings: scripts 36.0 of 36 KB (36,831 bytes; the check trips above 36,915) and data 38.9 of 39 KB (`registry.json` gained the row of
+and two Spanish strings: scripts 36.0 of 36 KB (36,831 bytes; the check trips above 36,915) and data 39.0 of 39 KB (39,888 bytes; the check trips above 39,987; `registry.json` gained the row of
 `data_standards.json`). Both lines are full: the next string or file on this page needs room made or the budget raised.
