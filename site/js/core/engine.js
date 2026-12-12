@@ -96,9 +96,30 @@
       const real = v.unit === '$' && L.real ? `, ${T('{year} dollars', { year: E.cpiRef })}` : '';
       return `${T(v.label)}${L.norm === 'value' ? '' : ' · ' + (nopt ? lc(T(nopt[1])) : L.norm)}${L.norm === 'change' ? ` (${E.base} → ${y ?? ''})` : ''}${real}`;
     };
+    /** A period with its kind of year when it is not a calendar year: "federal fiscal year 2024". */
+    const named = (v, y) => {
+      const lab = time.label(v, y), k = v.time && v.time.year;
+      return k === 'us_fiscal' ? T('federal fiscal year {year}', { year: lab }) : k === 'pr_fiscal' ? T('Puerto Rico fiscal year {year}', { year: lab }) : k === 'school' ? T('school year {year}', { year: lab }) : lab;
+    };
+    E.period = named;
+    /** The kind of period of a dataset, in words. */
+    E.periodKind = (v) => {
+      const t = v && v.time; if (!t) return '';
+      if (t.type === 'snapshot') return t.asOf ? T('one date ({date})', { date: t.asOf }) : T('one date');
+      if (t.type === 'static') return T('fixed: it does not change with the year');
+      if (t.type === 'window') return T('{n}-year survey window, named by its last year', { n: t.windowYears || 5 });
+      if (t.yearsBack) return T('several years together, named by the last one');
+      if (t.year === 'us_fiscal') return T('federal fiscal year (October to September), named by the year it ends');
+      if (t.year === 'pr_fiscal') return T('Puerto Rico fiscal year (July to June), named by the year it ends');
+      if (t.year === 'school') return t.named === 'start' ? T('school year, named by the year it starts') : T('school year, named by the year it ends');
+      if (t.type === 'event') return T('events, by the calendar year of each one');
+      if (t.day) return t.day === '06-30' ? T('June 30 of each year') : t.day === '12-31' ? T('December 31 of each year') : T('April 1 of each census year');
+      return t.type === 'point' || t.type === 'vintage' ? T('one date in each year') : T('calendar year');
+    };
+    E.periodNote = (keys) => [...new Set([].concat(keys))].map(k => E.V[k]).filter(v => v && v.time).map(v => `${T(v.label)}: ${E.periodKind(v)}`).join('. ');
     E.chip = (L, ev) => {   // which period a layer shows: a year, or the whole window of a survey (2020–2024)
       if (!ev || ev.y == null) return '';
-      const v = E.V[L.key], lab = time.label(v, ev.y);
+      const v = E.V[L.key], lab = named(v, ev.y);
       return time.isFixed(v) ? T('snapshot {year}', { year: ev.y }) : ev.exact ? lab : ev.early ? T('first data {year}', { year: lab }) : T('{year} (latest at or before {max})', { year: lab, max: E.year });
     };
 

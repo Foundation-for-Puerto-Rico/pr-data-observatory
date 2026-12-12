@@ -3929,6 +3929,72 @@
   ]
  },
  {
+  "id": "puerto-rico-fiscal-year",
+  "term": "Puerto Rico fiscal year",
+  "term_es": "Año fiscal de Puerto Rico",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The budget year of the Government of Puerto Rico: from July 1 of one calendar year to June 30 of the next. It is named for the year it ends: fiscal year 2025 is July 2024 to June 2025.",
+  "plain_es": "El año presupuestario del Gobierno de Puerto Rico: del 1 de julio de un año natural al 30 de junio del siguiente. Lleva el nombre del año en que termina: el año fiscal 2025 va de julio de 2024 a junio de 2025.",
+  "source": {
+   "name": "Oficina de Gerencia y Presupuesto, Manual del Proceso Presupuestario, Términos y definiciones",
+   "url": "https://gestion-presupuestaria.ogp.pr.gov/seccion.html?codigo=1.3.1",
+   "checked": "2026-12-12"
+  },
+  "match": {
+   "en": [
+    "Puerto Rico fiscal year",
+    "Puerto Rico fiscal years",
+    "Puerto Rico's fiscal year"
+   ],
+   "es": [
+    "año fiscal de Puerto Rico",
+    "años fiscales de Puerto Rico"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_periods"
+  ]
+ },
+ {
+  "id": "school-year",
+  "term": "School year",
+  "term_es": "Año escolar",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A year of classes, which starts in one calendar year and ends in the next. The observatory writes both years, for example 2024–25; the source of each dataset names it by one of the two.",
+  "plain_es": "Un año de clases, que comienza en un año natural y termina en el siguiente. El observatorio escribe los dos años, por ejemplo 2024–25; la fuente de cada conjunto de datos lo nombra por uno de los dos.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Periods: calendar years, fiscal years, windows and snapshots",
+   "url": "https://observatory.foundationpr.org/dictionary.html#methods.std_periods",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Períodos: años naturales, años fiscales, ventanas y cortes de datos",
+   "checked": "2026-12-12"
+  },
+  "match": {
+   "en": [
+    "school year",
+    "school years",
+    "academic year",
+    "academic years"
+   ],
+   "es": [
+    "año escolar",
+    "años escolares",
+    "año académico",
+    "años académicos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_periods"
+  ]
+ },
+ {
   "id": "obligation",
   "term": "Obligation",
   "term_es": "Obligación",
