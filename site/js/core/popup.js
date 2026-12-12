@@ -52,7 +52,8 @@
   function group(E, layers, evals, i) {
     const f = layers.filter(l => l.visible && l.mode === 'fill' && evals[l.id] && evals[l.id].a); if (f.length < 2) return '';
     const st = dep('stack'), x = st.bivCells(E, f[0], f[1], evals[f[0].id], evals[f[1].id])[i];
-    return x ? `<div class="eh-biv"><span class="sw" style="background:${dep('palettes').BIVARIATE[x[0]][x[1]]}"></span>${esc(st.bivWords(E, f[0], f[1], x[0], x[1]))}</div>` : '';
+    if (!x && E.outside && E.outside(i)) return `<div class="eh-biv"><span class="sw" style="background:${E.OUTSIDE}"></span>${esc(T('Outside {name}: no group', { name: E.within.name }))}</div>`;   // groups within a region (decision 133, step 3a)
+    return x ? `<div class="eh-biv"><span class="sw" style="background:${dep('palettes').BIVARIATE[x[0]][x[1]]}"></span>${esc(st.bivWords(E, f[0], f[1], x[0], x[1]))}${E.within ? ` <small>${esc(T('within {name}', { name: E.within.name }))}</small>` : ''}</div>` : '';
   }
   function hover(E, layers, evals, i) {
     const rows = layers.filter(l => l.visible).map(L => { const r = value(E, L, evals[L.id], i); return `<div class="eh-row">${swatch(E, L)}<span>${esc(T(E.V[L.key].label))}</span><b${r.flagged || r.miss ? ` class="${[r.flagged ? 'unrel' : '', r.miss ? 'miss' : ''].filter(Boolean).join(' ')}"` : ''}>${esc(r.txt)}${r.flagged ? `<span class="sr-only"> (${esc(reliability.lessReliable())})</span>` : ''}</b></div>`; }).join('');
