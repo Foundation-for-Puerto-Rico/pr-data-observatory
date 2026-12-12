@@ -4,7 +4,7 @@ The observatory is a general model of Puerto Rico. Its fields of information are
 `dictionary_src/domains.json`, and `docs/domains.md` (generated) shows the current set. Nothing in the pages, the chat, the catalog or the documentation
 may hard-code a domain name or how many domains there are.
 
-Rules that apply to every addition (from the project brief):
+Rules that apply to every addition (from the project brief; the policy they belong to is `docs/governance.md`):
 
 - **Open data only, no API keys.** Record the license, the terms and the source. One exception (HANDOFF decision 70): the Federal Audit Clearinghouse API needs a free api.data.gov key, which the build reads from the `FAC_API_KEY` environment variable. It is never written to the repository, the cache or the site. A second one waits on HANDOFF decision 75: a free NASA Earthdata token for night-time lights, read by `nightlights.py` from `EARTHDATA_TOKEN` (a GitHub secret) under the same rules (`docs/nightlights-setup.md`). A third (HANDOFF decision 94): FPR's FCC account for the Broadband Data Collection API, read by `broadband.py` from `FCC_BDC_USERNAME` and `FCC_BDC_HASH` (GitHub secrets; `docs/broadband.md`). Ask before adding any other key.
 - **No personal data and no business contact details.** Aggregated data only. If you find personal data in a source, flag it and do not display it.

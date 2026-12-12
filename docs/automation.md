@@ -1,6 +1,6 @@
 # Automatic data updates
 
-How the observatory keeps its data current without a person running builds. Part 1 is the bot that publishes; part 2 is when each source is checked and rebuilt.
+How the observatory keeps its data current without a person running builds (the policy is `docs/governance.md`, section 4.4). Part 1 is the bot that publishes; part 2 is when each source is checked and rebuilt.
 
 ## 1. The bot: a GitHub App
 
