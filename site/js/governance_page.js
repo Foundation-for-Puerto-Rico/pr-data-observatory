@@ -1,6 +1,7 @@
 /* PR Data Observatory: the Data governance page (governance.html; docs/governance.md, section 8). The policy is the page's own text; this fills
    "Where the rules stand" from two published files: the state of the registers that dictionary.py writes into data/dictionary_summary.json
-   ("governance", counted by governance.py) and the data checks of data/data_checks.json. Without this script the page still shows the policy. */
+   ("governance", counted by governance.py) and the data checks of data/data_checks.json. It then fills "Licenses and reuse" from
+   data/licences.json (governance.py, from the register of licenses). Without this script the page still shows the policy. */
 const Governance = (function () {
   'use strict';
   const CHECK_ORDER = ['verified', 'link-works-licence-stated', 'link-works', 'link-works-licence-unclear', 'unreachable', 'unchecked', 'none'];
@@ -68,6 +69,24 @@ const Governance = (function () {
   }
   const tr = (r) => `<tr data-row="${r.id}"><th scope="row">${esc(r.label)}</th><td>${r.html}</td></tr>`;
 
+  /** The text of a record in the page's language ({ en, es }); English when the other is missing. */
+  const L = (v) => (v && (v[I18N.lang] || v.en)) || '';
+  /** "Licenses and reuse": one block for each license or set of terms of data/licences.json, with the sources under it. */
+  function licenceBlocks(t) {
+    const lead = (label, text) => `<b>${esc(label)}.</b> ${esc(text)}`;
+    return (t.licences || []).map(l => {
+      const src = l.sources || [], links = [`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T('Official text'))}</a>`];
+      if (l.text) links.push(link(esc(l.text), T('Copy kept with the Observatory')));
+      const rows = src.map(s => `<tr data-source="${esc(s.id)}"><th scope="row">${link('dictionary.html#src-' + esc(s.id), s.name)}</th><td>${esc(L(s.met))}`
+        + (s.also ? '<br>' + lead(T('Its publisher also asks'), L(s.also)) : '') + (s.open ? '<br>' + lead(T('Not settled'), L(s.open)) : '')
+        + (s.credit ? `<span class="gv-credit">${lead(T('Credit line'), s.credit)}</span>` : '') + '</td></tr>').join('');
+      return `<details class="gv-lic" data-lic="${esc(l.id)}"><summary><b>${esc((I18N.lang === 'es' && l.name_es) || l.name)}</b> <span class="gv-n">${esc(Tn(src.length, '{n} source', '{n} sources'))}</span>`
+        + (src.some(s => s.open) ? ` <span class="gv-open">${esc(T('Not settled'))}</span>` : '') + '</summary>'
+        + `<p>${links.join(' · ')} · ${esc(T('Read on {date}.', { date: I18N.date(l.read) }))}</p><p>${lead(T('What it asks'), L(l.asks))}</p><p>${lead(T('To reuse the data'), L(l.reuse))}</p>`
+        + `<div class="tbl-wrap"><table class="pt gv-tbl"><thead><tr><th scope="col">${esc(T('Source'))}</th><th scope="col">${esc(T('Where the Observatory meets it'))}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+    }).join('');
+  }
+
   async function draw() {
     const body = document.getElementById('govRows'), table = document.getElementById('govState'), wait = document.getElementById('govWait');
     const rep = document.getElementById('govReport');
@@ -84,6 +103,13 @@ const Governance = (function () {
       body.insertAdjacentHTML('beforeend', checkRows(dc).map(tr).join(''));
     } catch (e) { /* the registers' rows stay; the data checks have their own section on the Data management page */ }
   }
-  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('govRows')) draw();
-  return { recent, parts, registerRows, checkRows, draw };
+  /** The list of licenses is read after the figures above are drawn. */
+  async function drawLicences() {
+    const box = document.getElementById('govLic');
+    if (!box) return;
+    try { box.innerHTML = licenceBlocks(await fetchJson('data/licences.json')); }
+    catch (e) { document.getElementById('govLicWait').textContent = T('The list could not be loaded. Reload the page to try again.'); }
+  }
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('govRows')) draw().then(drawLicences, drawLicences);
+  return { recent, parts, registerRows, checkRows, licenceBlocks, draw, drawLicences };
 })();

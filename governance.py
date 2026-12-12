@@ -1,14 +1,21 @@
 """The state of the registers, for the Data governance page (docs/governance.md; decision 134, step 1).
 
-    python governance.py           print the state of the registers, as the page shows it
-    python governance.py --json    the same as JSON
+    python governance.py             print the state of the registers, as the page shows it
+    python governance.py --json      the same as JSON
+    python governance.py --licences  print what the register of licenses lacks, if anything
 
 `summary()` counts what the two registers hold: the sources (dictionary_src/sources.json) by licence class and by the kind of check last made of
 their terms, and the published files (dictionary_src/datasets.json) by licence class, with their reviews by type and state. dictionary.py writes
 it into site/data/dictionary_summary.json ("governance"), so it is rebuilt whenever a register changes and the Tests workflow fails when it is
 stale. It holds no date of its own: the page works out "in the last 12 months" from the months of the checks.
+
+`licences()` builds the page's "Licenses and reuse" list (site/data/licences.json, also written by dictionary.py) from the register of licenses
+(dictionary_src/licences.json) and the credit lines of sources.json: what each license or set of terms asks, where the Observatory meets it and what
+a person who reuses the figures must do. `licence_problems()` says what that register lacks; contract.py fails on any of it, so a source that is
+open with conditions cannot be published without its record (docs/governance.md, rule 4.1).
 """
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -21,6 +28,11 @@ LICENCE_CLASSES = ("open", "open-with-conditions", "unstated", "own", "licensed-
 # What the last check of a source's link and terms found (sources.json, "verified.status"), strongest first. "none": no check recorded.
 CHECKS = ("verified", "link-works-licence-stated", "link-works", "link-works-licence-unclear", "unreachable", "unchecked", "none")
 REVIEW_TYPES = ("compliance", "licence", "pii")
+CONDITIONS = "open-with-conditions"            # the licence class whose sources need a record in the register of licenses
+LICENCES = SRC / "licences.json"               # the register of licenses: what each one asks, where the site meets it, what a re-user must do
+LICENCE_TEXTS = ROOT / "site" / "licenses"     # the official texts kept with the site (a license that accepts a link in place of its text has none)
+LANGS = ("en", "es")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _ordered(counter, order):
@@ -64,7 +76,98 @@ def summary(sources=None, datasets=None):
     }
 
 
+def _load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _both(v):
+    """True when `v` holds a text in each language."""
+    return isinstance(v, dict) and all(isinstance(v.get(lang), str) and v[lang].strip() for lang in LANGS)
+
+
+def conditional(sources):
+    """The ids of the data sources that are open with conditions, in the order of sources.json."""
+    return [sid for sid, s in sources.items() if isinstance(s, dict) and s.get("kind") == "data" and s.get("licence_class") == CONDITIONS]
+
+
+def licence_problems(sources=None, reg=None, texts=LICENCE_TEXTS):
+    """What the register of licenses lacks: a list of (id, message). Empty when every source that is open with conditions has a license on record,
+    with what the license asks, where the Observatory meets it and what a re-user must do, in both languages, and the address of its official text."""
+    sources = _load(SRC / "sources.json") if sources is None else sources
+    reg = _load(LICENCES) if reg is None else reg
+    lic, src, out = reg.get("licences") or {}, reg.get("sources") or {}, []
+    need = conditional(sources)
+    for sid in need:
+        r = src.get(sid)
+        if not isinstance(r, dict):
+            out.append((sid, "is open with conditions and has no record in licences.json: say what its license asks, where the Observatory meets it and what a re-user must do"))
+            continue
+        if r.get("licence") not in lic:
+            out.append((sid, f"its licence '{r.get('licence')}' is not a record of licences.json"))
+        if not _both(r.get("met")):
+            out.append((sid, "needs 'met': where the Observatory meets the conditions, in English and Spanish"))
+        for k in ("also", "open"):
+            if k in r and not _both(r[k]):
+                out.append((sid, f"'{k}' needs a text in English and in Spanish"))
+        if not (sources[sid].get("credit") or "").strip():
+            out.append((sid, "has no credit line in sources.json for a re-user to copy"))
+    for sid in src:
+        if sid not in need:
+            out.append((sid, "has a record in licences.json but is not a data source that is open with conditions in sources.json"))
+    used = {r.get("licence") for r in src.values() if isinstance(r, dict)}
+    for lid, r in lic.items():
+        if not isinstance(r, dict):
+            out.append((lid, "the license record is not an object"))
+            continue
+        if not (isinstance(r.get("name"), str) and r["name"].strip()):
+            out.append((lid, "needs a name"))
+        if "name_es" in r and not (isinstance(r["name_es"], str) and r["name_es"].strip()):
+            out.append((lid, "'name_es' is empty: give the Spanish name or leave the field out"))
+        if not str(r.get("url") or "").startswith(("https://", "http://")):
+            out.append((lid, "needs 'url': the address of the official text"))
+        if not DATE.match(str(r.get("read") or "")):
+            out.append((lid, "needs 'read': the date the text was last read on the publisher's page (YYYY-MM-DD)"))
+        for k, what in (("asks", "what the license asks"), ("reuse", "what a person who reuses the data must do")):
+            if not _both(r.get(k)):
+                out.append((lid, f"needs '{k}': {what}, in English and Spanish"))
+        if r.get("text") is not None and not (isinstance(r["text"], str) and "/" not in r["text"] and (Path(texts) / r["text"]).is_file()):
+            out.append((lid, f"its text '{r.get('text')}' is not a file of site/licenses/"))
+        if lid not in used:
+            out.append((lid, "no source uses this license record"))
+    return out
+
+
+def licences(sources=None, reg=None):
+    """The "Licenses and reuse" list as published: the licenses in the register's order, each with its sources in the order of sources.json."""
+    sources = _load(SRC / "sources.json") if sources is None else sources
+    reg = _load(LICENCES) if reg is None else reg
+    src, need, out = reg.get("sources") or {}, conditional(sources), []
+    for lid, r in (reg.get("licences") or {}).items():
+        rows = []
+        for sid in need:
+            m = src.get(sid) or {}
+            if m.get("licence") != lid:
+                continue
+            row = {"id": sid, "name": sources[sid].get("name"), "credit": sources[sid].get("credit"), "met": m.get("met")}
+            row.update({k: m[k] for k in ("also", "open") if m.get(k)})
+            rows.append(row)
+        rec = {"id": lid, "name": r.get("name"), "url": r.get("url"), "read": r.get("read"), "asks": r.get("asks"), "reuse": r.get("reuse"), "sources": rows}
+        if r.get("name_es"):
+            rec["name_es"] = r["name_es"]
+        if r.get("text"):
+            rec["text"] = "licenses/" + r["text"]
+        out.append(rec)
+    return {"sources": len(need), "licences": out}
+
+
 def main(argv):
+    if "--licences" in argv:
+        bad = licence_problems()
+        for i, msg in bad:
+            print(f"  {i}: {msg}")
+        t = licences()
+        print(f"licenses and reuse: {t['sources']} sources that are open with conditions, {len(t['licences'])} licenses or sets of terms, {len(bad)} problems")
+        return 1 if bad else 0
     s = summary()
     if "--json" in argv:
         print(json.dumps(s, indent=1))
