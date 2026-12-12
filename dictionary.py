@@ -666,6 +666,8 @@ def build(write=True):
     summary = {"built": out["built"], "entries": len(out_entries), "data_sources": sum(1 for x in sources.values() if x.get("kind") == "data"), "glossary_terms": len(glossary),
                "governance": governance.summary()}
     (DATA / "dictionary_summary.json").write_text(json.dumps(summary), encoding="utf-8")
+    # ... and the page's "Licenses and reuse" list, from the register of licenses (dictionary_src/licences.json) and the credit lines of sources.json
+    (DATA / "licences.json").write_text(json.dumps(governance.licences(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return merged, problems, miss
 
 

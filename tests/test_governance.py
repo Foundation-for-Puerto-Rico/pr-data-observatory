@@ -1,6 +1,8 @@
 """The Data governance page (docs/governance.md; decision 134, step 1): the summary of the registers agrees with the registers and with the
 published copy, the page and the guide carry the policy's version, the page stays marked as a draft while the policy is in review, its links
 have somewhere to land, and its Spanish follows its English. No network."""
+import copy
+import hashlib
 import json
 from collections import Counter
 import re
@@ -156,6 +158,96 @@ class Page(unittest.TestCase):
             for s in ([v] if isinstance(v, str) else v):
                 self.assertEqual(re.findall(r"<[^>]+>", k), re.findall(r"<[^>]+>", s), k[:60])
                 self.assertEqual(sorted(re.findall(r"\{\w+\}", k)), sorted(re.findall(r"\{\w+\}", s)), k[:60])
+
+
+class Licences(unittest.TestCase):
+    """Rule 4.1 (data governance plan, step 2): every source that is open with conditions says what its license asks, where the Observatory meets it
+    and what a person who reuses its data must do; the build fails otherwise."""
+    # the official plain texts of creativecommons.org (legalcode.txt), by SHA-256 of the file with LF line ends
+    TEXTS = {"CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+             "CC-BY-SA-4.0.txt": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = json.loads(read("dictionary_src/sources.json"))
+        cls.reg = json.loads(read("dictionary_src/licences.json"))
+
+    def problems(self, change):
+        reg = copy.deepcopy(self.reg)
+        change(reg)
+        return governance.licence_problems(self.sources, reg)
+
+    def test_the_committed_register_lacks_nothing(self):
+        self.assertEqual(governance.licence_problems(), [])
+
+    def test_every_source_with_conditions_is_listed_once(self):
+        t, need = governance.licences(), governance.conditional(self.sources)
+        listed = [s["id"] for lic in t["licences"] for s in lic["sources"]]
+        self.assertEqual(sorted(listed), sorted(need))
+        self.assertEqual(t["sources"], len(need))
+        self.assertEqual(t["sources"], governance.summary()["sources"]["by_class"]["open-with-conditions"])
+        for lic in t["licences"]:
+            self.assertTrue(lic["sources"], lic["id"])
+            for s in lic["sources"]:
+                self.assertEqual(s["credit"], self.sources[s["id"]]["credit"])
+
+    def test_a_source_without_its_record_is_a_problem(self):
+        gone = next(iter(self.reg["sources"]))
+        bad = self.problems(lambda r: r["sources"].pop(gone))
+        self.assertTrue(any(i == gone and "no record" in m for i, m in bad), bad)
+
+    def test_a_new_source_with_conditions_fails_the_contract(self):
+        import contract
+        src = dict(self.sources, new_source={"id": "new_source", "kind": "data", "licence_class": "open-with-conditions", "credit": "Source: someone"})
+        bad = contract.validate_licences(src)
+        self.assertEqual([(sev, f, i) for sev, f, i, _ in bad], [("error", "licences.json", "new_source")])
+        self.assertEqual(contract.validate_licences(self.sources), [])
+
+    def test_a_record_needs_both_languages_a_date_and_a_known_license(self):
+        sid = next(iter(self.reg["sources"]))
+        lid = self.reg["sources"][sid]["licence"]
+        cases = {"met": lambda r: r["sources"][sid].__setitem__("met", {"en": "only English"}),
+                 "open": lambda r: r["sources"][sid].__setitem__("open", {"en": "x", "es": " "}),
+                 "asks": lambda r: r["licences"][lid]["asks"].pop("es"),
+                 "reuse": lambda r: r["licences"][lid].pop("reuse"),
+                 "read": lambda r: r["licences"][lid].__setitem__("read", "December 2026"),
+                 "url": lambda r: r["licences"][lid].__setitem__("url", "opendatacommons.org"),
+                 "is not a file": lambda r: r["licences"][lid].__setitem__("text", "NOT-THERE.txt"),
+                 "is not a record": lambda r: r["sources"][sid].__setitem__("licence", "no-such-license")}
+        for word, change in cases.items():
+            bad = self.problems(change)
+            self.assertTrue(any(word in m for _, m in bad), (word, bad))
+
+    def test_a_record_nothing_needs_is_a_problem(self):
+        plain = next(k for k, s in self.sources.items() if isinstance(s, dict) and s.get("kind") == "data" and s.get("licence_class") == "open")
+        lid = next(iter(self.reg["licences"]))
+        bad = self.problems(lambda r: r["sources"].__setitem__(plain, {"licence": lid, "met": {"en": "x", "es": "x"}}))
+        self.assertTrue(any(i == plain and "not a data source that is open with conditions" in m for i, m in bad), bad)
+        bad = self.problems(lambda r: r["licences"].__setitem__("spare", dict(r["licences"][lid])))
+        self.assertTrue(any(i == "spare" and "no source uses" in m for i, m in bad), bad)
+
+    def test_the_published_copy_is_current(self):
+        self.assertEqual(json.loads(read("site/data/licences.json")), governance.licences(), "run python dictionary.py")
+
+    def test_the_texts_kept_with_the_site_are_the_official_ones(self):
+        kept = {r["text"] for r in self.reg["licences"].values() if r.get("text")}
+        self.assertTrue(set(self.TEXTS) <= kept)
+        for name, sha in self.TEXTS.items():
+            got = hashlib.sha256((SITE / "licenses" / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            self.assertEqual(got, sha, f"site/licenses/{name} is not the official text")
+
+    def test_the_page_shows_the_list_and_the_contract_knows_the_file(self):
+        html = read("site/governance.html")
+        for needle in ('id="licenses"', 'id="govLic"', 'href="#licenses"'):
+            self.assertIn(needle, html)
+        route = json.loads(read("dictionary_src/routes.json"))["routes"]["governance"]
+        self.assertIn("licences.json", route["later"])
+        files = [r["file"] for r in json.loads(read("dictionary_src/datasets.json"))["datasets"]]
+        self.assertIn("licences.json", files)
+
+    def test_the_register_names_no_person(self):
+        blob = read("dictionary_src/licences.json")
+        self.assertNotRegex(blob, r"@[A-Za-z0-9.-]+\.[a-z]{2,}")   # no e-mail address: the register is public
 
 
 class Glossary(unittest.TestCase):
