@@ -5,6 +5,8 @@ of the "Published data files" table of the data dictionary (the project lead, 20
 **fields** and **values** (data points), its size, the date it was **first published** and **last updated**, the dictionary items that **document** it and
 the state of its **compliance review**; for the whole folder it gives the totals, how they grew, and what is **not published**, as counts only.
 
+The rules these files follow are stated once, in `docs/governance.md` (the policy). This guide holds the detail of the registers and the checks.
+
 | Piece | What it does |
 |---|---|
 | `ledger.py` | Counts each file (one adapter per family of files, section 2) and computes its content hash (section 4). Keeps the ledger. `python ledger.py --count FILE [--fields]` prints the counts of a file and the fields counted; `python ledger.py --backfill [REF]` rebuilds the ledger from git. |

@@ -1,0 +1,178 @@
+# Data governance of the PR Data Observatory: the policy and how it is kept
+
+**Version 0.1, 11 December 2026. In review: Foundation for Puerto Rico (FPR) has not adopted this policy yet.** The project lead asked for it
+(decision 134). Until FPR adopts it, it describes the rules the Observatory already follows and names what is still missing.
+
+This guide is the one place where the Observatory's rules about data are stated. The other guides hold the detail of each rule and link back here.
+The public page `site/governance.html` ("Data governance" / "Gobernanza de datos") says the same in plain language and shows the state of the
+registers. Section 8 says how the page is built.
+
+## 1. Purpose and scope
+
+Data governance is how an organization decides who may make which decisions about its data, under which rules, and how it shows that the rules
+are followed. It has seven parts: a policy, roles, standards, procedures, registers, checks and a regular review.
+
+This policy covers everything the Observatory publishes: the data files of `site/data/`, the pages that show them, the data dictionary, the
+downloads and the answers of the chat. It covers the whole life of a dataset: choosing a source, reading its terms, building the file, checking
+it, publishing it, refreshing it, correcting it and taking it down.
+
+It does not cover FPR's internal records, which FPR's own policies govern.
+
+## 2. Principles
+
+1. **Open data only.** Read a source's terms before using it. If the terms do not allow the use, the data are not used. If they allow it with
+   conditions, the Observatory meets them and gives its readers what they need to meet them too (`docs/overture-licences.md`).
+2. **No personal data and no business contact details.** Private homes and sensitive places are counted, never drawn or named
+   (`docs/places-privacy.md`).
+3. **Every number has a source, a definition and a date, and says what it is**: a count, an estimate, a proxy, a scenario
+   (`docs/adding-data.md`).
+4. **A broken rule stops publication.** The rules are checked by the build, not by memory (`contract.py`, section 5 below).
+5. **Errors are corrected in public**, with what the figure was, what it is now and how the error was found (`docs/data-management.md`,
+   section 13).
+6. **Spanish and English, in plain language.** Every technical word has a definition with its source (`docs/i18n.md`, `docs/glossary.md`).
+7. **The freshest source a script can read.** The Observatory uses data that are published on the internet and does not ask publishers for
+   files.
+8. **Do no harm.** A dataset that can stigmatize or expose a community is shown at a level that does not, or not at all. Crime counts, for
+   example, are shown only by municipio.
+
+## 3. Roles
+
+Proposed roles. FPR assigns each one when it adopts the policy. The public repository names roles, never people.
+
+| Role | Decides or does |
+|---|---|
+| Data owner | Adopts this policy, accepts risks and settles disagreements. |
+| Data steward | Approves new sources and standards, keeps the registers, answers reports of wrong figures and signs the corrections. |
+| Compliance reviewer | Clears the reviews of federal grant content. This is FPR's Finance and Compliance team, as today. |
+| Legal reviewer | Reviews the Terms & Conditions, FPR's position on licenses and the license of FPR's own work. |
+| Technical custodian | Keeps access to the repository, the credentials, the hosting and the backups. |
+| Contributor | Adds and maintains data under these rules. |
+| Independent reviewer | Does the monthly spot check on figures that person did not build. |
+
+Today every change enters through a reviewed change request (a pull request) that must pass the checks, and a contributor may merge their own
+change (`CONTRIBUTING.md`, rules 1, 3 and 5).
+
+## 4. The rules
+
+### 4.1 Sources and their terms
+
+- Every source has a record in the source register: publisher, link, license, license class, the credit line to use, how the Observatory gets
+  the data, a note on its terms and the date its link and terms were last checked (`dictionary_src/sources.json`).
+- A license class is one of: open, open with conditions, not stated, FPR's own, licensed and not open.
+- A published file takes the most restrictive class of its sources.
+- A file with licensed content carries a license review, and a file with federal grant content carries a Compliance review. The build fails
+  otherwise (`docs/adding-data.md`, sections 4 and 5).
+- Data that a source licenses and does not open carry a license review that says what permission is needed. They stay flagged until the
+  review is cleared.
+- A new source is added only after its terms are read (`docs/adding-data.md`, section 3).
+
+### 4.2 Privacy
+
+- No personal data. No telephone numbers, e-mail addresses or other contact details of businesses.
+- Private homes, short-term rentals named by an address, and sensitive services (for example treatment and care services) are counted and not
+  drawn or named. The Data management page lists what is withheld, as counts (`docs/places-privacy.md`; `docs/data-management.md`, section 6).
+- Counts that a publisher suppresses stay suppressed. Each publisher's own rule for small numbers is followed.
+- The site has no accounts, cookies or analytics (`site/about.html`, "Privacy").
+
+### 4.3 Quality
+
+- Every published file has a record in the data contract: domains, geography, time, sources, license class and reviews. A file without a
+  record stops the build (`contract.py`, `dictionary_src/datasets.json`).
+- Areas are matched to Census codes. The build stops when more than 1% of a file's area codes have no match (`contract.py`, `UNMATCHED_FAIL`).
+- Survey estimates carry their margins of error. An estimate whose margin is above 30% of its value is marked as less reliable
+  (`site/js/core/reliability.js`).
+- Consistency rules run on every change, and each exception is explained in public (`docs/data-management.md`, section 10).
+- Facts from the source: figures of each dataset on the map are compared with what its publisher states. A fact that disagrees stops publication
+  (`docs/data-management.md`, section 11).
+- Each month a person compares a random sample of figures with their sources (`docs/data-management.md`, section 12).
+
+### 4.4 Changes and publication
+
+- Every change enters through a pull request and must pass the checks before it is merged. Nobody writes to the published branch directly
+  (`CONTRIBUTING.md`).
+- A merge publishes the site. A publication is undone by a change that reverts it.
+- Automatic refreshes follow the same path. A refresh that brings a new year of data, or touches a source under review, waits for a person
+  (`docs/automation.md`, "Who approves").
+- Today the nightly transit refresh is the only one that merges without a person reading it. It stops when a file cannot be read, is empty or
+  loses more than a quarter of its records (`check_refresh.py`).
+
+### 4.5 Corrections
+
+- Anyone can report a wrong figure from the link on every map pop-up and Knowledge page. Reports are public.
+- A person compares the figure with its source and answers. A wrong figure is fixed, and the correction is added to the public list
+  (`docs/data-management.md`, section 13).
+
+### 4.6 What is not published
+
+- Personal data and the items of section 4.2.
+- Data whose terms do not allow publication (principle 1).
+- Content under an open Compliance review is not promoted in external communication until the review is cleared.
+- The Data management page shows the review state of every file: open, cleared, license not stated, or not required.
+
+### 4.7 Language
+
+- Every label, note and definition exists in Spanish and English. The build stops when a label has no Spanish (`docs/i18n.md`).
+- Every technical word a page shows has a glossary entry with a source (`docs/glossary.md`).
+
+## 5. Registers and checks
+
+| Register | File | What it holds |
+|---|---|---|
+| Sources | `dictionary_src/sources.json` | Every source with its license, class, credit, terms note and last check |
+| Data contract | `dictionary_src/datasets.json` | Every published file with its sources, class, reviews and flags |
+| Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
+| Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
+| Glossary | `dictionary_src/glossary.json` | Every technical term with its definition and source |
+| Explained exceptions | `dictionary_src/audit_exceptions.json` | Every flag the consistency rules raise, with its reason |
+| Facts from the source | `dictionary_src/facts.json` | Figures as their publishers state them |
+| Corrections | `dictionary_src/corrections.json` | Every correction of a published figure |
+| Wanted data | `site/data/wanted.json` | Sources considered, and why each is live, blocked or waiting |
+| Freshness | `refresh/sources.json` | When each source is checked for new data and who approves its refresh |
+
+The Tests workflow runs on every pull request: the Python and Node tests, the data contract, the Spanish check, the generated files, the page
+weight and the privacy check. A rule on the published branch requires it.
+
+## 6. Review of this policy
+
+- FPR reviews this policy at least once a year, and whenever a rule changes.
+- Each version has a number and a date. The earlier versions stay in the repository's history.
+- A change to this policy enters like any other change, and the data owner approves it.
+
+## 7. What is not in place yet
+
+These are the gaps of version 0.1. Each one is a step of the governance plan (decision 134).
+
+| Gap | Step |
+|---|---|
+| FPR has not adopted the policy, and the roles are not assigned in writing. | 1 and 6 |
+| Only the download of tourism places is confirmed to carry the license and credit of its sources. The other downloads have not been checked one by one. | 2 |
+| FPR has not stated a license for its own figures and text. The source register says "FPR work; no license stated". The code is under the MIT License (`LICENSE`), which does not cover the data. | 2 |
+| No rule says how often a source's terms are read again. For 65 of the 154 data sources the last check recorded that the link works, and no more. | 3 |
+| 25 data sources state no license. FPR has not yet taken a position on them. | 4 |
+| The data dictionary states the standards for readers (group "Data standards", decision 135, step 1). Most are still text, not fields a program checks, and the catalog is not in a format other catalogs read. | 5 (decision 135) |
+| A second person's approval is optional, also for changes to sources and licenses. | 6 |
+| No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
+| The open reviews have no owner and no target date, and there is no review calendar. | 8 |
+| The Terms & Conditions are a draft for legal review. | FPR |
+
+The counts are those of `python governance.py` on 2026-12-11.
+
+## 8. The page
+
+`site/governance.html` is a static page in English, with its Spanish in `i18n_src/es/governance.json`. It carries a draft marker and
+`noindex` until FPR adopts the policy, as the Terms page does.
+
+- **The state of the registers** comes from `governance.py`. `summary()` counts the data sources by license class and by the kind of check
+  last made of their terms, and the published files by license class, with their reviews by type and state. It leaves out the record of
+  the inventory itself (`registry.json`), as the Data management page does, so both pages give the same number of files. `dictionary.py` writes it into
+  `site/data/dictionary_summary.json` under `governance`, so it is rebuilt with every change to a register, and the Tests workflow fails when
+  it is stale. It holds no date of its own: the page works out "checked in the last 12 months" from the months of the checks.
+- **The data checks** (rules, flags, facts, the month's spot check and the corrections) are read from `site/data/data_checks.json` after the
+  page is drawn.
+- `site/js/governance_page.js` draws both. Without it the page still shows the policy.
+- **Links to the page:** the About page (section "Data governance") and the Data management page.
+- **Tests:** `tests/test_governance.py` (the summary agrees with the registers, the page and this guide carry the same version, the page names
+  no person) and `tests/governance.test.js` (the page's script).
+
+To adopt the policy: set `POLICY` in `governance.py` to the new version, status `adopted` and date, change the status line of this guide and of
+the page, remove the draft marker and the `noindex` line of the page, and run `python dictionary.py` and `python i18n.py`.

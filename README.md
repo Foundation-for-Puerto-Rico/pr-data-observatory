@@ -68,6 +68,12 @@ The **Transit** tab of the 2D map is a planning view of every public transit sys
 - **Source of truth:** `dictionary_src/` (entries per area in `entries/*.json`, `sources.json`, `glossary.json`, rules in `dictionary_src/README.md`). `python dictionary.py` writes `site/data/dictionary.json` and the smaller files the page reads (`dictionary_list.json` first, `dictionary_detail_<domain>.json` when an entry is opened); `python dictionary.py --coverage` lists published fields that no entry documents; `build.py` runs it. **Every new dataset or field needs an entry**, which keeps the dictionary complete as the database grows.
 - The About tab on the map and in 3D now explains what the observatory is, who it is for, how to use it, what to keep in mind, privacy and how to cite, and says it is developed by Foundation for Puerto Rico as a tool for public use and benefit.
 
+## Data governance
+
+**`governance.html`** ("Data governance" / "Gobernanza de datos", linked from About and from Data management) states how the observatory's data are governed: the principles, the roles, the rules, what the registers and the checks say today, and what is not in place yet. It is version 0.1 of a policy that Foundation for Puerto Rico has not adopted yet, so the page is marked as in review and kept out of search engines.
+- **The policy:** `docs/governance.md` is the one place where the rules about data are stated; the other guides hold the detail of each rule.
+- **The figures:** `python governance.py` counts the sources by license class and by the last check of their terms, and the published files by class and review. `dictionary.py` writes the counts into `site/data/dictionary_summary.json`, which the page reads with `data_checks.json`.
+
 ## Domains and the data contract
 
 The observatory is a general model of Puerto Rico, not a tourism tool. Its fields of information are **domains**, an open set defined in one file, `dictionary_src/domains.json` (Spanish and English names and descriptions, icon, accent, headline indicator, example questions, status). `docs/domains.md` lists the current set and is generated; nothing in the pages or the documentation may hard-code a domain name or how many there are. Every dictionary entry carries a primary `domain` and a `domains` list (primary first, then secondary domains); `docs/tagging-review-2026-10.md` shows how the first 594 entries were tagged.
@@ -308,6 +314,8 @@ tests/core.test.js    the engine's Node tests (golden file of the Economy tab, a
 dictionary.py         builds site/data/dictionary.json from dictionary_src/ and checks that every published field is documented
 dictionary_src/       the domain registry (domains.json), data contract (datasets.json), the data dictionary's entries, sources and glossary (rules in its README.md)
 site/dictionary.html  the data dictionary page (js/dictionary.js, css/dictionary.css)
+governance.py         counts the registers for the Data governance page (docs/governance.md): sources by license class and last check, files by class and review
+site/governance.html  the Data governance page: the policy (version 0.1, in review), the roles, the rules and the state of the registers (js/governance_page.js)
 site/data-management.html  the Data management page: every published file with its counts, dates and compliance review, the growth of the data, what is not published (js/datamgmt.js, css/datamgmt.css)
 site/js/chat.js       "Ask the observatory": bilingual question parser, tools (rank, correlate, trend, search), insights, wishlist
 site/data/wanted.json candidate datasets (source, licence, cadence, why, what to check) the chat reads
