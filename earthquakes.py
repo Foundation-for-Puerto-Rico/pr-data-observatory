@@ -114,7 +114,7 @@ def assemble(rows_by_year, munis=None):
              "sequence_2020": sum(1 for f in feats if f["properties"].get("w") == "seq"),
              "m4": sum(1 for f in feats if f["properties"]["m"] >= 4), "m5": sum(1 for f in feats if f["properties"]["m"] >= 5),
              "strongest": {"m": big.get("m"), "t": big.get("t"), "mu": big.get("mu"), "id": big.get("id")}}
-    return {"type": "FeatureCollection", "source": "usgs_comcat", "vintage": (newest or "")[:10], "notes": notes, "features": feats}
+    return {"type": "FeatureCollection", "source": "usgs_comcat", "vintage": (newest or "")[:10], "as_of": (newest or "")[:10], "notes": notes, "features": feats}
 
 
 def dump(d):

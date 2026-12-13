@@ -153,7 +153,7 @@ def build(refresh=False, check=False):
     feats.sort(key=lambda f: (f["properties"]["municipio"], f["properties"]["name"], f["properties"]["usgs"]))
     if len(feats) < 15:   # 34 on 2026-11-12: fewer than 15 means the API answered with part of the network
         raise SystemExit(f"groundwater: only {len(feats)} wells with a recent reading; not written")
-    out = {"type": "FeatureCollection", "source": "usgs_water", "vintage": S["fetched"], "built": S["fetched"],
+    out = {"type": "FeatureCollection", "source": "usgs_water", "vintage": S["fetched"], "as_of": S["fetched"], "built": S["fetched"],
            "notes": {"wells": len(feats), "municipios": len({f["properties"]["geoid"] for f in feats}), "well_sites": S["well_sites"],
                      "stopped_reporting": S["stale"] + S["well_sites"] - S["with_depth"], "without_a_usual_range": short,
                      "usual_years": f"{YEARS[0]}-{YEARS[1]}", "min_years": MIN_YEARS, "left_out": left_out},
