@@ -1827,6 +1827,33 @@
    "review": []
   },
   {
+   "id": "dcat",
+   "file": "dcat.jsonld",
+   "title": {
+    "en": "Catalog of the published data files in DCAT, the W3C format that other catalogs read",
+    "es": "Catálogo de los archivos de datos publicados en DCAT, el formato del W3C que leen otros catálogos"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
    "id": "data_checks",
    "file": "data_checks.json",
    "title": {

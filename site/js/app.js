@@ -687,7 +687,7 @@ $('#lyTaxi').onchange = guarded(async e => { if (e.target.checked) { await loadT
 $('#walkRings').onchange = guarded(async () => { await loadTransport(); updateRings(); });
 map.on('zoomend', updateRings);
 $('#rankBy').onchange = () => { rankDesc = true; renderRank(); }; $('#rankNorm').onchange = renderRank; $('#rankMap').onclick = rankToMap;
-$('#dlCsv').onclick = () => { const t = csvTable(Object.values(S.muni)); if (t) saveFile({ name: `pr_digital_twin_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`, rows: t, from: ['municipalities.json'] }); };
+$('#dlCsv').onclick = () => { const t = csvTable(Object.values(S.muni)); if (t) saveFile({ name: `pr_observatory_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`, rows: t, from: ['municipalities.json'] }); };
 initPanel(); initTabs(); initFolds($('#tab-layers'));
 const regionWanted = (/[#&]rg=([\w-]+)/.exec(location.hash) || [])[1];   // a regional profile's "Open on the map" sends #rg=<id> (docs/regions.md); read now, before the map rewrites the address
 const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference

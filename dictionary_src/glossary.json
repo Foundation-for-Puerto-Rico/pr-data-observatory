@@ -16483,5 +16483,33 @@
   "highlight": true,
   "priority": 2,
   "see_also": []
+ },
+ {
+  "id": "dcat",
+  "term": "DCAT",
+  "term_es": "DCAT",
+  "expansion": "Data Catalog Vocabulary",
+  "expansion_es": "Vocabulario de catálogos de datos",
+  "plain": "Data Catalog Vocabulary: a standard of the World Wide Web Consortium (W3C) that gives one set of names for describing the datasets of a catalog (title, publisher, dates, where each file is downloaded), so that one catalog can read another. Version 3 is a W3C Recommendation of 22 August 2024; the observatory publishes its catalog in it, in the file data/dcat.jsonld.",
+  "plain_es": "Vocabulario de catálogos de datos: estándar del Consorcio World Wide Web (W3C) que da un mismo conjunto de nombres para describir los conjuntos de datos de un catálogo (título, publicador, fechas, dónde se descarga cada archivo), de modo que un catálogo pueda leer otro. La versión 3 es una Recomendación del W3C del 22 de agosto de 2024; el observatorio publica su catálogo en ella, en el archivo data/dcat.jsonld.",
+  "source": {
+   "name": "W3C, Data Catalog Vocabulary (DCAT) - Version 3 (Recommendation, 22 August 2024)",
+   "url": "https://www.w3.org/TR/vocab-dcat-3/",
+   "checked": "2026-12-13"
+  },
+  "match": {
+   "en": [
+    "DCAT"
+   ],
+   "es": [
+    "DCAT"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
  }
 ]

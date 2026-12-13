@@ -41,7 +41,7 @@ LEDGER = ROOT / "dictionary_src" / "data_ledger.json"
 DATASETS = ROOT / "dictionary_src" / "datasets.json"
 PR_TZ = timezone(timedelta(hours=-4))          # Puerto Rico: Atlantic Standard Time all year
 STAMPS = {"built", "generated_at", "snapshot_built"}   # build dates written into files; left out of the content hash
-NOT_LISTED = {"registry.json"}                 # the inventory itself: it describes the others and is written after them
+NOT_LISTED = {"registry.json", "dcat.jsonld"}  # the inventory itself, and the same inventory in DCAT (dcat.py): they describe the others and are written after them
 VERSION = 1
 TOTAL_KEYS = ("files", "bytes", "records", "fields", "values", "items")   # a history row: these totals on a date
 

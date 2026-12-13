@@ -115,6 +115,9 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - Facts from the source: figures of each dataset on the map are compared with what its publisher states. A fact that disagrees stops publication
   (`docs/data-management.md`, section 11).
 - Each month a person compares a random sample of figures with their sources (`docs/data-management.md`, section 12).
+- The data standards are stated in one guide, `docs/data-standards.md`: identifiers, geography, time, units and kinds of figure, margins
+  of error, missing values, small numbers, money, names of files and languages, each with the program that checks it. Twelve of them are
+  measured on every change, and a file that breaks a required one stops the change (`docs/data-management.md`, section 14).
 
 ### 4.4 Changes and publication
 
@@ -154,6 +157,8 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Data contract | `dictionary_src/datasets.json` | Every published file with its sources, class, reviews and flags |
 | Credits for saved files | `site/data/credits.json` (generated) | For every published file its sources, and for each source its name, license or terms, credit line and license address: what a saved file says |
 | Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
+| Inventory | `site/data/registry.json` (generated) | Every published file with its size, counts, dates and review: what the Data management page shows |
+| Catalog in DCAT | `site/data/dcat.jsonld` (generated) | The inventory in the format other catalogs read (W3C DCAT 3): each published file of figures or map layers with its dates, version, download address and sources (`docs/data-standards.md`, section 12) |
 | Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
 | Glossary | `dictionary_src/glossary.json` | Every technical term with its definition and source |
 | Explained exceptions | `dictionary_src/audit_exceptions.json` | Every flag the consistency rules raise, with its reason |
@@ -186,8 +191,11 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | A program cannot compare 18 of the 84 terms pages: 7 servers refuse programs, 6 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
 | The references of the terms pages were taken on 12 December 2026, not on the day each source was last checked: a page that changed between the two days is not reported. | 3 |
 | 25 data sources state no license; 56 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
-| The data dictionary states the standards for readers (group "Data standards", decision 135, step 1). Most are still text, not fields a program checks, and the catalog is not in a format other catalogs read. | 5 (decision 135) |
-| A second person's approval is optional, also for changes to sources and licenses. | 6 |
+| Some of the twelve measured data standards are counted and not yet required: the field each one needs is not in every file (`docs/data-management.md`, section 14). | Decision 135 |
+| No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it (`docs/data-standards.md`, section 7). | Decision 135 |
+| The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government. Which address answers for the datasets is a decision of FPR. | FPR |
+| The pages do not describe their datasets in schema.org terms, which dataset search engines read. | Decision 135, step 9 |
+| An administrator of the repository can merge a change with no second person's approval, also a change to sources and licenses. Other contributors need one approval (a rule on the published branch, as GitHub reported it on 2026-12-13). | 6 |
 | No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
 | The open reviews have no owner and no target date, and there is no review calendar. | 8 |
 | The Terms & Conditions are a draft for legal review. | FPR |
@@ -216,7 +224,10 @@ The counts are those of `python governance.py` and `python source_terms.py` on 2
   the check that `contract.py` runs. To record a position FPR adopted, add `position` to the kind in `dictionary_src/licences.json`
   (`date`, `signed` with the roles that signed it, `basis` in both languages) and change the sentence in "Not in place yet" on the page and
   in section 7. Nobody writes a position that FPR has not adopted.
-- `site/js/governance_page.js` draws the four. Without it the page still shows the policy.
+- **Data standards** is read last, from `site/data/data_standards.json` (`tests/data_standards.js`). `standardsLead()` counts how many
+  standards are required and how many of those every file meets, as the Data management page does. The section links to that page's
+  table, to `docs/data-standards.md` and to the catalog in DCAT, `site/data/dcat.jsonld` (`dcat.py`, written by `registry.py`).
+- `site/js/governance_page.js` draws the five. Without it the page still shows the policy.
 - **The clock on source terms** is `source_terms.py`: the clock itself (`clock_problems`, which `contract.py` runs), the register of terms
   pages and the daily watch (`freshness.py` runs `daily`), and the rule for a new year of data (`--vintage`, a step of the Tests workflow).
   `python source_terms.py` prints the state of the clock; `--renew`, `--read`, `--record` and `--accept` record a reading.
@@ -229,7 +240,9 @@ The counts are those of `python governance.py` and `python source_terms.py` on 2
   no person, the register of licenses lacks nothing, every source that states no license is on record, the license texts are the
   official ones and the credits file is current),
   `tests/governance.test.js` (the page's script), `tests/download.test.js` (every file a script saves goes through `saveFile` and says
-  where its data come from) and `tests/test_source_terms.py` (the clock, the watch and the rule for a new year of data, with no network).
+  where its data come from), `tests/test_source_terms.py` (the clock, the watch and the rule for a new year of data, with no network),
+  `tests/test_dcat.py` (the catalog says what the registers say, claims no license and gives no e-mail address) and
+  `tests/test_data_standards_guide.py` (every number and list in `docs/data-standards.md` is the one in the code).
 
 To adopt the policy: set `POLICY` in `governance.py` to the new version, status `adopted` and date, change the status line of this guide and of
 the page, remove the draft marker and the `noindex` line of the page, and run `python dictionary.py` and `python i18n.py`.

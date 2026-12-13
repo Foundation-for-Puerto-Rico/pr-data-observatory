@@ -11,7 +11,7 @@ The rules these files follow are stated once, in `docs/governance.md` (the polic
 |---|---|
 | `ledger.py` | Counts each file (one adapter per family of files, section 2) and computes its content hash (section 4). Keeps the ledger. `python ledger.py --count FILE [--fields]` prints the counts of a file and the fields counted; `python ledger.py --backfill [REF]` rebuilds the ledger from git. |
 | `dictionary_src/data_ledger.json` | The ledger, committed: for each file `first_published`, `last_updated`, `versions`, `hash`, `bytes`, `kind`, `records`, `fields`, `values`, `vertices`; files no longer published under `removed`; `history`, the totals on each date they changed. Written by `registry.py`, never by hand. |
-| `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). |
+| `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
 | `site/data/registry.json` | What the page reads (one request, about 11 KB compressed): the file rows with their counts, dates, documenting items and review; `totals`, `history`, `domain_names`, `withheld`. The data dictionary and the chat read it too. |
 | `site/js/datamgmt.js`, `site/css/datamgmt.css` | The page. Its pure functions (`DM`: sorting, totals, CSV, axis ticks) are tested in Node (`tests/datamgmt.test.js`). |
 | `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary` for an open one and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
@@ -196,9 +196,10 @@ that gives it. No name and no location appears.
 - **Read-only**: the page is static. It has no editing control, and the CSV button builds a download of the table in the browser; nothing is sent back. Its
   hero says so in both languages ("Esta página se genera automáticamente a partir del repositorio del observatorio; solo el equipo de Foundation for Puerto
   Rico puede modificar los datos, mediante cambios revisados."; scope `datamgmt`). What it shows changes only when `site/data` changes, and that reaches
-  the site only through a pull request to the repository, which is private: Azure Static Web Apps publishes what reaches `main` (`pages.yml`, on push to `main`),
+  the site only through a pull request to the repository, which is public: Azure Static Web Apps publishes what reaches `main` (`pages.yml`, on push to `main`),
   and a ruleset on `main`, with no bypass, requires a pull request and the `checks` job of `tests.yml`, and blocks force pushes and deleting the branch.
-  The ruleset sets no required number of approving reviews; the team reviews the pull requests people open before merging them. The automatic refreshes
+  A second ruleset requires one approving review; the repository's administrators and the automation that refreshes the data are exempt from it
+  (both rulesets as GitHub reported them on 2026-12-13). The automatic refreshes
   (`refresh-transit.yml`, `rebuild.yml`) open pull requests too: a routine source merges itself once the same `checks` pass, and a new vintage, a license
   under review or public money waits for a person (`docs/automation.md`). Who can write to the repository is set in its GitHub settings; neither the page
   nor these docs name anyone.
@@ -477,6 +478,9 @@ Puerto Rico (PR #76), the three fixes of the data checks (PR #83: Puerto Rico's 
 listings) and the BLS unemployed and employed counts (PR #84).
 
 ## 14. Data standards
+
+The standards themselves, with the rules that are not measured here (margins of error, small numbers, money, names of files, languages)
+and the catalog in DCAT, are in `docs/data-standards.md`. This section is how the twelve measured ones are checked and shown.
 
 Decision 135, step 2 (the plan is `docs/data-standards-plan-2026-12.md`; the dictionary group "Data standards" explains each standard to users). On the page: the
 section "Data standards" (`#standards`), after the data checks.
