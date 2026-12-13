@@ -125,7 +125,7 @@ test('the page loads its script after common.js and shows the policy without it'
   const html = read('site/governance.html');
   assert.match(html, /<script src="js\/common\.js\?v=\d+"><\/script>\r?\n<script src="js\/governance_page\.js\?v=\d+"><\/script>/);
   assert.match(html, /<table class="pt gv-tbl" id="govState" hidden>/, 'the table of figures stays hidden until it is filled');
-  for (const id of ['what', 'principles', 'roles', 'rules', 'state', 'gaps', 'related']) assert.match(html, new RegExp(`<section class="ws-sec ws-prose" id="${id}"`), id);
+  for (const id of ['what', 'principles', 'roles', 'rules', 'state', 'licenses', 'no-license', 'gaps', 'related']) assert.match(html, new RegExp(`<section class="ws-sec ws-prose" id="${id}"`), id);
 });
 
 // "Licenses and reuse" (data governance plan, step 2): one block for each license or set of terms, with the sources under it.
@@ -161,4 +161,69 @@ test('the published list draws every source that is open with conditions once', 
   assert.strictEqual((html.match(/<details/g) || []).length, t.licences.length);
   for (const l of t.licences) for (const k of ['asks', 'reuse']) for (const lang of ['en', 'es']) assert.ok(l[k][lang], `${l.id}.${k}.${lang}`);
   for (const l of t.licences) if (l.text) assert.ok(fs.existsSync(path.join(ROOT, 'site', l.text)), l.text);
+});
+
+
+// "Sources that state no license" (data governance plan, step 4): one block for each kind of publisher. A position is FPR's: it shows only when
+// the published list holds one.
+const NONE = { sources: 3, files: 4, kinds: [
+  { id: 'k1', name: { en: 'Kind <one>', es: 'Tipo uno' }, files: 4, sources: [
+    { id: 'u1', name: 'Source & one', says: { en: 'Says EN', es: 'Dice ES' }, read: '2026-10-03', files: 4 },
+    { id: 'u2', name: 'Source two', says: { en: 'Says two' }, read: null, files: 0 }] },
+  { id: 'k2', name: { en: 'Kind two', es: 'Tipo dos' }, files: 1, position: { date: '2027-01-15', basis: { en: 'Basis <EN>', es: 'Base ES' } }, sources: [
+    { id: 'u3', name: 'Source three', says: { en: 'Says three', es: 'Dice tres' }, read: '2026-12-09', files: 1 }] },
+] };
+const noPosition = (u) => ({ ...u, kinds: u.kinds.map(({ position, ...k }) => k) });
+const allAdopted = (u) => ({ ...u, kinds: u.kinds.map(k => ({ ...k, position: NONE.kinds[1].position })) });
+
+test('the lead counts the sources and the files, and says whether FPR has adopted a position', () => {
+  assert.strictEqual(G.unstatedLead(noPosition(NONE)),
+    '3 data sources state no license. 4 published files hold data from at least one of them. Foundation for Puerto Rico has not adopted a position on the use of these sources.');
+  assert.ok(G.unstatedLead(NONE).endsWith('Foundation for Puerto Rico has adopted a position for 1 of 2 kinds of publisher.'));
+  assert.ok(G.unstatedLead(allAdopted(NONE)).endsWith('Foundation for Puerto Rico has adopted a position for each kind of publisher.'));
+  assert.ok(G.unstatedLead({ sources: 1, files: 1, kinds: [] }).startsWith('1 data source states no license. 1 published file holds data from at least one of them.'));
+});
+
+test('each kind of publisher lists its sources with what each publisher states, the day of the check and the files', () => {
+  const html = G.unstatedBlocks(NONE), a = html.slice(0, html.indexOf('data-kind="k2"')), b = html.slice(html.indexOf('data-kind="k2"'));
+  assert.strictEqual((html.match(/<details/g) || []).length, 2);
+  assert.deepStrictEqual([...html.matchAll(/data-source="([^"]+)"/g)].map(m => m[1]), ['u1', 'u2', 'u3']);
+  assert.ok(a.includes('Kind &lt;one>') && !a.includes('Kind <one>'), 'the name is escaped');
+  assert.ok(a.includes('href="dictionary.html#src-u1"') && a.includes('Source &amp; one'));
+  for (const t of ['2 sources', 'No position adopted', 'What its publisher states', 'Says EN', 'Checked on 2026-10-03. In 4 published files.', 'Says two', 'In no published file.']) assert.ok(text(a).includes(t), t);
+  assert.ok(a.includes('class="gv-open"'), 'a kind with no position is marked in its summary');
+  assert.ok(!text(a).includes("FPR's position") && !text(a).includes('Checked on null'));
+  for (const t of ['1 source', "FPR's position, adopted on 2027-01-15. Basis &lt;EN>", 'Says three', 'Checked on 2026-12-09. In 1 published file.']) assert.ok(text(b).includes(t), t);
+  assert.ok(!b.includes('gv-open') && !text(b).includes('No position adopted'), 'a kind with a position is not marked as open');
+  assert.strictEqual(G.unstatedBlocks({}), '');
+  assert.strictEqual(G.unstatedBlocks(undefined), '');
+});
+
+test('the list of the sources that state no license is in Spanish on the Spanish page', () => {
+  const html = text(load('es').unstatedBlocks(NONE));
+  for (const t of ['Tipo uno', 'Dice ES', 'Says two', 'Tipo dos', 'Base ES', 'Dice tres']) assert.ok(html.includes(t), t);
+  assert.ok(!html.includes('Says EN') && !html.includes('Kind two') && !html.includes('Basis'));
+});
+
+test('the published list draws every source that states no license once, and no position that FPR has not adopted', () => {
+  const u = JSON.parse(read('site/data/licences.json')).unstated, html = G.unstatedBlocks(u);
+  const ids = [...html.matchAll(/data-source="([^"]+)"/g)].map(m => m[1]);
+  assert.strictEqual(ids.length, u.sources);
+  assert.strictEqual(new Set(ids).size, ids.length);
+  assert.strictEqual((html.match(/<details/g) || []).length, u.kinds.length);
+  for (const k of u.kinds) {
+    for (const lang of ['en', 'es']) assert.ok(k.name[lang], `${k.id}.name.${lang}`);
+    for (const s of k.sources) for (const lang of ['en', 'es']) assert.ok(s.says[lang], `${s.id}.says.${lang}`);
+    assert.ok(k.files <= u.files && k.sources.every(s => s.files <= k.files), k.id);
+  }
+  const reg = JSON.parse(read('dictionary_src/licences.json')).unstated.kinds;
+  for (const k of u.kinds) assert.strictEqual(!!k.position, 'position' in reg[k.id], `${k.id}: the page shows a position only when the register holds it`);
+  assert.strictEqual((html.match(/class="gv-open"/g) || []).length, u.kinds.filter(k => !k.position).length);
+});
+
+test('the page fills the list and its lead from the file of licenses, and says so when the file cannot be read', () => {
+  const src = read('site/js/governance_page.js'), html = read('site/governance.html');
+  for (const id of ['govNoLic', 'govNoLicLead', 'govNoLicWait']) { assert.ok(html.includes(`id="${id}"`), id); assert.ok(src.includes(`getElementById('${id}')`), id); }
+  assert.match(src, /none\.innerHTML = unstatedBlocks\(t\.unstated\)/);
+  assert.match(src, /getElementById\('govNoLicLead'\)\.textContent = unstatedLead\(t\.unstated\)/);
 });

@@ -1,7 +1,8 @@
 /* PR Data Observatory: the Data governance page (governance.html; docs/governance.md, section 8). The policy is the page's own text; this fills
    "Where the rules stand" from two published files: the state of the registers that dictionary.py writes into data/dictionary_summary.json
    ("governance", counted by governance.py; the clock on source terms is counted here, on the reader's day) and the data checks of data/data_checks.json. It then fills "Licenses and reuse" from
-   data/licences.json (governance.py, from the register of licenses). Without this script the page still shows the policy. */
+   data/licences.json (governance.py, from the register of licenses) and, from the same file, "Sources that state no license". Without this script
+   the page still shows the policy. */
 const Governance = (function () {
   'use strict';
   const CHECK_ORDER = ['verified', 'link-works-licence-stated', 'link-works', 'link-works-licence-unclear', 'unreachable', 'unchecked', 'none'];
@@ -112,6 +113,31 @@ const Governance = (function () {
     }).join('');
   }
 
+  /** What the page says above the list of the sources that state no license: how many there are, in how many published files, and whether FPR
+      has adopted a position on them. `u` is the "unstated" object of data/licences.json. A position is FPR's: the register holds it or not. */
+  function unstatedLead(u) {
+    const kinds = (u && u.kinds) || [], done = kinds.filter(k => k.position).length;
+    const state = !done ? T('Foundation for Puerto Rico has not adopted a position on the use of these sources.')
+      : done === kinds.length ? T('Foundation for Puerto Rico has adopted a position for each kind of publisher.')
+        : T('Foundation for Puerto Rico has adopted a position for {n} of {m} kinds of publisher.', { n: fmt(done), m: fmt(kinds.length) });
+    return Tn(u.sources, '{n} data source states no license.', '{n} data sources state no license.') + ' '
+      + Tn(u.files, '{n} published file holds data from at least one of them.', '{n} published files hold data from at least one of them.') + ' ' + state;
+  }
+  /** "Sources that state no license": one block for each kind of publisher, with its sources: what each publisher states, the day its terms were
+      last checked and the published files with its data. A kind shows FPR's position only when the register holds one. */
+  function unstatedBlocks(u) {
+    return ((u && u.kinds) || []).map(k => {
+      const src = k.sources || [], p = k.position;
+      const rows = src.map(s => `<tr data-source="${esc(s.id)}"><th scope="row">${link('dictionary.html#src-' + esc(s.id), s.name)}</th><td>${esc(L(s.says))}`
+        + `<span class="gv-credit">${s.read ? esc(T('Checked on {date}.', { date: I18N.date(s.read) })) + ' ' : ''}`
+        + esc(s.files ? Tn(s.files, 'In {n} published file.', 'In {n} published files.') : T('In no published file.')) + '</span></td></tr>').join('');
+      return `<details class="gv-lic" data-kind="${esc(k.id)}"><summary><b>${esc(L(k.name))}</b> <span class="gv-n">${esc(Tn(src.length, '{n} source', '{n} sources'))}</span>`
+        + (p ? '' : ` <span class="gv-open">${esc(T('No position adopted'))}</span>`) + '</summary>'
+        + (p ? `<p><b>${esc(T('FPR\'s position, adopted on {date}', { date: I18N.date(p.date) }))}.</b> ${esc(L(p.basis))}</p>` : '')
+        + `<div class="tbl-wrap"><table class="pt gv-tbl"><thead><tr><th scope="col">${esc(T('Source'))}</th><th scope="col">${esc(T('What its publisher states'))}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+    }).join('');
+  }
+
   async function draw() {
     const body = document.getElementById('govRows'), table = document.getElementById('govState'), wait = document.getElementById('govWait');
     const rep = document.getElementById('govReport');
@@ -128,13 +154,23 @@ const Governance = (function () {
       body.insertAdjacentHTML('beforeend', checkRows(dc).map(tr).join(''));
     } catch (e) { /* the registers' rows stay; the data checks have their own section on the Data management page */ }
   }
-  /** The list of licenses is read after the figures above are drawn. */
+  /** The list of licenses is read after the figures above are drawn; the list of the sources that state no license comes in the same file. */
   async function drawLicences() {
-    const box = document.getElementById('govLic');
+    const box = document.getElementById('govLic'), none = document.getElementById('govNoLic');
     if (!box) return;
-    try { box.innerHTML = licenceBlocks(await fetchJson('data/licences.json')); }
-    catch (e) { document.getElementById('govLicWait').textContent = T('The list could not be loaded. Reload the page to try again.'); }
+    try {
+      const t = await fetchJson('data/licences.json');
+      box.innerHTML = licenceBlocks(t);
+      if (none && t.unstated) {
+        document.getElementById('govNoLicLead').textContent = unstatedLead(t.unstated);
+        none.innerHTML = unstatedBlocks(t.unstated);
+      }
+    } catch (e) {
+      const msg = T('The list could not be loaded. Reload the page to try again.');
+      document.getElementById('govLicWait').textContent = msg;
+      if (none) document.getElementById('govNoLicWait').textContent = msg;
+    }
   }
   if (typeof document !== 'undefined' && document.getElementById && document.getElementById('govRows')) draw().then(drawLicences, drawLicences);
-  return { runsOut, clock, parts, registerRows, checkRows, licenceBlocks, draw, drawLicences };
+  return { runsOut, clock, parts, registerRows, checkRows, licenceBlocks, unstatedLead, unstatedBlocks, draw, drawLicences };
 })();

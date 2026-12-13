@@ -1,5 +1,5 @@
 {
- "_about": "What the license or terms of each source with conditions ask, where the Observatory meets them and what a person who copies or shares the figures must do (docs/governance.md, rule 4.1; data governance plan, step 2). `licences`: one record for each license or set of terms: its name (`name_es` when the name is a description and not a license's own name), the address of its official text (`url`), the copy kept in site/licenses/ when there is one (`text`), the date the text was last read (`read`), what it asks (`asks`) and what to do when reusing the data (`reuse`). `sources`: one record for each source of sources.json whose licence_class is open-with-conditions: its license (`licence`), where the Observatory meets it (`met`), what its publisher asks beyond the license (`also`, optional) and what is not settled or not yet in place (`open`, optional). `download`: the words of the block that every file saved from the site carries (site/js/download.js), in each language, and `groups`: the ids that a script or a series file uses for its sources and sources.json does not hold, each with the sources or the published files it stands for; governance.py builds site/data/credits.json with them. governance.py builds site/data/licences.json from this file and sources.json, and contract.py fails when a source with conditions has no complete record. Write only what was read on the publisher's own page: never a condition from memory.",
+ "_about": "What the license or terms of each source with conditions ask, where the Observatory meets them and what a person who copies or shares the figures must do (docs/governance.md, rule 4.1; data governance plan, step 2). `licences`: one record for each license or set of terms: its name (`name_es` when the name is a description and not a license's own name), the address of its official text (`url`), the copy kept in site/licenses/ when there is one (`text`), the date the text was last read (`read`), what it asks (`asks`) and what to do when reusing the data (`reuse`). `sources`: one record for each source of sources.json whose licence_class is open-with-conditions: its license (`licence`), where the Observatory meets it (`met`), what its publisher asks beyond the license (`also`, optional) and what is not settled or not yet in place (`open`, optional). `download`: the words of the block that every file saved from the site carries (site/js/download.js), in each language, and `groups`: the ids that a script or a series file uses for its sources and sources.json does not hold, each with the sources or the published files it stands for; governance.py builds site/data/credits.json with them. `unstated`: the sources whose publisher states no license (licence_class unstated; data governance plan, step 4). `kinds`: the kinds of publisher, in the order the page shows them, each with its name; a kind gains `position` only when FPR has adopted one for it: the day (`date`), the roles that signed it (`signed`) and the basis for use (`basis`), in both languages. Nobody writes a position that FPR has not adopted. `sources`: one record for each of those sources: its kind of publisher (`kind`) and what its publisher states about reuse (`says`), as read on the publisher's own page. governance.py builds site/data/licences.json from this file and sources.json, and contract.py fails when a source with conditions has no complete record. Write only what was read on the publisher's own page: never a condition from memory.",
  "download": {
   "en": {
    "sources": "Sources of the data",
@@ -439,6 +439,217 @@
    "met": {
     "en": "The credit line names the Office and its workbook. Where the figures are shown, the page says that each municipio certified its own figures.",
     "es": "El crédito nombra a la Oficina y su libro de Excel. Donde se muestran las cifras, la página indica que cada municipio certificó sus propias cifras."
+   }
+  }
+ },
+ "unstated": {
+  "kinds": {
+   "federal": {
+    "name": {
+     "en": "Agencies of the United States Government",
+     "es": "Agencias del Gobierno de los Estados Unidos"
+    }
+   },
+   "pr-executive": {
+    "name": {
+     "en": "Agencies and public corporations of Puerto Rico's Executive Branch",
+     "es": "Agencias y corporaciones públicas de la Rama Ejecutiva de Puerto Rico"
+    }
+   },
+   "pr-public": {
+    "name": {
+     "en": "Other public bodies of Puerto Rico",
+     "es": "Otros organismos públicos de Puerto Rico"
+    }
+   },
+   "fpr": {
+    "name": {
+     "en": "Foundation for Puerto Rico and its programs",
+     "es": "Foundation for Puerto Rico y sus programas"
+    }
+   },
+   "private": {
+    "name": {
+     "en": "Private companies",
+     "es": "Empresas privadas"
+    }
+   }
+  },
+  "sources": {
+   "usaspending": {
+    "kind": "federal",
+    "says": {
+     "en": "The site's pages and the documentation of its API state no license for the data. The code of the API is under CC0 1.0.",
+     "es": "Las páginas del sitio y la documentación de su API no indican una licencia para los datos. El código de la API está bajo CC0 1.0."
+    }
+   },
+   "noaa_slr": {
+    "kind": "federal",
+    "says": {
+     "en": "The data page and the metadata state no license and no public-domain notice. NOAA gives no warranty and says it would appreciate credit to its Office for Coastal Management as the source.",
+     "es": "La página de los datos y los metadatos no indican una licencia ni un aviso de dominio público. NOAA no da garantía y dice que agradecería el crédito a su Office for Coastal Management como fuente."
+    }
+   },
+   "noaa_slr_scenarios": {
+    "kind": "federal",
+    "says": {
+     "en": "The report states no license and no public-domain notice. Its notice does not authorize using its information to advertise proprietary products.",
+     "es": "El informe no indica una licencia ni un aviso de dominio público. Su aviso no autoriza usar su información para anunciar productos comerciales de propiedad exclusiva."
+    }
+   },
+   "drna_anp": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The item states no license. It says 'Propiedad de DRNA' (property of the DRNA) and that the polygons are not legal boundaries.",
+     "es": "El ítem no indica una licencia. Dice 'Propiedad de DRNA' y que los polígonos no son límites legales."
+    }
+   },
+   "jp_put2015": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The page states no license for the data. Its foot reserves all rights to the Puerto Rico Innovation and Technology Service and does not mention the land-use data.",
+     "es": "La página no indica una licencia para los datos. Su pie reserva todos los derechos al Puerto Rico Innovation and Technology Service y no menciona los datos de uso de terrenos."
+    }
+   },
+   "jp_calificacion": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "No license was found. The service did not respond when it was tried, and the Observatory holds no data from it.",
+     "es": "No se encontró una licencia. El servicio no respondió cuando se probó, y el Observatorio no tiene datos de él."
+    }
+   },
+   "jp_comunidades_especiales": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The map layer comes with no license text.",
+     "es": "La capa del mapa no trae un texto de licencia."
+    }
+   },
+   "jp_pica": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The Planning Board's site states no license for its documents. The foot of its pages reserves all rights to the Puerto Rico Innovation and Technology Service.",
+     "es": "El sitio de la Junta de Planificación no indica una licencia para sus documentos. El pie de sus páginas reserva todos los derechos al Puerto Rico Innovation and Technology Service."
+    }
+   },
+   "ppr_type1": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The pages state no license and no terms of reuse.",
+     "es": "Las páginas no indican una licencia ni términos de reutilización."
+    }
+   },
+   "ogp": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The budget site states no license and no terms of reuse.",
+     "es": "El sitio de presupuestos no indica una licencia ni términos de reutilización."
+    }
+   },
+   "dde_perfil_escolar": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The school profile site carries no terms of use.",
+     "es": "El sitio del perfil escolar no tiene términos de uso."
+    }
+   },
+   "ases_beneficiarios": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The files state no terms of reuse. The foot of the page of the Instituto de Estadísticas that lists them reserves all rights in the Instituto's site.",
+     "es": "Los archivos no indican términos de reutilización. El pie de la página del Instituto de Estadísticas que los lista reserva todos los derechos sobre el sitio del Instituto."
+    }
+   },
+   "prtc_regions": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "The page states no license. The foot of the site reserves all rights to the Tourism Company. The Observatory uses only the names of the regions and the municipios in each.",
+     "es": "La página no indica una licencia. El pie del sitio reserva todos los derechos a la Compañía de Turismo. El Observatorio usa solo los nombres de las regiones y los municipios de cada una."
+    }
+   },
+   "prtc_room_inventory": {
+    "kind": "pr-executive",
+    "says": {
+     "en": "No license is stated for the inventory.",
+     "es": "No se indica una licencia para el inventario."
+    }
+   },
+   "muni_gtfs": {
+    "kind": "pr-public",
+    "says": {
+     "en": "The feeds and the registry that lists them state no license. The Federal Transit Administration requires the transit agencies that report to it to keep a public-domain feed; that rule is not a license printed on each feed.",
+     "es": "Los archivos de rutas y el registro que los lista no indican una licencia. La Federal Transit Administration exige a las agencias de transporte que le reportan mantener un archivo de dominio público; esa regla no es una licencia impresa en cada archivo."
+    }
+   },
+   "cee_results": {
+    "kind": "pr-public",
+    "says": {
+     "en": "The results sites state no license.",
+     "es": "Los sitios de resultados no indican una licencia."
+    }
+   },
+   "camara_pr": {
+    "kind": "pr-public",
+    "says": {
+     "en": "The website states no license.",
+     "es": "El sitio web no indica una licencia."
+    }
+   },
+   "senado_pr": {
+    "kind": "pr-public",
+    "says": {
+     "en": "The website states no license.",
+     "es": "El sitio web no indica una licencia."
+    }
+   },
+   "crim_tipos": {
+    "kind": "pr-public",
+    "says": {
+     "en": "The terms of the CRIM portal reserve copyright in the site's contents and do not speak of the rate tables, which state no terms of reuse. The Observatory publishes the rates, which each municipal legislature sets, and not the scanned pages.",
+     "es": "Los términos del portal del CRIM reservan los derechos de autor sobre el contenido del sitio y no hablan de las tablas de tipos, que no indican términos de reutilización. El Observatorio publica los tipos, que fija cada legislatura municipal, y no las páginas escaneadas."
+    }
+   },
+   "fomb_crim_plan": {
+    "kind": "pr-public",
+    "says": {
+     "en": "The plan states no license. It opens with a disclaimer: the Oversight Board gives no warranty about the information.",
+     "es": "El plan no indica una licencia. Comienza con un descargo: la Junta de Supervisión Fiscal no da garantía sobre la información."
+    }
+   },
+   "fpr_housing_2023": {
+    "kind": "fpr",
+    "says": {
+     "en": "A study by FPR. The file carries no license line.",
+     "es": "Un estudio de FPR. El archivo no tiene una línea de licencia."
+    }
+   },
+   "wcrp_rvi": {
+    "kind": "fpr",
+    "says": {
+     "en": "The map services state no license. FPR publishes the data with the approval of the program, confirmed on 19 October 2026. That approval is not an open license: anyone else should ask the Puerto Rico Department of Housing and FPR first.",
+     "es": "Los servicios de mapas no indican una licencia. FPR publica los datos con la aprobación del programa, confirmada el 19 de octubre de 2026. Esa aprobación no es una licencia abierta: cualquier otra persona debe consultar primero al Departamento de la Vivienda de Puerto Rico y a FPR."
+    }
+   },
+   "wcrp_scm": {
+    "kind": "fpr",
+    "says": {
+     "en": "A file of the program that states no license. FPR publishes it with the approval of the program, confirmed on 19 October 2026. That approval is not an open license: anyone else should ask the Puerto Rico Department of Housing and FPR first.",
+     "es": "Un archivo del programa que no indica una licencia. FPR lo publica con la aprobación del programa, confirmada el 19 de octubre de 2026. Esa aprobación no es una licencia abierta: cualquier otra persona debe consultar primero al Departamento de la Vivienda de Puerto Rico y a FPR."
+    }
+   },
+   "luma_bureau": {
+    "kind": "private",
+    "says": {
+     "en": "Documents that LUMA Energy filed in public cases of the Puerto Rico Energy Bureau. The Bureau's site states no terms of use.",
+     "es": "Documentos que LUMA Energy presentó en casos públicos del Negociado de Energía de Puerto Rico. El sitio del Negociado no indica términos de uso."
+    }
+   },
+   "uber": {
+    "kind": "private",
+    "says": {
+     "en": "A public web page that states no license. The Observatory records only whether the page lists each municipio and copies nothing else from it.",
+     "es": "Una página web pública que no indica una licencia. El Observatorio registra solo si la página lista cada municipio y no copia nada más de ella."
+    }
    }
   }
  }

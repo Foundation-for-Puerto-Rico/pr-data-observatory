@@ -91,7 +91,7 @@ A file that breaks one fails the pull request. Fix the file; or, when the reason
 ## 5. Reviews: how to handle what you find
 
 - **Personal or business contact data in a source:** do not publish the columns. If it is already published, add a `pii` review (status `open`, fields, note) and ask for a decision; do not remove features without asking.
-- **A source with no stated license:** class `unstated`; confirm with the publisher before relying on it.
+- **A source with no stated license:** class `unstated`, with a record under `unstated` in `dictionary_src/licences.json`: the kind of its publisher and what its page states about reuse, in English and Spanish, as read on the publisher's own page. The contract fails without it. FPR has not adopted a position on the use of these sources (`docs/governance.md`, rule 4.1 and section 7): say so in the pull request that adds one.
 - **A source whose data are licensed:** class `licensed-not-open`, with a `licence` review that says what permission is needed. Publication stays flagged until it is cleared.
 - **Federal grant content (HUD, USDA, EDA):** add a `compliance` review and the flag `federal-grant` (`"flags": ["federal-grant"]`); Finance and Compliance review comes before any external communication.
 - **Sensitive items counted but not drawn or named** (private homes, care and treatment services, points kept local): add the flag `counts-only`.
