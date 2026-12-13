@@ -713,31 +713,38 @@ def against_neighbors(X, Y, v, e, ndvi, other=None, radius=200.0, most=60000, se
     itself). Land of the same greenness a few cells away has about the same temperature, so a difference that follows USGS's emissivity is the emissivity's.
     `e` and `ndvi` are per cell (the median of USGS's emissivity over clear scenes; vegetation.py's composite). At most `most` cells of a band are compared."""
     import numpy as np
-    from scipy.spatial import cKDTree
     X, Y, v, e, ndvi = (np.asarray(a, np.float64) for a in (X, Y, v, e, ndvi))
     green = np.isfinite(v) & np.isfinite(e) & np.isfinite(ndvi) & (ndvi >= EMIS_GREEN_NDVI)
-    ref = np.flatnonzero(green & (e >= EMIS_NORMAL))
-    if not ref.size:
+    ref = green & (e >= EMIS_NORMAL)
+    if not ref.any():
         return []
-    tree, rng, rows = cKDTree(np.c_[X[ref], Y[ref]]), np.random.default_rng(seed), []
+    r = int(radius // RES)                                         # the cells are on a grid of RES meters: a neighbor is a few rows and columns away
+    col, row = np.rint((X - X.min()) / RES).astype(np.int64) + r, np.rint((Y.max() - Y) / RES).astype(np.int64) + r
+    index = np.full((row.max() + r + 1, col.max() + r + 1), -1, np.int32)   # which reference cell is at each place of the grid (-1: none), with a margin of r
+    index[row[ref], col[ref]] = np.flatnonzero(ref)
+    steps = [(dy, dx) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if (dy or dx) and (dy * dy + dx * dx) * RES * RES <= radius * radius]
+    rng, rows = np.random.default_rng(seed), []
     for lo, hi in zip(EMIS_BANDS, EMIS_BANDS[1:]):
         ti = np.flatnonzero(green & (e >= lo) & (e < hi))
         if ti.size > most:
             ti = np.sort(rng.choice(ti, most, replace=False))
-        dv, do = [], []
-        for t, near in zip(ti, tree.query_ball_point(np.c_[X[ti], Y[ti]], radius)):
-            j = ref[near]
-            j = j[(j != t) & (np.abs(ndvi[j] - ndvi[t]) <= 0.1)]
-            if j.size < 5:
-                continue
-            dv.append(v[t] - np.median(v[j]))
-            if other is not None:
-                jo = j[np.isfinite(other[j])]
-                do.append(other[t] - np.median(other[jo]) if np.isfinite(other[t]) and jo.size >= 5 else np.nan)
-        if dv:
-            p10, med, p90 = np.percentile(dv, [10, 50, 90])
-            rows.append({"from": lo, "to": min(hi, 1.0), "cells": len(dv), "median_k": round(float(med), 2), "p10_k": round(float(p10), 2), "p90_k": round(float(p90), 2),
-                         "other_median_k": round(float(np.nanmedian(do)), 2) if do and np.isfinite(do).any() else None})
+        if not ti.size:
+            continue
+        j = np.stack([index[row[ti] + dy, col[ti] + dx] for dy, dx in steps], 1)
+        ok = (j >= 0) & (np.abs(ndvi[j] - ndvi[ti, None]) <= 0.1)
+        k = ok.sum(1) >= 5
+        if not k.any():
+            continue
+        ti, j, ok = ti[k], j[k], ok[k]
+        dv = v[ti] - np.nanmedian(np.where(ok, v[j], np.nan), 1)
+        do = None
+        if other is not None:
+            o = np.where(ok, np.asarray(other, np.float64)[j], np.nan)
+            g = np.isfinite(other[ti]) & (np.isfinite(o).sum(1) >= 5)
+            do = other[ti][g] - np.nanmedian(o[g], 1) if g.any() else None
+        p10, med, p90 = np.percentile(dv, [10, 50, 90])
+        rows.append({"from": lo, "to": min(hi, 1.0), "cells": int(ti.size), "median_k": round(float(med), 2), "p10_k": round(float(p10), 2), "p90_k": round(float(p90), 2),
+                     "other_median_k": round(float(np.median(do)), 2) if do is not None else None})
     return rows
 
 
