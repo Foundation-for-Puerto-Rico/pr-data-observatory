@@ -278,7 +278,7 @@ def assemble(year, layer, every):
                       "properties": p})
     feats.sort(key=lambda f: (f["properties"]["a"], f["properties"]["r"]))   # the busiest roads drawn last, on top
     years = sorted({f["properties"]["y"] for f in feats if f["properties"]["y"]})
-    layer_doc = {"type": "FeatureCollection", "vintage": str(year),
+    layer_doc = {"type": "FeatureCollection", "vintage": str(year), "as_of": str(year),
                  "notes": {"source": "FHWA Highway Performance Monitoring System, Puerto Rico", "data_year": year, "stretches": len(feats),
                            "km": round(sum(f["properties"]["km"] for f in feats), 1), "count_years": [years[0], years[-1]] if years else None,
                            "classes": CLASSES, "what": "Arterials and major collectors with a traffic count, each road drawn once (one-way roads in each direction)."},

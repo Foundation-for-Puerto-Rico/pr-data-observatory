@@ -734,7 +734,7 @@ def assemble(flows_doc, pub_data):
         "pairs": [[p.get(f) for f in fields] for p in sorted(pairs, key=lambda p: (-p["workers"], p["a"], p["b"]))],
     }
     layer = {
-        "type": "FeatureCollection", "vintage": FLOWS_PERIOD,
+        "type": "FeatureCollection", "vintage": FLOWS_PERIOD, "as_of": FLOWS_PERIOD[-4:],
         "notes": {"source": "Simulated by Foundation for Puerto Rico from the Census Bureau's commuting flows " + FLOWS_PERIOD + ", the published timetables and OpenStreetMap roads",
                   "what": "The fastest path along the roads between two town centers, for each pair of municipios with " + str(SIM_MIN_WORKERS)
                           + " workers or more traveling between them and no timetabled route. Not a proposed route or a demand forecast.",
@@ -750,7 +750,7 @@ def assemble(flows_doc, pub_data):
                                      **{k: p[k] for k in ("along_res", "along_far", "bridges_poor", "tt_best", "tt_why") if p.get(k) is not None}}} for p, g in links],
     }
     tt_layer = {
-        "type": "FeatureCollection", "vintage": tt_as_of,
+        "type": "FeatureCollection", "vintage": tt_as_of, "as_of": tt_as_of,
         "notes": {"what": "Each pair of municipios joined by a current timetabled route, as the stretch of its route with the most weekday trips between its point "
                           "in each municipio nearest that town center (transit routes layer); the fastest road path when no route has a line inside both.",
                   "timetables_as_of": tt_as_of, "pairs": len(tt_lines), "by": {k: sum(1 for x in tt_lines if x[2] == k) for k in sorted({x[2] for x in tt_lines})},
@@ -760,7 +760,7 @@ def assemble(flows_doc, pub_data):
                                      "trips": p["tt_trips"], "mode": how, **({"route": route} if route else {})}} for p, g, how, route in tt_lines],
     }
     pub_layer = {
-        "type": "FeatureCollection", "vintage": PUBLICOS_AS_OF,
+        "type": "FeatureCollection", "vintage": PUBLICOS_AS_OF, "as_of": PUBLICOS_AS_OF,
         "notes": {"source": doc["publicos"]["source"], "url": PUBLICOS_PAGE, "as_of": PUBLICOS_AS_OF, "licence": "Creative Commons Attribution",
                   "routes": len(routes), "between_municipios": doc["publicos"]["between_municipios"],
                   "what": "The público routes listed as active when the file was published. No timetable, fares or later updates: a route may no longer run."},

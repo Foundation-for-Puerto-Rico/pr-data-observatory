@@ -237,13 +237,13 @@ def build(refresh=False, check=False):
     missing = sorted(set(AAA) - {f["properties"]["usgs"] for f in feats})
     if missing:
         raise SystemExit(f"reservoirs: AAA reservoirs with no usable gauge: {missing}")
-    out = {"type": "FeatureCollection", "source": "usgs_water", "vintage": S["fetched"], "built": S["fetched"],
+    out = {"type": "FeatureCollection", "source": "usgs_water", "vintage": S["fetched"], "as_of": S["fetched"], "built": S["fetched"],
            "notes": {"reservoirs": len(feats), "aaa_monitored": sum(f["properties"]["aaa"] for f in feats), "lake_sites": S["lake_sites"],
                      "usual_years": f"{YEARS[0]}-{YEARS[1]}", "min_years": MIN_YEARS, "left_out": left_out},
            "features": feats}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     hist.sort(key=lambda r: (not r["aaa"], r["name"]))
-    htext = json.dumps({"source": "usgs_water", "vintage": S["fetched"], "built": S["fetched"], "years": list(YEARS), "unit": "m above local mean sea level", "geo": {"ids": [r["geoid"] for r in hist]},
+    htext = json.dumps({"source": "usgs_water", "vintage": S["fetched"], "as_of": S["fetched"], "built": S["fetched"], "years": list(YEARS), "unit": "m above local mean sea level", "geo": {"ids": [r["geoid"] for r in hist]},
                         "notes": {"reservoirs": len(hist), "aaa_monitored": sum(r["aaa"] for r in hist), "hist_days": HIST_DAYS,
                                   "wk": f"the mean of each week of the year (week 1 = 1-7 January, week 53 = the last 1 or 2 days) in each year {YEARS[0]}-{YEARS[1]}, null where no value",
                                   "mon": "monthly means from m0, null where a month has fewer than 15 daily values", "dropped": "daily values left out: the years before the last year (before 2011) whose median is more than one 2011-2025 range outside it (another reference, or a reservoir still filling), and single values more than three ranges below the low or one above the high", "day": "daily values from d0, null where missing"},
