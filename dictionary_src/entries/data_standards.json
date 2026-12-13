@@ -111,7 +111,7 @@
   "source_detail": "PR Data Observatory, data contract (time types) and docs/spending.md (fiscal years); US Census Bureau, American Community Survey 5-year estimates (windows).",
   "how_to_read": "Check the kind of period before you set two figures side by side. Compare survey windows that do not overlap, for example 2014, 2019 and 2024. Do not add a federal fiscal year to a Puerto Rico fiscal year of the same name: they share only nine months.",
   "caveats": [
-   "The map files of points state their date in a field named vintage, not as_of.",
+   "The map files of points state the date of their data in as_of. The older field vintage stays beside it and may hold a range (2016-2020) or a school year (2024-25).",
    "A snapshot date is as precise as its source allows: a day, a month or a year."
   ],
   "see_also": [

@@ -48,8 +48,8 @@
   {
    "rule": "dates",
    "reason": {
-    "en": "The field for the date of the data holds a five-year survey window written as a range (2016-2020), not a date.",
-    "es": "El campo de la fecha de los datos contiene una ventana de encuesta de cinco años escrita como un rango (2016-2020), no una fecha."
+    "en": "The old field for the date of the data holds a five-year survey window written as a range (2016-2020). The field as_of beside it holds the last year of the window.",
+    "es": "El campo anterior de la fecha de los datos contiene una ventana de encuesta de cinco años escrita como un rango (2016-2020). El campo as_of, a su lado, contiene el último año de la ventana."
    },
    "items": [
     "commute_roads.geojson: vintage",
@@ -65,6 +65,16 @@
    },
    "items": [
     "ssi_gap.json: vintage"
+   ]
+  },
+  {
+   "rule": "dates",
+   "reason": {
+    "en": "The old field for the date of the data holds a school year written with both years (2024-25). The field as_of beside it holds the year the school year starts.",
+    "es": "El campo anterior de la fecha de los datos contiene un año escolar escrito con sus dos años (2024-25). El campo as_of, a su lado, contiene el año en que comienza el año escolar."
+   },
+   "items": [
+    "public_schools.geojson: vintage"
    ]
   },
   {

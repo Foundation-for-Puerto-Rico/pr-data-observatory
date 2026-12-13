@@ -151,7 +151,7 @@ def build(refresh=False, check=False):
              "substations": sum(subs.values()), "substations_by_class": dict(sorted(subs.items())),
              "substations_by_municipio": {g: sub_muni[g] for g in sorted(sub_muni)},
              "irp_2019_circuit_km": {"230": 665, "115": 1130, "38": 2214}}
-    out = {"type": "FeatureCollection", "source": "osm", "vintage": base, "built": base, "notes": notes, "features": feats}
+    out = {"type": "FeatureCollection", "source": "osm", "vintage": base, "as_of": base, "built": base, "notes": notes, "features": feats}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     if check:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
