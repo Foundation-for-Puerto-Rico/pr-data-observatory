@@ -227,3 +227,76 @@ test('the page fills the list and its lead from the file of licenses, and says s
   assert.match(src, /none\.innerHTML = unstatedBlocks\(t\.unstated\)/);
   assert.match(src, /getElementById\('govNoLicLead'\)\.textContent = unstatedLead\(t\.unstated\)/);
 });
+
+// ── Data standards (decision 134, step 5; docs/data-standards.md) ──
+const rule = (o) => ({ checked: true, met: 10, of: 10, exceptions: [], ...o });
+
+test('the lead of the standards counts the required ones and those that every file meets', () => {
+  const rules = [rule(), rule({ met: 8, exceptions: [{ reason: { en: 'why' }, items: ['a', 'b'] }] }), rule({ checked: false, met: 3 }), rule({ checked: false, met: 0, of: 0 }), rule({ checked: false })];
+  assert.strictEqual(G.standardsLead({ rules }),
+    '5 standards are measured on every proposed change to the Observatory: 2 required and 3 counted. '
+    + 'Every file and series meets 1 of the 2 required standards. In the other 1, some files differ, each for a stated reason.');
+});
+
+test('when every required standard is met the lead says so and names no other', () => {
+  const lead = G.standardsLead({ rules: [rule(), rule(), rule({ checked: false, met: 1 })] });
+  assert.ok(lead.endsWith('Every file and series meets the 2 required standards.'), lead);
+  assert.ok(!lead.includes('In the other'), lead);
+});
+
+test('a required standard with an exception that has no reason yet is not counted as met, and the lead claims no reason for it', () => {
+  const lead = G.standardsLead({ rules: [rule({ exceptions: [{ reason: null, items: ['a'] }] }), rule()] });
+  assert.ok(lead.endsWith('Every file and series meets 1 of the 2 required standards. In the other 1, some files differ.'), lead);
+  const mixed = G.standardsLead({ rules: [rule({ met: 9, exceptions: [{ reason: { en: 'why' }, items: ['a'] }] }), rule({ exceptions: [{ reason: null, items: ['b'] }] }), rule()] });
+  assert.ok(mixed.endsWith('meets 1 of the 3 required standards. In the other 2, some files differ.'), mixed);
+});
+
+test('the lead counts the published standards as the Data management page does', () => {
+  const ds = JSON.parse(read('site/data/data_standards.json'));
+  const D = require(path.join(ROOT, 'site', 'js', 'datastandards.js')), sum = D.summary(ds.rules);
+  const lead = G.standardsLead(ds), n = ds.rules.length;
+  assert.ok(lead.startsWith(`${n} standards are measured on every proposed change to the Observatory: ${sum.required} required and ${n - sum.required} counted. `), lead);
+  assert.ok(sum.exceptions ? lead.endsWith(`Every file and series meets ${sum.met} of the ${sum.required} required standards. In the other ${sum.exceptions}, some files differ, each for a stated reason.`)
+    : lead.endsWith(`Every file and series meets the ${sum.required} required standards.`), lead);
+});
+
+test('the page has the section on data standards, fills it from the results and says so when they cannot be read', () => {
+  const src = read('site/js/governance_page.js'), html = read('site/governance.html');
+  assert.ok(html.includes('<section class="ws-sec ws-prose" id="standards"'));
+  assert.ok(html.includes('<a href="#standards">Data standards</a>'), 'the menu of the page');
+  assert.ok(html.includes('id="govStd"') && src.includes("getElementById('govStd')"));
+  assert.match(src, /el\.textContent = standardsLead\(await fetchJson\('data\/data_standards\.json'\)\)/);
+  assert.match(src, /catch \(e\) \{ el\.textContent = T\('The results could not be loaded\. Reload the page to try again\.'\); \}/);
+  assert.match(src, /draw\(\)\.then\(drawLicences, drawLicences\)\.then\(drawStandards, drawStandards\)/, 'the standards are read last, also when an earlier file failed');
+  assert.ok(html.indexOf('id="standards"') > html.indexOf('id="no-license"') && html.indexOf('id="standards"') < html.indexOf('id="gaps"'));
+  assert.ok(html.includes('A required standard stops a proposed change when a file breaks it, until the file is fixed or its reason is stated.'), 'the page says what required and counted mean');
+  assert.ok(JSON.parse(read('dictionary_src/routes.json')).routes.governance.later.includes('data_standards.json'), 'the route of the page lists the file it reads');
+});
+
+test('the section links to each standard, to the one guide and to the catalog in DCAT', () => {
+  const html = read('site/governance.html'), sec = html.slice(html.indexOf('id="standards"'), html.indexOf('id="gaps"'));
+  assert.ok(sec.includes('<a href="data-management.html#standards">Each standard and its result</a>'));
+  assert.ok(sec.includes('href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/data-standards.md"'));
+  assert.ok(sec.includes('<a href="data/dcat.jsonld">The catalog in DCAT</a>'));
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'data-standards.md')) && fs.existsSync(path.join(ROOT, 'site', 'data', 'dcat.jsonld')));
+  assert.ok(read('site/data-management.html').includes('id="standards"'), 'the link has a target');
+});
+
+test('the gaps say what is still missing of the standards and the catalog, and no longer what is done', () => {
+  const html = read('site/governance.html'), gaps = html.slice(html.indexOf('id="gaps"'), html.indexOf('id="related"'));
+  assert.ok(!html.includes('the catalog is not in a format that other catalogs read'));
+  assert.ok(gaps.includes('Some data standards are counted and not yet required'));
+  assert.ok(gaps.includes('No program checks a new file against one rule for small numbers.'));
+  assert.ok(gaps.includes('gives a link for contact and no e-mail address, so it does not meet DCAT-US'));
+  const ds = JSON.parse(read('site/data/data_standards.json'));
+  assert.ok(ds.rules.some(r => !r.checked), 'when every standard is required, take the first of these gaps off the page');
+});
+
+test('every text of the standards section has its Spanish', () => {
+  const es = JSON.parse(read('i18n_src/es/governance.json')), src = read('site/js/governance_page.js');
+  const body = src.slice(src.indexOf('function standardsLead'), src.indexOf('/** The list of licenses is read after'));
+  const keys = [...body.matchAll(/T\('((?:[^'\\]|\\.)*)'/g)].map(m => m[1]);
+  assert.strictEqual(keys.length, 6);
+  assert.ok(es['A required standard stops a proposed change when a file breaks it, until the file is fixed or its reason is stated. A counted standard is measured and stops nothing until every file has the field it needs.']);
+  for (const k of keys) { assert.ok(es[k] && es[k] !== k, k); for (const v of k.match(/\{\w+\}/g) || []) assert.ok(es[k].includes(v), `${k}: ${v}`); }
+});

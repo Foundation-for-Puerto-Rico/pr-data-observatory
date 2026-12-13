@@ -77,7 +77,7 @@ or a data domain has no example questions; a published file has no record, a rec
 `licensed-not-open` dataset has no license review; a join key matches fewer than 99% of rows; the years in the record disagree with the file; a file is over its size tier; a column looks like personal or business contact
 data or values look like an email address, phone number or SSN and no `pii` review names them. Open reviews are listed at every run (`python contract.py --reviews`) so they are not forgotten.
 
-**Data standards** (`node tests/data_standards.js --check`, run by `node --test tests/*.test.js` on every pull request; `docs/data-management.md`, section 14; the plan is `docs/data-standards-plan-2026-12.md`). Six standards are required today, five of every JSON and GeoJSON file and one of every series the map loads:
+**Data standards** (all of them in one guide: `docs/data-standards.md`, which also has the rules for margins of error, small numbers and money; `node tests/data_standards.js --check`, run by `node --test tests/*.test.js` on every pull request; `docs/data-management.md`, section 14; the plan is `docs/data-standards-plan-2026-12.md`). Six standards are required today, five of every JSON and GeoJSON file and one of every series the map loads:
 
 1. **Places.** A file that names municipios carries their GEOID beside the name, as text, with one length in each field. A list of names in the file's `notes` is for readers and is not judged.
 2. **Dates.** The dates at the top of the file (`built`, `as_of`, `updated`) are written `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, as text. The date the data refer to goes in `as_of`. A new file does not need `vintage`; the older map files of points keep it beside `as_of` until every page reads `as_of`.

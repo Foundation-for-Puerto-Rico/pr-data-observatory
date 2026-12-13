@@ -52,7 +52,7 @@ def _ordered(counter, order):
 
 # The inventory of published files (registry.py) does not list itself. Its record is left out here too, so that this page and the
 # Data management page give the same number of published files.
-INVENTORY = "registry.json"
+INVENTORY = ("registry.json", "dcat.jsonld")   # the inventory, and the same inventory in DCAT (dcat.py)
 
 
 def summary(sources=None, datasets=None, reg=None, pages=None):
@@ -72,7 +72,7 @@ def summary(sources=None, datasets=None, reg=None, pages=None):
     off = sum(1 for u in want if (have.get(u) or {}).get("watch") is False)
     checks = [(s.get("verified") or {}) for s in data]
     dates = sorted(c["date"] for c in checks if c.get("date"))
-    files = [r for r in datasets["datasets"] if r.get("file") != INVENTORY]
+    files = [r for r in datasets["datasets"] if r.get("file") not in INVENTORY]
     reviews = [(x.get("status"), x.get("type")) for r in files for x in r.get("review", [])]
     flags = Counter(f for r in files for f in r.get("flags", []))
     return {
@@ -242,7 +242,7 @@ def unstated(sources=None, datasets=None, reg=None):
     u, alias, need = reg.get("unstated") or {}, sources.get("_aliases") or {}, no_licence(sources)
     recs, files = u.get("sources") or {}, {sid: set() for sid in need}
     for r in datasets["datasets"]:
-        if r.get("file") == INVENTORY:
+        if r.get("file") in INVENTORY:
             continue
         for sid in r.get("sources", []):
             k = _resolve(sid, sources, alias)

@@ -1,8 +1,9 @@
 /* PR Data Observatory: the Data governance page (governance.html; docs/governance.md, section 8). The policy is the page's own text; this fills
    "Where the rules stand" from two published files: the state of the registers that dictionary.py writes into data/dictionary_summary.json
    ("governance", counted by governance.py; the clock on source terms is counted here, on the reader's day) and the data checks of data/data_checks.json. It then fills "Licenses and reuse" from
-   data/licences.json (governance.py, from the register of licenses) and, from the same file, "Sources that state no license". Without this script
-   the page still shows the policy. */
+   data/licences.json (governance.py, from the register of licenses) and, from the same file, "Sources that state no license". Last it says in
+   "Data standards" how many standards are required and met, from data/data_standards.json (tests/data_standards.js). Without this script the page
+   still shows the policy. */
 const Governance = (function () {
   'use strict';
   const CHECK_ORDER = ['verified', 'link-works-licence-stated', 'link-works', 'link-works-licence-unclear', 'unreachable', 'unchecked', 'none'];
@@ -154,6 +155,20 @@ const Governance = (function () {
       body.insertAdjacentHTML('beforeend', checkRows(dc).map(tr).join(''));
     } catch (e) { /* the registers' rows stay; the data checks have their own section on the Data management page */ }
   }
+  /** How many standards are required and how many of those every file meets, counted as the Data management page counts them. */
+  function standardsLead(ds) {
+    const rules = ds.rules || [], req = rules.filter(r => r.checked), open = (r) => (r.exceptions || []).some(g => !g.reason);
+    const met = req.filter(r => r.met === r.of && !open(r)).length, b = { b: fmt(req.length - met) };
+    return T('{n} standards are measured on every proposed change to the Observatory: {c} required and {o} counted.', { n: fmt(rules.length), c: fmt(req.length), o: fmt(rules.length - req.length) }) + ' '
+      + (met === req.length ? T('Every file and series meets the {c} required standards.', { c: fmt(req.length) })
+        : T('Every file and series meets {a} of the {c} required standards.', { a: fmt(met), c: fmt(req.length) }) + ' '
+          + (req.some(open) ? T('In the other {b}, some files differ.', b) : T('In the other {b}, some files differ, each for a stated reason.', b)));
+  }
+  async function drawStandards() {
+    const el = document.getElementById('govStd');
+    if (!el) return;
+    try { el.textContent = standardsLead(await fetchJson('data/data_standards.json')); } catch (e) { el.textContent = T('The results could not be loaded. Reload the page to try again.'); }
+  }
   /** The list of licenses is read after the figures above are drawn; the list of the sources that state no license comes in the same file. */
   async function drawLicences() {
     const box = document.getElementById('govLic'), none = document.getElementById('govNoLic');
@@ -171,6 +186,6 @@ const Governance = (function () {
       if (none) document.getElementById('govNoLicWait').textContent = msg;
     }
   }
-  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('govRows')) draw().then(drawLicences, drawLicences);
-  return { runsOut, clock, parts, registerRows, checkRows, licenceBlocks, unstatedLead, unstatedBlocks, draw, drawLicences };
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('govRows')) draw().then(drawLicences, drawLicences).then(drawStandards, drawStandards);
+  return { runsOut, clock, parts, registerRows, checkRows, licenceBlocks, unstatedLead, unstatedBlocks, standardsLead, draw, drawLicences, drawStandards };
 })();

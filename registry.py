@@ -11,6 +11,9 @@ docs/data-management.md.
   python registry.py           update the ledger and write registry.json (only when something other than the build date changed)
   python registry.py --check   exit 1 when the ledger or registry.json does not describe the files as they are (dates are never compared with today)
 
+It also writes the same inventory as a catalog that other catalogs read, site/data/dcat.jsonld (dcat.py: W3C DCAT 3), and --check fails when that
+file is not what the inventory gives.
+
 Run it after any build (build.py and the nightly transit refresh do).
 """
 import gzip
@@ -20,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 import contract
+import dcat
 import ledger
 
 DATA = Path(__file__).parent / "site" / "data"
@@ -276,6 +280,8 @@ def apply(log=print, day=None):
     t = reg["totals"]
     summary = (f"{t['files']} files, {reg['total_bytes'] / 1048576:.1f} MB ({reg['used_fraction'] * 100:.1f}% of the 1 GB Pages limit), {t['records']:,} records, "
                f"{t['fields']:,} fields, {t['values']:,} values in {t['counted_files']} data files")
+    if dcat.write(reg):
+        log(f"{dcat.NAME}: {dcat.summary(dcat.build(reg))['datasets']} datasets")
     if old is not None and comparable(old) == comparable(reg):
         log(f"registry.json: unchanged ({summary})")
         return False
@@ -293,12 +299,15 @@ def check():
         have = load(OUT)
     except (OSError, ValueError):
         have = None
-    if have is None or comparable(have) != comparable(build(cur, led)):
+    reg = build(cur, led)
+    if have is None or comparable(have) != comparable(reg):
         P.append("registry.json is not what the files and the ledger give")
+    if not dcat.current(reg):
+        P.append(f"{dcat.NAME} is not what the inventory gives")
     for p in P[:20]:
         print("  " + p)
     if P:
-        print(f"registry: {len(P)} problem(s). Run python registry.py and commit site/data/registry.json and dictionary_src/data_ledger.json "
+        print(f"registry: {len(P)} problem(s). Run python registry.py and commit site/data/registry.json, site/data/dcat.jsonld and dictionary_src/data_ledger.json "
               "(on a conflict in the ledger, take main's version first).")
         return 1
     print(f"registry.json and data_ledger.json are current ({len(cur)} files)")
