@@ -109,6 +109,7 @@
   const key = (c) => `<i class="${CAT_CLASS[c]}"></i>`;
   fetchJson('data/tourism_supply.json').then((d) => {
     D = d; filters(); ring(); types(); read(); table(); regions(); stay(); signs(); levels(); typePresence(); shapeTable(); shapeRegions();
+    lib({ src: 'js/tourism_supply_east.js?v=1' }).then(() => root.TourismSupplyEast.start({ D, box: $('#tsEast'), tr, fmt, esc: esc_, cats: CATS, catName, catClass: CAT_CLASS }));   // 7 the Eastern Region baseline
     fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); loadMap(g); mapControls(); map(); presenceControls(); presenceMap(); shapeControls(); shapeMap(); }, (e) => fail($('#tsMap'), e));
   }, (e) => fail($('#tsRing'), e));
 
@@ -176,7 +177,7 @@
     { href: CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.min.css', integrity: 'sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI' },
     { src: CDN + 'leaflet/1.9.4/leaflet.min.js', integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO' },
     { src: CDN + 'leaflet.markercluster/1.5.3/leaflet.markercluster.min.js', integrity: 'sha384-SIh+qcEBNMda8tT+rx66aCBuWtVYMVzRABqhK4eeQh4pjDHoRdVx8nYU4LQ5eGzI' },
-    { src: 'js/tourism_supply_map.js?v=2' }, { src: 'js/tourism_supply_list.js?v=1' },
+    { src: 'js/tourism_supply_map.js?v=2' }, { src: 'js/tourism_supply_list.js?v=2' },
   ];
   const lib = (l) => new Promise((ok, no) => {
     const e = doc.createElement(l.href ? 'link' : 'script');

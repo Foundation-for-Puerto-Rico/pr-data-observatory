@@ -1570,7 +1570,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-13",
-   "versions": 440,
+   "versions": 441,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -4773,7 +4773,12 @@
    "title": "Regions as groups of whole municipios: the Eastern Region (ERSV) and the seven tourism regions",
    "bytes": 3773,
    "gzip_bytes": 1097,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "tourismsupply",
+     "when": "later"
+    }
+   ],
    "title_es": "Regiones como grupos de municipios completos: la Región Este (ERSV) y las siete regiones turísticas",
    "domains": [
     "system.geography"
