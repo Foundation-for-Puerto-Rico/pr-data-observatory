@@ -500,9 +500,10 @@ def validate_sources(src):
 
 def validate_licences(src):
     """The register of licenses (dictionary_src/licences.json; docs/governance.md, rule 4.1): every data source that is open with conditions needs a
-    record of what its license asks, where the Observatory meets it and what a re-user must do, in both languages."""
+    record of what its license asks, where the Observatory meets it and what a re-user must do, in both languages; and every data source that
+    states no license needs a record of the kind of its publisher and of what its publisher states (key "unstated")."""
     import governance
-    return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src)]
+    return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src) + governance.unstated_problems(src)]
 
 
 def validate_credits(src=None, datasets=None):
