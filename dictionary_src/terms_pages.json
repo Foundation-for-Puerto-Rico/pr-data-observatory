@@ -1,0 +1,495 @@
+{
+ "_about": "What the page of each license or set of terms said on the day its reference was taken (source_terms.py; docs/governance.md, rule 4.1). One record for each address that a data source ('licence_url' in sources.json) or a license of licences.json names. kind 'text': 'mark' is a short SHA-256 of the page's readable words and 'size' their length in characters. kind 'file' (a PDF): 'mark' and 'size' are its size in bytes. 'watch': false with 'why': a program cannot compare the page. freshness.py reads every page each morning and reports a page whose mark differs: a person then reads it and takes the reference again (--renew, --read).",
+ "pages": {
+  "http://www.opendefinition.org/licenses/cc-by": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "e19d6de521341b98",
+   "size": 2136
+  },
+  "https://api.usaspending.gov/docs/endpoints": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "3cedd5be17b374d9",
+   "size": 23675
+  },
+  "https://catalog.data.gov/dataset/2023-ntd-annual-data-general-transit-feed-specification-gtfs-weblinks": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "f64fc0021b0e42ba",
+   "size": 9530
+  },
+  "https://catalog.data.gov/dataset/aviation-facilities": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "781b063a8d638d66",
+   "size": 15072
+  },
+  "https://catalog.data.gov/dataset/health-center-service-delivery-and-lookalike-sites": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "68e53d54d3e2f7a8",
+   "size": 6205
+  },
+  "https://catalog.data.gov/dataset/shortage-designation-management-system-sdms": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "00200d2b3f8c0ee1",
+   "size": 24932
+  },
+  "https://coast.noaa.gov/digitalcoast/data/slr.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "e7a9b14eafc86ab1",
+   "size": 5268
+  },
+  "https://creativecommons.org/licenses/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "387331b4b698f9f8",
+   "size": 27812
+  },
+  "https://creativecommons.org/licenses/by-nc-nd/3.0/igo/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "52060a532c3e18ef",
+   "size": 5508
+  },
+  "https://creativecommons.org/licenses/by-nc-nd/3.0/igo/legalcode": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "b78fad872bb6b83b",
+   "size": 20502
+  },
+  "https://creativecommons.org/licenses/by-sa/4.0/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "ff453466d70b4162",
+   "size": 5118
+  },
+  "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "2d75850a9b115b0e",
+   "size": 19955
+  },
+  "https://creativecommons.org/licenses/by/3.0/igo/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "910701fd44ecd1c4",
+   "size": 5114
+  },
+  "https://creativecommons.org/licenses/by/3.0/igo/legalcode": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "70b9d57ca0500045",
+   "size": 20313
+  },
+  "https://creativecommons.org/licenses/by/4.0/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "8aef08b564ab18f2",
+   "size": 4809
+  },
+  "https://creativecommons.org/licenses/by/4.0/legalcode.en": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "67ae5f3a6bc3ff59",
+   "size": 18659
+  },
+  "https://data.cms.gov/": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program reads too little text here to compare: a script draws the page."
+  },
+  "https://data.cms.gov/provider-data/about": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses programs (HTTP 403): a person reads this page."
+  },
+  "https://databrowser.uis.unesco.org/terms-and-conditions": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "cdea64cc1d8080ae",
+   "size": 3097
+  },
+  "https://datos.estadisticas.pr/dataset/mapa-de-rutas-de-porteadores-publicos": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program cannot verify the server's certificate."
+  },
+  "https://docs.overturemaps.org/attribution/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "253e22f22f5151f7",
+   "size": 35043
+  },
+  "https://docs.pr.gov/files/AAFAF/Financial_Documents/Fiscal%20Plans/CERTIFIED%20FISCAL%20PLANS/2022/May/FOMB%20-%20Certified%20CRIM%202022%20Fiscal%20Plan%20-%20May%2020%202022.pdf": {
+   "taken": "2026-12-12",
+   "kind": "file",
+   "mark": "1323944 bytes",
+   "size": 1323944
+  },
+  "https://download.cms.gov/nppes/NPI_Files.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "17de5c92b6b2013b",
+   "size": 2012
+  },
+  "https://droughtmonitor.unl.edu/About/Permission.aspx": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "7581669b65ec0746",
+   "size": 4132
+  },
+  "https://earth.gov/sealevel/us/internal_resources/756/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A file whose size the server does not give: a program cannot tell a new copy without downloading it."
+  },
+  "https://echo.epa.gov/resources/general-info/echo-faq": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "6f72cee8722ba47f",
+   "size": 54887
+  },
+  "https://ecos.fws.gov/ecp/report/table/critical-habitat.html": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program reads too little text here to compare: a script draws the page."
+  },
+  "https://edg.epa.gov/EPA_Data_License.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "1bd67c91e1ec0401",
+   "size": 1382
+  },
+  "https://educationdata.urban.org/documentation/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "b0680e1ce4eefd4c",
+   "size": 8115
+  },
+  "https://energia.pr.gov/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "a70129c145a0065f",
+   "size": 14507
+  },
+  "https://foundationforpuertorico.org/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "7c03d17688a08202",
+   "size": 42225
+  },
+  "https://foundationforpuertorico.org/wp-content/uploads/2023/05/state_of_housing.pdf": {
+   "taken": "2026-12-12",
+   "kind": "file",
+   "mark": "3978712 bytes",
+   "size": 3978712
+  },
+  "https://hazards.fema.gov/filedownload/metadata/NFHL/NFHL_metadata.xml": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "f0ce308290d6dce8",
+   "size": 27004
+  },
+  "https://hazards.fema.gov/nri/data-resources": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "c2736602c583f01f",
+   "size": 6661,
+   "note": "The reference is the daily check's own reading: this server refuses programs on other computers."
+  },
+  "https://healthdata.gov/Hospital/COVID-19-Reported-Patient-Impact-and-Hospital-Capa/anag-cw7u": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The address answered HTTP 404 when its reference was to be taken: the page has moved or is gone."
+  },
+  "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/iteminfo?f=pjson": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "0d6021af69dc3144",
+   "size": 1487
+  },
+  "https://nces.ed.gov/ipeds/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "cd2eb022d07c3eba",
+   "size": 4101
+  },
+  "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program reads too little text here to compare: a script draws the page."
+  },
+  "https://opendatacommons.org/licenses/by/1-0/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "c442e7de91fd35fe",
+   "size": 21054
+  },
+  "https://opendatacommons.org/licenses/odbl/1-0/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "41d6e05738656224",
+   "size": 26152
+  },
+  "https://perfilescolar.dde.pr/": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program reads too little text here to compare: a script draws the page."
+  },
+  "https://portal.crim360.com/crimpr/CMS/18.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "c54aa07b2a2886d2",
+   "size": 24176
+  },
+  "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice": {
+   "taken": "2026-12-12",
+   "kind": "file",
+   "mark": "115881 bytes",
+   "size": 115881
+  },
+  "https://services5.arcgis.com/phhDE88zbaXQ3N1m/arcgis/rest/services/All_Indicator/FeatureServer/0": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "12f834724b258664",
+   "size": 12190
+  },
+  "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Comunidades_Especiales/FeatureServer/0": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "b47b62a83a6226e7",
+   "size": 9915
+  },
+  "https://sige.pr.gov/server/rest/services/MIPR/Calificacion/MapServer": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program cannot verify the server's certificate."
+  },
+  "https://statecancerprofiles.cancer.gov/help/data-use.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "832a9fd0066862c9",
+   "size": 2865
+  },
+  "https://tourism.pr.gov/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "620613f812b533ad",
+   "size": 7418
+  },
+  "https://tourism.pr.gov/regions/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "cfbdf49be8a34c02",
+   "size": 4113
+  },
+  "https://www.arcgis.com/home/item.html?id=e365c2a327844d29ad51a794b767961f": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program reads too little text here to compare: a script draws the page."
+  },
+  "https://www.ati.pr.gov/relaciones-comunidad?tab=DatosAbiertos": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "991817f52d305941",
+   "size": 18018
+  },
+  "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "af34280488cfc77e",
+   "size": 8681
+  },
+  "https://www.bls.gov/opub/copyright-information.htm": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses programs (HTTP 403): a person reads this page."
+  },
+  "https://www.bts.gov/policies": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses programs (HTTP 403): a person reads this page."
+  },
+  "https://www.cdc.gov/other/agencymaterials.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "755ad0c295139cc4",
+   "size": 7570
+  },
+  "https://www.census.gov/about/policies/citation.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "e719a2dcccdd52e6",
+   "size": 18659
+  },
+  "https://www.census.gov/about/policies/open-gov/open-data.html": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "33fcd20b188f98f5",
+   "size": 9131
+  },
+  "https://www.consumerfinance.gov/privacy/website-privacy-policy/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "d739c27acab475ae",
+   "size": 15800
+  },
+  "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses programs (HTTP 403): a person reads this page."
+  },
+  "https://www.eia.gov/about/copyrights_reuse.php": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "dee82b986f954b2d",
+   "size": 7095
+  },
+  "https://www.estadisticas.pr.gov/en-us/productos/delitos-tipo-i": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "78e3b46019e54f17",
+   "size": 3188
+  },
+  "https://www.estadisticas.pr.gov/productos/asegurados-y-elegibles-por-region-y-municipios": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "153e3fb934d3c27f",
+   "size": 2970
+  },
+  "https://www.fac.gov/data/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "5d2a951491f07b94",
+   "size": 4695
+  },
+  "https://www.fema.gov/about/openfema/terms-conditions": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "f6283a3b4e7e898f",
+   "size": 11129,
+   "note": "The reference is the daily check's own reading: this server refuses programs on other computers."
+  },
+  "https://www.fhwa.dot.gov/bridge/nbi.cfm": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "b6a4a8413f9b57a5",
+   "size": 1361
+  },
+  "https://www.fhwa.dot.gov/policyinformation/hpms.cfm": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses programs (HTTP 403): a person reads this page."
+  },
+  "https://www.fjc.gov/research/idb": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "ed0d6e3b9978a40c",
+   "size": 5776
+  },
+  "https://www.fws.gov/program/national-wetlands-inventory/data-download": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "90aa6567dc0c710d",
+   "size": 6885,
+   "note": "The reference is the daily check's own reading: this server refuses programs on other computers."
+  },
+  "https://www.imf.org/en/About/copyright-and-terms": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "968c671d75fd5877",
+   "size": 8137,
+   "note": "The reference is the daily check's own reading: this server refuses programs on other computers."
+  },
+  "https://www.jp.pr.gov/planificacion-fisica?tab=terrenos": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "764fa6a030dcaf25",
+   "size": 22943
+  },
+  "https://www.law.cornell.edu/uscode/text/17/105": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "d21d1db424579042",
+   "size": 16082
+  },
+  "https://www.mercadolaboral.pr.gov/LMI_Footer/Termino.aspx": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "9b6805a6f334f0cc",
+   "size": 2989
+  },
+  "https://www.ncei.noaa.gov/access/storm-events-database/": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "A program reads too little text here to compare: a script draws the page."
+  },
+  "https://www.nhc.noaa.gov/disclaimer.shtml": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "ff6b40a8f91766cf",
+   "size": 3696
+  },
+  "https://www.nrcs.usda.gov/resources/data-and-reports/soil-survey-geographic-database-ssurgo": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses the daily check (HTTP 403): a person reads this page."
+  },
+  "https://www.ocpr.pr.gov/aviso-legal": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "379f864868c4ba84",
+   "size": 6859
+  },
+  "https://www.philadelphiafed.org/about-us/privacy-notice": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "f755075d89b8c775",
+   "size": 25854
+  },
+  "https://www.samhsa.gov/data/sites/default/files/reports/rpt57010/National_Directory_MH_facilities_2025.pdf": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The server refuses programs (HTTP 403): a person reads this page."
+  },
+  "https://www.uber.com/global/en/r/united-states/puerto-rico/cities/": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "f8ea6b9dd6430dea",
+   "size": 5500
+  },
+  "https://www.usa.gov/government-copyright": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "9802d3699dbad358",
+   "size": 6027
+  },
+  "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "2ded57bfccd83b8e",
+   "size": 5826
+  },
+  "https://www.weather.gov/disclaimer": {
+   "taken": "2026-12-12",
+   "watch": false,
+   "why": "The page's text changes between two readings, so a program cannot compare it."
+  },
+  "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets": {
+   "taken": "2026-12-12",
+   "kind": "text",
+   "mark": "c0eee2f38b991c77",
+   "size": 26556
+  },
+  "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2019/TGRSHP2019_TechDoc_Ch1.pdf": {
+   "taken": "2026-12-12",
+   "kind": "file",
+   "mark": "200827 bytes",
+   "size": 200827
+  }
+ }
+}

@@ -7,7 +7,8 @@
 `summary()` counts what the two registers hold: the sources (dictionary_src/sources.json) by licence class and by the kind of check last made of
 their terms, and the published files (dictionary_src/datasets.json) by licence class, with their reviews by type and state. dictionary.py writes
 it into site/data/dictionary_summary.json ("governance"), so it is rebuilt whenever a register changes and the Tests workflow fails when it is
-stale. It holds no date of its own: the page works out "in the last 12 months" from the months of the checks.
+stale. It holds no date of its own: the page works out which checks are in date from the day of each one ("clock", source_terms.py), and says
+how many terms pages the daily check compares ("watch").
 
 `licences()` builds the page's "Licenses and reuse" list (site/data/licences.json, also written by dictionary.py) from the register of licenses
 (dictionary_src/licences.json) and the credit lines of sources.json: what each license or set of terms asks, where the Observatory meets it and what
@@ -46,12 +47,21 @@ def _ordered(counter, order):
 INVENTORY = "registry.json"
 
 
-def summary(sources=None, datasets=None):
+def summary(sources=None, datasets=None, reg=None, pages=None):
+    """`reg`: the register of licenses; `pages`: the register of terms pages (dictionary_src/terms_pages.json). Both are read from the
+    repository when the sources are, and are empty otherwise."""
+    import source_terms as st
+    if reg is None:
+        reg = _load(LICENCES) if sources is None else {}
+    if pages is None:
+        pages = _load(st.PAGES) if sources is None and st.PAGES.exists() else {}
     if sources is None:
         sources = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
     if datasets is None:
         datasets = json.loads((SRC / "datasets.json").read_text(encoding="utf-8"))
     data = [s for s in sources.values() if isinstance(s, dict) and s.get("kind") == "data"]
+    want, have = st.pages(sources, reg), pages.get("pages") or {}
+    off = sum(1 for u in want if (have.get(u) or {}).get("watch") is False)
     checks = [(s.get("verified") or {}) for s in data]
     dates = sorted(c["date"] for c in checks if c.get("date"))
     files = [r for r in datasets["datasets"] if r.get("file") != INVENTORY]
@@ -63,9 +73,12 @@ def summary(sources=None, datasets=None):
             "data": len(data),
             "by_class": _ordered(Counter(s.get("licence_class") or "none" for s in data), LICENCE_CLASSES),
             "checks": _ordered(Counter(c.get("status") or "none" for c in checks), CHECKS),
-            "checked_by_month": dict(sorted(Counter(d[:7] for d in dates).items())),
             "oldest_check": dates[0] if dates else None,
             "latest_check": dates[-1] if dates else None,
+            # the clock on source terms: a check counts for `months`; the page counts, on the reader's day, the checks in date and those that run out
+            "clock": {"months": st.MONTHS, "warn_days": st.WARN_DAYS, "by_day": dict(sorted(Counter(dates).items())), "none": len(data) - len(dates)},
+            # the daily watch: the addresses of licenses and terms, how many a program compares, and the sources that name no such address
+            "watch": {"pages": len(want), "compared": sum(1 for u in want if u in have) - off, "not_compared": off, "no_page": len(st.no_page(sources))},
         },
         "files": {
             "records": len(files),
@@ -259,7 +272,9 @@ def main(argv):
     so, fi = s["sources"], s["files"]
     print(f"policy: version {s['policy']['version']} ({s['policy']['status']}, {s['policy']['date']})")
     print(f"data sources: {so['data']}; by licence class: {so['by_class']}")
-    print(f"last check of each source's terms: {so['checks']}; from {so['oldest_check']} to {so['latest_check']}; by month: {so['checked_by_month']}")
+    print(f"last check of each source's terms: {so['checks']}; from {so['oldest_check']} to {so['latest_check']}; "
+          f"by month: {dict(sorted(Counter(d[:7] for d, n in so['clock']['by_day'].items() for _ in range(n)).items()))}")
+    print(f"terms pages: {so['watch']}  (the clock itself: python source_terms.py)")
     print(f"published files: {fi['records']}; by licence class: {fi['by_class']}")
     print(f"reviews open: {fi['reviews']['open']}; cleared: {fi['reviews']['cleared']}; flags: {fi['flags']}")
     return 0
