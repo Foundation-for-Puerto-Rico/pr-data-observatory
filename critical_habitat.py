@@ -225,7 +225,7 @@ def assemble(final, proposed):
                                   "m": ", ".join(muni_name[m] for m, _ in top[:4]), "nm": len(top)}})
     for f in lf:   # GeoJSON wants lists, not tuples
         f["geometry"] = json.loads(json.dumps(f["geometry"]))
-    layer = {"type": "FeatureCollection", "vintage": built_as_of,
+    layer = {"type": "FeatureCollection", "vintage": built_as_of, "as_of": built_as_of,
              "notes": {"species": len(sp), "kinds": {KINDS[k]: sum(1 for s in sp if s["kind"] == k) for k in KINDS},
                        "habitat_land_km2": r1(pr_ch), "habitat_land_pct": pct(pr_ch, pr_land), "habitat_km2": r1(any_ch.area / 1e6),
                        "habitat_water_km2": r1(any_ch.area / 1e6 - pr_ch), "simplified_m": SIMPLIFY_M,

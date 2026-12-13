@@ -336,7 +336,7 @@ def build(refresh=False, check=False):
         n = notes.get("bridges") or notes.get("drawn") or notes.get("routes") or notes.get("stations") or 0
         if n < FLOORS[k]:
             raise SystemExit(f"transport_inventories: {name} would hold only {n} features (at least {FLOORS[k]} expected); not written")
-        text = json.dumps({"type": "FeatureCollection", "source": src, "vintage": vintage, "built": built, "notes": notes, "features": feats},
+        text = json.dumps({"type": "FeatureCollection", "source": src, "vintage": vintage, "as_of": vintage, "built": built, "notes": notes, "features": feats},
                           ensure_ascii=False, separators=(",", ":"))
         out = OUTDIR / name
         if check:

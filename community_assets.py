@@ -446,8 +446,8 @@ def compute(refresh=(), offline=False):
     series = {"as_of": max(V["nps"], V["townhall"] or "")[:7], "years": sorted({2006, int(nps_year), int(sy)}), "geo": {"ids": M.ids + ["72"], "names": M.names + ["Puerto Rico"]}, "vars": vs,
               "sources": {k: SOURCES[k] for k in ("nps_nrhp", "samhsa_nsumhss", "jp_comunidades_especiales")}, "notes": notes}
     srt = lambda fs: sorted(fs, key=lambda x: (x["properties"]["geoid"], x["properties"]["name"] or "", x["geometry"]["coordinates"]))
-    layers = {FILES["nps"]: {"type": "FeatureCollection", "source": "nps_nrhp", "vintage": V["nps"], "notes": hnotes, "features": srt(hfeats)},
-              FILES["townhall"]: {"type": "FeatureCollection", "source": "osm", "vintage": V["townhall"], "notes": tnotes, "features": srt(tfeats)}}
+    layers = {FILES["nps"]: {"type": "FeatureCollection", "source": "nps_nrhp", "vintage": V["nps"], "as_of": V["nps"], "notes": hnotes, "features": srt(hfeats)},
+              FILES["townhall"]: {"type": "FeatureCollection", "source": "osm", "vintage": V["townhall"], "as_of": V["townhall"], "notes": tnotes, "features": srt(tfeats)}}
     return layers, series
 
 

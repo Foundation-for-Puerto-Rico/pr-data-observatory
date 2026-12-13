@@ -109,6 +109,11 @@ test('dates: year, month, day at the top of a file, in ISO 8601', () => {
   assert.deepStrictEqual(DS.badDates({ built: '12/11/2026', vintage: '2016-2020', as_of: 2024, release: 'December 2026', updated: '20261211' }).map(d => d.key), ['built', 'vintage', 'as_of', 'release', 'updated']);
   assert.deepStrictEqual(DS.badDates({ built: null, vintage: { a: 1 }, as_of: '' }).map(d => d.key), ['as_of'], 'a blank date and a table of dates are not judged; an empty text is not a date');
   assert.deepStrictEqual(DS.badDates([{ built: 'x' }]), [], 'a file that is a list has no dates at its top');
+  assert.deepStrictEqual(DS.badDates({ vintage: '2024-25', as_of: '2026-13', built: '2026-02-32', updated: '2026-12-31' }).map(d => d.key), ['vintage', 'as_of', 'built'], 'a school year is not a year and a month; month 13 and day 32 are not dates');
+  assert.strictEqual(DS.vintageOnly({ vintage: '2025' }), true, 'the date of the data belongs in as_of');
+  assert.strictEqual(DS.vintageOnly({ vintage: '2016-2020', as_of: '2020' }), false, 'the old field may stay beside the new one');
+  assert.strictEqual(DS.vintageOnly({ vintage: { designations: '2026' } }), false, 'a table of dates is not judged');
+  assert.strictEqual(DS.vintageOnly({ as_of: '2025' }), false);
 });
 
 test('review: a stated reason explains, a star stands for any file, a reviewed item does not break the rule', () => {
