@@ -5,6 +5,7 @@ HANDOFF decision 80; method in docs/heat.md).
     python heat.py             # build site/data/heat_series.json and site/data/heat_barrio.json (downloads only the Landsat tiles missing from cache/heat/)
     python heat.py --refresh   # search the scene catalog again (new scenes are downloaded; cached tiles are kept)
     python heat.py --check     # rebuild from the cache and exit 1 when a published file is not what the cache gives (no network, nothing written)
+    python heat.py --emissivity-check   # print the evidence for the emissivity floor: USGS against the build's own calculation, and cells against their neighbors (nothing written)
 
 The source. USGS Landsat Collection 2 Level-2 surface temperature (band ST_B10, from the thermal infrared sensor TIRS, about 100 m, delivered on a 30 m grid) and its
 pixel quality band (QA_PIXEL), read from Microsoft Planetary Computer's copy with its anonymous token (the AWS copy is requester-pays). US Government work, public domain.
@@ -30,9 +31,10 @@ How it is made (docs/heat.md):
     Moca, Isabela) and the east, in every scene. There the build computes it from the same scene's thermal radiance and atmosphere bands with an emissivity from NDVI,
     fitted on USGS's own emissivity; every build checks the method against USGS where both exist and stops if the bias passes 0.5 K or the spread 1.2 K (see
     EMIS_NDVI and fill_check). The files say how much of each municipio was filled (notes.gap_fill).
-  - Emissivity floor: in fixed blocks USGS's emissivity (ST_EMIS) is 0.62 to 0.90 over dense vegetation (about 0.98 is right; an ASTER GED error), and its surface
-    temperature there is 4 to 30 K too high in every scene (blocks of 36 to 53 C inside the forest of El Yunque, up to 2026-12-12). On a view where ST_EMIS is
-    below 0.90 and the scene's NDVI is at least 0.6 the build uses the gap fill's calculation and not USGS's value (EMIS_FLOOR, EMIS_GREEN_NDVI; notes.emissivity_floor).
+  - Emissivity floor: in fixed blocks USGS gives green land the emissivity (ST_EMIS) of bare soil or less (0.62 to 0.96; about 0.98 is right), a known issue of
+    its vegetation adjustment, and its surface temperature there is too high in every scene: about 0.7 K for each 0.01 of emissivity (blocks of 36 to 53 C inside
+    the forest of El Yunque, up to 2026-12-12). On a view where ST_EMIS is below 0.96 and the scene's NDVI is at least 0.6 the build uses the gap fill's
+    calculation and not USGS's value (EMIS_FLOOR, EMIS_GREEN_NDVI; notes.emissivity_floor).
   - Areas: a cell belongs to the barrio whose outline (site/data/barrios.geojson) holds its center (the rule of landslide.py). Municipios and Puerto Rico pool the cells of
     their barrios (not an average of barrio figures).
   - Hot land: the cells above Puerto Rico's 90th percentile of the composite (all barrios). A barrio's share of hot land is its cells above that threshold over its cells
@@ -84,11 +86,16 @@ ST_SCALE, ST_OFFSET = 0.00341802, 149.0          # USGS Collection 2 Level-2: ST
 MIN_OBS = 3
 WATER_SHARE = 0.5                                # a cell is water when QA_PIXEL calls it water in at least this share of its cloud-free views
 MIN_GROUND_C = 0.0                               # a clear view colder than this is cloud the quality band missed (no ground in Puerto Rico is frozen on a summer morning): left out
-# Emissivity floor (decided 2026-12-12, docs/heat.md "Where USGS's emissivity is wrong"): in fixed blocks USGS's emissivity (ST_EMIS, from ASTER GED) reads 0.62 to
-# 0.90 over dense vegetation, whose emissivity is about 0.98, and its surface temperature there is 4 to 30 K too high in every scene. On a view where ST_EMIS is
-# below EMIS_FLOOR and the scene's own NDVI is at least EMIS_GREEN_NDVI, the build uses its own calculation (computed_st, the gap fill's method) and not USGS's value.
+# Emissivity floor (decided 2026-12-12, docs/heat.md "Where USGS's emissivity is wrong"): in fixed blocks USGS's emissivity (ST_EMIS, from ASTER GED) on green
+# land is the one of bare soil or less (0.62 to 0.96; vegetation's is about 0.98), and its surface temperature there is too high in every scene, by about 0.7 K for
+# each 0.01 of emissivity. USGS lists the cause as a known issue of Collection 2 (its vegetation adjustment gives land that was bare in ASTER's years, 2000-2008,
+# the emissivity of bare soil whatever grows there now). On a view where ST_EMIS is below EMIS_FLOOR and the scene's own NDVI is at least EMIS_GREEN_NDVI, the
+# build uses its own calculation (computed_st, the gap fill's method) and not USGS's value. The floor is the emissivity of bare soil: 0.966 for TIRS band 10 in
+# Wang et al. 2015 (Remote Sensing 7(4), table 8), and 0.964 to 0.965 in USGS's own values for Puerto Rico (the table below at NDVI 0.1 to 0.3). Green land does
+# not radiate less well than bare soil. First set at 0.90 (the blocks of El Yunque); 0.96 since the check of 2026-12-12 against the cells' green neighbors and
+# against ECOSTRESS showed the error has no break at 0.90 or 0.93.
 EMIS_SCALE = 0.0001                              # USGS Collection 2 Level-2: emissivity = ST_EMIS x scale
-EMIS_FLOOR = 0.90                                # below the 1st percentile of USGS's own emissivity on vegetated cells (0.93)
+EMIS_FLOOR = 0.96                                # just under the emissivity of bare soil (0.964 to 0.966): no green land is below it
 EMIS_GREEN_NDVI = 0.6                            # vegetated: the table below gives 0.98 or more from here up
 USGS, GAP, EMIS = 0, 1, 2                        # how a view got its temperature: USGS's ST_B10, the gap fill, the emissivity floor
 # Gap fill (decided 2026-11-04, docs/heat.md "Where USGS has no surface temperature"): USGS leaves ST_B10 empty where ASTER GED, the emissivity it needs, has no
@@ -627,7 +634,7 @@ def compute(refresh=False, offline=False, today=None):
                           "cells_mostly_filled_pct": isl["filled_pct"],
                           "municipios_mostly_filled_pct": {B.names[k]: mrows[f]["filled_pct"] for k, f in enumerate(B.mids) if mrows[f] and mrows[f]["filled_pct"] >= 1},
                           "check_against_usgs": fcheck, "max_bias_k": FILL_MAX_BIAS, "max_sd_k": FILL_MAX_SD},
-             "emissivity_floor": {"why": "in fixed blocks USGS's emissivity (ST_EMIS, from ASTER GED) is far below what vegetation has, and its surface temperature there is too high in every scene",
+             "emissivity_floor": {"why": "in fixed blocks USGS gives green land the emissivity (ST_EMIS, from ASTER GED) of bare soil or less, a known issue of its vegetation adjustment, and its surface temperature there is too high in every scene",
                                   "rule": f"on a view where ST_EMIS is below {EMIS_FLOOR:g} and the scene's NDVI is at least {EMIS_GREEN_NDVI:g}, heat.py computes the surface temperature itself (the gap fill's method)",
                                   "min_emissivity": EMIS_FLOOR, "min_ndvi": EMIS_GREEN_NDVI, "views_computed": int(nemis.sum()),
                                   "cells_with_a_computed_view": int((have & (nemis > 0)).sum()), "cells_mostly_computed": int((have & (nemis * 2 > nobs)).sum())},
@@ -675,7 +682,120 @@ def build(refresh=False, check=False):
     return status
 
 
+# ── The evidence for the emissivity floor (python heat.py --emissivity-check; docs/heat.md "Where USGS's emissivity is wrong") ─────────────────────────────
+
+EMIS_BANDS = (0.0, 0.90, 0.93, 0.95, 0.96, 0.97, 0.98, 1.0001)     # the bands of USGS's emissivity the check reports
+EMIS_NORMAL = 0.97                                                 # a green cell at this emissivity or above is a neighbor to compare with
+
+
+def excess_by_emissivity(e, ndvi, usgs, mine):
+    """USGS's surface temperature minus the build's own calculation on green views (NDVI at least EMIS_GREEN_NDVI), by band of USGS's emissivity:
+    [{from, to, views, median_k, p10_k, p90_k}], and the kelvin of excess for each 0.01 of emissivity under the build's own (a line fitted on the views below
+    EMIS_NORMAL; None with fewer than 100). Both calculations start from the same radiance, so this is what the emissivity alone does to the temperature."""
+    import numpy as np
+    e, ndvi, d = np.asarray(e, np.float64), np.asarray(ndvi, np.float64), np.asarray(usgs, np.float64) - np.asarray(mine, np.float64)
+    g = np.isfinite(d) & (ndvi >= EMIS_GREEN_NDVI) & (e > 0)
+    rows = []
+    for lo, hi in zip(EMIS_BANDS, EMIS_BANDS[1:]):
+        k = g & (e >= lo) & (e < hi)
+        if k.any():
+            p10, med, p90 = np.percentile(d[k], [10, 50, 90])
+            rows.append({"from": lo, "to": min(hi, 1.0), "views": int(k.sum()), "median_k": round(float(med), 2), "p10_k": round(float(p10), 2), "p90_k": round(float(p90), 2)})
+    k = g & (e < EMIS_NORMAL)
+    slope = round(float(np.polyfit((np.interp(ndvi[k], *EMIS_NDVI) - e[k]) * 100, d[k], 1)[0]), 2) if k.sum() >= 100 else None
+    return rows, slope
+
+
+def against_neighbors(X, Y, v, e, ndvi, other=None, radius=200.0, most=60000, seed=96):
+    """Green cells against the green cells within `radius` meters whose emissivity is normal (EMIS_NORMAL or more) and whose greenness is within 0.1 of theirs
+    (at least 5 of them): by band of USGS's emissivity, [{from, to, cells, median_k, p10_k, p90_k}], the cell's surface temperature `v` minus the neighbors'
+    median, and other_median_k, the same on a second surface (`other`: the night composite of ecostress.py, which NASA computes with an emissivity it measures
+    itself). Land of the same greenness a few cells away has about the same temperature, so a difference that follows USGS's emissivity is the emissivity's.
+    `e` and `ndvi` are per cell (the median of USGS's emissivity over clear scenes; vegetation.py's composite). At most `most` cells of a band are compared."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    X, Y, v, e, ndvi = (np.asarray(a, np.float64) for a in (X, Y, v, e, ndvi))
+    green = np.isfinite(v) & np.isfinite(e) & np.isfinite(ndvi) & (ndvi >= EMIS_GREEN_NDVI)
+    ref = np.flatnonzero(green & (e >= EMIS_NORMAL))
+    if not ref.size:
+        return []
+    tree, rng, rows = cKDTree(np.c_[X[ref], Y[ref]]), np.random.default_rng(seed), []
+    for lo, hi in zip(EMIS_BANDS, EMIS_BANDS[1:]):
+        ti = np.flatnonzero(green & (e >= lo) & (e < hi))
+        if ti.size > most:
+            ti = np.sort(rng.choice(ti, most, replace=False))
+        dv, do = [], []
+        for t, near in zip(ti, tree.query_ball_point(np.c_[X[ti], Y[ti]], radius)):
+            j = ref[near]
+            j = j[(j != t) & (np.abs(ndvi[j] - ndvi[t]) <= 0.1)]
+            if j.size < 5:
+                continue
+            dv.append(v[t] - np.median(v[j]))
+            if other is not None:
+                jo = j[np.isfinite(other[j])]
+                do.append(other[t] - np.median(other[jo]) if np.isfinite(other[t]) and jo.size >= 5 else np.nan)
+        if dv:
+            p10, med, p90 = np.percentile(dv, [10, 50, 90])
+            rows.append({"from": lo, "to": min(hi, 1.0), "cells": len(dv), "median_k": round(float(med), 2), "p10_k": round(float(p10), 2), "p90_k": round(float(p90), 2),
+                         "other_median_k": round(float(np.nanmedian(do)), 2) if do and np.isfinite(do).any() else None})
+    return rows
+
+
+def emissivity_check(per_path_row=3, every=3):
+    """Prints the two tables the emissivity floor rests on, from the caches (the first run reads the bands it lacks from the network): on the `per_path_row`
+    clearest scenes of each path and row, USGS's temperature against the build's own by USGS's emissivity (every `every`th clear cell); and the published
+    cells against their green neighbors, by day (this composite) and by night (ecostress.py's, when its cache is there). Writes nothing."""
+    import numpy as np
+    scs = scenes(summers(None), False, True)
+    X, Y, v = cells(sys.modules[__name__])
+    xy = {EPSG: (X, Y)}
+    for epsg in sorted({s["epsg"] for s in scs} - {EPSG}):
+        xy[epsg] = tuple(np.asarray(a) for a in raster.transform_points(X, Y, EPSG, epsg))
+    groups = {}
+    for s in scs:
+        groups.setdefault(s["id"][10:16], []).append(s)
+    pick = [s for k in sorted(groups) for s in sorted(groups[k], key=lambda x: (x["cloud"], x["id"]))[:per_path_row]]
+    session = requests.Session()
+    tok = Token(session)
+    views, emis = [], np.full((len(pick), len(X)), np.nan, np.float32)
+    for i, sc in enumerate(pick):
+        st, qa = open_pair(sc, session, tok, False)
+        col, row = pixels(st, xy)
+        k = clear_cells(qa, col, row)
+        if not k.size:
+            continue
+        q = "?" + tok() if sc["st"].startswith("http") else ""
+        e, _ = raster.COG(band(sc, "ST_EMIS") + q, cache=CACHE / "tiles", session=session, workers=12).values_at(col[k], row[k], LEVEL)
+        emis[i, k] = np.where(e > 0, e * EMIS_SCALE, np.nan)
+        k, e = k[::every], e[::every] * EMIS_SCALE
+        s, _ = st.values_at(col[k], row[k], LEVEL)
+        usgs = np.where(s > 0, s.astype(np.float64) * ST_SCALE + ST_OFFSET - 273.15, np.nan)
+        mine, ndvi = computed_st(sc, col[k], row[k], session, tok, False, with_ndvi=True)
+        views.append((e, ndvi, np.where(usgs >= MIN_GROUND_C, usgs, np.nan), mine))
+        log(f"    {sc['id']}: {k.size:,} clear cells read")
+    rows, slope = excess_by_emissivity(*(np.concatenate([w[j] for w in views]) for j in range(4)))
+    print(f"USGS minus the build's own calculation on green views (NDVI >= {EMIS_GREEN_NDVI:g}) of {len(pick)} scenes, by USGS's emissivity; the floor is {EMIS_FLOOR:g}:")
+    for r in rows:
+        print(f"  {r['from']:.2f} to {r['to']:.2f}: {r['views']:>9,} views, median {r['median_k']:+.2f} K (10th to 90th percentile {r['p10_k']:+.2f} to {r['p90_k']:+.2f})")
+    print(f"  {slope} K for each 0.01 of emissivity")
+    import vegetation
+    seen = np.isfinite(emis).any(0)
+    e_cell = np.full(len(X), np.nan)
+    e_cell[seen] = np.nanmedian(emis[:, seen], 0)                    # a cell's emissivity: the median over the scenes that saw it clear
+    night = None
+    try:
+        import ecostress
+        gs = ecostress.night_granules(summers(None), False, True)
+        night = ecostress.composite(gs, {EPSG: (X, Y)}, len(X), offline=True)[0]
+    except SystemExit as err:
+        log(f"    no night composite: {err}")
+    print("The published cells minus their green neighbors of normal emissivity within 200 m, by USGS's emissivity (day; night by ECOSTRESS):")
+    for r in against_neighbors(X, Y, v, e_cell, cells(vegetation)[2], night):
+        print(f"  {r['from']:.2f} to {r['to']:.2f}: {r['cells']:>7,} cells, day {r['median_k']:+.2f} K (10th to 90th percentile {r['p10_k']:+.2f} to {r['p90_k']:+.2f}), night {r['other_median_k']} K")
+    return 0
+
+
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))
+    raise SystemExit(emissivity_check() if "--emissivity-check" in sys.argv else build("--refresh" in sys.argv, "--check" in sys.argv))
