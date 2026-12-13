@@ -68,6 +68,12 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - A source that is open with conditions has a record in the register of licenses (`dictionary_src/licences.json`): what its license or terms
   ask, where the Observatory meets it and what a person who reuses its data must do, in English and Spanish, with the date the text was
   read. Only what was read on the publisher's own page goes in the register. The build fails without the record.
+- **A source that states no license** (class not stated) has a record in the same register, under `unstated`: the kind of its publisher
+  (a federal agency, a body of Puerto Rico's Executive Branch, another public body of Puerto Rico, FPR or one of its programs, a private
+  company) and what its publisher states about reuse, in English and Spanish. Only what was read on the publisher's own page goes in the
+  record. The build fails without the record. Whether FPR may publish such a source is FPR's position to adopt, one per kind of publisher:
+  the register holds a position only when FPR adopted it, with its day, the roles that signed it and its basis, and the page shows it
+  then. Until then the kind is shown as "No position adopted" and its files keep the mark "License not stated".
 - The official text of a license is kept in `site/licenses/` when its publisher offers a plain text and says how the text may be copied
   (the Creative Commons 4.0 licenses, besides the texts of `docs/overture-licences.md`). For the others the register gives the address of
   the official text: those licenses accept a link in place of a copy.
@@ -143,7 +149,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Register | File | What it holds |
 |---|---|---|
 | Sources | `dictionary_src/sources.json` | Every source with its license, class, credit, terms note and last check |
-| Licenses and reuse | `dictionary_src/licences.json` | For every source that is open with conditions: what its license asks, where the Observatory meets it and what a re-user must do |
+| Licenses and reuse | `dictionary_src/licences.json` | For every source that is open with conditions: what its license asks, where the Observatory meets it and what a re-user must do. For every source that states no license (`unstated`): the kind of its publisher, what its publisher states and, when FPR has adopted one, FPR's position |
 | Terms pages | `dictionary_src/terms_pages.json` | For the address of each license or set of terms: a mark of what the page said on the day its reference was taken, or why a program cannot compare it |
 | Data contract | `dictionary_src/datasets.json` | Every published file with its sources, class, reviews and flags |
 | Credits for saved files | `site/data/credits.json` (generated) | For every published file its sources, and for each source its name, license or terms, credit line and license address: what a saved file says |
@@ -179,7 +185,7 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | For 61 of the 154 data sources the last check recorded that the link works, and no more. Those checks count until they run out (the first on 3 October 2027); the reading that replaces each one says what the terms state (rule 4.1). | 3 |
 | A program cannot compare 18 of the 84 terms pages: 7 servers refuse programs, 6 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
 | The references of the terms pages were taken on 12 December 2026, not on the day each source was last checked: a page that changed between the two days is not reported. | 3 |
-| 25 data sources state no license. FPR has not yet taken a position on them. | 4 |
+| 25 data sources state no license; 56 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
 | The data dictionary states the standards for readers (group "Data standards", decision 135, step 1). Most are still text, not fields a program checks, and the catalog is not in a format other catalogs read. | 5 (decision 135) |
 | A second person's approval is optional, also for changes to sources and licenses. | 6 |
 | No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
@@ -205,7 +211,12 @@ The counts are those of `python governance.py` and `python source_terms.py` on 2
 - **Licenses and reuse** comes from `governance.py` too. `licences()` builds `site/data/licences.json` from the register of licenses and the
   credit lines of the source register, `dictionary.py` writes it, and the page reads it after the figures are drawn. `licence_problems()` is
   the check that `contract.py` runs; `python governance.py --licences` prints what the register lacks.
-- `site/js/governance_page.js` draws the three. Without it the page still shows the policy.
+- **Sources that state no license** comes in the same file, under `unstated`: `unstated()` lists those sources by kind of publisher, with
+  what each publisher states, the day its terms were last checked and the number of published files with its data. `unstated_problems()` is
+  the check that `contract.py` runs. To record a position FPR adopted, add `position` to the kind in `dictionary_src/licences.json`
+  (`date`, `signed` with the roles that signed it, `basis` in both languages) and change the sentence in "Not in place yet" on the page and
+  in section 7. Nobody writes a position that FPR has not adopted.
+- `site/js/governance_page.js` draws the four. Without it the page still shows the policy.
 - **The clock on source terms** is `source_terms.py`: the clock itself (`clock_problems`, which `contract.py` runs), the register of terms
   pages and the daily watch (`freshness.py` runs `daily`), and the rule for a new year of data (`--vintage`, a step of the Tests workflow).
   `python source_terms.py` prints the state of the clock; `--renew`, `--read`, `--record` and `--accept` record a reading.
@@ -215,7 +226,8 @@ The counts are those of `python governance.py` and `python source_terms.py` on 2
   `download`.
 - **Links to the page:** the About page (section "Data governance") and the Data management page.
 - **Tests:** `tests/test_governance.py` (the summary agrees with the registers, the page and this guide carry the same version, the page names
-  no person, the register of licenses lacks nothing, the license texts are the official ones and the credits file is current),
+  no person, the register of licenses lacks nothing, every source that states no license is on record, the license texts are the
+  official ones and the credits file is current),
   `tests/governance.test.js` (the page's script), `tests/download.test.js` (every file a script saves goes through `saveFile` and says
   where its data come from) and `tests/test_source_terms.py` (the clock, the watch and the rule for a new year of data, with no network).
 

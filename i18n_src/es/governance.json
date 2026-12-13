@@ -1,5 +1,5 @@
 {
- "_about": "governance.html and js/governance_page.js (decision 134, steps 1 to 3; docs/governance.md). Spanish drafted with Claude: it needs a native speaker's review.",
+ "_about": "governance.html and js/governance_page.js (decision 134, steps 1 to 4; docs/governance.md). Spanish drafted with Claude: it needs a native speaker's review.",
  "Data governance · PR Data Observatory": "Gobernanza de datos · Observatorio de Datos de PR",
  "How Foundation for Puerto Rico governs the data of the PR Data Observatory: the principles, the roles, the rules, and what the registers and the checks say today.": "Cómo Foundation for Puerto Rico gobierna los datos del Observatorio de Datos de PR: los principios, los roles, las reglas, y lo que dicen hoy los registros y las verificaciones.",
  "Data governance": "Gobernanza de datos",
@@ -71,7 +71,7 @@
  "Foundation for Puerto Rico has not adopted the policy, and the roles are not assigned in writing.": "Foundation for Puerto Rico no ha adoptado la política, y los roles no están asignados por escrito.",
  "A data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file that a page makes from the data does.": "Un archivo de datos que se guarda completo, desde la página Gestión de datos o el diccionario de datos, no lleva dentro la licencia y el crédito de sus fuentes. Un archivo que una página crea a partir de los datos sí los lleva.",
  "FPR has not stated a license for its own figures and text.": "FPR no ha indicado una licencia para sus propias cifras y textos.",
- "Some sources state no license. FPR has not yet taken a position on them. The Data management page names them file by file.": "Algunas fuentes no indican licencia. FPR aún no ha tomado una posición sobre ellas. La página Gestión de datos las nombra archivo por archivo.",
+ "FPR has not adopted a position on the use of the sources that state no license.": "FPR no ha adoptado una posición sobre el uso de las fuentes que no indican licencia.",
  "Most data standards are written as text, not as fields that a program checks, and the catalog is not in a format that other catalogs read.": "La mayoría de los estándares de datos están escritos como texto, no como campos que un programa verifique, y el catálogo no está en un formato que otros catálogos lean.",
  "A second person's approval of a change is optional, also for changes to sources and licenses.": "La aprobación de un cambio por una segunda persona es opcional, también para cambios a fuentes y licencias.",
  "There is no written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something.": "No hay un procedimiento escrito para retirar datos, para un incidente de privacidad o de licencia, ni para la solicitud de una fuente de que se retire algo.",
@@ -198,5 +198,30 @@
  "{n} source names no such page.": [
   "{n} fuente no indica una página así.",
   "{n} fuentes no indican una página así."
- ]
+ ],
+ "No license stated": "Sin licencia indicada",
+ "A source that states no license has a record of the kind of its publisher and of what its publisher states. The site is not built otherwise.": "Una fuente que no indica licencia tiene un registro del tipo de su publicador y de lo que indica su publicador. De lo contrario, el sitio no se construye.",
+ "Sources that state no license": "Fuentes que no indican licencia",
+ "Some publishers state no license for their data: nothing on their pages says what another person may do with the data. A file with data from one of these sources is marked \"License not stated\" on the <a href=\"data-management.html#files\">Data management</a> page.": "Algunos publicadores no indican una licencia para sus datos: nada en sus páginas dice qué puede hacer otra persona con los datos. Un archivo con datos de una de estas fuentes lleva la marca “Licencia sin declarar” en la página <a href=\"data-management.html#files\">Gestión de datos</a>.",
+ "To reuse data from one of these sources, read first what its publisher states on its own page. The credit line of the Observatory names the publisher and gives no permission in its name.": "Para reutilizar datos de una de estas fuentes, lea primero lo que indica su publicador en su propia página. La línea de crédito del Observatorio nombra al publicador y no da permiso en su nombre.",
+ "Foundation for Puerto Rico has not adopted a position on the use of these sources.": "Foundation for Puerto Rico no ha adoptado una posición sobre el uso de estas fuentes.",
+ "Foundation for Puerto Rico has adopted a position for each kind of publisher.": "Foundation for Puerto Rico ha adoptado una posición para cada tipo de publicador.",
+ "Foundation for Puerto Rico has adopted a position for {n} of {m} kinds of publisher.": "Foundation for Puerto Rico ha adoptado una posición para {n} de {m} tipos de publicador.",
+ "{n} data source states no license.": [
+  "{n} fuente de datos no indica licencia.",
+  "{n} fuentes de datos no indican licencia."
+ ],
+ "{n} published file holds data from at least one of them.": [
+  "{n} archivo publicado tiene datos de al menos una de ellas.",
+  "{n} archivos publicados tienen datos de al menos una de ellas."
+ ],
+ "Checked on {date}.": "Verificada el {date}.",
+ "In {n} published file.": [
+  "En {n} archivo publicado.",
+  "En {n} archivos publicados."
+ ],
+ "In no published file.": "En ningún archivo publicado.",
+ "No position adopted": "Sin posición adoptada",
+ "FPR's position, adopted on {date}": "Posición de FPR, adoptada el {date}",
+ "What its publisher states": "Lo que indica su publicador"
 }
