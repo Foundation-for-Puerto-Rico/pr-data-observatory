@@ -61,13 +61,38 @@ Each dataset declares one time type (`time.js`) and the year control treats it a
 
 | Type | Example | Status in this build |
 |---|---|---|
-| `period` | calendar or fiscal year (QCEW, USAspending, LAUS) | the default; exact year, else latest at or before |
+| `period` | calendar, fiscal or school year (QCEW, USAspending, public school enrollment); several years counted together (deaths 2017–2021) | exact year, else latest at or before |
 | `window` | ACS 5-year | **built**: a series made only from ACS tables is a window, and its chip names the whole window ("2020–2024") instead of its last year |
 | `snapshot` | tourism places, transit, flood, exposure | **built**: always the current one, "snapshot 2026", not animated |
 | `static` | land use plan, boundaries | **built**: always shown |
-| `point`, `vintage`, `event` | census 2010 and 2020; population estimates with the 2020 break; storms | declared in `TYPES`, **no dataset uses them yet**. The census/estimate break of population is written in the dictionary (`methods.population_vintage_break`) and each year's basis is in the data (`basis`), but the legend chip does not show it yet |
+| `point` | a figure on one date of each year: the census of April 1, bank offices on June 30, health plan enrollment on December 31 | **built** (2026-12-12): as a period, with `time.day` when the date is known |
+| `vintage` | the Census Bureau's population: counts in 2010 and 2020, estimates in the other years | **built** (2026-12-12): as a period. The break of 2020 is in the dictionary (`methods.population_vintage_break`) and each year's basis is in the data (`basis`) |
+| `event` | disaster aid by the year of the declaration, the two storm years, general elections | **built** (2026-12-12): as a period; only the years with an event hold values |
 
 A mixture (jobs per employed resident is a yearly count over a survey) is not a window, and says only its year.
+
+**Every series states its kind of period** (data standards, rule 3; decision 135, step 3). `time` holds the type above and, when the periods are named by a
+year, the kind of year in `time.year`:
+
+| `time.year` | The year | In the legend and the pop-up |
+|---|---|---|
+| `calendar` | January to December | `2024` |
+| `us_fiscal` | the federal fiscal year, October to September, named by the year it ends | `federal fiscal year 2024` |
+| `pr_fiscal` | Puerto Rico's fiscal year, July to June, named by the year it ends | `Puerto Rico fiscal year 2024` |
+| `school` | a school year; `time.named` says which of its two years the source uses (`start`: 2024 is 2024–25; `end`: 2025 is 2024–25) | `school year 2024–25` |
+
+A snapshot has no kind of year: it states its date in `time.asOf` (ISO 8601; the `as_of` of its file). A period longer than a year says how far back it
+starts: `windowYears` for a survey window (5: 2020–2024), `yearsBack` for any other (4: deaths counted over 2017–2021; 10: migration between the censuses of
+2010 and 2020); its label gives the first and last year. `window` stays the type of a survey window only, because the pages say "five-year survey estimate"
+of a window.
+
+Where it is stated: a series may state `time` in its file; a series made only from survey tables is a five-year window; the series of the economy and
+housing files take it from their source (`SOURCE_TIME` in `adapters.js`; FEMA's by key); every other file states it for its series in `Datasets.apply`
+(`datasets.js`: `time` for the file, `times` for a series that differs), with the constants of `Core.adapters.PERIODS`. `Core.time.faults(dataset)` lists
+what a declaration lacks, and the data standards check stops a series that lacks any of it. `E.period(v, y)` words a period with its kind of year,
+`E.periodKind(v)` says the kind in a sentence (the dataset window, and the note of a saved file through `E.periodNote(keys)`). The legend's note on layers that
+cover different periods compares these words, so a federal fiscal year 2024 beside a calendar year 2024 is flagged. A test compares each declaration with
+the words of the series' dictionary entry (`tests/core.test.js`, "the kind of year agrees").
 
 **The 2D map: a dataset is drawn only at a year it holds.** The map sets `E.strictYears` (`economy.js`). Then `E.evaluate` gives a layer no values
 (`off`) at a chosen year its dataset does not hold: nothing is carried over from an earlier year, and a snapshot is drawn at its own year only. The year

@@ -9,7 +9,7 @@
                English and Spanish, and only what is not listed stops a change. A listed item that no longer breaks the rule must leave the list.
                An item is "file: part" (the field, the date key, the code); "*: part" stands for that part in any file. A group with "ok": true holds
                what a person reviewed and found not to break the rule (a district that carries a town's name), with a note for the next maintainer.
-     counted   the field the rule needs does not exist yet (the kind of year, the kind of dollars, the boundary year, a list of units). The check counts
+     counted   the field the rule needs does not exist yet (the kind of dollars, the boundary year, a list of units). The check counts
                how many series or records have it, and stops nothing. The step of the plan that adds the field turns the rule into a checked one.
    data_standards.json changes only when a result changes (a count, an exception, a reason): "changed" is then today's date (Puerto Rico). No value of a
    dataset is written there, so a refreshed figure leaves it as it is. */
@@ -42,11 +42,10 @@ const RULES = [
     what: { en: 'The record of a file with Census areas states the year of its boundaries.', es: 'El registro de un archivo con áreas del Censo indica el año de sus límites.' },
     open: { en: 'No record states the boundary year. The files are built on the 2020 Census areas, and the data contract stops a file when more than 1% of its codes match no 2020 area.',
       es: 'Ningún registro indica el año de los límites. Los archivos se construyen sobre las áreas del Censo de 2020, y el contrato de datos detiene un archivo cuando más del 1% de sus códigos no corresponde a un área de 2020.' } },
-  { id: 'period', unit: 'series', checked: false,
+  { id: 'period', unit: 'series', checked: true,   // required since step 3 of the plan: Core.time.faults (site/js/core/time.js) says what a series lacks
     name: { en: 'Each figure states its kind of period', es: 'Cada cifra indica su tipo de período' },
-    what: { en: 'A series states whether it covers a year, a survey window of several years or the day the source was read.', es: 'Una serie indica si cubre un año, una ventana de encuesta de varios años o el día en que se leyó la fuente.' },
-    open: { en: 'The other series are yearly, and no field states the kind of year: calendar year, Puerto Rico fiscal year (July to June) or federal fiscal year (October to September).',
-      es: 'Las demás series son anuales, y ningún campo indica el tipo de año: año natural, año fiscal de Puerto Rico (julio a junio) o año fiscal federal (octubre a septiembre).' } },
+    what: { en: 'A series states its time type: a year, a survey window, a date in each year, an event or a snapshot. When its periods are named by a year it also states the kind of year: calendar, Puerto Rico fiscal (July to June), federal fiscal (October to September) or school. A snapshot states its date.',
+      es: 'Una serie indica su tipo de tiempo: un año, una ventana de encuesta, una fecha de cada año, un evento o un corte. Cuando sus períodos se nombran por un año, indica también el tipo de año: natural, fiscal de Puerto Rico (julio a junio), fiscal federal (octubre a septiembre) o escolar. Un corte indica su fecha.' } },
   { id: 'dates', unit: 'files', checked: true,
     name: { en: 'Dates are written one way', es: 'Las fechas se escriben de una sola manera' },
     what: { en: 'The dates at the top of a file (when it was built, the date it refers to) are written year, month, day (ISO 8601): 2026-12-11, 2026-12 or 2026.', es: 'Las fechas al inicio de un archivo (cuándo se compiló, la fecha a la que se refiere) se escriben año, mes, día (ISO 8601): 2026-12-11, 2026-12 o 2026.' } },
@@ -190,7 +189,7 @@ function engine(root = ROOT) {
     A unit is a file or a series. For a checked rule, units holds the ones with a fault, and "met" comes after the review (review()), because a
     reviewed fault does not count. "only" marks a file that is in the rule's count only because of its faults (it carries no code). */
 function measure(root = ROOT) {
-  const { E, geo } = engine(root), dir = path.join(root, 'site', 'data');
+  const { E, geo } = engine(root), dir = path.join(root, 'site', 'data'), time = require(path.join(root, 'site', 'js', 'core', 'time.js'));
   const records = readJson(path.join(root, 'dictionary_src', 'datasets.json')).datasets;
   const R = {}; for (const r of RULES) R[r.id] = { of: 0, met: 0, units: [] };
   const count = (id, ok) => { R[id].of++; if (ok) R[id].met++; };
@@ -210,7 +209,7 @@ function measure(root = ROOT) {
   }
   for (const rec of records) if (CENSUS_LEVELS.has((rec.geography || {}).level)) count('boundaries', !!rec.geography.boundary_year);
   for (const d of E.list()) {
-    count('period', !!(d.time && d.time.type));
+    check('period', d.key, time.faults(d).map(f => ({ part: f, detail: `states no ${f}` })));
     check('value_type', d.key, VALUE_TYPES.has(d.type) ? [] : [{ part: 'type', detail: `type ${JSON.stringify(d.type)}` }]);
     if (d.type === 'count') count('units', !!d.unit);
     if (d.type === 'total$' || d.type === 'level$') count('dollars', !!d.dollars);

@@ -95,7 +95,7 @@
   "group": "Data standards",
   "kind": "method",
   "plain": "A year label can mean different things. A figure may cover a calendar year, a fiscal year, five survey years together, or the day the source was read. Each entry says which. Two figures with different kinds of period do not describe the same moment.",
-  "definition": "The data contract gives every file one time type: point, period, window, vintage, snapshot, event or static. A calendar-year series is labeled by its year. A fiscal year is named by the year it ends: Puerto Rico's runs from July to June and the federal one from October to September. An American Community Survey 5-year window is labeled by its last year (2024 is 2020-2024). A snapshot is the source as it stood on the date it was read. Dates are written year, month, day (ISO 8601).",
+  "definition": "Every file and every series states one time type: point, period, window, vintage, snapshot, event or static. A series whose periods are named by a year also states the kind of year: calendar, Puerto Rico fiscal (July to June), federal fiscal (October to September) or school. A fiscal year is named by the year it ends. A school year is written with both years (2024-25). An American Community Survey 5-year window is labeled by its last year (2024 is 2020-2024). A snapshot states the date its source was read. Dates are written year, month, day (ISO 8601).",
   "unit": "Rule (no unit)",
   "value_type": "text",
   "geography": "Puerto Rico",
@@ -103,7 +103,7 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "time.type in dictionary_src/datasets.json; python contract.py compares the first and last year of the record with the file when the record gives years_path. The year control (Core.time) shows, for a yearly series, the latest year at or before the one chosen; a window names its five years; a snapshot is always the current one. When the layers on the map cover different periods, the legend says so (site/js/core/stack.js). The public spending files state their fiscal-year basis in a field (docs/spending.md).",
+  "method": "time.type in dictionary_src/datasets.json for a file; time.type and time.year for a series (site/js/core/adapters.js and datasets.js). node tests/data_standards.js stops a series that lacks either. The year control (Core.time) shows, for a yearly series, the latest year at or before the one chosen. The legend and the pop-up name a fiscal or a school year, and the legend says when the layers on the map cover different periods (site/js/core/stack.js).",
   "sources": [
    "fpr_twin",
    "acs5"
@@ -111,7 +111,7 @@
   "source_detail": "PR Data Observatory, data contract (time types) and docs/spending.md (fiscal years); US Census Bureau, American Community Survey 5-year estimates (windows).",
   "how_to_read": "Check the kind of period before you set two figures side by side. Compare survey windows that do not overlap, for example 2014, 2019 and 2024. Do not add a federal fiscal year to a Puerto Rico fiscal year of the same name: they share only nine months.",
   "caveats": [
-   "Outside the public spending files, the kind of year is stated in the text of the entry, not in a field.",
+   "The map files of points state their date in a field named vintage, not as_of.",
    "A snapshot date is as precise as its source allows: a day, a month or a year."
   ],
   "see_also": [

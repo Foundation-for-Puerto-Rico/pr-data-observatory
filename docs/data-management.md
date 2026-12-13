@@ -489,15 +489,15 @@ section "Data standards" (`#standards`), after the data checks.
 | `site/js/datastandards.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `standards` (`i18n_src/es/datastandards.json`); route `datamgmt` lists both under `deferred` and the file under `later`. |
 | `tests/data_standards.test.js` | Runs the check on the published data; tests each detection on small files, the matching of reasons, and the page's helpers. Part of `node --test tests/*.test.js`, so every pull request runs it. |
 
-**Two kinds of standard.** Five are **required** today, because the observatory already has the standard: a file that breaks one fails its pull request
-until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Seven are **counted**: they need a field that the contract or the
+**Two kinds of standard.** Six are **required** today (five on 2026-12-11; the kind of period since step 3 of the plan), because the observatory already has the standard: a file that breaks one fails its pull request
+until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Six are **counted**: they need a field that the contract or the
 series do not have yet, so the check counts how many have it and stops nothing. A counted standard becomes required in the step of the plan that adds its field.
 
 | # | Standard | Kind | What the check reads | 2026-12-11 |
 |---|---|---|---|---|
 | 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. | 128 of 143 files that name municipios |
 | 2 | Boundaries have a year | counted | `geography.boundary_year` in the contract record of a file with Census areas. | 0 of 102 records |
-| 3 | Each figure states its kind of period | counted | The series' time type; a yearly series does not say which kind of year. | 380 of 658 series |
+| 3 | Each figure states its kind of period | required since 2026-12-12 | `Core.time.faults` on each series: its time type; the kind of year (calendar, Puerto Rico fiscal, federal fiscal, school) when a year names its periods; the date of a snapshot, in ISO 8601 (`docs/engine.md`, "Time"). | 380 of 658 series (658 of 658 on 2026-12-12) |
 | 4 | Dates are written one way | required | The top-level fields `built`, `generated`, `generated_at`, `snapshot_built`, `updated`, `as_of`, `asof`, `vintage`, `accessed`, `retrieved` and `release`: text in ISO 8601 (`YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a date and time). | 231 of 235 files |
 | 5 | A count says what it counts | counted | The unit of a count series. | 38 of 332 count series |
 | 6 | Dollar figures say which dollars | counted | The field `dollars` of a dollar series (dollars of each year, or of one base year). | 0 of 75 series |
