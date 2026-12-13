@@ -25,7 +25,7 @@ const MAX_DECIMALS = 6;                            // RFC 7946, section 11.2: si
 const ACS_CODES = new Set([-222222222, -333333333, -555555555, -666666666, -888888888, -999999999]);   // the American Community Survey's codes for "no estimate"
 const NINES = new Set([9999, 99999, 999999, 9999999, -999, -9999]), NINES_MIN = 10;                       // a number made of nines is a code when it repeats: a real value rarely does
 const DATE_KEYS = /^(built|generated_at|generated|snapshot_built|updated|as_of|asof|vintage|accessed|retrieved|release)$/;
-const ISO_DATE = /^\d{4}(-\d{2}(-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?)?)?$/;       // YYYY, YYYY-MM, YYYY-MM-DD, or a date and time (ISO 8601)
+const ISO_DATE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01])(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?)?)?$/;       // YYYY, YYYY-MM, YYYY-MM-DD, or a date and time (ISO 8601)
 const FIELD_NAME = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 const CENSUS_LEVELS = new Set(['municipio', 'barrio', 'tract', 'block-group', 'block']);
 const GEOID_LENGTHS = new Set([5, 10, 11, 12, 15]);                                                        // county, county subdivision, tract, block group, block
@@ -48,7 +48,7 @@ const RULES = [
       es: 'Una serie indica su tipo de tiempo: un año, una ventana de encuesta, una fecha de cada año, un evento o un corte. Cuando sus períodos se nombran por un año, indica también el tipo de año: natural, fiscal de Puerto Rico (julio a junio), fiscal federal (octubre a septiembre) o escolar. Un corte indica su fecha.' } },
   { id: 'dates', unit: 'files', checked: true,
     name: { en: 'Dates are written one way', es: 'Las fechas se escriben de una sola manera' },
-    what: { en: 'The dates at the top of a file (when it was built, the date it refers to) are written year, month, day (ISO 8601): 2026-12-11, 2026-12 or 2026.', es: 'Las fechas al inicio de un archivo (cuándo se compiló, la fecha a la que se refiere) se escriben año, mes, día (ISO 8601): 2026-12-11, 2026-12 o 2026.' } },
+    what: { en: 'The dates at the top of a file (when it was built, the date it refers to) are written year, month, day (ISO 8601): 2026-12-11, 2026-12 or 2026. The date a file refers to is in the field as_of.', es: 'Las fechas al inicio de un archivo (cuándo se compiló, la fecha a la que se refiere) se escriben año, mes, día (ISO 8601): 2026-12-11, 2026-12 o 2026. La fecha a la que se refiere un archivo está en el campo as_of.' } },
   { id: 'units', unit: 'series', checked: false,
     name: { en: 'A count says what it counts', es: 'Un conteo dice qué cuenta' },
     what: { en: 'A count series names what it counts in its unit field: people, jobs, housing units.', es: 'Una serie de conteo nombra lo que cuenta en su campo de unidad: personas, empleos, unidades de vivienda.' },
@@ -164,6 +164,8 @@ function badDates(doc) {
   if (!plain(doc)) return [];
   return Object.keys(doc).filter(k => DATE_KEYS.test(k) && (doc[k] === null || typeof doc[k] !== 'object') && doc[k] != null && !(typeof doc[k] === 'string' && ISO_DATE.test(doc[k]))).map(k => ({ key: k, value: doc[k] }));
 }
+/** True when a file states the date of its data in `vintage` only: `as_of` is the one field for it (the old field may stay beside it). */
+const vintageOnly = (doc) => plain(doc) && doc.vintage != null && typeof doc.vintage !== 'object' && doc.as_of == null;
 /** The codes among a file's numbers: a survey code at any count, a number made of nines from NINES_MIN repeats. */
 const codesFound = (codes) => [...codes].filter(([v, n]) => ACS_CODES.has(v) || n >= NINES_MIN).map(([v]) => v).sort((a, b) => a - b);
 /** What a file breaks in the rule of formats: [{ part, detail }]. A field name is its own part; the rest are named in parentheses. */
@@ -199,7 +201,7 @@ function measure(root = ROOT) {
     if (!/\.(geo)?json$/.test(rec.file)) continue;
     let doc; try { doc = readJson(path.join(dir, rec.file)); } catch (e) { check('formats', rec.file, [{ part: '(not JSON)', detail: `does not read as JSON (${e.message.slice(0, 60)})` }]); continue; }
     files++;
-    check('dates', rec.file, badDates(doc).map(d => ({ part: d.key, detail: `${d.key}: ${JSON.stringify(d.value)}` })));
+    check('dates', rec.file, [...badDates(doc).map(d => ({ part: d.key, detail: `${d.key}: ${JSON.stringify(d.value)}` })), ...(vintageOnly(doc) ? [{ part: 'as_of', detail: 'the date of its data is in vintage only, not in as_of' }] : [])]);
     if (/^system\.(docs|tools)/.test(rec.domains[0])) continue;       // the observatory's own lists (catalog, dictionary, registry, checks) are not datasets
     const x = inspect(doc, geo);
     const pf = placeFaults(x); if (pf.length || x.coded) check('places', rec.file, pf, !x.coded);
@@ -297,5 +299,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, inspect, badDates, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, inspect, badDates, vintageOnly, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

@@ -614,7 +614,7 @@ def lihtc_vars(year, vals, thru, vintage):
 def layer(k, feats, notes, vintage, thru=None):
     sid = {"hud": "hud_public_housing", "lihtc": "hud_lihtc", "usgs": "usgs_structures", "osm": "osm", "usac": "usac_erate"}[k]
     extra = {"placed_in_service_through": thru} if k == "lihtc" else {}
-    return {"type": "FeatureCollection", "source": sid, "vintage": vintage, **extra, "notes": notes,
+    return {"type": "FeatureCollection", "source": sid, "vintage": vintage, "as_of": vintage, **extra, "notes": notes,
             "features": sorted(feats, key=lambda x: (x["properties"]["geoid"], x["properties"]["name"] or "", x["geometry"]["coordinates"]))}
 
 

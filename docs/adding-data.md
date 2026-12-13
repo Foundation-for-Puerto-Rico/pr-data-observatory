@@ -80,7 +80,7 @@ data or values look like an email address, phone number or SSN and no `pii` revi
 **Data standards** (`node tests/data_standards.js --check`, run by `node --test tests/*.test.js` on every pull request; `docs/data-management.md`, section 14; the plan is `docs/data-standards-plan-2026-12.md`). Six standards are required today, five of every JSON and GeoJSON file and one of every series the map loads:
 
 1. **Places.** A file that names municipios carries their GEOID beside the name, as text, with one length in each field. A list of names in the file's `notes` is for readers and is not judged.
-2. **Dates.** The dates at the top of the file (`built`, `as_of`, `vintage`, `updated`) are written `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, as text.
+2. **Dates.** The dates at the top of the file (`built`, `as_of`, `updated`) are written `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, as text. The date the data refer to goes in `as_of`. A new file does not need `vintage`; the older map files of points keep it beside `as_of` until every page reads `as_of`.
 3. **Value type.** Every series has a type: `count`, `rate`, `total$`, `level$`, `ratio` or `level`.
 4. **Missing values.** `null`, never a code among the numbers: no survey code for "no estimate" (-666666666 and the like) and no number made of nines that repeats ten times or more.
 5. **Formats.** Field names in lower case with underscores (`pop_2020`, not `Pop2020`); GeoJSON in WGS 84, longitude before latitude, with no more than six decimals and no other reference system.

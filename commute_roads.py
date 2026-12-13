@@ -347,12 +347,12 @@ def build(check_only=False, reuse=False):
              "work_cells": meta["work_cells"], "stretches": len(feats), "floor": FLOOR_ISLAND, "classes": CLASSES, "speeds_kmh": roads.SPEED_KMH,
              "range_rule": "the same model with each municipio's work ends spread over where its residents live instead of its business places",
              "check": {"against": "FHWA HPMS counted cars (AADT), traffic_roads.geojson", "stretches": n_check, "spearman": rho, "spearman_range": rho_r}}
-    files = {OUT: {"type": "FeatureCollection", "vintage": "2016-2020", "years": [2020], "notes": notes, "features": feats},
+    files = {OUT: {"type": "FeatureCollection", "vintage": "2016-2020", "as_of": "2020", "years": [2020], "notes": notes, "features": feats},
              OUT_MUNI: {"about": ("For each municipio, loaded when it is picked on the map: the roads its residents take to work (home) and the roads its workers "
                                   "take from home (work), with at least " + str(FLOOR_MUNI) + " of them; v the workers of each line, g its points in 1/10,000 of a degree "
                                   "from (-68, 17), each after the first as the step from the one before; to and from: the " + str(TOP) + " municipios with the most of its residents "
                                   "working there (to) or of its workers living there (from), [id, workers] (commute_roads.py)."),
-                        "vintage": "2016-2020", "years": [2020], "floor": FLOOR_MUNI, "ids": munis, "names": names,
+                        "vintage": "2016-2020", "as_of": "2020", "years": [2020], "floor": FLOOR_MUNI, "ids": munis, "names": names,
                         "lives_here": [int(sum(n for (h, w), n in flows.items() if h == m and w in munis)) for m in munis],
                         "works_here": [int(sum(n for (h, w), n in flows.items() if w == m and h in munis)) for m in munis],
                         "work_elsewhere": [int(sum(n for (h, w), n in flows.items() if h == m and w != m and w in munis)) for m in munis],
