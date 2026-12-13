@@ -32,6 +32,7 @@ All three allow use, changes and publication, also by a nonprofit and also for t
 no conditions (section 3.1). The data come with no warranty (section 4).
 
 - The text is at `site/licenses/CDLA-Permissive-2.0.txt`.
+- The lists of the Tourism supply page (`js/tourism_supply_list.js`) save their rows with the contributor of each listing, the license of that row, the credit line and the address of the notice; the window of a list links to the notice. `tourism_places.json` holds the contributor and license of each place for this (`contributors`, `source`).
 - The files that share records (`places.json`, `tourism_places.json`) point to the folder: `meta.json` (`places.licence_texts`, `places.notice`) and
   the `sources.overture` block of `tourism_places.json` and `tourism_supply.json`.
 - The file a reader downloads from the map (the places of a municipio, CSV) carries three columns for it: `license` (the licence of the contributor

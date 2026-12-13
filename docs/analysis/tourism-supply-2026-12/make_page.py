@@ -50,6 +50,19 @@ JS = [   # the strings of site/js/tourism_supply_page.js
     ("Counted and not drawn (private homes, holiday rentals of an entire home, or care and shelter services): {w}.",
      "Contados y no dibujados (hogares privados, alquileres vacacionales de un hogar completo, o servicios de cuidado y albergue): {w}."),
     ("No place passes this choice.", "Ningún lugar cumple con esta selección."),
+    # the lists behind the numbers (site/js/tourism_supply_list.js)
+    ("Close", "Cerrar"), ("Name", "Nombre"), ("Tourism places", "Lugares turísticos"), ("{what} in {area}", "{what} en {area}"), ("{what} in {area}: {sign}", "{what} en {area}: {sign}"),
+    ("Places in the list: {n}.", "Lugares en la lista: {n}."), ("{n} of the {all} places of the list match the search.", "{n} de los {all} lugares de la lista coinciden con la búsqueda."),
+    ("Counted and not listed (private homes, holiday rentals of an entire home, or care and shelter services): {w}.",
+     "Contados y no listados (hogares privados, alquileres vacacionales de un hogar completo, o servicios de cuidado y albergue): {w}."),
+    ("The figures of the page also count the places that no map draws and no list names.", "Las cifras de la página también cuentan los lugares que ningún mapa dibuja y ninguna lista nombra."),
+    ("Search the list", "Buscar en la lista"), ("Save this list (CSV)", "Guardar esta lista (CSV)"), ("See on the map", "Ver en el mapa"),
+    ("The first {n} of {all} places are shown.", "Se muestran los primeros {n} de {all} lugares."), ("Show {n} more", "Mostrar {n} más"),
+    ("To copy or share this list, give credit, pass on the license texts and say what changed.", "Para copiar o compartir esta lista, dé crédito, entregue los textos de las licencias e indique qué cambió."),
+    ("How to reuse the list", "Cómo reutilizar la lista"), ("see the list of its places", "ver la lista de sus lugares"),
+    ("Website", "Sitio web"), ("Telephone", "Teléfono"), ("Social account", "Redes sociales"),
+    ("yes", "sí"), ("no", "no"), ("Latitude", "Latitud"), ("Longitude", "Longitud"), ("Contributor of the listing", "Contribuyente del listado"), ("License of the row", "Licencia de la fila"),
+    ("Credit", "Crédito"), ("Terms of reuse", "Términos de reutilización"),
     ("(unnamed)", "(sin nombre)"),
     ("Places © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>", "Lugares © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>"),
     ("{n} places drawn in this hexagon", "{n} lugares dibujados en este hexágono"),
@@ -144,7 +157,7 @@ def build():
                                   f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
     lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
     ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
-    I18N_V = 104   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 105   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -166,7 +179,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/tourism_supply.css?v=3">
+<link rel="stylesheet" href="css/tourism_supply.css?v=4">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
@@ -210,6 +223,8 @@ def build():
     </div>
     <p class="hc-key hd-legend" id="tsPinLegend" data-t="skip"></p>
     <p class="pm-p" id="tsFRead" data-t="skip" aria-live="polite"></p>
+    <div class="ts-listline" id="tsListLine" hidden><button type="button" class="pm-btn" id="tsListOpen">{t("See the list of these places", "Ver la lista de estos lugares")}</button>
+      <p class="pm-p">{t("Or select a slice of the ring, a bar or a row of a table on this page: the list of its places opens, to search, sort and save.", "O seleccione una porción del anillo, una barra o una fila de una tabla de esta página: se abre la lista de sus lugares, para buscar, ordenar y guardar.")}</p></div>
     <p class="pm-p">{t(f"Each pin is a tourism place, in the color of its category. Every place belongs to one of four categories and one of {n_types} types. Choose a tourism region, a municipio, the categories or one type: the map, the ring and the bars follow the choice.", f"Cada marcador es un lugar turístico, con el color de su categoría. Cada lugar pertenece a una de cuatro categorías y a uno de {n_types} tipos. Elija una región turística, un municipio, las categorías o un tipo: el mapa, el anillo y las barras siguen la selección.")}</p>
     <p class="lede">{t(f"Overture Maps lists {num(P['places'])} tourism places in Puerto Rico, in all 78 municipios: {num(P['GASTRONOMY'])} places to eat and drink ({pct(P['GASTRONOMY'])}%), {num(P['ATTRACTIONS'])} attractions, {num(P['ACCOMMODATIONS'])} accommodations and {num(P['VISITOR_SERVICES'])} visitor services. {M['names'][top]} has the most ({num(M['places'][top])}) and {M['names'][low]} the fewest ({num(M['places'][low])}).", f"Overture Maps tiene {num(P['places'])} lugares turísticos en Puerto Rico, en los 78 municipios: {num(P['GASTRONOMY'])} lugares para comer y beber ({pct(P['GASTRONOMY'])} %), {num(P['ATTRACTIONS'])} atracciones, {num(P['ACCOMMODATIONS'])} alojamientos y {num(P['VISITOR_SERVICES'])} servicios para visitantes. {M['names'][top]} tiene el mayor número ({num(M['places'][top])}) y {M['names'][low]} el menor ({num(M['places'][low])}).")}</p>
     <div class="note caution"><b>{t("Listings, not a census of businesses.", "Listados, no un censo de negocios.")}</b> {t("A place is here because someone listed it in a map service that feeds Overture Maps. A business that nobody listed is missing, and a listing can outlive a business that closed. Municipios where fewer people use those services are undercounted.", "Un lugar aparece aquí porque alguien lo listó en un servicio de mapas que alimenta a Overture Maps. Un negocio que nadie listó no aparece, y un listado puede durar más que un negocio que cerró. Los municipios donde menos personas usan esos servicios quedan subcontados.")}</div>
@@ -299,7 +314,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=4"></script>
+<script src="js/tourism_supply_page.js?v=5"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
