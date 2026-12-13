@@ -2405,7 +2405,7 @@
   "url": "https://data.bts.gov/Aviation/AFF-T100-Segment-Summary-By-Origin-Airport/r495-tyji",
   "licence": "Public Domain U.S. Government",
   "licence_class": "open",
-  "licence_url": "https://www.usa.gov/government-works",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Bureau of Transportation Statistics, T-100 Segment Summary by Origin Airport, Puerto Rico airports 2014-2025",
   "access": "The data.bts.gov API (no key), summed by airport and year. The build keeps the airport code, year, months reported, passengers and departures.",
   "cadence": "BTS adds a month about three months after it ends. A year is published once San Juan has all twelve months (python gateway_series.py).",
@@ -2423,7 +2423,7 @@
   "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger",
   "licence": "US federal government data (public domain)",
   "licence_class": "open",
-  "licence_url": "https://www.usa.gov/government-works",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Federal Aviation Administration, Commercial Service Airports enplanements, calendar years 2023-2025",
   "access": "One Excel file a calendar year (no key), arp-cy{year}-commercial-service-enplanements.xlsx, which also holds the year before. The build keeps the airport code and the enplanements of Puerto Rico's rows.",
   "cadence": "FAA publishes a calendar year's final figures in the autumn of the next year.",
@@ -2441,7 +2441,7 @@
   "url": "https://data.bts.gov/stories/s/52bm-czxt",
   "licence": "Public Domain U.S. Government",
   "licence_class": "open",
-  "licence_url": "https://www.usa.gov/government-works",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Bureau of Transportation Statistics, National Census of Ferry Operators 2020, 2022 and 2024",
   "access": "The operator segment, segment and terminal files of each census on data.bts.gov (no key). gateway_series.py keeps the terminal ids and points (to place each terminal in a municipality) and each segment's first terminal, passengers and trips; transport_inventories.py keeps, for the newest census, both terminals of each segment, passengers, vehicles, trips and minutes, and draws each crossing with the line of the NTAD ferry routes service (services.arcgis.com, NTAD_Ferry_Routes), which holds the 2020 census with the same terminal ids.",
   "cadence": "Every two years; the 2024 census was released in June 2026.",
@@ -2475,7 +2475,7 @@
   ],
   "licence": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability",
   "licence_class": "open",
-  "licence_url": "http://www.usa.gov/publicdomain/label/1.0/",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Department of Housing and Urban Development, Public Housing Developments (eGIS), Puerto Rico",
   "access": "ArcGIS REST query of the feature service (no key), STATE2KX = '72'. The build keeps the development code and name, total units, the scattered-site flag, the county and the geocoding accuracy code (LVL2KX), and the point. The housing authority's telephone, fax and e-mail, its executive director's, the address and the tenants' characteristics are not requested.",
   "cadence": "HUD updates the layer quarterly (date of coverage 06/2026 on 2026-10-17). The observatory re-reads it when the data are rebuilt (python facilities.py --refresh hud).",
@@ -2775,7 +2775,7 @@
   ],
   "licence": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability",
   "licence_class": "open",
-  "licence_url": "http://www.usa.gov/publicdomain/label/1.0/",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Department of Housing and Urban Development, Comprehensive Housing Affordability Strategy (CHAS) data, 2016-2020 ACS 5-year, census tracts (HUD eGIS), downloaded October 2026",
   "access": "ArcGIS REST query of HUD's eGIS layer (no key), STATE = '72': the tract id and three counts of Table 2 (all households; owners and renters with one or more of the four severe housing problems). The release (Date of Coverage) is read from the item's description.",
   "cadence": "HUD releases a new CHAS window about once a year on HUD User; the eGIS layer lags (2016-2020 on 2026-10-17, while HUD User has 2018-2022). The observatory re-reads the layer when the conditions unit is rebuilt (python conditions.py --refresh chas), and the freshness check watches the layer for a new release.",
@@ -3458,7 +3458,11 @@
   "access": "The build reads the links of www.presupuestos.pr.gov and its page for each budget, downloads every data sheet (XLSX) under docs.pr.gov/files/OGP/, and reads one line per agency, fund, program, concept and object of expense, in thousands of dollars. No key.",
   "cadence": "Twice a year: the governor's proposed budget in the spring and the approved budget at the end of June. python ogp_budget.py --refresh reads the site again.",
   "used_for": "The Commonwealth budget by agency, fund, function and concept of expense: spent, approved and proposed (spending_state.json).",
-  "terms_note": "The sheets cover the agencies in the fiscal plan, not public corporations with their own budgets. A draft marked Privileged & Confidential that is posted on the site is not read.",
+  "terms_note": "The sheets cover the agencies in the fiscal plan, not public corporations with their own budgets. A draft marked Privileged & Confidential that is posted on the site is not read. The budget site, read on 2026-12-12, states no license or terms of reuse; its foot points to the government's transparency portal for requests of public information under Ley 141-2019.",
+  "verified": {
+   "date": "2026-12-12",
+   "status": "link-works-licence-unclear"
+  },
   "authority": "authoritative",
   "lineage": {
    "en": "OGP's own budget data sheets: the publisher of record for the Commonwealth budget. Federal funds in the budget (Fondos Federales) are also federal awards in USAspending (dedup group ogp_federal); the budget's figures are never added to USAspending's."
@@ -3486,7 +3490,11 @@
   "access": "The build finds the adopted program linked from jp.pr.gov, downloads the PDF and reads its agency tables with pdftotext (poppler): one line per project with its municipio, type and four fiscal years, in thousands of dollars. No key.",
   "cadence": "Once a year: the Board adopts a new four-year program after public hearings. python pica.py --refresh reads the home page again (needs pdftotext).",
   "used_for": "Recommended capital projects by municipio, agency and fiscal year (spending_pica.json).",
-  "terms_note": "Project names are read but not published; only totals by municipio, agency and year. A draft for public hearing is not used.",
+  "terms_note": "Project names are read but not published; only totals by municipio, agency and year. A draft for public hearing is not used. The Planning Board's site, read on 2026-12-12, states no license for its documents; the foot of its pages reserves all rights to the Puerto Rico Innovation and Technology Service (2022).",
+  "verified": {
+   "date": "2026-12-12",
+   "status": "link-works-licence-unclear"
+  },
   "authority": "authoritative",
   "lineage": {
    "en": "The Planning Board's program of recommended capital improvements of agencies and public corporations: a plan, not appropriations or spending. Part of it is funded by federal money (FEMA, HUD, EPA revolving funds) that USAspending and OpenFEMA also report, and by the Commonwealth budget's capital lines (OGP), so its figures are never added to those sources."
@@ -3961,7 +3969,7 @@
   ],
   "licence": "US Government work (not copyrighted; unrestricted public use)",
   "licence_class": "open",
-  "licence_url": "https://www.usa.gov/government-works",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Federal Highway Administration, National Tunnel Inventory, through the BTS National Transportation Atlas Database",
   "access": "ArcGIS REST layer on services.arcgis.com queried with state_code_i3=72 (no key): tunnel number and name, road carried, portal point, year built and rehabilitated, daily traffic and its year, detour and length.",
   "cadence": "Yearly, with the bridge inventory; four Puerto Rico tunnels in the 2025 data.",
@@ -3985,7 +3993,7 @@
   ],
   "licence": "US Government work, available for unrestricted public use (BTS metadata)",
   "licence_class": "open",
-  "licence_url": "https://www.usa.gov/government-works",
+  "licence_url": "https://www.usa.gov/government-copyright",
   "credit": "Source: US Department of Energy, Alternative Fuels Data Center, through the BTS National Transportation Atlas Database",
   "access": "ArcGIS REST layer on services.arcgis.com queried with state='PR' and fuel_type_code='ELEC' (no key). The direct AFDC API needs a key, so the build reads this copy, which BTS refreshes daily. The station's telephone and street address are never read.",
   "cadence": "Daily at the Data Center; networks and owners report changes and the Department confirms each station.",
@@ -4030,6 +4038,10 @@
    {
     "label": "The FDIC's data API (api.fdic.gov/banks, the sod endpoint the build reads)",
     "url": "https://api.fdic.gov/banks/docs/"
+   },
+   {
+    "label": "FDIC website policies (a general disclaimer; no statement on reuse)",
+    "url": "https://www.fdic.gov/about/website-policies"
    }
   ],
   "licence": "US Government work (17 U.S.C. 105: no copyright in the United States)",
@@ -4040,7 +4052,12 @@
    "es": "Resumen de Depósitos de la FDIC"
   },
   "credit": "Source: Federal Deposit Insurance Corporation, Summary of Deposits, Puerto Rico, June 30 of each year 2000-2026",
-  "access": "The FDIC's data API, no key: api.fdic.gov/banks/sod with STALPBR:PR, every year since 2000, paged by 10,000 rows. The build keeps each office's year, bank, municipio (STCNTYBR), deposits (DEPSUMBR, thousands of dollars) and the quality of its location. The cooperativas de ahorro y crédito are insured by COSSEC and are not in the file."
+  "access": "The FDIC's data API, no key: api.fdic.gov/banks/sod with STALPBR:PR, every year since 2000, paged by 10,000 rows. The build keeps each office's year, bank, municipio (STCNTYBR), deposits (DEPSUMBR, thousands of dollars) and the quality of its location. The cooperativas de ahorro y crédito are insured by COSSEC and are not in the file.",
+  "terms_note": "The FDIC's Website Policies page, read on 2026-12-12, carries a general disclaimer and no statement on the copyright or reuse of the FDIC's data. The register relies on 17 U.S.C. 105 for works of the US Government.",
+  "verified": {
+   "date": "2026-12-12",
+   "status": "link-works-licence-unclear"
+  }
  },
  "hmda": {
   "id": "hmda",
@@ -4056,17 +4073,26 @@
    {
     "label": "About HMDA (CFPB)",
     "url": "https://www.consumerfinance.gov/data-research/hmda/"
+   },
+   {
+    "label": "17 U.S.C. 105: works of the US Government",
+    "url": "https://www.law.cornell.edu/uscode/text/17/105"
    }
   ],
-  "licence": "US Government work (17 U.S.C. 105: no copyright in the United States)",
+  "licence": "US Government work (17 U.S.C. 105: no copyright in the United States); the CFPB's legal notices say that the information it creates is in the public domain",
   "licence_class": "open",
-  "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "licence_url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
   "short": {
    "en": "HMDA (FFIEC and CFPB)",
    "es": "HMDA (FFIEC y CFPB)"
   },
   "credit": "Source: Federal Financial Institutions Examination Council and Consumer Financial Protection Bureau, Home Mortgage Disclosure Act data, Puerto Rico, 2018-2025",
-  "access": "The Data Browser API, no key: ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year> gives one row for each application (about 10 MB a year). The rows carry the applicant's income, age, race and sex: the build keeps only municipio counts and sums, and publishes no amount or denial share for a municipio-year under 10 loans or decided applications."
+  "access": "The Data Browser API, no key: ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year> gives one row for each application (about 10 MB a year). The rows carry the applicant's income, age, race and sex: the build keeps only municipio counts and sums, and publishes no amount or denial share for a municipio-year under 10 loans or decided applications.",
+  "terms_note": "The HMDA site is an official website of the CFPB. The CFPB's legal notices, read on 2026-12-12, say that information the CFPB creates is in the public domain and may be reproduced without its permission, and ask users to consider citing the Bureau as the source.",
+  "verified": {
+   "date": "2026-12-12",
+   "status": "link-works-licence-stated"
+  }
  },
  "usdm": {
   "id": "usdm",
@@ -4096,7 +4122,11 @@
    "es": "Monitor de Sequía de EE. UU."
   },
   "credit": "Data courtesy of NDMC, via https://droughtmonitor.unl.edu",
-  "access": "The Drought Monitor's data service, no key: usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent with aoi=<municipio code> and statisticsType=1 (cumulative shares), one request a municipio, every week since January 2000; StateStatistics with aoi=72 gives Puerto Rico. The JSON answer needs the header Accept: application/json (without it the service answers CSV)."
+  "access": "The Drought Monitor's data service, no key: usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent with aoi=<municipio code> and statisticsType=1 (cumulative shares), one request a municipio, every week since January 2000; StateStatistics with aoi=72 gives Puerto Rico. The JSON answer needs the header Accept: application/json (without it the service answers CSV).",
+  "verified": {
+   "date": "2026-12-12",
+   "status": "verified"
+  }
  },
  "un_wpp": {
   "id": "un_wpp",

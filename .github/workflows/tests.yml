@@ -37,6 +37,11 @@ jobs:
         run: node --test tests/*.test.js
       - name: Data contract (registry, licences, domains)
         run: python contract.py
+      - name: A new year of data comes with a fresh check of its source's terms
+        run: |
+          # compares dictionary_src/datasets.json with the main branch (source_terms.py; docs/governance.md, rule 4.1)
+          git fetch --no-tags --depth=1 origin main
+          python source_terms.py --vintage FETCH_HEAD
       - name: Spanish sources
         run: python i18n.py --check
       - name: Generated files are current (Spanish bundles, dictionary, catalog, registry and ledger)
