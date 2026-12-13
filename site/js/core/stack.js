@@ -140,10 +140,11 @@
     (o.lines || []).forEach(h => { parts.push(h); marks.push('line'); });
     if (parts.length >= 2) parts.forEach((h, i) => { parts[i] = marked(h, marks[i]); });
     // layers that cover different periods (a 2020–2024 survey window beside a 2025 count) are read together with care: one year control does not make them one moment (review 2026-11-05)
-    const per = [...new Set(vis.map(L => time().label(E.V[L.key], evals[L.id].y)).filter(Boolean))];
+    const per = [...new Set(vis.map(L => evals[L.id].y == null ? '' : E.period(E.V[L.key], evals[L.id].y)).filter(Boolean))];   // with the kind of year
+    const years = new Set(vis.map(L => time().label(E.V[L.key], evals[L.id].y)).filter(Boolean));   // without it: no year matches periods of different kinds
     // "Match periods": the latest year that every moving layer has, offered while some layer shows another year
     const mov = vis.filter(L => !time().isFixed(E.V[L.key])), com = mov.length > 1 ? mov.map(L => E.V[L.key].ys).reduce((a, ys) => a.filter(y => ys.includes(y))) : [], cy = com.length ? Math.max(...com) : null;
-    const btn = cy != null && mov.some(L => evals[L.id].y !== cy) ? ` <button type="button" class="linklike" data-ecyear="${cy}">${esc(T('Match periods: {year}', { year: cy }))}</button>` : '';
+    const btn = years.size > 1 && cy != null && mov.some(L => evals[L.id].y !== cy) ? ` <button type="button" class="linklike" data-ecyear="${cy}">${esc(T('Match periods: {year}', { year: cy }))}</button>` : '';
     if (per.length > 1 && parts.length) parts[parts.length - 1] += `<div class="el-note el-period" role="note">${esc(T('The layers cover different periods ({periods}): compare them with care.', { periods: per.join(', ') }))}${btn}</div>`;
     return parts;
   }

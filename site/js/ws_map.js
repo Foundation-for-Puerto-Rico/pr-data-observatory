@@ -28,7 +28,7 @@
   /** The period a dataset shows for the year of the timeline, in the engine's own words (js/core/engine.js, E.chip). */
   function period(key) {
     const v = meta(key); if (!v || !window.Core || !Core.time) return null;
-    const y = state().year, r = Core.time.resolve(v, y), lab = Core.time.label(v, r.y);
+    const y = state().year, r = Core.time.resolve(v, y), a = engine(), lab = a && a.period && r.y != null ? a.period(key, r.y) : Core.time.label(v, r.y);
     if (r.y == null) return { text: T('no data'), kind: 'none' };
     if (y != null && r.y !== y) return { text: T('no data for {year}, not drawn', { year: y }), kind: 'none' };   // drawn only at a year the dataset holds (E.strictYears)
     if (Core.time.isFixed(v)) return { text: T('snapshot {year}', { year: lab }), kind: 'fixed' };

@@ -77,13 +77,14 @@ or a data domain has no example questions; a published file has no record, a rec
 `licensed-not-open` dataset has no license review; a join key matches fewer than 99% of rows; the years in the record disagree with the file; a file is over its size tier; a column looks like personal or business contact
 data or values look like an email address, phone number or SSN and no `pii` review names them. Open reviews are listed at every run (`python contract.py --reviews`) so they are not forgotten.
 
-**Data standards** (`node tests/data_standards.js --check`, run by `node --test tests/*.test.js` on every pull request; `docs/data-management.md`, section 14; the plan is `docs/data-standards-plan-2026-12.md`). Five standards are required of every JSON and GeoJSON file today:
+**Data standards** (`node tests/data_standards.js --check`, run by `node --test tests/*.test.js` on every pull request; `docs/data-management.md`, section 14; the plan is `docs/data-standards-plan-2026-12.md`). Six standards are required today, five of every JSON and GeoJSON file and one of every series the map loads:
 
 1. **Places.** A file that names municipios carries their GEOID beside the name, as text, with one length in each field. A list of names in the file's `notes` is for readers and is not judged.
 2. **Dates.** The dates at the top of the file (`built`, `as_of`, `vintage`, `updated`) are written `YYYY-MM-DD`, `YYYY-MM` or `YYYY`, as text.
 3. **Value type.** Every series has a type: `count`, `rate`, `total$`, `level$`, `ratio` or `level`.
 4. **Missing values.** `null`, never a code among the numbers: no survey code for "no estimate" (-666666666 and the like) and no number made of nines that repeats ten times or more.
 5. **Formats.** Field names in lower case with underscores (`pop_2020`, not `Pop2020`); GeoJSON in WGS 84, longitude before latitude, with no more than six decimals and no other reference system.
+6. **Kind of period.** Every series states its time type and, when a year names its periods, the kind of year: calendar, Puerto Rico fiscal (July to June), federal fiscal (October to September) or school. A snapshot states its date (`as_of` at the top of its file). State it where the file is added to the map (`time` and `times` in `Datasets.apply`, `site/js/core/datasets.js`; a source of the economy file in `SOURCE_TIME`, `site/js/core/adapters.js`), and say the same in words in the dictionary entry ("Updates"). `docs/engine.md`, "Time", lists the choices.
 
 A file that breaks one fails the pull request. Fix the file; or, when the reason is sound (a publisher's field name that a reader needs to match with the publisher's documentation), add the item to `dictionary_src/standards_exceptions.json` with its reason in English and Spanish, which the Data management page shows. `node tests/data_standards.js --list` prints what the check finds. The other seven standards (boundary year, kind of period, units, kind of dollars, lists of classes, the header of each file, which source to rely on) are counted and stop nothing until the step of the plan that adds their field.
 

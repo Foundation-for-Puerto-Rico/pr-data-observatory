@@ -64,7 +64,7 @@ test('a municipio with no value in the latest year of a dataset gets its own lat
       if (!had.length) { assert.strictEqual(r, null, name); continue; }
       assert.strictEqual(r.year, Math.max(...had), name);
       assert.strictEqual(r.val, X.values(v.key, { year: r.year }).values[i], name);
-      assert.strictEqual(r.chip, String(r.year), name);
+      assert.strictEqual(r.chip, `Puerto Rico fiscal year ${r.year}`, name);   // the Comptroller's series are by fiscal year, and the chip says so (data standards, step 3)
       older++;
     }
   }

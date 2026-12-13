@@ -73,17 +73,14 @@
     "es": "Cada cifra indica su tipo de período"
    },
    "what": {
-    "en": "A series states whether it covers a year, a survey window of several years or the day the source was read.",
-    "es": "Una serie indica si cubre un año, una ventana de encuesta de varios años o el día en que se leyó la fuente."
+    "en": "A series states its time type: a year, a survey window, a date in each year, an event or a snapshot. When its periods are named by a year it also states the kind of year: calendar, Puerto Rico fiscal (July to June), federal fiscal (October to September) or school. A snapshot states its date.",
+    "es": "Una serie indica su tipo de tiempo: un año, una ventana de encuesta, una fecha de cada año, un evento o un corte. Cuando sus períodos se nombran por un año, indica también el tipo de año: natural, fiscal de Puerto Rico (julio a junio), fiscal federal (octubre a septiembre) o escolar. Un corte indica su fecha."
    },
    "unit": "series",
-   "checked": false,
-   "met": 380,
+   "checked": true,
+   "met": 658,
    "of": 658,
-   "open": {
-    "en": "The other series are yearly, and no field states the kind of year: calendar year, Puerto Rico fiscal year (July to June) or federal fiscal year (October to September).",
-    "es": "Las demás series son anuales, y ningún campo indica el tipo de año: año natural, año fiscal de Puerto Rico (julio a junio) o año fiscal federal (octubre a septiembre)."
-   }
+   "exceptions": []
   },
   {
    "id": "dates",

@@ -500,7 +500,7 @@ function ecBenchTable() {
   $('#ebBody').innerHTML = `<div class="eb-tools"><label>${esc(T('Find'))} <input type="search" id="ebFind" value="${esc(st.find)}" placeholder="${esc(T('Municipality'))}"></label><span class="ec-count">${esc(Tn(rows.length - 1, '{n} municipality', '{n} municipalities'))} · ${esc(Tn(vis.length, '{n} layer', '{n} layers'))}</span><button type="button" class="btn small" id="ebCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>${rel.some(x => x.n.flagged) ? `<div class="note rel-note">${esc(Core.reliability.flagKey())}</div>` : ''}<div class="eb-scroll" tabindex="0" role="region" aria-label="${esc(T('Table of the visible layers by municipality, scrollable'))}"><table class="ec-tbl wide"><thead><tr><th scope="col"><button type="button" class="sortb" data-c="-1">${esc(T('Municipality'))}${st.col < 0 ? ' ▲' : ''}</button></th>${vis.map((L, c) => `<th scope="col" class="num"><button type="button" class="sortb" data-c="${c}">${esc(T(EC.V[L.key].label))}${st.col === c ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</button><small>${esc(ecChip(L))}${L.norm !== 'value' ? ' · ' + esc(ecLc(T((ecNormOptions(EC.V[L.key]).find(o => o[0] === L.norm) || [0, L.norm])[1]))) : ''}</small></th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${r.i === EC.PR ? 'total' : ''} ${r.i === EC.selected ? 'me' : ''}"><th scope="row">${esc(r.n)}</th>${vis.map((L, c) => `<td class="num${rel[c].flagged[r.i] ? ' unrel' : ''}">${esc(r.vals[c] == null && E.missing(L, r.i) || ecFmt(L, r.vals[c]))}${rel[c].flagged[r.i] ? `<span class="sr-only"> (${esc(Core.reliability.lessReliable())})</span>` : ''}${c === st.col && r.i !== EC.PR ? rk(r.i) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#ebFind').oninput = e => { st.find = e.target.value; ecBenchTable(); $('#ebFind').focus(); };
   $('#ebBody').querySelector('thead').onclick = e => { const b = e.target.closest('.sortb'); if (!b) return; const c = +b.dataset.c; st.dir = st.col === c ? -st.dir : (c < 0 ? 1 : -1); st.col = c; ecBenchTable(); };
-  $('#ebCsv').onclick = () => saveFile({ name: 'pr_economy_layers.csv', rows: [['GEOID', T('Municipality'), ...vis.map(L => `${T(EC.V[L.key].label)} (${ecChip(L)}; ${L.norm})`)], ...EC.NM.map((n, i) => [EC.ids[i], n, ...vis.map(L => EC.eval[L.id].a[i])])], from: E.from(vis.map(L => L.key)) });
+  $('#ebCsv').onclick = () => saveFile({ name: 'pr_economy_layers.csv', rows: [['GEOID', T('Municipality'), ...vis.map(L => `${T(EC.V[L.key].label)} (${ecChip(L)}; ${L.norm})`)], ...EC.NM.map((n, i) => [EC.ids[i], n, ...vis.map(L => EC.eval[L.id].a[i])])], from: E.from(vis.map(L => L.key)), note: E.periodNote(vis.map(L => L.key)) });
   $('#ebBody').onclick = ecBenchClicks;
 }
 // Chart.js is loaded the first time the Scatter or Trend view opens, not with the page (plan item 13: the map's first load stays within its budget; docs/performance.md)
@@ -608,7 +608,7 @@ async function ecLevelCsv(key, level) {
   await ecLoadLevel(level);
   const t = Core.adapters.levelTable(E, key, level, { name: (n) => n && (I18N.lang === 'es' ? n.es : n.en), municipality: (id) => { const i = EC.ids.indexOf(id.slice(0, 5)); return i < 0 ? '' : EC.NM[i]; } });
   if (!t) { const err = new Error('no values below the municipality'); err.noLevel = true; throw err; }
-  saveFile({ name: `pr_${level}_${key}.csv`, rows: [t.header, ...t.rows], from: E.from(key) });
+  saveFile({ name: `pr_${level}_${key}.csv`, rows: [t.header, ...t.rows], from: E.from(key), note: E.periodNote(key) });
 }
 /** What the status line of the area buttons says: nothing while another file is still loading; when the last one ends, how every request ended (named by its level when there are several). */
 function ecAreaStatus(outcomes, busy) {
@@ -631,7 +631,7 @@ function ecInfo(key) {
   $('#ecDlgTitle').textContent = T(v.label);
   $('#ecDlgBody').innerHTML = `<div class="ds-tags"><span class="tag paper">${esc(T(v.group))}</span><span class="tag live">${esc(v.tag ? T(v.tag) : v.type === 'count' ? T('count') : v.type === 'total$' ? T('dollar total') : v.type === 'level$' ? T('dollar level') : v.type === 'rate' ? T('rate') : v.type === 'ratio' ? T('ratio') : v.type)}</span></div>${I18N.lang !== 'en' && key !== IX ? `<div class="note">${esc(T('The definition and reference are in English for now.'))}</div>` : ''}
     <div class="ds-def">${I18N.en(esc(v.definition))}</div>${extra ? `<div class="ds-def">${esc(extra)}</div>` : ''}
-    <div class="ds-meta"><div>${Th('<b>Reference:</b> {ref}', { ref: v.ref || '' })}</div><div>${Th('<b>Years:</b> {years}', { years: yrs })}${v.moe ? ' · ' + esc(T('margins of error at 90% confidence are published and shown in the inspector')) : ''}</div><div>${Th('<b>Geography:</b> 78 municipalities and Puerto Rico · <b>Data built:</b> {built}', { built: v.built || EC.built || '' })}</div>${v.unit === '$' ? `<div>${Th('<b>Dollars:</b> as published for each year. Tick "inflation-adjusted" on the layer to compare years in constant dollars (US CPI-U, which is not a Puerto Rico index).')}</div>` : ''}</div>${fema}${sw}${unpl}
+    <div class="ds-meta"><div>${Th('<b>Reference:</b> {ref}', { ref: v.ref || '' })}</div><div>${Th('<b>Years:</b> {years}', { years: yrs })}${E.periodKind(v) ? ' · ' + Th('<b>Period:</b> {kind}', { kind: E.periodKind(v) }) : ''}${v.moe ? ' · ' + esc(T('margins of error at 90% confidence are published and shown in the inspector')) : ''}</div><div>${Th('<b>Geography:</b> 78 municipalities and Puerto Rico · <b>Data built:</b> {built}', { built: v.built || EC.built || '' })}</div>${v.unit === '$' ? `<div>${Th('<b>Dollars:</b> as published for each year. Tick "inflation-adjusted" on the layer to compare years in constant dollars (US CPI-U, which is not a Puerto Rico index).')}</div>` : ''}</div>${fema}${sw}${unpl}
     <div class="ds-meta"><div>${Th('<b>Full entry:</b> <a href="{href}">meaning, method, cautions and how to cite in the data dictionary</a>', { href: 'dictionary.html#' + E.dictId(key) })}</div></div>
     <h3 class="sec">${esc(T('Cautions'))}</h3><ul class="ds-cautions">${Core.reliability.cautions(v).map(c => `<li>${esc(c.text)}</li>`).join('')}</ul>
     <h3 class="sec">${esc(T('Sources'))}</h3>${srcs.length ? srcs.map(s => `<div class="src"><b>${esc(s.name)}</b><span>${esc(s.license || '')}${s.note ? ' · ' + esc(s.note) : ''}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>${(s.extra || []).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('') : `<div class="note">${esc(T('Source details are on the Housing page for this series.'))}</div>`}
@@ -647,7 +647,7 @@ function ecInfo(key) {
     const said = ecAreaStatus(outcomes, !!$('#ecDlgBody').querySelector('[data-eclevel][aria-busy]'));   // while another file is still loading its message stays; the last one to end says how every request ended, for a screen reader too
     if (st && said != null) { st.textContent = said; outcomes.length = 0; }
   }; });
-  $('#ecDlCsv').onclick = () => { const hasM = !!v.moe; saveFile({ name: `pr_economy_${key}.csv`, rows: [['GEOID', T('Municipality'), ...v.ys.flatMap(y => hasM ? [String(y), T('{year} margin of error', { year: y })] : [String(y)])], ...EC.NM.map((n, i) => [EC.ids[i], n, ...v.ys.flatMap(y => hasM ? [(v.years[y] || [])[i], ((v.moe || {})[y] || [])[i]] : [(v.years[y] || [])[i]])])], from: E.from(key) }); };
+  $('#ecDlCsv').onclick = () => { const hasM = !!v.moe; saveFile({ name: `pr_economy_${key}.csv`, rows: [['GEOID', T('Municipality'), ...v.ys.flatMap(y => hasM ? [String(y), T('{year} margin of error', { year: y })] : [String(y)])], ...EC.NM.map((n, i) => [EC.ids[i], n, ...v.ys.flatMap(y => hasM ? [(v.years[y] || [])[i], ((v.moe || {})[y] || [])[i]] : [(v.years[y] || [])[i]])])], from: E.from(key), note: E.periodNote(key) }); };
   if (!dlg.open) dlg.showModal();
 }
 
@@ -667,6 +667,7 @@ const ecApi = {
   async ready() { return !!(await econBoot()); },
   datasets() { return E.info(); },
   meta(key) { return EC.V[key] || null; },
+  period(key, y) { return EC.V[key] ? E.period(EC.V[key], y) : ''; },   // a period in words, with its kind of year (federal fiscal year 2024)
   dictId(key) { return E.dictId(key); },
   places() { return EC.NM.slice(); },
   placeIndex(name) { return E.placeIndex(name); },

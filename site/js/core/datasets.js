@@ -23,7 +23,7 @@
   ];
 
   function apply(E, docs, muni, year) {
-    const A = dep('adapters'), d = docs;
+    const A = dep('adapters'), d = docs, P = A.PERIODS;   // P: the kind of period of each file's series
     A.series(E, d.econ, d.hous, muni);   // the economy datasets, and every other Housing series as a dataset of its own, so housing and economy layers can be put on one map
     A.tourism(E, muni, year);
     A.snapshot(E, muni, E.snapYear);   // places in a hazard or protected area, transit stops, residents near a stop, land by plan class
@@ -34,38 +34,38 @@
     if (d.care) A.snapshotFile(E, d.care, { dict: 'health.', group: 'Health care · ' });   // hospitals and care facilities (CMS) and distance to a health center (care_access.py; docs/health.md)
     if (d.svi) A.snapshotFile(E, d.svi, { dict: 'svi.', group: '' });   // CDC/ATSDR Social Vulnerability Index: ranks among the 78 municipios (docs/svi.md)
     if (d.fx) A.snapshotFile(E, d.fx, { dict: 'facility_exposure.', group: '' });   // facilities, students and main roads inside FEMA's 1% flood area (docs/facility-exposure.md)
-    if (d.credit) A.seriesFile(E, d.credit, { dict: 'credit.', group: '' });   // FDIC bank offices and deposits, HMDA home loans (docs/credit.md)
-    if (d.drought) A.seriesFile(E, d.drought, { dict: 'drought.', group: '' });   // US Drought Monitor by municipio and year (docs/drought.md)
-    if (d.storm) A.seriesFile(E, d.storm, { dict: 'storm_recovery.', group: '' });   // months for night-time light to come back after María and Fiona (docs/storm_recovery.md)
-    if (d.ess) A.seriesFile(E, d.ess, { dict: 'essentials.', group: '' });   // road distance to a supermarket, pharmacy, bank, library and fire station (docs/essentials.md)
-    if (d.cut) A.seriesFile(E, d.cut, { dict: 'cutoff.', group: '' });   // residents cut off from every hospital when flooded roads or poor bridges close (docs/cutoff.md)
-    if (d.jobsreach) A.seriesFile(E, d.jobsreach, { dict: 'jobs_reach.', group: '' });   // jobs within 30 and 45 minutes by car (docs/jobs-reach.md)
-    if (d.netmig) A.seriesFile(E, d.netmig, { dict: 'netmig_age.', group: '' });   // net migration by age, 2010-2020 (docs/net-migration-age.md)
-    if (d.deg) A.seriesFile(E, d.deg, { dict: 'degrees.', group: '' });   // degrees awarded by level and field, IPEDS (docs/degrees.md)
-    if (d.crdc) A.seriesFile(E, d.crdc, { dict: 'school_conditions.', group: '' });   // school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
-    if (d.prof) A.seriesFile(E, d.prof, { dict: 'proficiency.', group: '' });   // META-PR results by municipio (docs/proficiency.md)
-    if (d.prov) A.seriesFile(E, d.prov, { dict: 'providers.', group: '' });   // health care providers by type, NPPES (docs/providers.md)
-    if (d.heartstroke) A.seriesFile(E, d.heartstroke, { dict: 'heart_stroke.', group: '' });   // deaths from heart disease and stroke, CDC's 3-year rates (docs/heart-stroke-deaths.md)
-    if (d.deathscause) A.seriesFile(E, d.deathscause, { dict: 'deaths_cause.', group: '' });   // deaths by cause, 2017-2021, counted from the death records (docs/deaths-by-cause.md)
-    if (d.substancedeaths) A.seriesFile(E, d.substancedeaths, { dict: 'substance_deaths.', group: '' });   // overdose and alcohol-induced deaths, 2017-2021, from the death records (docs/substance-deaths.md)
-    if (d.opioidrx) A.seriesFile(E, d.opioidrx, { dict: 'opioid_prescribing.', group: '' });   // opioid prescribing in Medicare Part D, 2013-2024, from CMS (docs/opioid-prescribing.md)
-    if (d.turnout) A.seriesFile(E, d.turnout, { dict: 'turnout.', group: '' });   // election turnout, general elections of 2016 to 2024, CEE (docs/turnout.md)
-    if (d.educ) A.seriesFile(E, d.educ, { dict: 'education.', group: 'Education · ' });   // NCES via the Urban Institute; docs/education.md
+    if (d.credit) A.seriesFile(E, d.credit, { dict: 'credit.', group: '', time: P.CAL, times: { bank_branches: P.JUN30, bank_deposits: P.JUN30 } });   // FDIC bank offices and deposits, HMDA home loans (docs/credit.md)
+    if (d.drought) A.seriesFile(E, d.drought, { dict: 'drought.', group: '', time: P.CAL });   // US Drought Monitor by municipio and year (docs/drought.md)
+    if (d.storm) A.seriesFile(E, d.storm, { dict: 'storm_recovery.', group: '', time: P.EVENT });   // months for night-time light to come back after María and Fiona (docs/storm_recovery.md)
+    if (d.ess) A.seriesFile(E, d.ess, { dict: 'essentials.', group: '', time: P.SNAP });   // road distance to a supermarket, pharmacy, bank, library and fire station (docs/essentials.md)
+    if (d.cut) A.seriesFile(E, d.cut, { dict: 'cutoff.', group: '', time: P.SNAP });   // residents cut off from every hospital when flooded roads or poor bridges close (docs/cutoff.md)
+    if (d.jobsreach) A.seriesFile(E, d.jobsreach, { dict: 'jobs_reach.', group: '', time: P.SNAP });   // jobs within 30 and 45 minutes by car (docs/jobs-reach.md)
+    if (d.netmig) A.seriesFile(E, d.netmig, { dict: 'netmig_age.', group: '', time: P.back(10) });   // net migration by age, 2010-2020 (docs/net-migration-age.md)
+    if (d.deg) A.seriesFile(E, d.deg, { dict: 'degrees.', group: '', time: P.SCHOOL_END });   // degrees awarded by level and field, IPEDS (docs/degrees.md)
+    if (d.crdc) A.seriesFile(E, d.crdc, { dict: 'school_conditions.', group: '', time: P.SCHOOL_START });   // school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
+    if (d.prof) A.seriesFile(E, d.prof, { dict: 'proficiency.', group: '', time: P.SCHOOL_START });   // META-PR results by municipio (docs/proficiency.md)
+    if (d.prov) A.seriesFile(E, d.prov, { dict: 'providers.', group: '', time: P.SNAP });   // health care providers by type, NPPES (docs/providers.md)
+    if (d.heartstroke) A.seriesFile(E, d.heartstroke, { dict: 'heart_stroke.', group: '', time: P.back(2) });   // deaths from heart disease and stroke, CDC's 3-year rates (docs/heart-stroke-deaths.md)
+    if (d.deathscause) A.seriesFile(E, d.deathscause, { dict: 'deaths_cause.', group: '', time: P.back(4) });   // deaths by cause, 2017-2021, counted from the death records (docs/deaths-by-cause.md)
+    if (d.substancedeaths) A.seriesFile(E, d.substancedeaths, { dict: 'substance_deaths.', group: '', time: P.back(4) });   // overdose and alcohol-induced deaths, 2017-2021, from the death records (docs/substance-deaths.md)
+    if (d.opioidrx) A.seriesFile(E, d.opioidrx, { dict: 'opioid_prescribing.', group: '', time: P.CAL });   // opioid prescribing in Medicare Part D, 2013-2024, from CMS (docs/opioid-prescribing.md)
+    if (d.turnout) A.seriesFile(E, d.turnout, { dict: 'turnout.', group: '', time: P.EVENT });   // election turnout, general elections of 2016 to 2024, CEE (docs/turnout.md)
+    if (d.educ) A.seriesFile(E, d.educ, { dict: 'education.', group: 'Education · ', time: P.SCHOOL_START });   // NCES via the Urban Institute; docs/education.md
     if (d.laborsex) A.seriesFile(E, d.laborsex, { dict: 'labor_sex.', group: '' });   // ACS B23001 (women_labor.py); its group sorts next to Labor force
-    if (d.nightlights) A.seriesFile(E, d.nightlights, { dict: 'nightlights.', group: '' });
-    if (d.broadband) A.seriesFile(E, d.broadband, { dict: 'broadband.', group: '' });   // fixed broadband by June release (FCC BDC; BEAD tiers and fiber); barrio file; docs/broadband.md
-    if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '' });
-    if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '' });   // vegetation fire detections by year and the last 12 months (NASA FIRMS, NOAA-20; docs/fires.md)
-    if (d.medi) A.seriesFile(E, d.medi, { dict: 'health.', group: 'Health care · ' });   // Medicare enrollment every year since 2013, from CMS (docs/health.md)
+    if (d.nightlights) A.seriesFile(E, d.nightlights, { dict: 'nightlights.', group: '', time: P.CAL });
+    if (d.broadband) A.seriesFile(E, d.broadband, { dict: 'broadband.', group: '', time: P.JUN30 });   // fixed broadband by June release (FCC BDC; BEAD tiers and fiber); barrio file; docs/broadband.md
+    if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '', time: P.CAL, times: { en_batteries: P.DATE, en_battery_mwh: P.DATE, en_ami_pct: P.DATE } });
+    if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // vegetation fire detections by year and the last 12 months (NASA FIRMS, NOAA-20; docs/fires.md)
+    if (d.medi) A.seriesFile(E, d.medi, { dict: 'health.', group: 'Health care · ', time: P.CAL });   // Medicare enrollment every year since 2013, from CMS (docs/health.md)
     if (d.infra) A.snapshotFile(E, d.infra, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // drinking water systems (EPA ECHO) and power plants (EIA-860M) (docs/infrastructure.md)
-    if (d.traffic) A.seriesFile(E, d.traffic, { dict: 'infrastructure.', group: '' });
-    if (d.crashes) A.seriesFile(E, d.crashes, { dict: 'infrastructure.', group: '' });   // people killed in traffic crashes by municipio and year, counts only (NHTSA FARS; docs/road-safety.md)
-    if (d.bridges) A.seriesFile(E, d.bridges, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // bridges and their condition every year (FHWA NBI; docs/infrastructure.md)
+    if (d.traffic) A.seriesFile(E, d.traffic, { dict: 'infrastructure.', group: '', time: P.CAL });
+    if (d.crashes) A.seriesFile(E, d.crashes, { dict: 'infrastructure.', group: '', time: P.CAL, times: { crash_rate_5y: P.back(4), crash_per_vkm: P.back(4) } });   // people killed in traffic crashes by municipio and year, counts only (NHTSA FARS; docs/road-safety.md)
+    if (d.bridges) A.seriesFile(E, d.bridges, { dict: 'infrastructure.', group: 'Infrastructure · ', time: P.DATE });   // bridges and their condition every year (FHWA NBI; docs/infrastructure.md)
     if (d.envi) A.snapshotFile(E, d.envi, { dict: 'environment.', group: 'Environment · ' });   // hazard loss (FEMA NRI), landslides after María (USGS) and wetlands (USFWS NWI) (docs/environment.md)
-    if (d.hazard) A.seriesFile(E, d.hazard, { dict: 'environment.', group: 'Environment · ' });   // community resilience (Census CRE) and earthquakes (USGS ComCat) every year (docs/environment.md)
-    if (d.gateways) A.seriesFile(E, d.gateways, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // BTS T-100, FAA, ferry census; docs/infrastructure.md
+    if (d.hazard) A.seriesFile(E, d.hazard, { dict: 'environment.', group: 'Environment · ', time: P.CAL });   // community resilience (Census CRE) and earthquakes (USGS ComCat) every year (docs/environment.md)
+    if (d.gateways) A.seriesFile(E, d.gateways, { dict: 'infrastructure.', group: 'Infrastructure · ', time: P.CAL });   // BTS T-100, FAA, ferry census; docs/infrastructure.md
     if (d.facilities) A.snapshotFile(E, d.facilities, { dict: 'facilities.' });   // HUD, USGS, OpenStreetMap, USAC; docs/facilities.md
-    if (d.agriculture) A.seriesFile(E, d.agriculture, { dict: 'agriculture.' });   // farms, land and sales in 2007, 2012 and 2022; farms by product and operators in 2022, which say in the file that they are one-year (USDA Census of Agriculture; docs/agriculture.md)
+    if (d.agriculture) A.seriesFile(E, d.agriculture, { dict: 'agriculture.', time: P.CAL });   // farms, land and sales in 2007, 2012 and 2022; farms by product and operators in 2022, which say in the file that they are one-year (USDA Census of Agriculture; docs/agriculture.md)
     if (d.nonprofits) A.snapshotFile(E, d.nonprofits, { dict: 'nonprofits.' });   // tax-exempt organizations by NTEE major group (IRS EO BMF; docs/facilities.md)
     if (d.conditions) A.snapshotFile(E, d.conditions, { dict: 'conditions.' });   // EPA, HUD CHAS, TIGER, drive time; barrio file; docs/conditions.md
     if (d.community) A.snapshotFile(E, d.community, { dict: 'community.' });   // historic places (NPS), treatment facilities (SAMHSA) (docs/community.md)
