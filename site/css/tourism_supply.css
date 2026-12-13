@@ -53,3 +53,18 @@
   #what #tsFilters { order:2; } #what #tsPinLegend { order:3; } #what #tsFRead { order:4; }
   #tsPins { height:380px; }
 }
+/* The lists behind the numbers (js/tourism_supply_list.js): what opens a list shows it under the pointer and under the keyboard; the window of a list. */
+.ts-listline { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin:8px 0; }
+.ts-listline .pm-p { margin:0; flex:1 1 320px; }
+.ts-lists [data-on] { cursor:pointer; }
+.ts-lists svg [data-on]:hover, .ts-lists svg [data-on]:focus-visible { opacity:.72; }
+.ts-lists svg [data-on]:focus-visible { outline:2px solid var(--color-primary-strong); outline-offset:1px; }
+.ts-lists tr[data-on]:hover { background:color-mix(in srgb, var(--color-primary-strong) 9%, transparent); }
+.ts-go { font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:left; cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px; }
+.ts-go:hover, .ts-go:focus-visible { text-decoration:underline; color:var(--color-primary-strong); }
+.ts-go i { display:inline-block; }
+dialog.ts-dlg .ts-lcontrols { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:flex-end; margin:8px 0; }
+dialog.ts-dlg #tsLQ { font:inherit; font-size:13px; padding:4px 8px; min-height:28px; border-radius:6px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:inherit; min-width:min(260px, 70vw); }
+dialog.ts-dlg .pm-tablebox { max-height:none; overflow-x:auto; }
+dialog.ts-dlg .ts-key { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+dialog.ts-dlg td .pm-btn { white-space:nowrap; }

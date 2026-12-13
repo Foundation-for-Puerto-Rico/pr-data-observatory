@@ -1,7 +1,7 @@
 {
  "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164505260,
+ "total_bytes": 164555129,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 242,
-  "bytes": 164505260,
+  "bytes": 164555129,
   "records": 9058087,
   "fields": 2994,
   "values": 13563587,
@@ -522,7 +522,7 @@
   {
    "date": "2026-12-12",
    "files": 242,
-   "bytes": 164505260,
+   "bytes": 164555129,
    "records": 9058087,
    "fields": 2994,
    "values": 13563587,
@@ -1561,7 +1561,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-12",
-   "versions": 434,
+   "versions": 435,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -9289,8 +9289,8 @@
   {
    "file": "tourism_places.json",
    "title": "Tourism supply: the tourism places drawn on the page's map, with their type, municipio and signs of digital presence",
-   "bytes": 1143795,
-   "gzip_bytes": 344104,
+   "bytes": 1193664,
+   "gzip_bytes": 345640,
    "loaded_by": [
     {
      "route": "tourismsupply",
@@ -9311,8 +9311,8 @@
    "values": 74472,
    "vertices": null,
    "first_published": "2026-12-11",
-   "last_updated": "2026-12-11",
-   "versions": 3,
+   "last_updated": "2026-12-12",
+   "versions": 4,
    "documented_by": 0,
    "review": {
     "status": "none",

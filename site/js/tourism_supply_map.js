@@ -83,7 +83,9 @@
     s.onerror = () => { o.box.dataset.basemap = 'off'; };
     doc.body.appendChild(s);
     root.setTimeout(() => map.invalidateSize(), 0);
-    return { update, map, shown: () => shown };
+    /** Bring one place into view, out of its cluster, and open its popup (the lists of the page, js/tourism_supply_list.js). */
+    function show(i) { const m = marker(i); if (!cluster.hasLayer(m)) cluster.addLayer(m); cluster.zoomToShowLayer(m, () => m.openPopup()); }
+    return { update, map, show, shown: () => shown };
   }
 
   const api = { start, signsOf, inArea, PR };
