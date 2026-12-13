@@ -18,8 +18,10 @@ What is published (tourism_supply.json): counts only.
   listings folded into another record.
   For each municipio, the places of each type (type_counts, in the order of "types"): what the page's filters count from.
 What is published (tourism_places.json): the pins of the page's map. One row for each counted place that the map may draw (never a withheld place):
-  its name as listed, its type, its municipio, its point to five decimals, and whether its listing had a website, a telephone or a social account
-  (yes or no, never the address or the number). Every one of these is already in places.json; this file is the part of it the page needs.
+  its name as listed, its type, its municipio, its point to five decimals, whether its listing had a website, a telephone or a social account
+  (yes or no, never the address or the number), and the contributor that gave the listing to Overture, with the license of its records (the list of
+  the page and the file a reader saves from it say under which license each row is shared: docs/overture-licences.md).
+  Every one of these is already in places.json; this file is the part of it the page needs.
 The basis is the observatory's one basis (build.py): Overture's confidence of 0.50 or more, places of worship left out, withheld places counted.
 The rule (places_privacy.py, owner rule of 2026-10-18): tourism_supply.json carries no name of a place, no point, no Overture id and no contact detail;
 tourism_places.json carries no withheld place, no Overture id and no contact detail.
@@ -37,7 +39,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
 OUT = DATA / "tourism_supply.json"
 OUT_PINS = DATA / "tourism_places.json"
-PIN_COLUMNS = ["names", "type", "municipio", "lat5", "lng5", "signs"]   # one value for each drawn place
+PIN_COLUMNS = ["names", "type", "municipio", "lat5", "lng5", "signs", "source"]   # one value for each drawn place
 MIN_CONFIDENCE = 0.5
 WORSHIP = "Places of Worship"
 CATEGORIES = ["ATTRACTIONS", "GASTRONOMY", "ACCOMMODATIONS", "VISITOR_SERVICES"]
@@ -124,6 +126,16 @@ def release():
     except (OSError, ValueError):
         return {}
     return {k: doc[k] for k in ("release", "accessed") if doc.get(k)}
+
+
+def contributors():
+    """The contributors of the places and the license of the records of each, [[name, license], ...] in the order of meta.json (places_refresh.py
+    writes it and stops on a license it does not know); [] for a snapshot from before."""
+    try:
+        doc = json.loads((DATA / "meta.json").read_text(encoding="utf-8")).get("places") or {}
+    except (OSError, ValueError):
+        return []
+    return [[r[0], r[1]] for r in doc.get("by_source") or []]
 
 
 def assemble(places, geo, lodging, release=None):
@@ -248,20 +260,25 @@ def problems(doc):
     return bad
 
 
-def pins(places, doc):
+def pins(places, doc, contrib=None):
     """The file of the page's pin map: the counted places that are drawn, as columns. A row is sorted by municipio, type, name and point, so the same
-    places always give the same file. signs adds 1 for a website, 2 for a telephone and 4 for a social account."""
+    places always give the same file. signs adds 1 for a website, 2 for a telephone and 4 for a social account. source is the position of the place's
+    contributor in "contributors" ([name, license]: meta.json's list, then any contributor it does not name, with no license)."""
+    contrib = [list(c) for c in (contributors() if contrib is None else contrib)]
+    drawn = [p for p in counted(places) if not p.get("withheld")]
+    contrib += [[n, ""] for n in sorted({p.get("source") or "" for p in drawn} - {c[0] for c in contrib})]
+    ci = {c[0]: i for i, c in enumerate(contrib)}
     ti = {(t["category"], t["type"]): i for i, t in enumerate(doc["types"])}
     mi = {n: i for i, n in enumerate(doc["municipios"]["names"])}
     rows = sorted((mi[p["municipality"]], ti[(p["category"], p["type"])], p.get("name") or "", round(p["lat"] * 1e5), round(p["lng"] * 1e5),
-                   bool(p.get("has_website")) + 2 * bool(p.get("has_phone")) + 4 * bool(p.get("has_social"))) for p in counted(places) if not p.get("withheld"))
+                   bool(p.get("has_website")) + 2 * bool(p.get("has_phone")) + 4 * bool(p.get("has_social")), ci[p.get("source") or ""]) for p in drawn)
     return {"as_of": doc["as_of"], "basis": doc["basis"], "types": [t["type"] for t in doc["types"]], "categories": [t["category"] for t in doc["types"]],
-            "municipios": doc["municipios"]["ids"], "places": len(rows),
+            "municipios": doc["municipios"]["ids"], "contributors": contrib, "places": len(rows),
             "names": [r[2] for r in rows], "type": [r[1] for r in rows], "municipio": [r[0] for r in rows], "lat5": [r[3] for r in rows], "lng5": [r[4] for r in rows],
-            "signs": [r[5] for r in rows], "sources": {k: doc["sources"][k] for k in ("overture", "census_tiger")}}
+            "signs": [r[5] for r in rows], "source": [r[6] for r in rows], "sources": {k: doc["sources"][k] for k in ("overture", "census_tiger")}}
 
 
-PIN_FIELDS = {"as_of", "basis", "types", "categories", "municipios", "places", *PIN_COLUMNS, "sources"}
+PIN_FIELDS = {"as_of", "basis", "types", "categories", "municipios", "contributors", "places", *PIN_COLUMNS, "sources"}
 
 
 def pin_problems(pin, doc):
@@ -282,6 +299,13 @@ def pin_problems(pin, doc):
         return bad
     if any(not 0 <= v < 8 for v in pin["signs"]) or any(not 0 <= v < len(T) for v in pin["type"]) or any(not 0 <= v < len(M.get("ids", [])) for v in pin["municipio"]):
         bad.append("tourism_places: a type, a municipio or a sign outside its range")
+        return bad
+    C = pin.get("contributors")
+    if not isinstance(C, list) or any(not (isinstance(c, list) and len(c) == 2 and all(isinstance(v, str) and v for v in c)) for c in C) or len({c[0] for c in C}) != len(C):
+        bad.append("tourism_places: a contributor with no name or no license, or named twice")
+        return bad
+    if any(not 0 <= v < len(C) for v in pin["source"]):
+        bad.append("tourism_places: a place whose contributor is not in the list")
         return bad
     if any(not (17.6e5 < y < 18.7e5 and -68.2e5 < x < -65.1e5) for y, x in zip(pin["lat5"], pin["lng5"])):
         bad.append("tourism_places: a point outside Puerto Rico")
