@@ -10855,6 +10855,37 @@
   "see_also": []
  },
  {
+  "id": "emissivity",
+  "term": "Emissivity",
+  "term_es": "Emisividad",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "How well a surface gives off heat as infrared radiation, compared with a perfect emitter (a black body) at the same temperature: a number from 0 to 1, with no unit. A satellite measures the radiation, and the emissivity is needed to turn it into the surface's temperature: with an emissivity that is too low, the temperature comes out too high.",
+  "plain_es": "Cuán bien una superficie emite calor como radiación infrarroja, comparada con un emisor perfecto (un cuerpo negro) a la misma temperatura: un número de 0 a 1, sin unidad. Un satélite mide la radiación, y la emisividad hace falta para convertirla en la temperatura de la superficie: con una emisividad demasiado baja, la temperatura sale demasiado alta.",
+  "source": {
+   "name": "NASA, CEOS Land Product Validation Subgroup, Land Surface Temperature and Emissivity",
+   "url": "https://lpvs.gsfc.nasa.gov/LSTE/LSTE_home.html",
+   "checked": "2026-12-12"
+  },
+  "match": {
+   "en": [
+    "emissivity",
+    "emissivities"
+   ],
+   "es": [
+    "emisividad",
+    "emisividades"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "land-surface-temperature",
+   "ndvi"
+  ]
+ },
+ {
   "id": "pet",
   "term": "PET",
   "term_es": "PET",

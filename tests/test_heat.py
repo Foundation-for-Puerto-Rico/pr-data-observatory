@@ -5,7 +5,7 @@
 The scene reader is checked on small Landsat-like scenes written here (a ST_B10 and a QA_PIXEL GeoTIFF on a 60 m grid): only clear land pixels count, each flag of
 QA_PIXEL removes a pixel, the scale and offset give degrees Celsius, cells outside the scene are skipped, and a scene in another UTM zone lands on the right cells.
 Where USGS's emissivity is impossible for vegetation the build's own calculation replaces USGS's temperature (the emissivity floor). The composite is checked for its median (odd, even and empty cells, and a cold outlier), its minimum of three views and its water rule (a cell seen as water in
-at least half of its cloud-free views has no value; one seen as water less often keeps its land views). The published files are checked without the cache: the 901
+at least half of its cloud-free views has no value; one seen as water less often keeps its land views). The evidence for that floor (heat.py --emissivity-check) is checked on made-up views and cells whose answer is known. The published files are checked without the cache: the 901
 barrios in the crosswalk's order, temperatures in a plausible range, the 90th percentile never below the median, shares between 0 and 100, residents never above
 the area's, municipios' residents as the sums of their barrios', Puerto Rico's share of hot land close to 10% by construction, and the physics the build checks
 (San Juan hotter, Jayuya and Adjuntas cooler than Puerto Rico).
@@ -185,7 +185,7 @@ class SceneReader(unittest.TestCase):
         eps = np.interp(ndvi, *heat.EMIS_NDVI)
         at, ur, dr = 0.82, 1.15, 1.95
         toa = at * (eps * K1 / (np.exp(K2 / (temp + 273.15)) - 1) + (1 - eps) * dr) + ur
-        usgs_eps = np.array([0.985, 0.71, 0.899, 0.71, 0.901, 0.0])          # cell 5: USGS has neither emissivity nor temperature (the gap)
+        usgs_eps = np.array([0.985, 0.71, 0.959, 0.71, 0.961, 0.0])          # cell 5: USGS has neither emissivity nor temperature (the gap)
         with np.errstate(divide="ignore", invalid="ignore"):
             usgs = K2 / np.log(K1 / (((toa - ur) / at - (1 - usgs_eps) * dr) / usgs_eps) + 1) - 273.15   # what USGS's emissivity makes of the same radiance
         self.assertGreater(usgs[1] - temp, 15)                              # 0.71 over forest: more than 15 K too hot
@@ -205,12 +205,13 @@ class SceneReader(unittest.TestCase):
         np.testing.assert_allclose(t[[0, 1, 2, 5]], temp, atol=0.1)          # the forest reads 28 C whether USGS, the floor or the gap fill gave it
         self.assertAlmostEqual(t[3], usgs[3], delta=0.01)                    # bare ground keeps USGS's value: a low emissivity can be real there
         self.assertAlmostEqual(t[4], usgs[4], delta=0.01)                    # at the floor or above it, USGS's value stays
-        self.assertGreater(t[4] - temp, 3)
+        self.assertGreater(t[4] - temp, 1)                                  # about 1.5 K too hot at 0.961: left as USGS gives it
         # the composite counts the views the floor computed, apart from the gap fill's
         lst, n, nfill, _, _, _, _, _, nemis = heat.composite([sc] * 3, {32620: (X, Y)}, 8, offline=False, tok=lambda: "", parallel=2, check_fill=False)
         self.assertEqual((list(nemis[:6]), list(nfill[:6])), ([0, 3, 3, 0, 0, 0], [0, 0, 0, 0, 0, 3]))
         np.testing.assert_allclose(lst[[1, 2, 5]], temp, atol=0.1)
-        self.assertLess(heat.EMIS_FLOOR, 0.93)                              # below the first percentile of USGS's emissivity on vegetated cells
+        soil = min(heat.EMIS_NDVI[1])                                       # USGS's own emissivity of bare land in Puerto Rico (0.9644)
+        self.assertTrue(soil - 0.01 < heat.EMIS_FLOOR <= soil)              # the floor is the emissivity of bare soil: green land is not below it
         self.assertGreaterEqual(np.interp(heat.EMIS_GREEN_NDVI, *heat.EMIS_NDVI), 0.975)   # from that NDVI up the build's emissivity is vegetation's
 
     def test_median_by_cell_odd_even_and_empty(self):
@@ -350,8 +351,48 @@ class PublishedFiles(unittest.TestCase):
         self.assertEqual((f["min_emissivity"], f["min_ndvi"]), (heat.EMIS_FLOOR, heat.EMIS_GREEN_NDVI))
         self.assertGreater(f["views_computed"], 0)
         self.assertLessEqual(f["cells_mostly_computed"], f["cells_with_a_computed_view"])
-        self.assertLess(f["cells_with_a_computed_view"], 0.01 * self.s["notes"]["grid"]["cells"])   # fixed blocks, not a share of the island
-        self.assertLess(f["views_computed"], 0.01 * self.s["notes"]["composite"]["clear_observations"])
+        self.assertLess(f["cells_mostly_computed"], 0.05 * self.s["notes"]["grid"]["cells"])        # blocks of land, not the island: USGS's value stays on most of it
+        self.assertLess(f["views_computed"], 0.05 * self.s["notes"]["composite"]["clear_observations"])
+
+
+class EmissivityEvidence(unittest.TestCase):
+    """The two tables of `python heat.py --emissivity-check`, on made-up views and cells whose answer is known."""
+
+    def test_the_excess_by_emissivity_counts_green_views_only_and_finds_the_slope(self):
+        rng = np.random.default_rng(1)
+        n = 4000
+        e = rng.uniform(0.90, 0.99, n)
+        ndvi = np.full(n, 0.8)
+        mine = rng.uniform(26, 34, n)
+        usgs = mine + 65.0 * (np.interp(ndvi, *heat.EMIS_NDVI) - e)          # 0.65 K too hot for each 0.01 of emissivity under the build's own
+        e, ndvi, mine, usgs = (np.append(a, x) for a, x in ((e, [0.80, 0.0, 0.92]), (ndvi, [0.2, 0.8, 0.8]), (mine, [30.0, 30.0, np.nan]), (usgs, [55.0, 55.0, 40.0])))
+        rows, slope = heat.excess_by_emissivity(e, ndvi, usgs, mine)        # the three added views: bare ground, no emissivity, no calculation
+        self.assertAlmostEqual(slope, 0.65, delta=0.01)
+        self.assertEqual(sum(r["views"] for r in rows), n)                  # none of the three is counted
+        by = {r["from"]: r for r in rows}
+        self.assertNotIn(0.0, by)                                           # the bare view at 0.80 opens no band
+        self.assertAlmostEqual(by[0.90]["median_k"], 65 * (0.9849 - 0.915), delta=0.2)
+        self.assertGreater(by[0.95]["p10_k"], 1.5)                          # just under the floor every green view is more than 1.5 K too hot
+        self.assertLess(abs(by[0.98]["median_k"]), 0.3)                     # and where USGS's emissivity is vegetation's the two agree
+        self.assertEqual([r["median_k"] for r in rows], sorted((r["median_k"] for r in rows), reverse=True))
+
+    def test_cells_are_compared_with_green_neighbors_of_normal_emissivity(self):
+        cc, rr = np.meshgrid(np.arange(40), np.arange(40))
+        X, Y = 500000.0 + cc.ravel() * 60.0, 2050000.0 - rr.ravel() * 60.0
+        block = ((cc >= 10) & (cc < 15) & (rr >= 10) & (rr < 15)).ravel()   # 25 green cells USGS gives an emissivity of 0.94
+        bare = ((cc >= 30) & (cc < 33) & (rr >= 30) & (rr < 33)).ravel()    # 9 cells of bare ground with the same emissivity, truly hotter
+        e = np.where(block | bare, 0.94, 0.985)
+        ndvi = np.where(bare, 0.2, 0.8)
+        v = np.where(block, 32.5, np.where(bare, 45.0, 30.0))
+        night = np.where(bare, 26.0, 24.0)
+        rows = heat.against_neighbors(X, Y, v, e, ndvi, night)
+        by = {r["from"]: r for r in rows}
+        self.assertEqual(set(by), {0.93, 0.98})                             # the block's band, and the normal cells' own
+        self.assertEqual((by[0.93]["cells"], by[0.93]["median_k"], by[0.93]["other_median_k"]), (25, 2.5, 0.0))   # hotter by day only: the emissivity
+        self.assertEqual((by[0.98]["median_k"], by[0.98]["other_median_k"]), (0.0, 0.0))
+        self.assertEqual(by[0.98]["cells"], 1600 - 25 - 9)                  # the bare cells are in no band and are nobody's neighbor
+        alone = heat.against_neighbors(X, Y, v, np.where(e > 0.95, 0.965, e), ndvi)   # no cell of normal emissivity: nothing to compare with
+        self.assertEqual(alone, [])
 
 
 if __name__ == "__main__":
