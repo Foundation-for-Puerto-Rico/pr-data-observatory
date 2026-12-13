@@ -2,17 +2,23 @@
 
     python governance.py             print the state of the registers, as the page shows it
     python governance.py --json      the same as JSON
-    python governance.py --licences  print what the register of licenses lacks, if anything
+    python governance.py --licences  print what the register of licenses lacks, if anything, with the record of the sources that state no license
 
 `summary()` counts what the two registers hold: the sources (dictionary_src/sources.json) by licence class and by the kind of check last made of
 their terms, and the published files (dictionary_src/datasets.json) by licence class, with their reviews by type and state. dictionary.py writes
 it into site/data/dictionary_summary.json ("governance"), so it is rebuilt whenever a register changes and the Tests workflow fails when it is
-stale. It holds no date of its own: the page works out "in the last 12 months" from the months of the checks.
+stale. It holds no date of its own: the page works out which checks are in date from the day of each one ("clock", source_terms.py), and says
+how many terms pages the daily check compares ("watch").
 
 `licences()` builds the page's "Licenses and reuse" list (site/data/licences.json, also written by dictionary.py) from the register of licenses
 (dictionary_src/licences.json) and the credit lines of sources.json: what each license or set of terms asks, where the Observatory meets it and what
 a person who reuses the figures must do. `licence_problems()` says what that register lacks; contract.py fails on any of it, so a source that is
 open with conditions cannot be published without its record (docs/governance.md, rule 4.1).
+
+`unstated()` builds the page's "Sources that state no license" list, published in the same file: the sources whose publisher states no license,
+by kind of publisher, with what each publisher states, the day its terms were last checked and the number of published files with its data.
+`unstated_problems()` says what that record lacks (the same register, key "unstated"), and contract.py fails on it too. A kind of publisher
+shows a position only when the register holds the one FPR adopted, with its day and the roles that signed it: this program writes none.
 """
 import json
 import re
@@ -31,6 +37,9 @@ REVIEW_TYPES = ("compliance", "licence", "pii")
 CONDITIONS = "open-with-conditions"            # the licence class whose sources need a record in the register of licenses
 LICENCES = SRC / "licences.json"               # the register of licenses: what each one asks, where the site meets it, what a re-user must do
 LICENCE_TEXTS = ROOT / "site" / "licenses"     # the official texts kept with the site (a license that accepts a link in place of its text has none)
+UNSTATED = "unstated"                          # the licence class of a source whose publisher states no license
+# The roles that can sign FPR's position on those sources (docs/governance.md, section 3). A role, never a person's name.
+SIGNERS = ("data-owner", "legal-reviewer", "compliance-reviewer")
 LANGS = ("en", "es")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -46,12 +55,21 @@ def _ordered(counter, order):
 INVENTORY = "registry.json"
 
 
-def summary(sources=None, datasets=None):
+def summary(sources=None, datasets=None, reg=None, pages=None):
+    """`reg`: the register of licenses; `pages`: the register of terms pages (dictionary_src/terms_pages.json). Both are read from the
+    repository when the sources are, and are empty otherwise."""
+    import source_terms as st
+    if reg is None:
+        reg = _load(LICENCES) if sources is None else {}
+    if pages is None:
+        pages = _load(st.PAGES) if sources is None and st.PAGES.exists() else {}
     if sources is None:
         sources = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
     if datasets is None:
         datasets = json.loads((SRC / "datasets.json").read_text(encoding="utf-8"))
     data = [s for s in sources.values() if isinstance(s, dict) and s.get("kind") == "data"]
+    want, have = st.pages(sources, reg), pages.get("pages") or {}
+    off = sum(1 for u in want if (have.get(u) or {}).get("watch") is False)
     checks = [(s.get("verified") or {}) for s in data]
     dates = sorted(c["date"] for c in checks if c.get("date"))
     files = [r for r in datasets["datasets"] if r.get("file") != INVENTORY]
@@ -63,9 +81,12 @@ def summary(sources=None, datasets=None):
             "data": len(data),
             "by_class": _ordered(Counter(s.get("licence_class") or "none" for s in data), LICENCE_CLASSES),
             "checks": _ordered(Counter(c.get("status") or "none" for c in checks), CHECKS),
-            "checked_by_month": dict(sorted(Counter(d[:7] for d in dates).items())),
             "oldest_check": dates[0] if dates else None,
             "latest_check": dates[-1] if dates else None,
+            # the clock on source terms: a check counts for `months`; the page counts, on the reader's day, the checks in date and those that run out
+            "clock": {"months": st.MONTHS, "warn_days": st.WARN_DAYS, "by_day": dict(sorted(Counter(dates).items())), "none": len(data) - len(dates)},
+            # the daily watch: the addresses of licenses and terms, how many a program compares, and the sources that name no such address
+            "watch": {"pages": len(want), "compared": sum(1 for u in want if u in have) - off, "not_compared": off, "no_page": len(st.no_page(sources))},
         },
         "files": {
             "records": len(files),
@@ -137,8 +158,12 @@ def licence_problems(sources=None, reg=None, texts=LICENCE_TEXTS):
     return out
 
 
-def licences(sources=None, reg=None):
-    """The "Licenses and reuse" list as published: the licenses in the register's order, each with its sources in the order of sources.json."""
+def licences(sources=None, reg=None, datasets=None):
+    """The "Licenses and reuse" list as published: the licenses in the register's order, each with its sources in the order of sources.json.
+    The same file carries the list of the sources that state no license ("unstated", from `unstated()`). `datasets` is read from the
+    repository when the sources are, and is empty otherwise."""
+    if datasets is None:
+        datasets = _load(SRC / "datasets.json") if sources is None else {"datasets": []}
     sources = _load(SRC / "sources.json") if sources is None else sources
     reg = _load(LICENCES) if reg is None else reg
     src, need, out = reg.get("sources") or {}, conditional(sources), []
@@ -157,7 +182,81 @@ def licences(sources=None, reg=None):
         if r.get("text"):
             rec["text"] = "licenses/" + r["text"]
         out.append(rec)
-    return {"sources": len(need), "licences": out}
+    return {"sources": len(need), "licences": out, "unstated": unstated(sources, datasets, reg)}
+
+
+def no_licence(sources):
+    """The ids of the data sources whose publisher states no license, in the order of sources.json."""
+    return [sid for sid, s in sources.items() if isinstance(s, dict) and s.get("kind") == "data" and s.get("licence_class") == UNSTATED]
+
+
+def unstated_problems(sources=None, reg=None):
+    """What the record of the sources that state no license lacks (licences.json, "unstated"): a list of (id, message). Empty when every such
+    source has its kind of publisher and what its publisher states, in both languages, every kind has a name and a source, and a position, where
+    there is one, has the day FPR adopted it, the roles that signed it and its basis in both languages."""
+    sources = _load(SRC / "sources.json") if sources is None else sources
+    reg = _load(LICENCES) if reg is None else reg
+    u = reg.get("unstated") or {}
+    kinds, recs, need, out = u.get("kinds") or {}, u.get("sources") or {}, no_licence(sources), []
+    for sid in need:
+        r = recs.get(sid)
+        if not isinstance(r, dict):
+            out.append((sid, "states no license and has no record under 'unstated' in licences.json: say what kind of publisher it is and what its publisher states"))
+            continue
+        if r.get("kind") not in kinds:
+            out.append((sid, f"its kind of publisher '{r.get('kind')}' is not a record of 'unstated.kinds' in licences.json"))
+        if not _both(r.get("says")):
+            out.append((sid, "needs 'says': what its publisher states about reuse, in English and Spanish"))
+    for sid in recs:
+        if sid not in need:
+            out.append((sid, "has a record under 'unstated' in licences.json but is not a data source whose class is 'unstated' in sources.json"))
+    used = {r.get("kind") for r in recs.values() if isinstance(r, dict)}
+    for kid, k in kinds.items():
+        if not isinstance(k, dict):
+            out.append((kid, "the record of the kind of publisher is not an object"))
+            continue
+        if not _both(k.get("name")):
+            out.append((kid, "the kind of publisher needs a name in English and Spanish"))
+        if kid not in used:
+            out.append((kid, "no source is of this kind of publisher"))
+        if "position" not in k:
+            continue
+        p = k["position"] if isinstance(k["position"], dict) else {}
+        if not DATE.match(str(p.get("date") or "")):
+            out.append((kid, "its position needs 'date': the day FPR adopted it (YYYY-MM-DD)"))
+        if not (isinstance(p.get("signed"), list) and p["signed"] and all(x in SIGNERS for x in p["signed"])):
+            out.append((kid, f"its position needs 'signed': the roles that signed it, among {', '.join(SIGNERS)}; never a person's name"))
+        if not _both(p.get("basis")):
+            out.append((kid, "its position needs 'basis': FPR's basis for the use of these sources, in English and Spanish"))
+    return out
+
+
+def unstated(sources=None, datasets=None, reg=None):
+    """The "Sources that state no license" list as published: the kinds of publisher in the register's order, each with its sources in the order
+    of sources.json. A source carries what its publisher states, the day its link and terms were last checked and the number of published files
+    with its data; a kind carries FPR's position when the register holds one. `files` counts the published files with data from at least one of
+    the sources (the inventory of published files is left out, as in `summary()`)."""
+    sources = _load(SRC / "sources.json") if sources is None else sources
+    datasets = _load(SRC / "datasets.json") if datasets is None else datasets
+    reg = _load(LICENCES) if reg is None else reg
+    u, alias, need = reg.get("unstated") or {}, sources.get("_aliases") or {}, no_licence(sources)
+    recs, files = u.get("sources") or {}, {sid: set() for sid in need}
+    for r in datasets["datasets"]:
+        if r.get("file") == INVENTORY:
+            continue
+        for sid in r.get("sources", []):
+            k = _resolve(sid, sources, alias)
+            if k in files:
+                files[k].add(r["file"])
+    kinds = []
+    for kid, k in (u.get("kinds") or {}).items():
+        rows = [{"id": sid, "name": sources[sid].get("name"), "says": (recs.get(sid) or {}).get("says"), "read": (sources[sid].get("verified") or {}).get("date"),
+                 "files": len(files[sid])} for sid in need if (recs.get(sid) or {}).get("kind") == kid]
+        rec = {"id": kid, "name": k.get("name"), "files": len(set().union(*(files[r["id"]] for r in rows))), "sources": rows}
+        if isinstance(k.get("position"), dict):
+            rec["position"] = {f: k["position"].get(f) for f in ("date", "basis")}
+        kinds.append(rec)
+    return {"sources": len(need), "files": len(set().union(*files.values())), "kinds": kinds}
 
 
 DOWNLOAD_LABELS = ("sources", "licence", "credit", "url", "from", "none", "note")   # the words site/js/download.js writes into a saved file
@@ -251,7 +350,14 @@ def main(argv):
             print(f"  {i}: {msg}")
         t = licences()
         print(f"licenses and reuse: {t['sources']} sources that are open with conditions, {len(t['licences'])} licenses or sets of terms, {len(bad)} problems")
-        return 1 if bad else 0
+        bad2, n = unstated_problems(), t["unstated"]
+        for i, msg in bad2:
+            print(f"  {i}: {msg}")
+        print(f"sources that state no license: {n['sources']} sources of {len(n['kinds'])} kinds of publisher, in {n['files']} published files; "
+              f"{sum(1 for k in n['kinds'] if k.get('position'))} kinds with a position adopted by FPR; {len(bad2)} problems")
+        for k in n["kinds"]:
+            print(f"  {k['id']}: {len(k['sources'])} sources, {k['files']} files")
+        return 1 if bad or bad2 else 0
     s = summary()
     if "--json" in argv:
         print(json.dumps(s, indent=1))
@@ -259,7 +365,9 @@ def main(argv):
     so, fi = s["sources"], s["files"]
     print(f"policy: version {s['policy']['version']} ({s['policy']['status']}, {s['policy']['date']})")
     print(f"data sources: {so['data']}; by licence class: {so['by_class']}")
-    print(f"last check of each source's terms: {so['checks']}; from {so['oldest_check']} to {so['latest_check']}; by month: {so['checked_by_month']}")
+    print(f"last check of each source's terms: {so['checks']}; from {so['oldest_check']} to {so['latest_check']}; "
+          f"by month: {dict(sorted(Counter(d[:7] for d, n in so['clock']['by_day'].items() for _ in range(n)).items()))}")
+    print(f"terms pages: {so['watch']}  (the clock itself: python source_terms.py)")
     print(f"published files: {fi['records']}; by licence class: {fi['by_class']}")
     print(f"reviews open: {fi['reviews']['open']}; cleared: {fi['reviews']['cleared']}; flags: {fi['flags']}")
     return 0

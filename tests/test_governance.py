@@ -33,10 +33,11 @@ class Summary(unittest.TestCase):
         self.assertEqual(sum(so["by_class"].values()), len(data))
         self.assertEqual(sum(so["checks"].values()), len(data))
         dated = [s["verified"]["date"] for s in data if (s.get("verified") or {}).get("date")]
-        self.assertEqual(sum(so["checked_by_month"].values()), len(dated))
+        self.assertEqual(sum(so["clock"]["by_day"].values()), len(dated))
+        self.assertEqual(so["clock"]["none"], len(data) - len(dated))
         self.assertEqual((so["oldest_check"], so["latest_check"]), (min(dated), max(dated)))
-        for m in so["checked_by_month"]:
-            self.assertRegex(m, r"^\d{4}-\d{2}$")
+        for d in so["clock"]["by_day"]:
+            self.assertRegex(d, r"^\d{4}-\d{2}-\d{2}$")
 
     def test_the_classes_and_the_checks_are_known_words(self):
         """A new class or a new kind of check needs a label on the page (governance_page.js) before it is counted."""
@@ -71,7 +72,14 @@ class Summary(unittest.TestCase):
                            {"licence_class": "open", "review": []}]}
         s = governance.summary(src, ds)
         self.assertEqual(s["sources"], {"data": 2, "by_class": {"open": 1, "unstated": 1}, "checks": {"verified": 1, "none": 1},
-                                        "checked_by_month": {"2026-01": 1}, "oldest_check": "2026-01-15", "latest_check": "2026-01-15"})
+                                        "oldest_check": "2026-01-15", "latest_check": "2026-01-15",
+                                        "clock": {"months": 12, "warn_days": 60, "by_day": {"2026-01-15": 1}, "none": 1},
+                                        "watch": {"pages": 0, "compared": 0, "not_compared": 0, "no_page": 2}})
+        src["a"]["licence_url"] = "https://a.example/terms#x"
+        pages = {"pages": {"https://a.example/terms": {"taken": "2026-01-15", "watch": False, "why": "refused"}}}
+        self.assertEqual(governance.summary(src, ds, {}, pages)["sources"]["watch"], {"pages": 1, "compared": 0, "not_compared": 1, "no_page": 1})
+        pages["pages"]["https://a.example/terms"] = {"taken": "2026-01-15", "kind": "text", "mark": "abc", "size": 900}
+        self.assertEqual(governance.summary(src, ds, {}, pages)["sources"]["watch"], {"pages": 1, "compared": 1, "not_compared": 0, "no_page": 1})
         self.assertEqual(s["files"], {"records": 2, "by_class": {"open": 1, "unstated": 1}, "reviews": {"open": {"licence": 1}, "cleared": {"pii": 1}}, "flags": {"counts-only": 1}})
 
     def test_the_published_copy_is_current(self):
@@ -248,6 +256,169 @@ class Licences(unittest.TestCase):
     def test_the_register_names_no_person(self):
         blob = read("dictionary_src/licences.json")
         self.assertNotRegex(blob, r"@[A-Za-z0-9.-]+\.[a-z]{2,}")   # no e-mail address: the register is public
+
+
+class NoLicence(unittest.TestCase):
+    """Rule 4.1 (data governance plan, step 4): every source whose publisher states no license is on record with the kind of its publisher and what
+    its publisher states. A position on its use is FPR's to adopt: the register holds one only with its day, the roles that signed it and its basis."""
+    SMALL = {"_aliases": {"old_name": "b"},
+             "a": {"kind": "data", "licence_class": "unstated", "name": "A", "verified": {"date": "2026-10-01", "status": "link-works-licence-unclear"}},
+             "b": {"kind": "data", "licence_class": "unstated", "name": "B"},
+             "c": {"kind": "data", "licence_class": "open", "name": "C"},
+             "d": {"kind": "software", "licence_class": "unstated", "name": "D"}}
+    FILES = {"datasets": [{"file": "one.json", "sources": ["a", "c"]}, {"file": "two.json", "sources": ["old_name", "a"]}, {"file": "three.json", "sources": ["c"]},
+                          {"file": "registry.json", "sources": ["a"]}]}
+    POSITION = {"date": "2027-01-15", "signed": ["legal-reviewer", "compliance-reviewer"], "basis": {"en": "Basis", "es": "Base"}}
+    REG = {"unstated": {"kinds": {"k1": {"name": {"en": "One", "es": "Uno"}}, "k2": {"name": {"en": "Two", "es": "Dos"}, "position": POSITION}},
+                        "sources": {"a": {"kind": "k1", "says": {"en": "says a", "es": "dice a"}}, "b": {"kind": "k2", "says": {"en": "says b", "es": "dice b"}}}}}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = json.loads(read("dictionary_src/sources.json"))
+        cls.datasets = json.loads(read("dictionary_src/datasets.json"))
+        cls.reg = json.loads(read("dictionary_src/licences.json"))
+
+    def problems(self, change):
+        reg = copy.deepcopy(self.reg)
+        change(reg["unstated"])
+        return governance.unstated_problems(self.sources, reg)
+
+    def test_the_committed_record_lacks_nothing(self):
+        self.assertEqual(governance.unstated_problems(), [])
+
+    def test_every_source_that_states_no_license_is_listed_once_under_its_kind(self):
+        u, need, rec = governance.licences()["unstated"], governance.no_licence(self.sources), self.reg["unstated"]
+        listed = [s["id"] for k in u["kinds"] for s in k["sources"]]
+        self.assertEqual(sorted(listed), sorted(need))
+        self.assertEqual(u["sources"], len(need))
+        self.assertEqual(u["sources"], governance.summary()["sources"]["by_class"]["unstated"])
+        self.assertEqual([k["id"] for k in u["kinds"]], list(rec["kinds"]))
+        order = list(self.sources)
+        for k in u["kinds"]:
+            ids = [s["id"] for s in k["sources"]]
+            self.assertTrue(ids, k["id"])
+            self.assertEqual(ids, sorted(ids, key=order.index), "the sources of a kind keep the order of sources.json")
+            self.assertEqual(k["name"], rec["kinds"][k["id"]]["name"])
+            for s in k["sources"]:
+                self.assertEqual(rec["sources"][s["id"]]["kind"], k["id"])
+                self.assertEqual(s["says"], rec["sources"][s["id"]]["says"])
+                self.assertEqual(s["name"], self.sources[s["id"]]["name"])
+                self.assertEqual(s["read"], self.sources[s["id"]]["verified"]["date"])
+
+    def test_the_files_counted_are_the_published_files_with_data_from_those_sources(self):
+        u, need, alias = governance.licences()["unstated"], set(governance.no_licence(self.sources)), self.sources["_aliases"]
+        by_source = {sid: set() for sid in need}
+        for r in self.datasets["datasets"]:
+            for x in r.get("sources", []):
+                k = x if isinstance(self.sources.get(x), dict) and x != "_aliases" else alias.get(x)
+                if k in need and r["file"] != "registry.json":
+                    by_source[k].add(r["file"])
+        for k in u["kinds"]:
+            for s in k["sources"]:
+                self.assertEqual(s["files"], len(by_source[s["id"]]), s["id"])
+            self.assertEqual(k["files"], len(set().union(*(by_source[s["id"]] for s in k["sources"]))), k["id"])
+        every = set().union(*by_source.values())
+        self.assertEqual(u["files"], len(every))
+        # the page says such a file is marked "License not stated": its class is that one, or a more restrictive one
+        cls = {r["file"]: r.get("licence_class") for r in self.datasets["datasets"]}
+        self.assertEqual({f for f in every if cls[f] not in ("unstated", "licensed-not-open")}, set())
+        self.assertTrue({f for f, c in cls.items() if c == "unstated"} <= every, "a file of class 'unstated' has a source that states no license")
+
+    def test_a_small_register_is_listed_as_written(self):
+        self.assertEqual(governance.unstated_problems(self.SMALL, self.REG), [])
+        self.assertEqual(governance.no_licence(self.SMALL), ["a", "b"])
+        self.assertEqual(governance.unstated(self.SMALL, self.FILES, self.REG), {"sources": 2, "files": 2, "kinds": [
+            {"id": "k1", "name": {"en": "One", "es": "Uno"}, "files": 2,
+             "sources": [{"id": "a", "name": "A", "says": {"en": "says a", "es": "dice a"}, "read": "2026-10-01", "files": 2}]},
+            {"id": "k2", "name": {"en": "Two", "es": "Dos"}, "files": 1, "position": {"date": "2027-01-15", "basis": {"en": "Basis", "es": "Base"}},
+             "sources": [{"id": "b", "name": "B", "says": {"en": "says b", "es": "dice b"}, "read": None, "files": 1}]}]})
+        self.assertEqual(governance.licences(self.SMALL, self.REG, self.FILES)["unstated"]["files"], 2)
+        # registers given with no data contract are counted against no file, also when a source has the id of a real one
+        real = next(s["id"] for k in governance.licences()["unstated"]["kinds"] for s in k["sources"] if s["files"])
+        small = {real: {"kind": "data", "licence_class": "unstated", "name": "R"}}
+        reg = {"unstated": {"kinds": {"k": {"name": {"en": "K", "es": "K"}}}, "sources": {real: {"kind": "k", "says": {"en": "s", "es": "s"}}}}}
+        self.assertEqual(governance.licences(small, reg)["unstated"]["files"], 0)
+
+    def test_a_source_without_its_record_is_a_problem_and_fails_the_contract(self):
+        gone = next(iter(self.reg["unstated"]["sources"]))
+        bad = self.problems(lambda u: u["sources"].pop(gone))
+        self.assertEqual([i for i, m in bad if "no record" in m], [gone], bad)
+        import contract
+        src = dict(self.sources, new_source={"id": "new_source", "kind": "data", "licence_class": "unstated", "name": "New"})
+        self.assertEqual([(sev, f, i) for sev, f, i, _ in contract.validate_licences(src)], [("error", "licences.json", "new_source")])
+        self.assertEqual(contract.validate_licences(self.sources), [])
+
+    def test_a_record_needs_a_known_kind_and_both_languages(self):
+        sid = next(iter(self.reg["unstated"]["sources"]))
+        kid = self.reg["unstated"]["sources"][sid]["kind"]
+        cases = {"is not a record of 'unstated.kinds'": lambda u: u["sources"][sid].__setitem__("kind", "no-such-kind"),
+                 "needs 'says'": lambda u: u["sources"][sid]["says"].pop("es"),
+                 "needs a name in English and Spanish": lambda u: u["kinds"][kid]["name"].__setitem__("es", " "),
+                 "is not an object": lambda u: u["kinds"].__setitem__(kid, "federal agencies")}
+        for word, change in cases.items():
+            bad = self.problems(change)
+            self.assertTrue(any(word in m for _, m in bad), (word, bad))
+        bad = self.problems(lambda u: u["sources"][sid].__setitem__("says", {"en": "only English"}))
+        self.assertEqual([i for i, _ in bad], [sid])
+
+    def test_a_record_nothing_needs_is_a_problem(self):
+        plain = next(k for k, s in self.sources.items() if isinstance(s, dict) and s.get("kind") == "data" and s.get("licence_class") == "open")
+        kid = next(iter(self.reg["unstated"]["kinds"]))
+        bad = self.problems(lambda u: u["sources"].__setitem__(plain, {"kind": kid, "says": {"en": "x", "es": "x"}}))
+        self.assertEqual([i for i, m in bad if "is not a data source whose class is 'unstated'" in m], [plain], bad)
+        bad = self.problems(lambda u: u["kinds"].__setitem__("spare", {"name": {"en": "Spare", "es": "De más"}}))
+        self.assertEqual(bad, [("spare", "no source is of this kind of publisher")])
+        soft = dict(self.SMALL, d=dict(self.SMALL["d"]))
+        self.assertEqual(governance.unstated_problems(soft, self.REG), [], "software and documents are not data sources: they need no record")
+
+    def test_a_position_needs_its_day_the_roles_that_signed_it_and_its_basis(self):
+        kid = next(iter(self.reg["unstated"]["kinds"]))
+        self.assertEqual(self.problems(lambda u: u["kinds"][kid].__setitem__("position", copy.deepcopy(self.POSITION))), [])
+        cases = {"needs 'date'": lambda p: p.__setitem__("date", "January 2027"),
+                 "needs 'signed'": lambda p: p.__setitem__("signed", []),
+                 "never a person's name": lambda p: p.__setitem__("signed", ["legal-reviewer", "A. Person"]),
+                 "needs 'basis'": lambda p: p["basis"].pop("es")}
+        for word, change in cases.items():
+            def put(u, change=change):
+                u["kinds"][kid]["position"] = copy.deepcopy(self.POSITION)
+                change(u["kinds"][kid]["position"])
+            bad = self.problems(put)
+            self.assertEqual(len(bad), 1, (word, bad))
+            self.assertTrue(bad[0][0] == kid and word in bad[0][1], (word, bad))
+        bad = self.problems(lambda u: u["kinds"][kid].__setitem__("position", "adopted"))
+        self.assertEqual(len(bad), 3, bad)
+        self.assertEqual(self.problems(lambda u: u["kinds"][kid].__setitem__("position", dict(self.POSITION, signed="legal-reviewer")))[0][0], kid)
+
+    def test_the_page_and_the_guide_say_whether_fpr_has_adopted_a_position(self):
+        """The register holds a position only when FPR adopted one. While it holds none, the page and the guide say so; a position that is
+        added without changing those sentences fails here, so it cannot arrive unnoticed."""
+        html, guide = read("site/governance.html"), read("docs/governance.md")
+        adopted = [k for k, r in self.reg["unstated"]["kinds"].items() if "position" in r]
+        said = "FPR has not adopted a position on the use of the sources that state no license." in html
+        self.assertEqual(said, not adopted, "the sentence in 'Not in place yet' and the positions in licences.json disagree")
+        self.assertEqual("FPR has not adopted a position on their use" in guide, not adopted)
+        self.assertEqual(adopted, [], "a position is FPR's decision: when FPR adopts one, record it and change this line with the page and the guide")
+
+    def test_the_page_shows_the_list_and_the_guides_state_the_rule(self):
+        html = read("site/governance.html")
+        for needle in ('id="no-license"', 'id="govNoLic"', 'id="govNoLicLead"', 'id="govNoLicWait"', 'href="#no-license"',
+                       "A source that states no license has a record of the kind of its publisher and of what its publisher states."):
+            self.assertIn(needle, html)
+        self.assertLess(html.index('id="licenses"'), html.index('id="no-license"'))
+        self.assertLess(html.index('id="no-license"'), html.index('id="gaps"'))
+        guide, adding = read("docs/governance.md"), read("docs/adding-data.md")
+        self.assertIn("**A source that states no license**", guide)
+        self.assertIn("`unstated_problems()`", guide)
+        self.assertIn("with a record under `unstated` in `dictionary_src/licences.json`", adding)
+        self.assertNotIn("confirm with the publisher", adding)
+        n = len(governance.no_licence(self.sources))
+        self.assertIn(f"| {n} data sources state no license; {governance.licences()['unstated']['files']} published files hold data from at least one of them.", guide)
+
+    def test_the_record_names_roles_not_people(self):
+        self.assertEqual(governance.SIGNERS, ("data-owner", "legal-reviewer", "compliance-reviewer"))
+        for kid, r in self.reg["unstated"]["kinds"].items():
+            for role in (r.get("position") or {}).get("signed", []):
+                self.assertIn(role, governance.SIGNERS, kid)
 
 
 class Credits(unittest.TestCase):

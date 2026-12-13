@@ -1,7 +1,7 @@
 {
  "built": "2026-12-12",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164504299,
+ "total_bytes": 164519695,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 242,
-  "bytes": 164504299,
+  "bytes": 164519695,
   "records": 9058087,
   "fields": 2994,
   "values": 13563587,
@@ -522,7 +522,7 @@
   {
    "date": "2026-12-12",
    "files": 242,
-   "bytes": 164504299,
+   "bytes": 164519695,
    "records": 9058087,
    "fields": 2994,
    "values": 13563587,
@@ -1525,7 +1525,7 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35532,
+   "bytes": 35533,
    "gzip_bytes": 10611,
    "loaded_by": [
     {
@@ -1561,7 +1561,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-12",
-   "versions": 435,
+   "versions": 437,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2227,8 +2227,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 77166,
-   "gzip_bytes": 19841,
+   "bytes": 77285,
+   "gzip_bytes": 19869,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2245,7 +2245,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-12",
-   "versions": 1,
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2640,8 +2640,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6320411,
-   "gzip_bytes": 1375614,
+   "bytes": 6322037,
+   "gzip_bytes": 1376074,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2660,7 +2660,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 318,
+   "versions": 320,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3308,8 +3308,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2184938,
-   "gzip_bytes": 492537,
+   "bytes": 2186514,
+   "gzip_bytes": 492930,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3333,7 +3333,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-12",
-   "versions": 239,
+   "versions": 240,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3377,8 +3377,8 @@
   {
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
-   "bytes": 830,
-   "gzip_bytes": 400,
+   "bytes": 1440,
+   "gzip_bytes": 561,
    "loaded_by": [
     {
      "route": "governance",
@@ -3401,7 +3401,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-12",
-   "versions": 172,
+   "versions": 173,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6354,8 +6354,8 @@
   {
    "file": "licences.json",
    "title": "Licenses and reuse of the sources with conditions",
-   "bytes": 38004,
-   "gzip_bytes": 10948,
+   "bytes": 49468,
+   "gzip_bytes": 14166,
    "loaded_by": [
     {
      "route": "governance",
@@ -6377,7 +6377,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-12",
-   "versions": 1,
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "none",

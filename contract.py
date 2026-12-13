@@ -500,9 +500,10 @@ def validate_sources(src):
 
 def validate_licences(src):
     """The register of licenses (dictionary_src/licences.json; docs/governance.md, rule 4.1): every data source that is open with conditions needs a
-    record of what its license asks, where the Observatory meets it and what a re-user must do, in both languages."""
+    record of what its license asks, where the Observatory meets it and what a re-user must do, in both languages; and every data source that
+    states no license needs a record of the kind of its publisher and of what its publisher states (key "unstated")."""
     import governance
-    return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src)]
+    return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src) + governance.unstated_problems(src)]
 
 
 def validate_credits(src=None, datasets=None):
@@ -513,12 +514,25 @@ def validate_credits(src=None, datasets=None):
     return [("error", "credits.json", i, msg) for i, msg in governance.credit_problems(src, datasets)]
 
 
+def validate_terms(src, today=None, reg=None, ref=None):
+    """The clock on source terms (source_terms.py; docs/governance.md, rule 4.1): the link and terms of every data source were checked in the last
+    12 months, and so was the text of every license of the register (an error when a check has run out, a warning 60 days before); a check made
+    from 2026-12-13 on says what the reading of the terms found; and the address of every license or set of terms has its reference in
+    dictionary_src/terms_pages.json, which the daily freshness check compares the page with. `today` is the day the build runs."""
+    import source_terms as st
+    from datetime import date
+    reg = load_json(SRC / "licences.json") if reg is None else reg
+    ref = (load_json(st.PAGES) if st.PAGES.exists() else {}) if ref is None else ref
+    P = list(st.clock_problems(src, reg, today or date.today()))
+    return P + [("error", "terms_pages.json", i, msg) for i, msg in st.page_problems(src, reg, ref)]
+
+
 def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     reg = load_registry()
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits()
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src)
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 

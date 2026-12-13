@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <style>.gv-tbl th[scope=row] { width: 30%; min-width: 150px; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 700; color: var(--ws-ink); vertical-align: top; } .gv-tbl td { font-size: 14px; line-height: 1.55; color: var(--ws-ink-2); vertical-align: top; } .gv-lic { border: 1px solid var(--ws-line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: var(--ws-surface); } .gv-lic > summary { cursor: pointer; font-size: 14.5px; color: var(--ws-ink); } .gv-lic .gv-n { color: var(--ws-ink-2); font-size: 13px; margin-left: 4px; } .gv-lic .gv-open { font-size: 12px; font-weight: 700; border: 1px solid var(--ws-line-2); border-radius: 10px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; } .gv-lic p { font-size: 14px; line-height: 1.55; } .gv-credit { display: block; margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; } @media (max-width: 640px) { .tbl-wrap table.gv-tbl { min-width: 0; } .gv-tbl th[scope=row] { width: 36%; min-width: 0; } }</style>
-<script src="js/i18n.js?v=2" data-page="governance"></script>
+<script src="js/i18n.js?v=4" data-page="governance"></script>
 </head>
 <body class="research ws-page">
 <a class="skip" href="#main">Skip to the content</a>
@@ -40,7 +40,7 @@
   <p><a class="linklike" href="about.html#governance"><span class="ms-icon" aria-hidden="true">arrow_back</span>Back to About</a></p>
   <div class="ws-head"><h1>Data governance</h1><p>Who decides what data the PR Data Observatory publishes, under which rules, and how the rules are checked.</p></div>
   <p class="ws-draft" role="note"><span class="ms-icon" aria-hidden="true">pending</span>Version 0.1, 11 December 2026. In review: Foundation for Puerto Rico has not adopted this policy yet.</p>
-  <nav class="ws-anchors" aria-label="On this page"><a href="#principles">Principles</a><a href="#roles">Roles</a><a href="#rules">Rules</a><a href="#state">Where the rules stand</a><a href="#licenses">Licenses and reuse</a><a href="#gaps">Not in place yet</a><a href="#related">Related pages</a></nav>
+  <nav class="ws-anchors" aria-label="On this page"><a href="#principles">Principles</a><a href="#roles">Roles</a><a href="#rules">Rules</a><a href="#state">Where the rules stand</a><a href="#licenses">Licenses and reuse</a><a href="#no-license">No license stated</a><a href="#gaps">Not in place yet</a><a href="#related">Related pages</a></nav>
 
   <section class="ws-sec ws-prose" id="what" aria-labelledby="gvH0"><h2 id="gvH0">What data governance is</h2>
     <p>Data governance is how an organization decides who may make which decisions about its data, under which rules, and how it shows that the rules are followed. It has seven parts: a policy, roles, standards, procedures, registers, checks and a regular review.</p>
@@ -84,6 +84,10 @@
       <li>A published file takes the most restrictive class of its sources.</li>
       <li>A file with licensed content must carry a license review, and a file with federal grant content must carry a compliance review. The site is not built otherwise.</li>
       <li>A source that is open with conditions has a record of what its license asks, where the Observatory meets it and what a person who reuses its data must do. The site is not built otherwise.</li>
+      <li>A source that states no license has a record of the kind of its publisher and of what its publisher states. The site is not built otherwise.</li>
+      <li>The link and terms of every source are checked again at least every 12 months. When a check has run out, no change reaches the site until the terms are read again.</li>
+      <li>Each morning a program compares the page of each license or set of terms with what the page said when it was last recorded. A person reads again a page that changed.</li>
+      <li>A change that brings a new year of data needs a check of its source's terms made in the 30 days before.</li>
     </ul>
     <h3>Privacy</h3>
     <ul class="about-list">
@@ -136,13 +140,24 @@
     <p id="govLicWait" role="status" aria-live="polite"></p>
   </section>
 
+  <section class="ws-sec ws-prose" id="no-license" aria-labelledby="gvH8"><h2 id="gvH8">Sources that state no license</h2>
+    <p>Some publishers state no license for their data: nothing on their pages says what another person may do with the data. A file with data from one of these sources is marked "License not stated" on the <a href="data-management.html#files">Data management</a> page.</p>
+    <p id="govNoLicLead"></p>
+    <p>To reuse data from one of these sources, read first what its publisher states on its own page. The credit line of the Observatory names the publisher and gives no permission in its name.</p>
+    <noscript><p>The list is in data/licences.json.</p></noscript>
+    <div id="govNoLic"></div>
+    <p id="govNoLicWait" role="status" aria-live="polite"></p>
+  </section>
+
   <section class="ws-sec ws-prose" id="gaps" aria-labelledby="gvH5"><h2 id="gvH5">Not in place yet</h2>
     <ul class="about-list">
       <li>Foundation for Puerto Rico has not adopted the policy, and the roles are not assigned in writing.</li>
       <li>A data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file that a page makes from the data does.</li>
       <li>FPR has not stated a license for its own figures and text.</li>
-      <li>No rule says how often the terms of a source are read again.</li>
-      <li>Some sources state no license. FPR has not yet taken a position on them. The Data management page names them file by file.</li>
+      <li>A check made before 13 December 2026 may say only that the link worked. Those checks count until they run out. From that day a check says what the reading of the terms found.</li>
+      <li>A program cannot compare some pages of terms: most of them refuse programs or show their text only in a browser. The daily comparison leaves them out, and a person reads them when their check runs out.</li>
+      <li>The daily comparison began on 12 December 2026, from what each page said that day. It does not show a change made between a source's last check and that day.</li>
+      <li>FPR has not adopted a position on the use of the sources that state no license.</li>
       <li>Most data standards are written as text, not as fields that a program checks, and the catalog is not in a format that other catalogs read.</li>
       <li>A second person's approval of a change is optional, also for changes to sources and licenses.</li>
       <li>There is no written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something.</li>
@@ -168,7 +183,7 @@
 
 <script>I18N.apply();</script>
 <script src="js/common.js?v=23"></script>
-<script src="js/governance_page.js?v=2"></script>
+<script src="js/governance_page.js?v=4"></script>
 <script src="js/chatboot.js?v=95"></script>
 </body>
 </html>

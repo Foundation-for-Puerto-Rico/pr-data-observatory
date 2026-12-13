@@ -1,5 +1,5 @@
 // The Data governance page's script (site/js/governance_page.js; docs/governance.md, section 8): the rows of "Where the rules stand" are worked out
-// from the published files as they are, a check counts as recent by its month, and a count of zero is left out.
+// from the published files as they are, the clock on source terms is counted on the reader's day, and a count of zero is left out.
 // Run: node --test tests/governance.test.js
 const test = require('node:test');
 const assert = require('node:assert');
@@ -16,7 +16,7 @@ function load(lang) {
   const ctx = {
     T: fill, Tn: (n, one, other, v) => fill(n === 1 ? one : other, { n, ...(v || {}) }), Th: fill,
     esc: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), fmt: (n) => String(n),
-    I18N: { lang: lang || 'en', date: (d, o) => (d instanceof Date ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` : String(d)), raw: (h) => h },
+    I18N: { lang: lang || 'en', date: (d, o) => (typeof d === 'string' ? d : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`), raw: (h) => h },   // a Date made by the script is not this context's Date
     LICENCE_LABEL: () => ({ open: 'Open license', 'open-with-conditions': 'Open license, with conditions', own: "FPR's own", unstated: 'License not stated', 'licensed-not-open': 'Licensed, not open' }),
     REPORT_URL: 'https://example.org/report', fetchJson: async () => ({}), console,
   };
@@ -28,14 +28,29 @@ const G = load();
 const text = (html) => html.replace(/<[^>]+>/g, '');
 // rows come from the script's own context: [...rows] makes them arrays of this one, so deepStrictEqual compares them
 
-test('a check is recent when its month is one of the 12 that end with this month', () => {
-  const by = { '2025-11': 9, '2025-12': 5, '2026-01': 3, '2026-12': 2, '2027-01': 7 };
-  assert.strictEqual(G.recent(by, new Date(2026, 11, 11)), 5, 'January to December 2026');
-  assert.strictEqual(G.recent(by, new Date(2026, 10, 30)), 8, 'December 2025 to November 2026');
-  assert.strictEqual(G.recent(by, new Date(2028, 0, 1)), 0, 'February 2027 to January 2028: January 2027 is one month too old');
-  assert.strictEqual(G.recent(by, new Date(2027, 11, 31)), 7, 'January to December 2027');
-  assert.strictEqual(G.recent({}, new Date()), 0);
-  assert.strictEqual(G.recent(undefined, new Date()), 0);
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+test('a check runs out the same day 12 months later, as source_terms.py counts it', () => {
+  assert.strictEqual(ymd(G.runsOut('2026-10-03', 12)), '2027-10-03');
+  assert.strictEqual(ymd(G.runsOut('2028-02-29', 12)), '2029-02-28', 'a day the month does not have becomes the 28th');
+  assert.strictEqual(ymd(G.runsOut('2026-12-31', 2)), '2027-02-28');
+  assert.strictEqual(ymd(G.runsOut('2026-11-30', 1)), '2026-12-30');
+});
+
+test('the clock counts, on the reader\'s day, the checks in date, those that run out soon and those that have run out', () => {
+  const c = { months: 12, warn_days: 60, by_day: { '2026-10-03': 70, '2026-11-10': 34, '2026-12-12': 50 }, none: 0 };
+  const on = (y, m, d) => { const k = G.clock(c, new Date(y, m - 1, d, 15, 30)); return [k.ok, k.soon, k.out, k.first && ymd(k.first)]; };
+  assert.deepStrictEqual(on(2026, 12, 12), [154, 0, 0, '2027-10-03']);
+  assert.deepStrictEqual(on(2027, 8, 3), [154, 0, 0, '2027-10-03'], '61 days before the first runs out');
+  assert.deepStrictEqual(on(2027, 8, 4), [154, 70, 0, '2027-10-03'], '60 days before');
+  assert.deepStrictEqual(on(2027, 10, 3), [154, 104, 0, '2027-10-03'], 'the last day the oldest checks count');
+  assert.deepStrictEqual(on(2027, 10, 4), [84, 34, 70, '2027-11-10'], 'the day after, they have run out');
+  assert.deepStrictEqual(on(2028, 1, 1), [0, 0, 154, null]);
+  const mixed = G.clock({ months: 12, warn_days: 60, by_day: { '2026-12-12': 1, '2026-10-03': 1, '2026-11-10': 1 } }, new Date(2026, 11, 12));
+  assert.strictEqual(ymd(mixed.first), '2027-10-03', 'the first day is the earliest, whatever the order of the days');
+  const empty = G.clock({ months: 12, warn_days: 60, by_day: {} }, new Date());
+  assert.deepStrictEqual([empty.ok, empty.soon, empty.out, empty.first], [0, 0, 0, null]);
+  assert.strictEqual(G.clock(undefined, new Date()).ok, 0);
 });
 
 test('parts: the order given, then any other key, and no zero', () => {
@@ -48,12 +63,21 @@ test('the rows of the registers say what the published summary holds', () => {
   const g = JSON.parse(read('site/data/dictionary_summary.json')).governance;
   assert.ok(g, 'dictionary.py writes the governance summary into dictionary_summary.json');
   const rows = G.registerRows(g, new Date(2026, 11, 11)), by = Object.fromEntries(rows.map(r => [r.id, r]));
-  assert.deepStrictEqual([...rows].map(r => r.id).slice(0, 4), ['sources', 'checks', 'files', 'reviews']);
+  assert.deepStrictEqual([...rows].map(r => r.id).slice(0, 6), ['sources', 'checks', 'clock', 'watch', 'files', 'reviews']);
   assert.ok(text(by.sources.html).startsWith(`${g.sources.data} data sources. `));
   for (const n of Object.values(g.sources.by_class)) assert.ok(by.sources.html.includes(`<b>${n}</b>`), 'every class of the sources is shown');
   for (const n of Object.values(g.sources.checks)) assert.ok(by.checks.html.includes(`<b>${n}</b>`), 'every kind of check is shown');
   assert.ok(!/: <b>\d+<\/b> · [a-z-]+: <b>/.test(by.checks.html), 'every kind of check has a label, not its id');
-  assert.match(text(by.checks.html), new RegExp(`${G.recent(g.sources.checked_by_month, new Date(2026, 11, 11))} of ${g.sources.data} were checked in the last 12 months\\.`));
+  const checks = Object.values(g.sources.clock.by_day).reduce((a, b) => a + b, 0);
+  assert.strictEqual(checks + g.sources.clock.none, g.sources.data, 'every data source is on the clock');
+  const day = new Date(+g.sources.latest_check.slice(0, 4), +g.sources.latest_check.slice(5, 7) - 1, +g.sources.latest_check.slice(8, 10));
+  const now = Object.fromEntries(G.registerRows(g, day).map(r => [r.id, r]));
+  assert.ok(text(now.clock.html).startsWith(`A check counts for ${g.sources.clock.months} months. ${checks} of ${g.sources.data} checks are in date. The first runs out on `), text(now.clock.html));
+  assert.ok(!/run out in the next|run out\.|no check on record/.test(text(now.clock.html)), 'on the day of the latest check nothing has run out or runs out soon');
+  const w = g.sources.watch;
+  assert.ok(text(by.watch.html).startsWith(`${w.compared} of ${w.pages} pages of licenses and terms are compared each day with what they said when last recorded.`), text(by.watch.html));
+  if (w.not_compared) assert.ok(text(by.watch.html).includes(`A program cannot compare ${w.not_compared} pages: a person reads them.`));
+  if (w.no_page) assert.ok(text(by.watch.html).includes(`${w.no_page} sources name no such page.`));
   assert.ok(text(by.files.html).startsWith(`${g.files.records} files. `));
   const open = Object.values(g.files.reviews.open).reduce((a, b) => a + b, 0);
   assert.ok(open > 0 ? /Open reviews<\/b>\. \S/.test(by.reviews.html) : by.reviews.html.includes('No review'));
@@ -61,12 +85,24 @@ test('the rows of the registers say what the published summary holds', () => {
 });
 
 test('a register with nothing open says so, and one with no flags has no flags row', () => {
-  const g = { sources: { data: 1, by_class: { open: 1 }, checks: { verified: 1 }, checked_by_month: { '2026-12': 1 }, oldest_check: '2026-12-01', latest_check: '2026-12-01' },
+  const g = { sources: { data: 1, by_class: { open: 1 }, checks: { verified: 1 }, oldest_check: '2026-12-01', latest_check: '2026-12-01' },
     files: { records: 1, by_class: { open: 1 }, reviews: { open: {}, cleared: {} }, flags: {} } };
   const rows = G.registerRows(g, new Date(2026, 11, 11));
-  assert.deepStrictEqual([...rows].map(r => r.id), ['sources', 'checks', 'files', 'reviews']);
+  assert.deepStrictEqual([...rows].map(r => r.id), ['sources', 'checks', 'files', 'reviews'], 'a summary with no clock or watch draws neither row');
   assert.strictEqual(text(rows[0].html).split('.')[0], '1 data source');
   assert.strictEqual((rows[3].html.match(/No review/g) || []).length, 2);
+});
+
+test('the clock row says what runs out soon, what has run out and which sources have no check', () => {
+  const g = { sources: { data: 6, by_class: { open: 6 }, checks: { verified: 5, none: 1 }, oldest_check: '2026-01-10', latest_check: '2026-12-01',
+    clock: { months: 12, warn_days: 60, by_day: { '2026-01-10': 2, '2026-02-20': 1, '2026-12-01': 2 }, none: 1 }, watch: { pages: 4, compared: 3, not_compared: 1, no_page: 1 } },
+    files: { records: 1, by_class: { open: 1 }, reviews: { open: {}, cleared: {} }, flags: {} } };
+  const by = Object.fromEntries(G.registerRows(g, new Date(2027, 0, 15)).map(r => [r.id, r]));
+  assert.strictEqual(text(by.clock.html), 'A check counts for 12 months. 3 of 6 checks are in date. The first runs out on 2027-02. 1 runs out in the next 60 days. 2 checks have run out. 1 source has no check on record.');
+  assert.ok(by.clock.html.includes('<b>2 checks have run out.</b>') && by.clock.html.includes('<b>1 source has no check on record.</b>'), 'what has run out stands out');
+  assert.strictEqual(text(by.watch.html), '3 of 4 pages of licenses and terms are compared each day with what they said when last recorded. A program cannot compare 1 page: a person reads it. 1 source names no such page.');
+  const calm = Object.fromEntries(G.registerRows(g, new Date(2026, 0, 20)).map(r => [r.id, r]));
+  assert.ok(!calm.clock.html.includes('have run out') && !calm.clock.html.includes('in the next'));
 });
 
 test('the rows of the data checks say what data_checks.json holds', () => {
@@ -89,7 +125,7 @@ test('the page loads its script after common.js and shows the policy without it'
   const html = read('site/governance.html');
   assert.match(html, /<script src="js\/common\.js\?v=\d+"><\/script>\r?\n<script src="js\/governance_page\.js\?v=\d+"><\/script>/);
   assert.match(html, /<table class="pt gv-tbl" id="govState" hidden>/, 'the table of figures stays hidden until it is filled');
-  for (const id of ['what', 'principles', 'roles', 'rules', 'state', 'gaps', 'related']) assert.match(html, new RegExp(`<section class="ws-sec ws-prose" id="${id}"`), id);
+  for (const id of ['what', 'principles', 'roles', 'rules', 'state', 'licenses', 'no-license', 'gaps', 'related']) assert.match(html, new RegExp(`<section class="ws-sec ws-prose" id="${id}"`), id);
 });
 
 // "Licenses and reuse" (data governance plan, step 2): one block for each license or set of terms, with the sources under it.
@@ -125,4 +161,69 @@ test('the published list draws every source that is open with conditions once', 
   assert.strictEqual((html.match(/<details/g) || []).length, t.licences.length);
   for (const l of t.licences) for (const k of ['asks', 'reuse']) for (const lang of ['en', 'es']) assert.ok(l[k][lang], `${l.id}.${k}.${lang}`);
   for (const l of t.licences) if (l.text) assert.ok(fs.existsSync(path.join(ROOT, 'site', l.text)), l.text);
+});
+
+
+// "Sources that state no license" (data governance plan, step 4): one block for each kind of publisher. A position is FPR's: it shows only when
+// the published list holds one.
+const NONE = { sources: 3, files: 4, kinds: [
+  { id: 'k1', name: { en: 'Kind <one>', es: 'Tipo uno' }, files: 4, sources: [
+    { id: 'u1', name: 'Source & one', says: { en: 'Says EN', es: 'Dice ES' }, read: '2026-10-03', files: 4 },
+    { id: 'u2', name: 'Source two', says: { en: 'Says two' }, read: null, files: 0 }] },
+  { id: 'k2', name: { en: 'Kind two', es: 'Tipo dos' }, files: 1, position: { date: '2027-01-15', basis: { en: 'Basis <EN>', es: 'Base ES' } }, sources: [
+    { id: 'u3', name: 'Source three', says: { en: 'Says three', es: 'Dice tres' }, read: '2026-12-09', files: 1 }] },
+] };
+const noPosition = (u) => ({ ...u, kinds: u.kinds.map(({ position, ...k }) => k) });
+const allAdopted = (u) => ({ ...u, kinds: u.kinds.map(k => ({ ...k, position: NONE.kinds[1].position })) });
+
+test('the lead counts the sources and the files, and says whether FPR has adopted a position', () => {
+  assert.strictEqual(G.unstatedLead(noPosition(NONE)),
+    '3 data sources state no license. 4 published files hold data from at least one of them. Foundation for Puerto Rico has not adopted a position on the use of these sources.');
+  assert.ok(G.unstatedLead(NONE).endsWith('Foundation for Puerto Rico has adopted a position for 1 of 2 kinds of publisher.'));
+  assert.ok(G.unstatedLead(allAdopted(NONE)).endsWith('Foundation for Puerto Rico has adopted a position for each kind of publisher.'));
+  assert.ok(G.unstatedLead({ sources: 1, files: 1, kinds: [] }).startsWith('1 data source states no license. 1 published file holds data from at least one of them.'));
+});
+
+test('each kind of publisher lists its sources with what each publisher states, the day of the check and the files', () => {
+  const html = G.unstatedBlocks(NONE), a = html.slice(0, html.indexOf('data-kind="k2"')), b = html.slice(html.indexOf('data-kind="k2"'));
+  assert.strictEqual((html.match(/<details/g) || []).length, 2);
+  assert.deepStrictEqual([...html.matchAll(/data-source="([^"]+)"/g)].map(m => m[1]), ['u1', 'u2', 'u3']);
+  assert.ok(a.includes('Kind &lt;one>') && !a.includes('Kind <one>'), 'the name is escaped');
+  assert.ok(a.includes('href="dictionary.html#src-u1"') && a.includes('Source &amp; one'));
+  for (const t of ['2 sources', 'No position adopted', 'What its publisher states', 'Says EN', 'Checked on 2026-10-03. In 4 published files.', 'Says two', 'In no published file.']) assert.ok(text(a).includes(t), t);
+  assert.ok(a.includes('class="gv-open"'), 'a kind with no position is marked in its summary');
+  assert.ok(!text(a).includes("FPR's position") && !text(a).includes('Checked on null'));
+  for (const t of ['1 source', "FPR's position, adopted on 2027-01-15. Basis &lt;EN>", 'Says three', 'Checked on 2026-12-09. In 1 published file.']) assert.ok(text(b).includes(t), t);
+  assert.ok(!b.includes('gv-open') && !text(b).includes('No position adopted'), 'a kind with a position is not marked as open');
+  assert.strictEqual(G.unstatedBlocks({}), '');
+  assert.strictEqual(G.unstatedBlocks(undefined), '');
+});
+
+test('the list of the sources that state no license is in Spanish on the Spanish page', () => {
+  const html = text(load('es').unstatedBlocks(NONE));
+  for (const t of ['Tipo uno', 'Dice ES', 'Says two', 'Tipo dos', 'Base ES', 'Dice tres']) assert.ok(html.includes(t), t);
+  assert.ok(!html.includes('Says EN') && !html.includes('Kind two') && !html.includes('Basis'));
+});
+
+test('the published list draws every source that states no license once, and no position that FPR has not adopted', () => {
+  const u = JSON.parse(read('site/data/licences.json')).unstated, html = G.unstatedBlocks(u);
+  const ids = [...html.matchAll(/data-source="([^"]+)"/g)].map(m => m[1]);
+  assert.strictEqual(ids.length, u.sources);
+  assert.strictEqual(new Set(ids).size, ids.length);
+  assert.strictEqual((html.match(/<details/g) || []).length, u.kinds.length);
+  for (const k of u.kinds) {
+    for (const lang of ['en', 'es']) assert.ok(k.name[lang], `${k.id}.name.${lang}`);
+    for (const s of k.sources) for (const lang of ['en', 'es']) assert.ok(s.says[lang], `${s.id}.says.${lang}`);
+    assert.ok(k.files <= u.files && k.sources.every(s => s.files <= k.files), k.id);
+  }
+  const reg = JSON.parse(read('dictionary_src/licences.json')).unstated.kinds;
+  for (const k of u.kinds) assert.strictEqual(!!k.position, 'position' in reg[k.id], `${k.id}: the page shows a position only when the register holds it`);
+  assert.strictEqual((html.match(/class="gv-open"/g) || []).length, u.kinds.filter(k => !k.position).length);
+});
+
+test('the page fills the list and its lead from the file of licenses, and says so when the file cannot be read', () => {
+  const src = read('site/js/governance_page.js'), html = read('site/governance.html');
+  for (const id of ['govNoLic', 'govNoLicLead', 'govNoLicWait']) { assert.ok(html.includes(`id="${id}"`), id); assert.ok(src.includes(`getElementById('${id}')`), id); }
+  assert.match(src, /none\.innerHTML = unstatedBlocks\(t\.unstated\)/);
+  assert.match(src, /getElementById\('govNoLicLead'\)\.textContent = unstatedLead\(t\.unstated\)/);
 });
