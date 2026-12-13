@@ -167,13 +167,50 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 
 ## 11. When two sources report the same thing
 
-- A source record can state its **authority**: `authoritative` when its publisher is the publisher of record of the figure, or `secondary`
-  when it repeats figures that another body publishes. A secondary source says which source it repeats. **required** when the field is
-  present (`contract.py`, `AUTHORITY`).
-- A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read.
+- A source record can state its **authority** (`contract.py`, `AUTHORITY`; **required** when the field is present):
+  - `authoritative`: the figures are the publisher's own. The file may reach the observatory through an official distributor that
+    passes it along as it is (the Instituto de Estadísticas, the National Transportation Atlas Database, GBIF); the lineage names it.
+  - `secondary`: the file that was read is a copy or a compilation that another body made (a research institute's portal, a project's
+    copy of a federal list, a study that repeats census figures). The lineage names the publisher of record.
+  - No authority is stated for a source that joins its own figures with those of others (OpenStreetMap, Overture, the World Bank's
+    indicators), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
+- A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read, which
+  other source of the register reports the same subject, and which one the observatory uses for what. Every sentence of a lineage
+  restates what the source's record, a guide or a dictionary entry already says. It is written in English.
+- A lineage is not shown on the data dictionary page. It is in the full dictionary file (`dictionary.json`) and, as `dcterms:provenance`,
+  in the catalog (section 12).
 - Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
   (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
 - How many source records state one or the other: **counted**, standard 12.
+
+**Subjects that more than one source reports.** Every source named in this table has a lineage. **required**
+(`tests/test_data_standards_guide.py`).
+
+| Subject | Sources | What to know |
+|---|---|---|
+| Residents | `census_tiger`, `census_pep`, `acs5`, `un_wpp` | A count on census day, a yearly estimate and a five-year survey: three dates and methods. Each figure is cited with its source and its period. The UN's estimates only check the net migration. |
+| Housing units and vacancy | `census_decennial`, `census_tiger`, `acs5` | The census count and the survey measure vacancy differently. Each is compared only with itself. |
+| Jobs and work | `bls_qcew`, `econ_census_2022`, `bls_laus`, `acs5`, `bls_oews`, `census_commuting_flows` | The QCEW and the Economic Census count jobs where the work is done. LAUS and the survey count residents where they live. LAUS is the series for the latest year of unemployment. |
+| Income | `acs5`, `acs1` | The same table of median household income: five-year estimates for municipios and smaller areas, one-year estimates for Puerto Rico and the United States. |
+| Prices | `dtrh_cpi`, `bls_cpi` | DTRH's index is Puerto Rico's. BLS's covers the US city average and restates the dollar layers of the Analysis tab. They are measured differently. |
+| Expected inflation | `frbc_inflation_expectations`, `frbp_spf` | The Cleveland Fed's model gives the central path. The Philadelphia Fed's survey is a cross-check. |
+| Deaths | `pr_death_records`, `cdc_vsrr_overdose`, `cdc_dhdsp`, `nci_scp` | The Registro Demográfico's records, counted by residence, give the figures by municipio. CDC receives the same deaths and publishes its own counts and smoothed rates. They do not match one by one. |
+| Health plans | `ases_beneficiarios`, `cms_medicare_enrollment` | Platino plans are Medicare Advantage plans, so people in them are also in CMS's Medicare count. |
+| Air passengers | `bts_t100`, `bts_t100_segment`, `faa_enplanements`, `fpr_vep` | BTS and FAA each count boardings: the island totals differ by less than 1%. The visitor model keeps a copy of BTS's table. |
+| Official lists and OpenStreetMap | `faa_airports`, `usgs_structures`, `afdc_stations`, `cms_provider_data`, `hhs_hospital_capacity`, `osm` | Where an official list exists it is used, and OpenStreetMap fills in or places the points. |
+| Buildings, shops and roads | `overture_buildings`, `overture`, `osm`, `census_tiger_lines`, `fhwa_hpms` | Overture's buildings include OpenStreetMap's. Routes follow OpenStreetMap's roads; intersections are counted on the Census Bureau's lines; traffic comes from FHWA. |
+| Schools and colleges | `urban_ccd`, `urban_ipeds`, `nces_ipeds`, `urban_crdc`, `urban_edfacts`, `dde_perfil_escolar` | The Urban Institute's portal republishes federal collections. Degrees are read straight from NCES. CRECE is not comparable with the earlier test results. |
+| Protected areas | `drna_anp`, `padus` | The DRNA's 2024 inventory replaces the 2018 records that PAD-US carries. Federal lands stay with PAD-US. |
+| Electricity | `luma_bureau`, `eia_860m`, `eia_861m`, `eia_intl` | Rooftop solar comes from LUMA's filings. Power plants and the residential price come from EIA. |
+| Transit | `ati_gtfs`, `muni_gtfs`, `ntd`, `iepr_publicos`, `osm`, `fpr_baseline` | Official feeds first. OpenStreetMap routes that name the AMA, ATI or Bayamón are left out, because those come from official feeds. |
+| Property tax | `crim_tipos`, `fomb_crim_plan`, `ocpr_estadisticas` | Rates from CRIM's tables. Values, billing and collections from the CRIM fiscal plan. The amount each municipio budgets from the Comptroller's workbook. |
+| Flooding from the sea | `fema_nfhl`, `nhc_slosh`, `noaa_slr`, `noaa_slr_scenarios` | FEMA's flood area includes coastal surge, which NOAA's surge maps model apart. The counts overlap and are not added. |
+| Risk and vulnerability | `fema_nri`, `census_cre`, `cdc_svi` | FEMA leaves social vulnerability and community resilience empty for Puerto Rico. The Census Bureau's estimates fill part of that gap. |
+| Subsidized housing | `hud_public_housing`, `hud_lihtc`, `fpr_housing_2023` | Two separate lists of HUD. The 2023 study's own table of tax credit projects has not been compared with HUD's database. |
+| Earthquakes | `usgs_comcat`, `usgs_shakemap` | One USGS service lists both. |
+| Boundaries | `census_tiger`, `census_cartographic` | Areas and counts never come from the simplified outlines. |
+| Education series of the innovation index | `unesco_uis`, `wb_wdi` | The World Bank mirrors UNESCO's series. The one with the most recent year is used. |
+| Public money | `usaspending`, `openfema`, `fac`, `ogp`, `jp_pica` | The same dollars at different stages. They are never added together (`docs/spending.md`). |
 
 ## 12. The catalog
 
@@ -206,8 +243,13 @@ inventory, the results of the checks) are not datasets and are left out.
 | Years covered | `dcterms:temporal` | The first and last year in the file, where the inventory has them |
 | Where to download it, format and size | `dcat:distribution`: `dcat:downloadURL`, `dcat:mediaType`, `dcat:byteSize` | The file's address on the site, its extension and its size |
 | The sources it was made from | `prov:wasDerivedFrom` | The `sources` of the record. Each source is described once: name, publisher, page, and the license or terms its publisher states |
+| The lineage of a source | `dcterms:provenance`, on the source | The `lineage` of the source record, where it has one (section 11), in English |
 | Rights | `dcterms:rights`, on the distribution | One statement: each source's license applies to its data, and FPR has stated no license for its own figures and text |
 | Contact | `dcat:contactPoint` | The public form for reporting a wrong figure |
+
+`dcterms:provenance` is a term of the Dublin Core (DCMI Metadata Terms, issued 2020-01-20,
+https://www.dublincore.org/specifications/dublin-core/dcmi-terms/): a statement of the changes in ownership and custody of a resource.
+DCAT 3 itself describes where a dataset came from with `prov:wasDerivedFrom`, which the catalog uses from each dataset to its sources.
 
 What the catalog does not say:
 
