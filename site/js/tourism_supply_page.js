@@ -150,10 +150,10 @@
     const N = tallyCube(D, S.f), A = arcs(CATS.map(c => ({ key: c, value: N.cats[c] })));
     const title = tr('The {n} tourism places of {area} by category', { n: fmt(N.places), area: area() });
     $('#tsRing').innerHTML = `<div class="ts-ring"><svg viewBox="0 0 220 220" role="img" aria-label="${esc_(title)}">${A.map(a =>
-      `<path d="${ringPath(a.a0, a.a1, 110, 104, 62)}" class="${CAT_CLASS[a.key]}"><title>${esc_(tr('{what}: {n} places, {p}% of all', { what: catName(a.key), n: fmt(a.value), p: fmt(share(a.value, N.places), 0) }))}</title></path>`).join('')}
+      `<path d="${ringPath(a.a0, a.a1, 110, 104, 62)}" class="${CAT_CLASS[a.key]}" data-go="c=${a.key}"><title>${esc_(tr('{what}: {n} places, {p}% of all', { what: catName(a.key), n: fmt(a.value), p: fmt(share(a.value, N.places), 0) }))}</title></path>`).join('')}
       <text x="110" y="106" text-anchor="middle" class="ts-big">${fmt(N.places)}</text><text x="110" y="126" text-anchor="middle" class="tick">${esc_(tr('tourism places'))}</text></svg>
       <table class="pm-table hc-table ts-keytable"><caption class="sr-only">${esc_(title)}</caption><thead><tr><th scope="col">${esc_(tr('Category'))}</th><th scope="col" class="num">${esc_(tr('Places'))}</th><th scope="col" class="num">${esc_(tr('Share'))}</th></tr></thead>
-      <tbody>${CATS.filter(c => S.f.cats.includes(c)).map(c => `<tr><th scope="row">${key(c)}${esc_(catName(c))}</th><td class="num">${fmt(N.cats[c])}</td><td class="num">${N.places ? fmt(share(N.cats[c], N.places), 0) + '%' : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+      <tbody>${CATS.filter(c => S.f.cats.includes(c)).map(c => `<tr data-go="c=${c}"><th scope="row">${key(c)}${esc_(catName(c))}</th><td class="num">${fmt(N.cats[c])}</td><td class="num">${N.places ? fmt(share(N.cats[c], N.places), 0) + '%' : '—'}</td></tr>`).join('')}</tbody></table></div>`;
   }
 
   // the types, as bars
@@ -165,7 +165,7 @@
     if (!T0.length) { $('#tsTypes').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><p class="pm-p">${esc_(tr('No place passes this choice.'))}</p>`; return; }
     $('#tsTypes').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(title)}">${T0.map((t, i) => {
       const y = 4 + i * rowH, w = Math.max(1, (W - L - Rm) * t.places / top);
-      return `<text class="lab" x="${L - 8}" y="${y + 14}" text-anchor="end">${esc_(tr(t.type))}</text><rect class="${CAT_CLASS[t.category]}" x="${L}" y="${y + 2}" width="${w.toFixed(1)}" height="${rowH - 6}" rx="2"><title>${esc_(tr('{type} ({what}): {n} places', { type: tr(t.type), what: catName(t.category), n: fmt(t.places) }))}</title></rect><text class="val" x="${(L + w + 6).toFixed(1)}" y="${y + 14}">${fmt(t.places)}</text>`;
+      return `<g data-go="t=${esc_(t.type)}"><text class="lab" x="${L - 8}" y="${y + 14}" text-anchor="end">${esc_(tr(t.type))}</text><rect class="${CAT_CLASS[t.category]}" x="${L}" y="${y + 2}" width="${w.toFixed(1)}" height="${rowH - 6}" rx="2"><title>${esc_(tr('{type} ({what}): {n} places', { type: tr(t.type), what: catName(t.category), n: fmt(t.places) }))}</title></rect><text class="val" x="${(L + w + 6).toFixed(1)}" y="${y + 14}">${fmt(t.places)}</text></g>`;
     }).join('')}</svg></div><p class="hc-key">${CATS.filter(c => N.cats[c] > 0).map(c => `<span>${key(c)}${esc_(catName(c))}</span>`).join('')}</p>`;
   }
 
@@ -176,7 +176,7 @@
     { href: CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.min.css', integrity: 'sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI' },
     { src: CDN + 'leaflet/1.9.4/leaflet.min.js', integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO' },
     { src: CDN + 'leaflet.markercluster/1.5.3/leaflet.markercluster.min.js', integrity: 'sha384-SIh+qcEBNMda8tT+rx66aCBuWtVYMVzRABqhK4eeQh4pjDHoRdVx8nYU4LQ5eGzI' },
-    { src: 'js/tourism_supply_map.js?v=1' },
+    { src: 'js/tourism_supply_map.js?v=2' }, { src: 'js/tourism_supply_list.js?v=1' },
   ];
   const lib = (l) => new Promise((ok, no) => {
     const e = doc.createElement(l.href ? 'link' : 'script');
@@ -191,6 +191,10 @@
       PINS = P;
       MAP = root.TourismSupplyMap.start({ box, legend: $('#tsPinLegend'), P, D, geo, tr, th: root.Th || tr, fmt, esc: esc_, catClass: CAT_CLASS, catName, pick: pickPins, quintiles, classOf });
       apply();
+      // the list behind each number (js/tourism_supply_list.js): a slice, a bar or a row opens the places it counts
+      const L = root.TourismSupplyList.start({ P, D, tr, fmt, esc: esc_, cats: CATS, catClass: CAT_CLASS, catName, pick: pickPins, tally: (f) => tallyCube(D, f), notice: P.sources.overture.notice,
+        show: (f, i) => { S.f = f; S.view = 'pins'; apply(); MAP.show(i); box.scrollIntoView({ block: 'center' }); } });
+      const b = $('#tsListLine'); if (b) { b.hidden = false; $('#tsListOpen').onclick = () => L.open({ ...S.f, sign: '' }); }
     }).catch((e) => fail(box, e));
   }
 
@@ -236,11 +240,11 @@
     };
   }
   function table() {
-    const th = (k, l, num) => { const on = S.sort[0] === k; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${S.sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${k}">${esc_(l)}${on ? (S.sort[1] > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
+    const th = (k, l, num) => { const on = S.sort[0] === k; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${S.sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${k}">${esc_(l)}</button></th>`; };
     const cells = (r) => `<td class="num">${fmt(r.places)}</td>${CATS.map(c => `<td class="num">${fmt(r[c])}</td>`).join('')}`;
     $('#tsTable').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Tourism places by municipio and category: select a heading to sort'))}</caption>
       <thead><tr>${th('name', tr('Municipio'))}${th('region', tr('Tourism region'))}${th('places', tr('All places'), 1)}${CATS.map(c => th(c, catName(c), 1)).join('')}</tr></thead>
-      <tbody><tr class="hd-pr"><th scope="row">${esc_(tr('Puerto Rico'))}</th><td></td>${cells(D.pr)}</tr>${rows(D.municipios, S.sort).map(r => `<tr><th scope="row">${esc_(r.name)}</th><td>${esc_(r.region)}</td>${cells(r)}</tr>`).join('')}</tbody></table>`;
+      <tbody><tr class="hd-pr" data-go><th scope="row">${esc_(tr('Puerto Rico'))}</th><td></td>${cells(D.pr)}</tr>${rows(D.municipios, S.sort).map(r => `<tr data-go="m=${r.id}"><th scope="row">${esc_(r.name)}</th><td>${esc_(r.region)}</td>${cells(r)}</tr>`).join('')}</tbody></table>`;
     $('#tsTable').querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => { const k = b.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === 'name' || k === 'region' ? 1 : -1)]; table(); }; });
   }
 
@@ -250,19 +254,19 @@
     const title = tr('Tourism places of each tourism region, by category');
     $('#tsRegions').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(title)}">${R.map((r, i) => {
       const y = 4 + i * rowH; let x = L;
-      const parts = CATS.map(c => { const w = (W - L - Rm) * r[c] / top, s = `<rect class="${CAT_CLASS[c]}" x="${x.toFixed(1)}" y="${y + 3}" width="${Math.max(0, w).toFixed(1)}" height="${rowH - 10}"><title>${esc_(tr('{name}, {what}: {n} places', { name: r.name, what: catName(c), n: fmt(r[c]) }))}</title></rect>`; x += w; return s; }).join('');
+      const parts = CATS.map(c => { const w = (W - L - Rm) * r[c] / top, s = `<rect class="${CAT_CLASS[c]}" x="${x.toFixed(1)}" y="${y + 3}" width="${Math.max(0, w).toFixed(1)}" height="${rowH - 10}" data-go="r=${esc_(r.name)}&amp;c=${c}"><title>${esc_(tr('{name}, {what}: {n} places', { name: r.name, what: catName(c), n: fmt(r[c]) }))}</title></rect>`; x += w; return s; }).join('');
       return `<text class="lab" x="${L - 8}" y="${y + 18}" text-anchor="end">${esc_(r.name)}</text>${parts}<text class="val" x="${(x + 6).toFixed(1)}" y="${y + 18}">${fmt(r.places)}</text>`;
     }).join('')}</svg></div><p class="hc-key">${CATS.map(c => `<span>${key(c)}${esc_(catName(c))}</span>`).join('')}</p>`;
     $('#tsRegionTable').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('The seven tourism regions: municipios, residents and tourism places by category'))}</caption>
       <thead><tr><th scope="col">${esc_(tr('Tourism region'))}</th><th scope="col" class="num">${esc_(tr('Municipios'))}</th><th scope="col" class="num">${esc_(tr('Residents (2020)'))}</th><th scope="col" class="num">${esc_(tr('All places'))}</th>${CATS.map(c => `<th scope="col" class="num">${esc_(catName(c))}</th>`).join('')}</tr></thead>
-      <tbody>${R.map(r => `<tr><th scope="row">${esc_(r.name)}</th><td class="num">${fmt(r.municipios)}</td><td class="num">${fmt(r.residents)}</td><td class="num">${fmt(r.places)}</td>${CATS.map(c => `<td class="num">${fmt(r[c])}</td>`).join('')}</tr>`).join('')}
-      <tr class="hd-pr"><th scope="row">${esc_(tr('Puerto Rico'))}</th><td class="num">78</td><td class="num">${fmt(D.pr.residents)}</td><td class="num">${fmt(D.pr.places)}</td>${CATS.map(c => `<td class="num">${fmt(D.pr[c])}</td>`).join('')}</tr></tbody></table>`;
+      <tbody>${R.map(r => `<tr data-go="r=${esc_(r.name)}"><th scope="row">${esc_(r.name)}</th><td class="num">${fmt(r.municipios)}</td><td class="num">${fmt(r.residents)}</td><td class="num">${fmt(r.places)}</td>${CATS.map(c => `<td class="num">${fmt(r[c])}</td>`).join('')}</tr>`).join('')}
+      <tr class="hd-pr" data-go><th scope="row">${esc_(tr('Puerto Rico'))}</th><td class="num">78</td><td class="num">${fmt(D.pr.residents)}</td><td class="num">${fmt(D.pr.places)}</td>${CATS.map(c => `<td class="num">${fmt(D.pr[c])}</td>`).join('')}</tr></tbody></table>`;
   }
 
   // 4 places to stay: Overture's listings beside the Tourism Company's endorsed lodging
   function stay() {
     const R = rows(D.regions, ['rooms', -1]), P = D.pr;
-    const line = (nm, r, pr) => `<tr${pr ? ' class="hd-pr"' : ''}><th scope="row">${esc_(nm)}</th><td class="num">${fmt(r.ACCOMMODATIONS)}</td><td class="num">${fmt(r.endorsed)}</td><td class="num">${fmt(r.rooms)}</td></tr>`;
+    const line = (nm, r, pr) => `<tr${pr ? ' class="hd-pr" data-go' : ` data-go="r=${esc_(nm)}"`}><th scope="row">${esc_(nm)}</th><td class="num">${fmt(r.ACCOMMODATIONS)}</td><td class="num">${fmt(r.endorsed)}</td><td class="num">${fmt(r.rooms)}</td></tr>`;
     $('#tsStay').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Places to stay by tourism region: listings in Overture Maps, and endorsed lodging with its rooms'))}</caption>
       <thead><tr><th scope="col">${esc_(tr('Tourism region'))}</th><th scope="col" class="num">${esc_(tr('Accommodation listings (Overture)'))}</th><th scope="col" class="num">${esc_(tr('Endorsed lodging'))}</th><th scope="col" class="num">${esc_(tr('Rooms in endorsed lodging'))}</th></tr></thead>
       <tbody>${R.map(r => line(r.name, r)).join('')}${line(tr('Puerto Rico'), P, 1)}</tbody></table>`;
@@ -300,10 +304,10 @@
   function typePresence() {
     const [k, dir] = S.psort, val = (t) => (k === 'type' ? null : k === 'places' ? t.places : share(t[k], t.places));
     const T0 = D.types.slice().sort((a, b) => (k === 'type' ? tr(a.type).localeCompare(tr(b.type), 'es') : val(a) - val(b)) * dir || tr(a.type).localeCompare(tr(b.type), 'es'));
-    const th = (c, l, num) => { const on = k === c; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${c}">${esc_(l)}${on ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
+    const th = (c, l, num) => { const on = k === c; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${c}">${esc_(l)}</button></th>`; };
     $('#tsTypePresence').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Digital presence by type of place: select a heading to sort'))}</caption>
       <thead><tr>${th('type', tr('Type'))}${th('places', tr('Places'), 1)}${SIGNS.map(([c, l]) => th(c, tr(l), 1)).join('')}</tr></thead>
-      <tbody>${T0.map(t => `<tr><th scope="row">${key(t.category)}${esc_(tr(t.type))}</th><td class="num">${fmt(t.places)}</td>${SIGNS.map(([c]) => barCell(t[c], t.places)).join('')}</tr>`).join('')}</tbody></table>`;
+      <tbody>${T0.map(t => `<tr data-go="t=${esc_(t.type)}"><th scope="row">${key(t.category)}${esc_(tr(t.type))}</th><td class="num">${fmt(t.places)}</td>${SIGNS.map(([c]) => barCell(t[c], t.places)).join('')}</tr>`).join('')}</tbody></table>`;
     $('#tsTypePresence').querySelectorAll('button[data-k]').forEach(b => { b.onclick = () => { const c = b.dataset.k; S.psort = [c, S.psort[0] === c ? -S.psort[1] : (c === 'type' ? 1 : -1)]; typePresence(); }; });
   }
 
@@ -325,9 +329,9 @@
   function shapeTable() {
     const [k, dir] = S.ssort, text = (k === 'name' || k === 'top_barrio');
     const R = rows(D.municipios, ['name', 1]).map(withDensity).sort((p, q) => (text ? String(p[k] || '').localeCompare(String(q[k] || ''), 'es') : ((p[k] == null ? -Infinity : p[k]) - (q[k] == null ? -Infinity : q[k]))) * dir || p.name.localeCompare(q.name, 'es'));
-    const th = (c, l, num) => { const on = k === c; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${c}">${esc_(l)}${on ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
+    const th = (c, l, num) => { const on = k === c; return `<th scope="col"${num ? ' class="num"' : ''}${on ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pm-btn" data-k="${c}">${esc_(l)}</button></th>`; };
     const P = withDensity(D.pr);
-    const line = (nm, r, pr) => `<tr${pr ? ' class="hd-pr"' : ''}><th scope="row">${esc_(nm)}</th><td class="num">${fmt(r.places)}</td><td class="num">${fmt(r.per_km2, 1)}</td><td class="num">${fmt(r.per_1000, 1)}</td><td class="num">${fmt(r.types_n)}</td><td class="num">${fmt(r.diversity, 1)}</td><td>${pr ? '' : esc_(r.top_barrio || '—')}</td><td class="num">${pr ? '' : showShape('top_barrio_share', r.top_barrio_share)}</td><td class="num">${pr ? '' : fmt(r.barrios_half)}</td></tr>`;
+    const line = (nm, r, pr) => `<tr${pr ? ' class="hd-pr" data-go' : ` data-go="m=${r.id}"`}><th scope="row">${esc_(nm)}</th><td class="num">${fmt(r.places)}</td><td class="num">${fmt(r.per_km2, 1)}</td><td class="num">${fmt(r.per_1000, 1)}</td><td class="num">${fmt(r.types_n)}</td><td class="num">${fmt(r.diversity, 1)}</td><td>${pr ? '' : esc_(r.top_barrio || '—')}</td><td class="num">${pr ? '' : showShape('top_barrio_share', r.top_barrio_share)}</td><td class="num">${pr ? '' : fmt(r.barrios_half)}</td></tr>`;
     $('#tsShapeTable').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('Density, variety and concentration of tourism places by municipio: select a heading to sort'))}</caption>
       <thead><tr>${th('name', tr('Municipio'))}${th('places', tr('Places'), 1)}${th('per_km2', tr('Per km²'), 1)}${th('per_1000', tr('Per 1,000 residents'), 1)}${th('types_n', tr('Types present'), 1)}${th('diversity', tr('Effective number of types'), 1)}${th('top_barrio', tr('Busiest barrio'))}${th('top_barrio_share', tr('Its share'), 1)}${th('barrios_half', tr('Barrios that hold half'), 1)}</tr></thead>
       <tbody>${line(tr('Puerto Rico'), P, 1)}${R.map(r => line(r.name, r)).join('')}</tbody></table>`;
