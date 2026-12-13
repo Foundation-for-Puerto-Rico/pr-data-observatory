@@ -61,7 +61,13 @@ JS = [   # the strings of site/js/tourism_supply_page.js
     ("To copy or share this list, give credit, pass on the license texts and say what changed.", "Para copiar o compartir esta lista, dé crédito, entregue los textos de las licencias e indique qué cambió."),
     ("How to reuse the list", "Cómo reutilizar la lista"), ("see the list of its places", "ver la lista de sus lugares"),
     ("Website", "Sitio web"), ("Telephone", "Teléfono"), ("Social account", "Redes sociales"),
-    ("yes", "sí"), ("no", "no"), ("Latitude", "Latitud"), ("Longitude", "Longitud"), ("Contributor of the listing", "Contribuyente del listado"), ("License of the row", "Licencia de la fila"),
+    ("yes", "sí"), ("no", "no"),
+    # the Eastern Region baseline (site/js/tourism_supply_east.js)
+    ("The Eastern Region has {n} tourism places in its {m} municipios: {p}% of the places of Puerto Rico, with {q}% of its residents. {hi} has the most ({hn}) and {lo} the fewest ({ln}). The Tourism Company endorses {e} lodgings there, with {r} rooms.",
+     "La Región Este tiene {n} lugares turísticos en sus {m} municipios: el {p} % de los lugares de Puerto Rico, con el {q} % de sus residentes. {hi} tiene la mayor cantidad ({hn}) y {lo} la menor ({ln}). La Compañía de Turismo endosa allí {e} hospederías, con {r} habitaciones."),
+    ("Its municipios are the same as those of the tourism region {g}.", "Sus municipios son los mismos que los de la región turística {g}."),
+    ("Tourism places by type in each municipio of the Eastern Region, with the endorsed lodging", "Lugares turísticos por tipo en cada municipio de la Región Este, con las hospederías endosadas"),
+    ("Save this table (CSV)", "Guardar esta tabla (CSV)"), ("Latitude", "Latitud"), ("Longitude", "Longitud"), ("Contributor of the listing", "Contribuyente del listado"), ("License of the row", "Licencia de la fila"),
     ("Credit", "Crédito"), ("Terms of reuse", "Términos de reutilización"),
     ("(unnamed)", "(sin nombre)"),
     ("Places © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>", "Lugares © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>"),
@@ -157,7 +163,7 @@ def build():
                                   f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
     lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
     ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
-    I18N_V = 105   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 106   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -179,7 +185,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/tourism_supply.css?v=4">
+<link rel="stylesheet" href="css/tourism_supply.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
@@ -203,7 +209,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="tourismsupply"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#east">{t("Eastern Region", "Región Este")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -289,6 +295,13 @@ def build():
     <p class="pm-small">{t("Places per 1,000 residents runs high where few people live and many visit, as in Culebra and Vieques: it compares supply with the resident population, not with visitors. The busiest barrio is measured on the places that have a barrio; a place on the shore outside every barrio outline has none.", "Los lugares por cada 1,000 residentes suben donde vive poca gente y visita mucha, como en Culebra y Vieques: comparan la oferta con la población residente, no con los visitantes. El barrio con más lugares se mide con los lugares que tienen barrio; un lugar en la costa fuera de todo límite de barrio no tiene ninguno.")}</p>
   </section>
 
+  <section class="block" id="east">
+    <h2><span class="ms-icon" aria-hidden="true">grid_view</span>{t("7 · The Eastern Region baseline", "7 · La línea base de la Región Este")}</h2>
+    <p class="pm-p">{t("The Eastern Region is the 15 municipios of Foundation for Puerto Rico's Eastern Region Strategic Vision. The table counts their tourism places by type, municipio by municipio, with the region as their sum. The last two rows are the Tourism Company's endorsed lodging and its rooms, which come from another source. Select a number to see the list of its places.", "La Región Este son los 15 municipios de la Visión Estratégica de la Región Este de Foundation for Puerto Rico. La tabla cuenta sus lugares turísticos por tipo, municipio por municipio, con la región como su suma. Las últimas dos filas son las hospederías endosadas por la Compañía de Turismo y sus habitaciones, que provienen de otra fuente. Seleccione un número para ver la lista de sus lugares.")}</p>
+    <div id="tsEast" data-t="skip"></div>
+    <p class="pm-p"><a href="profile.html?region=ersv">{t("Open the regional profile of the Eastern Region", "Abrir el perfil regional de la Región Este")}</a></p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The data.", "Los datos.")}</b> {t(f"Overture Maps publishes an open file of places that joins listings from Meta, Microsoft, Foursquare and others. The newest listing in the file used here is dated {asof_en}.", f"Overture Maps publica un archivo abierto de lugares que une listados de Meta, Microsoft, Foursquare y otros. El listado más reciente del archivo usado aquí tiene fecha del {asof_es}.")}</div>
@@ -314,7 +327,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=5"></script>
+<script src="js/tourism_supply_page.js?v=6"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

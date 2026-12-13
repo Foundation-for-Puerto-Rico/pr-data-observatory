@@ -14,7 +14,7 @@
   // which column of each table adds what to its row: the first column of the categories, or of the signs; or one category for the whole row
   const COLUMNS = { tsTable: { cats: 3 }, tsRegionTable: { cats: 4 }, tsTypePresence: { signs: 2 }, tsStay: { c: 'ACCOMMODATIONS' } };
   const SORTS = ['name', 'type', 'category', 'municipio', 'region', 'signs'];
-  const BOXES = ['tsRing', 'tsTypes', 'tsTable', 'tsRegions', 'tsRegionTable', 'tsStay', 'tsTypePresence', 'tsShapeTable'];   // where the page draws what can be selected
+  const BOXES = ['tsRing', 'tsTypes', 'tsTable', 'tsRegions', 'tsRegionTable', 'tsStay', 'tsTypePresence', 'tsShapeTable', 'tsEast'];   // where the page draws what can be selected
 
   /** A text without accents or capitals, to search and to name a file. */
   const norm = (s) => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -147,7 +147,7 @@
       return Object.assign(ask(parts), box && td ? column(box, td.cellIndex, CATS) : {});
     };
     const go = (el) => { const a = goOf(el); if (a) open(filterOf(a, D.types, CATS)); return !!a; };
-    doc.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('main') && !e.target.closest('thead')) go(e.target); });
+    doc.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('main') && !e.target.closest('thead, button:not(.ts-go)')) go(e.target); });
     doc.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('svg [data-go]') && go(e.target)) e.preventDefault(); });
     // what can be selected says so to a keyboard and a screen reader: a part of a chart becomes a button, the name of a row is put in one
     const hint = tr('see the list of its places');

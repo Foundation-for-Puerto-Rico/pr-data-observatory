@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 to 4, with the map of the places)
+# Tourism supply (decision 131, steps 1 to 5, with the map of the places)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -70,6 +70,16 @@ Every count of places on the page opens the places behind it. A slice of the rin
 - **Loading.** `js/tourism_supply_list.js` loads with the map, after the figures (the route's `deferred` list). `js/download.js` and `credits.json` load on the first save. The marks on the page (`data-go`) and the Spanish of the window are part of the first load: the route's script budget went from 40 to 41 KB (40.7 used).
 
 The three tables that sort drew their arrow twice (once in the script, once in `css/public_money.css`); the script's arrow is gone.
+
+## The Eastern Region baseline (step 5)
+
+Section 7 is one table for the Eastern Region of FPR's Eastern Region Strategic Vision: the types of tourism places down the side, grouped under their four categories, the 15 municipios across, and the region as their sum; under them, the Tourism Company's endorsed lodging and its rooms. It carries VIEWPR's baseline matrix over to open data.
+
+- **The region** is the list `ersv` of `site/data/geo/regions.json` (`regions.py`, `docs/regions.md`), read after the page is ready. Its 15 municipios are today the same as those of the Tourism Company's region Porta del Mar; the script checks this and says it only when it holds.
+- **The figures** are counts the page already holds in `tourism_supply.json` (`type_counts`, the categories, `endorsed`, `rooms`). No new data file. They include the places that are counted and not drawn, so the table agrees with the rest of the page. A type with no place in the region has no row.
+- **From a number to its list.** A row opens the places of its type in the region; a cell opens those of its municipio (step 4). The two rows of endorsed lodging open nothing: they come from the Tourism Company's inventory, not from Overture.
+- **The saved file.** "Save this table (CSV)" saves the table through `saveFile`, with its sources. It holds counts only.
+- **Loading.** `js/tourism_supply_east.js` loads after the page has drawn its figures, apart from the map, so the table does not wait for the map's libraries. Its section and its Spanish are part of the first load: the route's script budget went from 41 to 42 KB (41.2 used).
 
 ## What is published
 
