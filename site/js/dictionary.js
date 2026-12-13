@@ -300,7 +300,7 @@ async function downloadSeries(e) {
   const ys = Object.keys(v.years).sort(), hasM = !!v.moe;
   const head = ['GEOID', T('Municipality'), ...ys.flatMap(y => hasM ? [y, T('{year} margin of error', { year: y })] : [y])];
   const rows = j.geo.names.map((n, i) => [j.geo.ids[i], n, ...ys.flatMap(y => hasM ? [(v.years[y] || [])[i], ((v.moe || {})[y] || [])[i]] : [(v.years[y] || [])[i]])]);
-  saveFile({ name: `pr_digital_twin_${e.id.replace(/[^a-z0-9]+/g, '_')}.csv`, rows: [head, ...rows], from: e.sources });
+  saveFile({ name: `pr_observatory_${e.id.replace(/[^a-z0-9]+/g, '_')}.csv`, rows: [head, ...rows], from: e.sources });
 }
 async function downloadDictionary() {
   const btn = $('#dlDict'), lbl = btn.lastChild, text = lbl.textContent;
@@ -309,7 +309,7 @@ async function downloadDictionary() {
     try { await withDetail(D.entries); } catch (err) { $('#dCount').textContent = T('The download could not be prepared ({error}). Check your connection and try again.', { error: err.message }); return; } finally { btn.disabled = false; lbl.textContent = text; }
   }
   const head = ['id', T('name'), T('domain'), T('also tagged'), T('group'), T('kind'), T('type'), T('unit'), T('geography'), T('years'), T('updates'), T('plain description'), T('definition'), T('how it is computed'), T('how to read it'), T('cautions'), T('sources'), T('source detail'), T('data fields'), T('related'), T('added')];
-  saveFile({ name: 'pr_digital_twin_data_dictionary.csv', rows: [head, ...D.entries.map(e => [e.id, e.name, dpath(e.domain), (e.domains || []).slice(1).map(dpath).join('; '), e.group, KIND[e.kind], VTYPE[e.value_type], e.unit, e.geography, yearsText(e), (e.coverage || {}).frequency || '', e.plain, e.definition, e.method, e.how_to_read || '', (e.caveats || []).join(' | '), e.sources.map(id => (D.sources[id] || {}).name || id).join('; '), e.source_detail || '', (e.where.files || []).join('; '), (e.see_also || []).join('; '), e.added])], from: ['dictionary.json'] });
+  saveFile({ name: 'pr_observatory_data_dictionary.csv', rows: [head, ...D.entries.map(e => [e.id, e.name, dpath(e.domain), (e.domains || []).slice(1).map(dpath).join('; '), e.group, KIND[e.kind], VTYPE[e.value_type], e.unit, e.geography, yearsText(e), (e.coverage || {}).frequency || '', e.plain, e.definition, e.method, e.how_to_read || '', (e.caveats || []).join(' | '), e.sources.map(id => (D.sources[id] || {}).name || id).join('; '), e.source_detail || '', (e.where.files || []).join('; '), (e.see_also || []).join('; '), e.added])], from: ['dictionary.json'] });
 }
 
 // ── Sources, glossary, files ─────────────────────────────────────────────────

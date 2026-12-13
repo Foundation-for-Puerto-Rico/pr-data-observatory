@@ -208,7 +208,7 @@ else (() => {
     const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
     const body = rows.map(f => [f.file, title(f), (f.domains || []).map(dname).join('; '), T(KIND[f.kind] || ''), f.records, f.fields, f.values, f.vertices, f.bytes, f.first_published, f.last_updated, f.versions, f.documented_by, reviewText(f), f.licence_class, base + 'data/' + f.file]);
     body.push([Tn(t.files, 'Total: {n} file', 'Total: {n} files'), '', '', '', t.records, t.fields, t.values, t.vertices, t.bytes, t.first_published, t.last_updated, '', t.documented_by, '', '', '']);
-    saveFile({ name: 'pr_digital_twin_data_files.csv', rows: [head, ...body], from: ['registry.json'] });
+    saveFile({ name: 'pr_observatory_data_files.csv', rows: [head, ...body], from: ['registry.json'] });
   }
 
   // ── Growth: one measure at a time, a step line with a crosshair ──────────

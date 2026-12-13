@@ -49,8 +49,9 @@ class Summary(unittest.TestCase):
             self.assertIn(k, governance.LICENCE_CLASSES)
 
     def test_the_reviews_are_those_of_the_data_contract(self):
-        files = [r for r in self.datasets["datasets"] if r["file"] != governance.INVENTORY]
-        self.assertEqual(len(files), len(self.datasets["datasets"]) - 1, "the inventory has one record, and it is the only one left out")
+        files = [r for r in self.datasets["datasets"] if r["file"] not in governance.INVENTORY]
+        self.assertEqual(governance.INVENTORY, ("registry.json", "dcat.jsonld"))
+        self.assertEqual(len(files), len(self.datasets["datasets"]) - 2, "the inventory and the same inventory in DCAT have one record each, and they are the only ones left out")
         fi = self.S["files"]
         self.assertEqual(fi["records"], len(files))
         registry = json.loads(read("site/data/registry.json"))
