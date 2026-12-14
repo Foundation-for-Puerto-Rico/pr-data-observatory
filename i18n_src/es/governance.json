@@ -1,5 +1,5 @@
 {
- "_about": "governance.html and js/governance_page.js (decision 134, steps 1 to 6; docs/governance.md). Spanish drafted with Claude: it needs a native speaker's review.",
+ "_about": "governance.html and js/governance_page.js (decision 134, steps 1 to 7; docs/governance.md). Spanish drafted with Claude: it needs a native speaker's review.",
  "Data governance · PR Data Observatory": "Gobernanza de datos · Observatorio de Datos de PR",
  "How Foundation for Puerto Rico governs the data of the PR Data Observatory: the principles, the roles, the rules, and what the registers and the checks say today.": "Cómo Foundation for Puerto Rico gobierna los datos del Observatorio de Datos de PR: los principios, los roles, las reglas, y lo que dicen hoy los registros y las verificaciones.",
  "Data governance": "Gobernanza de datos",
@@ -72,7 +72,6 @@
  "A data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file that a page makes from the data does.": "Un archivo de datos que se guarda completo, desde la página Gestión de datos o el diccionario de datos, no lleva dentro la licencia y el crédito de sus fuentes. Un archivo que una página crea a partir de los datos sí los lleva.",
  "FPR has not stated a license for its own figures and text.": "FPR no ha indicado una licencia para sus propias cifras y textos.",
  "FPR has not adopted a position on the use of the sources that state no license.": "FPR no ha adoptado una posición sobre el uso de las fuentes que no indican licencia.",
- "There is no written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something.": "No hay un procedimiento escrito para retirar datos, para un incidente de privacidad o de licencia, ni para la solicitud de una fuente de que se retire algo.",
  "The open reviews have no owner and no target date.": "Las revisiones abiertas no tienen responsable ni fecha meta.",
  "The Terms & Conditions are a draft for legal review.": "Los Términos y Condiciones son un borrador para revisión legal.",
  "<a href=\"data-management.html\">Data management</a>: every published file, with its size, dates and review.": "<a href=\"data-management.html\">Gestión de datos</a>: cada archivo publicado, con su tamaño, fechas y revisión.",
@@ -245,5 +244,23 @@
  "The second approval is not enforced: an administrator of the repository can merge a change with none, also a change to sources and licenses. Other contributors need one approval.": "La segunda aprobación no es obligatoria todavía: un administrador del repositorio puede integrar un cambio sin ninguna, también un cambio a fuentes y licencias. Los demás colaboradores necesitan una aprobación.",
  "For most keys the register does not yet record the day they run out.": "Para la mayoría de las claves, el registro todavía no anota el día en que vencen.",
  "FPR has not named a backup person for the updates that run on a person's computer.": "FPR no ha nombrado a una persona suplente para las actualizaciones que se hacen en la computadora de una persona.",
- "The downloaded source files are kept on one computer, not in a place FPR backs up.": "Los archivos descargados de las fuentes se guardan en una sola computadora, no en un lugar del que FPR hace copia de seguridad."
+ "The downloaded source files are kept on one computer, not in a place FPR backs up.": "Los archivos descargados de las fuentes se guardan en una sola computadora, no en un lugar del que FPR hace copia de seguridad.",
+ "Withdrawal and retention": "Retiro y conservación",
+ "A file leaves the site only by a recorded decision, with its day and reason. The list of files withdrawn is below, in \"Where the rules stand\".": "Un archivo sale del sitio solo por una decisión registrada, con su día y su razón. La lista de archivos retirados está más abajo, en \"Estado de las reglas\".",
+ "Published data that should not be, such as personal data, is taken off the site within one working day of the report. A request to remove something is answered within ten working days.": "Los datos publicados que no deberían estarlo, como datos personales, se retiran del sitio dentro de un día laborable desde el aviso. Una solicitud para retirar algo se contesta dentro de diez días laborables.",
+ "Every published version is kept. Each quarter a dated copy of all the published data is made that can be cited.": "Se conserva cada versión publicada. Cada trimestre se hace una copia fechada de todos los datos publicados, que se puede citar.",
+ "FPR has not confirmed the times for taking data down and answering a request to remove something.": "FPR no ha confirmado los plazos para retirar datos y para contestar una solicitud de retirar algo.",
+ "The quarterly copy of the data has no persistent identifier, such as a DOI.": "La copia trimestral de los datos no tiene un identificador persistente, como un DOI.",
+ "Files withdrawn from the site": "Archivos retirados del sitio",
+ "No published file has been withdrawn.": "No se ha retirado ningún archivo publicado.",
+ "{n} withdrawal": [
+  "{n} retiro",
+  "{n} retiros"
+ ],
+ "The change": "El cambio",
+ "License or terms": "Licencia o términos",
+ "Request of the publisher": "Solicitud de la entidad que publica los datos",
+ "Request of a person": "Solicitud de una persona",
+ "Retired": "Descontinuado",
+ "Published by mistake": "Publicado por error"
 }

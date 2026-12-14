@@ -167,6 +167,21 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - **Continuity.** The rebuilds that run on a person's computer are written down, with what the computer needs and where the downloads are kept
   (`docs/local-rebuilds.md`), so that a backup person can run them. The technical custodian keeps the credentials and renews them.
 
+### 4.9 Withdrawal, incidents and retention
+
+- **Withdrawal.** A published file leaves the site only through a pull request, decided by the data steward, and with an entry in the register
+  of withdrawals (`dictionary_src/withdrawals.json`): the day, the files, the reason, the role that decided and a public note that never
+  repeats what was withdrawn or names who asked. The data contract fails when the ledger records a removed file with no entry. The Data
+  governance page lists the entries. A wrong figure is corrected (rule 4.5), not withdrawn.
+- **Incidents.** Published data that should not be (personal data, a place that rule 4.2 counts and does not draw, a suppressed count, data
+  whose terms do not allow publication) is taken off the site within one working day of the report, without repeating it in public.
+  Rewriting the repository's history to erase it is decided by the data owner with the legal reviewer.
+- **Requests to remove something**, from a publisher or a person, are answered within ten working days, through a private contact.
+- **Retention.** Every published version stays in the repository's history. Each quarter the Snapshot workflow makes a dated snapshot of
+  the published data, `data-YYYY-qN`, as a GitHub release that can be cited (`python snapshot.py`). A snapshot is never changed, except under
+  the privacy procedure.
+- The procedures, step by step: `docs/withdrawals.md`. The times are targets of this policy, which FPR confirms when it adopts it.
+
 ## 5. Registers and checks
 
 | Register | File | What it holds |
@@ -186,6 +201,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Corrections | `dictionary_src/corrections.json` | Every correction of a published figure |
 | Wanted data | `site/data/wanted.json` | Sources considered, and why each is live, blocked or waiting |
 | Freshness | `refresh/sources.json` | When each source is checked for new data and who approves its refresh; for the rebuilds that run on a person's computer, the command (`docs/local-rebuilds.md`) |
+| Withdrawals | `dictionary_src/withdrawals.json` | Every published file that left the site: the day, the reason, the role that decided, a public note and the change (rule 4.9). The ledger's `removed` list must match it |
 | Credentials | `dictionary_src/credentials.json` | Every key, token or account a workflow or a build uses: the role that keeps it, the day it runs out and its guide; never its value (rule 4.8) |
 
 The Tests workflow runs on every pull request: the Python and Node tests, the data contract (with the 12-month clock on source terms), the
@@ -221,7 +237,8 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | For 6 of the 8 credentials the register does not record the day they run out: the service's own page shows it, and a person records it there. | 6 |
 | FPR has not named a backup person for the rebuilds that run on a person's computer. | FPR |
 | The raw downloads are kept on the project lead's computer, not in a place FPR backs up. Where FPR keeps them, and for how long, is a decision of FPR: it needs a check that each source's terms allow keeping a copy. | FPR |
-| No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
+| The times of rule 4.9 (one working day for an incident, ten for a request) are targets that FPR has not confirmed, and no private address for requests to remove something is named apart from the contact of the Terms & Conditions. | FPR |
+| The quarterly snapshot is a GitHub release with no persistent identifier (such as a DOI). Whether to register one is a decision of FPR. | FPR |
 | The open reviews have no owner and no target date, and there is no review calendar. | 8 |
 | The Terms & Conditions are a draft for legal review. | FPR |
 

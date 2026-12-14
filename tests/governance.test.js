@@ -300,3 +300,18 @@ test('every text of the standards section has its Spanish', () => {
   assert.ok(es['A required standard stops a proposed change when a file breaks it, until the file is fixed or its reason is stated. A counted standard is measured and stops nothing until every file has the field it needs.']);
   for (const k of keys) { assert.ok(es[k] && es[k] !== k, k); for (const v of k.match(/\{\w+\}/g) || []) assert.ok(es[k].includes(v), `${k}: ${v}`); }
 });
+
+test('the withdrawn files: none, or each one with its day, reason, files, note and change (rule 4.9)', () => {
+  const g = JSON.parse(read('site/data/dictionary_summary.json')).governance;
+  const none = Object.fromEntries(G.registerRows({ ...g, withdrawals: [] }, new Date(2026, 11, 14)).map(r => [r.id, r]));
+  assert.strictEqual(text(none.withdrawals.html), 'No published file has been withdrawn.');
+  const w = [{ date: '2027-02-01', files: ['a.json', 'b<x>.json'], reason: 'person-request', note: { en: 'Removed on request.', es: 'Retirado a solicitud.' },
+    change: 'https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/1' }];
+  const row = Object.fromEntries(G.registerRows({ ...g, withdrawals: w }, new Date(2027, 1, 2)).map(r => [r.id, r])).withdrawals;
+  assert.strictEqual(text(row.html), '1 withdrawal.2027-02-01 · Request of a person · a.json, b&lt;x>.json. Removed on request. The change');
+  assert.ok(row.html.includes('href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/1"'));
+  const es = Object.fromEntries(load('es').registerRows({ ...g, withdrawals: w }, new Date(2027, 1, 2)).map(r => [r.id, r])).withdrawals;
+  assert.ok(es.html.includes('Retirado a solicitud.'), 'the note in the reader\'s language');
+  const before = G.registerRows({ ...g, withdrawals: undefined }, new Date(2026, 11, 14));
+  assert.ok(![...before].some(r => r.id === 'withdrawals'), 'a summary without the list draws no row');
+});
