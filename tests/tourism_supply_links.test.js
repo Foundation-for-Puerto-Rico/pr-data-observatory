@@ -52,6 +52,7 @@ test('the page opens on a municipio or a region from its link, as before without
   assert.match(src, /D = d; fromLink\(\); filters\(\); mapLinks\(\);/);
   assert.match(src, /if \(i >= 0\) \{ S\.f\.muni = m; S\.f\.region = M\.region\[i\]; \} else if \(D\.regions\.names\.includes\(r\)\) S\.f\.region = r;/);
   assert.match(html, /<a id="tsMap2d" href="index\.html#l=places">/);
+  assert.match(html, /id="tsMapLinks"><span>[^<]+<\/span> <a/, 'the sentence is its own element, so the Spanish bundle translates it (a sentence mixed with links is read as one unit: i18n.js isUnit)');
   assert.match(html, /<a id="tsMap3d" href="3d\.html#l=places">/);
 });
 
