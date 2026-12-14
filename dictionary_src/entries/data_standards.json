@@ -137,7 +137,7 @@
   "group": "Data standards",
   "kind": "method",
   "plain": "Every figure has a unit and a value type. A count can be added across places. A rate, a median or an average cannot: for a larger area it is worked out again from its parts.",
-  "definition": "Each dictionary entry states the unit and who or what is counted. Each series the map loads has a type: count, dollar total, dollar level, rate, ratio or level. The type decides which rescalings the map offers (per 1,000 residents, per km², share, index, change, percentile) and how a group of municipios gets its figure. A count or a dollar total is the sum of its municipios. A share whose numerator and base are both published is the sum of the numerators over the sum of the bases. For any other rate, ratio, median or level, the Region tab shows the range of the municipios, and the regional profile shows their average weighted by residents, marked as an estimate.",
+  "definition": "Each dictionary entry states the unit and who or what is counted. Each series the map loads has a type: count, dollar total, dollar level, rate, ratio or level. The type decides which rescalings the map offers (per 1,000 residents, per km², share, index, change, percentile) and how a group of municipios gets its figure. A count or a dollar total is the sum of its municipios. A share whose numerator and base are both published is the sum of the numerators over the sum of the bases. For any other rate, ratio, median or level, the Region tab shows the range of the municipios, and the regional profile shows their average weighted by residents, marked as an estimate. Each variable's unit points to the one list of units (dictionary_src/units.json): 35 units in English and Spanish, with SI units for measures and the cuerda (0.9712 of an acre), and 81 things a count can count. The table of this entry lists the units; an entry's page shows what it counts.",
   "unit": "Rule (no unit)",
   "value_type": "text",
   "geography": "Puerto Rico",
@@ -145,15 +145,15 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "The series catalogs give each series its unit, decimals and type (docs/adding-data.md, section 6). POOL in site/js/profile_region.js lists the shares that are pooled, and tests/profile_region.test.js checks that count ÷ base × 100 equals the published rate (docs/regions.md). Data check 9 (tests/data_checks.js) flags a figure named as a highest value, a median, an average or a rate that is typed as a count.",
+  "method": "The series catalogs give each series its unit, decimals and type (docs/adding-data.md, section 6). POOL in site/js/profile_region.js lists the shares that are pooled, and tests/profile_region.test.js checks that count ÷ base × 100 equals the published rate (docs/regions.md). Data check 9 (tests/data_checks.js) flags a figure named as a highest value, a median, an average or a rate that is typed as a count. dictionary.py stops when a variable's unit text points to nothing in the list; standard 5 of the standards check (tests/data_standards.js) requires a unit of the list for every series the map loads, and for a count what it counts.",
   "sources": [
    "fpr_twin"
   ],
   "source_detail": "PR Data Observatory: the series catalogs and the engine's value types (docs/engine.md, docs/adding-data.md); the pooling rules of docs/regions.md.",
   "how_to_read": "Add counts. For a rate over several municipios, add the numerators, add the denominators and divide. Do not average percentages and do not add medians.",
   "caveats": [
-   "Units are written as text, and the same unit can be worded in more than one way across entries.",
-   "For most count series, the word for what is counted is in the name of the series, not in its unit.",
+   "The unit text of an entry stays as written; the list says what it means, so one unit can still be worded in more than one way in the text.",
+   "Only variables point to the list: methods, layers and tables have no unit of their own.",
    "An average of medians weighted by residents is not the median of the group; it is shown as an estimate, with no margin of error."
   ],
   "see_also": [
@@ -178,7 +178,7 @@
   "group": "Data standards",
   "kind": "method",
   "plain": "Dollar figures are stored as each source reports them: dollars of the year they were earned or spent. To compare years, tick 'Inflation-adjusted', which restates them in the dollars of the latest year with one US price index.",
-  "definition": "Dollar series hold nominal dollars: the dollars of each data year, with no adjustment. Figures from an American Community Survey 5-year window are in the dollars of the window's last year, as the Census Bureau publishes them. The map's 'Inflation-adjusted' option is the one place where dollars are restated: value × (CPI of the latest year ÷ CPI of the data year), with the Bureau of Labor Statistics CPI-U, US city average. Public spending is never added across two fiscal-year bases, two stages (proposed, approved, spent) or two sources that report the same dollars.",
+  "definition": "Dollar series hold nominal dollars: the dollars of each data year, with no adjustment. Figures from an American Community Survey 5-year window are in the dollars of the window's last year, as the Census Bureau publishes them. The map's 'Inflation-adjusted' option is the one place where dollars are restated: value × (CPI of the latest year ÷ CPI of the data year), with the Bureau of Labor Statistics CPI-U, US city average. Public spending is never added across two fiscal-year bases, two stages (proposed, approved, spent) or two sources that report the same dollars. Each dollar entry names its kind of dollars from the list of units: dollars of each year as reported, dollars of the last year of a survey window, the CRIM's 1957 assessed values, or dollars of a year the source does not state.",
   "unit": "Rule (no unit)",
   "value_type": "text",
   "geography": "Puerto Rico",
@@ -186,7 +186,7 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "E.setDeflator (site/js/core/adapters.js) loads the CPI table of economy_series.json; the option appears on datasets whose type is a dollar total or a dollar level (measures.inflation_adjustment). spending.py holds the one schema of the public spending records (docs/spending.md).",
+  "method": "E.setDeflator (site/js/core/adapters.js) loads the CPI table of economy_series.json; the option appears on datasets whose type is a dollar total or a dollar level (measures.inflation_adjustment). spending.py holds the one schema of the public spending records (docs/spending.md). The kind of dollars is the field dollars of each dictionary entry (dictionary_src/units.json); standard 6 of the standards check requires it of every dollar series.",
   "sources": [
    "bls_cpi",
    "acs5",
@@ -196,7 +196,7 @@
   "how_to_read": "Read a dollar figure as dollars of its own year unless you ticked 'Inflation-adjusted'. To compare 2015 with 2025, tick the option first.",
   "caveats": [
    "The map's adjustment uses a price index for the United States, not one for Puerto Rico, so adjusted figures are an approximation.",
-   "No field says which dollars a series holds; the text of its entry does."
+   "FEMA's National Risk Index does not say which year's dollars its expected annual losses are in, so those 7 figures are marked as dollars of a year the source does not state."
   ],
   "see_also": [
    "measures.inflation_adjustment",

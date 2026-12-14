@@ -537,6 +537,69 @@ def in_domain(e, dom):
     return any(x == dom or x.startswith(dom + ".") for x in (e.get("domains") or [e.get("domain")]))
 
 
+# ── Units (dictionary_src/units.json; data standards plan, rules 5 and 6) ─────
+# Each variable's unit text points to the one list of units: unit (an id of the list), counts (what a count counts), per (the base of a rate or a
+# ratio) and dollars (the kind of dollars). The list says it once for each unit text ("labels") and, where the text alone does not say it, for an entry.
+UNITS = SRC / "units.json"
+UNIT_FIELDS = ("unit_id", "counts", "per", "dollars")
+
+
+def unit_of(e, U):
+    """{unit_id, counts, per, dollars} of a variable entry from the list of units, or None when its unit text points to nothing."""
+    r = (U.get("entries") or {}).get(e["id"]) or (U.get("labels") or {}).get(e.get("unit") or "")
+    return None if r is None else {("unit_id" if k == "unit" else k): v for k, v in r.items()}
+
+
+def check_units(merged, U):
+    """Every variable's unit text points to the list, and every pointer names a unit, a counted thing or a kind of dollars that the list holds."""
+    out, ids, counted, dollars = [], {u["id"] for u in U["units"]}, set(U["counted"]), set(U["dollars"])
+    for where, rows in (("labels", U.get("labels") or {}), ("entries", U.get("entries") or {})):
+        for k, r in rows.items():
+            if r.get("unit") not in ids:
+                out.append(("error", "units.json", f"{where}.{k}", f"unit '{r.get('unit')}' is not in the list"))
+            for f in ("counts", "per"):
+                if f in r and r[f] not in counted and r[f] not in ids:
+                    out.append(("error", "units.json", f"{where}.{k}", f"{f} '{r[f]}' is neither a counted thing nor a unit"))
+            if r.get("unit") in ("count", "per_100k", "ratio") and not r.get("counts"):
+                out.append(("error", "units.json", f"{where}.{k}", "a count, a rate or a ratio says what it counts (counts)"))
+            if (r.get("unit") == "usd") != ("dollars" in r) or ("dollars" in r and r["dollars"] not in dollars):
+                out.append(("error", "units.json", f"{where}.{k}", "dollars (a kind of dollars of the list) goes with the unit usd, and only with it"))
+        if where == "entries":
+            out += [("error", "units.json", f"entries.{k}", "no such entry") for k in rows if k not in merged]
+    used = {e.get("unit") or "" for e in merged.values() if e.get("kind") == "variable"}
+    out += [("warn", "units.json", f"labels.{k}", "no variable uses this unit text") for k in (U.get("labels") or {}) if k not in used]
+    for k, e in merged.items():
+        if e.get("kind") == "variable" and unit_of(e, U) is None:
+            out.append(("error", e.get("_file", "base"), k, f"unit '{e.get('unit') or ''}' points to nothing in dictionary_src/units.json: add it to labels (or the entry to entries)"))
+    return out
+
+
+def unit_names(x, U):
+    """The English names the dictionary page shows for what an entry counts and its kind of dollars: {counts_label, dollars_label}."""
+    names = {**{u["id"]: u["name"]["en"] for u in U["units"]}, **{k: v["en"] for k, v in U["counted"].items()}}
+    out = {}
+    if x.get("counts"):
+        out["counts_label"] = names[x["counts"]] + (" per " + names[x["per"]] if x.get("per") else "")
+    if x.get("dollars"):
+        out["dollars_label"] = U["dollars"][x["dollars"]]["en"]
+    return out
+
+
+def unit_labels_es(U, entries):
+    """{English: Spanish} of the names unit_names() wrote on the entries that are not held for review (counts, per and the kinds of dollars), for labels_es."""
+    names = {**{u["id"]: u["name"] for u in U["units"]}, **U["counted"]}
+    out = {}
+    for e in entries:
+        if e.get("hold_es"):
+            continue
+        if e.get("counts"):
+            a, b = names[e["counts"]], names.get(e.get("per") or "")
+            out[e["counts_label"]] = a["es"] + (" por " + b["es"] if b else "")
+        if e.get("dollars"):
+            out[e["dollars_label"]] = U["dollars"][e["dollars"]]["es"]
+    return out
+
+
 def merge(entries, base):
     merged = OrderedDict()
     for k, b in base.items():
@@ -599,6 +662,8 @@ def build(write=True):
     id_known = set(merged) | set(load_json(DATA / "dictionary.json").get("id_alias", {})) if (DATA / "dictionary.json").exists() else set(merged)
     problems += check_glossary(load_json(SRC / "glossary.json"), id_known)
     problems += check_glossary_ui(load_json(SRC / "glossary.json"))
+    U = load_json(UNITS)
+    problems += check_units(merged, U)
     domains_info = load_groups()
     used_groups = {(e["domain"], e["group"]) for e in merged.values()}
     for d, info in domains_info.items():
@@ -641,6 +706,11 @@ def build(write=True):
         x["sources"] = [resolve(s, sources, aliases) or s for s in x.get("sources", [])]
         x["sources"] = list(OrderedDict.fromkeys(x["sources"]))
         x["authored"] = not e.get("_autofilled")
+        if e.get("kind") == "variable" and (u := unit_of(e, U)):
+            x.update(u)
+            x.update(unit_names(x, U))
+        if k in ("methods.std_units", "methods.std_dollars"):   # the two entries of the standards show the list itself, as their table of codes
+            x["values"] = {u["id"]: u["name"]["en"] + (f" ({u['symbol']})" if u.get("symbol") else "") + ": " + u["definition"]["en"] for u in U["units"]} if k == "methods.std_units" else {d: v["en"] for d, v in U["dollars"].items()}
         out_entries.append(x)
     es, _ = spanish(merged, sources, domains_info)
     domain_info = add_spanish(out_entries, sources, domains_info, es)
@@ -654,7 +724,7 @@ def build(write=True):
         "built": date.today().isoformat(), "snapshot": meta.get("label"), "snapshot_built": (meta.get("generated_at") or "")[:10],
         "domains": order_ids, "domain_registry": {d["id"]: d for d in registry["domains"]}, "legacy_domain_names": registry.get("legacy_names", {}),
         "kinds": KINDS, "entries": out_entries, "sources": sources, "aliases": {**aliases, **{}}, "id_alias": id_alias,
-        "glossary": glossary, "domain_info": domain_info, "labels_es": es["labels"],
+        "glossary": glossary, "domain_info": domain_info, "labels_es": {**es["labels"], **unit_labels_es(U, out_entries)},
         "coverage": {"undocumented": miss, "unauthored": unauthored},
     }
     (DATA / "dictionary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -680,7 +750,7 @@ def build(write=True):
 PAGE_LIST = "dictionary_list.json"
 PAGE_TOP = ("built", "snapshot", "snapshot_built", "domains", "domain_registry", "legacy_domain_names", "id_alias", "glossary", "domain_info", "sources")
 LIST_KEYS = ("id", "name", "domain", "domains", "group", "kind", "unit", "coverage", "sources", "has_moe")
-DETAIL_KEYS = ("plain", "plain_es", "definition", "method", "how_to_read", "caveats", "values", "geography", "value_type", "added", "see_also", "source_detail")
+DETAIL_KEYS = ("plain", "plain_es", "definition", "method", "how_to_read", "caveats", "values", "geography", "value_type", "added", "see_also", "source_detail", "counts_label", "dollars_label")
 SEARCH_KEYS = ("plain_es", "definition", "method", "geography", "source_detail", "how_to_read")   # with plain and caveats: the text the page's search reads that is now in the detail files
 JS_SPACE = "\t\n\v\f\r                  　﻿"   # what \s matches in JavaScript
 _JS_SPACES = re.compile("[" + JS_SPACE + "]+")
