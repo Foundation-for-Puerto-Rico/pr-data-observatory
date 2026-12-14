@@ -76,8 +76,14 @@
 
   let D;
   const S = { rate: 'GRS', kwh: 800, p: null };
-  const periodName = (per) => per.from === per.to ? monthName(per.from)   // 'October to December 2026', 'October 2019 to June 2020'
-    : tr('{a} to {b}', { a: per.from.slice(0, 4) === per.to.slice(0, 4) ? monthOnly(per.from) : monthName(per.from), b: monthName(per.to) });
+  const periodName = (per) => {   // the months the period is in force ('October to December 2026', 'October 2019 to May 2020'): a later order can replace its last months
+    const [a, b] = per.in_force || [per.from, per.to];
+    return a === b ? monthName(a) : tr('{a} to {b}', { a: a.slice(0, 4) === b.slice(0, 4) ? monthOnly(a) : monthName(a), b: monthName(b) });
+  };
+  const orderUrl = (d) => (D.factors.orders.find(o => o.date === d) || {}).url;
+  const sourceCell = (per) => per.src === 'bureau'
+    ? per.checked.map(d => `<a href="${esc_(orderUrl(d))}" rel="noopener" target="_blank">${esc_(dayName(d))}</a>`).join(', ')
+    : esc_(tr('Compiled by FPR'));
   fetchJson('data/electricity_bill.json').then((d) => {
     D = d; S.p = D.factors.periods.length - 1;
     controls(); renderNow(); renderBill(); renderHistory(); renderAverage(); renderDrivers();
@@ -167,9 +173,10 @@
     $('#ebHistoryRead').textContent = tr('The bill of an 800 kWh home went from {a} in {ma} to {b} in {mb}; the lowest was {c}, in {mc}. Fuel and purchased power were between {f0} and {f1} of the bill; the base rate stayed the same from {ma} to June 2026.', {
       a: usd(tot[0]), ma: monthName(M[0]), b: usd(tot[k]), mb: monthName(M[k]), c: usd(tot[lo]), mc: monthName(M[lo]), f0: pct(Math.min(...fuelShare)), f1: pct(Math.max(...fuelShare)) });
     const P = D.factors.periods, keys = D.factors.keys;
-    $('#ebPeriods').innerHTML = `<table class="pm-table eb-ptable"><caption class="sr-only">${esc_(tr("The factors of each period, in cents per kWh, as the Energy Bureau's orders set them"))}</caption><thead><tr><th scope="col">${esc_(tr('Period'))}</th><th scope="col">${esc_(tr('Order'))}</th>${
+    $('#ebPeriods').innerHTML = `<table class="pm-table eb-ptable"><caption class="sr-only">${esc_(tr("The factors of each period, in cents per kWh, as the Energy Bureau's orders set them"))}</caption><thead><tr><th scope="col">${esc_(tr('Period'))}</th><th scope="col">${esc_(tr('Order'))}</th><th scope="col">${esc_(tr('Checked in the orders of'))}</th>${
       keys.map(k => `<th scope="col" class="num">${esc_(k.toUpperCase().replace('_', '-'))}</th>`).join('')}<th scope="col" class="num">${esc_(tr('800 kWh home bill'))}</th></tr></thead><tbody>${
-      P.map((per, p) => [per, p]).reverse().map(([per, p]) => `<tr><th scope="row">${esc_(periodName(per))}</th><td>${esc_(per.order)}</td>${per.f.map(v => `<td class="num">${fmt(v * 100, 3)}</td>`).join('')}<td class="num">${usd(total(billParts(D, 'GRS', 800, p)))}</td></tr>`).join('')}</tbody></table>`;
+      P.map((per, p) => [per, p]).reverse().map(([per, p]) => `<tr><th scope="row">${esc_(periodName(per))}</th><td>${esc_(per.order)}</td><td>${sourceCell(per)}</td>${per.f.map(v => `<td class="num">${fmt(v * 100, 3)}</td>`).join('')}<td class="num">${usd(total(billParts(D, 'GRS', 800, p)))}</td></tr>`).join('')}</tbody></table>
+      <p class="pm-src">${esc_(tr("{n} of {t} periods: every factor is printed in an Energy Bureau order that a script reads from energia.pr.gov. The other {f}, marked \"Compiled by FPR\", come from LUMA's table of factors, because the orders that set them cannot be read by a script.", { n: P.filter(x => x.src === 'bureau').length, t: P.length, f: P.filter(x => x.src !== 'bureau').length }))}</p>`;
   }
 
   function renderAverage() {

@@ -5371,8 +5371,12 @@
   "licence": "No license stated (public orders of the Energy Bureau)",
   "licence_class": "unstated",
   "licence_url": "https://energia.pr.gov/",
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Energy Bureau sets every factor in its orders; LUMA tabulates them in its table of factors, which bars scripts. The build checks each period against the orders a script can read: every period from May 2023 on but January to March 2024 (a scanned order) is confirmed there. The factors of the other periods (May 2019 to May 2023, and January to March 2024) are compiled by FPR from LUMA's table, because the orders that set them cannot be read by a script; the page marks them \"Compiled by FPR\"."
+  },
   "credit": "Source: Puerto Rico Energy Bureau, orders in case NEPR-MI-2020-0001",
-  "access": "PDF orders on the Energy Bureau's case page, one each quarter (and one a year for the annual riders), no key. LUMA tabulates every period's factors in its table of factors (Tabla de Factores), but LUMA's own website bars automated access (HANDOFF decision 104 (d)), so the factors are copied by hand into energy_src/electricity_factors.csv, each row with the date of its order.",
+  "access": "PDF orders on the Energy Bureau's case page, one each quarter (and one a year for the annual riders), no key. LUMA tabulates every period's factors in its table of factors (Tabla de Factores), but LUMA's own website bars automated access (HANDOFF decision 104 (d)), so the factors are copied by hand into energy_src/electricity_factors.csv, each row with the date of its order. The build downloads the 20 orders a script can find (energy_src/electricity_orders.csv: 2022-03-31, 2022-07-31 and every order from 2023-05-24 on) and checks every factor against their text; the periods whose orders no script can read are marked as compiled by FPR.",
   "cadence": "Quarterly: the Bureau sets each quarter's fuel and purchased power factors near the end of the quarter before; the other riders once a year, for July.",
   "used_for": "The factors of every bill on the page What we pay for electricity (electricity_bill.json: factors), from May 2019.",
   "terms_note": "Each order prints a reference bill (800 kWh for a home, 1,200 kWh for a small business); electricity_bill.py fails if its computation does not match those of October 2025 to December 2026 and the home bills of August to December 2023.",

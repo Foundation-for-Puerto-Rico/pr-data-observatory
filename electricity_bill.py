@@ -10,6 +10,11 @@ Sources, none needs a key:
       FOS (fuel subsidy, a credit for qualified residential customers only), CILTA (municipalities), SUBA-HH and SUBA-NHH (subsidies), EE (energy
       efficiency), and from September 2025 to June 2026 the pension and provisional-rate charges. LUMA's site bars scripts (decision 104 (d)), so a new
       quarter is added by hand from the Bureau's order (docs/electricity-bill.md).
+  energy_src/electricity_orders.csv (kept by hand): the Energy Bureau's orders that a script can find on energia.pr.gov (the date and the PDF's address).
+      The build downloads each one, reads its text with pdftotext (xpdf or Poppler) and checks every factor of every period against them: a period whose
+      factors are all printed in those orders has the source "bureau"; the others ("fpr") are FPR's compilation from LUMA's table, because the orders
+      that set them cannot be read by a script (the Bureau's case page lists none of them, and the order of 2023-12-21 is a scanned image with no text).
+      A period whose own order is readable must match it, or the build stops.
   energy_src/electricity_base_rates.csv (kept by hand): the customer charge and the energy charge of the residential (GRS) and small commercial (GSS)
       rates, from the 2019 tariff book and LUMA's FY2027 tariff book (case NEPR-AP-2023-0003).
   EIA, Electric Power Annual, tables 12.1 to 12.4 (US government data, public domain): Puerto Rico's customers, sales, revenue and average price by sector,
@@ -24,6 +29,8 @@ Output site/data/electricity_bill.json: months 'YYYY-MM', factors in dollars per
 import csv
 import datetime
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -42,6 +49,11 @@ FIRST_BRENT = "2015-01"
 FACTORS = ["fca", "ppca", "fos", "cilta", "suba_hh", "suba_nhh", "ee", "pension", "provisional"]
 BILLED = [k for k in FACTORS if k != "fos"]   # FOS is a credit for qualified subsidized residential customers only
 SECTORS = ["Residential", "Commercial", "Industrial"]
+QUARTERLY = ["fca", "ppca", "fos"]   # set each quarter: printed by the period's own order, by an order of the next two months that corrected the same months,
+                                      # or, for a correction that changed only some of them, by the quarter's order of up to 100 days before
+ANNUAL_DAYS = 400                     # the other riders are set about once a year (for July): printed by an order of the 400 days up to the period's own,
+                                      # or by one of the next two months that restates them
+TEXT_MIN = 2000                       # characters: an order with less text is a scanned image that a script cannot read
 # The Energy Bureau's reference bills, as its quarterly orders print them (case NEPR-MI-2020-0001): [period start, rate, kWh, dollars, order]
 REFERENCE = [
     # GSS Oct-Dec 2023 ($310.37 in the order of 2023-09-29) is left out: the computation gives $318.83, and the gap is 1,200 kWh x CILTA (0.007049), so the
@@ -123,10 +135,68 @@ def cached(name, url, refresh, check, magic):
     resp = ins.get(url)
     if resp is None or resp.content[:len(magic)] != magic:
         raise SystemExit(f"electricity_bill: {url} did not give the expected file")
-    CACHE.mkdir(parents=True, exist_ok=True)
+    p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(resp.content)
     log(f"  downloaded {name} ({len(resp.content) // 1024} KB)")
     return p
+
+
+def order_rows():
+    """The Energy Bureau's orders a script can find (energy_src/electricity_orders.csv), checked: a date and a PDF on energia.pr.gov."""
+    rows = list(csv.DictReader((SRC / "electricity_orders.csv").open(encoding="utf-8", newline="")))
+    for o in rows:
+        datetime.date.fromisoformat(o["orden"])
+        if not re.fullmatch(r"https://energia\.pr\.gov/wp-content/uploads/sites/7/\d{4}/\d{2}/[\w.-]+\.pdf", o["url"]):
+            raise SystemExit(f"electricity_bill: the order of {o['orden']} is not a PDF on energia.pr.gov: {o['url']}")
+    return rows
+
+
+def order_texts(orders, refresh, check):
+    """The text of each order (pdftotext -layout, kept in the cache beside its PDF); '' for an order that is a scanned image."""
+    out = {}
+    for o in orders:
+        pdf = cached(f"orders/{o['orden']}.pdf", o["url"], refresh, check, b"%PDF")
+        txt = pdf.with_suffix(".txt")
+        if not txt.exists() or txt.stat().st_mtime < pdf.stat().st_mtime:
+            try:
+                raw = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, check=True).stdout
+            except (OSError, subprocess.CalledProcessError) as e:
+                raise SystemExit(f"electricity_bill: pdftotext (xpdf or Poppler) is needed to read the Energy Bureau's orders: {e}")
+            txt.write_text(raw.decode("utf-8", "replace"), encoding="utf-8", newline="\n")
+        t = txt.read_text(encoding="utf-8")
+        out[o["orden"]] = t if len(t.strip()) >= TEXT_MIN else ""
+    return out
+
+
+def printed(text, v):
+    """True when the order's text prints the factor v (six decimals, as the orders print them, with or without the leading zero)."""
+    s = f"{v:.6f}"
+    return re.search(r"(?<![\d.])0?" + re.escape(s[1:]) + r"(?!\d)", text) is not None
+
+
+def provenance(rows, texts):
+    """For each period: (source, the orders that print its factors). 'bureau' when every factor it has is printed in a readable order of the right
+    dates; 'fpr' otherwise. A period whose own order is readable must have its quarterly factors printed there or in a correction, or the build stops."""
+    out = []
+    for r in rows:
+        day = datetime.date.fromisoformat(r["orden"])
+        seen, missing = set(), []
+        for k in FACTORS:
+            if not r[k]:
+                continue
+            if k in QUARTERLY:
+                near = [d for d, t in texts.items() if t and day - datetime.timedelta(days=100) <= datetime.date.fromisoformat(d) <= day + datetime.timedelta(days=62)]
+            else:
+                near = [d for d, t in texts.items() if t and day - datetime.timedelta(days=ANNUAL_DAYS) <= datetime.date.fromisoformat(d) <= day + datetime.timedelta(days=62)]
+            hit = sorted(d for d in near if printed(texts[d], r[k]))
+            if hit:
+                seen.add(hit[0] if k not in QUARTERLY else hit[-1])
+            else:
+                missing.append(k)
+        if texts.get(r["orden"]) and any(k in missing for k in QUARTERLY):
+            raise SystemExit(f"electricity_bill: {', '.join(k for k in missing if k in QUARTERLY)} of {r['periodo']!r} is not printed in the Energy Bureau's order of {r['orden']} nor in a correction")
+        out.append(("fpr" if missing else "bureau", sorted(seen) if not missing else []))
+    return out
 
 
 def num(v):
@@ -173,6 +243,8 @@ def brent(p):
 def build(refresh=False, check=False):
     rows = factor_rows()
     span, per = monthly(rows)
+    orders = order_rows()
+    prov = provenance(rows, order_texts(orders, refresh, check))
     base = base_rows()
     # the reference bills must come out of the tables
     for m, rate, kwh, want, order in REFERENCE:
@@ -194,7 +266,9 @@ def build(refresh=False, check=False):
         "source": "nepr_eia", "built": max(r["orden"] for r in rows),
         "factors": {"keys": FACTORS, "billed": BILLED,
                     "periods": [{"label": r["periodo"], "from": r["desde"], "to": r["hasta"], "order": r["orden"], "note": r["nota"],
-                                 "f": [round(r[k], 6) for k in FACTORS]} for r in rows],
+                                 "in_force": [span[i] for i in (min(j for j, q in enumerate(per) if q is r), max(j for j, q in enumerate(per) if q is r))],
+                                 "src": s, "checked": c, "f": [round(r[k], 6) for k in FACTORS]} for r, (s, c) in zip(rows, prov)],
+                    "orders": [{"date": o["orden"], "url": o["url"]} for o in orders],
                     "months": span, "period_of": [rows.index(r) for r in per]},
         "base": [{"rate": b["tarifa"], "from": b["desde"], "to": b["hasta"] or None, "customer": b["cargo_cliente"], "block1_kwh": b["bloque1_kwh"],
                   "energy1": b["energia_bloque1"], "energy2": b["energia_bloque2"], "source": b["fuente"]} for b in base],
@@ -210,7 +284,8 @@ def build(refresh=False, check=False):
     OUT.write_text(text, encoding="utf-8", newline="\n")
     r0 = per[-1]
     log(f"wrote {OUT.name}: factors {span[0]} to {span[-1]} ({len(rows)} periods), EIA {years[0]} to {years[-1]}, Brent to {oil_m[-1]}, "
-        f"800 kWh now ${bill(base_of(base, 'GRS', span[-1]), r0, 800):.2f}, {len(text) // 1024} KB")
+        f"800 kWh now ${bill(base_of(base, 'GRS', span[-1]), r0, 800):.2f}, {sum(s == 'bureau' for s, _ in prov)} of {len(rows)} periods checked against "
+        f"the Bureau's orders, {len(text) // 1024} KB")
     return 0
 
 

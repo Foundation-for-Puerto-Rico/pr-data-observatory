@@ -69,6 +69,30 @@ class Tables(unittest.TestCase):
         self.assertAlmostEqual(M.bill(b, f, 100), 8 + 100 * 0.08648, places=6)
 
 
+class Orders(unittest.TestCase):
+    def test_printed_reads_six_decimals_with_or_without_the_zero(self):
+        self.assertTrue(M.printed("FCA      0.102718   1 de agosto", 0.102718))
+        self.assertTrue(M.printed("factor de $.102718 por kWh", 0.102718))
+        self.assertFalse(M.printed("0.1027180", 0.102718))
+        self.assertFalse(M.printed("10.102718", 0.102718))
+
+    def test_a_typo_in_a_readable_period_stops_the_build(self):
+        row = {"periodo": "x", "orden": "2026-09-30", **{k: 0.0 for k in M.FACTORS}, "fca": 0.1, "ppca": 0.04}
+        with self.assertRaises(SystemExit):
+            M.provenance([row], {"2026-09-30": "FCA 0.100000 PPCA 0.040001" + " " * 3000})
+        ok = M.provenance([row], {"2026-09-30": "FCA 0.100000 PPCA 0.040000" + " " * 3000})
+        self.assertEqual(ok, [("bureau", ["2026-09-30"])])
+
+    def test_a_period_with_no_readable_order_is_fpr(self):
+        row = {"periodo": "x", "orden": "2020-03-27", **{k: 0.0 for k in M.FACTORS}, "fca": 0.1}
+        self.assertEqual(M.provenance([row], {"2020-03-27": ""}), [("fpr", [])])
+
+    def test_the_orders_are_bureau_pdfs(self):
+        rows = M.order_rows()
+        self.assertEqual(len({r["orden"] for r in rows}), len(rows))
+        self.assertTrue(all(r["url"].startswith("https://energia.pr.gov/wp-content/uploads/sites/7/") for r in rows))
+
+
 @unittest.skipUnless(OUT.exists(), "electricity_bill.json is not built")
 class Published(unittest.TestCase):
     def setUp(self):
@@ -86,6 +110,34 @@ class Published(unittest.TestCase):
             for k, v in x.items():
                 self.assertEqual(len(v), n, f"{s}.{k}")
         self.assertEqual(len(d["brent"]["months"]), len(d["brent"]["usd"]))
+
+    def test_every_period_says_where_its_factors_come_from(self):
+        """FPR's own compilation only where no order a script can read prints the factors (the project's rule for data compiled by FPR)."""
+        f = self.d["factors"]
+        urls = {o["date"]: o["url"] for o in f["orders"]}
+        listed = {r["orden"]: r["url"] for r in M.order_rows()}
+        self.assertEqual(urls, listed, "the published orders are those of energy_src/electricity_orders.csv")
+        for p in f["periods"]:
+            self.assertIn(p["src"], ("bureau", "fpr"), p["label"])
+            if p["src"] == "bureau":
+                self.assertTrue(p["checked"], p["label"])
+                self.assertTrue(set(p["checked"]) <= set(urls), p["label"])
+            else:
+                self.assertEqual(p["checked"], [], p["label"])
+        bureau = [p for p in f["periods"] if p["src"] == "bureau"]
+        self.assertGreaterEqual(len(bureau), 15, "every period from 2023-05 on but the scanned order of 2023-12-21 and the pension rows of 2025-07-31")
+        self.assertTrue(all(p["src"] == "bureau" for p in f["periods"] if p["order"] >= "2025-09-30"), "the newest orders are readable")
+
+    def test_in_force_months_do_not_overlap(self):
+        f = self.d["factors"]
+        seen = []
+        for i, p in enumerate(f["periods"]):
+            a, b = p["in_force"]
+            self.assertTrue(p["from"] <= a <= b <= p["to"], p["label"])
+            months = [m for m, j in zip(f["months"], f["period_of"]) if j == i]
+            self.assertEqual((months[0], months[-1]), (a, b), p["label"])
+            seen += months
+        self.assertEqual(sorted(seen), f["months"])
 
     def test_eia_averages_are_plausible(self):
         e = self.d["eia"]

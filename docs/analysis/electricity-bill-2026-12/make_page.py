@@ -55,6 +55,9 @@ JS = [   # the strings of site/js/electricity_bill_page.js
      "La factura de un hogar de 800 kWh pasó de {a} en {ma} a {b} en {mb}; la más baja fue {c}, en {mc}. El combustible y la compra de energía fueron entre el {f0} y el {f1} de la factura; la tarifa base no cambió desde {ma} hasta junio de 2026."),
     ("The factors of each period, in cents per kWh, as the Energy Bureau's orders set them", "Los factores de cada periodo, en centavos por kWh, según las órdenes del Negociado de Energía"),
     ("Period", "Período"), ("Order", "Orden"), ("800 kWh home bill", "Factura de hogar de 800 kWh"),
+    ("Checked in the orders of", "Verificado en las órdenes del"), ("Compiled by FPR", "Recopilado por FPR"),
+    ("{n} of {t} periods: every factor is printed in an Energy Bureau order that a script reads from energia.pr.gov. The other {f}, marked \"Compiled by FPR\", come from LUMA's table of factors, because the orders that set them cannot be read by a script.",
+     "{n} de {t} periodos: cada factor aparece en una orden del Negociado de Energía que un programa lee de energia.pr.gov. Los otros {f}, marcados \"Recopilado por FPR\", vienen de la tabla de factores de LUMA, porque las órdenes que los fijaron no las puede leer un programa."),
     ("The average home bill, dollars a month", "La factura promedio de un hogar, dólares al mes"),
     ("The average monthly bill of a home in Puerto Rico, {a} to {b}", "La factura mensual promedio de un hogar en Puerto Rico, de {a} a {b}"),
     ("Average price, cents per kWh: Puerto Rico and the United States", "Precio promedio, centavos por kWh: Puerto Rico y Estados Unidos"),
@@ -215,7 +218,7 @@ def build():
 
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>{t("Limits", "Límites")}</h2>
-    <div class="note"><b>{t("The newest quarter.", "El trimestre más reciente.")}</b> {t(f"The factors run to {last_en} (the Energy Bureau's order of {order_en}). The Bureau sets each quarter's factors near the end of the quarter before; they are added to this page by hand from its order.", f"Los factores llegan a {last_es} (la orden del Negociado de Energía del {order_es}). El Negociado fija los factores de cada trimestre cerca del final del trimestre anterior; se añaden a esta página a mano desde su orden.")}</div>
+    <div class="note"><b>{t("The newest quarter.", "El trimestre más reciente.")}</b> {t(f"The factors run to {last_en} (the Energy Bureau's order of {order_en}). The Bureau sets each quarter's factors near the end of the quarter before; they are copied from its order, and each one is checked against the order's text.", f"Los factores llegan a {last_es} (la orden del Negociado de Energía del {order_es}). El Negociado fija los factores de cada trimestre cerca del final del trimestre anterior; se copian de su orden, y cada uno se verifica con el texto de la orden.")}</div>
     <div class="note"><b>{t("Before May 2019.", "Antes de mayo de 2019.")}</b> {t(f"The table of factors starts in {first_en}, so the bills of section 1 and 2 start then. EIA's averages start in {y0} and run to {y1}.", f"La tabla de factores empieza en {first_es}, así que las facturas de las secciones 1 y 2 empiezan entonces. Los promedios de la EIA empiezan en {y0} y llegan a {y1}.")}</div>
     <div class="note"><b>{t("Averages hide differences.", "Los promedios esconden diferencias.")}</b> {t("EIA's averages mix homes that use little with homes that run air conditioning all day, and every season: summer bills are higher. They include every subsidy and credit.", "Los promedios de la EIA mezclan los hogares que usan poco con los que tienen aire acondicionado todo el día, y todas las temporadas: las facturas de verano son más altas. Incluyen todos los subsidios y créditos.")}</div>
     <div class="note"><b>{t("Rounding.", "Redondeo.")}</b> {t("The computed bill can differ by a cent from the one the Energy Bureau prints, because the factors are rounded to six decimals.", "La factura calculada puede diferir por un centavo de la que publica el Negociado de Energía, porque los factores se redondean a seis decimales.")}</div>
@@ -241,7 +244,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/electricity_bill_page.js?v=1"></script>
+<script src="js/electricity_bill_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
