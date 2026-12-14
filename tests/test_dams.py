@@ -106,5 +106,16 @@ class Build(unittest.TestCase):
             M.assemble(nid([row("PR00001")]))
 
 
+class MapWiring(unittest.TestCase):
+    def test_the_2d_checkbox_and_the_3d_view_draw_the_layer(self):
+        """The 2D map turns a facility layer on from its list of keys in app.js; without 'dams' there the checkbox drew nothing (fixed 2026-12-14)."""
+        site = M.ROOT / "site" / "js"
+        app = (site / "app.js").read_text(encoding="utf-8")
+        keys = app[app.index("['oz', 'habitat'"):app.index("].forEach(k => { $('#' + LAYER_KEYS[k]).onchange")]
+        self.assertIn("'dams'", keys)
+        self.assertIn("dams: 'lyDams'", app)
+        self.assertIn("dams: 'lyDams'", (site / "twin3d.js").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
