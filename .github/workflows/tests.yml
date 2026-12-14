@@ -42,6 +42,9 @@ jobs:
           # compares dictionary_src/datasets.json with the main branch (source_terms.py; docs/governance.md, rule 4.1)
           git fetch --no-tags --depth=1 origin main
           python source_terms.py --vintage FETCH_HEAD
+      - name: Files that need a second person's approval (named in the summary; docs/governance.md, rule 4.8)
+        if: github.event_name == 'pull_request'
+        run: python governance.py --protected FETCH_HEAD >> "$GITHUB_STEP_SUMMARY"
       - name: Spanish sources
         run: python i18n.py --check
       - name: Generated files are current (Spanish bundles, dictionary, catalog, registry and ledger)

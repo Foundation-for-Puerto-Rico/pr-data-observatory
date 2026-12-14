@@ -537,12 +537,24 @@ def validate_terms(src, today=None, reg=None, ref=None):
     return P + [("error", "terms_pages.json", i, msg) for i, msg in st.page_problems(src, reg, ref)]
 
 
+def validate_credentials(today=None, reg=None):
+    """The register of credentials (dictionary_src/credentials.json; docs/governance.md, rule 4.8): an error for every secret or key with no record
+    and every record that is not whole; a warning for each credential that runs out within 30 days or has run out. It warns and does not stop
+    the build, because a credential that runs out breaks only the refresh that uses it. The messages come from governance.py."""
+    import governance
+    from datetime import date
+    P = [("error", "credentials.json", i, msg) for i, msg in governance.credential_problems(reg)]
+    for rid, day, left in governance.credential_clock(today or date.today(), reg)["due"]:
+        P.append(("warning", "credentials.json", rid, (f"ran out on {day}" if left < 0 else f"runs out on {day}, in {left} days") + ": renew it and record the new day (its guide says how)"))
+    return P
+
+
 def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     reg = load_registry()
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src)
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials()
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 

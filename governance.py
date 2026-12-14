@@ -3,6 +3,8 @@
     python governance.py             print the state of the registers, as the page shows it
     python governance.py --json      the same as JSON
     python governance.py --licences  print what the register of licenses lacks, if anything, with the record of the sources that state no license
+    python governance.py --credentials   print the register of credentials: what each one is for and when it runs out (step 6)
+    python governance.py --protected BASE   list the files a pull request changes that need a second person's approval (rule 4.8)
 
 `summary()` counts what the two registers hold: the sources (dictionary_src/sources.json) by licence class and by the kind of check last made of
 their terms, and the published files (dictionary_src/datasets.json) by licence class, with their reviews by type and state. dictionary.py writes
@@ -19,6 +21,16 @@ open with conditions cannot be published without its record (docs/governance.md,
 by kind of publisher, with what each publisher states, the day its terms were last checked and the number of published files with its data.
 `unstated_problems()` says what that record lacks (the same register, key "unstated"), and contract.py fails on it too. A kind of publisher
 shows a position only when the register holds the one FPR adopted, with its day and the roles that signed it: this program writes none.
+
+`credentials()` reads the register of credentials (dictionary_src/credentials.json; docs/governance.md, rule 4.8): every key, token or account a
+workflow or a build uses, with the role that keeps it and the day it runs out, never its value. `credential_problems()` says what the register
+lacks, and contract.py fails on it: a secret a workflow names, or a key a script reads from the environment, that has no record. `credential_clock()`
+gives the ones that run out within 30 days or have run out: contract.py warns about them and the daily issue "Data freshness" lists them. A
+credential that runs out breaks only the refresh that uses it, so the clock warns and does not stop other changes.
+
+`PROTECTED` lists the files whose changes need a second person's approval under rule 4.8: the data contract, the source register, the license
+texts, the privacy rules, this policy and the register of credentials. `protected_changes()` finds them in a pull request; the Tests workflow
+names them in its summary. The approval itself is a rule of the repository's settings (docs/governance.md, section 7).
 """
 import json
 import re
@@ -42,6 +54,15 @@ UNSTATED = "unstated"                          # the licence class of a source w
 SIGNERS = ("data-owner", "legal-reviewer", "compliance-reviewer")
 LANGS = ("en", "es")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ROLES = ("data-owner", "data-steward", "compliance-reviewer", "legal-reviewer", "technical-custodian", "contributor", "independent-reviewer")   # docs/governance.md, section 3
+CREDENTIALS = SRC / "credentials.json"         # the register of credentials (rule 4.8): never a value
+WORKFLOWS = ROOT / ".github" / "workflows"
+CREDENTIAL_SOON = 30                           # days before a credential runs out when the contract starts to warn
+CREDENTIAL_FIELDS = ("id", "names", "service", "for", "workflows", "scripts", "owner_role", "expires", "expires_note", "guide", "recorded")
+SECRET_NAME = re.compile(r"secrets\.([A-Z][A-Z0-9_]*)")
+KEY_WORDS = ("TOKEN", "KEY", "SECRET", "HASH", "SAS", "PASSWORD", "USERNAME", "CLIENT_ID", "TENANT_ID")   # an environment variable with one of these in its name is a credential
+PROTECTED = ("contract.py", "dictionary_src/datasets.json", "dictionary_src/sources.json", "dictionary_src/licences.json", "dictionary_src/terms_pages.json",
+             "site/licenses/", "places_privacy.py", "check_refresh.py", "docs/places-privacy.md", "docs/governance.md", "dictionary_src/credentials.json", "governance.py")   # rule 4.8; a name ending in / is a folder
 
 
 def _ordered(counter, order):
@@ -336,7 +357,121 @@ def credit_problems(sources=None, datasets=None, reg=None):
     return out
 
 
+def credentials(path=None):
+    return _load(path or CREDENTIALS).get("credentials", [])
+
+
+def _workflow_secrets(folder=WORKFLOWS):
+    """{secret name: sorted workflow files that name it}."""
+    out = {}
+    for f in sorted(Path(folder).glob("*.yml")):
+        for name in set(SECRET_NAME.findall(f.read_text(encoding="utf-8"))):
+            out.setdefault(name, []).append(f.name)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def _script_keys(root=ROOT):
+    """{environment variable that names a credential: sorted scripts at the root that read it}."""
+    out = {}
+    pat = re.compile(r"""(?:environ(?:\.get)?\(\s*|environ\[\s*|_VAR\s*=\s*)["']([A-Z][A-Z0-9_]*)["']""")
+    for f in sorted(Path(root).glob("*.py")):
+        for name in set(pat.findall(f.read_text(encoding="utf-8"))):
+            if any(w in name for w in KEY_WORDS):
+                out.setdefault(name, []).append(f.name)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def credential_problems(reg=None, folder=WORKFLOWS, root=ROOT):
+    """What the register of credentials lacks: [(id, message)]. Every secret a workflow names and every credential a script reads from the
+    environment has a record that lists the same workflows and scripts; each record has every field, a role of section 3, a guide that exists and
+    dates as YYYY-MM-DD; no record holds a value."""
+    reg = credentials() if reg is None else reg
+    out, seen = [], {}
+    for r in reg:
+        rid = r.get("id") or "?"
+        missing = [k for k in CREDENTIAL_FIELDS if k not in r]
+        if missing:
+            out.append((rid, f"lacks {', '.join(missing)}"))
+            continue
+        extra = sorted(set(r) - set(CREDENTIAL_FIELDS))
+        if extra:
+            out.append((rid, f"has fields the register does not use ({', '.join(extra)}): a record never holds a value"))
+        if r["owner_role"] not in ROLES:
+            out.append((rid, f"owner_role must be one of {', '.join(ROLES)}: a role, never a person's name"))
+        if r["expires"] is not None and not DATE.match(str(r["expires"])):
+            out.append((rid, "expires must be YYYY-MM-DD, or null when it is not recorded"))
+        if not DATE.match(str(r["recorded"])):
+            out.append((rid, "recorded must be YYYY-MM-DD"))
+        if not str(r["expires_note"]).strip() or not str(r["for"]).strip():
+            out.append((rid, "needs what it is for and where its expiry comes from"))
+        if not (root / r["guide"]).exists():
+            out.append((rid, f"its guide {r['guide']} is not in the repository"))
+        for n in r["names"]:
+            if n in seen:
+                out.append((rid, f"{n} is also in the record {seen[n]}"))
+            seen[n] = rid
+    secrets, keys = _workflow_secrets(folder), _script_keys(root)
+    for n in sorted(set(secrets) | set(keys)):
+        if n not in seen:
+            out.append((n, "is a credential a workflow or a script uses, and the register of credentials has no record of it (rule 4.8)"))
+    for r in reg:
+        if any(k not in r for k in CREDENTIAL_FIELDS):
+            continue
+        wf = sorted({w for n in r["names"] for w in secrets.get(n, [])})
+        sc = sorted({x for n in r["names"] for x in keys.get(n, [])})
+        if wf != sorted(r["workflows"]):
+            out.append((r["id"], f"the workflows that use it are {', '.join(wf) or 'none'}, the record says {', '.join(r['workflows']) or 'none'}"))
+        if sc != sorted(r["scripts"]):
+            out.append((r["id"], f"the scripts that read it are {', '.join(sc) or 'none'}, the record says {', '.join(r['scripts']) or 'none'}"))
+        if not wf and not sc:
+            out.append((r["id"], "nothing uses it any more: remove the record and the secret"))
+    return out
+
+
+def credential_clock(today, reg=None, soon=CREDENTIAL_SOON):
+    """The credentials that run out within `soon` days or have run out, and those with no recorded day: {"due": [(id, expires, days left)], "unrecorded": [ids]}."""
+    from datetime import date
+    reg = credentials() if reg is None else reg
+    due, unrecorded = [], []
+    for r in reg:
+        if not r.get("expires"):
+            unrecorded.append(r.get("id"))
+            continue
+        left = (date.fromisoformat(r["expires"]) - today).days
+        if left <= soon:
+            due.append((r["id"], r["expires"], left))
+    return {"due": sorted(due, key=lambda x: x[2]), "unrecorded": unrecorded}
+
+
+def protected_changes(names):
+    """The changed files (paths relative to the root) that need a second person's approval under rule 4.8."""
+    return sorted(n for n in names if any(n == p or (p.endswith("/") and n.startswith(p)) for p in PROTECTED))
+
+
 def main(argv):
+    if "--credentials" in argv:
+        from datetime import date
+        bad, reg = credential_problems(), credentials()
+        for i, msg in bad:
+            print(f"  {i}: {msg}")
+        c = credential_clock(date.today(), reg, soon=10 ** 6)
+        for rid, day, left in c["due"]:
+            print(f"  {rid}: runs out {day} ({'run out ' + str(-left) + ' days ago' if left < 0 else str(left) + ' days left'})")
+        print(f"credentials: {len(reg)} records, {sum(len(r.get('names', [])) for r in reg)} names; {len(c['unrecorded'])} with no recorded expiry"
+              f" ({', '.join(c['unrecorded'])}); {len(bad)} problems")
+        return 1 if bad else 0
+    if "--protected" in argv:
+        import subprocess
+        base = argv[argv.index("--protected") + 1]
+        names = subprocess.run(["git", "diff", "--name-only", base, "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        hit = protected_changes(names)
+        if hit:
+            print("This change touches files that need a second person's approval (docs/governance.md, rule 4.8):")
+            for n in hit:
+                print(f"- `{n}`")
+        else:
+            print("This change touches no file that needs a second person's approval (docs/governance.md, rule 4.8).")
+        return 0
     if "--credits" in argv:
         bad = credit_problems()
         for i, msg in bad:
