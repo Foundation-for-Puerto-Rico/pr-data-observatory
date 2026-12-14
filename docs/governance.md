@@ -182,6 +182,21 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
   the privacy procedure.
 - The procedures, step by step: `docs/withdrawals.md`. The times are targets of this policy, which FPR confirms when it adopts it.
 
+### 4.10 Reviews and their rhythm
+
+- **Every open review has an owner and a target date.** In the data contract (`dictionary_src/datasets.json`) each open review states the
+  day it opened (`opened`), the role that owns it (`owner`: the compliance reviewer for federal grant content, the legal reviewer for a
+  license, the data steward for personal data, or the data owner) and its target date (`due`, 90 days after it opened unless the owner sets
+  another). The contract fails on an open review without them, and warns once the target date has passed. The Data management page shows
+  how long each review has been open, its owner and its target date.
+- **A quarterly governance review.** On the second day of each quarter, the Governance review workflow opens an issue with the agenda
+  (`python governance.py --agenda`): the open reviews by age, the sources that state no license, the monthly spot checks, the corrections,
+  withdrawals, new files, new sources and changes to this policy since the last quarter, the credentials that run out within 90 days and the
+  day of the yearly review. The data owner, the data steward and the reviewers hold it. Its decisions go to FPR's decision log, and the issue
+  is closed when it is held.
+- **The monthly spot check** is done by the independent reviewer (section 3), who did not build the figures checked. The record of each month
+  names the role, never the person (`dictionary_src/spot_checks/`).
+
 ## 5. Registers and checks
 
 | Register | File | What it holds |
@@ -211,7 +226,8 @@ nothing else changed: the contract warns 60 days before, and the daily issue "Da
 
 ## 6. Review of this policy
 
-- FPR reviews this policy at least once a year, and whenever a rule changes.
+- FPR reviews this policy at least once a year, and whenever a rule changes. The next yearly review is due by 11 December 2027
+  (`POLICY["review_by"]` in `governance.py`); the contract warns 60 days before.
 - Each version has a number and a date. The earlier versions stay in the repository's history.
 - A change to this policy enters like any other change, and the data owner approves it.
 
@@ -227,7 +243,7 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | For 61 of the 154 data sources the last check recorded that the link works, and no more. Those checks count until they run out (the first on 3 October 2027); the reading that replaces each one says what the terms state (rule 4.1). | 3 |
 | A program cannot compare 18 of the 84 terms pages: 7 servers refuse programs, 6 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
 | The references of the terms pages were taken on 12 December 2026, not on the day each source was last checked: a page that changed between the two days is not reported. | 3 |
-| 25 data sources state no license; 56 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
+| 27 data sources state no license; 57 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
 | Some of the twelve measured data standards are counted and not yet required: the field each one needs is not in every file (`docs/data-management.md`, section 14). | Decision 135 |
 | No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it (`docs/data-standards.md`, section 7). | Decision 135 |
 | The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government. Which address answers for the datasets is a decision of FPR. | FPR |
@@ -239,7 +255,8 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | The raw downloads are kept on the project lead's computer, not in a place FPR backs up. Where FPR keeps them, and for how long, is a decision of FPR: it needs a check that each source's terms allow keeping a copy. | FPR |
 | The times of rule 4.9 (one working day for an incident, ten for a request) are targets that FPR has not confirmed, and no private address for requests to remove something is named apart from the contact of the Terms & Conditions. | FPR |
 | The quarterly snapshot is a GitHub release with no persistent identifier (such as a DOI). Whether to register one is a decision of FPR. | FPR |
-| The open reviews have no owner and no target date, and there is no review calendar. | 8 |
+| The owners and target dates of the open reviews are the defaults of rule 4.10: FPR has not confirmed them, and has not named the people who hold each role. | FPR |
+| FPR has not named the independent reviewer of the monthly spot check. No month has been reviewed yet. | FPR |
 | The Terms & Conditions are a draft for legal review. | FPR |
 
 The counts are those of `python governance.py` and `python source_terms.py` on 2026-12-12.

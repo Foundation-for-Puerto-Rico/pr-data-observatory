@@ -1,25 +1,25 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164827779,
+ "total_bytes": 167054252,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.157,
+ "used_fraction": 0.159,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 243,
-  "bytes": 164827779,
-  "records": 9058321,
-  "fields": 2997,
-  "values": 13564289,
-  "items": 1291,
-  "vertices": 4530051,
-  "counted_files": 199,
-  "documenting_items": 962,
+  "files": 245,
+  "bytes": 167054252,
+  "records": 9059477,
+  "fields": 3046,
+  "values": 13630679,
+  "items": 1293,
+  "vertices": 4580565,
+  "counted_files": 201,
+  "documenting_items": 965,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-14"
  },
@@ -539,12 +539,12 @@
   },
   {
    "date": "2026-12-14",
-   "files": 243,
-   "bytes": 164827779,
-   "records": 9058321,
-   "fields": 2997,
-   "values": 13564289,
-   "items": 1291
+   "files": 245,
+   "bytes": 167054252,
+   "records": 9059477,
+   "fields": 3046,
+   "values": 13630679,
+   "items": 1293
   }
  ],
  "domain_names": {
@@ -919,8 +919,8 @@
   {
    "file": "air_travel.json",
    "title": "Air travel to and from Puerto Rico by airport and month, 1990 to 2026: passengers arriving and leaving, seats, flights, freight and mail (BTS T-100)",
-   "bytes": 82865,
-   "gzip_bytes": 30074,
+   "bytes": 83057,
+   "gzip_bytes": 30121,
    "loaded_by": [
     {
      "route": "airtravel",
@@ -939,13 +939,13 @@
    "built": "2026-12-04",
    "kind": "data",
    "records": 12,
-   "fields": 5,
-   "values": 60,
+   "fields": 6,
+   "values": 72,
    "vertices": null,
    "first_published": "2026-12-04",
-   "last_updated": "2026-12-04",
-   "versions": 1,
-   "documented_by": 0,
+   "last_updated": "2026-12-14",
+   "versions": 2,
+   "documented_by": 1,
    "review": {
     "status": "none",
     "flags": []
@@ -1016,7 +1016,10 @@
       "summary": {
        "en": "Single audit findings and the findings that repeat; Compliance review of federal grant content open.",
        "es": "Hallazgos de auditorías únicas y hallazgos que se repiten; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-18",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-16"
      }
     ]
    }
@@ -1543,8 +1546,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35761,
-   "gzip_bytes": 10672,
+   "bytes": 36129,
+   "gzip_bytes": 10769,
    "loaded_by": [
     {
      "route": "map",
@@ -1579,7 +1582,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-14",
-   "versions": 452,
+   "versions": 457,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1603,8 +1606,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 34279,
-   "gzip_bytes": 8511,
+   "bytes": 34324,
+   "gzip_bytes": 8524,
    "loaded_by": [
     {
      "route": "profile",
@@ -1626,8 +1629,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-11",
-   "versions": 43,
+   "last_updated": "2026-12-14",
+   "versions": 44,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1667,8 +1670,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 324845,
-   "gzip_bytes": 55309,
+   "bytes": 325305,
+   "gzip_bytes": 55416,
    "loaded_by": [
     {
      "route": "data",
@@ -1684,15 +1687,15 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1291,
+   "items": 1293,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-11",
-   "versions": 133,
+   "last_updated": "2026-12-14",
+   "versions": 135,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2019,8 +2022,8 @@
   {
    "file": "comunidades.geojson",
    "title": "Comunidades Especiales (Junta de Planificación, 2006 delimitation)",
-   "bytes": 652934,
-   "gzip_bytes": 152224,
+   "bytes": 664342,
+   "gzip_bytes": 153641,
    "loaded_by": [],
    "title_es": "Comunidades Especiales (Junta de Planificación, delimitación de 2006)",
    "domains": [
@@ -2035,13 +2038,13 @@
    "time": "static",
    "kind": "data",
    "records": 713,
-   "fields": 10,
-   "values": 6955,
+   "fields": 11,
+   "values": 7668,
    "vertices": 22107,
    "first_published": "2026-10-06",
-   "last_updated": "2026-10-06",
-   "versions": 2,
-   "documented_by": 5,
+   "last_updated": "2026-12-14",
+   "versions": 3,
+   "documented_by": 6,
    "review": {
     "status": "unstated",
     "flags": [
@@ -2245,8 +2248,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 77362,
-   "gzip_bytes": 19886,
+   "bytes": 78649,
+   "gzip_bytes": 20190,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2263,7 +2266,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 4,
+   "versions": 6,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2535,8 +2538,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 15111,
-   "gzip_bytes": 4890,
+   "bytes": 14290,
+   "gzip_bytes": 4640,
    "loaded_by": [
     {
      "route": "governance",
@@ -2562,7 +2565,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 8,
+   "versions": 11,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2662,8 +2665,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6472934,
-   "gzip_bytes": 1394148,
+   "bytes": 6496157,
+   "gzip_bytes": 1401694,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2674,7 +2677,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-14",
-   "items": 1291,
+   "items": 1293,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2682,7 +2685,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 328,
+   "versions": 331,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3040,8 +3043,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 307267,
-   "gzip_bytes": 57236,
+   "bytes": 311149,
+   "gzip_bytes": 58449,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -3051,15 +3054,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 85,
+   "items": 87,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 21,
+   "last_updated": "2026-12-14",
+   "versions": 22,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3069,8 +3072,8 @@
   {
    "file": "dictionary_detail_housing_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Housing domain, read when one is opened",
-   "bytes": 30301,
-   "gzip_bytes": 8144,
+   "bytes": 31088,
+   "gzip_bytes": 8438,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Vivienda, que se lee al abrir una",
    "domains": [
@@ -3080,15 +3083,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 71,
+   "items": 73,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-10",
-   "versions": 10,
+   "last_updated": "2026-12-14",
+   "versions": 11,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3272,8 +3275,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 757434,
-   "gzip_bytes": 226891,
+   "bytes": 757827,
+   "gzip_bytes": 227025,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3291,7 +3294,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 149,
+   "versions": 151,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3330,8 +3333,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2187215,
-   "gzip_bytes": 493132,
+   "bytes": 2201937,
+   "gzip_bytes": 497603,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3347,7 +3350,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-14",
-   "items": 1291,
+   "items": 1293,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3355,7 +3358,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 246,
+   "versions": 249,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3365,8 +3368,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 466892,
-   "gzip_bytes": 130892,
+   "bytes": 470451,
+   "gzip_bytes": 132012,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3388,8 +3391,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-13",
-   "versions": 117,
+   "last_updated": "2026-12-14",
+   "versions": 119,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3399,8 +3402,8 @@
   {
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
-   "bytes": 1459,
-   "gzip_bytes": 576,
+   "bytes": 1486,
+   "gzip_bytes": 583,
    "loaded_by": [
     {
      "route": "governance",
@@ -3423,7 +3426,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 178,
+   "versions": 181,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3433,8 +3436,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1460714,
-   "gzip_bytes": 385598,
+   "bytes": 1462324,
+   "gzip_bytes": 386230,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3457,7 +3460,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-14",
-   "versions": 87,
+   "versions": 90,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3511,8 +3514,8 @@
   {
    "file": "earthquakes.geojson",
    "title": "Earthquakes of magnitude 2.5 or more around Puerto Rico since 2000 (USGS ComCat, map layer)",
-   "bytes": 4441805,
-   "gzip_bytes": 508639,
+   "bytes": 4718174,
+   "gzip_bytes": 519574,
    "loaded_by": [],
    "title_es": "Sismos de magnitud 2.5 o más alrededor de Puerto Rico desde 2000 (USGS ComCat, capa del mapa)",
    "domains": [
@@ -3524,13 +3527,13 @@
    "time": "period",
    "kind": "data",
    "records": 24962,
-   "fields": 7,
-   "values": 148647,
+   "fields": 8,
+   "values": 165884,
    "vertices": 24962,
    "first_published": "2026-12-04",
-   "last_updated": "2026-12-13",
-   "versions": 2,
-   "documented_by": 1,
+   "last_updated": "2026-12-14",
+   "versions": 3,
+   "documented_by": 2,
    "review": {
     "status": "none",
     "flags": []
@@ -3627,28 +3630,40 @@
       "summary": {
        "en": "Finance and Compliance review of federal grant content",
        "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
-      }
+      },
+      "opened": "2026-10-06",
+      "owner": "compliance-reviewer",
+      "due": "2027-01-04"
      },
      {
       "type": "licence",
       "summary": {
        "en": "confirmation from the CRIM that its certified tax rates may be republished",
        "es": "confirmación del CRIM de que sus tipos contributivos certificados se pueden volver a publicar"
-      }
+      },
+      "opened": "2026-12-10",
+      "owner": "legal-reviewer",
+      "due": "2027-03-10"
      },
      {
       "type": "licence",
       "summary": {
        "en": "license review of the ASES enrollment counts (no reuse terms stated)",
        "es": "revisión de licencia de los conteos de beneficiarios de ASES (no se indican términos de reutilización)"
-      }
+      },
+      "opened": "2026-12-10",
+      "owner": "legal-reviewer",
+      "due": "2027-03-10"
      },
      {
       "type": "licence",
       "summary": {
        "en": "license review of the CRECE results by municipio (no reuse terms stated)",
        "es": "revisión de licencia de los resultados de CRECE por municipio (no se indican términos de reutilización)"
-      }
+      },
+      "opened": "2026-12-10",
+      "owner": "legal-reviewer",
+      "due": "2027-03-10"
      }
     ]
    },
@@ -3705,10 +3720,59 @@
    }
   },
   {
+   "file": "electricity_bill.json",
+   "title": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
+   "bytes": 19605,
+   "gzip_bytes": 4454,
+   "loaded_by": [
+    {
+     "route": "electricitybill",
+     "when": "first"
+    }
+   ],
+   "title_es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo",
+   "domains": [
+    "infrastructure.energy",
+    "economy"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "island",
+   "time": "period",
+   "built": "2026-09-30",
+   "kind": "data",
+   "records": 217,
+   "fields": 28,
+   "values": 987,
+   "vertices": null,
+   "first_published": "2026-12-14",
+   "last_updated": "2026-12-14",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "unstated",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "nepr_factors",
+      "en": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)",
+      "es": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)"
+     },
+     {
+      "id": "nepr_rate_review",
+      "en": "Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books",
+      "es": "Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books"
+     }
+    ]
+   }
+  },
+  {
    "file": "energy.json",
    "title": "Energy in Puerto Rico (Knowledge Area data)",
-   "bytes": 40631,
-   "gzip_bytes": 15832,
+   "bytes": 40679,
+   "gzip_bytes": 15850,
    "loaded_by": [
     {
      "route": "energy",
@@ -3732,8 +3796,8 @@
    "values": 3196,
    "vertices": null,
    "first_published": "2026-11-14",
-   "last_updated": "2026-12-04",
-   "versions": 4,
+   "last_updated": "2026-12-14",
+   "versions": 5,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -4334,7 +4398,10 @@
       "summary": {
        "en": "Finance and Compliance review of the tax credit housing counts (HUD's LIHTC database)",
        "es": "revisión de Finanzas y Cumplimiento de los conteos de vivienda con crédito contributivo"
-      }
+      },
+      "opened": "2026-10-17",
+      "owner": "compliance-reviewer",
+      "due": "2027-01-15"
      }
     ],
     "cleared": "2026-10-17",
@@ -4381,7 +4448,10 @@
       "summary": {
        "en": "Counts of federal civil cases filed in Puerto Rico by year; review open.",
        "es": "Conteos de casos civiles federales presentados en Puerto Rico por año; revisión abierta."
-      }
+      },
+      "opened": "2026-12-11",
+      "owner": "compliance-reviewer",
+      "due": "2027-03-11"
      }
     ]
    }
@@ -4922,7 +4992,10 @@
       "summary": {
        "en": "GII 2020 ranks (CC BY-NC-ND) and three proprietary 2021 values",
        "es": "posiciones del GII 2020 (CC BY-NC-ND) y tres valores propietarios de 2021"
-      }
+      },
+      "opened": "2026-10-23",
+      "owner": "legal-reviewer",
+      "due": "2027-01-21"
      }
     ]
    }
@@ -4930,8 +5003,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 231102,
-   "gzip_bytes": 79086,
+   "bytes": 234492,
+   "gzip_bytes": 80192,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4947,8 +5020,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 118,
+   "last_updated": "2026-12-14",
+   "versions": 120,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4958,8 +5031,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 250190,
-   "gzip_bytes": 87672,
+   "bytes": 253769,
+   "gzip_bytes": 88881,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -4975,8 +5048,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 118,
+   "last_updated": "2026-12-14",
+   "versions": 120,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4986,8 +5059,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 31770,
-   "gzip_bytes": 9968,
+   "bytes": 31976,
+   "gzip_bytes": 10038,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -5003,8 +5076,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 114,
+   "last_updated": "2026-12-14",
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5014,8 +5087,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 32803,
-   "gzip_bytes": 11473,
+   "bytes": 33022,
+   "gzip_bytes": 11555,
    "loaded_by": [
     {
      "route": "map",
@@ -5126,6 +5199,10 @@
      "when": "later"
     },
     {
+     "route": "electricitybill",
+     "when": "later"
+    },
+    {
      "route": "airtravel",
      "when": "later"
     },
@@ -5200,8 +5277,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 114,
+   "last_updated": "2026-12-14",
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5377,7 +5454,10 @@
       "summary": {
        "en": "written confirmation of HRSA's terms (its listings of the files differ)",
        "es": "confirmación escrita de los términos de HRSA (sus listados de los archivos difieren)"
-      }
+      },
+      "opened": "2026-10-12",
+      "owner": "legal-reviewer",
+      "due": "2027-01-10"
      }
     ]
    },
@@ -5637,13 +5717,13 @@
    "first_published": "2026-11-20",
    "last_updated": "2026-12-12",
    "versions": 7,
-   "documented_by": 1,
+   "documented_by": 2,
    "review": {
     "status": "none",
     "flags": []
    },
    "map": {
-    "l": "hexgrid"
+    "l": "hexgrid,homes"
    }
   },
   {
@@ -5694,8 +5774,8 @@
   {
    "file": "housing.json",
    "title": "State of Housing study tables as published (FPR 2023)",
-   "bytes": 2048,
-   "gzip_bytes": 951,
+   "bytes": 2144,
+   "gzip_bytes": 974,
    "loaded_by": [
     {
      "route": "housing",
@@ -5712,13 +5792,13 @@
    "time": "point",
    "kind": "data",
    "records": 7,
-   "fields": 15,
-   "values": 66,
+   "fields": 16,
+   "values": 72,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-23",
-   "versions": 3,
-   "documented_by": 5,
+   "last_updated": "2026-12-14",
+   "versions": 4,
+   "documented_by": 6,
    "review": {
     "status": "open",
     "flags": [
@@ -5738,7 +5818,10 @@
       "summary": {
        "en": "Finance and Compliance review of federal grant content",
        "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
-      }
+      },
+      "opened": "2026-10-06",
+      "owner": "compliance-reviewer",
+      "due": "2027-01-04"
      }
     ]
    }
@@ -5798,7 +5881,10 @@
       "summary": {
        "en": "Finance and Compliance review of federal grant content",
        "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
-      }
+      },
+      "opened": "2026-10-06",
+      "owner": "compliance-reviewer",
+      "due": "2027-01-04"
      }
     ]
    },
@@ -5916,7 +6002,10 @@
       "summary": {
        "en": "DTRH's site asks for authorization for this use; the Cleveland Fed's figures are share-alike (CC BY-SA 4.0)",
        "es": "el sitio del DTRH pide autorización para este uso; las cifras del Banco de Cleveland son de compartir igual (CC BY-SA 4.0)"
-      }
+      },
+      "opened": "2026-12-12",
+      "owner": "legal-reviewer",
+      "due": "2027-03-12"
      }
     ]
    }
@@ -6187,8 +6276,8 @@
   {
    "file": "landslides_maria.json",
    "title": "Hurricane María landslides by barrio: landslides per km², slope, rain, soil and a log model's expected value, 901 barrios (USGS, USDA NRCS)",
-   "bytes": 179521,
-   "gzip_bytes": 47627,
+   "bytes": 179652,
+   "gzip_bytes": 47681,
    "loaded_by": [
     {
      "route": "landslides",
@@ -6210,9 +6299,9 @@
    "values": 10724,
    "vertices": null,
    "first_published": "2026-12-04",
-   "last_updated": "2026-12-04",
-   "versions": 1,
-   "documented_by": 0,
+   "last_updated": "2026-12-14",
+   "versions": 2,
+   "documented_by": 1,
    "review": {
     "status": "none",
     "flags": []
@@ -6221,8 +6310,8 @@
   {
    "file": "landuse.geojson",
    "title": "Land use plan (Junta de Planificación, 2015)",
-   "bytes": 17741073,
-   "gzip_bytes": 3506275,
+   "bytes": 17757009,
+   "gzip_bytes": 3508789,
    "loaded_by": [],
    "title_es": "Plan de uso de terrenos (Junta de Planificación, 2015)",
    "domains": [
@@ -6234,13 +6323,13 @@
    "time": "static",
    "kind": "data",
    "records": 996,
-   "fields": 5,
-   "values": 4980,
+   "fields": 6,
+   "values": 5976,
    "vertices": 912111,
    "first_published": "2026-10-01",
-   "last_updated": "2026-10-01",
-   "versions": 2,
-   "documented_by": 5,
+   "last_updated": "2026-12-14",
+   "versions": 3,
+   "documented_by": 6,
    "review": {
     "status": "unstated",
     "flags": [
@@ -6258,8 +6347,8 @@
   {
    "file": "landuse_summary.json",
    "title": "Land in each class of the land use plan, by municipality (km²)",
-   "bytes": 16404,
-   "gzip_bytes": 4707,
+   "bytes": 17039,
+   "gzip_bytes": 4917,
    "loaded_by": [],
    "title_es": "Terreno en cada clase del plan de uso de terrenos, por municipio (km²)",
    "domains": [
@@ -6275,8 +6364,8 @@
    "values": 960,
    "vertices": null,
    "first_published": "2026-10-16",
-   "last_updated": "2026-10-16",
-   "versions": 1,
+   "last_updated": "2026-12-14",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -6381,8 +6470,8 @@
   {
    "file": "licences.json",
    "title": "Licenses and reuse of the sources with conditions",
-   "bytes": 49468,
-   "gzip_bytes": 14166,
+   "bytes": 50634,
+   "gzip_bytes": 14442,
    "loaded_by": [
     {
      "route": "governance",
@@ -6403,8 +6492,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-12",
-   "versions": 2,
+   "last_updated": "2026-12-14",
+   "versions": 3,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6445,7 +6534,10 @@
       "summary": {
        "en": "Finance and Compliance review of a federal tax credit program's projects (HUD's LIHTC database)",
        "es": "revisión de Finanzas y Cumplimiento de los proyectos de un programa federal de crédito contributivo"
-      }
+      },
+      "opened": "2026-10-31",
+      "owner": "compliance-reviewer",
+      "due": "2027-01-29"
      }
     ]
    },
@@ -6556,8 +6648,8 @@
   {
    "file": "municipalities.json",
    "title": "Municipality statistics (tourism, exposure, transit, housing indicators)",
-   "bytes": 165414,
-   "gzip_bytes": 22927,
+   "bytes": 166662,
+   "gzip_bytes": 23179,
    "loaded_by": [
     {
      "route": "map",
@@ -6597,13 +6689,13 @@
    "time": "snapshot",
    "kind": "data",
    "records": 78,
-   "fields": 95,
-   "values": 7340,
+   "fields": 96,
+   "values": 7418,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-11",
-   "versions": 18,
-   "documented_by": 94,
+   "last_updated": "2026-12-14",
+   "versions": 19,
+   "documented_by": 95,
    "review": {
     "status": "unstated",
     "flags": [
@@ -7107,8 +7199,8 @@
   {
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
-   "bytes": 96560,
-   "gzip_bytes": 18267,
+   "bytes": 98488,
+   "gzip_bytes": 18653,
    "loaded_by": [
     {
      "route": "map",
@@ -7126,13 +7218,13 @@
    "built": "2026-12-14",
    "kind": "data",
    "records": 484,
-   "fields": 36,
-   "values": 3386,
+   "fields": 38,
+   "values": 3500,
    "vertices": 362,
    "first_published": "2026-10-02",
-   "last_updated": "2026-12-02",
-   "versions": 10,
-   "documented_by": 1,
+   "last_updated": "2026-12-14",
+   "versions": 11,
+   "documented_by": 2,
    "review": {
     "status": "unstated",
     "flags": [
@@ -7305,8 +7397,8 @@
   {
    "file": "places.json",
    "title": "Tourism places (Overture Maps), classified",
-   "bytes": 16024317,
-   "gzip_bytes": 2271754,
+   "bytes": 16579005,
+   "gzip_bytes": 2283628,
    "loaded_by": [],
    "title_es": "Lugares turísticos (Overture Maps), clasificados",
    "domains": [
@@ -7321,13 +7413,13 @@
    "time": "snapshot",
    "kind": "data",
    "records": 34668,
-   "fields": 26,
-   "values": 611106,
+   "fields": 27,
+   "values": 645774,
    "vertices": 33463,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-11",
-   "versions": 12,
-   "documented_by": 26,
+   "last_updated": "2026-12-14",
+   "versions": 13,
+   "documented_by": 27,
    "review": {
     "status": "open",
     "flags": [
@@ -7357,7 +7449,10 @@
       "summary": {
        "en": "names of drawn places: some may name a person (Overture's free text)",
        "es": "nombres de los lugares dibujados: algunos pueden nombrar a una persona (texto libre de Overture)"
-      }
+      },
+      "opened": "2026-10-06",
+      "owner": "data-steward",
+      "due": "2027-01-04"
      }
     ]
    }
@@ -7794,7 +7889,10 @@
       "summary": {
        "en": "Finance and Compliance review of federal grant content",
        "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
-      }
+      },
+      "opened": "2026-11-01",
+      "owner": "compliance-reviewer",
+      "due": "2027-01-30"
      }
     ]
    }
@@ -7906,8 +8004,8 @@
   {
    "file": "reach15.json",
    "title": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
-   "bytes": 64858,
-   "gzip_bytes": 21361,
+   "bytes": 65029,
+   "gzip_bytes": 21429,
    "loaded_by": [
     {
      "route": "reach",
@@ -7928,9 +8026,9 @@
    "values": 9839,
    "vertices": 919,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-02",
-   "versions": 1,
-   "documented_by": 0,
+   "last_updated": "2026-12-14",
+   "versions": 2,
+   "documented_by": 1,
    "review": {
     "status": "unstated",
     "flags": [
@@ -8455,7 +8553,10 @@
       "summary": {
        "en": "Yearly CDBG by municipio; Compliance hold on CDBG content.",
        "es": "Subvenciones federales anuales de desarrollo comunitario por municipio; en revisión de Cumplimiento."
-      }
+      },
+      "opened": "2026-11-13",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-11"
      }
     ]
    }
@@ -8507,7 +8608,10 @@
       "summary": {
        "en": "Disaster recovery grant subawards by municipio; Compliance hold on CDBG-DR content.",
        "es": "Subadjudicaciones de subvenciones federales de recuperación por desastres por municipio; en revisión de Cumplimiento."
-      }
+      },
+      "opened": "2026-11-09",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-07"
      }
     ]
    }
@@ -8565,7 +8669,10 @@
       "summary": {
        "en": "Public money by legislative district for the My legislative district view; Compliance review of federal grant content open.",
        "es": "Dinero público por distrito legislativo para la vista Mi distrito legislativo; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-12-09",
+      "owner": "compliance-reviewer",
+      "due": "2027-03-09"
      }
     ],
     "cleared": "2026-12-09",
@@ -8621,7 +8728,10 @@
       "summary": {
        "en": "Federal awards by function; Compliance review of federal grant content open.",
        "es": "Fondos federales por función; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-05",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-03"
      }
     ]
    }
@@ -8664,7 +8774,10 @@
       "summary": {
        "en": "FEMA Public Assistance by stage and age; Compliance review of federal grant content open.",
        "es": "Asistencia Pública de FEMA por etapa y antigüedad; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-17",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-15"
      }
     ]
    }
@@ -8711,7 +8824,10 @@
       "summary": {
        "en": "Public money by municipio for the My municipio view; Compliance review of federal grant content open.",
        "es": "Dinero público por municipio para la vista Mi municipio; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-17",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-15"
      }
     ]
    }
@@ -8763,7 +8879,10 @@
       "summary": {
        "en": "Federal grants and contracts, obligated and paid out; Compliance review of federal grant content open.",
        "es": "Subvenciones y contratos federales, obligado y desembolsado; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-13",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-11"
      }
     ]
    }
@@ -8815,7 +8934,10 @@
       "summary": {
        "en": "Capital plan by municipio; Compliance review of its federal share open.",
        "es": "Plan de mejoras capitales por municipio; revisión de Cumplimiento de su parte federal abierta."
-      }
+      },
+      "opened": "2026-11-04",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-02"
      }
     ]
    }
@@ -8867,7 +8989,10 @@
       "summary": {
        "en": "Sector classification reviewed 2026-11-09; Compliance review of federal grant content open.",
        "es": "Clasificación por sector revisada el 2026-11-09; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-04",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-02"
      }
     ]
    }
@@ -8910,7 +9035,10 @@
       "summary": {
        "en": "SSI estimate for Puerto Rico split by municipio; Compliance review open.",
        "es": "Estimado del SSI para Puerto Rico repartido por municipio; revisión de Cumplimiento abierta."
-      }
+      },
+      "opened": "2026-12-09",
+      "owner": "compliance-reviewer",
+      "due": "2027-03-09"
      }
     ]
    }
@@ -9266,7 +9394,10 @@
       "summary": {
        "en": "Federal grant money taken back, by program; Compliance review of federal grant content open.",
        "es": "Dinero de subvenciones federales retirado, por programa; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-18",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-16"
      }
     ]
    }
@@ -9467,6 +9598,38 @@
    },
    "map": {
     "l": "townhalls"
+   }
+  },
+  {
+   "file": "tract_layers.geojson",
+   "title": "Persons per household and people living alone by census tract (Census ACS), map layer",
+   "bytes": 1211904,
+   "gzip_bytes": 263956,
+   "loaded_by": [],
+   "title_es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa",
+   "domains": [
+    "housing",
+    "population"
+   ],
+   "licence_class": "open",
+   "tier": "medium",
+   "geography": "polygon",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 939,
+   "fields": 9,
+   "values": 6957,
+   "vertices": 50514,
+   "first_published": "2026-12-14",
+   "last_updated": "2026-12-14",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "hhsize"
    }
   },
   {
@@ -9714,8 +9877,8 @@
   {
    "file": "transport.json",
    "title": "Transit stops, stations, taxi stands, EV charging",
-   "bytes": 1489739,
-   "gzip_bytes": 127768,
+   "bytes": 1561515,
+   "gzip_bytes": 129873,
    "loaded_by": [],
    "title_es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos",
    "domains": [
@@ -9727,13 +9890,13 @@
    "time": "snapshot",
    "kind": "data",
    "records": 4486,
-   "fields": 20,
-   "values": 54278,
+   "fields": 21,
+   "values": 58764,
    "vertices": 4486,
    "first_published": "2026-10-01",
-   "last_updated": "2026-11-24",
-   "versions": 9,
-   "documented_by": 20,
+   "last_updated": "2026-12-14",
+   "versions": 10,
+   "documented_by": 21,
    "review": {
     "status": "unstated",
     "flags": [
@@ -9958,7 +10121,10 @@
       "summary": {
        "en": "Federal grants that ended with a balance not paid out; Compliance review of federal grant content open.",
        "es": "Subvenciones federales que terminaron con un saldo sin desembolsar; revisión de Cumplimiento del contenido de subvenciones federales abierta."
-      }
+      },
+      "opened": "2026-11-18",
+      "owner": "compliance-reviewer",
+      "due": "2027-02-16"
      }
     ]
    }
@@ -10261,8 +10427,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 248128,
-   "gzip_bytes": 72372,
+   "bytes": 248188,
+   "gzip_bytes": 72397,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -10280,7 +10446,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 87,
+   "versions": 88,
    "documented_by": 3,
    "review": {
     "status": "none",
@@ -10322,8 +10488,8 @@
   {
    "file": "wcrp.geojson",
    "title": "WCRP communities (FPR resilience planning program), approximate points",
-   "bytes": 22009,
-   "gzip_bytes": 2835,
+   "bytes": 23225,
+   "gzip_bytes": 2988,
    "loaded_by": [
     {
      "route": "wcrp",
@@ -10342,13 +10508,13 @@
    "time": "snapshot",
    "kind": "data",
    "records": 76,
-   "fields": 7,
-   "values": 528,
+   "fields": 8,
+   "values": 604,
    "vertices": 76,
    "first_published": "2026-10-06",
-   "last_updated": "2026-11-23",
-   "versions": 3,
-   "documented_by": 4,
+   "last_updated": "2026-12-14",
+   "versions": 4,
+   "documented_by": 5,
    "review": {
     "status": "cleared",
     "flags": [
@@ -10363,8 +10529,8 @@
   {
    "file": "wcrp_poligonos.geojson",
    "title": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps",
-   "bytes": 398778,
-   "gzip_bytes": 105016,
+   "bytes": 399738,
+   "gzip_bytes": 105255,
    "loaded_by": [],
    "title_es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes",
    "domains": [
@@ -10378,13 +10544,13 @@
    "time": "snapshot",
    "kind": "data",
    "records": 60,
-   "fields": 7,
-   "values": 417,
+   "fields": 8,
+   "values": 477,
    "vertices": 16052,
    "first_published": "2026-12-11",
-   "last_updated": "2026-12-11",
-   "versions": 1,
-   "documented_by": 0,
+   "last_updated": "2026-12-14",
+   "versions": 2,
+   "documented_by": 1,
    "review": {
     "status": "open",
     "flags": [
@@ -10396,7 +10562,10 @@
       "summary": {
        "en": "Draft community outlines: the program team is checking each one against its plan's map before publication.",
        "es": "Contornos en borrador: el equipo del programa revisa cada uno contra el mapa de su plan antes de publicarlos."
-      }
+      },
+      "opened": "2026-12-11",
+      "owner": "compliance-reviewer",
+      "due": "2027-03-11"
      }
     ]
    }

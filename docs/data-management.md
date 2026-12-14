@@ -14,7 +14,7 @@ The rules these files follow are stated once, in `docs/governance.md` (the polic
 | `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
 | `site/data/registry.json` | What the page reads (one request, about 11 KB compressed): the file rows with their counts, dates, documenting items and review; `totals`, `history`, `domain_names`, `withheld`. The data dictionary and the chat read it too. |
 | `site/js/datamgmt.js`, `site/css/datamgmt.css` | The page. Its pure functions (`DM`: sorting, totals, CSV, axis ticks) are tested in Node (`tests/datamgmt.test.js`). |
-| `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary` for an open one and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
+| `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary`, the `opened` day, the `owner` role and the `due` day for an open one, and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
 
 ## 1. Definitions
 
@@ -137,7 +137,7 @@ From the file's record in `dictionary_src/datasets.json` (`registry.review_of`):
 
 | Status | Shown | When |
 |---|---|---|
-| `open` | Pendiente: *reason* / Open: *reason* (one line per open review) | a review is open; *reason* is the review's `summary` (`en`, `es`) |
+| `open` | Pendiente: *reason* / Open: *reason* (open for *n* days; owner: *role*; due *date*), one line per open review | a review is open; *reason* is the review's `summary` (`en`, `es`); the days count from its `opened` day, *role* is its `owner` and *date* its `due` day, which reads "was due" once it has passed (`docs/governance.md`, rule 4.10) |
 | `cleared` | Aprobada AAAA-MM-DD / Cleared YYYY-MM-DD | every review was cleared; the latest `date` |
 | `unstated` | Licencia sin declarar: *sources* / License not stated: *sources* | no review, and at least one source states no license: a file takes the most restrictive license class of its sources (`contract.py` enforces it), so the cell names the sources that set it (`review.licence_from`, from their `short` names in `sources.json`) |
 | `none` | No requiere / Not required | nothing to review |
@@ -499,7 +499,7 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 
 | # | Standard | Kind | What the check reads | 2026-12-11 |
 |---|---|---|---|---|
-| 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. | 128 of 143 files that name municipios |
+| 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. A file keyed by names counts as coded when each value carries the code. Since 2026-12-14 every file carries it (`place_codes.py`); the items left are reviewed: transit operators, LUMA's districts, and a land-use table keyed by the names whose codes sit in the list beside it. | 143 of 143 files that name municipios |
 | 2 | Boundaries have a year | required since 2026-12-13 | `geography.boundary_year` in the contract record of a file with Census areas, or of shapes joined to them (`joins_to`): 2020, the year of the crosswalk's areas. `contract.py` stops a record without it. | 130 of 130 records |
 | 3 | Each figure states its kind of period | required since 2026-12-12 | `Core.time.faults` on each series: its time type; the kind of year (calendar, Puerto Rico fiscal, federal fiscal, school) when a year names its periods; the date of a snapshot, in ISO 8601 (`docs/engine.md`, "Time"). | 380 of 658 series (658 of 658 on 2026-12-12) |
 | 4 | Dates are written one way | required | The top-level fields `built`, `generated`, `generated_at`, `snapshot_built`, `updated`, `as_of`, `asof`, `vintage`, `accessed`, `retrieved` and `release`: text in ISO 8601 (`YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a date and time; a month is 01 to 12, so a school year `2024-25` is not a date). The date a file refers to is in `as_of`: a file with `vintage` and no `as_of` breaks the standard (since 2026-12-13). | 233 of 238 files |
@@ -510,7 +510,7 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
 | 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
 | 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
-| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13) |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 90 of 173 on 2026-12-14) |
 
 Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
 settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
