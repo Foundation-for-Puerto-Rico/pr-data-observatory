@@ -1,0 +1,52 @@
+name: Snapshot
+
+# The quarterly snapshot of the published data (docs/governance.md, rule 4.9; docs/withdrawals.md, section 6): tags the published branch
+# data-YYYY-qN and attaches site/data as a ZIP file to a GitHub release of the same name, so a version of the data can be cited. It runs on
+# the first day of January, April, July and October, or by hand. It never replaces a snapshot that exists: a second run in the same quarter
+# stops. The name comes from snapshot.py, which tests/test_snapshot.py tests.
+on:
+  schedule:
+    - cron: "0 12 1 1,4,7,10 *"   # 08:00 in Puerto Rico on the first day of each quarter
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the tag and the release; nothing is pushed to a branch
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Name, notes and ZIP file
+        id: snap
+        run: |
+          python snapshot.py --write "$RUNNER_TEMP/snapshot"
+          echo "tag=$(cat "$RUNNER_TEMP/snapshot/tag")" >> "$GITHUB_OUTPUT"
+      - name: Stop when this quarter's snapshot exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.snap.outputs.tag }}" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "The snapshot ${{ steps.snap.outputs.tag }} exists: it is never replaced." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Tag and release
+        if: steps.exists.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="$RUNNER_TEMP/snapshot"
+          gh release create "${{ steps.snap.outputs.tag }}" "$D/$(cat "$D/zip")" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$(cat "$D/title")" --notes-file "$D/notes.md"
+          echo "Snapshot ${{ steps.snap.outputs.tag }} made from $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"

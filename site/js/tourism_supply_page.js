@@ -109,6 +109,7 @@
   const key = (c) => `<i class="${CAT_CLASS[c]}"></i>`;
   fetchJson('data/tourism_supply.json').then((d) => {
     D = d; fromLink(); filters(); mapLinks(); ring(); types(); read(); table(); regions(); stay(); signs(); levels(); typePresence(); shapeTable(); shapeRegions();
+    lib({ src: 'js/tourism_supply_change.js?v=1' }).then(() => root.TourismSupplyChange.start({ box: $('#tsChange'), tr, fmt, esc: esc_, cats: CATS, catName, catClass: CAT_CLASS }));   // 8 change over time
     lib({ src: 'js/tourism_supply_east.js?v=1' }).then(() => root.TourismSupplyEast.start({ D, box: $('#tsEast'), tr, fmt, esc: esc_, cats: CATS, catName, catClass: CAT_CLASS }));   // 7 the Eastern Region baseline
     fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); loadMap(g); mapControls(); map(); presenceControls(); presenceMap(); shapeControls(); shapeMap(); }, (e) => fail($('#tsMap'), e));
   }, (e) => fail($('#tsRing'), e));
