@@ -493,8 +493,8 @@ section "Data standards" (`#standards`), after the data checks.
 | `site/js/datastandards.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `standards` (`i18n_src/es/datastandards.json`); route `datamgmt` lists both under `deferred` and the file under `later`. |
 | `tests/data_standards.test.js` | Runs the check on the published data; tests each detection on small files, the matching of reasons, and the page's helpers. Part of `node --test tests/*.test.js`, so every pull request runs it. |
 
-**Two kinds of standard.** Six are **required** today (five on 2026-12-11; the kind of period since step 3 of the plan), because the observatory already has the standard: a file that breaks one fails its pull request
-until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Six are **counted**: they need a field that the contract or the
+**Two kinds of standard.** Eight are **required** today (five on 2026-12-11; the kind of period since step 3 of the plan; units and the kind of dollars since step 4), because the observatory already has the standard: a file that breaks one fails its pull request
+until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Four are **counted**: they need a field that the contract or the
 series do not have yet, so the check counts how many have it and stops nothing. A counted standard becomes required in the step of the plan that adds its field.
 
 | # | Standard | Kind | What the check reads | 2026-12-11 |
@@ -503,8 +503,8 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 2 | Boundaries have a year | counted | `geography.boundary_year` in the contract record of a file with Census areas. | 0 of 102 records |
 | 3 | Each figure states its kind of period | required since 2026-12-12 | `Core.time.faults` on each series: its time type; the kind of year (calendar, Puerto Rico fiscal, federal fiscal, school) when a year names its periods; the date of a snapshot, in ISO 8601 (`docs/engine.md`, "Time"). | 380 of 658 series (658 of 658 on 2026-12-12) |
 | 4 | Dates are written one way | required | The top-level fields `built`, `generated`, `generated_at`, `snapshot_built`, `updated`, `as_of`, `asof`, `vintage`, `accessed`, `retrieved` and `release`: text in ISO 8601 (`YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a date and time; a month is 01 to 12, so a school year `2024-25` is not a date). The date a file refers to is in `as_of`: a file with `vintage` and no `as_of` breaks the standard (since 2026-12-13). | 233 of 238 files |
-| 5 | A count says what it counts | counted | The unit of a count series. | 38 of 332 count series |
-| 6 | Dollar figures say which dollars | counted | The field `dollars` of a dollar series (dollars of each year, or of one base year). | 0 of 75 series |
+| 5 | A count says what it counts | required since 2026-12-13 | The dictionary entry of each series (its `dictId`) points to a unit of the one list, `dictionary_src/units.json` (`unit_id`); a count, a rate per 100,000 or a ratio also says what it counts (`counts`). `dictionary.py` stops when a variable's unit text points to nothing in the list. | 658 of 658 series |
+| 6 | Dollar figures say which dollars | required since 2026-12-13 | The field `dollars` of the dictionary entry of a dollar series: `nominal` (dollars of each year, as reported), `acs_window_end` (dollars of the last year of a survey window), `assessed_1957` (the CRIM's 1957 values) or `unstated` (the source does not say). | 75 of 75 series |
 | 7 | Each figure has a value type | required | `count`, `rate`, `total$`, `level$`, `ratio` or `level`. | 658 of 658 series |
 | 8 | Missing values are blank, not a code | required | No Census survey code (-222222222 to -999999999) anywhere, and no number made of nines (9999, 99999, 999999, 9999999, -999, -9999) that repeats ten times or more outside a geometry. | 190 of 192 files |
 | 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |

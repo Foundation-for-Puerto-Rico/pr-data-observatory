@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 to 4, with the map of the places)
+# Tourism supply (decision 131, steps 1 to 6, with the map of the places)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -70,6 +70,24 @@ Every count of places on the page opens the places behind it. A slice of the rin
 - **Loading.** `js/tourism_supply_list.js` loads with the map, after the figures (the route's `deferred` list). `js/download.js` and `credits.json` load on the first save. The marks on the page (`data-go`) and the Spanish of the window are part of the first load: the route's script budget went from 40 to 41 KB (40.7 used).
 
 The three tables that sort drew their arrow twice (once in the script, once in `css/public_money.css`); the script's arrow is gone.
+
+## The Eastern Region baseline (step 5)
+
+Section 7 is one table for the Eastern Region of FPR's Eastern Region Strategic Vision: the types of tourism places down the side, grouped under their four categories, the 15 municipios across, and the region as their sum; under them, the Tourism Company's endorsed lodging and its rooms. It carries VIEWPR's baseline matrix over to open data.
+
+- **The region** is the list `ersv` of `site/data/geo/regions.json` (`regions.py`, `docs/regions.md`), read after the page is ready. Its 15 municipios are today the same as those of the Tourism Company's region Porta del Mar; the script checks this and says it only when it holds.
+- **The figures** are counts the page already holds in `tourism_supply.json` (`type_counts`, the categories, `endorsed`, `rooms`). No new data file. They include the places that are counted and not drawn, so the table agrees with the rest of the page. A type with no place in the region has no row.
+- **From a number to its list.** A row opens the places of its type in the region; a cell opens those of its municipio (step 4). The two rows of endorsed lodging open nothing: they come from the Tourism Company's inventory, not from Overture.
+- **The saved file.** "Save this table (CSV)" saves the table through `saveFile`, with its sources. It holds counts only.
+- **Loading.** `js/tourism_supply_east.js` loads after the page has drawn its figures, apart from the map, so the table does not wait for the map's libraries. Its section and its Spanish are part of the first load: the route's script budget went from 41 to 42 KB (41.2 used).
+
+## The profile, the chat and the maps (step 6)
+
+- **The area profile** (`profile.html`) has a "Tourism supply" block under its title, drawn by `js/profile_tourism.js` from `tourism_supply.json` (the profile route's `later` files): the municipio's tourism places by category, per 1,000 residents beside Puerto Rico, the share with a website, and the Tourism Company's endorsed lodging and rooms. A tourism region and the Eastern Region get the sum of their municipios. A legislative district or a drawn area gets no block, because it does not follow municipio lines.
+- **Three links** under it: the Tourism supply page opened on the area, the 2D map and the 3D view with the tourism places on (`#<municipio>&l=places`, or `#l=places&rg=<region>`).
+- **The page opens on an area from its link**: `tourism-supply.html?m=<municipio code>` or `?r=<tourism region name>`; the Eastern Region goes to `#east`. Without one, or with a code the file does not know, the page opens on Puerto Rico as before.
+- **Links into the maps** under the map of section 1 follow the municipio or region chosen.
+- **The chat** ("Ask the observatory"): a question on tourism places or tourism supply (topic `tourism_supply` in `ask.js`), or any answer that shows the tourism places, offers a button to the page (`chat.js`). Tourism jobs and other topics do not.
 
 ## What is published
 

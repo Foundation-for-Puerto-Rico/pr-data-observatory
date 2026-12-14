@@ -137,17 +137,14 @@
     "es": "Un conteo dice qué cuenta"
    },
    "what": {
-    "en": "A count series names what it counts in its unit field: people, jobs, housing units.",
-    "es": "Una serie de conteo nombra lo que cuenta en su campo de unidad: personas, empleos, unidades de vivienda."
+    "en": "Every series points to a unit of the one list of units (dictionary_src/units.json), through its dictionary entry. A count names what it counts: people, jobs, housing units.",
+    "es": "Cada serie apunta a una unidad de la lista única de unidades (dictionary_src/units.json), por medio de su entrada del diccionario. Un conteo nombra lo que cuenta: personas, empleos, unidades de vivienda."
    },
    "unit": "series",
-   "checked": false,
-   "met": 38,
-   "of": 332,
-   "open": {
-    "en": "In the other count series the word is only in the name of the series. There is no single list of units yet, so the same unit can be written in more than one way.",
-    "es": "En las demás series de conteo la palabra está solo en el nombre de la serie. Todavía no existe una lista única de unidades, así que una misma unidad puede estar escrita de más de una manera."
-   }
+   "checked": true,
+   "met": 658,
+   "of": 658,
+   "exceptions": []
   },
   {
    "id": "dollars",
@@ -157,17 +154,14 @@
     "es": "Las cifras en dólares dicen qué dólares son"
    },
    "what": {
-    "en": "A dollar series has a field that says whether its figures are dollars of each year or adjusted for inflation.",
-    "es": "Una serie en dólares tiene un campo que indica si sus cifras son dólares de cada año o están ajustadas por inflación."
+    "en": "A dollar series says which dollars its figures are: dollars of each year as reported, dollars of the last year of a survey window, or another kind the list of units names.",
+    "es": "Una serie en dólares indica qué dólares son sus cifras: dólares de cada año según se informaron, dólares del último año de una ventana de encuesta, u otro tipo que nombra la lista de unidades."
    },
    "unit": "series",
-   "checked": false,
-   "met": 0,
+   "checked": true,
+   "met": 75,
    "of": 75,
-   "open": {
-    "en": "No series has the field yet. Dollar figures are stored as each source reports them; the map can adjust a series for inflation.",
-    "es": "Ninguna serie tiene el campo todavía. Las cifras en dólares se guardan como las informa cada fuente; el mapa puede ajustar una serie por inflación."
-   }
+   "exceptions": []
   },
   {
    "id": "value_type",

@@ -1385,6 +1385,8 @@ function chDecorate(out, st) {
   out.actions = out.actions || [];
   if (st.intent !== 'nodata' && !chMapless()) [...new Set(miss.flatMap(c => c.related || []))].forEach(id => out.actions.push({ label: chLayerName(id, st.lang), run: () => chLayersOn([id]) }));   // the nearest layers to what is missing, as buttons
   [...prox, ...miss, ...(st.pages || [])].filter(c => c.page && !out.actions.some(x => x.href === c.page.href)).forEach(c => out.actions.push({ href: c.page.href, label: c.page[es ? 'es' : 'en'] }));   // the page that holds the island's figures for what was asked (decision 114)
+  const TP = A && A.CONCEPT.tourism_supply && A.CONCEPT.tourism_supply.page;   // an answer that shows the tourism places: the Tourism supply page, as a button (decision 131, step 6)
+  if (TP && st.intent !== 'nodata' && (st.keys.includes('tourism_places') || (st.ctx || []).includes('lyPlaces')) && !out.actions.some(x => x.href === TP.href)) out.actions.push({ href: TP.href, label: TP[es ? 'es' : 'en'] });
   if (rel) out.actions.unshift({ label: es ? 'Ver la relación (dispersión)' : 'See the relation (scatter)', run: () => api.show({ layers: rel.map(k => ({ key: k, mode: 'fill', norm: chNormFor(k) })), context: st.ctx, bench: 'scatter' }), primary: true });
   const noMap = (st.sens || []).some(x => ['crisis', 'nearMe', 'nearMeTx'].includes(x.kind || x));   // a crisis or "near me": the reply and its lines, never a map
   if (shown && !noMap && st.view !== '3d' && !out.actions.some(x => /3D/.test(x.label))) out.actions.push({ href: '3d.html' + chSearch() + '#ask=' + encodeURIComponent(String(st.q).slice(0, 400)), label: A ? A.ON3D[es ? 'es' : 'en'] : '3D' });   // the same question on the 3D view (ask3d.js reads #ask=)

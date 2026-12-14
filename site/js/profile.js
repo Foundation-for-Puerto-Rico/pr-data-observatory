@@ -31,7 +31,9 @@ async function profRest() {
 }
 
 /** The page's place: a region (profile_region.js) or a municipio. */
-const draw = () => (P.reg ? ProfRegion.render(P.reg, regionCtx()) : render(P.area));
+const draw = () => { const r = P.reg ? ProfRegion.render(P.reg, regionCtx()) : render(P.area); tourism(); return r; };
+/** The tourism supply block under the title (js/profile_tourism.js; decision 131, step 6): a municipio, a tourism region or the Eastern Region. */
+const tourism = () => window.ProfTourism && ProfTourism.show($('#pTourism'), P.reg ? { reg: P.reg } : { id: geoidOf(P.area), name: E().geo.names[P.area] }, { T, Tn, fmt, esc, lang: I18N.lang === 'es' ? 'es' : 'en' });
 const dnameOf = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
 const regionCtx = () => ({ X: E(), prIdx: pr(), P, dname: dnameOf, spark, lang: I18N.lang === 'es' ? 'es' : 'en' });
 

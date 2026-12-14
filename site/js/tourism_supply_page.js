@@ -108,7 +108,8 @@
   const catName = (c) => tr(CAT_LABEL[c]);
   const key = (c) => `<i class="${CAT_CLASS[c]}"></i>`;
   fetchJson('data/tourism_supply.json').then((d) => {
-    D = d; filters(); ring(); types(); read(); table(); regions(); stay(); signs(); levels(); typePresence(); shapeTable(); shapeRegions();
+    D = d; fromLink(); filters(); mapLinks(); ring(); types(); read(); table(); regions(); stay(); signs(); levels(); typePresence(); shapeTable(); shapeRegions();
+    lib({ src: 'js/tourism_supply_east.js?v=1' }).then(() => root.TourismSupplyEast.start({ D, box: $('#tsEast'), tr, fmt, esc: esc_, cats: CATS, catName, catClass: CAT_CLASS }));   // 7 the Eastern Region baseline
     fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); loadMap(g); mapControls(); map(); presenceControls(); presenceMap(); shapeControls(); shapeMap(); }, (e) => fail($('#tsMap'), e));
   }, (e) => fail($('#tsRing'), e));
 
@@ -140,7 +141,25 @@
     const back = at && (doc.getElementById(at) || $(`#tsFilters [data-c="${at}"]`));
     if (back) back.focus();
   }
-  function apply() { filters(); ring(); types(); read(); if (MAP) MAP.update(S.f, S.view); }
+  function apply() { filters(); mapLinks(); ring(); types(); read(); if (MAP) MAP.update(S.f, S.view); }
+  /** A link can open the page on a municipio (?m=72113) or a tourism region (?r=Porta del Mar): the profile's tourism block does (decision 131, step 6).
+      Without one, or with a code the file does not know, the page opens on Puerto Rico as before. */
+  function fromLink() {
+    const q = new URLSearchParams(location.search), M = D.municipios, m = q.get('m') || '', r = q.get('r') || '', i = M.ids.indexOf(m);
+    if (i >= 0) { S.f.muni = m; S.f.region = M.region[i]; } else if (D.regions.names.includes(r)) S.f.region = r;
+  }
+  /** The links under the map into the 2D map and the 3D view, with the tourism places on, at the municipio or the region chosen (core/viewstate.js keys). */
+  let REGS = null;
+  function mapLinks() {
+    const box = $('#tsMapLinks'); if (!box) return;
+    const M = D.municipios, f = S.f, set = (at) => { $('#tsMap2d').href = `index.html#${at}`; $('#tsMap3d').href = `3d.html#${at}`; };
+    if (f.muni) return set(`${encodeURIComponent(M.names[M.ids.indexOf(f.muni)])}&l=places`);
+    set('l=places');
+    if (!f.region) return;
+    const want = f.region;
+    REGS = REGS || fetchJson('data/geo/regions.json').then(g => g.regions || [], () => []);
+    REGS.then((G) => { const g = G.find(x => x.kind === 'tourism' && (x.name.es === want || x.name.en === want)); if (g && S.f.region === want && !S.f.muni) set(`l=places&rg=${encodeURIComponent(g.id)}`); });
+  }
   function read() {
     const N = tallyCube(D, S.f), w = PINS ? N.places - pickPins(PINS, D.municipios.region, S.f).length : 0;
     $('#tsFRead').textContent = tr('Tourism places in {area}: {n}.', { area: area(), n: fmt(N.places) })
@@ -176,7 +195,7 @@
     { href: CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.min.css', integrity: 'sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI' },
     { src: CDN + 'leaflet/1.9.4/leaflet.min.js', integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO' },
     { src: CDN + 'leaflet.markercluster/1.5.3/leaflet.markercluster.min.js', integrity: 'sha384-SIh+qcEBNMda8tT+rx66aCBuWtVYMVzRABqhK4eeQh4pjDHoRdVx8nYU4LQ5eGzI' },
-    { src: 'js/tourism_supply_map.js?v=2' }, { src: 'js/tourism_supply_list.js?v=1' },
+    { src: 'js/tourism_supply_map.js?v=2' }, { src: 'js/tourism_supply_list.js?v=2' },
   ];
   const lib = (l) => new Promise((ok, no) => {
     const e = doc.createElement(l.href ? 'link' : 'script');

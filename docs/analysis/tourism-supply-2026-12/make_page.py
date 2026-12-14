@@ -61,7 +61,13 @@ JS = [   # the strings of site/js/tourism_supply_page.js
     ("To copy or share this list, give credit, pass on the license texts and say what changed.", "Para copiar o compartir esta lista, dé crédito, entregue los textos de las licencias e indique qué cambió."),
     ("How to reuse the list", "Cómo reutilizar la lista"), ("see the list of its places", "ver la lista de sus lugares"),
     ("Website", "Sitio web"), ("Telephone", "Teléfono"), ("Social account", "Redes sociales"),
-    ("yes", "sí"), ("no", "no"), ("Latitude", "Latitud"), ("Longitude", "Longitud"), ("Contributor of the listing", "Contribuyente del listado"), ("License of the row", "Licencia de la fila"),
+    ("yes", "sí"), ("no", "no"),
+    # the Eastern Region baseline (site/js/tourism_supply_east.js)
+    ("The Eastern Region has {n} tourism places in its {m} municipios: {p}% of the places of Puerto Rico, with {q}% of its residents. {hi} has the most ({hn}) and {lo} the fewest ({ln}). The Tourism Company endorses {e} lodgings there, with {r} rooms.",
+     "La Región Este tiene {n} lugares turísticos en sus {m} municipios: el {p} % de los lugares de Puerto Rico, con el {q} % de sus residentes. {hi} tiene la mayor cantidad ({hn}) y {lo} la menor ({ln}). La Compañía de Turismo endosa allí {e} hospederías, con {r} habitaciones."),
+    ("Its municipios are the same as those of the tourism region {g}.", "Sus municipios son los mismos que los de la región turística {g}."),
+    ("Tourism places by type in each municipio of the Eastern Region, with the endorsed lodging", "Lugares turísticos por tipo en cada municipio de la Región Este, con las hospederías endosadas"),
+    ("Save this table (CSV)", "Guardar esta tabla (CSV)"), ("Latitude", "Latitud"), ("Longitude", "Longitud"), ("Contributor of the listing", "Contribuyente del listado"), ("License of the row", "Licencia de la fila"),
     ("Credit", "Crédito"), ("Terms of reuse", "Términos de reutilización"),
     ("(unnamed)", "(sin nombre)"),
     ("Places © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>", "Lugares © <a href=\"https://overturemaps.org/\">Overture Maps Foundation</a>"),
@@ -157,7 +163,7 @@ def build():
                                   f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
     lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
     ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
-    I18N_V = 105   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 108   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -179,7 +185,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/tourism_supply.css?v=4">
+<link rel="stylesheet" href="css/tourism_supply.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
@@ -203,7 +209,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="tourismsupply"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#east">{t("Eastern Region", "Región Este")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -225,6 +231,7 @@ def build():
     <p class="pm-p" id="tsFRead" data-t="skip" aria-live="polite"></p>
     <div class="ts-listline" id="tsListLine" hidden><button type="button" class="pm-btn" id="tsListOpen">{t("See the list of these places", "Ver la lista de estos lugares")}</button>
       <p class="pm-p">{t("Or select a slice of the ring, a bar or a row of a table on this page: the list of its places opens, to search, sort and save.", "O seleccione una porción del anillo, una barra o una fila de una tabla de esta página: se abre la lista de sus lugares, para buscar, ordenar y guardar.")}</p></div>
+    <p class="pm-p ts-maplinks" id="tsMapLinks"><span>{t("See these places with the other layers of the observatory:", "Vea estos lugares con las otras capas del observatorio:")}</span> <a id="tsMap2d" href="index.html#l=places">{t("on the map", "en el mapa")}</a> · <a id="tsMap3d" href="3d.html#l=places">{t("in 3D", "en 3D")}</a></p>
     <p class="pm-p">{t(f"Each pin is a tourism place, in the color of its category. Every place belongs to one of four categories and one of {n_types} types. Choose a tourism region, a municipio, the categories or one type: the map, the ring and the bars follow the choice.", f"Cada marcador es un lugar turístico, con el color de su categoría. Cada lugar pertenece a una de cuatro categorías y a uno de {n_types} tipos. Elija una región turística, un municipio, las categorías o un tipo: el mapa, el anillo y las barras siguen la selección.")}</p>
     <p class="lede">{t(f"Overture Maps lists {num(P['places'])} tourism places in Puerto Rico, in all 78 municipios: {num(P['GASTRONOMY'])} places to eat and drink ({pct(P['GASTRONOMY'])}%), {num(P['ATTRACTIONS'])} attractions, {num(P['ACCOMMODATIONS'])} accommodations and {num(P['VISITOR_SERVICES'])} visitor services. {M['names'][top]} has the most ({num(M['places'][top])}) and {M['names'][low]} the fewest ({num(M['places'][low])}).", f"Overture Maps tiene {num(P['places'])} lugares turísticos en Puerto Rico, en los 78 municipios: {num(P['GASTRONOMY'])} lugares para comer y beber ({pct(P['GASTRONOMY'])} %), {num(P['ATTRACTIONS'])} atracciones, {num(P['ACCOMMODATIONS'])} alojamientos y {num(P['VISITOR_SERVICES'])} servicios para visitantes. {M['names'][top]} tiene el mayor número ({num(M['places'][top])}) y {M['names'][low]} el menor ({num(M['places'][low])}).")}</p>
     <div class="note caution"><b>{t("Listings, not a census of businesses.", "Listados, no un censo de negocios.")}</b> {t("A place is here because someone listed it in a map service that feeds Overture Maps. A business that nobody listed is missing, and a listing can outlive a business that closed. Municipios where fewer people use those services are undercounted.", "Un lugar aparece aquí porque alguien lo listó en un servicio de mapas que alimenta a Overture Maps. Un negocio que nadie listó no aparece, y un listado puede durar más que un negocio que cerró. Los municipios donde menos personas usan esos servicios quedan subcontados.")}</div>
@@ -289,6 +296,13 @@ def build():
     <p class="pm-small">{t("Places per 1,000 residents runs high where few people live and many visit, as in Culebra and Vieques: it compares supply with the resident population, not with visitors. The busiest barrio is measured on the places that have a barrio; a place on the shore outside every barrio outline has none.", "Los lugares por cada 1,000 residentes suben donde vive poca gente y visita mucha, como en Culebra y Vieques: comparan la oferta con la población residente, no con los visitantes. El barrio con más lugares se mide con los lugares que tienen barrio; un lugar en la costa fuera de todo límite de barrio no tiene ninguno.")}</p>
   </section>
 
+  <section class="block" id="east">
+    <h2><span class="ms-icon" aria-hidden="true">grid_view</span>{t("7 · The Eastern Region baseline", "7 · La línea base de la Región Este")}</h2>
+    <p class="pm-p">{t("The Eastern Region is the 15 municipios of Foundation for Puerto Rico's Eastern Region Strategic Vision. The table counts their tourism places by type, municipio by municipio, with the region as their sum. The last two rows are the Tourism Company's endorsed lodging and its rooms, which come from another source. Select a number to see the list of its places.", "La Región Este son los 15 municipios de la Visión Estratégica de la Región Este de Foundation for Puerto Rico. La tabla cuenta sus lugares turísticos por tipo, municipio por municipio, con la región como su suma. Las últimas dos filas son las hospederías endosadas por la Compañía de Turismo y sus habitaciones, que provienen de otra fuente. Seleccione un número para ver la lista de sus lugares.")}</p>
+    <div id="tsEast" data-t="skip"></div>
+    <p class="pm-p"><a href="profile.html?region=ersv">{t("Open the regional profile of the Eastern Region", "Abrir el perfil regional de la Región Este")}</a></p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The data.", "Los datos.")}</b> {t(f"Overture Maps publishes an open file of places that joins listings from Meta, Microsoft, Foursquare and others. The newest listing in the file used here is dated {asof_en}.", f"Overture Maps publica un archivo abierto de lugares que une listados de Meta, Microsoft, Foursquare y otros. El listado más reciente del archivo usado aquí tiene fecha del {asof_es}.")}</div>
@@ -314,7 +328,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=5"></script>
+<script src="js/tourism_supply_page.js?v=7"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
