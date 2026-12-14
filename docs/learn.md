@@ -235,7 +235,7 @@ The Learn page opens on the lesson list. A lesson opens alone. The address says 
 - **On the list:** each part says how many of its lessons are marked, and one button opens the first lesson without a mark ("Start with…", then "Continue with…").
 - **This changes decision 106 (f),** which said the lessons store nothing. Decision 137 (b) approved it. The page's "About these lessons" says what is kept.
 
-No points, streaks, ranks, accounts or tracking: decision 137 rules them out.
+No points, no count of days in a row, no ranks, accounts or tracking: decision 137 rules them out.
 
 ### Decided in the work, for the project lead's OK
 
