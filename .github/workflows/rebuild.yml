@@ -10,7 +10,7 @@ on:
       unit:
         description: "What to rebuild"
         type: choice
-        options: [medicare, infrastructure, environment, health, gateways, facilities, lihtc, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, broadband, spending, oz, critical_habitat, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy]
+        options: [medicare, infrastructure, environment, health, gateways, facilities, lihtc, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, broadband, spending, oz, critical_habitat, dams, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy]
       sources:
         description: "The sources with a new release, comma-separated (they decide whether a person must review)"
         type: string

@@ -730,6 +730,16 @@
    ],
    "where": "local",
    "why": "A new quarter's factors are copied by hand from the Energy Bureau's order into energy_src/electricity_factors.csv (LUMA's site bars scripts); a person checks the reference bill before publishing."
+  },
+  "dams": {
+   "how": "python dams.py --refresh",
+   "runs": [
+    "python dams.py --refresh"
+   ],
+   "files": [
+    "dams.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -2764,6 +2774,22 @@
    "unit": "electricity_bill",
    "review": "human",
    "note": "Rebuilt with the page: python electricity_bill.py --refresh."
+  },
+  {
+   "id": "usace_nid",
+   "name": "USACE National Inventory of Dams",
+   "probe": {
+    "kind": "head",
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+    "headers": [
+     "Content-Length"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "dams",
+   "review": "human",
+   "note": "The national CSV is about 70 MB: the check reads only its size. A person checks that a rebuild changed only Puerto Rico's dams as the NID shows them."
   }
  ],
  "static": [

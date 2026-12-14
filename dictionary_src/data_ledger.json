@@ -269,10 +269,10 @@
   "catalog.json": {
    "first_published": "2026-10-06",
    "last_updated": "2026-12-14",
-   "versions": 459,
+   "versions": 460,
    "kind": "documentation",
-   "hash": "j79c39103990090e6",
-   "bytes": 36183,
+   "hash": "j9584002800bd8da2",
+   "bytes": 36222,
    "records": null,
    "fields": null,
    "values": null,
@@ -282,10 +282,10 @@
   "catalog_domains.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-14",
-   "versions": 46,
+   "versions": 47,
    "kind": "documentation",
-   "hash": "j6017c07ea4af2c24",
-   "bytes": 34593,
+   "hash": "j76382183406abcda",
+   "bytes": 34607,
    "records": null,
    "fields": null,
    "values": null,
@@ -295,28 +295,28 @@
   "catalog_es.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 115,
+   "versions": 116,
    "kind": "documentation",
-   "hash": "j2f71064f8d317a4e",
-   "bytes": 172076,
+   "hash": "j3ca9ea89511c785a",
+   "bytes": 171959,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1162
+   "items": 1161
   },
   "catalog_index.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 137,
+   "versions": 138,
    "kind": "documentation",
-   "hash": "j600bd5da9403ab9d",
-   "bytes": 328448,
+   "hash": "jbfdf6259954d2bfd",
+   "bytes": 328742,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1304
+   "items": 1305
   },
   "catalog_views.json": {
    "first_published": "2026-11-05",
@@ -478,10 +478,10 @@
   "credits.json": {
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 7,
+   "versions": 8,
    "kind": "documentation",
-   "hash": "j6c6630a9d7bea9b9",
-   "bytes": 79165,
+   "hash": "j7d283c64ddb7169e",
+   "bytes": 79423,
    "records": null,
    "fields": null,
    "values": null,
@@ -548,6 +548,18 @@
    "values": 385,
    "vertices": null
   },
+  "dams.geojson": {
+   "first_published": "2026-12-14",
+   "last_updated": "2026-12-14",
+   "versions": 1,
+   "kind": "data",
+   "hash": "j89fc3c28a1cb0f75",
+   "bytes": 14163,
+   "records": 36,
+   "fields": 16,
+   "values": 576,
+   "vertices": 36
+  },
   "data_checks.json": {
    "first_published": "2026-12-05",
    "last_updated": "2026-12-14",
@@ -577,9 +589,9 @@
   "data_standards.json": {
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 14,
+   "versions": 15,
    "kind": "documentation",
-   "hash": "jee980577b331cde3",
+   "hash": "j4ba60de59480f8ce",
    "bytes": 18359,
    "records": null,
    "fields": null,
@@ -614,15 +626,15 @@
   "dictionary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 334,
+   "versions": 335,
    "kind": "documentation",
-   "hash": "j24f161b837eb2c5b",
-   "bytes": 6539911,
+   "hash": "ja6f4e21a974ec3c6",
+   "bytes": 6549007,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1304
+   "items": 1305
   },
   "dictionary_detail_communities.json": {
    "first_published": "2026-11-04",
@@ -705,15 +717,15 @@
   "dictionary_detail_environment.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 35,
+   "versions": 36,
    "kind": "documentation",
-   "hash": "j19c15da98b092dd2",
-   "bytes": 298072,
+   "hash": "j1d6e1f8507ac3c0a",
+   "bytes": 299980,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 115
+   "items": 116
   },
   "dictionary_detail_environment_es.json": {
    "first_published": "2026-10-21",
@@ -887,10 +899,10 @@
   "dictionary_detail_system.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 153,
+   "versions": 154,
    "kind": "documentation",
-   "hash": "j5cfbc86a2a25e785",
-   "bytes": 758779,
+   "hash": "j62e5160e340c542a",
+   "bytes": 758577,
    "records": null,
    "fields": null,
    "values": null,
@@ -913,15 +925,15 @@
   "dictionary_list.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 252,
+   "versions": 253,
    "kind": "documentation",
-   "hash": "jdab9a2a775db9828",
-   "bytes": 2217151,
+   "hash": "jaec0404714beee50",
+   "bytes": 2224758,
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
-   "items": 1304
+   "items": 1305
   },
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
@@ -939,9 +951,9 @@
   "dictionary_summary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 184,
+   "versions": 185,
    "kind": "documentation",
-   "hash": "jf7e833ccaf3d3d70",
+   "hash": "j3528a03a90992696",
    "bytes": 1503,
    "records": null,
    "fields": null,
@@ -952,10 +964,10 @@
   "dictionary_words.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-14",
-   "versions": 93,
+   "versions": 94,
    "kind": "documentation",
-   "hash": "j39f48c53f40d291d",
-   "bytes": 1473178,
+   "hash": "j47d167ffc068b346",
+   "bytes": 1473977,
    "records": null,
    "fields": null,
    "values": null,
@@ -1374,10 +1386,10 @@
   "glossary_defs_en.json": {
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 122,
+   "versions": 123,
    "kind": "documentation",
-   "hash": "j079b8483a08a7c55",
-   "bytes": 236497,
+   "hash": "j815bb266666f623e",
+   "bytes": 238791,
    "records": null,
    "fields": null,
    "values": null,
@@ -1387,10 +1399,10 @@
   "glossary_defs_es.json": {
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 122,
+   "versions": 123,
    "kind": "documentation",
-   "hash": "j287f868138c24882",
-   "bytes": 255989,
+   "hash": "jf64d4c20921b9ea6",
+   "bytes": 258533,
    "records": null,
    "fields": null,
    "values": null,
@@ -1400,10 +1412,10 @@
   "glossary_forms_en.json": {
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 116,
+   "versions": 117,
    "kind": "documentation",
-   "hash": "j84401770b4571501",
-   "bytes": 32084,
+   "hash": "j26b581aca180ee59",
+   "bytes": 32480,
    "records": null,
    "fields": null,
    "values": null,
@@ -1413,10 +1425,10 @@
   "glossary_forms_es.json": {
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 116,
+   "versions": 117,
    "kind": "documentation",
-   "hash": "je39bdc898c0b11d8",
-   "bytes": 33144,
+   "hash": "je5560c5eb475b6e6",
+   "bytes": 33537,
    "records": null,
    "fields": null,
    "values": null,
@@ -2940,10 +2952,10 @@
   "wanted.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 87,
+   "versions": 88,
    "kind": "documentation",
-   "hash": "jc781abc471322cdf",
-   "bytes": 234668,
+   "hash": "jc73ec5cf2bde6f02",
+   "bytes": 234882,
    "records": null,
    "fields": null,
    "values": null,
@@ -3552,12 +3564,12 @@
   },
   {
    "date": "2026-12-14",
-   "files": 249,
-   "bytes": 167789002,
-   "records": 11544243,
-   "fields": 3092,
-   "values": 16127825,
-   "items": 1304
+   "files": 250,
+   "bytes": 167828702,
+   "records": 11544279,
+   "fields": 3108,
+   "values": 16128401,
+   "items": 1305
   }
  ]
 }
