@@ -114,17 +114,17 @@ test('a trend keeps a missing year as a gap', () => {
 
 test('the CSV names ids, units, periods and whether each cell is a value or missing', () => {
   const ids = [ARECIBO, PONCE], rows = [CP.row(E, { key: 'vital_enrolled' }, 2022, ids.map(AT)), CP.row(E, { key: 'poverty_pct' }, 2022, ids.map(AT)), CP.row(E, { key: 'crece_math_pct' }, 2022, ids.map(AT))];
-  const lines = CP.csv(rows, ids, ['Arecibo', 'Ponce']).trim().split('\r\n');
-  assert.strictEqual(lines[0], 'municipality_id,municipality,indicator_id,indicator,rescaling,value,unit,period,period_type,status,note');
+  const lines = CP.table(rows, ids, ['Arecibo', 'Ponce']);
+  assert.strictEqual(lines[0].join(','), 'municipality_id,municipality,indicator_id,indicator,rescaling,value,unit,period,period_type,status,note');
   assert.strictEqual(lines.length, 1 + 6);
   const parse = (l) => { const out = []; let cur = '', q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === ',') { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
-  const cells = lines.slice(1).map(parse);
+  const cells = lines.slice(1).map(r => Array.from(r, x => String(x == null ? '' : x)));
   const a = cells.find(c => c[0] === ARECIBO && c[2] === 'vital_enrolled');
   assert.strictEqual(a[5], '', 'the missing value is an empty cell, not 0'); assert.strictEqual(a[9], 'missing'); assert.strictEqual(a[7], '2022');
   const p = cells.find(c => c[0] === PONCE && c[2] === 'vital_enrolled'); assert.ok(+p[5] > 50000); assert.strictEqual(p[9], 'value');
   assert.strictEqual(cells.find(c => c[2] === 'poverty_pct')[8], 'window');
   assert.strictEqual(cells.find(c => c[2] === 'crece_math_pct')[9], 'no data for the period');
-  assert.match(CP.csv([{ key: 'k', label: 'a "quoted", name', norm: 'value', unit: '', period: '2020', cells: [{ status: 'value', value: 1 }] }], ['72001'], ['Adjuntas']), /"a ""quoted"", name"/);
+  assert.strictEqual(CP.table([{ key: 'k', label: 'a "quoted", name', norm: 'value', unit: '', period: '2020', cells: [{ status: 'value', value: 1 }] }], ['72001'], ['Adjuntas'])[1][3], 'a "quoted", name', 'the table holds the text as it is: js/download.js quotes the cells');
 });
 
 test('the overview and the topics come from the datasets themselves', () => {
@@ -146,8 +146,63 @@ test('the page: one load for every municipality, the base map on use, maps remov
   assert.match(js, /history\.pushState/); assert.match(js, /addEventListener\('popstate'/);
   assert.match(js, /E\.breaks\(Lr, r\.year\)/, 'the classes are the engine\'s, cut from every municipio');
   assert.match(js, /scrollWheelZoom: false/, 'a map does not take the page\'s scroll');
+  assert.match(js, /dragging: !coarse\(\)/, 'nor a finger\'s: on a touch screen a map is not dragged');
   assert.match(html, /<table|id="cmpTable"/); assert.match(html, /role="status" aria-live="polite"/);
   assert.match(css, /prefers-reduced-motion/); assert.match(css, /@media \(max-width: 760px\)/);
   assert.doesNotMatch(css, /backdrop-filter/);
   for (const f of ['site/js/app.js', 'site/js/profile.js', 'site/index.html']) assert.match(read(f), /compare\.html|compareHref/, f + ' leads to the comparison');
+});
+
+test('the data panel is the main map\'s list of datasets, with the comparison\'s own controls', () => {
+  const P = core('panel'), order = D.sortGroups(E.list().map(v => v.group));
+  const frag = (html, re) => (html.match(re) || []).length;
+  // the main map's call, unchanged: Shade and Symbols for every dataset, one group open
+  const map = P.browse(E, '', order, 'Jobs and employers', (k, m) => k === 'poverty_pct' && m === 'fill');
+  assert.strictEqual(map.n, E.list().length);
+  assert.strictEqual(frag(map.html, /data-add="fill"/g), map.n); assert.strictEqual(frag(map.html, /data-add="symbol"/g), map.n); assert.strictEqual(frag(map.html, /data-add="fill" checked/g), 1);
+  assert.strictEqual(frag(map.html, /<details class="ec-grp"[^>]* open>/g), 1); assert.match(map.html, /data-group="Jobs and employers" open/);
+  // the comparison's call: only what has a value for each municipality, its own controls, the groups the person opened
+  const eligible = (v) => v.level !== 'barrio', n = E.list().filter(eligible).length;
+  const cmp = P.browse(E, '', order, null, () => false, { filter: eligible, actions: (v) => `<button data-act="map">${v.key}</button>`, extra: (v) => (v.key === 'population' ? '<div class="cmp-also"></div>' : ''), state: (v) => (v.key === 'population' ? 'sel onmap' : ''), open: new Set(order.slice(0, 2)) });
+  assert.strictEqual(cmp.n, n, 'every municipal dataset, from the engine\'s own list: none is listed by hand');
+  assert.strictEqual(frag(cmp.html, /data-act="map"/g), n); assert.strictEqual(frag(cmp.html, /data-add=/g), 0, 'the map\'s checkboxes are not offered where they would do nothing');
+  assert.strictEqual(frag(cmp.html, /<details class="ec-grp"[^>]* open>/g), 2); assert.strictEqual(frag(cmp.html, /class="cmp-also"/g), 1);
+  assert.match(cmp.html, /class="ec-ds sel onmap" data-key="population"/);
+  const found = P.browse(E, 'gross rent', order, null, () => false, { filter: eligible, open: new Set() });
+  assert.ok(found.n > 0 && found.n < 20 && /data-key="median_gross_rent"/.test(found.html) && !/<details class="ec-grp"[^>]*"\s*>/.test(found.html), 'a search opens the groups it finds');
+  assert.match(P.browse(E, 'zzzz', order, null, () => false, { empty: 'Nothing here.' }).html, /Nothing here\./);
+  // the page uses it, and holds no list of its own
+  const js = read('site/js/compare.js'), html = read('site/compare.html');
+  assert.match(js, /Core\.panel\.browse\(E, UI\.q, order, null, \(\) => false, \{ filter: eligible, actions: panelItem, extra: panelExtra, open: UI\.open/);
+  assert.match(html, /js\/core\/panel\.js\?v=\d+/); assert.doesNotMatch(html, /economy\.js|econ_shell\.js|js\/app\.js/, 'the map application is not loaded for its list');
+  assert.doesNotMatch(js, /cmpAddList|CMP\.pick/, 'the old second list of indicators is gone');
+  assert.match(read('site/js/economy.js'), /Core\.panel\.browse\(E, \$\('#ecFind'\)\.value, ecGroupsOrder\(\), 'Jobs and employers', ecOn\)/, 'the main map still draws its list with the same function');
+});
+
+test('one selection and one path: every control goes through choose() and commit()', () => {
+  const js = read('site/js/compare.js');
+  assert.match(js, /\$\('#cmpMapInd'\)\.onchange = \(e\) => e\.target\.value && choose\('show', fromToken\(e\.target\.value\), '#cmpMapInd'\)/, 'the "shaded by" menu');
+  assert.match(js, /c\.checked \? choose\('show', \{ key, norm: 'value' \}\) : choose\('remove', \(r\) => r\.key === key\)/, 'the panel\'s tick');
+  assert.match(js, /choose\('show', mine \|\| \{ key, norm: 'value' \}\)/, 'the panel\'s Maps button: the row that is there, never a second one');
+  assert.match(js, /choose\('show', \{ key: also\.dataset\.also, norm: also\.value \}\)/, 'another measure of a dataset is a row of its own');
+  assert.match(js, /choose\('remove', s\.rows\[i\]/, 'the table\'s remove'); assert.match(js, /choose\('show', s\.rows\[\+el\.dataset\.rowmap\]/, 'the table\'s "Show on maps"');
+  assert.strictEqual((js.match(/history\.pushState/g) || []).length, 1, 'one place writes a history entry: commit()');
+  assert.match(js, /find\.oninput = \(\) => \{ UI\.q = find\.value; box\.scrollTop = 0; renderPanel\(\); \};/, 'typing in the search draws the list again and nothing else: no commit, no history entry');
+  assert.match(js, /if \(!s\.rows\.length && !s\.given\) \{ s\.rows = defaults\(\); s\.topic = 'overview'; \}/, 'the overview is for a link that names no rows, not for a table the person emptied');
+  assert.match(js, /for \(let k = at \+ 1; k < rows\.length; k\+\+\) if \(ok\(k\)\) return rows\[k\];\s+for \(let k = at - 1; k >= 0; k--\) if \(ok\(k\)\) return rows\[k\];/, 'the row on the maps leaves: the next row takes them, else the nearest before');
+  assert.match(js, /const all = E\.geo\.ids\.slice\(0, E\.geo\.pr\)\.map\(\(_, i\) => i\), r = CP\.row\(E, s\.map, s\.year, all\)/, 'the classes are still cut from all 78 municipios');
+  assert.match(js, /const pos = CMP\.s\.m\.map\(\(_, k\) => k\), rows = rowsNow\(pos\)/, 'the CSV still takes every selected municipality, not only the two a phone shows');
+});
+
+test('the page scrolls as a document, and only this page was changed for it', () => {
+  const css = read('site/css/compare.css'), html = read('site/compare.html'), twin = read('site/css/twin.css');
+  assert.match(twin, /\nbody \{[^}]*overflow: hidden;/, 'the full-screen map keeps its rule');
+  assert.match(css, /body\.cmp-page \{ height: auto; min-height: 100%; overflow: visible; \}/, 'undone for the comparison alone');
+  assert.match(html, /<body class="[^"]*\bcmp-page\b/);
+  assert.ok(html.indexOf('css/twin.css') < html.indexOf('css/compare.css'), 'compare.css comes after twin.css, so its rule is the one that counts');
+  assert.doesNotMatch(read('site/js/compare.js'), /addEventListener\('(wheel|touchmove|scroll)'|preventDefault\(\)[^\n]*wheel/, 'no wheel or touch listener stands in for the layout');
+  assert.doesNotMatch(css, /\.cmp \{[^}]*overflow/, 'the comparison is not a scrolling box inside the page');
+  assert.match(css, /@media \(max-width: 900px\)[\s\S]*\.cmp-panel\.open/, 'the panel is a drawer on a narrow screen');
+  // scroll positions and zooms are measured in a browser: tests/browser/compare_panel.js
+  assert.match(read('tests/browser/compare_panel.js'), /scrollY/);
 });

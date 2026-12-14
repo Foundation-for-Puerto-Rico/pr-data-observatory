@@ -280,12 +280,12 @@
   "id": "cdla",
   "term": "CDLA",
   "expansion": "Community Data License Agreement",
-  "plain": "A family of licenses for sharing data. Much of Overture's places data is under the permissive 2.0 version, which allows reuse and sharing. Check the license text for its conditions.",
-  "plain_es": "Familia de licencias para compartir datos. Gran parte de los datos de lugares de Overture está bajo la versión permisiva 2.0, que permite reusar y redistribuir; las condiciones están en el texto de la licencia.",
+  "plain": "A family of licenses for sharing data. Much of Overture's places data is under the permissive 2.0 version: anyone may use, change and share the data, as long as the text of the license goes with the data they share. It sets no conditions on the results of an analysis.",
+  "plain_es": "Familia de licencias para compartir datos. Gran parte de los datos de lugares de Overture está bajo la versión permisiva 2.0: cualquiera puede usar, modificar y compartir los datos, siempre que el texto de la licencia acompañe a los datos que comparte. No pone condiciones a los resultados de un análisis.",
   "source": {
    "name": "Community Data License Agreement, Permissive 2.0",
    "url": "https://cdla.dev/permissive-2-0/",
-   "checked": "2026-10-19"
+   "checked": "2026-12-11"
   },
   "match": {
    "en": [
@@ -3929,6 +3929,72 @@
   ]
  },
  {
+  "id": "puerto-rico-fiscal-year",
+  "term": "Puerto Rico fiscal year",
+  "term_es": "Año fiscal de Puerto Rico",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The budget year of the Government of Puerto Rico: from July 1 of one calendar year to June 30 of the next. It is named for the year it ends: fiscal year 2025 is July 2024 to June 2025.",
+  "plain_es": "El año presupuestario del Gobierno de Puerto Rico: del 1 de julio de un año natural al 30 de junio del siguiente. Lleva el nombre del año en que termina: el año fiscal 2025 va de julio de 2024 a junio de 2025.",
+  "source": {
+   "name": "Oficina de Gerencia y Presupuesto, Manual del Proceso Presupuestario, Términos y definiciones",
+   "url": "https://gestion-presupuestaria.ogp.pr.gov/seccion.html?codigo=1.3.1",
+   "checked": "2026-12-12"
+  },
+  "match": {
+   "en": [
+    "Puerto Rico fiscal year",
+    "Puerto Rico fiscal years",
+    "Puerto Rico's fiscal year"
+   ],
+   "es": [
+    "año fiscal de Puerto Rico",
+    "años fiscales de Puerto Rico"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_periods"
+  ]
+ },
+ {
+  "id": "school-year",
+  "term": "School year",
+  "term_es": "Año escolar",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A year of classes, which starts in one calendar year and ends in the next. The observatory writes both years, for example 2024–25; the source of each dataset names it by one of the two.",
+  "plain_es": "Un año de clases, que comienza en un año natural y termina en el siguiente. El observatorio escribe los dos años, por ejemplo 2024–25; la fuente de cada conjunto de datos lo nombra por uno de los dos.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Periods: calendar years, fiscal years, windows and snapshots",
+   "url": "https://observatory.foundationpr.org/dictionary.html#methods.std_periods",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Períodos: años naturales, años fiscales, ventanas y cortes de datos",
+   "checked": "2026-12-12"
+  },
+  "match": {
+   "en": [
+    "school year",
+    "school years",
+    "academic year",
+    "academic years"
+   ],
+   "es": [
+    "año escolar",
+    "años escolares",
+    "año académico",
+    "años académicos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_periods"
+  ]
+ },
+ {
   "id": "obligation",
   "term": "Obligation",
   "term_es": "Obligación",
@@ -7267,6 +7333,63 @@
   "priority": 2,
   "see_also": [],
   "section": "sources"
+ },
+ {
+  "id": "data-governance",
+  "term": "Data governance",
+  "term_es": "Gobernanza de datos",
+  "expansion": "",
+  "plain": "The set of decision rights and processes by which an organization manages its data: who may decide what about the data, under which rules, and how it is checked that the rules are followed. In the observatory it has seven parts: a policy, roles, standards, procedures, registers, checks and a regular review.",
+  "plain_es": "Conjunto de derechos de decisión y procesos con los que una organización maneja sus datos: quién puede decidir qué sobre los datos, bajo qué reglas y cómo se verifica que las reglas se cumplan. En el observatorio tiene siete partes: una política, roles, estándares, procedimientos, registros, verificaciones y una revisión periódica.",
+  "source": {
+   "name": "NIST Computer Security Resource Center, Glossary: data governance (from CNSSI 4009-2022)",
+   "url": "https://csrc.nist.gov/glossary/term/data_governance",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "data governance"
+   ],
+   "es": [
+    "gobernanza de datos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "data.registry",
+   "data.compliance_review"
+  ]
+ },
+ {
+  "id": "data-steward",
+  "term": "Data steward",
+  "term_es": "Administrador de datos",
+  "expansion": "",
+  "plain": "The person or group that answers for a set of data through its life: keeps its definitions and quality rules, sees that legal and policy requirements are met, and resolves quality problems. In the observatory's draft policy, the data steward approves new sources and standards, keeps the registers and signs the corrections.",
+  "plain_es": "Persona o grupo que responde por un conjunto de datos a lo largo de su vida: mantiene sus definiciones y reglas de calidad, vela por que se cumplan los requisitos legales y de política, y resuelve los problemas de calidad. En el borrador de política del observatorio, el administrador de datos (data steward) aprueba las fuentes y los estándares nuevos, mantiene los registros y firma las correcciones.",
+  "source": {
+   "name": "NIST Computer Security Resource Center, Glossary: data steward (from CNSSI 4009-2022)",
+   "url": "https://csrc.nist.gov/glossary/term/data_steward",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "data steward",
+    "data stewards"
+   ],
+   "es": [
+    "administrador de datos",
+    "administradores de datos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "data.registry"
+  ]
  },
  {
   "id": "public-domain",
@@ -10732,6 +10855,37 @@
   "see_also": []
  },
  {
+  "id": "emissivity",
+  "term": "Emissivity",
+  "term_es": "Emisividad",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "How well a surface gives off heat as infrared radiation, compared with a perfect emitter (a black body) at the same temperature: a number from 0 to 1, with no unit. A satellite measures the radiation, and the emissivity is needed to turn it into the surface's temperature: with an emissivity that is too low, the temperature comes out too high.",
+  "plain_es": "Cuán bien una superficie emite calor como radiación infrarroja, comparada con un emisor perfecto (un cuerpo negro) a la misma temperatura: un número de 0 a 1, sin unidad. Un satélite mide la radiación, y la emisividad hace falta para convertirla en la temperatura de la superficie: con una emisividad demasiado baja, la temperatura sale demasiado alta.",
+  "source": {
+   "name": "NASA, CEOS Land Product Validation Subgroup, Land Surface Temperature and Emissivity",
+   "url": "https://lpvs.gsfc.nasa.gov/LSTE/LSTE_home.html",
+   "checked": "2026-12-12"
+  },
+  "match": {
+   "en": [
+    "emissivity",
+    "emissivities"
+   ],
+   "es": [
+    "emisividad",
+    "emisividades"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "land-surface-temperature",
+   "ndvi"
+  ]
+ },
+ {
   "id": "pet",
   "term": "PET",
   "term_es": "PET",
@@ -12037,6 +12191,38 @@
   "highlight": true,
   "priority": 3,
   "see_also": []
+ },
+ {
+  "id": "international-system-of-units-si",
+  "term": "International System of Units (SI)",
+  "term_es": "Sistema Internacional de Unidades (SI)",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The modern metric system: the meter, the kilogram, the second and the units made from them, such as the square kilometer and the watt. It is the international standard for measurement.",
+  "plain_es": "El sistema métrico moderno: el metro, el kilogramo, el segundo y las unidades que se forman con ellos, como el kilómetro cuadrado y el vatio. Es la norma internacional de medición.",
+  "source": {
+   "name": "National Institute of Standards and Technology (NIST), SI Units",
+   "url": "https://www.nist.gov/pml/owm/metric-si/si-units",
+   "checked": "2026-12-13"
+  },
+  "match": {
+   "en": [
+    "International System of Units",
+    "SI unit",
+    "SI units"
+   ],
+   "es": [
+    "Sistema Internacional de Unidades",
+    "unidad del SI",
+    "unidades del SI"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_units"
+  ]
  },
  {
   "id": "png",
@@ -16010,6 +16196,32 @@
   "priority": 2
  },
  {
+  "id": "apache-2-0",
+  "term": "Apache 2.0",
+  "term_es": "Apache 2.0",
+  "expansion": "Apache License, Version 2.0",
+  "plain": "An open license written for software and also used for data, such as Foursquare's places in Overture. Anyone may use, change and share the work, also commercially, as long as they pass on a copy of the license, keep the notices of its author and say what they changed.",
+  "plain_es": "Licencia abierta escrita para programas y usada también para datos, como los lugares de Foursquare en Overture. Cualquiera puede usar, modificar y compartir la obra, también con fines comerciales, siempre que entregue una copia de la licencia, conserve los avisos de su autor e indique lo que cambió.",
+  "source": {
+   "name": "Apache Software Foundation, Apache License, Version 2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "Apache 2.0",
+    "Apache License 2.0"
+   ],
+   "es": [
+    "Apache 2.0",
+    "Apache License 2.0"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
   "id": "cc-by-4-0",
   "term": "CC BY 4.0",
   "term_es": "CC BY 4.0",
@@ -16131,6 +16343,236 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "effective-number-of-types",
+  "term": "Effective number of types",
+  "term_es": "Número efectivo de tipos",
+  "plain": "A measure of variety: the number of equally common types that would make a set as varied as the one measured. It is the exponential of the Shannon entropy of the shares (a Hill number of order 1). A few very common types pull it well below the count of types.",
+  "plain_es": "Una medida de variedad: el número de tipos igual de comunes que harían un conjunto tan variado como el que se mide. Es la exponencial de la entropía de Shannon de las proporciones (un número de Hill de orden 1). Unos pocos tipos muy comunes lo bajan muy por debajo del conteo de tipos.",
+  "source": {
+   "name": "Jost, L. (2006). Entropy and diversity. Oikos 113(2): 363-375",
+   "url": "https://doi.org/10.1111/j.2006.0030-1299.14714.x",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "effective number of types"
+   ],
+   "es": [
+    "número efectivo de tipos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "harmonization",
+  "term": "Harmonization",
+  "term_es": "Armonización",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Converting figures that different sources collected by different rules to a common meaning (the same areas, kind of period, units and definition) so that they can be compared or combined. When it is done after the data were collected, it is retrospective, and each conversion rests on a stated assumption.",
+  "plain_es": "Conversión de cifras que distintas fuentes recopilaron con reglas distintas a un significado común (las mismas áreas, tipo de período, unidades y definición) para poder compararlas o combinarlas. Cuando se hace después de recopilados los datos es retrospectiva, y cada conversión descansa en un supuesto declarado.",
+  "source": {
+   "name": "Fortier et al. (2017). Maelstrom Research guidelines for rigorous retrospective data harmonization. International Journal of Epidemiology 46(1): 103-105",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5407152/",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "harmonization",
+    "harmonizes",
+    "harmonize"
+   ],
+   "es": [
+    "armonización",
+    "armoniza",
+    "armonizar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_overview"
+  ]
+ },
+ {
+  "id": "standardization",
+  "term": "Standardization",
+  "term_es": "Estandarización",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Giving every data file the same form: the same codes for places, the same way to write a date, a unit and a missing value, in a standard machine-readable format. It changes how a figure is written, not what it means.",
+  "plain_es": "Dar a cada archivo de datos la misma forma: los mismos códigos de lugar, la misma manera de escribir una fecha, una unidad y un valor faltante, en un formato estándar legible por máquina. Cambia cómo se escribe una cifra, no lo que significa.",
+  "source": {
+   "name": "W3C, Data on the Web Best Practices (Recommendation, 31 January 2017), best practices 12, 13 and 15",
+   "url": "https://www.w3.org/TR/dwbp/",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "standardization"
+   ],
+   "es": [
+    "estandarización"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_overview"
+  ]
+ },
+ {
+  "id": "crosswalk",
+  "term": "Crosswalk",
+  "term_es": "Tabla de equivalencias",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A table that links the units of one classification or set of areas to those of another, with a weight for each link when a unit is split. The observatory's geography crosswalk lists every area with its code and the area it sits in, and the weights that move counts between barrios and census tracts.",
+  "plain_es": "Tabla que enlaza las unidades de una clasificación o de un conjunto de áreas con las de otra, con un peso para cada enlace cuando una unidad se divide. La tabla de equivalencias geográficas del observatorio enumera cada área con su código y el área que la contiene, y los pesos que trasladan conteos entre barrios y sectores censales.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Geography crosswalk",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Tabla de equivalencias geográficas",
+   "url": "https://observatory.foundationpr.org/dictionary.html#geo.crosswalk",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "crosswalk",
+    "crosswalks"
+   ],
+   "es": [
+    "tabla de equivalencias",
+    "tablas de equivalencias"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "geo.crosswalk",
+   "methods.std_places"
+  ]
+ },
+ {
+  "id": "geographic-level",
+  "term": "Geographic level",
+  "term_es": "Nivel geográfico",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The kind of area a figure is given for: the whole island, municipios, barrios, census tracts, block groups or blocks. Some levels fit one inside another (blocks inside block groups, block groups inside census tracts); others do not (barrios and census tracts).",
+  "plain_es": "El tipo de área para la que se da una cifra: toda la isla, municipios, barrios, sectores censales, grupos de bloques o bloques. Algunos niveles caben unos dentro de otros (los bloques en los grupos de bloques, los grupos de bloques en los sectores censales); otros no (los barrios y los sectores censales).",
+  "source": {
+   "name": "US Census Bureau, Hierarchy Diagrams (Standard Hierarchy of Census Geographic Entities)",
+   "url": "https://www.census.gov/programs-surveys/geography/guidance/hierarchy.html",
+   "checked": "2026-12-13"
+  },
+  "match": {
+   "en": [
+    "geographic level",
+    "geographic levels"
+   ],
+   "es": [
+    "nivel geográfico",
+    "niveles geográficos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_places"
+  ]
+ },
+ {
+  "id": "metadata",
+  "term": "Metadata",
+  "term_es": "Metadatos",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Data that describe other data: what a file holds, its source, license, dates, units and structure. People use them to judge a dataset, and programs use them to find and read it.",
+  "plain_es": "Datos que describen otros datos: qué contiene un archivo, su fuente, licencia, fechas, unidades y estructura. Las personas los usan para evaluar un conjunto de datos, y los programas para encontrarlo y leerlo.",
+  "source": {
+   "name": "W3C, Data on the Web Best Practices (Recommendation, 31 January 2017), best practices 1 to 3",
+   "url": "https://www.w3.org/TR/dwbp/",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "metadata"
+   ],
+   "es": [
+    "metadatos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 3,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
+  "id": "weighted-average",
+  "term": "Weighted average",
+  "term_es": "Promedio ponderado",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "An average in which each value counts in proportion to a weight: each value times its weight, added up, then divided by the sum of the weights. A region's rate or median whose parts are not published is the average of its municipios weighted by their residents (by their land, for a share of land), so a large municipio counts more than a small one. It is an estimate: a median of medians, for example, is not the region's median.",
+  "plain_es": "Un promedio en el que cada valor cuenta en proporción a un peso: cada valor por su peso, sumados, y divididos entre la suma de los pesos. La tasa o la mediana de una región cuyas partes no se publican es el promedio de sus municipios ponderado por sus residentes (por su superficie, para una proporción de terreno), de modo que un municipio grande cuenta más que uno pequeño. Es una estimación: una mediana de medianas, por ejemplo, no es la mediana de la región.",
+  "source": {
+   "name": "PR Data Observatory, regional profile: how each value of a region is built",
+   "name_es": "Observatorio de Datos de PR, perfil regional: cómo se construye cada valor de una región",
+   "url": "https://observatory.foundationpr.org/profile.html?region=reg-caribe",
+   "checked": "2026-12-11"
+  },
+  "match": {
+   "en": [
+    "weighted by residents",
+    "weighted average"
+   ],
+   "es": [
+    "ponderado por residentes",
+    "promedio ponderado"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "dcat",
+  "term": "DCAT",
+  "term_es": "DCAT",
+  "expansion": "Data Catalog Vocabulary",
+  "expansion_es": "Vocabulario de catálogos de datos",
+  "plain": "Data Catalog Vocabulary: a standard of the World Wide Web Consortium (W3C) that gives one set of names for describing the datasets of a catalog (title, publisher, dates, where each file is downloaded), so that one catalog can read another. Version 3 is a W3C Recommendation of 22 August 2024; the observatory publishes its catalog in it, in the file data/dcat.jsonld.",
+  "plain_es": "Vocabulario de catálogos de datos: estándar del Consorcio World Wide Web (W3C) que da un mismo conjunto de nombres para describir los conjuntos de datos de un catálogo (título, publicador, fechas, dónde se descarga cada archivo), de modo que un catálogo pueda leer otro. La versión 3 es una Recomendación del W3C del 22 de agosto de 2024; el observatorio publica su catálogo en ella, en el archivo data/dcat.jsonld.",
+  "source": {
+   "name": "W3C, Data Catalog Vocabulary (DCAT) - Version 3 (Recommendation, 22 August 2024)",
+   "url": "https://www.w3.org/TR/vocab-dcat-3/",
+   "checked": "2026-12-13"
+  },
+  "match": {
+   "en": [
+    "DCAT"
+   ],
+   "es": [
+    "DCAT"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
  },
  {
   "id": "condition-assessment-dam",

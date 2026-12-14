@@ -85,7 +85,7 @@ def assemble(fc):
              "san_juan": sum(1 for f in out if f["properties"]["m"] == "San Juan"), "residents_2020": sum(f["properties"]["p"] for f in out),
              "housing_units_2020": sum(f["properties"]["h"] for f in out), "density_breaks": BREAKS, "simplified_deg": SIMPLIFY_DEG, "read": fc.get("read"),
              "source": "subbarrios.py: US Census Bureau, TIGERweb Places_CouSub_ConCity_SubMCD layer 23 (Subbarrios, 2020 Census), with POP100 and HU100"}
-    return {"type": "FeatureCollection", "vintage": "2020", "notes": notes, "features": out}
+    return {"type": "FeatureCollection", "vintage": "2020", "as_of": "2020", "notes": notes, "features": out}
 
 
 def build(refresh=False, check=False):

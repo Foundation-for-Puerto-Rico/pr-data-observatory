@@ -54,8 +54,8 @@
      "href": "index.html#e=laus_unemp_rate.f.value.blue.q.1.1.0.85.0"
     },
     {
-     "label": "Map, Analysis tab, view 'Poverty and unemployment' (poverty rate, unemployment rate, unemployed residents)",
-     "href": "index.html#e=poverty_pct.f.value.blue.q.1.1.0.85.0,laus_unemp_rate.f.value.green.q.1.1.0.85.0,laus_unemployed.s.value.blue.q.1.1.0.75.0"
+     "label": "Map, Analysis tab, view 'Poverty and unemployment' (poverty rate and unemployment rate)",
+     "href": "index.html#e=poverty_pct.f.value.blue.q.1.1.0.85.0,laus_unemp_rate.f.value.green.q.1.1.0.85.0"
     }
    ]
   },
@@ -110,8 +110,8 @@
    ],
    "view": [
     {
-     "label": "Map, Analysis tab (group Labor force): size symbols by",
-     "href": "index.html#e=laus_labor_force.s.value.blue.q.1.1.0.75.0"
+     "label": "Map, Analysis tab (group Labor force): shade by",
+     "href": "index.html#e=laus_labor_force.f.per1000.blue.q.1.1.0.85.0"
     }
    ]
   },
@@ -168,8 +168,8 @@
    ],
    "view": [
     {
-     "label": "Map, Analysis tab (group Labor force): size symbols by",
-     "href": "index.html#e=laus_employed.s.value.blue.q.1.1.0.75.0"
+     "label": "Map, Analysis tab (group Labor force): shade by",
+     "href": "index.html#e=laus_employed.f.per1000.blue.q.1.1.0.85.0"
     }
    ]
   },
@@ -224,8 +224,8 @@
    ],
    "view": [
     {
-     "label": "Map, Analysis tab (group Labor force): size symbols by",
-     "href": "index.html#e=laus_unemployed.s.value.blue.q.1.1.0.75.0"
+     "label": "Map, Analysis tab (group Labor force): shade by",
+     "href": "index.html#e=laus_unemployed.f.per1000.blue.q.1.1.0.85.0"
     }
    ]
   },
@@ -456,8 +456,8 @@
    ],
    "view": [
     {
-     "label": "Map, Analysis tab (group Workers and commuting): size symbols by",
-     "href": "index.html#e=workers_16plus.s.value.blue.q.1.1.0.75.0"
+     "label": "Map, Analysis tab (group Workers and commuting): shade by",
+     "href": "index.html#e=workers_16plus.f.per1000.blue.q.1.1.0.85.0"
     }
    ]
   },
@@ -913,8 +913,8 @@
      "href": "index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0"
     },
     {
-     "label": "Map, Analysis tab, view 'Long commutes' (45-minute commutes shaded, employed residents as circles)",
-     "href": "index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,workers_16plus.s.value.blue.q.1.1.0.75.0"
+     "label": "Map, Analysis tab, view 'Long commutes' (45-minute commutes and employed residents per 1,000 residents, both shaded)",
+     "href": "index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,workers_16plus.f.per1000.blue.q.1.1.0.85.0"
     }
    ]
   },

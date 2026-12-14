@@ -362,7 +362,7 @@ REF = ("Estimated by the observatory: QCEW jobs by municipio spread over Overtur
 SOURCES = {
     "bls_qcew": {"name": "BLS Quarterly Census of Employment and Wages (QCEW)", "url": "https://www.bls.gov/cew/", "license": "US Government work (no US copyright)",
              "note": "Jobs (all employers) by municipio, from economy_series.json."},
-    "overture": {"name": "Overture Maps Foundation, Places theme", "url": "https://docs.overturemaps.org/guides/places/", "license": "CDLA Permissive 2.0 (some records ODbL); attribution",
+    "overture": {"name": "Overture Maps Foundation, Places theme", "url": "https://docs.overturemaps.org/guides/places/", "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0",
                  "note": "Business places, used only to spread each municipio's jobs; no place is published."},
     "osm": {"name": "OpenStreetMap", "url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0", "note": "The road graph (roads.bin)."},
     "census_tiger": {"name": "US Census Bureau, 2020 Census blocks", "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",

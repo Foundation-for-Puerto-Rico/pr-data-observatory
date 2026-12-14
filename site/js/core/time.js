@@ -8,7 +8,10 @@
    static    boundaries, the land use plan                always shown
    event     storms, declarations                         filtered to the year (a count or a list, not a value for each place)
 
-   Core.time.resolve(ds, year) -> { y, exact, early }: the year a dataset shows when the control says `year` (null = the latest). `early` says the dataset starts after the chosen year. */
+   Core.time.resolve(ds, year) -> { y, exact, early }: the year a dataset shows when the control says `year` (null = the latest). `early` says the dataset starts after the chosen year.
+
+   Kind of period (data standards, rule 3; docs/engine.md, "Time"): `time.year` is calendar, pr_fiscal, us_fiscal or school (`time.named`: 'start' or 'end');
+   a snapshot gives `time.asOf` (ISO 8601); `windowYears` or `yearsBack` say how far back a longer period starts. faults(ds) lists what is not stated. */
 (function (name, root, factory) {
   const dep = (n) => (typeof module === 'object' && module.exports ? require('./' + n + '.js') : root.Core[n]);   // the other core modules, in Node or in a page
   const api = factory(root, dep);
@@ -17,6 +20,17 @@
   'use strict';
   const TYPES = ['point', 'period', 'window', 'vintage', 'snapshot', 'static', 'event'];
   const FIXED = new Set(['snapshot', 'static']);   // not animated: one period only
+  const YEAR_KINDS = ['calendar', 'pr_fiscal', 'us_fiscal', 'school'];
+  const ISO = /^\d{4}(-\d{2}(-\d{2})?)?$/;   // a year, a month or a day
+
+  function faults(ds) {
+    const t = ds && ds.time;
+    if (!t || !TYPES.includes(t.type)) return ['time type'];
+    if (t.type === 'static') return [];
+    if (t.type === 'snapshot') return t.asOf == null ? ['date of the snapshot'] : ISO.test(String(t.asOf)) ? [] : ['date of the snapshot written as year, month, day'];
+    if (!YEAR_KINDS.includes(t.year)) return ['kind of year'];
+    return t.year === 'school' && t.named !== 'start' && t.named !== 'end' ? ['which year names the school year'] : [];
+  }
 
   /** A dataset is fixed in time when it is a snapshot or static (or says so with `static: true`). */
   const isFixed = (ds) => !!ds && (!!ds.static || FIXED.has(ds.time && ds.time.type));
@@ -37,13 +51,16 @@
     return [...s].sort((a, b) => a - b);
   }
 
-  /** The period a legend names for a dataset at year y: "2020–2024" for a window with a known start, otherwise the year. `ds.time.windowYears` is the length of a window (5 for ACS). */
+  /** The period a legend names for a dataset at year y: "2020–2024" for a window with a known start or a period of several years, "2024–25" for a school
+      year, otherwise the year. `ds.time.windowYears` is the length of a window (5 for ACS). */
   function label(ds, y) {
     if (y == null) return '';
     const t = ds && ds.time;
     if (t && t.type === 'window' && t.windowYears) return `${y - t.windowYears + 1}–${y}`;
+    if (t && t.yearsBack) return `${y - t.yearsBack}–${y}`;
+    if (t && t.year === 'school') { const a = t.named === 'start' ? y : y - 1; return `${a}–${String(a + 1).slice(-2)}`; }
     return String(y);
   }
 
-  return { TYPES, isFixed, resolve, years, label };
+  return { TYPES, YEAR_KINDS, isFixed, resolve, years, label, faults };
 });

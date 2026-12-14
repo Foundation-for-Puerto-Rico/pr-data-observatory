@@ -52,7 +52,11 @@ test('both pages: the menu in Reference, the note, the module loaded after ready
     assert.ok(html.includes('id="regionFilterNote"'), page);
     assert.ok(!/<script src="js\/core\/regionfilter\.js/.test(html), `${page}: not in the first load`);
     const src = read(js);
-    assert.match(src, /whenShown\(\$\('#regionFilter'\), (rgLink|RF\.id), \(\) => \(window\.Core\.regionfilter \? Promise\.resolve\(\) : addJs\('js\/core\/regionfilter\.js\?v=\d+'\)\)/, `${js}: on use`);
+    const lazy = /\(window\.Core\.regionfilter \? Promise\.resolve\(\) : addJs\('js\/core\/regionfilter\.js\?v=\d+'\)\)/;
+    if (js.endsWith('app.js')) {   // the 2D map: made once (regionLoad), when Reference opens, or when the two-dataset legend's "Groups within" picks a region (decision 133, step 3a)
+      assert.match(src, /whenShown\(\$\('#regionFilter'\), rgLink, \(\) => regionLoad\(fit\)\)/, `${js}: on use`);
+      assert.match(src, new RegExp('function regionLoad\\(fit\\) \\{\\n  return rfP \\|\\| \\(rfP = ' + lazy.source), `${js}: loaded once`);
+    } else assert.match(src, new RegExp(/whenShown\(\$\('#regionFilter'\), RF\.id, \(\) => /.source + lazy.source), `${js}: on use`);
     assert.match(src, /rg: (rgLink|RF\.id) \|\| null/, `${js}: writes rg=`);
   }
   const routes = JSON.parse(read('dictionary_src/routes.json')).routes;

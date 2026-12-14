@@ -238,9 +238,9 @@
   // ── CSV ──
   function csv() {
     const rows = series(D), q = (v) => v == null ? '' : v;
-    const lines = [['month', 'pr_12m_pct', 'us_12m_pct', 'pr_projected', 'pr_lo80', 'pr_hi80', 'pr_lo95', 'pr_hi95', 'us_projected', 'us_lo80', 'us_hi80', 'us_lo95', 'us_hi95'].join(',')];
-    rows.forEach(r => lines.push([r.k, q(r.pr), q(r.us), q(r.prP), q(r.prl8), q(r.prh8), q(r.prl9), q(r.prh9), q(r.usP), q(r.usl8), q(r.ush8), q(r.usl9), q(r.ush9)].join(',')));
-    const a = doc.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })); a.download = 'inflation_pr_us.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const out = [['month', 'pr_12m_pct', 'us_12m_pct', 'pr_projected', 'pr_lo80', 'pr_hi80', 'pr_lo95', 'pr_hi95', 'us_projected', 'us_lo80', 'us_hi80', 'us_lo95', 'us_hi95']];
+    rows.forEach(r => out.push([r.k, q(r.pr), q(r.us), q(r.prP), q(r.prl8), q(r.prh8), q(r.prl9), q(r.prh9), q(r.usP), q(r.usl8), q(r.ush8), q(r.usl9), q(r.ush9)]));
+    saveFile({ name: 'inflation_pr_us.csv', rows: out, from: ['inflation.json'] });
   }
 
   function start() {

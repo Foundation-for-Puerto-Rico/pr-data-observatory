@@ -201,13 +201,11 @@ const Vuln = (() => {
     if (on) V.commLayer.addTo(V.map); else V.commLayer.remove();
   }
   function saveCsv() {
-    const q = v => { if (v == null) return ''; const s = String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const byId = new Map(W.fc.features.map(f => [f.properties.geoid, f.properties]));
     const head = ['GEOID', T('Barrio'), T('Municipality'), ...['orig', 'rebuild'].flatMap(ver => AREAS.flatMap(a => [`${T(AREA_NAME[a])} · ${verLabel(ver)} · ${T('index (0-100)')}`, `${T(AREA_NAME[a])} · ${verLabel(ver)} · ${T('level (1-5)')}`]))];
     const rows = W.ids.map((g, i) => [g, (byId.get(g) || {}).barrio, (byId.get(g) || {}).municipality, ...['orig', 'rebuild'].flatMap(ver => AREAS.flatMap(a => [W.v[ver][a][i], rankAt(ver, a, i)]))]);
     const note = [T('Source: WCRP Risk and Vulnerability Indicators (Hunter College for Foundation for Puerto Rico, 2022), as published; updated version by the PR Data Observatory with the same method on ACS {window}. In review; the original states no license.', { window: W.doc.versions.rebuild.window })];
-    const csv = '﻿' + [head, ...rows, [], note].map(r => r.map(q).join(',')).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'pr_barrios_wcrp_vulnerability.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    saveFile({ name: 'pr_barrios_wcrp_vulnerability.csv', rows: [head, ...rows], from: ['wcrp_rvi_barrio.json', 'wcrp_rvi_inputs.json'], note: note[0] });
   }
 
   // ── The explanations, built from the data: the comparison, the inputs, the checks, the errors, the sources ──

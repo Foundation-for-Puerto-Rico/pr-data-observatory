@@ -189,7 +189,14 @@ test('minimap: every municipio gets an outline inside the frame, in the order as
   assert.ok(Math.min(...nums) >= 0 && Math.max(...nums) <= 600.1, 'inside the frame');
   assert.ok(P.h > 100 && P.h < 300, 'the island is wide and low');
   const svg = minimap.svg(P, names.map(() => '#123456'), { label: 'x', strong: new Set([3]), titles: names });
-  assert.strictEqual((svg.match(/<path /g) || []).length, 78, 'a place with a dark outline is drawn once, on top');
+  assert.strictEqual((svg.match(/<path [^>]*data-i=/g) || []).length, 78, 'every place once, with its index (a click on it picks it, sidebyside.js)');
+  assert.strictEqual((svg.match(/<path /g) || []).length, 79, 'and the place picked out gets its dark outline on top, with no fill over what is drawn on it');
+  // decision 132, step 4: hatching for less reliable values and circles for a layer of symbols, at their place on the small map
+  const [x, y] = minimap.point(P, 18.2, -66.5);
+  assert.ok(x > 0 && x < 600 && y > 0 && y < P.h, 'a point of the island falls inside the frame');
+  const sym = minimap.svg(P, [], { id: 't', hatch: new Set([2, 5]), circles: [{ i: 7, x, y, r: 6, fill: '#205D7B', dash: true }], titles: names });
+  assert.match(sym, /<pattern id="mmh-t"/); assert.strictEqual((sym.match(/fill="url\(#mmh-t\)"/g) || []).length, 1);
+  assert.match(sym, /<circle cx="[\d.]+" cy="[\d.]+" r="6.0" fill="#205D7B"[^>]*stroke-dasharray="3 3" data-i="7"><title>/, 'a less reliable circle is dashed, and carries its place');
 });
 
 // ── formats ─────────────────────────────────────────────────────────────────
@@ -314,7 +321,7 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(!/tercile/i.test(html), 'no jargon in the legend');
   assert.ok(html.includes('High in both') && html.includes('Low in both'), 'the corners in words');
   assert.ok(html.includes('High in unemployment rate, low in poverty'), 'a name inside a sentence: no closing remark in parentheses, a small first letter, or the short name of a long one');
-  assert.ok(html.includes('<b>high</b><br>above ') && html.includes('<b>low</b><br>up to '), 'the low and high marks give their limits');
+  assert.ok(html.includes('>high<br>above ') && html.includes('>low<br>up to '), 'the low and high marks give their limits');
   assert.ok(A.fixed && html.includes('The limits come from all years together'), 'classes held across years: the groups are not said to be thirds');
   A.fixed = B.fixed = false; ev = X.evaluate([A, B]);
   assert.ok(stackLegend.blocks(X, [A, B], ev, false).join('').includes('about the same number of municipalities'), 'classes of the year shown: about a third in each group');
@@ -327,6 +334,72 @@ test('legend: two datasets together say in words what each color holds, count it
   assert.ok(chosen.includes('data-ecbiv="">Show all</button>'), 'and a way back to all');
   assert.ok(popup.hover(X, [A, B], ev, pick).includes(`<div class="eh-biv"><span class="sw" style="background:${palettes.BIVARIATE[r][c]}"></span>${stackLegend.bivWords(X, A, B, r, c)}</div>`), 'the hover card gives the color group in words');
   assert.ok(!popup.hover(X, [A], ev, pick).includes('eh-biv'), 'one shaded layer: no group');
+});
+test('legend: two datasets together give each dataset an axis bar in its colors, its name in a chip of that color, and a swap (decision 133, step 2)', () => {
+  const X = realEngine(), A = X.makeLayer('poverty_pct', 'fill', {}, []), B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); A.id = 1; B.id = 2;
+  const ev = X.evaluate([A, B]), html = stackLegend.blocks(X, [A, B], ev, false).join(''), BIV = palettes.BIVARIATE;
+  const bar = (cls) => (html.match(new RegExp(`<i class="biv-bar ${cls}" aria-hidden="true" style="background:linear-gradient\\(to (\\w+),(#\\w+) 0 33.34%,(#\\w+) 0 66.67%,(#\\w+) 0\\)">`)) || []).slice(1);
+  assert.deepStrictEqual(bar('biv-bb'), ['top', BIV[0][0], BIV[1][0], BIV[2][0]], 'the dataset read upward: a bar of its three colors alone, the grid\'s first column, from low to high');
+  assert.deepStrictEqual(bar('biv-ba'), ['right', ...BIV[0]], 'the dataset read to the right: the grid\'s bottom row');
+  const chip = (cls) => (html.match(new RegExp(`<div class="biv-n ${cls}"><span class="biv-chip"><span class="sw" style="background:(#\\w+)"></span>([^<]+)</span>`)) || []).slice(1);
+  assert.deepStrictEqual(chip('biv-nb'), [BIV[2][0], X.title(B, ev[2].y)], 'its name in a chip with the full color of its bar');
+  assert.deepStrictEqual(chip('biv-na'), [BIV[0][2], X.title(A, ev[1].y)], 'and the other\'s in its own');
+  assert.ok(!/[↑→]/.test(html), 'no arrows made of letters');
+  assert.ok(/data-r="2" title="above [^"]+">high<br>above /.test(html) && /data-c="0" title="[^"]+">low<br>/.test(html), 'each mark says its row or column, which the stylesheet lights');
+  assert.ok(html.includes('<span class="biv-wb">unemployment rate</span>') && html.includes('<span class="biv-wa">poverty</span>'), 'the key underlines each name in its axis color');
+  const nm = (L) => X.V[L.key].label.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  assert.ok(html.includes(`data-ecbivswap title="Swap: ${nm(B)} across, ${nm(A)} up"`), 'a swap, which says what it will do');
+  const cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]), swapped = stackLegend.bivCells(X, B, A, ev[2], ev[1]);
+  assert.ok(cells.every((x, i) => (x === null) === (swapped[i] === null) && (!x || (x[0] === swapped[i][1] && x[1] === swapped[i][0]))), 'swapped, each place moves to the mirrored color, so economy.js keeps a chosen color by reversing it');
+  const C = X.makeLayer('qcew_jobs', 'symbol', {}, [A, B]); C.id = 3;
+  const three = stackLegend.blocks(X, [A, B, C], X.evaluate([A, B, C]), false);
+  assert.ok(three[0].startsWith('<div class="el-block biv-block"><div class="el-ch">Color</div>'), 'with circles too, the grid still opens with the mark it explains');
+});
+test('legend: groups within a region are thirds of its municipios alone; the others are outside it, not "No data"; the menu lists the regions (decision 133, step 3a)', () => {
+  const X = realEngine(), regions = readData('geo/regions.json').regions, PRn = X.geo.pr;
+  const list = regions.map(r => ({ id: r.id, kind: r.kind, name: r.name.en, n: r.ids.length }));
+  const pairs = [['poverty_pct', 'laus_unemp_rate'], ['median_hh_income', 'gov_job_share_pct'], ['qcew_avg_pay', 'per_capita_income']].filter(p => p.every(k => X.V[k]));
+  assert.strictEqual(pairs.length, 3, 'the three pairs are published');
+  let checked = 0, hatched = 0;
+  for (const [ka, kb] of pairs) for (const r of regions) {
+    const A = X.makeLayer(ka, 'fill', {}, []), B = X.makeLayer(kb, 'fill', {}, [A]); A.id = 1; B.id = 2;
+    X.gridClasses([A, B]);   // as economy.js does: the grid's groups are of the year shown
+    const idx = new Set(r.ids.map(g => X.geo.ids.indexOf(g)));
+    assert.ok([...idx].every(i => i >= 0 && i < PRn) && idx.size === r.ids.length, `${r.id}: every municipio of the region is a place of the engine`);
+    X.within = null; const ev = X.evaluate([A, B]), island = X.gridBreaks(A, ev[1].y);
+    X.within = { id: r.id, name: r.name.en, idx };
+    for (const [L, e] of [[A, ev[1]], [B, ev[2]]]) {   // the groups' limits: the thirds of the region's values, written apart from the engine's pool
+      const vals = [...idx].map(i => e.a[i]).filter(x => x != null && isFinite(x)).sort((p, q) => p - q), o = X.out(L);
+      assert.deepStrictEqual(X.gridBreaks(L, e.y).edges, classify.make(vals, { method: 'quantile', k: 3, div: o.div, center: o.center }).edges, `${ka}/${kb} ${r.id}: ${L.key}'s thirds are cut from the region's ${vals.length} values`);
+    }
+    const cells = stackLegend.bivCells(X, A, B, ev[1], ev[2]), colors = X.fillColors([A, B], ev);
+    for (let i = 0; i < PRn; i++) {
+      if (!idx.has(i)) { assert.strictEqual(cells[i], null); assert.strictEqual(colors[i], X.OUTSIDE, `${X.geo.names[i]} is outside ${r.id}: its own color`); }
+      else if (cells[i]) assert.strictEqual(colors[i], palettes.BIVARIATE[cells[i][0]][cells[i][1]]);
+    }
+    const html = stackLegend.blocks(X, [A, B], ev, false, { region: { list } }).join('');
+    const counted = [...html.matchAll(/data-ecbiv="\d,\d"[^>]*>(\d*)</g)].reduce((t, m) => t + (+m[1] || 0), 0), nod = (html.match(/No data<small>(\d+)<\/small>/) || [0, 0])[1];
+    assert.strictEqual(counted + +nod, idx.size, `${r.id}: the squares and "No data" count the region's ${idx.size} municipios`);
+    assert.ok(html.includes(`Outside ${r.name.en}: no group<small>${PRn - idx.size}</small>`), 'and the rest are counted as outside it');
+    assert.ok(html.includes(`within ${r.name.en}: about ${Math.round(idx.size / 3)} of its ${idx.size} municipalities in each.`), 'the note says where the groups come from');
+    assert.ok(html.includes(`<select data-ecwithin class="on">`) && html.includes(`<option value="${r.id}" selected>${r.name.en} (${idx.size})</option>`), 'the menu shows the region in use');
+    for (const [L, e] of [[A, ev[1]], [B, ev[2]]]) {   // what is hatched as less reliable is counted in the region too
+      const m = reliability.assess(X, L, e).moe, want = m ? [...idx].filter(i => m[i]).length : 0, name = X.V[L.key].label.replace(/&/g, '&amp;');
+      const row = html.match(new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: Hatched: margin of error above 30% of the estimate<small>(\\d+)</small>`, 'i'));
+      if (want) { assert.ok(row, `${r.id} ${L.key}: a hatched row`); assert.strictEqual(+row[1], want, `${r.id} ${L.key}: ${want} of the region's municipios hatched`); hatched++; }
+      else assert.ok(!row, `${r.id} ${L.key}: none hatched in the region, no row`);
+    }
+    X.within = null;
+    assert.deepStrictEqual(X.gridBreaks(A, ev[1].y), island, 'back to all of Puerto Rico, the island\'s thirds again (the cache keeps them apart)');
+    checked++;
+  }
+  assert.strictEqual(checked, pairs.length * regions.length);
+  assert.ok(hatched >= 2, `hatched rows checked: ${hatched}`);   // poverty in the regions where a municipio has a wide margin
+  const A = X.makeLayer('poverty_pct', 'fill', {}, []), B = X.makeLayer('laus_unemp_rate', 'fill', {}, [A]); A.id = 1; B.id = 2; X.gridClasses([A, B]);
+  const ev = X.evaluate([A, B]), plain = stackLegend.blocks(X, [A, B], ev, false).join(''), offered = stackLegend.blocks(X, [A, B], ev, false, { region: { list } }).join('');
+  assert.ok(!plain.includes('data-ecwithin') && !plain.includes('Outside'), 'without the regions (loading, or a page that has none), the legend is as before');
+  assert.ok(offered.includes('<select data-ecwithin><option value="">All of Puerto Rico</option><optgroup label="FPR planning regions"><option value="ersv">') && offered.includes('<optgroup label="Tourism regions">'), 'all of Puerto Rico first, chosen: the default');
+  assert.strictEqual(offered.replace(/<label class="biv-scope">.*?<\/label>/, ''), plain, 'and the menu is all it adds');
 });
 test('legend: two datasets together are always cut in thirds, whatever their own classes; a lowest value shared by many is said (decision 132, step 1)', () => {
   const X = realEngine(); adapters.seriesFile(X, readData('agriculture_series.json'));
@@ -342,7 +415,7 @@ test('legend: two datasets together are always cut in thirds, whatever their own
   if (classify.single(ba, 0)) {
     assert.strictEqual(col(0), zeros, 'a lowest value held by a third or more: the low group holds all of them, no more');
     assert.ok(html.includes(`: ${zeros} municipalities have the lowest value, ${X.fmt(A, ba.edges[0], true)}, so its low group holds all of them.`), 'and the legend says so');
-    assert.ok(html.includes(`<b>low</b><br>${X.fmt(A, ba.edges[0], true)}</span>`), 'the low mark names that value, not "up to" it');
+    assert.ok(html.includes(`>low<br>${X.fmt(A, ba.edges[0], true)}</span>`), 'the low mark names that value, not "up to" it');
   }
   assert.ok(html.includes('about the same number of municipalities') && !/natural breaks/.test(html), 'the note says thirds, not natural breaks');
   const cols = X.fillColors([A, B], ev);
@@ -497,8 +570,8 @@ test('engine: every value of every dataset under every normalization, year and p
 
 // the stacks of layers, as api.show builds them
 const stripRel = (h) => h.replace(/<div class="el-hist"[^>]*>.*?<\/div>/g, '').replace(/box-sizing:border-box;opacity:1;background:none;border:2px solid (#[0-9A-Fa-f]+);box-shadow:0 0 0 1\.5px #fff/g, 'background:$1').replace(/<div class="row rel">.*?<\/div>/g, '').replace(/<div class="el-note">.*?<\/div>/g, '').replace(/<div class="el-note el-period"[^>]*>.*?<\/div>/g, '');   // the lines reliability.js adds under a layer, and the note on layers of different periods (added 2026-11-10)
-const noWindow = (h) => h.replace(/\b(\d{4})–(\d{4})\b/g, (m, a, b) => +b - +a === 4 ? b : m);   // a survey year is now written as its window
-const noManual = (h) => noWindow(h).replace(/ Teal Purple Sunset: yellow to purple Pink to turquoise Yellow to blue/g, '').replace(/ My own limits/g, '').replace(/ Per 1,000 housing units/g, '').replace(/ close Shaded Symbol /g, ' close ');   // the two options the menus gained and the card's Shaded / Symbol switches (the golden is the text of the card)
+const noWindow = (h) => h.replace(/\b(\d{4})–(\d{4})\b/g, (m, a, b) => +b - +a === 4 ? b : m).replace(/(?:federal|Puerto Rico) fiscal year (\d{4})/g, '$1');   // a survey year is now written as its window, and a fiscal year says its kind (data standards, step 3)
+const noManual = (h) => noWindow(h).replace(/ Teal Purple Sunset: yellow to purple Pink to turquoise Yellow to blue/g, '').replace(/ My own limits/g, '').replace(/ Per 1,000 housing units/g, '').replace(/ close Shaded Symbol /g, ' close ').replace(/ Area {selected} Municipalities Tourism regions \(7\) Senatorial districts \(8\) Representative districts \(40\)/g, '');   // the Area menu every shaded card has since decision 133, step 3b; the two options the menus gained and the card's Shaded / Symbol switches (the golden is the text of the card)
 function stack(cfg) {
   E.year = cfg.year; E.base = cfg.base; E.cache = {};
   const layers = []; let seq = 0;
@@ -538,7 +611,9 @@ test('engine: a layer stack survives the trip through a link', () => {
     assert.deepStrictEqual(back.map(l => [l.key, l.mode, l.norm, l.ramp, l.classes, l.visible, l.fixed, l.real, l.opacity, l.color]), layers.map(l => [l.key, l.mode, l.norm, l.ramp, l.classes, l.visible, l.fixed, l.real, l.opacity, l.color]), cfg.id);
   }
   assert.deepStrictEqual(E.restore('nope.f.value.blue.q.1.1.0.85.0'), [], 'a dataset the engine does not have is skipped');
-  assert.strictEqual(E.restore('qcew_jobs.f.sharePR.blue.q.1.1.0.85.0,qcew_jobs.f.lq.blue.q.1.1.0.85.0,qcew_jobs.f.value.blue.q.1.1.0.85.0').length, 2, 'a third shaded layer is left out');
+  const five = ['sharePR', 'lq', 'value', 'per1000', 'perkm2'].map(n => `jobs_naics_72.f.${n}.blue.q.1.1.0.85.0`).join(',');
+  assert.strictEqual(E.restore(five).length, E.MAX_FILLS, 'a fifth shaded layer is left out (decision 132, step 4: four shaded, the map shades the first two, side by side shows all)');
+  assert.strictEqual(E.MAX_FILLS, 4);
   assert.strictEqual(E.restore('poverty_pct.f.lq.blue.q.1.1.0.85.0')[0].norm, 'value', 'a normalization the dataset does not offer becomes "as published"');
   const m = E.restore('poverty_pct.f.value.blue.m.1.1.0.85.0.1~2~3~4');
   assert.deepStrictEqual([m[0].classes, m[0].breaks], ['manual', '1, 2, 3, 4']);
@@ -548,17 +623,25 @@ test('engine: a layer stack survives the trip through a link', () => {
   assert.strictEqual(E.encode(b), 'poverty_pct.b.value.blue.q.1.1.0.85.0');
   assert.strictEqual(E.restore('poverty_pct.f.value.blue.q.1.1.0.85.0')[0].level, undefined);
   const card = (L) => panel.layerCard(E, L, 0, 1, {});
-  assert.ok(!card(b[0]).includes('data-f="level"'), 'no Area choice unless economy.js says the dataset has barrios');
+  assert.ok(card(b[0]).includes('data-f="level"') && !card(b[0]).includes('value="barrio"'), 'a shaded card always has its Area menu (the larger areas of decision 133, step 3b); the barrios only when economy.js says the dataset has them');
+  assert.ok(panel.layerCard(E, b[0], 0, 1, {}, undefined, false, { mapBy: 'house' }).includes('<option value="house" selected>'), 'the map shaded by representative district shows it in the Area menu');
+  assert.ok(!card({ ...b[0], mode: 'symbol' }).includes('data-f="level"'), 'a layer of circles has no Area menu: circles stay at the municipios');
   assert.ok(card({ ...b[0], levels: ['barrio'] }).includes('<option value="barrio" selected>'), 'the Area choice shows the barrio level when it is on');
-  // the card's Shaded and Symbol switches: what `on` says (the dataset list's checkboxes), the layer's own mode without it; with two shaded layers the Shaded tooltip says why not a third
+  // the card's Shaded and Symbol switches: what `on` says (the dataset list's checkboxes), the layer's own mode without it; with four shaded layers the Shaded tooltip
+  // says why not a fifth (decision 132, step 4: a third and a fourth are shaded and shown side by side)
   const sw = (h) => [...h.matchAll(/data-mode="(\w+)" aria-pressed="(\w+)" title="([^"]*)"/g)].map(m => [m[1], m[2], m[3]]);
   assert.deepStrictEqual(sw(card(b[0])).map(s => s.slice(0, 2)), [['fill', 'true'], ['symbol', 'false']]);
   const both = sw(panel.layerCard(E, b[0], 0, 1, {}, () => true));
   assert.deepStrictEqual(both, [['fill', 'true', 'Turn the shading off'], ['symbol', 'true', 'Turn the symbols off']]);
-  const sym = { ...b[0], mode: 'symbol' }, full = sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', true));
-  assert.deepStrictEqual(full.map(s => s.slice(0, 2)), [['fill', 'false'], ['symbol', 'true']]);
-  assert.ok(/bivariate/.test(full[0][2]), full[0][2]);
+  const sym = { ...b[0], mode: 'symbol' }, capped = sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', true, { capped: true }));
+  assert.deepStrictEqual(capped.map(s => s.slice(0, 2)), [['fill', 'false'], ['symbol', 'true']]);
+  assert.ok(/Four datasets are shaded already/.test(capped[0][2]), capped[0][2]);
+  assert.strictEqual(sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', true))[0][2], 'Shade the map by this dataset', 'two or three shaded: a third or fourth is welcome');
   assert.strictEqual(sw(panel.layerCard(E, sym, 0, 1, {}, (k, m) => m === 'symbol', false))[0][2], 'Shade the map by this dataset');
+  // a third shaded layer: the card says it is not on this map and offers side by side; it is not cut in thirds, so no thirds note
+  const third = panel.layerCard(E, b[0], 2, 3, {}, undefined, true, { aside: true }), first = panel.layerCard(E, b[0], 0, 3, {}, undefined, true);
+  assert.match(third, /class="note ec-aside">Shaded, but not on this map[^<]*<button type="button" class="linklike" data-ecside>See it side by side<\/button>/);
+  assert.ok(!third.includes('cut in thirds') && first.includes('cut in thirds') && !first.includes('ec-aside'));
 });
 test('engine: the contract returns ids, names, values, margins and flags', () => {
   const s = E.series({ key: 'median_gross_rent' }, 2020);
@@ -882,7 +965,67 @@ test('time: a survey year is named by its whole window, a count by its year', ()
   const windows = X.list().filter(v => v.time && v.time.type === 'window');
   assert.ok(windows.length > 50, `${windows.length} survey series`);
   assert.ok(windows.every(v => v.time.windowYears === 5 && v.sources.every(s => s === 'acs' || s === 'hs_derived')), 'only series made from ACS tables');
-  assert.ok(X.list().filter(v => (v.sources || []).some(s => ['qcew', 'laus', 'usaspending', 'openfema', 'pep'].includes(s))).every(v => !v.time), 'no yearly source is called a window');
+  assert.ok(X.list().filter(v => (v.sources || []).some(s => ['qcew', 'laus', 'usaspending', 'openfema', 'pep'].includes(s))).every(v => v.time.type !== 'window'), 'no yearly source is called a window');
+});
+
+// ── the kind of period (data standards, rule 3; decision 135, step 3) ───────
+test('time: every series states its time type and, where a year names its periods, the kind of year', () => {
+  const X = tabEngine(), bad = X.list().filter(v => time.faults(v).length).map(v => `${v.key}: ${time.faults(v).join(', ')}`);
+  assert.deepStrictEqual(bad, [], 'a series must say its kind of period: in its file, in Datasets.apply (js/core/datasets.js) or, for the economy file, by source (js/core/adapters.js)');
+  const kind = (k) => { const t = X.V[k].time; return [t.type, t.year, t.named || t.day || t.yearsBack || t.windowYears].filter(x => x != null).join(' '); };
+  assert.deepStrictEqual(['qcew_jobs', 'fed_grants', 'hma_obligated', 'nfip_claims', 'fema_pa_obligated', 'fac_expended', 'ptax_real_rate', 'muni_budget_income'].map(kind),
+    ['period calendar', 'period us_fiscal', 'period us_fiscal', 'period calendar', 'event calendar', 'period pr_fiscal', 'period pr_fiscal', 'period pr_fiscal']);
+  assert.deepStrictEqual(['sch_enroll', 'prof_read_pct', 'crdc_absent_pct', 'deg_total', 'crece_math_pct'].map(kind), ['period school start', 'period school start', 'period school start', 'period school end', 'period school end']);
+  assert.deepStrictEqual(['bank_branches', 'bb_served_pct', 'vital_enrolled', 'census_housing_units', 'bridges', 'population'].map(kind),
+    ['point calendar 06-30', 'point calendar 06-30', 'point calendar 12-31', 'point calendar 04-01', 'point calendar', 'vintage calendar']);
+  assert.deepStrictEqual(['deaths_all', 'crash_rate_5y', 'hd_deaths', 'netmig_10_plus', 'median_hh_income', 'turnout_pct'].map(kind),
+    ['period calendar 4', 'period calendar 4', 'period calendar 2', 'period calendar 10', 'window calendar 5', 'event calendar']);
+  assert.deepStrictEqual(X.list().filter(v => (v.time.type === 'snapshot') !== !!v.static || (v.static && v.ys.length !== 1)).map(v => v.key), [], 'a snapshot is fixed and holds one date; nothing else is fixed');
+  for (const k of ['ess_bank_km', 'cut_flood_pct', 'jobs_reach_30', 'prov_dentists', 'fire_n_12m', 'tourism_places', 'transit_stops']) {
+    const v = X.V[k]; assert.ok(v.static && v.time.type === 'snapshot' && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v.time.asOf), `${k}: a snapshot with its date, not animated (${JSON.stringify(v.time)})`);
+  }
+  assert.deepStrictEqual(time.faults({}), ['time type']); assert.deepStrictEqual(time.faults({ time: { type: 'yearly' } }), ['time type']);
+  assert.deepStrictEqual(time.faults({ time: { type: 'period' } }), ['kind of year']); assert.deepStrictEqual(time.faults({ time: { type: 'period', year: 'fiscal' } }), ['kind of year']);
+  assert.deepStrictEqual(time.faults({ time: { type: 'period', year: 'school' } }), ['which year names the school year']);
+  assert.deepStrictEqual(time.faults({ time: { type: 'snapshot' } }), ['date of the snapshot']); assert.deepStrictEqual(time.faults({ time: { type: 'snapshot', asOf: 'October 2026' } }), ['date of the snapshot written as year, month, day']);
+  assert.deepStrictEqual([time.faults({ time: { type: 'static' } }), time.faults({ time: { type: 'snapshot', asOf: '2026-10' } }), time.faults({ time: { type: 'event', year: 'calendar' } })], [[], [], []]);
+});
+test('time: the legend names the kind of year when it is not a calendar year, and a period of several years by its first and last', () => {
+  const X = tabEngine();
+  const chip = (key, year) => { X.year = year; X.cache = {}; const L = X.makeLayer(key, 'fill', {}, []); L.id = 1; return X.chip(L, X.evaluate([L])[1]); };
+  assert.strictEqual(chip('fed_grants', 2024), 'federal fiscal year 2024');
+  assert.strictEqual(chip('fac_expended', 2024), 'Puerto Rico fiscal year 2024');
+  assert.strictEqual(chip('sch_enroll', 2023), 'school year 2023–24', 'named by the year it starts');
+  assert.strictEqual(chip('deg_total', 2024), 'school year 2023–24', 'named by the year it ends');
+  assert.strictEqual(chip('fed_grants', 2007), 'first data federal fiscal year 2008');
+  assert.strictEqual(chip('deaths_all', 2021), '2017–2021'); assert.strictEqual(chip('netmig_10_plus', 2020), '2010–2020'); assert.strictEqual(chip('hd_deaths', 2024), '2022–2024');
+  assert.strictEqual(chip('qcew_jobs', 2024), '2024'); assert.strictEqual(chip('bank_branches', 2024), '2024'); assert.strictEqual(chip('ess_bank_km', 2012), 'snapshot 2026');
+  assert.strictEqual(time.label({ time: { type: 'period', year: 'school', named: 'end' } }, 2000), '1999–00');
+  const kinds = new Set(X.list().map(v => X.periodKind(v)));
+  assert.ok(![...kinds].some(k => !k), 'every series has its kind of period in words');
+  assert.strictEqual(X.periodKind(X.V.fed_grants), 'federal fiscal year (October to September), named by the year it ends');
+  assert.strictEqual(X.periodKind(X.V.bank_branches), 'June 30 of each year'); assert.strictEqual(X.periodKind(X.V.median_hh_income), '5-year survey window, named by its last year');
+  assert.match(X.periodKind(X.V.ess_bank_km), /^one date \(\d{4}-\d{2}-\d{2}\)$/);
+  assert.strictEqual(X.periodNote(['fed_grants', 'qcew_jobs', 'fed_grants']), 'Federal grants: federal fiscal year (October to September), named by the year it ends. Jobs (all employers): calendar year');
+  // the legend's note on different periods: a federal fiscal year and a calendar year of the same number are not one period; two calendar-year layers are
+  const note = (keys, year) => { X.year = year; X.cache = {}; const Ls = keys.map((k, i) => { const L = X.makeLayer(k, i ? 'symbol' : 'fill', {}, []); L.id = i + 1; return L; }); return (stackLegend.blocks(X, Ls, X.evaluate(Ls), false).join('').match(/el-period[^>]*>([^<]*)/) || [])[1] || ''; };
+  assert.match(note(['fed_grants', 'qcew_jobs'], 2024), /different periods \(federal fiscal year 2024, 2024\)/);
+  const html = (keys, year) => { X.year = year; X.cache = {}; const Ls = keys.map((k, i) => { const L = X.makeLayer(k, i ? 'symbol' : 'fill', {}, []); L.id = i + 1; return L; }); return stackLegend.blocks(X, Ls, X.evaluate(Ls), false).join(''); };
+  assert.ok(!html(['fed_grants', 'qcew_jobs'], 2024).includes('data-ecyear'), 'only the kind of year differs: no other year matches the periods, so no button offers one');
+  assert.ok(html(['median_hh_income', 'qcew_jobs'], 2025).includes('data-ecyear'), 'a survey window beside a later year still offers the year both hold');
+  assert.strictEqual(note(['qcew_jobs', 'nfip_claims'], 2024), '');
+  assert.match(note(['fac_expended', 'fed_grants'], 2024), /Puerto Rico fiscal year 2024, federal fiscal year 2024/);
+});
+test('time: the kind of year agrees with what the dictionary entry of each series says in words', () => {
+  const X = tabEngine(), said = (v) => { const e = dictEntries[v.dictId] || {}, c = e.coverage || {}; return `${e.definition || ''} ${c.frequency || ''} ${e.plain || ''}`; };
+  const fiscal = /fiscal year|fiscal plan|FY ?\d{4}/i, school = /school year|academic year|enrolled in the fall|public schools? /i;
+  for (const v of X.list()) {
+    const t = v.time, txt = said(v);
+    if (t.year === 'us_fiscal') assert.match(txt, /federal fiscal year/i, `${v.key}: declared a federal fiscal year`);
+    if (t.year === 'pr_fiscal') assert.match(txt, fiscal, `${v.key}: declared a Puerto Rico fiscal year`);
+    if (t.year === 'school') assert.match(txt, school, `${v.key}: declared a school year`);
+    if (t.year === 'calendar' && dictEntries[v.dictId]) assert.doesNotMatch((dictEntries[v.dictId].coverage || {}).frequency || '', /per (federal |municipal )?fiscal year|each school year|[Ee]very (school|academic) year/, `${v.key}: declared a calendar year`);
+  }
 });
 
 // ── the derived adapter ─────────────────────────────────────────────────────
@@ -1236,7 +1379,7 @@ test('seriesFile: arrays are put in the order of the engine places, a survey ser
   assert.deepStrictEqual(v.years[2023], [1, 2, null, 6], 'no estimate stays no value, not a zero');
   assert.deepStrictEqual(v.moe[2024], [.2, .3, .4, .7]);
   assert.deepStrictEqual(v.ys, [2023, 2024]);
-  assert.deepStrictEqual(v.time, { type: 'window', windowYears: 5 });
+  assert.deepStrictEqual(v.time, { type: 'window', windowYears: 5, year: 'calendar' });
   assert.strictEqual(v.group, 'Population · Population and age');
   assert.strictEqual(v.dictId, 'population.acs_x');
   assert.strictEqual(v.built, '2026-10-06');
@@ -2714,14 +2857,14 @@ test('study areas: Area around a point opens from Tools > Map tools (decision 97
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'maptools.js'), 'utf8'), /ecBenchOpen\(view\)/, 'the entry opens the Study areas view');
   assert.match(eco, /v === 'table' \|\| v === 'study'/, 'a link in a pop-up still opens the Study areas view');
   const sa = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'studyareas.js'), 'utf8');
-  assert.match(sa, /addJs\('js\/core\/surfscale\.js\?v=4'\)/, 'the heat images load with the map\'s own reader, on request');
-  assert.match(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'app.js'), 'utf8'), /addJs\('js\/core\/surfscale\.js\?v=4'\)/, 'the same version as the map, so the file is not loaded twice');
+  assert.match(sa, /addJs\('js\/core\/surfscale\.js\?v=5'\)/, 'the heat images load with the map\'s own reader, on request');
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'app.js'), 'utf8'), /addJs\('js\/core\/surfscale\.js\?v=5'\)/, 'the same version as the map, so the file is not loaded twice');
 });
 
 test('study areas: the view loads on first use and every text has Spanish', () => {
   const eco = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'economy.js'), 'utf8'), index = fs.readFileSync(path.join(__dirname, '..', 'site', 'index.html'), 'utf8');
   assert.match(eco, /\['study', T\('Study areas'\)\]/);
-  assert.match(eco, /'js\/core\/study\.js\?v=8', 'js\/studyareas\.js\?v=18'/);
+  assert.match(eco, /'js\/core\/study\.js\?v=8', 'js\/studyareas\.js\?v=20'/);
   assert.ok(!/studyareas\.js|core\/study\.js/.test(index), 'not in the first load of the map');
   const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', 'studyareas.json'), 'utf8'));
   const sa = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'studyareas.js'), 'utf8'), block = sa.slice(sa.indexOf('const METHOD = {'), sa.indexOf('};', sa.indexOf('const METHOD = {')));

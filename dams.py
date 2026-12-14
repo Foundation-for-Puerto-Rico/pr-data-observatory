@@ -7,7 +7,8 @@
 The source (US Government work, public domain; no key): the NID's national CSV, https://nid.sec.usace.army.mil/api/nation/csv (about 70 MB; its first
 line gives the date the inventory was last updated). The build keeps the rows whose State is Puerto Rico (36 on 2026-12-10).
 
-Writes site/data/dams.geojson, one point per dam: name, nid (NID ID), municipio (the municipio whose 2020 Census outline holds the point), river, year
+Writes site/data/dams.geojson, one point per dam: name, nid (NID ID), municipio (the municipio whose 2020 Census outline holds the point) and geoid (its
+5-digit Census code), river, year
 (completed), h (NID height, feet), s (NID storage, acre-feet), purpose (primary) and purposes, owner (the primary owner type, not the owner's name), c (condition
 assessment: S satisfactory, F fair, P poor, U unsatisfactory, N not rated), cd (date of that assessment), insp (last inspection), eap (an Emergency Action
 Plan: Yes, No or blank), hz (hazard potential: High, Significant, Low, Undetermined).
@@ -102,6 +103,7 @@ def assemble(nid):
         raise SystemExit(f"dams: only {len(rows)} Puerto Rico dams in the NID file: the file changed")
     mfc = json.loads((OUT / "municipios.geojson").read_text(encoding="utf-8"))
     mun = [(f["properties"]["municipality"], shape(f["geometry"])) for f in mfc["features"]]
+    geoid = {f["properties"]["municipality"]: f["properties"]["GEOID"] for f in mfc["features"]}   # the 5-digit Census code (data standard: places)
     tree = STRtree([g for _, g in mun])
     feats, county_differs, unknown_condition = [], 0, set()
     for x in sorted(rows, key=lambda r: r["NID ID"]):
@@ -117,7 +119,7 @@ def assemble(nid):
         if cond not in CONDITION:
             unknown_condition.add(cond)
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lon, 5), round(lat, 5)]},
-                      "properties": {"name": tidy(x["Dam Name"]), "nid": x["NID ID"], "municipio": muni, "river": tidy(x.get("River or Stream Name")),
+                      "properties": {"name": tidy(x["Dam Name"]), "nid": x["NID ID"], "municipio": muni, "geoid": geoid[muni], "river": tidy(x.get("River or Stream Name")),
                                      "year": num(x.get("Year Completed")), "h": num(x.get("NID Height (Ft)")), "s": num(x.get("NID Storage (Acre-Ft)")),
                                      "purpose": x.get("Primary Purpose") or "", "purposes": x.get("Purposes") or "", "owner": x.get("Primary Owner Type") or "",
                                      "c": CONDITION.get(cond, "N"), "cd": mdy(x.get("Condition Assessment Date")), "insp": mdy(x.get("Last Inspection Date")),
@@ -130,7 +132,7 @@ def assemble(nid):
              "satisfactory": cnt("c", "S"), "fair": cnt("c", "F"), "poor": cnt("c", "P"), "unsatisfactory": cnt("c", "U"), "not_rated": cnt("c", "N"),
              "with_eap": cnt("eap", "Yes"), "municipio_differs_from_nid_county": county_differs,
              "source": "dams.py: US Army Corps of Engineers, National Inventory of Dams (national CSV), Puerto Rico rows"}
-    return {"type": "FeatureCollection", "vintage": nid["updated"], "notes": notes, "features": feats}
+    return {"type": "FeatureCollection", "vintage": nid["updated"], "as_of": nid["updated"], "notes": notes, "features": feats}
 
 
 def build(refresh=False, check=False):

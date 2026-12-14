@@ -325,11 +325,18 @@ test('two-word municipios misspelt (alone, with a stop word, with a real word); 
   assert.strictEqual((await ask('direcciones de las casas vacías en Ponce')).intent, 'sensitive', 'addresses still say why');
 });
 
-test('decision 132, step 2: every dataset an answer shows starts shaded; two make the grid; a third is drawn as symbols', async () => {
+test('decision 132, steps 2 and 4: every dataset an answer shows starts shaded; two make the grid; a third is shaded too and offered side by side', async () => {
   assert.deepStrictEqual((await ask('show jobs', 'en')).modes, [['qcew_jobs', 'fill']], 'one count: shaded, not circles too');
   assert.deepStrictEqual((await ask('coffee farms and plantain farms', 'en')).modes, [['ag_coffee_farms', 'fill'], ['ag_plantain_farms', 'fill']], 'two counts: the two-dataset grid');
   assert.deepStrictEqual((await ask('háblame de Ponce')).modes, [['poverty_pct', 'fill'], ['qcew_jobs', 'fill']], 'a municipio profile: poverty and jobs, both shaded');
-  assert.deepStrictEqual((await ask('poverty, unemployment and jobs', 'en')).modes.map(m => m[1]), ['fill', 'fill', 'symbol'], 'a third dataset: symbols, since a map shades two at most');
+  const three = await ask('poverty, unemployment and jobs', 'en');
+  assert.deepStrictEqual(three.modes.map(m => m[1]), ['fill', 'fill', 'fill'], 'a third dataset: shaded, not turned into circles');
+  assert.strictEqual(three.actions[0], 'See them side by side', 'and the answer offers all three side by side, first');
+  assert.strictEqual((three.html.match(/<small>· shaded, side by side/g) || []).length, 1, 'the third is labelled as shown side by side');
+  const two = await ask('coffee farms and plantain farms', 'en');
+  assert.ok(!two.actions.includes('See them side by side'), 'two datasets: the map shows both, the scatter comes first');
+  assert.strictEqual(two.actions[0], 'Show the scatter plot');
+  assert.ok(!(await ask('pobreza, desempleo y empleos', 'es', '3d')).actions.includes('Verlos lado a lado'), '3D: two datasets as height and color, no side by side');
 });
 
 test('a list of one kind of thing shares its head noun, and a crop beside a crop is the crop: "fincas de café y plátanos", "café y plátanos" (2026-12-10)', async () => {

@@ -66,8 +66,11 @@ async function page(lang, width) {
     check(tag, 'the text filter narrows the list and the totals follow', f2.n > 0 && f2.n < REG.files.length && num(f2.foot) === f2.n, f2);
     // the CSV of what is shown: a header, one line per file, the totals
     const csv = await p.eval(`(async () => { let blob = null; const c = URL.createObjectURL, k = HTMLAnchorElement.prototype.click; URL.createObjectURL = (b) => { blob = b; return 'blob:none'; }; HTMLAnchorElement.prototype.click = function () {};
-      document.querySelector('#dmCsv').click(); URL.createObjectURL = c; HTMLAnchorElement.prototype.click = k; const b = new Uint8Array(await blob.arrayBuffer()), s = await blob.text(); return { lines: s.split('\\n').length, bom: b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf, head: s.split('\\n')[0].slice(0, 40) }; })()`);
+      document.querySelector('#dmCsv').click(); for (let i = 0; i < 100 && !blob; i++) await new Promise(r => setTimeout(r, 50));   // the file is saved by js/download.js, loaded on the first save
+      URL.createObjectURL = c; HTMLAnchorElement.prototype.click = k; const b = new Uint8Array(await blob.arrayBuffer()), s = await blob.text(), t = s.split('\\n'), gap = t.indexOf('');
+      return { lines: gap, bom: b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf, head: t[0].slice(0, 40), block: t[gap + 1], last: t[t.length - 1].slice(0, 40) }; })()`);
     check(tag, 'the CSV holds the files shown and their totals', csv.lines === f2.n + 2 && csv.bom, csv);
+    check(tag, 'the CSV ends with the sources of the data, their license and credit, the date and the address', /^(Sources of the data|Fuentes de los datos),/.test(csv.block) && /^(Downloaded from|Descargado del)/.test(csv.last), csv);
     await p.eval("document.querySelector('#dmReset').click()");
     // growth: the chart, its readout and the measure switch
     check(tag, 'the growth chart is drawn', await p.eval("!!document.querySelector('#dmChart svg path.ln') && document.querySelectorAll('#dmHist tbody tr').length === " + REG.history.length));

@@ -89,7 +89,7 @@ def feature(props, lat, lng):
 
 
 def write(name, feats, notes):
-    doc = {"type": "FeatureCollection", "source": "fpr_baseline", "vintage": VINTAGE, "notes": notes, "features": feats}
+    doc = {"type": "FeatureCollection", "source": "fpr_baseline", "vintage": VINTAGE, "as_of": VINTAGE, "notes": notes, "features": feats}
     (OUT / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 

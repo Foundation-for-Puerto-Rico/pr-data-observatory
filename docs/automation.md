@@ -1,6 +1,6 @@
 # Automatic data updates
 
-How the observatory keeps its data current without a person running builds. Part 1 is the bot that publishes; part 2 is when each source is checked and rebuilt.
+How the observatory keeps its data current without a person running builds (the policy is `docs/governance.md`, section 4.4). Part 1 is the bot that publishes; part 2 is when each source is checked and rebuilt.
 
 ## 1. The bot: a GitHub App
 
@@ -8,7 +8,7 @@ How the observatory keeps its data current without a person running builds. Part
 
 1. A job refreshes a source and runs its data checks.
 2. If the data changed, it pushes a `bot/...` branch and opens a pull request **as the App**.
-3. That pull request starts `tests.yml` like anyone's, and the job turns on **auto-merge**: GitHub merges it only when the required "checks" pass. If they fail, it stays open for a person.
+3. That pull request starts `tests.yml` like anyone's. The job then merges it **as the App** once the required "checks" pass (`.github/bot-merge.sh`, which tries every minute for up to 45 minutes). If they fail, it turns on auto-merge and the pull request stays open for a person. It does not rely on auto-merge alone: a second ruleset on `main` asks for an approval from people with write access, and the App's exemption from it applies only to a direct merge, not to auto-merge (2026-12-12).
 4. The merge publishes the site (`pages.yml` runs on every push to `main` that touches `site/`).
 
 Until the App exists, the jobs push their branch and say in the run summary that a pull request must be opened by hand.
@@ -75,6 +75,44 @@ The issue **"Data freshness"** always holds the latest report. It gets a comment
   - the source is too big for a runner (the ACS detail tables, Overture places, the flood zones and the land-use plan add up to about 3 GB);
   - or a runner cannot reach it (OpenStreetMap's Overpass, the Police reports' server).
 - **Needs a code edit first:** a few scripts name their years in the code (for example `small_area.VINTAGES`). The report names the edit.
+
+### Source terms: the clock and the daily watch
+
+The same morning run also looks after the terms of the sources (`source_terms.py`; the rule is `docs/governance.md`, 4.1). Its part of the
+report is headed "Source terms".
+
+- **The daily watch.** For the address of each license or set of terms, `dictionary_src/terms_pages.json` keeps a mark of what the page
+  said on the day its reference was taken: a short SHA-256 of the page's readable words (scripts, styles and tags left out), or the size of
+  a file such as a PDF. The run reads every page again and lists each terms page whose mark differs, under "Terms pages that changed: read
+  them again". A page stays in that list every day until a person records a new reading, so nothing depends on the Actions cache. The cache
+  only remembers which changes and failures were already announced: a changed page or a page that starts failing notifies once.
+- **The clock.** The report lists the checks of terms that have run out or run out within 60 days. The contract fails once a check is
+  older than 12 months, so these are the ones to read first.
+
+### Credentials: the day each one runs out
+
+The same run reads the register of credentials (`dictionary_src/credentials.json`; `docs/governance.md`, rule 4.8). A key or token that runs
+out within 30 days, or has run out, is listed under "Credentials", once for each day it runs out. Renew it as its guide says, set the new value
+in the GitHub secret, and record the new day in the register. A credential that runs out stops only the refresh that uses it.
+
+The rebuilds that run on a person's computer, and what that computer needs, are in `docs/local-rebuilds.md`.
+- **Time.** The watch stops after 8 minutes and starts the next day with the pages it checked longest ago.
+
+What a person does when a terms page changed, or a check runs out:
+
+1. Read the page, and the source's own page if the terms moved. If the terms no longer allow the use, the data come down (principle 1).
+2. If the license, the credit line or a condition changed, edit the source's record in `dictionary_src/sources.json`, and its record in
+   `dictionary_src/licences.json` when the source is open with conditions.
+3. Record the reading: `python source_terms.py --renew ID --found verified|stated|unclear`. It dates the check, writes what the reading
+   found and takes the page's reference again. For a license of the register: `python source_terms.py --read LICENCE`.
+4. Run `python dictionary.py` and open a pull request like any other change.
+
+A page whose server refuses a person's computer and answers the daily check keeps its record when `--renew` cannot read it. After reading
+the page in a browser, copy the mark and size the report gives under "Now": `python source_terms.py --accept ADDRESS MARK SIZE`.
+
+**A new year of data.** When a rebuild moves a file's last year, the Tests workflow asks for a reading of the terms of one of the file's
+sources from the last 30 days (`python source_terms.py --vintage`). The `[review]` pull request of the rebuild says so: read the terms of
+the source that brought the new year, run `--renew` on that branch and push.
 
 ### The schedule
 
@@ -192,6 +230,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | Comptroller audit report list (municipal branch) | every 90 days | Jan, Feb | by hand (local) | after a person reviews it |
 | Comptroller municipal statistics (workbook Banco Central Municipios) | every 90 days | — | by hand (local) | after a person reviews it |
 | Department of Education school profile: CRECE results by municipio | every 90 days | — | by hand (local) | after a person reviews it |
+| Federal Judicial Center Integrated Database: civil cases | every 90 days | Jan, Feb, Mar | by hand (local) after a code edit | after a person reviews it |
 | USACE National Inventory of Dams | every 30 days | — | automatic | after a person reviews it |
 <!-- schedule:end -->
 
@@ -206,7 +245,8 @@ Some sources are never checked, because they do not change or are not downloaded
 
 - Actions → **Data freshness** → Run workflow. Tick "all" to run every check now.
 - Actions → **Rebuild a data source** → Run workflow, and choose the unit.
-- On a computer: `python freshness.py --all`. The answers go to `.freshness/`, which git ignores.
+- On a computer: `python freshness.py --all`. The answers go to `.freshness/`, which git ignores. `--no-terms` leaves out the check of source terms.
+- The terms alone: `python source_terms.py` prints the clock, `python source_terms.py --watch` reads every terms page now and compares it, and `python source_terms.py --marks` prints what each page says now.
 
 ### Tested on a clean runner
 
@@ -221,4 +261,8 @@ Two units stay local:
 - **HRSA:** it remakes its files every day, so the file size is the only steady sign of a change. A change in content that keeps the same size is missed until the next size change.
 - **OpenStreetMap:** it changes every day, so it is renewed by hand once a quarter instead of on a signal.
 - **A failed rebuild:** the daily check records the new answer before the rebuild runs, so a rebuild that fails is not started again by itself. The new release stays in the issue, and the failed run shows in Actions; run "Rebuild a data source" by hand.
-- **Lost answers:** a check compares with its last answer. If the Actions cache is lost (it is deleted after 7 days unused), the next run takes new baselines and reports nothing that day.
+- **Lost answers:** a check compares with its last answer. If the Actions cache is lost (it is deleted after 7 days unused), the next run takes new baselines and reports nothing that day. The watch of terms pages does not have this limit: its references are in the repository.
+- **Terms pages a program cannot compare:** 18 of the 84 on 2026-12-12. Their servers refuse programs, they show their text only in a browser, their certificate cannot be verified, or their text changes between two readings. Each record of `dictionary_src/terms_pages.json` gives the reason. A person reads these pages when the source's check runs out.
+- **Terms pages read from one place only:** FEMA's two pages, the Fish and Wildlife Service's and the IMF's answer GitHub's runner and refuse other computers (measured on 2026-12-12), so their references are the runner's own readings. The NRCS page is the opposite and is not compared.
+- **What the watch sees:** the words of one page. It does not see terms that moved to another address, a change inside a PDF that keeps its size, or words that a script adds in the browser. The 12-month reading covers those.
+- **A date can stop the build:** the clock counts days, so the Tests workflow, the rebuilds and the nightly transit refresh fail once a check is older than 12 months, even when nothing else changed. The warnings start 60 days before.

@@ -40,7 +40,7 @@
   };
   let imP = null;
   const image = () => {   // Save the map as an image (decision 97 step 3): js/mapimage.js and core/mapimage.js, loaded the first time
-    imP = imP || allIn([I18N.load('mapimage'), addJs('js/core/mapimage.js?v=1').then(() => addJs('js/mapimage.js?v=1'))]).catch(e => { imP = null; throw e; });
+    imP = imP || allIn([I18N.load('mapimage'), addJs('js/core/mapimage.js?v=1').then(() => addJs('js/mapimage.js?v=2'))]).catch(e => { imP = null; throw e; });
     imP.then(() => MapImage.save(), fail);
   };
   const run = (spec) => {

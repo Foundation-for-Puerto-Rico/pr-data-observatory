@@ -286,7 +286,7 @@ def build(refresh=False, check=False):
     feats.sort(key=lambda f: (f["properties"]["name"], f["properties"]["usgs"]))
     if len(feats) < 40:   # 70 or so on 2026-11-11: fewer than 40 means the API answered with part of the network
         raise SystemExit(f"river_gauges: only {len(feats)} gauges with a recent reading and a usual flow; not written")
-    out = {"type": "FeatureCollection", "source": "usgs_water", "vintage": S["fetched"], "built": S["fetched"],
+    out = {"type": "FeatureCollection", "source": "usgs_water", "vintage": S["fetched"], "as_of": S["fetched"], "built": S["fetched"],
            "notes": {"gauges": len(feats), "rivers": len({f["properties"]["name"] for f in feats}), "municipios": len({f["properties"]["geoid"] for f in feats}),
                      "stream_sites": S["stream_sites"], "stopped_reporting": S["stale"] + S["stream_sites"] - S["with_discharge"],
                      "usual_years": f"{YEARS[0]}-{YEARS[1]}", "min_years": MIN_YEARS, "left_out": left_out,

@@ -24,6 +24,8 @@ New shared modules in `site/js/core/`:
 **Trend view and the keyboard (2026-10-27):** the Trend chart is a slider (`ecTrendKeys` in workbench.js): with the focus on it, Left and Down go one year back, Right and Up one year on, Page Down and Page Up five years, Home and End to the ends. The chosen year opens the chart's own tooltip for every visible line, and a screen reader hears the year and each line's value (`aria-valuetext`). The tooltip closes when the focus leaves. `tests/browser/usability.js` checks it.
 - **`stats.js`** gained ranks, Spearman correlation, pairwise-complete correlation, the matrix, z-scores and peers.
 
+**From the legend (decision 132, step 6):** with two datasets shaded together, "See the relation (scatter plot)" in the map legend opens the Scatter view with the first across and the second up, as in the two-dataset legend (`docs/side-by-side.md`).
+
 ## Correlations
 
 The tab takes up to eight visible layers, each as the map shows it (year, rescaling, settings).
@@ -43,7 +45,7 @@ The tab takes up to eight visible layers, each as the map shows it (year, rescal
 - The classes come from every year together, the same rule as "Hold classes fixed across years". A color therefore means the same in each map.
 - The Puerto Rico value is under each map.
 
-**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps.
+**By layer:** one map for each visible layer (up to 8), each with its own classes. The note says the colors are not comparable between maps. For two to four datasets, "Side by side" on the map itself (decision 132, step 4, `docs/side-by-side.md`) shows larger maps, each with its legend; the small multiples stay for five to eight datasets and for one dataset across the years.
 
 **Swipe view:** two layers on one SVG; the second is clipped at the divider.
 
@@ -91,7 +93,8 @@ The result is a dataset of the engine (`user_composite`, a snapshot of the year 
   - the rank among the municipios with a value (1 is the highest, `Core.stats.rank`);
   - Puerto Rico's value on the same measure;
   - an SVG trend line of up to 15 years.
-- Datasets with no value for the place are left out, and the page counts them. The exception is a dataset that gives an empty place a meaning (a shortage area): it shows that meaning instead.
+- For the Comptroller's municipal finance and staff series (`muni_*`), where an empty year means the municipio did not report it, a place with no value in the latest year shows the latest year it does have, with that year on the row; its rank and Puerto Rico's value are of that same year. No other dataset falls back to an older year: there an empty year means something else (no money that year, a withheld figure).
+- Datasets with no value for the place in any year are left out, and the page counts them. The exception is a dataset that gives an empty place a meaning (a shortage area): it shows that meaning instead.
 
 **Peers:** the five municipios nearest on the logarithms of population and of residents per km², each put on z-scores across the 78 (`Core.stats.peers`). The page states this method next to the list. A small map marks the place and its peers.
 

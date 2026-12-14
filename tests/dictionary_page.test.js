@@ -15,9 +15,10 @@ const byId = Object.fromEntries(list.entries.map(e => [e.id, e]));
 test('the list file has every entry of dictionary.json, in the same order, and the page-level parts', () => {
   assert.deepStrictEqual(list.entries.map(e => e.id), full.entries.map(e => e.id));
   for (const k of ['built', 'snapshot', 'snapshot_built', 'domains', 'domain_registry', 'legacy_domain_names', 'id_alias', 'glossary']) assert.deepStrictEqual(list[k], full[k], k);
-  // the Spanish of the source cards and of the area texts is in the Spanish page's own file (below)
+  // the Spanish of the source cards and of the area texts is in the Spanish page's own file (below); the authority and lineage of a source stay in
+  // dictionary.json only, because the page does not show them (dictionary.py NOT_ON_THE_PAGE; docs/data-standards.md, section 11)
   const strip = (o, keys) => Object.fromEntries(Object.entries(o).map(([id, x]) => [id, Object.fromEntries(Object.entries(x).filter(([k]) => !keys.includes(k)))]));
-  assert.deepStrictEqual(list.sources, strip(full.sources, ['access_es', 'cadence_es', 'used_for_es', 'terms_note_es']), 'sources');
+  assert.deepStrictEqual(list.sources, strip(full.sources, ['access_es', 'cadence_es', 'used_for_es', 'terms_note_es', 'authority', 'lineage']), 'sources');
   assert.deepStrictEqual(list.domain_info, strip(full.domain_info, ['summary_es', 'groups_es']), 'domain_info');
   assert.strictEqual(list.labels_es, undefined);
 });
@@ -103,7 +104,7 @@ test('the Spanish is in the Spanish page\'s own files, is all of it, and nothing
   const heldPlain = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'held_for_review.json'), 'utf8')).dictionary_plain);
   for (const id of heldPlain) { assert.ok(es.held.includes(id), id + ' is held'); assert.strictEqual(details[id].plain_es, undefined, id + ': no Spanish summary'); }
   assert.deepStrictEqual(es.labels, full.labels_es);
-  const labelsOf = (e) => [e.unit, e.geography, e.group, (e.coverage || {}).frequency];
+  const labelsOf = (e) => [e.unit, e.geography, e.group, (e.coverage || {}).frequency, e.counts_label, e.dollars_label, e.levels_label];
   const openLabels = new Set(open.flatMap(labelsOf));
   for (const k of Object.keys(es.labels)) assert.ok(openLabels.has(k), `labels: "${k}" is used by an entry that is not held`);
   for (const [id, s] of Object.entries(full.sources)) for (const f of ['access', 'cadence', 'used_for', 'terms_note']) assert.strictEqual((es.sources[id] || {})[f], s[f + '_es'], `${id}.${f}`);

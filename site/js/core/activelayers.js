@@ -45,6 +45,7 @@
       clear: () => get().clear({ scenario: true, keepPlace: true }),   // the layers, the composite and the scenario
       snapshot: () => { const a = get(); return a ? a.snap() : null; },
       restore: s => { const a = get(); if (a && s) a.restore(s); },
+      actions: () => { const a = get(); return a && a.actions ? a.actions() : []; },   // buttons under the list: { label, icon, on, run } (the 2D map's "Side by side")
     };
   }
   function plan(get) {
@@ -79,6 +80,7 @@
         return n;
       },
       sig: () => parts.map(p => p.sig ? p.sig() : JSON.stringify(p.list())).join('|'),   // what is on: a change after "Turn all off" withdraws its Undo
+      actions: () => parts.flatMap(p => p.actions ? p.actions() : []),
       snapshot: () => parts.map(p => p.snapshot()),
       restore: s => parts.forEach((p, i) => p.restore(s[i])),
     };
@@ -225,10 +227,12 @@
     const watch = (on) => { if (!ro) return; ro.disconnect(); if (on) [...host.querySelectorAll(HARD), doc.getElementById('timebar')].filter(Boolean).forEach(e => ro.observe(e)); };
     const setOpen = (on) => { chip.setAttribute('aria-expanded', String(on)); panel.hidden = !on; wrap.classList.toggle('open', on); sig = null; watch(on); if (on) render(); };
     const focusBack = () => { const b = doc.getElementById('toastAct'); (!wrap.hidden ? chip : b && !b.hidden && tEl().classList.contains('show') ? b : host.matches('[tabindex]') ? host : host.querySelector('canvas') || host).focus(); };
+    let acts = [];
     function build(items, every) {
       const kept = every.some(i => i.keep), all = every.some(i => !i.keep);
       box.innerHTML = `<ul class="al-list" aria-label="${esc(T('Layers on the map'))}">${items.map(i => `<li><span class="al-name">${esc(i.name)}${i.group ? `<small>${esc(i.group)}</small>` : ''}</span><button type="button" class="icon-btn small al-x" data-id="${esc(i.id)}" aria-label="${esc(T('Turn off {name}', { name: i.name }))}" title="${esc(T('Turn off {name}', { name: i.name }))}"><span class="ms-icon" aria-hidden="true">close</span></button></li>`).join('')}</ul>`
         + (kept ? `<p class="al-note">${esc(T('Turn all off keeps the planned route; use its × to remove it.'))}</p>` : '')
+        + (acts.length ? `<div class="al-acts">${acts.map((a, k) => `<button type="button" class="btn small al-act" data-k="${k}" aria-pressed="${!!a.on}">${a.icon ? `<span class="ms-icon" aria-hidden="true">${esc(a.icon)}</span>` : ''}${esc(a.label)}</button>`).join('')}</div>` : '')
         + (all ? `<button type="button" class="btn small al-all">${esc(T('Turn all off'))}</button>` : '');
     }
     function render() {
@@ -239,7 +243,8 @@
       wrap.hidden = !n; host.classList.toggle('al-on', !!n); wrap.classList.toggle('pinned', wide());
       if (n && wide() && !folded && !isOpen()) { setOpen(true); return; }
       if (!n) { if (isOpen()) setOpen(false); if (had) focusBack(); return; }
-      const s = isOpen() && JSON.stringify(items); if (!s || s === sig) return fit();
+      acts = adapter.actions ? adapter.actions() : [];
+      const s = isOpen() && JSON.stringify([items, acts.map(a => [a.label, !!a.on])]); if (!s || s === sig) return fit();
       const at = had && doc.activeElement.classList.contains('al-x') ? [...panel.querySelectorAll('.al-x')].indexOf(doc.activeElement) : -1;
       const docked = !!(ctl && ctl.docked), ec = (i) => /^ec\d/.test(i.id);   // the Economy tab's layers show as their own cards in the dock
       dockEl.hidden = !(docked && items.some(ec));
@@ -256,7 +261,7 @@
       if (!ids || wrap.hidden) doc.getElementById('toastAct').focus();
     }
     chip.onclick = () => { const on = !isOpen(); setOpen(on); if (wide()) { folded = !on; try { root.sessionStorage.setItem('alFolded', folded ? '1' : '0'); } catch { /* not kept */ } } };
-    panel.onclick = e => { const x = e.target.closest('.al-x'); if (x) off([x.dataset.id]); else if (e.target.closest('.al-all')) off(null); };
+    panel.onclick = e => { const x = e.target.closest('.al-x'), b = e.target.closest('.al-act'); if (x) off([x.dataset.id]); else if (e.target.closest('.al-all')) off(null); else if (b && acts[+b.dataset.k]) acts[+b.dataset.k].run(); };
     wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); setOpen(false); chip.focus(); } });
     doc.addEventListener('pointerdown', e => { if (isOpen() && !wide() && !wrap.contains(e.target)) setOpen(false); }, true);   // a wide screen keeps it open
     doc.addEventListener('change', () => ctl.update(), true);   // capture: the change events code fires do not bubble

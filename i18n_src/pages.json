@@ -100,6 +100,15 @@
             "workbench.js"
           ]
         },
+        "sidebyside": {
+          "scopes": [
+            "sidebyside"
+          ],
+          "scripts": [
+            "core/minimap.js",
+            "sidebyside.js"
+          ]
+        },
         "landuse": {
           "scopes": [
             "landuse"
@@ -114,6 +123,15 @@
           ],
           "scripts": [
             "econ_level.js"
+          ]
+        },
+        "mapby": {
+          "scopes": [
+            "mapby"
+          ],
+          "scripts": [
+            "core/mapby.js",
+            "econ_mapby.js"
           ]
         },
         "facilities": {
@@ -416,6 +434,14 @@
           "scripts": [
             "datachecks.js"
           ]
+        },
+        "standards": {
+          "scopes": [
+            "datastandards"
+          ],
+          "scripts": [
+            "datastandards.js"
+          ]
         }
       }
     },
@@ -459,6 +485,7 @@
         "core/datasets.js",
         "core/minimap.js",
         "profile_region.js",
+        "profile_tourism.js",
         "profile.js",
         "chatboot.js"
       ],
@@ -519,6 +546,7 @@
         "core/datasets.js",
         "core/munifocus.js",
         "core/compare.js",
+        "core/panel.js",
         "compare.js",
         "chatboot.js"
       ],
@@ -1415,6 +1443,34 @@
         }
       }
     },
+    "governance": {
+      "file": "governance.html",
+      "scopes": [
+        "common",
+        "governance",
+        "about_page",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "governance_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "about_page",
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "healthconditions": {
       "file": "health-conditions.html",
       "scopes": [
@@ -1548,6 +1604,33 @@
         "core/knowledge.js",
         "visitor_economy.js",
         "visitor_places.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "fedcivil": {
+      "file": "federal-civil-cases.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "fedcivil",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
         "chatboot.js"
       ],
       "pick": [

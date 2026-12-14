@@ -98,12 +98,12 @@ body.econ-active .hover-info { display: none !important; }
 .el-step .ms-icon { font-size: 16px; }
 .el-stepbar { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border, #d6dbe1); }
 .el-stepbar .chip[disabled] { opacity: .45; cursor: default; }
-.econ-legend .row { display: flex; align-items: center; gap: 8px; padding: 1px 0; }
-.econ-legend .row .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); flex: none; }
-.econ-legend .row small { margin-left: auto; color: var(--color-text-muted); padding-left: 8px; }
+.econ-legend .row, .sbs-cell .row, .sbs-where .row { display: flex; align-items: center; gap: 8px; padding: 1px 0; }
+.econ-legend .row .sw, .sbs-cell .row .sw, .sbs-where .row .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); flex: none; }
+.econ-legend .row small, .sbs-cell .row small, .sbs-where .row small { margin-left: auto; color: var(--color-text-muted); padding-left: 8px; }
 /* less reliable values: hatched on the map, so hatched in the legend; a dashed outline for symbols; italics in the tables */
-.econ-legend .row .sw.hatch { background: repeating-linear-gradient(135deg, #2A2E2E 0 1.2px, #fff 1.2px 2.4px, #E6E6E6 2.4px 5px); }
-.econ-legend .row .sw.dash { border: 1.5px dashed var(--color-text); border-radius: 50%; background: transparent; }
+.econ-legend .row .sw.hatch, .sbs-cell .row .sw.hatch, .sbs-where .row .sw.hatch { background: repeating-linear-gradient(135deg, #2A2E2E 0 1.2px, #fff 1.2px 2.4px, #E6E6E6 2.4px 5px); }
+.econ-legend .row .sw.dash, .sbs-cell .row .sw.dash { border: 1.5px dashed var(--color-text); border-radius: 50%; background: transparent; }
 .el-note { font-size: 11px; color: var(--color-text-muted); line-height: 1.3; margin-top: 3px; }
 .el-note.el-flat, .el-note.el-period { color: var(--color-text); background: var(--ws-n-warn); border-left: 3px solid #FFA600; padding: 4px 6px; margin: 4px 0; }   /* every area has the same value (stack.js flat) */
 table.ec-tbl td.unrel b, table.ec-tbl td.unrel, .eh-row b.unrel { font-style: italic; }
@@ -114,16 +114,51 @@ table.ec-tbl td.unrel b, table.ec-tbl td.unrel, .eh-row b.unrel { font-style: it
 .el-sizes .sz { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .el-sizes i { display: block; border-radius: 50%; opacity: .75; border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
 .el-sizes small { color: var(--color-text-muted); }
-/* two datasets together (stack.js bivariate; decision 123): the names and the low / middle / high marks sit on the grid, each color counts its municipalities and can be chosen */
-.biv { display: grid; grid-template-columns: max-content repeat(3, 50px); grid-auto-rows: auto; gap: 2px; align-items: center; margin: 2px 0; }
-.biv-y, .biv-x { font-size: 11px; font-weight: 600; line-height: 1.25; }
-.biv-y { margin-top: 4px; }   /* above the grid, not in it: a long name must not widen the grid's first column */
-.biv-x { grid-column: 2 / -1; margin-top: 1px; }
-.biv-y small, .biv-x small { font-weight: 400; color: var(--color-text-muted); }
+/* two datasets together (stack.js bivariate; decision 123): the names and the low / middle / high marks sit on the grid, each color counts its municipalities and can be chosen.
+   Decision 133, step 2: each dataset has an axis bar of its three colors ending in an arrowhead (upward in pink, to the right in teal) and its name in a chip edged with
+   that color; the marks recede. --biv-a and --biv-b are the axis colors for lines and text marks: the grid's teal is darkened on a light background to keep 3:1 against it
+   (WCAG 1.4.11, measured: #2b8f8f is 3.9:1 on white and #be64ac 3.7:1, both above 3:1 on the light box over a gray map, #ececec; on the dark box, #161b20, #5ac8c8 is 8.7:1 and #be64ac 4.6:1). */
+.biv-block { --biv-a: #2b8f8f; --biv-b: #be64ac; }
+html[data-theme=dark] .biv-block { --biv-a: #5ac8c8; }
+.biv-block > .el-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.biv-swap { margin-left: auto; font-size: 11.5px; white-space: nowrap; }
+/* "Groups within" (decision 133, step 3a): where the grid's thirds are cut from, all of Puerto Rico or a region of whole municipios */
+.biv-scope { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; font-size: 12px; color: var(--color-text-muted); }
+.biv-scope select { height: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; font-size: 12px; padding: 0 6px; background: var(--color-surface); color: var(--color-text); min-width: 0; max-width: 100%; flex: 1 1 140px; }
+.biv-scope select.on { border-color: var(--color-primary-dark); box-shadow: inset 3px 0 0 var(--color-primary-dark); }
+/* the map by region or district (decision 133, step 3b; econ_mapby.js): which areas, the way back, and the values of seven or eight areas in order */
+.mb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 6px; padding: 4px 8px; border-left: 3px solid var(--color-primary-dark); background: rgba(127,127,127,.08); font-size: 12px; font-weight: 600; }
+.mb-list { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 6px 0 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mb-list th, .mb-list td { padding: 2px 4px; overflow-wrap: break-word; border-bottom: 1px solid var(--color-border); text-align: right; vertical-align: top; }
+.mb-list th[scope="row"], .mb-list thead th:first-child { width: 56%; text-align: left; font-weight: 500; }
+.mb-list thead th { font-weight: 600; color: var(--color-text-muted); }
+.mb-list thead .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; }
+.biv { display: grid; grid-template-columns: 14px max-content repeat(3, minmax(36px, 50px)); grid-auto-rows: auto; gap: 2px; align-items: center; margin: 2px 0; }   /* the colors narrow on a phone's legend */
+.biv-n { margin: 4px 0 3px; line-height: 1.25; }
+.biv-nb { --biv-c: var(--biv-b); }
+.biv-na { --biv-c: var(--biv-a); grid-column: 2 / -1; width: 0; min-width: 100%; margin: 3px 0 0; }   /* in the grid, under the marks of its bar; a long name wraps in the grid's width and never widens the column of the marks (width 0 to size the grid, then its whole span) */
+.biv-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 7px; border: 1.5px solid var(--biv-c); border-radius: 5px; font-size: 13px; font-weight: 600; color: var(--color-text); }
+.biv-chip .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.biv-n small { display: block; margin: 1px 0 0 2px; font-size: 11px; font-weight: 400; color: var(--color-text-muted); }
+.biv-bar { display: block; position: relative; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+html[data-theme=dark] .biv-bar { box-shadow: none; }
+.biv-bb { grid-row: 1 / span 3; grid-column: 1; justify-self: center; align-self: stretch; width: 6px; margin-top: 10px; }   /* upward: room above for its arrowhead */
+.biv-bb::before { content: ''; position: absolute; left: -4px; top: -10px; border: 7px solid transparent; border-top: 0; border-bottom: 10px solid var(--biv-b); }
+.biv-ba { grid-column: span 3; height: 6px; margin: 4px 10px 2px 0; }   /* to the right: room after it for its arrowhead */
+.biv-ba::after { content: ''; position: absolute; right: -10px; top: -4px; border: 7px solid transparent; border-right: 0; border-left: 10px solid var(--biv-a); }
 .biv-ty, .biv-tx { font-size: 10.5px; line-height: 1.15; color: var(--color-text-muted); }
 .biv-ty { text-align: right; padding-right: 4px; }
 .biv-tx { text-align: center; align-self: start; }
-.biv-ty b, .biv-tx b { color: var(--color-text); font-weight: 600; }
+.biv-wb, .biv-wa { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }   /* a name in the key, underlined in its axis color */
+.biv-wb { text-decoration-color: var(--biv-b); }
+.biv-wa { text-decoration-color: var(--biv-a); }
+/* pointing links the parts: a name, its bar and its marks light one another; a mark lights its row or column of colors (the others fade); a color lights its two marks */
+.biv-block:has(:is(.biv-nb, .biv-bb, .biv-ty):hover) .biv-nb .biv-chip, .biv-block:has(:is(.biv-na, .biv-ba, .biv-tx):hover) .biv-na .biv-chip { box-shadow: 0 0 0 1.5px var(--biv-c); }
+.biv-block:has(.biv-nb:hover) .biv-ty, .biv-block:has(.biv-na:hover) .biv-tx { color: var(--color-text); }
+.biv:has(.biv-ty[data-r="0"]:hover) .biv-c:not([data-ecbiv^="0,"]), .biv:has(.biv-ty[data-r="1"]:hover) .biv-c:not([data-ecbiv^="1,"]), .biv:has(.biv-ty[data-r="2"]:hover) .biv-c:not([data-ecbiv^="2,"]),
+.biv:has(.biv-tx[data-c="0"]:hover) .biv-c:not([data-ecbiv$=",0"]), .biv:has(.biv-tx[data-c="1"]:hover) .biv-c:not([data-ecbiv$=",1"]), .biv:has(.biv-tx[data-c="2"]:hover) .biv-c:not([data-ecbiv$=",2"]) { opacity: .25; }
+.biv:has(.biv-c[data-ecbiv^="0,"]:is(:hover, :focus-visible)) .biv-ty[data-r="0"], .biv:has(.biv-c[data-ecbiv^="1,"]:is(:hover, :focus-visible)) .biv-ty[data-r="1"], .biv:has(.biv-c[data-ecbiv^="2,"]:is(:hover, :focus-visible)) .biv-ty[data-r="2"],
+.biv:has(.biv-c[data-ecbiv$=",0"]:is(:hover, :focus-visible)) .biv-tx[data-c="0"], .biv:has(.biv-c[data-ecbiv$=",1"]:is(:hover, :focus-visible)) .biv-tx[data-c="1"], .biv:has(.biv-c[data-ecbiv$=",2"]:is(:hover, :focus-visible)) .biv-tx[data-c="2"] { color: var(--color-text); font-weight: 600; }
 .biv-c { height: 34px; min-height: 0; padding: 0; border: 0; border-radius: 3px; font: 600 12.5px/1 inherit; cursor: pointer; }
 .biv-c:hover { box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
 .biv-c.on { outline: 2px solid var(--color-text); outline-offset: 1px; }
@@ -197,6 +232,49 @@ table.ec-tbl.mx td.mx-d { color: var(--color-text-muted); background: var(--colo
 .mm-cell figcaption { font-size: 12px; display: flex; justify-content: space-between; gap: 6px; }
 .mm-cell figcaption small { color: var(--color-text-muted); }
 .mm-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+/* Side by side (decision 132, step 4; js/sidebyside.js): over the map and its own legend, under the On the map panel, which keeps its place and its switch */
+.sbs { position: absolute; inset: 0; z-index: 860; overflow: auto; background: var(--color-surface); color: var(--color-text); padding: 52px 14px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+.al.pinned.open ~ .sbs { padding-right: 404px; }   /* the panel open on the right of a wide screen */
+body.sbs-open #econLegend, body.sbs-open #econHover, body.sbs-open #map .leaflet-control-container { display: none !important; }
+.sbs-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.sbs-head h2 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.sbs-head h2 .ms-icon { font-size: 19px; color: var(--color-primary-dark); }
+.sbs-place { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.sbs-place select { max-width: min(260px, 52vw); }
+.sbs-head .btn { margin-left: auto; }
+.sbs-note { margin: 0; color: var(--color-text-muted); line-height: 1.35; }
+.sbs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sbs-cell { margin: 0; min-width: 0; background: var(--color-bg, #fff); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.sbs-cell svg { width: 100%; height: auto; display: block; }
+.sbs-cell svg [data-i] { cursor: pointer; }
+.sbs-cell svg path[data-i]:hover { stroke: #2A2E2E; stroke-width: 1.6; }
+.sbs-cell figcaption { font-size: 11.5px; }
+.sbs-val { font-size: 12.5px; padding: 3px 6px; margin-bottom: 4px; border-left: 3px solid var(--color-primary-dark); background: var(--color-surface); }
+.sbs-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--color-border); }
+.sbs-tabs [role="tab"] { flex: none; border: 0; background: none; font: inherit; font-weight: 600; padding: 7px 10px; cursor: pointer; color: var(--color-text-muted); border-bottom: 3px solid transparent; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sbs-tabs [aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-primary-dark); }
+.sbs-cell[hidden] { display: none; }
+/* Where all conditions hold (decision 132, step 5): a condition on each map, and one more map on top */
+.sbs-cond { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 11.5px; }
+.sbs-cond select { min-width: 0; flex: 1; max-width: 100%; font-size: 12px; }
+.sbs-cell.has-cond { border-color: #3b4994; box-shadow: inset 3px 0 0 #3b4994; }
+.sbs-hint { margin: 0; font-size: 11.5px; color: var(--color-text-muted); }
+.sbs-where { border: 2px solid #3b4994; border-radius: var(--radius-md); padding: 8px 10px; background: var(--color-bg, #fff); }
+.sbs-where h3 { margin: 0 0 4px; font-size: 13.5px; }
+.sbs-what { margin: 0 0 6px; padding-left: 18px; font-size: 12px; }
+.sbs-where-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.sbs-where-map { margin: 0; }
+.sbs-where-map svg { width: 100%; height: auto; display: block; }
+.sbs-where-map svg [data-i] { cursor: pointer; }
+.sbs-where-n { margin: 0 0 4px; }
+.sbs-where-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; max-height: 120px; overflow: auto; }
+.sbs-where-list [aria-current="true"] { font-weight: 700; }
+.al-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 14px 0; }   /* the On the map panel's buttons (core/activelayers.js), above Turn all off */
+.al-acts .btn[aria-pressed="true"] { background: var(--color-primary-dark); color: #fff; }
+.ec-aside { margin: 4px 0 0; font-size: 11.5px; }
+.el-aside { color: var(--color-text); background: var(--ws-n-warn); border-left: 3px solid #FFA600; padding: 4px 6px; margin: 4px 0; }
+.el-acts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 2px; }   /* the legend's "See them side by side" and "See the relation" (decision 132, steps 4 and 6) */
+@media (max-width: 640px) { .sbs { padding: 50px 8px 8px; } .sbs-grid, .sbs-where-body { grid-template-columns: minmax(0, 1fr); } .sbs-head .btn { margin-left: 0; } }
 .mm-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.12); }
 .mm-key { font-size: 12px; padding: 6px 0 2px; }
 .sw-map { max-width: 900px; }

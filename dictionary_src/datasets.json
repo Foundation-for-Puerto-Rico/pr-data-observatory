@@ -45,6 +45,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipality",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -68,7 +69,7 @@
    "flags": [
     "counts-only"
    ],
-   "note": "One row per place. Flood, protected-area, land-use and barrio fields are computed at build time by overlay. The transit-distance fields (transit_m, transit_400m, nearest_stop: the nearest mapped stop of any kind, expired timetables and volunteer-mapped stops included) are recomputed by access.py, which the nightly transit refresh also runs. The distance to the nearest stop with a current timetable is in place_access.json. Private homes, holiday rentals, housing, listings named by a street address and care or shelter services are counted but not drawn (places_privacy.py, places_review.json): their rows keep the fields the counts use and carry 'withheld' instead of a name, Overture id, point or nearest stop. No street address, website or other contact detail is published (has_website says only whether one is listed).",
+   "note": "One row per place. Flood, protected-area, land-use and barrio fields are computed at build time by overlay. The transit-distance fields (transit_m, transit_400m, nearest_stop: the nearest mapped stop of any kind, expired timetables and volunteer-mapped stops included) are recomputed by access.py, which the nightly transit refresh also runs. The distance to the nearest stop with a current timetable is in place_access.json. Private homes, holiday rentals, housing, listings named by a street address and care or shelter services are counted but not drawn (places_privacy.py, places_review.json): their rows keep the fields the counts use and carry 'withheld' instead of a name, Overture id, point or nearest stop. No street address, website or other contact detail is published (has_website says only whether one is listed). The rows are Overture records under three licenses (CDLA-Permissive-2.0, Apache 2.0 for Foursquare, CC0 1.0 for AllThePlaces): to copy or share them, give credit, pass on the license texts of the site's licenses folder and say what was changed (licenses/OVERTURE-PLACES-NOTICE.txt; docs/overture-licences.md).",
    "review": [
     {
      "type": "pii",
@@ -134,7 +135,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "object-keys"
+    "key": "object-keys",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -176,7 +178,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "field:GEOID"
+    "key": "field:GEOID",
+    "boundary_year": 2020
    },
    "time": {
     "type": "static",
@@ -207,7 +210,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "field:geoid"
+    "key": "field:geoid",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -318,6 +322,37 @@
    "note": "48 districts (8 senatorial, 40 representative; plan of 2022), each a list of municipio codes with a weight: 1 for a whole municipio, the share of its 2020 Census residents who live in the district for a split one (29 municipios are split between representative districts). Written by district_view.py from legislative_districts.geojson; no figure but residents is stored. The area profile (profile.html?district=) adds up every dataset with these weights (HANDOFF decision 127, step 4). Each representative district also carries a short hint of where it is, in Spanish and English, for the menus of the map, the 3D view and the area profile: its municipio and the barrio with the most of its 2020 residents when it lies in one municipio (\"San Juan (Santurce)\"; a barrio named for its municipio is its town center, \"pueblo\"), all its municipios when it has up to three, else the two with the most residents and how many more; and its places in full for the Region menu's note."
   },
   {
+   "id": "mapby_outlines",
+   "file": "geo/mapby.geojson",
+   "title": {
+    "en": "Outlines of the tourism regions and the senatorial districts, for the map by region or district",
+    "es": "Contornos de las regiones turísticas y los distritos senatoriales, para el mapa por región o distrito"
+   },
+   "domains": [
+    "system.geography"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2020,
+    "last": 2020
+   },
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "sources": [
+    "census_tiger",
+    "census_tiger_sld",
+    "prtc_regions"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "note": "15 outlines, written by mapby_geo.py from files the observatory already publishes: each of the 7 tourism regions as the union of its municipios (municipios.geojson, regions.json) and each of the 8 senatorial districts of the plan of 2022 as the union of its 5 representative districts (legislative_districts.geojson), to 4 decimals. No figure is stored. The 2D map draws them when Settings > Area picks tourism regions or senatorial districts (decision 133, step 3b; docs/map-by.md); the representative districts are drawn from legislative_districts.geojson. The class is the strictest of the sources: the tourism region list states no license."
+  },
+  {
    "id": "exposure_municipio",
    "file": "exposure_municipio.json",
    "title": {
@@ -333,7 +368,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -372,7 +408,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -411,7 +448,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -454,7 +492,8 @@
    "review": [],
    "geography": {
     "level": "tract",
-    "key": "field:GEOID"
+    "key": "field:GEOID",
+    "boundary_year": 2020
    },
    "sources": [
     "census_cartographic"
@@ -483,7 +522,8 @@
    "review": [],
    "geography": {
     "level": "block-group",
-    "key": "field:GEOID"
+    "key": "field:GEOID",
+    "boundary_year": 2020
    },
    "sources": [
     "census_cartographic"
@@ -559,6 +599,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -618,6 +659,7 @@
    "geography": {
     "level": "municipio",
     "key": "names",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -650,6 +692,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -687,6 +730,62 @@
    ]
   },
   {
+   "id": "wcrp_poligonos",
+   "file": "wcrp_poligonos.geojson",
+   "title": {
+    "en": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps",
+    "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes"
+   },
+   "domains": [
+    "communities",
+    "hazards",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "fpr_wcrp"
+   ],
+   "licence_class": "own",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "flags": [
+    "federal-grant"
+   ],
+   "note": "The area each WCRP community's plan draws, for 60 communities: each plan's PDF map was georeferenced to Census TIGER streets, roads, water or barrio lines at the map's own scale (wcrp.py, wcrp_poligonos.geojson). Each outline names the plan page (fuente), the method (metodo) and an estimated error in meters (error_estimado_m; empty where the outline is a whole Census barrio). Sector Josefa Domingo stays a point: its plan draws a line, not an area. Draft: held for FPR review before publication.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "comunidad",
+      "municipio",
+      "estado",
+      "fuente",
+      "metodo",
+      "error_estimado_m",
+      "area_ha"
+     ],
+     "note": "Outlines of the same communities as wcrp.geojson (cleared 2026-10-19), from the approved plans' maps. The WCRP team reviews each outline and FPR approves before this file is merged.",
+     "date": "2026-12-11",
+     "summary": {
+      "en": "Draft community outlines: the program team is checking each one against its plan's map before publication.",
+      "es": "Contornos en borrador: el equipo del programa revisa cada uno contra el mapa de su plan antes de publicarlos."
+     }
+    }
+   ]
+  },
+  {
    "id": "wcrp_rvi_barrio",
    "file": "wcrp_rvi_barrio.json",
    "title": {
@@ -706,7 +805,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -793,7 +893,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -861,7 +962,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -936,6 +1038,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -1361,6 +1464,7 @@
    "geography": {
     "level": "block",
     "key": null,
+    "boundary_year": 2020,
     "ids_not_published": true
    },
    "time": {
@@ -1443,7 +1547,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -1501,7 +1606,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -1645,7 +1751,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -1741,11 +1848,92 @@
    "review": []
   },
   {
+   "id": "dcat",
+   "file": "dcat.jsonld",
+   "title": {
+    "en": "Catalog of the published data files in DCAT, the W3C format that other catalogs read",
+    "es": "Catálogo de los archivos de datos publicados en DCAT, el formato del W3C que leen otros catálogos"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
    "id": "data_checks",
    "file": "data_checks.json",
    "title": {
     "en": "Data checks: consistency rules and the flags reviewed",
     "es": "Verificaciones de datos: reglas de consistencia y las señales revisadas"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
+   "id": "licences",
+   "file": "licences.json",
+   "title": {
+    "en": "Licenses and reuse of the sources with conditions",
+    "es": "Licencias y reutilización de las fuentes con condiciones"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
+   "id": "credits",
+   "file": "credits.json",
+   "title": {
+    "en": "Credits for saved files: the sources of each published file",
+    "es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado"
    },
    "domains": [
     "system.docs"
@@ -1793,6 +1981,33 @@
    "published": "2026-12",
    "generated": true,
    "note": "Medium tier since 2026-12-08: the facts of the data audit (decision 122) took the file just over 1 MB, and it grows with each topic. It loads only when the list of every fact is opened on the Data management page.",
+   "review": []
+  },
+  {
+   "id": "data_standards",
+   "file": "data_standards.json",
+   "title": {
+    "en": "Data standards: the twelve standards and how many files meet each",
+    "es": "Estándares de datos: los doce estándares y cuántos archivos cumplen cada uno"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
    "review": []
   },
   {
@@ -2798,7 +3013,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -2830,7 +3046,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -2863,7 +3080,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -2894,7 +3112,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -2925,7 +3144,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -2956,7 +3176,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -2988,7 +3209,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3019,7 +3241,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3051,7 +3274,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3083,7 +3307,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3119,7 +3344,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3155,7 +3381,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3190,7 +3417,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3225,7 +3453,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3326,7 +3555,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3395,7 +3625,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3425,7 +3656,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3456,7 +3688,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3487,7 +3720,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3523,6 +3757,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -3587,7 +3822,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3619,7 +3855,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3652,7 +3889,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3685,7 +3923,8 @@
    ],
    "geography": {
     "level": "block-group",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3716,7 +3955,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3748,7 +3988,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3779,7 +4020,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "groups.ersv.ids"
+    "key": "groups.ersv.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3810,7 +4052,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -3863,7 +4106,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -3898,7 +4142,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "ids"
+    "key": "ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -3929,7 +4174,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3960,7 +4206,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -3993,7 +4240,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4027,7 +4275,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4058,7 +4307,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4089,7 +4339,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4122,7 +4373,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4156,6 +4408,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4203,6 +4456,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4253,6 +4507,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4283,6 +4538,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4313,6 +4569,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4344,7 +4601,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4405,7 +4663,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4437,7 +4696,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "point",
@@ -4471,7 +4731,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4522,7 +4783,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4573,6 +4835,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4628,6 +4891,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4659,7 +4923,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4691,7 +4956,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4720,7 +4986,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4745,7 +5012,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -4776,7 +5044,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -4825,7 +5094,7 @@
    "tier": "medium",
    "published": "2026-11",
    "review": [],
-   "note": "The 60 m composite of heat.py drawn as an indexed PNG (64 color steps of a blue-gray-red scale around Puerto Rico's median; transparent where there is no value). About one cell per pixel, Web Mercator, under 4,096 pixels wide. Mona, Monito and Desecheo are left out. Its corners and scale are in heat_surface.json. The 2D map and the 3D view draw it when its switch is on. Built by heat.py with surface_image.py; docs/heat.md. Over 1 MB, so the medium tier."
+   "note": "The 60 m composite of heat.py drawn as an indexed PNG (127 color steps: a blue-gray-red scale around Puerto Rico's median, stored out to twice the distance the scale draws; transparent where there is no value). About one cell per pixel, Web Mercator, under 4,096 pixels wide. Mona, Monito and Desecheo are left out. Its corners and scale are in heat_surface.json. The 2D map and the 3D view draw it when its switch is on. Built by heat.py with surface_image.py; docs/heat.md. Over 1 MB, so the medium tier."
   },
   {
    "id": "heat_surface",
@@ -4855,6 +5124,33 @@
    "note": "The corners (west, south, east, north), size, pixel size and color scale (low, center and high in °C, steps and color stops) of heat_surface.png, with the window and source of the composite. Built by heat.py; docs/heat.md."
   },
   {
+   "id": "heat_water",
+   "file": "heat_water.json",
+   "title": {
+    "en": "Surface heat and vegetation: the 60 m cells that are water",
+    "es": "Calor de la superficie y vegetación: las celdas de 60 m que son agua"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usgs_landsat_c2_st"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The cells of heat.py's 60 m grid that Landsat's quality band calls water in at least half of their cloud-free views (lagoons, reservoirs, river mouths), as runs along the grid's cell order, with the grid's corner, size and number of cells. These cells have no surface temperature (heat.py) and no greenness (vegetation.py reads this file). No page loads it. Built by heat.py; docs/heat.md."
+  },
+  {
    "id": "night_heat_surface_png",
    "file": "night_heat_surface.png",
    "title": {
@@ -4881,7 +5177,7 @@
    "tier": "medium",
    "published": "2026-11",
    "review": [],
-   "note": "The night composite of ecostress.py (ECOSTRESS read at 70 m onto heat.py's 60 m grid) drawn as an indexed PNG (64 color steps of a blue-gray-red scale around Puerto Rico's night median; transparent where there is no value), like heat_surface.png. Its corners and scale are in night_heat_surface.json. The maps show it when the surface heat layer's legend is switched to Night. Built by ecostress.py with surface_image.py; docs/ecostress.md."
+   "note": "The night composite of ecostress.py (ECOSTRESS read at 70 m onto heat.py's 60 m grid) drawn as an indexed PNG (127 color steps: a blue-gray-red scale around Puerto Rico's night median, stored out to twice the distance the scale draws; transparent where there is no value), like heat_surface.png. Its corners and scale are in night_heat_surface.json. The maps show it when the surface heat layer's legend is switched to Night. Built by ecostress.py with surface_image.py; docs/ecostress.md."
   },
   {
    "id": "night_heat_surface",
@@ -4919,7 +5215,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -4948,7 +5245,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -4977,7 +5275,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "housing",
@@ -5006,7 +5305,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "housing",
@@ -5063,7 +5363,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "hazards",
@@ -5095,7 +5396,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5126,7 +5428,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5157,7 +5460,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "infrastructure.mobility",
@@ -5187,7 +5491,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "infrastructure.mobility",
@@ -5223,6 +5528,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5255,6 +5561,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5288,6 +5595,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5319,6 +5627,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5350,6 +5659,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5412,7 +5722,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "municipios.ids"
+    "key": "municipios.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5447,7 +5758,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5479,7 +5791,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5506,7 +5819,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5538,7 +5852,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5570,7 +5885,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5602,7 +5918,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "barrio.ids"
+    "key": "barrio.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5633,7 +5950,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5665,7 +5983,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5698,6 +6017,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:mun",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "domains": [
@@ -5766,7 +6086,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "rows:tracts:tract_fields:id"
+    "key": "rows:tracts:tract_fields:id",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -5799,6 +6120,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:g",
+    "boundary_year": 2020,
     "joins_to": "tract"
    },
    "time": {
@@ -5871,7 +6193,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6130,7 +6453,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "rows:rows:columns:id"
+    "key": "rows:rows:columns:id",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6179,7 +6503,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6224,7 +6549,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -6268,7 +6594,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -6365,7 +6692,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6414,6 +6742,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -6462,6 +6791,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -6506,7 +6836,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -6536,7 +6867,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -6643,7 +6975,24 @@
    "tier": "small",
    "published": "2026-11",
    "note": "The data of the Knowledge Area page inflation.html, which loads it (inflation.py; HANDOFF decision 95, docs/inflation-plan-2026-11.md). Puerto Rico's consumer price index (DTRH, all items and 8 major groups, base December 2006 = 100) and the US CPI-U and CPI-W (BLS): 12-month rates by month from January 2000 (monthly), calendar-year averages (annual), the 8 groups with their basket weights (groups), the projection to December five years after the latest month with 80% and 95% bands (projection: the Cleveland Fed's expected US inflation as the central path; the bands are the method's own root mean square errors in a backtest), the backtest of five methods over 44 origins (backtest), the ARDL estimates (ardl), purchasing power (power), median household income from the ACS 1-year in current and constant dollars (income), and Social Security's cost-of-living adjustments computed from the CPI-W (cola). Index values, rates and medians only.",
-   "review": []
+   "review": [
+    {
+     "type": "licence",
+     "status": "open",
+     "fields": [
+      "monthly",
+      "annual",
+      "groups",
+      "projection",
+      "sources"
+     ],
+     "summary": {
+      "en": "DTRH's site asks for authorization for this use; the Cleveland Fed's figures are share-alike (CC BY-SA 4.0)",
+      "es": "el sitio del DTRH pide autorización para este uso; las cifras del Banco de Cleveland son de compartir igual (CC BY-SA 4.0)"
+     },
+     "note": "Terms read again on 2026-12-11 (docs/governance.md, rule 4.1). (1) DTRH: the index from January 2007 and its 8 groups are read from DTRH's labor market site, whose terms of use allow internal, non-commercial use and say that other uses need the copyright holder's authorization; no authorization is on record. The copy on indicadores.pr is under Creative Commons Attribution, but it ends in April 2026 and has no groups. FPR to decide: a basis in law for the use, the indicadores.pr copy only, or withdrawal. (2) Cleveland Fed: the indicator's page licenses the work under CC BY-SA 4.0; the file holds its expected inflation (projection.expected) and a projection built from it, and does not say that they are shared under that license. (3) The file's own list of sources still names the license of the Cleveland Fed and of the Philadelphia Fed as 'Free to use with citation' and DTRH's as 'Government of Puerto Rico public information'; inflation.py and a rebuild correct it once (1) and (2) are decided."
+    }
+   ]
   },
   {
    "id": "health_conditions",
@@ -6803,7 +7152,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "municipios.ids"
+    "key": "municipios.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -6822,7 +7172,35 @@
    "cadence": "snapshot",
    "published": "2026-12",
    "review": [],
-   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, a telephone or a social account and the places with none, one, two or all three of those signs (digital presence, step 2), the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); for Puerto Rico, the places and the digital presence of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
+   "note": "The data of the Knowledge Area page tourism-supply.html, which loads it (tourism_supply.py; HANDOFF decision 131, step 1; docs/tourism-supply.md). Counted from places.json on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out, withheld places counted): for Puerto Rico, each municipio and each tourism region, the places, the places of each of the four categories, the places whose listing had a website, a telephone or a social account and the places with none, one, two or all three of those signs (digital presence, step 2), the places counted and never drawn, and the Tourism Company's endorsed lodging and its rooms (visitor_lodging.json); the land area, the types present and the effective number of types (exp of the Shannon entropy of the type shares), and for each municipio the busiest barrio, its share of the places and the fewest barrios that hold half of them (step 3); for Puerto Rico, the places and the digital presence of each type and the duplicate listings folded. Counts only: no name, point, Overture id or contact detail of a place; tourism_supply.py --check fails the file otherwise, and when it is not what a rebuild from the published files gives."
+  },
+  {
+   "id": "tourism_places",
+   "file": "tourism_places.json",
+   "title": {
+    "en": "Tourism supply: the tourism places drawn on the page's map, with their type, municipio and signs of digital presence",
+    "es": "Oferta turística: los lugares turísticos que dibuja el mapa de la página, con su tipo, municipio y señales de presencia digital"
+   },
+   "geography": {
+    "level": "point",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "tier": "medium",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "sources": [
+    "overture",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "note": "The pins of the map of the Knowledge Area page tourism-supply.html, which loads it after the page has drawn its figures (tourism_supply.py; HANDOFF decision 131; docs/tourism-supply.md). One row, in columns, for each place of places.json that is counted on the observatory's one basis (Overture confidence of 0.50 or more, places of worship left out) and that the map may draw: its name as listed, its type and municipio (positions in the lists 'types' and 'municipios', those of tourism_supply.json), its point to five decimals (lat5 and lng5 are the latitude and longitude times 100,000), its signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added) and the contributor that gave its listing to Overture (source: a position in the list 'contributors', which pairs each contributor with the license of its records). The page also reads it for the list behind each of its numbers and for the file a reader saves from a list (js/tourism_supply_list.js; decision 131, step 4). It holds no withheld place, no Overture id and no contact detail: a private home, a holiday rental of an entire home and a care or shelter service are counted in tourism_supply.json and never drawn. tourism_supply.py --check fails when a pin is not a counted place of its municipio and type, when the places with no pin are not the withheld ones, or when a place has no contributor with a license. The rows are Overture records under three licenses (CDLA-Permissive-2.0, Apache 2.0 for Foursquare, CC0 1.0 for AllThePlaces): to copy or share them, give credit, pass on the license texts of the site's licenses folder and say what was changed (licenses/OVERTURE-PLACES-NOTICE.txt; docs/overture-licences.md)."
   },
   {
    "id": "cancer_types",
@@ -6861,7 +7239,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6891,7 +7270,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6922,7 +7302,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6953,7 +7334,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6983,7 +7365,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -7019,6 +7402,7 @@
    "geography": {
     "level": "point",
     "key": "geo.ids",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7133,7 +7517,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "rows:municipios:muni_fields:geoid"
+    "key": "rows:municipios:muni_fields:geoid",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -7171,7 +7556,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "rows:barrios:barrio_fields:geoid"
+    "key": "rows:barrios:barrio_fields:geoid",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -7238,6 +7624,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid_a",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7276,6 +7663,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid_a",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7311,6 +7699,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7343,6 +7732,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7403,6 +7793,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7519,7 +7910,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -7579,7 +7971,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "point",
@@ -7765,7 +8158,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "municipios.ids"
+    "key": "municipios.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -7829,7 +8223,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -7858,7 +8253,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -7936,6 +8332,50 @@
    "note": "The 2D map's layer Birds reported (birds_hex.py; HANDOFF decision 130, step 2; docs/birds.md). One hexagon of the observatory's 1 km² grid (hexgrid.py) for each cell whose eBird records of the five years come from at least three different eBird locations: the species reported there (sp; the species the Endangered Species Act lists in Puerto Rico are never counted), the checklists (cl) and the class of how many eBird locations they come from (sites: 3-4, 5-9, 10+). The cells left out are counted in notes. No point, eBird location, checklist id or observer; birds_hex.py --check fails the file on any of them. Loaded when the layer is switched on."
   },
   {
+   "id": "federal_civil",
+   "file": "federal_civil.json",
+   "title": {
+    "en": "Federal civil cases filed in the U.S. District Court for the District of Puerto Rico, 1988 to 2025, by year, nature of suit and basis of jurisdiction (Federal Judicial Center)",
+    "es": "Casos civiles federales presentados en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, de 1988 a 2025, por año, naturaleza del pleito y base de jurisdicción (Federal Judicial Center)"
+   },
+   "domains": [
+    "communities",
+    "public-money"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 1988,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "fjc_idb_civil"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The data of the Knowledge Area page federal-civil-cases.html (federal_civil.py; docs/federal-civil.md). One row for each calendar year of filing: the cases filed in the District of Puerto Rico (every record of the Federal Judicial Center's Integrated Database with a filing date in the year, reopened cases included), split by the nature of suit marked on the civil cover sheet (form JS 44, under the sheet's headings, foreclosure apart) and by the basis of jurisdiction. Counts only: the build never keeps the two columns that name the parties, and no docket number. Puerto Rico as a whole: the file's county column (the first plaintiff's county of residence) is not reliable for Puerto Rico, so nothing is published by municipio. A case filed is a claim made, not a claim proved.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "fields": [
+      "rows"
+     ],
+     "note": "Counts of court cases, with no names. Added at the project lead's request on 2026-12-11; the page states counts, names no party and no case, and draws no conclusion about any place or group.",
+     "summary": {
+      "en": "Counts of federal civil cases filed in Puerto Rico by year; review open.",
+      "es": "Conteos de casos civiles federales presentados en Puerto Rico por año; revisión abierta."
+     }
+    }
+   ]
+  },
+  {
    "id": "dams",
    "file": "dams.geojson",
    "title": {
@@ -7948,6 +8388,8 @@
    ],
    "geography": {
     "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {

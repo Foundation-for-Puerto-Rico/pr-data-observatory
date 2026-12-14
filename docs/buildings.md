@@ -19,7 +19,7 @@ The Overture Maps Foundation's **buildings theme** joins building footprints fro
 
 Overture publishes a new release every month as GeoParquet on public cloud storage, with no key. The license is **ODbL 1.0** because the theme holds OpenStreetMap data. Credit: "© OpenStreetMap contributors, Overture Maps Foundation". Our two files are counts and shares derived from it, so they are offered under ODbL 1.0 too (source card `overture_buildings`).
 
-The build reads the theme with the `overturemaps` package, which was already in `requirements.txt` for places. It reads a box around Puerto Rico (west -67.97, south 17.85, east -65.20, north 18.57; Saint Thomas begins at about -65.09). This takes about 3.5 minutes. HANDOFF decision 91 (b) had planned to use DuckDB; the package already in use reads the same files, so no new dependency was needed.
+The build reads the theme with the `overturemaps` package, which was already in `requirements.txt` for places. It reads a box around Puerto Rico (west -67.97, south 17.85, east -65.20, north 18.57; Saint Thomas begins at about -65.09). This took about 3.5 minutes with version 1 of the package; version 2 reads only the files that cover the box and took about 1.5 minutes on 2026-12-11, with the same 2,157,363 buildings for release 2026-10-21.0. HANDOFF decision 91 (b) had planned to use DuckDB; the package already in use reads the same files, so no new dependency was needed.
 
 ## How it is made
 

@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=1', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=4', 'core/engine.js?v=15', 'core/hexbin.js?v=1', 'core/adapters.js?v=17', 'core/datasets.js?v=36'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=8', 'core/engine.js?v=21', 'core/hexbin.js?v=1', 'core/adapters.js?v=18', 'core/datasets.js?v=37'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -436,7 +436,7 @@ const surfOpen = (t) => surfs[t] || (surfs[t] = (async () => { const m = await l
 const surfCorners = (m) => { const [w, s, e, n] = m.bounds; return [[w, n], [e, n], [e, s], [w, s]]; };
 async function addSurfHeat() {
   if (map.getSource('surfheat')) return;
-  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=4');
+  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=5');
   const o = await surfOpen(surfTime);
   map.addSource('surfheat', { type: 'image', url: 'data/' + o.meta.image, coordinates: surfCorners(o.meta) });
   map.addLayer({ id: 'surfheat-img', type: 'raster', source: 'surfheat', paint: { 'raster-opacity': .8, 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, map.getLayer('buildings-3d') ? 'buildings-3d' : areaBefore('landuse-fill'));
@@ -1231,7 +1231,7 @@ map.on('zoomend', () => { if ($('#walkRings').checked) Core.activelayers.changed
 // The public facilities: core/facilities.js (shared with the 2D map), js/facilities3d.js and their Spanish load the first time one of their layers or help buttons is used; each layer's file on first use
 let facP = null, facJs = null;
 const addJs = (src, integrity) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; } s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=35')).then(() => addJs('js/facilities3d.js?v=17')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=36')).then(() => addJs('js/facilities3d.js?v=18')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
 const FAC = { oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', districts: 'lyDistricts' };
 Object.entries(FAC).forEach(([k, id]) => { $('#' + id).onchange = async e => { try { if (e.target.checked) { await facLoad(); await Facilities3D.show(k); } else if (typeof Facilities3D !== 'undefined') Facilities3D.hide(k); } catch { e.target.checked = false; refreshFolds(); toast(T('That layer could not be loaded. Check your connection and try again.'), 6000); } }; });
 document.addEventListener('click', e => { const h = e.target.closest('[data-help^="fac_"]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); facLoad().then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);   // a help text that has not arrived: load it, then press the button again
@@ -1298,6 +1298,7 @@ function writeNow() {
       rg: RF.id || null,   // the region filter of Reference (decision 113)
       tm: S.mode === 'day' ? null : S.mode,   // the time bar's clock, when it is not the day of transit
       fy: S.mode === 'year' || $('#lySlr').checked ? String($('#year').value) : null,   // the sea level's year
+      qm: !$('#lyQuakes').checked ? null : typeof Facilities3D === 'undefined' ? undefined : Core.facilities.quakeMin() > 2.5 ? String(Core.facilities.quakeMin()) : null,   // the earthquakes' minimum magnitude, while the layer is on, as on the 2D map
       ...(S.st ? ST.keys(S.st, $('#lyStorms').checked || S.mode === 'storms') : {}),   // the storms' year, and their range when one was chosen; as they came until the storms load
     };
     if (VS.measure) {   // the columns, once changed here: a measure of the 2D shading (s=), or the Economy datasets (e=, ey=), or nothing
@@ -1360,7 +1361,7 @@ function whenShown(el, now, go) {
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
 function startRegionFilter() {
-  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
     const view = Core.regionfilter.maplibre(map, { before: firstSymbolLayer, fit: b => fitTo(b, { padding: 60 }) });
     RF.ctl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view, value: RF.id, fit: !IN.c, districts: () => loadJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { RF.id = id; writeState(true); } });
     RF.id = RF.ctl.value(); writeState(true);   // an unknown region in the address is dropped

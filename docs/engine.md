@@ -42,7 +42,7 @@ A **dataset** is what a published series becomes in the browser:
 
 **Arrays carry the island.** A value for each of the 78 municipalities in the order of `E.geo.ids` and, last, the value for Puerto Rico as a whole (index `E.geo.pr`). A dataset that has finer levels (barrio, tract, block group, hexagon) says so in `levels` (`levels[level] = { ids, ys, series(E, layer, resolved, period) }`) and answers through the contract below. `residents: true` marks the count of the residents themselves (the survey's population): it is not offered per 1,000 residents and starts shaded as people per km². `E.add` sets it on the population denominator (`E.denominators.pop`) too. A link asking for a view a dataset does not offer gets the dataset's own start (`E.restore`, and the Economy tab's link reader).
 
-A **layer** is what a person puts on the map, and holds no data: `{ id, key, mode: 'fill' | 'symbol', norm, ramp, classes: 'quantile' | 'equal' | 'jenks' | 'manual', breaks, fixed, opacity, visible, real, color }`. The shading menu of the 2D map, the Housing page and the 3D view keep their own small state and use the same classification, palettes and legends.
+A **layer** is what a person puts on the map, and holds no data: `{ id, key, mode: 'fill' | 'symbol', norm, ramp, classes: 'quantile' | 'equal' | 'jenks' | 'manual', breaks, fixed, opacity, visible, real, color }`. A stack holds up to `E.MAX_FILLS` (4) shaded layers; `E.makeLayer` returns `{ error: 'max-fills' }` for a fifth, and a link with more keeps the first four. The map shades the first two together (`E.fillColors`); a third and a fourth are shown side by side (decision 132, step 4, `docs/side-by-side.md`). The shading menu of the 2D map, the Housing page and the 3D view keep their own small state and use the same classification, palettes and legends.
 
 ## The contract
 
@@ -61,13 +61,38 @@ Each dataset declares one time type (`time.js`) and the year control treats it a
 
 | Type | Example | Status in this build |
 |---|---|---|
-| `period` | calendar or fiscal year (QCEW, USAspending, LAUS) | the default; exact year, else latest at or before |
+| `period` | calendar, fiscal or school year (QCEW, USAspending, public school enrollment); several years counted together (deaths 2017–2021) | exact year, else latest at or before |
 | `window` | ACS 5-year | **built**: a series made only from ACS tables is a window, and its chip names the whole window ("2020–2024") instead of its last year |
 | `snapshot` | tourism places, transit, flood, exposure | **built**: always the current one, "snapshot 2026", not animated |
 | `static` | land use plan, boundaries | **built**: always shown |
-| `point`, `vintage`, `event` | census 2010 and 2020; population estimates with the 2020 break; storms | declared in `TYPES`, **no dataset uses them yet**. The census/estimate break of population is written in the dictionary (`methods.population_vintage_break`) and each year's basis is in the data (`basis`), but the legend chip does not show it yet |
+| `point` | a figure on one date of each year: the census of April 1, bank offices on June 30, health plan enrollment on December 31 | **built** (2026-12-12): as a period, with `time.day` when the date is known |
+| `vintage` | the Census Bureau's population: counts in 2010 and 2020, estimates in the other years | **built** (2026-12-12): as a period. The break of 2020 is in the dictionary (`methods.population_vintage_break`) and each year's basis is in the data (`basis`) |
+| `event` | disaster aid by the year of the declaration, the two storm years, general elections | **built** (2026-12-12): as a period; only the years with an event hold values |
 
 A mixture (jobs per employed resident is a yearly count over a survey) is not a window, and says only its year.
+
+**Every series states its kind of period** (data standards, rule 3; decision 135, step 3). `time` holds the type above and, when the periods are named by a
+year, the kind of year in `time.year`:
+
+| `time.year` | The year | In the legend and the pop-up |
+|---|---|---|
+| `calendar` | January to December | `2024` |
+| `us_fiscal` | the federal fiscal year, October to September, named by the year it ends | `federal fiscal year 2024` |
+| `pr_fiscal` | Puerto Rico's fiscal year, July to June, named by the year it ends | `Puerto Rico fiscal year 2024` |
+| `school` | a school year; `time.named` says which of its two years the source uses (`start`: 2024 is 2024–25; `end`: 2025 is 2024–25) | `school year 2024–25` |
+
+A snapshot has no kind of year: it states its date in `time.asOf` (ISO 8601; the `as_of` of its file). A period longer than a year says how far back it
+starts: `windowYears` for a survey window (5: 2020–2024), `yearsBack` for any other (4: deaths counted over 2017–2021; 10: migration between the censuses of
+2010 and 2020); its label gives the first and last year. `window` stays the type of a survey window only, because the pages say "five-year survey estimate"
+of a window.
+
+Where it is stated: a series may state `time` in its file; a series made only from survey tables is a five-year window; the series of the economy and
+housing files take it from their source (`SOURCE_TIME` in `adapters.js`; FEMA's by key); every other file states it for its series in `Datasets.apply`
+(`datasets.js`: `time` for the file, `times` for a series that differs), with the constants of `Core.adapters.PERIODS`. `Core.time.faults(dataset)` lists
+what a declaration lacks, and the data standards check stops a series that lacks any of it. `E.period(v, y)` words a period with its kind of year,
+`E.periodKind(v)` says the kind in a sentence (the dataset window, and the note of a saved file through `E.periodNote(keys)`). The legend's note on layers that
+cover different periods compares these words, so a federal fiscal year 2024 beside a calendar year 2024 is flagged. A test compares each declaration with
+the words of the series' dictionary entry (`tests/core.test.js`, "the kind of year agrees").
 
 **The 2D map: a dataset is drawn only at a year it holds.** The map sets `E.strictYears` (`economy.js`). Then `E.evaluate` gives a layer no values
 (`off`) at a chosen year its dataset does not hold: nothing is carried over from an earlier year, and a snapshot is drawn at its own year only. The year
@@ -116,6 +141,12 @@ Five classes for one shaded layer, three for each of two shaded layers together 
 **Groups of the year shown, short names in the corners** (review of the two-dataset views, 2026-12-06). On the map, two shaded layers together cut their three groups from the year shown (`E.gridClasses`, called by `ecRender`): groups cut from every year at once had put 30 to 42 of the 79 municipalities in one color in four gallery views (age, poverty and unemployment, housing costs, education), because each measure moved over the years. A layer whose "Same classes in every year" was chosen keeps it (`fixedSet`: the Settings box, or a link that names the field; a short link such as the gallery's names none); one shaded layer alone goes back to classes of every year. The 3D view keeps its own rule. Where a dataset's whole name makes a corner label of a hundred letters, `Stack` names it by a short name (`SHORT`: morning and night surface heat, poverty, bachelor's degrees, no high school diploma, rent, renter income).
 
 **Always thirds** (decision 132, step 1, 2026-12-10). Two shaded layers together cut each dataset in thirds (`E.gridBreaks`: quantiles of three, whatever classes the layer has for a map of one layer). The Settings box keeps a layer's own classes (natural breaks, equal intervals, my own limits) for when it is shaded alone, and says so under the menu while two are shaded. Natural breaks had bunched counts with many zeros: coffee and plantain farms per 1,000 residents put 67 of the 78 municipios with both values in "low in both"; in thirds the fullest color holds 16. When a dataset's lowest value is held by a third of the places or more (most at 0), its low group holds exactly those places (`classify.minFirst`), its mark names that value instead of "up to", and the note says how many share it. The map colors (`E.fillColors`), the counts and chosen color of the legend (`Stack.bivCells`) and the hover card read the same groups. The golden stack `biv_equal_rent_income_2020` (equal intervals, 42 in one color) has its legend and colors redrawn with this rule.
+
+**Axis bars, name chips, swap** (decision 133, step 2, 2026-12-11). The project lead found the two names and their arrows hard to tell apart from the rest of the legend ("↑ Resident population" in the same small type as low, middle and high). Each dataset now has an axis bar made of its own three colors alone (the grid's first column for the dataset read upward, its bottom row for the one read to the right), ending in an arrowhead of its full color, pink upward and teal to the right; its name sits in a chip edged with that color, with a square of it, and the letters ↑ and → are gone. The low, middle and high marks recede (muted, regular weight). Pointing links the parts, in the stylesheet alone (`:has()`): a name, its bar and its marks light one another, a mark fades the other rows or columns, and a color lights its two marks. The key underlines each dataset's name in its color (`bivWordsHtml`; `bivWords` stays plain for titles, labels and the hover card). "Swap" (`data-ecbivswap`, `economy.js` `ecBivSwap`) trades the two shaded layers' places in the stack, so the link records it, and a chosen color stays chosen, mirrored. The colors of lines and marks keep 3:1 against the legend (WCAG 1.4.11): on the light background the teal is darkened to `#2b8f8f` for them, while the grid keeps `#5ac8c8`. On a phone's legend the colors narrow to 36 px. Two golden legends (`biv_poverty_unemployment`, `biv_equal_rent_income_2020`) were redrawn after a check that their words and numbers, in order, did not change.
+
+**Groups within a region** (decision 133, step 3a, 2026-12-11; `docs/regions.md`). `E.within` is null by default: the grid's thirds are cut from all of Puerto Rico. Set to `{ id, name, idx }` (the indexes of a region's municipios), `E.gridBreaks` cuts them from those municipios alone (`E.pool` keeps only their values; the cache key carries the region's id), `E.fillColors` gives the others `E.OUTSIDE` and `bivCells` gives them no square, so the legend counts them in their own row. Only the grid: `E.breaks` of one layer is unchanged. `economy.js` sets it before each drawing (`ecWithin`) from the legend's "Groups within" menu (`Core.stack.blocks` option `region: { list }`, `data-ecwithin`) and the Reference region.
+
+**An engine of other areas** (decision 133, step 3b, 2026-12-11; `docs/map-by.md`). `Core.mapby.engine(E, units, o)` makes an engine whose places are larger areas (tourism regions, legislative districts). It shares `E.V` and replaces `calc` (each area's value, `Core.mapby.value`, and the island's own) and `moe` (none), so `fillColors`, `breaks`, `gridBreaks` and the legend read areas as they read municipios. Its `units` (`{ count(n), word, the }`) makes the legend count areas, not municipalities, and `reliability.assess` flags none of them.
 
 **Three layers or more** (`stack.js`, decision 123, step 4). One legend reads the whole map: with two blocks or more, each block opens with the mark it explains, in small capitals: Color (one shaded layer or two together), Circles (symbols alone) or Circles, hollow (symbols drawn as rings over shading, so they do not hide its colors), and Lines. `Stack.lines(title, rows, note)` makes a block for a line layer switched on with the stack; the Analysis tab adds one for the workers on the roads and the traffic counts when they are on (`economy.js`, `ecLineBlocks`), and, with a municipio picked, says which of its roads are drawn. One block alone keeps no mark.
 
@@ -168,7 +199,7 @@ They return markup and own no behavior: the page wires the buttons by their attr
 
 ## Links
 
-The Economy tab keeps its state in the address (`e=`): layers joined by commas, each `key.mode.norm.ramp.classes.visible.fixed.real.opacity.colour[.limits]`, with `ey=` for the year and `eb=` for the base year. A link made before this build opens the same layers; a dataset the engine no longer has is skipped, and a rescaling a dataset does not offer becomes "as published". The 2D map's other state: `s=` (shading menu), `pv=` (places as hexagons), `l=` (layers), `c=` (view).
+The Economy tab keeps its state in the address (`e=`): layers joined by commas, each `key.mode.norm.ramp.classes.visible.fixed.real.opacity.colour[.limits]`, with `ey=` for the year, `eb=` for the base year and `sv=1` when the side-by-side view is open. A link made before this build opens the same layers; a dataset the engine no longer has is skipped, and a rescaling a dataset does not offer becomes "as published". The 2D map's other state: `s=` (shading menu), `pv=` (places as hexagons), `l=` (layers), `c=` (view).
 
 ## How it is checked
 

@@ -75,7 +75,7 @@ CORNER = re.compile(r"\bcolmado|\bmini ?market|\bto go\b|\bgasolinera|\bcafetin\
 
 SOURCES = {
     "overture": {"name": "Overture Maps Foundation, Places theme", "url": "https://docs.overturemaps.org/guides/places/",
-                 "license": "CDLA Permissive 2.0 (some records ODbL); attribution", "note": "Supermarkets, pharmacies and banks or cooperativas, as points; only the distances are published."},
+                 "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0", "note": "Supermarkets, pharmacies and banks or cooperativas, as points; only the distances are published."},
     "usac_erate": {"name": "USAC E-Rate open data: public libraries", "url": "https://opendata.usac.org/",
                    "license": "Open data (USAC terms of use)", "note": "The public libraries the map draws (libraries.geojson)."},
     "usgs_structures": {"name": "USGS National Structures Dataset: fire stations and EMS", "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map",

@@ -36,6 +36,7 @@
     { id: 'firstat', label: { en: 'Where each municipio stands out', es: 'En qué se destaca cada municipio' }, icon: 'diversity_3', page: 'first-at.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'communities' },
     { id: 'birds', label: { en: 'Birds', es: 'Aves' }, icon: 'raven', page: 'birds.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'environment' },
     { id: 'tourismsupply', label: { en: 'Tourism supply', es: 'Oferta turística' }, icon: 'attractions', page: 'tourism-supply.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'economy.visitor-economy' },
+    { id: 'fedcivil', label: { en: 'Federal civil cases', es: 'Casos civiles federales' }, icon: 'gavel', page: 'federal-civil-cases.html', status: 'published', review: true, ai: true, reviewer: ['compliance'], updated: '2026-12', domain: 'communities' },
   ];
   const TOPICS = { communities: { es: 'Comunidades', en: 'Communities' }, economy: { es: 'Economía', en: 'Economy' }, environment: { es: 'Ambiente y clima', en: 'Environment and climate' }, hazards: { es: 'Riesgos', en: 'Hazards' }, health: { es: 'Salud', en: 'Health' }, housing: { es: 'Vivienda', en: 'Housing' }, infrastructure: { es: 'Infraestructura y movilidad', en: 'Infrastructure and mobility' }, 'public-money': { es: 'Dinero público', en: 'Public money' } };
   const REVIEWER_NAMES = { compliance: { en: 'Compliance', es: 'Cumplimiento' }, leadership: { en: 'leadership', es: 'la dirección' } };

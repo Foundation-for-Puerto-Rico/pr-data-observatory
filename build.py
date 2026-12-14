@@ -54,6 +54,7 @@ import inflation
 import health_conditions
 import substance_use
 import ssi_gap
+import federal_civil
 import substance_deaths
 import opioid_prescribing
 import air_travel
@@ -158,8 +159,9 @@ SOURCES = {
     "overture": {
         "name": "Overture Maps Foundation - Places",
         "url": "https://overturemaps.org/",
-        "license": "CDLA-Permissive 2.0 (Meta, Microsoft and others) / Apache 2.0 (Foursquare)",
-        "credit": "Place data © Overture Maps Foundation contributors (Meta, Microsoft, Foursquare and others)",
+        "license": "CDLA-Permissive-2.0 (Meta, Microsoft and others) / Apache 2.0 (Foursquare) / CC0 1.0 (AllThePlaces)",
+        "credit": "Place data © Overture Maps Foundation contributors (Meta, Microsoft, Foursquare, AllThePlaces and others). Foursquare records: © Foursquare Labs, Inc., Apache License 2.0",
+        "licence_texts": "licenses/",   # site/licenses/: the three licence texts, Foursquare's notice and FPR's notice of changes (docs/overture-licences.md)
     },
     "fema": {
         "name": "FEMA National Flood Hazard Layer (NFHL)",
@@ -852,6 +854,7 @@ def main():
     opioid_prescribing.build()   # opioid prescribing in Medicare Part D by municipio, 2013-2024, from CMS (cache/cms/; docs/opioid-prescribing.md)
     substance_deaths.build()   # overdose and alcohol-induced deaths by municipio, 2017-2021, counted from the death records (from cache/deaths/substance_counts.json; docs/substance-deaths.md); its check reads substance_use.json, built below
     ssi_gap.build()   # what SSI would pay in Puerto Rico (SSA actuary, 2024-11-08) split by municipio by the people below poverty whom SSI could cover, ACS C18130 (from cache/ssi_gap; docs/ssi.md)
+    federal_civil.build()   # federal civil cases filed in the District of Puerto Rico by year, counts only (from cache/economy/fjc_civil_pr.json; docs/federal-civil.md)
     substance_use.build()   # overdose deaths by month and drug (CDC VSRR), drinking, vaping and smoking of adults (BRFSS) and high school students (YRBS) (from cache/substance_use; docs/substance-use.md)
     health_conditions.build()   # adults with each chronic condition, CDC BRFSS, Puerto Rico and the median state (from cache/health_conditions; docs/health-conditions.md)
     visitor_economy.main([])   # results of FPR's Visitor Economy Performance model, read from Microsoft Fabric; keeps the file it has when there is no sign-in (docs/visitor-economy.md)

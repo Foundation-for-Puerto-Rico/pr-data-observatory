@@ -23,6 +23,7 @@ from datetime import date
 from pathlib import Path
 
 import contract
+import governance
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "dictionary_src"
@@ -36,7 +37,7 @@ REQUIRED = ["id", "name", "domain", "domains", "group", "kind", "plain", "defini
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
 FILEREF_RE = re.compile(r"^[A-Za-z0-9_.\-/]+:(\*|\S.*)$")
 FILE_LEVEL = {"buildings_gap.pmtiles", "visitor_economy.json", "visitor_regions.json", "visitor_air.json", "visitor_lodging.json", "operators.json", "trips.json", "trips_sa.json", "trips_su.json", "population_blocks.json", "gazetteer.json", "roads.bin",
-              "housing.json", "meta.json", "registry.json", "wanted.json", "catalog.json", "catalog_index.json", "catalog_domains.json", "facility_hazards.json", "catalog_es.json", "catalog_views.json", "geo/crosswalk.json", "transit_supply.json", "population_age.json", "women_labor.json", "nightlights_monthly.json", "inflation.json", "health_conditions.json", "air_travel.json", "air_routes.json", "air_airports.json", "birds.json", "tourism_supply.json", "cancer_types.json"}   # documented as whole files (file:*), or field by field if an author prefers
+              "housing.json", "meta.json", "registry.json", "wanted.json", "catalog.json", "catalog_index.json", "catalog_domains.json", "facility_hazards.json", "catalog_es.json", "catalog_views.json", "geo/crosswalk.json", "transit_supply.json", "population_age.json", "women_labor.json", "nightlights_monthly.json", "inflation.json", "health_conditions.json", "air_travel.json", "air_routes.json", "air_airports.json", "birds.json", "tourism_supply.json", "tourism_places.json", "cancer_types.json"}   # documented as whole files (file:*), or field by field if an author prefers
 SKIP_FILES = {"dictionary.json", "dictionary_summary.json"}   # and the files of the dictionary page made from dictionary.json (is_page_file), and the highlighter's (GLOSSARY_FILES)
 
 # series variables that no author has covered yet get a domain from their catalog group (registry ids; see dictionary_src/domains.json)
@@ -536,6 +537,102 @@ def in_domain(e, dom):
     return any(x == dom or x.startswith(dom + ".") for x in (e.get("domains") or [e.get("domain")]))
 
 
+# ── Units (dictionary_src/units.json; data standards plan, rules 5 and 6) ─────
+# Each variable's unit text points to the one list of units: unit (an id of the list), counts (what a count counts), per (the base of a rate or a
+# ratio) and dollars (the kind of dollars). The list says it once for each unit text ("labels") and, where the text alone does not say it, for an entry.
+UNITS = SRC / "units.json"
+UNIT_FIELDS = ("unit_id", "counts", "per", "dollars")
+
+
+def unit_of(e, U):
+    """{unit_id, counts, per, dollars} of a variable entry from the list of units, or None when its unit text points to nothing."""
+    r = (U.get("entries") or {}).get(e["id"]) or (U.get("labels") or {}).get(e.get("unit") or "")
+    return None if r is None else {("unit_id" if k == "unit" else k): v for k, v in r.items()}
+
+
+def check_units(merged, U):
+    """Every variable's unit text points to the list, and every pointer names a unit, a counted thing or a kind of dollars that the list holds."""
+    out, ids, counted, dollars = [], {u["id"] for u in U["units"]}, set(U["counted"]), set(U["dollars"])
+    for where, rows in (("labels", U.get("labels") or {}), ("entries", U.get("entries") or {})):
+        for k, r in rows.items():
+            if r.get("unit") not in ids:
+                out.append(("error", "units.json", f"{where}.{k}", f"unit '{r.get('unit')}' is not in the list"))
+            for f in ("counts", "per"):
+                if f in r and r[f] not in counted and r[f] not in ids:
+                    out.append(("error", "units.json", f"{where}.{k}", f"{f} '{r[f]}' is neither a counted thing nor a unit"))
+            if r.get("unit") in ("count", "per_100k", "ratio") and not r.get("counts"):
+                out.append(("error", "units.json", f"{where}.{k}", "a count, a rate or a ratio says what it counts (counts)"))
+            if (r.get("unit") == "usd") != ("dollars" in r) or ("dollars" in r and r["dollars"] not in dollars):
+                out.append(("error", "units.json", f"{where}.{k}", "dollars (a kind of dollars of the list) goes with the unit usd, and only with it"))
+        if where == "entries":
+            out += [("error", "units.json", f"entries.{k}", "no such entry") for k in rows if k not in merged]
+    used = {e.get("unit") or "" for e in merged.values() if e.get("kind") == "variable"}
+    out += [("warn", "units.json", f"labels.{k}", "no variable uses this unit text") for k in (U.get("labels") or {}) if k not in used]
+    for k, e in merged.items():
+        if e.get("kind") == "variable" and unit_of(e, U) is None:
+            out.append(("error", e.get("_file", "base"), k, f"unit '{e.get('unit') or ''}' points to nothing in dictionary_src/units.json: add it to labels (or the entry to entries)"))
+    return out
+
+
+def unit_names(x, U):
+    """The English names the dictionary page shows for what an entry counts and its kind of dollars: {counts_label, dollars_label}."""
+    names = {**{u["id"]: u["name"]["en"] for u in U["units"]}, **{k: v["en"] for k, v in U["counted"].items()}}
+    out = {}
+    if x.get("counts"):
+        out["counts_label"] = names[x["counts"]] + (" per " + names[x["per"]] if x.get("per") else "")
+    if x.get("dollars"):
+        out["dollars_label"] = U["dollars"][x["dollars"]]["en"]
+    return out
+
+
+def unit_labels_es(U, entries):
+    """{English: Spanish} of the names unit_names() wrote on the entries that are not held for review (counts, per and the kinds of dollars), for labels_es."""
+    names = {**{u["id"]: u["name"] for u in U["units"]}, **U["counted"]}
+    out = {}
+    for e in entries:
+        if e.get("hold_es"):
+            continue
+        if e.get("counts"):
+            a, b = names[e["counts"]], names.get(e.get("per") or "")
+            out[e["counts_label"]] = a["es"] + (" por " + b["es"] if b else "")
+        if e.get("dollars"):
+            out[e["dollars_label"]] = U["dollars"][e["dollars"]]["es"]
+    return out
+
+
+# ── Levels (dictionary_src/levels.json; data standards plan, rules 1 and 2) ───
+# Each variable's geography text names its levels from one list: levels (ids, in the order of the list, from the island to the smallest area).
+LEVELS_FILE = SRC / "levels.json"
+
+
+def levels_of(e, V):
+    """The level ids that a variable's geography text names, in the order of the list, or None when the text is not in the list."""
+    ids = (V.get("texts") or {}).get(e.get("geography") or "")
+    if ids is None:
+        return None
+    order = [lv["id"] for lv in V["levels"]]
+    return sorted(set(ids), key=lambda i: order.index(i) if i in order else len(order))
+
+
+def check_levels(merged, V):
+    """Every variable's geography text is in the list, and every level it names is a level of the list."""
+    ids = {lv["id"] for lv in V["levels"]}
+    out = [("error", "levels.json", f"texts.{k}", f"level '{i}' is not in the list") for k, v in (V.get("texts") or {}).items() for i in v if i not in ids]
+    out += [("error", "levels.json", f"texts.{k}", "names no level") for k, v in (V.get("texts") or {}).items() if not v]
+    used = {e.get("geography") or "" for e in merged.values() if e.get("kind") == "variable"}
+    out += [("warn", "levels.json", f"texts.{k[:60]}", "no variable uses this geography text") for k in (V.get("texts") or {}) if k not in used]
+    for k, e in merged.items():
+        if e.get("kind") == "variable" and levels_of(e, V) is None:
+            out.append(("error", e.get("_file", "base"), k, f"geography '{(e.get('geography') or '')[:60]}' is not in dictionary_src/levels.json: add it to texts with the levels it names"))
+    return out
+
+
+def level_label(ids, V, lang="en"):
+    """The names of the levels, joined for the page: "Puerto Rico as a whole, municipios, barrios"."""
+    names = {lv["id"]: lv["name"][lang] for lv in V["levels"]}
+    return ", ".join(names[i] for i in ids)
+
+
 def merge(entries, base):
     merged = OrderedDict()
     for k, b in base.items():
@@ -598,6 +695,10 @@ def build(write=True):
     id_known = set(merged) | set(load_json(DATA / "dictionary.json").get("id_alias", {})) if (DATA / "dictionary.json").exists() else set(merged)
     problems += check_glossary(load_json(SRC / "glossary.json"), id_known)
     problems += check_glossary_ui(load_json(SRC / "glossary.json"))
+    U = load_json(UNITS)
+    problems += check_units(merged, U)
+    V = load_json(LEVELS_FILE)
+    problems += check_levels(merged, V)
     domains_info = load_groups()
     used_groups = {(e["domain"], e["group"]) for e in merged.values()}
     for d, info in domains_info.items():
@@ -640,6 +741,15 @@ def build(write=True):
         x["sources"] = [resolve(s, sources, aliases) or s for s in x.get("sources", [])]
         x["sources"] = list(OrderedDict.fromkeys(x["sources"]))
         x["authored"] = not e.get("_autofilled")
+        if e.get("kind") == "variable" and (u := unit_of(e, U)):
+            x.update(u)
+            x.update(unit_names(x, U))
+        if e.get("kind") == "variable" and (lv := levels_of(e, V)):
+            x["levels"], x["levels_label"] = lv, level_label(lv, V)
+        if k == "methods.std_places":   # the entry on places shows the list of levels as its table of codes
+            x["values"] = {lv["id"]: lv["name"]["en"] + ": " + lv["definition"]["en"] for lv in V["levels"]}
+        if k in ("methods.std_units", "methods.std_dollars"):   # the two entries of the standards show the list itself, as their table of codes
+            x["values"] = {u["id"]: u["name"]["en"] + (f" ({u['symbol']})" if u.get("symbol") else "") + ": " + u["definition"]["en"] for u in U["units"]} if k == "methods.std_units" else {d: v["en"] for d, v in U["dollars"].items()}
         out_entries.append(x)
     es, _ = spanish(merged, sources, domains_info)
     domain_info = add_spanish(out_entries, sources, domains_info, es)
@@ -653,7 +763,7 @@ def build(write=True):
         "built": date.today().isoformat(), "snapshot": meta.get("label"), "snapshot_built": (meta.get("generated_at") or "")[:10],
         "domains": order_ids, "domain_registry": {d["id"]: d for d in registry["domains"]}, "legacy_domain_names": registry.get("legacy_names", {}),
         "kinds": KINDS, "entries": out_entries, "sources": sources, "aliases": {**aliases, **{}}, "id_alias": id_alias,
-        "glossary": glossary, "domain_info": domain_info, "labels_es": es["labels"],
+        "glossary": glossary, "domain_info": domain_info, "labels_es": {**es["labels"], **unit_labels_es(U, out_entries), **{e["levels_label"]: level_label(e["levels"], V, "es") for e in out_entries if e.get("levels_label") and not e.get("hold_es")}},
         "coverage": {"undocumented": miss, "unauthored": unauthored},
     }
     (DATA / "dictionary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -661,8 +771,14 @@ def build(write=True):
     write_page_files(out)
     write_glossary_files(glossary)
     # a small file for pages that only need the size of the dictionary (the About tab)
-    summary = {"built": out["built"], "entries": len(out_entries), "data_sources": sum(1 for x in sources.values() if x.get("kind") == "data"), "glossary_terms": len(glossary)}
+    # ... and the state of the registers, for the Data governance page (governance.py; docs/governance.md)
+    summary = {"built": out["built"], "entries": len(out_entries), "data_sources": sum(1 for x in sources.values() if x.get("kind") == "data"), "glossary_terms": len(glossary),
+               "governance": governance.summary()}
     (DATA / "dictionary_summary.json").write_text(json.dumps(summary), encoding="utf-8")
+    # ... and the page's "Licenses and reuse" list, from the register of licenses (dictionary_src/licences.json) and the credit lines of sources.json
+    (DATA / "licences.json").write_text(json.dumps(governance.licences(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # ... and what a file saved from the site says about its sources (site/js/download.js): the sources of each published file, with their credit lines
+    (DATA / "credits.json").write_text(json.dumps(governance.credits(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return merged, problems, miss
 
 
@@ -673,7 +789,7 @@ def build(write=True):
 PAGE_LIST = "dictionary_list.json"
 PAGE_TOP = ("built", "snapshot", "snapshot_built", "domains", "domain_registry", "legacy_domain_names", "id_alias", "glossary", "domain_info", "sources")
 LIST_KEYS = ("id", "name", "domain", "domains", "group", "kind", "unit", "coverage", "sources", "has_moe")
-DETAIL_KEYS = ("plain", "plain_es", "definition", "method", "how_to_read", "caveats", "values", "geography", "value_type", "added", "see_also", "source_detail")
+DETAIL_KEYS = ("plain", "plain_es", "definition", "method", "how_to_read", "caveats", "values", "geography", "value_type", "added", "see_also", "source_detail", "counts_label", "dollars_label", "levels_label")
 SEARCH_KEYS = ("plain_es", "definition", "method", "geography", "source_detail", "how_to_read")   # with plain and caveats: the text the page's search reads that is now in the detail files
 JS_SPACE = "\t\n\v\f\r                  　﻿"   # what \s matches in JavaScript
 _JS_SPACES = re.compile("[" + JS_SPACE + "]+")
@@ -730,7 +846,7 @@ def page_files(out):
             d["view"] = e["where"]["view"]
         details.setdefault(detail_file(e["domain"]), {})[e["id"]] = d
     lst = {k: out[k] for k in PAGE_TOP if k in out}
-    lst["sources"] = {sid: {k: v for k, v in s.items() if k not in ES_SOURCE_KEYS} for sid, s in out["sources"].items()}
+    lst["sources"] = {sid: {k: v for k, v in s.items() if k not in ES_SOURCE_KEYS and k not in NOT_ON_THE_PAGE} for sid, s in out["sources"].items()}
     lst["domain_info"] = {d: {k: v for k, v in i.items() if k not in ES_DOMAIN_KEYS} for d, i in out["domain_info"].items()}
     lst["detail_files"] = sorted(details)
     lst["entries"] = entries
@@ -747,6 +863,7 @@ PAGE_WORDS = "dictionary_words.json"
 # ('later' in routes.json; the page shows the English until it is in), and dictionary_detail_<domain>_es.json with the detail file of the same domain ('on_use').
 PAGE_LIST_ES = "dictionary_list_es.json"
 ES_SOURCE_KEYS = tuple(f + "_es" for f in ("access", "cadence", "used_for", "terms_note"))
+NOT_ON_THE_PAGE = ("authority", "lineage")   # fields of a source that the page does not show: they stay in dictionary.json and, the lineage, in the DCAT catalog (docs/data-standards.md, section 11)
 ES_DOMAIN_KEYS = ("summary_es", "groups_es")
 
 

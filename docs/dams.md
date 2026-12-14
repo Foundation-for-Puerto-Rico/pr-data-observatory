@@ -2,7 +2,7 @@
 
 Group D of the MiPR geodata plan (`docs/geodatos-mipr-plan.md`). The Planning Board's MiPR viewer shows dams; this adds them from the US Army Corps of Engineers' National Inventory of Dams (NID), the federal source.
 
-`dams.py` writes `dams.geojson`, the map layer `dams` (`lyDams`), in the Environment and climate group after Reservoir levels, in the 2D map and the 3D view. One point per dam, about 13 KB.
+`dams.py` writes `dams.geojson`, the map layer `dams` (`lyDams`), in the Environment and climate group after Reservoir levels, in the 2D map and the 3D view. One point per dam, about 14 KB. The file's `as_of` (and `vintage`) is the date the NID was last updated.
 
 ## The source
 
@@ -15,7 +15,7 @@ US Army Corps of Engineers, National Inventory of Dams, national CSV: https://ni
 
 ## Fields
 
-`name`, `nid` (NID ID), `municipio` (the municipio whose 2020 Census outline holds the point; it differs from the NID's county for 1 dam), `river`, `year` (completed), `h` (NID height, feet), `s` (NID storage, acre-feet), `purpose` (primary) and `purposes`, `owner` (owner type), `c` (condition assessment: S satisfactory, F fair, P poor, U unsatisfactory, N not rated), `cd` (date of that assessment), `insp` (last inspection), `eap` (Emergency Action Plan) and `hz` (hazard potential).
+`name`, `nid` (NID ID), `municipio` (the municipio whose 2020 Census outline holds the point; it differs from the NID's county for 1 dam) and `geoid` (its 5-digit Census code), `river`, `year` (completed), `h` (NID height, feet), `s` (NID storage, acre-feet), `purpose` (primary) and `purposes`, `owner` (owner type), `c` (condition assessment: S satisfactory, F fair, P poor, U unsatisfactory, N not rated), `cd` (date of that assessment), `insp` (last inspection), `eap` (Emergency Action Plan) and `hz` (hazard potential).
 
 - **Hazard potential** is what a failure would cost: High means a failure would probably cost lives. It is not how likely a failure is.
 - **Condition assessment** is the state or federal regulator's rating of the dam's safety at its last assessment.

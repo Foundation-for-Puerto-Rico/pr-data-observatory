@@ -69,7 +69,7 @@ test('the municipio file: every municipio, lines on Puerto Rico, its largest flo
 test('the Analysis tab: Home and work replaces Job centers and commuting, with the commuters layer', () => {
   const ec = fs.readFileSync(path.join(site, 'js', 'economy.js'), 'utf8');
   assert.doesNotMatch(ec, /T\('Job centers and commuting'\)/);
-  assert.match(ec, /\[T\('Home and work'\), \[\['daytime_change_pct', 'fill', \{ ramp: 'purple' \}\], \['qcew_jobs', 'symbol', \{ color: Core\.palettes\.SYMBOLS\[1\] \}\]\], \['lyCommute'\]\]/, 'purple to orange and blue circles, so the red road lines read over them');
+  assert.match(ec, /\[T\('Home and work'\), \[\['daytime_change_pct', 'fill', \{ ramp: 'purple' \}\]\], \['lyCommute'\]\]/, 'purple to orange, so the red road lines read over it; no circles (decision 133, step 1: jobs per resident would repeat the daytime change)');
   const P = require(path.join(site, 'js', 'core', 'palettes.js'));
   assert.deepStrictEqual(P.diverging('purple'), P.DIVERGING_PUOR); assert.deepStrictEqual(P.diverging('blue'), P.DIVERGING); assert.deepStrictEqual(P.diverging(undefined), P.DIVERGING);
   const N = require(path.join(site, 'js', 'core', 'normalize.js'));

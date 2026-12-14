@@ -436,7 +436,7 @@ def compute(refresh=False, offline=False, today=None):
     # the night surface on the maps (surface_image.py; HANDOFF decision 88, the day and night switch): every cell, as heat.py draws the mornings
     v = lst[have]
     half = float(math.ceil(max(isl["med"] - np.percentile(v, 2), np.percentile(v, 98) - isl["med"])))
-    png, meta = surface_image.mercator_png(lst, X, Y, heat.EPSG, heat.RES, isl["med"], half, min_lon=heat.SURFACE_MIN_LON)
+    png, meta = surface_image.mercator_png(lst, X, Y, heat.EPSG, heat.RES, isl["med"], half, min_lon=heat.SURFACE_MIN_LON, reach=surface_image.REACH)
     surface = {"png": png, "meta": {"what": "Median land surface temperature of summer nights, by 60 m cell (ECOSTRESS, read at 70 m)", "image": OUT_SURFACE_PNG.name,
                                      "window": win, "summers": [years[0], years[-1]], "unit": "°C", "time": "night", **meta, "source": REF}}
     log(f"  surface: {meta['size'][0]} x {meta['size'][1]} px, scale {meta['scale']['low']} to {meta['scale']['high']} °C, {len(png) / 1024:.0f} KB")
