@@ -179,7 +179,7 @@ test('no script saves a file on its own: only js/download.js builds one', () => 
     if (f === 'site/js/download.js') continue;
     const s = read(f);
     assert.ok(!/\.download\s*=|setAttribute\(\s*['"]download|msSaveBlob|showSaveFilePicker/.test(s), `${f} saves a file without saveFile`);
-    if (f !== 'site/js/core/surfscale.js') assert.ok(!/createObjectURL|new Blob\(/.test(s), `${f} makes a file without saveFile`);   // surfscale.js draws an image on the map: nothing is saved
+    if (f !== 'site/js/core/surfscale.js' && f !== 'site/js/landcover.js') assert.ok(!/createObjectURL|new Blob\(/.test(s), `${f} makes a file without saveFile`);   // surfscale.js and landcover.js draw an image on the map: nothing is saved
     const links = (s.match(/<a\s[^>]*\bdownload\b/g) || []).length;
     assert.strictEqual(links, LINKS[f] || 0, `${f}: a link with "download" saves a file with no block; make the file with saveFile, or list the link in LINKS with its reason`);
   }
