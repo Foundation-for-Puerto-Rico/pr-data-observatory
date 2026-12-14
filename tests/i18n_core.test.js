@@ -97,6 +97,17 @@ test('href() keeps the path and hash and sets lang', () => {
   assert.strictEqual(I.href('en'), '/pr/index.html?foo=1&lang=en#c=18.2,-66.4,9&l=muni');
 });
 
+test('the language switch goes to the address the page has when it is pressed, not the one it opened at', () => {
+  // a page that moves after it opens (the Learn page from lesson to lesson, the map as it is panned) keeps its place in the other language
+  const env = { document: null, search: '', languages: [], storage: null, href: 'http://x.test/learn.html?lang=en' };
+  const I = create(env);
+  assert.strictEqual(I.href('es'), '/learn.html?lang=es');
+  env.href = 'http://x.test/learn.html?lang=en#lesson-near';
+  assert.strictEqual(I.href('es'), '/learn.html?lang=es#lesson-near');
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'site', 'js', 'i18n.js'), 'utf8');
+  assert.ok(src.includes('get href() { return location.href; }') && !src.includes('href: location.href'), 'the page hands over its address as it is at that moment');
+});
+
 // ── static markup: a minimal fake DOM (nodeType, tagName, childNodes, attributes, innerHTML) ──
 function text(s) { return { nodeType: 3, nodeValue: s }; }
 function el(tag, attrs, kids, html) {

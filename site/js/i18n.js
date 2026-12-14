@@ -257,7 +257,7 @@
   const me = document.currentScript, page = me && me.dataset.page, v = me && /\?.*$/.exec(me.getAttribute('src') || '');
   const bundleUrl = (name) => new URL('../i18n/' + I.lang + '.' + name + '.js', me.src).href + (v ? v[0] : '');   // the bundles carry the ?v= of this script
   const I = create({
-    document, search: location.search, href: location.href,
+    document, search: location.search, get href() { return location.href; },   // the address when the switch is pressed: a page that moved since it opened (a lesson, the map's view) stays where it is
     bundle: page ? (mod) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = bundleUrl(page + '.' + mod); s.onload = ok; s.onerror = () => { s.remove(); fail(new Error('Spanish for ' + mod)); }; document.head.appendChild(s); }) : null,
     storage: (() => { try { return window.localStorage; } catch (e) { return null; } })(), session: (() => { try { return window.sessionStorage; } catch (e) { return null; } })(),
     languages: navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''],

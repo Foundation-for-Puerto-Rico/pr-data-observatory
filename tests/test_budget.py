@@ -238,7 +238,8 @@ class LearnLessons(unittest.TestCase):
     def test_each_part_has_its_own_limit_and_no_file_loads_without_one(self):
         r = budget.load_routes()["routes"]["learn"]
         parts = r["parts"]
-        self.assertEqual(sorted(parts), ["classes", "kit", "map"])
+        self.assertEqual(sorted(parts), ["classes", "figures", "kit", "map"])
+        self.assertEqual(parts["figures"]["files"], ["js/learn_figs.js"], "the figures of the lessons that are not yet lessons the visitor does: loaded when a lesson opens (decision 137, step 2)")
         listed = [f for p in parts.values() for f in p["files"]]
         self.assertEqual(sorted(listed), sorted(r["deferred"]), "every file the page adds after it is ready is in one part, once")
         self.assertEqual(r["deferred_kb"], sum(p["kb"] for p in parts.values()))
