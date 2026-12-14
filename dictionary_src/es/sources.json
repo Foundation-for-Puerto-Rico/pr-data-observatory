@@ -1030,5 +1030,17 @@
    "used_for": "e6b6885e",
    "terms_note": "c82fb03d"
   }
+ },
+ "io_lulc": {
+  "access": "Los mapas anuales como GeoTIFF optimizados para la nube en el depósito abierto io-10m-annual-lulc del Registry of Open Data de AWS, sin cuenta; los archivos de Puerto Rico (superceldas UTM 19Q y 20Q) los lista el catálogo STAC de Impact Observatory. Solo se leen los mosaicos sobre Puerto Rico, por solicitudes HTTP de rangos.",
+  "cadence": "Anual: cada enero se añade un año nuevo; la versión 2 comienza en 2017.",
+  "used_for": "La proporción del terreno de cada barrio y municipio en árboles, pastos y matorrales, cultivos, área construida, suelo desnudo y vegetación inundada, y su agua, cada año desde 2017 (landcover_series.json, landcover_barrio.json), y la capa Cobertura del suelo del mapa 2D (landcover_surface.png).",
+  "terms_note": "Es la lectura de un modelo sobre imágenes Sentinel-2, no una encuesta: Impact Observatory indica una exactitud promedio de más de 75 %. Todos los años se toman de una misma versión, como recomienda quien la publica; un cambio de uno o dos puntos entre años puede ser ruido del modelo.",
+  "_en": {
+   "access": "b638f0f8",
+   "cadence": "ed4bd830",
+   "used_for": "50dae445",
+   "terms_note": "400ca700"
+  }
  }
 }

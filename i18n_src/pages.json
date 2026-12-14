@@ -200,6 +200,14 @@
             "terrain.js"
           ]
         },
+        "landcover": {
+          "scopes": [
+            "landcover"
+          ],
+          "scripts": [
+            "landcover.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -2217,6 +2225,33 @@
     },
     {
       "file": "slope_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "landcover_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "landcover_barrio.json",
       "paths": [
         "vars[].noValueWhy[].why"
       ],

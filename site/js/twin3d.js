@@ -351,7 +351,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=8', 'core/engine.js?v=21', 'core/hexbin.js?v=1', 'core/adapters.js?v=18', 'core/datasets.js?v=37'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=8', 'core/engine.js?v=21', 'core/hexbin.js?v=1', 'core/adapters.js?v=18', 'core/datasets.js?v=38'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -1496,7 +1496,7 @@ async function start() {
 // text, as on the 2D map. The link map loads the first time a help button is pressed, never with the page.
 {
   let llP = null;
-  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=6').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=7').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
   document.addEventListener('click', (e) => {
     const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
     a.hidden = true;
