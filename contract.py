@@ -549,12 +549,19 @@ def validate_credentials(today=None, reg=None):
     return P
 
 
+def validate_withdrawals(reg=None, ledger=None):
+    """The register of withdrawals (dictionary_src/withdrawals.json; docs/withdrawals.md; docs/governance.md, rule 4.9): every file the ledger
+    records as removed has an entry with its reason and the role that decided, and every entry is whole. The messages come from governance.py."""
+    import governance
+    return [("error", "withdrawals.json", i, msg) for i, msg in governance.withdrawal_problems(reg, ledger)]
+
+
 def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     reg = load_registry()
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials()
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials() + validate_withdrawals()
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 
