@@ -144,6 +144,15 @@ test('the l= keys of the 2D map are the published ones, and the registry keys ma
   LY.rows().filter(r => r.views.includes('2d') && /^ly|^walkRings$/.test(r.id)).forEach(r => assert.ok(r.key, `${r.id}: a 2D layer has its l= key`));
 });
 
+test('every layer of core/facilities.js with a switch on the 2D map is bound there (js/app.js facLoad list)', () => {
+  const app = read('site/js/app.js'), html = read('site/index.html'), fac = read('site/js/core/facilities.js');
+  const bound = new Set(eval(app.match(/(\[[^\]]*\])\.forEach\(k => \{ \$\('#' \+ LAYER_KEYS\[k\]\)\.onc/)[1]));
+  const layers = [...fac.matchAll(/^ {4}(\w+): \{ id: '(ly\w+)'/gm)].map(m => [m[1], m[2]]);
+  assert.ok(layers.length >= 30, 'the layers are read');
+  const unbound = layers.filter(([k, id]) => html.includes(`id="${id}"`) && !bound.has(k)).map(([k]) => k);
+  assert.deepStrictEqual(unbound, [], 'a facilities layer whose 2D switch does nothing: add its key to the list in js/app.js');
+});
+
 test('tourism last: Economy presets, "Also show on the map", dataset groups, the 3D columns', () => {
   const eco = read('site/js/economy.js');
   const presets = [...eco.slice(eco.indexOf('function ecRenderPresets'), eco.indexOf("$('#ecPresets').innerHTML")).matchAll(/\[T\('([^']+)'\), \[\[/g)].map(m => m[1]);
