@@ -71,8 +71,9 @@ Outside standard: ISO 8601 for dates.
   is the sum of the numerators over the sum of the bases. Any other rate, ratio, median or level is never averaged as if it were a count:
   the Region tab shows the range of the municipios, and the regional profile shows their average weighted by residents, marked as an
   estimate (dictionary entry `methods.std_units`).
-- **Unit.** Every dictionary entry states its unit. That a count series also names what it counts (people, jobs, housing units) is
-  **counted**: standard 5.
+- **Unit.** Every dictionary entry states its unit, and every variable's unit points to the one list of units, `dictionary_src/units.json`
+  (35 units in English and Spanish; SI units for measures; the cuerda kept and defined). A count also names what it counts (people, jobs,
+  housing units) from the same list. **Required**, standard 5, for every series the map loads (`docs/adding-data.md`, standard 7).
 
 ## 5. Margins of error
 
@@ -123,7 +124,8 @@ tests keep it.
 - **One place adjusts for inflation.** The map's "Inflation-adjusted" option restates dollars in those of the latest year: value × (CPI of
   the latest year ÷ CPI of the data year), with the CPI-U of the Bureau of Labor Statistics, US city average. It is not an index of prices
   in Puerto Rico.
-- **Which dollars a series holds**, as a field of the series: **counted**, standard 6. The field is added by step 4 of the standards plan.
+- **Which dollars a series holds**, as the field `dollars` of its dictionary entry: dollars of each year as reported, dollars of the last year
+  of a survey window, the CRIM's 1957 assessed values, or a year the source does not state. **Required**, standard 6.
 - **Public spending** (`docs/spending.md`; **required** by `spending.py` and `tests/test_spending.py`):
   - A record states its fiscal-year basis (`pr_jul_jun`, `federal_oct_sep`, `calendar` or `declaration_year`) and the stage of the money
     (`proposed`, `approved`, `obligated`, `disbursed` or `actual`).
@@ -232,8 +234,8 @@ runs on every pull request. The results are on the Data management page; what ea
 | 2 | Boundaries have a year | counted | 2 |
 | 3 | Each figure states its kind of period | required | 3 |
 | 4 | Dates are written one way | required | 3 |
-| 5 | A count says what it counts | counted | 4 |
-| 6 | Dollar figures say which dollars | counted | 8 |
+| 5 | A count says what it counts | required | 4 |
+| 6 | Dollar figures say which dollars | required | 8 |
 | 7 | Each figure has a value type | required | 4 |
 | 8 | Missing values are blank, not a code | required | 6 |
 | 9 | Lists of classes name their revision | counted | (none registered yet) |

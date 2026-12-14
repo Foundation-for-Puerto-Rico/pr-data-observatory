@@ -1,0 +1,2134 @@
+{
+ "_about": "The one list of units of the observatory (data standards plan, rule 5 and rule 6; docs/data-management.md, section 14). units: each unit, in English and Spanish, with its symbol and what it is. counted: what a count counts. dollars: the kinds of dollars. labels: every unit text a dictionary entry uses, and what it points to: unit, counts (what is counted), per (the base of a rate or ratio) and dollars. entries: an entry whose unit text alone does not say it. dictionary.py reads this file: a variable whose unit points to nothing is an error.",
+ "units": [
+  {
+   "id": "count",
+   "kind": "count",
+   "name": {
+    "en": "number of",
+    "es": "número de"
+   },
+   "definition": {
+    "en": "How many there are of what the entry names under \"What it counts\".",
+    "es": "Cuántos hay de lo que la entrada indica en «Qué cuenta»."
+   }
+  },
+  {
+   "id": "percent",
+   "kind": "share",
+   "name": {
+    "en": "percent",
+    "es": "por ciento"
+   },
+   "symbol": "%",
+   "definition": {
+    "en": "Parts per hundred of a base the entry names.",
+    "es": "Partes por cien de una base que la entrada nombra."
+   }
+  },
+  {
+   "id": "percentage_points",
+   "kind": "share",
+   "name": {
+    "en": "percentage points",
+    "es": "puntos porcentuales"
+   },
+   "symbol": "pts",
+   "definition": {
+    "en": "The difference between two percents.",
+    "es": "La diferencia entre dos porcientos."
+   }
+  },
+  {
+   "id": "per_100k",
+   "kind": "rate",
+   "name": {
+    "en": "per 100,000",
+    "es": "por cada 100,000"
+   },
+   "definition": {
+    "en": "How many of what the entry counts for each 100,000 of its base.",
+    "es": "Cuántos de lo que cuenta la entrada por cada 100,000 de su base."
+   }
+  },
+  {
+   "id": "ratio",
+   "kind": "rate",
+   "name": {
+    "en": "one quantity per another",
+    "es": "una cantidad por otra"
+   },
+   "definition": {
+    "en": "What the entry counts, divided by its base: \"What it counts\" names both.",
+    "es": "Lo que cuenta la entrada, dividido entre su base: «Qué cuenta» nombra ambos."
+   }
+  },
+  {
+   "id": "index",
+   "kind": "score",
+   "name": {
+    "en": "index, score or rank",
+    "es": "índice, puntuación o rango"
+   },
+   "definition": {
+    "en": "A number on a scale the entry states, with its range.",
+    "es": "Un número en una escala que la entrada indica, con su intervalo."
+   }
+  },
+  {
+   "id": "usd",
+   "kind": "money",
+   "name": {
+    "en": "US dollars",
+    "es": "dólares estadounidenses"
+   },
+   "symbol": "$",
+   "definition": {
+    "en": "Money, with the kind of dollars stated.",
+    "es": "Dinero, con el tipo de dólares indicado."
+   }
+  },
+  {
+   "id": "km",
+   "kind": "length",
+   "name": {
+    "en": "kilometers",
+    "es": "kilómetros"
+   },
+   "symbol": "km",
+   "definition": {
+    "en": "SI unit of length: 1,000 meters.",
+    "es": "Unidad de longitud del SI: 1,000 metros."
+   }
+  },
+  {
+   "id": "m",
+   "kind": "length",
+   "name": {
+    "en": "meters",
+    "es": "metros"
+   },
+   "symbol": "m",
+   "definition": {
+    "en": "SI base unit of length.",
+    "es": "Unidad básica de longitud del SI."
+   }
+  },
+  {
+   "id": "km2",
+   "kind": "area",
+   "name": {
+    "en": "square kilometers",
+    "es": "kilómetros cuadrados"
+   },
+   "symbol": "km²",
+   "definition": {
+    "en": "SI unit of area: 1,000,000 square meters.",
+    "es": "Unidad de área del SI: 1,000,000 metros cuadrados."
+   }
+  },
+  {
+   "id": "m2",
+   "kind": "area",
+   "name": {
+    "en": "square meters",
+    "es": "metros cuadrados"
+   },
+   "symbol": "m²",
+   "definition": {
+    "en": "SI unit of area.",
+    "es": "Unidad de área del SI."
+   }
+  },
+  {
+   "id": "cuerda",
+   "kind": "area",
+   "name": {
+    "en": "cuerdas",
+    "es": "cuerdas"
+   },
+   "definition": {
+    "en": "Puerto Rico's unit of land area: 0.9712 of an acre or 0.3930 of a hectare (about 3,930 m²), as the USDA Census of Agriculture defines it.",
+    "es": "Unidad de área de terreno de Puerto Rico: 0.9712 de acre o 0.3930 de hectárea (unos 3,930 m²), según la define el Censo de Agricultura del USDA."
+   }
+  },
+  {
+   "id": "acre",
+   "kind": "area",
+   "name": {
+    "en": "acres",
+    "es": "acres"
+   },
+   "symbol": "ac",
+   "definition": {
+    "en": "US unit of area: about 4,047 m².",
+    "es": "Unidad de área de los Estados Unidos: unos 4,047 m²."
+   }
+  },
+  {
+   "id": "square_mile",
+   "kind": "area",
+   "name": {
+    "en": "square miles",
+    "es": "millas cuadradas"
+   },
+   "symbol": "mi²",
+   "definition": {
+    "en": "US unit of area: about 2.59 km².",
+    "es": "Unidad de área de los Estados Unidos: unos 2.59 km²."
+   }
+  },
+  {
+   "id": "km_per_hour",
+   "kind": "speed",
+   "name": {
+    "en": "kilometers per hour",
+    "es": "kilómetros por hora"
+   },
+   "symbol": "km/h",
+   "definition": {
+    "en": "Speed.",
+    "es": "Velocidad."
+   }
+  },
+  {
+   "id": "knots",
+   "kind": "speed",
+   "name": {
+    "en": "knots",
+    "es": "nudos"
+   },
+   "symbol": "kt",
+   "definition": {
+    "en": "Speed at sea and in the air: one nautical mile (1,852 m) per hour.",
+    "es": "Velocidad en el mar y en el aire: una milla náutica (1,852 m) por hora."
+   }
+  },
+  {
+   "id": "seconds",
+   "kind": "time",
+   "name": {
+    "en": "seconds",
+    "es": "segundos"
+   },
+   "symbol": "s",
+   "definition": {
+    "en": "SI base unit of time.",
+    "es": "Unidad básica de tiempo del SI."
+   }
+  },
+  {
+   "id": "minutes",
+   "kind": "time",
+   "name": {
+    "en": "minutes",
+    "es": "minutos"
+   },
+   "symbol": "min",
+   "definition": {
+    "en": "60 seconds.",
+    "es": "60 segundos."
+   }
+  },
+  {
+   "id": "weeks",
+   "kind": "time",
+   "name": {
+    "en": "weeks",
+    "es": "semanas"
+   },
+   "definition": {
+    "en": "7 days.",
+    "es": "7 días."
+   }
+  },
+  {
+   "id": "months",
+   "kind": "time",
+   "name": {
+    "en": "months",
+    "es": "meses"
+   },
+   "definition": {
+    "en": "Calendar months.",
+    "es": "Meses del calendario."
+   }
+  },
+  {
+   "id": "years",
+   "kind": "time",
+   "name": {
+    "en": "years",
+    "es": "años"
+   },
+   "definition": {
+    "en": "A length of time in years, such as an age.",
+    "es": "Una duración en años, como una edad."
+   }
+  },
+  {
+   "id": "year",
+   "kind": "time",
+   "name": {
+    "en": "a calendar year",
+    "es": "un año natural"
+   },
+   "definition": {
+    "en": "A year written as its number (2024), as a value, not a length of time.",
+    "es": "Un año escrito como su número (2024), como valor, no como duración."
+   }
+  },
+  {
+   "id": "deg_c",
+   "kind": "temperature",
+   "name": {
+    "en": "degrees Celsius",
+    "es": "grados Celsius"
+   },
+   "symbol": "°C",
+   "definition": {
+    "en": "Temperature.",
+    "es": "Temperatura."
+   }
+  },
+  {
+   "id": "mw",
+   "kind": "power",
+   "name": {
+    "en": "megawatts",
+    "es": "megavatios"
+   },
+   "symbol": "MW",
+   "definition": {
+    "en": "SI unit of power: 1,000,000 watts.",
+    "es": "Unidad de potencia del SI: 1,000,000 vatios."
+   }
+  },
+  {
+   "id": "mwh",
+   "kind": "energy",
+   "name": {
+    "en": "megawatt-hours",
+    "es": "megavatios-hora"
+   },
+   "symbol": "MWh",
+   "definition": {
+    "en": "Energy: one megawatt for one hour.",
+    "es": "Energía: un megavatio durante una hora."
+   }
+  },
+  {
+   "id": "gwh",
+   "kind": "energy",
+   "name": {
+    "en": "gigawatt-hours",
+    "es": "gigavatios-hora"
+   },
+   "symbol": "GWh",
+   "definition": {
+    "en": "Energy: 1,000 megawatt-hours.",
+    "es": "Energía: 1,000 megavatios-hora."
+   }
+  },
+  {
+   "id": "lb",
+   "kind": "mass",
+   "name": {
+    "en": "pounds",
+    "es": "libras"
+   },
+   "symbol": "lb",
+   "definition": {
+    "en": "US unit of mass: about 0.4536 kg.",
+    "es": "Unidad de masa de los Estados Unidos: unos 0.4536 kg."
+   }
+  },
+  {
+   "id": "nw_cm2_sr",
+   "kind": "radiance",
+   "name": {
+    "en": "nanowatts per square centimeter per steradian",
+    "es": "nanovatios por centímetro cuadrado por estereorradián"
+   },
+   "symbol": "nW/cm²/sr",
+   "definition": {
+    "en": "Light seen from space at night (radiance).",
+    "es": "Luz vista desde el espacio de noche (radiancia)."
+   }
+  },
+  {
+   "id": "flag",
+   "kind": "other",
+   "name": {
+    "en": "yes or no",
+    "es": "sí o no"
+   },
+   "definition": {
+    "en": "A value that is true or false.",
+    "es": "Un valor que es cierto o falso."
+   }
+  },
+  {
+   "id": "date",
+   "kind": "other",
+   "name": {
+    "en": "date",
+    "es": "fecha"
+   },
+   "definition": {
+    "en": "A date written year, month, day (ISO 8601).",
+    "es": "Una fecha escrita año, mes, día (ISO 8601)."
+   }
+  },
+  {
+   "id": "time",
+   "kind": "other",
+   "name": {
+    "en": "time of day",
+    "es": "hora del día"
+   },
+   "definition": {
+    "en": "A time of day.",
+    "es": "Una hora del día."
+   }
+  },
+  {
+   "id": "text",
+   "kind": "other",
+   "name": {
+    "en": "text",
+    "es": "texto"
+   },
+   "definition": {
+    "en": "Words, such as a name.",
+    "es": "Palabras, como un nombre."
+   }
+  },
+  {
+   "id": "code",
+   "kind": "other",
+   "name": {
+    "en": "code",
+    "es": "código"
+   },
+   "definition": {
+    "en": "A code or class, read with its list.",
+    "es": "Un código o una clase, que se lee con su lista."
+   }
+  },
+  {
+   "id": "coordinates",
+   "kind": "other",
+   "name": {
+    "en": "coordinates",
+    "es": "coordenadas"
+   },
+   "definition": {
+    "en": "Longitude and latitude in degrees (WGS 84).",
+    "es": "Longitud y latitud en grados (WGS 84)."
+   }
+  },
+  {
+   "id": "mixed",
+   "kind": "other",
+   "name": {
+    "en": "several units",
+    "es": "varias unidades"
+   },
+   "definition": {
+    "en": "A record of several parts; each part states its own unit.",
+    "es": "Un registro de varias partes; cada parte indica su propia unidad."
+   }
+  }
+ ],
+ "counted": {
+  "jobs": {
+   "en": "jobs",
+   "es": "empleos"
+  },
+  "establishments": {
+   "en": "establishments",
+   "es": "establecimientos"
+  },
+  "housing_units": {
+   "en": "housing units",
+   "es": "unidades de vivienda"
+  },
+  "residents": {
+   "en": "residents",
+   "es": "residentes"
+  },
+  "people": {
+   "en": "people",
+   "es": "personas"
+  },
+  "women": {
+   "en": "women",
+   "es": "mujeres"
+  },
+  "households": {
+   "en": "households",
+   "es": "hogares"
+  },
+  "deaths": {
+   "en": "deaths",
+   "es": "muertes"
+  },
+  "farms": {
+   "en": "farms",
+   "es": "fincas"
+  },
+  "facilities": {
+   "en": "facilities",
+   "es": "instalaciones"
+  },
+  "organizations": {
+   "en": "organizations",
+   "es": "organizaciones"
+  },
+  "degrees": {
+   "en": "degrees awarded",
+   "es": "grados otorgados"
+  },
+  "providers": {
+   "en": "health care providers",
+   "es": "proveedores de salud"
+  },
+  "tourism_places": {
+   "en": "tourism places (listings)",
+   "es": "lugares turísticos (listados)"
+  },
+  "water_systems": {
+   "en": "water systems",
+   "es": "sistemas de agua"
+  },
+  "transit_stops": {
+   "en": "stops and stations",
+   "es": "paradas y estaciones"
+  },
+  "stop_calls": {
+   "en": "stop calls (stop times)",
+   "es": "pasadas por parada (horarios)"
+  },
+  "bridges": {
+   "en": "bridges",
+   "es": "puentes"
+  },
+  "crimes": {
+   "en": "crimes reported",
+   "es": "delitos informados"
+  },
+  "murders": {
+   "en": "murders",
+   "es": "asesinatos"
+  },
+  "passengers": {
+   "en": "passengers",
+   "es": "pasajeros"
+  },
+  "projects": {
+   "en": "projects",
+   "es": "proyectos"
+  },
+  "buildings": {
+   "en": "buildings",
+   "es": "edificios"
+  },
+  "sites": {
+   "en": "sites",
+   "es": "sitios"
+  },
+  "hospitals": {
+   "en": "hospitals",
+   "es": "hospitales"
+  },
+  "students": {
+   "en": "students",
+   "es": "estudiantes"
+  },
+  "schools": {
+   "en": "schools",
+   "es": "escuelas"
+  },
+  "landfills": {
+   "en": "landfills",
+   "es": "vertederos"
+  },
+  "earthquakes": {
+   "en": "earthquakes",
+   "es": "terremotos"
+  },
+  "storm_events": {
+   "en": "storm events",
+   "es": "eventos de tormenta"
+  },
+  "stations": {
+   "en": "stations",
+   "es": "estaciones"
+  },
+  "waste_handlers": {
+   "en": "hazardous waste handlers",
+   "es": "manejadores de desperdicios peligrosos"
+  },
+  "broadband_locations": {
+   "en": "locations (homes and businesses)",
+   "es": "ubicaciones (hogares y negocios)"
+  },
+  "crossings": {
+   "en": "crossings",
+   "es": "cruces"
+  },
+  "intersections": {
+   "en": "intersections",
+   "es": "intersecciones"
+  },
+  "trips": {
+   "en": "trips",
+   "es": "viajes"
+  },
+  "polygons": {
+   "en": "polygons",
+   "es": "polígonos"
+  },
+  "economies": {
+   "en": "economies",
+   "es": "economías"
+  },
+  "employees": {
+   "en": "employees",
+   "es": "empleados"
+  },
+  "properties": {
+   "en": "properties",
+   "es": "propiedades"
+  },
+  "policies": {
+   "en": "insurance policies",
+   "es": "pólizas de seguro"
+  },
+  "claims": {
+   "en": "claims",
+   "es": "reclamaciones"
+  },
+  "reports": {
+   "en": "reports",
+   "es": "informes"
+  },
+  "subapplications": {
+   "en": "subapplications",
+   "es": "subsolicitudes"
+  },
+  "developments": {
+   "en": "housing developments",
+   "es": "proyectos de vivienda"
+  },
+  "dentists": {
+   "en": "dentists (full-time equivalent)",
+   "es": "dentistas (equivalente a tiempo completo)"
+  },
+  "psychiatrists": {
+   "en": "psychiatrists (full-time equivalent)",
+   "es": "psiquiatras (equivalente a tiempo completo)"
+  },
+  "physicians": {
+   "en": "primary care physicians (full-time equivalent)",
+   "es": "médicos de atención primaria (equivalente a tiempo completo)"
+  },
+  "teachers": {
+   "en": "teachers (full-time equivalent)",
+   "es": "maestros (equivalente a tiempo completo)"
+  },
+  "counselors": {
+   "en": "counselors",
+   "es": "consejeros"
+  },
+  "vans": {
+   "en": "vans",
+   "es": "camionetas"
+  },
+  "agencies": {
+   "en": "agencies",
+   "es": "agencias"
+  },
+  "institutions": {
+   "en": "institutions",
+   "es": "instituciones"
+  },
+  "libraries": {
+   "en": "libraries",
+   "es": "bibliotecas"
+  },
+  "species": {
+   "en": "species",
+   "es": "especies"
+  },
+  "fire_detections": {
+   "en": "fire detections",
+   "es": "detecciones de fuego"
+  },
+  "landslides": {
+   "en": "landslides",
+   "es": "deslizamientos"
+  },
+  "flights": {
+   "en": "flights",
+   "es": "vuelos"
+  },
+  "airports": {
+   "en": "airports",
+   "es": "aeropuertos"
+  },
+  "charging_points": {
+   "en": "charging points",
+   "es": "puntos de carga"
+  },
+  "taxi_stands": {
+   "en": "taxi stands",
+   "es": "paradas de taxi"
+  },
+  "routes": {
+   "en": "routes",
+   "es": "rutas"
+  },
+  "crashes": {
+   "en": "crashes",
+   "es": "choques"
+  },
+  "installations": {
+   "en": "installations",
+   "es": "instalaciones"
+  },
+  "power_plants": {
+   "en": "power plants",
+   "es": "plantas eléctricas"
+  },
+  "communities": {
+   "en": "communities",
+   "es": "comunidades"
+  },
+  "ballots": {
+   "en": "ballots",
+   "es": "papeletas"
+  },
+  "voters": {
+   "en": "voters",
+   "es": "electores"
+  },
+  "barrios": {
+   "en": "barrios",
+   "es": "barrios"
+  },
+  "municipalities": {
+   "en": "municipios (municipalities)",
+   "es": "municipios"
+  },
+  "vehicle_km": {
+   "en": "vehicle-kilometers",
+   "es": "vehículos-kilómetro"
+  },
+  "vehicles": {
+   "en": "vehicles",
+   "es": "vehículos"
+  },
+  "workers": {
+   "en": "employed residents",
+   "es": "residentes empleados"
+  },
+  "bank_offices": {
+   "en": "bank offices",
+   "es": "oficinas bancarias"
+  },
+  "loans": {
+   "en": "loans",
+   "es": "préstamos"
+  },
+  "month": {
+   "en": "month",
+   "es": "mes"
+  },
+  "year": {
+   "en": "year",
+   "es": "año"
+  },
+  "listings": {
+   "en": "listings",
+   "es": "listados"
+  },
+  "operators": {
+   "en": "transit operators",
+   "es": "operadores de transporte"
+  },
+  "home_value": {
+   "en": "home value",
+   "es": "valor de la vivienda"
+  },
+  "max_loan": {
+   "en": "maximum affordable loan",
+   "es": "préstamo máximo asequible"
+  }
+ },
+ "dollars": {
+  "nominal": {
+   "en": "dollars of each year, as reported (not adjusted for inflation)",
+   "es": "dólares de cada año, según se informaron (sin ajustar por inflación)"
+  },
+  "acs_window_end": {
+   "en": "dollars of the last year of each five-year survey window (the Census Bureau adjusts the five years to it)",
+   "es": "dólares del último año de cada ventana de cinco años de la encuesta (la Oficina del Censo ajusta los cinco años a ese año)"
+  },
+  "assessed_1957": {
+   "en": "assessed value at 1957 values, the basis of the CRIM's property roll (not adjusted for inflation)",
+   "es": "valor tasado a valores de 1957, la base del registro de la propiedad del CRIM (sin ajustar por inflación)"
+  },
+  "unstated": {
+   "en": "dollars as the source reports them; the source does not state their year",
+   "es": "dólares según los informa la fuente; la fuente no indica de qué año son"
+  }
+ },
+ "labels": {
+  "$": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "$ a year": {
+   "unit": "usd",
+   "dollars": "unstated"
+  },
+  "$ per farm": {
+   "unit": "usd",
+   "dollars": "nominal",
+   "per": "farms"
+  },
+  "%": {
+   "unit": "percent"
+  },
+  "% change": {
+   "unit": "percent"
+  },
+  "% change between April 1, 2010 and April 1, 2020": {
+   "unit": "percent"
+  },
+  "% change from the 2010 census count": {
+   "unit": "percent"
+  },
+  "% change from the 2020 base": {
+   "unit": "percent"
+  },
+  "% of adults 25+": {
+   "unit": "percent"
+  },
+  "% of adults aged 25 and over": {
+   "unit": "percent"
+  },
+  "% of all housing units": {
+   "unit": "percent"
+  },
+  "% of bridges": {
+   "unit": "percent"
+  },
+  "% of buildings": {
+   "unit": "percent"
+  },
+  "% of children under 18": {
+   "unit": "percent"
+  },
+  "% of civilians 18 and older": {
+   "unit": "percent"
+  },
+  "% of classified land area": {
+   "unit": "percent"
+  },
+  "% of counted tourism places": {
+   "unit": "percent"
+  },
+  "% of employed civilian residents 16 and over": {
+   "unit": "percent"
+  },
+  "% of household income (median across renter households)": {
+   "unit": "percent"
+  },
+  "% of households": {
+   "unit": "percent"
+  },
+  "% of households (occupied housing units)": {
+   "unit": "percent"
+  },
+  "% of housing units": {
+   "unit": "percent"
+  },
+  "% of jobs": {
+   "unit": "percent"
+  },
+  "% of km": {
+   "unit": "percent"
+  },
+  "% of land": {
+   "unit": "percent"
+  },
+  "% of land area": {
+   "unit": "percent"
+  },
+  "% of locations": {
+   "unit": "percent"
+  },
+  "% of men 16 and over": {
+   "unit": "percent"
+  },
+  "% of need met": {
+   "unit": "percent"
+  },
+  "% of occupied homes": {
+   "unit": "percent"
+  },
+  "% of occupied housing units": {
+   "unit": "percent"
+  },
+  "% of owner households with a mortgage and a computed cost share": {
+   "unit": "percent"
+  },
+  "% of owner households with a mortgage whose cost-to-income ratio can be computed": {
+   "unit": "percent"
+  },
+  "% of owner units": {
+   "unit": "percent"
+  },
+  "% of people": {
+   "unit": "percent"
+  },
+  "% of people 5 and older": {
+   "unit": "percent"
+  },
+  "% of people 65 and older": {
+   "unit": "percent"
+  },
+  "% of people for whom poverty status is determined": {
+   "unit": "percent"
+  },
+  "% of people with Medicare": {
+   "unit": "percent"
+  },
+  "% of pixels": {
+   "unit": "percent"
+  },
+  "% of place listings inside a plan polygon": {
+   "unit": "percent"
+  },
+  "% of rental units": {
+   "unit": "percent"
+  },
+  "% of renter households whose rent-to-income ratio can be computed": {
+   "unit": "percent"
+  },
+  "% of renter households with a computed rent-to-income share": {
+   "unit": "percent"
+  },
+  "% of resident workers": {
+   "unit": "percent"
+  },
+  "% of residents": {
+   "unit": "percent"
+  },
+  "% of residents (2020 census)": {
+   "unit": "percent"
+  },
+  "% of residents (2020 Census)": {
+   "unit": "percent"
+  },
+  "% of residents aged 16 and over": {
+   "unit": "percent"
+  },
+  "% of taxable assessed value, fiscal year": {
+   "unit": "percent"
+  },
+  "% of taxable value, fiscal year": {
+   "unit": "percent"
+  },
+  "% of the area": {
+   "unit": "percent"
+  },
+  "% of the civilian labor force": {
+   "unit": "percent"
+  },
+  "% of the civilian labor force (women)": {
+   "unit": "percent"
+  },
+  "% of the community's area; km²": {
+   "unit": "mixed"
+  },
+  "% of the labor force": {
+   "unit": "percent"
+  },
+  "% of the land": {
+   "unit": "percent"
+  },
+  "% of the land the map classifies": {
+   "unit": "percent"
+  },
+  "% of the land with a value": {
+   "unit": "percent"
+  },
+  "% of the midday time": {
+   "unit": "percent"
+  },
+  "% of the residents within a walk": {
+   "unit": "percent"
+  },
+  "% of the tax billed for the fiscal year": {
+   "unit": "percent"
+  },
+  "% of the year's Puerto Rico federal share obligated": {
+   "unit": "percent"
+  },
+  "% of tourism places": {
+   "unit": "percent"
+  },
+  "% of vehicle-km": {
+   "unit": "percent"
+  },
+  "% of women 16 and over": {
+   "unit": "percent"
+  },
+  "% of women 25 to 54": {
+   "unit": "percent"
+  },
+  "% of workers 16 and over": {
+   "unit": "percent"
+  },
+  "% of workers 16 and over (including those who worked from home)": {
+   "unit": "percent"
+  },
+  "% of workers 16 and over who did not work from home": {
+   "unit": "percent"
+  },
+  "12-character code": {
+   "unit": "code"
+  },
+  "access code (text)": {
+   "unit": "code"
+  },
+  "acres (whole)": {
+   "unit": "acre"
+  },
+  "agencies": {
+   "unit": "count",
+   "counts": "agencies"
+  },
+  "airports": {
+   "unit": "count",
+   "counts": "airports"
+  },
+  "airports and aerodromes": {
+   "unit": "count",
+   "counts": "airports"
+  },
+  "as each field says (%, count, 1 = yes, minutes, dollars)": {
+   "unit": "mixed"
+  },
+  "ballots": {
+   "unit": "count",
+   "counts": "ballots"
+  },
+  "barrio name": {
+   "unit": "text"
+  },
+  "barrios": {
+   "unit": "count",
+   "counts": "barrios"
+  },
+  "bridges": {
+   "unit": "count",
+   "counts": "bridges"
+  },
+  "buildings": {
+   "unit": "count",
+   "counts": "buildings"
+  },
+  "buildings per km²": {
+   "unit": "ratio",
+   "counts": "buildings",
+   "per": "km2"
+  },
+  "bus stations and terminals": {
+   "unit": "count",
+   "counts": "transit_stops"
+  },
+  "Bytes; share of the site limit (0 to 1)": {
+   "unit": "mixed"
+  },
+  "calendar year": {
+   "unit": "year"
+  },
+  "calls (stop times) per typical Saturday": {
+   "unit": "count",
+   "counts": "stop_calls"
+  },
+  "calls (stop times) per typical Sunday": {
+   "unit": "count",
+   "counts": "stop_calls"
+  },
+  "calls (stop times) per typical weekday": {
+   "unit": "count",
+   "counts": "stop_calls"
+  },
+  "category 0 to 5": {
+   "unit": "code"
+  },
+  "category code": {
+   "unit": "code"
+  },
+  "category name (text)": {
+   "unit": "code"
+  },
+  "claims": {
+   "unit": "count",
+   "counts": "claims"
+  },
+  "claims, by calendar year of the loss": {
+   "unit": "count",
+   "counts": "claims"
+  },
+  "class (code)": {
+   "unit": "code"
+  },
+  "class (text)": {
+   "unit": "code"
+  },
+  "class name (text)": {
+   "unit": "text"
+  },
+  "code": {
+   "unit": "code"
+  },
+  "code (0 to 3)": {
+   "unit": "code"
+  },
+  "code (10 digits, text)": {
+   "unit": "code"
+  },
+  "code (3 values)": {
+   "unit": "code"
+  },
+  "code (4 values)": {
+   "unit": "code"
+  },
+  "code (5 digits, text)": {
+   "unit": "code"
+  },
+  "code (6 values)": {
+   "unit": "code"
+  },
+  "code (8 values)": {
+   "unit": "code"
+  },
+  "code (pillar.sub-pillar.indicator)": {
+   "unit": "code"
+  },
+  "code (text)": {
+   "unit": "code"
+  },
+  "code 1 to 4 (text)": {
+   "unit": "code"
+  },
+  "code, and a place name": {
+   "unit": "code"
+  },
+  "code, year and economies": {
+   "unit": "mixed"
+  },
+  "communities": {
+   "unit": "count",
+   "counts": "communities"
+  },
+  "community type (text, Spanish)": {
+   "unit": "text"
+  },
+  "count of communities; a flag per community": {
+   "unit": "mixed"
+  },
+  "Counts": {
+   "unit": "mixed"
+  },
+  "Counts and bytes, by date": {
+   "unit": "mixed"
+  },
+  "crashes": {
+   "unit": "count",
+   "counts": "crashes"
+  },
+  "crimes reported (complaints), calendar year": {
+   "unit": "count",
+   "counts": "crimes"
+  },
+  "crossings": {
+   "unit": "count",
+   "counts": "crossings"
+  },
+  "cuerdas": {
+   "unit": "cuerda"
+  },
+  "cuerdas per farm": {
+   "unit": "ratio",
+   "counts": "cuerda",
+   "per": "farms"
+  },
+  "date (YYYY-MM-DD)": {
+   "unit": "date"
+  },
+  "date (YYYY-MM-DD) and text": {
+   "unit": "mixed"
+  },
+  "Date (YYYY-MM-DD, Puerto Rico)": {
+   "unit": "date"
+  },
+  "Date and time (UTC)": {
+   "unit": "date"
+  },
+  "deaths": {
+   "unit": "count",
+   "counts": "deaths"
+  },
+  "deaths per 100 million vehicle-km": {
+   "unit": "ratio",
+   "counts": "deaths",
+   "per": "vehicle_km"
+  },
+  "deaths per 100,000 residents a year": {
+   "unit": "per_100k",
+   "counts": "deaths",
+   "per": "residents"
+  },
+  "Decimal degrees (longitude from west to east, latitude from south to north)": {
+   "unit": "coordinates"
+  },
+  "decimal degrees (WGS 84)": {
+   "unit": "coordinates"
+  },
+  "degrees": {
+   "unit": "count",
+   "counts": "degrees"
+  },
+  "degrees (latitude, longitude)": {
+   "unit": "coordinates"
+  },
+  "dentists (FTE)": {
+   "unit": "count",
+   "counts": "dentists"
+  },
+  "designation code (text)": {
+   "unit": "code"
+  },
+  "detections": {
+   "unit": "count",
+   "counts": "fire_detections"
+  },
+  "detections a year": {
+   "unit": "count",
+   "counts": "fire_detections"
+  },
+  "detections per 100 km² a year": {
+   "unit": "ratio",
+   "counts": "fire_detections",
+   "per": "km2"
+  },
+  "developments": {
+   "unit": "count",
+   "counts": "developments"
+  },
+  "earthquakes": {
+   "unit": "count",
+   "counts": "earthquakes"
+  },
+  "economies": {
+   "unit": "count",
+   "counts": "economies"
+  },
+  "employees in March 2022": {
+   "unit": "count",
+   "counts": "employees"
+  },
+  "employees in the fiscal year": {
+   "unit": "count",
+   "counts": "employees"
+  },
+  "establishments": {
+   "unit": "count",
+   "counts": "establishments"
+  },
+  "establishments (annual average)": {
+   "unit": "count",
+   "counts": "establishments"
+  },
+  "events": {
+   "unit": "count",
+   "counts": "storm_events"
+  },
+  "facilities": {
+   "unit": "count",
+   "counts": "facilities"
+  },
+  "farms": {
+   "unit": "count",
+   "counts": "farms"
+  },
+  "FEMA flood zone code": {
+   "unit": "code"
+  },
+  "FEMA subtype text": {
+   "unit": "code"
+  },
+  "ferry terminals": {
+   "unit": "count",
+   "counts": "transit_stops"
+  },
+  "flag (true, or missing)": {
+   "unit": "flag"
+  },
+  "flights": {
+   "unit": "count",
+   "counts": "flights"
+  },
+  "full-time equivalents": {
+   "unit": "count",
+   "counts": "teachers"
+  },
+  "GAP status code (1 to 4)": {
+   "unit": "code"
+  },
+  "group name; % of all jobs; % of private jobs in published sectors": {
+   "unit": "mixed"
+  },
+  "GWh": {
+   "unit": "gwh"
+  },
+  "handlers": {
+   "unit": "count",
+   "counts": "waste_handlers"
+  },
+  "hex color code": {
+   "unit": "code"
+  },
+  "hex color code (text)": {
+   "unit": "text"
+  },
+  "hospitals": {
+   "unit": "count",
+   "counts": "hospitals"
+  },
+  "households": {
+   "unit": "count",
+   "counts": "households"
+  },
+  "households (applicants approved for FEMA assistance), by year of disaster declaration": {
+   "unit": "count",
+   "counts": "households"
+  },
+  "housing units": {
+   "unit": "count",
+   "counts": "housing_units"
+  },
+  "housing units on April 1, 2010": {
+   "unit": "count",
+   "counts": "housing_units"
+  },
+  "housing units on April 1, 2020": {
+   "unit": "count",
+   "counts": "housing_units"
+  },
+  "id of a unit": {
+   "unit": "code"
+  },
+  "identifier (text)": {
+   "unit": "text"
+  },
+  "index from 0 (equal) to 1 (one household has all income)": {
+   "unit": "index"
+  },
+  "index points (0 to 10,000)": {
+   "unit": "index"
+  },
+  "installations": {
+   "unit": "count",
+   "counts": "installations"
+  },
+  "institutions": {
+   "unit": "count",
+   "counts": "institutions"
+  },
+  "intersections": {
+   "unit": "count",
+   "counts": "intersections"
+  },
+  "intersections per 10 km": {
+   "unit": "ratio",
+   "counts": "intersections",
+   "per": "km"
+  },
+  "intersections per square mile": {
+   "unit": "ratio",
+   "counts": "intersections",
+   "per": "square_mile"
+  },
+  "jobs": {
+   "unit": "count",
+   "counts": "jobs"
+  },
+  "jobs (annual average)": {
+   "unit": "count",
+   "counts": "jobs"
+  },
+  "jobs per employed resident": {
+   "unit": "ratio",
+   "counts": "jobs",
+   "per": "workers"
+  },
+  "key, symbol and name (text)": {
+   "unit": "code"
+  },
+  "kilometers (whole km)": {
+   "unit": "km"
+  },
+  "km": {
+   "unit": "km"
+  },
+  "km/h": {
+   "unit": "km_per_hour"
+  },
+  "km²": {
+   "unit": "km2"
+  },
+  "km² of land": {
+   "unit": "km2"
+  },
+  "km² of land by plan group": {
+   "unit": "km2"
+  },
+  "knots": {
+   "unit": "knots"
+  },
+  "label": {
+   "unit": "code"
+  },
+  "land-use group": {
+   "unit": "code"
+  },
+  "landfills": {
+   "unit": "count",
+   "counts": "landfills"
+  },
+  "landslides": {
+   "unit": "count",
+   "counts": "landslides"
+  },
+  "landslides per km²": {
+   "unit": "ratio",
+   "counts": "landslides",
+   "per": "km2"
+  },
+  "lb": {
+   "unit": "lb"
+  },
+  "libraries": {
+   "unit": "count",
+   "counts": "libraries"
+  },
+  "list of codes": {
+   "unit": "code"
+  },
+  "list of points [longitude, latitude, time, wind in knots, status]": {
+   "unit": "coordinates"
+  },
+  "list of route labels": {
+   "unit": "text"
+  },
+  "listings": {
+   "unit": "count",
+   "counts": "listings"
+  },
+  "listings (count)": {
+   "unit": "count",
+   "counts": "listings"
+  },
+  "locations": {
+   "unit": "count",
+   "counts": "broadband_locations"
+  },
+  "lodging places": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "manager code (text)": {
+   "unit": "code"
+  },
+  "mapped charging points": {
+   "unit": "count",
+   "counts": "charging_points"
+  },
+  "mapped taxi stands": {
+   "unit": "count",
+   "counts": "taxi_stands"
+  },
+  "meters (round trip)": {
+   "unit": "m"
+  },
+  "meters (straight line)": {
+   "unit": "m"
+  },
+  "meters (straight line, capped at 9,999)": {
+   "unit": "m"
+  },
+  "meters (straight line, rounded up)": {
+   "unit": "m"
+  },
+  "meters (walked along mapped roads, rounded up)": {
+   "unit": "m"
+  },
+  "meters above local mean sea level": {
+   "unit": "m"
+  },
+  "minutes": {
+   "unit": "minutes"
+  },
+  "months": {
+   "unit": "months"
+  },
+  "municipalities": {
+   "unit": "count",
+   "counts": "municipalities"
+  },
+  "municipality name": {
+   "unit": "code"
+  },
+  "municipality name (text)": {
+   "unit": "text"
+  },
+  "murders, calendar year": {
+   "unit": "count",
+   "counts": "murders"
+  },
+  "MW": {
+   "unit": "mw"
+  },
+  "MWh": {
+   "unit": "mwh"
+  },
+  "m²": {
+   "unit": "m2"
+  },
+  "name": {
+   "unit": "text"
+  },
+  "name (text)": {
+   "unit": "text"
+  },
+  "name; key; percent of the map unit": {
+   "unit": "mixed"
+  },
+  "name; percent of the map unit": {
+   "unit": "mixed"
+  },
+  "names": {
+   "unit": "text"
+  },
+  "NDVI (−1 to 1)": {
+   "unit": "index"
+  },
+  "nW/cm²/sr (nanowatts per square centimeter per steradian)": {
+   "unit": "nw_cm2_sr"
+  },
+  "one file (see each part)": {
+   "unit": "mixed"
+  },
+  "operator id": {
+   "unit": "code"
+  },
+  "operator id or free text": {
+   "unit": "text"
+  },
+  "organization name": {
+   "unit": "text"
+  },
+  "organizations": {
+   "unit": "count",
+   "counts": "organizations"
+  },
+  "Overture confidence score (0 to 1)": {
+   "unit": "index"
+  },
+  "passengers": {
+   "unit": "count",
+   "counts": "passengers"
+  },
+  "people": {
+   "unit": "count",
+   "counts": "people"
+  },
+  "people (2020 Census residents)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "people (2020 Census)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "people (employed civilian residents 16 and over)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "people (residents 16 and over)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "people (residents counted on April 1, 2010)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "people (residents counted on April 1, 2020)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "people enrolled on 31 December": {
+   "unit": "count",
+   "counts": "people"
+  },
+  "people per household": {
+   "unit": "ratio",
+   "counts": "people",
+   "per": "households"
+  },
+  "people; communities; housing units": {
+   "unit": "mixed"
+  },
+  "per 100 people or %": {
+   "unit": "mixed"
+  },
+  "per 100,000": {
+   "unit": "per_100k",
+   "counts": "deaths",
+   "per": "residents"
+  },
+  "percent": {
+   "unit": "percent"
+  },
+  "percent of residents": {
+   "unit": "percent"
+  },
+  "percent, count, flag (1 = yes) or minutes, as each label says": {
+   "unit": "mixed"
+  },
+  "percentage points": {
+   "unit": "percentage_points"
+  },
+  "percentage points of taxable assessed value, fiscal year": {
+   "unit": "percentage_points"
+  },
+  "percentile among barrios (0 to 100); rank 1 to 5": {
+   "unit": "index"
+  },
+  "pH; percent; dS/m; percent": {
+   "unit": "mixed"
+  },
+  "place listings": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "place records": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "places": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "places (listings)": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "places per 1,000 residents (2020 Census)": {
+   "unit": "ratio",
+   "counts": "tourism_places",
+   "per": "residents"
+  },
+  "places per category": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "places per km² of land": {
+   "unit": "ratio",
+   "counts": "tourism_places",
+   "per": "km2"
+  },
+  "plants": {
+   "unit": "count",
+   "counts": "power_plants"
+  },
+  "policies in force on 31 December": {
+   "unit": "count",
+   "counts": "policies"
+  },
+  "polygon records": {
+   "unit": "count",
+   "counts": "polygons"
+  },
+  "positions in places.json (a place that is listed is measured in a straight line)": {
+   "unit": "code"
+  },
+  "primary care physicians (FTE)": {
+   "unit": "count",
+   "counts": "physicians"
+  },
+  "projects": {
+   "unit": "count",
+   "counts": "projects"
+  },
+  "properties (tax records)": {
+   "unit": "count",
+   "counts": "properties"
+  },
+  "protected area name": {
+   "unit": "text"
+  },
+  "providers": {
+   "unit": "count",
+   "counts": "providers"
+  },
+  "psychiatrists (FTE)": {
+   "unit": "count",
+   "counts": "psychiatrists"
+  },
+  "PUT 2015 class code": {
+   "unit": "code"
+  },
+  "rail stations": {
+   "unit": "count",
+   "counts": "transit_stops"
+  },
+  "rank from 0 to 1": {
+   "unit": "index"
+  },
+  "rank of 132": {
+   "unit": "index"
+  },
+  "rank of the economies with data plus Puerto Rico": {
+   "unit": "index"
+  },
+  "ratio (home value divided by maximum loan)": {
+   "unit": "ratio",
+   "counts": "home_value",
+   "per": "max_loan"
+  },
+  "ratio: home value divided by maximum affordable loan": {
+   "unit": "ratio",
+   "counts": "home_value",
+   "per": "max_loan"
+  },
+  "reason (text)": {
+   "unit": "code"
+  },
+  "region name": {
+   "unit": "code"
+  },
+  "region name (text)": {
+   "unit": "code"
+  },
+  "reports published in the calendar year": {
+   "unit": "count",
+   "counts": "reports"
+  },
+  "residents": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "residents (2020 census)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "residents (2020 Census)": {
+   "unit": "count",
+   "counts": "residents"
+  },
+  "residents per housing unit": {
+   "unit": "ratio",
+   "counts": "residents",
+   "per": "housing_units"
+  },
+  "residents; housing units": {
+   "unit": "mixed"
+  },
+  "routes": {
+   "unit": "count",
+   "counts": "routes"
+  },
+  "rows of [degrees, degrees, residents, meters]": {
+   "unit": "mixed"
+  },
+  "scheduled stops": {
+   "unit": "count",
+   "counts": "transit_stops"
+  },
+  "schools": {
+   "unit": "count",
+   "counts": "schools"
+  },
+  "score from 0 to 1": {
+   "unit": "index"
+  },
+  "score from 0 to 1 (average)": {
+   "unit": "index"
+  },
+  "score points": {
+   "unit": "index"
+  },
+  "seconds after midnight, local time": {
+   "unit": "seconds"
+  },
+  "seconds after midnight; degrees": {
+   "unit": "mixed"
+  },
+  "sites": {
+   "unit": "count",
+   "counts": "sites"
+  },
+  "source id, series code and link": {
+   "unit": "text"
+  },
+  "source name": {
+   "unit": "code"
+  },
+  "species": {
+   "unit": "count",
+   "counts": "species"
+  },
+  "square kilometers (km²)": {
+   "unit": "km2"
+  },
+  "square meters (m²)": {
+   "unit": "m2"
+  },
+  "stations": {
+   "unit": "count",
+   "counts": "stations"
+  },
+  "Status and flags": {
+   "unit": "mixed"
+  },
+  "status code": {
+   "unit": "code"
+  },
+  "status of each source (text)": {
+   "unit": "code"
+  },
+  "stop name (text)": {
+   "unit": "text"
+  },
+  "stops": {
+   "unit": "count",
+   "counts": "transit_stops"
+  },
+  "stops, stations and terminals": {
+   "unit": "count",
+   "counts": "transit_stops"
+  },
+  "students": {
+   "unit": "count",
+   "counts": "students"
+  },
+  "students per counselor": {
+   "unit": "ratio",
+   "counts": "students",
+   "per": "counselors"
+  },
+  "students per teacher": {
+   "unit": "ratio",
+   "counts": "students",
+   "per": "teachers"
+  },
+  "subapplications approved": {
+   "unit": "count",
+   "counts": "subapplications"
+  },
+  "subtype text (FEMA's capital-letter wording)": {
+   "unit": "code"
+  },
+  "systems": {
+   "unit": "count",
+   "counts": "water_systems"
+  },
+  "T or F (text)": {
+   "unit": "flag"
+  },
+  "text": {
+   "unit": "text"
+  },
+  "Text": {
+   "unit": "text"
+  },
+  "Text and bytes": {
+   "unit": "mixed"
+  },
+  "text code": {
+   "unit": "code"
+  },
+  "text id": {
+   "unit": "code"
+  },
+  "text, codes and counts": {
+   "unit": "mixed"
+  },
+  "the unit of each indicator": {
+   "unit": "mixed"
+  },
+  "the unit of each indicator (its printed source label)": {
+   "unit": "mixed"
+  },
+  "time (H:MM, 24-hour)": {
+   "unit": "time"
+  },
+  "tourism places": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "tourism places (listings)": {
+   "unit": "count",
+   "counts": "tourism_places"
+  },
+  "tourism places per km²": {
+   "unit": "ratio",
+   "counts": "tourism_places",
+   "per": "km2"
+  },
+  "trips": {
+   "unit": "count",
+   "counts": "trips"
+  },
+  "trips per day type": {
+   "unit": "count",
+   "counts": "trips"
+  },
+  "type name": {
+   "unit": "code"
+  },
+  "units": {
+   "unit": "count",
+   "counts": "housing_units"
+  },
+  "US dollars (loan amount), in the dollars of the last year of each five-year window": {
+   "unit": "usd",
+   "dollars": "acs_window_end"
+  },
+  "US dollars (loan amount), in the dollars of the latest window's last year (2024 in the 2026-10 snapshot)": {
+   "unit": "usd",
+   "dollars": "acs_window_end"
+  },
+  "US dollars (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars (value declared by businesses)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars approved, as OpenFEMA records them (not adjusted for inflation), by year of disaster declaration": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars expended in the municipal fiscal year (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars in 2022": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars in the federal fiscal year: obligations, plus the estimated subsidy cost of loans (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars obligated in the federal fiscal year (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars obligated, by federal fiscal year of the grant (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of assessed value (1957 basis)": {
+   "unit": "usd",
+   "dollars": "assessed_1957"
+  },
+  "US dollars of coverage in force on 31 December": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of federal share approved, by federal fiscal year of the grant (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of federal share obligated, by year of disaster declaration (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of federal share requested, by federal fiscal year of the grant (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of premium, policies in force on 31 December": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of proposed mitigation cost, by year of disaster declaration (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of subsidy cost (the estimated federal cost of loans and loan guarantees) in the federal fiscal year (not adjusted for inflation)": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of the fiscal year": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars of the latest window's last year (2024 in the 2026-10 snapshot)": {
+   "unit": "usd",
+   "dollars": "acs_window_end"
+  },
+  "US dollars of the year paid": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars paid, by calendar year of the loss": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars per job, of the year paid": {
+   "unit": "usd",
+   "dollars": "nominal",
+   "per": "jobs"
+  },
+  "US dollars per month, in the dollars of the last year of each five-year window": {
+   "unit": "usd",
+   "dollars": "acs_window_end",
+   "per": "month"
+  },
+  "US dollars per month, of the latest window's last year (2024 in the 2026-10 snapshot)": {
+   "unit": "usd",
+   "dollars": "acs_window_end",
+   "per": "month"
+  },
+  "US dollars per person per year, in the dollars of the last year of each five-year window": {
+   "unit": "usd",
+   "dollars": "acs_window_end",
+   "per": "people"
+  },
+  "US dollars per year, in the dollars of the last year of each five-year window": {
+   "unit": "usd",
+   "dollars": "acs_window_end",
+   "per": "year"
+  },
+  "US dollars per year, of the latest window's last year (2024 in the 2026-10 snapshot)": {
+   "unit": "usd",
+   "dollars": "acs_window_end",
+   "per": "year"
+  },
+  "US dollars, fiscal year": {
+   "unit": "usd",
+   "dollars": "nominal"
+  },
+  "US dollars, in the dollars of the last year of each five-year window": {
+   "unit": "usd",
+   "dollars": "acs_window_end"
+  },
+  "vans": {
+   "unit": "count",
+   "counts": "vans"
+  },
+  "vehicle-km a day": {
+   "unit": "count",
+   "counts": "vehicle_km"
+  },
+  "vehicle-km a day per resident": {
+   "unit": "ratio",
+   "counts": "vehicle_km",
+   "per": "residents"
+  },
+  "vehicles a day": {
+   "unit": "count",
+   "counts": "vehicles"
+  },
+  "voters": {
+   "unit": "count",
+   "counts": "voters"
+  },
+  "women": {
+   "unit": "count",
+   "counts": "women"
+  },
+  "year (last year of the window)": {
+   "unit": "year"
+  },
+  "year or period": {
+   "unit": "text"
+  },
+  "years": {
+   "unit": "years"
+  },
+  "yes / no": {
+   "unit": "flag"
+  },
+  "yes/no": {
+   "unit": "flag"
+  },
+  "yes/no and a count": {
+   "unit": "mixed"
+  },
+  "zone code (text)": {
+   "unit": "code"
+  },
+  "°C (land surface temperature)": {
+   "unit": "deg_c"
+  }
+ },
+ "entries": {
+  "credit.bank_branches": {
+   "unit": "count",
+   "counts": "bank_offices"
+  },
+  "credit.hmda_loans": {
+   "unit": "count",
+   "counts": "loans"
+  },
+  "credit.hmda_purchase_loans": {
+   "unit": "count",
+   "counts": "loans"
+  },
+  "drought.drought_weeks": {
+   "unit": "weeks"
+  },
+  "drought.drought_severe_weeks": {
+   "unit": "weeks"
+  },
+  "facility_exposure.fx_flood_n": {
+   "unit": "count",
+   "counts": "facilities"
+  },
+  "facility_exposure.fx_slr_n": {
+   "unit": "count",
+   "counts": "facilities"
+  },
+  "facility_exposure.fx_ls_n": {
+   "unit": "count",
+   "counts": "facilities"
+  },
+  "facility_exposure.fx_schools_flood_n": {
+   "unit": "count",
+   "counts": "schools"
+  },
+  "facility_exposure.fx_students_flood_n": {
+   "unit": "count",
+   "counts": "students"
+  },
+  "route_compare.other_operators": {
+   "unit": "count",
+   "counts": "operators"
+  }
+ }
+}
