@@ -219,7 +219,7 @@ function measure(root = ROOT) {
     const g = rec.geography || {};
     if (CENSUS_LEVELS.has(g.level) || CENSUS_LEVELS.has(g.joins_to)) check('boundaries', rec.file, boundaryFaults(g));
   }
-  const blanks = statusCount(E.list(), readJson(path.join(root, 'dictionary_src', 'value_status.json')));
+  const blanks = statusCount(E.list(), readJson(path.join(root, 'dictionary_src', 'value_status.json')), records);
   const dict = readJson(path.join(dir, 'dictionary.json')), byId = new Map(dict.entries.map(e => [e.id, e])), alias = dict.id_alias || {};
   const entryOf = (d) => [d.dictId, 'economy.' + d.key].map(id => byId.get(alias[id] || id)).find(Boolean);
   for (const d of E.list()) {
@@ -236,7 +236,7 @@ function measure(root = ROOT) {
 /** Rule 8's statuses (decision 135, step 6; dictionary_src/value_status.json). For the series the map loads: how many have blanks, how many say why
     (their noValue, tied to a status by blank_reasons), the blanks by status (a blank with no reason is "missing"), the series marked as a whole
     (an estimate, provisional, with margins, partial), and the reasons that no status takes (unknown). */
-function statusCount(list, vs) {
+function statusCount(list, vs, records = []) {
   const reasons = vs.blank_reasons || {}, marks = vs.series_marks || {}, by = {}, marked = {}, unknown = new Set();
   let of = 0, said = 0;
   const hasBlank = (d) => Object.values(d.years || {}).some(a => Array.isArray(a) && a.some(v => v == null));
@@ -253,7 +253,9 @@ function statusCount(list, vs) {
       if (v === undefined ? !!d[f] : d[f] === v) marked[st] = (marked[st] || 0) + 1;
     }
   }
-  const statuses = (vs.statuses || []).map(x => ({ id: x.id, sdmx: x.sdmx, blank: x.blank, name: x.name, means: x.means, series: (x.blank ? by[x.id] : marked[x.id]) || 0 }));
+  const files = {};   // the files whose contract record says what a blank in a field means (value_status; step 6b)
+  for (const r of records) for (const v of Object.values(r.value_status || {})) if (v && v.blank) (files[v.blank] = files[v.blank] || new Set()).add(r.file);
+  const statuses = (vs.statuses || []).map(x => ({ id: x.id, sdmx: x.sdmx, blank: x.blank, name: x.name, means: x.means, series: (x.blank ? by[x.id] : marked[x.id]) || 0, files: files[x.id] ? files[x.id].size : 0 }));
   return { of, said, statuses, unknown: [...unknown].sort() };
 }
 

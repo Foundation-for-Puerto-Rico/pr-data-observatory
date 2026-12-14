@@ -153,11 +153,11 @@ async function setGaps(on) {
   if (!on) { $('#gapNote').textContent = ''; return; }
   const blocks = await loadBlocks();
   if (!$('#lyGaps').checked) return;
-  const walk = blocks.length > 0 && blocks[0].length > 4, dist = b => walk ? b[4] : b[3];   // [lon, lat, residents, meters straight, meters walked along mapped roads]
+  const walk = blocks.length > 0 && blocks[0].length > 4, far = v => v == null ? Infinity : v, sTxt = v => v == null ? fmt(9999) + '+' : fmt(v), dist = b => far(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
   const far = blocks.filter(b => dist(b) > 800 && b[2] >= 40), people = blocks.filter(b => dist(b) > 800).reduce((a, b) => a + b[2], 0), all = blocks.reduce((a, b) => a + b[2], 0);
   NET.gapLayer = L.layerGroup(far.map(b => L.circleMarker([b[1], b[0]], { pane: 'gaps', radius: Math.min(14, 2 + Math.sqrt(b[2]) * .45), color: '#B56D00', weight: .6, fillColor: '#FFA600', fillOpacity: .45 })
-    .bindTooltip(walk ? Th(b[4] >= 9999 ? '<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)' : '<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(b[2]), m: fmt(b[4]), s: fmt(b[3]) })
-      : Th('<b>{n}</b> residents · {m} m to the nearest scheduled stop', { n: fmt(b[2]), m: fmt(b[3]) })))).addTo(map);
+    .bindTooltip(walk ? Th(b[4] == null ? '<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)' : '<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(b[2]), m: fmt(b[4]), s: sTxt(b[3]) })
+      : Th('<b>{n}</b> residents · {m} m to the nearest scheduled stop', { n: fmt(b[2]), m: sTxt(b[3]) })))).addTo(map);
   $('#gapNote').innerHTML = walk ? Th('<b>{n}</b> residents ({pct}%) live more than an 800 m walk from any scheduled stop, along mapped roads. Circles show census blocks with 40 or more residents.', { n: fmt(people), pct: fmt(people / all * 100) })
     : Th('<b>{n}</b> residents ({pct}%) live more than 800 m from any scheduled stop. Circles show census blocks with 40 or more residents.', { n: fmt(people), pct: fmt(people / all * 100) });
 }
@@ -223,7 +223,7 @@ async function focusRoute(f) {
 // ── Start ────────────────────────────────────────────────────────────────────
 /** The route planner (plan_route.js) loads on first use: the Plan a route section, a link with r=, Route from / to here. Its Spanish is in the map's bundle (scope map). */
 let planP = null;
-const planLoad = () => planP || (planP = (typeof Plan !== 'undefined' ? Promise.resolve() : addJs('js/plan_route.js?v=3')).then(() => {
+const planLoad = () => planP || (planP = (typeof Plan !== 'undefined' ? Promise.resolve() : addJs('js/plan_route.js?v=4')).then(() => {
   if (!Plan.root) { $('#planBox').innerHTML = planMarkup(); planWire($('#planBox')); Plan.init(planHost, $('#planBox')); }
 }).catch(e => { planP = null; throw e; }));
 const planInLink = parseHash().r;   // read now: the map rewrites the address (without the plan, not drawn yet) before the operators arrive below

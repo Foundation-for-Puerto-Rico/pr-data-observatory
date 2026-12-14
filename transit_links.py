@@ -558,7 +558,7 @@ def along_links(links):
         gm = to_m(g)
         near = [blocks[int(i)] for i in bt.query(gm, predicate="dwithin", distance=ALONG_M)]
         pair["along_res"] = sum(b[2] for b in near)
-        pair["along_far"] = sum(b[2] for b in near if b[3] > ALONG_STOP_M)
+        pair["along_far"] = sum(b[2] for b in near if b[3] is None or b[3] > ALONG_STOP_M)   # blank: 9,999 m or more (status "capped")
     out = {"residents": {"source": "2020 Census blocks (population_blocks.json)", "near_m": ALONG_M, "far_m": ALONG_STOP_M,
                          "rule": "Residents of the 2020 Census blocks whose point is within 1 km of the connection's line; along_far, those of them beyond 400 m in a straight line of a scheduled stop. Connections share roads, so the counts must not be added up."}}
     path = OUT / "bridges.geojson"

@@ -250,7 +250,7 @@
   "source_detail": "US Census Bureau, American Community Survey 5-year estimates (codes for empty values, margins of error at 90% confidence); BLS QCEW (withheld figures); PR Data Observatory, docs/geography.md and docs/data-management.md. SDMX Global Registry, code list CL_OBS_STATUS version 2.3 (read 2026-12-14).",
   "how_to_read": "Do not read a blank as zero. A total over a column with blanks is short; the observatory leaves out the figure of a group of municipios when one of them has no value.",
   "caveats": [
-   "Two distance fields hold a number that is not a distance. In the distances from a place to its nearest transit stop, 99,999 meters means beyond the search limit. The distance from a block to its nearest stop is capped: 9,999 means 9,999 meters or more.",
+   "A blank can be a limit rather than a missing figure. The distances from a place to its nearest transit stop and from a block to its nearest scheduled stop are blank beyond the search limit (more than 1,000 m on foot, or 9,999 m or more in a straight line); the data contract says so for each field.",
    "Not every series says why its blanks are blank. A blank with no stated reason has the status Missing; the Data management page counts them."
   ],
   "see_also": [
