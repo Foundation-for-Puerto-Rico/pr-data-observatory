@@ -16573,5 +16573,35 @@
   "see_also": [
    "methods.std_documentation"
   ]
+ },
+ {
+  "id": "average-household-size",
+  "term": "Average household size",
+  "term_es": "Tamaño promedio del hogar",
+  "expansion": "",
+  "plain": "The number of people who live in households divided by the number of households: the average number of people in each occupied home. The map calls it persons per household. It comes from the American Community Survey (table B25010), so each value is an estimate with a margin of error.",
+  "plain_es": "El número de personas que viven en hogares dividido entre el número de hogares: el promedio de personas en cada vivienda ocupada. El mapa lo llama personas por hogar. Viene de la Encuesta sobre la Comunidad (tabla B25010), así que cada valor es un estimado con un margen de error.",
+  "source": {
+   "name": "US Census Bureau, American Community Survey, table B25010 (Average Household Size of Occupied Housing Units by Tenure)",
+   "url": "https://api.census.gov/data/2024/acs/acs5/groups/B25010.html",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "average household size",
+    "persons per household"
+   ],
+   "es": [
+    "tamaño promedio del hogar",
+    "personas por hogar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "housing.avg_household_size",
+   "layers.household_tracts"
+  ]
  }
 ]
