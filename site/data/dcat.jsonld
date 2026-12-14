@@ -128,7 +128,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-13",
+   "modified": "2026-12-14",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -405,8 +405,8 @@
       "es": "Viajes en avión hacia y desde Puerto Rico por aeropuerto y mes, de 1990 a 2026: pasajeros que llegan y salen, asientos, vuelos, carga y correo (BTS T-100)"
      },
      "description": {
-      "en": "Air travel to and from Puerto Rico by airport and month, 1990 to 2026: passengers arriving and leaving, seats, flights, freight and mail (BTS T-100). 12 records and 5 fields.",
-      "es": "Viajes en avión hacia y desde Puerto Rico por aeropuerto y mes, de 1990 a 2026: pasajeros que llegan y salen, asientos, vuelos, carga y correo (BTS T-100). 12 registros y 5 campos."
+      "en": "Air travel to and from Puerto Rico by airport and month, 1990 to 2026: passengers arriving and leaving, seats, flights, freight and mail (BTS T-100). 12 records and 6 fields.",
+      "es": "Viajes en avión hacia y desde Puerto Rico por aeropuerto y mes, de 1990 a 2026: pasajeros que llegan y salen, asientos, vuelos, carga y correo (BTS T-100). 12 registros y 6 campos."
      },
      "keyword": {
       "en": [
@@ -419,8 +419,8 @@
       ]
      },
      "issued": "2026-12-04",
-     "modified": "2026-12-04",
-     "version": "1",
+     "modified": "2026-12-14",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -433,7 +433,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/air_travel.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 82865,
+       "byteSize": 83057,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -1437,8 +1437,8 @@
       "es": "Comunidades Especiales (Junta de Planificación, delimitación de 2006)"
      },
      "description": {
-      "en": "Comunidades Especiales (Junta de Planificación, 2006 delimitation). 713 records and 10 fields.",
-      "es": "Comunidades Especiales (Junta de Planificación, delimitación de 2006). 713 registros y 10 campos."
+      "en": "Comunidades Especiales (Junta de Planificación, 2006 delimitation). 713 records and 11 fields.",
+      "es": "Comunidades Especiales (Junta de Planificación, delimitación de 2006). 713 registros y 11 campos."
      },
      "keyword": {
       "en": [
@@ -1455,8 +1455,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-10-06",
-     "version": "2",
+     "modified": "2026-12-14",
+     "version": "3",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -1469,7 +1469,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/comunidades.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 652934,
+       "byteSize": 664342,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2072,8 +2072,8 @@
       "es": "Sismos de magnitud 2.5 o más alrededor de Puerto Rico desde 2000 (USGS ComCat, capa del mapa)"
      },
      "description": {
-      "en": "Earthquakes of magnitude 2.5 or more around Puerto Rico since 2000 (USGS ComCat, map layer). 24,962 records and 7 fields.",
-      "es": "Sismos de magnitud 2.5 o más alrededor de Puerto Rico desde 2000 (USGS ComCat, capa del mapa). 24,962 registros y 7 campos."
+      "en": "Earthquakes of magnitude 2.5 or more around Puerto Rico since 2000 (USGS ComCat, map layer). 24,962 records and 8 fields.",
+      "es": "Sismos de magnitud 2.5 o más alrededor de Puerto Rico desde 2000 (USGS ComCat, capa del mapa). 24,962 registros y 8 campos."
      },
      "keyword": {
       "en": [
@@ -2084,8 +2084,8 @@
       ]
      },
      "issued": "2026-12-04",
-     "modified": "2026-12-13",
-     "version": "2",
+     "modified": "2026-12-14",
+     "version": "3",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -2098,7 +2098,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/earthquakes.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 4441805,
+       "byteSize": 4718174,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2247,8 +2247,8 @@
       ]
      },
      "issued": "2026-11-14",
-     "modified": "2026-12-04",
-     "version": "4",
+     "modified": "2026-12-14",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -2266,7 +2266,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/energy.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 40631,
+       "byteSize": 40679,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4068,8 +4068,8 @@
       "es": "Tablas del estudio El estado de la vivienda tal como se publicaron (FPR 2023)"
      },
      "description": {
-      "en": "State of Housing study tables as published (FPR 2023). 7 records and 15 fields.",
-      "es": "Tablas del estudio El estado de la vivienda tal como se publicaron (FPR 2023). 7 registros y 15 campos."
+      "en": "State of Housing study tables as published (FPR 2023). 7 records and 16 fields.",
+      "es": "Tablas del estudio El estado de la vivienda tal como se publicaron (FPR 2023). 7 registros y 16 campos."
      },
      "keyword": {
       "en": [
@@ -4080,8 +4080,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-11-23",
-     "version": "3",
+     "modified": "2026-12-14",
+     "version": "4",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -4096,7 +4096,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/housing.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 2048,
+       "byteSize": 2144,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4589,8 +4589,8 @@
       ]
      },
      "issued": "2026-12-04",
-     "modified": "2026-12-04",
-     "version": "1",
+     "modified": "2026-12-14",
+     "version": "2",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -4606,7 +4606,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/landslides_maria.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 179521,
+       "byteSize": 179652,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4620,8 +4620,8 @@
       "es": "Plan de uso de terrenos (Junta de Planificación, 2015)"
      },
      "description": {
-      "en": "Land use plan (Junta de Planificación, 2015). 996 records and 5 fields.",
-      "es": "Plan de uso de terrenos (Junta de Planificación, 2015). 996 registros y 5 campos."
+      "en": "Land use plan (Junta de Planificación, 2015). 996 records and 6 fields.",
+      "es": "Plan de uso de terrenos (Junta de Planificación, 2015). 996 registros y 6 campos."
      },
      "keyword": {
       "en": [
@@ -4632,8 +4632,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-10-01",
-     "version": "2",
+     "modified": "2026-12-14",
+     "version": "3",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -4645,7 +4645,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/landuse.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 17741073,
+       "byteSize": 17757009,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4671,8 +4671,8 @@
       ]
      },
      "issued": "2026-10-16",
-     "modified": "2026-10-16",
-     "version": "1",
+     "modified": "2026-12-14",
+     "version": "2",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -4684,7 +4684,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/landuse_summary.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 16404,
+       "byteSize": 17039,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4866,8 +4866,8 @@
       "es": "Estadísticas por municipio (turismo, exposición, transporte, vivienda)"
      },
      "description": {
-      "en": "Municipality statistics (tourism, exposure, transit, housing indicators). 78 records and 95 fields.",
-      "es": "Estadísticas por municipio (turismo, exposición, transporte, vivienda). 78 registros y 95 campos."
+      "en": "Municipality statistics (tourism, exposure, transit, housing indicators). 78 records and 96 fields.",
+      "es": "Estadísticas por municipio (turismo, exposición, transporte, vivienda). 78 registros y 96 campos."
      },
      "keyword": {
       "en": [
@@ -4892,8 +4892,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-11",
-     "version": "18",
+     "modified": "2026-12-14",
+     "version": "19",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -4922,7 +4922,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/municipalities.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 165414,
+       "byteSize": 166662,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -5393,8 +5393,8 @@
       "es": "Operadores de transporte y estado de sus datos"
      },
      "description": {
-      "en": "Transit operators and the state of their data. 484 records and 36 fields.",
-      "es": "Operadores de transporte y estado de sus datos. 484 registros y 36 campos."
+      "en": "Transit operators and the state of their data. 484 records and 38 fields.",
+      "es": "Operadores de transporte y estado de sus datos. 484 registros y 38 campos."
      },
      "keyword": {
       "en": [
@@ -5405,8 +5405,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-02",
-     "version": "10",
+     "modified": "2026-12-14",
+     "version": "11",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -5423,7 +5423,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/operators.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 96560,
+       "byteSize": 98488,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -5618,8 +5618,8 @@
       "es": "Lugares turísticos (Overture Maps), clasificados"
      },
      "description": {
-      "en": "Tourism places (Overture Maps), classified. 34,668 records and 26 fields.",
-      "es": "Lugares turísticos (Overture Maps), clasificados. 34,668 registros y 26 campos."
+      "en": "Tourism places (Overture Maps), classified. 34,668 records and 27 fields.",
+      "es": "Lugares turísticos (Overture Maps), clasificados. 34,668 registros y 27 campos."
      },
      "keyword": {
       "en": [
@@ -5636,8 +5636,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-11",
-     "version": "12",
+     "modified": "2026-12-14",
+     "version": "13",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -5657,7 +5657,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/places.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 16024317,
+       "byteSize": 16579005,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6286,8 +6286,8 @@
       ]
      },
      "issued": "2026-12-02",
-     "modified": "2026-12-02",
-     "version": "1",
+     "modified": "2026-12-14",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6302,7 +6302,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/reach15.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 64858,
+       "byteSize": 65029,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -8139,8 +8139,8 @@
       "es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos"
      },
      "description": {
-      "en": "Transit stops, stations, taxi stands, EV charging. 4,486 records and 20 fields.",
-      "es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos. 4,486 registros y 20 campos."
+      "en": "Transit stops, stations, taxi stands, EV charging. 4,486 records and 21 fields.",
+      "es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos. 4,486 registros y 21 campos."
      },
      "keyword": {
       "en": [
@@ -8151,8 +8151,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-11-24",
-     "version": "9",
+     "modified": "2026-12-14",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8169,7 +8169,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transport.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1489739,
+       "byteSize": 1561515,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -8788,8 +8788,8 @@
       "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), puntos aproximados"
      },
      "description": {
-      "en": "WCRP communities (FPR resilience planning program), approximate points. 76 records and 7 fields.",
-      "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), puntos aproximados. 76 registros y 7 campos."
+      "en": "WCRP communities (FPR resilience planning program), approximate points. 76 records and 8 fields.",
+      "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), puntos aproximados. 76 registros y 8 campos."
      },
      "keyword": {
       "en": [
@@ -8804,8 +8804,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-11-23",
-     "version": "3",
+     "modified": "2026-12-14",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8818,7 +8818,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/wcrp.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 22009,
+       "byteSize": 23225,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -8832,8 +8832,8 @@
       "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes"
      },
      "description": {
-      "en": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps. 60 records and 7 fields.",
-      "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes. 60 registros y 7 campos."
+      "en": "WCRP communities (FPR resilience planning program), outlines drawn from the plans' maps. 60 records and 8 fields.",
+      "es": "Comunidades WCRP (programa de planificación de resiliencia de FPR), contornos dibujados de los mapas de los planes. 60 registros y 8 campos."
      },
      "keyword": {
       "en": [
@@ -8848,8 +8848,8 @@
       ]
      },
      "issued": "2026-12-11",
-     "modified": "2026-12-11",
-     "version": "1",
+     "modified": "2026-12-14",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8862,7 +8862,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/wcrp_poligonos.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 398778,
+       "byteSize": 399738,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]

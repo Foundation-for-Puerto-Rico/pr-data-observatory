@@ -70,8 +70,8 @@ def build():
     D = json.loads((ROOT / "site" / "data" / "reach15.json").read_text(encoding="utf-8"))
     asof_en, asof_es = days(D["as_of"])
     metro = D["area"]["municipios"]
-    sysd = {st: [m for m, s, n in D["systems"] if s == st] for st in ("current", "ended", "none")}
-    in_window = [m for m, s, n in D["systems"] if s == "current" and n]
+    sysd = {st: [m for m, s, n, *_ in D["systems"] if s == st] for st in ("current", "ended", "none")}   # a row: municipio, state, trips, code
+    in_window = [m for m, s, n, *_ in D["systems"] if s == "current" and n]
     idle = [m for m in sysd["current"] if m not in in_window]
     ati_trips = next((n for o, _, n in D["operators"] if o == "ati"), 0)
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
