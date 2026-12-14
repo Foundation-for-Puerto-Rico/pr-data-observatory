@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 to 6, with the map of the places)
+# Tourism supply (decision 131, steps 1 to 7, with the map of the places)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -88,6 +88,18 @@ Section 7 is one table for the Eastern Region of FPR's Eastern Region Strategic 
 - **The page opens on an area from its link**: `tourism-supply.html?m=<municipio code>` or `?r=<tourism region name>`; the Eastern Region goes to `#east`. Without one, or with a code the file does not know, the page opens on Puerto Rico as before.
 - **Links into the maps** under the map of section 1 follow the municipio or region chosen.
 - **The chat** ("Ask the observatory"): a question on tourism places or tourism supply (topic `tourism_supply` in `ask.js`), or any answer that shows the tourism places, offers a button to the page (`chat.js`). Tourism jobs and other topics do not.
+
+## Change over time (step 7)
+
+Section 8 shows how the tourism supply changes from one Overture release to the next. Overture keeps only its last two releases online, so each release is counted as it comes and the counts are kept; the downloads are not.
+
+- **The history** is `site/data/tourism_change.json` (`tourism_change.py`): for each release kept, its name, the day of its download, the listings in Puerto Rico's box, and the counted places of each municipio by type, on the page's one basis (confidence of 0.50 or more, places of worship left out, withheld places counted). Counts only.
+- **One set of rules.** Every release is classified, de-duplicated, cleared of what is not tourism and placed in its municipio by the same code as the newest one (`build.py`, `places_privacy.py`), so the releases compare. The newest release must equal `tourism_supply.json` type by type (`tourism_change.py --check`, run by the publishing workflow).
+- **It starts with three releases**: 2026-09-23.1 (the download of 2026-10-01), 2026-10-21.0 (downloaded 2026-12-13, the last day it was still online beside the newest) and 2026-11-18.0. Counted by today's rules, September gives 24,210 places; the page published 24,209 for it at the time, before the review file changed.
+- **Each refresh adds its release**: `places_refresh.py` calls `tourism_change.record` after it writes the supply files. A type that appears for the first time becomes a new column, 0 in the earlier releases.
+- **To add a release by hand** from a download and its `.state` file: `python tourism_change.py --add FILE`.
+- **What a change means.** A change between releases can come from Overture's sources (a contributor added, dropped or matched differently) as well as from places opening or closing. The page says so above the tables.
+- **Loading.** `js/tourism_supply_change.js` and `tourism_change.json` load after the page's figures (the route's `deferred` and `later` lists); its Spanish is part of the first load, so the route's script budget went from 42 to 43 KB (42.6 used).
 
 ## What is published
 
