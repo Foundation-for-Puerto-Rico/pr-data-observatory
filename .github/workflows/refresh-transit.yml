@@ -5,7 +5,7 @@ name: Refresh transit data
 #
 # main only takes pull requests (CONTRIBUTING.md), and the FPR organization does not let the workflow's own token open them.
 # So the job acts as the observatory's GitHub App (docs/automation.md): it opens a pull request with the App's token, which starts
-# tests.yml like any other pull request, and turns on auto-merge, so GitHub merges it only after the required "checks" pass.
+# tests.yml like any other pull request, waits for the required "checks" and merges it as the App (.github/bot-merge.sh).
 # The merge then publishes the site (pages.yml runs on every push to main that touches site/).
 # Until the App is set up (repository variable BOT_APP_ID and secret BOT_APP_PRIVATE_KEY), the job pushes its branch and
 # leaves a note in the run summary: open the pull request from that branch by hand.
@@ -96,4 +96,4 @@ jobs:
           fi
           gh pr create --base main --head "$branch" --title "Refresh transit data ${day}" \
             --body "Nightly refresh by refresh-transit.yml (run ${{ github.run_id }}). The data checks, the contract and the browser-code tests passed in the run; tests.yml checks this pull request again, and it merges itself when they pass."
-          gh pr merge "$branch" --auto --merge --delete-branch
+          bash .github/bot-merge.sh "$branch" --delete-branch   # waits for the checks, then merges as the App (auto-merge would wait for an approval)
