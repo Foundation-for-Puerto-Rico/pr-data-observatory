@@ -43,6 +43,8 @@
       { id: 'lyDistricts', domain: 'public-money', also: ['communities'], key: 'districts', en: 'Legislative districts', es: 'Distritos legislativos', src: { en: 'Census, House, Senate', es: 'Censo, Cámara, Senado' }, views: B },
     ] },
     { id: 'housing', en: 'Housing', es: 'Vivienda', icon: 'home_work', rows: [
+      { id: 'lyHomes', domain: 'housing', key: 'homes', en: 'Homes per km² (hexagons)', es: 'Viviendas por km² (hexágonos)', src: CENSUS, views: B },   // decision 136, H1: the hexagon grid's housing units, as a switch of its own
+      { id: 'lyHhSize', domain: 'housing', also: ['population'], key: 'hhsize', en: 'Persons per household (census tracts)', es: 'Personas por hogar (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, H2 (tract_layers.py)
       { id: 'lyPubHousing', domain: 'housing', also: ['communities'], key: 'pubhousing', en: 'Public housing developments', es: 'Residenciales públicos', src: 'HUD', views: B },
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
     ] },

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "layers.homes_hex",
+    "name": "Homes per km², by hexagon (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "hexagons of 1 km² (equal area; longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "housing",
+    "domains": [
+      "housing",
+      "population"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer that shows where the homes are: the housing units of the 2020 Census in each hexagon of 1 km². Every hexagon has the same area, so the count is also a density.",
+    "definition": "The property h (housing units, 2020 Census) of hex_grid.geojson, the file of the hexagon grid, drawn as a layer of its own in the Housing group with five classes: fewer than 25, 25 to 99, 100 to 249, 250 to 799, and 800 or more housing units per km².",
+    "geography": "Hexagons over Puerto Rico, Vieques and Culebra",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2020,
+      "last": 2020,
+      "frequency": "The counts are those of the 2020 Census; they change with the next census."
+    },
+    "method": "hexgrid.py counts each 2020 census block whole in the hexagon of its internal point (docs/hexgrid.md). This layer draws that count with the classes and colors of the hexagon grid's \"Housing units\" measure; no new file is built.",
+    "sources": [
+      "census_tiger",
+      "census_decennial"
+    ],
+    "source_detail": "2020 Census blocks with their housing units (TIGERweb), on the observatory's hexagon grid (hexgrid.py).",
+    "how_to_read": "Darker hexagons hold more homes. A housing unit is counted whether it is occupied or vacant. Switch on a hazard, heat or transit layer over it to see how many homes sit in or near it.",
+    "caveats": [
+      "A census block is counted whole in the hexagon of its internal point, so a large rural block puts all its homes in one hexagon.",
+      "Counts of the 2020 Census: homes built or lost since then are not in them."
+    ],
+    "see_also": [
+      "layers.hex_grid",
+      "housing.census_housing_units"
+    ],
+    "where": {
+      "files": [
+        "hex_grid.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=homes"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.household_tracts",
+    "name": "Persons per household, by census tract (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "housing",
+    "domains": [
+      "housing",
+      "population"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer of the census tracts shaded by the average number of people in each occupied home or by the share of people living alone, from the American Community Survey.",
+    "definition": "tract_layers.geojson: one feature per census tract with an outline (939), with g (tract GEOID), m (municipio), hh (households), hs (persons per household: people in households divided by households, ACS table B25010) and la (households of one person, % of households), for the 2020-2024 survey. Each value has its margin of error at 90% confidence (hs_m, la_m) and 1 in hs_u or la_u when the margin is above 30% of the estimate.",
+    "geography": "Census tracts of the 2020 Census (939 with an outline; tracts that are all water have none)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2024,
+      "frequency": "Rebuilt with python tract_layers.py when acs_tract.json gains a newer five-year window (yearly)."
+    },
+    "method": "tract_layers.py copies the newest window of two measures from acs_tract.json (acs_small.py, docs/small-area.md) onto the tract outlines of geo/tracts.geojson and flags a value as less reliable by the observatory's rule (a margin of error above 30% of the estimate). Nothing is downloaded and no value is recalculated. The 2D map and the 3D view draw it from core/facilities.js with a picker of the measure, a legend and a pop-up.",
+    "sources": [
+      "acs5",
+      "census_cartographic"
+    ],
+    "source_detail": "US Census Bureau, American Community Survey 5-year estimates 2020-2024 by census tract (the observatory's acs_tract.json); outlines of the Census cartographic boundary file.",
+    "how_to_read": "Pick the measure under the layer. Persons per household changes little from tract to tract: in 2020-2024 eight in ten tracts fall between 2.0 and 2.9 persons, and the usual margin of error is about 0.3, so neighbors often differ by less than the margin. Click a tract to read each value with its margin. People living alone is less reliable in 459 of the 920 tracts with a value: read it as a broad pattern, not tract by tract.",
+    "caveats": [
+      "Survey estimates, not counts: every value has a margin of error, given in the pop-up.",
+      "A tract with no households in the estimate is gray.",
+      "The outlines are for drawing only, not for measuring area.",
+      "Overcrowded homes are published by tract in the Analysis tab but are not a measure of this layer: in 2020-2024 the value is less reliable in every tract."
+    ],
+    "see_also": [
+      "housing.avg_household_size",
+      "layers.homes_hex"
+    ],
+    "where": {
+      "files": [
+        "tract_layers.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=hhsize"
+        }
+      ]
+    }
+  }
+]

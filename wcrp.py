@@ -41,6 +41,7 @@ from pathlib import Path
 
 from shapely.geometry import Point, shape
 
+import place_codes
 from municipalities import MUNICIPALITY_NAMES
 
 ROOT = Path(__file__).resolve().parent
@@ -123,7 +124,7 @@ def build():
     feats = [{"type": "Feature", "properties": {k: r[k] or None for k in PUBLISH},
               "geometry": {"type": "Point", "coordinates": [round(float(r["lng"]), 5), round(float(r["lat"]), 5)]}}
              for r in rows if r["ubicacion"] and r["lat"]]
-    (OUT / "wcrp.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "wcrp.geojson").write_text(json.dumps(place_codes.apply("wcrp.geojson", {"type": "FeatureCollection", "features": feats}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     missing = [r["comunidad"] for r in rows if not (r["ubicacion"] and r["lat"])]
     by = {u: sum(1 for f in feats if f["properties"]["ubicacion"] == u) for u in sorted(UBICACION)}
     print(f"  {len(feats)} of {len(rows)} communities on the map ({placed} placed this run): {by}")
@@ -149,7 +150,7 @@ def build_outlines(rows, munis):
         # most of the outline must fall in its municipio (Ceiba Carmelita crosses into Vega Baja; coastal ones touch the sea)
         assert g.intersection(munis[r["municipio"]]).area > 0.5 * g.area, f"{p['comunidad']!r} is mostly outside {r['municipio']}"
         p["estado"] = r["estado"]
-    OUT.joinpath("wcrp_poligonos.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    OUT.joinpath("wcrp_poligonos.geojson").write_text(json.dumps(place_codes.apply("wcrp_poligonos.geojson", {"type": "FeatureCollection", "features": feats}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  {len(feats)} outlines; points only: {', '.join(r['comunidad'] for r in rows if r['comunidad'] not in seen and r['estado'] == 'plan_aprobado') or 'none'}")
 
 
