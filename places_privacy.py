@@ -125,7 +125,9 @@ def coarsen_columns(doc, places):
 
 
 def _canonical(row):
-    return json.dumps(row, sort_keys=True, ensure_ascii=False)
+    """A row as text, the key of publish_order. Without geoid: place_codes.py adds it when the file is written, after the order is set, and it
+    follows from the municipality already in the row, so leaving it out changes no order."""
+    return json.dumps({k: v for k, v in row.items() if k != "geoid"}, sort_keys=True, ensure_ascii=False)
 
 
 def publish_order(rows):

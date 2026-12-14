@@ -32,6 +32,8 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+import place_codes
+
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
 OUT = ROOT / "site" / "data"
@@ -58,6 +60,7 @@ def load(name):
 
 
 def dump(name, data):
+    data = place_codes.apply(name, data)   # the Census code beside each municipio name (place_codes.FILES)
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  wrote {name}")
 

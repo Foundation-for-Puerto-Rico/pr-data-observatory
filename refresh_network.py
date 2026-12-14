@@ -36,6 +36,7 @@ import muni_locate
 import network
 import registry
 import supply
+import place_codes
 import trip_paths
 from municipalities import MUNICIPALITIES
 
@@ -49,6 +50,7 @@ def load(name):
 
 
 def dump(name, data):
+    data = place_codes.apply(name, data)   # the Census code beside each municipio name (place_codes.FILES)
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  wrote {name}")
 

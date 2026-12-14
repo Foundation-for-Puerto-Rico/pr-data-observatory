@@ -39,6 +39,7 @@ from shapely.strtree import STRtree
 
 from municipalities import MUNICIPALITIES
 import muni_locate
+import place_codes
 import protected_areas
 from network import LIVE_CHECKED, LIVE_SOURCES, SOURCES as NETWORK_SOURCES, build_network, coverage, load_blocks, load_roads, previous_routes, transfers
 from transport import SOURCES as TRANSPORT_SOURCES, build_transport
@@ -362,6 +363,7 @@ def simplify_fc(fc, tolerance, keep_props):
 
 
 def dump(path: Path, data):
+    data = place_codes.apply(path.name, data)   # the Census code beside each municipio name (place_codes.FILES)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  wrote {path.relative_to(ROOT)} ({path.stat().st_size / 1048576:.1f} MB)")

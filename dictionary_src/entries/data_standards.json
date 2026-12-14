@@ -59,7 +59,7 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. The contract stops a record of Census areas that does not state 2020 as the year of its boundaries (geography.boundary_year); standard 2 of the standards check counts it. tests/test_conversions.py checks the list of conversions and the published weights: the tract and barrio weights of the crosswalk, the municipio weights of the legislative districts and the regions add up to 1 for each area, and every area has a link. The rules are in docs/geography.md.",
+  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. place_codes.py puts the code beside the name in every file that names municipios (geoid in a record, the last property of a map feature, a list geoids beside a list of names, a last column in rows), and every script that writes one of those files calls it. The contract stops a record of Census areas that does not state 2020 as the year of its boundaries (geography.boundary_year); standard 2 of the standards check counts it. tests/test_conversions.py checks the list of conversions and the published weights: the tract and barrio weights of the crosswalk, the municipio weights of the legislative districts and the regions add up to 1 for each area, and every area has a link. The rules are in docs/geography.md.",
   "sources": [
    "census_decennial",
    "census_tiger",
@@ -68,7 +68,7 @@
   "source_detail": "US Census Bureau, 2020 Census blocks and area codes (GEOIDs); the observatory's geography crosswalk (geo.py, docs/geography.md).",
   "how_to_read": "Use the code to join the observatory's files with your own data. Keep it as text, as the files do.",
   "caveats": [
-   "Some older files name the municipio in each row instead of giving its code. The data contract matches the name, or its form without accents, to the code.",
+   "A few lists keep a name that is not a municipio: the transit operators (a municipal system carries its town's name) and LUMA's operating districts, which cover several municipios each.",
    "Sources on the 2010 areas are not converted. American Community Survey windows that end in 2020 or earlier use the 2010 census tracts and block groups, and the small-area files do not read them.",
    "Regions are the Tourism Company's seven tourism regions. Other groupings, such as legislative districts and the Eastern Region, are identified by their own numbers or by a list of municipios."
   ],
@@ -81,7 +81,21 @@
    "methods.std_overview"
   ],
   "where": {
-   "files": []
+   "files": [
+    "air_travel.json:geoid",
+    "comunidades.geojson:geoid",
+    "earthquakes.geojson:g",
+    "housing.json:geoid",
+    "landslides_maria.json:geoids",
+    "landuse.geojson:geoid",
+    "municipalities.json:geoid",
+    "operators.json:geoid",
+    "places.json:geoid",
+    "reach15.json:geoids",
+    "transport.json:geoid",
+    "wcrp.geojson:geoid",
+    "wcrp_poligonos.geojson:geoid"
+   ]
   },
   "added": "2026-12-11"
  },

@@ -35,6 +35,7 @@ from pathlib import Path
 import facilities as fac
 import housing_series as hs
 import infrastructure_series as ins
+import place_codes
 import xlsx_lite
 
 ROOT = Path(__file__).resolve().parent
@@ -324,6 +325,7 @@ def build(refresh=False, check=False):
            "saidi": saidi, "price": price, "exposure": exposure(), "lines_km": lines["notes"]["km_by_kv"], "lines_as_of": lines["vintage"],
            "law": {"act_17_2019": {"rps": {"2025": 40, "2040": 60, "2050": 100}, "coal_end": "2028-01-01"},
                    "act_1_2025": {"rps": {"2050": 100}, "coal_end": "2032-12-31", "note": "removed the 40% (2025) and 60% (2040) interim targets"}}}
+    out = place_codes.apply("energy.json", out)   # the Census code beside each municipio name (place_codes.py)
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     if check:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text

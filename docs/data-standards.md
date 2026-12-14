@@ -27,7 +27,7 @@ How strongly each rule is kept, in the words this guide uses:
 | What | Rule | Kept by |
 |---|---|---|
 | A place | Its Census GEOID, as text: `72` for Puerto Rico, 5 digits for a municipio, 10 for a barrio, 11 for a census tract, 12 for a block group. A code holds the code of the area it sits in. Data are joined by code, never by name. | **required**: standard 1 (`tests/data_standards.js`); the build stops when more than 1% of a file's area codes have no match (`contract.py`, `UNMATCHED_FAIL`) |
-| A municipio named by a source | The name becomes a code with `muni_names.municipio_id()`. | written (`docs/adding-data.md`) |
+| A municipio named by a source | The name becomes a code with `muni_names.municipio_id()`. A published file that names municipios keeps the name and carries the code beside it: `place_codes.py` adds it, and every script that writes such a file calls it before writing. | **required**: standard 1 (`tests/test_place_codes.py`; `python place_codes.py --check`) |
 | A published file | One record in the data contract, `dictionary_src/datasets.json`. Its `id` is lower-case letters, digits and underscores, and is unique. | **required** (`contract.py`, `validate_datasets`) |
 | A domain | Lower-case letters, digits and hyphens, with dots between levels (`economy.visitor-economy`). | **required** (`contract.py`, `ID_RE`) |
 | A source | One record in `dictionary_src/sources.json`. An older id points to its record through `_aliases`. | **required** (`contract.py`, `validate_sources`) |
