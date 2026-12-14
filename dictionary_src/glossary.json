@@ -16735,6 +16735,64 @@
   "priority": 2
  },
  {
+  "id": "sdmx",
+  "term": "SDMX",
+  "term_es": "SDMX",
+  "expansion": "Statistical Data and Metadata eXchange",
+  "plain": "An international standard for exchanging statistics and their descriptions. Its code lists, kept in the SDMX Global Registry, give every agency the same codes, for example for why a value is missing.",
+  "plain_es": "Norma internacional para intercambiar estadísticas y sus descripciones (Statistical Data and Metadata eXchange). Sus listas de códigos, que se guardan en el registro global de SDMX, dan a todas las agencias los mismos códigos; por ejemplo, para la razón por la que falta un valor.",
+  "source": {
+   "name": "SDMX, Content-Oriented Guidelines and the SDMX Global Registry",
+   "url": "https://sdmx.org/?page_id=4345",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "SDMX"
+   ],
+   "es": [
+    "SDMX"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "methods.std_missing"
+  ]
+ },
+ {
+  "id": "observation-status",
+  "term": "Observation status",
+  "term_es": "Estado de la observación",
+  "expansion": "",
+  "plain": "A code beside a value that says what kind of value it is or why it is blank: for example estimated, provisional, withheld by the source, or missing. The observatory uses one list of statuses, matched to the SDMX codes.",
+  "plain_es": "Código junto a un valor que dice qué tipo de valor es o por qué está en blanco; por ejemplo, estimado, provisional, retenido por la fuente o faltante. El observatorio usa una sola lista de estados, alineada con los códigos SDMX.",
+  "source": {
+   "name": "SDMX, Code list for Observation Status (CL_OBS_STATUS) version 2.3, SDMX Global Registry",
+   "url": "https://registry.sdmx.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_OBS_STATUS/latest?format=sdmx-json",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "observation status",
+    "value status",
+    "value statuses"
+   ],
+   "es": [
+    "estado de la observación",
+    "estado del valor",
+    "estados del valor"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "methods.std_missing"
+  ]
+ },
+ {
   "id": "condition-assessment-dam",
   "term": "Condition assessment (dam)",
   "term_es": "Evaluación de la condición (represa)",
