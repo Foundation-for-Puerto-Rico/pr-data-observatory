@@ -144,7 +144,7 @@ function inspect(doc, geo) {
     }
     if (plain(o)) {
       const keys = Object.keys(o).filter(k => !PROSE.has(k)), tallies = new Map();
-      if (keys.length >= MIN_LIST) { const t = tally(); for (const k of keys) see(t, k); if (t.name / t.n >= SHARE) { const inside = keys.some(k => plain(o[k]) && Object.values(o[k]).some(isCode)); if (!inside) out.named.push(`${where || 'the file'} (keys)`); } }
+      if (keys.length >= MIN_LIST) { const t = tally(); for (const k of keys) see(t, k); if (t.name / t.n >= SHARE) { const inside = keys.some(k => plain(o[k]) && Object.values(o[k]).some(isCode)); if (!inside) out.named.push(`${where || 'the file'} (keys)`); else out.coded++; } }
       for (const k of keys) { const v = o[k]; if (Array.isArray(v) && v.length >= MIN_LIST && typeof v.find(x => x != null) !== 'object') { const t = tally(); for (const x of v) see(t, x); tallies.set(k, t); } }
       judge(tallies, MIN_LIST, where ? where + '.' : '');
       for (const k of keys) if (!PROSE.has(k)) walk(o[k], where ? where + '.' + k : k);
