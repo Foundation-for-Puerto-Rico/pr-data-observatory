@@ -106,6 +106,28 @@ for sums and proportions).
 - A blank can mean three things: the source has no figure, the source withholds it, or it does not apply. A zero means that none were
   counted.
 - A figure the Observatory estimates is labeled an estimate.
+- **One list of statuses** (`dictionary_src/value_status.json`; decision 135, step 6). Every blank, and every value of a special kind, takes
+  one status, matched to the SDMX code list for observation status (`CL_OBS_STATUS`, version 2.3, SDMX Global Registry) where a code exists:
+
+  | Status | SDMX | Means |
+  |---|---|---|
+  | `withheld` | Q (confidentiality A) | the source has the figure but does not publish it, usually a small count |
+  | `not_applicable` | M | the figure cannot exist for this place, or the source measures it at another level |
+  | `not_covered` | L | the source did not cover the place |
+  | `too_few_observations` | L | the source looked but saw too little, for example too few cloud-free satellite views |
+  | `missing` | O | no figure and no reason given |
+  | `estimated` | E | worked out from other figures or a model |
+  | `provisional` | P | the source expects to revise it |
+  | `low_reliability` | U | uncertain: a 90% margin of error over 30% of the estimate |
+  | `partial` | R | leaves out part of what it names, for example an island total lacking some municipios |
+  | `capped` | none | a limit: the true figure is that much or more |
+
+- A series that has blanks says why in its `noValue`, and `blank_reasons` in the list ties that reason to a status. **required**: the
+  standards check fails on a reason with no status. A blank with no reason takes `missing`. The series marks `tag: "estimate"`, `tag: "near
+  real time"`, `moe` and `prPartial` take `estimated`, `provisional`, `low_reliability` and `partial` (`series_marks`). The Data management
+  page shows the list and how many series take each status.
+- Not yet: the two distance files that hold 99,999 and 9,999 keep those numbers until step 6b turns them into blanks with a status, and map
+  pop-ups and downloads name the status in one way everywhere in step 6c.
 
 ## 7. Small numbers
 

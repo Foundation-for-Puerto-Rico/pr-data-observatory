@@ -60,7 +60,7 @@ const RULES = [
     what: { en: 'A series is a count, a rate, a dollar total, a dollar level, a ratio or a level. The type decides whether the map may add it up across places.', es: 'Una serie es un conteo, una tasa, un total en dólares, un nivel en dólares, una razón o un nivel. El tipo decide si el mapa puede sumarla entre lugares.' } },
   { id: 'missing', unit: 'files', checked: true,
     name: { en: 'Missing values are blank, not a code', es: 'Los valores faltantes están en blanco, no son un código' },
-    what: { en: 'No file holds a code among its numbers: not a survey code for "no estimate", and not a number made of nines that repeats.', es: 'Ningún archivo guarda un código entre sus números: ni un código de encuesta para "sin estimado", ni un número hecho de nueves que se repite.' } },
+    what: { en: 'No file holds a code among its numbers: not a survey code for "no estimate", and not a number made of nines that repeats. A blank or a special value takes a status from one list, matched to the international SDMX codes.', es: 'Ningún archivo guarda un código entre sus números: ni un código de encuesta para "sin estimado", ni un número hecho de nueves que se repite. Un valor en blanco o especial lleva un estado de una sola lista, alineada con los códigos internacionales SDMX.' } },
   { id: 'classes', unit: 'lists', checked: false,
     name: { en: 'Lists of classes name their revision', es: 'Las listas de clases indican su revisión' },
     what: { en: 'A list of classes (industry sectors, age groups, flood zones, land uses) names its source and its revision.', es: 'Una lista de clases (sectores de industria, grupos de edad, zonas de inundación, usos del terreno) indica su fuente y su revisión.' },
@@ -219,6 +219,7 @@ function measure(root = ROOT) {
     const g = rec.geography || {};
     if (CENSUS_LEVELS.has(g.level) || CENSUS_LEVELS.has(g.joins_to)) check('boundaries', rec.file, boundaryFaults(g));
   }
+  const blanks = statusCount(E.list(), readJson(path.join(root, 'dictionary_src', 'value_status.json')));
   const dict = readJson(path.join(dir, 'dictionary.json')), byId = new Map(dict.entries.map(e => [e.id, e])), alias = dict.id_alias || {};
   const entryOf = (d) => [d.dictId, 'economy.' + d.key].map(id => byId.get(alias[id] || id)).find(Boolean);
   for (const d of E.list()) {
@@ -229,7 +230,31 @@ function measure(root = ROOT) {
   }
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
   for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
-  return { R, files, series: E.list().length };
+  return { R, files, series: E.list().length, blanks };
+}
+
+/** Rule 8's statuses (decision 135, step 6; dictionary_src/value_status.json). For the series the map loads: how many have blanks, how many say why
+    (their noValue, tied to a status by blank_reasons), the blanks by status (a blank with no reason is "missing"), the series marked as a whole
+    (an estimate, provisional, with margins, partial), and the reasons that no status takes (unknown). */
+function statusCount(list, vs) {
+  const reasons = vs.blank_reasons || {}, marks = vs.series_marks || {}, by = {}, marked = {}, unknown = new Set();
+  let of = 0, said = 0;
+  const hasBlank = (d) => Object.values(d.years || {}).some(a => Array.isArray(a) && a.some(v => v == null));
+  for (const d of list) {
+    if (d.noValue && !reasons[d.noValue]) unknown.add(d.noValue);
+    if (hasBlank(d)) {
+      of++;
+      const st = (d.noValue && reasons[d.noValue]) || 'missing';
+      if (st !== 'missing') said++;
+      by[st] = (by[st] || 0) + 1;
+    }
+    for (const [k, st] of Object.entries(marks)) {
+      const [f, v] = k.split(':');
+      if (v === undefined ? !!d[f] : d[f] === v) marked[st] = (marked[st] || 0) + 1;
+    }
+  }
+  const statuses = (vs.statuses || []).map(x => ({ id: x.id, sdmx: x.sdmx, blank: x.blank, name: x.name, means: x.means, series: (x.blank ? by[x.id] : marked[x.id]) || 0 }));
+  return { of, said, statuses, unknown: [...unknown].sort() };
 }
 
 /** Every fault against the stated groups (dictionary_src/standards_exceptions.json). For each checked rule: how many units meet it, the units that
@@ -272,6 +297,8 @@ function results(m, rev) {
     out.exceptions = v.groups.concat(v.fresh.length ? [{ reason: null, items: v.fresh }] : []);
     return out;
   });
+  const miss = rules.find(r => r.id === 'missing');
+  if (miss && m.blanks) miss.blanks = { of: m.blanks.of, said: m.blanks.said, statuses: m.blanks.statuses };
   return { files: m.files, series: m.series, rules };
 }
 
@@ -298,6 +325,7 @@ function main(argv) {
   if (argv.includes('--check')) {
     const P = [];
     for (const f of rev.unexplained) P.push(`"${f.item}" breaks the standard "${f.rule}" (${f.detail}): fix the file, or add that item with its reason to dictionary_src/standards_exceptions.json`);
+    for (const r of m.blanks.unknown) P.push(`the reason "${r}" given for blanks in a series has no status: add it to blank_reasons in dictionary_src/value_status.json (rule 8)`);
     for (const k of rev.stale) P.push(`a stated reason matches nothing: ${k} (remove it from dictionary_src/standards_exceptions.json)`);
     if (!same(old, res)) P.push('site/data/data_standards.json is not current: run node tests/data_standards.js and commit what it writes');
     for (const p of P) console.error(p);
@@ -310,5 +338,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, statusCount, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

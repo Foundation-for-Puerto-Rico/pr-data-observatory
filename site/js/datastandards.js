@@ -35,8 +35,19 @@ else DataStandards.start = function () {
     if (s === 'counted') return (count || esc(T('None registered'))) + `<br><small>${esc(T('Counted, not yet required'))}</small>`;
     return count + `<br><small>${esc(s === 'new' ? T('Some have no stated reason yet') : Tn(DataStandards.broken(r), '{n} with a stated reason', '{n} with a stated reason'))}</small>`;
   }
+  /** Rule 8: the series with blanks, how many say why, and the list of statuses with their SDMX code (decision 135, step 6). */
+  function statusBlock(b) {
+    if (!b) return '';
+    const row = (x) => `<li><b>${esc(pick(x.name))}</b> (${esc(x.sdmx ? T('SDMX code {c}', { c: x.sdmx }) : T('no SDMX code'))}): ${esc(pick(x.means))} ${esc(x.series ? Tn(x.series, '{n} series', '{n} series') : T('No series on the map yet.'))}</li>`;
+    return `<p class="ds-why">${esc(T('Of the {a} series with blanks, {b} say why. Each blank, and each value of a special kind, takes one status from this list:', { a: fmt(b.of), b: fmt(b.said) }))}</p>`
+      + `<details class="ds-items" id="value-status"><summary>${esc(Tn(b.statuses.length, '{n} status', '{n} statuses'))}</summary><ul class="ds-status">${b.statuses.map(row).join('')}</ul></details>`;
+  }
   function whyCell(r) {
     if (!r.checked) return esc(pick(r.open)) || '—';
+    if (r.blanks) return statusBlock(r.blanks) + whyList(r);
+    return whyList(r);
+  }
+  function whyList(r) {
     const many = (n) => r.unit === 'series' ? Tn(n, '{n} series', '{n} series') : Tn(n, '{n} file', '{n} files');
     return (r.exceptions || []).map(g => `<p class="ds-why">${esc(g.reason ? pick(g.reason) : T('No reason stated yet.'))}</p><details class="ds-items"><summary>${esc(many(g.items.length))}</summary><p>${g.items.map(esc).join(', ')}</p></details>`).join('') || '—';
   }
