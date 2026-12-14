@@ -266,7 +266,8 @@ def wanted_counts(domains):
         dom = it.get("domain")
         while dom:
             if dom in out:
-                out[dom][it.get("status", "candidate")] = out[dom].get(it.get("status", "candidate"), 0) + 1
+                st = "partial" if it.get("status") == "live" and it.get("gap") else it.get("status", "candidate")   # live in part: 'gap' says what is still missing (tests/test_wanted.py)
+                out[dom][st] = out[dom].get(st, 0) + 1
             dom = dom.rpartition(".")[0]
     return out
 
