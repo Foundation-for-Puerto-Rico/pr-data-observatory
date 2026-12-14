@@ -12,7 +12,7 @@
  "About these lessons": "Sobre estas lecciones",
  "<b>In review.</b> These lessons are new and may change. Draft prepared with the help of Claude (artificial intelligence).": "<b>En revisión.</b> Estas lecciones son nuevas y pueden cambiar. Borrador preparado con ayuda de Claude (inteligencia artificial).",
  "Short lessons about maps and spatial analysis. Each one explains one idea, shows it with Puerto Rico's own data, and opens the live map so you can try it.": "Lecciones cortas sobre mapas y análisis espacial. Cada una explica una idea, la muestra con datos de Puerto Rico y abre el mapa para probarla.",
- "Start anywhere. Each lesson takes five to ten minutes.": "Comience por cualquiera. Cada lección toma de cinco a diez minutos.",
+ "Four parts, in order. Follow the path or start anywhere. Each lesson takes five to ten minutes and opens on its own.": "Cuatro partes, en orden. Siga la ruta o comience por cualquiera. Cada lección toma de cinco a diez minutos y se abre sola.",
  "In the observatory": "En el observatorio",
  "Try it on the map": "Pruébelo en el mapa",
  "Check yourself": "Compruebe lo aprendido",
@@ -105,7 +105,7 @@
   "Hay {n} lecciones más planificadas."
  ],
  "<b>Real figures.</b> Every figure in a lesson is computed from the observatory's published data files when the site is built. None is typed by hand, so a lesson and the map show the same number.": "<b>Cifras reales.</b> Cada cifra de una lección se calcula a partir de los archivos de datos publicados del observatorio cuando se construye el sitio. Ninguna se escribe a mano, así que una lección y el mapa muestran el mismo número.",
- "<b>Nothing is stored.</b> The questions under \"Check yourself\" are answered on the page. The page keeps no score and sends nothing.": "<b>No se guarda nada.</b> Las preguntas de \"Compruebe lo aprendido\" se contestan en la página. La página no guarda puntuación ni envía nada.",
+ "<b>Your marks stay with you.</b> The questions are answered on the page, and the page keeps no score. A lesson you mark as done gets a check mark. The marks are kept only in this browser, with no name, and nothing is sent. \"Clear my progress\", under the list of lessons, removes them.": "<b>Sus marcas se quedan con usted.</b> Las preguntas se contestan en la página, y la página no guarda puntuación. La lección que usted marca como completada recibe una marca de cotejo. Las marcas se guardan solo en este navegador, sin nombre, y no se envía nada. «Borrar mi progreso», debajo de la lista de lecciones, las elimina.",
  "<b>The words.</b> A word with a dotted underline has a definition: hold the pointer over it, or tap it. The <a href=\"dictionary.html#glossary\">data dictionary</a> lists every term with its source.": "<b>Las palabras.</b> Una palabra con subrayado de puntos tiene una definición: pase el puntero sobre ella o tóquela. El <a href=\"dictionary.html#glossary\">diccionario de datos</a> lista cada término con su fuente.",
  "How many, how much": "Cuántos y cuánto",
  "What overlaps": "Qué se superpone",
@@ -482,5 +482,28 @@
  "So the color under them stays visible. A filled circle would cover the shading of a small municipio.": "Para que el color debajo se siga viendo. Un círculo relleno taparía el sombreado de un municipio pequeño.",
  "<b>Go further.</b> <a href=\"https://www.axismaps.com/guide/multivariate-vs-univariate\" target=\"_blank\" rel=\"noopener\">Univariate maps versus multivariate maps</a>, in the Axis Maps cartography guide.": "<b>Para saber más.</b> <a href=\"https://www.axismaps.com/guide/multivariate-vs-univariate\" target=\"_blank\" rel=\"noopener\">Univariate maps versus multivariate maps</a>, en la guía de cartografía de Axis Maps (en inglés).",
  "<b>{m}</b>. Color: {v}% of residents in poverty, class {k} of 5. Circle: {p} residents.": "<b>{m}</b>. Color: {v}% de los residentes bajo el nivel de pobreza, clase {k} de 5. Círculo: {p} residentes.",
- "Two marks, two questions about one place: the color says how poor it is, the circle how many people live there. The most populous municipio is not the poorest, and a map with one mark would hide one of the two (poverty: survey {w}; residents: 2020 Census).": "Dos marcas, dos preguntas sobre un mismo lugar: el color dice cuán pobre es y el círculo cuánta gente vive allí. El municipio más poblado no es el más pobre, y un mapa con una sola marca escondería una de las dos (pobreza: encuesta {w}; residentes: Censo 2020)."
+ "Two marks, two questions about one place: the color says how poor it is, the circle how many people live there. The most populous municipio is not the poorest, and a map with one mark would hide one of the two (poverty: survey {w}; residents: 2020 Census).": "Dos marcas, dos preguntas sobre un mismo lugar: el color dice cuán pobre es y el círculo cuánta gente vive allí. El municipio más poblado no es el más pobre, y un mapa con una sola marca escondería una de las dos (pobreza: encuesta {w}; residentes: Censo 2020).",
+ "{n} of {m} done": "{n} de {m} completadas",
+ "Marked as done": "Marcada como completada",
+ "Mark as done": "Marcar como completada",
+ "Continue with {code}: {title}": "Continuar con {code}: {title}",
+ "Start with {code}: {title}": "Comenzar con {code}: {title}",
+ "Clear the {n} mark?": [
+  "¿Borrar la marca?",
+  "¿Borrar las {n} marcas?"
+ ],
+ "Yes, clear them": "Sí, borrarlas",
+ "No, keep them": "No, conservarlas",
+ "{n} of {m} lessons marked as done. The marks are kept only in this browser. Nothing is sent.": "{n} de {m} lecciones marcadas como completadas. Las marcas se guardan solo en este navegador. No se envía nada.",
+ "Clear my progress": "Borrar mi progreso",
+ "A lesson you mark as done gets a check mark here. The marks are kept only in this browser. Nothing is sent.": "La lección que usted marque como completada recibe aquí una marca de cotejo. Las marcas se guardan solo en este navegador. No se envía nada.",
+ "All lessons": "Todas las lecciones",
+ "{part}: lesson {i} of {n}": "{part}: lección {i} de {n}",
+ "Previous lesson": "Lección anterior",
+ "Next lesson": "Lección siguiente",
+ "Next: {code} · {title}": "Siguiente: {code} · {title}",
+ "The marks are kept only in this browser. Nothing is sent.": "Las marcas se guardan solo en este navegador. No se envía nada.",
+ "Lesson navigation": "Navegación de la lección",
+ "<a href=\"{u}\">One lesson at a time</a>": "<a href=\"{u}\">Una lección a la vez</a>",
+ "<a href=\"{u}\">All lessons on one page</a>, for reading or printing.": "<a href=\"{u}\">Todas las lecciones en una página</a>, para leer o imprimir."
 }
