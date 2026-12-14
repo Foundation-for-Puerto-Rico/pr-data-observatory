@@ -16605,6 +16605,136 @@
   ]
  },
  {
+  "id": "rider-adjustment-clause",
+  "term": "Rider (adjustment clause)",
+  "term_es": "Cláusula de ajuste (rider)",
+  "plain": "A charge of the electricity bill, in dollars per kWh, that is added to the base rate and that the Energy Bureau updates on its own schedule, without a full rate review: fuel (FCA), purchased power (PPCA), the municipalities (CILTA), subsidies (SUBA) and others.",
+  "plain_es": "Un cargo de la factura de electricidad, en dólares por kWh, que se suma a la tarifa base y que el Negociado de Energía actualiza en su propio calendario, sin una revisión tarifaria completa: combustible (FCA), compra de energía (PPCA), municipios (CILTA), subsidios (SUBA) y otros.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "adjustment clause",
+    "adjustment clauses"
+   ],
+   "es": [
+    "cláusula de ajuste",
+    "cláusulas de ajuste"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "fca",
+  "term": "FCA",
+  "term_es": "FCA",
+  "expansion": "Fuel Charge Adjustment",
+  "expansion_es": "Cláusula de Ajuste por Compra de Combustible",
+  "plain": "The charge of the electricity bill that pays for the fuel burned in the Electric Power Authority's power plants. The Energy Bureau sets it every three months, in dollars per kWh, from the fuel expected for those months plus or minus what was over- or under-collected before.",
+  "plain_es": "El cargo de la factura de electricidad que paga el combustible que se quema en las plantas de la Autoridad de Energía Eléctrica. El Negociado de Energía lo fija cada tres meses, en dólares por kWh, según el combustible que se espera usar en esos meses, más o menos lo que se cobró de más o de menos antes.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "FCA"
+   ],
+   "es": [
+    "FCA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "ppca",
+  "term": "PPCA",
+  "term_es": "PPCA",
+  "expansion": "Purchased Power Charge Adjustment",
+  "expansion_es": "Cláusula de Ajuste por Compra de Energía",
+  "plain": "The charge of the electricity bill that pays for the power the Electric Power Authority buys from private plants. The Energy Bureau sets it every three months, in dollars per kWh, the same way as the fuel charge (FCA).",
+  "plain_es": "El cargo de la factura de electricidad que paga la energía que la Autoridad de Energía Eléctrica compra a plantas privadas. El Negociado de Energía lo fija cada tres meses, en dólares por kWh, de la misma forma que el cargo de combustible (FCA).",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "PPCA"
+   ],
+   "es": [
+    "PPCA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "cilta",
+  "term": "CILTA",
+  "term_es": "CILTA (CELI)",
+  "expansion": "Contribution in Lieu of Taxes Adjustment",
+  "expansion_es": "Contribución en Lugar de Impuestos",
+  "plain": "The charge of the electricity bill that spreads over every kWh customers buy the cost of the electricity the municipalities use without paying for it, in place of the taxes the Electric Power Authority does not pay them.",
+  "plain_es": "El cargo de la factura de electricidad que reparte entre cada kWh que compran los clientes el costo de la electricidad que usan los municipios sin pagarla, en lugar de los impuestos que la Autoridad de Energía Eléctrica no les paga.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "CILTA"
+   ],
+   "es": [
+    "CILTA",
+    "CELI"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "suba-hh-and-suba-nhh",
+  "term": "SUBA-HH and SUBA-NHH",
+  "term_es": "SUBA-HH y SUBA-NHH",
+  "expansion": "Subsidies adjustment clauses (households; not households)",
+  "expansion_es": "Cláusulas de ajuste por subsidios (residenciales; no residenciales)",
+  "plain": "Two charges of the electricity bill that pay for discounts, spread over every kWh customers buy. SUBA-HH pays for discounts to people, such as life-preserving equipment and public housing; SUBA-NHH pays for the others, such as churches, farms, hotels and rural aqueducts.",
+  "plain_es": "Dos cargos de la factura de electricidad que pagan descuentos, repartidos entre cada kWh que compran los clientes. SUBA-HH paga los descuentos a personas, como los equipos para preservar la vida y los residenciales públicos; SUBA-NHH paga los demás, como iglesias, fincas, hoteles y acueductos rurales.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "SUBA-HH",
+    "SUBA-NHH",
+    "SUBA"
+   ],
+   "es": [
+    "SUBA-HH",
+    "SUBA-NHH",
+    "SUBA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
   "id": "sdmx",
   "term": "SDMX",
   "term_es": "SDMX",
