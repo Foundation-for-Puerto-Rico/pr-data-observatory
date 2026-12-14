@@ -22,8 +22,8 @@ WRAPPERS = [
     r"^MUNICIPALITY OF ", r"^MUNICIPIO ", r",? MUNICIPALITY OF$", r" MUNICIPIO,? PUERTO RICO$", r",? PUERTO RICO$", r",? PR$",
     r" MUNICIPIO$", r" MUNICIPALITY$",
 ]
-# Spellings that are not just a lost accent (seen in FAC and USAspending downloads).
-TYPOS = {"MANAT1": "MANATI", "LOIZA ALDEA": "LOIZA"}
+# Spellings that are not just a lost accent (seen in FAC and USAspending downloads, and in the land-use map).
+TYPOS = {"MANAT1": "MANATI", "LOIZA ALDEA": "LOIZA", "GUAYANABO": "GUAYNABO"}   # GUAYANABO: one polygon of the Junta de Planificación land-use map
 LOST = ("?", chr(0xFFFD))   # what a source shows where it lost ñ, á, í...
 WILD = chr(0)               # one unreadable letter, kept through the clean-up
 

@@ -39,6 +39,7 @@ from shapely.strtree import STRtree
 
 from municipalities import MUNICIPALITIES
 import muni_locate
+import place_codes
 import protected_areas
 from network import LIVE_CHECKED, LIVE_SOURCES, SOURCES as NETWORK_SOURCES, build_network, coverage, load_blocks, load_roads, previous_routes, transfers
 from transport import SOURCES as TRANSPORT_SOURCES, build_transport
@@ -58,6 +59,7 @@ import federal_civil
 import substance_deaths
 import opioid_prescribing
 import air_travel
+import electricity_bill
 import birds
 import birds_hex
 import tourism_supply
@@ -362,6 +364,7 @@ def simplify_fc(fc, tolerance, keep_props):
 
 
 def dump(path: Path, data):
+    data = place_codes.apply(path.name, data)   # the Census code beside each municipio name (place_codes.FILES)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  wrote {path.relative_to(ROOT)} ({path.stat().st_size / 1048576:.1f} MB)")
@@ -849,6 +852,7 @@ def main():
     cancer_types.build()   # cancer by type, new cases and deaths, Puerto Rico and the United States, NCI State Cancer Profiles (from cache/cancer; docs/cancer-by-type.md)
     tourism_supply.build()   # the tourism places counted by category, type, municipio and tourism region, with the endorsed lodging (reads places.json, municipios.geojson and visitor_lodging.json; docs/tourism-supply.md)
     birds.build()   # what birdwatchers report by municipio, month and year, eBird through GBIF, and the sensitive list from USFWS ECOS (from cache/birds; docs/birds.md)
+    electricity_bill.build()   # what Puerto Rico pays for electricity: the Energy Bureau's factors and the base rates (kept by hand in energy_src/), EIA's averages and the Brent price (from cache/electricity_bill; docs/electricity-bill.md)
     birds_hex.build()   # birds by hexagon of 1 km² for the 2D map, after birds.json (its years and sensitive list); hexagons of 3 or more eBird locations only (from cache/birds/points; docs/birds.md)
     air_travel.build()   # passengers, seats, flights and cargo of every non-stop flight into and out of Puerto Rico, BTS T-100 Segment (from cache/air_travel; docs/air-travel.md)
     opioid_prescribing.build()   # opioid prescribing in Medicare Part D by municipio, 2013-2024, from CMS (cache/cms/; docs/opioid-prescribing.md)
