@@ -492,7 +492,8 @@ def validate_datasets(ds, reg, sources, aliases, data_dir=DATA, scan=True):
 
 def validate_sources(src):
     """The optional manifest fields of sources.json (HANDOFF decision 73): `authority` (authoritative or secondary) and `lineage` ({en}: where the
-    figures come from and which other source reports the same dollars; a secondary source must say what it repeats)."""
+    figures come from and which other source reports the same thing; a secondary source must say what it repeats). What each value means and the
+    subjects that more than one source reports: docs/data-standards.md, section 11."""
     P = []
     for sid, r in src.items():
         if not isinstance(r, dict):

@@ -76,6 +76,7 @@ CONTEXT = {
     "language": {"@id": "dcterms:language", "@type": "@id"},
     "conformsTo": {"@id": "dcterms:conformsTo", "@type": "@id"},
     "wasDerivedFrom": {"@id": "prov:wasDerivedFrom", "@type": "@id"},
+    "provenance": "dcterms:provenance",
     "homepage": {"@id": "foaf:homepage", "@type": "@id"},
     "page": {"@id": "foaf:page", "@type": "@id"},
     "fn": "vcard:fn",
@@ -164,7 +165,8 @@ def dataset(row, rec, sources, domain_names):
 
 
 def source(sid, s):
-    """A source as the thing a dataset was derived from: its name, its publisher, its page and what its publisher states about reuse."""
+    """A source as the thing a dataset was derived from: its name, its publisher, its page, what its publisher states about reuse and, where
+    the register states it, its lineage: the path the figures took and which other source reports the same thing (in English, as written)."""
     n = {"@id": source_id(sid), "@type": "prov:Entity", "title": {"en": s.get("name")}}
     if s.get("publisher"):
         n["publisherName"] = s["publisher"]
@@ -175,6 +177,9 @@ def source(sid, s):
         if str(s.get("licence_url") or "").startswith("http"):
             r["page"] = s["licence_url"]
         n["rights"] = r
+    lineage = s.get("lineage")
+    if isinstance(lineage, dict) and str(lineage.get("en") or "").strip():
+        n["provenance"] = {"@type": "dcterms:ProvenanceStatement", "label": {"en": lineage["en"].strip()}}
     return n
 
 

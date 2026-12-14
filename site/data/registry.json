@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164773401,
+ "total_bytes": 164795092,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 242,
-  "bytes": 164773401,
+  "bytes": 164795092,
   "records": 9058087,
   "fields": 2994,
   "values": 13563587,
@@ -540,7 +540,7 @@
   {
    "date": "2026-12-14",
    "files": 242,
-   "bytes": 164773401,
+   "bytes": 164795092,
    "records": 9058087,
    "fields": 2994,
    "values": 13563587,
@@ -1544,7 +1544,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35573,
-   "gzip_bytes": 10635,
+   "gzip_bytes": 10634,
    "loaded_by": [
     {
      "route": "map",
@@ -2536,7 +2536,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 15111,
-   "gzip_bytes": 4889,
+   "gzip_bytes": 4892,
    "loaded_by": [
     {
      "route": "governance",
@@ -2562,7 +2562,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 8,
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2662,8 +2662,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6447790,
-   "gzip_bytes": 1388640,
+   "bytes": 6472160,
+   "gzip_bytes": 1393868,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2682,7 +2682,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 327,
+   "versions": 326,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3330,8 +3330,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2189835,
-   "gzip_bytes": 493895,
+   "bytes": 2187156,
+   "gzip_bytes": 493108,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3355,7 +3355,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 246,
+   "versions": 245,
    "documented_by": 0,
    "review": {
     "status": "none",

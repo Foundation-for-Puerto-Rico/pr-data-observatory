@@ -846,7 +846,7 @@ def page_files(out):
             d["view"] = e["where"]["view"]
         details.setdefault(detail_file(e["domain"]), {})[e["id"]] = d
     lst = {k: out[k] for k in PAGE_TOP if k in out}
-    lst["sources"] = {sid: {k: v for k, v in s.items() if k not in ES_SOURCE_KEYS} for sid, s in out["sources"].items()}
+    lst["sources"] = {sid: {k: v for k, v in s.items() if k not in ES_SOURCE_KEYS and k not in NOT_ON_THE_PAGE} for sid, s in out["sources"].items()}
     lst["domain_info"] = {d: {k: v for k, v in i.items() if k not in ES_DOMAIN_KEYS} for d, i in out["domain_info"].items()}
     lst["detail_files"] = sorted(details)
     lst["entries"] = entries
@@ -863,6 +863,7 @@ PAGE_WORDS = "dictionary_words.json"
 # ('later' in routes.json; the page shows the English until it is in), and dictionary_detail_<domain>_es.json with the detail file of the same domain ('on_use').
 PAGE_LIST_ES = "dictionary_list_es.json"
 ES_SOURCE_KEYS = tuple(f + "_es" for f in ("access", "cadence", "used_for", "terms_note"))
+NOT_ON_THE_PAGE = ("authority", "lineage")   # fields of a source that the page does not show: they stay in dictionary.json and, the lineage, in the DCAT catalog (docs/data-standards.md, section 11)
 ES_DOMAIN_KEYS = ("summary_es", "groups_es")
 
 
