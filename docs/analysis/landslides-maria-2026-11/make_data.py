@@ -17,6 +17,7 @@ Prepared with Claude (AI) for FPR, 2026-12-02.
 import csv
 import json
 import statistics
+import sys
 from pathlib import Path
 
 from shapely.geometry import mapping, shape
@@ -25,6 +26,8 @@ from shapely.ops import unary_union
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DATA = ROOT / "site" / "data"
+sys.path.insert(0, str(ROOT))
+import place_codes  # noqa: E402
 OUT = DATA / "landslides_maria.json"
 
 # The four measures that held in every check (the analyst's choice, 2026-11-24)
@@ -84,6 +87,7 @@ def main():
         "ids": list(B), "kept": kept, "by_order": by_order, "barrios": B,
         "east": {"municipios": region["names"], "bounds": [round(x, 4) for x in union.bounds], "outline": {"type": "Feature", "properties": {}, "geometry": outline}},
     }
+    out = place_codes.apply(OUT.name, out)   # the Census code beside each municipio name (place_codes.py)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     print(f"{OUT.name}: {len(B)} barrios, {out['n_model']} in the model, {OUT.stat().st_size // 1024} KB")
 

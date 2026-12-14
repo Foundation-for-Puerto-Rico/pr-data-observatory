@@ -17,7 +17,7 @@ The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a 
 
 | File | What it holds |
 |---|---|
-| `learn_src/lessons.json` | **The registry:** the four parts, all 17 lessons (built or planned) and what the figures read. |
+| `learn_src/lessons.json` | **The registry:** the four parts, every lesson (built or planned) and what the figures read. |
 | `learn.py` | Checks the registry and writes `site/js/learn_items.js`. `--check` fails when that file is out of date. `build.py` and the tests run it. |
 | `site/js/learn_items.js` | `window.LEARN`: the parts, the **built** lessons and every figure a lesson quotes. Never edited by hand. |
 | `site/js/learn_links.js` | `window.LEARN_LINKS`: for each map tool, layer and glossary term, the lesson that teaches it. Written by `learn.py`; see "Links to a lesson". |
@@ -26,6 +26,11 @@ The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a 
 | `site/js/learn_page.js` | Draws the cards and, in each lesson, "In the observatory": the real figures and the two small demos. |
 | `site/css/learn.css` | The page's styles. |
 | `i18n_src/es/learn.json` | The Spanish of the page and of the script. The top bar's "Learn" is in `common.json`. |
+| `site/js/learn_kit.js` | **The kit** of the lessons the visitor does: six kinds of interaction. Loaded when such a lesson is opened. See "Lessons you do". |
+| `site/js/learn_do_<id>.js` | One lesson's own part: its guess, its figure, its challenge and its questions, built with the kit. |
+| `site/js/learn_do_<id>_data.js` | That lesson's values and **every right answer**, written by `learn.py`. Never edited by hand. |
+| `site/js/learn_map.js` | The outlines of the 78 municipios for the lessons' small map, written by `learn.py` with the map's own code (`Core.minimap.project`). |
+| `i18n_src/es/learn_kit.json`, `learn_do_<id>.json` | The Spanish of the kit and of each such lesson: modules of the page, loaded with the lesson. |
 
 A lesson is not a Knowledge Area item (it is teaching material, not FPR research), so Learn has its own registry and is not in `knowledge_src/items.json`.
 
@@ -140,10 +145,71 @@ Rules (decision 106 (e) and (g)): a lesson states methods and facts, recommends 
 4. Add every new term to `dictionary_src/glossary.json` in English and Spanish with a source, and the Spanish of the lesson to `i18n_src/es/learn.json`.
 5. Run `python learn.py`, `python i18n.py`, `python dictionary.py`, then the tests.
 
+## Lessons you do (decision 137)
+
+A lesson can ask the visitor to act, not only to read. The plan is HANDOFF decision 137. Its step 1 built the kit and rebuilt **A4, Colors and classes**, as the model. The other 17 lessons keep the form of "What a lesson is made of" until their own step.
+
+### The parts of such a lesson
+
+1. **Guess first.** One question, one click, before any explanation.
+2. **Change the figure.** The figure answers a switch, a stepper, a slider or a click on the small map. It shows real data.
+3. **The idea.** Two or three sentences, with the glossary term.
+4. **Challenge.** One or two goals the visitor reaches with the figure's controls. The lesson says when each is done, and why it worked.
+5. **Try it on the map.** The links to the live map, with one thing to find there.
+6. **Check yourself.** Two practice questions, with a reason for each answer, right or wrong.
+
+"Watch out" and "Go further" stay as they were.
+
+### The kit
+
+`site/js/learn_kit.js` has six kinds of interaction. Every lesson uses the same ones, so a visitor learns them once.
+
+| Kind | In the kit | In A4 |
+|---|---|---|
+| Choose one, with a reason for each option | `LearnKit.choose` | The guess, the question on the real map, the second practice question |
+| Estimate a number: low, high, close enough or right | `LearnKit.estimate` | The first practice question |
+| A switch | `LearnKit.chips` | The method of the classes |
+| A stepper or a slider | `LearnKit.stepper`, `LearnKit.slider` | The number of classes; where the darkest class starts |
+| Pick a place: a menu and the small map of the municipios | `LearnKit.picker`, `LearnKit.map` | The municipio to follow |
+| Put in order, or in groups, with buttons | `LearnKit.order`, `LearnKit.group` | Not used yet. `tests/learn.test.js` tests both. |
+
+### Rules
+
+- **No answer is typed by hand.** `learn.py` computes a lesson's values and every right answer (`learn_src/figures.js` where the map's own code must do it) and writes them to `site/js/learn_do_<id>_data.js`. The lesson's script marks the right option by comparing with that file. Its sentences hold no number: each number is a placeholder. The build stops if two options of a question would be equal, or if a goal of the challenge could not be reached or is reached before the visitor does anything. `tests/test_learn.py` checks all of this.
+- **The map's own code.** A4 cuts its classes with `Core.classify`, as the Analysis tab does, draws its small map with `Core.minimap` and takes its colors from `Core.palettes`. The limit it shows for equal intervals is the one the real map's legend shows.
+- **For everyone.** Every control is a button, the browser's own slider or the browser's own menu, so each works with a keyboard and on a phone. The small map has a menu beside it. Nothing needs dragging and nothing has a time limit. A result is read to a screen reader through one live region. Right and wrong are said in words, never by color alone.
+- **Nothing is stored or sent.** A test fails if the kit or a lesson's script reads, stores or sends anything.
+- **It loads when the lesson is opened.** `learn_page.js` adds the kit and the lesson's files when the lesson comes within 600 px of the screen, or when a link opens it. Until then, and if a file does not load, the lesson shows its text, its map links and its two questions as `<details>`; the parts the script draws are `hidden`.
+- **It prints.** A question prints with its answer and the reason. The figure prints as it stands.
+- **Both languages.** The kit and each lesson have their own Spanish module (`es.learn.kit.js`, `es.learn.<id>.js`), loaded before the lesson draws. Spanish uses "usted".
+- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 7 KB, the small map of the municipios 17 KB, and A4 13 KB. A later lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
+
+### How to turn a lesson into one the visitor does
+
+1. In `learn_src/lessons.json`, give the lesson `"do": true`, and put what its figure needs under `figures.<id>`.
+2. Compute its values and answers in `learn.py` (or `learn_src/figures.js`) and return them in `out["_do"]["<id>"]`.
+3. Write `site/js/learn_do_<id>.js` with the kit. Words are `T()` keys; numbers are placeholders.
+4. In `learn.html`, mark the section `data-do="<id>"`, and add the parts the script draws: each a `<div class="ln-part" hidden>` with its heading and an empty `<div class="ln-do" id="ln<Id>Guess" data-t="skip">` (then `Fig`, `Goal`, `Back`). Wrap the two `<details>` questions in `<div class="ln-do" id="ln<Id>Check">`.
+5. In `learn_page.js`, list the lesson's files in `DO`, its own script last.
+6. Write its Spanish in `i18n_src/es/learn_do_<id>.json` and add its module to the page in `i18n_src/pages.json`.
+7. In `dictionary_src/routes.json`, add its files to the page's `deferred` list and give it a part with its limit, set from what `python budget.py` measures.
+8. Add its tests, then run the steps of "How to add a lesson".
+
+### Decided in the work, for the project lead's OK
+
+- **The challenge has its own controls.** They show the same classes as the figure's. A goal counts only when it is reached with the challenge's controls, so a visitor who explored the figure first does not find the challenge already done.
+- **The number of classes goes from 3 to 7.** The observatory's maps always use five, and the lesson says so. Other maps a reader meets use more or fewer.
+- **The limit the visitor moves is the one where the darkest class starts.** The map has the same choice: "My own limits", under "Classes" in the Analysis tab. The lesson names it.
+- **A municipio to follow.** The lesson's own question is why one municipio is dark on one map and light on another. The visitor picks one and reads its class under each method.
+- **The practice questions use two other real datasets:** the number of barrios, and the tourism places by municipio, where one value is far above the rest.
+- **A lesson that has not loaded still reads.** The parts the script draws stay hidden, and the two questions stay as `<details>`.
+- **In dark mode, a pressed switch was white on white.** This was so in the five lessons that already had a switch. `learn.css` now sets its text dark.
+
 ## Checks
 
 - `tests/test_learn.py`: the registry is sound and written; only built lessons reach the site; the rules catch a broken registry; no figure reads a file an automated rebuild writes; the figures agree with the data files; every lesson has its parts; every page and every page generator has the Learn link and its icon.
 - `tests/learn.test.js`: `learn_page.js` run on a page of its named elements (the cards in both languages, the figures, both demos, the links); `mt=` is read once, dropped on write and opens only a tool the pane has.
+- For the lessons the visitor does: `tests/test_learn.py` checks that A4's values and answers are computed from the published files (equal intervals worked out a second time in the test itself), that no answer or number is typed, that the page has the lesson's parts, and that nothing is stored or sent. `tests/learn.test.js` runs the kit and the lesson as a visitor would press them: every kind of interaction, the right answer of each question, both goals of the challenge, a limit moved by hand, Spanish, and the loading when opened.
 - By hand on 2026-11-14 (headless and in the preview): the page in English and Spanish, the three "Try it" links on a fresh load, and the tool's summary against the lesson's figures.
 
 ## Decided in the work, for the project lead's OK

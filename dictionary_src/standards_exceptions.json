@@ -3,29 +3,10 @@
  "groups": [
   {
    "rule": "places",
-   "reason": {
-    "en": "These files identify municipios by name, without the Census code. To join them with other data, match the names, ignoring accents and capital letters.",
-    "es": "Estos archivos identifican los municipios por su nombre, sin el código del Censo. Para unirlos con otros datos, haga coincidir los nombres sin tomar en cuenta los acentos ni las mayúsculas."
-   },
+   "ok": true,
+   "note": "landuse_summary.json: the table municipios is keyed by the same names as the list names, whose codes are in geoids, in the same order. Its values are tables of land-use classes, so no code goes inside them.",
    "items": [
-    "places.json: [].municipality",
-    "municipalities.json: the file (keys)",
-    "landuse.geojson: features[].municipio",
-    "landuse_summary.json: names",
-    "landuse_summary.json: municipios (keys)",
-    "wcrp.geojson: features[].municipio",
-    "wcrp_poligonos.geojson: features[].municipio",
-    "comunidades.geojson: features[].municipio",
-    "transport.json: [].municipality",
-    "operators.json: operators[].municipality",
-    "operators.json: coverage (keys)",
-    "housing.json: lihtc[].municipality",
-    "landslides_maria.json: east.municipios",
-    "energy.json: exposure.plants_sfha_list[] column 1",
-    "air_travel.json: airports[].municipio",
-    "reach15.json: systems[] column 0",
-    "reach15.json: area.municipios",
-    "earthquakes.geojson: features[].mu"
+    "landuse_summary.json: municipios (keys)"
    ]
   },
   {

@@ -35,6 +35,8 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
+import place_codes
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
 CACHE = ROOT / "cache" / "air_travel"
@@ -253,6 +255,7 @@ def build(do_refresh=False, check=False):
         log("air_travel: cache/air_travel is missing (python air_travel.py --refresh); nothing built")
         return 1 if check else 0
     doc, rdoc, pdoc = assemble()
+    doc = place_codes.apply(OUT.name, doc)   # the Census code beside each municipio name (place_codes.py)
     if check:
         bad = 0
         for out, d in ((OUT, doc), (OUT_ROUTES, rdoc), (OUT_POP, pdoc)):
