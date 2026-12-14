@@ -1,7 +1,8 @@
 /* PR Data Observatory: the Learn page (learn.html; docs/learn.md, HANDOFF decision 106). It draws one card for every built lesson of the Learn
    registry and, in each lesson, the part called "In the observatory": the same idea on real data. Every figure comes from window.LEARN, which
    learn.py computes from the published data files (js/learn_items.js); nothing here is a typed number. Titles and terms of the lessons are
-   { en, es } (data-t="skip"); interface words are T() keys of the learn scope. The lessons' own text is static HTML in learn.html. */
+   { en, es } (data-t="skip"); interface words are T() keys of the learn scope. The lessons' own text is static HTML in learn.html.
+   A lesson the visitor does (decision 137; A4 is the first) is not drawn here: its kit, script and values load when it is opened (the end of this file). */
 (function () {
   'use strict';
   const L = window.LEARN, cards = document.getElementById('lnCards');
@@ -79,39 +80,6 @@
       `<p>${Th('<b>{l}</b> places have a point that falls in no barrio. {off} of them are also outside every municipio: past the drawn coast, a median of {med} m from it.',
         { l: fmt(r.loose), off: fmt(r.off_island), med: fmt(r.median_m) })}</p>` +
       `<p class="ln-small">${esc(T('Tested with the map\'s own point-in-polygon code. The places counted and not drawn have no point; they are placed in their barrio and municipio another way.'))}</p>`;
-    gloss(el);
-  }
-
-  // ---- A4 Colors and classes: the same 78 values in five classes by three methods ----
-  let classM = 'quantile';
-  const RAMP = ['#BDE0F2', '#8FCAE8', '#5FAFDA', '#338CB3', '#205D7B'];
-  function drawClasses() {
-    const el = document.getElementById('lnClassesFig'), c = F.classes;
-    if (!el) return;
-    const m = c.methods[classM], e = m.edges, lim = (v) => fmt(+v.toFixed(1), 1),   // a limit rounded as the map's legend rounds it
-      lo = e[0], hi = e[e.length - 1], W = 600, X = (v) => 20 + (v - lo) / (hi - lo) * (W - 40);
-    const chip = (k, label) => `<button type="button" class="ln-chip" data-classes="${k}" aria-pressed="${classM === k}">${esc(label)}</button>`;
-    // one dot for each municipio along the scale of values, stacked where values are close; a band of color for each class under it
-    const order = c.values.map((v, i) => [v, i]).filter(x => x[0] != null).sort((p, q) => p[0] - q[0]);
-    const lastX = [];
-    const dots = order.map(([v, i]) => {
-      const x = X(v); let row = 0;
-      while (lastX[row] != null && x - lastX[row] < 9) row++;
-      lastX[row] = x;
-      return `<circle cx="${x.toFixed(1)}" cy="${(84 - row * 9).toFixed(1)}" r="4" fill="${RAMP[m.cls[i]]}" stroke="#2A2E2E" stroke-width=".6"><title>${esc(c.names[i])}: ${esc(fmt(v, 1))}%</title></circle>`;
-    }).join('');
-    const bands = e.slice(0, -1).map((a, k) => `<rect x="${X(a).toFixed(1)}" y="96" width="${Math.max(1, X(e[k + 1]) - X(a)).toFixed(1)}" height="14" fill="${RAMP[k]}"/>`).join('');
-    const ticks = e.map(v => `<line x1="${X(v).toFixed(1)}" y1="92" x2="${X(v).toFixed(1)}" y2="114" stroke="#2A2E2E" stroke-width="1"/><text x="${X(v).toFixed(1)}" y="128" font-size="11" text-anchor="middle" fill="#2A2E2E">${esc(lim(v))}</text>`).join('');
-    const svg = `<svg viewBox="0 0 ${W} 136" role="img" aria-label="${esc(T('The poverty rate of the {n} municipios on a scale, colored by class; the limits of the five classes below', { n: fmt(c.n) }))}">${dots}${bands}${ticks}</svg>`;
-    const rows = m.counts.map((n, k) => `<tr><th scope="row"><span class="ln-sw" style="background:${RAMP[k]}"></span>${esc(T('{a} to {b}%', { a: lim(e[k]), b: lim(e[k + 1]) }))}</th><td>${fmt(n)}</td></tr>`).join('');
-    el.innerHTML =
-      `<p>${Th('The share of residents below the poverty level, for the {n} municipios, in the survey that ends in {y}. Choose how to cut the classes:', { n: fmt(c.n), y: c.year })}</p>` +
-      `<div class="ln-switch" role="group" aria-label="${esc(T('Method of the classes'))}">${chip('quantile', T('Quantiles'))}${chip('equal', T('Equal intervals'))}${chip('jenks', T('Natural breaks'))}</div>` +
-      `<figure class="ln-fig ln-strip">${svg}</figure>` +
-      `<table class="ln-table"><caption>${esc(T('Municipios in each class'))}</caption><thead><tr><th scope="col">${esc(T('Class'))}</th><th scope="col">${esc(T('Municipios'))}</th></tr></thead><tbody>${rows}</tbody></table>` +
-      `<p>${Th('The darkest class holds <b>{q}</b> municipios in quantiles, <b>{e}</b> in equal intervals and <b>{j}</b> in natural breaks. Between quantiles and equal intervals, {moved} of the {n} municipios change class.',
-        { q: fmt(c.methods.quantile.counts[4]), e: fmt(c.methods.equal.counts[4]), j: fmt(c.methods.jenks.counts[4]), moved: fmt(c.moved), n: fmt(c.n) })}</p>` +
-      `<p class="ln-small">${esc(T('Classes made by the map\'s own code, as the Analysis tab makes them.'))}</p>`;
     gloss(el);
   }
 
@@ -413,15 +381,30 @@
     if (b.dataset.rates) { ratesMode = b.dataset.rates; drawRates(); const f = document.querySelector(`.ln-chip[data-rates="${ratesMode}"]`); if (f) f.focus(); }
     else if (b.dataset.ring) { nearI = +b.dataset.ring; drawNear(); const f = document.querySelector(`.ln-chip[data-ring="${nearI}"]`); if (f) f.focus(); }
     else if (b.dataset.overlay) { overlayKey = b.dataset.overlay; drawOverlay(); const f = document.querySelector(`.ln-chip[data-overlay="${overlayKey}"]`); if (f) f.focus(); }
-    else if (b.dataset.classes) { classM = b.dataset.classes; drawClasses(); const f = document.querySelector(`.ln-chip[data-classes="${classM}"]`); if (f) f.focus(); }
     else if (b.dataset.walk) { walkI = +b.dataset.walk; drawWalk(); const f = document.querySelector(`.ln-chip[data-walk="${walkI}"]`); if (f) f.focus(); }
   });
 
-  drawCards(); drawShapes(); drawAttributes(); drawRelations(); drawClasses(); drawRates(); drawSure(); drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawStack(); drawOwndata(); drawQgis();
+  drawCards(); drawShapes(); drawAttributes(); drawRelations(); drawRates(); drawSure(); drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawStack(); drawOwndata(); drawQgis();
   // the rain gauges are a file of their own: it is read only when its lesson comes near the screen
   const between = document.getElementById('lesson-between');
   if (between && typeof IntersectionObserver === 'function') { const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); drawBetween(); } }, { rootMargin: '600px' }); io.observe(between); }
   else if (between) drawBetween();
   const toBetween = () => { if (location.hash === '#lesson-between') drawBetween(); };   // a link straight to the lesson
   window.addEventListener('hashchange', toBetween); toBetween();
+
+  // ---- the lessons the visitor does (docs/learn.md, "Lessons you do"; decision 137): the kit, the lesson's own script and its values are not part
+  // of the page. They are added when the lesson comes near the screen, or when a link opens it, in this order; each lesson then draws itself. ----
+  const KIT = ['js/core/text.js?v=1', 'js/learn_kit.js?v=1'];
+  const DO = { classes: ['js/core/classify.js?v=2', 'js/core/minimap.js?v=2', 'js/learn_map.js?v=1', 'js/learn_do_classes_data.js?v=1', 'js/learn_do_classes.js?v=1'] };
+  const asked = {};
+  const addJs = (src) => asked[src] || (asked[src] = new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = () => { s.remove(); delete asked[src]; fail(new Error(src)); }; document.head.appendChild(s); }));
+  const open = (id) => Promise.all(KIT.concat(DO[id]).map(addJs)).catch((e) => console.error(e));   // a lesson that cannot load keeps its text, its map links and its questions
+  for (const l of L.lessons) {
+    const sec = l.do && DO[l.id] && document.getElementById('lesson-' + l.id);
+    if (!sec) continue;
+    if (typeof IntersectionObserver === 'function') { const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); open(l.id); } }, { rootMargin: '600px' }); io.observe(sec); }
+    else open(l.id);
+    const to = () => { if (location.hash === '#lesson-' + l.id) open(l.id); };
+    window.addEventListener('hashchange', to); to();
+  }
 })();

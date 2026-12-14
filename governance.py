@@ -5,6 +5,7 @@
     python governance.py --licences  print what the register of licenses lacks, if anything, with the record of the sources that state no license
     python governance.py --credentials   print the register of credentials: what each one is for and when it runs out (step 6)
     python governance.py --protected BASE   list the files a pull request changes that need a second person's approval (rule 4.8)
+    python governance.py --withdrawals      print the register of withdrawals and what it lacks (rule 4.9; step 7)
 
 `summary()` counts what the two registers hold: the sources (dictionary_src/sources.json) by licence class and by the kind of check last made of
 their terms, and the published files (dictionary_src/datasets.json) by licence class, with their reviews by type and state. dictionary.py writes
@@ -31,6 +32,10 @@ credential that runs out breaks only the refresh that uses it, so the clock warn
 `PROTECTED` lists the files whose changes need a second person's approval under rule 4.8: the data contract, the source register, the license
 texts, the privacy rules, this policy and the register of credentials. `protected_changes()` finds them in a pull request; the Tests workflow
 names them in its summary. The approval itself is a rule of the repository's settings (docs/governance.md, section 7).
+
+`withdrawals()` reads the register of withdrawals (dictionary_src/withdrawals.json; docs/withdrawals.md; rule 4.9): every published file that
+left the site, when, why and who decided. `withdrawal_problems()` says what it lacks, and contract.py fails on it: a file the ledger records as
+removed with no entry, or an entry that is not whole. `summary()` gives the page the public part of each entry.
 """
 import json
 import re
@@ -61,8 +66,13 @@ CREDENTIAL_SOON = 30                           # days before a credential runs o
 CREDENTIAL_FIELDS = ("id", "names", "service", "for", "workflows", "scripts", "owner_role", "expires", "expires_note", "guide", "recorded")
 SECRET_NAME = re.compile(r"secrets\.([A-Z][A-Z0-9_]*)")
 KEY_WORDS = ("TOKEN", "KEY", "SECRET", "HASH", "SAS", "PASSWORD", "USERNAME", "CLIENT_ID", "TENANT_ID")   # an environment variable with one of these in its name is a credential
+WITHDRAWALS = SRC / "withdrawals.json"         # the register of withdrawals (rule 4.9)
+LEDGER = SRC / "data_ledger.json"
+WITHDRAWAL_REASONS = ("privacy", "licence", "publisher-request", "person-request", "retired", "error")
+WITHDRAWAL_FIELDS = ("date", "files", "reason", "decided_by", "note", "change")
 PROTECTED = ("contract.py", "dictionary_src/datasets.json", "dictionary_src/sources.json", "dictionary_src/licences.json", "dictionary_src/terms_pages.json",
-             "site/licenses/", "places_privacy.py", "check_refresh.py", "docs/places-privacy.md", "docs/governance.md", "dictionary_src/credentials.json", "governance.py")   # rule 4.8; a name ending in / is a folder
+             "site/licenses/", "places_privacy.py", "check_refresh.py", "docs/places-privacy.md", "docs/governance.md", "dictionary_src/credentials.json", "governance.py",
+             "dictionary_src/withdrawals.json", "docs/withdrawals.md")   # rule 4.8; a name ending in / is a folder
 
 
 def _ordered(counter, order):
@@ -80,6 +90,7 @@ def summary(sources=None, datasets=None, reg=None, pages=None):
     """`reg`: the register of licenses; `pages`: the register of terms pages (dictionary_src/terms_pages.json). Both are read from the
     repository when the sources are, and are empty otherwise."""
     import source_terms as st
+    from_repo = sources is None
     if reg is None:
         reg = _load(LICENCES) if sources is None else {}
     if pages is None:
@@ -98,6 +109,7 @@ def summary(sources=None, datasets=None, reg=None, pages=None):
     flags = Counter(f for r in files for f in r.get("flags", []))
     return {
         "policy": dict(POLICY),
+        "withdrawals": withdrawal_list() if from_repo else [],   # rule 4.9: the public part of the register of withdrawals
         "sources": {
             "data": len(data),
             "by_class": _ordered(Counter(s.get("licence_class") or "none" for s in data), LICENCE_CLASSES),
@@ -448,7 +460,65 @@ def protected_changes(names):
     return sorted(n for n in names if any(n == p or (p.endswith("/") and n.startswith(p)) for p in PROTECTED))
 
 
+def withdrawals(path=None):
+    return _load(path or WITHDRAWALS).get("withdrawals", [])
+
+
+def withdrawal_problems(reg=None, ledger=None):
+    """What the register of withdrawals lacks: [(id, message)]. Every file the ledger records as removed has an entry with the same day or a
+    later one; each entry has every field, a known reason, a role of section 3, a note in both languages and the address of its pull request."""
+    reg = withdrawals() if reg is None else reg
+    led = _load(LEDGER) if ledger is None else ledger
+    out, listed = [], {}
+    for n, w in enumerate(reg):
+        wid = f"withdrawal {n + 1}"
+        missing = [k for k in WITHDRAWAL_FIELDS if k not in w]
+        if missing:
+            out.append((wid, f"lacks {', '.join(missing)}"))
+            continue
+        extra = sorted(set(w) - set(WITHDRAWAL_FIELDS))
+        if extra:
+            out.append((wid, f"has fields the register does not use ({', '.join(extra)})"))
+        if not DATE.match(str(w["date"])):
+            out.append((wid, "date must be YYYY-MM-DD"))
+        if not (isinstance(w["files"], list) and w["files"]):
+            out.append((wid, "files must list the withdrawn files"))
+        if w["reason"] not in WITHDRAWAL_REASONS:
+            out.append((wid, f"reason must be one of {', '.join(WITHDRAWAL_REASONS)}"))
+        if w["decided_by"] not in ROLES:
+            out.append((wid, f"decided_by must be one of {', '.join(ROLES)}: a role, never a person's name"))
+        if not _both(w["note"]):
+            out.append((wid, "note needs 'en' and 'es'"))
+        if not str(w["change"]).startswith("https://github.com/"):
+            out.append((wid, "change must be the address of the pull request"))
+        for f in w["files"] if isinstance(w["files"], list) else []:
+            listed.setdefault(f, []).append(str(w["date"]))
+    for name, rec in sorted((led.get("removed") or {}).items()):
+        days = listed.get(name)
+        if not days:
+            out.append((name, "the ledger records it as removed and the register of withdrawals has no entry for it (docs/withdrawals.md)"))
+        elif rec.get("removed") and max(days) < rec["removed"]:
+            out.append((name, f"it left the site on {rec['removed']}, after its last entry ({max(days)}): add an entry for this withdrawal"))
+    return out
+
+
+def withdrawal_list(reg=None):
+    """The public part of each entry, newest first, for the Data governance page."""
+    reg = withdrawals() if reg is None else reg
+    keep = [{"date": w["date"], "files": list(w["files"]), "reason": w["reason"], "note": w["note"], "change": w["change"]}
+            for w in reg if all(k in w for k in WITHDRAWAL_FIELDS)]
+    return sorted(keep, key=lambda w: w["date"], reverse=True)
+
+
 def main(argv):
+    if "--withdrawals" in argv:
+        bad, reg = withdrawal_problems(), withdrawals()
+        for i, msg in bad:
+            print(f"  {i}: {msg}")
+        for w in withdrawal_list(reg):
+            print(f"  {w['date']} {w['reason']}: {', '.join(w['files'])}")
+        print(f"withdrawals: {len(reg)} entries, {sum(len(w.get('files', [])) for w in reg)} files; {len(bad)} problems")
+        return 1 if bad else 0
     if "--credentials" in argv:
         from datetime import date
         bad, reg = credential_problems(), credentials()
