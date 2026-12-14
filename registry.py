@@ -124,7 +124,8 @@ def review_of(rec, srcs=None):
     federal-grant, counts-only (the contract's flags) and the license class when it is unstated or licensed-not-open, with licence_from, the
     sources that set it."""
     revs = [r for r in rec.get("review") or [] if isinstance(r, dict)]
-    open_ = [{"type": r["type"], "summary": r.get("summary")} for r in revs if r.get("status") == "open"]
+    open_ = [{"type": r["type"], "summary": r.get("summary"), **{k: r[k] for k in ("opened", "owner", "due") if r.get(k)}}
+             for r in revs if r.get("status") == "open"]   # opened, owner and due: rule 4.10 of docs/governance.md
     cleared = [r for r in revs if r.get("status") == "cleared"]
     dates = sorted(r["date"] for r in cleared if r.get("date"))
     flags = list(rec.get("flags") or [])

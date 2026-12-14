@@ -29,6 +29,8 @@ TIERS = {"small": 1 * MB, "medium": 8 * MB, "large": 50 * MB}                 # 
 STATUSES = ["active", "partial", "planned"]
 REVIEW_TYPES = ["pii", "licence", "compliance"]
 REVIEW_STATUSES = ["open", "cleared"]
+REVIEW_OWNERS = ("data-steward", "compliance-reviewer", "legal-reviewer", "data-owner")   # the roles that can own an open review (docs/governance.md, section 3)
+TODAY = lambda: __import__("datetime").date.today().isoformat()
 # Flags the Data management page shows in its Compliance review column (docs/data-management.md, section 4):
 #   federal-grant  the file holds or describes federal grant money or a grant-funded program (HUD CDBG-DR, FEMA assistance, federal awards); it needs a compliance review
 #   counts-only    the file counts sensitive items whose points or names are not published (private homes, care and treatment services, sites kept local)
@@ -408,6 +410,14 @@ def validate_datasets(ds, reg, sources, aliases, data_dir=DATA, scan=True):
                 err("review date must be YYYY-MM-DD (the day it was cleared)")
             elif rv.get("date") is None and rv["status"] == "cleared":
                 err(f"the cleared {rv['type']} review has no date: the Data management page shows 'Cleared' without one", "warn")
+            if rv["status"] == "open":   # rule 4.10 (decision 134, step 8): every open review has the day it opened, an owner role and a target date
+                op, ow, du = rv.get("opened"), rv.get("owner"), rv.get("due")
+                if not (op and DATE_RE.match(str(op)) and du and DATE_RE.match(str(du)) and str(du) >= str(op)):
+                    err(f"the open {rv['type']} review needs 'opened' and 'due' as YYYY-MM-DD, due not before opened (docs/governance.md, rule 4.10)")
+                if ow not in REVIEW_OWNERS:
+                    err(f"the open {rv['type']} review needs 'owner', one of {', '.join(REVIEW_OWNERS)}: a role, never a person's name")
+                elif str(du) < TODAY():
+                    err(f"the open {rv['type']} review was due on {du}: take it to the quarterly governance review (rule 4.10)", "warn")
         if lc == "licensed-not-open" and not any(rv.get("type") == "licence" for rv in revs if isinstance(rv, dict)):
             err("a licensed-not-open dataset needs a 'license' review entry stating what permission is needed")
         fl = r.get("flags")
@@ -549,6 +559,19 @@ def validate_credentials(today=None, reg=None):
     return P
 
 
+def validate_policy_review(today=None, policy=None):
+    """The yearly review of the policy (docs/governance.md, section 6): a warning 60 days before POLICY["review_by"] and after it."""
+    import governance
+    from datetime import date, timedelta
+    pol, today = policy or governance.POLICY, today or date.today()
+    by = date.fromisoformat(pol["review_by"])
+    if today > by:
+        return [("warning", "governance.py", "POLICY", f"the yearly review of the policy was due by {by}")]
+    if today >= by - timedelta(days=60):
+        return [("warning", "governance.py", "POLICY", f"the yearly review of the policy is due by {by}, in {(by - today).days} days")]
+    return []
+
+
 def validate_withdrawals(reg=None, ledger=None):
     """The register of withdrawals (dictionary_src/withdrawals.json; docs/withdrawals.md; docs/governance.md, rule 4.9): every file the ledger
     records as removed has an entry with its reason and the role that decided, and every entry is whole. The messages come from governance.py."""
@@ -561,7 +584,7 @@ def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials() + validate_withdrawals()
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials() + validate_withdrawals() + validate_policy_review()
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 
