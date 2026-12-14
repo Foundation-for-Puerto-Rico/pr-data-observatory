@@ -88,6 +88,14 @@ report is headed "Source terms".
   only remembers which changes and failures were already announced: a changed page or a page that starts failing notifies once.
 - **The clock.** The report lists the checks of terms that have run out or run out within 60 days. The contract fails once a check is
   older than 12 months, so these are the ones to read first.
+
+### Credentials: the day each one runs out
+
+The same run reads the register of credentials (`dictionary_src/credentials.json`; `docs/governance.md`, rule 4.8). A key or token that runs
+out within 30 days, or has run out, is listed under "Credentials", once for each day it runs out. Renew it as its guide says, set the new value
+in the GitHub secret, and record the new day in the register. A credential that runs out stops only the refresh that uses it.
+
+The rebuilds that run on a person's computer, and what that computer needs, are in `docs/local-rebuilds.md`.
 - **Time.** The watch stops after 8 minutes and starts the next day with the pages it checked longest ago.
 
 What a person does when a terms page changed, or a check runs out:

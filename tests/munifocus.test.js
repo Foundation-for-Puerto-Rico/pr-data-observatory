@@ -150,3 +150,22 @@ test('the map page: focus is wired, loads its module on use, and old name links 
   assert.match(css, /\.focus-veil \{ fill: var\(--ws-map-bg\)/, 'the cover takes the map ground of the theme');
   assert.doesNotMatch(css.slice(css.indexOf('.focus-veil')), /backdrop-filter/);
 });
+
+test('an emptied table is told apart from a link that names no rows, and unknown indicators are named', () => {
+  const none = MF.readCompare('#m=72013,72113', { valid: IX.byId });
+  assert.strictEqual(none.given, false, 'no i= part: an older link, which the page opens with the overview'); assert.deepStrictEqual(none.rows, []);
+  const empty = MF.readCompare('#m=72013,72113&i=', { valid: IX.byId });
+  assert.strictEqual(empty.given, true, 'i= with nothing after it: the person removed every row'); assert.deepStrictEqual(empty.rows, []); assert.deepStrictEqual(empty.unknown, []);
+  assert.strictEqual(MF.writeCompare(empty), '#m=72013,72113&i=', 'and it is written back, so a reload and a copied link keep the empty table');
+  assert.strictEqual(MF.writeCompare(none), '#m=72013,72113', 'a state that was given no rows writes no i=');
+  assert.strictEqual(MF.writeCompare({ ...empty, map: null, same: true }), '#m=72013,72113&i=&ss=1', 'the other parts follow an empty i=');
+  assert.deepStrictEqual(MF.readCompare('#m=72013,72113&i=&ss=1', { valid: IX.byId }).same, true);
+  const has = (k) => ['population', 'poverty_pct'].includes(k);
+  const r = MF.readCompare('#m=72013&i=population,nope,poverty_pct,a%20b,population', { valid: IX.byId, has });
+  assert.deepStrictEqual(r.rows.map(x => x.key), ['population', 'poverty_pct'], 'the valid rows stay, in their order, each once');
+  assert.deepStrictEqual(r.unknown, ['nope', 'a b'], 'what was left out is named, so the page can say so');
+  assert.strictEqual(r.given, true);
+  const all = MF.readCompare('#m=72013&i=nope', { valid: IX.byId, has });
+  assert.ok(all.given && !all.rows.length && all.unknown.length === 1, 'a link whose only row is unknown is not an older link: the overview does not take its place unasked');
+  assert.deepStrictEqual(MF.readCompare('#m=72013&i=population~perkm2,population', { valid: IX.byId }).rows.map(x => [x.key, x.norm]), [['population', 'perkm2'], ['population', null]], 'a dataset and a rescaling make a row: population and people per km² are two');
+});
