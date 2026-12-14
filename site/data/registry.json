@@ -1,7 +1,7 @@
 {
- "built": "2026-12-13",
+ "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164655927,
+ "total_bytes": 164673110,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,17 +11,17 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 242,
-  "bytes": 164655927,
-  "records": 9058087,
-  "fields": 2994,
-  "values": 13563587,
+  "files": 243,
+  "bytes": 164673110,
+  "records": 9058321,
+  "fields": 2997,
+  "values": 13564289,
   "items": 1291,
   "vertices": 4530053,
-  "counted_files": 198,
+  "counted_files": 199,
   "documenting_items": 962,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-13"
+  "last_updated": "2026-12-14"
  },
  "history": [
   {
@@ -531,10 +531,19 @@
   {
    "date": "2026-12-13",
    "files": 242,
-   "bytes": 164655927,
+   "bytes": 164773401,
    "records": 9058087,
    "fields": 2994,
    "values": 13563587,
+   "items": 1291
+  },
+  {
+   "date": "2026-12-14",
+   "files": 243,
+   "bytes": 164673110,
+   "records": 9058321,
+   "fields": 2997,
+   "values": 13564289,
    "items": 1291
   }
  ],
@@ -1534,8 +1543,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35573,
-   "gzip_bytes": 10642,
+   "bytes": 35619,
+   "gzip_bytes": 10652,
    "loaded_by": [
     {
      "route": "map",
@@ -1569,8 +1578,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-13",
-   "versions": 444,
+   "last_updated": "2026-12-14",
+   "versions": 446,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2236,8 +2245,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 77312,
-   "gzip_bytes": 19879,
+   "bytes": 77362,
+   "gzip_bytes": 19886,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2253,8 +2262,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-13",
-   "versions": 3,
+   "last_updated": "2026-12-14",
+   "versions": 4,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2527,7 +2536,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 15227,
-   "gzip_bytes": 4914,
+   "gzip_bytes": 4915,
    "loaded_by": [
     {
      "route": "governance",
@@ -2552,8 +2561,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-13",
-   "versions": 5,
+   "last_updated": "2026-12-14",
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2653,8 +2662,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6376386,
-   "gzip_bytes": 1384204,
+   "bytes": 6376543,
+   "gzip_bytes": 1384241,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2664,7 +2673,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-13",
+   "built": "2026-12-14",
    "items": 1291,
    "kind": "documentation",
    "records": null,
@@ -2672,8 +2681,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-13",
-   "versions": 324,
+   "last_updated": "2026-12-14",
+   "versions": 326,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2701,8 +2710,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-13",
-   "versions": 8,
+   "last_updated": "2026-12-14",
+   "versions": 10,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2759,8 +2768,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 41,
+   "last_updated": "2026-12-14",
+   "versions": 43,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2817,8 +2826,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 15,
+   "last_updated": "2026-12-14",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2875,8 +2884,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 33,
+   "last_updated": "2026-12-14",
+   "versions": 35,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2933,8 +2942,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-13",
-   "versions": 21,
+   "last_updated": "2026-12-14",
+   "versions": 23,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2991,8 +3000,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 14,
+   "last_updated": "2026-12-14",
+   "versions": 16,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3049,8 +3058,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 20,
+   "last_updated": "2026-12-14",
+   "versions": 22,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3107,8 +3116,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 43,
+   "last_updated": "2026-12-14",
+   "versions": 45,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3165,8 +3174,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 15,
+   "last_updated": "2026-12-14",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3223,8 +3232,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-13",
-   "versions": 24,
+   "last_updated": "2026-12-14",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3281,8 +3290,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 147,
+   "last_updated": "2026-12-14",
+   "versions": 149,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3337,7 +3346,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-13",
+   "built": "2026-12-14",
    "items": 1291,
    "kind": "documentation",
    "records": null,
@@ -3345,8 +3354,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 243,
+   "last_updated": "2026-12-14",
+   "versions": 245,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3372,15 +3381,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-13",
+   "built": "2026-12-14",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-13",
-   "versions": 116,
+   "last_updated": "2026-12-14",
+   "versions": 118,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3391,7 +3400,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1440,
-   "gzip_bytes": 561,
+   "gzip_bytes": 563,
    "loaded_by": [
     {
      "route": "governance",
@@ -3406,15 +3415,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-13",
+   "built": "2026-12-14",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-13",
-   "versions": 175,
+   "last_updated": "2026-12-14",
+   "versions": 177,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3440,15 +3449,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-13",
+   "built": "2026-12-14",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-13",
-   "versions": 85,
+   "last_updated": "2026-12-14",
+   "versions": 87,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4938,8 +4947,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 117,
+   "last_updated": "2026-12-14",
+   "versions": 119,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4966,8 +4975,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 117,
+   "last_updated": "2026-12-14",
+   "versions": 119,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4994,8 +5003,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 113,
+   "last_updated": "2026-12-14",
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5191,8 +5200,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-13",
-   "versions": 113,
+   "last_updated": "2026-12-14",
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9302,6 +9311,40 @@
       "es": "GTFS municipales"
      }
     ]
+   }
+  },
+  {
+   "file": "tourism_change.json",
+   "title": "Tourism supply over time: tourism places by municipio and type in each Overture release",
+   "bytes": 16930,
+   "gzip_bytes": 5306,
+   "loaded_by": [
+    {
+     "route": "tourismsupply",
+     "when": "later"
+    }
+   ],
+   "title_es": "Oferta turística en el tiempo: lugares turísticos por municipio y tipo en cada versión de Overture",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "vintage",
+   "built": "2026-12-13",
+   "kind": "data",
+   "records": 234,
+   "fields": 3,
+   "values": 702,
+   "vertices": null,
+   "first_published": "2026-12-14",
+   "last_updated": "2026-12-14",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {

@@ -36,6 +36,8 @@ jobs:
         run: python3 places_privacy.py --check
       - name: License check (the Overture license texts and the notice are on the site and say what the data hold; docs/overture-licences.md)
         run: python3 places_refresh.py --check
+      - name: Tourism supply over time (each Overture release counted by the page's rules; the newest equals tourism_supply.json; decision 131 step 7)
+        run: python3 tourism_change.py --check
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
