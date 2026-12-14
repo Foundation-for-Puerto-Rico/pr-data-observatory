@@ -8644,6 +8644,39 @@
    "published": "2026-12",
    "review": [],
    "note": "One polygon per census tract with an outline (939): g (tract GEOID), m (municipio), hh (households) and, for the newest ACS 5-year window (2020-2024), hs (persons per household) and la (people living alone, % of households), each with its margin of error at 90% confidence (_m) and 1 in _u when the margin is above 30% of the estimate. Overcrowded homes are not in the file: the value is less reliable in every tract. The values are those of acs_tract.json; the outlines are those of geo/tracts.geojson (Census cartographic file, for drawing only). Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer hhsize). Built by tract_layers.py; docs/tract-layers.md."
+  },
+  {
+   "id": "electricity_bill",
+   "file": "electricity_bill.json",
+   "title": {
+    "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
+    "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
+   },
+   "geography": {
+    "level": "island",
+    "key": "none (Puerto Rico as a whole)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2015,
+    "last": 2026
+   },
+   "tier": "small",
+   "domains": [
+    "infrastructure.energy",
+    "economy"
+   ],
+   "sources": [
+    "nepr_factors",
+    "nepr_rate_review",
+    "eia_epa",
+    "eia_brent"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "note": "The data of the Knowledge Area page electricity-bill.html, which loads it (electricity_bill.py; docs/electricity-bill.md). factors: every period of the Energy Bureau's orders since May 2019 (case NEPR-MI-2020-0001) with its order date and the factors FCA, PPCA, FOS, CILTA, SUBA-HH, SUBA-NHH, EE, pension and provisional in dollars per kWh, and for each month the period in force (the later order where two overlap); base: the customer and energy charges of the GRS and GSS rates from the 2019 and FY2027 tariff books; reference: the Bureau's reference bills that the computation must match; eia: Puerto Rico's customers, sales (MWh), revenue (thousand dollars) and average price (cents per kWh) for homes, businesses and industry each year since 2015, with the United States' average price; brent: the monthly Brent price since 2015. The factors and base rates are kept by hand in energy_src/ (LUMA's site bars scripts)."
   }
  ]
 }

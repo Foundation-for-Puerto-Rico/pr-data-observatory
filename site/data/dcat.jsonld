@@ -2224,6 +2224,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#electricity_bill",
+     "@type": "dcat:Dataset",
+     "identifier": "electricity_bill",
+     "title": {
+      "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
+      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
+     },
+     "description": {
+      "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil. 217 records and 28 fields.",
+      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 28 campos."
+     },
+     "keyword": {
+      "en": [
+       "Energy",
+       "Economy"
+      ],
+      "es": [
+       "Energía",
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-nepr_factors",
+      "https://observatory.foundationpr.org/dictionary.html#src-nepr_rate_review",
+      "https://observatory.foundationpr.org/dictionary.html#src-eia_epa",
+      "https://observatory.foundationpr.org/dictionary.html#src-eia_brent"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/electricity_bill.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 19605,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#energy",
      "@type": "dcat:Dataset",
      "identifier": "energy",
@@ -10243,6 +10288,38 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-eia_brent",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "EIA — Europe Brent spot price FOB, monthly (RBRTE)"
+   },
+   "publisherName": "US Energy Information Administration (EIA)",
+   "page": "https://www.eia.gov/dnav/pet/hist/RBRTEm.htm",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US federal government data (public domain)"
+    },
+    "page": "https://www.eia.gov/about/copyrights_reuse.php"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-eia_epa",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "EIA — Electric Power Annual, tables 12.1 to 12.4 (Puerto Rico) and 2.4 (United States)"
+   },
+   "publisherName": "US Energy Information Administration (EIA)",
+   "page": "https://www.eia.gov/electricity/annual/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US federal government data (public domain)"
+    },
+    "page": "https://www.eia.gov/about/copyrights_reuse.php"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-eia_intl",
    "@type": "prov:Entity",
    "title": {
@@ -11293,6 +11370,44 @@
     "label": {
      "en": "The National Cancer Institute's and CDC's own tables of new cases and deaths by type of cancer, for Puerto Rico as a whole. The observatory's deaths by cause come from the Registro Demográfico's records; the years, the population estimates and the age groups differ, so the two are not the same figure."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-nepr_factors",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)"
+   },
+   "publisherName": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico), on filings by LUMA Energy",
+   "page": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2020-0001",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license stated (public orders of the Energy Bureau)"
+    },
+    "page": "https://energia.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The Energy Bureau sets every factor in its orders; LUMA tabulates them in its table of factors, which bars scripts. The build checks each period against the orders a script can read: every period from May 2023 on but January to March 2024 (a scanned order) is confirmed there. The factors of the other periods (May 2019 to May 2023, and January to March 2024) are compiled by FPR from LUMA's table, because the orders that set them cannot be read by a script; the page marks them \"Compiled by FPR\"."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-nepr_rate_review",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books"
+   },
+   "publisherName": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico); tariff books of the Puerto Rico Electric Power Authority and LUMA Energy",
+   "page": "https://energia.pr.gov/en/dockets/?docket=nepr-ap-2023-0003",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license stated (public orders and tariffs)"
+    },
+    "page": "https://energia.pr.gov/"
    }
   },
   {
