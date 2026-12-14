@@ -17,13 +17,14 @@ The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a 
 
 | File | What it holds |
 |---|---|
-| `learn_src/lessons.json` | **The registry:** the four parts, every lesson (built or planned) and what the figures read. |
+| `learn_src/lessons.json` | **The registry:** the four parts (each with its name and its goal, the line under the name on the lesson list), every lesson (built or planned) and what the figures read. |
 | `learn.py` | Checks the registry and writes `site/js/learn_items.js`. `--check` fails when that file is out of date. `build.py` and the tests run it. |
 | `site/js/learn_items.js` | `window.LEARN`: the parts, the **built** lessons and every figure a lesson quotes. Never edited by hand. |
 | `site/js/learn_links.js` | `window.LEARN_LINKS`: for each map tool, layer and glossary term, the lesson that teaches it. Written by `learn.py`; see "Links to a lesson". |
 | `learn_src/figures.js` | A Node helper that `learn.py` runs: the figures the map's own code must compute (the walk, the hexagons). |
 | `site/learn.html` | The page: the lessons' own text, in English, and one card drawing for each built lesson (`<symbol id="lg-<id>">`). |
-| `site/js/learn_page.js` | Draws the cards and, in each lesson, "In the observatory": the real figures and the two small demos. |
+| `site/js/learn_page.js` | Draws the lesson list (the path through the four parts), opens one lesson at a time and keeps the visitor's marks. It adds the two kinds of file below when a lesson is opened. |
+| `site/js/learn_figs.js` | In each lesson, "In the observatory": the real figures and the small demos, for the lessons that are not yet lessons the visitor does. Loaded when a lesson is opened. |
 | `site/css/learn.css` | The page's styles. |
 | `i18n_src/es/learn.json` | The Spanish of the page and of the script. The top bar's "Learn" is in `common.json`. |
 | `site/js/learn_kit.js` | **The kit** of the lessons the visitor does: six kinds of interaction. Loaded when such a lesson is opened. See "Lessons you do". |
@@ -132,7 +133,7 @@ The file is never part of a first load: the map asks for it the first time a hel
 3. **In the observatory:** the figures above, and a small demo where the idea needs movement (A5: count or rate; B3: the distance).
 4. **Try it on the map:** one or two buttons that open the live map.
 5. **Watch out:** the one mistake people make most.
-6. **Check yourself:** two questions answered on the page (`<details>`). Nothing is stored or sent.
+6. **Check yourself:** two questions answered on the page (`<details>`). No answer is stored or sent.
 7. **Go further:** one outside source, checked when the lesson is written.
 
 Rules (decision 106 (e) and (g)): a lesson states methods and facts, recommends no policy and judges no agency; no example draws or names a private home; no lesson uses a dataset whose Spanish is held for review (`i18n_src/held_for_review.json`). The page keeps its "In review" notice, the AI sentence and `noindex` until the project lead takes them off.
@@ -141,7 +142,7 @@ Rules (decision 106 (e) and (g)): a lesson states methods and facts, recommends 
 
 1. Write its section in `learn.html` (`<section class="block lesson" id="lesson-<id>">`), its card drawing (`<symbol id="lg-<id>">`) and its link in the `.toc` bar.
 2. In `learn_src/lessons.json`, set its `status` to `built` and check its tools, layers and glossary terms.
-3. If it quotes figures, compute them in `learn.py` from files the local build writes, add the files to `figures.inputs`, and draw them in `learn_page.js`.
+3. If it quotes figures, compute them in `learn.py` from files the local build writes, add the files to `figures.inputs`, and draw them in `learn_figs.js`.
 4. Add every new term to `dictionary_src/glossary.json` in English and Spanish with a source, and the Spanish of the lesson to `i18n_src/es/learn.json`.
 5. Run `python learn.py`, `python i18n.py`, `python dictionary.py`, then the tests.
 
@@ -178,11 +179,11 @@ A lesson can ask the visitor to act, not only to read. The plan is HANDOFF decis
 - **No answer is typed by hand.** `learn.py` computes a lesson's values and every right answer (`learn_src/figures.js` where the map's own code must do it) and writes them to `site/js/learn_do_<id>_data.js`. The lesson's script marks the right option by comparing with that file. Its sentences hold no number: each number is a placeholder. The build stops if two options of a question would be equal, or if a goal of the challenge could not be reached or is reached before the visitor does anything. `tests/test_learn.py` checks all of this.
 - **The map's own code.** A4 cuts its classes with `Core.classify`, as the Analysis tab does, draws its small map with `Core.minimap` and takes its colors from `Core.palettes`. The limit it shows for equal intervals is the one the real map's legend shows.
 - **For everyone.** Every control is a button, the browser's own slider or the browser's own menu, so each works with a keyboard and on a phone. The small map has a menu beside it. Nothing needs dragging and nothing has a time limit. A result is read to a screen reader through one live region. Right and wrong are said in words, never by color alone.
-- **Nothing is stored or sent.** A test fails if the kit or a lesson's script reads, stores or sends anything.
+- **A lesson stores nothing and sends nothing.** A test fails if the kit or a lesson's script reads, stores or sends anything. The one thing the page keeps is the visitor's own mark on a finished lesson: see "One lesson at a time, and the marks".
 - **It loads when the lesson is opened.** `learn_page.js` adds the kit and the lesson's files when the lesson comes within 600 px of the screen, or when a link opens it. Until then, and if a file does not load, the lesson shows its text, its map links and its two questions as `<details>`; the parts the script draws are `hidden`.
 - **It prints.** A question prints with its answer and the reason. The figure prints as it stands.
 - **Both languages.** The kit and each lesson have their own Spanish module (`es.learn.kit.js`, `es.learn.<id>.js`), loaded before the lesson draws. Spanish uses "usted".
-- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 7 KB, the small map of the municipios 17 KB, and A4 13 KB. A later lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
+- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 7 KB, the small map of the municipios 17 KB, A4 13 KB, and the figures of the other lessons 11 KB (`learn_figs.js`, since step 2). A later lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
 
 ### How to turn a lesson into one the visitor does
 
@@ -205,11 +206,54 @@ A lesson can ask the visitor to act, not only to read. The plan is HANDOFF decis
 - **A lesson that has not loaded still reads.** The parts the script draws stay hidden, and the two questions stay as `<details>`.
 - **In dark mode, a pressed switch was white on white.** This was so in the five lessons that already had a switch. `learn.css` now sets its text dark.
 
+## One lesson at a time, and the marks (decision 137, step 2)
+
+The Learn page opens on the lesson list. A lesson opens alone. The address says what is open, so every link the site already had still works.
+
+| Address | What is on the screen |
+|---|---|
+| `learn.html` (also `#lessons`, `#about`, `#part-<id>`) | **The list:** the four parts in order, each with its letter, name, goal and lessons. Below it, "About these lessons". |
+| `learn.html#lesson-<id>` | **That lesson alone.** Above it: "All lessons", where the lesson is in its part, and the lessons before and after. Below it: "Mark as done" and the next lesson. |
+| `learn.html#guide` | **The workshop guide alone.** |
+| `learn.html?view=all` | **The whole page,** as it was before this step: the list, every lesson and the guide. For reading or printing. |
+
+- **Nothing jumps.** The page's own HTML is the list (`data-view="home"` on `<main>`; a rule in `learn.css` hides the lessons). A link straight to a lesson shows it before any script runs (`:target`). `learn_page.js` then sets what is open (`hidden` on each section).
+- **Without scripts** the page shows every lesson (`<noscript>` in the page's head).
+- **The path.** The lessons run A1 to D2 in the order of the registry's parts. "Previous lesson" and "Next lesson" cross from one part to the next. The first lesson has no previous and the last has no next.
+- **Moving.** What opens starts at the top of the screen, and its heading takes the keyboard focus. Back on the list, the visitor is at the card of the lesson just left.
+- **The bar under the top bar.** A part's name opens the list at that part. In the whole page it goes to the part's first lesson, as before; that is also where it goes without scripts.
+- **Printing.** A lesson that is open prints alone, without its buttons, and starts right under the notice. The guide still prints alone from its own button. The whole page prints from `?view=all`. The site's top bar and menu stay off the paper: `css/ws.css` shows them on screens up to 900 px wide with `!important`, a printed page is that narrow, and so the print rule of `learn.css` names `body.research .topbar` to win. Before this step they printed on every page.
+- **A lesson's code loads when the lesson is opened.** The list needs none of it. `learn_page.js` adds `learn_figs.js` (the figures of "In the observatory") when a lesson opens, or with the whole page. A lesson the visitor does adds its kit and its own files, as before. If a file does not come, the lesson keeps its text, its map links and its questions.
+- **The language switch keeps the lesson.** The switch now reloads the page at the address it has when it is pressed (`site/js/i18n.js`), not the address the page opened at. This holds on every page of the site: the map keeps its current view when the language changes.
+
+### The marks
+
+- **Set by the visitor.** "Mark as done", at the end of a lesson, puts a check mark on its card. Pressed again, it takes the mark back. The page does not decide when a lesson is done: it counts no answers and keeps no score.
+- **Kept in this browser only.** One name in the browser's own store, `twin.learn`, holds the ids of the marked lessons, separated by commas (for example `shapes,rates`). No date, answer or score is kept. Nothing is sent. The site keeps the visitor's language, background and base map the same way.
+- **Read with care.** What is read back counts only when it is a lesson's id. A browser that keeps nothing (a private window that refuses) does not stop the page: a mark then lasts while the page is open.
+- **Cleared on request.** "Clear my progress", under the list, asks once and then removes the name from the store.
+- **On the list:** each part says how many of its lessons are marked, and one button opens the first lesson without a mark ("Start with…", then "Continue with…").
+- **This changes decision 106 (f),** which said the lessons store nothing. Decision 137 (b) approved it. The page's "About these lessons" says what is kept.
+
+No points, no count of days in a row, no ranks, accounts or tracking: decision 137 rules them out.
+
+### Decided in the work, for the project lead's OK
+
+- **A lesson is done when the visitor says so.** The other choice was to mark it when the questions are answered. That would mean keeping answers, and a lesson read without its questions would never count.
+- **Each part has a goal:** one line under its name, in the registry in both languages.
+- **The guide opens alone too.** It is a section of the same page, so it follows the same rule.
+- **"All lessons on one page" is a link under the list.** In the whole page the same place offers "One lesson at a time".
+- **The page asks before it clears the marks.** One press by mistake would otherwise lose them.
+- **The language switch on every page** now uses the address at the moment it is pressed. It was needed here, and it is the same code for the whole site.
+- **The figures moved to a file of their own.** With the list, the views and the marks, the page's first load reached 67.2 KB, over its 66 KB. The list draws no figure, so the figures' code now loads when a lesson opens. The first load is 57.8 KB (63.7 before this step). As steps 3 to 5 turn each lesson into one the visitor does, its figure leaves `learn_figs.js` for the lesson's own file.
+- **The other pages still print the top bar and the menu.** The cause is the same rule of `css/ws.css`. This step fixed the Learn page only.
+
 ## Checks
 
 - `tests/test_learn.py`: the registry is sound and written; only built lessons reach the site; the rules catch a broken registry; no figure reads a file an automated rebuild writes; the figures agree with the data files; every lesson has its parts; every page and every page generator has the Learn link and its icon.
 - `tests/learn.test.js`: `learn_page.js` run on a page of its named elements (the cards in both languages, the figures, both demos, the links); `mt=` is read once, dropped on write and opens only a tool the pane has.
 - For the lessons the visitor does: `tests/test_learn.py` checks that A4's values and answers are computed from the published files (equal intervals worked out a second time in the test itself), that no answer or number is typed, that the page has the lesson's parts, and that nothing is stored or sent. `tests/learn.test.js` runs the kit and the lesson as a visitor would press them: every kind of interaction, the right answer of each question, both goals of the challenge, a limit moved by hand, Spanish, and the loading when opened.
+- For one lesson at a time and the marks: `tests/learn.test.js` checks that the list asks for none of the figures' code and that a lesson does, once; it opens the page at each address, walks the path from the first lesson to the last, sets and takes back marks, clears them, reads back a store that holds something else, and runs the page in a browser that keeps nothing. `tests/test_learn.py` checks that the page script touches the browser's store in one place, under one name, and writes lesson ids only. `tests/i18n_core.test.js` checks the address the language switch goes to.
 - By hand on 2026-11-14 (headless and in the preview): the page in English and Spanish, the three "Try it" links on a fresh load, and the tool's summary against the lesson's figures.
 
 ## Decided in the work, for the project lead's OK

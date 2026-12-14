@@ -13,25 +13,38 @@ const LEARN = (() => { const js = read('js/learn_items.js'); return JSON.parse(j
 
 const GAUGES = { features: [[-66.0, 18.0], [-66.1, 18.0], [-66.5, 18.2]].map(c => ({ geometry: { type: 'Point', coordinates: c } })) };   // three gauges: 10.6 km, 10.6 km and far away
 
-// learn_page.js run on a page that is only its named elements: what it writes into each is what a visitor reads
-function page(lang) {
+// learn_page.js run on a page that is only its named elements: what it writes into each is what a visitor reads. The figures of the lessons
+// (learn_figs.js) are drawn when a lesson is open: whole() is the page with every lesson open (learn.html?view=all).
+// opts: hash and search are the address it opens at; kept is what the browser already holds under twin.learn; store: false is a browser that keeps nothing
+function page(lang, opts = {}) {
   const els = {};
-  const el = (id) => (els[id] = els[id] || { id, innerHTML: '', textContent: '', href: '' });
+  const el = (id) => (els[id] = els[id] || { id, innerHTML: '', textContent: '', href: '', hidden: false, dataset: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } });
+  const held = new Map(opts.kept == null ? [] : [['twin.learn', opts.kept]]), wrote = [];   // wrote: every write to the browser's store, in order
+  const store = { getItem: (k) => (held.has(k) ? held.get(k) : null), setItem: (k, v) => { wrote.push([k, v]); held.set(k, String(v)); }, removeItem: (k) => { wrote.push([k]); held.delete(k); } };
+  const win = { LEARN, I18N: { lang }, addEventListener: (type, fn) => { (heard[type] = heard[type] || []).push(fn); } };   // heard: what the page listens for on the window
+  Object.defineProperty(win, 'localStorage', { get() { if (opts.store === false) throw new Error('no storage here'); return store; } });
   const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && k in v ? v[k] : m));
-  const handlers = {}, asked = [];   // asked: the scripts the page adds by itself, in order
+  const handlers = {}, heard = {}, asked = [];   // asked: the scripts the page adds by itself, in order
   const ctx = {
-    window: { LEARN, I18N: { lang }, addEventListener: () => {} }, I18N: { lang }, location: { hash: '' }, console,
-    document: { getElementById: el, querySelector: () => null, addEventListener: (type, fn) => { handlers[type] = fn; }, createElement: () => ({}), head: { appendChild: (s) => { asked.push(s); if (s.onload) s.onload(); } } },
+    window: win, I18N: { lang }, location: { hash: opts.hash || '', search: opts.search || '' }, console, URLSearchParams,
+    document: { getElementById: el, querySelector: () => null, addEventListener: (type, fn) => { (handlers[type] = handlers[type] || []).push(fn); }, createElement: () => ({}),
+      // a script the page adds: the figures' file is run, as a browser would; the files of a lesson the visitor does are only recorded (they have their own tests)
+      head: { appendChild: (s) => { asked.push(s); if (/^js\/learn_figs\.js\?v=\d+$/.test(s.src)) vm.runInContext(read('js/learn_figs.js'), ctx); if (s.onload) s.onload(); } } },
     T: (k, v) => fill(k, v), Th: (k, v) => fill(k, v), Tn: (n, one, other) => fill(n === 1 ? one : other, { n }),
     fetchJson: () => Promise.resolve(GAUGES),
     fmt, esc: (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
   };
   ctx.window.Core = undefined;
-  vm.runInNewContext(read('js/learn_page.js'), ctx);
-  const press = (data) => handlers.click({ target: { closest: () => ({ dataset: data }) } });
-  return { els, press, fmt, asked };
+  vm.createContext(ctx);
+  vm.runInContext(read('js/learn_page.js'), ctx);
+  const press = (data) => { for (const fn of handlers.click) fn({ target: { closest: () => ({ dataset: data }) } }); };   // the page and the figures each listen
+  const go = (hash) => { ctx.location.hash = hash; for (const fn of heard.hashchange) fn(); };   // a link of the page, or the browser's back button
+  const open = () => LEARN.lessons.map(l => l.id).filter(id => !el('lesson-' + id).hidden);   // the lessons on the screen
+  return { els, press, fmt, asked, go, open, held, wrote };
 }
+
+const whole = (lang) => page(lang, { search: '?view=all' });
 
 test('the page draws a card for each built lesson, in its language, and says how many more are planned', () => {
   for (const lang of ['en', 'es']) {
@@ -43,20 +56,31 @@ test('the page draws a card for each built lesson, in its language, and says how
       assert.ok(cards.includes(`<b>${l.title[lang]}</b>`), `${l.id}: its title in ${lang}`);
       for (const t of l.tools) assert.ok(cards.includes(t[lang]), `${l.id}: the tool's name in ${lang}`);
     }
+    // the path: the four parts in order, each with its letter, name and goal, and its lessons in the order of their codes
+    const stages = cards.split('<div class="ln-stage">').slice(1);
+    assert.deepStrictEqual(stages.map(s => /<h3 id="part-(\w+)">/.exec(s)[1]), LEARN.parts.map(p => p.id));
+    LEARN.parts.forEach((p, i) => {
+      assert.ok(stages[i].includes(`<span class="ln-letter">${p.letter}</span>${p.name[lang]}</h3><p>${p.goal[lang]}</p><ol class="ln-cards">`), `${p.id}: its name and goal in ${lang}`);
+      const codes = [...stages[i].matchAll(/<span class="ln-code">([A-Z])(\d+)/g)];
+      assert.ok(codes.length && codes.every(c => c[1] === p.letter), `${p.id}: only its own lessons`);
+      assert.deepStrictEqual(codes.map(c => +c[2]), codes.map((c, k) => k + 1), `${p.id}: in order`);
+    });
+    assert.ok(!cards.includes('ln-done') && !cards.includes('ln-count'), 'no mark before the visitor sets one');
+    assert.strictEqual(els.lnStart.innerHTML, `<a class="btn primary" href="#lesson-shapes">Start with A1: ${LEARN.lessons.find(l => l.id === 'shapes').title[lang]}</a>`);
     if (LEARN.planned) assert.match(els.lnMore.textContent, new RegExp(`^${LEARN.planned} more lessons are planned\\.$`));
     else assert.strictEqual(els.lnMore.textContent, '', 'every lesson is built: no "planned" line');
   }
 });
 
 test('Layers and shapes quotes the layers\' own counts', () => {
-  const { els, fmt } = page('en');
+  const { els, fmt } = whole('en');
   const s = LEARN.figures.shapes, h = els.lnShapesFig.innerHTML;
   for (const n of [s.points, s.lines, s.barrios, s.municipios, s.cells_across, s.cells_down]) assert.ok(h.includes(fmt(n)), String(n));
   assert.match(els.lnShapesTry.href, /^index\.html#c=[\d.]+,-[\d.]+,14&l=places,watersheds,barrios,surfheat$/);
 });
 
 test('Counts and rates: the two orders, with the two municipios the text follows kept in view', () => {
-  const { els, press, fmt } = page('en');
+  const { els, press, fmt } = whole('en');
   const r = LEARN.figures.rates;
   let h = els.lnRatesFig.innerHTML;
   assert.ok(h.includes('aria-pressed="true">A count<'), 'opens on the count');
@@ -73,7 +97,7 @@ test('Counts and rates: the two orders, with the two municipios the text follows
 });
 
 test('What is near: a distance shows its own figures, every distance is in the table, and the links open the tool at the plaza', () => {
-  const { els, press, fmt } = page('en');
+  const { els, press, fmt } = whole('en');
   const n = LEARN.figures.near;
   let h = els.lnNearFig.innerHTML;
   const def = n.rings.findIndex(r => r.m === 800);
@@ -89,7 +113,7 @@ test('What is near: a distance shows its own figures, every distance is in the t
 });
 
 test('step 5: the tools\' own limits, the parts of a GEOID, and every lesson has a card', () => {
-  const { els, fmt } = page('en');
+  const { els, fmt } = whole('en');
   const F = LEARN.figures;
   let h = els.lnOwndataFig.innerHTML;
   assert.ok(h.includes(`up to ${fmt(F.owndata.max_points)} points`) && h.includes(`"fewer than ${fmt(F.owndata.min_shown)}"`));
@@ -100,7 +124,7 @@ test('step 5: the tools\' own limits, the parts of a GEOID, and every lesson has
 });
 
 test('step 4: two sizes of area, a correlation at each, and what is counted and not drawn', () => {
-  const { els, fmt } = page('en');
+  const { els, fmt } = whole('en');
   const F = LEARN.figures;
   let h = els.lnAreasizeFig.innerHTML;
   assert.ok(h.includes(`<b>${F.areasize.spread.municipality}</b>`) && h.includes(`${fmt(F.areasize.barrio.above)} barrios are above`));
@@ -113,7 +137,7 @@ test('step 4: two sizes of area, a correlation at each, and what is counted and 
 });
 
 test('step 3: a barrio\'s row, the points in no barrio, the classes by method and the margins by size', () => {
-  const { els, press, fmt } = page('en');
+  const { els, press, fmt } = whole('en');
   const F = LEARN.figures;
   let h = els.lnAttributesFig.innerHTML;
   assert.ok(h.includes(`<b>${F.attributes.barrio}</b>`) && h.includes(F.attributes.geoid) && h.includes(`${fmt(F.attributes.residents[0])} ± ${fmt(F.attributes.residents[1])}`));
@@ -127,7 +151,7 @@ test('step 3: a barrio\'s row, the points in no barrio, the classes by method an
 });
 
 test('step 2: the count by barrio, the overlay, the walk beside its ring, the gauges and the hexagons', async () => {
-  const { els, press, fmt } = page('en');
+  const { els, press, fmt } = whole('en');
   const F = LEARN.figures;
   let h = els.lnCountFig.innerHTML;
   assert.ok(h.includes(`<b>${fmt(F.count.mean, 1)}</b>`) && h.includes(`<b>${fmt(F.count.median)}</b>`) && h.includes(F.count.max_barrio));
@@ -439,4 +463,184 @@ test('a lesson the visitor does loads when it is opened: its scripts are not in 
   const lessons = LEARN.lessons.filter(l => l.do).map(l => l.id);
   assert.deepStrictEqual(lessons, ['classes']);
   assert.ok(html.includes('<section class="block lesson" id="lesson-classes" data-lesson="classes" data-do="classes">'));
+});
+
+// ---- one lesson at a time, and the marks the visitor sets (decision 137, step 2) ----
+const PATH = LEARN.parts.flatMap(p => LEARN.lessons.filter(l => l.part === p.id).sort((a, b) => +a.code.slice(1) - +b.code.slice(1)));   // the lessons in the order of the path
+const LIST = ['lnHero', 'lessons', 'about'];
+
+test('one lesson at a time: the address says what is open, and the whole page stays one link away', () => {
+  const home = page('en');
+  assert.strictEqual(home.els.lnMain.dataset.view, 'home');
+  assert.deepStrictEqual(home.open(), [], 'the page opens on the lesson list');
+  assert.ok(LIST.every(id => !home.els[id].hidden) && home.els.guide.hidden && home.els.lnBar.hidden && home.els.lnEnd.hidden);
+  assert.strictEqual(home.els.lnAll.innerHTML, '<a href="learn.html?view=all">All lessons on one page</a>, for reading or printing.');
+  for (const p of LEARN.parts) assert.strictEqual(home.els['lnToc-' + p.id].href, '#part-' + p.id, 'the bar opens the list at that part');
+  assert.strictEqual(home.els.lnBar.attrs['aria-label'], 'Lesson navigation');
+
+  // a card opens its lesson alone, with where it is in its part and the lessons before and after
+  home.go('#lesson-rates');
+  assert.strictEqual(home.els.lnMain.dataset.view, 'lesson');
+  assert.deepStrictEqual(home.open(), ['rates']);
+  assert.ok(LIST.every(id => home.els[id].hidden) && home.els.guide.hidden && !home.els.lnBar.hidden && !home.els.lnEnd.hidden);
+  const bar = home.els.lnBar.innerHTML, end = home.els.lnEnd.innerHTML;
+  assert.ok(bar.includes('href="#lessons"') && bar.includes('<span class="ln-where">Read a map: lesson 5 of 7</span>'), bar);
+  assert.ok(bar.includes('<a class="btn" rel="prev" href="#lesson-classes" title="A4 · Colors and classes">Previous lesson</a>'), bar);
+  assert.ok(bar.includes('<a class="btn" rel="next" href="#lesson-sure" title="A6 · How old, how sure">Next lesson</a>'), bar);
+  assert.ok(end.includes('<a class="btn" rel="next" href="#lesson-sure">Next: A6 · How old, how sure<span aria-hidden="true"> →</span></a>'), end);
+  assert.ok(end.includes('aria-pressed="false">Mark as done</button>') && end.includes('The marks are kept only in this browser. Nothing is sent.'), end);
+
+  // the path crosses from one part to the next, and stops at its two ends
+  const step = (id) => { home.go('#lesson-' + id); return [/rel="prev" href="#lesson-(\w+)"/, /rel="next" href="#lesson-(\w+)"/].map(re => (re.exec(home.els.lnBar.innerHTML) || [])[1]); };
+  PATH.forEach((l, i) => assert.deepStrictEqual(step(l.id), [(PATH[i - 1] || {}).id, (PATH[i + 1] || {}).id], l.id));
+  assert.deepStrictEqual([PATH[0].id, PATH[PATH.length - 1].id], ['shapes', 'qgis']);
+  assert.ok(!home.els.lnEnd.innerHTML.includes('rel="next"'), 'the last lesson offers the list, not a next lesson');
+  home.go('#lesson-count');
+  assert.ok(home.els.lnBar.innerHTML.includes('Ask a question: lesson 1 of 6') && home.els.lnBar.innerHTML.includes('rel="prev" href="#lesson-stack"'));
+
+  // the guide alone, a part of the list, and an address that is neither (the skip link) changes nothing
+  home.go('#guide');
+  assert.strictEqual(home.els.lnMain.dataset.view, 'guide');
+  assert.ok(!home.els.guide.hidden && home.open().length === 0 && LIST.every(id => home.els[id].hidden) && !home.els.lnBar.hidden && home.els.lnEnd.hidden);
+  assert.ok(home.els.lnBar.innerHTML.includes('href="#lessons"') && !home.els.lnBar.innerHTML.includes('rel='));
+  home.go('#lnMain');
+  assert.strictEqual(home.els.lnMain.dataset.view, 'guide');
+  home.go('#part-judge');
+  assert.strictEqual(home.els.lnMain.dataset.view, 'home');
+  assert.ok(LIST.every(id => !home.els[id].hidden) && home.els.guide.hidden && home.els.lnBar.hidden);
+  home.go('#lesson-near'); home.go('#about');
+  assert.strictEqual(home.els.lnMain.dataset.view, 'home');
+  home.go('#lesson-near'); home.go('');   // the browser's back button, to the address with no part
+  assert.deepStrictEqual([home.els.lnMain.dataset.view, home.open().length], ['home', 0]);
+
+  // a link from the map, a layer's help or a term's pop-up opens that lesson alone
+  for (const l of LEARN.lessons) {
+    const p = page('es', { hash: '#lesson-' + l.id });
+    assert.deepStrictEqual([p.els.lnMain.dataset.view, p.open()], ['lesson', [l.id]], l.id);
+    const part = LEARN.parts.find(x => x.id === l.part);
+    assert.ok(p.els.lnBar.innerHTML.includes(part.name.es + ': lesson '), 'the part by its Spanish name');
+  }
+  assert.strictEqual(page('en', { hash: '#guide' }).els.lnMain.dataset.view, 'guide');
+
+  // the whole page, as before this step: every lesson, the guide and the list, whatever the address; its links move within the page
+  for (const hash of ['', '#lesson-near', '#guide', '#about']) {
+    const all = page('en', { search: '?lang=en&view=all', hash });
+    assert.strictEqual(all.els.lnMain.dataset.view, 'all');
+    assert.strictEqual(all.open().length, LEARN.lessons.length);
+    assert.ok(LIST.every(id => !all.els[id].hidden) && !all.els.guide.hidden && all.els.lnBar.hidden && all.els.lnEnd.hidden);
+    assert.strictEqual(all.els.lnAll.innerHTML, '<a href="learn.html?lang=en">One lesson at a time</a>');
+    assert.ok(LEARN.parts.every(p => all.els['lnToc-' + p.id] === undefined), 'the bar keeps its links to each part\'s first lesson');
+    all.go('#lesson-qgis');
+    assert.strictEqual(all.open().length, LEARN.lessons.length);
+  }
+  assert.strictEqual(page('es', { search: '?lang=es' }).els.lnAll.innerHTML, '<a href="learn.html?lang=es&view=all">All lessons on one page</a>, for reading or printing.', 'the language goes along');
+  assert.strictEqual(page('en', { search: '?view=allofit' }).els.lnMain.dataset.view, 'home', 'only view=all is the whole page');
+});
+
+test('a mark on a finished lesson: set by the visitor, kept in this browser only, and cleared on request', () => {
+  const p = page('en', { hash: '#lesson-rates' });
+  assert.deepStrictEqual([p.held.size, p.wrote.length], [0, 0], 'opening the page and a lesson writes nothing');
+  p.press({ ln: 'mark' });
+  assert.deepStrictEqual(p.wrote, [['twin.learn', 'rates']], 'one name; the lesson\'s id and nothing else');
+  assert.ok(p.els.lnEnd.innerHTML.includes('aria-pressed="true"><span aria-hidden="true">✓ </span>Marked as done</button>'));
+  assert.ok(p.els.lnEnd.innerHTML.includes('<a class="btn primary" rel="next"'), 'once marked, the next lesson is the main button');
+  const cards = p.els.lnCards.innerHTML;
+  assert.strictEqual(count(cards, /class="ln-done"/g), 1);
+  assert.match(cards, /<span class="ln-code">A5<span class="ln-done"><span aria-hidden="true">✓ <\/span>Marked as done<\/span><\/span><b>Counts and rates<\/b>/);
+  assert.ok(cards.includes('Read a map<span class="ln-count">1 of 7 done</span></h3>') && count(cards, /class="ln-count"/g) === 1, 'the part says how many');
+  assert.ok(p.els.lnStart.innerHTML.includes('href="#lesson-shapes">Continue with A1: Layers and shapes</a>'), 'the path goes on at the first lesson without a mark');
+  assert.ok(p.els.lnProgress.innerHTML.startsWith('<p>1 of 18 lessons marked as done. The marks are kept only in this browser. Nothing is sent. <button type="button" class="btn" data-ln="clear">Clear my progress</button>'));
+
+  // more marks are kept in the order of the path, whatever the order they were set in
+  p.go('#lesson-qgis'); p.press({ ln: 'mark' });
+  p.go('#lesson-shapes'); p.press({ ln: 'mark' });
+  assert.strictEqual(p.held.get('twin.learn'), 'shapes,rates,qgis');
+  assert.ok(p.els.lnStart.innerHTML.includes('Continue with A2: What a shape knows'));
+  // pressed again, a mark is taken back
+  p.press({ ln: 'mark' });
+  assert.strictEqual(p.held.get('twin.learn'), 'rates,qgis');
+  assert.ok(p.els.lnEnd.innerHTML.includes('aria-pressed="false">Mark as done</button>'));
+
+  // the page asks before it clears, and "No" keeps the marks
+  p.go('#lessons'); p.press({ ln: 'clear' });
+  assert.ok(p.els.lnProgress.innerHTML.startsWith('<p>Clear the 2 marks? <button type="button" class="btn" data-ln="yes">Yes, clear them</button> <button type="button" class="btn" data-ln="no">No, keep them</button>'));
+  p.press({ ln: 'no' });
+  assert.strictEqual(p.held.get('twin.learn'), 'rates,qgis');
+  p.press({ ln: 'clear' }); p.press({ ln: 'yes' });
+  assert.ok(!p.held.has('twin.learn'), 'cleared: the name is removed, not left empty');
+  assert.deepStrictEqual(p.wrote[p.wrote.length - 1], ['twin.learn']);
+  assert.ok(!p.els.lnCards.innerHTML.includes('ln-done') && !p.els.lnProgress.innerHTML.includes('data-ln'));
+  assert.ok(p.els.lnStart.innerHTML.includes('Start with A1: Layers and shapes'));
+  assert.ok(p.wrote.every(w => w[0] === 'twin.learn'), 'the page writes under one name only');
+
+  // the marks are there on the next visit; anything else under the name is dropped; with every lesson marked there is nothing to continue with
+  const back = page('es', { kept: 'classes,nosuch,<script>,shapes' });
+  assert.strictEqual(count(back.els.lnCards.innerHTML, /class="ln-done"/g), 2);
+  assert.ok(back.els.lnStart.innerHTML.includes('href="#lesson-attributes">Continue with A2: '));
+  assert.ok(back.els.lnProgress.innerHTML.startsWith('<p>2 of 18 lessons marked as done.'), 'only lessons count');
+  assert.strictEqual(back.wrote.length, 0, 'reading the marks writes nothing');
+  back.go('#lesson-attributes'); back.press({ ln: 'mark' });
+  assert.strictEqual(back.held.get('twin.learn'), 'shapes,attributes,classes', 'what was not a lesson is gone at the next write');
+  const every = page('en', { kept: PATH.map(l => l.id).join(',') });
+  assert.strictEqual(every.els.lnStart.innerHTML, '');
+  assert.strictEqual(count(every.els.lnCards.innerHTML, /class="ln-done"/g), LEARN.lessons.length);
+  assert.ok(every.els.lnProgress.innerHTML.includes('18 of 18 lessons marked as done.'));
+
+  // a browser that keeps nothing: the page works, and a mark lasts while the page is open
+  const none = page('en', { store: false, hash: '#lesson-near' });
+  assert.deepStrictEqual(none.open(), ['near']);
+  none.press({ ln: 'mark' });
+  assert.ok(none.els.lnEnd.innerHTML.includes('Marked as done') && count(none.els.lnCards.innerHTML, /class="ln-done"/g) === 1);
+  assert.strictEqual(none.wrote.length, 0);
+
+  // the switches of the lessons still work beside the marks
+  const r = page('en', { hash: '#lesson-rates' });
+  const before = r.els.lnRatesFig ? r.els.lnRatesFig.innerHTML : null;
+  r.press({ rates: 'count' });
+  assert.strictEqual(r.wrote.length, 0, 'a lesson\'s own switch stores nothing');
+  assert.ok(before === null || typeof r.els.lnRatesFig.innerHTML === 'string');
+});
+
+test('the figures of the lessons load when a lesson is opened: the list asks for none of their code', () => {
+  const figs = (p) => p.asked.map(s => s.src).filter(s => s.startsWith('js/learn_figs.js'));
+  const home = page('en');
+  assert.deepStrictEqual(figs(home), [], 'the list needs no figure');
+  assert.strictEqual(home.els.lnRatesFig, undefined);
+  home.go('#guide'); home.go('#part-ask'); home.go('#lesson-classes');
+  assert.deepStrictEqual(figs(home), [], 'neither does the guide, nor a lesson that draws itself (one the visitor does)');
+  home.go('#lesson-rates');
+  assert.strictEqual(figs(home).length, 1);
+  assert.match(figs(home)[0], /^js\/learn_figs\.js\?v=\d+$/);
+  assert.ok(home.els.lnRatesFig.innerHTML.includes('data-rates="count"') && home.els.lnShapesFig.innerHTML.length > 0, 'the open lesson has its figure, and the others are ready');
+  home.go('#lesson-near'); home.go('#lessons'); home.go('#lesson-shapes');
+  assert.strictEqual(figs(home).length, 1, 'asked once');
+  home.press({ rates: 'rate' });
+  assert.ok(home.els.lnRatesFig.innerHTML.includes('data-rates="rate" aria-pressed="true"'), 'a lesson\'s switch works after its code came');
+  assert.strictEqual(figs(page('es', { hash: '#lesson-qgis' })).length, 1, 'a link straight to a lesson');
+  assert.strictEqual(figs(whole('en')).length, 1, 'the whole page');
+  const html = read('learn.html'), js = read('js/learn_page.js'), f = read('js/learn_figs.js');
+  assert.ok(!html.includes('learn_figs.js'), 'not part of the page\'s first load');
+  assert.ok(fs.existsSync(path.join(SITE, 'js', 'learn_figs.js')));
+  // each file does its own part: the page script draws no figure, and the figures' file keeps nothing
+  assert.ok(!/function draw(?!Cards|Open)\w+/.test(js) && !js.includes('L.figures'), 'no figure in the page script');
+  assert.strictEqual((f.match(/function draw\w+\(/g) || []).length, 17, 'one figure for each lesson that does not draw itself');
+  for (const word of ['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'sendBeacon', 'XMLHttpRequest', ' fetch(']) assert.ok(!f.includes(word), word);
+});
+
+test('every text of the path and the marks has its Spanish, in usted', () => {
+  const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', 'learn.json'), 'utf8'));
+  const js = read('js/learn_page.js');   // the page script holds the list, the views and the marks, and no lesson's figure
+  const keys = [...js.matchAll(/\bT[hn]?\((?:done\.size, )?'((?:[^'\\]|\\.)+)'(?:, '((?:[^'\\]|\\.)+)')?/g)].flatMap(m => (m[0].startsWith('Tn(') ? [m[1]] : [m[1]]));
+  assert.ok(keys.length >= 18, `the texts of the path and the marks: ${keys.length}`);
+  for (const k of keys) {
+    const v = es[k];
+    assert.ok(v !== undefined, `no Spanish for: ${k}`);
+    for (const s of [].concat(v)) {
+      assert.ok(!/\b(tú|tu|tus|ti|contigo|marca tu|sigue|comienza|borra)\b/.test(s), `usted, not tú: ${s}`);
+      assert.deepStrictEqual((s.match(/\{\w+\}/g) || []).filter(x => !k.includes(x)), [], `a value the English does not give: ${s}`);
+      assert.ok(!/"/.test(s.replace(/<a href="\{u\}">/g, '')), `«…», not straight quotes: ${s}`);
+    }
+  }
+  assert.deepStrictEqual(es['Clear the {n} mark?'], ['¿Borrar la marca?', '¿Borrar las {n} marcas?']);
+  for (const p of LEARN.parts) assert.ok(p.goal.es && p.goal.es !== p.goal.en && !/\d/.test(p.goal.es + p.goal.en), `${p.id}: its goal in Spanish, with no digit`);
 });
