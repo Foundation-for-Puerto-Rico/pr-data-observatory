@@ -65,8 +65,9 @@ const ProfRegion = (() => {
   }
 
   /** One row: the region, the rest of Puerto Rico and Puerto Rico in the dataset's latest year, and the region's trend. */
-  function rowOf(X, v, M, rest, popOf, wIn, wOut) {
-    const raw = X.values(v.key, {}); if (!raw) return null;
+  function rowOf(X, v, M, rest, popOf, wIn, wOut, year) {
+    const raw = X.values(v.key, year == null ? {} : { year }); if (!raw) return null;
+    if (year != null && raw.year !== year) return { off: true, v };   // the page's year (profile.js, ?y=): a dataset with no figure for it is counted in the note, never shown with another year's value
     const y = raw.year, L0 = { key: v.key, norm: 'value' }, r = agg(X, v, M, y, popOf(y), wIn); if (!r) return null;
     const o = rest.length ? agg(X, v, rest, y, popOf(y), wOut) : null, prv = raw.values[X.geo.pr];
     const trend = v.static ? null : v.ys.slice(-15).map(yy => { const a = agg(X, v, M, yy, popOf(yy), wIn); return a ? [yy, a.value] : null; }).filter(Boolean);
@@ -96,9 +97,9 @@ const ProfRegion = (() => {
     $('#pMapFig').innerHTML = Core.minimap.svg(P.paths, fills, { label: T('Map of Puerto Rico with the municipios of {name} marked', { name }), strong: inM, titles: X.geo.names.slice(0, prIdx) })
       + `<div class="mm-legend">${dist ? `<span><i style="background:#205D7B"></i>${esc(T('Whole municipio in the district'))}</span>${M.some(i => wIn(i) < 1) ? `<span><i style="background:#8CC3DD"></i>${esc(T('Part of the municipio in the district'))}</span>` : ''}` : `<span><i style="background:#205D7B"></i>${esc(name)}</span>`}<span><i style="background:#E6E6E6"></i>${esc(T('Rest of Puerto Rico'))}</span></div>`;
     const share = (i) => (dist && wIn(i) < 1 ? ` <small>${esc(T('{share}% of its residents', { share: fmt(100 * wIn(i), 1) }))}</small>` : '');
-    $('#pPeers').innerHTML = `<h2>${esc(T('Its municipios'))}</h2><ol>${M.slice().sort((a, b) => X.geo.names[a].localeCompare(X.geo.names[b], 'es')).map(i => `<li><a href="profile.html?area=${X.geo.ids[i]}">${esc(X.geo.names[i])}</a>${share(i)}</li>`).join('')}</ol>`;
-    const rows = X.list().map(v => rowOf(X, v, M, rest, popOf, wIn, wOut)).filter(Boolean);
-    P.rows = rows;
+    $('#pPeers').innerHTML = `<h2>${esc(T('Its municipios'))}</h2><ol>${M.slice().sort((a, b) => X.geo.names[a].localeCompare(X.geo.names[b], 'es')).map(i => `<li><a href="profile.html?area=${X.geo.ids[i]}${ctx.year == null ? '' : '&y=' + ctx.year}">${esc(X.geo.names[i])}</a>${share(i)}</li>`).join('')}</ol>`;
+    const made = X.list().map(v => rowOf(X, v, M, rest, popOf, wIn, wOut, ctx.year)).filter(Boolean), rows = made.filter(r => !r.off);
+    P.rows = rows; P.off = made.length - rows.length; if (ctx.yearMenu) ctx.yearMenu();
     const byDom = new Map(); rows.forEach(r => { r.dom = P.parent.get(P.domainOf.get(X.dictId(r.v.key))) || 'other'; if (!byDom.has(r.dom)) byDom.set(r.dom, []); byDom.get(r.dom).push(r); });
     const all = [...P.domains.map(d => d.id).filter(id => byDom.has(id)), ...[...byDom.keys()].filter(k => !P.domains.some(d => d.id === k))], order = P.complete ? all : all.slice(0, 1);
     const val = (x, L) => x ? `${esc(X.fmt(L, x.value))}${x.moe != null ? ` <small class="moe">± ${esc(X.fmt(L, x.moe))}</small>` : ''}` : '—';
@@ -111,8 +112,8 @@ const ProfRegion = (() => {
         ${[...groups].map(([g, gr]) => `<tbody><tr class="pf-g"><th colspan="5" scope="colgroup">${esc(T(g))}</th></tr>${gr.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
     }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
     $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
-    const left = X.list().length - rows.length;
-    $('#pNote').textContent = [P.notice || '', dist ? T('Each value of the district is built from its municipios. A whole municipio counts in full. A municipio split between districts counts by the share of its 2020 Census residents who live in the district: Σ* a count or total and ⊕* a pooled share with a split municipio are estimates, with no margin of error, because the people and things counted are not spread like the residents. Σ, ⊕ and ≈ mean what they mean for a region. The rest of Puerto Rico takes the other part of each split municipio.') : T('Each value of the region is built from its municipios: Σ a count or total, added up (exact, with its margin of error); ⊕ a share whose parts are published, pooled (exact); ≈ any other rate, median or level, the average of its municipios weighted by residents, or by land area for a share of land (an estimate: the average of municipio medians is not the region\'s median). The rest of Puerto Rico is built the same way from the other municipios.'),
+    const left = X.list().length - made.length;
+    $('#pNote').textContent = [P.notice || '', ctx.yearNote ? ctx.yearNote() : '', dist ? T('Each value of the district is built from its municipios. A whole municipio counts in full. A municipio split between districts counts by the share of its 2020 Census residents who live in the district: Σ* a count or total and ⊕* a pooled share with a split municipio are estimates, with no margin of error, because the people and things counted are not spread like the residents. Σ, ⊕ and ≈ mean what they mean for a region. The rest of Puerto Rico takes the other part of each split municipio.') : T('Each value of the region is built from its municipios: Σ a count or total, added up (exact, with its margin of error); ⊕ a share whose parts are published, pooled (exact); ≈ any other rate, median or level, the average of its municipios weighted by residents, or by land area for a share of land (an estimate: the average of municipio medians is not the region\'s median). The rest of Puerto Rico is built the same way from the other municipios.'),
       P.complete && left ? Tn(left, '{n} dataset has no value for one or more of these municipios and is left out.', '{n} datasets have no value for one or more of these municipios and are left out.') : ''].filter(Boolean).join(' ');
   }
 
@@ -121,7 +122,7 @@ const ProfRegion = (() => {
     const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), name, T('Margin of error'), T('Method'), T('Rest of Puerto Rico'), T('Puerto Rico')];
     const how = HOW();
     const rows = P.rows.map(r => [dname(r.dom), T(r.v.group), T(r.v.label), r.chip, r.r.value, r.r.moe, how[r.r.how], r.o ? r.o.value : null, r.prv]);
-    saveFile({ name: reg.w ? `pr_district_profile_${reg.id}.csv` : `pr_region_profile_${reg.id}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
+    saveFile({ name: (reg.w ? `pr_district_profile_${reg.id}` : `pr_region_profile_${reg.id}`) + (ctx.year == null ? '' : '_' + ctx.year) + '.csv', rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { agg, POOL, CHANGE, LAND };
