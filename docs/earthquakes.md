@@ -25,11 +25,14 @@ Epicenters are kept to 3 decimals (about 100 m), well inside a location's uncert
 
 `core/facilities.js`, layer `quakes`. Before the layer is drawn (`GAUGE.quakes.first`), the browser asks ComCat for the last 30 days (one request, magnitude 2.5 or more, the same box, at most every ten minutes). An event the file does not have is added; one it has takes the catalog's newest magnitude and depth. Every event of the last 30 days is drawn red; the 2019-2020 sequence orange; the other years blue (ColorBrewer RdYlBu). The radius is 1.5 + 2.2 × (magnitude − 2.5)^1.25 pixels. If USGS does not answer, the file stands and the note says so.
 
+**Minimum magnitude (2026-12-14).** A picker in the layer's legend, "Magnitude shown", draws all the earthquakes (2.5 and above, the default) or only those of magnitude 3, 4, 5 or 6 and above. The map, the note's counts ("N earthquakes of magnitude X or more since 2000; M in the last 30 days"), the periods in the legend and the size circles follow the choice, in the 2D map (Leaflet filter, `areaKeep`) and in the 3D view (MapLibre filter, `pointFilter`). The choice is in the address as `qm=3`, `qm=4`, `qm=5` or `qm=6` while the layer is on (`docs/view-state.md`); all magnitudes write no key. In the file of 2026-12-04: 24,962 events at 2.5+, 9,821 at 3+, 299 at 4+, 22 at 5+ and 1 at 6+ (the M6.4 of 2020-01-07); the live events of the last 30 days add to these.
+
 ## Checks
 
 - 2026-12-04: 24,962 events since 2000, 17,237 placed in a municipio, 6,600 in the 2019-2020 sequence; strongest M6.4 on 2020-01-07 (`pr2020007007`).
 - `tests/test_earthquakes.py`: the events placed in a municipio, by year, equal the island values of `quakes_m25` in `hazard_series.json` for every year.
-- `tests/facilities_quakes.test.js`: the live read, the failure, the colors, the radius, the pop-up and the legend.
+- `tests/facilities_quakes.test.js`: the live read, the failure, the colors, the radius, the pop-up and the legend; the counts at each minimum magnitude against the file, and the note, legend and 3D filter that follow it.
+- `tests/viewstate.test.js`: `qm=` read, written, kept by the other view and taken out for all; the wiring in both views.
 
 ## Limits
 

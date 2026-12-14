@@ -151,7 +151,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 
 | Register | File | What it holds |
 |---|---|---|
-| Sources | `dictionary_src/sources.json` | Every source with its license, class, credit, terms note and last check |
+| Sources | `dictionary_src/sources.json` | Every source with its license, class, credit, terms note and last check. Where another source reports the same subject, or the figures came through another publisher: its authority and its lineage (`docs/data-standards.md`, section 11) |
 | Licenses and reuse | `dictionary_src/licences.json` | For every source that is open with conditions: what its license asks, where the Observatory meets it and what a re-user must do. For every source that states no license (`unstated`): the kind of its publisher, what its publisher states and, when FPR has adopted one, FPR's position |
 | Terms pages | `dictionary_src/terms_pages.json` | For the address of each license or set of terms: a mark of what the page said on the day its reference was taken, or why a program cannot compare it |
 | Data contract | `dictionary_src/datasets.json` | Every published file with its sources, class, reviews and flags |
@@ -195,6 +195,7 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it (`docs/data-standards.md`, section 7). | Decision 135 |
 | The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government. Which address answers for the datasets is a decision of FPR. | FPR |
 | The pages do not describe their datasets in schema.org terms, which dataset search engines read. | Decision 135, step 9 |
+| The lineage of a source (where its figures came from, and which other source reports the same subject) is written in English, and the data dictionary page does not show it. It is in the full dictionary file and in the catalog in DCAT. No dictionary entry yet compares the sources of each subject in one place. | Decision 135, step 8 |
 | An administrator of the repository can merge a change with no second person's approval, also a change to sources and licenses. Other contributors need one approval (a rule on the published branch, as GitHub reported it on 2026-12-13). | 6 |
 | No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
 | The open reviews have no owner and no target date, and there is no review calendar. | 8 |
