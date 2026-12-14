@@ -86,6 +86,8 @@ def problems(reg, glossary_ids, tools, layers, es, page_html):
     for p in parts:
         if not bilingual(p.get("name")):
             P.append(f"part {p.get('id')}: name needs English and Spanish")
+        if not bilingual(p.get("goal")):
+            P.append(f"part {p.get('id')}: goal (the line under the part's name on the lesson list) needs English and Spanish")
         if not re.fullmatch(r"[A-Z]", str(p.get("letter") or "")):
             P.append(f"part {p.get('id')}: letter must be one capital letter")
     lessons = reg.get("lessons") or []
@@ -467,7 +469,7 @@ def items(reg, tools, es, data=DATA):
     later = {do_js(k): DO_HEAD + "window.LEARN_DO = window.LEARN_DO || {};\nwindow.LEARN_DO." + k + " = " + json.dumps(v, ensure_ascii=False, separators=(",", ":")) + ";\n" for k, v in do.items()}
     later[MAP_JS] = MAP_HEAD + "window.LEARN_MAP = " + json.dumps(small, ensure_ascii=False, separators=(",", ":")) + ";\n"
     return {
-        "parts": [{"id": p["id"], "letter": p["letter"], "name": p["name"]} for p in reg["parts"]],
+        "parts": [{"id": p["id"], "letter": p["letter"], "name": p["name"], "goal": p["goal"]} for p in reg["parts"]],
         "lessons": [{"id": l["id"], "code": l["code"], "part": l["part"], "title": l["title"], "term": l["term"],
                      "tools": [{"mt": t, "en": tools[t], "es": es[tools[t]]} for t in l.get("tools") or []],
                      "layers": l.get("layers") or [], **({"do": True} if l.get("do") else {})} for l in built],

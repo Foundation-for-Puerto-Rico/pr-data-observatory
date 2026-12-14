@@ -71,6 +71,7 @@ class Registry(unittest.TestCase):
         self.assertTrue(any("used twice" in p for p in broken(lambda r: r["lessons"].append(copy.deepcopy(r["lessons"][first])))))
         self.assertTrue(any("English and Spanish" in p for p in broken(lambda r: r["lessons"][first]["title"].pop("es"))))
         self.assertTrue(any("does not start with its part's letter" in p for p in broken(lambda r: r["lessons"][first].update(code="Z9"))))
+        self.assertTrue(any("goal" in p and "English and Spanish" in p for p in broken(lambda r: r["parts"][0]["goal"].pop("es"))), "the line under a part's name on the lesson list")
         # the page and the registry must agree: a lesson marked built with no section, and a section the registry does not call built
         extra = lambda r: r["lessons"].append(dict(copy.deepcopy(r["lessons"][first]), id="nosuch", code="A9", status="built"))   # every lesson is built: a made-up one stands in
         self.assertTrue(any("has no section" in p for p in broken(extra)))
@@ -309,7 +310,8 @@ class StepFourFigures(unittest.TestCase):
         self.assertLessEqual(a["barrio"]["n"], self.F["sure"]["barrio"]["n"] - self.F["sure"]["barrio"]["flagged"], "only the estimates the map does not flag")
         s = a["spread"]
         self.assertLessEqual(s["low"]["rate"], s["high"]["rate"])
-        js = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
+        js = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8")
+        self.assertIn("F.areasize", js, "the file that draws this lesson's figure")
         self.assertNotIn("low.barrio", js, "the barrios of the widest spread are not named on the page")
         self.assertNotIn("high.barrio", js)
 
@@ -365,6 +367,43 @@ class StepFiveFigures(unittest.TestCase):
         self.assertIn('id="lnHandout"', html)
         css = (SITE / "css" / "learn.css").read_text(encoding="utf-8")
         self.assertIn("body.ln-print-guide main > :not(#guide)", css)
+
+    def test_one_lesson_at_a_time_and_the_whole_page_on_request(self):
+        """Decision 137, step 2: the page's own HTML is the lesson list, so nothing jumps when its script runs; a lesson opens alone; the whole
+        page stays one link away; and a browser without scripts still gets every lesson."""
+        html = (SITE / "learn.html").read_text(encoding="utf-8")
+        css = (SITE / "css" / "learn.css").read_text(encoding="utf-8")
+        self.assertIn('<main class="page ln-page" id="lnMain" data-view="home">', html)
+        self.assertIn('html:not(.ln-all) .ln-page[data-view="home"] > .lesson:not(:target), html:not(.ln-all) .ln-page[data-view="home"] > #guide:not(:target) { display: none; }', css,
+                      "the list first, and a link straight to a lesson shows that lesson before the script runs")
+        self.assertIn('html:not(.ln-all) .ln-page[data-view="home"]:has(> .lesson:target, > #guide:target) > :is(#lnHero, #lessons, #about) { display: none; }', css,
+                      "a link straight to a lesson shows it alone from the first paint")
+        # the whole page is whole from the first paint: the head marks <html> with the same test of the address that learn_page.js uses
+        test = "/(^|[?&])view=all(&|$)/.test(location.search"
+        self.assertIn("<script>if (" + test + ")) document.documentElement.classList.add('ln-all');</script>", html)
+        self.assertIn("ALL = " + test + " || '')", (SITE / "js" / "learn_page.js").read_text(encoding="utf-8"))
+        self.assertIn('<noscript><style>.ln-page[data-view] > section { display: block !important; }</style></noscript>', html, "without scripts: every lesson")
+        kids = re.findall(r"\n  <(\w+)[ >]", html[html.index("<main"):html.index("</main>")])   # the children of <main>, by the page's own indent
+        self.assertEqual(kids.count("section"), 3 + len(REG["lessons"]) + 1, "the list, each lesson, the guide and the notes below are sections: the rule for a browser without scripts shows them all")
+        self.assertEqual(sorted(set(kids)), ["div", "nav", "section"])
+        for part in ('<nav class="ln-nav ln-noprint" id="lnBar" data-t="skip" hidden></nav>', '<div class="ln-end ln-noprint" id="lnEnd" data-t="skip" hidden></div>',
+                     '<p class="ln-try" id="lnStart" data-t="skip"></p>', '<div class="ln-path" id="lnCards" data-t="skip"></div>',
+                     '<div class="ln-progress ln-noprint" id="lnProgress" role="status" data-t="skip"></div>', '<p class="ln-small ln-noprint" id="lnAll" data-t="skip"></p>'):
+            self.assertIn(part, html)
+        self.assertEqual(len(re.findall(r'<section class="hero" id="lnHero">', html)), 1)
+        self.assertIn("@media print { .ln-nav, .ln-end, .ln-progress, #lnAll { display: none !important; } }", css, "a printed lesson carries no buttons")
+        self.assertIn("  body.research .topbar, .toc, .skip, .ln-try, .ln-switch, #chatFab, .chat-fab { display: none !important; }", css,
+                      "the site's top bar and menu stay off the printed page: css/ws.css shows them on a narrow screen with !important, so this rule must be the more specific one")
+        # the bar's part names: without scripts each goes to its part's first lesson; the script points them at the part on the list
+        for p in REG["parts"]:
+            first = min((l for l in REG["lessons"] if l["part"] == p["id"] and l["status"] == "built"), key=lambda l: int(l["code"][1:]))
+            self.assertIn(f'<a id="lnToc-{p["id"]}" href="#lesson-{first["id"]}">{p["name"]["en"]}</a>', html)
+        js = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
+        self.assertIn("const a = $('lnToc-' + p.id); if (a) a.href = '#part-' + p.id;", js)
+        # the page says what it keeps, and no longer says it keeps nothing
+        self.assertNotIn("Nothing is stored", html)
+        self.assertIn("The marks are kept only in this browser, with no name, and nothing is sent.", html)
+        self.assertEqual([p["goal"]["en"] for p in written()["parts"]], [p["goal"]["en"] for p in REG["parts"]], "the line under each part's name comes from the registry")
 
 
 class Links(unittest.TestCase):
@@ -451,11 +490,24 @@ class Page(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', PAGE)
         self.assertIn("<b>In review.</b>", PAGE)
         self.assertIn("Draft prepared with the help of Claude (artificial intelligence).", PAGE)
-        self.assertNotIn("localStorage", (SITE / "js" / "learn_page.js").read_text(encoding="utf-8"), "nothing is stored")
         js = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"fetchJson\(([^)]*)\)", js), ["'data/rain_gauges.geojson'"], "the page reads one published file and sends nothing")
+        # what the page keeps (decision 137, choice b): the ids of the lessons the visitor marked as done, under one name, in this browser. Nothing else.
+        self.assertEqual(js.count("localStorage"), 1, "one place reads the browser's store")
+        self.assertIn("const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();", js, "a browser that keeps nothing must not stop the page")
+        self.assertIn("const KEY = 'twin.learn'", js)
+        self.assertEqual(re.findall(r"\bstore\.(\w+)\(([^,)]*)", js), [("getItem", "KEY"), ("setItem", "KEY"), ("removeItem", "KEY")], "one name, read once, written or removed in one place")
+        self.assertIn("store.setItem(KEY, path.filter(l => done.has(l.id)).map(l => l.id).join(','))", js, "what is kept: the ids of lessons, with no date, score or answer")
+        self.assertIn(".filter(id => path.some(l => l.id === id))", js, "what is read back is kept only when it is a lesson's id")
+        for word in ("sessionStorage", "indexedDB", "document.cookie"):
+            self.assertNotIn(word, js)
+        figs = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8")   # the lessons' figures, loaded when a lesson opens
+        self.assertEqual(re.findall(r"fetchJson\(([^)]*)\)", js + figs), ["'data/rain_gauges.geojson'"], "the page reads one published file and sends nothing")
+        self.assertNotIn("fetchJson", js, "the page script itself reads no file")
         for word in (" fetch(", "sendBeacon", "XMLHttpRequest", "method:", "cookie"):
             self.assertNotIn(word, js)
+            self.assertNotIn(word, figs)
+        for word in ("localStorage", "sessionStorage", "indexedDB"):
+            self.assertNotIn(word, figs, "the figures keep nothing")
         for f in ["learn_kit.js"] + [f"learn_do_{l['id']}.js" for l in REG["lessons"] if l.get("do")]:   # the lessons the visitor does (decision 137, step 1): nothing stored, nothing read, nothing sent
             js = (SITE / "js" / f).read_text(encoding="utf-8")
             for word in ("localStorage", "sessionStorage", "indexedDB", "fetch(", "fetchJson", "sendBeacon", "XMLHttpRequest", "cookie", "WebSocket"):
