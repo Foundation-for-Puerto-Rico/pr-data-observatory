@@ -1939,7 +1939,7 @@
     "how_to_read": "In the file of 2026-10-19 the 60 data files hold 409,574 records, 1,381 fields and 3,520,446 values; roads.bin holds 679,263 of the values (226,421 road edges). A value that two files repeat counts in each, so the total measures what is published, not distinct facts.",
     "caveats": [
       "A record is not the same unit in every file: a municipio in a year, a barrio in a window, a place, a trip. Compare records within a family of files.",
-      "Coded values such as 99,999 meters (beyond the search limit) count as values; only null, absent and empty text are missing.",
+      "Null, absent and empty text are missing. A distance beyond the search limit is a blank with the status \"at the limit or beyond\", so it counts here as missing.",
       "The counts of the versions published before 2026-10-19 (the growth history) use today's adapters on the old files."
     ],
     "see_also": [
@@ -2585,7 +2585,7 @@
       "last": 2026,
       "frequency": "Recalculated in your browser each time the route changes, from the data published in the current snapshot. Resident counts are from the 2020 Census"
     },
-    "method": "population_blocks.json gives each block's distance in meters to its nearest scheduled stop, capped at 9,999. plan.js adds the residents of the blocks near the route whose distance is above 400. The distances are recomputed by the transit refresh.",
+    "method": "population_blocks.json gives each block's distance in meters to its nearest scheduled stop; a blank means 9,999 m or more. plan.js adds the residents of the blocks near the route whose distance is above 400 or blank. The distances are recomputed by the transit refresh.",
     "sources": [
       "census_tiger",
       "ati_gtfs",
@@ -3194,7 +3194,7 @@
       "last": 2026,
       "frequency": "Rewritten by each full build and by a nightly transit refresh that finds a changed feed (last write: 2026-10-02); the browser calculates the shares when the page opens"
     },
-    "method": "network.js reads population_blocks.json, adds the residents of blocks whose distance field is above 800, and draws the blocks with 40 or more residents. The distance field is capped at 9,999 m.",
+    "method": "network.js reads population_blocks.json, adds the residents of blocks whose distance field is above 800 or blank, and draws the blocks with 40 or more residents. A blank distance means 9,999 m or more in a straight line, or more than 1,000 m on foot.",
     "sources": [
       "census_tiger",
       "ati_gtfs",

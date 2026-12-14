@@ -38,7 +38,7 @@ else DataStandards.start = function () {
   /** Rule 8: the series with blanks, how many say why, and the list of statuses with their SDMX code (decision 135, step 6). */
   function statusBlock(b) {
     if (!b) return '';
-    const row = (x) => `<li><b>${esc(pick(x.name))}</b> (${esc(x.sdmx ? T('SDMX code {c}', { c: x.sdmx }) : T('no SDMX code'))}): ${esc(pick(x.means))} ${esc(x.series ? Tn(x.series, '{n} series', '{n} series') : T('No series on the map yet.'))}</li>`;
+    const row = (x) => `<li><b>${esc(pick(x.name))}</b> (${esc(x.sdmx ? T('SDMX code {c}', { c: x.sdmx }) : T('no SDMX code'))}): ${esc(pick(x.means))} ${esc([x.series ? Tn(x.series, '{n} series', '{n} series') : '', x.files ? Tn(x.files, '{n} file', '{n} files') : ''].filter(Boolean).join(', ') || T('No series on the map yet.'))}</li>`;
     return `<p class="ds-why">${esc(T('Of the {a} series with blanks, {b} say why. Each blank, and each value of a special kind, takes one status from this list:', { a: fmt(b.of), b: fmt(b.said) }))}</p>`
       + `<details class="ds-items" id="value-status"><summary>${esc(Tn(b.statuses.length, '{n} status', '{n} statuses'))}</summary><ul class="ds-status">${b.statuses.map(row).join('')}</ul></details>`;
   }

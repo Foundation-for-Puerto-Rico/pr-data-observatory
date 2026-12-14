@@ -126,8 +126,12 @@ for sums and proportions).
   standards check fails on a reason with no status. A blank with no reason takes `missing`. The series marks `tag: "estimate"`, `tag: "near
   real time"`, `moe` and `prPartial` take `estimated`, `provisional`, `low_reliability` and `partial` (`series_marks`). The Data management
   page shows the list and how many series take each status.
-- Not yet: the two distance files that hold 99,999 and 9,999 keep those numbers until step 6b turns them into blanks with a status, and map
-  pop-ups and downloads name the status in one way everywhere in step 6c.
+- A file says what a blank in one of its fields means in its contract record: `value_status`, a field mapped to `{"blank": status, ...}`
+  (`dictionary_src/datasets.json`; `contract.py` fails on a status that is not in the list). Step 6b (2026-12-14) used it for the two files that
+  held a number as a code: in `place_access.json` a blank `ts_m` or `tw_m` is more than 1,000 m (it was 99,999), and in `population_blocks.json` a
+  blank straight-line distance is 9,999 m or more and a blank walk is more than 1,000 m (both were 9,999). The pages read such a blank as beyond the
+  limit (`Infinity` in the browser), so every count and class stays as it was.
+- Not yet: map pop-ups and downloads name the status in one way everywhere (step 6c).
 
 ## 7. Small numbers
 

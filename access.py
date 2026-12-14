@@ -15,10 +15,11 @@ Three stop sets, all schedule-based, measured by straight line (and the current 
 
 Fields written (place_access.json holds the per-place columns; the rest update published files):
 
-  ts_m      meters to the nearest current stop, rounded up (so ts_m <= 400 is exactly the test used for the shares), 99,999 at most
+  ts_m      meters to the nearest current stop, rounded up (so ts_m <= 400 is exactly the test used for the shares). Blank (null) means more than
+            walk_bound_m: the coarse class of a withheld place beyond the walk bound (places_privacy.py; status "capped", docs/data-standards.md)
   ts_calls  most weekday calls at any current stop within 400 m (0 when there is none): a frequency proxy, not a headway
   ts_we     1 = a current stop within 400 m has Saturday service, 2 = Sunday service (0 = neither in the published feeds)
-  tw_m, tw_calls, tw_we   the same three by walking along mapped roads (walknet.py), searched up to 1,000 m (99,999 beyond). The map's
+  tw_m, tw_calls, tw_we   the same three by walking along mapped roads (walknet.py), searched up to 1,000 m (blank beyond: status "capped"). The map's
             access classes and the walking shares use them. A place with no walkable road within 150 m keeps its straight-line values and is
             listed in tw_straight; a stop with no walkable road nearby counts at its straight-line distance. Not footpaths: see walknet.py.
 
@@ -133,8 +134,8 @@ def _carry(sub, places, located, prev):
     ok = isinstance(prev, dict) and prev.get("n") == n
     walk = sub.tw_m is not None
 
-    def col(key, fill, dtype):
-        a = np.array(prev[key], dtype=dtype) if ok and key in prev and len(prev[key]) == n else np.full(n, fill, dtype=dtype)
+    def col(key, fill, dtype):   # a blank in the published file is beyond the limit (columns_doc): CAP_M inside the computation
+        a = np.array([fill if v is None else v for v in prev[key]], dtype=dtype) if ok and key in prev and len(prev[key]) == n else np.full(n, fill, dtype=dtype)
         return a
     res.ts_m, res.ts_calls, res.ts_we = col("ts_m", CAP_M, np.int64), col("ts_calls", 0, np.int64), col("ts_we", 0, np.int64)
     res.any_m = np.array([float(p.get("transit_m", np.inf)) for p in places])
@@ -341,12 +342,18 @@ def island_summary(places, res, operators, as_of):
     }
 
 
+def published_m(a):
+    """A distance column as published: CAP_M, which the computation uses for "beyond the search", becomes a blank (null), whose status, "capped",
+    the data contract states (dictionary_src/datasets.json, value_status; docs/data-standards.md, rule 8). No number in the file is a code."""
+    return [None if v >= CAP_M else v for v in a.tolist()]
+
+
 def columns_doc(res, built):
     """The per-place columns, in the order of places.json. `built` is meta.generated_at: the browser uses it to check that both files belong together."""
-    doc = {"as_of": res.as_of.isoformat(), "built": built, "n": len(res.ts_m), "near_m": NEAR_M, "cap_m": CAP_M, "frequent_calls": FREQUENT_CALLS,
-           "ts_m": res.ts_m.tolist(), "ts_calls": res.ts_calls.tolist(), "ts_we": res.ts_we.tolist()}
+    doc = {"as_of": res.as_of.isoformat(), "built": built, "n": len(res.ts_m), "near_m": NEAR_M, "frequent_calls": FREQUENT_CALLS,
+           "ts_m": published_m(res.ts_m), "ts_calls": res.ts_calls.tolist(), "ts_we": res.ts_we.tolist()}
     if res.tw_m is not None:
-        doc.update({"walk_bound_m": WALK_BOUND_M, "tw_m": res.tw_m.tolist(), "tw_calls": res.tw_calls.tolist(), "tw_we": res.tw_we.tolist(),
+        doc.update({"walk_bound_m": WALK_BOUND_M, "tw_m": published_m(res.tw_m), "tw_calls": res.tw_calls.tolist(), "tw_we": res.tw_we.tolist(),
                     "tw_straight": res.tw_straight.tolist()})
     return doc
 

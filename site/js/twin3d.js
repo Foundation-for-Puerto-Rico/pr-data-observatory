@@ -264,8 +264,12 @@ function placesFilter() {
 const TOPS = ['hubs-', 'wcrp-', 'plan-'];
 const topBefore = (prefix) => { const up = TOPS.slice(TOPS.indexOf(prefix) + 1); return (map.getStyle().layers.find(l => up.some(p => l.id.startsWith(p))) || {}).id; };
 const PLACES_UNDER = /^(wcrp-|hubs-|plan-)/;   // the layers drawn on top of the places: the WCRP pins, the stations, the planned route (the route lines are under them, as on the 2D map)
+// A distance beyond the limit is Infinity in the browser (access.js, beyond: a blank in place_access.json, status "capped"). Map features carry it as a flag,
+// so the value survives the map library, and a click reads it back.
+const farProps = (p) => ({ ...(p.ts_m === Infinity ? { ts_m: null, ts_far: 1 } : {}), ...(p.tw_m === Infinity ? { tw_m: null, tw_far: 1 } : {}) });
+const farBack = (q) => ({ ...q, ...(q.ts_far ? { ts_m: Infinity } : {}), ...(q.tw_far ? { tw_m: Infinity } : {}) });
 function addPlaces() {
-  const fc = { type: 'FeatureCollection', features: S.places.filter(placeDrawn).map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { name: p.name, category: p.category, type: p.type, municipality: p.municipality, confidence: p.confidence, sfha: p.sfha ? 1 : 0, flood_zone: p.flood_zone, transit_m: p.transit_m, transit_400m: p.transit_400m ? 1 : 0, ts_m: p.ts_m, ts_calls: p.ts_calls, ts_we: p.ts_we, tw_m: p.tw_m, tw_calls: p.tw_calls, tw_we: p.tw_we, tw_straight: p.tw_straight } })) };
+  const fc = { type: 'FeatureCollection', features: S.places.filter(placeDrawn).map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { name: p.name, category: p.category, type: p.type, municipality: p.municipality, confidence: p.confidence, sfha: p.sfha ? 1 : 0, flood_zone: p.flood_zone, transit_m: p.transit_m, transit_400m: p.transit_400m ? 1 : 0, ts_m: p.ts_m, ts_calls: p.ts_calls, ts_we: p.ts_we, tw_m: p.tw_m, tw_calls: p.tw_calls, tw_we: p.tw_we, tw_straight: p.tw_straight, ...farProps(p) } })) };
   map.addSource('places', { type: 'geojson', data: fc });
   const before = map.getStyle().layers.map(l => l.id).find(id => PLACES_UNDER.test(id));   // the points: above the municipalities, their columns, the hazard layers (which go in under the municipal lines), the route lines and the base map's labels; under the layers that are added on top (none yet: the top)
   const heatBefore = map.getStyle().layers.map(l => l.id).find(id => /^routes-/.test(id)) || slotBefore('routes-');   // the heat map stays under the route lines, which would vanish under it in San Juan
@@ -276,7 +280,7 @@ function addPlaces() {
     'circle-color': CAT_COLOR, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2, 14, 5, 17, 9], 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 11, .4, 13, .95],
     'circle-stroke-color': ['case', ['==', ['get', 'sfha'], 1], '#0B3D5C', '#ffffff'], 'circle-stroke-width': ['case', ['==', ['get', 'sfha'], 1], 2, .8] } }, before);
   $('#placesCount').textContent = `(${fmt(S.places.filter(p => p.confidence >= .5 && p.type !== 'Places of Worship' && placeDrawn(p)).length)})`;
-  clickable('places-pts', 'point', f => placeHtml(f.properties));
+  clickable('places-pts', 'point', f => placeHtml(farBack(f.properties)));
   hoverCursor('places-pts');
 }
 function updatePlacesMode() {
@@ -572,12 +576,12 @@ async function setGaps(on) {
   if (!on) { $('#gapNote').textContent = ''; return; }
   const blocks = await Data.json('data/population_blocks.json');
   if (!$('#lyGaps').checked) return;
-  const walk = blocks.length > 0 && blocks[0].length > 4, dist = b => walk ? b[4] : b[3];   // [lon, lat, residents, meters straight, meters walked along mapped roads]
+  const walk = blocks.length > 0 && blocks[0].length > 4, beyondM = v => v == null ? Infinity : v, dist = b => beyondM(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
   const people = blocks.filter(b => dist(b) > 800).reduce((a, b) => a + b[2], 0), all = blocks.reduce((a, b) => a + b[2], 0);
   if (!map.getSource('gaps')) {
-    map.addSource('gaps', { type: 'geojson', data: { type: 'FeatureCollection', features: blocks.filter(b => dist(b) > 800 && b[2] >= 40).map(b => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [b[0], b[1]] }, properties: { n: b[2], s: b[3], m: walk ? b[4] : null } })) } });
+    map.addSource('gaps', { type: 'geojson', data: { type: 'FeatureCollection', features: blocks.filter(b => dist(b) > 800 && b[2] >= 40).map(b => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [b[0], b[1]] }, properties: { n: b[2], s: b[3] == null ? fmt(9999) + '+' : fmt(b[3]), w: walk ? 1 : 0, m: walk && b[4] != null ? b[4] : -1 } })) } });
     map.addLayer({ id: 'gaps-pts', type: 'circle', source: 'gaps', paint: { 'circle-radius': ['min', 14, ['+', 2, ['*', ['sqrt', ['get', 'n']], .45]]], 'circle-color': '#FFA600', 'circle-opacity': .45, 'circle-stroke-color': '#B56D00', 'circle-stroke-width': .6 } }, slotBefore('gaps-'));
-    clickable('gaps-pts', 'point', ({ properties: p }) => `<div class="pop"><div class="meta">${p.m != null ? (p.m >= 9999 ? Th('<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), s: fmt(p.s) }) : Th('<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), m: fmt(p.m), s: fmt(p.s) })) : Th('<b>{n}</b> residents · {m} m to the nearest scheduled stop', { n: fmt(p.n), m: fmt(p.s) })}</div></div>`);
+    clickable('gaps-pts', 'point', ({ properties: p }) => `<div class="pop"><div class="meta">${p.w ? (p.m < 0 ? Th('<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), s: p.s }) : Th('<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), m: fmt(p.m), s: p.s })) : Th('<b>{n}</b> residents · {m} m to the nearest scheduled stop', { n: fmt(p.n), m: p.s })}</div></div>`);
     hoverCursor('gaps-pts');
   }
   $('#gapNote').innerHTML = walk ? Th('<b>{n}</b> residents ({pct}%) live more than an 800 m walk from any scheduled stop, along mapped roads. Circles show census blocks with 40 or more residents.', { n: fmt(people), pct: fmt(people / all * 100) })

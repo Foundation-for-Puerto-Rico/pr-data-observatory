@@ -166,28 +166,9 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 197,
+   "met": 199,
    "of": 199,
-   "exceptions": [
-    {
-     "reason": {
-      "en": "Among the distances from each place to its nearest transit stop, 99,999 is a code for a place beyond the search limit, not a distance in meters. The file names the code in its field cap_m.",
-      "es": "Entre las distancias de cada lugar a su parada de transporte más cercana, 99,999 es un código para un lugar fuera del límite de búsqueda, no una distancia en metros. El archivo nombra el código en su campo cap_m."
-     },
-     "items": [
-      "place_access.json"
-     ]
-    },
-    {
-     "reason": {
-      "en": "The distance from each block to its nearest transit stop is capped: 9,999 means 9,999 meters or more.",
-      "es": "La distancia de cada bloque a su parada de transporte más cercana tiene un tope: 9,999 significa 9,999 metros o más."
-     },
-     "items": [
-      "population_blocks.json"
-     ]
-    }
-   ],
+   "exceptions": [],
    "blanks": {
     "of": 166,
     "said": 68,
@@ -204,7 +185,8 @@
        "en": "The source has the figure but does not publish it, so that no person, employer or farm can be identified: usually a small count.",
        "es": "La fuente tiene la cifra pero no la publica, para que no se pueda identificar a una persona, un patrono o una finca: casi siempre es un conteo pequeño."
       },
-      "series": 26
+      "series": 26,
+      "files": 0
      },
      {
       "id": "not_applicable",
@@ -218,7 +200,8 @@
        "en": "The figure cannot exist for this place: there is nothing to measure, or the source measures it at another level.",
        "es": "La cifra no puede existir para este lugar: no hay nada que medir, o la fuente la mide en otro nivel."
       },
-      "series": 28
+      "series": 28,
+      "files": 0
      },
      {
       "id": "not_covered",
@@ -232,7 +215,8 @@
        "en": "The place exists but the source did not cover it, for example a map of the main island only.",
        "es": "El lugar existe, pero la fuente no lo cubrió; por ejemplo, un mapa solo de la isla grande."
       },
-      "series": 14
+      "series": 14,
+      "files": 0
      },
      {
       "id": "too_few_observations",
@@ -246,7 +230,8 @@
        "en": "The source looked but saw too little to give a figure, for example too few satellite views without clouds.",
        "es": "La fuente observó, pero vio muy poco para dar una cifra; por ejemplo, muy pocas vistas de satélite sin nubes."
       },
-      "series": 0
+      "series": 0,
+      "files": 0
      },
      {
       "id": "missing",
@@ -260,7 +245,8 @@
        "en": "There is no figure, and the source gives no reason.",
        "es": "No hay cifra, y la fuente no da la razón."
       },
-      "series": 98
+      "series": 98,
+      "files": 0
      },
      {
       "id": "estimated",
@@ -274,7 +260,8 @@
        "en": "The value is worked out from other figures or from a model, not counted directly.",
        "es": "El valor se calcula a partir de otras cifras o de un modelo; no se contó directamente."
       },
-      "series": 27
+      "series": 27,
+      "files": 0
      },
      {
       "id": "provisional",
@@ -288,7 +275,8 @@
        "en": "The source expects to revise the value.",
        "es": "La fuente espera revisar el valor."
       },
-      "series": 1
+      "series": 1,
+      "files": 0
      },
      {
       "id": "low_reliability",
@@ -302,7 +290,8 @@
        "en": "The value exists but is uncertain: for a survey estimate, its 90% margin of error is more than 30% of the estimate.",
        "es": "El valor existe, pero es incierto: en un estimado de encuesta, su margen de error al 90% es más del 30% del estimado."
       },
-      "series": 94
+      "series": 94,
+      "files": 0
      },
      {
       "id": "partial",
@@ -316,7 +305,8 @@
        "en": "The value leaves out part of what it names, for example an island total that lacks some municipios.",
        "es": "El valor deja fuera parte de lo que nombra; por ejemplo, un total de la isla al que le faltan algunos municipios."
       },
-      "series": 8
+      "series": 8,
+      "files": 0
      },
      {
       "id": "capped",
@@ -330,7 +320,8 @@
        "en": "The value is a limit: the true figure is that much or more, for example a distance beyond the search limit. SDMX has no code for it.",
        "es": "El valor es un límite: la cifra real es esa o mayor; por ejemplo, una distancia más allá del límite de búsqueda. SDMX no tiene un código para esto."
       },
-      "series": 0
+      "series": 0,
+      "files": 2
      }
     ]
    }

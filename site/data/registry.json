@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 167623328,
+ "total_bytes": 167601141,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 249,
-  "bytes": 167623328,
+  "bytes": 167601141,
   "records": 11544243,
   "fields": 3072,
-  "values": 16162547,
+  "values": 16113602,
   "items": 1301,
   "vertices": 4580565,
   "counted_files": 205,
@@ -540,10 +540,10 @@
   {
    "date": "2026-12-14",
    "files": 249,
-   "bytes": 167623328,
+   "bytes": 167601141,
    "records": 11544243,
    "fields": 3072,
-   "values": 16162547,
+   "values": 16113602,
    "items": 1301
   }
  ],
@@ -1547,7 +1547,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36183,
-   "gzip_bytes": 10794,
+   "gzip_bytes": 10787,
    "loaded_by": [
     {
      "route": "map",
@@ -1582,7 +1582,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-14",
-   "versions": 457,
+   "versions": 458,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1640,8 +1640,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 172194,
-   "gzip_bytes": 44172,
+   "bytes": 172076,
+   "gzip_bytes": 44146,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1652,7 +1652,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1163,
+   "items": 1162,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1660,7 +1660,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 114,
+   "versions": 115,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2538,8 +2538,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 19047,
-   "gzip_bytes": 5976,
+   "bytes": 18359,
+   "gzip_bytes": 5742,
    "loaded_by": [
     {
      "route": "governance",
@@ -2565,7 +2565,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 13,
+   "versions": 14,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2665,8 +2665,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6527171,
-   "gzip_bytes": 1406910,
+   "bytes": 6527322,
+   "gzip_bytes": 1406983,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2685,7 +2685,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 332,
+   "versions": 333,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2753,8 +2753,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 910168,
-   "gzip_bytes": 172480,
+   "bytes": 910289,
+   "gzip_bytes": 172518,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -2771,8 +2771,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 42,
+   "last_updated": "2026-12-14",
+   "versions": 43,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3101,8 +3101,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 558464,
-   "gzip_bytes": 135919,
+   "bytes": 558393,
+   "gzip_bytes": 135891,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3119,8 +3119,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 44,
+   "last_updated": "2026-12-14",
+   "versions": 45,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3275,8 +3275,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 758696,
-   "gzip_bytes": 227487,
+   "bytes": 758779,
+   "gzip_bytes": 227524,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3294,7 +3294,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 152,
+   "versions": 153,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3333,8 +3333,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2212160,
-   "gzip_bytes": 499857,
+   "bytes": 2212057,
+   "gzip_bytes": 499830,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3358,7 +3358,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 250,
+   "versions": 251,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3368,8 +3368,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 471996,
-   "gzip_bytes": 132535,
+   "bytes": 472017,
+   "gzip_bytes": 132538,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3392,7 +3392,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-14",
-   "versions": 120,
+   "versions": 121,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3436,8 +3436,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1470611,
-   "gzip_bytes": 387867,
+   "bytes": 1470579,
+   "gzip_bytes": 387871,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3460,7 +3460,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-14",
-   "versions": 91,
+   "versions": 92,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7501,8 +7501,8 @@
   {
    "file": "place_access.json",
    "title": "Access of tourism places to transit stops with a current timetable (columns)",
-   "bytes": 648292,
-   "gzip_bytes": 110890,
+   "bytes": 626741,
+   "gzip_bytes": 110731,
    "loaded_by": [],
    "title_es": "Acceso de los lugares turísticos a paradas con horario vigente (columnas)",
    "domains": [
@@ -7517,11 +7517,11 @@
    "kind": "data",
    "records": 34668,
    "fields": 7,
-   "values": 209282,
+   "values": 187745,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-11",
-   "versions": 9,
+   "last_updated": "2026-12-14",
+   "versions": 10,
    "documented_by": 7,
    "review": {
     "status": "unstated",
@@ -7670,7 +7670,7 @@
    "file": "population_blocks.json",
    "title": "Census block population for transit coverage",
    "bytes": 1138395,
-   "gzip_bytes": 367467,
+   "gzip_bytes": 368242,
    "loaded_by": [],
    "title_es": "Población por bloque censal para la cobertura de transporte",
    "domains": [
@@ -7684,11 +7684,11 @@
    "kind": "data",
    "records": 36570,
    "fields": 3,
-   "values": 109710,
+   "values": 82302,
    "vertices": 36570,
    "first_published": "2026-10-02",
-   "last_updated": "2026-11-18",
-   "versions": 5,
+   "last_updated": "2026-12-14",
+   "versions": 6,
    "documented_by": 1,
    "review": {
     "status": "unstated",
