@@ -210,3 +210,13 @@ test('levels: every variable names its levels from the one list, the Census leve
   for (const l of V.levels) assert.ok(l.name.en && l.name.es && l.definition.en && l.definition.es, `${l.id}: a name and a definition in both languages`);
   assert.deepStrictEqual(dict.entries.find(e => e.id === 'methods.std_places').values && Object.keys(dict.entries.find(e => e.id === 'methods.std_places').values), order, 'the entry on places lists the levels');
 });
+
+// Step 5, second part: a file keyed by municipio names counts as coded when each value carries its code (municipalities.json).
+test('places: an object keyed by names with the code inside each value is coded, not a fault', () => {
+  const keyed = Object.fromEntries(TOWNS.map((t, i) => [t, { pop: i, geoid: CODES[i] }]));
+  const x = DS.inspect(keyed, GEO);
+  assert.deepStrictEqual(DS.placeFaults(x), []);
+  assert.ok(x.coded >= 1, 'it is counted as a file with codes');
+  const bare = Object.fromEntries(TOWNS.map((t, i) => [t, { pop: i }]));
+  assert.deepStrictEqual(parts(DS.placeFaults(DS.inspect(bare, GEO))), ['the file (keys)']);
+});

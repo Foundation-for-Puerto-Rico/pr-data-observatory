@@ -17,33 +17,9 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 130,
+   "met": 145,
    "of": 145,
-   "exceptions": [
-    {
-     "reason": {
-      "en": "These files identify municipios by name, without the Census code. To join them with other data, match the names, ignoring accents and capital letters.",
-      "es": "Estos archivos identifican los municipios por su nombre, sin el código del Censo. Para unirlos con otros datos, haga coincidir los nombres sin tomar en cuenta los acentos ni las mayúsculas."
-     },
-     "items": [
-      "air_travel.json",
-      "comunidades.geojson",
-      "earthquakes.geojson",
-      "energy.json",
-      "housing.json",
-      "landslides_maria.json",
-      "landuse.geojson",
-      "landuse_summary.json",
-      "municipalities.json",
-      "operators.json",
-      "places.json",
-      "reach15.json",
-      "transport.json",
-      "wcrp.geojson",
-      "wcrp_poligonos.geojson"
-     ]
-    }
-   ]
+   "exceptions": []
   },
   {
    "id": "boundaries",

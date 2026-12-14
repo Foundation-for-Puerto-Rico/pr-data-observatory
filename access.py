@@ -35,6 +35,8 @@ from pathlib import Path
 
 import numpy as np
 
+import place_codes
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
 
@@ -373,6 +375,7 @@ def _load(data_dir, name):
 
 
 def _dump(path, data):
+    data = place_codes.apply(path.name, data)   # the Census code beside each municipio name (place_codes.FILES)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
