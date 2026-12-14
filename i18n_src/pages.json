@@ -546,6 +546,7 @@
         "core/datasets.js",
         "core/munifocus.js",
         "core/compare.js",
+        "core/panel.js",
         "compare.js",
         "chatboot.js"
       ],
@@ -741,6 +742,22 @@
           ],
           "scripts": [
             "core/glossary.js"
+          ]
+        },
+        "kit": {
+          "scopes": [
+            "learn_kit"
+          ],
+          "scripts": [
+            "learn_kit.js"
+          ]
+        },
+        "classes": {
+          "scopes": [
+            "learn_do_classes"
+          ],
+          "scripts": [
+            "learn_do_classes.js"
           ]
         }
       }

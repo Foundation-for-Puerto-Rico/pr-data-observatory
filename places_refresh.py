@@ -9,6 +9,7 @@ A new Overture release changes the places and nothing else, so this runs the pla
   meta.json             the place counts, the access summary, the Overture release and the day of its download (`places`); the label and the date
                         of the last full build stay, as with every other refresh unit
   tourism_supply.json, tourism_places.json   the Knowledge Area page "Tourism supply" (tourism_supply.py)
+  tourism_change.json   the release's counts by municipio and type, added to those of the earlier releases (tourism_change.py)
 
 Every other file stays as the last build or its own refresh wrote it. The stops, the operators and the roads are read from site/data as published
 (the nightly transit refresh keeps them current), the flood zones, protected areas, outlines, barrios and land-use plan from cache/ (downloaded when
@@ -356,6 +357,8 @@ def build(source=SOURCE, write=True, release=None, accessed=None):
     dump("meta.json", meta)
     write_notice(meta["places"])
     tourism_supply.build()
+    import tourism_change
+    tourism_change.record(release, accessed, len(raw["features"]), places)   # the dated count of this release, beside the earlier ones (decision 131, step 7)
     return {"places": rows, "stats": stats, "barrios": barrios, "meta": meta, "access": cols}
 
 

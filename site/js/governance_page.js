@@ -10,6 +10,9 @@ const Governance = (function () {
   // what the last check of a source's link and terms found (sources.json, "verified.status")
   const CHECK_LABEL = () => ({ verified: T('Link and license checked'), 'link-works-licence-stated': T('Link works; license stated'), 'link-works': T('Link works'),
     'link-works-licence-unclear': T('Link works; license wording unclear'), unreachable: T('Link did not respond when checked'), unchecked: T('Not yet checked'), none: T('No check recorded') });
+  // why a file was withdrawn (dictionary_src/withdrawals.json, "reason"; governance.WITHDRAWAL_REASONS)
+  const WITHDRAWAL_LABEL = () => ({ privacy: T('Privacy'), licence: T('License or terms'), 'publisher-request': T('Request of the publisher'),
+    'person-request': T('Request of a person'), retired: T('Retired'), error: T('Published by mistake') });
   const REVIEW_LABEL = () => ({ compliance: T('Compliance'), licence: T('License'), pii: T('Personal data') });
 
   /** The last day a check made on `day` ("2026-10-03") counts: the same day `months` later, or the 28th when that month has no such day
@@ -70,6 +73,13 @@ const Governance = (function () {
     const fl = f.flags || {};
     if (fl['federal-grant'] || fl['counts-only']) rows.push({ id: 'flags', label: T('Files with sensitive content'),
       html: `${esc(T('Federal grant content'))}: <b>${fmt(fl['federal-grant'] || 0)}</b> · ${esc(T('Counted, not drawn or named'))}: <b>${fmt(fl['counts-only'] || 0)}</b>` });
+    if (Array.isArray(g.withdrawals)) {   // the register of withdrawals (docs/withdrawals.md; docs/governance.md, rule 4.9)
+      const W = WITHDRAWAL_LABEL(), w = g.withdrawals;
+      rows.push({ id: 'withdrawals', label: T('Files withdrawn from the site'),
+        html: !w.length ? esc(T('No published file has been withdrawn.'))
+          : esc(Tn(w.length, '{n} withdrawal', '{n} withdrawals')) + '.<br>' + w.map(x => `${esc(I18N.date(x.date))} · <b>${esc(W[x.reason] || x.reason)}</b> · `
+            + `${x.files.map(n => '<code>' + esc(n) + '</code>').join(', ')}. ${esc(L(x.note))} ${link(esc(x.change), T('The change'))}`).join('<br>') });
+    }
     return rows;
   }
   /** The rows of the data checks. `d` is data_checks.json. */

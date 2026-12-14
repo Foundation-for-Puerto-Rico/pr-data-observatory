@@ -62,6 +62,22 @@ JS = [   # the strings of site/js/tourism_supply_page.js
     ("How to reuse the list", "Cómo reutilizar la lista"), ("see the list of its places", "ver la lista de sus lugares"),
     ("Website", "Sitio web"), ("Telephone", "Teléfono"), ("Social account", "Redes sociales"),
     ("yes", "sí"), ("no", "no"),
+    # change over time (site/js/tourism_supply_change.js)
+    ("From {first} to {last} the tourism places counted in Puerto Rico went from {a} to {b}: {n} more ({p}).",
+     "De {first} a {last} los lugares turísticos contados en Puerto Rico pasaron de {a} a {b}: {n} más ({p})."),
+    ("From {first} to {last} the tourism places counted in Puerto Rico went from {a} to {b}: {n} fewer ({p}).",
+     "De {first} a {last} los lugares turísticos contados en Puerto Rico pasaron de {a} a {b}: {n} menos ({p})."),
+    ("They rose in every municipio.", "Aumentaron en todos los municipios."),
+    ("They rose in {up} municipios and fell in none; {same} stayed the same.", "Aumentaron en {up} municipios y no bajaron en ninguno; {same} quedaron igual."),
+    ("They rose in {up} municipios and fell in {down}.", "Aumentaron en {up} municipios y bajaron en {down}."),
+    ("They rose in {up} municipios, fell in {down} and stayed the same in {same}.", "Aumentaron en {up} municipios, bajaron en {down} y quedaron igual en {same}."),
+    ("Only one release has been counted so far: the change will show from the next one.", "Hasta ahora se ha contado una sola versión: el cambio se verá desde la próxima."),
+    ("Overture release {r}, downloaded {d}", "Versión {r} de Overture, descargada el {d}"),
+    ("Tourism places of each municipio in the first and the newest release: select a heading to sort", "Lugares turísticos de cada municipio en la primera y la más reciente versión: seleccione un encabezado para ordenar"),
+    ("Tourism places of Puerto Rico by category in each Overture release", "Lugares turísticos de Puerto Rico por categoría en cada versión de Overture"),
+    ("Change", "Cambio"), ("Change (%)", "Cambio (%)"),
+    ("Save the counts of every release (CSV)", "Guardar los conteos de cada versión (CSV)"),
+    ("Overture release", "Versión de Overture"), ("Downloaded", "Descargada"), ("Municipio code", "Código del municipio"),
     # the Eastern Region baseline (site/js/tourism_supply_east.js)
     ("The Eastern Region has {n} tourism places in its {m} municipios: {p}% of the places of Puerto Rico, with {q}% of its residents. {hi} has the most ({hn}) and {lo} the fewest ({ln}). The Tourism Company endorses {e} lodgings there, with {r} rooms.",
      "La Región Este tiene {n} lugares turísticos en sus {m} municipios: el {p} % de los lugares de Puerto Rico, con el {q} % de sus residentes. {hi} tiene la mayor cantidad ({hn}) y {lo} la menor ({ln}). La Compañía de Turismo endosa allí {e} hospederías, con {r} habitaciones."),
@@ -163,7 +179,7 @@ def build():
                                   f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
     lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
     ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
-    I18N_V = 108   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 109   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -209,7 +225,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="tourismsupply"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#east">{t("Eastern Region", "Región Este")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#what">{t("What there is", "Qué hay")}</a><a href="#where">{t("Where", "Dónde")}</a><a href="#regions">{t("Regions", "Regiones")}</a><a href="#stay">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#presence">{t("Digital presence", "Presencia digital")}</a><a href="#shape">{t("Density and variety", "Densidad y variedad")}</a><a href="#east">{t("Eastern Region", "Región Este")}</a><a href="#change">{t("Over time", "En el tiempo")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -303,6 +319,12 @@ def build():
     <p class="pm-p"><a href="profile.html?region=ersv">{t("Open the regional profile of the Eastern Region", "Abrir el perfil regional de la Región Este")}</a></p>
   </section>
 
+  <section class="block" id="change">
+    <h2><span class="ms-icon" aria-hidden="true">history</span>{t("8 · Change over time", "8 · Cambio en el tiempo")}</h2>
+    <p class="pm-p">{t("Overture Maps publishes a new release of its places about once a month. The tables count the tourism places of each release kept, by the same rules as the rest of this page, from the release of September 2026. A change between two releases can come from Overture's sources, when a contributor is added, dropped or matched differently, as well as from places opening or closing.", "Overture Maps publica una nueva versión de sus lugares cerca de una vez al mes. Las tablas cuentan los lugares turísticos de cada versión guardada, con las mismas reglas que el resto de esta página, desde la versión de septiembre de 2026. Un cambio entre dos versiones puede venir de las fuentes de Overture, cuando se añade, se quita o se empareja de otra forma un contribuyente, además de lugares que abren o cierran.")}</p>
+    <div id="tsChange" data-t="skip"></div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("The data.", "Los datos.")}</b> {t(f"Overture Maps publishes an open file of places that joins listings from Meta, Microsoft, Foursquare and others. The newest listing in the file used here is dated {asof_en}.", f"Overture Maps publica un archivo abierto de lugares que une listados de Meta, Microsoft, Foursquare y otros. El listado más reciente del archivo usado aquí tiene fecha del {asof_es}.")}</div>
@@ -328,7 +350,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=7"></script>
+<script src="js/tourism_supply_page.js?v=8"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164854135,
+ "total_bytes": 164871192,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 243,
-  "bytes": 164854135,
-  "records": 9058304,
-  "fields": 3022,
-  "values": 13564574,
+  "files": 244,
+  "bytes": 164871192,
+  "records": 9058538,
+  "fields": 3025,
+  "values": 13565276,
   "items": 1291,
   "vertices": 4530051,
-  "counted_files": 199,
+  "counted_files": 200,
   "documenting_items": 962,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-14"
@@ -539,11 +539,11 @@
   },
   {
    "date": "2026-12-14",
-   "files": 243,
-   "bytes": 164854135,
-   "records": 9058304,
-   "fields": 3022,
-   "values": 13564574,
+   "files": 244,
+   "bytes": 164871192,
+   "records": 9058538,
+   "fields": 3025,
+   "values": 13565276,
    "items": 1291
   }
  ],
@@ -1543,8 +1543,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35890,
-   "gzip_bytes": 10709,
+   "bytes": 35936,
+   "gzip_bytes": 10727,
    "loaded_by": [
     {
      "route": "map",
@@ -1579,7 +1579,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-14",
-   "versions": 453,
+   "versions": 452,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2245,8 +2245,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 78530,
-   "gzip_bytes": 20169,
+   "bytes": 78580,
+   "gzip_bytes": 20176,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2263,7 +2263,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 4,
+   "versions": 5,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2536,7 +2536,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 15111,
-   "gzip_bytes": 4890,
+   "gzip_bytes": 4894,
    "loaded_by": [
     {
      "route": "governance",
@@ -2662,8 +2662,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6487870,
-   "gzip_bytes": 1399044,
+   "bytes": 6487882,
+   "gzip_bytes": 1399052,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2682,7 +2682,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 330,
+   "versions": 328,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3355,7 +3355,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 248,
+   "versions": 246,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3389,7 +3389,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-14",
-   "versions": 119,
+   "versions": 118,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3399,8 +3399,8 @@
   {
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
-   "bytes": 1440,
-   "gzip_bytes": 562,
+   "bytes": 1459,
+   "gzip_bytes": 574,
    "loaded_by": [
     {
      "route": "governance",
@@ -3423,7 +3423,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 178,
+   "versions": 179,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3732,7 +3732,7 @@
    "vertices": null,
    "first_published": "2026-12-14",
    "last_updated": "2026-12-14",
-   "versions": 2,
+   "versions": 1,
    "documented_by": 0,
    "review": {
     "status": "unstated",
@@ -4997,7 +4997,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 120,
+   "versions": 119,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5025,7 +5025,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 120,
+   "versions": 119,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5053,7 +5053,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 116,
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5254,7 +5254,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-14",
-   "versions": 116,
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6457,7 +6457,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-14",
-   "versions": 4,
+   "versions": 3,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9364,6 +9364,40 @@
       "es": "GTFS municipales"
      }
     ]
+   }
+  },
+  {
+   "file": "tourism_change.json",
+   "title": "Tourism supply over time: tourism places by municipio and type in each Overture release",
+   "bytes": 16930,
+   "gzip_bytes": 5306,
+   "loaded_by": [
+    {
+     "route": "tourismsupply",
+     "when": "later"
+    }
+   ],
+   "title_es": "Oferta turística en el tiempo: lugares turísticos por municipio y tipo en cada versión de Overture",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "vintage",
+   "built": "2026-12-13",
+   "kind": "data",
+   "records": 234,
+   "fields": 3,
+   "values": 702,
+   "vertices": null,
+   "first_published": "2026-12-14",
+   "last_updated": "2026-12-14",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {

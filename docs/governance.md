@@ -37,17 +37,21 @@ It does not cover FPR's internal records, which FPR's own policies govern.
 
 ## 3. Roles
 
-Proposed roles. FPR assigns each one when it adopts the policy. The public repository names roles, never people.
+Proposed roles. FPR assigns each one when it adopts the policy, in a record kept outside this repository. The public repository names roles,
+never people.
 
-| Role | Decides or does |
-|---|---|
-| Data owner | Adopts this policy, accepts risks and settles disagreements. |
-| Data steward | Approves new sources and standards, keeps the registers, answers reports of wrong figures and signs the corrections. |
-| Compliance reviewer | Clears the reviews of federal grant content. This is FPR's Finance and Compliance team, as today. |
-| Legal reviewer | Reviews the Terms & Conditions, FPR's position on licenses and the license of FPR's own work. |
-| Technical custodian | Keeps access to the repository, the credentials, the hosting and the backups. |
-| Contributor | Adds and maintains data under these rules. |
-| Independent reviewer | Does the monthly spot check on figures that person did not build. |
+| Role | Decides or does | Proposed holder (FPR confirms) |
+|---|---|---|
+| Data owner | Adopts this policy, accepts risks and settles disagreements. | A member of FPR's leadership |
+| Data steward | Approves new sources and standards, keeps the registers, answers reports of wrong figures and signs the corrections. | The project lead |
+| Compliance reviewer | Clears the reviews of federal grant content. This is FPR's Finance and Compliance team, as today. | Finance and Compliance |
+| Legal reviewer | Reviews the Terms & Conditions, FPR's position on licenses and the license of FPR's own work. | FPR's legal counsel |
+| Technical custodian | Keeps access to the repository, the credentials, the hosting and the backups. | Whoever administers FPR's GitHub and Azure |
+| Contributor | Adds and maintains data under these rules. | Staff with access to the repository |
+| Independent reviewer | Does the monthly spot check on figures that person did not build. | A staff member who did not build the dataset |
+
+One person may hold more than one role, but the second approval of rule 4.8 and the independent review always come from a person other than
+the author.
 
 Today every change enters through a reviewed change request (a pull request) that must pass the checks, and a contributor may merge their own
 change (`CONTRIBUTING.md`, rules 1, 3 and 5).
@@ -147,6 +151,37 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - Every label, note and definition exists in Spanish and English. The build stops when a label has no Spanish (`docs/i18n.md`).
 - Every technical word a page shows has a glossary entry with a source (`docs/glossary.md`).
 
+### 4.8 Access, credentials and continuity
+
+- **A second approval.** A change to one of these files needs the approval of a person other than its author: the data contract
+  (`contract.py`, `dictionary_src/datasets.json`), the source register (`dictionary_src/sources.json`), the license register, the terms pages
+  and the license texts (`dictionary_src/licences.json`, `dictionary_src/terms_pages.json`, `site/licenses/`), the privacy rules
+  (`places_privacy.py`, `check_refresh.py`, `docs/places-privacy.md`), this policy and its program (`docs/governance.md`, `governance.py`)
+  and the register of credentials. The list is `PROTECTED` in `governance.py`; the Tests workflow names these files in the summary of every
+  pull request that changes them (`python governance.py --protected`).
+- **Credentials.** Every key, token or account that a workflow or a build uses has a record in the register of credentials
+  (`dictionary_src/credentials.json`): its names, the service, what it is for, where it is used, the role that keeps it, the day it runs out
+  and its guide. Never its value: the values are GitHub secrets of the repository, or environment variables of the computer that runs a
+  local rebuild. The data contract fails when a workflow or a script uses a credential with no record, and warns 30 days before one runs out;
+  the daily issue "Data freshness" lists it too (`python governance.py --credentials`).
+- **Continuity.** The rebuilds that run on a person's computer are written down, with what the computer needs and where the downloads are kept
+  (`docs/local-rebuilds.md`), so that a backup person can run them. The technical custodian keeps the credentials and renews them.
+
+### 4.9 Withdrawal, incidents and retention
+
+- **Withdrawal.** A published file leaves the site only through a pull request, decided by the data steward, and with an entry in the register
+  of withdrawals (`dictionary_src/withdrawals.json`): the day, the files, the reason, the role that decided and a public note that never
+  repeats what was withdrawn or names who asked. The data contract fails when the ledger records a removed file with no entry. The Data
+  governance page lists the entries. A wrong figure is corrected (rule 4.5), not withdrawn.
+- **Incidents.** Published data that should not be (personal data, a place that rule 4.2 counts and does not draw, a suppressed count, data
+  whose terms do not allow publication) is taken off the site within one working day of the report, without repeating it in public.
+  Rewriting the repository's history to erase it is decided by the data owner with the legal reviewer.
+- **Requests to remove something**, from a publisher or a person, are answered within ten working days, through a private contact.
+- **Retention.** Every published version stays in the repository's history. Each quarter the Snapshot workflow makes a dated snapshot of
+  the published data, `data-YYYY-qN`, as a GitHub release that can be cited (`python snapshot.py`). A snapshot is never changed, except under
+  the privacy procedure.
+- The procedures, step by step: `docs/withdrawals.md`. The times are targets of this policy, which FPR confirms when it adopts it.
+
 ## 5. Registers and checks
 
 | Register | File | What it holds |
@@ -165,7 +200,9 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Facts from the source | `dictionary_src/facts.json` | Figures as their publishers state them |
 | Corrections | `dictionary_src/corrections.json` | Every correction of a published figure |
 | Wanted data | `site/data/wanted.json` | Sources considered, and why each is live, blocked or waiting |
-| Freshness | `refresh/sources.json` | When each source is checked for new data and who approves its refresh |
+| Freshness | `refresh/sources.json` | When each source is checked for new data and who approves its refresh; for the rebuilds that run on a person's computer, the command (`docs/local-rebuilds.md`) |
+| Withdrawals | `dictionary_src/withdrawals.json` | Every published file that left the site: the day, the reason, the role that decided, a public note and the change (rule 4.9). The ledger's `removed` list must match it |
+| Credentials | `dictionary_src/credentials.json` | Every key, token or account a workflow or a build uses: the role that keeps it, the day it runs out and its guide; never its value (rule 4.8) |
 
 The Tests workflow runs on every pull request: the Python and Node tests, the data contract (with the 12-month clock on source terms), the
 check that a new year of data comes with a fresh reading of its source's terms, the Spanish check, the generated files, the page weight and
@@ -196,8 +233,12 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government. Which address answers for the datasets is a decision of FPR. | FPR |
 | The pages do not describe their datasets in schema.org terms, which dataset search engines read. | Decision 135, step 9 |
 | The lineage of a source (where its figures came from, and which other source reports the same subject) is written in English, and the data dictionary page does not show it. It is in the full dictionary file and in the catalog in DCAT. No dictionary entry yet compares the sources of each subject in one place. | Decision 135, step 8 |
-| An administrator of the repository can merge a change with no second person's approval, also a change to sources and licenses. Other contributors need one approval (a rule on the published branch, as GitHub reported it on 2026-12-13). | 6 |
-| No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
+| The second approval of rule 4.8 is not enforced. A rule on the published branch asks one approval of other contributors; an administrator of the repository can merge with none, also a change to the files of rule 4.8 (as GitHub reported it on 2026-12-13). Enforcing it is a change to the repository's settings, which its administrators make. | 6, FPR |
+| For 6 of the 8 credentials the register does not record the day they run out: the service's own page shows it, and a person records it there. | 6 |
+| FPR has not named a backup person for the rebuilds that run on a person's computer. | FPR |
+| The raw downloads are kept on the project lead's computer, not in a place FPR backs up. Where FPR keeps them, and for how long, is a decision of FPR: it needs a check that each source's terms allow keeping a copy. | FPR |
+| The times of rule 4.9 (one working day for an incident, ten for a request) are targets that FPR has not confirmed, and no private address for requests to remove something is named apart from the contact of the Terms & Conditions. | FPR |
+| The quarterly snapshot is a GitHub release with no persistent identifier (such as a DOI). Whether to register one is a decision of FPR. | FPR |
 | The open reviews have no owner and no target date, and there is no review calendar. | 8 |
 | The Terms & Conditions are a draft for legal review. | FPR |
 
