@@ -153,7 +153,7 @@ async function setGaps(on) {
   if (!on) { $('#gapNote').textContent = ''; return; }
   const blocks = await loadBlocks();
   if (!$('#lyGaps').checked) return;
-  const walk = blocks.length > 0 && blocks[0].length > 4, far = v => v == null ? Infinity : v, sTxt = v => v == null ? fmt(9999) + '+' : fmt(v), dist = b => far(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
+  const walk = blocks.length > 0 && blocks[0].length > 4, beyondM = v => v == null ? Infinity : v, sTxt = v => v == null ? fmt(9999) + '+' : fmt(v), dist = b => beyondM(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
   const far = blocks.filter(b => dist(b) > 800 && b[2] >= 40), people = blocks.filter(b => dist(b) > 800).reduce((a, b) => a + b[2], 0), all = blocks.reduce((a, b) => a + b[2], 0);
   NET.gapLayer = L.layerGroup(far.map(b => L.circleMarker([b[1], b[0]], { pane: 'gaps', radius: Math.min(14, 2 + Math.sqrt(b[2]) * .45), color: '#B56D00', weight: .6, fillColor: '#FFA600', fillOpacity: .45 })
     .bindTooltip(walk ? Th(b[4] == null ? '<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)' : '<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(b[2]), m: fmt(b[4]), s: sTxt(b[3]) })

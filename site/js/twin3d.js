@@ -576,7 +576,7 @@ async function setGaps(on) {
   if (!on) { $('#gapNote').textContent = ''; return; }
   const blocks = await Data.json('data/population_blocks.json');
   if (!$('#lyGaps').checked) return;
-  const walk = blocks.length > 0 && blocks[0].length > 4, far = v => v == null ? Infinity : v, dist = b => far(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
+  const walk = blocks.length > 0 && blocks[0].length > 4, beyondM = v => v == null ? Infinity : v, dist = b => beyondM(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
   const people = blocks.filter(b => dist(b) > 800).reduce((a, b) => a + b[2], 0), all = blocks.reduce((a, b) => a + b[2], 0);
   if (!map.getSource('gaps')) {
     map.addSource('gaps', { type: 'geojson', data: { type: 'FeatureCollection', features: blocks.filter(b => dist(b) > 800 && b[2] >= 40).map(b => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [b[0], b[1]] }, properties: { n: b[2], s: b[3] == null ? fmt(9999) + '+' : fmt(b[3]), w: walk ? 1 : 0, m: walk && b[4] != null ? b[4] : -1 } })) } });
