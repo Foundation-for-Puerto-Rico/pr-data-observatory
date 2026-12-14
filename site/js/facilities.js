@@ -6,6 +6,7 @@ const Facilities = (() => {
   if (!map.getPane('facilities')) { map.createPane('facilities'); map.getPane('facilities').style.zIndex = 395; }   // above the routes, under the markers
   if (!map.getPane('facLines')) { map.createPane('facLines'); map.getPane('facLines').style.zIndex = 394; }   // line layers with line.under (the transmission lines), under the facility points
   const sw = (k) => $('#' + F.LAYERS[k].id);
+  F.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // the earthquakes' minimum magnitude of the address (qm=), before the layer is drawn
 
   async function show(k) {
     const L0 = F.LAYERS[k];
@@ -117,7 +118,17 @@ const Facilities = (() => {
     else if (st.layers[k]) st.layers[k].setStyle(st.layers[k].options.style);
     if (st.docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]);
   });
+  // The Earthquakes layer's minimum magnitude (the legend's picker, core/facilities.js quakeMin): redraw through the filter, the note and legend follow; the address keeps it (qm=)
+  function quakeMin(v) {
+    const was = F.quakeMin(); if (F.quakeMin(v) === was) return null;
+    const d = st.docs.quakes; if (!d) return null;
+    if (st.layers.quakes) { st.layers.quakes.clearLayers(); st.layers.quakes.addData(d); }
+    const el = F.noteEl('quakes', document); el.innerHTML = esc(F.noteText('quakes', d, T('Home tab'))) + F.legendHtml('quakes', d);
+    if (typeof writeHash === 'function') writeHash();
+    return el;
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (!t || !t.matches || !t.matches('[data-quake-min]')) return; const el = quakeMin(+t.value), p = el && el.querySelector('[data-quake-min]'); if (p) p.focus(); });   // focus stays on the picker, drawn anew
   F.addHelp(HELP);   // the help buttons of these layers (app.js loads this script on the first click)
-  return { show, hide, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }),
+  return { show, hide, quakeMin, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }),
     tool: () => { const ec = document.getElementById('ecCommute'); if (ec) ec.innerHTML = cmOn() ? cmTool() : ''; } } };   // the Analysis tab draws its copy of the picker when its panel is built
 })();
