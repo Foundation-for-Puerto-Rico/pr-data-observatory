@@ -115,10 +115,10 @@ class DatasetTests(unittest.TestCase):
             {"type": "Feature", "properties": {"GEOID": "72003", "municipality": "Aguada"}}]}), encoding="utf-8")
         (self.dir / "rent.json").write_text(json.dumps({"years": [2010, 2011, 2012], "geo": {"ids": ["72001", "72003", "72"]}}), encoding="utf-8")
         self.rec = {"id": "rent", "file": "rent.json", "title": {"en": "Rent", "es": "Alquiler"}, "domains": ["housing"],
-                    "geography": {"level": "municipio", "key": "geo.ids"}, "time": {"type": "period", "first": 2010, "last": 2012, "years_path": "years"},
+                    "geography": {"level": "municipio", "key": "geo.ids", "boundary_year": 2020}, "time": {"type": "period", "first": 2010, "last": 2012, "years_path": "years"},
                     "sources": ["census"], "licence_class": "open", "cadence": "annual", "tier": "small", "published": "2026-10", "review": []}
         self.geo_rec = {"id": "municipios", "file": "municipios.geojson", "title": {"en": "M", "es": "M"}, "domains": ["system.docs"],
-                        "geography": {"level": "municipio", "key": "field:GEOID"}, "time": {"type": "static"}, "sources": ["census"],
+                        "geography": {"level": "municipio", "key": "field:GEOID", "boundary_year": 2020}, "time": {"type": "static"}, "sources": ["census"],
                         "licence_class": "open", "cadence": "static", "tier": "small", "published": "2026-10", "review": []}
 
     def tearDown(self):
@@ -202,7 +202,7 @@ class DatasetTests(unittest.TestCase):
 
     def test_personal_data_column_fails_unless_reviewed(self):
         (self.dir / "places.json").write_text(json.dumps([{"name": "Cafe", "municipality": "Adjuntas", "phone": "x"}]), encoding="utf-8")
-        place = {"id": "places", "file": "places.json", "title": {"en": "P", "es": "P"}, "domains": ["housing"], "geography": {"level": "point", "key": "field:municipality", "joins_to": "municipio"},
+        place = {"id": "places", "file": "places.json", "title": {"en": "P", "es": "P"}, "domains": ["housing"], "geography": {"level": "point", "key": "field:municipality", "joins_to": "municipio", "boundary_year": 2020},
                  "time": {"type": "snapshot"}, "sources": ["osm"], "licence_class": "open-with-conditions", "cadence": "snapshot", "tier": "small", "published": "2026-10", "review": []}
         self.assertIn("column 'phone'", messages(self.check(self.rec, self.geo_rec, place)[0]))
         place["review"] = [{"type": "pii", "status": "open", "fields": ["phone"], "note": "to be removed"}]
@@ -212,7 +212,7 @@ class DatasetTests(unittest.TestCase):
 
     def test_owner_columns_in_housing_variables_are_not_personal_data(self):
         (self.dir / "places.json").write_text(json.dumps([{"name": "Cafe", "municipality": "Adjuntas", "owner_cost_burden_pct": 3}]), encoding="utf-8")
-        place = {"id": "places", "file": "places.json", "title": {"en": "P", "es": "P"}, "domains": ["housing"], "geography": {"level": "point", "key": "field:municipality", "joins_to": "municipio"},
+        place = {"id": "places", "file": "places.json", "title": {"en": "P", "es": "P"}, "domains": ["housing"], "geography": {"level": "point", "key": "field:municipality", "joins_to": "municipio", "boundary_year": 2020},
                  "time": {"type": "snapshot"}, "sources": ["osm"], "licence_class": "open-with-conditions", "cadence": "snapshot", "tier": "small", "published": "2026-10", "review": []}
         self.assertEqual(errors(self.check(self.rec, self.geo_rec, place)[0]), [])
 
@@ -234,7 +234,7 @@ class DatasetTests(unittest.TestCase):
         (self.dir / "geo" / "crosswalk.json").write_text(json.dumps({"units": units}), encoding="utf-8")
 
     def tract_rec(self):
-        return {"id": "tracts", "file": "geo/tracts.geojson", "title": {"en": "T", "es": "T"}, "domains": ["system.docs"], "geography": {"level": "tract", "key": "field:GEOID"},
+        return {"id": "tracts", "file": "geo/tracts.geojson", "title": {"en": "T", "es": "T"}, "domains": ["system.docs"], "geography": {"level": "tract", "key": "field:GEOID", "boundary_year": 2020},
                 "time": {"type": "static"}, "sources": ["census"], "licence_class": "open", "cadence": "static", "tier": "small", "published": "2026-10", "review": []}
 
     def write_tracts(self, ids):
@@ -281,6 +281,16 @@ class DatasetTests(unittest.TestCase):
             self.assertNotIn("joins_to", messages(self.check(r, self.geo_rec)[0]), level)
         r = dict(self.rec, geography={"level": "polygon", "key": "geo.ids", "joins_to": "county"})
         self.assertIn("joins_to must be one of", messages(self.check(r, self.geo_rec)[0]))
+
+    def test_census_areas_state_the_year_of_their_boundaries(self):
+        """Data standard 2: a record of Census areas (or of shapes joined to them) states 2020, the year of the crosswalk's areas; no other record states one."""
+        for g in ({"level": "barrio", "key": "geo.ids"}, {"level": "polygon", "key": "geo.ids", "joins_to": "tract"}):
+            self.assertIn("boundary_year is required", messages(self.check(dict(self.rec, geography=g), self.geo_rec)[0]), g)
+        r = dict(self.rec, geography={"level": "municipio", "key": "geo.ids", "boundary_year": 2010})
+        self.assertIn("convert the data", messages(self.check(r, self.geo_rec)[0]))
+        r = dict(self.rec, geography={"level": "point", "key": None, "boundary_year": 2020})
+        self.assertIn("only for Census areas", messages(self.check(r, self.geo_rec)[0]))
+        self.assertNotIn("boundary_year", messages(self.check(self.rec, self.geo_rec)[0]))
 
     def test_duplicate_ids_and_files(self):
         a, b = dict(self.rec), dict(self.rec)

@@ -242,7 +242,7 @@ function fileLinks(e) {
 }
 function entryBody(e) {
   const src = e.sources.map(id => D.sources[id]).filter(Boolean), c = e.coverage || {};
-  const h = (v) => v ? esc(v) : '', facts = [[T('Unit'), e.unit && lblHtml(e.unit, e)], [T('Type'), h(VTYPE[e.value_type])], [T('Geography'), e.geography && lblHtml(e.geography, e)], [T('Years'), h(yearsText(e))], [T('Updates'), c.frequency ? lblHtml(c.frequency, e) : h(TIME[c.timeline])], [T('Domain'), `${esc(dpath(e.domain))} › ${lblHtml(e.group, e)}`], [T('Also tagged'), h((e.domains || []).slice(1).map(dpath).join(', '))], [T('Kind'), h(KIND[e.kind])], [T('Added'), h(e.added)]].filter(f => f[1]);
+  const h = (v) => v ? esc(v) : '', facts = [[T('Unit'), e.unit && lblHtml(e.unit, e)], [T('What it counts'), e.counts_label && lblHtml(e.counts_label, e)], [T('Kind of dollars'), e.dollars_label && lblHtml(e.dollars_label, e)], [T('Type'), h(VTYPE[e.value_type])], [T('Geography'), e.geography && lblHtml(e.geography, e)], [T('Levels'), e.levels_label && lblHtml(e.levels_label, e)], [T('Years'), h(yearsText(e))], [T('Updates'), c.frequency ? lblHtml(c.frequency, e) : h(TIME[c.timeline])], [T('Domain'), `${esc(dpath(e.domain))} › ${lblHtml(e.group, e)}`], [T('Also tagged'), h((e.domains || []).slice(1).map(dpath).join(', '))], [T('Kind'), h(KIND[e.kind])], [T('Added'), h(e.added)]].filter(f => f[1]);
   const vals = e.values && Object.keys(e.values).length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(T('Codes for {name}, scrollable', { name: nameOf(e) }))}"><table class="pt codes"><thead><tr><th scope="col">${esc(T('Code'))}</th><th scope="col">${esc(T('Meaning'))}</th></tr></thead><tbody>${Object.entries(e.values).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>` : '';
   const views = (e.where.view || []).map(v => { const h = safeHref(v.href); return h ? `<li><a href="${esc(v.href)}">${esc(v.label)}</a></li>` : ''; }).join('');
   const see = (e.see_also || []).map(id => { const t = resolveId(id); return t ? `<li><a href="#${esc(t)}" data-open="${esc(t)}">${esc(nameOf(D.byId[t]))}</a> <small>${esc(dpath(D.byId[t].domain))}</small></li>` : ''; }).join('');
@@ -300,11 +300,7 @@ async function downloadSeries(e) {
   const ys = Object.keys(v.years).sort(), hasM = !!v.moe;
   const head = ['GEOID', T('Municipality'), ...ys.flatMap(y => hasM ? [y, T('{year} margin of error', { year: y })] : [y])];
   const rows = j.geo.names.map((n, i) => [j.geo.ids[i], n, ...ys.flatMap(y => hasM ? [(v.years[y] || [])[i], ((v.moe || {})[y] || [])[i]] : [(v.years[y] || [])[i]])]);
-  saveCsv(`pr_digital_twin_${e.id.replace(/[^a-z0-9]+/g, '_')}.csv`, head, rows);
-}
-function saveCsv(name, header, rows) {
-  const q = (v) => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + [header, ...rows].map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  saveFile({ name: `pr_observatory_${e.id.replace(/[^a-z0-9]+/g, '_')}.csv`, rows: [head, ...rows], from: e.sources });
 }
 async function downloadDictionary() {
   const btn = $('#dlDict'), lbl = btn.lastChild, text = lbl.textContent;
@@ -313,7 +309,7 @@ async function downloadDictionary() {
     try { await withDetail(D.entries); } catch (err) { $('#dCount').textContent = T('The download could not be prepared ({error}). Check your connection and try again.', { error: err.message }); return; } finally { btn.disabled = false; lbl.textContent = text; }
   }
   const head = ['id', T('name'), T('domain'), T('also tagged'), T('group'), T('kind'), T('type'), T('unit'), T('geography'), T('years'), T('updates'), T('plain description'), T('definition'), T('how it is computed'), T('how to read it'), T('cautions'), T('sources'), T('source detail'), T('data fields'), T('related'), T('added')];
-  saveCsv('pr_digital_twin_data_dictionary.csv', head, D.entries.map(e => [e.id, e.name, dpath(e.domain), (e.domains || []).slice(1).map(dpath).join('; '), e.group, KIND[e.kind], VTYPE[e.value_type], e.unit, e.geography, yearsText(e), (e.coverage || {}).frequency || '', e.plain, e.definition, e.method, e.how_to_read || '', (e.caveats || []).join(' | '), e.sources.map(id => (D.sources[id] || {}).name || id).join('; '), e.source_detail || '', (e.where.files || []).join('; '), (e.see_also || []).join('; '), e.added]));
+  saveFile({ name: 'pr_observatory_data_dictionary.csv', rows: [head, ...D.entries.map(e => [e.id, e.name, dpath(e.domain), (e.domains || []).slice(1).map(dpath).join('; '), e.group, KIND[e.kind], VTYPE[e.value_type], e.unit, e.geography, yearsText(e), (e.coverage || {}).frequency || '', e.plain, e.definition, e.method, e.how_to_read || '', (e.caveats || []).join(' | '), e.sources.map(id => (D.sources[id] || {}).name || id).join('; '), e.source_detail || '', (e.where.files || []).join('; '), (e.see_also || []).join('; '), e.added])], from: ['dictionary.json'] });
 }
 
 // ── Sources, glossary, files ─────────────────────────────────────────────────

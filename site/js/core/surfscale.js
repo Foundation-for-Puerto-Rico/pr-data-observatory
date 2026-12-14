@@ -1,8 +1,10 @@
 /* PR Data Observatory core: the colors of the surface heat image (heat_surface.png, made by surface_image.py; HANDOFF decision 88, docs/heat.md "The surface on
    the map"). Both maps load this file with the image, the first time its switch is turned on.
 
-   The image's pixels are the 64 steps of a fixed scale (Puerto Rico's: gray at the island's median). open() reads the steps once, by the palette the build used
-   (the same interpolation and rounding as surface_image.ramp); then
+   The image's pixels are the steps of a fixed range. For the slope image that is its scale, in 64 steps. The heat images store more than their scale
+   (meta.stored: low, high, steps and the color stops of the build's palette): Puerto Rico's scale ends where 2% of the land is left on each side, and the
+   stored range reaches twice as far from the median, so the hottest ground of a city keeps its own value. open() reads the steps once, by the palette the
+   build used (the same interpolation and rounding as surface_image.ramp); then
      stats(box)      the scale of the land in a lon/lat box [w, s, e, n]: centered on its median, its ends at the larger distance from the median to the 2nd and
                      98th percentiles (at least 1 °C), so a city shows its own hot and cool places; null when the box holds too little land
      paint(scale)    the picture recolored on that scale, as a blob URL (the map lays it where the image was); the last two URLs are kept, older ones revoked
@@ -34,11 +36,12 @@
     const W = img.naturalWidth, H = img.naturalHeight, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
     const src = cx.getImageData(0, 0, W, H).data, sc = meta.scale, stops = sc.stops;
+    const st = meta.stored || { low: sc.low, high: sc.high, steps: STEPS, stops }, N = st.steps;   // what the pixels hold: the scale itself, or a wider range
     const pal = new Map();
-    for (let k = 0; k < STEPS; k++) { const c = at(stops, k / (STEPS - 1)).map(roundEven); pal.set((c[0] << 16) | (c[1] << 8) | c[2], k + 1); }
+    for (let k = 0; k < N; k++) { const c = at(st.stops, k / (N - 1)).map(roundEven); pal.set((c[0] << 16) | (c[1] << 8) | c[2], k + 1); }
     const step = new Uint8Array(W * H);
     for (let i = 0, p = 0; i < step.length; i++, p += 4) if (src[p + 3]) step[i] = pal.get((src[p] << 16) | (src[p + 1] << 8) | src[p + 2]) || 0;
-    const value = (k) => sc.low + (k - 1) / (STEPS - 1) * (sc.high - sc.low);
+    const value = (k) => st.low + (k - 1) / (N - 1) * (st.high - st.low);
     const island = { low: sc.low, centre: sc.centre, high: sc.high };
     const [w, s, e, n] = meta.bounds, my0 = mercY(s), my1 = mercY(n);
     const out = cx.createImageData(W, H), px = new Uint32Array(out.data.buffer), urls = [];
@@ -48,11 +51,11 @@
       const c0 = Math.max(0, Math.floor((box[0] - w) / (e - w) * W)), c1 = Math.min(W, Math.ceil((box[2] - w) / (e - w) * W));
       const r0 = Math.max(0, Math.floor((my1 - mercY(Math.min(box[3], 85))) / (my1 - my0) * H)), r1 = Math.min(H, Math.ceil((my1 - mercY(Math.max(box[1], -85))) / (my1 - my0) * H));
       if (c1 <= c0 || r1 <= r0) return null;
-      const by = Math.max(1, Math.floor(Math.sqrt((c1 - c0) * (r1 - r0) / 250000))), hist = new Uint32Array(STEPS + 1);   // at most about 250,000 pixels looked at
+      const by = Math.max(1, Math.floor(Math.sqrt((c1 - c0) * (r1 - r0) / 250000))), hist = new Uint32Array(N + 1);   // at most about 250,000 pixels looked at
       let n_ = 0;
       for (let r = r0; r < r1; r += by) for (let c = c0, i = r * W + c0; c < c1; c += by, i += by) { const k = step[i]; if (k) { hist[k]++; n_++; } }
       if (n_ < MIN_PX) return null;
-      const q = (p) => { let acc = 0; const want = p * n_; for (let k = 1; k <= STEPS; k++) { acc += hist[k]; if (acc >= want) return value(k); } return value(STEPS); };
+      const q = (p) => { let acc = 0; const want = p * n_; for (let k = 1; k <= N; k++) { acc += hist[k]; if (acc >= want) return value(k); } return value(N); };
       const med = q(0.5), half = Math.max(1, Math.ceil(Math.max(med - q(0.02), q(0.98) - med)));
       return { low: med - half, centre: med, high: med + half };
     }
@@ -60,8 +63,8 @@
       const key = [scale.low, scale.centre, scale.high, min].join();
       if (key === last && urls.length) return Promise.resolve(urls[urls.length - 1]);
       last = key;
-      const lut = new Uint32Array(STEPS + 1);
-      for (let k = 1; k <= STEPS; k++) {
+      const lut = new Uint32Array(N + 1);
+      for (let k = 1; k <= N; k++) {
         const c = at(stops, (value(k) - scale.low) / (scale.high - scale.low)).map(Math.round);
         lut[k] = min != null && value(k) < min - 1e-9 ? 0 : (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0];   // ImageData is RGBA in memory (little-endian ABGR as a 32-bit word); a step below the threshold is transparent
       }
@@ -91,7 +94,7 @@
       return `<div class="surf-min"><label for="${id}">${esc(T('Show only above'))}</label><input type="range" id="${id}" data-surf-min="${me}" min="${lo}" max="${hi}" step="${by}" value="${min == null ? lo : min}" aria-valuetext="${esc(label(min))}"><output for="${id}">${esc(label(min))}</output></div>`;
     }
     const floor = (v) => { if (v === undefined) return min; min = v == null || !isFinite(v) ? null : +v; return min; };
-    const me = images.push(null) - 1, api = { W, H, island, stats, paint, legend, threshold, floor, steps: () => step };
+    const me = images.push(null) - 1, api = { W, H, island, stored: { low: st.low, high: st.high, steps: N }, stats, paint, legend, threshold, floor, steps: () => step };
     images[me] = api;
     return api;
   }

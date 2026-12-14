@@ -97,19 +97,20 @@
   // Real words that are one edit from a topic word: never corrected ("tienes" is not "trenes", "Guayabal" is not Guayama, "Cidral" is not Cidra). tests/ask_words.js
   // writes them: common Spanish and English words, the observatory's own texts, every name of the gazetteer and of the barrios that the correction would change.
   /* PROTECTED-BEGIN (tests/ask_words.js) */
-  const PROTECTED = new Set(('acercan adjusts adulta adultas alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barril barros batches berrios bimbas bonito boquern botija ' +
-    'botijas breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan carey cargan cargar caribe caridad carlos carola carolinas casey ' +
+  const PROTECTED = new Set(('acercan adjusts adulta adultas alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barros batches berrios bimbas bonito boquern botija botijas ' +
+    'breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan cares carey cargan cargar caribe caridad carlos carola carolinas casey ' +
     'casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cierra cifra codificacion colina collective combinando comentarios ' +
     'comercio compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos cosechadas cresta critically cuales cuarta cubones cuebas ' +
-    'cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves desarrollado desserts divida diving dorados escobar especially essentially estacionales estacionar estadio exenciones expressive extensive ' +
-    'fares fatalidades fatalities finest floors founding frames fuentes garage generativa generative gentle gravel grazes guaonica guayabo guayabos guayana horses hostel hostels immigrants incentivos informaban ' +
-    'inmigrantes intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall landuse lanes latas leading leaking legislature liability lijas lindas lineal linear listan ' +
-    'listar llanos llegan llenar llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation ' +
-    'medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagadas pagados paints pajilla palmar palomas panell papeles ' +
-    'parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas pointy policiales polluters ponche prados ' +
-    'preciso precisos programado propia proyectados puerca puerco qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale resiliency restate rinon rivera rivero roofers ' +
-    'router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics ' +
-    'traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
+    'cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves desarrollado desserts divida diving dorados ejecuciones escobar especially essentially estacionales estacionar estadio estudiantiles exenciones ' +
+    'expressive extensive fares fatalidades fatalities finest floors founding frames fuentes garage generativa generative gentle gravel grazes guaonica guayabo guayabos guayana horses hostel hostels immigrants ' +
+    'incentivos informaban inmigracion inmigrantes intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall landuse lanes latas leading leaking legislature liability lijas lindas ' +
+    'lineal linear listan listar llanos llegan llenar llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino ' +
+    'markers matias mediation medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagadas pagados paints pajilla palmar ' +
+    'palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas pointy policiales ' +
+    'polluters ponche prados preciso precisos principles programado propia proyectados puerca puerco qualify quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale resiliency restate retirarlos ' +
+    'rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated ' +
+    'termination tienden toledo topics traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vegano vencen vender ventaja viales viendo ' +
+    'writes writing yaguez barril quemando vatios').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
@@ -119,6 +120,8 @@
   const HP = (hash, es, en) => ({ href: 'health-conditions.html#' + hash, es, en });
   const HEALTH_PAGE = { conditions: HP('all', 'Condiciones de salud: cifras de Puerto Rico', 'Health conditions: figures for Puerto Rico'), deaths: HP('deaths', 'Muertes por corazón y derrame, por municipio', 'Heart and stroke deaths by municipio'),
     causes: HP('causes', 'De qué muere la gente, por municipio', 'What people die of, by municipio'), cancer: HP('cancer', 'Cáncer por tipo en Puerto Rico', 'Cancer by type in Puerto Rico') };
+  // The Knowledge Area page Tourism supply (decision 131, step 6): tourism places by municipio, category and type, with their lists.
+  const TOURISM_PAGE = { href: 'tourism-supply.html', es: 'Oferta turística: lugares por municipio y tipo', en: 'Tourism supply: places by municipio and type' };
   const SP = (hash, es, en) => ({ href: 'substance-use.html#' + hash, es, en });
   const SUD_PAGE = { deaths: SP('municipios', 'Muertes por sobredosis y por alcohol, por municipio', 'Overdose and alcohol deaths by municipio'), adults: SP('adults', 'Adultos: beber, vapear y fumar en Puerto Rico', 'Adults: drinking, vaping and smoking in Puerto Rico'),
     rx: SP('prescribing', 'Recetas de opioides en Medicare, por municipio', 'Opioid prescriptions in Medicare by municipio'), treatment: SP('treatment', 'Lugares que ofrecen tratamiento, por municipio', 'Places that offer treatment by municipio') };
@@ -181,6 +184,7 @@
     ['agriculture', 'agricultores|fincas|finca|cosechas|ganaderia|pesca|pescadores', 'farmers|crops|fisheries|ranching', 'jobs_naics_11', ''],
     ['nonprofits', 'organizaciones comunitarias|ong|ongs|organizaciones sin fines de lucro|fundaciones|tercer sector', 'ngo|ngos|charities|charity|community organizations|nonprofit sector', 'npo_all|npo_501c3', ''],
     ['federal', 'fondos federales|dinero federal|chavos federales|ayuda federal|fondos de recuperacion|recuperacion|cdbg|cdbg-dr|asignaciones federales', 'federal funds|federal money|federal funding|recovery funds|recovery|cdbg|cdbg-dr', 'fed_awards_total|fema_pa_obligated|fed_grants|fed_direct_payments|fed_contracts|fed_loans|fed_other', '', { domain: 'public-money' }],
+    ['tourism_supply', 'oferta turistica|lugares turisticos|sitios turisticos|atracciones turisticas', 'tourism supply|tourism places|tourist places|tourist attractions', 'tourism_places', 'lyPlaces', { domain: 'economy.visitor-economy', page: TOURISM_PAGE }],   // decision 131, step 6
     ['tourism', 'turistas|visitantes|hospederias|paradores|cruceros|chinchorros|turismo', 'tourists|visitors|cruise*|tourism', 'tourism_jobs|tourism_places|lodging_places', 'lyPlaces', { domain: 'economy.visitor-economy', last: true }],
     // health
     ['health', 'salud|sistema de salud|servicios de salud|acceso a salud|acceso a la salud|cuidado de salud|atencion medica|servicios medicos', 'health|healthcare|health care|health services|medical care|access to care|health access', 'hc_sites|hpsa_pc_short|hc_drive_min|acs_uninsured_pct|cms_hospitals', '', { domain: 'health' }],

@@ -158,6 +158,9 @@ class ThePublishedFigures(unittest.TestCase):
         self.assertTrue(broken(lambda x: x.update(oid=["a"] * x["places"])))   # a field beyond the pins
         self.assertTrue(broken(lambda x: x["names"].pop()))   # columns of different lengths
         self.assertTrue(broken(lambda x: x["lat5"].__setitem__(0, 4_000_000)))   # a point outside Puerto Rico
+        self.assertTrue(broken(lambda x: x["source"].__setitem__(0, len(x["contributors"]))))   # a place whose contributor is not in the list
+        self.assertTrue(broken(lambda x: x["contributors"][0].__setitem__(1, "")))   # a contributor with no license
+        self.assertTrue(broken(lambda x: x["contributors"].append(list(x["contributors"][0]))))   # a contributor named twice
         self.assertTrue(broken(lambda x: x["signs"].__setitem__(0, 9)))
         self.assertTrue(broken(lambda x: x["types"].reverse()))   # not the order of the counts
         i = next(k for k, w in enumerate(d["municipios"]["withheld"]) if w)   # a withheld place drawn as a pin: one pin too many in its municipio

@@ -2,7 +2,7 @@
 
 The tourism places of the site come from the Places theme of the Overture Maps Foundation. This page says which licences apply, what each one asks,
 where the site meets each condition, and what the refresh checks. Code: `places_refresh.py`. Texts and notices: `site/licenses/`. Tests:
-`tests/test_places_refresh.py`.
+`tests/test_places_refresh.py`. The policy this rule belongs to is `docs/governance.md` (principle 1).
 
 The rule of the project: read the terms of a source before using it. If the terms do not allow the use, the data are not used. If they allow it with
 conditions, the site meets them and gives its readers what they need to meet them too.
@@ -32,6 +32,7 @@ All three allow use, changes and publication, also by a nonprofit and also for t
 no conditions (section 3.1). The data come with no warranty (section 4).
 
 - The text is at `site/licenses/CDLA-Permissive-2.0.txt`.
+- The lists of the Tourism supply page (`js/tourism_supply_list.js`) save their rows with the contributor of each listing, the license of that row, the credit line and the address of the notice; the window of a list links to the notice. `tourism_places.json` holds the contributor and license of each place for this (`contributors`, `source`).
 - The files that share records (`places.json`, `tourism_places.json`) point to the folder: `meta.json` (`places.licence_texts`, `places.notice`) and
   the `sources.overture` block of `tourism_places.json` and `tourism_supply.json`.
 - The file a reader downloads from the map (the places of a municipio, CSV) carries three columns for it: `license` (the licence of the contributor

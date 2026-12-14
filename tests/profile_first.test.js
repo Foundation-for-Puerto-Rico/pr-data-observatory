@@ -51,3 +51,36 @@ test('the first field and the similar municipios are the same with the first fil
     assert.deepStrictEqual(part.peersOf(i), full.peersOf(i), `${name}: similar municipios`);
   }
 });
+
+test('a municipio with no value in the latest year of a dataset gets its own latest year, and the rank is of that year', () => {
+  const p = profile(Core.datasets.FILES.map(f => f.name)), X = p.P.E, pr = X.geo.pr;
+  let older = 0;
+  for (const v of X.list().filter(v => /^muni_/.test(v.key))) {
+    const last = X.values(v.key, {});
+    for (let i = 0; i < pr; i++) {
+      const r = p.rowOf(v, i), name = `${X.geo.names[i]} ${v.key}`;
+      if (last.values[i] != null) { assert.strictEqual(r.year, last.year, name); continue; }
+      const had = v.ys.filter(y => y < last.year && X.values(v.key, { year: y }).values[i] != null);
+      if (!had.length) { assert.strictEqual(r, null, name); continue; }
+      assert.strictEqual(r.year, Math.max(...had), name);
+      assert.strictEqual(r.val, X.values(v.key, { year: r.year }).values[i], name);
+      assert.strictEqual(r.chip, `Puerto Rico fiscal year ${r.year}`, name);   // the Comptroller's series are by fiscal year, and the chip says so (data standards, step 3)
+      older++;
+    }
+  }
+  assert.ok(older > 0, 'some municipio did not report the latest year');
+});
+
+test('only the Comptroller series (muni_*) fall back to an older year; every other row is of its dataset\'s latest year', () => {
+  const p = profile(Core.datasets.FILES.map(f => f.name)), X = p.P.E, pr = X.geo.pr;
+  let rows = 0;
+  for (const v of X.list().filter(v => !/^muni_/.test(v.key) && !v.static)) {
+    const last = X.values(v.key, {}); if (!last) continue;
+    for (let i = 0; i < pr; i++) {
+      const r = p.rowOf(v, i); if (!r) continue;
+      assert.strictEqual(r.year, last.year, `${X.geo.names[i]} ${v.key}: a row of an older year`);
+      rows++;
+    }
+  }
+  assert.ok(rows > 0, 'some rows were checked');
+});

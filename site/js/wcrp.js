@@ -68,7 +68,7 @@ W.basemap = (map) => readyP.then(() => basemapJs || (basemapJs = window.Core.bas
   .then(() => Core.basemap.leaflet(map), () => { map.getContainer().dataset.basemap = 'off'; });
 let vulnP = null, vulnJs = null;
 function loadVuln() {
-  return vulnP || (vulnP = Promise.all([W.coreP, I18N.load('vuln'), vulnJs || (vulnJs = script('js/wcrp_vuln.js?v=4').catch(e => { vulnJs = null; throw e; })), geo()])
+  return vulnP || (vulnP = Promise.all([W.coreP, I18N.load('vuln'), vulnJs || (vulnJs = script('js/wcrp_vuln.js?v=5').catch(e => { vulnJs = null; throw e; })), geo()])
     .then(() => { Vuln.init(); W.vuln = true; if (anchored && Math.abs(scrollY - anchored.y) < 2) { anchored.el.scrollIntoView(); anchored.y = scrollY; } })   // its legend and texts fill in: a part of the page that a link scrolled to stays in place
     .catch(e => { vulnP = null; console.error(e); $('#wmStatus').textContent = T('The vulnerability map could not be loaded. Check your connection, then scroll away and back to try again.'); throw e; }));
 }

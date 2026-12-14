@@ -24,9 +24,24 @@
   'use strict';
   const hexbin = dep('hexbin');
   const years = (y) => Object.keys(y).map(Number).sort((a, b) => a - b);
-  const WINDOW5 = { type: 'window', windowYears: 5 };   // an ACS year is the last year of a five-year window: 2024 is 2020–2024
+  const WINDOW5 = { type: 'window', windowYears: 5, year: 'calendar' };   // an ACS year is the last year of a five-year window: 2024 is 2020–2024
   const isWindow = (sources) => !!sources && sources.length > 0 && sources.every(s => s === 'acs' || s === 'hs_derived');   // a series made only from ACS tables; one that mixes in a yearly count (jobs per employed resident) is not a window
   const sum = (muni, fn) => Object.values(muni).reduce((a, m) => a + (fn(m) || 0), 0);
+  /* The kind of period of a series (data standards, rule 3; docs/engine.md, "Time"): by source here, by file in Datasets.apply. */
+  const year = (kind, more) => Object.assign({ type: 'period', year: kind }, more);
+  const PERIODS = {
+    CAL: year('calendar'), USFY: year('us_fiscal'), PRFY: year('pr_fiscal'), SCHOOL_START: year('school', { named: 'start' }), SCHOOL_END: year('school', { named: 'end' }),
+    EVENT: { type: 'event', year: 'calendar' },   // a year that had the event
+    DATE: { type: 'point', year: 'calendar' },    // one date of each year
+    JUN30: { type: 'point', year: 'calendar', day: '06-30' }, DEC31: { type: 'point', year: 'calendar', day: '12-31' }, CENSUS: { type: 'point', year: 'calendar', day: '04-01' },
+    ESTIMATE: { type: 'vintage', year: 'calendar' },   // population: census counts and yearly estimates
+    SNAP: { type: 'snapshot' },                        // dated by the file's as_of
+    back: (n) => year('calendar', { yearsBack: n }),   // back(4) at 2021 is 2017–2021
+  };
+  const SOURCE_TIME = { qcew: PERIODS.CAL, laus: PERIODS.CAL, nmtc: PERIODS.CAL, ocpr: PERIODS.CAL, ecn: PERIODS.CAL, ppr: PERIODS.CAL, usaspending: PERIODS.USFY,
+    fac: PERIODS.PRFY, ocprstat: PERIODS.PRFY, crim: PERIODS.PRFY, fomb_crim: PERIODS.PRFY, crece: PERIODS.SCHOOL_END, ases: PERIODS.DEC31, hs_census: PERIODS.CENSUS, pep: PERIODS.ESTIMATE };
+  const OPENFEMA_TIME = [[/^hma_/, PERIODS.USFY], [/^nfip_/, PERIODS.CAL], [/^fema_(pa|ia)_/, PERIODS.EVENT]];   // FEMA: by key
+  const timeOf = (key, sources) => isWindow(sources) ? WINDOW5 : !sources || !sources.length ? undefined : sources[0] === 'openfema' ? (OPENFEMA_TIME.find(r => r[0].test(key)) || [])[1] : SOURCE_TIME[sources[0]];
 
   /** The economy file's datasets, and every other series of the Housing file as a dataset of its own (so housing and economy layers can be put on one map). */
   function series(E, econ, hous, muni) {
@@ -37,7 +52,7 @@
     const hv = Object.fromEntries(hous.vars.map(v => [v.key, v]));
     econ.vars.forEach(m => {
       const src = m.from === 'housing' ? hv[m.key] : m; if (!src || !src.years) return;
-      E.add({ ...m, years: src.years, moe: src.moe, basis: src.basis, ys: years(src.years), noShare: m.noShare || m.key === 'fed_loans', prPartial: m.prPartial || m.family === 'fac', dictId: (m.from === 'housing' ? 'housing.' : 'economy.') + m.key, ...(/^jobs_naics_/.test(m.key) ? { withheld: true } : {}), ...(isWindow(m.sources) ? { time: WINDOW5 } : {}) });   // withheld: the source hides small cells (QCEW), so a blank is not a zero
+      E.add({ ...m, years: src.years, moe: src.moe, basis: src.basis, ys: years(src.years), noShare: m.noShare || m.key === 'fed_loans', prPartial: m.prPartial || m.family === 'fac', dictId: (m.from === 'housing' ? 'housing.' : 'economy.') + m.key, ...(/^jobs_naics_/.test(m.key) ? { withheld: true } : {}), time: m.time || timeOf(m.key, m.sources) });   // withheld: the source hides small cells (QCEW), so a blank is not a zero
     });
     const HS_SRC = { pop: ['pep'], census: ['hs_census'], acs: ['acs'], derived: ['acs', 'hs_derived'], fema: ['openfema'] };
     E.sources.hs_census = hous.sources.census; E.sources.hs_derived = hous.sources.derived;
@@ -45,7 +60,7 @@
     hous.vars.forEach(h => {
       if (E.V[h.key]) return;
       const type = h.unit === '$' ? (h.key === 'fema_ia_amount' ? 'total$' : 'level$') : HS_COUNT.has(h.key) ? 'count' : h.unit === '%' ? 'rate' : 'ratio';
-      E.add({ key: h.key, group: 'Housing · ' + h.group, label: h.label, unit: h.unit === '%' || h.unit === '$' ? h.unit : '', d: h.d, type, sources: HS_SRC[h.kind] || ['acs'], ref: h.ref, definition: h.definition, years: h.years, moe: h.moe, plain: h.key === 'median_year_built', housing: true, ...(isWindow(HS_SRC[h.kind] || ['acs']) ? { time: WINDOW5 } : {}), ys: years(h.years), dictId: 'housing.' + h.key });
+      E.add({ key: h.key, group: 'Housing · ' + h.group, label: h.label, unit: h.unit === '%' || h.unit === '$' ? h.unit : '', d: h.d, type, sources: HS_SRC[h.kind] || ['acs'], ref: h.ref, definition: h.definition, years: h.years, moe: h.moe, plain: h.key === 'median_year_built', housing: true, time: timeOf(h.key, HS_SRC[h.kind] || ['acs']), ys: years(h.years), dictId: 'housing.' + h.key });
     });
   }
 
@@ -53,7 +68,7 @@
   function tourism(E, muni, snapYear) {
     E.snapYear = snapYear;
     const pr = E.geo.pr, names = E.geo.names;
-    const snap = (key, label, fn, def) => E.add({ key, group: 'Tourism supply', label, unit: '', d: 0, type: 'count', sources: ['overture'], ref: 'Overture Maps places, classified by FPR', definition: def, static: true, family: 'places', ys: [snapYear], years: { [snapYear]: names.map((n, i) => i === pr ? sum(muni, fn) : fn(muni[n] || {})) } });
+    const snap = (key, label, fn, def) => E.add({ key, group: 'Tourism supply', label, unit: '', d: 0, type: 'count', sources: ['overture'], ref: 'Overture Maps places, classified by FPR', definition: def, static: true, time: { type: 'snapshot', asOf: String(snapYear) }, family: 'places', ys: [snapYear], years: { [snapYear]: names.map((n, i) => i === pr ? sum(muni, fn) : fn(muni[n] || {})) } });
     snap('tourism_places', 'Tourism places (all categories)', m => m.assets, 'Tourism listings (attractions, gastronomy, accommodations, visitor services) with confidence 0.50 or higher, places of worship excluded. A snapshot of listings, not a count of businesses.');
     snap('lodging_places', 'Lodging listings (hotels, inns, rentals)', m => (m.by_category || {}).ACCOMMODATIONS, 'Accommodation listings in the Overture places snapshot.');
     snap('gastronomy_places', 'Restaurant, bar and café listings', m => (m.by_category || {}).GASTRONOMY, 'Gastronomy listings in the Overture places snapshot.');
@@ -101,7 +116,7 @@
         : f.island.ratio ? sum(muni, m => m[f.island.ratio[0]]) / sum(muni, m => m[f.island.ratio[1]]) * 100
           : sum(muni, m => (m[f.island.mean] || 0) * (m[f.key] || 0)) / sum(muni, m => m[f.island.mean]);
       E.add({ key: f.key, group: f.group, label: f.label, unit: f.unit, d: f.d, type: f.type, family: f.family, sources: f.sources, ref: "The observatory's municipality statistics (municipalities.json)", definition: f.definition, static: true,
-        time: { type: 'snapshot' }, ys: [snapYear], years: { [snapYear]: [...vals, island] }, dictId: 'municipalities.' + f.key, ...(f.island === 'none' ? { noIsland: true } : {}),
+        time: { type: 'snapshot', asOf: String(snapYear) }, ys: [snapYear], years: { [snapYear]: [...vals, island] }, dictId: 'municipalities.' + f.key, ...(f.island === 'none' ? { noIsland: true } : {}),
         ...(f.counted ? { counted: [...names.slice(0, pr).map(n => (muni[n] || {})[f.counted] ?? null), sum(muni, m => m[f.counted])] } : {}) });   // counted: the number each share rests on (a share of fewer than 10 places is flagged)
     }
   }
@@ -127,7 +142,7 @@
     const pr = E.geo.pr, names = E.geo.names, at = new Map(names.map((n, i) => [n, i])), snapYear = spec.snapYear || E.snapYear, pass = () => spec.points.filter(spec.filter || (() => true));
     const counts = new Array(pr + 1).fill(0);
     for (const p of pass()) { const i = at.get(p.municipality); if (i != null && i < pr) { counts[i]++; counts[pr]++; } }
-    return E.add({ key: spec.key, group: spec.group, label: spec.label, unit: '', d: 0, type: 'count', family: spec.family || 'places', sources: spec.sources || [], ref: spec.ref, definition: spec.definition, static: true, time: { type: 'snapshot' },
+    return E.add({ key: spec.key, group: spec.group, label: spec.label, unit: '', d: 0, type: 'count', family: spec.family || 'places', sources: spec.sources || [], ref: spec.ref, definition: spec.definition, static: true, time: { type: 'snapshot', asOf: String(snapYear) },
       ys: [snapYear], years: { [snapYear]: counts }, dictId: spec.dictId,
       levels: { hex: { series: (E, L, r) => {
         const b = hexbin.bin(pass(), { area: (L.hex && L.hex.area) || 10 });
@@ -175,15 +190,16 @@
   /** The datasets of a file in the shape of economy_series.json: { years: [..], geo: { ids }, vars: [{ key, group, label, unit, d, type, sources, ref, definition, family, years: {window: array}, moe }] },
       for the 78 municipios and Puerto Rico (the last id). The arrays are put in the order of the engine's places (the order of the file is looked up, not assumed); an empty value stays empty.
       A dataset made only from survey tables is a five-year window (labeled by the years it covers), as in series(). o = { dict: prefix of the dictionary ids ('population.'), group: text put before each
-      group ('Population · ') }. Run after series(), which sets the places. */
+      group ('Population · '), time: the file's kind of period (PERIODS), times: { key: one that differs } }; `time` in the file wins. Run after series(), which sets the places. */
   function seriesFile(E, doc, o = {}) {
     const at = new Map(E.geo.ids.map((id, i) => [id, i])), n = E.geo.pr + 1;
     const align = (arr) => { const out = new Array(n).fill(null); doc.geo.ids.forEach((id, j) => { const i = at.get(id); if (i != null) out[i] = arr[j] == null ? null : arr[j]; }); return out; };
     const each = (o2) => Object.fromEntries(Object.entries(o2).map(([y, arr]) => [y, align(arr)]));
     Object.assign(E.sources, doc.sources || {});
     for (const v of doc.vars) {
-      const years = each(v.years);
-      E.add({ ...v, group: (o.group || '') + v.group, years, moe: v.moe ? each(v.moe) : undefined, ys: Object.keys(years).map(Number).sort((p, q) => p - q), ...(isWindow(v.sources) ? { time: WINDOW5 } : {}), built: doc.built, dictId: (o.dict || '') + v.key });
+      const years = each(v.years), t0 = v.time || (isWindow(v.sources) ? WINDOW5 : (o.times || {})[v.key] || o.time), snap = !!t0 && t0.type === 'snapshot';
+      const t = !t0 ? undefined : snap ? { ...t0, asOf: t0.asOf || doc.as_of } : t0.type === 'window' && !t0.year ? { ...t0, year: 'calendar' } : t0;
+      E.add({ ...v, group: (o.group || '') + v.group, years, moe: v.moe ? each(v.moe) : undefined, ys: Object.keys(years).map(Number).sort((p, q) => p - q), ...(t ? { time: t } : {}), ...(snap ? { static: true } : {}), built: doc.built, dictId: (o.dict || '') + v.key });
     }
   }
 
@@ -252,5 +268,5 @@
     } };
   }
 
-  return { series, tourism, snapshot, derived, points, exposure, seriesFile, levelFile, levelsFor, levelTable, snapshotFile, SNAPSHOT_FIELDS, EXPOSURE_SOURCES };
+  return { series, tourism, snapshot, derived, points, exposure, seriesFile, levelFile, levelsFor, levelTable, snapshotFile, SNAPSHOT_FIELDS, EXPOSURE_SOURCES, PERIODS };
 });

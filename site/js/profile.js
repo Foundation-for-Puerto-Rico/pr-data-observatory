@@ -31,7 +31,9 @@ async function profRest() {
 }
 
 /** The page's place: a region (profile_region.js) or a municipio. */
-const draw = () => (P.reg ? ProfRegion.render(P.reg, regionCtx()) : render(P.area));
+const draw = () => { const r = P.reg ? ProfRegion.render(P.reg, regionCtx()) : render(P.area); tourism(); return r; };
+/** The tourism supply block under the title (js/profile_tourism.js; decision 131, step 6): a municipio, a tourism region or the Eastern Region. */
+const tourism = () => window.ProfTourism && ProfTourism.show($('#pTourism'), P.reg ? { reg: P.reg } : { id: geoidOf(P.area), name: E().geo.names[P.area] }, { T, Tn, fmt, esc, lang: I18N.lang === 'es' ? 'es' : 'en' });
 const dnameOf = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
 const regionCtx = () => ({ X: E(), prIdx: pr(), P, dname: dnameOf, spark, lang: I18N.lang === 'es' ? 'es' : 'en' });
 
@@ -46,12 +48,21 @@ function peersOf(i) {
   return { list: Core.stats.peers(i, [pop.map(lg), pop.map((x, k) => area[k] ? lg(x / area[k]) : null)], pr(), 5), year: r.year };
 }
 
+/** Series where an empty latest year means "the municipio did not report it": the Comptroller's municipal finance and staff series (muni_*).
+    Only these fall back to the place's latest reported year. Elsewhere an empty year means something else (no FEMA money that year, a figure
+    the federal statistics agency withheld), and an older year would read as the current one, so the row is left out as before. */
+const UNREPORTED_GAP = /^muni_/;
+
 /** One row of a dataset for place i, or null when the place has no value and the dataset gives no meaning to an empty place. */
 function rowOf(v, i) {
-  const X = E(), raw = X.values(v.key, {}); if (!raw) return null;
-  const L0 = { key: v.key, norm: 'value' }, val = raw.values[i], miss = val == null ? X.missing(L0, i) : null;
+  const X = E(), L0 = { key: v.key, norm: 'value' }; let raw = X.values(v.key, {}); if (!raw) return null;
+  const miss = raw.values[i] == null ? X.missing(L0, i) : null;
+  if (raw.values[i] == null && !miss && !v.static && UNREPORTED_GAP.test(v.key)) {   // a series where an empty year means the municipio did not report it: the latest year this place has a value, and the row says that year
+    for (const y of v.ys.filter(y => y < raw.year).reverse()) { const a = X.values(v.key, { year: y }); if (a && a.year === y && a.values[i] != null) { raw = a; break; } }
+  }
+  const val = raw.values[i];
   if (val == null && !miss) return null;
-  const n = Core.normalize.defaultNorm(v, 'fill'), L = { key: v.key, norm: n }, cmp = n === 'value' ? raw : X.values(v.key, { norm: n });
+  const n = Core.normalize.defaultNorm(v, 'fill'), L = { key: v.key, norm: n }, cmp = n === 'value' ? raw : X.values(v.key, { norm: n, year: raw.year });
   const moe = X.moe(L0, raw.year), rk = cmp ? Core.stats.rank(cmp.values, i, pr()) : null;
   const trend = v.static ? null : v.ys.slice(-15).map(y => { const a = X.calc(L, y); return a ? [y, a[i]] : [y, null]; }).filter(p => p[1] != null);
   const dom = P.parent.get(P.domainOf.get(X.dictId(v.key))) || 'other';
@@ -106,12 +117,10 @@ function render(i) {
 
 function csv() {
   const X = E(), i = P.area, name = X.geo.names[i];
-  const q = v => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), T('Value'), T('Margin of error'), T('Compared as'), T('Compared value'), T('Rank among the 78'), T('Puerto Rico')];
   const dn = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
   const rows = P.rows.map(r => [dn(r.dom), T(r.v.group), T(r.v.label), r.chip, r.val, r.moe, X.normLabel(r.L), r.cmp, r.rk ? r.rk.rank : null, r.prv]);
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
-  a.download = `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  saveFile({ name: `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
 }
 
 async function profInit() {

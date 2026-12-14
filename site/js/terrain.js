@@ -13,7 +13,7 @@ let slopeO = null, slopeLayer = null, slopeP = null;
 const SLOPE_MARKS = [[15, 'terraces or special design'], [30, 'too steep to build without engineering']];
 function slopeOpen() {
   return slopeP || (slopeP = (async () => {
-    if (!(window.Core && Core.surfscale)) await addJs('js/core/surfscale.js?v=4');
+    if (!(window.Core && Core.surfscale)) await addJs('js/core/surfscale.js?v=5');
     const m = await getJson('data/slope_surface.json', T('slope'));
     const o = await Core.surfscale.open('data/' + m.image, m); o.meta = m; return o;
   })().catch(e => { slopeP = null; throw e; }));

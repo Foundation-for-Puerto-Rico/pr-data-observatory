@@ -252,7 +252,7 @@ const Plan = {
   },
   download() {
     const gj = this.geojson(); if (!gj) return;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(gj, null, 1)], { type: 'application/geo+json' })); a.download = 'planned_route.geojson'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    saveFile({ name: 'planned_route.geojson', data: gj, indent: 1, from: ['roads.bin', 'population_blocks.json', 'transport.json'] });
   },
   draw() { /* the map is redrawn by host.drawRoute once there is a route; this keeps the stops visible before that */ this.host && this.host.drawRoute(this.result && this.result.path.coords, this.placed(), true); },
 };

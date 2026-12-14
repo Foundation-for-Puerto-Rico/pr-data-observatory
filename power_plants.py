@@ -187,7 +187,7 @@ def build(refresh=False, check=False):
              "by_tech": {k: r1(v) for k, v in sorted(by_tech.items(), key=lambda kv: -kv[1])}, "municipios": len({q["geoid"] for q in opf}), "left_out": left_out,
              "built_plants": len(built), "built_mw": r1(sum(f["properties"]["mw"] for f in built)), "built_battery_mw": r1(sum(f["properties"].get("bat_mw", 0) for f in built)),
              "built_absorbed": absorbed}
-    out = {"type": "FeatureCollection", "source": "eia_860m", "vintage": d["month"], "built": d["fetched"], "notes": notes, "features": feats}
+    out = {"type": "FeatureCollection", "source": "eia_860m", "vintage": d["month"], "as_of": d["month"], "built": d["fetched"], "notes": notes, "features": feats}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     if check:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text

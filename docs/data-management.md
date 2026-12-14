@@ -5,11 +5,13 @@ of the "Published data files" table of the data dictionary (the project lead, 20
 **fields** and **values** (data points), its size, the date it was **first published** and **last updated**, the dictionary items that **document** it and
 the state of its **compliance review**; for the whole folder it gives the totals, how they grew, and what is **not published**, as counts only.
 
+The rules these files follow are stated once, in `docs/governance.md` (the policy). This guide holds the detail of the registers and the checks.
+
 | Piece | What it does |
 |---|---|
 | `ledger.py` | Counts each file (one adapter per family of files, section 2) and computes its content hash (section 4). Keeps the ledger. `python ledger.py --count FILE [--fields]` prints the counts of a file and the fields counted; `python ledger.py --backfill [REF]` rebuilds the ledger from git. |
 | `dictionary_src/data_ledger.json` | The ledger, committed: for each file `first_published`, `last_updated`, `versions`, `hash`, `bytes`, `kind`, `records`, `fields`, `values`, `vertices`; files no longer published under `removed`; `history`, the totals on each date they changed. Written by `registry.py`, never by hand. |
-| `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). |
+| `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
 | `site/data/registry.json` | What the page reads (one request, about 11 KB compressed): the file rows with their counts, dates, documenting items and review; `totals`, `history`, `domain_names`, `withheld`. The data dictionary and the chat read it too. |
 | `site/js/datamgmt.js`, `site/css/datamgmt.css` | The page. Its pure functions (`DM`: sorting, totals, CSV, axis ticks) are tested in Node (`tests/datamgmt.test.js`). |
 | `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary` for an open one and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
@@ -194,9 +196,10 @@ that gives it. No name and no location appears.
 - **Read-only**: the page is static. It has no editing control, and the CSV button builds a download of the table in the browser; nothing is sent back. Its
   hero says so in both languages ("Esta página se genera automáticamente a partir del repositorio del observatorio; solo el equipo de Foundation for Puerto
   Rico puede modificar los datos, mediante cambios revisados."; scope `datamgmt`). What it shows changes only when `site/data` changes, and that reaches
-  the site only through a pull request to the repository, which is private: Azure Static Web Apps publishes what reaches `main` (`pages.yml`, on push to `main`),
+  the site only through a pull request to the repository, which is public: Azure Static Web Apps publishes what reaches `main` (`pages.yml`, on push to `main`),
   and a ruleset on `main`, with no bypass, requires a pull request and the `checks` job of `tests.yml`, and blocks force pushes and deleting the branch.
-  The ruleset sets no required number of approving reviews; the team reviews the pull requests people open before merging them. The automatic refreshes
+  A second ruleset requires one approving review; the repository's administrators and the automation that refreshes the data are exempt from it
+  (both rulesets as GitHub reported them on 2026-12-13). The automatic refreshes
   (`refresh-transit.yml`, `rebuild.yml`) open pull requests too: a routine source merges itself once the same `checks` pass, and a new vintage, a license
   under review or public money waits for a person (`docs/automation.md`). Who can write to the repository is set in its GitHub settings; neither the page
   nor these docs name anyone.
@@ -226,6 +229,9 @@ node tests/facts.js --list           each fact, what the source says and what is
 node tests/spot_check.js draw YYYY-MM  draw a month of the spot check (section 12; once a month)
 node tests/spot_check.js --check     every month of the spot check is valid
 node --test tests/facts.test.js
+node tests/data_standards.js --check  every file that differs from a required standard has its reason and data_standards.json is current (section 14)
+node tests/data_standards.js --list   each file that differs, with what was found
+node --test tests/data_standards.test.js
 ```
 
 ## 10. Data checks
@@ -470,3 +476,59 @@ The Data checks section loads after the page is ready (`js/datachecks.js` and it
 **First entries (2026-12-04 and 2026-12-05):** the storm distance and category (PR #77), the Federal Audit Clearinghouse figure per resident for
 Puerto Rico (PR #76), the three fixes of the data checks (PR #83: Puerto Rico's electricity sales in 2022, the busiest road, rent change and Uber
 listings) and the BLS unemployed and employed counts (PR #84).
+
+## 14. Data standards
+
+The standards themselves, with the rules that are not measured here (margins of error, small numbers, money, names of files, languages)
+and the catalog in DCAT, are in `docs/data-standards.md`. This section is how the twelve measured ones are checked and shown.
+
+Decision 135, step 2 (the plan is `docs/data-standards-plan-2026-12.md`; the dictionary group "Data standards" explains each standard to users). On the page: the
+section "Data standards" (`#standards`), after the data checks.
+
+| Piece | What it does |
+|---|---|
+| `tests/data_standards.js` | Measures the twelve standards on every published JSON and GeoJSON file (235 on 2026-12-11) and on every series the map's engine loads (658). `node tests/data_standards.js` writes `site/data/data_standards.json`; `--check` fails when a file breaks a required standard with no stated reason, when a stated reason matches nothing, or when the file is not current; `--list` prints what was found. |
+| `dictionary_src/standards_exceptions.json` | The files that differ from a required standard, in groups: the standard, the reason in English and Spanish, and the items (`"file: part"`, or `"*: part"` for a part that every file may have). A group with `"ok": true` and a `note` holds items a person reviewed that do not break the standard (a field of transit operators named after towns); the page does not show those. |
+| `site/data/data_standards.json` | What the page shows: each standard with its name and what it asks in both languages, how many files, series or records meet it, and the files that differ under each reason. It holds no values, so a refresh that breaks no standard leaves it as it is; `changed` is the date the results last changed. Contract record `data_standards` (`system.docs`). |
+| `site/js/datastandards.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `standards` (`i18n_src/es/datastandards.json`); route `datamgmt` lists both under `deferred` and the file under `later`. |
+| `tests/data_standards.test.js` | Runs the check on the published data; tests each detection on small files, the matching of reasons, and the page's helpers. Part of `node --test tests/*.test.js`, so every pull request runs it. |
+
+**Two kinds of standard.** Nine are **required** today (five on 2026-12-11; the kind of period since step 3 of the plan; units and the kind of dollars since step 4; the boundary year since step 5), because the observatory already has the standard: a file that breaks one fails its pull request
+until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Three are **counted**: they need a field that the contract or the
+series do not have yet, so the check counts how many have it and stops nothing. A counted standard becomes required in the step of the plan that adds its field.
+
+| # | Standard | Kind | What the check reads | 2026-12-11 |
+|---|---|---|---|---|
+| 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. | 128 of 143 files that name municipios |
+| 2 | Boundaries have a year | required since 2026-12-13 | `geography.boundary_year` in the contract record of a file with Census areas, or of shapes joined to them (`joins_to`): 2020, the year of the crosswalk's areas. `contract.py` stops a record without it. | 130 of 130 records |
+| 3 | Each figure states its kind of period | required since 2026-12-12 | `Core.time.faults` on each series: its time type; the kind of year (calendar, Puerto Rico fiscal, federal fiscal, school) when a year names its periods; the date of a snapshot, in ISO 8601 (`docs/engine.md`, "Time"). | 380 of 658 series (658 of 658 on 2026-12-12) |
+| 4 | Dates are written one way | required | The top-level fields `built`, `generated`, `generated_at`, `snapshot_built`, `updated`, `as_of`, `asof`, `vintage`, `accessed`, `retrieved` and `release`: text in ISO 8601 (`YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a date and time; a month is 01 to 12, so a school year `2024-25` is not a date). The date a file refers to is in `as_of`: a file with `vintage` and no `as_of` breaks the standard (since 2026-12-13). | 233 of 238 files |
+| 5 | A count says what it counts | required since 2026-12-13 | The dictionary entry of each series (its `dictId`) points to a unit of the one list, `dictionary_src/units.json` (`unit_id`); a count, a rate per 100,000 or a ratio also says what it counts (`counts`). `dictionary.py` stops when a variable's unit text points to nothing in the list. | 658 of 658 series |
+| 6 | Dollar figures say which dollars | required since 2026-12-13 | The field `dollars` of the dictionary entry of a dollar series: `nominal` (dollars of each year, as reported), `acs_window_end` (dollars of the last year of a survey window), `assessed_1957` (the CRIM's 1957 values) or `unstated` (the source does not say). | 75 of 75 series |
+| 7 | Each figure has a value type | required | `count`, `rate`, `total$`, `level$`, `ratio` or `level`. | 658 of 658 series |
+| 8 | Missing values are blank, not a code | required | No Census survey code (-222222222 to -999999999) anywhere, and no number made of nines (9999, 99999, 999999, 9999999, -999, -9999) that repeats ten times or more outside a geometry. | 190 of 192 files |
+| 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
+| 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
+| 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13) |
+
+Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
+settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
+
+**When the check fails.** Fix the file in its build script. When the difference has a sound reason (a publisher's field name that a user needs to match the
+publisher's documentation; a code the file itself names), add the item to `standards_exceptions.json` under an existing reason or a new one, in both languages,
+then run `node tests/data_standards.js` and commit `data_standards.json`. A reason is for users: it says what differs and what to do about it, not who decided it.
+When a file is fixed, its item becomes stale and the check asks to remove it.
+
+**First run (2026-12-11).** No file was changed. The check found, and the page lists with reasons: 15 files that identify municipios by name with no code
+(18 fields); four files whose date of the data is a five-year range or a number; two distance fields that hold a code or a cap (99,999 in `place_access.json`,
+9,999 in `population_blocks.json`); and 56 files with field names that are not in lower case with underscores (51 series files with settings the map reads by
+name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them. Numbers that look
+like codes and are not were reviewed and left: -99 is a longitude in the hurricane tracks, and the few single values of 9,999 or 999,999 are real figures, which
+is why a number made of nines counts only when it repeats ten times.
+
+**Weight** (`python budget.py`, 2026-12-12, compressed). The section loads after the page is ready, like the data checks: route `datamgmt` lists
+`js/datastandards.js` (2.2 KB) and its Spanish module (1.2 KB) under `deferred`, and `data_standards.json` (4.8 KB) under `later`. With them the scripts the page
+adds after it is ready are 10.5 KB, so `deferred_kb` went from 8 to 11. Before the page is ready, the section adds its heading, its link in the list of sections
+and two Spanish strings: scripts 36.0 of 36 KB (36,831 bytes; the check trips above 36,915), and `registry.json` gained the row of `data_standards.json`
+(data 39.2 of 40 KB with the licenses file of the same day). The script line is full: the next string on this page needs room made or the budget raised.

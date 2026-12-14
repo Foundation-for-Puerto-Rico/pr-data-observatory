@@ -1,7 +1,7 @@
 /* PR Data Observatory: the scenario workspace, the workbench's "Scenarios" view (plan item 15, section F; docs/scenarios.md). Loaded the first time the view opens.
    A scenario keeps what the map showed (its link: layers, year, composite, planned route), the figures it produced (the planned route's measures, Puerto Rico's value of each
    visible layer) and any model outputs loaded with it. Scenarios stay in this browser (IndexedDB) unless the person exports one to a file; nothing is sent anywhere.
-   Uses the Economy tab's engine (E, EC, ecAdd, ecRender, ecBenchOpen, ecSaveCsv) and Core.scenario. Text goes through T / Tn / Th. */
+   Uses the Economy tab's engine (E, EC, ecAdd, ecRender, ecBenchOpen) and Core.scenario. Text goes through T / Tn / Th. */
 const Scenarios = (() => {
   const DB = 'pr-twin-scenarios', STORE = 'scenarios', S_ = Core.scenario;
   let mem = null;   // when the browser keeps no IndexedDB (a private window), the scenarios of this visit only
@@ -117,7 +117,7 @@ const Scenarios = (() => {
       const b = e.target.closest('[data-open],[data-export],[data-del]'); if (!b) return;
       const sc = all.find(x => x.id === (b.dataset.open || b.dataset.export || b.dataset.del)); if (!sc) return;
       if (b.dataset.open) { location.hash = sc.hash + (sc.models.length ? '&sc=' + encodeURIComponent(sc.id) : ''); location.reload(); return; }
-      if (b.dataset.export) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(sc, null, 1)], { type: 'application/json' })); a.download = `pr_scenario_${norm(sc.name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) || 'scenario'}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return; }
+      if (b.dataset.export) { saveFile({ name: `pr_scenario_${norm(sc.name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) || 'scenario'}.json`, data: sc, indent: 1, own: true }); return; }
       if (b.dataset.del && window.confirm(T('Delete the scenario "{name}" from this browser?', { name: sc.name }))) { await remove(sc.id); if (st.a === sc.id) st.a = ''; if (st.b === sc.id) st.b = ''; say(T('Deleted "{name}".', { name: sc.name })); }
     };
     const pick = (id, k) => { const el = body.querySelector(id); if (el) el.onchange = e => { st[k] = e.target.value; render(body); }; };

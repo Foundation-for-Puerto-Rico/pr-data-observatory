@@ -39,6 +39,8 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$")
 UNMATCHED_FAIL = 0.01                                                          # more than 1% of join keys without a match fails the build
 JOIN_LEVELS = ("region", "municipio", "barrio", "tract", "block-group")        # the levels whose ids the crosswalk holds
+CENSUS_LEVELS = {"municipio", "barrio", "tract", "block-group", "block"}      # areas of the Census: their records state the year of their boundaries
+BOUNDARY_YEAR = 2020                                                          # the year of the areas of the crosswalk (site/data/geo/crosswalk.json, geo.py)
 SUBDIRS = ("geo",)                                                             # subfolders of site/data whose files are published (one level deep)
 
 # Personal-data checks. Column names are matched exactly (so "owner_cost_burden_pct" is fine); values are matched by pattern.
@@ -348,6 +350,13 @@ def validate_datasets(ds, reg, sources, aliases, data_dir=DATA, scan=True):
             err("a block-level file needs geography.key (the 15-digit block id), or geography.ids_not_published: true when the ids are kept out of the file on purpose (say why in note)", "warn")
         if g.get("joins_to") and g["joins_to"] not in JOIN_LEVELS:
             err(f"geography.joins_to must be one of {list(JOIN_LEVELS)}")
+        if lvl in CENSUS_LEVELS or g.get("joins_to") in CENSUS_LEVELS:   # data standard 2: boundaries have a year
+            if "boundary_year" not in g:
+                err(f"geography.boundary_year is required for Census areas: {BOUNDARY_YEAR}, the year of the crosswalk's areas")
+            elif g["boundary_year"] != BOUNDARY_YEAR:
+                err(f"geography.boundary_year is {g['boundary_year']!r}, but the crosswalk holds the areas of {BOUNDARY_YEAR}: convert the data to them first (docs/data-standards.md, section 2)")
+        elif "boundary_year" in g:
+            err(f"geography.boundary_year is only for Census areas (levels {sorted(CENSUS_LEVELS)}, or joins_to one of them)")
         # time
         t = r.get("time") or {}
         if t.get("type") not in TIME_TYPES:
@@ -483,7 +492,8 @@ def validate_datasets(ds, reg, sources, aliases, data_dir=DATA, scan=True):
 
 def validate_sources(src):
     """The optional manifest fields of sources.json (HANDOFF decision 73): `authority` (authoritative or secondary) and `lineage` ({en}: where the
-    figures come from and which other source reports the same dollars; a secondary source must say what it repeats)."""
+    figures come from and which other source reports the same thing; a secondary source must say what it repeats). What each value means and the
+    subjects that more than one source reports: docs/data-standards.md, section 11."""
     P = []
     for sid, r in src.items():
         if not isinstance(r, dict):
@@ -498,12 +508,41 @@ def validate_sources(src):
     return P
 
 
+def validate_licences(src):
+    """The register of licenses (dictionary_src/licences.json; docs/governance.md, rule 4.1): every data source that is open with conditions needs a
+    record of what its license asks, where the Observatory meets it and what a re-user must do, in both languages; and every data source that
+    states no license needs a record of the kind of its publisher and of what its publisher states (key "unstated")."""
+    import governance
+    return [("error", "licences.json", i, msg) for i, msg in governance.licence_problems(src) + governance.unstated_problems(src)]
+
+
+def validate_credits(src=None, datasets=None):
+    """What a saved file says about its sources (site/data/credits.json; docs/governance.md, rule 4.1): every source of a published file is in the
+    register with a name and its license or terms, and the words of the block exist in both languages. `src` is sources.json whole, with its
+    "_aliases"; both are read from dictionary_src when not given. The messages come from governance.py."""
+    import governance
+    return [("error", "credits.json", i, msg) for i, msg in governance.credit_problems(src, datasets)]
+
+
+def validate_terms(src, today=None, reg=None, ref=None):
+    """The clock on source terms (source_terms.py; docs/governance.md, rule 4.1): the link and terms of every data source were checked in the last
+    12 months, and so was the text of every license of the register (an error when a check has run out, a warning 60 days before); a check made
+    from 2026-12-13 on says what the reading of the terms found; and the address of every license or set of terms has its reference in
+    dictionary_src/terms_pages.json, which the daily freshness check compares the page with. `today` is the day the build runs."""
+    import source_terms as st
+    from datetime import date
+    reg = load_json(SRC / "licences.json") if reg is None else reg
+    ref = (load_json(st.PAGES) if st.PAGES.exists() else {}) if ref is None else ref
+    P = list(st.clock_problems(src, reg, today or date.today()))
+    return P + [("error", "terms_pages.json", i, msg) for i, msg in st.page_problems(src, reg, ref)]
+
+
 def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     reg = load_registry()
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src)
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src)
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 

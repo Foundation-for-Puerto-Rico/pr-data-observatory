@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data governance · PR Data Observatory</title>
+<meta name="description" content="How Foundation for Puerto Rico governs the data of the PR Data Observatory: the principles, the roles, the rules, and what the registers and the checks say today.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://observatory.foundationpr.org/governance.html">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,arrow_back,chat_bubble,close,dark_mode,delete,explore,grid_view,info,light_mode,lightbulb,map,menu_book,open_in_new,pending,school,search,send&display=block">
+<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/ws.css?v=3">
+<style>.gv-tbl th[scope=row] { width: 30%; min-width: 150px; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 700; color: var(--ws-ink); vertical-align: top; } .gv-tbl td { font-size: 14px; line-height: 1.55; color: var(--ws-ink-2); vertical-align: top; } .gv-lic { border: 1px solid var(--ws-line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: var(--ws-surface); } .gv-lic > summary { cursor: pointer; font-size: 14.5px; color: var(--ws-ink); } .gv-lic .gv-n { color: var(--ws-ink-2); font-size: 13px; margin-left: 4px; } .gv-lic .gv-open { font-size: 12px; font-weight: 700; border: 1px solid var(--ws-line-2); border-radius: 10px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; } .gv-lic p { font-size: 14px; line-height: 1.55; } .gv-credit { display: block; margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; } @media (max-width: 640px) { .tbl-wrap table.gv-tbl { min-width: 0; } .gv-tbl th[scope=row] { width: 36%; min-width: 0; } }</style>
+<script src="js/i18n.js?v=5" data-page="governance"></script>
+</head>
+<body class="research ws-page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand"><b>Data governance</b><span>PR Data Observatory</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" aria-current="page" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<main class="ws-wrap ws-about-page" id="main">
+  <p><a class="linklike" href="about.html#governance"><span class="ms-icon" aria-hidden="true">arrow_back</span>Back to About</a></p>
+  <div class="ws-head"><h1>Data governance</h1><p>Who decides what data the PR Data Observatory publishes, under which rules, and how the rules are checked.</p></div>
+  <p class="ws-draft" role="note"><span class="ms-icon" aria-hidden="true">pending</span>Version 0.1, 11 December 2026. In review: Foundation for Puerto Rico has not adopted this policy yet.</p>
+  <nav class="ws-anchors" aria-label="On this page"><a href="#principles">Principles</a><a href="#roles">Roles</a><a href="#rules">Rules</a><a href="#state">Where the rules stand</a><a href="#licenses">Licenses and reuse</a><a href="#standards">Data standards</a><a href="#no-license">No license stated</a><a href="#gaps">Not in place yet</a><a href="#related">Related pages</a></nav>
+
+  <section class="ws-sec ws-prose" id="what" aria-labelledby="gvH0"><h2 id="gvH0">What data governance is</h2>
+    <p>Data governance is how an organization decides who may make which decisions about its data, under which rules, and how it shows that the rules are followed. It has seven parts: a policy, roles, standards, procedures, registers, checks and a regular review.</p>
+    <p>This policy covers everything the Observatory publishes: the data files, the pages that show them, the data dictionary, the downloads and the answers of the chat. It covers the whole life of a dataset, from choosing a source and reading its terms to correcting the data or taking them down.</p>
+  </section>
+
+  <section class="ws-sec ws-prose" id="principles" aria-labelledby="gvH1"><h2 id="gvH1">Principles</h2>
+    <ol class="about-list">
+      <li><b>Open data only.</b> The terms of a source are read before its data are used. If the terms do not allow the use, the data are not used. If they allow it with conditions, the Observatory meets them and gives readers what they need to meet them too.</li>
+      <li><b>No personal data and no business contact details.</b> Private homes and sensitive places are counted, never drawn or named.</li>
+      <li><b>Every number has a source, a definition and a date.</b> It also says what it is: a count, an estimate, a proxy or a scenario.</li>
+      <li><b>A broken rule stops publication.</b> The rules are checked each time the site is built.</li>
+      <li><b>Errors are corrected in public.</b> Each correction says what the figure was, what it is now and how the error was found.</li>
+      <li><b>Spanish and English, in plain language.</b> Every technical word has a definition with its source.</li>
+      <li><b>The freshest source a program can read.</b> The Observatory uses data that are published on the internet.</li>
+      <li><b>Do no harm.</b> Data that can stigmatize or expose a community are shown at a level that does not, or are not shown. Crime counts, for example, are shown only by municipio.</li>
+    </ol>
+  </section>
+
+  <section class="ws-sec ws-prose" id="roles" aria-labelledby="gvH2"><h2 id="gvH2">Roles</h2>
+    <p>These roles are proposed. Foundation for Puerto Rico assigns each one when it adopts the policy.</p>
+    <div class="tbl-wrap"><table class="pt gv-tbl">
+      <thead><tr><th scope="col">Role</th><th scope="col">What the role decides or does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Data owner</th><td>Adopts this policy, accepts risks and settles disagreements.</td></tr>
+        <tr><th scope="row">Data steward</th><td>Approves new sources and standards, keeps the registers, answers reports of wrong figures and signs the corrections.</td></tr>
+        <tr><th scope="row">Compliance reviewer</th><td>Clears the reviews of federal grant content. This is FPR's Finance and Compliance team.</td></tr>
+        <tr><th scope="row">Legal reviewer</th><td>Reviews the Terms &amp; Conditions, FPR's position on licenses and the license of FPR's own work.</td></tr>
+        <tr><th scope="row">Technical custodian</th><td>Keeps access to the repository, the credentials, the hosting and the backups.</td></tr>
+        <tr><th scope="row">Contributor</th><td>Adds and maintains data under these rules.</td></tr>
+        <tr><th scope="row">Independent reviewer</th><td>Each month, compares a sample of figures with their sources. Does not review figures they built.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="ws-sec ws-prose" id="rules" aria-labelledby="gvH3"><h2 id="gvH3">Rules</h2>
+    <h3>Sources and their terms</h3>
+    <ul class="about-list">
+      <li>Every source has a record: its publisher, its link, its license, the credit line to use, how the Observatory gets the data, and the date its link and terms were last checked.</li>
+      <li>A source's license falls in one class: open, open with conditions, not stated, FPR's own, or licensed and not open.</li>
+      <li>A published file takes the most restrictive class of its sources.</li>
+      <li>A file with licensed content must carry a license review, and a file with federal grant content must carry a compliance review. The site is not built otherwise.</li>
+      <li>A source that is open with conditions has a record of what its license asks, where the Observatory meets it and what a person who reuses its data must do. The site is not built otherwise.</li>
+      <li>A source that states no license has a record of the kind of its publisher and of what its publisher states. The site is not built otherwise.</li>
+      <li>The link and terms of every source are checked again at least every 12 months. When a check has run out, no change reaches the site until the terms are read again.</li>
+      <li>Each morning a program compares the page of each license or set of terms with what the page said when it was last recorded. A person reads again a page that changed.</li>
+      <li>A change that brings a new year of data needs a check of its source's terms made in the 30 days before.</li>
+    </ul>
+    <h3>Privacy</h3>
+    <ul class="about-list">
+      <li>No personal data. No telephone numbers, e-mail addresses or other contact details of businesses.</li>
+      <li>Private homes, short-term rentals named by an address and sensitive services, such as treatment and care services, are counted and not drawn or named.</li>
+      <li>Figures that a publisher withholds because they are small stay withheld.</li>
+      <li>The site has no accounts, cookies or analytics.</li>
+    </ul>
+    <h3>Quality</h3>
+    <ul class="about-list">
+      <li>Every published file has a record of what it holds: its topics, geography, period, sources, license class and reviews. A file without a record stops the build.</li>
+      <li>Areas are matched to Census codes. The build stops when more than 1% of a file's area codes have no match.</li>
+      <li>Survey estimates carry their margins of error. An estimate whose margin is above 30% of its value is marked as less reliable.</li>
+      <li>Consistency rules run on every change, and each exception has a written reason.</li>
+      <li>Figures of each dataset on the map are compared with what its publisher states. A figure that disagrees stops publication.</li>
+      <li>Each month a person compares a random sample of figures with their sources.</li>
+    </ul>
+    <h3>Changes and publication</h3>
+    <ul class="about-list">
+      <li>Every change is proposed in the repository and must pass the checks before it reaches the site. Nobody changes the published site directly.</li>
+      <li>Automatic updates follow the same path. An update that brings a new year of data, or that touches a source under review, waits for a person.</li>
+      <li>Today the nightly update of transit data is the only one published without a person reading it. It stops when a file cannot be read, is empty or loses more than a quarter of its records.</li>
+    </ul>
+    <h3>Corrections</h3>
+    <ul class="about-list">
+      <li>Anyone can report a wrong figure from the link on every map pop-up and Knowledge page. Reports are public.</li>
+      <li>A person compares the figure with its source and answers. A wrong figure is fixed, and the correction joins the public list.</li>
+    </ul>
+    <h3>Review of this policy</h3>
+    <ul class="about-list">
+      <li>FPR reviews this policy at least once a year, and whenever a rule changes. Each version has a number and a date.</li>
+    </ul>
+  </section>
+
+  <section class="ws-sec ws-prose" id="state" aria-labelledby="gvH4"><h2 id="gvH4">Where the rules stand</h2>
+    <p>The figures are counted from the Observatory's registers each time the site is built.</p>
+    <noscript><p>The figures are in data/dictionary_summary.json and data/data_checks.json.</p></noscript>
+    <div class="tbl-wrap"><table class="pt gv-tbl" id="govState" hidden>
+      <thead><tr><th scope="col">Register or check</th><th scope="col">What it says today</th></tr></thead>
+      <tbody id="govRows"></tbody>
+    </table></div>
+    <p id="govWait" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="ws-sec ws-prose" id="licenses" aria-labelledby="gvH7"><h2 id="gvH7">Licenses and reuse</h2>
+    <p>Some data sources are open with conditions: their license or terms ask something of whoever copies or shares the data.</p>
+    <p>The official text of each license is what counts. A file that a page saves, such as the table behind a chart or a route drawn on the map, names each source of its data with its license or terms and its credit line, and gives the date and the address of the page. A data file saved whole is saved as published: its sources and licenses are in the data dictionary.</p>
+    <noscript><p>The list is in data/licences.json.</p></noscript>
+    <div id="govLic"></div>
+    <p id="govLicWait" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="ws-sec ws-prose" id="no-license" aria-labelledby="gvH8"><h2 id="gvH8">Sources that state no license</h2>
+    <p>Some publishers state no license for their data: nothing on their pages says what another person may do with the data. A file with data from one of these sources is marked "License not stated" on the <a href="data-management.html#files">Data management</a> page.</p>
+    <p id="govNoLicLead"></p>
+    <p>To reuse data from one of these sources, read first what its publisher states on its own page. The credit line of the Observatory names the publisher and gives no permission in its name.</p>
+    <noscript><p>The list is in data/licences.json.</p></noscript>
+    <div id="govNoLic"></div>
+    <p id="govNoLicWait" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="ws-sec ws-prose" id="standards" aria-labelledby="gvH9"><h2 id="gvH9">Data standards</h2>
+    <p>The data standards are the rules that make figures from different sources comparable: one code for each place, and one way to write a date, a unit, a kind of figure and a missing value. They also say how margins of error, small numbers, dollars, file names and the two languages are handled.</p>
+    <p id="govStd"></p>
+    <noscript><p>The results are in data/data_standards.json.</p></noscript>
+    <p>A required standard stops a proposed change when a file breaks it, until the file is fixed or its reason is stated. A counted standard is measured and stops nothing until every file has the field it needs.</p>
+    <ul class="about-list">
+      <li><a href="data-management.html#standards">Each standard and its result</a>, with the files that differ and the reason stated for each.</li>
+      <li><a href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/data-standards.md" target="_blank" rel="noopener">The standards in one guide</a>, with the program that checks each one and the outside standard it follows.</li>
+      <li><a href="data/dcat.jsonld">The catalog in DCAT</a>: each published file of figures or map layers with its dates, its version, where to download it and the sources it was made from, in the format that other catalogs read.</li>
+    </ul>
+  </section>
+
+  <section class="ws-sec ws-prose" id="gaps" aria-labelledby="gvH5"><h2 id="gvH5">Not in place yet</h2>
+    <ul class="about-list">
+      <li>Foundation for Puerto Rico has not adopted the policy, and the roles are not assigned in writing.</li>
+      <li>A data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file that a page makes from the data does.</li>
+      <li>FPR has not stated a license for its own figures and text.</li>
+      <li>A check made before 13 December 2026 may say only that the link worked. Those checks count until they run out. From that day a check says what the reading of the terms found.</li>
+      <li>A program cannot compare some pages of terms: most of them refuse programs or show their text only in a browser. The daily comparison leaves them out, and a person reads them when their check runs out.</li>
+      <li>The daily comparison began on 12 December 2026, from what each page said that day. It does not show a change made between a source's last check and that day.</li>
+      <li>FPR has not adopted a position on the use of the sources that state no license.</li>
+      <li>Some data standards are counted and not yet required: the field each one needs is not in every file.</li>
+      <li>No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it.</li>
+      <li>The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government.</li>
+      <li>An administrator of the repository can merge a change with no second person's approval, also a change to sources and licenses. Other contributors need one approval.</li>
+      <li>There is no written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something.</li>
+      <li>The open reviews have no owner and no target date.</li>
+      <li>The Terms &amp; Conditions are a draft for legal review.</li>
+    </ul>
+  </section>
+
+  <section class="ws-sec ws-prose" id="related" aria-labelledby="gvH6"><h2 id="gvH6">Related pages</h2>
+    <ul class="about-list">
+      <li><a href="data-management.html">Data management</a>: every published file, with its size, dates and review.</li>
+      <li><a href="data-management.html#checks">Data checks</a>: the rules, the facts from the source, the monthly sample and the corrections.</li>
+      <li><a href="dictionary.html#sources">Sources and licenses</a>: every source, with its license and the credit line to use.</li>
+      <li><a href="dictionary.html#methods.std_overview">Data standards in the data dictionary</a>: how the Observatory makes figures from different sources comparable.</li>
+      <li><a href="dictionary.html#cite">How to cite</a> the Observatory and any variable.</li>
+      <li><a href="terms.html">Terms &amp; Conditions</a>, with how to contact FPR.</li>
+      <li id="govReport"></li>
+      <li><a href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/governance.md" target="_blank" rel="noopener">The policy in the repository</a>, with the guide behind each rule.</li>
+    </ul>
+  </section>
+  <p><a class="linklike" href="about.html#governance"><span class="ms-icon" aria-hidden="true">arrow_back</span>Back to About</a></p>
+</main>
+
+<script>I18N.apply();</script>
+<script src="js/common.js?v=23"></script>
+<script src="js/governance_page.js?v=5"></script>
+<script src="js/chatboot.js?v=97"></script>
+</body>
+</html>

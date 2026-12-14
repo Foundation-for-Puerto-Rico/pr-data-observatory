@@ -202,6 +202,13 @@
       "datasets": ["tourism_supply", "places"], "related": ["visitoreconomy", "airtravel"], "reviewer": []
     },
     {
+      "id": "fedcivil", "label": { "en": "Federal civil cases", "es": "Casos civiles federales" }, "icon": "gavel", "page": "federal-civil-cases.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Federal civil cases filed in Puerto Rico", "es": "Casos civiles federales presentados en Puerto Rico" },
+      "kind": "analysis", "domains": ["communities", "public-money"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The civil cases filed each year since 1988 in the U.S. District Court for the District of Puerto Rico, by type of case and by the basis on which the federal court hears them, counted from the Federal Judicial Center's database. Counts for Puerto Rico as a whole, with no names; a case filed is a claim made, not a claim proved.", "es": "Los casos civiles presentados cada año desde 1988 en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, por tipo de caso y por la base sobre la cual el tribunal federal los atiende, contados de la base de datos del Federal Judicial Center. Conteos para todo Puerto Rico, sin nombres; un caso presentado es una reclamación hecha, no una reclamación probada." },
+      "datasets": ["federal_civil"], "related": [], "reviewer": ["compliance"]
+    },
+    {
       "id": "electricbill", "label": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" }, "icon": "receipt_long", "page": "electricity-bill.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" },
       "kind": "analysis", "domains": ["infrastructure.energy", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",

@@ -17,11 +17,14 @@ Before this change, the 2D→3D link carried only the camera's center and zoom (
 | Economy year | the year bar | the columns' Year menu (`#engY`) | `ey=` | both ways |
 | Dollars' base year, composite, scenario | yes | none | `eb=`, `ix=`, `sc=` | 2D only; kept by 3D |
 | The datasets side by side (decision 132, step 4) | yes | none | `sv=1` | 2D only; kept by 3D; taken out when it closes |
-| Their conditions (step 5) | yes | none | `sw=` (one code per map: `hi`, `lo`, `gt`, `lt`, `-`) | 2D only; kept by 3D; written while side by side is open |
+| Their conditions (step 5) | yes | none | `sw=` (one code per map: `hi`, `lo`, `gt`, `lt`, `rg`, `rl`, `-`) | 2D only; kept by 3D; written while side by side is open |
+| The two-dataset groups within the region (decision 133, step 3a) | yes | none | `gw=1` (the region is `rg=`) | 2D only; kept by 3D; taken out when the groups go back to all of Puerto Rico |
+| The map by region or district (decision 133, step 3b; `docs/map-by.md`) | yes | municipios | `mb=tourism`, `mb=senate` or `mb=house` | 2D only; kept by 3D; taken out when the map goes back to municipios |
 | Places view | pins or hexagons | none (points or heat map, not in the address) | `pv=` | 2D only; kept by 3D |
 | Route plan | yes | yes | `r=` | both ways (unchanged) |
 | Sea level rise | feet, 1 to 10 | NOAA year and scenario | `slr=` | 2D only; kept by 3D. The 3D view's year and scenario are not in the address: they do not convert to one height |
 | Base map | `bm=` (decision 62; nine names since decision 102: positron, liberty, bright, dark, fiord, imagery, topo, relief, none) | `bm=` | `bm=` | both ways (unchanged) |
+| Earthquakes' minimum magnitude | the picker in the layer's legend (`docs/earthquakes.md`) | the same picker | `qm=3`, `4`, `5` or `6` (absent: all, 2.5 and above) | both ways; written only while the layer is on; a value not offered is ignored |
 | Region filter (Reference) | the Region menu (`core/regionfilter.js`, decision 113) | the Region menu | `rg=<id>` (an id of `data/geo/regions.json`) | both ways; the regional profile's link `#rg=<id>` without `c=` also opens the 2D Region tab (`docs/regions.md`) |
 | One municipality in focus | the focus bar (`docs/municipality-focus.md`) | not drawn | `mf=1` (alone), `mf=s` (with surroundings) | 2D only; kept by 3D as a key it does not use. A link by name without `mf=` selects the municipality and opens no focus |
 | Time bar: its clock, the storms' year or range, the sea level's year | none | the time bar and the Time tab | `tm=`, `sy=`, `sr=`, `fy=` | 3D only; the 2D map keeps them in the address so a return to 3D finds them (section 6). The vehicles' time of day is not in the address |
@@ -30,7 +33,7 @@ Before this change, the 2D→3D link carried only the camera's center and zoom (
 
 ## 2. The schema
 
-`#<municipality>&c=lat,lng,zoom&b=bearing&p=pitch&l=key,key,-key&s=measure&pv=…&r=…&e=…&ey=yyyy&eb=yyyy&ix=…&sc=…&slr=n&tm=clock&sy=yyyy&sr=yyyy-yyyy&fy=yyyy&bm=name&rg=id`, in that order, then any other key as it came. Every key is optional.
+`#<municipality>&c=lat,lng,zoom&b=bearing&p=pitch&l=key,key,-key&s=measure&pv=…&r=…&e=…&ey=yyyy&eb=yyyy&ix=…&sc=…&slr=n&tm=clock&sy=yyyy&sr=yyyy-yyyy&fy=yyyy&qm=n&bm=name&rg=id`, in that order, then any other key as it came. Every key is optional.
 
 - **The keys the 2D map has always written keep their names and formats.** `e=`, `ix=` and `sc=` stay URI-encoded (`encodeURIComponent`), and the municipality stays the bare first part. Every old link reads as before.
 - **`c=`**: latitude and longitude to 4 decimals (about 10 m) and the zoom to 2 decimals, in Leaflet units. The 3D view subtracts one level when it reads (`toMapLibre`) and adds it back when it writes (`fromMapLibre`). This is the ±1 rule both views already used.

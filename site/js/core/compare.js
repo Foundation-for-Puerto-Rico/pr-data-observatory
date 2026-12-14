@@ -66,14 +66,13 @@
     return v.ys.map(y => { const a = E.calc(L, y); return { year: y, label: time.label(v, y), values: idx.map(i => (a && a[i] != null && isFinite(a[i]) ? a[i] : null)) }; });
   }
 
-  const q = (s) => { s = String(s == null ? '' : s); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  /** rows: what row() returned, for the municipalities `ids` (GEOIDs) named `names`, in the same order as the cells. */
-  function csv(rows, ids, names) {
-    const out = [['municipality_id', 'municipality', 'indicator_id', 'indicator', 'rescaling', 'value', 'unit', 'period', 'period_type', 'status', 'note'].join(',')];
+  /** The table of the CSV: the heading row, then one row for each cell. rows: what row() returned, for the municipalities `ids` (GEOIDs) named `names`, in the same order as the cells. */
+  function table(rows, ids, names) {
+    const out = [['municipality_id', 'municipality', 'indicator_id', 'indicator', 'rescaling', 'value', 'unit', 'period', 'period_type', 'status', 'note']];
     rows.forEach(r => r.cells.forEach((c, k) => {
-      out.push([ids[k], names[k], r.key, r.label, r.norm, c.status === 'value' ? c.value : '', (r.unit || '') + (r.suffix || ''), r.period || '', r.fixed ? 'snapshot' : (r.timeType || 'period'), c.status === 'value' ? 'value' : c.status === 'missing' ? 'missing' : 'no data for the period', c.status === 'value' ? '' : (c.text || r.why || '')].map(q).join(','));
+      out.push([ids[k], names[k], r.key, r.label, r.norm, c.status === 'value' ? c.value : '', (r.unit || '') + (r.suffix || ''), r.period || '', r.fixed ? 'snapshot' : (r.timeType || 'period'), c.status === 'value' ? 'value' : c.status === 'missing' ? 'missing' : 'no data for the period', c.status === 'value' ? '' : (c.text || r.why || '')]);
     }));
-    return out.join('\r\n') + '\r\n';
+    return out;
   }
 
   /** The topics: the first part of each dataset's group ("Housing · Flood insurance" is Housing), in the order the pages list groups.
@@ -85,5 +84,5 @@
     return order.map(g => ({ id: g.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), group: g, sample: E.V[by.get(g)[0]].group || g, keys: by.get(g) }));   // sample: a whole group name, which is what the pages have Spanish for
   }
 
-  return { OVERVIEW, AREA, row, difference, trend, csv, topics, normOf };
+  return { OVERVIEW, AREA, row, difference, trend, table, topics, normOf };
 });

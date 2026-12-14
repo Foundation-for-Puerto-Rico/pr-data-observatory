@@ -256,7 +256,7 @@ function setFocus(mode, { fly = true } = {}) {
   const seq = ++focusSeq, f = mode ? focusFeature() : null;
   S.focus = f ? mode : null;
   if (!f) return drawFocus(null);
-  if (rgLink) { rgLink = rfCtl ? rfCtl.set(null) : null; toast(T('The region filter was turned off: the map now shows one municipality.'), 5000); }   // one scope at a time: two covers would contradict each other
+  if (rgLink) { rgLink = rfCtl ? rfCtl.set(null) : null; regionChanged(); toast(T('The region filter was turned off: the map now shows one municipality.'), 5000); }   // one scope at a time: two covers would contradict each other
   (window.Core.munifocus ? Promise.resolve() : addJs('js/core/munifocus.js?v=1')).then(() => { if (seq === focusSeq) drawFocus(f, fly); }, () => { S.focus = null; drawFocus(null); });
 }
 function drawFocus(f, fly) {
@@ -367,7 +367,8 @@ function renderMuni(name) {
     <div class="btn-row"><button class="btn" id="muniCsv">${icon('download', { size: 16 })}${esc(T('Download {name} places (CSV)', { name }))}</button><button class="btn" id="muniZoom">${icon('place', { size: 16 })}${esc(T('Zoom to'))}</button><button class="btn" id="muniFocus">${icon('filter_alt', { size: 16 })}${esc(T('Focus on this municipality'))}</button><a class="btn" id="muniCmp" href="${esc(compareHref(name))}">${icon('grid_view', { size: 16 })}${esc(T('Compare municipalities'))}</a></div>`;
   $('#muniCsv').onclick = async () => {   // the download needs the listings: fetch them first when they are not loaded yet
     try { await ensurePlaces(); } catch { return; }
-    downloadCsv(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), `${name}_places.csv`, placeTerms());
+    const t = csvTable(S.places.filter(p => p.municipality === name && visible(p) && placeDrawn(p)), placeTerms());
+    if (t) saveFile({ name: `${name}_places.csv`, rows: t, from: ['places.json'] });
   };
   $('#muniZoom').onclick = () => selectMuni(name);
   $('#muniFocus').onclick = () => selectMuni(name, { focus: true });   // the focus opens only when asked: picking a municipality keeps the island as it was
@@ -433,15 +434,12 @@ function placeTerms() {
   const credit = `Overture Maps Foundation, overturemaps.org, release ${pl.release || ''}`, terms = new URL(pl.notice || 'licenses/', location.href).href;
   return p => ({ license: lic[p.source] || '', credit, terms_of_reuse: terms });
 }
-function downloadCsv(rows, filename, extra) {
-  if (!rows.length) { toast(T('Nothing to export: no places match the current filters.')); return; }
+/** The table of a CSV from a list of records: the heading row, then one row for each record. null, with a message, when the list is empty. */
+function csvTable(rows, extra) {
+  if (!rows.length) { toast(T('Nothing to export: no places match the current filters.')); return null; }
   const flat = rows.map(flattenRow), more = extra ? rows.map(extra) : [], last = Object.keys(more[0] || {});   // the columns of `extra` come last
   const cols = [...flat.reduce((a, r) => { Object.keys(r).forEach(k => a.add(k)); return a; }, new Set())].filter(k => !CSV_SKIP.has(k));
-  // Cells that start with = + - @ would run as formulas in Excel; a leading apostrophe keeps them text.
-  const q = v => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && !(typeof v === 'number')) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const csv = '﻿' + [[...cols, ...last].join(','), ...flat.map((r, i) => [...cols.map(k => q(r[k])), ...last.map(k => q(more[i][k]))].join(','))].join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = filename; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return [[...cols, ...last], ...flat.map((r, i) => [...cols.map(k => r[k]), ...last.map(k => more[i][k])])];
 }
 
 // ── Search ─────────────────────────────────────────────────────────────────
@@ -537,7 +535,7 @@ function openToolLink(spec) {
 }
 function onTabShown(name) { if (name === 'muni' && !S.selected && !$('#lyMuni').checked) $('#lyMuni').click();   // show where to click
   if (name === 'region') regionOpen(); else if (typeof Region !== 'undefined') Region.hide();
-  if (name === 'rank') renderRank(); if (name === 'maptools') mtP = mtP || addJs('js/maptools.js?v=5').catch(() => { mtP = null; $('#tab-maptools').removeAttribute('data-t-wait'); }); if (typeof econShown === 'function') econShown(name); if (typeof Catalog !== 'undefined') Catalog.shown(name); }
+  if (name === 'rank') renderRank(); if (name === 'maptools') mtP = mtP || addJs('js/maptools.js?v=6').catch(() => { mtP = null; $('#tab-maptools').removeAttribute('data-t-wait'); }); if (typeof econShown === 'function') econShown(name); if (typeof Catalog !== 'undefined') Catalog.shown(name); }
 function toast(msg, ms = 3500) { Core.activelayers.toast(msg, ms); }   // core/activelayers.js: the same message, which can also carry an Undo button
 initHelp(k => HELP[k]);
 
@@ -589,11 +587,14 @@ function writeHash() {
       e: econ || null, ey: econ ? ex.ey || null : null, eb: econ ? ex.eb || null : null,   // a composite or a scenario is kept even with no layer on the map
       ix: ex.ix || null, sc: ex.sc || null,
       sv: ex.sv || null,   // the datasets side by side (decision 132, step 4, sidebyside.js): written while open, taken out when closed
-      sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt or -
+      sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt, rg, rl or -
+      gw: ex.gw || null,   // the two-dataset grid's groups cut within the region of rg= (decision 133, step 3a)
+      mb: ex.mb || null,   // the map shaded by tourism region or legislative district: tourism, senate or house (step 3b)
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)
       mf: S.focus === 'hide' ? '1' : S.focus === 'show' ? 's' : null,   // the municipality in focus: alone, or with its surroundings (docs/municipality-focus.md)
+      qm: !$('#lyQuakes').checked ? null : typeof Facilities === 'undefined' ? undefined : Core.facilities.quakeMin() > 2.5 ? String(Core.facilities.quakeMin()) : null,   // the earthquakes' minimum magnitude, while the layer is on; as it came until the layer's script has read it
     });
     history.replaceState(null, '', hash || location.pathname + location.search);
     const l3 = document.querySelector('.views a[href^="3d.html"]'); if (l3) l3.href = '3d.html' + location.search + hash;   // the whole state (docs/view-state.md)
@@ -614,6 +615,7 @@ function applyHash() {
     const plan = Core.viewstate.layerPlan('2d', h.l.split(','), id => !!($('#' + id) && $('#' + id).defaultChecked));
     for (const [id, on] of Object.entries(plan)) { const el = $('#' + id); if (el && el.checked !== on) { el.checked = on; el.dispatchEvent(new Event('change')); } }
   }
+  if (typeof Facilities !== 'undefined') Facilities.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // a pasted address with another minimum magnitude (before the script loads, it reads qm= itself)
   if (h.slr && /^\d+$/.test(h.slr) && +h.slr >= 1 && +h.slr <= 10) { $('#slr').value = h.slr; $('#slr').dispatchEvent(new Event('input')); if ($('#lySlr').checked) setSlr(true); }
   if (h.muni) {
     const name = Object.keys(S.muni).find(k => norm(k) === norm(h.muni));
@@ -621,7 +623,7 @@ function applyHash() {
   }
   if (!h.muni && S.focus) setFocus(null);   // a pasted address with no municipality
   if (S.focus) h.rg = null;   // one scope at a time: the municipality in focus wins over a region in the same address
-  if (rfCtl && (h.rg || null) !== rfCtl.value()) rgLink = rfCtl.set(h.rg || null);   // a pasted address with another region, or none
+  if (rfCtl && (h.rg || null) !== rfCtl.value()) { rgLink = rfCtl.set(h.rg || null); regionChanged(); }   // a pasted address with another region, or none
   if (BM_NAMES.test(h.bm || '') && h.bm !== bmLink) { bmLink = h.bm; if (bmH) { bmH.set(bmLink); bmCtl.set(bmLink); } }   // a pasted address with another base map
   const c = h.c && h.c.split(',').map(Number);
   if (c && c.length === 3 && c.every(Number.isFinite)) { const h = mapHome.split(',').map(Number); map.setView([c[0], c[1]], c[2], { animate: false }); if (c[2] === h[2] && Math.abs(c[0] - h[0]) < 1e-3) mapHome = viewKey(); }   // a link at the whole-island view (perhaps shifted beside the panel) is still home
@@ -670,7 +672,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=34')).then(() => addJs('js/facilities.js?v=23')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=35')).then(() => addJs('js/facilities.js?v=24')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 ['oz', 'habitat', 'pubhousing', 'lihtc', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
@@ -687,7 +689,7 @@ $('#lyTaxi').onchange = guarded(async e => { if (e.target.checked) { await loadT
 $('#walkRings').onchange = guarded(async () => { await loadTransport(); updateRings(); });
 map.on('zoomend', updateRings);
 $('#rankBy').onchange = () => { rankDesc = true; renderRank(); }; $('#rankNorm').onchange = renderRank; $('#rankMap').onclick = rankToMap;
-$('#dlCsv').onclick = () => downloadCsv(Object.values(S.muni), `pr_digital_twin_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`);
+$('#dlCsv').onclick = () => { const t = csvTable(Object.values(S.muni)); if (t) saveFile({ name: `pr_observatory_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`, rows: t, from: ['municipalities.json'] }); };
 initPanel(); initTabs(); initFolds($('#tab-layers'));
 const regionWanted = (/[#&]rg=([\w-]+)/.exec(location.hash) || [])[1];   // a regional profile's "Open on the map" sends #rg=<id> (docs/regions.md); read now, before the map rewrites the address
 const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
@@ -749,7 +751,7 @@ let luViewP = null, luJs = null;
 function openLanduse() {
   if (typeof ecBenchClose === 'function' && typeof EC !== 'undefined' && EC.bench && EC.bench.open) ecBenchClose();
   let box = $('#luBench'); if (!box) { document.body.insertAdjacentHTML('beforeend', `<section class="econ-bench lu-bench" id="luBench" aria-label="${esc(T('Land-use analysis'))}" hidden></section>`); box = $('#luBench'); }
-  luJs = luJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/landuse_view.js?v=3'; s.onload = ok; s.onerror = () => { s.remove(); luJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); });   // kept once it has run: only its Spanish is tried again
+  luJs = luJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/landuse_view.js?v=4'; s.onload = ok; s.onerror = () => { s.remove(); luJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); });   // kept once it has run: only its Spanish is tried again
   luViewP = luViewP || allIn([I18N.load('landuse'), luJs]).catch(e => { luViewP = null; throw e; });
   luViewP.then(() => LanduseView.open(box), () => toast(T('The land-use analysis could not be loaded. Check your connection and try again.')));
 }
@@ -775,7 +777,7 @@ $('#lySoil').onchange = guarded(async e => { $('#soilLegend').style.display = e.
 $('#lySlide').onchange = guarded(async e => { $('#slideLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await soilLoad(); slideOn(); } else if (typeof slideOff === 'function') slideOff(); });
 // Slope and Contour lines: js/terrain.js, loaded on first use (GIS tools step 2; docs/slope.md)
 let terrP = null;
-const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=3')]).catch(e => { terrP = null; throw e; }));
+const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=4')]).catch(e => { terrP = null; throw e; }));
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 async function loadComunidades() {
   if (!ceLayer) {
@@ -816,7 +818,7 @@ let surfLayer = null, surfMode = 'view', surfTime = 'day';
 const surfs = {}, SURF_FILE = { day: 'data/heat_surface.json', night: 'data/night_heat_surface.json' };
 const surfOpen = (t) => surfs[t] || (surfs[t] = (async () => { const m = await getJson(SURF_FILE[t], T('surface heat')), o = await Core.surfscale.open('data/' + m.image, m); o.meta = m; return o; })().catch(e => { delete surfs[t]; throw e; }));
 async function loadSurf() {
-  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=4');
+  if (!window.Core.surfscale) await addJs('js/core/surfscale.js?v=5');
   const o = await surfOpen(surfTime), [w, s, e, n] = o.meta.bounds;
   if (!surfLayer) { surfLayer = L.imageOverlay('data/' + o.meta.image, [[s, w], [n, e]], { pane: 'surfheat', opacity: .8, interactive: false, attribution: T('Surface heat: USGS Landsat, NASA ECOSTRESS') }); map.on('moveend', surfPaint); }
   if ($('#lySurfHeat').checked) { surfLayer.addTo(map); surfPaint(); }
@@ -901,13 +903,30 @@ function whenShown(el, now, go) {
   const mo = new MutationObserver(() => { if (!body.hidden) { mo.disconnect(); go(); } });
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
+let rfP = null;
+/** The region filter's menu and outlines, made once: when the Reference group is first opened, at once for an address with a region, or when the two-dataset
+    legend's "Groups within" picks a region (setRegionFilter). Resolves when the control is ready. */
+function regionLoad(fit) {
+  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
+    rgLink = rfCtl.value(); writeHash(); regionChanged();   // an unknown region in the address is dropped
+  }, () => { rfP = null; $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
+}
 function startRegionFilter() {
   const fit = !/[#&]c=/.test(location.hash) || regionTab;   // an address with its own camera keeps it; the regional profile's link frames the region
-  whenShown($('#regionFilter'), rgLink, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=3')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { rgLink = id; if (id && S.focus) { setFocus(null); toast(T('The municipality focus was turned off: the map now shows the region.'), 5000); } writeHash(); } });
-    rgLink = rfCtl.value(); writeHash();   // an unknown region in the address is dropped
-  }, () => { $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
+  whenShown($('#regionFilter'), rgLink, () => regionLoad(fit));
 }
+function regionPicked(id) {
+  rgLink = id;
+  if (id && S.focus) { setFocus(null); toast(T('The municipality focus was turned off: the map now shows the region.'), 5000); }
+  writeHash(); regionChanged();
+}
+/** The two-dataset legend's "Groups within" (economy.js, decision 133, step 3a): the region it picks is the region of Reference too, outlined and framed. */
+function setRegionFilter(id) {
+  if (!rfCtl) rgLink = id;   // the menu is made with it, so its first report is this region, not none
+  return regionLoad(false).then(() => { if (rfCtl) regionPicked(rfCtl.set(id)); });
+}
+function regionChanged() { if (window.ECON && typeof ECON.region === 'function') ECON.region(); }   // the shaded layers' groups follow the region (economy.js ecRegionChanged)
 // The OSM inspector: the "Inspect map" toggle under the base map; core/osminspect.js and its Spanish load the first time it is used (docs/basemap.md, section 8).
 // It works only while an OpenStreetMap base map is drawn (not the USGS pictures); while it is on it takes the map's clicks before the observatory's layers.
 let osmiP = null, osmiM = null;

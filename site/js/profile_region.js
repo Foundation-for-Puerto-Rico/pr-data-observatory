@@ -118,12 +118,10 @@ const ProfRegion = (() => {
 
   function csv(reg, ctx) {
     const { X, P, dname, lang } = ctx, name = reg.name[lang] || reg.name.en;
-    const q = v => { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), name, T('Margin of error'), T('Method'), T('Rest of Puerto Rico'), T('Puerto Rico')];
     const how = HOW();
     const rows = P.rows.map(r => [dname(r.dom), T(r.v.group), T(r.v.label), r.chip, r.r.value, r.r.moe, how[r.r.how], r.o ? r.o.value : null, r.prv]);
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
-    a.download = reg.w ? `pr_district_profile_${reg.id}.csv` : `pr_region_profile_${reg.id}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    saveFile({ name: reg.w ? `pr_district_profile_${reg.id}.csv` : `pr_region_profile_${reg.id}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { agg, POOL, CHANGE, LAND };
