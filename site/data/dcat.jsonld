@@ -7948,6 +7948,50 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tract_layers",
+     "@type": "dcat:Dataset",
+     "identifier": "tract_layers",
+     "title": {
+      "en": "Persons per household and people living alone by census tract (Census ACS), map layer",
+      "es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa"
+     },
+     "description": {
+      "en": "Persons per household and people living alone by census tract (Census ACS), map layer. 939 records and 9 fields.",
+      "es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa. 939 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Population and households"
+      ],
+      "es": [
+       "Vivienda",
+       "Población y hogares"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-acs5",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_cartographic",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tract_layers.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 1211904,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#traffic_roads",
      "@type": "dcat:Dataset",
      "identifier": "traffic_roads",

@@ -109,8 +109,8 @@
     'palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos ' +
     'pointy policiales polluters ponche prados preciso precisos principles programado propia proyectados puerca puerco qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale ' +
     'resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl ' +
-    'terminan terminar terminated termination tienden toledo topics traces transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen ' +
-    'vender ventaja viales viendo writes writing yaguez').split(' '));
+    'terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ' +
+    'ventaja viales viendo writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
