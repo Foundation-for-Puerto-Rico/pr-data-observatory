@@ -252,3 +252,28 @@ test('rg= (the region filter of Reference, decision 113): read, written after bm
   assert.strictEqual(V.write('3d', '#c=18.2000,-66.5000,9&rg=ersv', { b: '10' }), '#c=18.2000,-66.5000,9&b=10&rg=ersv', 'the 3D view keeps the 2D pick');
   assert.strictEqual(V.write('2d', '#c=18.2000,-66.5000,9&rg=ersv', { rg: null }), '#c=18.2000,-66.5000,9', '"All of Puerto Rico" takes it out');
 });
+
+test('qm= (the Earthquakes layer\'s minimum magnitude): 3, 4, 5 or 6 read, anything else ignored, written after fy=, kept by the other view, taken out for all', () => {
+  assert.deepStrictEqual(V.QM, [3, 4, 5, 6]);
+  for (const m of V.QM) assert.strictEqual(V.parse('#l=quakes&qm=' + m).qm, m);
+  for (const bad of ['#qm=2.5', '#qm=7', '#qm=4.5', '#qm=x', '#qm=', '#qm=__proto__', '#qm=-4']) assert.strictEqual(V.parse(bad).qm, null, bad);
+  assert.strictEqual(V.write('2d', '', { c: V.cOf(18.2, -66.5, 9), l: ['quakes'], fy: '2050', qm: '5', bm: 'dark' }), '#c=18.2000,-66.5000,9&l=quakes&fy=2050&qm=5&bm=dark');
+  const two = V.write('2d', '', { c: V.cOf(18.2, -66.5, 9), l: ['quakes'], qm: '6' });
+  assert.strictEqual(V.parse(two).qm, 6, 'round trip');
+  assert.strictEqual(V.write('3d', two, { b: '10' }), '#c=18.2000,-66.5000,9&b=10&l=quakes&qm=6', 'the 3D view keeps the 2D pick');
+  assert.strictEqual(V.write('2d', two, { qm: null }), '#c=18.2000,-66.5000,9&l=quakes', 'all magnitudes (the default) takes it out');
+  assert.strictEqual(V.write('2d', two, { qm: undefined }), two, 'undefined: kept as it came (the layer\'s script has not loaded yet)');
+});
+
+test('qm= is wired: both views write it while the layer is on, both renderers read it before drawing, the 2D map applies a pasted one', () => {
+  const app = read('js/app.js'), t3 = read('js/twin3d.js'), f2 = read('js/facilities.js'), f3 = read('js/facilities3d.js');
+  assert.match(app, /qm: !\$\('#lyQuakes'\)\.checked \? null : typeof Facilities === 'undefined' \? undefined :/);
+  assert.match(t3, /qm: !\$\('#lyQuakes'\)\.checked \? null : typeof Facilities3D === 'undefined' \? undefined :/);
+  assert.match(app, /Facilities\.quakeMin\(Core\.viewstate\.parse\(location\.hash\)\.qm \|\| 2\.5\)/, 'applyHash: a pasted address');
+  for (const f of [f2, f3]) {
+    assert.match(f, /F\.quakeMin\(Core\.viewstate\.parse\(location\.hash\)\.qm \|\| 2\.5\)/);
+    assert.match(f, /\[data-quake-min\]/);
+  }
+  assert.match(f3, /F\.pointFilter\(k\) \? \{ filter: F\.pointFilter\(k\) \}/, 'the 3D circles are filtered from the start');
+  assert.match(f3, /map\.setFilter\('fac-quakes', F\.pointFilter\('quakes'\)\)/);
+});
