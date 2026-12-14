@@ -135,7 +135,7 @@ test('review: a stated reason explains, a star stands for any file, a reviewed i
   const res = DS.results({ R, files: 10, series: 0 }, rev);
   const f = res.rules.find(r => r.id === 'formats');
   assert.deepStrictEqual(f.exceptions[f.exceptions.length - 1], { reason: null, items: ['c.json'] }, 'a file with no stated reason is listed last, without a reason');
-  assert.ok(res.rules.find(r => r.id === 'dollars').open, 'a standard that is only counted says what is missing');
+  assert.ok(res.rules.find(r => r.id === 'comparability').open, 'a standard that is only counted says what is missing');
 });
 
 test('the page section: the state of each standard and the summary', () => {
@@ -156,4 +156,30 @@ test('the Data management page has the section, loads its script after it is rea
   const route = JSON.parse(fs.readFileSync(path.join(ROOT, 'dictionary_src', 'routes.json'), 'utf8')).routes.datamgmt;
   for (const f of ['js/datastandards.js', 'i18n/es.datamgmt.standards.js']) assert.ok(route.deferred.includes(f), `routes.json: ${f}`);
   assert.ok(route.later.includes('data_standards.json'));
+});
+
+// Step 4 of the data standards plan: every series points to a unit of the one list, a count says what it counts, a dollar figure says which dollars.
+test('units: what a series lacks for the standards on units and dollars', () => {
+  assert.deepStrictEqual(DS.unitFaults({ key: 'a' }, undefined).map(f => f.part), ['dictionary entry']);
+  assert.deepStrictEqual(DS.unitFaults({ key: 'a' }, { id: 'x.a', unit: 'widgets' }).map(f => f.part), ['unit'], 'a unit text that points to nothing in the list');
+  assert.deepStrictEqual(DS.unitFaults({ key: 'a' }, { id: 'x.a', unit_id: 'count' }).map(f => f.part), ['counts'], 'a count says what it counts');
+  assert.deepStrictEqual(DS.unitFaults({ key: 'a' }, { id: 'x.a', unit_id: 'count', counts: 'jobs' }), []);
+  assert.deepStrictEqual(DS.unitFaults({ key: 'a' }, { id: 'x.a', unit_id: 'km' }), [], 'a length is its own unit');
+  assert.deepStrictEqual(DS.dollarFaults({ id: 'x.a', unit_id: 'usd' }).map(f => f.part), ['dollars']);
+  assert.deepStrictEqual(DS.dollarFaults({ id: 'x.a', unit_id: 'usd', dollars: 'nominal' }), []);
+});
+
+test('units: what each entry counts is a word of its own unit, name or definition, and every kind of dollars is in the list', () => {
+  const dict = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', 'dictionary.json'), 'utf8'));
+  const U = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dictionary_src', 'units.json'), 'utf8'));
+  const name = { ...Object.fromEntries(U.units.map(u => [u.id, u.name.en])), ...Object.fromEntries(Object.entries(U.counted).map(([k, v]) => [k, v.en])) };
+  const vars = dict.entries.filter(e => e.kind === 'variable');
+  assert.deepStrictEqual(vars.filter(e => !e.unit_id).map(e => e.id), [], 'every variable points to a unit of the list');
+  const words = (s) => s.toLowerCase().replace(/[^a-záéíóúñ ]/g, ' ').split(/\s+/).filter(w => w.length >= 4).map(w => w.replace(/s$/, ''));
+  const bad = vars.filter(e => e.counts && !words(name[e.counts]).some(w => `${e.unit} ${e.name} ${e.definition}`.toLowerCase().includes(w))).map(e => `${e.id}: ${name[e.counts]}`);
+  assert.deepStrictEqual(bad, [], 'the thing counted is named by the entry itself');
+  assert.deepStrictEqual(vars.filter(e => e.unit_id === 'usd' && !U.dollars[e.dollars]).map(e => e.id), [], 'a dollar figure says which dollars');
+  assert.deepStrictEqual(vars.filter(e => e.unit_id !== 'usd' && e.dollars).map(e => e.id), []);
+  for (const u of U.units) assert.ok(u.name.en && u.name.es && u.definition.en && u.definition.es, `${u.id}: a name and a definition in both languages`);
+  for (const [k, v] of Object.entries(U.counted)) assert.ok(v.en && v.es, `${k}: in both languages`);
 });

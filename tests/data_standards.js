@@ -49,16 +49,12 @@ const RULES = [
   { id: 'dates', unit: 'files', checked: true,
     name: { en: 'Dates are written one way', es: 'Las fechas se escriben de una sola manera' },
     what: { en: 'The dates at the top of a file (when it was built, the date it refers to) are written year, month, day (ISO 8601): 2026-12-11, 2026-12 or 2026. The date a file refers to is in the field as_of.', es: 'Las fechas al inicio de un archivo (cuándo se compiló, la fecha a la que se refiere) se escriben año, mes, día (ISO 8601): 2026-12-11, 2026-12 o 2026. La fecha a la que se refiere un archivo está en el campo as_of.' } },
-  { id: 'units', unit: 'series', checked: false,
+  { id: 'units', unit: 'series', checked: true,
     name: { en: 'A count says what it counts', es: 'Un conteo dice qué cuenta' },
-    what: { en: 'A count series names what it counts in its unit field: people, jobs, housing units.', es: 'Una serie de conteo nombra lo que cuenta en su campo de unidad: personas, empleos, unidades de vivienda.' },
-    open: { en: 'In the other count series the word is only in the name of the series. There is no single list of units yet, so the same unit can be written in more than one way.',
-      es: 'En las demás series de conteo la palabra está solo en el nombre de la serie. Todavía no existe una lista única de unidades, así que una misma unidad puede estar escrita de más de una manera.' } },
-  { id: 'dollars', unit: 'series', checked: false,
+    what: { en: 'Every series points to a unit of the one list of units (dictionary_src/units.json), through its dictionary entry. A count names what it counts: people, jobs, housing units.', es: 'Cada serie apunta a una unidad de la lista única de unidades (dictionary_src/units.json), por medio de su entrada del diccionario. Un conteo nombra lo que cuenta: personas, empleos, unidades de vivienda.' } },
+  { id: 'dollars', unit: 'series', checked: true,
     name: { en: 'Dollar figures say which dollars', es: 'Las cifras en dólares dicen qué dólares son' },
-    what: { en: 'A dollar series has a field that says whether its figures are dollars of each year or adjusted for inflation.', es: 'Una serie en dólares tiene un campo que indica si sus cifras son dólares de cada año o están ajustadas por inflación.' },
-    open: { en: 'No series has the field yet. Dollar figures are stored as each source reports them; the map can adjust a series for inflation.',
-      es: 'Ninguna serie tiene el campo todavía. Las cifras en dólares se guardan como las informa cada fuente; el mapa puede ajustar una serie por inflación.' } },
+    what: { en: 'A dollar series says which dollars its figures are: dollars of each year as reported, dollars of the last year of a survey window, or another kind the list of units names.', es: 'Una serie en dólares indica qué dólares son sus cifras: dólares de cada año según se informaron, dólares del último año de una ventana de encuesta, u otro tipo que nombra la lista de unidades.' } },
   { id: 'value_type', unit: 'series', checked: true,
     name: { en: 'Each figure has a value type', es: 'Cada cifra tiene un tipo de valor' },
     what: { en: 'A series is a count, a rate, a dollar total, a dollar level, a ratio or a level. The type decides whether the map may add it up across places.', es: 'Una serie es un conteo, una tasa, un total en dólares, un nivel en dólares, una razón o un nivel. El tipo decide si el mapa puede sumarla entre lugares.' } },
@@ -164,6 +160,14 @@ function badDates(doc) {
   if (!plain(doc)) return [];
   return Object.keys(doc).filter(k => DATE_KEYS.test(k) && (doc[k] === null || typeof doc[k] !== 'object') && doc[k] != null && !(typeof doc[k] === 'string' && ISO_DATE.test(doc[k]))).map(k => ({ key: k, value: doc[k] }));
 }
+/** What a series lacks for the standard on units, from its dictionary entry e: a unit of the list, and for a count what it counts. */
+function unitFaults(d, e) {
+  if (!e) return [{ part: 'dictionary entry', detail: 'no dictionary entry, so no unit of the list' }];
+  if (!e.unit_id) return [{ part: 'unit', detail: `the unit "${e.unit || ''}" of ${e.id} points to nothing in the list of units` }];
+  return ['count', 'per_100k', 'ratio'].includes(e.unit_id) && !e.counts ? [{ part: 'counts', detail: `${e.id} does not say what it counts` }] : [];
+}
+/** What a dollar series lacks for the standard on dollars, from its dictionary entry e: the kind of dollars. */
+const dollarFaults = (e) => e && e.dollars ? [] : [{ part: 'dollars', detail: `${e ? e.id : 'no dictionary entry'}: no kind of dollars` }];
 /** True when a file states the date of its data in `vintage` only: `as_of` is the one field for it (the old field may stay beside it). */
 const vintageOnly = (doc) => plain(doc) && doc.vintage != null && typeof doc.vintage !== 'object' && doc.as_of == null;
 /** The codes among a file's numbers: a survey code at any count, a number made of nines from NINES_MIN repeats. */
@@ -210,11 +214,13 @@ function measure(root = ROOT) {
     count('description', plain(doc) && 'built' in doc && ('sources' in doc || 'source' in doc));
   }
   for (const rec of records) if (CENSUS_LEVELS.has((rec.geography || {}).level)) count('boundaries', !!rec.geography.boundary_year);
+  const dict = readJson(path.join(dir, 'dictionary.json')), byId = new Map(dict.entries.map(e => [e.id, e])), alias = dict.id_alias || {};
+  const entryOf = (d) => [d.dictId, 'economy.' + d.key].map(id => byId.get(alias[id] || id)).find(Boolean);
   for (const d of E.list()) {
+    check('units', d.key, unitFaults(d, entryOf(d)));
+    if (d.type === 'total$' || d.type === 'level$') check('dollars', d.key, dollarFaults(entryOf(d)));
     check('period', d.key, time.faults(d).map(f => ({ part: f, detail: `states no ${f}` })));
     check('value_type', d.key, VALUE_TYPES.has(d.type) ? [] : [{ part: 'type', detail: `type ${JSON.stringify(d.type)}` }]);
-    if (d.type === 'count') count('units', !!d.unit);
-    if (d.type === 'total$' || d.type === 'level$') count('dollars', !!d.dollars);
   }
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
   for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
@@ -299,5 +305,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, inspect, badDates, vintageOnly, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, inspect, badDates, vintageOnly, unitFaults, dollarFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
