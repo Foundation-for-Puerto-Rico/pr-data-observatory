@@ -6,6 +6,7 @@
     python governance.py --credentials   print the register of credentials: what each one is for and when it runs out (step 6)
     python governance.py --protected BASE   list the files a pull request changes that need a second person's approval (rule 4.8)
     python governance.py --withdrawals      print the register of withdrawals and what it lacks (rule 4.9; step 7)
+    python governance.py --agenda [DAY]     print the agenda of the quarterly governance review held on DAY (default today; rule 4.10; step 8)
 
 `summary()` counts what the two registers hold: the sources (dictionary_src/sources.json) by licence class and by the kind of check last made of
 their terms, and the published files (dictionary_src/datasets.json) by licence class, with their reviews by type and state. dictionary.py writes
@@ -33,6 +34,11 @@ credential that runs out breaks only the refresh that uses it, so the clock warn
 texts, the privacy rules, this policy and the register of credentials. `protected_changes()` finds them in a pull request; the Tests workflow
 names them in its summary. The approval itself is a rule of the repository's settings (docs/governance.md, section 7).
 
+`agenda()` writes the agenda of the quarterly governance review (docs/governance.md, rule 4.10): the open reviews by age with their owner and
+target date, the sources that state no license, the monthly spot checks, the corrections, withdrawals, new published files and changes to the
+policy since the last quarter, the credentials that run out in the next 90 days, and the day of the yearly policy review. The Governance
+review workflow (.github/workflows/governance-review.yml) opens it as an issue on the first working days of each quarter.
+
 `withdrawals()` reads the register of withdrawals (dictionary_src/withdrawals.json; docs/withdrawals.md; rule 4.9): every published file that
 left the site, when, why and who decided. `withdrawal_problems()` says what it lacks, and contract.py fails on it: a file the ledger records as
 removed with no entry, or an entry that is not whole. `summary()` gives the page the public part of each entry.
@@ -46,7 +52,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "dictionary_src"
 
-POLICY = {"version": "0.1", "status": "in-review", "date": "2026-12-11"}   # the policy of docs/governance.md; the page and the guide carry the same version
+POLICY = {"version": "0.1", "status": "in-review", "date": "2026-12-11", "review_by": "2027-12-11"}   # the policy of docs/governance.md; the page and the guide carry the same version
 LICENCE_CLASSES = ("open", "open-with-conditions", "unstated", "own", "licensed-not-open")   # contract.py; a class nothing uses is left out
 # What the last check of a source's link and terms found (sources.json, "verified.status"), strongest first. "none": no check recorded.
 CHECKS = ("verified", "link-works-licence-stated", "link-works", "link-works-licence-unclear", "unreachable", "unchecked", "none")
@@ -510,7 +516,95 @@ def withdrawal_list(reg=None):
     return sorted(keep, key=lambda w: w["date"], reverse=True)
 
 
+def quarter_start(day):
+    """The first day of the quarter before the one `day` falls in: what the agenda counts from."""
+    from datetime import date
+    q = (day.month - 1) // 3
+    y, m = (day.year, 3 * q - 2) if q else (day.year - 1, 10)
+    return date(y, m, 1)
+
+
+def _git(*args):
+    import subprocess
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.stdout if r.returncode == 0 else ""
+
+
+def open_reviews(datasets=None, today=None):
+    """Every open review with its file, type, owner, opened, due, age in days and whether it is overdue, oldest first."""
+    from datetime import date
+    today = today or date.today()
+    datasets = json.loads((SRC / "datasets.json").read_text(encoding="utf-8")) if datasets is None else datasets
+    out = []
+    for r in datasets["datasets"]:
+        for x in r.get("review") or []:
+            if isinstance(x, dict) and x.get("status") == "open":
+                op = x.get("opened")
+                out.append({"file": r["file"], "type": x["type"], "owner": x.get("owner"), "opened": op, "due": x.get("due"),
+                            "days": (today - date.fromisoformat(op)).days if op else None, "overdue": bool(x.get("due")) and x["due"] < today.isoformat()})
+    return sorted(out, key=lambda o: (o["opened"] or "0000", o["file"], o["type"]))
+
+
+def agenda(day=None, history=True):
+    """The agenda of the quarterly governance review held on `day`, in Markdown. `history`: read git for what changed since the last quarter."""
+    from datetime import date
+    day = day or date.today()
+    since = quarter_start(day)
+    S, I = since.isoformat(), day.isoformat()
+    L = [f"Quarterly governance review of the PR Data Observatory, {I} (docs/governance.md, rule 4.10). It covers {S} to {I}. "
+         "The decisions go to the decision log; this issue is closed when the review is held.", ""]
+    rv = open_reviews(today=day)
+    over = [o for o in rv if o["overdue"]]
+    L += [f"## 1. Open reviews: {len(rv)}, {len(over)} past their target date", "",
+          "| File | Type | Owner | Opened | Due | Days open |", "|---|---|---|---|---|---|"]
+    L += [f"| `{o['file']}` | {o['type']} | {o['owner'] or '—'} | {o['opened'] or '—'} | {o['due'] or '—'}{' **(past)**' if o['overdue'] else ''} | {o['days'] if o['days'] is not None else '—'} |" for o in rv]
+    n = unstated()
+    L += ["", "## 2. Sources that state no license", "",
+          f"{n['sources']} sources of {len(n['kinds'])} kinds of publisher, in {n['files']} published files; "
+          f"{sum(1 for k in n['kinds'] if k.get('position'))} kinds with a position adopted by FPR (rule 4.1)."]
+    spot = sorted((SRC / "spot_checks").glob("*.json"))
+    L += ["", "## 3. Monthly spot checks", ""]
+    for f in spot[-3:]:
+        d = _load(f)
+        L.append(f"- {d.get('month')}: drawn {d.get('drawn') or '—'}, reviewed {d.get('reviewed') or 'not yet'}.")
+    if not spot:
+        L.append("- None drawn.")
+    cor = [c for c in _load(SRC / "corrections.json").get("corrections", []) if S <= c.get("date", "") <= I]
+    wd = [w for w in withdrawals() if S <= w.get("date", "") <= I]
+    led = _load(LEDGER)
+    new = sorted(k for k, v in (led.get("files") or {}).items() if S <= (v.get("first_published") or "") <= I)
+    L += ["", "## 4. Since the last quarter", "",
+          f"- Corrections: {len(cor)}" + (": " + "; ".join(f"{c['date']} {c.get('doc') or (c.get('label') or {}).get('en', '')[:70]}" for c in cor) if cor else "") + ".",
+          f"- Withdrawals: {len(wd)}" + (": " + "; ".join(f"{w['date']} {w['reason']} ({', '.join(w['files'])})" for w in wd) if wd else "") + ".",
+          f"- Files published for the first time: {len(new)}" + (": " + ", ".join(f"`{x}`" for x in new[:30]) + (f" and {len(new) - 30} more" if len(new) > 30 else "") if new else "") + "."]
+    if history:
+        pol = [x for x in _git("log", f"--since={S}", "--first-parent", "--format=%ad %s", "--date=short", "--", "docs/governance.md").splitlines() if x]
+        L.append(f"- Changes to the policy (`docs/governance.md`): {len(pol)}.")
+        L += [f"  - {x}" for x in pol[:20]]
+        base = _git("rev-list", "-1", f"--before={S}", "HEAD").strip()
+        old = _git("show", f"{base}:dictionary_src/sources.json") if base else ""
+        if not old:
+            L.append(f"- New sources: not counted (the repository's history starts after {S}).")
+        else:
+            now = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
+            added = sorted(k for k in now if not k.startswith("_") and k not in json.loads(old))
+            L.append(f"- New sources: {len(added)}" + (": " + ", ".join(f"`{x}`" for x in added) if added else "") + ".")
+    due = credential_clock(day, soon=90)
+    L += ["", "## 5. Credentials", "",
+          f"- Run out within 90 days: {len(due['due'])}" + (": " + "; ".join(f"`{r}` on {d}" for r, d, _ in due["due"]) if due["due"] else "") + ".",
+          f"- No recorded day: {len(due['unrecorded'])}" + (": " + ", ".join(f"`{x}`" for x in due["unrecorded"]) if due["unrecorded"] else "") + "."]
+    L += ["", "## 6. The policy", "",
+          f"- Version {POLICY['version']} ({POLICY['status']}, {POLICY['date']}). Yearly review by {POLICY['review_by']}.",
+          "- Gaps still open: `docs/governance.md`, section 7.", ""]
+    return "\n".join(L)
+
+
 def main(argv):
+    if "--agenda" in argv:
+        from datetime import date
+        rest = argv[argv.index("--agenda") + 1:]
+        print(agenda(date.fromisoformat(rest[0]) if rest and DATE.match(rest[0]) else None))
+        return 0
     if "--withdrawals" in argv:
         bad, reg = withdrawal_problems(), withdrawals()
         for i, msg in bad:
