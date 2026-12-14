@@ -593,7 +593,7 @@ function writeHash() {
       pv: hexArea() ? S.placesView : null,
       r: typeof Plan !== 'undefined' && Plan.root ? Plan.encode() || null : planInLink || null,   // before the planner has loaded, a link's route stays in the address
       e: econ || null, ey: econ ? ex.ey || null : null, eb: econ ? ex.eb || null : null,   // a composite or a scenario is kept even with no layer on the map
-      ix: ex.ix || null, sc: ex.sc || null,
+      ix: ex.ix || null, sc: ex.sc || null, wfo: ex.wfo || null,   // wfo: the workflow whose result is on the map (js/flow_map.js)
       sv: ex.sv || null,   // the datasets side by side (decision 132, step 4, sidebyside.js): written while open, taken out when closed
       sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt, rg, rl or -
       gw: ex.gw || null,   // the two-dataset grid's groups cut within the region of rg= (decision 133, step 3a)

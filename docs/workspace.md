@@ -191,3 +191,20 @@ With the switch "Also on the map and in the table" (`a`), `Workspace.scope()` gi
 What does not follow, and says so in the Insights panel: the legend and its classes, the rankings, the scatter and the correlations. Puerto Rico's row is always the published island figure, never a sum of the filtered municipios.
 
 Tests: `tests/analysis_context.test.js`.
+
+## A workflow's result on the map (14 December 2026)
+
+Before this date a workflow ended in a download. To see the result on the map a person had to save a file and load it by hand as a model output.
+
+Now the last card of a finished workflow has **Show on map**. It opens `index.html#e=flow_<key>.f.value&wfo=<steps>`.
+
+- **The link holds the steps, not the numbers.** `wfo=` is the workflow's name and steps (`Workflows.toToken`, base64url of a small JSON). The opening browser runs the steps again on the published files (`Workflows.compute`), and `js/flow_map.js` adds each column of the table to the engine as a dataset of the 78 municipios. So a copied link, a saved map and a reload give the result to anyone, and a result is never older than the files.
+- **What the map calls it.** The name starts with "Computed from", the group is "Computed from published data (not a forecast)", and the definition names the workflow, the date, the files, and what a count of points cannot say. A model output loaded by hand keeps its own label, "Model output (not observed data)": a workflow's result is a count that anyone can repeat, a model's is a prediction under assumptions.
+- **Credits.** The dataset's sources are the files the workflow read, so a download of the layer carries their sources and licenses.
+- **Zero and missing.** A municipio with no such place has 0: a true count of the file. Puerto Rico is the sum of the municipios. A place that lies in no municipio is left out, and the definition says how many.
+- **When it cannot run.** A link with an unknown step, a file that is gone or text that is not a workflow adds nothing to the map, and a message says why. `Workflows.fromToken` reads only the fields a step has and refuses anything else.
+- **The key leaves the address** when the layer leaves the map.
+
+Limits: 2D only. The result is a snapshot of the day it is counted; it has no years, so the timeline does not move it.
+
+Code: `site/js/ws_flows.js` (`compute`, `variables`, `toToken`, `fromToken`, `keyOf`, `mapHref`), `site/js/flow_map.js`, `economy.js` (`ecFlowLib`, the `wfo` key). Dictionary entry: `measures.workflow_output`. Tests: `tests/brief_and_flow.test.js`.

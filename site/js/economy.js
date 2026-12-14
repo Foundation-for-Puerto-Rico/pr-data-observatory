@@ -560,6 +560,10 @@ function ecScenarioLib() {   // the scripts and their Spanish (I18N.load): the v
   if (EC.scOk) return Promise.resolve();
   return EC.scP || (EC.scP = allIn([I18N.load('scenarios'), ecScripts(['js/core/scenario.js?v=2', 'js/scenarios.js?v=4'])]).then(() => { EC.scOk = true; }, e => { EC.scP = null; throw e; }));
 }
+function ecFlowLib() {   // a workflow's result on the map: the workflow code, the file that adds its result to the engine, and their Spanish
+  if (EC.flOk) return Promise.resolve();
+  return EC.flP || (EC.flP = allIn([I18N.load('flowmap'), ecScripts(['js/ws_flows.js?v=3', 'js/flow_map.js?v=1'])]).then(() => { EC.flOk = true; }, e => { EC.flP = null; throw e; }));
+}
 function ecBenchScenarios() {
   const body = $('#ebBody');
   if (!EC.scOk) {
@@ -748,6 +752,10 @@ function econBoot() {
     }
     const h = EC.pending;   // the link the page opened with: the address has been rewritten since
     if (h.sc) { try { await ecScenarioLib(); await Scenarios.restore(safeDecode(h.sc)); } catch { /* the scenario is not in this browser: the layers of the link that need it are skipped */ } }   // a scenario's model outputs first: the layers of the link may shade them
+    if (h.wfo) {   // a workflow's result (js/flow_map.js): the steps of the link are run again on the published files, before the layers of the link, which may shade it
+      try { await ecFlowLib(); await FlowMap.restore(safeDecode(h.wfo)); }
+      catch (e) { const msg = T('The workflow of this link could not be run, so its result is not on the map: {error}', { error: (e && e.message) || String(e) }); setTimeout(() => toast(msg, 15000), 4000); }   // after the messages of the page's own loading, and long enough to read
+    }
     if (h.ix) { try { await ecScripts([CX_JS]); } catch { /* offline: the link opens without its composite */ } }
     if (h.ix && Core.composite) ecIxApply(Core.composite.decode(safeDecode(h.ix), k => k !== IX && !!EC.V[k]), false);   // the composite first: the layers of the link may shade it
     if (h.e) { ecRestore(safeDecode(h.e), h.ey, h.eb); $('#ecBase').value = String(EC.base); if (EC.year != null) { $('#ecYear').value = String(EC.year); $('#ecRange').value = EC.year; } }
@@ -788,7 +796,7 @@ function econInit() {
   $('#econLegend').addEventListener('change', e => { const s = e.target.closest('[data-ecwithin]'); if (s) ecWithinPick(s.value); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)
   const fromLink = !(window.ECON && window.ECON.shell) || !!window.ECON.fromLink;   // loaded for the link the page opened with, not later by another tab's need
   EC.pending = window.ECON && window.ECON.shell && window.ECON.opened ? window.ECON.opened : parseHash();   // the address the page opened with (js/econ_shell.js read it before the map rewrote it)
-  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : '', EC.within ? 'gw=1' : '', EC.mapBy ? 'mb=' + EC.mapBy : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : '', EC.pending.gw ? 'gw=' + EC.pending.gw : '', EC.pending.mb ? 'mb=' + EC.pending.mb : ''].filter(Boolean), region: ecRegionChanged };
+  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.flow && EC.layers.some(l => EC.flow.keys.includes(l.key)) ? 'wfo=' + EC.flow.token : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : '', EC.within ? 'gw=1' : '', EC.mapBy ? 'mb=' + EC.mapBy : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.wfo ? 'wfo=' + EC.pending.wfo : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : '', EC.pending.gw ? 'gw=' + EC.pending.gw : '', EC.pending.mb ? 'mb=' + EC.pending.mb : ''].filter(Boolean), region: ecRegionChanged };
   if (fromLink && (EC.pending.e || EC.pending.ix || EC.pending.sc || EC.pending.wb || EC.pending.wc)) { showTab('economy', { open: false }); }
   else if (typeof SHADE_DS !== 'undefined' && Core.viewstate.has(SHADE_DS, EC.pending.s)) {   // an old link of the retired shading menu (app.js SHADE_DS, decision 81 (d)): its dataset, shaded
     const [key, norm = 'value'] = SHADE_DS[EC.pending.s];
