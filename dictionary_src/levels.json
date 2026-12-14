@@ -1,0 +1,460 @@
+{
+ "_about": "The one list of geographic levels of the data dictionary (data standards plan, step 5). levels: each level, in English and Spanish; census: true for the areas of the 2020 Census, whose boundaries are those of site/data/geo/crosswalk.json (boundary_year). texts: each geography text of a dictionary variable, and the levels it names, from the largest to the smallest. dictionary.py gives each variable the field levels and stops when a geography text is not here.",
+ "boundary_year": 2020,
+ "levels": [
+  {
+   "id": "island",
+   "name": {
+    "en": "Puerto Rico as a whole",
+    "es": "Puerto Rico en su conjunto"
+   },
+   "census": true,
+   "definition": {
+    "en": "One value for the whole island, with Vieques and Culebra (Census code 72).",
+    "es": "Un valor para toda la isla, con Vieques y Culebra (código del Censo 72)."
+   }
+  },
+  {
+   "id": "region",
+   "name": {
+    "en": "regions",
+    "es": "regiones"
+   },
+   "census": false,
+   "definition": {
+    "en": "Groups of whole municipios, such as the 7 tourism regions or the Eastern Region.",
+    "es": "Grupos de municipios completos, como las 7 regiones turísticas o la Región Este."
+   }
+  },
+  {
+   "id": "municipio",
+   "name": {
+    "en": "municipios",
+    "es": "municipios"
+   },
+   "census": true,
+   "definition": {
+    "en": "One of the areas of the 2020 Census, on the boundaries of the observatory's geography crosswalk: the 78 municipios (5-digit code).",
+    "es": "Una de las áreas del Censo de 2020, con los límites de la tabla de correspondencia geográfica del observatorio: los 78 municipios (código de 5 dígitos)."
+   }
+  },
+  {
+   "id": "barrio",
+   "name": {
+    "en": "barrios",
+    "es": "barrios"
+   },
+   "census": true,
+   "definition": {
+    "en": "One of the areas of the 2020 Census, on the boundaries of the observatory's geography crosswalk: the 901 barrios, the Census Bureau's county subdivisions (10-digit code).",
+    "es": "Una de las áreas del Censo de 2020, con los límites de la tabla de correspondencia geográfica del observatorio: los 901 barrios, las subdivisiones de condado de la Oficina del Censo (código de 10 dígitos)."
+   }
+  },
+  {
+   "id": "tract",
+   "name": {
+    "en": "census tracts",
+    "es": "sectores censales"
+   },
+   "census": true,
+   "definition": {
+    "en": "One of the areas of the 2020 Census, on the boundaries of the observatory's geography crosswalk: the 981 census tracts (11-digit code).",
+    "es": "Una de las áreas del Censo de 2020, con los límites de la tabla de correspondencia geográfica del observatorio: los 981 sectores censales (código de 11 dígitos)."
+   }
+  },
+  {
+   "id": "block-group",
+   "name": {
+    "en": "block groups",
+    "es": "grupos de bloques"
+   },
+   "census": true,
+   "definition": {
+    "en": "One of the areas of the 2020 Census, on the boundaries of the observatory's geography crosswalk: the 2,555 block groups (12-digit code).",
+    "es": "Una de las áreas del Censo de 2020, con los límites de la tabla de correspondencia geográfica del observatorio: los 2,555 grupos de bloques (código de 12 dígitos)."
+   }
+  },
+  {
+   "id": "block",
+   "name": {
+    "en": "census blocks",
+    "es": "bloques censales"
+   },
+   "census": true,
+   "definition": {
+    "en": "One of the blocks of the 2020 Census (15-digit code).",
+    "es": "Uno de los bloques del Censo de 2020 (código de 15 dígitos)."
+   }
+  },
+  {
+   "id": "point",
+   "name": {
+    "en": "points",
+    "es": "puntos"
+   },
+   "census": false,
+   "definition": {
+    "en": "Places with a location (a school, a stop, a well). A point is assigned to the area it falls in.",
+    "es": "Lugares con una ubicación (una escuela, una parada, un pozo). Un punto se asigna al área donde cae."
+   }
+  },
+  {
+   "id": "line",
+   "name": {
+    "en": "lines",
+    "es": "líneas"
+   },
+   "census": false,
+   "definition": {
+    "en": "Routes, roads and tracks: a bus route, a storm track.",
+    "es": "Rutas, carreteras y trayectorias: una ruta de autobús, la trayectoria de una tormenta."
+   }
+  },
+  {
+   "id": "polygon",
+   "name": {
+    "en": "other areas",
+    "es": "otras áreas"
+   },
+   "census": false,
+   "definition": {
+    "en": "Areas that are not Census areas, with the publisher's own boundaries: communities, flood zones, soil units, protected areas.",
+    "es": "Áreas que no son del Censo, con los límites de quien las publica: comunidades, zonas inundables, unidades de suelo, áreas protegidas."
+   }
+  },
+  {
+   "id": "entity",
+   "name": {
+    "en": "organizations",
+    "es": "organizaciones"
+   },
+   "census": false,
+   "definition": {
+    "en": "A list of organizations, not of places, such as the transit operators.",
+    "es": "Una lista de organizaciones, no de lugares, como los operadores de transporte colectivo."
+   }
+  },
+  {
+   "id": "none",
+   "name": {
+    "en": "not geographic",
+    "es": "no geográfico"
+   },
+   "census": false,
+   "definition": {
+    "en": "A value about the observatory or a list that belongs to no place.",
+    "es": "Un valor sobre el observatorio, o una lista que no pertenece a ningún lugar."
+   }
+  }
+ ],
+ "texts": {
+  "78 municipalities and Puerto Rico": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities": [
+   "municipio"
+  ],
+  "78 municipalities and Puerto Rico; also 901 barrios": [
+   "municipio",
+   "island",
+   "barrio"
+  ],
+  "Each bus route of the Route analysis (97 routes of 12 systems)": [
+   "line"
+  ],
+  "78 municipalities and Puerto Rico (island total)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the island figure is published by the US Bureau of Labor Statistics, not summed from the 78)": [
+   "municipio",
+   "island"
+  ],
+  "Puerto Rico: point locations in all 78 municipalities": [
+   "point"
+  ],
+  "901 barrios, 78 municipalities and Puerto Rico": [
+   "municipio",
+   "island",
+   "barrio"
+  ],
+  "Puerto Rico: the 80 indicators of the Global Innovation Index profile": [
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the island value is the sum of the 78 municipal values)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities, Puerto Rico and 901 barrios": [
+   "municipio",
+   "island",
+   "barrio"
+  ],
+  "901 barrios": [
+   "barrio"
+  ],
+  "Puerto Rico, point locations": [
+   "point"
+  ],
+  "78 municipalities and Puerto Rico (the 78 plus the statewide group)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipios, 901 barrios and 981 census tracts, in three files": [
+   "municipio",
+   "barrio",
+   "tract"
+  ],
+  "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts (not published for block groups)": [
+   "municipio",
+   "island",
+   "barrio",
+   "tract"
+  ],
+  "78 municipalities and Puerto Rico (by campus)": [
+   "municipio",
+   "island"
+  ],
+  "Puerto Rico": [
+   "island"
+  ],
+  "165 routes (2026-10 snapshot)": [
+   "line"
+  ],
+  "Puerto Rico, Vieques, Culebra and Mona: each soil map unit": [
+   "polygon"
+  ],
+  "78 municipalities and Puerto Rico (island total); also 901 barrios and 981 census tracts": [
+   "municipio",
+   "island",
+   "barrio",
+   "tract"
+  ],
+  "Puerto Rico: 689 records in the 2026-12 snapshot (221 from the DRNA inventory, 468 from PAD-US), on the main island, Vieques, Culebra, Mona and nearby waters": [
+   "polygon"
+  ],
+  "78 municipalities and Puerto Rico (no value for Vieques and Culebra); also 901 barrios (no value for the 15 on Vieques, Culebra and Isla de Mona)": [
+   "municipio",
+   "island",
+   "barrio"
+  ],
+  "Whole observatory (not geographic)": [
+   "none"
+  ],
+  "78 municipalities and Puerto Rico (island total); also 901 barrios, 981 census tracts and 2,555 block groups": [
+   "municipio",
+   "island",
+   "barrio",
+   "tract",
+   "block-group"
+  ],
+  "78 municipio governments and Puerto Rico (the sum of the municipios that filed)": [
+   "municipio",
+   "island"
+  ],
+  "Atlantic storms whose track passed within 250 km of the coast of Puerto Rico, Vieques or Culebra (207 storms in the 2026-12 rebuild)": [
+   "line"
+  ],
+  "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts": [
+   "municipio",
+   "island",
+   "barrio",
+   "tract"
+  ],
+  "78 municipalities and Puerto Rico (the island value is the Census Bureau's own island row)": [
+   "municipio",
+   "island"
+  ],
+  "Puerto Rico: point locations in all 78 municipalities (34,668 places)": [
+   "point"
+  ],
+  "78 municipalities and Puerto Rico (USAspending's territory total, which includes obligations that name no municipality)": [
+   "municipio",
+   "island"
+  ],
+  "901 barrios (887 with a value)": [
+   "barrio"
+  ],
+  "901 barrios (885 with a value)": [
+   "barrio"
+  ],
+  "the island, 7 tourism regions, 78 municipios, 901 barrios, 981 census tracts and 2,555 block groups (4,523 units)": [
+   "island",
+   "region",
+   "municipio",
+   "barrio",
+   "tract",
+   "block-group"
+  ],
+  "78 municipalities and Puerto Rico (USAspending's territory total, which includes awards that name no municipality)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the sum of the 78, only for years in which all 78 reported)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the Total row of the table, which equals the sum of the 78)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico; also 901 barrios, 981 census tracts and 2,555 block groups": [
+   "municipio",
+   "island",
+   "barrio",
+   "tract",
+   "block-group"
+  ],
+  "78 municipalities and Puerto Rico (the island value is calculated from BLS's island figures, not summed from the 78)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the sum of the 78)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (Puerto Rico also counts the records FEMA gives no place, so the municipalities add up to less)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the share of the group is also published for barrios and census tracts)": [
+   "municipio",
+   "island",
+   "barrio",
+   "tract"
+  ],
+  "78 municipalities and Puerto Rico (the Bureau's own total; the municipalities add up to it within rounding and noise)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities (no value for Puerto Rico as a whole); also 981 census tracts in svi_tract.json, for download": [
+   "municipio",
+   "tract"
+  ],
+  "Puerto Rico, airports": [
+   "point"
+  ],
+  "78 municipalities, Puerto Rico": [
+   "municipio",
+   "island"
+  ],
+  "713 communities": [
+   "polygon"
+  ],
+  "Puerto Rico (the map box, see the entry on the map box)": [
+   "island"
+  ],
+  "78 municipalities (each sets its own rate, so Puerto Rico has no value)": [
+   "municipio"
+  ],
+  "78 municipalities (no value for Puerto Rico as a whole)": [
+   "municipio"
+  ],
+  "78 municipalities and Puerto Rico (the island value is the summed practitioners in place divided by the summed practitioners needed, not an average of the municipal shares)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (each an average over its residents)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the sum of the municipalities, which equals the report's own total)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (CMS's state row; the municipalities add up to it within a few people)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (CMS's state row)": [
+   "municipio",
+   "island"
+  ],
+  "Puerto Rico. In the 2026-10 snapshot the file holds 4,894 polygons. 77 of the 78 municipios overlap a polygon in the 1% or 0.2% zones. Florida municipio lies wholly inside one unshaded zone X polygon (minimal hazard). Coastal polygons extend over open water.": [
+   "polygon"
+  ],
+  "76 WCRP communities": [
+   "polygon"
+  ],
+  "78 municipalities and Puerto Rico (the TOTAL row of each report)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico; also 901 barrios (values only where residents live within a 400 m walk of a current stop)": [
+   "municipio",
+   "island",
+   "barrio"
+  ],
+  "44 operators (2026-10 snapshot)": [
+   "entity"
+  ],
+  "78 municipalities and Puerto Rico (the sum of the municipios)": [
+   "municipio",
+   "island"
+  ],
+  "25 operators with a feed (2026-10 snapshot)": [
+   "entity"
+  ],
+  "36,570 census blocks (2020 Census)": [
+   "block"
+  ],
+  "Puerto Rico, assigned to 78 municipalities": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the island value divides BLS's island jobs by the island's employed residents, which equal the sum of the 78 municipalities' counts)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (Puerto Rico also counts reports on municipal consortia and corporations, so the municipalities add up to less)": [
+   "municipio",
+   "island"
+  ],
+  "Puerto Rico as a whole (one value per declaration year)": [
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the plan's island row)": [
+   "municipio",
+   "island"
+  ],
+  "78 municipalities and Puerto Rico (the TOTAL row of each report, which equals the sum of the 78)": [
+   "municipio",
+   "island"
+  ],
+  "Points in 20 municipios": [
+   "point"
+  ],
+  "16 OpenStreetMap routes (2026-10 snapshot)": [
+   "line"
+  ],
+  "5 routes (2026-10 snapshot)": [
+   "line"
+  ],
+  "99 road-snapped routes (2026-10 snapshot)": [
+   "line"
+  ],
+  "78 municipios and Puerto Rico; 710 of the 713 Comunidades Especiales polygons": [
+   "municipio",
+   "island",
+   "polygon"
+  ],
+  "78 municipios and Puerto Rico": [
+   "municipio",
+   "island"
+  ],
+  "901 barrios in 78 municipalities": [
+   "barrio"
+  ],
+  "78 municipalities in 7 regions": [
+   "municipio",
+   "region"
+  ],
+  "The map box: west -67.97, south 17.85, east -65.2, north 18.57 (Puerto Rico, Vieques, Culebra, Mona and the sea around them)": [
+   "polygon"
+  ],
+  "Not geographic": [
+   "none"
+  ]
+ }
+}

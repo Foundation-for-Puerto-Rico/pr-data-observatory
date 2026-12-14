@@ -600,6 +600,39 @@ def unit_labels_es(U, entries):
     return out
 
 
+# ── Levels (dictionary_src/levels.json; data standards plan, rules 1 and 2) ───
+# Each variable's geography text names its levels from one list: levels (ids, in the order of the list, from the island to the smallest area).
+LEVELS_FILE = SRC / "levels.json"
+
+
+def levels_of(e, V):
+    """The level ids that a variable's geography text names, in the order of the list, or None when the text is not in the list."""
+    ids = (V.get("texts") or {}).get(e.get("geography") or "")
+    if ids is None:
+        return None
+    order = [lv["id"] for lv in V["levels"]]
+    return sorted(set(ids), key=lambda i: order.index(i) if i in order else len(order))
+
+
+def check_levels(merged, V):
+    """Every variable's geography text is in the list, and every level it names is a level of the list."""
+    ids = {lv["id"] for lv in V["levels"]}
+    out = [("error", "levels.json", f"texts.{k}", f"level '{i}' is not in the list") for k, v in (V.get("texts") or {}).items() for i in v if i not in ids]
+    out += [("error", "levels.json", f"texts.{k}", "names no level") for k, v in (V.get("texts") or {}).items() if not v]
+    used = {e.get("geography") or "" for e in merged.values() if e.get("kind") == "variable"}
+    out += [("warn", "levels.json", f"texts.{k[:60]}", "no variable uses this geography text") for k in (V.get("texts") or {}) if k not in used]
+    for k, e in merged.items():
+        if e.get("kind") == "variable" and levels_of(e, V) is None:
+            out.append(("error", e.get("_file", "base"), k, f"geography '{(e.get('geography') or '')[:60]}' is not in dictionary_src/levels.json: add it to texts with the levels it names"))
+    return out
+
+
+def level_label(ids, V, lang="en"):
+    """The names of the levels, joined for the page: "Puerto Rico as a whole, municipios, barrios"."""
+    names = {lv["id"]: lv["name"][lang] for lv in V["levels"]}
+    return ", ".join(names[i] for i in ids)
+
+
 def merge(entries, base):
     merged = OrderedDict()
     for k, b in base.items():
@@ -664,6 +697,8 @@ def build(write=True):
     problems += check_glossary_ui(load_json(SRC / "glossary.json"))
     U = load_json(UNITS)
     problems += check_units(merged, U)
+    V = load_json(LEVELS_FILE)
+    problems += check_levels(merged, V)
     domains_info = load_groups()
     used_groups = {(e["domain"], e["group"]) for e in merged.values()}
     for d, info in domains_info.items():
@@ -709,6 +744,10 @@ def build(write=True):
         if e.get("kind") == "variable" and (u := unit_of(e, U)):
             x.update(u)
             x.update(unit_names(x, U))
+        if e.get("kind") == "variable" and (lv := levels_of(e, V)):
+            x["levels"], x["levels_label"] = lv, level_label(lv, V)
+        if k == "methods.std_places":   # the entry on places shows the list of levels as its table of codes
+            x["values"] = {lv["id"]: lv["name"]["en"] + ": " + lv["definition"]["en"] for lv in V["levels"]}
         if k in ("methods.std_units", "methods.std_dollars"):   # the two entries of the standards show the list itself, as their table of codes
             x["values"] = {u["id"]: u["name"]["en"] + (f" ({u['symbol']})" if u.get("symbol") else "") + ": " + u["definition"]["en"] for u in U["units"]} if k == "methods.std_units" else {d: v["en"] for d, v in U["dollars"].items()}
         out_entries.append(x)
@@ -724,7 +763,7 @@ def build(write=True):
         "built": date.today().isoformat(), "snapshot": meta.get("label"), "snapshot_built": (meta.get("generated_at") or "")[:10],
         "domains": order_ids, "domain_registry": {d["id"]: d for d in registry["domains"]}, "legacy_domain_names": registry.get("legacy_names", {}),
         "kinds": KINDS, "entries": out_entries, "sources": sources, "aliases": {**aliases, **{}}, "id_alias": id_alias,
-        "glossary": glossary, "domain_info": domain_info, "labels_es": {**es["labels"], **unit_labels_es(U, out_entries)},
+        "glossary": glossary, "domain_info": domain_info, "labels_es": {**es["labels"], **unit_labels_es(U, out_entries), **{e["levels_label"]: level_label(e["levels"], V, "es") for e in out_entries if e.get("levels_label") and not e.get("hold_es")}},
         "coverage": {"undocumented": miss, "unauthored": unauthored},
     }
     (DATA / "dictionary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -750,7 +789,7 @@ def build(write=True):
 PAGE_LIST = "dictionary_list.json"
 PAGE_TOP = ("built", "snapshot", "snapshot_built", "domains", "domain_registry", "legacy_domain_names", "id_alias", "glossary", "domain_info", "sources")
 LIST_KEYS = ("id", "name", "domain", "domains", "group", "kind", "unit", "coverage", "sources", "has_moe")
-DETAIL_KEYS = ("plain", "plain_es", "definition", "method", "how_to_read", "caveats", "values", "geography", "value_type", "added", "see_also", "source_detail", "counts_label", "dollars_label")
+DETAIL_KEYS = ("plain", "plain_es", "definition", "method", "how_to_read", "caveats", "values", "geography", "value_type", "added", "see_also", "source_detail", "counts_label", "dollars_label", "levels_label")
 SEARCH_KEYS = ("plain_es", "definition", "method", "geography", "source_detail", "how_to_read")   # with plain and caveats: the text the page's search reads that is now in the detail files
 JS_SPACE = "\t\n\v\f\r                  　﻿"   # what \s matches in JavaScript
 _JS_SPACES = re.compile("[" + JS_SPACE + "]+")

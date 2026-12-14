@@ -45,6 +45,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipality",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -134,7 +135,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "object-keys"
+    "key": "object-keys",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -176,7 +178,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "field:GEOID"
+    "key": "field:GEOID",
+    "boundary_year": 2020
    },
    "time": {
     "type": "static",
@@ -207,7 +210,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "field:geoid"
+    "key": "field:geoid",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -364,7 +368,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -403,7 +408,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -442,7 +448,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -485,7 +492,8 @@
    "review": [],
    "geography": {
     "level": "tract",
-    "key": "field:GEOID"
+    "key": "field:GEOID",
+    "boundary_year": 2020
    },
    "sources": [
     "census_cartographic"
@@ -514,7 +522,8 @@
    "review": [],
    "geography": {
     "level": "block-group",
-    "key": "field:GEOID"
+    "key": "field:GEOID",
+    "boundary_year": 2020
    },
    "sources": [
     "census_cartographic"
@@ -590,6 +599,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -649,6 +659,7 @@
    "geography": {
     "level": "municipio",
     "key": "names",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -681,6 +692,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -732,6 +744,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -792,7 +805,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -879,7 +893,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -947,7 +962,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -1022,6 +1038,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -1447,6 +1464,7 @@
    "geography": {
     "level": "block",
     "key": null,
+    "boundary_year": 2020,
     "ids_not_published": true
    },
    "time": {
@@ -1529,7 +1547,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -1587,7 +1606,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -1731,7 +1751,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -2992,7 +3013,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3024,7 +3046,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3057,7 +3080,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -3088,7 +3112,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -3119,7 +3144,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -3150,7 +3176,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3182,7 +3209,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3213,7 +3241,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3245,7 +3274,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3277,7 +3307,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3313,7 +3344,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3349,7 +3381,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3384,7 +3417,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3419,7 +3453,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3520,7 +3555,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3589,7 +3625,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3619,7 +3656,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3650,7 +3688,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3681,7 +3720,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3717,6 +3757,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -3781,7 +3822,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3813,7 +3855,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3846,7 +3889,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3879,7 +3923,8 @@
    ],
    "geography": {
     "level": "block-group",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3910,7 +3955,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -3942,7 +3988,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -3973,7 +4020,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "groups.ersv.ids"
+    "key": "groups.ersv.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -4004,7 +4052,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4057,7 +4106,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4092,7 +4142,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "ids"
+    "key": "ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4123,7 +4174,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4154,7 +4206,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4187,7 +4240,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4221,7 +4275,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4252,7 +4307,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4283,7 +4339,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4316,7 +4373,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -4350,6 +4408,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4397,6 +4456,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4447,6 +4507,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4477,6 +4538,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4507,6 +4569,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4538,7 +4601,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4599,7 +4663,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4631,7 +4696,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "point",
@@ -4665,7 +4731,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4716,7 +4783,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4767,6 +4835,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4822,6 +4891,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -4853,7 +4923,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4885,7 +4956,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4914,7 +4986,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -4939,7 +5012,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -4970,7 +5044,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5140,7 +5215,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -5169,7 +5245,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -5198,7 +5275,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "housing",
@@ -5227,7 +5305,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "housing",
@@ -5284,7 +5363,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "hazards",
@@ -5316,7 +5396,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5347,7 +5428,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5378,7 +5460,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "infrastructure.mobility",
@@ -5408,7 +5491,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "infrastructure.mobility",
@@ -5444,6 +5528,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5476,6 +5561,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5509,6 +5595,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5540,6 +5627,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5571,6 +5659,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -5633,7 +5722,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "municipios.ids"
+    "key": "municipios.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5668,7 +5758,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5700,7 +5791,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5727,7 +5819,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment",
@@ -5759,7 +5852,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5791,7 +5885,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5823,7 +5918,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "barrio.ids"
+    "key": "barrio.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5854,7 +5950,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5886,7 +5983,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -5919,6 +6017,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:mun",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "domains": [
@@ -5987,7 +6086,8 @@
    ],
    "geography": {
     "level": "tract",
-    "key": "rows:tracts:tract_fields:id"
+    "key": "rows:tracts:tract_fields:id",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -6020,6 +6120,7 @@
    "geography": {
     "level": "polygon",
     "key": "field:g",
+    "boundary_year": 2020,
     "joins_to": "tract"
    },
    "time": {
@@ -6092,7 +6193,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6351,7 +6453,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "rows:rows:columns:id"
+    "key": "rows:rows:columns:id",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6400,7 +6503,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6445,7 +6549,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -6489,7 +6594,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -6586,7 +6692,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -6635,6 +6742,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -6683,6 +6791,7 @@
    "geography": {
     "level": "point",
     "key": "field:municipio",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -6727,7 +6836,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -6757,7 +6867,8 @@
    },
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "domains": [
     "environment.land",
@@ -7041,7 +7152,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "municipios.ids"
+    "key": "municipios.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -7127,7 +7239,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -7157,7 +7270,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -7188,7 +7302,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -7219,7 +7334,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -7249,7 +7365,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "period",
@@ -7285,6 +7402,7 @@
    "geography": {
     "level": "point",
     "key": "geo.ids",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7399,7 +7517,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "rows:municipios:muni_fields:geoid"
+    "key": "rows:municipios:muni_fields:geoid",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -7437,7 +7556,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "rows:barrios:barrio_fields:geoid"
+    "key": "rows:barrios:barrio_fields:geoid",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -7504,6 +7624,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid_a",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7542,6 +7663,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid_a",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7577,6 +7699,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7609,6 +7732,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7669,6 +7793,7 @@
    "geography": {
     "level": "point",
     "key": "field:geoid",
+    "boundary_year": 2020,
     "joins_to": "municipio"
    },
    "time": {
@@ -7785,7 +7910,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot",
@@ -7845,7 +7971,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "point",
@@ -8031,7 +8158,8 @@
    },
    "geography": {
     "level": "municipio",
-    "key": "municipios.ids"
+    "key": "municipios.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "window",
@@ -8095,7 +8223,8 @@
    ],
    "geography": {
     "level": "municipio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
@@ -8124,7 +8253,8 @@
    ],
    "geography": {
     "level": "barrio",
-    "key": "geo.ids"
+    "key": "geo.ids",
+    "boundary_year": 2020
    },
    "time": {
     "type": "snapshot"
