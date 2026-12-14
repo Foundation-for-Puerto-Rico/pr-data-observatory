@@ -161,8 +161,8 @@
     "es": "Los valores faltantes están en blanco, no son un código"
    },
    "what": {
-    "en": "No file holds a code among its numbers: not a survey code for \"no estimate\", and not a number made of nines that repeats.",
-    "es": "Ningún archivo guarda un código entre sus números: ni un código de encuesta para \"sin estimado\", ni un número hecho de nueves que se repite."
+    "en": "No file holds a code among its numbers: not a survey code for \"no estimate\", and not a number made of nines that repeats. A blank or a special value takes a status from one list, matched to the international SDMX codes.",
+    "es": "Ningún archivo guarda un código entre sus números: ni un código de encuesta para \"sin estimado\", ni un número hecho de nueves que se repite. Un valor en blanco o especial lleva un estado de una sola lista, alineada con los códigos internacionales SDMX."
    },
    "unit": "files",
    "checked": true,
@@ -187,7 +187,153 @@
       "population_blocks.json"
      ]
     }
-   ]
+   ],
+   "blanks": {
+    "of": 166,
+    "said": 68,
+    "statuses": [
+     {
+      "id": "withheld",
+      "sdmx": "Q",
+      "blank": true,
+      "name": {
+       "en": "Withheld by the source",
+       "es": "Retenido por la fuente"
+      },
+      "means": {
+       "en": "The source has the figure but does not publish it, so that no person, employer or farm can be identified: usually a small count.",
+       "es": "La fuente tiene la cifra pero no la publica, para que no se pueda identificar a una persona, un patrono o una finca: casi siempre es un conteo pequeño."
+      },
+      "series": 26
+     },
+     {
+      "id": "not_applicable",
+      "sdmx": "M",
+      "blank": true,
+      "name": {
+       "en": "Does not apply",
+       "es": "No aplica"
+      },
+      "means": {
+       "en": "The figure cannot exist for this place: there is nothing to measure, or the source measures it at another level.",
+       "es": "La cifra no puede existir para este lugar: no hay nada que medir, o la fuente la mide en otro nivel."
+      },
+      "series": 28
+     },
+     {
+      "id": "not_covered",
+      "sdmx": "L",
+      "blank": true,
+      "name": {
+       "en": "Outside the source's area",
+       "es": "Fuera del área de la fuente"
+      },
+      "means": {
+       "en": "The place exists but the source did not cover it, for example a map of the main island only.",
+       "es": "El lugar existe, pero la fuente no lo cubrió; por ejemplo, un mapa solo de la isla grande."
+      },
+      "series": 14
+     },
+     {
+      "id": "too_few_observations",
+      "sdmx": "L",
+      "blank": true,
+      "name": {
+       "en": "Too few observations",
+       "es": "Muy pocas observaciones"
+      },
+      "means": {
+       "en": "The source looked but saw too little to give a figure, for example too few satellite views without clouds.",
+       "es": "La fuente observó, pero vio muy poco para dar una cifra; por ejemplo, muy pocas vistas de satélite sin nubes."
+      },
+      "series": 0
+     },
+     {
+      "id": "missing",
+      "sdmx": "O",
+      "blank": true,
+      "name": {
+       "en": "Missing",
+       "es": "Falta"
+      },
+      "means": {
+       "en": "There is no figure, and the source gives no reason.",
+       "es": "No hay cifra, y la fuente no da la razón."
+      },
+      "series": 98
+     },
+     {
+      "id": "estimated",
+      "sdmx": "E",
+      "blank": false,
+      "name": {
+       "en": "Estimated",
+       "es": "Estimado"
+      },
+      "means": {
+       "en": "The value is worked out from other figures or from a model, not counted directly.",
+       "es": "El valor se calcula a partir de otras cifras o de un modelo; no se contó directamente."
+      },
+      "series": 27
+     },
+     {
+      "id": "provisional",
+      "sdmx": "P",
+      "blank": false,
+      "name": {
+       "en": "Provisional",
+       "es": "Provisional"
+      },
+      "means": {
+       "en": "The source expects to revise the value.",
+       "es": "La fuente espera revisar el valor."
+      },
+      "series": 1
+     },
+     {
+      "id": "low_reliability",
+      "sdmx": "U",
+      "blank": false,
+      "name": {
+       "en": "Less reliable",
+       "es": "Menos confiable"
+      },
+      "means": {
+       "en": "The value exists but is uncertain: for a survey estimate, its 90% margin of error is more than 30% of the estimate.",
+       "es": "El valor existe, pero es incierto: en un estimado de encuesta, su margen de error al 90% es más del 30% del estimado."
+      },
+      "series": 94
+     },
+     {
+      "id": "partial",
+      "sdmx": "R",
+      "blank": false,
+      "name": {
+       "en": "Partial",
+       "es": "Parcial"
+      },
+      "means": {
+       "en": "The value leaves out part of what it names, for example an island total that lacks some municipios.",
+       "es": "El valor deja fuera parte de lo que nombra; por ejemplo, un total de la isla al que le faltan algunos municipios."
+      },
+      "series": 8
+     },
+     {
+      "id": "capped",
+      "sdmx": null,
+      "blank": false,
+      "name": {
+       "en": "At the limit or beyond",
+       "es": "En el límite o más allá"
+      },
+      "means": {
+       "en": "The value is a limit: the true figure is that much or more, for example a distance beyond the search limit. SDMX has no code for it.",
+       "es": "El valor es un límite: la cifra real es esa o mayor; por ejemplo, una distancia más allá del límite de búsqueda. SDMX no tiene un código para esto."
+      },
+      "series": 0
+     }
+    ]
+   }
   },
   {
    "id": "classes",
