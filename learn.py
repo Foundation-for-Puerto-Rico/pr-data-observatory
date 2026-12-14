@@ -25,6 +25,9 @@ DATA = SITE / "data"
 PAGE = SITE / "learn.html"
 ITEMS_JS = SITE / "js" / "learn_items.js"
 LINKS_JS = SITE / "js" / "learn_links.js"
+MAP_JS = SITE / "js" / "learn_map.js"   # the outlines of the municipios for the lessons' small map: loaded when a lesson that draws it is opened
+DO_HEAD = "/* PR Data Observatory: what a lesson of the Learn page needs for the part the visitor does (docs/learn.md, \"Lessons you do\"): its values and the right answer of every question, computed from the published data files. Loaded when the lesson is opened. Written by learn.py: edit learn_src/lessons.json, then run python learn.py. */\n"
+MAP_HEAD = "/* PR Data Observatory: the outlines of the municipios for the small map of the Learn page's lessons, drawn from site/data/municipios.geojson by the map's own code (Core.minimap.project). Loaded when a lesson that draws the map is opened. Written by learn.py: run python learn.py. */\n"
 LINKS_HEAD = "/* PR Data Observatory: which lesson of the Learn page teaches each map tool, layer and glossary term. Written by learn.py from learn_src/lessons.json: edit that file, then run python learn.py. */\n"
 HELP_KEYS = {"rings": "walk", "prot": "protected"}   # a layer whose help button has another key than its l= key
 HEAD = "/* PR Data Observatory: the Learn page's lessons and figures. Written by learn.py from learn_src/lessons.json and the published data files: edit that file, then run python learn.py. */\n"
@@ -125,6 +128,16 @@ def problems(reg, glossary_ids, tools, layers, es, page_html):
         P.append(f"{i}: learn.html has a lesson section, but the registry does not say it is built")
     for i in sorted(built - drawn):
         P.append(f"{i}: built, but learn.html has no card drawing (symbol id=\"lg-{i}\")")
+    # a lesson the visitor does (decision 137): the page marks its section, and its own script is on the site
+    marked = set(re.findall(r'<section class="block lesson" id="lesson-[a-z0-9]+" data-lesson="([a-z0-9]+)" data-do="\1"', page_html))
+    for l in lessons:
+        if "do" in l and l["do"] is not True:
+            P.append(f"{l.get('id')}: \"do\" is true or left out")
+        if l.get("do") and l.get("status") == "built" and not (SITE / "js" / f"learn_do_{l.get('id')}.js").exists():
+            P.append(f"{l.get('id')}: a lesson the visitor does needs its script site/js/learn_do_{l.get('id')}.js")
+    done = {l.get("id") for l in lessons if l.get("do") and l.get("status") == "built"}
+    for i in sorted(done ^ (marked & built)):
+        P.append(f"{i}: the registry's \"do\" and the section's data-do=\"{i}\" in learn.html do not agree")
     return P
 
 
@@ -392,7 +405,7 @@ def fig_qgis(attr, data=DATA):
 
 def fig_own_code(spec, centre, data=DATA):
     """The figures the map's own code computes (learn_src/figures.js, run with Node): a walk from the plaza and the places in hexagons (lessons B4 and B6)."""
-    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"])]
+    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"])]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=600)
     except FileNotFoundError:
@@ -417,7 +430,8 @@ def figures(reg, data=DATA):
     out["hex"] = own["hex"]
     out["attributes"] = fig_attributes(data)
     out["relations"] = fig_relations(own["relations"], data)
-    out["classes"] = own["classes"]
+    out["_do"] = {"classes": own["classes"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
+    out["_map"] = own["map"]
     out["sure"] = fig_sure(data)
     out["areasize"] = fig_areasize(data)
     out["cause"] = own["cause"]
@@ -438,16 +452,28 @@ def figures(reg, data=DATA):
 
 
 # ---- the file ----
+def do_js(lesson):
+    return SITE / "js" / f"learn_do_{lesson}_data.js"
+
+
 def items(reg, tools, es, data=DATA):
+    """(the page's file, the files loaded when a lesson is opened): window.LEARN, and for each lesson the visitor does its values and answers, with the small map's outlines."""
     built = [l for l in reg["lessons"] if l["status"] == "built"]
+    F = figures(reg, data)
+    do, small = F.pop("_do"), F.pop("_map")
+    missing = sorted({l["id"] for l in built if l.get("do")} ^ set(do))
+    if missing:
+        raise ValueError("a lesson says it has a part to do (\"do\": true) and learn.py computes none for it, or the reverse: " + ", ".join(missing))
+    later = {do_js(k): DO_HEAD + "window.LEARN_DO = window.LEARN_DO || {};\nwindow.LEARN_DO." + k + " = " + json.dumps(v, ensure_ascii=False, separators=(",", ":")) + ";\n" for k, v in do.items()}
+    later[MAP_JS] = MAP_HEAD + "window.LEARN_MAP = " + json.dumps(small, ensure_ascii=False, separators=(",", ":")) + ";\n"
     return {
         "parts": [{"id": p["id"], "letter": p["letter"], "name": p["name"]} for p in reg["parts"]],
         "lessons": [{"id": l["id"], "code": l["code"], "part": l["part"], "title": l["title"], "term": l["term"],
                      "tools": [{"mt": t, "en": tools[t], "es": es[tools[t]]} for t in l.get("tools") or []],
-                     "layers": l.get("layers") or []} for l in built],
+                     "layers": l.get("layers") or [], **({"do": True} if l.get("do") else {})} for l in built],
         "planned": sum(1 for l in reg["lessons"] if l["status"] == "planned"),
-        "figures": figures(reg, data),
-    }
+        "figures": F,
+    }, later
 
 
 def links(reg, site=SITE):
@@ -491,20 +517,25 @@ def main(argv):
             print("  " + p)
         return 1
     try:
-        text = render(items(reg, tools, es))
+        obj, later = items(reg, tools, es)
+        text = render(obj)
     except ValueError as e:
         print(f"learn.py: {e}")
         return 1
     n = sum(1 for l in reg["lessons"] if l["status"] == "built")
-    stale = [f for f, new in ((ITEMS_JS, text), (LINKS_JS, render_links(links(reg)))) if not f.exists() or f.read_text(encoding="utf-8") != new]
-    if not stale:
-        print(f"learn: {n} lessons built of {len(reg['lessons'])}; {ITEMS_JS.name} and {LINKS_JS.name} are current")
+    files = [(ITEMS_JS, text), (LINKS_JS, render_links(links(reg))), *sorted(later.items())]
+    stale = [f for f, new in files if not f.exists() or f.read_text(encoding="utf-8") != new]
+    old = sorted(set((SITE / "js").glob("learn_do_*_data.js")) - set(later))   # the file of a lesson that no longer has a part to do
+    if not stale and not old:
+        print(f"learn: {n} lessons built of {len(reg['lessons'])}; {ITEMS_JS.name}, {LINKS_JS.name} and the {len(later)} files loaded with a lesson are current")
         return 0
     if check:
-        print("learn.py: out of date: " + ", ".join(f.relative_to(ROOT).as_posix() for f in stale) + ": run python learn.py")
+        print("learn.py: out of date: " + ", ".join(f.relative_to(ROOT).as_posix() for f in stale + old) + ": run python learn.py")
         return 1
-    for f, new in ((ITEMS_JS, text), (LINKS_JS, render_links(links(reg)))):
+    for f, new in files:
         f.write_text(new, encoding="utf-8", newline="\n")
+    for f in old:
+        f.unlink()
     print(f"learn: {n} lessons built of {len(reg['lessons'])}; wrote " + ", ".join(f.relative_to(ROOT).as_posix() for f in stale))
     return 0
 

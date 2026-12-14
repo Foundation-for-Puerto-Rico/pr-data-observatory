@@ -104,3 +104,50 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
 }
 .ln-plan th, .ln-plan td { text-align: left; vertical-align: top; }
 .ln-stack{list-style:none;padding-left:0}.ln-stack .ln-row{display:flex;align-items:center;gap:6px;margin:4px 0}
+/* decision 137: the lessons the visitor does (js/learn_kit.js). A question, its options and what the lesson answers; the controls of a figure */
+.lk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lk-ask{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:12px 14px;margin:8px 0;max-width:760px;min-width:0}
+.lk-q{font-weight:600;font-size:14.5px;line-height:1.45;padding:0;display:block;margin-bottom:8px;float:left;width:100%}
+.lk-q+*{clear:both}
+.lk-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lk-opt{font:inherit;font-size:14px;min-height:40px;min-width:56px;padding:8px 16px;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);cursor:pointer}
+.lk-opt:hover{border-color:var(--color-primary)}
+.lk-opt[aria-pressed="true"]{border-width:2px;padding:7px 15px;font-weight:700}
+.lk-opt.lk-yes{border-color:var(--tint-green-fg);background:var(--tint-green-bg);color:var(--tint-green-fg)}
+.lk-opt.lk-no{border-style:dashed;border-color:var(--tint-red-fg);color:var(--tint-red-fg)}
+.lk-opt:focus-visible,.lk-pm:focus-visible,.lk-move:focus-visible,.lk-num:focus-visible,.lk-pick:focus-visible,.lk-range:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(51,140,179,.45)}
+.ln-body p.lk-say{margin:10px 0 0;padding:8px 12px;border-radius:var(--radius-md);font-size:14px;line-height:1.55}
+.lk-say.lk-yes{background:var(--tint-green-bg);color:var(--tint-green-fg)}
+.lk-say.lk-no{background:var(--tint-red-bg);color:var(--tint-red-fg)}
+.lk-print{display:none}
+.lk-num{font:inherit;font-size:15px;width:110px;min-height:40px;padding:6px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.lk-order,.lk-groups{list-style:none;margin:0 0 10px;padding:0}
+.lk-order li,.lk-groups li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--color-border)}
+.lk-order li>span:first-child,.lk-groups li>span:first-child{flex:1 1 200px}
+.lk-move{font:inherit;font-size:13px;min-height:36px;padding:6px 12px;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);cursor:pointer}
+.lk-move[aria-disabled="true"],.lk-pm[aria-disabled="true"]{opacity:.4;cursor:default}
+.lk-ctl{margin:6px 0 4px}
+.lk-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.lk-row .ln-switch{margin:0}
+.lk-lab{font-size:13px;font-weight:600;min-width:150px}
+.lk-step{display:inline-flex;align-items:center;gap:4px}
+.lk-pm{font:inherit;font-size:20px;line-height:1;width:40px;height:40px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);cursor:pointer}
+.lk-val{font-size:15px;font-weight:700;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.lk-range{flex:1 1 180px;max-width:300px;min-height:32px;accent-color:var(--color-primary-dark)}
+.lk-pick{font:inherit;font-size:14px;min-height:40px;padding:6px 10px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);max-width:100%}
+.lk-map .mm path{vector-effect:non-scaling-stroke;cursor:pointer}
+.lk-map .mm>g:first-of-type{stroke-width:.8px}
+.lk-map .mm>g:last-of-type{stroke-width:2.6px}
+.lk-goals{margin:0 0 12px;padding-left:22px}
+.lk-goals li{margin-bottom:8px}
+.lk-goals li.lk-done{font-weight:600}
+.lk-goals .lk-say{display:block;margin-top:4px;padding:6px 10px;border-radius:var(--radius-md);font-weight:400}
+.ln-body p.lk-follow{border-left:3px solid var(--color-text);padding-left:10px}
+html[data-theme=dark] .ln-chip[aria-pressed="true"]{color:#0E1216}
+.ln-strip svg{color:var(--color-text)}
+@media (max-width: 640px) { .lk-lab { min-width: 0; flex: 1 0 100%; } }
+@media print {
+  .lk-opts .btn, .lk-say, .lk-move, .lk-ctl, .lk-row, .lk-num { display: none !important; }
+  .ln-body p.lk-print { display: block; }
+  .lk-opt { border: 1px solid #999 !important; background: none !important; color: inherit !important; font-weight: 400 !important; }
+}
