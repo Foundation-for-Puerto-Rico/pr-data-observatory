@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-10",
+ "changed": "2026-12-14",
  "series": 658,
  "places": 79,
  "rules": [
@@ -14,8 +14,8 @@
     "en": "For a count with a value in every municipio, the 78 values add up to Puerto Rico’s value, within 0.5%. Not applied where the source withholds small figures.",
     "es": "En un conteo con valor en cada municipio, los 78 valores suman el valor de Puerto Rico, con un margen de 0.5%. No se aplica donde la fuente oculta cifras pequeñas."
    },
-   "datasets": 17,
-   "explained": 17,
+   "datasets": 16,
+   "explained": 16,
    "to_fix": 0,
    "new": 0
   },
@@ -141,28 +141,6 @@
   }
  ],
  "flags": [
-  {
-   "rule": "adds_up",
-   "key": "ch_species",
-   "label": {
-    "en": "Species with critical habitat in the area (USFWS)",
-    "es": "Especies con hábitat crítico en el área (USFWS)"
-   },
-   "doc": "critical_habitat.ch_species",
-   "periods": [
-    "2026"
-   ],
-   "status": "explained",
-   "reason": {
-    "en": "A count of species, not of land: one species's critical habitat can cross several municipios, so it counts once in each of them and once in Puerto Rico.",
-    "es": "Un conteo de especies, no de tierra: el hábitat crítico de una especie puede cruzar varios municipios, así que cuenta una vez en cada uno y una vez en Puerto Rico."
-   },
-   "checked": {
-    "en": "critical_habitat_series.json, 2026: 12 species in Puerto Rico; 35 municipios have at least one (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo and Yauco 3 each), which add up to 55.",
-    "es": "critical_habitat_series.json, 2026: 12 especies en Puerto Rico; 35 municipios tienen al menos una (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo y Yauco 3 cada uno), que suman 55."
-   },
-   "date": "2026-12-10"
-  },
   {
    "rule": "adds_up",
    "key": "crash_walk_bike",
