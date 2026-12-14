@@ -120,6 +120,8 @@
   const HP = (hash, es, en) => ({ href: 'health-conditions.html#' + hash, es, en });
   const HEALTH_PAGE = { conditions: HP('all', 'Condiciones de salud: cifras de Puerto Rico', 'Health conditions: figures for Puerto Rico'), deaths: HP('deaths', 'Muertes por corazón y derrame, por municipio', 'Heart and stroke deaths by municipio'),
     causes: HP('causes', 'De qué muere la gente, por municipio', 'What people die of, by municipio'), cancer: HP('cancer', 'Cáncer por tipo en Puerto Rico', 'Cancer by type in Puerto Rico') };
+  // The Knowledge Area page Tourism supply (decision 131, step 6): tourism places by municipio, category and type, with their lists.
+  const TOURISM_PAGE = { href: 'tourism-supply.html', es: 'Oferta turística: lugares por municipio y tipo', en: 'Tourism supply: places by municipio and type' };
   const SP = (hash, es, en) => ({ href: 'substance-use.html#' + hash, es, en });
   const SUD_PAGE = { deaths: SP('municipios', 'Muertes por sobredosis y por alcohol, por municipio', 'Overdose and alcohol deaths by municipio'), adults: SP('adults', 'Adultos: beber, vapear y fumar en Puerto Rico', 'Adults: drinking, vaping and smoking in Puerto Rico'),
     rx: SP('prescribing', 'Recetas de opioides en Medicare, por municipio', 'Opioid prescriptions in Medicare by municipio'), treatment: SP('treatment', 'Lugares que ofrecen tratamiento, por municipio', 'Places that offer treatment by municipio') };
@@ -182,6 +184,7 @@
     ['agriculture', 'agricultores|fincas|finca|cosechas|ganaderia|pesca|pescadores', 'farmers|crops|fisheries|ranching', 'jobs_naics_11', ''],
     ['nonprofits', 'organizaciones comunitarias|ong|ongs|organizaciones sin fines de lucro|fundaciones|tercer sector', 'ngo|ngos|charities|charity|community organizations|nonprofit sector', 'npo_all|npo_501c3', ''],
     ['federal', 'fondos federales|dinero federal|chavos federales|ayuda federal|fondos de recuperacion|recuperacion|cdbg|cdbg-dr|asignaciones federales', 'federal funds|federal money|federal funding|recovery funds|recovery|cdbg|cdbg-dr', 'fed_awards_total|fema_pa_obligated|fed_grants|fed_direct_payments|fed_contracts|fed_loans|fed_other', '', { domain: 'public-money' }],
+    ['tourism_supply', 'oferta turistica|lugares turisticos|sitios turisticos|atracciones turisticas', 'tourism supply|tourism places|tourist places|tourist attractions', 'tourism_places', 'lyPlaces', { domain: 'economy.visitor-economy', page: TOURISM_PAGE }],   // decision 131, step 6
     ['tourism', 'turistas|visitantes|hospederias|paradores|cruceros|chinchorros|turismo', 'tourists|visitors|cruise*|tourism', 'tourism_jobs|tourism_places|lodging_places', 'lyPlaces', { domain: 'economy.visitor-economy', last: true }],
     // health
     ['health', 'salud|sistema de salud|servicios de salud|acceso a salud|acceso a la salud|cuidado de salud|atencion medica|servicios medicos', 'health|healthcare|health care|health services|medical care|access to care|health access', 'hc_sites|hpsa_pc_short|hc_drive_min|acs_uninsured_pct|cms_hospitals', '', { domain: 'health' }],

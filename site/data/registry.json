@@ -1570,7 +1570,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-13",
-   "versions": 441,
+   "versions": 442,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -9343,6 +9343,10 @@
    "bytes": 21740,
    "gzip_bytes": 7717,
    "loaded_by": [
+    {
+     "route": "profile",
+     "when": "later"
+    },
     {
      "route": "tourismsupply",
      "when": "first"

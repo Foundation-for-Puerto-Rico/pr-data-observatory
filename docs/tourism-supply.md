@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 to 5, with the map of the places)
+# Tourism supply (decision 131, steps 1 to 6, with the map of the places)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -80,6 +80,14 @@ Section 7 is one table for the Eastern Region of FPR's Eastern Region Strategic 
 - **From a number to its list.** A row opens the places of its type in the region; a cell opens those of its municipio (step 4). The two rows of endorsed lodging open nothing: they come from the Tourism Company's inventory, not from Overture.
 - **The saved file.** "Save this table (CSV)" saves the table through `saveFile`, with its sources. It holds counts only.
 - **Loading.** `js/tourism_supply_east.js` loads after the page has drawn its figures, apart from the map, so the table does not wait for the map's libraries. Its section and its Spanish are part of the first load: the route's script budget went from 41 to 42 KB (41.2 used).
+
+## The profile, the chat and the maps (step 6)
+
+- **The area profile** (`profile.html`) has a "Tourism supply" block under its title, drawn by `js/profile_tourism.js` from `tourism_supply.json` (the profile route's `later` files): the municipio's tourism places by category, per 1,000 residents beside Puerto Rico, the share with a website, and the Tourism Company's endorsed lodging and rooms. A tourism region and the Eastern Region get the sum of their municipios. A legislative district or a drawn area gets no block, because it does not follow municipio lines.
+- **Three links** under it: the Tourism supply page opened on the area, the 2D map and the 3D view with the tourism places on (`#<municipio>&l=places`, or `#l=places&rg=<region>`).
+- **The page opens on an area from its link**: `tourism-supply.html?m=<municipio code>` or `?r=<tourism region name>`; the Eastern Region goes to `#east`. Without one, or with a code the file does not know, the page opens on Puerto Rico as before.
+- **Links into the maps** under the map of section 1 follow the municipio or region chosen.
+- **The chat** ("Ask the observatory"): a question on tourism places or tourism supply (topic `tourism_supply` in `ask.js`), or any answer that shows the tourism places, offers a button to the page (`chat.js`). Tourism jobs and other topics do not.
 
 ## What is published
 
