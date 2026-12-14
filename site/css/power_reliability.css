@@ -1,0 +1,50 @@
+/* The Electric service reliability page (power-reliability.html, Knowledge Area): what it adds to public_money.css and urban_heat.css (figure cards, charts,
+   the sortable district table, the three ways of counting 2025). Lines use the site's blue ramp; the current fiscal year is the darkest; a rise or fall carries a sign, never colour alone. */
+.pr-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin:12px 0 6px; }
+.pr-card { display:flex; flex-direction:column; gap:3px; padding:12px 14px; border:1px solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface); }
+.pr-card b { font-size:28px; line-height:1.1; color:var(--ramp-5); }
+.pr-card span { font-size:14px; font-weight:600; }
+.pr-card small { font-size:12px; color:var(--color-text-muted); }
+.pr-toggle { display:inline-flex; gap:0; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden; margin:4px 0 8px; }
+.pr-toggle button { border:0; background:var(--color-surface); color:inherit; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
+.pr-toggle button[aria-pressed="true"] { background:var(--ramp-5); color:#fff; }
+.pm-chart svg { width:100%; max-width:780px; height:auto; touch-action:pan-y; display:block; }
+.pm-chart svg .grid { stroke:#E1E0D9; stroke-width:1; }
+.pm-chart svg .hov { fill:var(--color-surface); stroke:var(--ramp-5); stroke-width:2; pointer-events:none; }
+.pm-chart svg .pr-fy { fill:none; stroke:var(--ramp-2); stroke-width:1.6; stroke-linejoin:round; }
+.pm-chart svg .pr-fy.cur { stroke:var(--ramp-5); stroke-width:3; }
+.pm-chart svg .pr-fylab { font-size:11px; fill:var(--color-text-muted); }
+.pm-chart svg .pr-fylab.cur { fill:var(--ramp-5); font-weight:700; }
+.pm-chart svg .pr-dbar { fill:var(--ramp-3); }
+.pm-chart svg .pr-sysline { fill:none; stroke:var(--color-text); stroke-width:1.6; stroke-dasharray:5 3; }
+.pm-chart svg .pr-dist { fill:var(--ramp-4); }
+.pm-chart svg .pr-trans { fill:var(--ramp-2); }
+.pm-legend span { margin-right:14px; }
+.pm-legend i.pr-key { display:inline-block; vertical-align:middle; margin-right:6px; width:18px; height:3px; background:var(--ramp-2); border-radius:0; }
+.pm-legend i.pr-key.cur { height:4px; background:var(--ramp-5); }
+.pm-legend i.pr-key.bar { width:12px; height:10px; background:var(--ramp-3); }
+.pm-legend i.pr-key.sys { height:0; background:none; border-top:2px dashed var(--color-text); }
+.pm-legend i.pr-key.dist { width:12px; height:10px; background:var(--ramp-4); }
+.pm-legend i.pr-key.trans { width:12px; height:10px; background:var(--ramp-2); }
+.pr-table th[scope="row"] { text-align:left; font-weight:400; }
+.pr-table th[scope="row"] b { margin-right:6px; }
+.pr-table th[scope="row"] small { color:var(--color-text-muted); margin-right:6px; }
+.pr-table th[scope="row"] small.pr-east { display:inline-block; padding:0 6px; border-radius:8px; background:var(--tint-blue-bg); color:var(--tint-blue-fg); font-weight:600; }
+.pr-table tbody tr[data-d] { cursor:pointer; }
+.pr-table tbody tr[data-d]:hover, .pr-table tbody tr[data-d]:focus-visible { background:#F2F8FB; outline:none; }
+.pr-table tbody tr.sel { background:#E5F2F9; }
+.pr-table tr.pr-overall { background:#F6F7F9; font-weight:600; }
+.pr-table tr.pr-overall th { font-weight:700; }
+.pr-table .pr-bar { display:inline-block; height:8px; margin-right:6px; vertical-align:middle; background:var(--ramp-3); border-radius:2px; }
+.pr-table .pr-up::after { content:" ▲"; font-size:10px; }
+.pr-table .pr-down::after { content:" ▼"; font-size:10px; }
+.pr-tip { position:absolute; z-index:50; background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-border); border-radius:var(--radius-sm); box-shadow:var(--shadow-md); padding:6px 9px; font-size:12px; line-height:1.4; pointer-events:none; max-width:280px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.pm-chart svg .pr-m1 { fill:var(--ramp-2); }
+.pm-chart svg .pr-m2 { fill:var(--ramp-4); }
+.pm-chart svg .pr-m3 { fill:var(--ramp-5); }
+.pm-chart svg .pr-mval { font-weight:600; }
+html[data-theme=dark] .pm-chart svg .grid { stroke:#3a4046; }
+html[data-theme=dark] .pr-table tbody tr[data-d]:hover, html[data-theme=dark] .pr-table tbody tr[data-d]:focus-visible { background:#1e2a33; }
+html[data-theme=dark] .pr-table tbody tr.sel { background:#23394a; }
+html[data-theme=dark] .pr-table tr.pr-overall { background:#22272c; }

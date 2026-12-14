@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164812252,
+ "total_bytes": 164822224,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,14 +12,14 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 243,
-  "bytes": 164812252,
+  "bytes": 164822224,
   "records": 9058321,
   "fields": 2997,
   "values": 13564289,
-  "items": 1291,
+  "items": 1292,
   "vertices": 4530051,
   "counted_files": 199,
-  "documenting_items": 962,
+  "documenting_items": 963,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-14"
  },
@@ -540,11 +540,11 @@
   {
    "date": "2026-12-14",
    "files": 243,
-   "bytes": 164812252,
+   "bytes": 164822224,
    "records": 9058321,
    "fields": 2997,
    "values": 13564289,
-   "items": 1291
+   "items": 1292
   }
  ],
  "domain_names": {
@@ -1543,8 +1543,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35619,
-   "gzip_bytes": 10651,
+   "bytes": 35871,
+   "gzip_bytes": 10678,
    "loaded_by": [
     {
      "route": "map",
@@ -1579,7 +1579,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-14",
-   "versions": 451,
+   "versions": 454,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1603,8 +1603,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 34279,
-   "gzip_bytes": 8511,
+   "bytes": 34305,
+   "gzip_bytes": 8515,
    "loaded_by": [
     {
      "route": "profile",
@@ -1626,8 +1626,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-11",
-   "versions": 43,
+   "last_updated": "2026-12-14",
+   "versions": 44,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1637,8 +1637,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 172077,
-   "gzip_bytes": 44135,
+   "bytes": 172317,
+   "gzip_bytes": 44221,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1649,15 +1649,15 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1162,
+   "items": 1163,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-11",
-   "versions": 113,
+   "last_updated": "2026-12-14",
+   "versions": 115,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1667,8 +1667,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 324845,
-   "gzip_bytes": 55309,
+   "bytes": 325249,
+   "gzip_bytes": 55425,
    "loaded_by": [
     {
      "route": "data",
@@ -1684,15 +1684,15 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1291,
+   "items": 1292,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-11",
-   "versions": 133,
+   "last_updated": "2026-12-14",
+   "versions": 134,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2662,8 +2662,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6472317,
-   "gzip_bytes": 1393907,
+   "bytes": 6475913,
+   "gzip_bytes": 1394843,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2674,7 +2674,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-14",
-   "items": 1291,
+   "items": 1292,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2682,7 +2682,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 327,
+   "versions": 330,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3098,8 +3098,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 558464,
-   "gzip_bytes": 135919,
+   "bytes": 561101,
+   "gzip_bytes": 136685,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3109,15 +3109,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 239,
+   "items": 240,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 44,
+   "last_updated": "2026-12-14",
+   "versions": 45,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3272,8 +3272,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 756817,
-   "gzip_bytes": 226648,
+   "bytes": 757037,
+   "gzip_bytes": 226695,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3290,8 +3290,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-13",
-   "versions": 148,
+   "last_updated": "2026-12-14",
+   "versions": 149,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3330,8 +3330,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2187156,
-   "gzip_bytes": 493108,
+   "bytes": 2188625,
+   "gzip_bytes": 493526,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3347,7 +3347,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-14",
-   "items": 1291,
+   "items": 1292,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3355,7 +3355,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 245,
+   "versions": 248,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3400,7 +3400,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1459,
-   "gzip_bytes": 576,
+   "gzip_bytes": 575,
    "loaded_by": [
     {
      "route": "governance",
@@ -3423,7 +3423,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-14",
-   "versions": 178,
+   "versions": 179,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3433,8 +3433,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1460552,
-   "gzip_bytes": 385517,
+   "bytes": 1461680,
+   "gzip_bytes": 385911,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3456,8 +3456,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-13",
-   "versions": 86,
+   "last_updated": "2026-12-14",
+   "versions": 88,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3713,6 +3713,10 @@
     {
      "route": "energy",
      "when": "first"
+    },
+    {
+     "route": "power",
+     "when": "first"
     }
    ],
    "title_es": "Energía en Puerto Rico (datos del Área de conocimiento)",
@@ -3734,7 +3738,7 @@
    "first_published": "2026-11-14",
    "last_updated": "2026-12-04",
    "versions": 4,
-   "documented_by": 1,
+   "documented_by": 2,
    "review": {
     "status": "unstated",
     "flags": [
@@ -5107,6 +5111,10 @@
     },
     {
      "route": "energy",
+     "when": "later"
+    },
+    {
+     "route": "power",
      "when": "later"
     },
     {
