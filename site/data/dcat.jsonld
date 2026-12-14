@@ -2105,6 +2105,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#econ_census_series",
+     "@type": "dcat:Dataset",
+     "identifier": "econ_census_series",
+     "title": {
+      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+     },
+     "description": {
+      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 158 records and 54 fields.",
+      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 158 registros y 54 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2017",
+      "endDate": "2022"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/econ_census_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 111956,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#economy_series",
      "@type": "dcat:Dataset",
      "identifier": "economy_series",
@@ -2137,8 +2182,8 @@
       ]
      },
      "issued": "2026-10-05",
-     "modified": "2026-12-11",
-     "version": "21",
+     "modified": "2026-12-14",
+     "version": "22",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2164,6 +2209,7 @@
       "https://observatory.foundationpr.org/dictionary.html#src-ases_beneficiarios",
       "https://observatory.foundationpr.org/dictionary.html#src-ocpr_informes",
       "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017",
       "https://observatory.foundationpr.org/dictionary.html#src-ocpr_estadisticas",
       "https://observatory.foundationpr.org/dictionary.html#src-dde_perfil_escolar"
      ],
@@ -2172,7 +2218,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/economy_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 932598,
+       "byteSize": 939165,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10046,13 +10092,35 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "U.S. Census Bureau — 2017 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA1700BASIC01)"
+   },
+   "publisherName": "U.S. Census Bureau",
+   "page": "https://www.census.gov/data/tables/2017/econ/economic-census/puerto-rico.html",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public domain (U.S. Government work)"
+    },
+    "page": "https://www.census.gov/about/policies/citation.html"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2017, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
    "@type": "prov:Entity",
    "title": {
     "en": "U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01)"
    },
    "publisherName": "U.S. Census Bureau",
-   "page": "https://www.census.gov/programs-surveys/economic-census/year/2022/economic-census-2022/data/island-areas.html",
+   "page": "https://www.census.gov/data/tables/2022/econ/economic-census/puerto-rico.html",
    "rights": {
     "@type": "dcterms:RightsStatement",
     "label": {

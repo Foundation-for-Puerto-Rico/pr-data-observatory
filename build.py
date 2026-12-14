@@ -99,6 +99,7 @@ import river_gauges
 import groundwater
 import rain_gauges
 import agriculture
+import econ_census
 import nonprofits
 import conditions
 import landslide
@@ -824,6 +825,7 @@ def main():
     reservoirs.build(args.refresh)   # reservoir levels (USGS Water Data): the reservoirs, their last 120 days and the usual level of each week; the page reads the latest live (needs municipios.geojson; docs/facilities.md)
     nonprofits.build(args.refresh)   # tax-exempt organizations by municipio and NTEE major group, counts only (IRS EO BMF; docs/facilities.md)
     agriculture.build(args.refresh)   # farms, land, sales and operators by municipio (USDA 2022 Census of Agriculture, Table 88; docs/agriculture.md)
+    econ_census.build(args.refresh)   # establishments, employees and sales of each sector by municipio, 2017 and 2022 (Economic Census of Island Areas; docs/economic-census.md)
     landslide.build(args.refresh)   # landslide susceptibility (USGS, Hughes and Schulz 2020) by barrio and municipio: land and residents in the high classes (needs barrios.geojson, population_blocks.json and the environment cache; docs/landslide.md)
     heat.build(args.refresh)        # daytime land surface temperature by barrio and municipio, summer mornings (Landsat 8 and 9 via Planetary Computer, raster.py; docs/heat.md)
     buildings.build(args.refresh)   # buildings by barrio and municipio: counts, land under roofs, footprint size, flood hazard areas (Overture buildings theme; docs/buildings.md)

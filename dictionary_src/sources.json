@@ -1985,6 +1985,7 @@
   "ases": "ases_beneficiarios",
   "ocpr": "ocpr_informes",
   "ecn": "econ_census_2022",
+  "ecn17": "econ_census_2017",
   "ocprstat": "ocpr_estadisticas",
   "crece": "dde_perfil_escolar"
  },
@@ -5221,7 +5222,7 @@
   "kind": "data",
   "name": "U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01)",
   "publisher": "U.S. Census Bureau",
-  "url": "https://www.census.gov/programs-surveys/economic-census/year/2022/economic-census-2022/data/island-areas.html",
+  "url": "https://www.census.gov/data/tables/2022/econ/economic-census/puerto-rico.html",
   "more_links": [
    {
     "label": "The table on data.census.gov (with its notes)",
@@ -5240,17 +5241,54 @@
   },
   "licence_url": "https://www.census.gov/about/policies/citation.html",
   "credit": "Source: U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
-  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.9 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and stops if it does not find all 79. The Census API serves the same table but needs a key and is not used.",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.9 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and stops if it does not find all 79, and the rows of the 18 sectors where the Bureau publishes one. The Census API serves the same table but needs a key and is not used.",
   "cadence": "Every five years, for years ending in 2 and 7. The next census is for 2027.",
-  "used_for": "Establishments with employees, their sales, employees and payroll by municipio in 2022 (economy_series.json, keys ecn_establishments, ecn_receipts, ecn_employees, ecn_payroll).",
-  "terms_note": "The Bureau protects single businesses by adding statistical noise to the dollar and employee figures, and flags how much (G under 2%, H 2% to under 5%, J 5% or more). The observatory publishes the figures as the Bureau does and keeps the flags (economy_series.json, extras.ecn_noise). Nothing identifies a business.",
+  "used_for": "Establishments with employees, their sales, employees and payroll by municipio in 2022 (economy_series.json, keys ecn_establishments, ecn_receipts, ecn_employees, ecn_payroll), and the establishments, employees and sales of each of the 18 sectors (econ_census_series.json).",
+  "terms_note": "The Bureau protects single businesses by adding statistical noise to the dollar and employee figures, and flags how much (G under 2%, H 2% to under 5%, J 5% or more). The observatory publishes the figures as the Bureau does and keeps the flags (economy_series.json, extras.ecn_noise; for the sectors, the municipios with the high flag are listed in econ_census_series.json, notes.high_noise). Nothing identifies a business.",
   "verified": {
-   "date": "2026-12-09",
+   "date": "2026-12-14",
    "status": "link-works-licence-stated"
   },
   "authority": "authoritative",
   "lineage": {
    "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2022, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
+  }
+ },
+ "econ_census_2017": {
+  "id": "econ_census_2017",
+  "kind": "data",
+  "name": "U.S. Census Bureau — 2017 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA1700BASIC01)",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/data/tables/2017/econ/economic-census/puerto-rico.html",
+  "more_links": [
+   {
+    "label": "The table on data.census.gov (with its notes)",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01"
+   },
+   {
+    "label": "The file the build reads",
+    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector00/IA1700BASIC01.zip"
+   }
+  ],
+  "licence": "Public domain (U.S. Government work)",
+  "licence_class": "open",
+  "short": {
+   "en": "2017 Economic Census of Island Areas",
+   "es": "Censo Económico de las Áreas Insulares de 2017"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.8 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and the rows of the 18 sectors where the Bureau publishes one.",
+  "cadence": "A past census, for 2017: its table does not change.",
+  "used_for": "The 2017 figures of establishments with employees, their sales, employees and payroll by municipio (economy_series.json), and of the establishments, employees and sales of each of the 18 sectors (econ_census_series.json).",
+  "terms_note": "The Bureau adds statistical noise to the dollar and employee figures and flags how much (G low, H medium, J high). Where a figure did not meet its publication standards (flag S: high sampling variability, poor response quality or other concerns about quality) the table gives no sales or payroll and replaces the number of employees with a letter for a range; the observatory leaves those cells empty and does not turn the range into a number. Nothing identifies a business.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2017, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
   }
  },
  "ocpr_estadisticas": {
