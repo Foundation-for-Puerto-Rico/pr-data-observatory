@@ -17,7 +17,7 @@ class Workflows(unittest.TestCase):
         self.assertIn("actions/create-github-app-token@", t)
         self.assertIn("if: vars.BOT_APP_ID != ''", t, "without the App the job must still run (it pushes its branch only)")
         self.assertIn("secrets.BOT_APP_PRIVATE_KEY", t)
-        self.assertIn("gh pr merge \"$branch\" --auto --merge", t, "GitHub merges only after the required checks pass")
+        self.assertIn('bash .github/bot-merge.sh "$branch"', t, "the App merges once the required checks pass (auto-merge alone waits for an approval)")
         self.assertNotIn("gh workflow run pages.yml", t, "publishing before the merge would deploy the old main")
         self.assertNotIn("/statuses/", t, "the bot must not report the required check itself")
         self.assertNotRegex(t, r"(?m)^\s+(statuses|actions): write", "the workflow token needs no more than contents: write")
@@ -37,3 +37,13 @@ class Workflows(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BotMerge(unittest.TestCase):
+    def test_the_bot_merges_directly_never_as_an_admin_and_falls_back_to_auto_merge(self):
+        t = (WF.parent / "bot-merge.sh").read_text(encoding="utf-8")
+        self.assertIn('gh pr merge "$branch" --merge "$@"', t, "a direct merge: the App's exemption from the approval applies only to it")
+        self.assertIn('gh pr merge "$branch" --auto --merge "$@"', t, "if the merge keeps failing, auto-merge as before, for a person to finish")
+        self.assertNotIn("--admin", t, "the ruleset that asks for the checks has no bypass: the bot never overrides it")
+        self.assertIn("45 * 60", t, "the job does not wait forever")
+

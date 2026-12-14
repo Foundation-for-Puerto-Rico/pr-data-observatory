@@ -44,7 +44,15 @@ Outside standard: the GEOID of the US Census Bureau.
   codes are in the file. **required** (`contract.py`, `LEVELS`, `KEYED_LEVELS`).
 - **Adding up.** Counts add up from smaller areas to larger ones. Barrios and census tracts do not fit one inside the other: a count moves
   between them with weights based on 2020 housing units, and the result is labeled an estimate (dictionary entry `methods.std_places`).
-- **The year of the boundaries** in each record: **counted**, standard 2. The field is added by step 5 of the standards plan.
+- **The year of the boundaries** in each record: `geography.boundary_year`, which is 2020 for every record of Census areas and of shapes
+  joined to them (`joins_to`). **required**: standard 2; `contract.py` stops a record without it, or with another year (data on other
+  boundaries are converted to the 2020 areas first).
+- **The levels of each variable**: the data dictionary names them from one list, `dictionary_src/levels.json` (12 levels in English and
+  Spanish), and each geography text of a variable is mapped to them there. `dictionary.py` stops when a text is not in the list.
+- **Conversions between areas** are listed in `dictionary_src/conversions.json` (13 today): from which areas to which, by what method,
+  where the links are published and which tests hold them. `tests/test_conversions.py` checks the list, and checks that the published
+  weights (tract and barrio in the crosswalk, municipios in the legislative districts, municipios in the regions) add up to 1 for each area
+  and that every area has a link.
 - **Coordinates.** WGS 84, longitude before latitude, six decimals at most, and no other reference system in a GeoJSON file.
   **required**: standard 10.
 
@@ -73,7 +81,7 @@ Outside standard: ISO 8601 for dates.
   estimate (dictionary entry `methods.std_units`).
 - **Unit.** Every dictionary entry states its unit, and every variable's unit points to the one list of units, `dictionary_src/units.json`
   (35 units in English and Spanish; SI units for measures; the cuerda kept and defined). A count also names what it counts (people, jobs,
-  housing units) from the same list. **Required**, standard 5, for every series the map loads (`docs/adding-data.md`, standard 7).
+  housing units) from the same list. **required**, standard 5, for every series the map loads (`docs/adding-data.md`, standard 7).
 
 ## 5. Margins of error
 
@@ -125,7 +133,7 @@ tests keep it.
   the latest year ÷ CPI of the data year), with the CPI-U of the Bureau of Labor Statistics, US city average. It is not an index of prices
   in Puerto Rico.
 - **Which dollars a series holds**, as the field `dollars` of its dictionary entry: dollars of each year as reported, dollars of the last year
-  of a survey window, the CRIM's 1957 assessed values, or a year the source does not state. **Required**, standard 6.
+  of a survey window, the CRIM's 1957 assessed values, or a year the source does not state. **required**, standard 6.
 - **Public spending** (`docs/spending.md`; **required** by `spending.py` and `tests/test_spending.py`):
   - A record states its fiscal-year basis (`pr_jul_jun`, `federal_oct_sep`, `calendar` or `declaration_year`) and the stage of the money
     (`proposed`, `approved`, `obligated`, `disbursed` or `actual`).
@@ -231,7 +239,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | # | Standard | Kind | Section here |
 |---|---|---|---|
 | 1 | Places are joined by code | required | 1 |
-| 2 | Boundaries have a year | counted | 2 |
+| 2 | Boundaries have a year | required | 2 |
 | 3 | Each figure states its kind of period | required | 3 |
 | 4 | Dates are written one way | required | 3 |
 | 5 | A count says what it counts | required | 4 |

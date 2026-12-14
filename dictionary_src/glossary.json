@@ -16460,6 +16460,36 @@
   ]
  },
  {
+  "id": "geographic-level",
+  "term": "Geographic level",
+  "term_es": "Nivel geográfico",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The kind of area a figure is given for: the whole island, municipios, barrios, census tracts, block groups or blocks. Some levels fit one inside another (blocks inside block groups, block groups inside census tracts); others do not (barrios and census tracts).",
+  "plain_es": "El tipo de área para la que se da una cifra: toda la isla, municipios, barrios, sectores censales, grupos de bloques o bloques. Algunos niveles caben unos dentro de otros (los bloques en los grupos de bloques, los grupos de bloques en los sectores censales); otros no (los barrios y los sectores censales).",
+  "source": {
+   "name": "US Census Bureau, Hierarchy Diagrams (Standard Hierarchy of Census Geographic Entities)",
+   "url": "https://www.census.gov/programs-surveys/geography/guidance/hierarchy.html",
+   "checked": "2026-12-13"
+  },
+  "match": {
+   "en": [
+    "geographic level",
+    "geographic levels"
+   ],
+   "es": [
+    "nivel geográfico",
+    "niveles geográficos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_places"
+  ]
+ },
+ {
   "id": "metadata",
   "term": "Metadata",
   "term_es": "Metadatos",

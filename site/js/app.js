@@ -594,6 +594,7 @@ function writeHash() {
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)
       mf: S.focus === 'hide' ? '1' : S.focus === 'show' ? 's' : null,   // the municipality in focus: alone, or with its surroundings (docs/municipality-focus.md)
+      qm: !$('#lyQuakes').checked ? null : typeof Facilities === 'undefined' ? undefined : Core.facilities.quakeMin() > 2.5 ? String(Core.facilities.quakeMin()) : null,   // the earthquakes' minimum magnitude, while the layer is on; as it came until the layer's script has read it
     });
     history.replaceState(null, '', hash || location.pathname + location.search);
     const l3 = document.querySelector('.views a[href^="3d.html"]'); if (l3) l3.href = '3d.html' + location.search + hash;   // the whole state (docs/view-state.md)
@@ -614,6 +615,7 @@ function applyHash() {
     const plan = Core.viewstate.layerPlan('2d', h.l.split(','), id => !!($('#' + id) && $('#' + id).defaultChecked));
     for (const [id, on] of Object.entries(plan)) { const el = $('#' + id); if (el && el.checked !== on) { el.checked = on; el.dispatchEvent(new Event('change')); } }
   }
+  if (typeof Facilities !== 'undefined') Facilities.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // a pasted address with another minimum magnitude (before the script loads, it reads qm= itself)
   if (h.slr && /^\d+$/.test(h.slr) && +h.slr >= 1 && +h.slr <= 10) { $('#slr').value = h.slr; $('#slr').dispatchEvent(new Event('input')); if ($('#lySlr').checked) setSlr(true); }
   if (h.muni) {
     const name = Object.keys(S.muni).find(k => norm(k) === norm(h.muni));
@@ -670,7 +672,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=34')).then(() => addJs('js/facilities.js?v=23')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=35')).then(() => addJs('js/facilities.js?v=24')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 ['oz', 'habitat', 'pubhousing', 'lihtc', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;

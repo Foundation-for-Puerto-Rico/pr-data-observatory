@@ -232,7 +232,7 @@ class Workflows(unittest.TestCase):
         self.assertIn('[ -z "$moved" ] || review=human', t, "a dataset that reaches a later year is a new vintage: always reviewed")
         self.assertIn('python freshness.py --review "$UNIT"', t)
         self.assertIn("python contract.py", t)
-        self.assertIn('if [ "$review" = "auto" ]; then gh pr merge "$branch" --auto --merge; fi', t)
+        self.assertIn('if [ "$review" = "auto" ]; then bash .github/bot-merge.sh "$branch"; fi', t)
         self.assertIn("Superseded by a newer rebuild", t)
         order = [t.index(s) for s in ("bash .rebuild.sh", "--changed-unit", "python contract.py", "--review \"$UNIT\"", "git push -u origin")]
         self.assertEqual(order, sorted(order))

@@ -9,6 +9,17 @@ const Facilities3D = (() => {
   const F = Core.facilities, docs = {};
   const sw = (k) => $('#' + F.LAYERS[k].id);
   let hz = null;   // facility_hazards.json, loaded with the first tested layer
+  F.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // the earthquakes' minimum magnitude of the address (qm=), before the layer is drawn
+  // The Earthquakes layer's minimum magnitude (the legend's picker, as on the 2D map): a MapLibre filter, the note and legend follow; the address keeps it (qm=)
+  function quakeMin(v) {
+    const was = F.quakeMin(); if (F.quakeMin(v) === was) return null;
+    if (map.getLayer('fac-quakes')) map.setFilter('fac-quakes', F.pointFilter('quakes'));
+    if (typeof writeState === 'function') writeState();
+    if (!docs.quakes) return null;
+    const el = F.noteEl('quakes', document); el.innerHTML = esc(F.noteText('quakes', docs.quakes, T('Columns by municipality → Any dataset'))) + F.legendHtml('quakes', docs.quakes);
+    return el;
+  }
+  document.addEventListener('change', (e) => { const t = e.target; if (!t || !t.matches || !t.matches('[data-quake-min]')) return; const el = quakeMin(+t.value), p = el && el.querySelector('[data-quake-min]'); if (p) p.focus(); });   // focus stays on the picker, drawn anew
   const stepOf = (k) => { const a = F.areaSpec(k); return ['step', ['to-number', ['get', a.prop], -1], '#e0e0e0', 0, a.colors[0], ...a.breaks.flatMap((b, i) => [b, a.colors[i + 1]])]; };
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): new fill colors and legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !F.LAYERS[k].area) return;
@@ -28,7 +39,7 @@ const Facilities3D = (() => {
         const step = stepOf(k);
         const flt = F.areaFilter(k, d);   // the shaking: one earthquake's bands
         map.addLayer({ id, type: 'fill', source: id, ...(flt ? { filter: flt } : {}), paint: { 'fill-color': step, 'fill-opacity': L0.area.fill || .72, 'fill-outline-color': L0.area.outline || 'rgba(255,255,255,.6)' } }, map.getLayer('buildings-3d') ? 'buildings-3d' : slotBefore('fac-'));
-      } else if (L0.sized) map.addLayer({ id, type: 'circle', source: id, layout: { 'circle-sort-key': ['-', 0, ['get', '_r']] }, paint: { 'circle-color': ['get', '_c'], 'circle-radius': ['get', '_r'],
+      } else if (L0.sized) map.addLayer({ id, type: 'circle', source: id, ...(F.pointFilter(k) ? { filter: F.pointFilter(k) } : {}), layout: { 'circle-sort-key': ['-', 0, ['get', '_r']] }, paint: { 'circle-color': ['get', '_c'], 'circle-radius': ['get', '_r'],
         'circle-opacity': ['case', ['==', ['get', '_p'], 1], .25, .85], 'circle-stroke-color': ['case', ['==', ['get', '_p'], 1], ['get', '_c'], '#424242'], 'circle-stroke-width': ['case', ['==', ['get', '_p'], 1], 2, 1] } }, slotBefore('fac-'));
       else if (L0.line) {   // FPR's traced routes; the público routes; the simulated connections, colored by class, wider where more workers travel, dashed
         const l = L0.line === true ? {} : L0.line, w = l.width;
@@ -70,5 +81,5 @@ const Facilities3D = (() => {
   }
   document.addEventListener('change', (e) => { const t = e.target; if (t && t.matches && t.matches('[data-district-pick]')) distShow(t.value); });
   F.addHelp(HELP);   // the help buttons of these layers (twin3d.js loads this script on the first click of one)
-  return { show, hide };
+  return { show, hide, quakeMin };
 })();
