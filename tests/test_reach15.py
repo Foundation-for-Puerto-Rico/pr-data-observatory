@@ -67,7 +67,7 @@ class Published(unittest.TestCase):
         w, s, e, n = a["bbox"]
         self.assertTrue(-66.4 < w < e < -65.7 and 18.0 < s < n < 18.6)
         self.assertEqual([m for m, *_ in self.old["systems"]], reach15.METRO)
-        self.assertTrue(set(st for _, st, _ in self.old["systems"]) <= {"current", "ended", "none", None})
+        self.assertTrue(set(st for _, st, *_ in self.old["systems"]) <= {"current", "ended", "none", None})
 
 
 class Window(unittest.TestCase):
@@ -96,7 +96,7 @@ class Window(unittest.TestCase):
         self.assertEqual(d["operators"], [["ati", "ATI", 1]])
         self.assertEqual([(c[2], c[3]) for c in d["connections"]], [(100, 800), (800, 1000)], "the hop that leaves before 17:00 is left out")
         self.assertEqual(len(d["stops"]), 3)
-        self.assertEqual(dict((m, s) for m, s, _ in d["systems"])["Caguas"], "ended")
+        self.assertEqual(dict((m, s) for m, s, *_ in d["systems"])["Caguas"], "ended")
 
 
 if __name__ == "__main__":

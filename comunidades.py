@@ -24,6 +24,7 @@ from shapely.geometry import shape
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
+import place_codes
 from municipalities import MUNICIPALITY_NAMES
 
 ROOT = Path(__file__).resolve().parent
@@ -104,7 +105,7 @@ def build(refresh: bool):
             "km2": km2, "sfha_pct": round(pct, 1), "sfha_km2": round(km2 * pct / 100, 3),
         }, "geometry": {"type": gj["type"], "coordinates": _round(gj["coordinates"])}})
     assert len(out) >= 700, f"only {len(out)} communities; the source may have changed"
-    (OUT / "comunidades.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "comunidades.geojson").write_text(json.dumps(place_codes.apply("comunidades.geojson", {"type": "FeatureCollection", "features": out}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  {len(out)} communities in {len({f['properties']['municipio'] for f in out})} municipalities; "
           f"{sum(f['properties']['viviendas'] or 0 for f in out):,} housing units in the inventory; "
           f"{sum(1 for f in out if f['properties']['sfha_pct'] > 0)} touch the SFHA, {sum(f['properties']['sfha_km2'] for f in out):.2f} km² inside it")
