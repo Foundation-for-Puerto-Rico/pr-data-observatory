@@ -222,6 +222,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | Puerto Rico Tourism Company room inventory (through FPR's VEP model) | with the VEP model | — | automatic | after a person reviews it |
 | BTS T-100 Segment (All Carriers) | every 30 days | — | by hand (local) | after a person reviews it |
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
+| Impact Observatory 10 m land cover (yearly maps) | every 30 days | Jan, Feb | by hand (local) after a code edit | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
 | USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |

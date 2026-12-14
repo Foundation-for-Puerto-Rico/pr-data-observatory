@@ -7047,6 +7047,126 @@
    "note": "The corners (west, south, east, north), size, pixel size and color scale (0% to 60%, steps and color stops) of slope_surface.png, with the version of the elevation tiles. Built by slope.py."
   },
   {
+   "id": "landcover_series",
+   "file": "landcover_series.json",
+   "title": {
+    "en": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m)",
+    "es": "Cobertura del suelo por municipio, cada año desde 2017: árboles, pastos y matorrales, cultivos, área construida, suelo desnudo, vegetación inundada y agua (Impact Observatory 10 m)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "period",
+    "first": 2017,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "sources": [
+    "io_lulc",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "7 datasets for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2017: six land classes as a share of the land and water as a share of the area, from the 36 pixels of 10 m of every 60 m cell of Impact Observatory's yearly maps (version 2); municipios and Puerto Rico pool their barrios. Built by landcover.py; docs/land-cover.md."
+  },
+  {
+   "id": "landcover_barrio",
+   "file": "landcover_barrio.json",
+   "title": {
+    "en": "Land cover by barrio, every year since 2017, 901 barrios (Impact Observatory 10 m)",
+    "es": "Cobertura del suelo por barrio, cada año desde 2017, 901 barrios (Impact Observatory 10 m)"
+   },
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "period",
+    "first": 2017,
+    "last": 2024,
+    "years_path": "years"
+   },
+   "sources": [
+    "io_lulc",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "The same 7 datasets as landcover_series.json for the 901 barrios, under the same keys, in the order of geo.ids (the crosswalk's). A 60 m cell belongs to the barrio whose outline holds its center. Built by landcover.py."
+  },
+  {
+   "id": "landcover_surface_png",
+   "file": "landcover_surface.png",
+   "title": {
+    "en": "Land cover image: the most common class of each 60 m cell in the latest year, as one Web Mercator picture (Impact Observatory 10 m)",
+    "es": "Imagen de la cobertura del suelo: la clase más común de cada celda de 60 m en el año más reciente, en una sola imagen Web Mercator (Impact Observatory 10 m)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "tier": "medium",
+   "note": "The cells of landcover.py drawn as an indexed PNG, one color per class (seven classes; transparent where there is no class and over the sea). One cell per pixel, Web Mercator, under 4,096 pixels wide. Mona, Monito and Desecheo are left out of the image, not of the figures. Built by landcover.py; docs/land-cover.md."
+  },
+  {
+   "id": "landcover_surface",
+   "file": "landcover_surface.json",
+   "title": {
+    "en": "Land cover image: its corners, size, year and classes",
+    "es": "Imagen de la cobertura del suelo: sus esquinas, su tamaño, su año y sus clases"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "tier": "small",
+   "note": "The corners (west, south, east, north), size, pixel size, year and classes (key, map code, English and Spanish names, color, pixels drawn) of landcover_surface.png. Built by landcover.py."
+  },
+  {
    "id": "inflation",
    "file": "inflation.json",
    "title": {
