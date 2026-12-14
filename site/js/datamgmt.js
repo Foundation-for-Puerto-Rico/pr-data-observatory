@@ -42,14 +42,6 @@ const DM = (() => {
       bytes: sum('bytes'), documented_by: sum('documented_by'), first_published: fp[0] || null, last_updated: lu[lu.length - 1] || null };
   }
 
-  /** One CSV cell: quoted when it holds a comma, a quote or a line end; a text that a spreadsheet would run as a formula starts with an apostrophe. */
-  function csvCell(v) {
-    if (v == null) return '';
-    let s = String(v);
-    if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
-    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  }
-  const csvText = (head, rows) => '﻿' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
 
   /** Clean axis ticks from 0 to at least max: steps of 1, 2 or 5 times a power of ten. */
   function ticks(max, n = 4) {
@@ -106,7 +98,7 @@ const DM = (() => {
     return { grew: fell.length === 0, fell, drop };
   }
 
-  return { sortRows, reviewKey, reviewMatch, domainMatch, domainOptions, sortChoice, sortParse, mapHref, growthFacts, totalsOf, csvCell, csvText, ticks, stepPath, dayNo, RANK };
+  return { sortRows, reviewKey, reviewMatch, domainMatch, domainOptions, sortChoice, sortParse, mapHref, growthFacts, totalsOf, ticks, stepPath, dayNo, RANK };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = DM;
@@ -216,9 +208,7 @@ else (() => {
     const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
     const body = rows.map(f => [f.file, title(f), (f.domains || []).map(dname).join('; '), T(KIND[f.kind] || ''), f.records, f.fields, f.values, f.vertices, f.bytes, f.first_published, f.last_updated, f.versions, f.documented_by, reviewText(f), f.licence_class, base + 'data/' + f.file]);
     body.push([Tn(t.files, 'Total: {n} file', 'Total: {n} files'), '', '', '', t.records, t.fields, t.values, t.vertices, t.bytes, t.first_published, t.last_updated, '', t.documented_by, '', '', '']);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([DM.csvText(head, body)], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'pr_digital_twin_data_files.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    saveFile({ name: 'pr_observatory_data_files.csv', rows: [head, ...body], from: ['registry.json'] });
   }
 
   // ── Growth: one measure at a time, a step line with a crosshair ──────────
@@ -335,10 +325,11 @@ else (() => {
     $('#dmMeasure').addEventListener('click', (e) => { const b = e.target.closest('[data-measure]'); if (!b) return; S.measure = b.dataset.measure; renderMeasure(); renderChart(); });
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderChart, 150); });
   }
-  // ── Data checks (datachecks.js and its Spanish module 'checks', after the page is ready; decision 122) ──
+  // ── Data checks and data standards (datachecks.js and datastandards.js, each with its Spanish module, after the page is ready; decisions 122, 135) ──
   function startChecks() {
-    const go = () => { const s = document.createElement('script'); s.src = 'js/datachecks.js?v=5'; s.onload = () => DataChecks.start(); document.body.appendChild(s); };
-    I18N.load('checks').then(go, go);
+    const later = (spanish, src, start) => { const go = () => { const s = document.createElement('script'); s.src = 'js/' + src; s.onload = start; document.body.appendChild(s); }; spanish.then(go, go); };
+    later(I18N.load('checks'), 'datachecks.js?v=5', () => DataChecks.start());
+    later(I18N.load('standards'), 'datastandards.js?v=1', () => DataStandards.start());
   }
   async function boot() {
     try { S.reg = await fetchJson('data/registry.json'); } catch (e) { $('#dmTbl').innerHTML = `<tbody><tr><td>${esc(T('The list of files could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; return; }

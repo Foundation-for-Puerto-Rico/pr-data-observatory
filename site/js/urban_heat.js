@@ -129,8 +129,7 @@
   function csv() {
     const out = [[T('Barrio'), 'GEOID', T('Municipio'), T('Residents (2020 Census)'), ...LAND.map(([, l]) => T(l)), ...PEOPLE.flatMap(([k, l]) => D.moe[k] ? [T(l), T('{measure}: margin of error', { measure: T(l) })] : [T(l)])]];
     D.geo.ids.forEach((g, i) => { if (inMuni(i)) out.push([D.geo.names[i], g, D.geo.muni_names[D.geo.muni[i]], D.population[i], ...LAND.map(([k]) => landV(k, i) ?? ''), ...PEOPLE.flatMap(([k]) => D.moe[k] ? [peopleV(k, i) ?? '', moeV(k, i) ?? ''] : [peopleV(k, i) ?? ''])]); });
-    const text = out.map(r => r.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\n');
-    const a = doc.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = `urban_heat_${S.m || 'pr'}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveFile({ name: `urban_heat_${S.m || 'pr'}.csv`, rows: out, from: ['urban_heat.json'] });
   }
 
   function writeHash() { history.replaceState(null, '', `#l=${S.l}&p=${S.p}${S.m ? '&m=' + S.m : ''}`); }

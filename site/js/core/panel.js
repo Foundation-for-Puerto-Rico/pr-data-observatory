@@ -17,8 +17,14 @@
 
   /** The card of layer L, which is number k of n in the stack; `ev` is its evaluation. `on(key, mode)` says whether L's dataset is on the map as shading ('fill') or
       symbols ('symbol'), as in the dataset list: the card's Shaded and Symbol switches show it. */
-  // full: the stack shades two datasets or more (on the map, the first two are cut in thirds together); o.capped: it shades E.MAX_FILLS, the most side by side
+  // full: the stack shades two datasets or more (on the map, the first two are cut in thirds together); o.mapBy: the larger area the whole map is shaded by (areaMenu); o.capped: it shades E.MAX_FILLS, the most side by side
   // shows (no fifth); o.aside: this layer is shaded but not on the map, which shades the first two: side by side shows it (decision 132, step 4)
+  /** Settings > Area of a shaded layer: the municipios, the barrios when its dataset has them (econ_level.js), or one of the larger areas the whole map can be
+      shaded by (decision 133, step 3b: econ_mapby.js). `mapBy` is the map's choice of larger area ('' for none). */
+  function areaMenu(L, mapBy) {
+    const cur = mapBy || L.level || '', opt = (v, label) => `<option value="${v}"${cur === v ? ' selected' : ''}>${esc(label)}</option>`;
+    return `<label>${esc(T('Area'))}<select data-f="level">${opt('', T('Municipalities'))}${L.levels ? opt('barrio', T('Barrios')) : ''}<optgroup label="${esc(T('Larger areas, for the whole map'))}">${opt('tourism', T('Tourism regions (7)'))}${opt('senate', T('Senatorial districts (8)'))}${opt('house', T('Representative districts (40)'))}</optgroup></select></label>`;
+  }
   function layerCard(E, L, k, n, ev, on = (key, m) => L.mode === m, full = false, o = {}) {
     const v = E.V[L.key], e = ev || {}, opts = norm.options(v);
     const names = { blue: T('Blue'), green: T('Green'), gold: T('Gold'), red: T('Red'), gray: T('Gray'), teal: T('Teal'), purple: T('Purple'), sunset: T('Sunset: yellow to purple'), pinkteal: T('Pink to turquoise'), yelblue: T('Yellow to blue') }, colours = { '#B82415': T('Red'), '#205D7B': T('Blue'), '#B56D00': T('Gold'), '#47560F': T('Green'), '#2A2E2E': T('Charcoal') };
@@ -29,7 +35,7 @@
       <div class="ec-modes" role="group" aria-label="${esc(T('{name} on the map', { name: T(v.label) }))}">${[['fill', T('Shaded'), on(L.key, 'fill') ? T('Turn the shading off') : o.capped ? T('Four datasets are shaded already, the most side by side can show. Remove one first, or show this one as symbols.') : T('Shade the map by this dataset')], ['symbol', T('Symbol'), on(L.key, 'symbol') ? T('Turn the symbols off') : T('Show as sized symbols')]].map(([m, label, tip]) => `<button type="button" class="ec-mode ${m}" data-act="mode" data-mode="${m}" aria-pressed="${on(L.key, m)}" title="${esc(tip)}">${esc(label)}</button>`).join('')}</div>
       ${o.aside ? `<div class="note ec-aside">${esc(T('Shaded, but not on this map: a map shades two datasets together.'))} <button type="button" class="linklike" data-ecside>${esc(T('See it side by side'))}</button></div>` : ''}
       <details class="ec-set"><summary>${esc(T('Settings'))}</summary><div class="ec-grid">
-        ${L.mode === 'fill' && L.levels ? `<label>${esc(T('Area'))}<select data-f="level"><option value="">${esc(T('Municipalities'))}</option><option value="barrio"${L.level === 'barrio' ? ' selected' : ''}>${esc(T('Barrios'))}</option></select></label>` : ''}
+        ${L.mode === 'fill' ? areaMenu(L, o.mapBy || '') : ''}
         <label>${esc(T('Show as'))}<select data-f="norm">${opts.map(o => `<option value="${o[0]}"${o[0] === L.norm ? ' selected' : ''}>${esc(T(o[1]))}</option>`).join('')}</select></label>
         ${L.mode === 'fill' ? `<label>${esc(T('Classes'))}<select data-f="classes"><option value="quantile"${L.classes === 'quantile' ? ' selected' : ''}>${esc(T('Quantiles (equal counts)'))}</option><option value="equal"${L.classes === 'equal' ? ' selected' : ''}>${esc(T('Equal intervals'))}</option><option value="jenks"${L.classes === 'jenks' ? ' selected' : ''}>${esc(T('Natural breaks'))}</option><option value="manual"${L.classes === 'manual' ? ' selected' : ''}>${esc(T('My own limits'))}</option></select></label>${full && !o.aside ? `<div class="note wide">${esc(T('Shaded with another dataset, it is cut in thirds; these classes apply when it is shaded alone.'))}</div>` : ''}<label>${esc(T('Colors'))}<select data-f="ramp">${(palettes.RAMP_MENU || palettes.RAMP_ORDER).map(r => `<option value="${r}"${L.ramp === r ? ' selected' : ''}>${esc(names[r])}</option>`).join('')}</select></label>${L.classes === 'manual' ? limits(L) : ''}` : `<label>${esc(T('Color'))}<select data-f="color">${palettes.SYMBOLS.map(c => `<option value="${c}"${L.color === c ? ' selected' : ''}>${esc(colours[c])}</option>`).join('')}</select></label>`}
         <label>${esc(T('Opacity'))}<input type="range" data-f="opacity" min="0.2" max="1" step="0.05" value="${L.opacity}"></label>

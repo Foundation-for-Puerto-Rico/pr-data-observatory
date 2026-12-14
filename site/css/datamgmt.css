@@ -117,3 +117,9 @@ table.dc-facts tr.dc-group th { background: var(--color-surface); border-top: 2p
 .dc-nofig { margin: 8px 0; font-size: 14px; line-height: 1.5; max-width: 80ch; }
 details.dc-more { margin: 12px 0 4px; }
 details.dc-more > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+/* Data standards (datastandards.js): the reason of each exception, then its files */
+table.ds-tbl td.ds-diff { min-width: 280px; }
+.ds-why { margin: 0 0 2px; }
+details.ds-items { margin: 0 0 8px; }
+details.ds-items > summary { cursor: pointer; color: var(--color-text-muted); font-size: 13px; }
+details.ds-items > p { margin: 4px 0 0; font-size: 13px; overflow-wrap: anywhere; }

@@ -346,11 +346,8 @@ const prVal2 = null;
 
 // ── Full data: every dataset opens in a dialog with all years, all municipalities, margins of error and CSV ──
 const DS = { key: null, sort: { col: 'name', dir: 1 }, find: '', moe: false, picks: new Set(), chart: null, opener: null };
-function csvCell(v) { if (v == null) return ''; let s = String(v); if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
-function saveCsv(name, header, rows) {
-  const csv = '﻿' + [header, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
+// The sources a saved table names (js/download.js), by the kind of the series
+const HS_FROM = { pop: ['housing_pep'], census: ['housing_census'], acs: ['housing_acs'], derived: ['housing_acs', 'housing_derived'], fema: ['housing_fema'] };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60);
 function dsMeta(v) {
   const src = S.series.sources[v.kind === 'derived' ? 'derived' : v.kind === 'acs' ? 'acs' : v.kind] || {};
@@ -391,7 +388,7 @@ function renderDsChart() {
 function dsCsv() {
   const v = S.V[DS.key], years = v.ys, hasMoe = !!v.moe, header = ['GEOID', T('Municipality'), ...years.flatMap(y => hasMoe ? [`${y}`, T('{year} margin of error', { year: y })] : [`${y}`])];
   const rows = S.NM.map((n, i) => [i === S.PR ? '72' : S.series.geo.ids[i], n, ...years.flatMap(y => { const a = arr(DS.key, y), m = moeArr(DS.key, y); return hasMoe ? [a ? a[i] : null, m ? m[i] : null] : [a ? a[i] : null]; })]);
-  saveCsv(`pr_housing_${slug(v.key)}.csv`, header, rows);
+  saveFile({ name: `pr_housing_${slug(v.key)}.csv`, rows: [header, ...rows], from: HS_FROM[v.kind] || ['housing_series.json'] });
 }
 function openDataset(key, opener) {
   const v = S.V[key]; if (!v) return;
@@ -422,7 +419,7 @@ function openStatic(id, opener) {
   $('#dlgTitle').textContent = t.title;
   $('#dlgBody').innerHTML = `<div class="ds-meta"><div><b>${esc(T('Source:'))}</b> ${esc(t.source)}</div></div><div class="ds-tools"><span class="ds-count">${esc(Tn(t.rows.length, '{n} row', '{n} rows'))}</span><button type="button" class="btn" id="dsCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>
     <div class="ds-table" tabindex="0" role="region" aria-label="${esc(T('{title}, scrollable', { title: t.title }))}"><table class="pt ds"><thead><tr>${t.head.map((h, i) => `<th scope="col" class="${i ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c == null ? '—' : typeof c === 'number' ? (c > 1000 ? fmt(c) : c) : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<div class="note">${esc(t.note)}</div>` : ''}`;
-  $('#dsCsv').onclick = () => saveCsv(`pr_housing_${slug(id)}.csv`, t.head, t.rows);
+  $('#dsCsv').onclick = () => saveFile({ name: `pr_housing_${slug(id)}.csv`, rows: [t.head, ...t.rows], from: ['housing.json'], note: t.source });
   $('#dataDlg').dataset.mode = 'static'; showDialog();
 }
 function showDialog() { const d = $('#dataDlg'); if (!d.open) d.showModal(); $('#dlgBody').scrollTop = 0; }

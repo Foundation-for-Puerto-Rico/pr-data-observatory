@@ -193,7 +193,7 @@ def build(refresh=False, offline=False):
         log(f"  {eid} M{p['mag']} {t:%Y-%m-%d}: bands {sorted(bs)}")
     if DEFAULT not in {r["id"] for r in rows}:
         raise SystemExit(f"shakemap: {DEFAULT} (the map's first choice) is missing")
-    return {"type": "FeatureCollection", "source": "usgs_shakemap", "vintage": rows[0]["t"],
+    return {"type": "FeatureCollection", "source": "usgs_shakemap", "vintage": rows[0]["t"], "as_of": rows[0]["t"],
             "notes": {"events": len(rows), "min_mag": MIN_MAG, "default": DEFAULT, "atlas": sum(r["a"] for r in rows), "bands": [LOW, TOP]},
             "events": rows, "features": feats}
 

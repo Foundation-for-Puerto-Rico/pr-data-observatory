@@ -69,3 +69,40 @@ test('the pop-up: magnitude, Puerto Rico time, depth, municipio, the sequence an
   assert.match(leg, /Other years since 2000/, 'the events without w count as other years');
   assert.strictEqual((leg.match(/<circle /g) || []).length, 4, 'circles for magnitudes 3, 4, 5 and 6');
 });
+
+test('the minimum magnitude: the counts by threshold match the file, and the note, the legend and the 3D filter follow', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', 'earthquakes.geojson'), 'utf8'));
+  const ms = d.features.map(f => +f.properties.m);
+  try {
+    assert.strictEqual(F.quakeMin(), 2.5, 'all magnitudes by default');
+    assert.strictEqual(F.quakeCounts(d).n, d.features.length, 'all: every event of the file');
+    assert.ok(ms.every(m => m >= 2.5), 'the file\'s floor is 2.5');
+    let last = Infinity;
+    for (const min of [2.5, 3, 4, 5, 6]) {
+      const want = ms.filter(m => m >= min).length;
+      assert.strictEqual(F.quakeCounts(d, min).n, want, `${min}+`);
+      assert.ok(want <= last, 'fewer at a higher threshold'); last = want;
+      F.quakeMin(min);
+      assert.strictEqual(d.features.filter(f => F.areaKeep('quakes', f.properties, d)).length, want, `the 2D filter at ${min}+`);
+      assert.match(F.noteText('quakes', { ...d, liveAt: Date.now() }, ''), new RegExp('^' + want.toLocaleString('en-US') + (want === 1 ? ' earthquake' : ' earthquakes') + ' of magnitude ' + String(min).replace('.', '\\.') + ' or more since 2000; '));
+      const leg = F.legendHtml('quakes', d);
+      assert.match(leg, /<select data-quake-min>/);
+      assert.match(leg, new RegExp(`<option value="${min}" selected>`));
+      assert.strictEqual((leg.match(/<circle /g) || []).length, [3, 4, 5, 6].filter(v => v >= min).length, 'size circles from the minimum up');
+    }
+    assert.ok(F.quakeCounts(d, 6).n >= 1, 'the magnitude 6.4 of January 7, 2020 is in the file');
+    F.quakeMin(6);
+    assert.deepStrictEqual(F.pointFilter('quakes'), ['>=', ['to-number', ['get', 'm'], 0], 6]);
+    assert.strictEqual(F.pointFilter('plants'), null);
+    const leg6 = F.legendHtml('quakes', d), seq6 = d.features.some(f => f.properties.m >= 6 && f.properties.w === 'seq'), old6 = d.features.some(f => f.properties.m >= 6 && (f.properties.w || 'old') === 'old');
+    assert.strictEqual(/The 2019-2020 southwest sequence/.test(leg6), seq6, 'the periods of the earthquakes drawn only');
+    assert.strictEqual(/Other years since 2000/.test(leg6), old6);
+    assert.strictEqual(F.quakeMin(4.5), 2.5, 'a value not offered is all');
+    assert.strictEqual(F.quakeMin('5'), 5, 'the address\'s or the picker\'s text');
+    assert.strictEqual(F.quakeMin(undefined), 5, 'no value: unchanged');
+    F.quakeMin(2.5);
+    assert.strictEqual(F.pointFilter('quakes'), null, 'all: no filter');
+    assert.match(F.legendHtml('quakes', d), /<option value="2.5" selected>All \(2\.5 and above\)<\/option><option value="3">Magnitude 3 and above<\/option>/);
+  } finally { F.quakeMin(2.5); }
+});

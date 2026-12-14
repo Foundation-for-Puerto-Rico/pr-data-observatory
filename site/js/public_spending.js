@@ -444,19 +444,12 @@
   }
   function fedCsv() {
     const head = ['program', 'name', 'award_type', 'function_category', 'confidence'].concat(F.years.map((y) => `federal_fy${y}_usd`));
-    const q = (v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
-    const lines = [head.join(',')].concat(F.rows.map((r) => [r[0], r[1], F.groups[r[2]], F.functions[r[3]], F.confidence[r[4]]].concat(r[5]).map(q).join(',')));
-    const a = doc.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'pr-federal-awards-usaspending.csv'; doc.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    saveFile({ name: 'pr-federal-awards-usaspending.csv', rows: [head].concat(F.rows.map((r) => [r[0], r[1], F.groups[r[2]], F.functions[r[3]], F.confidence[r[4]]].concat(r[5]))), from: ['spending_federal.json'] });
   }
 
   function csv() {
     const head = ['agency_code', 'agency', 'fund', 'concept_of_expense', 'function_category'].concat(D.columns.map((c) => `fy${c.year}_${c.stage}_usd`));
-    const lines = [head.join(',')].concat(D.rows.map((r) => [r[0], D.agencies[r[0]], fund(r[1]), concept(r[2]), fn(r[3])].concat(r[4]).map((v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')));
-    const a = doc.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'pr-commonwealth-budget-ogp.csv'; doc.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    saveFile({ name: 'pr-commonwealth-budget-ogp.csv', rows: [head].concat(D.rows.map((r) => [r[0], D.agencies[r[0]], fund(r[1]), concept(r[2]), fn(r[3])].concat(r[4]))), from: ['spending_state.json'] });
   }
 
   function save() {

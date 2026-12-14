@@ -28,7 +28,7 @@ Sentinel-2 passes at about 10:30 local solar time (about 11:00 Atlantic Standard
 - **Greenest municipios:** the western Cordillera. Las Marías (0.87), Utuado (0.85) and Maricao (0.85); Maricao has 97.4% of its land densely vegetated.
 - **Least green:** San Juan (0.31), Cataño (0.37) and Santa Isabel (0.41). The dry south coast (Santa Isabel, Lajas, Guánica) has the least dense vegetation; San Juan (35.8%) and Cataño (35.4%) have the most land with little or none.
 - **Residents:** 26.6% of residents live on land with little or no vegetation, though it is 4.1% of the land, because people live where the land is built. The highest shares are Santa Isabel (53.0%), San Juan (49.9%) and Cataño (49.1%).
-- **Greener is cooler.** Across the 901 barrios, the rank correlation between median NDVI and median morning surface temperature (`heat_barrio.json`) is −0.89. Shade and evaporation cool the land, and elevation adds to it: the Cordillera is both greener and higher, so this is not a measure of how much trees alone cool a place.
+- **Greener is cooler.** Across the 901 barrios, the rank correlation between median NDVI and median morning surface temperature (`heat_barrio.json`) is −0.90. Shade and evaporation cool the land, and elevation adds to it: the Cordillera is both greener and higher, so this is not a measure of how much trees alone cool a place.
 
 ## How it is made
 

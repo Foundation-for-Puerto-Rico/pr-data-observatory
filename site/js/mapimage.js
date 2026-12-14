@@ -115,10 +115,9 @@ const MapImage = (() => {
     try {
       if (typeof writeHash === 'function') writeHash();
       const cv = make(), blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('toBlob')), 'image/png'));
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = K.fileName(); document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      toast(T('The map image was saved: {file}.', { file: a.download }), 5000);
-      return a.download;
+      const file = await saveFile({ name: K.fileName(), blob });
+      toast(T('The map image was saved: {file}.', { file }), 5000);
+      return file;
     } catch (e) { console.error(e); toast(T('The map image could not be made. Try again, or use your device\'s screenshot.'), 6000); return null; }
   }
   return { save, make, legends };

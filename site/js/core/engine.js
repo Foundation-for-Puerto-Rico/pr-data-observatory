@@ -53,19 +53,25 @@
     E.calc = (L, y, base = E.base) => norm.compute(E.V[L.key], L, y, E.ctx(base));
     E.fmt = (L, x, short) => format.value(E.V[L.key], E.out(L), x, short);
     E.missing = (L, i) => { const v = E.V[L.key]; return v && v.noValue && i !== E.geo.pr ? T(v.noValue) : null; };   // what an empty place means when the dataset says so (a shortage area: "No area shortage designation"); Puerto Rico is empty for another reason
-    E.pool = (L, current) => {   // the values the classes are cut from: every year at once when the classes are held fixed, else the year shown
-      const v = E.V[L.key], ys = L.fixed && !v.static ? v.ys : [current], out = [];
-      for (const y of ys) { const a = E.calc(L, y); if (a) for (let i = 0; i < E.geo.pr; i++) if (a[i] != null && isFinite(a[i])) out.push(a[i]); }
+    E.pool = (L, current) => {   // the values the classes are cut from: every year at once when the classes are held fixed, else the year shown; a layer of the grid
+      const v = E.V[L.key], ys = L.fixed && !v.static ? v.ys : [current], out = [], inside = L.within && E.within && E.within.id === L.within ? E.within.idx : null;   // cut within a region: its municipios only
+      for (const y of ys) { const a = E.calc(L, y); if (a) for (let i = 0; i < E.geo.pr; i++) if (a[i] != null && isFinite(a[i]) && (!inside || inside.has(i))) out.push(a[i]); }
       return out.sort((p, q) => p - q);
     };
     E.breaks = (L, current, k = 5) => {
-      const key = [L.key, L.norm, L.real, E.base, L.classes, L.breaks || '', L.fixed ? 'f' : current, k].join('|'); if (E.cache[key]) return E.cache[key];
+      const key = [L.key, L.norm, L.real, E.base, L.classes, L.breaks || '', L.fixed ? 'f' : current, k, L.within || ''].join('|'); if (E.cache[key]) return E.cache[key];
       const o = E.out(L), manual = L.classes === 'manual' ? classify.parseBreaks(L.breaks, k) : null;
       return E.cache[key] = classify.make(E.pool(L, current), { method: manual ? 'manual' : L.classes === 'manual' ? 'quantile' : L.classes, k, div: o.div, center: o.center, edges: manual });
     };
     /** The three groups of a layer shaded with another (the 3 x 3 grid): always thirds of its values (quantiles; the lowest value alone when it fills a third or more),
         whatever the layer's own classes, which are for a map of one layer. With natural breaks the farm counts put 67 of the 78 municipios in one color (decision 132, step 1). */
-    E.gridBreaks = (L, y) => E.breaks({ ...L, classes: 'quantile' }, y, 3);
+    E.gridBreaks = (L, y) => E.breaks({ ...L, classes: 'quantile', within: E.within ? E.within.id : '' }, y, 3);
+    /** "Groups within the region" (decision 133, step 3a): null, the default, cuts the grid's groups from all of Puerto Rico; { id, name, idx (a Set of the indexes of
+        the region's municipios) } cuts them from the region's municipios alone, and the places outside it take no group (E.outside). Only the grid: one shaded layer,
+        circles and every other count keep the whole island. economy.js sets it from the region picked in Reference, when its switch is on. */
+    E.within = null;
+    E.outside = (i) => !!(E.within && i < E.geo.pr && !E.within.idx.has(i));
+    E.OUTSIDE = '#F4F4F4';   // the color of a place outside the region while the groups are cut within it: not a group, and not "No data"
     E.ramp = (L) => palettes.ramp(L.ramp);
     /** With E.strictYears (the 2D map), a layer is drawn only at a year its dataset holds: at any other chosen year it has no values (`off`), never those of another year. */
     E.evaluate = (layers) => { const ev = {}; for (const L of layers) { let r = E.resolve(L.key); if (E.strictYears && E.year != null && r.y !== E.year) r = { y: null, exact: false, off: true }; const a = r.y == null ? null : E.calc(L, r.y); ev[L.id] = { ...r, a }; } return ev; };
@@ -90,9 +96,30 @@
       const real = v.unit === '$' && L.real ? `, ${T('{year} dollars', { year: E.cpiRef })}` : '';
       return `${T(v.label)}${L.norm === 'value' ? '' : ' · ' + (nopt ? lc(T(nopt[1])) : L.norm)}${L.norm === 'change' ? ` (${E.base} → ${y ?? ''})` : ''}${real}`;
     };
+    /** A period with its kind of year when it is not a calendar year: "federal fiscal year 2024". */
+    const named = (v, y) => {
+      const lab = time.label(v, y), k = v.time && v.time.year;
+      return k === 'us_fiscal' ? T('federal fiscal year {year}', { year: lab }) : k === 'pr_fiscal' ? T('Puerto Rico fiscal year {year}', { year: lab }) : k === 'school' ? T('school year {year}', { year: lab }) : lab;
+    };
+    E.period = named;
+    /** The kind of period of a dataset, in words. */
+    E.periodKind = (v) => {
+      const t = v && v.time; if (!t) return '';
+      if (t.type === 'snapshot') return t.asOf ? T('one date ({date})', { date: t.asOf }) : T('one date');
+      if (t.type === 'static') return T('fixed: it does not change with the year');
+      if (t.type === 'window') return T('{n}-year survey window, named by its last year', { n: t.windowYears || 5 });
+      if (t.yearsBack) return T('several years together, named by the last one');
+      if (t.year === 'us_fiscal') return T('federal fiscal year (October to September), named by the year it ends');
+      if (t.year === 'pr_fiscal') return T('Puerto Rico fiscal year (July to June), named by the year it ends');
+      if (t.year === 'school') return t.named === 'start' ? T('school year, named by the year it starts') : T('school year, named by the year it ends');
+      if (t.type === 'event') return T('events, by the calendar year of each one');
+      if (t.day) return t.day === '06-30' ? T('June 30 of each year') : t.day === '12-31' ? T('December 31 of each year') : T('April 1 of each census year');
+      return t.type === 'point' || t.type === 'vintage' ? T('one date in each year') : T('calendar year');
+    };
+    E.periodNote = (keys) => [...new Set([].concat(keys))].map(k => E.V[k]).filter(v => v && v.time).map(v => `${T(v.label)}: ${E.periodKind(v)}`).join('. ');
     E.chip = (L, ev) => {   // which period a layer shows: a year, or the whole window of a survey (2020–2024)
       if (!ev || ev.y == null) return '';
-      const v = E.V[L.key], lab = time.label(v, ev.y);
+      const v = E.V[L.key], lab = named(v, ev.y);
       return time.isFixed(v) ? T('snapshot {year}', { year: ev.y }) : ev.exact ? lab : ev.early ? T('first data {year}', { year: lab }) : T('{year} (latest at or before {max})', { year: lab, max: E.year });
     };
 
@@ -101,7 +128,7 @@
     E.fillColors = (fills, evals) => {
       const A = fills[0], B = fills[1], ea = evals[A.id], ba = E.breaks(A, ea.y), eb = B && evals[B.id], bb = B && E.gridBreaks(B, eb.y), ba3 = B && E.gridBreaks(A, ea.y);
       return Array.from({ length: E.geo.pr }, (_, i) => {
-        if (B) { const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
+        if (B) { if (E.outside(i)) return E.OUTSIDE; const ca = classify.classOf(ba3, ea.a[i], 3), cb = classify.classOf(bb, eb.a[i], 3); return ca < 0 || cb < 0 ? palettes.NOVAL : palettes.BIVARIATE[cb][ca]; }
         const c = classify.classOf(ba, ea.a[i]); return c < 0 ? palettes.NOVAL : (ba.div ? palettes.diverging(A.ramp) : E.ramp(A))[c];
       });
     };
@@ -159,6 +186,8 @@
     // ── What other code reads: the chat, the workbench, the pages ────────────
     E.info = () => E.list().map(v => ({ key: v.key, label: v.label, group: v.group, unit: v.unit, type: v.type, family: v.family || null, sources: v.sources || [], years: v.ys, snapshot: time.isFixed(v), definition: v.definition, ref: v.ref, moe: !!v.moe }));
     E.dictId = (key) => { const v = E.V[key]; return v ? (v.dictId || ((v.housing || v.from === 'housing') ? 'housing.' : 'economy.') + key) : null; };
+    /** The ids of the sources of the datasets `keys` (one key or a list): what a file saved from them names (js/download.js). */
+    E.from = (keys) => [].concat(keys).flatMap(k => (E.V[k] || {}).sources || []);
     E.values = (key, { year = null, norm: n = 'value', real = false, base = null } = {}) => {
       const v = E.V[key]; if (!v) return null;
       const L = { id: -1, key, mode: 'fill', norm: n, real, ramp: 'blue', classes: 'quantile', fixed: true, opacity: .85, visible: true, color: palettes.SYMBOLS[0] };

@@ -171,7 +171,7 @@ def side_files(every, wet, slr, ls, names_by_geoid, year):
             layers.setdefault(p["layer"], {})[point_key(p["x"], p["y"])] = hz
     feats.sort(key=lambda f: (f["properties"]["municipio"], f["properties"]["name"] or ""))
     flagged = sum(1 for f in feats if f["properties"].get("hz"))
-    schools = {"type": "FeatureCollection", "vintage": f"{year}-{(year + 1) % 100:02d}", "school_year": year,
+    schools = {"type": "FeatureCollection", "vintage": f"{year}-{(year + 1) % 100:02d}", "as_of": str(year), "school_year": year,
                "notes": {"schools": len(feats), "students": sum(f["properties"]["students"] or 0 for f in feats), "flagged": flagged,
                          "hz": HZ_CODES, "source": "NCES Common Core of Data school directory, through the Urban Institute's Education Data API (no key)",
                          "drawn": "every open public school with a point; the hazard flags say where the school stands (facility_exposure.py), not that harm will come to it"},

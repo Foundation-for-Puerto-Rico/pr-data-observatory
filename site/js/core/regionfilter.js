@@ -116,7 +116,8 @@
   /** Wires the select: its options, its note (aria-describedby) and the drawing. o: { regions, features (municipios.geojson's), view (leaflet() or
    *  maplibre()), value (the address's rg=), fit (frame the map on the address's region: false when the address has its own camera), onPick(id|null),
    *  districts (optional: a function that returns a promise of legislative_districts.geojson; with it the menu also lists the legislative districts),
-   *  places (optional: the districts of data/geo/districts.json, for the place hint after each representative district's number) }.
+   *  places (optional: the districts of data/geo/districts.json, for the place hint after each representative district's number), more (optional: a
+   *  function of a region of whole municipios that returns one more sentence for its note) }.
    *  Returns { set(id) (a pasted address), value() }. */
   function control(sel, o) {
     if (!sel) return null;
@@ -147,6 +148,7 @@
       o.view.show(parts, fit);
       if (note) {
         note.innerHTML = esc(T('{name}: its {n} municipios are outlined and the rest of the island is faded. The data layers are not cut: their legends, counts and rankings still cover all of Puerto Rico.', { name: nameOf(r, lang()), n: parts.inside.length }))
+          + (o.more ? ' ' + esc(o.more(r)) : '')   // the 2D map: what can be cut within a region of whole municipios (app.js)
           + ` <a href="profile.html?region=${encodeURIComponent(r.id)}">${esc(T('Regional profile'))}</a>`;
         mark();
       }

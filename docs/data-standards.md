@@ -1,0 +1,255 @@
+# Data standards
+
+The rules that make figures from different sources comparable, in one place. This guide states each rule, names the program that checks
+it and the outside standard it follows. It adds no rule: every rule here is kept today by the code or the guide named beside it.
+
+It is the standards part of the data policy (`docs/governance.md`, decision 134, step 5). The plan that adds the fields the standards still
+need is `docs/data-standards-plan-2026-12.md` (decision 135).
+
+Where a reader of the site sees the standards:
+
+- **Data governance page**, section "Data standards": how many standards are required and met, and the links below.
+- **Data management page**, section "Data standards": each of the twelve measured standards with its result and the files that differ
+  (`docs/data-management.md`, section 14).
+- **Data dictionary**, group "Data standards": each standard explained for a reader of the figures (`dictionary_src/entries/data_standards.json`).
+- **The catalog**: `site/data/dcat.jsonld`, the published files in the format other catalogs read (section 12).
+
+How strongly each rule is kept, in the words this guide uses:
+
+| Word | Meaning |
+|---|---|
+| **required** | A program stops the change that breaks the rule. |
+| **counted** | A program measures how many files or series keep the rule and stops nothing yet. |
+| **written** | The rule is in a guide and a person keeps it. No program checks it. |
+
+## 1. Identifiers
+
+| What | Rule | Kept by |
+|---|---|---|
+| A place | Its Census GEOID, as text: `72` for Puerto Rico, 5 digits for a municipio, 10 for a barrio, 11 for a census tract, 12 for a block group. A code holds the code of the area it sits in. Data are joined by code, never by name. | **required**: standard 1 (`tests/data_standards.js`); the build stops when more than 1% of a file's area codes have no match (`contract.py`, `UNMATCHED_FAIL`) |
+| A municipio named by a source | The name becomes a code with `muni_names.municipio_id()`. | written (`docs/adding-data.md`) |
+| A published file | One record in the data contract, `dictionary_src/datasets.json`. Its `id` is lower-case letters, digits and underscores, and is unique. | **required** (`contract.py`, `validate_datasets`) |
+| A domain | Lower-case letters, digits and hyphens, with dots between levels (`economy.visitor-economy`). | **required** (`contract.py`, `ID_RE`) |
+| A source | One record in `dictionary_src/sources.json`. An older id points to its record through `_aliases`. | **required** (`contract.py`, `validate_sources`) |
+| A variable | One entry in the data dictionary, with its own id (`hazards.flood_zones_layer`). Every field of every published file is claimed by an entry. | **required** (`dictionary.py`) |
+
+Outside standard: the GEOID of the US Census Bureau.
+
+## 2. Geography
+
+- **One set of boundaries.** All areas are those of the 2020 Census: 78 municipios, 901 barrios, 981 census tracts and 2,555 block groups,
+  listed in the geography crosswalk (`site/data/geo/crosswalk.json`, built by `geo.py`).
+- **Levels.** A contract record names one level: `island`, `region`, `municipio`, `barrio`, `tract`, `block-group`, `block`, `point`,
+  `line`, `polygon`, `raster`, `network` or `none`. For `region`, `municipio`, `barrio`, `tract` and `block-group` it also says where the
+  codes are in the file. **required** (`contract.py`, `LEVELS`, `KEYED_LEVELS`).
+- **Adding up.** Counts add up from smaller areas to larger ones. Barrios and census tracts do not fit one inside the other: a count moves
+  between them with weights based on 2020 housing units, and the result is labeled an estimate (dictionary entry `methods.std_places`).
+- **The year of the boundaries** in each record: `geography.boundary_year`, which is 2020 for every record of Census areas and of shapes
+  joined to them (`joins_to`). **required**: standard 2; `contract.py` stops a record without it, or with another year (data on other
+  boundaries are converted to the 2020 areas first).
+- **The levels of each variable**: the data dictionary names them from one list, `dictionary_src/levels.json` (12 levels in English and
+  Spanish), and each geography text of a variable is mapped to them there. `dictionary.py` stops when a text is not in the list.
+- **Conversions between areas** are listed in `dictionary_src/conversions.json` (13 today): from which areas to which, by what method,
+  where the links are published and which tests hold them. `tests/test_conversions.py` checks the list, and checks that the published
+  weights (tract and barrio in the crosswalk, municipios in the legislative districts, municipios in the regions) add up to 1 for each area
+  and that every area has a link.
+- **Coordinates.** WGS 84, longitude before latitude, six decimals at most, and no other reference system in a GeoJSON file.
+  **required**: standard 10.
+
+Outside standards: the 2020 Census boundaries (TIGER/Line); GeoJSON, IETF RFC 7946.
+
+## 3. Time
+
+- **Kind of period.** Every file and every series states one time type: `point`, `period`, `window`, `vintage`, `snapshot`, `event` or
+  `static`. **required** (`contract.py`, `TIME_TYPES`; standard 3, `site/js/core/time.js`).
+- **Kind of year.** A series whose periods are named by a year says which year: calendar, Puerto Rico fiscal (July to June), federal
+  fiscal (October to September) or school. A fiscal year is named by the year it ends. A school year is written with both years
+  (2024-25). **required**: standard 3.
+- **Survey windows.** An American Community Survey 5-year window is labeled by its last year: 2024 means 2020 to 2024.
+- **Snapshots.** A snapshot states the date its source was read (`as_of` at the top of its file). **required**: standard 3.
+- **Dates.** Year, month, day: `2026-12-13`, `2026-12` or `2026`. **required**: standard 4, on the dates at the top of a file.
+
+Outside standard: ISO 8601 for dates.
+
+## 4. Units and kinds of figure
+
+- **Value type.** Every series is a `count`, a `rate`, a `total$`, a `level$`, a `ratio` or a `level`. The type decides which rescalings
+  the map offers and how a group of municipios gets its figure. **required**: standard 7.
+- **A group of municipios.** A count or a dollar total is the sum of its municipios. A share whose numerator and base are both published
+  is the sum of the numerators over the sum of the bases. Any other rate, ratio, median or level is never averaged as if it were a count:
+  the Region tab shows the range of the municipios, and the regional profile shows their average weighted by residents, marked as an
+  estimate (dictionary entry `methods.std_units`).
+- **Unit.** Every dictionary entry states its unit, and every variable's unit points to the one list of units, `dictionary_src/units.json`
+  (35 units in English and Spanish; SI units for measures; the cuerda kept and defined). A count also names what it counts (people, jobs,
+  housing units) from the same list. **required**, standard 5, for every series the map loads (`docs/adding-data.md`, standard 7).
+
+## 5. Margins of error
+
+For estimates from a sample survey, which here means the American Community Survey.
+
+| Rule | Kept by |
+|---|---|
+| An estimate keeps the margin of error its publisher gives, at 90% confidence, in a field of its own. | written (`docs/engine.md`, `docs/small-area.md`) |
+| An estimate is marked **less reliable** when its margin is above 30% of its value, or when the estimate is zero and has a margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| The mark shows wherever the figure does: hatching on a shaded map, a dashed outline on a symbol, a row in the legend with its count, italics and a note in pop-ups and tables, and text for screen readers. | **required** (`tests/core.test.js`, `tests/browser/expected.json`) |
+| The margin of a sum is the square root of the sum of the squared margins. The margin of a share uses the Census Bureau's formula for a proportion. Margins are never added or averaged. | **required** (`small_area.py`, `housing_series.py`, `commuting.py`; `tests/test_small_area.py`) |
+| A series worked out from two others carries no margin, and its card says so. | written (`docs/adding-data.md`) |
+| When dollars are adjusted for inflation, the margin is multiplied by the same factor as the value. | **required** (`site/js/core/engine.js`; `tests/core.test.js`) |
+
+Outside standard: the Census Bureau's guidance for users of American Community Survey data (margins at 90% confidence, and the formulas
+for sums and proportions).
+
+## 6. Missing values
+
+- A missing value is `null`, never zero and never a code among the numbers. **required**: standard 8 (no Census survey code, and no
+  number made of nines that repeats).
+- A blank can mean three things: the source has no figure, the source withholds it, or it does not apply. A zero means that none were
+  counted.
+- A figure the Observatory estimates is labeled an estimate.
+
+## 7. Small numbers
+
+Small counts of people can identify a person, and a rate built on few events is unstable. There is no single threshold: each dataset
+follows the rule of its publisher, and where the Observatory sets the floor itself the floor is 10.
+
+| Data | Rule | Kept by |
+|---|---|---|
+| Any figure a publisher withholds | It stays withheld. Examples: jobs by industry (Bureau of Labor Statistics), farm figures marked (D) (USDA), Medicare cells marked `*` (CMS). | written (`docs/governance.md`, rule 4.2); each builder's own tests |
+| A rate or share on the map built on fewer than 10 counted | Marked less reliable, not hidden. | **required** (`reliability.js`, `SMALL_COUNT`; `tests/core.test.js`) |
+| Deaths by cause, deaths from substance use | No count under 10. No rate from fewer than 20 deaths. When one count is withheld, a second one is withheld too, so that the total cannot reveal it. | **required** (`deaths_cause.py`, `FLOOR`, `RATE_FLOOR`; `tests/test_deaths_cause.py`, `tests/test_substance_deaths.py`) |
+| Health conditions and substance use from the CDC survey | A share that CDC withholds stays empty. No number of respondents under 10. | **required** (`health_conditions.py`, `FLOOR`; `tests/test_health_conditions.py`) |
+| Home loans | A municipio and year with fewer than 10 loans has no amount, and with fewer than 10 decided applications no denial share. Municipio counts only. | **required** (`credit.py`, `MIN_LOANS`; `tests/test_credit.py`) |
+| Cancer by type | The source shows nothing from fewer than 16 cases or deaths, and that cell stays empty. | **required** (`cancer_types.py`; `tests/test_cancer_types.py`) |
+| Private homes, holiday rentals named by an address, sensitive services | Counted by area. Never drawn and never named. | **required** (`places_privacy.py`; `tests/test_places_privacy.py`; `docs/places-privacy.md`) |
+
+What is not in place: no program checks a new file against one rule. The builder of each dataset applies its rule, and that dataset's
+tests keep it.
+
+## 8. Money
+
+- **Dollars as reported.** A dollar series holds nominal dollars: the dollars of each data year. Figures from an American Community Survey
+  5-year window are in the dollars of the window's last year, as the Census Bureau publishes them.
+- **One place adjusts for inflation.** The map's "Inflation-adjusted" option restates dollars in those of the latest year: value × (CPI of
+  the latest year ÷ CPI of the data year), with the CPI-U of the Bureau of Labor Statistics, US city average. It is not an index of prices
+  in Puerto Rico.
+- **Which dollars a series holds**, as the field `dollars` of its dictionary entry: dollars of each year as reported, dollars of the last year
+  of a survey window, the CRIM's 1957 assessed values, or a year the source does not state. **required**, standard 6.
+- **Public spending** (`docs/spending.md`; **required** by `spending.py` and `tests/test_spending.py`):
+  - A record states its fiscal-year basis (`pr_jul_jun`, `federal_oct_sep`, `calendar` or `declaration_year`) and the stage of the money
+    (`proposed`, `approved`, `obligated`, `disbursed` or `actual`).
+  - A total never mixes two bases or two stages.
+  - Money that more than one source reports is added once, from the source named as authoritative for it (section 11).
+  - A figure per resident names the population it divides by.
+  - A recipient is never a person: people appear only as a total.
+
+Outside standard: the Consumer Price Index for All Urban Consumers (CPI-U) of the Bureau of Labor Statistics.
+
+## 9. Names of files and fields
+
+- **Where files are.** Published data are in `site/data`, at the top level or in `geo/`. No other subfolder is published.
+  **required** (`contract.py`, `SUBDIRS`).
+- **Formats.** JSON, and GeoJSON for shapes. Five files have another format, each with its own dictionary entry: the road network
+  (`roads.bin`), one file of map tiles (PMTiles) and three PNG images.
+- **Field names.** Lower case with underscores: `pop_2020`, not `Pop2020`. A key made of digits is a year or a code. **required**:
+  standard 10. A field that keeps its publisher's name is listed with its reason in `dictionary_src/standards_exceptions.json`.
+- **Size.** A record names a tier, and the file stays under it: `small` up to 1 MB, `medium` up to 8 MB, `large` up to 50 MB.
+  **required** (`contract.py`, `TIERS`).
+- **File names.** Lower case with underscores. A name carries no rule: no program reads meaning from it, and what a file holds is in its
+  contract record. written.
+- **Files a page saves.** A table or a list saved from a page carries, inside the file, the credit and license of its sources
+  (`site/js/download.js`; `docs/governance.md`, rule 4.1). Its name begins with `pr_` or names its page; the files of the registers begin
+  with `pr_observatory_`. written.
+- **What a file says about itself** (when it was built, its sources, at its top): **counted**, standard 11.
+
+Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
+
+## 10. Languages
+
+- Every label, note and message a page shows exists in English and in Spanish. The build stops when one has no Spanish. **required**
+  (`i18n.py --check`; `docs/i18n.md`).
+- The title of every published file is in both languages. **required** (`contract.py`).
+- Every technical word a page shows has a glossary entry with a definition in both languages and a source. **required**
+  (`dictionary.py`; `tests/test_glossary.py`; `docs/glossary.md`).
+- The Spanish follows the terms and the register of `docs/i18n.md`. written.
+- Spanish drafted by a program is read by a native speaker before it is promoted as text for communities. written.
+- Not in both languages yet: the definition, method and cautions of a dictionary entry are in English, with a Spanish summary
+  (`docs/i18n.md`, "What is not translated yet"). The `lineage` of a source (section 11) is in English.
+
+## 11. When two sources report the same thing
+
+- A source record can state its **authority**: `authoritative` when its publisher is the publisher of record of the figure, or `secondary`
+  when it repeats figures that another body publishes. A secondary source says which source it repeats. **required** when the field is
+  present (`contract.py`, `AUTHORITY`).
+- A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read.
+- Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
+  (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
+- How many source records state one or the other: **counted**, standard 12.
+
+## 12. The catalog
+
+**The registers.** The catalog is not one file that a person edits. It is what five registers say together, and each one is checked on
+every change:
+
+| Register | File | Says |
+|---|---|---|
+| Data contract | `dictionary_src/datasets.json` | Each published file: title, domains, geography, time, sources, license class, how often it is updated |
+| Sources | `dictionary_src/sources.json` | Each source: publisher, address, license or terms, credit line, last check |
+| Ledger | `dictionary_src/data_ledger.json` | Each file's first publication, last update and versions |
+| Inventory | `site/data/registry.json` (generated by `registry.py`) | The three above for each file, with its size and its counts of records and fields. The Data management page reads it |
+| Data dictionary | `dictionary_src/entries/` | Each variable: definition, unit, method, cautions, sources |
+
+**The catalog that other catalogs read.** `site/data/dcat.jsonld` says what the inventory says in DCAT version 3, the Data Catalog
+Vocabulary of the World Wide Web Consortium (W3C Recommendation of 22 August 2024, https://www.w3.org/TR/vocab-dcat-3/), written as
+JSON-LD. `dcat.py` builds it. `registry.py` writes it with the inventory, and `python registry.py --check` fails when it is not what
+the inventory gives, so it cannot fall behind. It is served as `application/ld+json` (`site/staticwebapp.config.json`).
+
+It lists one dataset for each published file of figures or map layers. The files that describe the site itself (the dictionary, the
+inventory, the results of the checks) are not datasets and are left out.
+
+| In the catalog | DCAT term | Comes from |
+|---|---|---|
+| Identifier | `dcterms:identifier` | The `id` of the contract record |
+| Title and description, in English and Spanish | `dcterms:title`, `dcterms:description` | The title of the contract record; the description adds the counts of records and fields |
+| Keywords, in English and Spanish | `dcat:keyword` | The names of the file's domains |
+| First published, last updated, version | `dcterms:issued`, `dcterms:modified`, `dcat:version` | The ledger |
+| How often it is updated | `dcterms:accrualPeriodicity` | The `cadence` of the record: daily, weekly, monthly, annual, or irregular for "as needed". A snapshot or a static file states none |
+| Years covered | `dcterms:temporal` | The first and last year in the file, where the inventory has them |
+| Where to download it, format and size | `dcat:distribution`: `dcat:downloadURL`, `dcat:mediaType`, `dcat:byteSize` | The file's address on the site, its extension and its size |
+| The sources it was made from | `prov:wasDerivedFrom` | The `sources` of the record. Each source is described once: name, publisher, page, and the license or terms its publisher states |
+| Rights | `dcterms:rights`, on the distribution | One statement: each source's license applies to its data, and FPR has stated no license for its own figures and text |
+| Contact | `dcat:contactPoint` | The public form for reporting a wrong figure |
+
+What the catalog does not say:
+
+- **A license for each file.** The license of each source applies to its data, and the source's node carries what its publisher states.
+  FPR has not stated a license for its own work (`docs/governance.md`, section 7), so the catalog claims none.
+- **An e-mail address.** DCAT-US 3.0, the metadata standard of the United States federal government, requires a contact with a name and
+  an e-mail address that is monitored (https://resources.data.gov/standards/catalog/dcat-us-3/, read on 2026-12-13). The catalog gives a
+  link instead, so it follows DCAT 3 and is not a DCAT-US file. Which address answers for the datasets is a decision of FPR.
+- **The variables of each file.** They are in the data dictionary. The catalog describes files, not fields.
+
+Not done: the pages do not describe their datasets in schema.org terms, which is what dataset search engines read. That is step 9 of the
+standards plan, and it waits for the project lead's decision (c) in that plan.
+
+## 13. The twelve measured standards
+
+`node tests/data_standards.js` measures these on every published JSON and GeoJSON file and on every series the map loads, and `--check`
+runs on every pull request. The results are on the Data management page; what each check reads is in `docs/data-management.md`, section 14.
+
+| # | Standard | Kind | Section here |
+|---|---|---|---|
+| 1 | Places are joined by code | required | 1 |
+| 2 | Boundaries have a year | required | 2 |
+| 3 | Each figure states its kind of period | required | 3 |
+| 4 | Dates are written one way | required | 3 |
+| 5 | A count says what it counts | required | 4 |
+| 6 | Dollar figures say which dollars | required | 8 |
+| 7 | Each figure has a value type | required | 4 |
+| 8 | Missing values are blank, not a code | required | 6 |
+| 9 | Lists of classes name their revision | counted | (none registered yet) |
+| 10 | Files use standard formats | required | 2 and 9 |
+| 11 | Files describe themselves | counted | 9 |
+| 12 | Sources say which one to rely on | counted | 11 |
+
+A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in
+`dictionary_src/standards_exceptions.json`. The Data management page shows it.

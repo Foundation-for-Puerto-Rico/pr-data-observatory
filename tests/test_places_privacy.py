@@ -552,7 +552,7 @@ class Pages(unittest.TestCase):
         self.assertIn("const placeDrawn = p => p.lat != null && p.lng != null && !p.withheld;", js)
         app = (ROOT / "site" / "js" / "app.js").read_text(encoding="utf-8")
         for s in ("drawn = list.filter(placeDrawn)", "visible(p) && placeDrawn(p)), bins", "!visible(p) || !placeDrawn(p)) continue",
-                  "visible(p) && placeDrawn(p)), `${name}_places.csv`", "p.sfha && placeDrawn(p)", "live.filter(p => p.has_website)"):
+                  "visible(p) && placeDrawn(p)), placeTerms());", "p.sfha && placeDrawn(p)", "live.filter(p => p.has_website)"):
             self.assertIn(s, app)
         self.assertNotIn("p.website", app)
         self.assertNotIn("p.address", app)
