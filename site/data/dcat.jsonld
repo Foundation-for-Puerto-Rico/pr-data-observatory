@@ -1927,6 +1927,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#dams",
+     "@type": "dcat:Dataset",
+     "identifier": "dams",
+     "title": {
+      "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points",
+      "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos"
+     },
+     "description": {
+      "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points. 36 records and 16 fields.",
+      "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos. 36 registros y 16 campos."
+     },
+     "keyword": {
+      "en": [
+       "Infrastructure and mobility",
+       "Hazards"
+      ],
+      "es": [
+       "Infraestructura y movilidad",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usace_nid",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/dams.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 14163,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#deaths_cause_series",
      "@type": "dcat:Dataset",
      "identifier": "deaths_cause_series",
@@ -12082,6 +12125,21 @@
      "en": "Public Domain (stated on the dataset)"
     },
     "page": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usace_nid",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "US Army Corps of Engineers — National Inventory of Dams (NID)"
+   },
+   "publisherName": "US Army Corps of Engineers (USACE)",
+   "page": "https://nid.sec.usace.army.mil/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    }
    }
   },
   {

@@ -8701,6 +8701,37 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page electricity-bill.html, which loads it (electricity_bill.py; docs/electricity-bill.md). factors: every period of the Energy Bureau's orders since May 2019 (case NEPR-MI-2020-0001) with its order date and the factors FCA, PPCA, FOS, CILTA, SUBA-HH, SUBA-NHH, EE, pension and provisional in dollars per kWh, and for each month the period in force (the later order where two overlap); base: the customer and energy charges of the GRS and GSS rates from the 2019 and FY2027 tariff books; reference: the Bureau's reference bills that the computation must match; eia: Puerto Rico's customers, sales (MWh), revenue (thousand dollars) and average price (cents per kWh) for homes, businesses and industry each year since 2015, with the United States' average price; brent: the monthly Brent price since 2015. The factors and base rates are kept by hand in energy_src/ (LUMA's site bars scripts)."
+  },
+  {
+   "id": "dams",
+   "file": "dams.geojson",
+   "title": {
+    "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points",
+    "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos"
+   },
+   "domains": [
+    "infrastructure",
+    "hazards"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usace_nid",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "36 dams on 2026-12-10 (NID updated 2026-12-09): name, NID ID, municipio (by the 2020 Census outline that holds the point), river, year completed, height (feet), storage (acre-feet), purposes, owner type, condition assessment and its date, last inspection, Emergency Action Plan and hazard potential. No owner names. Built by dams.py; docs/dams.md.",
+   "review": []
   }
  ]
 }
