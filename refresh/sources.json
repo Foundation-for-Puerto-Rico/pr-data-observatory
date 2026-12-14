@@ -2739,7 +2739,7 @@
   },
   {
    "id": "usda_agcensus_pr",
-   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh."
+   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh. The crops by region (ag_regions.py) read the same volume."
   },
   {
    "id": "un_wpp",
@@ -2976,6 +2976,10 @@
   {
    "id": "nepr_rate_review",
    "why": "The base rates change only with a rate review. The final order of 2026-04-15 (NEPR-AP-2023-0003) also sets FY2028 (from July 2027): before then, add the GRS and GSS rows of LUMA's FY2028 tariff book to energy_src/electricity_base_rates.csv."
+  },
+  {
+   "id": "wqp_pr_beach",
+   "why": "Rebuilt by hand, not on the clock: on 2026-12-14 the Water Quality Portal held no beach sample later than 2025-12-16, so a scheduled rebuild would find nothing. Check every quarter: python beach_water.py --refresh."
   }
  ]
 }

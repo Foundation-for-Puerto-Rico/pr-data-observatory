@@ -267,6 +267,45 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#ag_regions",
+     "@type": "dcat:Dataset",
+     "identifier": "ag_regions",
+     "title": {
+      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
+      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+     },
+     "description": {
+      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture). 209 records and 15 fields.",
+      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA). 209 registros y 15 campos."
+     },
+     "keyword": {
+      "en": [
+       "Agriculture"
+      ],
+      "es": [
+       "Agricultura"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "2",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usda_agcensus_pr"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/ag_regions.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 22087,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#agriculture_series",
      "@type": "dcat:Dataset",
      "identifier": "agriculture_series",
@@ -563,6 +602,48 @@
        "downloadURL": "https://observatory.foundationpr.org/data/barrios.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 1094056,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_water",
+     "@type": "dcat:Dataset",
+     "identifier": "beach_water",
+     "title": {
+      "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
+      "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos"
+     },
+     "description": {
+      "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points. 35 records and 11 fields.",
+      "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos. 35 registros y 11 campos."
+     },
+     "keyword": {
+      "en": [
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "2",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-wqp_pr_beach"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/beach_water.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 12584,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -12382,6 +12463,22 @@
      "en": "CC BY 4.0; third-party content excluded"
     },
     "page": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wqp_pr_beach",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Puerto Rico beach monitoring program — enterococci results in the Water Quality Portal (organization PR_BEACH_WQX)"
+   },
+   "publisherName": "Programa de Monitoría de Playas y Notificación Pública (Junta de Calidad Ambiental, now at the Departamento de Recursos Naturales y Ambientales); served by the Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency",
+   "page": "https://www.waterqualitydata.us/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license stated. The portal says organizations submit data to EPA's Water Quality Exchange in order to make their data publicly accessible"
+    },
+    "page": "https://www.waterqualitydata.us/wqp_description/"
    }
   }
  ]

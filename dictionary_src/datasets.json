@@ -4757,6 +4757,36 @@
    "review": []
   },
   {
+   "id": "ag_regions",
+   "file": "ag_regions.json",
+   "title": {
+    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
+    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+   },
+   "domains": [
+    "economy.agriculture"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "point",
+    "first": 2018,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "usda_agcensus_pr"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Tables 44 to 78 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
+  },
+  {
    "id": "econ_census_series",
    "file": "econ_census_series.json",
    "title": {
@@ -8590,6 +8620,39 @@
    "published": "2026-12",
    "review": [],
    "note": "The data of the Knowledge Area page electricity-bill.html, which loads it (electricity_bill.py; docs/electricity-bill.md). factors: every period of the Energy Bureau's orders since May 2019 (case NEPR-MI-2020-0001) with its order date and the factors FCA, PPCA, FOS, CILTA, SUBA-HH, SUBA-NHH, EE, pension and provisional in dollars per kWh, and for each month the period in force (the later order where two overlap); base: the customer and energy charges of the GRS and GSS rates from the 2019 and FY2027 tariff books; reference: the Bureau's reference bills that the computation must match; eia: Puerto Rico's customers, sales (MWh), revenue (thousand dollars) and average price (cents per kWh) for homes, businesses and industry each year since 2015, with the United States' average price; brent: the monthly Brent price since 2015. The factors and base rates are kept by hand in energy_src/ (LUMA's site bars scripts)."
+  },
+  {
+   "id": "beach_water",
+   "file": "beach_water.geojson",
+   "title": {
+    "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
+    "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "period",
+    "first": 2024,
+    "last": 2025,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "wqp_pr_beach"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
   }
  ]
 }
