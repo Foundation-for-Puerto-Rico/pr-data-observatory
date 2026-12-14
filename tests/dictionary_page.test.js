@@ -104,7 +104,7 @@ test('the Spanish is in the Spanish page\'s own files, is all of it, and nothing
   const heldPlain = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'held_for_review.json'), 'utf8')).dictionary_plain);
   for (const id of heldPlain) { assert.ok(es.held.includes(id), id + ' is held'); assert.strictEqual(details[id].plain_es, undefined, id + ': no Spanish summary'); }
   assert.deepStrictEqual(es.labels, full.labels_es);
-  const labelsOf = (e) => [e.unit, e.geography, e.group, (e.coverage || {}).frequency, e.counts_label, e.dollars_label];
+  const labelsOf = (e) => [e.unit, e.geography, e.group, (e.coverage || {}).frequency, e.counts_label, e.dollars_label, e.levels_label];
   const openLabels = new Set(open.flatMap(labelsOf));
   for (const k of Object.keys(es.labels)) assert.ok(openLabels.has(k), `labels: "${k}" is used by an entry that is not held`);
   for (const [id, s] of Object.entries(full.sources)) for (const f of ['access', 'cadence', 'used_for', 'terms_note']) assert.strictEqual((es.sources[id] || {})[f], s[f + '_es'], `${id}.${f}`);
