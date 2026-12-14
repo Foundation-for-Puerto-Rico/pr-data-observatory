@@ -1,7 +1,55 @@
 /* PR Data Observatory: municipalities side by side (compare.html, js/compare.js; docs/municipality-focus.md).
    Loaded before ws.css, which gives the tokens of both themes. No fixed grays: every ground, line and text color is a token. The data's own colors (the
    ramp of the maps, the lines of the chart) are not themed, so a legend keeps matching its map. */
-.cmp { max-width: 1500px; margin: 0 auto; padding: calc(var(--topbar-height, 56px) + 18px) 22px 60px; color: var(--color-text); }
+/* The page scrolls as a document. twin.css fixes the body to the window (height: 100%; overflow: hidden) for the full-screen map, and this page loads neither
+   housing.css nor dictionary.css, which undo that for the other pages: without these two lines nothing below the first screen could be reached.
+   Only this page: the map keeps its rule. */
+html:has(> body.cmp-page) { height: auto; }
+body.cmp-page { height: auto; min-height: 100%; overflow: visible; }
+
+/* the data panel beside the comparison: a column that stays in sight and scrolls by itself; the comparison is the document and scrolls with the window */
+.cmp-shell { --cmp-panel-w: 340px; display: grid; grid-template-columns: var(--cmp-panel-w) minmax(0, 1fr); align-items: start; padding-top: var(--topbar-height, 56px); color: var(--color-text); }
+.cmp-shell.panel-closed { grid-template-columns: minmax(0, 1fr); }
+.cmp-shell.panel-closed .cmp-panel { display: none; }
+.cmp-panel { position: sticky; top: var(--ws-top, 56px); height: calc(100vh - var(--ws-top, 56px) - var(--ws-foot, 0px)); height: calc(100dvh - var(--ws-top, 56px) - var(--ws-foot, 0px)); display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 0; background: var(--color-surface); border-right: 1px solid var(--color-border); font-size: 13px; min-width: 0; }
+.cmp-panel :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.cmp-panelhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cmp-panelhead h2 { font-size: 16px; margin: 0; }
+.cmp-panel .note { margin: 0; font-size: 12.5px; color: var(--color-text-secondary, var(--color-text)); }
+.cmp-panel .ec-find { width: 100%; height: 36px; border: 1px solid var(--color-border); border-radius: 6px; padding: 0 10px; font: inherit; background: var(--color-bg); color: var(--color-text); }
+.cmp-count { margin: 0; font-size: 12px; font-weight: 600; }
+.cmp-browse { flex: 1 1 auto; min-height: 120px; overflow-y: auto; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); margin: 0 -12px; padding: 0 12px; }
+.cmp-browse .ec-grp { border-bottom: 1px solid var(--color-border); }
+.cmp-browse .ec-grp > summary { cursor: pointer; padding: 10px 2px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cmp-browse .ec-grp > summary small { font-weight: 400; font-size: 11.5px; }
+.cmp-browse .ec-ds { display: flex; align-items: center; gap: 6px; padding: 7px 0 7px 8px; border-top: 1px solid var(--color-border); border-left: 3px solid transparent; }
+.cmp-browse .ec-ds.sel { border-left-color: var(--color-primary); }
+.cmp-browse .ec-ds.onmap { background: var(--tint-blue-bg, transparent); }
+.cmp-browse .ec-dn { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.cmp-browse .ec-dn small { display: block; font-size: 11px; color: var(--color-text-secondary, var(--color-text)); }
+.cmp-browse .ec-da { display: flex; align-items: center; gap: 4px; flex: none; }
+.cmp-browse .ec-da .icon-btn.small { width: 28px; height: 28px; border-color: transparent; text-decoration: none; color: inherit; }
+.cmp-browse .ec-da .icon-btn .ms-icon { font-size: 18px; }
+.cmp-browse .ec-pick { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 8px 2px 6px; border: 1px solid var(--color-border); border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.cmp-browse .ec-pick input { width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.cmp-browse .ec-pick:focus-within { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.cmp-browse .empty { padding: 14px 2px; }
+.cmp-also { padding: 0 0 8px 11px; font-size: 12px; border-left: 3px solid var(--color-primary); }
+.cmp-also label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cmp-also select { height: 28px; font: inherit; font-size: 12px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); color: var(--color-text); max-width: 100%; }
+/* "Maps": the row every map is shaded by. Pressed is said in words ("On maps") and by a filled ground, never by color alone */
+.cmp-mapbtn { display: inline-flex; align-items: center; gap: 3px; min-height: 28px; padding: 2px 9px 2px 6px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.cmp-mapbtn .ms-icon, .cmp-onmap .ms-icon { font-size: 15px; }
+.cmp-mapbtn:hover { border-color: var(--color-primary); }
+.cmp-mapbtn[aria-pressed="true"], .cmp-onmap { background: var(--color-text); color: var(--color-surface); border-color: var(--color-text); }
+.cmp-onmap { display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px 2px 6px; border: 1px solid; border-radius: 14px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cmp-preset { padding: 2px 0 12px; display: grid; gap: 6px; }
+.cmp-preset label { font-weight: 600; }
+.cmp-preset select { width: 100%; height: 34px; border: 1px solid var(--color-border); border-radius: 6px; font: inherit; padding: 0 8px; background: var(--color-surface); color: var(--color-text); }
+.cmp-backdrop { position: fixed; inset: 0; z-index: 1180; background: rgba(0, 0, 0, .5); }
+.cmp-backdrop[hidden] { display: none; }
+
+.cmp { max-width: 1500px; margin: 0 auto; padding: 18px 22px 60px; color: var(--color-text); min-width: 0; width: 100%; box-sizing: border-box; }
 .cmp h1 { font-size: 24px; margin: 0; }
 .cmp h2 { font-size: 18px; margin: 26px 0 10px; }
 .cmp .lede { margin: 6px 0 12px; max-width: 70ch; color: var(--color-text-secondary, var(--color-text)); }
@@ -26,7 +74,6 @@
 .cmp-controls, .cmp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); font-size: 13px; }
 .cmp-controls label, .cmp-tools label { display: inline-flex; align-items: center; gap: 6px; }
 .cmp-controls #cmpMapInd { max-width: 340px; }
-.cmp-tools #cmpAdd { width: 300px; }
 .cmp-actions { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .cmp-check input { width: 18px; height: 18px; }
 .cmp-saved { margin-top: 8px; font-size: 13px; }
@@ -80,6 +127,12 @@
 .cmp-table td.none { font-style: italic; font-size: 13px; }
 .cmp-table td.pr, .cmp-table th.pr { border-left: 2px solid var(--color-border); }
 .cmp-table td.act { width: 40px; text-align: center; }
+/* the row the maps show: a bar on its leading edge and the words "On the maps" */
+.cmp-table tr.onmap th.ind { box-shadow: inset 4px 0 0 var(--color-primary); }
+.cmp-empty { padding: 18px 16px; }
+.cmp-empty p { margin: 0 0 10px; }
+/* a finger over a map scrolls the page; the map is zoomed with its buttons or a pinch (js/compare.js makeMap) */
+.cmp-page .cmp-mapbox.leaflet-container { touch-action: pan-x pan-y; }
 
 .cmp-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0; padding: 0; font-size: 13px; }
 .cmp-key li { display: inline-flex; align-items: center; gap: 6px; }
@@ -89,9 +142,19 @@
 .cmp-trendh { margin: 0; }
 .cmp-trendtable { margin-top: 8px; font-size: 13px; max-width: 900px; }
 
+/* a narrow window, a tablet, a phone: the data panel is a drawer over the page, opened by "Choose data". The page under it is not locked: closing the drawer
+   has nothing to give back but the keyboard's place */
+@media (max-width: 900px) {
+  .cmp-shell, .cmp-shell.panel-closed { display: block; }
+  .cmp-shell .cmp-panel, .cmp-shell.panel-closed .cmp-panel { display: flex; position: fixed; z-index: 1190; top: var(--ws-top, 56px); bottom: var(--ws-foot, 0px); left: 0; height: auto; width: min(360px, 92vw); transform: translateX(-102%); visibility: hidden; transition: transform .18s ease, visibility 0s .18s; box-shadow: 4px 0 18px rgba(0, 0, 0, .3); }
+  .cmp-shell .cmp-panel.open { transform: none; visibility: visible; transition: transform .18s ease; }
+  .cmp-shell .cmp-browse { overscroll-behavior: contain; }   /* over the page, the list does not hand its scroll on to what is under the drawer */
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .cmp-shell .cmp-panel, .cmp-shell .cmp-panel.open { transition: none; } }
+
 /* a phone: two municipalities at a time, the names of the indicators always in sight */
 @media (max-width: 760px) {
-  .cmp { padding: calc(var(--topbar-height, 56px) + 10px) 10px 80px; }
+  .cmp { padding: 10px 10px 80px; }
   .cmp h1 { font-size: 20px; }
   .cmp-places { position: static; }
   .cmp-place .cmp-name { max-width: 130px; }
@@ -100,11 +163,11 @@
   .cmp-maps, .cmp-maps[data-n="3"] { grid-template-columns: minmax(0, 1fr); }
   .cmp-mapbox, .cmp-maps[data-n="4"] .cmp-mapbox { height: 250px; }
   .cmp-actions { margin-left: 0; }
-  .cmp-tools #cmpAdd, .cmp-controls #cmpMapInd { width: 100%; max-width: 100%; }
+  .cmp-controls #cmpMapInd { width: 100%; max-width: 100%; }
   .cmp-controls label, .cmp-tools label { flex: 1 1 100%; flex-wrap: wrap; }
   .cmp-table th.ind { min-width: 132px; max-width: 150px; font-size: 13px; }
   .cmp-table th, .cmp-table td { padding: 8px 8px; }
   .cmp-table td.per { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .cmp * { transition: none !important; animation: none !important; } }
-@media print { .cmp-controls, .cmp-tools, .cmp-addbox, .cmp-place .icon-btn, .cmp-table td.act, .cmp-table th.act { display: none; } }
+@media print { .cmp-panel, .cmp-backdrop, .cmp-mapbtn, .cmp-controls, .cmp-tools, .cmp-addbox, .cmp-place .icon-btn, .cmp-table td.act, .cmp-table th.act { display: none; } }
