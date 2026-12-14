@@ -24,3 +24,7 @@ table.pf-tbl tr.pf-g th { background: var(--color-bg); font-weight: 600; font-si
   .prof-top { grid-template-columns: 1fr; }
   table.pf-tbl th[scope=row] { min-width: 160px; }
 }
+/* The tourism supply block under the title (js/profile_tourism.js; decision 131, step 6) */
+.prof-tourism { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--color-border, rgba(127,127,127,.3)); border-radius: 10px; }
+.prof-tourism h2 { font-size: 18px; margin: 0 0 6px; }
+.prof-tourism p { margin: 0 0 10px; }
