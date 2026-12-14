@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 164835475,
+ "total_bytes": 164852605,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 243,
-  "bytes": 164835475,
-  "records": 9058123,
-  "fields": 3010,
-  "values": 13564163,
+  "files": 244,
+  "bytes": 164852605,
+  "records": 9058357,
+  "fields": 3013,
+  "values": 13564865,
   "items": 1292,
   "vertices": 4530087,
-  "counted_files": 199,
+  "counted_files": 200,
   "documenting_items": 963,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-14"
@@ -539,11 +539,11 @@
   },
   {
    "date": "2026-12-14",
-   "files": 243,
-   "bytes": 164835475,
-   "records": 9058123,
-   "fields": 3010,
-   "values": 13564163,
+   "files": 244,
+   "bytes": 164852605,
+   "records": 9058357,
+   "fields": 3013,
+   "values": 13564865,
    "items": 1292
   }
  ],
@@ -1543,8 +1543,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 35613,
-   "gzip_bytes": 10640,
+   "bytes": 35659,
+   "gzip_bytes": 10658,
    "loaded_by": [
     {
      "route": "map",
@@ -2245,8 +2245,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 77570,
-   "gzip_bytes": 19940,
+   "bytes": 77620,
+   "gzip_bytes": 19947,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2568,7 +2568,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 15111,
-   "gzip_bytes": 4892,
+   "gzip_bytes": 4891,
    "loaded_by": [
     {
      "route": "governance",
@@ -2694,8 +2694,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6481458,
-   "gzip_bytes": 1396944,
+   "bytes": 6481562,
+   "gzip_bytes": 1396968,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3432,7 +3432,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1459,
-   "gzip_bytes": 577,
+   "gzip_bytes": 576,
    "loaded_by": [
     {
      "route": "governance",
@@ -9343,6 +9343,40 @@
       "es": "GTFS municipales"
      }
     ]
+   }
+  },
+  {
+   "file": "tourism_change.json",
+   "title": "Tourism supply over time: tourism places by municipio and type in each Overture release",
+   "bytes": 16930,
+   "gzip_bytes": 5306,
+   "loaded_by": [
+    {
+     "route": "tourismsupply",
+     "when": "later"
+    }
+   ],
+   "title_es": "Oferta turística en el tiempo: lugares turísticos por municipio y tipo en cada versión de Overture",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "vintage",
+   "built": "2026-12-13",
+   "kind": "data",
+   "records": 234,
+   "fields": 3,
+   "values": 702,
+   "vertices": null,
+   "first_published": "2026-12-14",
+   "last_updated": "2026-12-14",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {

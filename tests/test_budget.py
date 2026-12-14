@@ -220,8 +220,6 @@ class Routes(unittest.TestCase):
         self.assertTrue(all(f["gzip_bytes"] <= f["bytes"] or f["bytes"] < 200 for f in reg["files"]))
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Scenarios(unittest.TestCase):
@@ -231,3 +229,40 @@ class Scenarios(unittest.TestCase):
         self.assertNotIn("core/scenario.js", html)
         self.assertIn("'js/core/scenario.js?v=", (SITE / "js" / "economy.js").read_text(encoding="utf-8"))
         self.assertTrue((SITE / "samples" / "model_output_sample.csv").exists())
+
+
+class LearnLessons(unittest.TestCase):
+    """The lessons of the Learn page that the visitor does (docs/learn.md, "Lessons you do"; decision 137): the kit, the small map and each lesson load when a
+    lesson is opened, each part against its own limit, and never with the page."""
+
+    def test_each_part_has_its_own_limit_and_no_file_loads_without_one(self):
+        r = budget.load_routes()["routes"]["learn"]
+        parts = r["parts"]
+        self.assertEqual(sorted(parts), ["classes", "kit", "map"])
+        listed = [f for p in parts.values() for f in p["files"]]
+        self.assertEqual(sorted(listed), sorted(r["deferred"]), "every file the page adds after it is ready is in one part, once")
+        self.assertEqual(r["deferred_kb"], sum(p["kb"] for p in parts.values()))
+        html = (SITE / "learn.html").read_text(encoding="utf-8")
+        page = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
+        for f in listed:
+            self.assertTrue((SITE / f).exists(), f)
+            self.assertNotIn(f, html, f"{f} is not in the page's first load")
+            if f.startswith("js/"):
+                self.assertRegex(page, re.escape(f"'{f}?v=") + r"\d+'", f"the page adds {f} itself, with a version")
+        self.assertEqual(sorted(f for f in listed if f.startswith("i18n/")), ["i18n/es.learn.classes.js", "i18n/es.learn.kit.js"], "the Spanish of the kit and of each lesson")
+        self.assertEqual(r["budget"]["script_kb"], 66, "what the page loads first keeps its limit")
+
+    def test_a_part_over_its_limit_fails_the_budget(self):
+        R = budget.load_routes()
+        r = json.loads(json.dumps(R["routes"]["learn"]))
+        self.assertEqual(budget.measure("learn", r, R["external"])["over"], [])
+        r["parts"]["kit"]["kb"] = 0.1
+        over = budget.measure("learn", r, R["external"])["over"]
+        self.assertTrue(any(o.startswith("part 'kit'") for o in over), over)
+        r = json.loads(json.dumps(R["routes"]["learn"]))
+        r["parts"]["map"]["files"].pop()
+        self.assertTrue(any("do not list the same files" in o for o in budget.measure("learn", r, R["external"])["over"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

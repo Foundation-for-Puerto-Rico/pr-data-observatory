@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import dams as M  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "site" / "data"
-FIELDS = {"name", "nid", "municipio", "river", "year", "h", "s", "purpose", "purposes", "owner", "c", "cd", "insp", "eap", "hz"}
+FIELDS = {"name", "nid", "municipio", "geoid", "river", "year", "h", "s", "purpose", "purposes", "owner", "c", "cd", "insp", "eap", "hz"}
 OWNER_TYPES = {"Federal", "State", "Local Government", "Public Utility", "Private", "Not Listed", ""}
 
 
@@ -27,6 +27,14 @@ class PublishedFile(unittest.TestCase):
         for p in self.props:
             self.assertEqual(set(p), FIELDS, p["nid"])
             self.assertIn(p["owner"], OWNER_TYPES, f"{p['nid']}: the owner is a type, never a name")
+
+    def test_each_municipio_has_its_census_code_and_the_file_its_date(self):
+        """Data standards (decision 135): the Census code beside the name, and the date of the data in as_of."""
+        mfc = json.loads((M.OUT / "municipios.geojson").read_text(encoding="utf-8"))
+        code = {f["properties"]["municipality"]: f["properties"]["GEOID"] for f in mfc["features"]}
+        for p in self.props:
+            self.assertEqual(p["geoid"], code[p["municipio"]], p["nid"])
+        self.assertEqual(self.doc["as_of"], self.doc["vintage"])
 
     def test_the_notes_are_the_counts_of_the_features(self):
         n, ps = self.doc["notes"], self.props
