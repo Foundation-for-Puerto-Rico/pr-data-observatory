@@ -8171,26 +8171,30 @@
      "@type": "dcat:Dataset",
      "identifier": "tract_layers",
      "title": {
-      "en": "Persons per household and people living alone by census tract (Census ACS), map layer",
-      "es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa"
+      "en": "Households, homes, income and schooling by census tract (Census ACS), map layers",
+      "es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa"
      },
      "description": {
-      "en": "Persons per household and people living alone by census tract (Census ACS), map layer. 939 records and 9 fields.",
-      "es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa. 939 registros y 9 campos."
+      "en": "Households, homes, income and schooling by census tract (Census ACS), map layers. 939 records and 29 fields.",
+      "es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa. 939 registros y 29 campos."
      },
      "keyword": {
       "en": [
        "Housing",
-       "Population and households"
+       "Population and households",
+       "Economy",
+       "Education"
       ],
       "es": [
        "Vivienda",
-       "Población y hogares"
+       "Población y hogares",
+       "Economía",
+       "Educación"
       ]
      },
      "issued": "2026-12-14",
      "modified": "2026-12-14",
-     "version": "1",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8205,7 +8209,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/tract_layers.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 1211904,
+       "byteSize": 1366916,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
