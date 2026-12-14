@@ -7915,6 +7915,47 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tourism_change",
+     "@type": "dcat:Dataset",
+     "identifier": "tourism_change",
+     "title": {
+      "en": "Tourism supply over time: tourism places by municipio and type in each Overture release",
+      "es": "Oferta turística en el tiempo: lugares turísticos por municipio y tipo en cada versión de Overture"
+     },
+     "description": {
+      "en": "Tourism supply over time: tourism places by municipio and type in each Overture release. 234 records and 3 fields.",
+      "es": "Oferta turística en el tiempo: lugares turísticos por municipio y tipo en cada versión de Overture. 234 registros y 3 campos."
+     },
+     "keyword": {
+      "en": [
+       "Visitor economy"
+      ],
+      "es": [
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-overture",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tourism_change.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 16930,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tourism_places",
      "@type": "dcat:Dataset",
      "identifier": "tourism_places",

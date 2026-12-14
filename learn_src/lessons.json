@@ -134,7 +134,8 @@
     "equal-intervals",
     "natural-breaks",
     "choropleth-map"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "rates",
@@ -511,6 +512,14 @@
    10,
    15,
    20
-  ]
+  ],
+  "classes": {
+   "_about": "Lesson A4, the part the visitor does: the numbers of classes the figure offers (the map itself uses five), the two goals of the challenge (fewer than \"few\" and more than \"many\" municipios in the darkest class; learn_src/figures.js stops the build if a goal cannot be reached, or is reached before the visitor does anything), and how close an estimate must be to count as right (a share of the answer).",
+   "k_min": 3,
+   "k_max": 7,
+   "few": 5,
+   "many": 20,
+   "close": 0.1
+  }
  }
 }

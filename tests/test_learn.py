@@ -27,6 +27,13 @@ def written():
     return json.loads(js[js.index("{"):js.rindex("}") + 1])
 
 
+def done(lesson):
+    """What a lesson the visitor does loads when it is opened: its values and right answers (site/js/learn_do_<lesson>_data.js)."""
+    js = learn.do_js(lesson).read_text(encoding="utf-8")
+    start = f"window.LEARN_DO.{lesson} = "
+    return json.loads(js[js.index(start) + len(start):js.rindex(";")])
+
+
 class Registry(unittest.TestCase):
     def test_sound_and_written(self):
         self.assertEqual(probs(REG), [])
@@ -209,18 +216,75 @@ class StepThreeFigures(unittest.TestCase):
         self.assertEqual(r["barrios"], self.F["shapes"]["barrios"])
 
     def test_classes_are_the_maps_own(self):
-        c = self.F["classes"]
-        self.assertEqual(c["n"], 78)
-        for m, o in c["methods"].items():
-            self.assertEqual(sum(o["counts"]), c["n"], f"{m}: every municipio is in one class")
-            self.assertEqual(len(o["edges"]), 6)
-            self.assertEqual(o["edges"], sorted(o["edges"]))
-            self.assertEqual([o["cls"].count(k) for k in range(5)], o["counts"])
-        self.assertEqual(c["methods"]["quantile"]["edges"][0], min(v for v in c["values"] if v is not None))
-        self.assertEqual(c["moved"], sum(1 for a, b in zip(c["methods"]["quantile"]["cls"], c["methods"]["equal"]["cls"]) if a != b))
+        """Lesson A4, the part the visitor does (decision 137): its values and every right answer, computed from the published files."""
+        c = done("classes")
+        series = learn.load_json(SITE / "data" / "housing_series.json")
+        pov = next(v for v in series["vars"] if v["key"] == "poverty_pct")["years"][str(series["latest"]["acs"])]
+        self.assertEqual((c["n"], c["year"]), (78, series["latest"]["acs"]))
+        self.assertEqual(c["values"], pov[:78], "the newest poverty rate of the municipios, as the map shades it")
+        self.assertEqual(c["names"], series["geo"]["names"][:78])
+        palettes = (SITE / "js" / "core" / "palettes.js").read_text(encoding="utf-8")
+        self.assertEqual(c["ramp"], re.findall(r"#[0-9A-F]{6}", re.search(r"blue: \[([^\]]*)\]", palettes).group(1)), "the colors of the layer the lesson's links open")
+        # equal intervals, worked out here on its own: five equal steps of the range of values
+        lo, hi = min(c["values"]), max(c["values"])
+        top = lo + (hi - lo) * 4 / 5
+        g, b = c["guess"], c["back"]
+        self.assertEqual(g["equal"], sum(1 for v in c["values"] if v > top))
+        self.assertEqual(b["answer"], round(top, 1))
+        self.assertEqual(b["answer"], b["by"]["equal"], "the lesson's links open the map in equal intervals: its legend shows this limit")
+        self.assertEqual(b["options"], sorted(set(b["by"].values())))
+        self.assertEqual(len(b["options"]), 3, "three different limits to choose from")
+        # quantiles of five classes: about a fifth of the municipios in each
+        self.assertEqual(g["options"], sorted(set(g["options"])))
+        self.assertIn(g["answer"], g["options"])
+        self.assertIn(g["equal"], g["options"])
+        self.assertTrue(g["per"][0] <= g["answer"] <= g["per"][1] and c["n"] // 5 - 1 <= g["per"][0] and g["per"][1] <= c["n"] // 5 + 2)
+        self.assertLess(c["goals"]["few"], g["answer"], "the figure does not start with a goal of the challenge reached")
+        self.assertGreater(c["goals"]["many"], g["answer"])
+        spec = REG["figures"]["classes"]
+        self.assertEqual((c["k_min"], c["k_max"], c["goals"]["few"], c["goals"]["many"]), (spec["k_min"], spec["k_max"], spec["few"], spec["many"]))
+        # the practice questions
+        f, s = c["practice"]["fifth"], c["practice"]["skew"]
+        self.assertEqual(f["n"], len(learn.load_json(SITE / "data" / "barrios.geojson")["features"]))
+        self.assertEqual(f["answer"], round(f["n"] / 5 / 10) * 10)
+        muni = learn.load_json(SITE / "data" / "municipalities.json")
+        ranked = sorted(c["names"], key=lambda n: -muni[n]["assets"])
+        self.assertEqual((s["name"], s["max"], s["next_name"], s["next"]), (ranked[0], muni[ranked[0]]["assets"], ranked[1], muni[ranked[1]]["assets"]))
+        self.assertEqual(s["by"][s["answer"]], max(s["by"].values()))
+        self.assertEqual(len(set(s["by"].values())), 3)
+        small = min(m["assets"] for n, m in muni.items() if n in c["names"])
+        self.assertEqual(s["by"]["equal"], sum(1 for n in c["names"] if muni[n]["assets"] <= small + (s["max"] - small) / 5), "the first of five equal steps, worked out here on its own")
         html = (SITE / "learn.html").read_text(encoding="utf-8")
         for m in "qej":   # the links cut the classes from the newest year alone, as the figure does ("Same classes in every year" off)
             self.assertIn(f'index.html#e=poverty_pct.f.value.blue.{m}.1.0"', html)
+
+    def test_the_small_map_has_every_municipio(self):
+        js = learn.MAP_JS.read_text(encoding="utf-8")
+        m = json.loads(js[js.index("{"):js.rindex("}") + 1])
+        self.assertEqual(m["names"], done("classes")["names"])
+        self.assertEqual(len(m["d"]), 78)
+        self.assertTrue(all(d.startswith("M") and d.endswith("Z") for d in m["d"]), "an outline for each municipio")
+        self.assertEqual(m["w"], 200)
+
+    def test_no_answer_is_typed_by_hand(self):
+        """Decision 137: a right answer is computed by learn.py. A lesson's script marks the right option by comparing with its data, and its sentences carry no number."""
+        lessons = [l["id"] for l in REG["lessons"] if l.get("do")]
+        self.assertEqual(lessons, ["classes"])
+        for l in lessons:
+            js = (SITE / "js" / f"learn_do_{l}.js").read_text(encoding="utf-8")
+            rights = re.findall(r"\bright: ([^,}]+)", js)
+            self.assertGreaterEqual(len(rights), 3)
+            for r in rights:
+                self.assertRegex(r, r"=== \w+\.answer$", "the right option is the one the data file names")
+            for a in re.findall(r"\banswer: ([^,}]+)", js):
+                self.assertRegex(a, r"^\w+\.answer$", "a typed number or an ordered list is checked against the data file")
+            es = learn.load_json(ROOT / "i18n_src" / "es" / f"learn_do_{l}.json")
+            for k, v in es.items():
+                if k != "_about":
+                    self.assertNotRegex(k, r"\d", f"a number typed into a sentence: {k[:60]}")
+                    self.assertNotRegex(v, r"\d", f"a number typed into a Spanish sentence: {v[:60]}")
+                    self.assertNotRegex(v, r"\b(tú|tu|tus|te|ti)\b", "formal usted")
+            self.assertTrue(learn.do_js(l).exists())
 
     def test_sure_counts_the_maps_flags(self):
         s = self.F["sure"]
@@ -362,8 +426,20 @@ class Page(unittest.TestCase):
             m = re.search(rf'<section class="block lesson" id="lesson-{l["id"]}".*?</section>', PAGE, re.S)
             self.assertTrue(m, l["id"])
             sec = m.group(0)
-            self.assertIn("<h3>In the observatory</h3>", sec)
             self.assertIn("<h3>Try it on the map</h3>", sec)
+            if l.get("do"):   # a lesson the visitor does (decision 137): guess, change the figure, the idea, a challenge, the map, practice
+                cap = l["id"].capitalize()
+                self.assertIn(f'data-do="{l["id"]}"', sec)
+                for h in ("Guess first", "The idea", "Challenge"):
+                    self.assertIn(f"<h3>{h}</h3>", sec)
+                for part in ("Guess", "Fig", "Goal", "Back"):
+                    self.assertRegex(sec, rf'<div class="[^"]*ln-do" id="ln{cap}{part}" data-t="skip"></div>', "drawn by the lesson's script: no figure or answer is typed into the page")
+                self.assertGreaterEqual(sec.count('<div class="ln-part" hidden>'), 4, "the parts the script draws stay out of sight until it has drawn them")
+                self.assertRegex(sec, rf'<div class="ln-do" id="ln{cap}Check">\s*<details class="ln-check">', "the two questions are on the page until the lesson's own replace them, and print with their answers")
+                self.assertIn("<b>Watch out.</b>", sec)
+                self.assertIn("<b>Go further.</b>", sec)
+                continue
+            self.assertIn("<h3>In the observatory</h3>", sec)
             self.assertIn('href="index.html#', sec, "a lesson opens the live map")
             self.assertIn("<b>Watch out.</b>", sec)
             self.assertGreaterEqual(sec.count('<details class="ln-check">'), 2, "two questions, answered on the page")
@@ -380,6 +456,10 @@ class Page(unittest.TestCase):
         self.assertEqual(re.findall(r"fetchJson\(([^)]*)\)", js), ["'data/rain_gauges.geojson'"], "the page reads one published file and sends nothing")
         for word in (" fetch(", "sendBeacon", "XMLHttpRequest", "method:", "cookie"):
             self.assertNotIn(word, js)
+        for f in ["learn_kit.js"] + [f"learn_do_{l['id']}.js" for l in REG["lessons"] if l.get("do")]:   # the lessons the visitor does (decision 137, step 1): nothing stored, nothing read, nothing sent
+            js = (SITE / "js" / f).read_text(encoding="utf-8")
+            for word in ("localStorage", "sessionStorage", "indexedDB", "fetch(", "fetchJson", "sendBeacon", "XMLHttpRequest", "cookie", "WebSocket"):
+                self.assertNotIn(word, js, f)
 
     def test_every_page_has_the_learn_link_and_its_icon(self):
         pages = sorted(SITE.glob("*.html"))
