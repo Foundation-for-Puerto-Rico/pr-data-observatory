@@ -4524,6 +4524,182 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_barrio",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_barrio",
+     "title": {
+      "en": "Land cover by barrio, every year since 2017, 901 barrios (Impact Observatory 10 m)",
+      "es": "Cobertura del suelo por barrio, cada año desde 2017, 901 barrios (Impact Observatory 10 m)"
+     },
+     "description": {
+      "en": "Land cover by barrio, every year since 2017, 901 barrios (Impact Observatory 10 m). 7,208 records and 7 fields.",
+      "es": "Cobertura del suelo por barrio, cada año desde 2017, 901 barrios (Impact Observatory 10 m). 7,208 registros y 7 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2017",
+      "endDate": "2024"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_barrio.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 229809,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_series",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_series",
+     "title": {
+      "en": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m)",
+      "es": "Cobertura del suelo por municipio, cada año desde 2017: árboles, pastos y matorrales, cultivos, área construida, suelo desnudo, vegetación inundada y agua (Impact Observatory 10 m)"
+     },
+     "description": {
+      "en": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m). 632 records and 7 fields.",
+      "es": "Cobertura del suelo por municipio, cada año desde 2017: árboles, pastos y matorrales, cultivos, área construida, suelo desnudo, vegetación inundada y agua (Impact Observatory 10 m). 632 registros y 7 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2017",
+      "endDate": "2024"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 33742,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_surface",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_surface",
+     "title": {
+      "en": "Land cover image: its corners, size, year and classes",
+      "es": "Imagen de la cobertura del suelo: sus esquinas, su tamaño, su año y sus clases"
+     },
+     "description": {
+      "en": "Land cover image: its corners, size, year and classes. 1 records and 11 fields.",
+      "es": "Imagen de la cobertura del suelo: sus esquinas, su tamaño, su año y sus clases. 1 registros y 11 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_surface.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 1355,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_surface_png",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_surface_png",
+     "title": {
+      "en": "Land cover image: the most common class of each 60 m cell in the latest year, as one Web Mercator picture (Impact Observatory 10 m)",
+      "es": "Imagen de la cobertura del suelo: la clase más común de cada celda de 60 m en el año más reciente, en una sola imagen Web Mercator (Impact Observatory 10 m)"
+     },
+     "description": {
+      "en": "Land cover image: the most common class of each 60 m cell in the latest year, as one Web Mercator picture (Impact Observatory 10 m). 2,476,925 records and 1 fields.",
+      "es": "Imagen de la cobertura del suelo: la clase más común de cada celda de 60 m en el año más reciente, en una sola imagen Web Mercator (Impact Observatory 10 m). 2,476,925 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_surface.png",
+       "mediaType": "http://www.iana.org/assignments/media-types/image/png",
+       "byteSize": 234928,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landslide_barrio",
      "@type": "dcat:Dataset",
      "identifier": "landslide_barrio",
@@ -10967,6 +11143,28 @@
      "en": "IMF copyright and usage terms: reuse with attribution; commercial reuse needs the IMF's permission"
     },
     "page": "https://www.imf.org/en/About/copyright-and-terms"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-io_lulc",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Impact Observatory, Microsoft and Esri — 10m Annual Land Use Land Cover (9-class), version 2"
+   },
+   "publisherName": "Impact Observatory, with Microsoft and Esri",
+   "page": "https://registry.opendata.aws/io-lulc/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "CC BY 4.0; credit Impact Observatory, Microsoft and Esri"
+    },
+    "page": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "Impact Observatory's deep-learning model, trained on hand-labeled Sentinel-2 scenes, run on every year of ESA's Sentinel-2 images by Impact Observatory with Microsoft (Planetary Computer) and Esri. The observatory reads the published yearly maps and counts their pixels; it does not change a class."
+    }
    }
   },
   {
