@@ -293,10 +293,6 @@ const Catalog = (() => {
   }
 
   // ── Places that list domains: generated from the registry ──────────────────
-  function subtitle() {   // the top bar's line under the name
-    const el = $('#brandSub'); if (!el || !S.catalog) return;
-    const names = tops().map(d => I18N.name(d)); if (names.length) el.textContent = names.join(' · ');
-  }
   function aboutList() {
     const el = $('#aboutDomains'); if (!el) return;
     if (!S.catalog) { el.innerHTML = `<li>${esc(T('The list of fields could not be loaded.'))}</li>`; return; }
@@ -307,7 +303,7 @@ const Catalog = (() => {
     if (st.ready) return; st.ready = true;
     renderOverview();
     aboutList();
-    if (S.catalog) { fillDomains(); syncControls(); subtitle(); }
+    if (S.catalog) { fillDomains(); syncControls(); }   // the top bar's line under the name is a fixed question (index.html #brandSub), not the list of fields
     wire();
     if (START && S.catalog && byId()[START]) openDomain(START);
   }
