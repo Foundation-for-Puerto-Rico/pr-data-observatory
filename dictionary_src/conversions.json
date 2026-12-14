@@ -1,0 +1,235 @@
+{
+ "_about": "Every conversion of figures from one set of areas to another (data standards plan, rule 2, step 5). from and to: levels of dictionary_src/levels.json or areas listed here. how: nesting (one area inside the other, by code), weights, point_in_area, largest_share, table, source (the publisher assigns it). table: where the links are published, when they are. tests: the tests that hold it; tests/test_conversions.py checks this list, and checks that the published weights add up to 1 and that every area has a link.",
+ "areas": {
+  "district": "the 40 representative and 8 senatorial districts of the 2022 plan (geo/districts.json)",
+  "hexagon": "the observatory's grid of 1 km² hexagons (hex_grid.geojson)",
+  "h3": "the FCC's H3 cells, resolution 8",
+  "zcta": "ZIP Code Tabulation Areas of the 2020 Census",
+  "zip": "ZIP codes of the US Postal Service"
+ },
+ "conversions": [
+  {
+   "id": "block_barrio",
+   "from": "block",
+   "to": "barrio",
+   "how": "point_in_area",
+   "method": "Each 2020 block goes to the barrio that holds its internal point (the nearest barrio when the point falls just outside every outline).",
+   "used_by": [
+    "geo/crosswalk.json",
+    "exposure_barrio.json",
+    "broadband_barrio.json",
+    "climb_barrio.json",
+    "cutoff_barrio.json",
+    "essentials_barrio.json",
+    "heat_barrio.json",
+    "legislative_districts.geojson"
+   ],
+   "tests": [
+    "tests/test_geo.py::test_each_block_goes_to_the_barrio_that_holds_its_internal_point",
+    "tests/test_geo.py::test_the_blocks_must_add_up_to_the_census_totals"
+   ]
+  },
+  {
+   "id": "block_census_areas",
+   "from": "block",
+   "to": [
+    "municipio",
+    "tract",
+    "block-group"
+   ],
+   "how": "nesting",
+   "method": "By the code: a block's code begins with the codes of its block group, tract and municipio.",
+   "used_by": [
+    "geo/crosswalk.json",
+    "exposure_barrio.json",
+    "exposure_tract.json"
+   ],
+   "tests": [
+    "tests/test_geo.py::test_children_must_add_up_to_the_parent",
+    "tests/test_exposure.py::test_the_unit_of_each_block_at_each_level"
+   ]
+  },
+  {
+   "id": "barrio_tract",
+   "from": "tract",
+   "to": "barrio",
+   "how": "weights",
+   "method": "Barrios and census tracts do not nest. The blocks that lie in both give each pair its residents and housing units; a tract's count goes to its barrios by their share of the tract's 2020 housing units, and the result is labeled an estimate.",
+   "table": {
+    "file": "geo/crosswalk.json",
+    "path": "weights.barrio_tract",
+    "fields": [
+     "barrio",
+     "tract",
+     "pop",
+     "hu",
+     "blocks"
+    ],
+    "weight": "hu"
+   },
+   "used_by": [
+    "conditions_barrio.json",
+    "opportunity_zones.json"
+   ],
+   "tests": [
+    "tests/test_geo.py::test_weights_must_add_up_to_each_barrio_and_tract",
+    "tests/test_geo.py::test_the_published_files_pass_their_own_checks",
+    "tests/test_conditions.py::test_tract_counts_are_spread_over_barrios_by_housing_units_and_municipios_are_exact",
+    "tests/test_conditions.py::test_barrio_estimates_of_severe_housing_problems_add_up_to_the_tracts",
+    "tests/test_conversions.py::test_tract_and_barrio_weights_add_up_to_one"
+   ],
+   "note": "The note in the crosswalk gives a barrio's share across its tracts (hu over the barrio's sum); spreading a tract's count uses the other share, hu over the tract's sum. Both add up to 1, and both are tested. The five barrios with no residents and no housing units have no row."
+  },
+  {
+   "id": "block_district",
+   "from": "block",
+   "to": "district",
+   "how": "point_in_area",
+   "method": "Each 2020 block goes to the representative and senatorial district that holds its internal point.",
+   "used_by": [
+    "legislative_districts.geojson"
+   ],
+   "tests": [
+    "tests/test_legislative_districts.py::test_inside_and_just_off_the_edge",
+    "tests/test_legislative_districts.py::test_residents_add_up"
+   ]
+  },
+  {
+   "id": "municipio_district",
+   "from": "municipio",
+   "to": "district",
+   "how": "weights",
+   "method": "A municipio split between districts goes to each by its share of 2020 residents; a whole municipio goes with weight 1.",
+   "table": {
+    "file": "geo/districts.json",
+    "path": "districts[].ids, districts[].w",
+    "weight": "w"
+   },
+   "used_by": [
+    "spending_district.json"
+   ],
+   "tests": [
+    "tests/test_district_view.py::test_every_dollar_once",
+    "tests/test_district_view.py::test_whole_municipios_are_exact",
+    "tests/test_conversions.py::test_district_weights_add_up_to_one_in_each_chamber"
+   ]
+  },
+  {
+   "id": "municipio_region",
+   "from": "municipio",
+   "to": "region",
+   "how": "nesting",
+   "method": "Regions are groups of whole municipios: each of the 78 is in one tourism region; a planning region lists its municipios.",
+   "table": {
+    "file": "geo/regions.json",
+    "path": "regions[].ids"
+   },
+   "used_by": [
+    "women_labor.json"
+   ],
+   "tests": [
+    "tests/test_conversions.py::test_every_municipio_is_in_one_tourism_region"
+   ]
+  },
+  {
+   "id": "block_hexagon",
+   "from": "block",
+   "to": "hexagon",
+   "how": "point_in_area",
+   "method": "Each 2020 block goes to the 1 km² hexagon that holds its internal point; a raster gives the median of its pixels in each hexagon.",
+   "used_by": [
+    "hex_grid.geojson",
+    "birds_hex.geojson"
+   ],
+   "tests": [
+    "tests/test_hexgrid.py::test_the_same_cells_as_hexbin_js",
+    "tests/test_hexgrid.py::test_the_cells_add_up_to_the_island"
+   ]
+  },
+  {
+   "id": "location_h3",
+   "from": "point",
+   "to": "h3",
+   "how": "source",
+   "method": "The FCC gives each location's H3 cell; the observatory adds them up.",
+   "used_by": [
+    "broadband_hex.geojson"
+   ],
+   "tests": [
+    "tests/test_broadband.py::test_no_hexagon_under_the_floor_and_the_counts_add_up"
+   ]
+  },
+  {
+   "id": "point_barrio",
+   "from": "point",
+   "to": "barrio",
+   "how": "point_in_area",
+   "method": "A point or a pixel goes to the barrio that holds it, or the nearest one within a set distance (0.1 to 2 km by layer).",
+   "used_by": [
+    "buildings_barrio.json",
+    "landslide_barrio.json",
+    "slope_barrio.json",
+    "vegetation_barrio.json",
+    "night_heat_barrio.json",
+    "nightlights_barrio.json",
+    "infrastructure_barrio.json"
+   ],
+   "tests": [
+    "tests/test_conditions.py::test_sites_are_counted_in_the_barrio_that_holds_them_and_add_up",
+    "tests/test_buildings.py::test_counts_add_up"
+   ]
+  },
+  {
+   "id": "point_municipio",
+   "from": "point",
+   "to": "municipio",
+   "how": "point_in_area",
+   "method": "A point goes to the municipio that holds it, or the nearest one when it falls just offshore.",
+   "used_by": [
+    "transport.json"
+   ],
+   "tests": [
+    "tests/test_muni_locate.py"
+   ]
+  },
+  {
+   "id": "zcta_municipio",
+   "from": "zcta",
+   "to": "municipio",
+   "how": "largest_share",
+   "method": "A ZIP Code Tabulation Area goes to the municipio that holds most of its land, from the Census Bureau's 2020 relationship file (tab20_zcta520_county20).",
+   "used_by": [
+    "nonprofit_series.json"
+   ],
+   "tests": [
+    "tests/test_facilities.py::test_placing_an_organization"
+   ]
+  },
+  {
+   "id": "zip_municipio",
+   "from": "zip",
+   "to": "municipio",
+   "how": "table",
+   "method": "A short table of ZIP codes made by hand for the CMS files that name a barrio instead of a municipio.",
+   "used_by": [
+    "care_series.json"
+   ],
+   "tests": [
+    "tests/test_care_medicare.py::test_a_barrio_name_is_placed_by_its_zip_code"
+   ]
+  },
+  {
+   "id": "municipio_job_sites",
+   "from": "municipio",
+   "to": "point",
+   "how": "weights",
+   "method": "A municipio's jobs are spread over its business places, in equal parts or by the weights the source gives.",
+   "used_by": [
+    "jobs_reach_series.json"
+   ],
+   "tests": [
+    "tests/test_jobs_reach.py::test_each_municipio_keeps_its_jobs"
+   ]
+  }
+ ]
+}
