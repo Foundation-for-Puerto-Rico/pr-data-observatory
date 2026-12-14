@@ -162,7 +162,7 @@ class DatasetTests(unittest.TestCase):
     def test_licensed_not_open_needs_a_licence_review(self):
         r = dict(self.rec, sources=["study"], licence_class="licensed-not-open")
         self.assertIn("needs a 'license' review", messages(self.check(r, self.geo_rec)[0]))
-        r["review"] = [{"type": "licence", "status": "open", "note": "permission needed", "fields": ["x"]}]
+        r["review"] = [{"type": "licence", "status": "open", "opened": "2026-12-01", "owner": "legal-reviewer", "due": "2027-03-01", "note": "permission needed", "fields": ["x"]}]
         ps, reviews = self.check(r, self.geo_rec)
         self.assertEqual(errors(ps), [])
         self.assertEqual(len(reviews), 1)
@@ -205,7 +205,7 @@ class DatasetTests(unittest.TestCase):
         place = {"id": "places", "file": "places.json", "title": {"en": "P", "es": "P"}, "domains": ["housing"], "geography": {"level": "point", "key": "field:municipality", "joins_to": "municipio", "boundary_year": 2020},
                  "time": {"type": "snapshot"}, "sources": ["osm"], "licence_class": "open-with-conditions", "cadence": "snapshot", "tier": "small", "published": "2026-10", "review": []}
         self.assertIn("column 'phone'", messages(self.check(self.rec, self.geo_rec, place)[0]))
-        place["review"] = [{"type": "pii", "status": "open", "fields": ["phone"], "note": "to be removed"}]
+        place["review"] = [{"type": "pii", "status": "open", "opened": "2026-12-01", "owner": "data-steward", "due": "2027-03-01", "fields": ["phone"], "note": "to be removed"}]
         ps, reviews = self.check(self.rec, self.geo_rec, place)
         self.assertEqual(errors(ps), [], ps)
         self.assertEqual(len(reviews), 1)

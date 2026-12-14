@@ -14,7 +14,7 @@ The rules these files follow are stated once, in `docs/governance.md` (the polic
 | `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
 | `site/data/registry.json` | What the page reads (one request, about 11 KB compressed): the file rows with their counts, dates, documenting items and review; `totals`, `history`, `domain_names`, `withheld`. The data dictionary and the chat read it too. |
 | `site/js/datamgmt.js`, `site/css/datamgmt.css` | The page. Its pure functions (`DM`: sorting, totals, CSV, axis ticks) are tested in Node (`tests/datamgmt.test.js`). |
-| `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary` for an open one and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
+| `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary`, the `opened` day, the `owner` role and the `due` day for an open one, and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
 
 ## 1. Definitions
 
@@ -137,7 +137,7 @@ From the file's record in `dictionary_src/datasets.json` (`registry.review_of`):
 
 | Status | Shown | When |
 |---|---|---|
-| `open` | Pendiente: *reason* / Open: *reason* (one line per open review) | a review is open; *reason* is the review's `summary` (`en`, `es`) |
+| `open` | Pendiente: *reason* / Open: *reason* (open for *n* days; owner: *role*; due *date*), one line per open review | a review is open; *reason* is the review's `summary` (`en`, `es`); the days count from its `opened` day, *role* is its `owner` and *date* its `due` day, which reads "was due" once it has passed (`docs/governance.md`, rule 4.10) |
 | `cleared` | Aprobada AAAA-MM-DD / Cleared YYYY-MM-DD | every review was cleared; the latest `date` |
 | `unstated` | Licencia sin declarar: *sources* / License not stated: *sources* | no review, and at least one source states no license: a file takes the most restrictive license class of its sources (`contract.py` enforces it), so the cell names the sources that set it (`review.licence_from`, from their `short` names in `sources.json`) |
 | `none` | No requiere / Not required | nothing to review |
@@ -510,7 +510,7 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
 | 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
 | 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
-| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 89 of 170 on 2026-12-14) |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 90 of 173 on 2026-12-14; 90 of 174 with the dams) |
 
 Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
 settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
