@@ -103,7 +103,7 @@ class Lists(unittest.TestCase):
         self.assertEqual(sorted(dcat.FREQUENCY.values()), ["annual", "daily", "irregular", "monthly", "weekly"])
         for term in ("dcterms:identifier", "dcterms:title", "dcat:keyword", "dcterms:issued", "dcterms:modified", "dcat:version", "dcterms:accrualPeriodicity",
                      "dcterms:temporal", "dcat:distribution", "dcat:downloadURL", "dcat:mediaType", "dcat:byteSize", "prov:wasDerivedFrom", "dcterms:rights",
-                     "dcat:contactPoint"):
+                     "dcat:contactPoint", "dcterms:provenance"):
             self.assertIn(f"`{term}`", s)
             prefix, name = term.split(":")
             self.assertIn(dcat.CONTEXT[prefix] + name, {dcat.CONTEXT[p] + n for p, n in (v.split(":") for v in (
@@ -128,6 +128,88 @@ class TwelveStandards(unittest.TestCase):
         kinds = {r["n"]: "required" if r["checked"] else "counted" for r in self.rules}
         for kind, n in found:
             self.assertEqual(kind, kinds[int(n)], f"standard {n}")
+
+
+class SameSubject(unittest.TestCase):
+    """Section 11: the subjects that more than one source reports, and the note each of those sources carries."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = {k: v for k, v in json.loads(read("dictionary_src/sources.json")).items() if isinstance(v, dict) and v.get("id")}
+        text = GUIDE[GUIDE.index("**Subjects that more than one source reports.**"):GUIDE.index("\n## 12. The catalog")]
+        cls.rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in text.splitlines() if line.startswith("| ") and "---" not in line][1:]
+
+    def test_every_subject_names_two_sources_or_more_and_says_what_to_know(self):
+        self.assertGreaterEqual(len(self.rows), 20)
+        self.assertEqual(len({r[0] for r in self.rows}), len(self.rows), "a subject is listed once")
+        for subject, named, know in self.rows:
+            ids = re.findall(r"`(\w+)`", named)
+            self.assertGreaterEqual(len(ids), 2, subject)
+            self.assertEqual(len(set(ids)), len(ids), subject)
+            self.assertEqual(re.sub(r"`\w+`", "", named).replace(",", "").strip(), "", f"{subject}: the second column holds source ids only")
+            self.assertTrue(know.endswith("."), subject)
+
+    def test_every_source_named_is_a_data_source_with_a_lineage(self):
+        for subject, named, _ in self.rows:
+            for sid in re.findall(r"`(\w+)`", named):
+                self.assertIn(sid, self.sources, f"{subject}: {sid} is not in the register of sources")
+                self.assertEqual(self.sources[sid].get("kind"), "data", sid)
+                self.assertTrue(((self.sources[sid].get("lineage") or {}).get("en") or "").strip(), f"{subject}: {sid} has no lineage")
+
+    def test_a_lineage_is_a_few_plain_sentences(self):
+        noted = {k: v for k, v in self.sources.items() if v.get("lineage")}
+        self.assertGreaterEqual(len(noted), 80)
+        for sid, s in noted.items():
+            text = s["lineage"]["en"]
+            self.assertEqual(sorted(s["lineage"]), ["en"], f"{sid}: the lineage is written in English only (docs/i18n.md)")
+            self.assertEqual(text, text.strip(), sid)
+            self.assertTrue(text.endswith("."), sid)
+            self.assertLessEqual(len(text), 600, sid)
+            self.assertNotIn("  ", text, sid)
+            self.assertNotRegex(text, r"[\w.+-]+@[\w-]+\.[a-z]{2,}", sid)
+            self.assertNotRegex(text, r"https?://", f"{sid}: the address of a source is in its record, not in its lineage")
+
+    def test_the_three_cases_of_authority(self):
+        s = section("11. When two sources report the same thing")
+        self.assertEqual(contract.AUTHORITY, ["authoritative", "secondary"])
+        for value in contract.AUTHORITY:
+            self.assertIn(f"`{value}`:", s)
+        secondary = sorted(k for k, v in self.sources.items() if v.get("authority") == "secondary")
+        for sid in secondary:   # a copy names whose figures it copies
+            self.assertRegex(self.sources[sid]["lineage"]["en"], r"publisher of record|republishes|compilation|typed from|study", sid)
+        for sid, v in self.sources.items():   # a note whose first sentence says the file read is a copy marks the source secondary
+            first = re.split(r"(?<=\.) ", (v.get("lineage") or {}).get("en") or "")[0]
+            if re.search(r"\b(A copy|republishes|typed from)\b", first):
+                self.assertEqual(v.get("authority"), "secondary", sid)
+        none = sorted(k for k, v in self.sources.items() if v.get("lineage") and not v.get("authority"))
+        self.assertEqual(none, ["fomb_crim_plan", "osm", "overture", "overture_buildings", "wb_wdi"], "the guide names the sources that state no authority")
+        unstated = s[s.index("No authority is stated"):s.index("The lineage says which is which.")]
+        for word in ("OpenStreetMap", "Overture", "World Bank", "CRIM fiscal plan"):
+            self.assertIn(word, unstated)
+
+    def test_the_count_the_standards_table_gives_is_the_register_s(self):
+        """Standard 12 counts the source records that state one or the other (tests/data_standards.js); the Data management guide repeats it."""
+        n = sum(1 for v in self.sources.values() if v.get("authority") or v.get("lineage"))
+        rule = next(r for r in json.loads(read("site/data/data_standards.json"))["rules"] if r["id"] == "comparability")
+        self.assertEqual((rule["met"], rule["of"]), (n, len(self.sources)))
+        row = next(line for line in read("docs/data-management.md").splitlines() if line.startswith("| 12 | "))
+        self.assertIn(f"{n} of {len(self.sources)} ", row.split("|")[-2], "the table keeps the count of 2026-12-11 and adds the later ones with their date")
+
+    def test_the_page_s_first_file_does_not_carry_what_the_page_does_not_show(self):
+        import dictionary
+        self.assertEqual(dictionary.NOT_ON_THE_PAGE, ("authority", "lineage"))
+        full = json.loads(read("site/data/dictionary.json"))
+        whole = full["sources"]
+        for first in (json.loads(read("site/data/dictionary_list.json"))["sources"], dictionary.page_files(full)[dictionary.PAGE_LIST]["sources"]):
+            self.assertEqual(sorted(first), sorted(whole))
+            for sid, s in first.items():
+                self.assertNotIn("lineage", s, sid)
+                self.assertNotIn("authority", s, sid)
+        for sid, s in self.sources.items():
+            if sid in whole:
+                self.assertEqual(whole[sid].get("lineage"), s.get("lineage"), f"{sid}: the full dictionary file carries the lineage")
+                self.assertEqual(whole[sid].get("authority"), s.get("authority"), sid)
+        self.assertNotIn("lineage", read("site/js/dictionary.js"))
 
 
 class Paths(unittest.TestCase):

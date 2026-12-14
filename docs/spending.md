@@ -78,6 +78,8 @@ Two optional fields in `dictionary_src/sources.json`, checked by `contract.py` (
 - `authority`: `authoritative` (the publisher of record for its figures) or `secondary` (repeats another publisher, like the Observatorio Fiscal).
 - `lineage`: `{ "en": "..." }`, where the figures come from and which other source reports the same dollars. A secondary source must have one.
 
+Since 2026-12-13 the two fields are used beyond public money, for every subject that more than one source reports (`docs/data-standards.md`, section 11).
+
 Cadence and freshness stay in `refresh/sources.json` (`every_days`), as for every source. The `spending` refresh unit arrives with the first ingestor.
 
 ## Compliance
