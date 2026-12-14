@@ -220,3 +220,26 @@ test('places: an object keyed by names with the code inside each value is coded,
   const bare = Object.fromEntries(TOWNS.map((t, i) => [t, { pop: i }]));
   assert.deepStrictEqual(parts(DS.placeFaults(DS.inspect(bare, GEO))), ['the file (keys)']);
 });
+
+test('rule 8: one list of statuses matched to SDMX, and every reason for a blank tied to a status (decision 135, step 6)', () => {
+  const fs = require('node:fs'), p = require('node:path');
+  const vs = JSON.parse(fs.readFileSync(p.join(__dirname, '..', 'dictionary_src', 'value_status.json'), 'utf8'));
+  const SDMX = new Set(['A', 'B', 'D', 'E', 'F', 'G', 'I', 'K', 'W', 'O', 'M', 'P', 'S', 'L', 'H', 'Q', 'J', 'N', 'U', 'V', '_U', 'X', 'R']);   // CL_OBS_STATUS 2.3
+  const ids = new Set(vs.statuses.map(s => s.id));
+  assert.strictEqual(ids.size, vs.statuses.length, 'ids are unique');
+  for (const s of vs.statuses) {
+    assert.ok(s.sdmx === null || SDMX.has(s.sdmx), `${s.id}: ${s.sdmx} is an SDMX code`);
+    assert.ok(s.name.en && s.name.es && s.means.en && s.means.es, `${s.id}: named and explained in both languages`);
+  }
+  for (const [r, id] of Object.entries(vs.blank_reasons)) assert.ok(ids.has(id) && vs.statuses.find(s => s.id === id).blank, `${r} -> ${id}, a status for a blank`);
+  for (const id of Object.values(vs.series_marks)) assert.ok(ids.has(id) && !vs.statuses.find(s => s.id === id).blank, `${id} marks a value, not a blank`);
+  assert.ok(ids.has('missing'), 'a blank with no reason has a status');
+  const DS = require('./data_standards.js');
+  const list = [{ key: 'a', noValue: 'Withheld by USDA', years: { 2022: [1, null] } }, { key: 'b', years: { 2022: [null] } }, { key: 'c', tag: 'estimate', years: { 2022: [1] } }, { key: 'd', noValue: 'Something new', years: { 2022: [2] } }];
+  const c = DS.statusCount(list, vs), n = (id) => c.statuses.find(s => s.id === id).series;
+  assert.deepStrictEqual([c.of, c.said, n('withheld'), n('missing'), n('estimated')], [2, 1, 1, 1, 1]);
+  assert.deepStrictEqual(c.unknown, ['Something new'], 'a reason with no status is found');
+  const out = JSON.parse(fs.readFileSync(p.join(__dirname, '..', 'site', 'data', 'data_standards.json'), 'utf8'));
+  const b = out.rules.find(r => r.id === 'missing').blanks;
+  assert.ok(b && b.of >= b.said && b.statuses.length === vs.statuses.length, 'the page file carries the statuses');
+});
