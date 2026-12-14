@@ -152,7 +152,9 @@ class SpanishDictionary(unittest.TestCase):
             for f in d.ES_ENTRY_FIELDS:
                 self.assertEqual(e.get(f + "_es"), es["entries"].get(e["id"], {}).get(f), f"{e['id']}.{f}: rebuild with python dictionary.py")
         units = d.unit_labels_es(d.load_json(d.UNITS), self.full["entries"])   # what each entry counts and its kind of dollars, from the list of units
-        self.assertEqual(self.full["labels_es"], {**es["labels"], **units})
+        V = d.load_json(d.LEVELS_FILE)   # and the levels each entry names, from the list of levels
+        levels = {e["levels_label"]: d.level_label(e["levels"], V, "es") for e in self.full["entries"] if e.get("levels_label") and not e.get("hold_es")}
+        self.assertEqual(self.full["labels_es"], {**es["labels"], **units, **levels})
 
 
 if __name__ == "__main__":

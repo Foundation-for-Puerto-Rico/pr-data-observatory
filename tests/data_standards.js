@@ -28,6 +28,7 @@ const DATE_KEYS = /^(built|generated_at|generated|snapshot_built|updated|as_of|a
 const ISO_DATE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01])(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?)?)?$/;       // YYYY, YYYY-MM, YYYY-MM-DD, or a date and time (ISO 8601)
 const FIELD_NAME = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 const CENSUS_LEVELS = new Set(['municipio', 'barrio', 'tract', 'block-group', 'block']);
+const BOUNDARY_YEAR = 2020;   // the areas of the crosswalk (contract.py BOUNDARY_YEAR)
 const GEOID_LENGTHS = new Set([5, 10, 11, 12, 15]);                                                        // county, county subdivision, tract, block group, block
 const VALUE_TYPES = new Set(['count', 'rate', 'total$', 'level$', 'ratio', 'level']);
 const PROSE = new Set(['notes', 'note', 'about']);   // text for readers at any depth: a list of names there is for reading, not for joining
@@ -37,11 +38,10 @@ const RULES = [
   { id: 'places', unit: 'files', checked: true,
     name: { en: 'Places are joined by code', es: 'Los lugares se unen por código' },
     what: { en: 'A file that names municipios also carries their Census code (GEOID), as text.', es: 'Un archivo que nombra municipios lleva también su código del Censo (GEOID), como texto.' } },
-  { id: 'boundaries', unit: 'records', checked: false,
+  { id: 'boundaries', unit: 'records', checked: true,   // required since step 5 of the plan: contract.py stops a record without it
     name: { en: 'Boundaries have a year', es: 'Los límites tienen un año' },
-    what: { en: 'The record of a file with Census areas states the year of its boundaries.', es: 'El registro de un archivo con áreas del Censo indica el año de sus límites.' },
-    open: { en: 'No record states the boundary year. The files are built on the 2020 Census areas, and the data contract stops a file when more than 1% of its codes match no 2020 area.',
-      es: 'Ningún registro indica el año de los límites. Los archivos se construyen sobre las áreas del Censo de 2020, y el contrato de datos detiene un archivo cuando más del 1% de sus códigos no corresponde a un área de 2020.' } },
+    what: { en: 'The record of a file with Census areas states the year of its boundaries (2020, the areas of the geography crosswalk). Each conversion between areas is listed with its tests (dictionary_src/conversions.json).',
+      es: 'El registro de un archivo con áreas del Censo indica el año de sus límites (2020, las áreas de la tabla de correspondencia geográfica). Cada conversión entre áreas está en una lista, con sus pruebas (dictionary_src/conversions.json).' } },
   { id: 'period', unit: 'series', checked: true,   // required since step 3 of the plan: Core.time.faults (site/js/core/time.js) says what a series lacks
     name: { en: 'Each figure states its kind of period', es: 'Cada cifra indica su tipo de período' },
     what: { en: 'A series states its time type: a year, a survey window, a date in each year, an event or a snapshot. When its periods are named by a year it also states the kind of year: calendar, Puerto Rico fiscal (July to June), federal fiscal (October to September) or school. A snapshot states its date.',
@@ -166,6 +166,8 @@ function unitFaults(d, e) {
   if (!e.unit_id) return [{ part: 'unit', detail: `the unit "${e.unit || ''}" of ${e.id} points to nothing in the list of units` }];
   return ['count', 'per_100k', 'ratio'].includes(e.unit_id) && !e.counts ? [{ part: 'counts', detail: `${e.id} does not say what it counts` }] : [];
 }
+/** What the record of a file with Census areas lacks for the standard on boundaries: the year of its boundaries, which is that of the crosswalk. */
+const boundaryFaults = (g) => g.boundary_year === BOUNDARY_YEAR ? [] : [{ part: 'boundary_year', detail: g.boundary_year == null ? 'no boundary year' : `boundaries of ${g.boundary_year}, not of ${BOUNDARY_YEAR}` }];
 /** What a dollar series lacks for the standard on dollars, from its dictionary entry e: the kind of dollars. */
 const dollarFaults = (e) => e && e.dollars ? [] : [{ part: 'dollars', detail: `${e ? e.id : 'no dictionary entry'}: no kind of dollars` }];
 /** True when a file states the date of its data in `vintage` only: `as_of` is the one field for it (the old field may stay beside it). */
@@ -213,7 +215,10 @@ function measure(root = ROOT) {
     check('formats', rec.file, formatFaults(x));
     count('description', plain(doc) && 'built' in doc && ('sources' in doc || 'source' in doc));
   }
-  for (const rec of records) if (CENSUS_LEVELS.has((rec.geography || {}).level)) count('boundaries', !!rec.geography.boundary_year);
+  for (const rec of records) {
+    const g = rec.geography || {};
+    if (CENSUS_LEVELS.has(g.level) || CENSUS_LEVELS.has(g.joins_to)) check('boundaries', rec.file, boundaryFaults(g));
+  }
   const dict = readJson(path.join(dir, 'dictionary.json')), byId = new Map(dict.entries.map(e => [e.id, e])), alias = dict.id_alias || {};
   const entryOf = (d) => [d.dictId, 'economy.' + d.key].map(id => byId.get(alias[id] || id)).find(Boolean);
   for (const d of E.list()) {
@@ -305,5 +310,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, inspect, badDates, vintageOnly, unitFaults, dollarFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
