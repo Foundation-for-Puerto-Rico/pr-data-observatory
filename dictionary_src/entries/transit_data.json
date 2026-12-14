@@ -2662,7 +2662,7 @@
       "1st value: longitude": "Longitude of the block's internal point, in decimal degrees, rounded to 4 decimals (about 11 m). The internal point is a point the Census Bureau places inside the block, usually near its center.",
       "2nd value: latitude": "Latitude of the block's internal point, in decimal degrees, rounded to 4 decimals.",
       "3rd value: residents": "The 2020 Census population of the block (the Census field POP100, total people counted in the block). Blocks with 0 residents are left out.",
-      "4th value: meters": "Straight-line distance in whole meters from the internal point to the nearest scheduled stop, capped at 9,999. Stops of expired timetables count. It is a distance, not a count of housing units."
+      "4th value: meters": "Straight-line distance in whole meters from the internal point to the nearest scheduled stop; blank when it is 9,999 m or more. Stops of expired timetables count. It is a distance, not a count of housing units."
     },
     "where": {
       "files": [
@@ -2684,9 +2684,9 @@
     "domains": ["infrastructure.mobility"],
     "group": "Service coverage and planning",
     "kind": "variable",
-    "plain": "How many meters in a straight line from the block to the closest scheduled stop. Values above 9,999 are shown as 9,999.",
+    "plain": "How many meters in a straight line from the block to the closest scheduled stop. A blank means 9,999 m or more.",
     "definition": "The fourth value of each row in population_blocks.json, in whole meters (the decimals are cut off). It uses every scheduled stop in the Autoridad de Transporte Integrado (ATI) and municipal feeds, whatever the state of the feed. In the build of 2026-10-02, values run from 2 to 9999; 6,419 blocks are capped at 9999; and 925,788 residents (28.2%) are in blocks at 400 m or less.",
-    "unit": "meters (straight line, capped at 9,999)",
+    "unit": "meters (straight line; blank at 9,999 or more)",
     "value_type": "level",
     "geography": "36,570 census blocks (2020 Census)",
     "coverage": {

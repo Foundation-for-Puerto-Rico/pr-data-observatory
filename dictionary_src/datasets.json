@@ -117,7 +117,19 @@
    "tier": "small",
    "published": "2026-10",
    "note": "Three columns (ts_m, ts_calls, ts_we) with one value per place, in the order of places.json (the places the map does not draw come last, with their distances and departures coarsened to one value per class); `built` equals meta.generated_at so a page can check that the two files belong together. Computed by access.py in a full build and by the nightly transit refresh, which rewrites the file only when a value changes. Aggregates only: no name or contact detail.",
-   "review": []
+   "review": [],
+   "value_status": {
+    "ts_m": {
+     "blank": "capped",
+     "limit_m": 1000,
+     "note": "A withheld place more than 1,000 m from a stop with a current timetable (its coarse class; places_privacy.py)."
+    },
+    "tw_m": {
+     "blank": "capped",
+     "limit_m": 1000,
+     "note": "No stop with a current timetable within a 1,000 m walk along mapped roads (walk_bound_m)."
+    }
+   }
   },
   {
    "id": "municipalities",
@@ -1491,8 +1503,20 @@
    "cadence": "daily",
    "tier": "medium",
    "published": "2026-10",
-   "note": "36,570 populated blocks as [longitude, latitude, population, meters to the nearest scheduled stop (straight line, capped at 9,999; expired timetables count), and since 2026-10-16 the meters walked to it along mapped roads (network.coverage with walknet.py; 9,999 past 1,000 m; a block with no mapped road within 150 m repeats the straight line)], in the order of the build's block table (network.load_block_table; cache/network/census_blocks_ids.json), which holds the 15-digit id and the housing units of all 41,987 blocks. The ids are not published: they would add 141 KB compressed (45%) to a file the Transit tab loads. Block population is noise-injected by the Census Bureau. Medium tier since 2026-10-16: the walking column took the file from 1.0 to 1.1 MB (it loads only with the Residents far from service layer, the study areas and the route planner).",
-   "review": []
+   "note": "36,570 populated blocks as [longitude, latitude, population, meters to the nearest scheduled stop (straight line, blank at 9,999 or more; expired timetables count), and since 2026-10-16 the meters walked to it along mapped roads (network.coverage with walknet.py; blank past 1,000 m; a block with no mapped road within 150 m repeats the straight line)], in the order of the build's block table (network.load_block_table; cache/network/census_blocks_ids.json), which holds the 15-digit id and the housing units of all 41,987 blocks. The ids are not published: they would add 141 KB compressed (45%) to a file the Transit tab loads. Block population is noise-injected by the Census Bureau. Medium tier since 2026-10-16: the walking column took the file from 1.0 to 1.1 MB (it loads only with the Residents far from service layer, the study areas and the route planner).",
+   "review": [],
+   "value_status": {
+    "4th value": {
+     "blank": "capped",
+     "limit_m": 9999,
+     "note": "9,999 m or more in a straight line to the nearest scheduled stop."
+    },
+    "5th value": {
+     "blank": "capped",
+     "limit_m": 1000,
+     "note": "No scheduled stop within a 1,000 m walk along mapped roads, or 9,999 m or more."
+    }
+   }
   },
   {
    "id": "housing",

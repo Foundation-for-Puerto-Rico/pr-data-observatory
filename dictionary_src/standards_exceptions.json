@@ -59,26 +59,6 @@
    ]
   },
   {
-   "rule": "missing",
-   "reason": {
-    "en": "Among the distances from each place to its nearest transit stop, 99,999 is a code for a place beyond the search limit, not a distance in meters. The file names the code in its field cap_m.",
-    "es": "Entre las distancias de cada lugar a su parada de transporte más cercana, 99,999 es un código para un lugar fuera del límite de búsqueda, no una distancia en metros. El archivo nombra el código en su campo cap_m."
-   },
-   "items": [
-    "place_access.json: 99999"
-   ]
-  },
-  {
-   "rule": "missing",
-   "reason": {
-    "en": "The distance from each block to its nearest transit stop is capped: 9,999 means 9,999 meters or more.",
-    "es": "La distancia de cada bloque a su parada de transporte más cercana tiene un tope: 9,999 significa 9,999 metros o más."
-   },
-   "items": [
-    "population_blocks.json: 9999"
-   ]
-  },
-  {
    "rule": "formats",
    "reason": {
     "en": "Each series file carries settings that the map reads by name, written with a capital letter inside the word (noPerHU, noIsland, noValue, noShare, noValueWhy, dPer, barrioFile). They are settings of the map, not data fields.",
