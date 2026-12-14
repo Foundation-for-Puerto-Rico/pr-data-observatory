@@ -40,6 +40,11 @@ CORNER = {"o": (0, 0), "n": (300, 0), "ne": (300, 350), "e": (0, 350)}
 STREETS = [("o", "n"), ("n", "ne"), ("ne", "e")]
 
 
+
+def far(v):
+    """A blank distance in a published file is beyond the limit (status "capped"; docs/data-standards.md, rule 8)."""
+    return float("inf") if v is None else v
+
 class Detour(unittest.TestCase):
     def setUp(self):
         self.net = street_plan(CORNER, STREETS)
@@ -161,16 +166,18 @@ class Published(unittest.TestCase):
     def test_the_walking_columns_belong_to_the_places_file(self):
         c = self.cols
         self.assertTrue(all(len(c[k]) == c["n"] for k in ("tw_m", "tw_calls", "tw_we")))
-        self.assertTrue(all(w >= s for w, s in zip(c["tw_m"], c["ts_m"])), "a walk is never shorter than the straight line")
+        self.assertTrue(all(far(w) >= far(s) for w, s in zip(c["tw_m"], c["ts_m"])), "a walk is never shorter than the straight line")
         self.assertTrue(all(c["tw_m"][i] == c["ts_m"][i] and c["tw_calls"][i] == c["ts_calls"][i] for i in c["tw_straight"]))
         straight = set(c["tw_straight"])
-        self.assertTrue(all(w <= c["walk_bound_m"] or w == access.CAP_M for i, w in enumerate(c["tw_m"]) if i not in straight),
-                        "a measured walk is within the bound, else the cap (a place measured in a straight line keeps its ts_m, which can be farther)")
-        self.assertTrue(all((k > 0) <= (w <= access.NEAR_M) for k, w in zip(c["tw_calls"], c["tw_m"])))
+        self.assertTrue(all(w is None or w <= c["walk_bound_m"] for i, w in enumerate(c["tw_m"]) if i not in straight),
+                        "a measured walk is within the bound, else blank (a place measured in a straight line keeps its ts_m, which can be farther)")
+        self.assertTrue(all((k > 0) <= (far(w) <= access.NEAR_M) for k, w in zip(c["tw_calls"], c["tw_m"])))
+        self.assertNotIn("cap_m", c, "no number in the file is a code (docs/data-standards.md, rule 8)")
+        self.assertFalse(any(v is not None and v >= access.CAP_M for k in ("ts_m", "tw_m") for v in c[k]))
 
     def test_the_island_share_is_the_recount(self):
         basis = [i for i, p in enumerate(self.places) if access.in_basis(p)]
-        n = sum(1 for i in basis if self.cols["tw_m"][i] <= access.NEAR_M)
+        n = sum(1 for i in basis if far(self.cols["tw_m"][i]) <= access.NEAR_M)
         self.assertEqual(self.meta["access"]["walk400_pct"], round(n / len(basis) * 100, 1))
 
     def test_the_share_matches_the_visitor_access_study(self):
@@ -180,12 +187,12 @@ class Published(unittest.TestCase):
             self.skipTest("the transit data have been refreshed since the study")
         basis = [i for i, p in enumerate(self.places) if access.in_basis(p)]
         straight = set(self.cols["tw_straight"])
-        walked = sum(1 for i in basis if i not in straight and self.cols["tw_m"][i] <= access.NEAR_M)
+        walked = sum(1 for i in basis if i not in straight and far(self.cols["tw_m"][i]) <= access.NEAR_M)
         self.assertAlmostEqual(walked / len(basis) * 100, 26.6, delta=0.3)
 
     def test_the_browser_reads_the_walking_columns(self):
         js = (Path(__file__).resolve().parent.parent / "site" / "js" / "access.js").read_text(encoding="utf-8")
-        for s in ("p.tw_m = access.tw_m[i]", "const walkM = p => p.tw_m ?? p.ts_m;", "access.tw_straight", "ACCESS.bound = access.walk_bound_m"):
+        for s in ("p.tw_m = beyond(access.tw_m[i])", "p.ts_m = beyond(access.ts_m[i])", "const walkM = p => p.tw_m ?? p.ts_m;", "access.tw_straight", "ACCESS.bound = access.walk_bound_m"):
             self.assertIn(s, js)
         # the 3D page's place pins carry the walking fields, so a click shows the same class as a search (review of PR #41)
         js3d = (Path(__file__).resolve().parent.parent / "site" / "js" / "twin3d.js").read_text(encoding="utf-8")
@@ -221,10 +228,11 @@ class Residents(unittest.TestCase):
 class PublishedResidents(unittest.TestCase):
     def test_the_blocks_and_the_shares_agree(self):
         blocks = json.loads((DATA / "population_blocks.json").read_text(encoding="utf-8"))
-        self.assertTrue(all(len(b) == 5 and b[4] >= b[3] for b in blocks), "a walk is never shorter than the straight line")
+        self.assertTrue(all(len(b) == 5 and far(b[4]) >= far(b[3]) for b in blocks), "a walk is never shorter than the straight line")
+        self.assertFalse(any(v is not None and v >= 9999 for b in blocks for v in b[3:]), "beyond the limit is a blank, not 9,999 (status \"capped\")")
         ops = json.loads((DATA / "operators.json").read_text(encoding="utf-8"))["coverage"]
         stats = json.loads((DATA / "municipalities.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(c["walk_served"] for c in ops.values()), sum(b[2] for b in blocks if b[4] <= 400), "the counts are the blocks within a 400 m walk")
+        self.assertEqual(sum(c["walk_served"] for c in ops.values()), sum(b[2] for b in blocks if far(b[4]) <= 400), "the counts are the blocks within a 400 m walk")
         for name, c in ops.items():
             self.assertEqual((stats[name]["pop_walk_400m"], stats[name]["pop_walk_active_pct"]), (c["walk_served"], c["walk_served_active_pct"]), name)
         meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))["network"]

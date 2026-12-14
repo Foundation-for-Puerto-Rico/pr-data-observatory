@@ -28,7 +28,8 @@ them as terms (section 8).
   record is a group of fields (`by_category.ATTRACTIONS`). A cell that holds a list (24 hourly counts, the stop times of a trip) is one field. A field is
   counted when at least one record has a value in it; in a file with several tables, the fields of each table are counted (`(table, field)` pairs).
 - **Value (data point)**: a non-null scalar in a field of a record. A list cell counts its non-null elements. **Missing**: `null`, an absent key, the empty
-  string, NaN. A coded value (99,999 meters: beyond the search limit) is a value.
+  string, NaN. A blank that is a limit (a distance beyond the search limit, status "capped" in the data contract's `value_status`) counts as missing
+  here too; until 2026-12-14 those distances were written as 99,999 and 9,999 and counted as values.
 - **Not values**: metadata (titles, labels, units, definitions, notes, sources, about, build stamps, method and check blocks, the `type` members of GeoJSON);
   geometry coordinates (counted as vertices); the keys a file stores once as a lookup (`geo.ids`, `geo.names`, the `years` list), which identify a record but
   are not observations of it; and lookup tables (the land-use legend, the CPI deflator of `economy_series.json`, the gazetteer). A key stored *inside* each
@@ -524,7 +525,7 @@ When a file is fixed, its item becomes stale and the check asks to remove it.
 **First run (2026-12-11).** No file was changed. The check found, and the page lists with reasons: 15 files that identify municipios by name with no code
 (18 fields); four files whose date of the data is a five-year range or a number; two distance fields that hold a code or a cap (99,999 in `place_access.json`,
 9,999 in `population_blocks.json`); and 56 files with field names that are not in lower case with underscores (51 series files with settings the map reads by
-name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them. Numbers that look
+name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them; step 6b (2026-12-14) turned the two distance codes into blanks with a status. Numbers that look
 like codes and are not were reviewed and left: -99 is a longitude in the hurricane tracks, and the few single values of 9,999 or 999,999 are real figures, which
 is why a number made of nines counts only when it repeats ten times.
 

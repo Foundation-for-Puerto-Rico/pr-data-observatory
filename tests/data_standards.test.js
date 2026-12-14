@@ -243,3 +243,17 @@ test('rule 8: one list of statuses matched to SDMX, and every reason for a blank
   const b = out.rules.find(r => r.id === 'missing').blanks;
   assert.ok(b && b.of >= b.said && b.statuses.length === vs.statuses.length, 'the page file carries the statuses');
 });
+
+test('rule 8, step 6b: a file says what its blanks mean, and no file holds the old distance codes', () => {
+  const fs = require('node:fs'), p = require('node:path'), root = p.join(__dirname, '..');
+  const vs = JSON.parse(fs.readFileSync(p.join(root, 'dictionary_src', 'value_status.json'), 'utf8'));
+  const DS = require('./data_standards.js');
+  const c = DS.statusCount([], vs, [{ file: 'a.json', value_status: { x: { blank: 'capped' }, y: { blank: 'capped' } } }, { file: 'b.json', value_status: { z: { blank: 'capped' } } }]);
+  assert.strictEqual(c.statuses.find(s => s.id === 'capped').files, 2, 'files are counted once each');
+  const acc = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'place_access.json'), 'utf8'));
+  assert.ok(!('cap_m' in acc) && !acc.ts_m.concat(acc.tw_m).some(v => v != null && v >= 99999), 'place_access.json holds blanks, not 99,999');
+  const blocks = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'population_blocks.json'), 'utf8'));
+  assert.ok(!blocks.some(b => b.slice(3).some(v => v != null && v >= 9999)), 'population_blocks.json holds blanks, not 9,999');
+  const recs = JSON.parse(fs.readFileSync(p.join(root, 'dictionary_src', 'datasets.json'), 'utf8')).datasets;
+  for (const f of ['place_access.json', 'population_blocks.json']) assert.ok(Object.values(recs.find(r => r.file === f).value_status).every(v => v.blank === 'capped'), f);
+});

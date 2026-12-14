@@ -43,6 +43,7 @@ OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.sy
 WALK_M = 400
 WALK_BOUND_M = 1_000   # a walking search goes this far from each stop (access.WALK_BOUND_M): past the 800 m of the far-from-service view
 TRANSFER_M = 250
+BLOCK_CAP_M = 9_999    # population_blocks.json: a block 9,999 m or more from a scheduled stop in a straight line, or beyond WALK_BOUND_M on foot, is blank (status "capped")
 
 ROUTE_TYPES = {"0": "tram", "1": "rail", "2": "rail", "3": "bus", "4": "ferry", "5": "cable", "6": "gondola", "7": "funicular", "11": "bus", "12": "rail"}
 ROUTE_LABEL = {"rail": "Tren Urbano", "bus": "Bus", "ferry": "Ferry", "tram": "Tram"}
@@ -816,8 +817,8 @@ def build_network(cache: Path, refresh: bool, muni_names: dict, today: date = No
 def coverage(blocks, stops, muni_by_fips, inactive_ops=frozenset(), net=None):
     """Residents within WALK_M of a scheduled stop, overall and per operator group, per municipality.
 
-    Each block becomes [lon, lat, residents, meters to the nearest scheduled stop (straight line, capped at 9,999)]. With a walking network
-    (walknet.load()), a 5th value is the meters walked along mapped roads to the nearest scheduled stop (9,999 past WALK_BOUND_M), and each
+    Each block becomes [lon, lat, residents, meters to the nearest scheduled stop (straight line; blank at 9,999 or more)]. With a walking network
+    (walknet.load()), a 5th value is the meters walked along mapped roads to the nearest scheduled stop (blank past WALK_BOUND_M), and each
     municipality gets walk_served (any scheduled stop) and walk_served_active (a stop of a feed that has not expired) within a 400 m walk.
     A block with no walkable road within 150 m keeps its straight-line values; a stop on no walkable road counts at its straight line
     (walknet.walk_to_stops); a walk is never shorter than the straight line. A walk is rounded up to whole meters, as access.py rounds tw_m, so the
@@ -845,7 +846,8 @@ def coverage(blocks, stops, muni_by_fips, inactive_ops=frozenset(), net=None):
                 w = max(math.ceil(min(near.values())), d) if near else 9999
                 act = [v for j, v in near.items() if j in active_idx]
                 w_active = max(math.ceil(min(act)), d) if act else 9999
-        out_blocks.append([lon, lat, pop, min(d, 9999)] + ([] if walks is None else [min(w if w is not None else d, 9999)]))
+        wd = w if w is not None else d
+        out_blocks.append([lon, lat, pop, None if d >= BLOCK_CAP_M else d] + ([] if walks is None else [None if wd >= BLOCK_CAP_M else wd]))   # blank: status "capped"
         m = muni_by_fips.get(fips)
         if not m:
             continue
