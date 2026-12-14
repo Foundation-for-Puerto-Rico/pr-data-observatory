@@ -37,6 +37,7 @@
       { id: 'lyCols', domain: null, en: 'Columns by municipality', es: 'Columnas por municipio', views: D3, why: 'a column is a height, which a flat map cannot show; the 2D map shades the municipios with the same datasets instead (Explore, On the map)' },   // and columns in 3D (#metric picks the measure)
     ] },
     { id: 'economy', en: 'Economy', es: 'Economía', icon: 'work', rows: [
+      { id: 'lyTractIncome', domain: 'economy', also: ['population'], key: 'tractincome', en: 'Income, poverty and work (census tracts)', es: 'Ingreso, pobreza y trabajo (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, E1 and E2 (tract_layers.py)
       { id: 'lyOz', domain: 'economy', also: ['communities', 'public-money'], key: 'oz', en: 'Opportunity Zones 2.0', es: 'Zonas de Oportunidad 2.0', src: { en: 'US Treasury', es: 'Tesoro de EE. UU.' }, views: B },
     ] },
     { id: 'public-money', en: 'Public money', es: 'Dinero público', icon: 'account_balance', rows: [   // decision 127: who decides the budget, by district
@@ -45,11 +46,13 @@
     { id: 'housing', en: 'Housing', es: 'Vivienda', icon: 'home_work', rows: [
       { id: 'lyHomes', domain: 'housing', key: 'homes', en: 'Homes per km² (hexagons)', es: 'Viviendas por km² (hexágonos)', src: CENSUS, views: B },   // decision 136, H1: the hexagon grid's housing units, as a switch of its own
       { id: 'lyHhSize', domain: 'housing', also: ['population'], key: 'hhsize', en: 'Persons per household (census tracts)', es: 'Personas por hogar (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, H2 (tract_layers.py)
+      { id: 'lyTractHome', domain: 'housing', key: 'tracthome', en: 'Home value, rent and age of homes (census tracts)', es: 'Valor de las viviendas, alquiler y edad de las viviendas (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, H4 and H5 (tract_layers.py)
       { id: 'lyPubHousing', domain: 'housing', also: ['communities'], key: 'pubhousing', en: 'Public housing developments', es: 'Residenciales públicos', src: 'HUD', views: B },
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
     ] },
     { id: 'education', en: 'Education', es: 'Educación', icon: 'school', rows: [
       { id: 'lyLibraries', domain: 'education', also: ['communities'], key: 'libraries', en: 'Public libraries', es: 'Bibliotecas públicas', src: 'USAC E-Rate', views: B },
+      { id: 'lyTractSchool', domain: 'education', key: 'tractschool', en: 'Adults with a bachelor\'s degree (census tracts)', es: 'Adultos con bachillerato universitario (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, D5 (tract_layers.py)
       { id: 'lySchools', domain: 'education', key: 'schools', en: 'Public schools', es: 'Escuelas públicas', src: 'NCES', views: B },
     ] },
     { id: 'environment', en: 'Environment and climate', es: 'Ambiente y clima', icon: 'forest', rows: [

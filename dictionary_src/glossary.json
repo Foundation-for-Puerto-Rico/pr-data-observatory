@@ -16603,5 +16603,65 @@
    "housing.avg_household_size",
    "layers.household_tracts"
   ]
+ },
+ {
+  "id": "home-value",
+  "term": "Home value",
+  "term_es": "Valor de la vivienda",
+  "expansion": "",
+  "plain": "In the American Community Survey, the owner's own estimate of how much the property (the house and its lot) would sell for if it were for sale. It is not a sale price or an appraisal, and the survey asks it only about homes that are owned or for sale. The median home value of an area is the middle one: half of the homes are worth more and half are worth less.",
+  "plain_es": "En la Encuesta sobre la Comunidad, el estimado del propio dueño de en cuánto se vendería la propiedad (la casa y su solar) si estuviera a la venta. No es un precio de venta ni una tasación, y la encuesta lo pregunta solo sobre las viviendas que tienen dueño o están a la venta. El valor mediano de la vivienda de un área es el del medio: la mitad de las viviendas valen más y la mitad valen menos.",
+  "source": {
+   "name": "US Census Bureau, American Community Survey and Puerto Rico Community Survey, 2024 Subject Definitions (Value)",
+   "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "median home value",
+    "home value"
+   ],
+   "es": [
+    "valor mediano de la vivienda",
+    "valor de la vivienda"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "housing.median_home_value",
+   "layers.home_tracts"
+  ]
+ },
+ {
+  "id": "year-built",
+  "term": "Year built",
+  "term_es": "Año de construcción",
+  "expansion": "",
+  "plain": "In the American Community Survey, the year a building was first constructed, not the year it was remodeled, added to or converted. The median year built of an area is the middle one: half of the homes were built before it and half after it.",
+  "plain_es": "En la Encuesta sobre la Comunidad, el año en que un edificio se construyó por primera vez, no el año en que se remodeló, se amplió o se convirtió. El año mediano de construcción de un área es el del medio: la mitad de las viviendas se construyeron antes y la mitad después.",
+  "source": {
+   "name": "US Census Bureau, American Community Survey and Puerto Rico Community Survey, 2024 Subject Definitions (Year Structure Built)",
+   "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "median year built",
+    "year built"
+   ],
+   "es": [
+    "año mediano de construcción",
+    "año de construcción"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "housing.median_year_built",
+   "layers.home_tracts"
+  ]
  }
 ]
