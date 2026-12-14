@@ -1535,7 +1535,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 35573,
-   "gzip_bytes": 10643,
+   "gzip_bytes": 10642,
    "loaded_by": [
     {
      "route": "map",
@@ -1570,7 +1570,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-13",
-   "versions": 443,
+   "versions": 444,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -9343,6 +9343,10 @@
    "bytes": 21740,
    "gzip_bytes": 7717,
    "loaded_by": [
+    {
+     "route": "profile",
+     "when": "later"
+    },
     {
      "route": "tourismsupply",
      "when": "first"
