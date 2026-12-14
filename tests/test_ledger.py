@@ -386,9 +386,9 @@ class Contract(unittest.TestCase):
         self.assertEqual(errors(), [])
         self.assertTrue(any(s == "error" and "federal-grant" in m for s, m in errors(flags=["federal-grant"])))
         self.assertTrue(any(s == "error" and "flags must be" in m for s, m in errors(flags=["secret"])))
-        ok = errors(flags=["federal-grant"], review=[{"type": "compliance", "status": "open", "note": "n", "summary": {"en": "a", "es": "b"}}])
+        ok = errors(flags=["federal-grant"], review=[{"type": "compliance", "status": "open", "opened": "2026-12-01", "owner": "compliance-reviewer", "due": "2027-03-01", "note": "n", "summary": {"en": "a", "es": "b"}}])
         self.assertEqual(ok, [])
-        self.assertTrue(any(s == "warn" and "no summary" in m for s, m in errors(review=[{"type": "pii", "status": "open", "note": "n"}])))
+        self.assertTrue(any(s == "warn" and "no summary" in m for s, m in errors(review=[{"type": "pii", "status": "open", "opened": "2026-12-01", "owner": "data-steward", "due": "2027-03-01", "note": "n"}])))
         self.assertTrue(any(s == "warn" and "no date" in m for s, m in errors(review=[{"type": "pii", "status": "cleared", "note": "n"}])))
         self.assertTrue(any(s == "error" and "YYYY-MM-DD" in m for s, m in errors(review=[{"type": "pii", "status": "cleared", "note": "n", "date": "19/10/2026"}])))
 
