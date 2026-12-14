@@ -246,6 +246,16 @@ test('the icons of the panel and legends that move are in each page\'s icon font
   for (const i of ['drag_indicator', 'layers', 'keyboard_arrow_up', 'keyboard_arrow_down', 'open_in_new']) assert.ok(icons('3d.html').includes(i), `3d.html: the icon font lacks ${i} (the 3D legend box and its link)`);
 });
 
+test('every map layer\'s icon is in the icon font of the 2D map and the 3D view (critical habitat showed PETS as text, 2026-12-14)', () => {
+  const fs = require('fs'), path = require('path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
+  const used = [...new Set([...read('js/core/facilities.js').matchAll(/icon: '([a-z0-9_]+)'/g)].map(m => m[1]))];
+  assert.ok(used.length >= 20, 'facilities.js gives each layer an icon');
+  for (const f of ['index.html', '3d.html']) {
+    const font = /icon_names=([a-z0-9_,]+)/.exec(read(f))[1].split(',');
+    for (const i of used) assert.ok(font.includes(i), `${f}: add ${i} to icon_names (a layer's icon in facilities.js)`);
+  }
+});
+
 test('the 3D legend box gathers legends and layers that are on the page (twin3d.js legendBox, 2026-12-10)', () => {
   const fs = require('fs'), path = require('path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
   const m = /const LEG = (\[\[.*?\]\]);/.exec(read('js/twin3d.js')); assert.ok(m, 'twin3d.js lists the legends of the box (LEG)');

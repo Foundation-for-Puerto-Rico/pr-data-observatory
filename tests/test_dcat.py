@@ -34,7 +34,8 @@ SOURCES = {
     "cdc": {"name": "CDC survey", "publisher": "Centers for Disease Control and Prevention", "url": "https://example.gov/cdc", "kind": "data",
             "licence": "Public domain", "licence_url": "https://example.gov/terms"},
     "agency": {"name": "Agency register", "publisher": "An agency", "url": "https://example.pr/register", "kind": "data",
-               "licence": "No license stated on the site", "licence_url": "none"},
+               "licence": "No license stated on the site", "licence_url": "none", "authority": "authoritative",
+               "lineage": {"en": " The agency's own register, as the statistics office published it. "}},
     "bare": {"name": "A source with nothing stated", "kind": "data"},
 }
 
@@ -149,6 +150,16 @@ class Source(unittest.TestCase):
     def test_nothing_is_said_for_what_the_register_does_not_state(self):
         s = dcat.source("bare", SOURCES["bare"])
         self.assertEqual(sorted(s), ["@id", "@type", "title"])
+        for empty in ({}, {"en": ""}, {"en": "   "}, {"es": "Solo en español"}, "a text, not an object", None):
+            self.assertNotIn("provenance", dcat.source("bare", dict(SOURCES["bare"], lineage=empty)), repr(empty))
+
+    def test_a_source_carries_its_lineage_as_a_provenance_statement(self):
+        s = dcat.source("agency", SOURCES["agency"])
+        self.assertEqual(s["provenance"], {"@type": "dcterms:ProvenanceStatement", "label": {"en": "The agency's own register, as the statistics office published it."}})
+        self.assertEqual(dcat.CONTEXT["provenance"], "dcterms:provenance")
+        self.assertEqual(dcat.CONTEXT["dcterms"], "http://purl.org/dc/terms/")
+        self.assertNotIn("provenance", dcat.source("cdc", SOURCES["cdc"]), "a source with no lineage in the register gets none")
+        self.assertNotIn("authority", s, "the catalog has no term for it, so it says nothing")
 
 
 class Catalog(unittest.TestCase):

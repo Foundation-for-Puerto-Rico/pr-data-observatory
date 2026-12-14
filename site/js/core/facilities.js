@@ -480,7 +480,21 @@
     const i = a.pick != null ? a.pick : Math.max(0, d.events.findIndex(e => e.id === (d.notes || {}).default));
     return d.events[i] ? d.events[i].id : null;
   }
-  const areaKeep = (k, p, d) => { const e = areaEvent(k, d); return e == null || p.e === e; };   // Leaflet's filter
+  const areaKeep = (k, p, d) => { if (k === 'quakes') return quakeKeep(p); const e = areaEvent(k, d); return e == null || p.e === e; };   // Leaflet's filter; the earthquakes: the minimum magnitude chosen
+  // ── The minimum magnitude of the Earthquakes layer: all (2.5, the file's floor, the default) or 3, 4, 5 or 6 and above (the legend's picker; qm= in the address,
+  // core/viewstate.js QM). Both renderers draw, count and color only the earthquakes at or above it; the 3D view with a MapLibre filter (pointFilter). ──
+  const QUAKE = { min: 2.5, mins: [2.5, ...((dep('viewstate') || {}).QM || [3, 4, 5, 6])] };
+  /** The minimum magnitude: with v, sets it (a value not offered is all, 2.5); returns it. */
+  function quakeMin(v) { if (v !== undefined) QUAKE.min = QUAKE.mins.includes(+v) ? +v : 2.5; return QUAKE.min; }
+  const quakeKeep = (p) => (+p.m || 0) >= QUAKE.min - 1e-9;
+  /** The earthquakes drawn at the minimum chosen (or at min): n, and r of the last 30 days. */
+  function quakeCounts(d, min) { const m = min != null ? min : QUAKE.min, f = ((d || {}).features || []).filter(x => (+x.properties.m || 0) >= m - 1e-9); return { n: f.length, r: f.filter(x => x.properties.w === 'new').length }; }
+  /** A MapLibre filter for a point layer: the earthquakes at or above the minimum; null when all are drawn or for other layers. */
+  const pointFilter = (k) => (k === 'quakes' && QUAKE.min > 2.5 ? ['>=', ['to-number', ['get', 'm'], 0], QUAKE.min] : null);
+  const magText = (m) => num(m, m % 1 ? 1 : 0);
+  function quakePicker() {
+    return `<label style="display:block;margin-top:4px">${esc(T('Magnitude shown'))} <select data-quake-min>${QUAKE.mins.map(m => `<option value="${m}"${m === QUAKE.min ? ' selected' : ''}>${esc(m === 2.5 ? T('All (2.5 and above)') : T('Magnitude {m} and above', { m: magText(m) }))}</option>`).join('')}</select></label>`;
+  }
   const areaFilter = (k, d) => { const e = areaEvent(k, d); return e == null ? null : ['==', ['get', 'e'], e]; };   // MapLibre's
   const oldQuake = (e) => !!e.a && e.t < '1950';   // the Atlas rebuilt these from historical reports; its newer maps use recordings
   const quakeLabel = (e) => T(oldQuake(e) ? TK('Magnitude {m}, {date} (rebuilt from history)') : TK('Magnitude {m}, {date}'), { m: num(e.m, 1), date: e.t });
@@ -504,14 +518,14 @@
     return pick + `<div class="fac-legend" role="img" aria-label="${esc(a.title ? T(a.title) : T('Share of locations below 100/20 Mbps'))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${a.colors.map((c, i) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #0002;background:${c}"></i>${esc(lab[i])}</span>`).join('')}</div>` + (k === 'districts' && d ? distPicker(d) : '');   // inline styles: the pages share twin.css; the districts' picker under their legend
   }
   function sizedLegend(k, d) {   // the categories the file holds, in the layer's order; circles for a few sizes; the dashed circle of a planned plant
-    const s = LAYERS[k].sized, have = new Set(((d || {}).features || []).map(f => f.properties[s.cat] || s.dflt)), cats = s.cats.filter(c => !d || have.has(c));
+    const q = k === 'quakes', s = LAYERS[k].sized, have = new Set(((d || {}).features || []).filter(f => !q || quakeKeep(f.properties)).map(f => f.properties[s.cat] || s.dflt)), cats = s.cats.filter(c => !d || have.has(c));   // the earthquakes: the periods of those drawn
     const rad = (v) => s.rOf ? s.rOf({ [s.prop]: v }) : Math.max(s.min, s.k * Math.sqrt(v));   // the radius of a size in the legend, as on the map
     const sw = cats.map(c => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #424242;background:${s.colors[c]}"></i>${esc(T(s.labels[c]))}</span>`).join('');
-    const sizes = s.sizes || [], big = sizes.length ? rad(sizes[sizes.length - 1]) : 0, H = Math.ceil(2 * big + 4);
+    const sizes = (s.sizes || []).filter(v => !q || v >= QUAKE.min), big = sizes.length ? rad(sizes[sizes.length - 1]) : 0, H = Math.ceil(2 * big + 4);
     let x = 2; const circ = sizes.map(v => { const r = rad(v), cx = x + r; x += 2 * r + 34; return `<circle cx="${cx.toFixed(1)}" cy="${(H - 2 - r).toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="#616161"/><text x="${(cx + r + 3).toFixed(1)}" y="${H - 3}" font-size="10" fill="currentColor">${esc(num(v))}</text>`; }).join('');
     const h = s.hollow, pr = 6, dash = h ? `<svg width="${2 * pr + 4}" height="${2 * pr + 4}" style="vertical-align:middle" aria-hidden="true"><circle cx="${pr + 2}" cy="${pr + 2}" r="${pr}" fill="${h.fill}" fill-opacity=".25" stroke="#616161" stroke-width="1.5" stroke-dasharray="3 2"/></svg>` : '';
     const foot = [s.unit ? esc(T(s.unit)) : '', h ? `${dash} ${esc(T(h.label))}` : ''].filter(Boolean).join(' · ');
-    return `<div class="fac-legend" role="img" aria-label="${esc(T(s.title))}" style="margin-top:4px"><div style="display:flex;flex-wrap:wrap;gap:2px 10px">${sw}</div>`
+    return (q ? quakePicker() : '') + `<div class="fac-legend" role="img" aria-label="${esc(T(s.title))}" style="margin-top:4px"><div style="display:flex;flex-wrap:wrap;gap:2px 10px">${sw}</div>`
       + (sizes.length ? `<svg width="${Math.ceil(x)}" height="${H}" style="display:block;margin-top:3px;max-width:100%" aria-hidden="true">${circ}</svg>` : '') + (foot ? `<div class="meta">${foot}</div>` : '') + '</div>';   // inline styles: the pages share twin.css
   }
   // ── Census tracts (tract_layers.py): a tract's ACS estimates with their margins of error; a value with a margin above 30% of it is marked less reliable ──
@@ -842,8 +856,11 @@
     if (k === 'rivers') return T(d.liveFailed ? TK('{n} gauges on {r} rivers and streams. The latest readings could not be loaded from USGS: the flows are those of {date}.') : d.liveAt ? TK('{n} gauges on {r} rivers and streams; latest USGS readings loaded {t}') : TK('{n} gauges on {r} rivers and streams. Loading the latest readings from USGS…'), { n: num(d.features.length), r: num((d.notes || {}).rivers || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });
     if (k === 'groundwater') return T(d.liveFailed ? TK('{n} wells in {m} municipios. The latest readings could not be loaded from USGS: the depths are those of {date}.') : d.liveAt ? TK('{n} wells in {m} municipios; latest USGS readings loaded {t}') : TK('{n} wells in {m} municipios. Loading the latest readings from USGS…'), { n: num(d.features.length), m: num((d.notes || {}).municipios || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });
     if (k === 'rain') return T(d.liveFailed ? TK('{n} rain gauges in {m} municipios. The latest readings could not be loaded from USGS: the totals are those of {date}.') : d.liveAt ? TK('{n} rain gauges in {m} municipios; latest USGS readings loaded {t}') : TK('{n} rain gauges in {m} municipios. Loading the latest readings from USGS…'), { n: num(d.features.length), m: num((d.notes || {}).municipios || 0), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' });
-    if (k === 'quakes') { const n = num(d.features.length), r = num(d.features.filter(f => f.properties.w === 'new').length);
-      return T(d.liveFailed ? TK('{n} earthquakes of magnitude 2.5 or more since 2000, to {date}; {r} in the last 30 days. The newest could not be loaded from USGS.') : d.liveAt ? TK('{n} earthquakes of magnitude 2.5 or more since 2000; {r} in the last 30 days, read live from USGS {t}') : TK('{n} earthquakes of magnitude 2.5 or more since 2000. Loading the last 30 days from USGS…'), { n, r, date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' }); }
+    if (k === 'quakes') { const c = quakeCounts(d);   // those drawn: at or above the minimum magnitude chosen
+      const one = c.n === 1;   // 6 and above: the magnitude 6.4 of January 7, 2020 alone
+      return T(d.liveFailed ? (one ? TK('1 earthquake of magnitude {m} or more since 2000, to {date}; {r} in the last 30 days. The newest could not be loaded from USGS.') : TK('{n} earthquakes of magnitude {m} or more since 2000, to {date}; {r} in the last 30 days. The newest could not be loaded from USGS.'))
+        : d.liveAt ? (one ? TK('1 earthquake of magnitude {m} or more since 2000; {r} in the last 30 days, read live from USGS {t}') : TK('{n} earthquakes of magnitude {m} or more since 2000; {r} in the last 30 days, read live from USGS {t}'))
+        : one ? TK('1 earthquake of magnitude {m} or more since 2000. Loading the last 30 days from USGS…') : TK('{n} earthquakes of magnitude {m} or more since 2000. Loading the last 30 days from USGS…'), { n: num(c.n), r: num(c.r), m: magText(QUAKE.min), date: d.vintage || '—', t: d.liveAt ? when(d.liveAt) : '' }); }
     if (k === 'shaking') { const ev = d.events || [], ys = ev.map(e => e.t.slice(0, 4)).sort(); return T('{n} earthquakes of magnitude 5 or more with a ShakeMap, {a} to {b}; intensity IV and above.', { n: num(ev.length), a: ys[0] || '—', b: ys[ys.length - 1] || '—' }); }
     if (k === 'homes') { const n = d.notes || {}; return T('{h} housing units of the 2020 Census in {n} hexagons of 1 km². Every hexagon has the same area, so a count is a density.', { h: num(d.features.reduce((s, f) => s + (f.properties.h || 0), 0)), n: num(n.cells || d.features.length) }); }
     if (k === 'hhsize') { const n = d.notes || {}, a = areaSpec(k), u = (n.less_reliable || {})[a.prop], w = (n.with_value || {})[a.prop]; return T('{n} census tracts, survey of {window}. Estimates with a margin of error; this measure is less reliable in {u} of the {w} tracts with a value.', { n: num(n.tracts || d.features.length), window: n.window || '—', u: num(u), w: num(w) }); }
@@ -882,5 +899,5 @@
   // the help buttons of these layers: the page loads this file on the first click of one (translated when shown, after the Spanish has arrived)
   function addHelp(HELP) { for (const [k, [t, b]] of Object.entries(HELP_TEXT)) Object.defineProperty(HELP, k, { get: () => [T(t), T(b)], enumerable: true, configurable: true }); }
 
-  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, legendHtml, tip, lineStyle, sizedStyle, DIST, distParts, distCard, distPicker };
+  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, pointFilter, quakeMin, quakeKeep, quakeCounts, legendHtml, tip, lineStyle, sizedStyle, DIST, distParts, distCard, distPicker };
 });

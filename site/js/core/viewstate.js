@@ -7,10 +7,11 @@
   if (typeof module === 'object' && module.exports) module.exports = api; else { root.Core = root.Core || {}; root.Core[name] = api; }
 })('viewstate', typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
-  const ORDER = ['c', 'b', 'p', 'l', 's', 'pv', 'r', 'e', 'ey', 'eb', 'ix', 'sc', 'slr', 'tm', 'sy', 'sr', 'fy', 'bm', 'rg'];   // after the bare municipality; any other key follows, as it came
+  const ORDER = ['c', 'b', 'p', 'l', 's', 'pv', 'r', 'e', 'ey', 'eb', 'ix', 'sc', 'slr', 'tm', 'sy', 'sr', 'fy', 'qm', 'bm', 'rg'];   // after the bare municipality; any other key follows, as it came
   const ENCODED = new Set(['e', 'ix', 'sc']);   // written with encodeURIComponent, as the 2D map always has
   const ONCE = new Set(['ask', 'wb', 'wc', 'topic', 'mt']);   // topic: open a topic in Explore (catalog.js, from a Knowledge Area page); mt: open a map tool (app.js openToolLink, from a lesson of the Learn page)
   const VIEWS = ['2d', '3d'];
+  const QM = [3, 4, 5, 6];   // qm=: the minimum magnitudes the Earthquakes layer offers besides all (2.5, the default, never written; core/facilities.js quakeMin)
   // The layers by their l= key (app.js LAYER_KEYS, core/layers.js; tests/viewstate.test.js), with their element id in each view that has them
   const LAYERS = {
     surfheat: { '2d': 'lySurfHeat', '3d': 'lySurfHeat' }, muni: { '2d': 'lyMuni', '3d': 'lyMuni' }, barrios: { '2d': 'lyBarrios', '3d': 'lyBarrios' },
@@ -41,7 +42,7 @@
     const [lat, lng, z] = a;
     return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && z >= 0 && z <= 24 ? { lat, lng, z } : null;
   }
-  /** A hash → { muni, c, b, p, l, s, pv, r, e, ey, eb, ix, sc, slr, tm, sy, sr, fy, bm, rg } (null when absent or not read), raw (each key's text as it came) and order. */
+  /** A hash → { muni, c, b, p, l, s, pv, r, e, ey, eb, ix, sc, slr, tm, sy, sr, fy, qm, bm, rg } (null when absent or not read), raw (each key's text as it came) and order. */
   function parse(hash) {
     const raw = Object.create(null), order = []; let muni = null;
     for (const part of String(hash || '').replace(/^#/, '').split('&')) {
@@ -55,14 +56,14 @@
     const l = 'l' in raw ? g('l').split(',').filter(t => KEY_RE.test(t.replace(/^-/, ''))) : null;
     const b = num(g('b')), p = num(g('p')), ey = g('ey'), eb = g('eb'), slr = num(g('slr')), s = g('s'), bm = g('bm'), pv = g('pv'), rg = g('rg');
     // The 3D view's time bar: tm= its clock when not the day of transit, sy= the storms' year, sr= their period when the visitor chose one, fy= the sea level's year
-    const tm = g('tm'), sy = g('sy'), sr = /^(\d{4})-(\d{4})$/.exec(g('sr') || ''), fy = num(g('fy'));
+    const tm = g('tm'), sy = g('sy'), sr = /^(\d{4})-(\d{4})$/.exec(g('sr') || ''), fy = num(g('fy')), qm = num(g('qm'));
     return {
       muni: muni || null, c: readC(g('c')), b: b != null && Math.abs(b) <= 360 ? b : null, p: p != null && p >= 0 && p <= 85 ? p : null, l,
       s: s && KEY_RE.test(s) ? s : null, pv: pv && /^[a-z0-9]+$/.test(pv) ? pv : null, r: g('r') || null, e: g('e') || null,
       ey: ey && /^\d{4}$/.test(ey) ? +ey : null, eb: eb && /^\d{4}$/.test(eb) ? +eb : null, ix: g('ix') || null, sc: g('sc') || null,
       slr: slr != null && slr >= 1 && slr <= 10 && Number.isInteger(slr) ? slr : null, bm: bm && /^[a-z]+$/.test(bm) ? bm : null, rg: rg && /^[a-z0-9-]{1,40}$/.test(rg) ? rg : null,
       tm: tm === 'year' || tm === 'storms' ? tm : null, sy: sy && /^\d{4}$/.test(sy) ? +sy : null, sr: sr && +sr[1] <= +sr[2] ? [+sr[1], +sr[2]] : null,
-      fy: fy != null && fy >= 2020 && fy <= 2150 && fy % 5 === 0 ? fy : null, raw, order,
+      fy: fy != null && fy >= 2020 && fy <= 2150 && fy % 5 === 0 ? fy : null, qm: QM.includes(qm) ? qm : null, raw, order,
     };
   }
   // A value is always written encoded: e=, ix= and sc= whole (as the 2D map always has); the others where a character would end the part or the address
@@ -139,5 +140,5 @@
     return c && c !== h ? `${tok(c, 'f', norms.c)},${tok(h, 's', norms.h)}` : tok(h, 'f', norms.h);
   }
 
-  return { ORDER, ENCODED, ONCE, LAYERS, KEEP, has, parse, write, layerTokens, layerPlan, foreignLayers, shared, toMapLibre, fromMapLibre, cOf, econColumns, econOf };
+  return { ORDER, ENCODED, ONCE, LAYERS, KEEP, QM, has, parse, write, layerTokens, layerPlan, foreignLayers, shared, toMapLibre, fromMapLibre, cOf, econColumns, econOf };
 });

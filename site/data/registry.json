@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 166003333,
+ "total_bytes": 166025024,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 243,
-  "bytes": 166003333,
+  "bytes": 166025024,
   "records": 9059026,
   "fields": 3003,
   "values": 13570544,
@@ -540,7 +540,7 @@
   {
    "date": "2026-12-14",
    "files": 243,
-   "bytes": 166003333,
+   "bytes": 166025024,
    "records": 9059026,
    "fields": 3003,
    "values": 13570544,
@@ -1579,7 +1579,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-14",
-   "versions": 447,
+   "versions": 448,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2536,7 +2536,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 15111,
-   "gzip_bytes": 4891,
+   "gzip_bytes": 4890,
    "loaded_by": [
     {
      "route": "governance",
@@ -2662,8 +2662,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6454716,
-   "gzip_bytes": 1390494,
+   "bytes": 6479086,
+   "gzip_bytes": 1395992,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3330,8 +3330,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2192575,
-   "gzip_bytes": 494609,
+   "bytes": 2189896,
+   "gzip_bytes": 493816,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -9457,7 +9457,7 @@
    "vertices": 50514,
    "first_published": "2026-12-14",
    "last_updated": "2026-12-14",
-   "versions": 2,
+   "versions": 1,
    "documented_by": 1,
    "review": {
     "status": "none",
