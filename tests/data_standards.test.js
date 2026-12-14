@@ -183,3 +183,30 @@ test('units: what each entry counts is a word of its own unit, name or definitio
   for (const u of U.units) assert.ok(u.name.en && u.name.es && u.definition.en && u.definition.es, `${u.id}: a name and a definition in both languages`);
   for (const [k, v] of Object.entries(U.counted)) assert.ok(v.en && v.es, `${k}: in both languages`);
 });
+
+// Step 5 of the data standards plan: the records of Census areas state the year of their boundaries, and every variable names its levels from one list.
+test('boundaries: a record of Census areas states 2020, the year of the crosswalk\'s areas', () => {
+  assert.deepStrictEqual(DS.boundaryFaults({ level: 'barrio', key: 'geo.ids', boundary_year: 2020 }), []);
+  assert.deepStrictEqual(DS.boundaryFaults({ level: 'barrio', key: 'geo.ids' }).map(f => f.detail), ['no boundary year']);
+  assert.deepStrictEqual(DS.boundaryFaults({ level: 'tract', key: 'geo.ids', boundary_year: 2010 }).map(f => f.detail), ['boundaries of 2010, not of 2020']);
+  const records = JSON.parse(fs.readFileSync(path.join(ROOT, 'dictionary_src', 'datasets.json'), 'utf8')).datasets;
+  const census = new Set(['municipio', 'barrio', 'tract', 'block-group', 'block']);
+  const theirs = records.filter(r => census.has(r.geography.level) || census.has(r.geography.joins_to));
+  assert.ok(theirs.length >= 130, 'the records of Census areas, and of shapes joined to them');
+  assert.deepStrictEqual(theirs.filter(r => r.geography.boundary_year !== 2020).map(r => r.id), []);
+});
+
+test('levels: every variable names its levels from the one list, the Census levels first by size, in both languages', () => {
+  const dict = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'data', 'dictionary.json'), 'utf8'));
+  const V = JSON.parse(fs.readFileSync(path.join(ROOT, 'dictionary_src', 'levels.json'), 'utf8'));
+  const order = V.levels.map(l => l.id), vars = dict.entries.filter(e => e.kind === 'variable');
+  assert.deepStrictEqual(vars.filter(e => !(e.levels || []).length).map(e => e.id), [], 'every variable names at least one level');
+  for (const e of vars) assert.deepStrictEqual(e.levels, [...e.levels].sort((a, b) => order.indexOf(a) - order.indexOf(b)), `${e.id}: in the order of the list`);
+  // a geography text that names the barrios, the tracts or the block groups names that level
+  const named = { barrio: /\b\d[\d,]* barrios\b/i, tract: /\b\d[\d,]* census tracts\b/i, 'block-group': /\b\d[\d,]* block groups\b/i, municipio: /(^|, )78 municipi/i };
+  for (const [t, ids] of Object.entries(V.texts)) for (const [lv, re] of Object.entries(named)) {
+    if (re.test(t.replace(/\([^)]*\)/g, ''))) assert.ok(ids.includes(lv), `"${t.slice(0, 60)}" names ${lv}`);
+  }
+  for (const l of V.levels) assert.ok(l.name.en && l.name.es && l.definition.en && l.definition.es, `${l.id}: a name and a definition in both languages`);
+  assert.deepStrictEqual(dict.entries.find(e => e.id === 'methods.std_places').values && Object.keys(dict.entries.find(e => e.id === 'methods.std_places').values), order, 'the entry on places lists the levels');
+});

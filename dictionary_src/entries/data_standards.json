@@ -51,7 +51,7 @@
   "group": "Data standards",
   "kind": "method",
   "plain": "Every area has a code from the Census Bureau, and the observatory joins data by that code, not by name. All areas are those of the 2020 Census: 78 municipios, 901 barrios, 981 census tracts and 2,555 block groups.",
-  "definition": "A place is identified by its Census GEOID, kept as text: 72 for Puerto Rico, 5 digits for a municipio, 10 for a barrio, 11 for a census tract and 12 for a block group. A code contains the code of the area it sits in. The areas are the 2020 Census areas of the geography crosswalk (geo/crosswalk.json). Counts add up from smaller areas to larger ones. Barrios and census tracts do not fit one inside the other: a count is moved between them with weights based on 2020 housing units, and the result is an estimate.",
+  "definition": "A place is identified by its Census GEOID, kept as text: 72 for Puerto Rico, 5 digits for a municipio, 10 for a barrio, 11 for a census tract and 12 for a block group. A code contains the code of the area it sits in. The areas are the 2020 Census areas of the geography crosswalk (geo/crosswalk.json). Counts add up from smaller areas to larger ones. Barrios and census tracts do not fit one inside the other: a count is moved between them with weights based on 2020 housing units, and the result is an estimate. Each variable names its levels from one list (dictionary_src/levels.json), shown in the table of this entry; the record of every file of Census areas states 2020 as the year of its boundaries; and every conversion between areas is listed with the tests that hold it (dictionary_src/conversions.json).",
   "unit": "Rule (no unit)",
   "value_type": "text",
   "geography": "Puerto Rico",
@@ -59,7 +59,7 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. The rules are in docs/geography.md.",
+  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. The contract stops a record of Census areas that does not state 2020 as the year of its boundaries (geography.boundary_year); standard 2 of the standards check counts it. tests/test_conversions.py checks the list of conversions and the published weights: the tract and barrio weights of the crosswalk, the municipio weights of the legislative districts and the regions add up to 1 for each area, and every area has a link. The rules are in docs/geography.md.",
   "sources": [
    "census_decennial",
    "census_tiger",
