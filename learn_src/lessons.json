@@ -78,7 +78,8 @@
     "vector-data",
     "raster-data",
     "gis"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "attributes",
@@ -101,8 +102,10 @@
    ],
    "glossary": [
     "attribute",
-    "geoid"
-   ]
+    "geoid",
+    "table-join"
+   ],
+   "do": true
   },
   {
    "id": "relations",
@@ -127,7 +130,8 @@
     "topology",
     "point-in-polygon",
     "dissolve"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "classes",
@@ -175,7 +179,8 @@
     "per-1-000-residents",
     "denominator",
     "choropleth-map"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "sure",
@@ -197,7 +202,8 @@
     "sampling-error",
     "estimate",
     "five-year-window"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "stack",
@@ -220,7 +226,8 @@
     "bivariate-map",
     "proportional-symbol-map",
     "commuting-flow"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "count",
@@ -521,7 +528,14 @@
    "population_blocks.json",
    "roads.bin",
    "acs_barrio.json",
-   "housing_series.json"
+   "housing_series.json",
+   "heat_surface.png",
+   "public_schools.geojson",
+   "transit_routes.geojson",
+   "power_lines.geojson",
+   "flood.geojson",
+   "protected.geojson",
+   "landcover_surface.json"
   ],
   "walk_minutes": [
    5,
@@ -536,6 +550,78 @@
    "few": 5,
    "many": 20,
    "close": 0.1
+  },
+  "read": {
+   "_about": "The lessons of Read a map that the visitor does (decision 137, step 3; learn_src/do_read.js). These are sizes of drawings, steps of sliders, tolerances and which layers to sort: never an answer. The build stops if a question's choices are not all different or a goal of a challenge cannot be reached.",
+   "shapes": {
+    "_about": "A1. The piece of the map around the plaza: w by h units, mpp meters to a unit. sort: six other layers to sort by how they draw, each with the file its kind is read from.",
+    "w": 600,
+    "h": 360,
+    "mpp": 3,
+    "sort": [
+     [
+      "schools",
+      "public_schools.geojson"
+     ],
+     [
+      "transit",
+      "transit_routes.geojson"
+     ],
+     [
+      "power",
+      "power_lines.geojson"
+     ],
+     [
+      "flood",
+      "flood.geojson"
+     ],
+     [
+      "protected",
+      "protected.geojson"
+     ],
+     [
+      "landcover",
+      "landcover_surface.json"
+     ]
+    ]
+   },
+   "attributes": {
+    "_about": "A2. The width of the small map of one municipio's barrios.",
+    "w": 300
+   },
+   "relations": {
+    "_about": "A3. The line the point moves along: found in steps of step_m toward the coast, drawn with `stops` positions, starting `lead` times its length behind the shared edge and ending past_m past the coast; the drawing is w by h with pad around the line. Two municipios touch when touch_corners corners of one are within touch_m of the other's outline.",
+    "toward": "north",
+    "step_m": 20,
+    "lead": 0.35,
+    "past_m": 300,
+    "stops": 40,
+    "w": 360,
+    "h": 400,
+    "pad": 24,
+    "touch_m": 30,
+    "touch_corners": 3
+   },
+   "rates": {
+    "_about": "A5. The top of the order the challenge speaks of, and how close a worked rate must be (a share of the answer).",
+    "top": 10,
+    "close": 0.1
+   },
+   "sure": {
+    "_about": "A6. The limits on the margin of error the slider offers, in percent of the estimate, and how close a typed value must be (a share of the answer).",
+    "min": 10,
+    "max": 100,
+    "step": 5,
+    "close": 0.02
+   },
+   "stack": {
+    "_about": "A7. The small map's width, the smallest and largest circle, the share of a municipio a filled circle hides before it counts as hidden, and how close an estimate must be (a share of the answer).",
+    "w": 200,
+    "r_min": 1.2,
+    "r_max": 7,
+    "hidden": 0.5,
+    "close": 0.15
+   }
   }
  }
 }
