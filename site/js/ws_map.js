@@ -229,6 +229,7 @@
   /** The workbench from the "On the map" panel: the list of places when there are some, else the table of the datasets. Again: it closes. */
   function bench() {
     const c = el('ebClose'); if (document.body.classList.contains('bench-open') && c) return void c.click();
+    if (typeof isMobile === 'function' && isMobile()) { const p = el('alChip'); if (p && p.getAttribute('aria-expanded') === 'true') p.click(); }   // a phone has no room for both
     const go = () => ECON.api.ready().then(ok => { if (ok) window.ECON.api.benchOpen(pointLayers().length ? 'places' : 'table'); });
     (typeof Facilities === 'undefined' ? Promise.resolve() : pointLib()).then(go, go).catch(() => {});   // econ_shell.js says what could not be loaded
   }
