@@ -1440,6 +1440,7 @@
       "scopes": [
         "common",
         "workspace_pages",
+        "workflows",
         "chat"
       ],
       "scripts": [
@@ -1448,7 +1449,8 @@
         "chatboot.js"
       ],
       "pick": [
-        "chat"
+        "chat",
+        "workspace_pages"
       ],
       "modules": {
         "glossary": {

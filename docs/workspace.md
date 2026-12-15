@@ -96,6 +96,34 @@ Nothing in the workspace is a list kept by hand.
 
 So adding a dataset is what it was (`docs/adding-data.md`): once the build has run and the generated files are committed, the dataset is in Data, on the map and on the timeline. A new area file for Workflows is the one exception: add a line to `AREAS` in `ws_flows.js`.
 
+## The examples of the Workflows page (15 December 2026)
+
+The Workflows page opens with ready-made examples, so a visitor sees a workflow run before building one (HANDOFF decision 138, step 1). They are the `EXAMPLES` list of `ws_flows.js`.
+
+| Example | Steps | What it teaches |
+|---|---|---|
+| Bridges in poor condition, by municipio (Transportation) | Source: bridges and tunnels (`bridges.geojson`). Keep the rows where the condition is poor. Summarize by municipio and add up the daily traffic. Output. | The step that keeps rows |
+| Public schools in the 1% flood zone (Education and hazards) | Source: public schools. Mark the ones inside the FEMA 1% flood area. Summarize by municipio and add up the students. Output. | The step that tests places against an area |
+
+What holds for every example:
+
+- **It is marked.** Each card of the list, and the open example, carry the tag "Example". No example has the "+" of a button that creates something.
+- **It cannot be overwritten.** An example is written in the script. "Save" keeps the visitor's own copy in the browser, and the copy loses the tag.
+- **It has an address.** `workflows.html#example=bridges` and `workflows.html#example=schools` open and run an example. An id the page does not know opens nothing.
+- **It is offered only when its file is there.** An example whose file of places is not in `data/registry.json` is left out of the list.
+- **Nothing runs until the visitor asks.** The page opens as before; a click on an example runs it.
+
+Three things changed for every workflow, not only the examples:
+
+- **Each step says what it does** in one sentence under its name (`HELP`).
+- **Columns and codes have words** where the file's own are short codes (`NAMES`): the bridges' `c` reads "Condition (c)" and its `P` reads "Poor (P)". A column with a list of codes gets a menu for the value, not a text box. For a file in `NAMES`, "add up" offers only the columns whose values can be added (daily traffic, length), never a year or a rating. A file that is not in `NAMES` works as before. The words come from the docstring of the script that writes the file (`transport_inventories.py`).
+- **A place takes the municipio its source gives it** (the `geoid` of its row), and the municipio its point falls in only when the file gives none. On 2026-12-15 six of the 2,430 bridges had a point outside every municipio outline (a bridge over water) and one a point in the next municipio; each is now counted where the bridge inventory places it. All 862 public schools fall in the municipio their file names, so the schools example gives the same counts as before.
+- **The note under a result is about that result.** A workflow with no "inside an area" step no longer gets the sentence about flood zones. A column with a known limit adds its own sentence (`CAVEATS`): what "poor" means, and that daily traffic added over bridges counts a vehicle once for each bridge it crosses. The years of the traffic counts are read from the file's own notes, never typed.
+
+`tests/workspace.test.js` runs the transportation example on a small file, and checks every column and code that an example or `NAMES` uses against the published files: a code the source adds later fails the test until it has a name.
+
+To add an example: add it to `EXAMPLES`, add its file to the page's `on_use` list in `dictionary_src/routes.json`, give its columns words in `NAMES` if they are codes, and write the Spanish in `i18n_src/es/workspace_pages.json`.
+
 ## A new page
 
 1. Copy the `<header class="topbar">` of an existing page, with its eight links. `tests/test_learn.py` checks the Learn link on every page.
