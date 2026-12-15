@@ -5249,6 +5249,53 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#money_munis",
+     "@type": "dcat:Dataset",
+     "identifier": "money_munis",
+     "title": {
+      "en": "Public money per resident by municipio: capital plan, disaster recovery grants, FEMA Public Assistance and yearly CDBG, map layer",
+      "es": "Public money per resident by municipio: capital plan, disaster recovery grants, FEMA Public Assistance and yearly CDBG, map layer"
+     },
+     "description": {
+      "en": "Public money per resident by municipio: capital plan, disaster recovery grants, FEMA Public Assistance and yearly CDBG, map layer. 78 records and 11 fields.",
+      "es": "Public money per resident by municipio: capital plan, disaster recovery grants, FEMA Public Assistance and yearly CDBG, map layer. 78 registros y 11 campos."
+     },
+     "keyword": {
+      "en": [
+       "Public money",
+       "Economy",
+       "Hazards"
+      ],
+      "es": [
+       "Dinero público",
+       "Economía",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-jp_pica",
+      "https://observatory.foundationpr.org/dictionary.html#src-usaspending",
+      "https://observatory.foundationpr.org/dictionary.html#src-openfema",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_pep"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/money_munis.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 265659,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#municipalities",
      "@type": "dcat:Dataset",
      "identifier": "municipalities",
