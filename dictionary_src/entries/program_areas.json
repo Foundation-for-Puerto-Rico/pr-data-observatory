@@ -1,0 +1,108 @@
+[
+  {
+    "id": "layers.qct_tracts",
+    "name": "Qualified Census Tracts (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84)",
+    "added": "2026-12-15",
+    "domain": "housing",
+    "domains": [
+      "housing",
+      "public-money"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer of the census tracts where a housing project built with the federal housing tax credit earns a larger credit, as HUD names them each year.",
+    "definition": "qct_tracts.geojson: one polygon per Qualified Census Tract of HUD's list for 2027 (224 of Puerto Rico's 939 tracts with an outline), with g (tract GEOID), t (tract number), m (municipio) and c (always 1).",
+    "geography": "Census tracts of the 2020 Census",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2027,
+      "last": 2027,
+      "frequency": "HUD names the tracts once a year for the next calendar year. The build checks HUD's layer every 30 days (refresh unit program_areas)."
+    },
+    "method": "program_areas.py reads the tract codes of Puerto Rico from HUD's Qualified Census Tracts service and the year the list covers from the service's description, and joins them to the tracts' display outlines (geo/tracts.geojson). The build stops when a tract of the list has no outline. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "hud_qct",
+      "census_cartographic"
+    ],
+    "source_detail": "HUD, Qualified Census Tracts for 2027 (eGIS feature service; updated 09/2026, last edited 2026-10-23), read 2026-12-15. Outlines of the Census cartographic boundary file.",
+    "how_to_read": "224 tracts in 65 municipios are Qualified Census Tracts for 2027. By HUD's definition a tract qualifies when at least half of its households have an income below 60% of the area's median, or when its poverty rate is at least 25%. Turn on the tax credit housing projects to see which projects stand in one.",
+    "caveats": [
+      "The layer says where the larger credit applies, not where projects were built or money was spent.",
+      "HUD's list gives the tracts only: it carries no income or poverty figure for each tract.",
+      "The law limits how much of a metropolitan area's population its Qualified Census Tracts may hold, so a tract can meet the income or poverty test and still not be on the list.",
+      "The outlines are for drawing only, not for measuring area."
+    ],
+    "see_also": [
+      "layers.lihtc",
+      "layers.oz_tracts",
+      "layers.nmtc_tracts"
+    ],
+    "where": {
+      "files": [
+        "qct_tracts.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=qct"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.nmtc_tracts",
+    "name": "Low-income community tracts, New Markets Tax Credit (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84)",
+    "added": "2026-12-15",
+    "domain": "economy",
+    "domains": [
+      "economy",
+      "communities",
+      "public-money"
+    ],
+    "group": "Economy layers",
+    "plain": "A map layer of the census tracts where an investment can qualify for the federal New Markets Tax Credit, shaded by the distress marks the US Treasury's CDFI Fund gives them.",
+    "definition": "nmtc_tracts.geojson: one polygon per census tract the CDFI Fund lists as a low-income community (857 of the 981 tracts in its file), with g (tract GEOID), t (tract number), m (municipio), c (1 low-income community with no distress mark, 2 severe distress, 3 deep distress), pv (poverty rate, %), mr (median family income as a percent of the area's benchmark), ur (unemployment rate, %), mt (1 in a metropolitan area) and hm (1 when it qualifies as a tract of a high migration rural county). The figures are those of the American Community Survey 2016-2020, as the CDFI Fund published them.",
+    "geography": "Census tracts of the 2020 Census",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2020,
+      "last": 2020,
+      "frequency": "The CDFI Fund replaces the file when it adopts a newer survey. The build checks its page every 30 days (refresh unit program_areas)."
+    },
+    "method": "program_areas.py finds the file on the CDFI Fund's geographic reports page, keeps Puerto Rico's rows and joins the low-income community tracts to the tracts' display outlines (geo/tracts.geojson). The class is the CDFI Fund's own: deep distress when the file marks it, else severe distress when the file marks it. The build stops when a tract is marked as distressed and not as a low-income community. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "cdfi_nmtc_lic",
+      "census_cartographic"
+    ],
+    "source_detail": "US Treasury, CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (file posted 2026-09), read 2026-12-15. Outlines of the Census cartographic boundary file.",
+    "how_to_read": "857 of the 981 tracts in the list are low-income communities: 33 with no distress mark, 151 in severe distress and 673 in deep distress. Most of Puerto Rico qualifies, so the map is most useful for the lighter tracts and for the 124 tracts that are not drawn. Click a tract for the poverty rate, family income and unemployment rate the CDFI Fund used.",
+    "caveats": [
+      "The figures are those of the American Community Survey 2016-2020, the survey the program uses. They are the program's figures, not current conditions, and they differ from the observatory's own tract estimates for 2020-2024.",
+      "They are survey estimates; the CDFI Fund's file gives no margin of error.",
+      "The layer says where an investment can qualify, not where investments were made. The New Markets Tax Credit investments are a dataset by municipio in the Analysis tab.",
+      "In 18 tracts the file gives no family income figure (too few sample cases).",
+      "The outlines are for drawing only, not for measuring area."
+    ],
+    "see_also": [
+      "layers.oz_tracts",
+      "layers.qct_tracts",
+      "layers.income_tracts"
+    ],
+    "where": {
+      "files": [
+        "nmtc_tracts.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Economy",
+          "href": "index.html#l=nmtctracts"
+        }
+      ]
+    }
+  }
+]

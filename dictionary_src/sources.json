@@ -5579,5 +5579,71 @@
   "lineage": {
    "en": "USDA Rural Development's own monthly list of the rural rental and farm labor housing projects it finances. HUD's eGIS republishes an older copy (coverage 2018), which the observatory does not read."
   }
+ },
+ "hud_qct": {
+  "id": "hud_qct",
+  "kind": "data",
+  "name": "HUD — Qualified Census Tracts (eGIS open data)",
+  "publisher": "US Department of Housing and Urban Development (HUD), Office of Policy Development and Research (eGIS)",
+  "url": "https://hudgis-hud.opendata.arcgis.com/datasets/f55f80843c9a436ba8e578a54cdd8cea_0",
+  "more_links": [
+   {
+    "label": "ArcGIS REST feature service (the build reads it)",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0"
+   },
+   {
+    "label": "HUD USER: Qualified Census Tracts and Difficult Development Areas",
+    "url": "https://www.huduser.gov/portal/datasets/qct.html"
+   }
+  ],
+  "licence": "US Government work (17 U.S.C. 105: no copyright in the United States); the item's license text is HUD's disclaimer of warranty and liability and states no other license",
+  "licence_class": "open",
+  "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "credit": "Source: US Department of Housing and Urban Development, Qualified Census Tracts for 2027 (eGIS), Puerto Rico, read December 2026.",
+  "access": "ArcGIS REST query of the feature service (no key), STATE = '72': the tract code of each Qualified Census Tract (224 on 2026-12-15; data last edited 2026-10-23). The service's address says 2026; its description gives the year covered (2027, updated 09/2026), and the build reads the year from the description.",
+  "cadence": "HUD names the tracts once a year, in the autumn, for the next calendar year. The freshness check reads the layer's last edit date every 30 days (refresh unit program_areas).",
+  "used_for": "The Qualified Census Tracts map layer (qct_tracts.geojson).",
+  "terms_note": "The list gives which tracts qualify and no figure for each tract. The observatory draws them on the Census Bureau's display outlines, not on HUD's.",
+  "authority": "authoritative",
+  "lineage": {
+   "en": "HUD's own yearly designation of Qualified Census Tracts under section 42(d)(5)(B) of the Internal Revenue Code. HUD's eGIS keeps the lists of earlier years as separate services; the observatory reads the newest."
+  },
+  "verified": {
+   "date": "2026-12-15",
+   "status": "verified"
+  }
+ },
+ "cdfi_nmtc_lic": {
+  "id": "cdfi_nmtc_lic",
+  "kind": "data",
+  "name": "CDFI Fund — New Markets Tax Credit low-income communities and distress (ACS 2016-2020)",
+  "publisher": "US Department of the Treasury, Community Development Financial Institutions Fund (CDFI Fund)",
+  "url": "https://www.cdfifund.gov/documents/geographic-reports",
+  "more_links": [
+   {
+    "label": "The NMTC program",
+    "url": "https://www.cdfifund.gov/programs-training/programs/new-markets-tax-credit"
+   },
+   {
+    "label": "The credit: 26 U.S.C. 45D (Cornell LII)",
+    "url": "https://www.law.cornell.edu/uscode/text/26/45D"
+   }
+  ],
+  "licence": "US Government work (17 U.S.C. 105: no copyright in the United States); the CDFI Fund states no other license for the file",
+  "licence_class": "open",
+  "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+  "credit": "Source: US Department of the Treasury, CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress, file posted September 2026.",
+  "access": "The .xlsx the CDFI Fund's geographic reports page links as 'New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress' (no key; 10.3 MB, posted 2026-09). The build reads the national sheet in memory, keeps nine columns of Puerto Rico's 981 rows (tract, metropolitan or not, low-income community, poverty rate, median family income as a share of the area's, unemployment rate, high migration rural county, severe distress, deep distress) and deletes the file.",
+  "cadence": "The CDFI Fund replaces the file when it adopts a newer American Community Survey or corrects it (the September 2026 file only changed the format). The freshness check reads the page every 30 days (refresh unit program_areas).",
+  "used_for": "The Low-income community tracts (New Markets Tax Credit) map layer (nmtc_tracts.geojson).",
+  "terms_note": "The figures are those the CDFI Fund published from the American Community Survey 2016-2020, the survey the program uses; they are older than the observatory's own tract estimates (2020-2024) and are shown as the program's figures, not as current conditions.",
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The CDFI Fund's own list of the census tracts that are low-income communities under 26 U.S.C. 45D(e), with its distress marks. The observatory's NMTC investments come from another CDFI Fund file (source nmtc)."
+  },
+  "verified": {
+   "date": "2026-12-15",
+   "status": "verified"
+  }
  }
 }
