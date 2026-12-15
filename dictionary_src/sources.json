@@ -318,7 +318,7 @@
   "credit": "Source: US Census Bureau, TIGERweb (2010 and 2020 Census counts, 2020 Census blocks, 2023 generalized boundaries)",
   "access": "ArcGIS REST services (public web services that return map data on request) on tigerweb.geo.census.gov, no key, always filtered to STATE='72'. 2020 Census Counties (layer 82) give each municipio's population, housing units and area. Generalized_ACS2023 Counties 500K (layer 11) give the shoreline-clipped boundaries drawn on the maps. 2010 Census Counties (layer 100) give 2010 population. 2020 Census Blocks (layer 10) give block population. Generalized_ACS2023 County Subdivisions 500K (layer 7) give barrio outlines. 2020 Census Tracts (layer 6), Block Groups (layer 8) and County Subdivisions (layer 20) give each unit's name, land area, residents and housing units; the county subdivision outlines at full resolution place each census block in its barrio (geo.py). Layer 10 also gives each block's 15-digit id, housing units and land area.",
   "cadence": "The Census Bureau issues these layers by vintage (the 2010 and 2020 censuses, and 2023 generalized boundaries), so they do not change between vintages. The observatory keeps one snapshot, downloaded on 1 October 2026 (the tract, block group and county subdivision tables and the block ids on 6 October 2026), and renews it only when FPR rebuilds the data (a new snapshot).",
-  "used_for": "Municipality and barrio boundaries, the 2010 and 2020 population and housing-unit counts per municipality, the block population behind the transit coverage figures, and the municipality of each place and stop. The 2020 geography crosswalk (units, parents, residents and housing units of each unit, barrio-to-tract weights) and the block ids and housing units behind it.",
+  "used_for": "Municipality and barrio boundaries, the 2010 and 2020 population and housing-unit counts per municipality, the block population behind the transit coverage figures, and the municipality of each place and stop. The 2020 geography crosswalk (units, parents, residents and housing units of each unit, barrio-to-tract weights) and the block ids and housing units behind it. The ZIP Code Tabulation Areas of the Homes FEMA inspected map layer (fema_homes_zip.geojson).",
   "terms_note": "The Census Bureau's TIGER/Line technical documentation says copyright protection is not available for works of the US Government and asks users to cite the Census Bureau as the source. The Bureau's citation page adds that conclusions drawn from any analysis of the data are the sole responsibility of the performing party. FPR's use of these data is not endorsed by the Census Bureau. The 2020 layer's legal boundaries include coastal water (they reach 3 nautical miles out), so the maps and point lookups use the shoreline-clipped generalized boundaries instead. Barrios are Census county subdivisions. The observatory does not use parcel (catastro) data from CRIM, the Centro de Recaudación de Ingresos Municipales (Municipal Revenue Collection Center).",
   "verified": {
    "date": "2026-10-06",
@@ -528,6 +528,47 @@
   "authority": "authoritative",
   "lineage": {
    "en": "FEMA's own project and subapplication records. Authoritative for Public Assistance and Hazard Mitigation dollars by applicant or benefiting municipio; COR3 and USAspending report the same obligations and are never added to them."
+  }
+ },
+ "openfema_housing_assistance": {
+  "id": "openfema_housing_assistance",
+  "kind": "data",
+  "name": "FEMA — OpenFEMA Housing Assistance Program Data (owners and renters)",
+  "publisher": "Federal Emergency Management Agency (FEMA)",
+  "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
+  "more_links": [
+   {
+    "label": "OpenFEMA terms and conditions",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions"
+   },
+   {
+    "label": "Housing Assistance Program Data, Owners, v2",
+    "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2"
+   },
+   {
+    "label": "Housing Assistance Program Data, Renters, v2",
+    "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-renters-v2"
+   },
+   {
+    "label": "Disaster Declarations Summaries, v2",
+    "url": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"
+   }
+  ],
+  "licence": "US Government work; OpenFEMA terms apply",
+  "licence_class": "open",
+  "licence_url": "https://www.fema.gov/about/openfema/terms-conditions",
+  "credit": "Source: Federal Emergency Management Agency (FEMA), OpenFEMA API v2 (https://www.fema.gov/api/open/v2/): Housing Assistance Program Data - Owners and - Renters, and Disaster Declarations Summaries, retrieved 15 December 2026. This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).",
+  "access": "OpenFEMA API, version 2 (https://www.fema.gov/api/open/v2/), no key, read 1,000 rows at a time: HousingAssistanceOwners and HousingAssistanceRenters (state eq 'PR'), DisasterDeclarationsSummaries (used to date each disaster), PublicAssistanceFundedProjectsDetails (stateNumberCode eq '72') and HmaSubapplications (subapplicantStateAbbreviation eq 'PR').",
+  "cadence": "FEMA refreshes its housing and public assistance datasets daily, and the declarations about every 20 minutes. The observatory reads them only when FPR rebuilds the data (a new snapshot) and keeps a copy between rebuilds, so its figures can differ from FEMA's current data.",
+  "used_for": "The Homes FEMA inspected after disasters map layer (fema_homes_zip.geojson): registrations, inspected homes by damage and aid approved, by disaster and ZIP code.",
+  "terms_note": "OpenFEMA's terms ask users to name the endpoint (with its version) and the date and time the data were retrieved. They also ask users to include this statement: 'This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).' The terms limit use to statistical research or as a reporting record, bar re-identifying people, and bar using the data to decide anyone's eligibility for benefits. FEMA says the housing and project figures come from its case systems, not its official financial systems, and can differ slightly from USAspending. Housing records are aggregated and non-personal. A large part of Public Assistance is recorded as statewide and cannot be placed in a municipality: in the 2026-10 snapshot, the statewide share of each declaration year's obligations ranges from 11% (2010) to 88% (2009).",
+  "verified": {
+   "date": "2026-12-15",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "FEMA's own count of registrations for Individual Assistance, inspections and aid approved, summed by FEMA by disaster, county, city and ZIP code. Authoritative for those counts; it holds only households that registered."
   }
  },
  "hrsa_sites": {

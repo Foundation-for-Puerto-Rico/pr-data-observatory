@@ -1,0 +1,56 @@
+[
+  {
+    "id": "layers.fema_homes_zip",
+    "name": "Homes FEMA inspected after disasters, by ZIP code (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84); homes with damage per 100 housing units",
+    "added": "2026-12-15",
+    "domain": "housing",
+    "domains": [
+      "housing",
+      "hazards",
+      "public-money"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer that shades each ZIP code by the homes where a FEMA inspector recorded damage after a disaster, for each 100 homes there. A menu picks Hurricane María, Hurricane Fiona, the 2020 earthquakes or Hurricane Irene.",
+    "definition": "fema_homes_zip.geojson: one polygon per 2020 Census ZIP Code Tabulation Area with hu (2020 Census housing units) and, for each of four disasters, the valid registrations for FEMA Individual Assistance (_reg), the inspected households where the inspector recorded damage, owners and renters (_dmg, _own, _rent), the aid approved under the Individuals and Households Program (_usd) and the damaged homes per 100 housing units.",
+    "geography": "ZIP Code Tabulation Areas of the 2020 Census (132)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2011,
+      "last": 2022,
+      "frequency": "FEMA refreshes the datasets daily; the figures of a closed disaster change little. The build checks the row counts every 30 days (refresh unit fema_homes)."
+    },
+    "method": "fema_homes.py reads Puerto Rico's rows of OpenFEMA's Housing Assistance Program Data for owners and for renters (v2) and sums them by disaster and ZIP code. A home counts as damaged when the inspector recorded damage: for owners, the rows' four bands of inspected damage above zero; for renters, moderate, major or substantial damage. The sums are joined to the ZIP Code Tabulation Areas of TIGERweb and divided by the area's 2020 Census housing units. A count from 1 to 9 is never written, and an area with fewer than 500 housing units gets no rate. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "openfema_housing_assistance",
+      "census_tiger"
+    ],
+    "source_detail": "FEMA, OpenFEMA Dataset: Housing Assistance Program Data - Owners - v2 and - Renters - v2 (https://www.fema.gov/api/open/v2/HousingAssistanceOwners and HousingAssistanceRenters), retrieved 2026-12-15. This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. Census Bureau, TIGERweb, 2020 Census ZIP Code Tabulation Areas, read 2026-12-15.",
+    "how_to_read": "Darker ZIP codes had more damaged homes for each 100 homes. For Hurricane María inspectors recorded damage in 366,332 homes of households that registered; for Hurricane Fiona, 62,798; for the 2020 earthquakes, 28,577; for Hurricane Irene, 25,010. Click a ZIP code for the registrations, the damaged homes of owners and renters and the aid approved for each disaster.",
+    "caveats": [
+      "Only households that registered with FEMA and were inspected are counted. Where people did not or could not apply, the figure is lower than the real damage.",
+      "The damage an inspector records includes damage to personal property (appliances, furniture, tools), not only to the building.",
+      "FEMA records the ZIP code the applicant gave, often the mailing one. A post office box ZIP code has no area on the map: 4,304 damaged homes of Hurricane María and 653 of Hurricane Fiona carry such a code and are not drawn.",
+      "FEMA says the data are self-reported and subject to human error.",
+      "The housing units are those of the 2020 Census for every disaster, so the rate of an older disaster is approximate.",
+      "A ZIP code with 1 to 9 registrations or damaged homes is not shaded and its figures are not shown, to protect the households.",
+      "A ZIP code area is the Census Bureau's approximation of a postal ZIP code and can cross municipio lines."
+    ],
+    "see_also": [
+      "layers.money_munis"
+    ],
+    "where": {
+      "files": [
+        "fema_homes_zip.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=femahomes"
+        }
+      ]
+    }
+  }
+]
