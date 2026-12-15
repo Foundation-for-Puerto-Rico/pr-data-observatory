@@ -10,7 +10,14 @@
   "Some small-municipality figures are withheld to protect employers’ confidentiality, so the place has no value.": "Algunas cifras de municipios pequeños se suprimen para proteger la confidencialidad de los patronos, así que ese lugar queda sin valor.",
   "A pattern across places does not describe the people who live there.": "Un patrón entre lugares no describe a las personas que viven allí.",
   "<b>±</b> is the margin of error at 90% confidence. <i>Italic</i> values have a margin of error above 30% of the estimate: treat them with caution.": "<b>±</b> es el margen de error con un 90% de confianza. Los valores en <i>cursiva</i> tienen un margen de error superior al 30% del estimado: trátelos con cautela.",
-  "Italic values are less reliable: a margin of error above 30% of the estimate, or fewer than 10 counted.": "Los valores en cursiva son menos confiables: margen de error superior al 30% del estimado o menos de 10 contados.",
+  "Italic values are less reliable: a margin of error above 30% of the estimate, a share of exactly 100% with no margin, or fewer than 10 counted.": "Los valores en cursiva son menos confiables: margen de error superior al 30% del estimado, proporción de exactamente 100% sin margen de error o menos de 10 contados.",
   "less reliable": "menos confiable",
-  "Computed in the browser from other series ({formula}); it is not a published figure, and margins of error are not carried through.": "Calculado en el navegador a partir de otras series ({formula}); no es una cifra publicada, y los márgenes de error no se propagan."
+  "Computed in the browser from other series ({formula}); it is not a published figure, and margins of error are not carried through.": "Calculado en el navegador a partir de otras series ({formula}); no es una cifra publicada, y los márgenes de error no se propagan.",
+  "Hatched: a share of exactly 100%, with no margin of error": "Rayado: proporción de exactamente 100%, sin margen de error",
+  "Dashed outline: a share of exactly 100%, with no margin of error": "Contorno discontinuo: proporción de exactamente 100%, sin margen de error",
+  "{n} value has no margin of error, so it is not marked": [
+    "{n} valor no tiene margen de error, así que no está marcado",
+    "{n} valores no tienen margen de error, así que no están marcados"
+  ],
+  "Some values have no margin of error. The Census Bureau fixes some totals to its own estimates and gives them none; a share of exactly 100% leaves none to calculate. A missing margin does not mean the value is exact.": "Algunos valores no tienen margen de error. El Negociado del Censo ajusta algunos totales a sus propios estimados y no les da margen; en una proporción de exactamente 100% no se puede calcular. Que falte el margen no significa que el valor sea exacto."
 }

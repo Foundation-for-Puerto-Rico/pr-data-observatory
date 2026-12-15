@@ -84,7 +84,7 @@
     const g = D.guess, nb = D.n.barrio;
     K.choose($('lnSureGuess'), {
       id: 'sureGuess',
-      q: Th('The map marks an estimate as less reliable when its margin of error is above {r} of the estimate. Of the {m} barrios with a poverty rate, how many are marked?', { r: pc(D.rule), m: fmt(nb) }),
+      q: Th('The map marks an estimate as less reliable when its margin of error is above {r} of the estimate, or when it is exactly {h} with no margin. Of the {m} barrios with a poverty rate, how many are marked?', { r: pc(D.rule), h: pc(100), m: fmt(nb) }),
       options: g.options.map(x => ({
         label: fmt(x), right: x === g.answer,
         why: x === g.answer ? Th('{x} of the {m} barrios: more than half. Few people live in a barrio, so few homes answer the survey and the margin is wide.', { x: fmt(x), m: fmt(nb) })
@@ -125,7 +125,7 @@
 
   function start() {
     $('lnSureFig').innerHTML =
-      `<p>${Th('The poverty rate of the {n} municipios and of the {m} barrios that have one, in the survey of {w}: five years of answers pooled together. Each estimate has a margin of error. Set how wide a margin to accept.', { n: fmt(D.n.muni), m: fmt(D.n.barrio), w: esc(D.window) })}</p>` +
+      `<p>${Th('The poverty rate of the {n} municipios and of the {m} barrios that have one, in the survey of {w}: five years of answers pooled together. Each estimate has a margin of error, except in {k} barrios with a rate of exactly {h}: everyone in a small sample was below the poverty level, the formula gives no margin, and a map leaves them out at any limit. Set how wide a margin to accept.', { n: fmt(D.n.muni), m: fmt(D.n.barrio), w: esc(D.window), k: fmt(D.n.whole), h: pc(100) })}</p>` +
       `<div class="lk-ctl" id="lnSureLim1"></div><div id="lnSureView1"></div>` +
       `<p>${Th('Two estimates can also be too close to tell apart. Compare two municipios.')}</p>` +
       `<div class="lk-ctl" id="lnSureTwo1"></div><div id="lnSurePair"></div>` +

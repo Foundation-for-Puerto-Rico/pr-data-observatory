@@ -159,7 +159,7 @@ const ecJs = {};
 const ecScripts = (files) => files.reduce((p, src) => p.then(() => ecJs[src] || (ecJs[src] = new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); delete ecJs[src]; fail(new Error(src)); }; document.body.appendChild(s); }))), Promise.resolve());
 function ecLevelDraw(L) {   // a shaded layer by barrio: js/econ_level.js and its Spanish (I18N.load), loaded on first use
   if (typeof EconLevel !== 'undefined' && (EC.lvOk || !L)) return EconLevel.draw(L);
-  if (L) (EC.lvP = EC.lvP || allIn([I18N.load('econ_level'), ecScripts(['js/econ_level.js?v=8'])]).then(() => { EC.lvOk = true; }, e => { EC.lvP = null; throw e; })).then(ecRender, () => toast(T('The barrio values could not be loaded. Check your connection and try again.')));
+  if (L) (EC.lvP = EC.lvP || allIn([I18N.load('econ_level'), ecScripts(['js/econ_level.js?v=9'])]).then(() => { EC.lvOk = true; }, e => { EC.lvP = null; throw e; })).then(ecRender, () => toast(T('The barrio values could not be loaded. Check your connection and try again.')));
 }
 // ── The map by region or district (decision 133, step 3b; docs/map-by.md) ────────
 // Settings > Area of any shaded layer: the municipios (the default), its barrios, or a larger area for the whole map: the tourism regions, the senatorial or the
@@ -346,7 +346,7 @@ function ecSkeleton() {
     <div class="note">${Th('<b>Where the work is versus where people live.</b> Jobs, wages and establishments are counted at the workplace (QCEW); income, poverty and commuting describe residents (ACS). San Juan and Guaynabo look rich in jobs partly because workers commute in. “Jobs per employed resident” shows it.')}</div>
     <div class="note">${Th('<b>Dollars.</b> Tick “inflation-adjusted” on a dollar layer to compare years in {year} dollars. The index is the US one, not a Puerto Rico index, so it is only an approximation of how prices changed on the island. ACS dollars are already in the final year of each five-year window.', { year: EC.cpiRef || T('recent') })}</div>
     <div class="note">${Th('<b>Small places and withheld data.</b> Survey figures (ACS, LAUS) are noisy for small municipalities; margins of error (±) are shown where published. The jobs data hide cells that would identify one employer, so some sectors are blank in small municipalities. The informal economy is not in the jobs data; self-employed residents are a rough window on it.')}</div>
-    <div class="note">${Th('<b>Hatching.</b> A hatched municipality has a less reliable value: a margin of error above 30% of the estimate, or fewer than 10 counted. The legend says which, and the values in the pop-up are in italics.')}</div>
+    <div class="note">${Th('<b>Hatching.</b> A hatched municipality has a less reliable value: a margin of error above 30% of the estimate, a share of exactly 100% with no margin, or fewer than 10 counted. The legend says which, and the values in the pop-up are in italics.')}</div>
     <h2 class="sec">${esc(T('Sources'))}</h2><div id="ecSources"></div>`;
 }
 function ecRenderPresets() {

@@ -279,9 +279,11 @@ module.exports = function (site, spec, X) {
     const over = (v, m, share) => v != null && m != null && m > 0 && (v === 0 || m / Math.abs(v) > share);   // Core.reliability.isUnreliable, at any share
     const rule = Reliability.MOE_SHARE;
     need([[10, 3.1], [10, 3], [0, 1], [10, 0]].every(([v, m]) => over(v, m, rule) === Reliability.isUnreliable(v, m)), 'lesson A6: the rule here is not the map\'s own');
+    const whole = (v, m) => v.filter((x, i) => Reliability.isWhole(x, m[i], '%')).length, wb = whole(bv, bm), wm = whole(mv, mm);   // a rate of exactly 100% with no margin: marked on the map, kept at no limit
+    need(wb && !wm, 'lesson A6: no barrio has a rate of exactly 100% with no margin, or a municipio has one: its text says otherwise');
     const have = (a) => a.filter(v => v != null).length, flagged = (v, m, s) => v.filter((x, i) => over(x, m[i], s)).length;
     const nb = have(bv), nm = have(mv), limits = [];
-    for (let p = R.min; p <= R.max; p += R.step) limits.push({ pct: p, muni: nm - flagged(mv, mm, p / 100), barrio: nb - flagged(bv, bm, p / 100) });
+    for (let p = R.min; p <= R.max; p += R.step) limits.push({ pct: p, muni: nm - flagged(mv, mm, p / 100), barrio: nb - wb - flagged(bv, bm, p / 100) });
     const at = limits.find(l => l.pct === Math.round(rule * 100));
     need(at, 'lesson A6: the limits offered do not include the map\'s own');
     const half = limits.find(l => l.barrio > nb / 2);
@@ -292,7 +294,7 @@ module.exports = function (site, spec, X) {
     let close = 0, far = 0;
     for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { if (apart(i, j)) far++; else close++; }
     need(close && far && apart(order[0], order[order.length - 1]), 'lesson A6: every pair of municipios is apart, or none is, or the highest and the lowest are not');
-    const fb = flagged(bv, bm, rule), fm = flagged(mv, mm, rule), fi = flagged(iv, im, rule), none = bv.length - nb;
+    const fb = wb + flagged(bv, bm, rule), fm = flagged(mv, mm, rule), fi = flagged(iv, im, rule), none = bv.length - nb;
     // a barrio with few residents, to read a margin: the one at the tenth of the barrios with the fewest residents (as the lesson's figure had)
     const small = bv.map((v, i) => [bp[i], i]).filter(t => bv[t[1]] != null && t[0]).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
     const s = small[Math.floor(small.length / 10)][1], sb = B.find(b => b.p.geoid === ab.geo.ids[s]);
@@ -300,7 +302,7 @@ module.exports = function (site, spec, X) {
     const mr = med(names.map(n => muni[n].population_2020)), br = med(bp);
     need(mr > br, 'lesson A6: the municipios do not have more residents than the barrios');
     return {
-      window: ab.notes.windows[ab.notes.windows.length - 1], year: +yr, rule: Math.round(rule * 100), limits, n: { muni: nm, barrio: nb }, names, rate: mv, moe: mm, first: order[0], last: order[order.length - 1],
+      window: ab.notes.windows[ab.notes.windows.length - 1], year: +yr, rule: Math.round(rule * 100), limits, n: { muni: nm, barrio: nb, whole: wb }, names, rate: mv, moe: mm, first: order[0], last: order[order.length - 1],
       guess: { answer: fb, options: distinct([Math.round(nb * fm / nm), Math.round(nb / 4), fb, nb].sort((p, q) => p - q), 'lesson A6: Guess first'), muni: fm, as_muni: Math.round(nb * fm / nm), quarter: Math.round(nb / 4) },
       goal: { more_than: Math.floor(nb / 2), at: half.pct },
       back: { answer: fm, options: distinct([fm, none, fi, fb].sort((p, q) => p - q), 'lesson A6: On the real map'), barrio: fb, none, income: fi },

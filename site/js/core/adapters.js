@@ -214,7 +214,7 @@
       const ys = Object.keys(v.years).map(Number).sort((p, q) => p - q);
       const whyAt = new Map(); (v.noValueWhy || []).forEach(w => (w.ids || []).forEach(id => whyAt.set(id, w.why)));   // noValueWhy: [{ why, ids }], why some areas are empty when it is not the dataset's noValue (a barrio with no residents: landslide.py)
       const why = whyAt.size ? ids.map(id => whyAt.get(id) || null) : null;
-      ds.levels = { ...(ds.levels || {}), [level]: { ids, ys, series(E, L, r, period) {
+      ds.levels = { ...(ds.levels || {}), [level]: { ids, ys, years: v.years, moe: v.moe, series(E, L, r, period) {
         const want = period == null ? ys[ys.length - 1] : period, y = ys.filter(x => x <= want).pop() ?? ys[0], vals = v.years[y], pct = L.norm === 'pctile';
         const a = pct ? stats.percentiles(vals, vals.length) : vals;
         return { ids, names, values: a, moe: pct ? null : (v.moe ? v.moe[y] : null), flags: { exact: y === want, early: want < ys[0], noValue: a.map(x => x == null), why: why && a.map((x, i) => x == null ? why[i] : null) },
@@ -233,10 +233,10 @@
   const UNIT_WORDS = { acs_population: TK('people'), housing_units: TK('housing units'), households: TK('households'), avg_household_size: TK('people per household'), median_age: TK('years'), median_year_built: TK('year'), gini: TK('index from 0 to 1') };   // the variables that have no unit symbol
   function levelTable(E, key, level, o = {}) {
     const v = E.V[key], lv = v && v.levels && v.levels[level]; if (!lv) return null;
-    const { T } = dep('text'), reliability = dep('reliability'), hasM = !!v.moe, share = v.unit === '%', name = o.name || ((n) => n && n.en), mun = o.municipality || (() => '');
+    const { T } = dep('text'), reliability = dep('reliability'), hasM = !!v.moe, name = o.name || ((n) => n && n.en), mun = o.municipality || (() => '');
     const win = (y) => v.time && v.time.type === 'window' ? `${y - 4}–${y}` : String(y);
     const per = lv.ys.map(y => E.series({ key }, y, level)), first = per[0], marginOf = (s, i) => s.moe ? s.moe[i] : null;
-    const rough = (s, i) => { const x = s.values[i]; return x != null && (reliability.isUnreliable(x, marginOf(s, i)) || (share && x === 100 && marginOf(s, i) == null)); };
+    const rough = (s, i) => { const x = s.values[i]; return x != null && (reliability.isUnreliable(x, marginOf(s, i)) || (hasM && reliability.isWhole(x, marginOf(s, i), v.unit))); };
     const blank = (i) => hasM && per.some(s => s.values[i] != null && marginOf(s, i) == null);
     const header = ['GEOID', T('Area'), T('Municipality'), ...lv.ys.flatMap(y => hasM ? [win(y), T('{year} margin of error', { year: win(y) }), T('{year} less reliable', { year: win(y) })] : [win(y)]), T('Variable'), T('Unit'), T('Dictionary entry'), T('Source'), ...(hasM ? [T('Note')] : [])];
     const unit = v.unit === '%' ? T('percent') : v.unit === '$' ? T('US dollars of the last year of each window') : T(UNIT_WORDS[key] || TK('count')), src = T('US Census Bureau, American Community Survey 5-year estimates; margins of error at 90% confidence; neighboring windows share four of their five years'), why = T('A blank margin of error means that none is published: the Census Bureau controls the figure, or the share is exactly 100%, or its margin works out to zero (which would read as exact).');

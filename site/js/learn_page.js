@@ -136,7 +136,7 @@
     relations: ['js/learn_do_relations_data.js?v=1', 'js/learn_do_relations.js?v=1'],
     classes: ['js/core/classify.js?v=2', MINI, MAP, 'js/learn_do_classes_data.js?v=1', 'js/learn_do_classes.js?v=1'],
     rates: [MINI, MAP, 'js/learn_do_rates_data.js?v=1', 'js/learn_do_rates.js?v=1'],
-    sure: ['js/learn_do_sure_data.js?v=1', 'js/learn_do_sure.js?v=1'],
+    sure: ['js/learn_do_sure_data.js?v=2', 'js/learn_do_sure.js?v=2'],
     stack: [MINI, MAP, 'js/learn_do_stack_data.js?v=1', 'js/learn_do_stack.js?v=1'],
     count: ['js/learn_do_count_data.js?v=1', 'js/learn_do_count.js?v=1'],
     overlay: ['js/learn_do_overlay_data.js?v=1', 'js/learn_do_overlay.js?v=1'],

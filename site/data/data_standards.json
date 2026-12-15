@@ -546,7 +546,7 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 201,
+   "met": 200,
    "of": 206,
    "exceptions": [
     {
@@ -568,6 +568,12 @@
      },
      "items": [
       "municipalities.json"
+     ]
+    },
+    {
+     "reason": null,
+     "items": [
+      "tract_layers.geojson"
      ]
     }
    ]

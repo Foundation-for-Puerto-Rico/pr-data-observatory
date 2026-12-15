@@ -33,7 +33,7 @@
  "Municipio": "Municipio",
  "Residents (2020 Census)": "Residentes (Censo 2020)",
  "Barrios: surface heat, greenness and residents, side by side": "Barrios: calor de la superficie, verdor y residentes, uno al lado del otro",
- "{n} barrios. Values in italics have a margin of error above 30% of the estimate; ± is the margin of error at 90% confidence.": "{n} barrios. Los valores en cursiva tienen un margen de error mayor que el 30 % del estimado; ± es el margen de error con 90 % de confianza.",
+ "{n} barrios. Values in italics have a margin of error above 30% of the estimate, or are exactly 100% with no margin; ± is the margin of error at 90% confidence.": "{n} barrios. Los valores en cursiva tienen un margen de error mayor que el 30 % del estimado, o son exactamente 100 % sin margen; ± es el margen de error con 90 % de confianza.",
  "Rank correlations across the barrios": "Correlaciones de rangos entre los barrios",
  "{a} and {b}: {rho}": "{a} y {b}: {rho}",
  "{measure}: margin of error": "{measure}: margen de error",
@@ -120,5 +120,6 @@
  "<b>Copernicus Sentinel-2.</b> Level-2A surface reflectance, Collection 1, from Earth Search on AWS. Contains modified Copernicus Sentinel data.": "<b>Sentinel-2 de Copernicus.</b> Reflectancia de la superficie del Nivel 2A, Colección 1, de Earth Search en AWS. Contiene datos modificados de Copernicus Sentinel.",
  "<b>U.S. Census Bureau.</b> American Community Survey 5-year estimates and the 2020 Census, by county subdivision (barrio). US Government work.": "<b>Negociado del Censo de EE. UU.</b> Estimados de 5 años de la Encuesta sobre la Comunidad y el Censo 2020, por subdivisión de condado (barrio). Obra del Gobierno de EE. UU.",
  "<b>Data and method.</b> The data file is data/urban_heat.json (urban_heat.py), built only from the observatory's published barrio files; the methods of the land measures are in docs/heat.md, docs/ecostress.md and docs/vegetation.md of the project repository.": "<b>Datos y método.</b> El archivo de datos es data/urban_heat.json (urban_heat.py), construido solo con los archivos por barrio que publica el observatorio; los métodos de las medidas del terreno están en docs/heat.md, docs/ecostress.md y docs/vegetation.md del repositorio del proyecto.",
- "<b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Urban heat, PR Data Observatory, Snapshot 2026-10 (draft). Data: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) and U.S. Census Bureau.": "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, Área de conocimiento: Calor urbano, Observatorio de Datos de PR, Snapshot 2026-10 (borrador). Datos: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) y Negociado del Censo de EE. UU."
+ "<b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Urban heat, PR Data Observatory, Snapshot 2026-10 (draft). Data: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) and U.S. Census Bureau.": "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, Área de conocimiento: Calor urbano, Observatorio de Datos de PR, Snapshot 2026-10 (borrador). Datos: USGS (Landsat), NASA (ECOSTRESS), Copernicus (Sentinel-2) y Negociado del Censo de EE. UU.",
+ "exactly 100%, with no margin of error": "exactamente 100 %, sin margen de error"
 }
