@@ -59,10 +59,9 @@ def plain_file(reg=None, en=None, current=None):
     """i18n_src/dictionary_plain.json with the summary of each list in both languages (its other entries as they are)."""
     reg = _load(REG) if reg is None else reg
     current = _load(PLAIN_FILE) if current is None else current
-    out = {k: v for k, v in current.items() if not k.startswith("classes.")}
-    for c in reg["lists"]:
-        if not held(c):
-            out[f"classes.{c['id']}"] = {"en": plain(c["name"]["en"]), "es": plain(c["name"]["es"], es=True)}
+    want = {f"classes.{c['id']}": {"en": plain(c["name"]["en"]), "es": plain(c["name"]["es"], es=True)} for c in reg["lists"] if not held(c)}
+    out = {k: want.get(k, v) for k, v in current.items() if not k.startswith("classes.") or k in want}   # in place: comparisons.py writes the same file
+    out.update({k: v for k, v in want.items() if k not in out})
     return out
 
 
