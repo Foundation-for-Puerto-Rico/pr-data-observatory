@@ -189,7 +189,10 @@ Outside standard: the Consumer Price Index for All Urban Consumers (CPI-U) of th
 - **Files a page saves.** A table or a list saved from a page carries, inside the file, the credit and license of its sources
   (`site/js/download.js`; `docs/governance.md`, rule 4.1). Its name begins with `pr_` or names its page; the files of the registers begin
   with `pr_observatory_`. written.
-- **What a file says about itself** (when it was built, its sources, at its top): **counted**, standard 11.
+- **What a file says about itself.** At its top, when it was built (`built`) and its sources: `sources` (names, links and licenses),
+  `source` (a sentence) or `source_ids` (the ids of `dictionary_src/sources.json` that its contract record lists). `header.py` adds the
+  one a builder leaves out; `registry.py` runs it on every rebuild. A snapshot also states the date its source was read (section 3).
+  Five files cannot take a header, four lists and one table keyed by municipio; each is a stated exception. **required**: standard 11.
 
 Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 
@@ -345,7 +348,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 8 | Missing values are blank, not a code | required | 6 |
 | 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
-| 11 | Files describe themselves | counted | 9 |
+| 11 | Files describe themselves | required | 9 |
 | 12 | Sources say how they differ | required | 11 |
 
 A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in

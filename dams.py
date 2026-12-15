@@ -31,6 +31,7 @@ from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "dams"
@@ -145,7 +146,7 @@ def build(refresh=False, check=False):
         f"{n['fair']} fair, {n['poor']} poor, {n['unsatisfactory']} unsatisfactory, {n['not_rated']} not rated")
     if check:
         old = json.loads(OUT_LAYER.read_text(encoding="utf-8")) if OUT_LAYER.exists() else None
-        if old is None or {**old, "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
+        if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
             print(f"{OUT_LAYER.name} is not what the cache gives: run python dams.py")
             return 1
         print(f"{OUT_LAYER.name} matches the cache")
