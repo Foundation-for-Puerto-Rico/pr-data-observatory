@@ -5729,6 +5729,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#nmtc_tracts",
+     "@type": "dcat:Dataset",
+     "identifier": "nmtc_tracts",
+     "title": {
+      "en": "Low-income community tracts for the New Markets Tax Credit, with the CDFI Fund's distress marks, map layer",
+      "es": "Sectores de comunidades de bajos ingresos para el Crédito Contributivo por Nuevos Mercados, con las marcas de dificultad del CDFI Fund, capa del mapa"
+     },
+     "description": {
+      "en": "Low-income community tracts for the New Markets Tax Credit, with the CDFI Fund's distress marks, map layer. 857 records and 9 fields.",
+      "es": "Sectores de comunidades de bajos ingresos para el Crédito Contributivo por Nuevos Mercados, con las marcas de dificultad del CDFI Fund, capa del mapa. 857 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy",
+       "Communities",
+       "Public money"
+      ],
+      "es": [
+       "Economía",
+       "Comunidades",
+       "Dinero público"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-cdfi_nmtc_lic",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_cartographic"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/nmtc_tracts.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 1043966,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#nonprofit_series",
      "@type": "dcat:Dataset",
      "identifier": "nonprofit_series",
@@ -6610,6 +6655,49 @@
        "downloadURL": "https://observatory.foundationpr.org/data/publicos.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 804742,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#qct_tracts",
+     "@type": "dcat:Dataset",
+     "identifier": "qct_tracts",
+     "title": {
+      "en": "Qualified Census Tracts for the housing tax credit (HUD), map layer",
+      "es": "Qualified Census Tracts for the housing tax credit (HUD), map layer"
+     },
+     "description": {
+      "en": "Qualified Census Tracts for the housing tax credit (HUD), map layer. 224 records and 4 fields.",
+      "es": "Qualified Census Tracts for the housing tax credit (HUD), map layer. 224 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Public money"
+      ],
+      "es": [
+       "Vivienda",
+       "Dinero público"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hud_qct",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_cartographic"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/qct_tracts.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 230551,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9986,6 +10074,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-cdfi_nmtc_lic",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "CDFI Fund — New Markets Tax Credit low-income communities and distress (ACS 2016-2020)"
+   },
+   "publisherName": "US Department of the Treasury, Community Development Financial Institutions Fund (CDFI Fund)",
+   "page": "https://www.cdfifund.gov/documents/geographic-reports",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work (17 U.S.C. 105: no copyright in the United States); the CDFI Fund states no other license for the file"
+    },
+    "page": "https://www.law.cornell.edu/uscode/text/17/105"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The CDFI Fund's own list of the census tracts that are low-income communities under 26 U.S.C. 45D(e), with its distress marks. The observatory's NMTC investments come from another CDFI Fund file (source nmtc)."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-cee_results",
    "@type": "prov:Entity",
    "title": {
@@ -11299,6 +11409,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "HUD's own list of federally assisted public housing developments. Other subsidized housing is not in it: tax credit projects are in HUD's National LIHTC Database, a separate source of the register."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-hud_qct",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "HUD — Qualified Census Tracts (eGIS open data)"
+   },
+   "publisherName": "US Department of Housing and Urban Development (HUD), Office of Policy Development and Research (eGIS)",
+   "page": "https://hudgis-hud.opendata.arcgis.com/datasets/f55f80843c9a436ba8e578a54cdd8cea_0",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work (17 U.S.C. 105: no copyright in the United States); the item's license text is HUD's disclaimer of warranty and liability and states no other license"
+    },
+    "page": "https://www.law.cornell.edu/uscode/text/17/105"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "HUD's own yearly designation of Qualified Census Tracts under section 42(d)(5)(B) of the Internal Revenue Code. HUD's eGIS keeps the lists of earlier years as separate services; the observatory reads the newest."
     }
    }
   },
