@@ -103,6 +103,13 @@
       return k === 'us_fiscal' ? T('federal fiscal year {year}', { year: lab }) : k === 'pr_fiscal' ? T('Puerto Rico fiscal year {year}', { year: lab }) : k === 'school' ? T('school year {year}', { year: lab }) : lab;
     };
     E.period = named;
+    /** What a dataset counts (jobs, residents, housing units), in the page's language: from series_counts.json, which the page sets on E.counted
+        when the legend first shows two layers (data standards, rule 12). Null until then, or when the dataset is not a count of something. */
+    E.counted = null;
+    E.counts = (key) => {
+      const c = E.counted, id = c && c.series && c.series[key], w = id && c.counted[id];
+      return w ? { id, name: w[lang()] || w.en } : null;
+    };
     /** The kind of period of a dataset, in words. */
     E.periodKind = (v) => {
       const t = v && v.time; if (!t) return '';
