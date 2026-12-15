@@ -122,7 +122,7 @@ const ProfRegion = (() => {
     const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), name, T('Margin of error'), T('Method'), T('Rest of Puerto Rico'), T('Puerto Rico')];
     const how = HOW();
     const rows = P.rows.map(r => [dname(r.dom), T(r.v.group), T(r.v.label), r.chip, r.r.value, r.r.moe, how[r.r.how], r.o ? r.o.value : null, r.prv]);
-    saveFile({ name: (reg.w ? `pr_district_profile_${reg.id}` : `pr_region_profile_${reg.id}`) + (ctx.year == null ? '' : '_' + ctx.year) + '.csv', rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
+    saveFile({ name: (reg.w ? `pr_district_profile_${reg.id}` : `pr_region_profile_${reg.id}`) + (ctx.year == null ? '' : '_' + ctx.year) + '.csv', rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)), blank: X.blanks(P.rows.map(r => r.v.key)) });
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { agg, POOL, CHANGE, LAND };

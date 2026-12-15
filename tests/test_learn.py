@@ -27,6 +27,19 @@ def written():
     return json.loads(js[js.index("{"):js.rindex("}") + 1])
 
 
+_COMPUTED = []
+
+
+def computed():
+    """Every figure learn.py computes, worked out once: the page's own file keeps only a part of them (learn.page_figures), because a lesson the
+    visitor does carries its values in a file of its own."""
+    if not _COMPUTED:
+        F = learn.figures(REG)
+        F.pop("_do"), F.pop("_map")
+        _COMPUTED.append(F)
+    return _COMPUTED[0]
+
+
 def done(lesson):
     """What a lesson the visitor does loads when it is opened: its values and right answers (site/js/learn_do_<lesson>_data.js)."""
     js = learn.do_js(lesson).read_text(encoding="utf-8")
@@ -71,6 +84,7 @@ class Registry(unittest.TestCase):
         self.assertTrue(any("used twice" in p for p in broken(lambda r: r["lessons"].append(copy.deepcopy(r["lessons"][first])))))
         self.assertTrue(any("English and Spanish" in p for p in broken(lambda r: r["lessons"][first]["title"].pop("es"))))
         self.assertTrue(any("does not start with its part's letter" in p for p in broken(lambda r: r["lessons"][first].update(code="Z9"))))
+        self.assertTrue(any("goal" in p and "English and Spanish" in p for p in broken(lambda r: r["parts"][0]["goal"].pop("es"))), "the line under a part's name on the lesson list")
         # the page and the registry must agree: a lesson marked built with no section, and a section the registry does not call built
         extra = lambda r: r["lessons"].append(dict(copy.deepcopy(r["lessons"][first]), id="nosuch", code="A9", status="built"))   # every lesson is built: a made-up one stands in
         self.assertTrue(any("has no section" in p for p in broken(extra)))
@@ -83,15 +97,22 @@ class Registry(unittest.TestCase):
         self.assertEqual(sorted(set(inputs) & by_bot), [], "a rebuild on a runner commits site/data only: a figure read from its files would go stale (docs/learn.md)")
         src = (ROOT / "learn.py").read_text(encoding="utf-8")
         read = set(re.findall(r'data / "([a-z_]+\.(?:json|geojson|bin))"', src))
-        self.assertEqual(read, set(inputs), "the registry lists exactly the files learn.py reads")
         helper = (ROOT / "learn_src" / "figures.js").read_text(encoding="utf-8")
-        self.assertLessEqual(set(re.findall(r"'data', '([a-z_]+\.(?:json|geojson|bin))'", helper)), set(inputs), "and the files its Node helper reads")
+        by_helper = set(re.findall(r"'data', '([a-z_]+\.(?:json|geojson|bin))'", helper))
+        self.assertLessEqual(by_helper, read, "learn.py names every file its Node helper reads")
+        # the helper of the lessons the visitor does (learn_src/do_read.js): the files it names, the layers the registry gives it to sort, and the heat image
+        do = (ROOT / "learn_src" / "do_read.js").read_text(encoding="utf-8")
+        by_do = set(re.findall(r"\bJ\('([a-z_]+\.(?:json|geojson))'\)", do)) | {f for _, f in REG["figures"]["read"]["shapes"]["sort"]}
+        self.assertIn("png8(heat.image)", do)
+        by_do.add(learn.load_json(SITE / "data" / "heat_surface.json")["image"])
+        self.assertNotRegex(do.replace("path.join(site, 'data', f)", "").replace("path.join(site, 'data', file)", ""), r"'data'", "do_read.js reads site/data through J() and png8() alone")
+        self.assertEqual(read | by_do, set(inputs), "the registry lists exactly the files learn.py and its Node helpers read")
 
 
 class Figures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.F = written()["figures"]
+        cls.F = computed()
 
     def test_distance_is_the_map_tools_own(self):
         # the flat projection of Core.study.ring: 110,574 m to a degree of latitude, 111,320 m x cos(latitude) to a degree of longitude
@@ -146,7 +167,7 @@ class Figures(unittest.TestCase):
 class StepTwoFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.F = written()["figures"]
+        cls.F = computed()
 
     def test_count_describes_the_barrios(self):
         import statistics
@@ -194,7 +215,7 @@ class StepTwoFigures(unittest.TestCase):
 class StepThreeFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.F = written()["figures"]
+        cls.F = computed()
 
     def test_attributes_read_one_barrio_and_its_join(self):
         a = self.F["attributes"]
@@ -269,7 +290,7 @@ class StepThreeFigures(unittest.TestCase):
     def test_no_answer_is_typed_by_hand(self):
         """Decision 137: a right answer is computed by learn.py. A lesson's script marks the right option by comparing with its data, and its sentences carry no number."""
         lessons = [l["id"] for l in REG["lessons"] if l.get("do")]
-        self.assertEqual(lessons, ["classes"])
+        self.assertEqual(lessons, ["shapes", "attributes", "relations", "classes", "rates", "sure", "stack"], "the seven lessons of Read a map")
         for l in lessons:
             js = (SITE / "js" / f"learn_do_{l}.js").read_text(encoding="utf-8")
             rights = re.findall(r"\bright: ([^,}]+)", js)
@@ -296,10 +317,278 @@ class StepThreeFigures(unittest.TestCase):
         self.assertIn(f"const MOE_SHARE = {learn.MOE_SHARE}, ", js, "the lesson flags what the map flags")
 
 
+class LessonsYouDo(unittest.TestCase):
+    """Decision 137, step 3: the six other lessons of "Read a map" that the visitor does. Each right answer is worked out here again, in Python, from the
+    published files or from the figures learn.py computes on its own; the lessons' data come from the map's code run with Node (learn_src/do_read.js)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.F = computed()
+        cls.muni = learn.load_json(SITE / "data" / "municipalities.json")
+        cls.series = learn.load_json(SITE / "data" / "housing_series.json")
+        cls.barrios = [f["properties"] for f in learn.load_json(SITE / "data" / "barrios.geojson")["features"]]
+        cls.html = (SITE / "learn.html").read_text(encoding="utf-8")
+
+    def var(self, key, year):
+        return next(v for v in self.series["vars"] if v["key"] == key)["years"][str(year)][:78]
+
+    def test_the_page_keeps_only_what_another_lessons_figure_quotes(self):
+        """The seven lessons carry their values in files of their own, loaded when a lesson is opened. Of them, the file the page loads first keeps only
+        what a figure of another lesson still quotes (site/js/learn_figs.js)."""
+        W, figs = written()["figures"], (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8")
+        doing = [l["id"] for l in REG["lessons"] if l.get("do")]
+        self.assertEqual({k: sorted(W[k]) for k in doing if k in W}, {"shapes": ["cell_m"], "rates": ["top_count"]})
+        for k in doing:
+            for n in set(re.findall(r"\bF\." + k + r"\.(\w+)", figs)):
+                self.assertEqual(W[k][n], self.F[k][n], f"learn_figs.js quotes F.{k}.{n}")
+        self.assertEqual({k: v for k, v in W.items() if k not in doing}, {k: v for k, v in self.F.items() if k not in doing}, "the other lessons keep every figure")
+        two = [{"id": "a", "do": True}, {"id": "b", "do": True}]
+        self.assertEqual(learn.page_figures({"a": {"x": 1, "y": 2}, "b": {"z": 3}, "c": 4}, two, "F.a.y and F.c"), {"a": {"y": 2}, "c": 4})
+        with self.assertRaises(KeyError, msg="a figure quotes a name learn.py does not compute"):
+            learn.page_figures({"a": {"x": 1}}, two, "F.a.gone")
+
+    def test_a1_layers_and_shapes(self):
+        s, F = done("shapes"), self.F["shapes"]
+        n = {l["key"]: l["n"] for l in s["layers"]}
+        heat = learn.load_json(SITE / "data" / "heat_surface.json")
+        self.assertEqual(n, {"places": F["points"], "streams": F["lines"], "barrios": F["barrios"], "surfheat": heat["cells_drawn"]}, "each layer's pieces, as learn.py and the heat build count them")
+        self.assertEqual({l["key"]: l["kind"] for l in s["layers"]}, {"places": "point", "streams": "line", "barrios": "area", "surfheat": "grid"}, "one layer of each kind")
+        self.assertEqual(s["guess"]["answer"], max(n, key=n.get))
+        self.assertEqual(s["guess"]["times"], round(n["surfheat"] / n["places"]))
+        self.assertEqual((s["cells"]["across"], s["cells"]["down"], s["cells"]["m"]), (heat["size"][0], heat["size"][1], round(heat["pixel_m"])))
+        # the drawing order: the panes of the map (site/js/app.js), the grid at the bottom
+        self.assertEqual(sorted(s["order"]), sorted(n))
+        self.assertEqual(s["back"]["answer"], s["order"][0])
+        panes = dict(kv.split(":") for kv in re.search(r"const panes = \{([^}]*)\}", (SITE / "js" / "app.js").read_text(encoding="utf-8")).group(1).replace(" ", "").split(","))
+        self.assertLess(int(panes["surfheat"]), int(panes["barrios"]))
+        self.assertEqual(min(("surfheat", "barrios"), key=lambda k: int(panes[k])), s["back"]["answer"])
+        self.assertLess(int(panes["barrios"]), 400, "under Leaflet's own pane for lines and areas, where the streams are drawn")
+        # the practice: each layer's kind, read here from its file
+        def kind(f):
+            g = learn.load_json(SITE / "data" / f)
+            if "features" not in g:
+                return "grid" if "pixel_m" in g else None
+            return {"Point": "point", "LineString": "line", "Polygon": "area"}[g["features"][0]["geometry"]["type"].replace("Multi", "")]
+        sort = s["practice"]["sort"]
+        self.assertEqual(sort["answer"], {k: kind(f) for k, f in REG["figures"]["read"]["shapes"]["sort"]})
+        self.assertEqual(sort["items"], [k for k, _ in REG["figures"]["read"]["shapes"]["sort"]])
+        self.assertEqual(set(sort["answer"].values()), {"point", "line", "area", "grid"}, "the six layers to sort cover the four kinds")
+        self.assertEqual(s["practice"]["river"]["answer"], "line")
+        # the piece of the map is around the plaza of lesson B3, and its link opens there with the four layers
+        self.assertEqual(s["at"], {k: self.F["near"][k] for k in ("place", "municipality", "lat", "lng")})
+        m = s["map"]
+        self.assertEqual(len(m["grid"]["cls"]), m["grid"]["cols"] * m["grid"]["rows"])
+        self.assertTrue(m["areas"] and m["lines"] and m["points"], "the piece shows the four layers")
+        for k in ("places", "watersheds", "barrios", "surfheat"):
+            self.assertIn(k, LAYERS)
+        self.assertIn("&l=places,watersheds,barrios,surfheat", (SITE / "js" / "learn_do_shapes.js").read_text(encoding="utf-8"))
+
+    def test_a2_attributes_and_joins(self):
+        a, B = done("attributes"), self.barrios
+        names = [b["barrio"] for b in B]
+        count = {n: names.count(n) for n in set(names)}
+        self.assertEqual(a["barrios"], len(B))
+        self.assertEqual(a["names"]["shared"], sum(1 for c in count.values() if c > 1))
+        self.assertEqual(a["names"]["barrios"], sum(c for c in count.values() if c > 1))
+        self.assertEqual((a["names"]["top_n"], count[a["names"]["top"]]), (max(count.values()),) * 2)
+        self.assertEqual(a["names"]["municipios"], len({b["municipality"] for b in B}))
+        g = a["guess"]
+        self.assertEqual(g["answer"], a["names"]["shared"])
+        self.assertEqual(sorted(g["options"]), sorted({a["names"]["top_n"], a["names"]["municipios"], a["names"]["shared"], a["names"]["barrios"]}))
+        self.assertEqual(len(set(g["options"])), 4)
+        # the rows of the figure: the barrios of one municipio, as the map's layer has them
+        mine = {b["barrio"]: b for b in B if b["municipality"] == a["municipality"]}
+        self.assertEqual(sorted(r["name"] for r in a["rows"]), sorted(mine))
+        for r in a["rows"]:
+            b = mine[r["name"]]
+            self.assertEqual((r["geoid"], r["assets"], r["sfha"], r["lodging"]), (b["geoid"], b["assets"], b["sfha"], b["lodging"]))
+            self.assertEqual(r["same"], count[r["name"]], "how many barrios of Puerto Rico have this name")
+            self.assertEqual(sorted(r["where"]), sorted(x["municipality"] for x in B if x["barrio"] == r["name"] and x["municipality"] != a["municipality"]))
+        self.assertTrue(any(r["same"] > 1 for r in a["rows"]) and any(r["same"] == 1 for r in a["rows"]), "the challenge can be met: a shared name and a name of its own")
+        top = max(mine.values(), key=lambda b: b["assets"])
+        self.assertEqual(a["top"], top["barrio"])
+        k = a["back"]
+        self.assertEqual((k["answer"], k["assets"], k["lodging"], k["per_km2"]), (top["sfha"], top["assets"], top["lodging"], round(top["assets_per_km2"])))
+        self.assertEqual(len(set(k["options"])), 4)
+        self.assertIn(k["answer"], k["options"])
+        # the practice
+        key, rows = a["practice"]["key"], a["practice"]["rows"]
+        self.assertEqual(key["different"]["geoid"], len({b["geoid"] for b in B}))
+        self.assertEqual(key["different"]["barrio"], len(count))
+        self.assertEqual(key["different"]["municipality"], a["names"]["municipios"])
+        self.assertEqual([c for c, d in key["different"].items() if d == len(B)], [key["answer"]], "one column alone names one barrio only")
+        self.assertEqual((rows["answer"], rows["fields"], rows["stacked"]), (len(B), len(B[0]), 2 * len(B)))
+        self.assertEqual(rows["columns"], rows["fields"] + rows["acs"])
+        self.assertEqual(rows["acs"], len(learn.acs_barrios()[2]), "the columns of the survey file of the barrios")
+        self.assertIn('id="lnAttributesTry"', self.html)
+
+    def test_a3_spatial_relations(self):
+        r, F = done("relations"), self.F["relations"]
+        p = r["places"]
+        self.assertEqual((p["counted"], p["in_barrio"], p["loose"], p["no_point"], p["median_m"]), (F["places"], F["in_barrio"], F["loose"], F["no_point_no_barrio"], F["median_m"]), "as learn.py counts them on its own")
+        g = r["guess"]
+        self.assertEqual(g["answer"], F["loose"])
+        self.assertEqual(g["share"], round(F["loose"] / F["places"] * 100, 1))
+        self.assertEqual(sorted(g["options"]), sorted({0, F["no_point_no_barrio"], F["loose"], round(F["places"] / 10)}))
+        # the line the point moves on: inside a barrio, across the edge two barrios share, over the drawn coast and out
+        kinds = [s["s"] for s in r["stops"]]
+        self.assertEqual(kinds[0], "in")
+        self.assertEqual((kinds.count("edge"), kinds.count("coast")), (1, 1))
+        self.assertLess(kinds.index("edge"), kinds.index("coast"))
+        self.assertTrue(all(k == "out" for k in kinds[kinds.index("coast") + 1:]) and kinds[-1] == "out")
+        edge = r["stops"][kinds.index("edge")]
+        self.assertEqual({r["names"][edge["a"]], r["names"][edge["b"]]}, {r["first"], r["second"]})
+        self.assertTrue(all(s["near"] > 0 for s in r["stops"] if s["s"] == "out"))
+        # the municipios that touch one: worked out here from the outlines, as shared corners
+        feats = learn.load_json(SITE / "data" / "municipios.geojson")["features"]
+        def corners(geom):
+            polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+            return {(round(x, 5), round(y, 5)) for poly in polys for ring in poly for x, y in ring}
+        by = {f["properties"]["municipality"]: corners(f["geometry"]) for f in feats}
+        k = r["back"]
+        touching = sorted(n for n, c in by.items() if n != k["name"] and len(c & by[k["name"]]) >= 2)
+        self.assertEqual(k["list"], touching)
+        self.assertEqual(k["answer"], len(touching))
+        self.assertIn(k["answer"], k["options"])
+        # the practice: a region's rate counts each municipio by its residents, as Build my region does
+        reg = r["practice"]["region"]
+        self.assertEqual(reg["names"][0], k["name"])
+        self.assertLessEqual(set(reg["names"][1:]), set(k["list"]), "a region of municipios that touch")
+        whole = sum(a * b for a, b in zip(reg["rates"], reg["residents"])) / sum(reg["residents"])
+        self.assertEqual(reg["answer"], round(whole, 1))
+        self.assertEqual(reg["plain"], round(sum(reg["rates"]) / 3, 1))
+        self.assertEqual(reg["highest"], round(max(reg["rates"]), 1))
+        self.assertEqual(len(set(reg["options"])), 3)
+        self.assertGreater(abs(reg["plain"] - reg["answer"]), 1, "the plain average is a different answer")
+        left = r["practice"]["left"]
+        self.assertEqual(left["count"], self.muni[left["name"]]["assets"])
+        self.assertEqual(left["in_barrios"], sum(b["assets"] for b in self.barrios if b["municipality"] == left["name"]))
+        self.assertEqual(left["answer"], left["count"] - left["in_barrios"])
+        self.assertGreater(left["answer"], 0)
+
+    def test_a5_counts_and_rates(self):
+        t = done("rates")
+        pop = self.var("population", t["residents_year"])
+        self.assertEqual(t["residents_year"], self.series["latest"]["pop"], "the newest estimate of residents: the one the map divides by")
+        self.assertEqual(t["names"], self.series["geo"]["names"][:78])
+        for name, (count, people, rate, km2, dens), res in zip(t["names"], t["rows"], pop):
+            self.assertEqual((count, people), (self.muni[name]["assets"], res))
+            self.assertAlmostEqual(rate, count / people * t["per"], places=3)
+            self.assertAlmostEqual(dens, count / km2, places=2)
+        rate = [r[2] for r in t["rows"]]
+        count = [r[0] for r in t["rows"]]
+        g = t["guess"]
+        self.assertEqual(g["answer"], rate.index(max(rate)))
+        self.assertIn(count.index(max(count)), g["options"], "the municipio with the most places is one of the choices")
+        self.assertEqual(len(set(g["options"])), 4)
+        # the map's classes: five with about the same number of municipios, and no municipio in a class under a lower rate's
+        for mode, col in (("count", 0), ("per1000", 2), ("perkm2", 4)):
+            cls = [int(c) for c in t["cls"][mode]]
+            self.assertEqual(sorted(set(cls)), [0, 1, 2, 3, 4])
+            self.assertTrue(all(14 <= cls.count(c) <= 17 for c in range(5)))
+            ranked = sorted(range(78), key=lambda i: t["rows"][i][col])
+            self.assertEqual([cls[i] for i in ranked], sorted(cls))
+        k = t["back"]
+        rank = lambda vals, i: sorted(vals, reverse=True).index(vals[i]) + 1
+        self.assertLessEqual(rank(count, k["i"]), t["top"])
+        self.assertEqual(rank(rate, k["i"]), max(rank(rate, i) for i in range(78) if rank(count, i) <= t["top"]), "of the ten with the most places, the one that falls furthest per 1,000 residents")
+        self.assertEqual(k["answer"], int(t["cls"]["per1000"][k["i"]]))
+        self.assertEqual(k["classes"], 5)
+        w = t["practice"]["work"]
+        self.assertEqual(w["answer"], round(count[w["i"]] / t["rows"][w["i"]][1] * t["per"], 1))
+        # the challenge can be met both ways
+        top = lambda vals: {i for i in range(78) if rank(vals, i) <= t["top"]}
+        self.assertTrue(top(count) - top(rate) and top(rate) - top(count))
+        # the practice: a count of older residents follows the residents, not their share
+        o = t["practice"]["older"]
+        share = self.var("age65_pct", t["residents_year"])
+        self.assertTrue(re.search(r"\b65\b", next(v for v in self.series["vars"] if v["key"] == "age65_pct")["label"]) and o["age"] == 65)
+        older = [p * s / 100 for p, s in zip(pop, share)]
+        land = [r[3] for r in t["rows"]]
+        self.assertEqual((o["with_people"], o["with_share"], o["with_land"]), (len(top(older) & top(pop)), len(top(older) & top(share)), len(top(older) & top(land))))
+        self.assertEqual(o["answer"], "people")
+        self.assertGreater(o["with_people"], max(o["with_share"], o["with_land"]))
+        for link in ('index.html#s=assets"', 'index.html#s=assets_per_1000_residents"', 'index.html#s=assets_per_km2"'):
+            self.assertIn(link, self.html, "the three maps the lesson compares")
+
+    def test_a6_how_sure(self):
+        s, F = done("sure"), self.F["sure"]
+        self.assertEqual((s["window"], s["year"], s["rule"]), (F["window"], F["year"], round(learn.MOE_SHARE * 100)))
+        self.assertEqual(s["n"], {"muni": F["muni"]["n"], "barrio": F["barrio"]["n"]})
+        g, k = s["guess"], s["back"]
+        self.assertEqual((g["answer"], g["muni"]), (F["barrio"]["flagged"], F["muni"]["flagged"]), "as learn.py counts them on its own, with the map's rule")
+        self.assertEqual(g["as_muni"], round(F["muni"]["flagged"] / F["muni"]["n"] * F["barrio"]["n"]))
+        self.assertEqual(g["quarter"], round(F["barrio"]["n"] / 4))
+        self.assertEqual((k["answer"], k["barrio"], k["none"], k["income"]), (F["muni"]["flagged"], F["barrio"]["flagged"], F["barrio"]["none"], F["income_barrio"]["flagged"]))
+        for q in (g, k):
+            self.assertEqual(len(set(q["options"])), 4)
+            self.assertIn(q["answer"], q["options"])
+        # the slider: each limit keeps what is at or under it; the map's own limit keeps what the map does not mark
+        mv, mm = self.var("poverty_pct", s["year"]), next(v for v in self.series["vars"] if v["key"] == "poverty_pct")["moe"][str(s["year"])][:78]
+        self.assertEqual((s["rate"], s["moe"]), (mv, mm))
+        spec = REG["figures"]["read"]["sure"]
+        self.assertEqual([l["pct"] for l in s["limits"]], list(range(spec["min"], spec["max"] + 1, spec["step"])))
+        for l in s["limits"]:
+            self.assertEqual(l["muni"], sum(1 for v, m in zip(mv, mm) if v is not None and m is not None and (m == 0 or (v and m / abs(v) * 100 <= l["pct"]))))
+        at = {l["pct"]: l for l in s["limits"]}
+        self.assertEqual((at[s["rule"]]["muni"], at[s["rule"]]["barrio"]), (F["muni"]["n"] - F["muni"]["flagged"], F["barrio"]["n"] - F["barrio"]["flagged"]))
+        self.assertTrue(all(a["barrio"] <= b["barrio"] and a["muni"] <= b["muni"] for a, b in zip(s["limits"], s["limits"][1:])))
+        # the challenge: not reached where the figure starts (the map's own limit), reached one step on
+        self.assertEqual(s["goal"]["more_than"], F["barrio"]["n"] // 2)
+        self.assertLessEqual(at[s["rule"]]["barrio"], s["goal"]["more_than"])
+        self.assertEqual(s["goal"]["at"], min(p for p, l in at.items() if l["barrio"] > s["goal"]["more_than"]))
+        gap = lambda i, j: abs(mv[i] - mv[j]) - math.hypot(mm[i], mm[j])
+        self.assertGreater(gap(s["first"], s["last"]), 0, "the two municipios the figure opens with can be told apart")
+        self.assertTrue(any(gap(i, j) <= 0 for i in range(78) for j in range(i)), "and some pair cannot")
+        low = s["practice"]["low"]
+        self.assertEqual(low["answer"], round(low["rate"] - low["moe"], 1))
+        self.assertEqual(low["high"], min(100, round(low["rate"] + low["moe"], 1)))
+        self.assertTrue(learn.unreliable(low["rate"], low["moe"]))
+        why = s["practice"]["why"]
+        self.assertGreater(why["muni"], why["barrio"])
+        for link in ('index.html#e=poverty_pct.f"', 'index.html#e=poverty_pct.b"'):
+            self.assertIn(link, self.html)
+
+    def test_a7_several_datasets(self):
+        k = done("stack")
+        self.assertEqual(k["names"], self.series["geo"]["names"][:78])
+        self.assertEqual((k["poverty"], k["degrees"]), (self.var("poverty_pct", k["year"]), self.var("bachelors_pct", k["year"])))
+        self.assertEqual(k["residents"], [self.muni[n]["population_2020"] for n in k["names"]])
+        self.assertEqual((k["year"], k["census"]), (self.series["latest"]["acs"], 2020))
+        a, b = [int(c) for c in k["a"]], [int(c) for c in k["b"]]
+        G = k["guess"]["groups"]
+        counts = [[sum(1 for i in range(78) if b[i] == y and a[i] == x) for x in range(G)] for y in range(G)]
+        self.assertEqual(k["counts"], counts, "counts[degrees group][poverty group], counted here from the groups")
+        for groups, vals in ((a, k["poverty"]), (b, k["degrees"])):   # three groups of about the same number, none under a lower value's
+            self.assertTrue(all(24 <= groups.count(g) <= 28 for g in range(G)))
+            ranked = sorted(range(78), key=lambda i: vals[i])
+            self.assertEqual([groups[i] for i in ranked], sorted(groups))
+        flat = [c for row in counts for c in row]
+        self.assertEqual((k["max"], k["min"]), (max(flat), min(flat)))
+        self.assertEqual(flat.count(k["max"]), 1, "one box holds the most: the first goal of the challenge names it")
+        self.assertEqual(k["guess"]["answer"], G * G)
+        self.assertEqual(sorted(k["guess"]["options"]), sorted({G, 2 * G, G * G, k["guess"]["classes"] ** 2}))
+        back = k["back"]
+        self.assertEqual(back["answer"], counts[0][G - 1], "low in degrees, high in poverty: the bottom right box of the map's legend")
+        self.assertEqual(back["counts"], {"poor_few": counts[0][G - 1], "rich_many": counts[G - 1][0], "poor_many": counts[G - 1][G - 1], "rich_few": counts[0][0]})
+        self.assertEqual(len(set(back["options"])), 3)
+        self.assertGreater(min(counts[0][G - 1], counts[G - 1][0]), 2 * max(counts[0][0], counts[G - 1][G - 1]), "the lesson's point: two corners full, two almost empty")
+        nine = k["practice"]["ninth"]
+        self.assertEqual(nine["answer"], round(78 / (G * G)))
+        hollow = k["practice"]["hollow"]
+        self.assertEqual(hollow["answer"], "cover")
+        self.assertGreater(hollow["hidden"], 0)
+        spec = REG["figures"]["read"]["stack"]
+        self.assertAlmostEqual(max(k["r"]), spec["r_max"], places=1)
+        self.assertEqual(k["residents"].index(max(k["residents"])), k["r"].index(max(k["r"])), "the area of a circle grows with the residents")
+        self.assertIn('index.html#e=poverty_pct.f.value.blue.q.1.0.0.85.0,bachelors_pct.f.value.green.q.1.0.0.85.0"', self.html, "the link the lesson reads the nine boxes from")
+        grid = re.search(r"const BIVARIATE = (\[\[.*?\]\]);", (SITE / "js" / "core" / "palettes.js").read_text(encoding="utf-8")).group(1)
+        self.assertEqual(k["grid"], json.loads(grid.replace("'", '"')), "the nine colors of the map's own legend")
+
+
 class StepFourFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.F = written()["figures"]
+        cls.F = computed()
 
     def test_areasize_compares_two_sizes_of_the_same_figure(self):
         a = self.F["areasize"]
@@ -309,7 +598,8 @@ class StepFourFigures(unittest.TestCase):
         self.assertLessEqual(a["barrio"]["n"], self.F["sure"]["barrio"]["n"] - self.F["sure"]["barrio"]["flagged"], "only the estimates the map does not flag")
         s = a["spread"]
         self.assertLessEqual(s["low"]["rate"], s["high"]["rate"])
-        js = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
+        js = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8")
+        self.assertIn("F.areasize", js, "the file that draws this lesson's figure")
         self.assertNotIn("low.barrio", js, "the barrios of the widest spread are not named on the page")
         self.assertNotIn("high.barrio", js)
 
@@ -338,7 +628,7 @@ class StepFourFigures(unittest.TestCase):
 class StepFiveFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.F = written()["figures"]
+        cls.F = computed()
 
     def test_owndata_quotes_the_tools_own_limits(self):
         o = self.F["owndata"]
@@ -366,6 +656,43 @@ class StepFiveFigures(unittest.TestCase):
         css = (SITE / "css" / "learn.css").read_text(encoding="utf-8")
         self.assertIn("body.ln-print-guide main > :not(#guide)", css)
 
+    def test_one_lesson_at_a_time_and_the_whole_page_on_request(self):
+        """Decision 137, step 2: the page's own HTML is the lesson list, so nothing jumps when its script runs; a lesson opens alone; the whole
+        page stays one link away; and a browser without scripts still gets every lesson."""
+        html = (SITE / "learn.html").read_text(encoding="utf-8")
+        css = (SITE / "css" / "learn.css").read_text(encoding="utf-8")
+        self.assertIn('<main class="page ln-page" id="lnMain" data-view="home">', html)
+        self.assertIn('html:not(.ln-all) .ln-page[data-view="home"] > .lesson:not(:target), html:not(.ln-all) .ln-page[data-view="home"] > #guide:not(:target) { display: none; }', css,
+                      "the list first, and a link straight to a lesson shows that lesson before the script runs")
+        self.assertIn('html:not(.ln-all) .ln-page[data-view="home"]:has(> .lesson:target, > #guide:target) > :is(#lnHero, #lessons, #about) { display: none; }', css,
+                      "a link straight to a lesson shows it alone from the first paint")
+        # the whole page is whole from the first paint: the head marks <html> with the same test of the address that learn_page.js uses
+        test = "/(^|[?&])view=all(&|$)/.test(location.search"
+        self.assertIn("<script>if (" + test + ")) document.documentElement.classList.add('ln-all');</script>", html)
+        self.assertIn("ALL = " + test + " || '')", (SITE / "js" / "learn_page.js").read_text(encoding="utf-8"))
+        self.assertIn('<noscript><style>.ln-page[data-view] > section { display: block !important; }</style></noscript>', html, "without scripts: every lesson")
+        kids = re.findall(r"\n  <(\w+)[ >]", html[html.index("<main"):html.index("</main>")])   # the children of <main>, by the page's own indent
+        self.assertEqual(kids.count("section"), 3 + len(REG["lessons"]) + 1, "the list, each lesson, the guide and the notes below are sections: the rule for a browser without scripts shows them all")
+        self.assertEqual(sorted(set(kids)), ["div", "nav", "section"])
+        for part in ('<nav class="ln-nav ln-noprint" id="lnBar" data-t="skip" hidden></nav>', '<div class="ln-end ln-noprint" id="lnEnd" data-t="skip" hidden></div>',
+                     '<p class="ln-try" id="lnStart" data-t="skip"></p>', '<div class="ln-path" id="lnCards" data-t="skip"></div>',
+                     '<div class="ln-progress ln-noprint" id="lnProgress" role="status" data-t="skip"></div>', '<p class="ln-small ln-noprint" id="lnAll" data-t="skip"></p>'):
+            self.assertIn(part, html)
+        self.assertEqual(len(re.findall(r'<section class="hero" id="lnHero">', html)), 1)
+        self.assertIn("@media print { .ln-nav, .ln-end, .ln-progress, #lnAll { display: none !important; } }", css, "a printed lesson carries no buttons")
+        self.assertIn("  body.research .topbar, .toc, .skip, .ln-try, .ln-switch, #chatFab, .chat-fab { display: none !important; }", css,
+                      "the site's top bar and menu stay off the printed page: css/ws.css shows them on a narrow screen with !important, so this rule must be the more specific one")
+        # the bar's part names: without scripts each goes to its part's first lesson; the script points them at the part on the list
+        for p in REG["parts"]:
+            first = min((l for l in REG["lessons"] if l["part"] == p["id"] and l["status"] == "built"), key=lambda l: int(l["code"][1:]))
+            self.assertIn(f'<a id="lnToc-{p["id"]}" href="#lesson-{first["id"]}">{p["name"]["en"]}</a>', html)
+        js = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
+        self.assertIn("const a = $('lnToc-' + p.id); if (a) a.href = '#part-' + p.id;", js)
+        # the page says what it keeps, and no longer says it keeps nothing
+        self.assertNotIn("Nothing is stored", html)
+        self.assertIn("The marks are kept only in this browser, with no name, and nothing is sent.", html)
+        self.assertEqual([p["goal"]["en"] for p in written()["parts"]], [p["goal"]["en"] for p in REG["parts"]], "the line under each part's name comes from the registry")
+
 
 class Links(unittest.TestCase):
     def test_the_link_map_names_built_lessons_and_real_tools_layers_and_terms(self):
@@ -390,7 +717,7 @@ class Links(unittest.TestCase):
 
     def test_the_map_and_the_glossary_use_the_link_map(self):
         app = (SITE / "js" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("addJs('js/learn_links.js?v=6')", app)
+        self.assertIn("addJs('js/learn_links.js?v=7')", app)
         self.assertIn('id="helpLearn"', (SITE / "index.html").read_text(encoding="utf-8"))
         self.assertIn("learnLinks().then((L) => {", (SITE / "js" / "maptools.js").read_text(encoding="utf-8"))
         g = (SITE / "js" / "core" / "glossary.js").read_text(encoding="utf-8")
@@ -451,11 +778,24 @@ class Page(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', PAGE)
         self.assertIn("<b>In review.</b>", PAGE)
         self.assertIn("Draft prepared with the help of Claude (artificial intelligence).", PAGE)
-        self.assertNotIn("localStorage", (SITE / "js" / "learn_page.js").read_text(encoding="utf-8"), "nothing is stored")
         js = (SITE / "js" / "learn_page.js").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"fetchJson\(([^)]*)\)", js), ["'data/rain_gauges.geojson'"], "the page reads one published file and sends nothing")
+        # what the page keeps (decision 137, choice b): the ids of the lessons the visitor marked as done, under one name, in this browser. Nothing else.
+        self.assertEqual(js.count("localStorage"), 1, "one place reads the browser's store")
+        self.assertIn("const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();", js, "a browser that keeps nothing must not stop the page")
+        self.assertIn("const KEY = 'twin.learn'", js)
+        self.assertEqual(re.findall(r"\bstore\.(\w+)\(([^,)]*)", js), [("getItem", "KEY"), ("setItem", "KEY"), ("removeItem", "KEY")], "one name, read once, written or removed in one place")
+        self.assertIn("store.setItem(KEY, path.filter(l => done.has(l.id)).map(l => l.id).join(','))", js, "what is kept: the ids of lessons, with no date, score or answer")
+        self.assertIn(".filter(id => path.some(l => l.id === id))", js, "what is read back is kept only when it is a lesson's id")
+        for word in ("sessionStorage", "indexedDB", "document.cookie"):
+            self.assertNotIn(word, js)
+        figs = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8")   # the lessons' figures, loaded when a lesson opens
+        self.assertEqual(re.findall(r"fetchJson\(([^)]*)\)", js + figs), ["'data/rain_gauges.geojson'"], "the page reads one published file and sends nothing")
+        self.assertNotIn("fetchJson", js, "the page script itself reads no file")
         for word in (" fetch(", "sendBeacon", "XMLHttpRequest", "method:", "cookie"):
             self.assertNotIn(word, js)
+            self.assertNotIn(word, figs)
+        for word in ("localStorage", "sessionStorage", "indexedDB"):
+            self.assertNotIn(word, figs, "the figures keep nothing")
         for f in ["learn_kit.js"] + [f"learn_do_{l['id']}.js" for l in REG["lessons"] if l.get("do")]:   # the lessons the visitor does (decision 137, step 1): nothing stored, nothing read, nothing sent
             js = (SITE / "js" / f).read_text(encoding="utf-8")
             for word in ("localStorage", "sessionStorage", "indexedDB", "fetch(", "fetchJson", "sendBeacon", "XMLHttpRequest", "cookie", "WebSocket"):

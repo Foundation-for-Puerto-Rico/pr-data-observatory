@@ -1,0 +1,2104 @@
+{
+ "about": "The lists of classes the published data use (data standards, rule 9; decision 135, step 7). Each names its sources (ids of sources.json), its revision or edition as the source states it and where that is written (revision_from: a file of the repository and the words in it), the published files and fields that hold it, how the observatory groups it when it does (recoded), and the table that moves one revision or grouping to another (crosswalk). A null revision means the source does not name an edition of its codes: the list is the one in the release the file was read from, whose date the file states. node tests/data_standards.js checks every record.",
+ "lists": [
+  {
+   "id": "naics_qcew",
+   "name": {
+    "en": "Industry sectors (NAICS) in the QCEW",
+    "es": "Sectores de industria (NAICS) en el QCEW"
+   },
+   "sources": [
+    "bls_qcew"
+   ],
+   "revision": "NAICS 2012 for 2014-2016, NAICS 2017 for 2017-2021, NAICS 2022 from 2022",
+   "revision_from": {
+    "file": "dictionary_src/entries/econ_jobs.json",
+    "text": "NAICS 2022"
+   },
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "jobs_naics_11",
+      "accommodation_jobs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "naics_econ_census",
+   "name": {
+    "en": "Industry sectors (NAICS) in the Economic Census of Island Areas",
+    "es": "Sectores de industria (NAICS) en el Censo Económico de las Áreas Insulares"
+   },
+   "sources": [
+    "econ_census_2022"
+   ],
+   "revision": "NAICS 2022",
+   "revision_from": {
+    "file": "econ_census.py",
+    "text": "NAICS2022"
+   },
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "ecn_noise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soc_major_groups",
+   "name": {
+    "en": "Occupation major groups (SOC)",
+    "es": "Grupos principales de ocupaciones (SOC)"
+   },
+   "sources": [
+    "bls_oews"
+   ],
+   "revision": "SOC 2018",
+   "revision_from": {
+    "file": "gii.py",
+    "text": "SOC 2018"
+   },
+   "uses": [
+    {
+     "file": "gii_profile.json",
+     "fields": [
+      "indicators"
+     ]
+    }
+   ],
+   "recoded": "SOC 2018 major groups 11-29 taken as ISCO-08 groups 1-3 (gii.py)"
+  },
+  {
+   "id": "usaspending_award_types",
+   "name": {
+    "en": "Federal award types",
+    "es": "Tipos de adjudicación federal"
+   },
+   "sources": [
+    "usaspending"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "fed_contracts",
+      "fed_grants",
+      "fed_loans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assistance_listings",
+   "name": {
+    "en": "Federal assistance listings (CFDA numbers)",
+    "es": "Listados de asistencia federal (números CFDA)"
+   },
+   "sources": [
+    "usaspending",
+    "fac"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "fac_hhs",
+      "fac_hud"
+     ]
+    }
+   ],
+   "recoded": "Grouped by agency prefix (economy_series.py)",
+   "crosswalk": "dictionary_src/spending_crosswalk.csv"
+  },
+  {
+   "id": "fac_compliance_requirements",
+   "name": {
+    "en": "Single audit compliance requirements (A to P)",
+    "es": "Requisitos de cumplimiento de la auditoría única (A a P)"
+   },
+   "sources": [
+    "fac"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "audit_findings.json",
+     "fields": [
+      "requirements"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fema_pa_categories",
+   "name": {
+    "en": "FEMA Public Assistance damage categories (A to G, Z)",
+    "es": "Categorías de daños de Asistencia Pública de FEMA (A a G, Z)"
+   },
+   "sources": [
+    "openfema"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "fema_pa_cat_a"
+     ]
+    }
+   ],
+   "crosswalk": "dictionary_src/spending_crosswalk.csv"
+  },
+  {
+   "id": "fema_incident_types",
+   "name": {
+    "en": "Disaster incident types",
+    "es": "Tipos de incidente de desastre"
+   },
+   "sources": [
+    "openfema"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "spending_fema_pa.json",
+     "fields": [
+      "disasters"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spending_functions",
+   "name": {
+    "en": "Spending functions (FPR)",
+    "es": "Funciones del gasto (FPR)"
+   },
+   "sources": [
+    "ogp"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "function_category"
+     ]
+    }
+   ],
+   "recoded": "FPR's own groups, fed by OGP, CFDA, FEMA and Contralor codes",
+   "crosswalk": "dictionary_src/spending_crosswalk.csv"
+  },
+  {
+   "id": "ogp_stages_funds",
+   "name": {
+    "en": "Budget stages and funds (OGP)",
+    "es": "Etapas y fondos del presupuesto (OGP)"
+   },
+   "sources": [
+    "ogp"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "spending_state.json",
+     "fields": [
+      "stage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "type1_crimes",
+   "name": {
+    "en": "Type I crimes",
+    "es": "Delitos Tipo I"
+   },
+   "sources": [
+    "ppr_type1"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "crime_type1",
+      "crime_violent",
+      "crime_property"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cpi_groups",
+   "name": {
+    "en": "Consumer price index expenditure groups",
+    "es": "Grupos de gasto del índice de precios al consumidor"
+   },
+   "sources": [
+    "bls_cpi",
+    "dtrh_cpi"
+   ],
+   "revision": "DTRH 2010 revision (2007 on)",
+   "revision_from": {
+    "file": "inflation.py",
+    "text": "2010 revision"
+   },
+   "uses": [
+    {
+     "file": "inflation.json",
+     "fields": [
+      "groups"
+     ]
+    }
+   ],
+   "recoded": "Each DTRH group paired with a BLS series (inflation.py)"
+  },
+  {
+   "id": "ntee_groups",
+   "name": {
+    "en": "Nonprofit activity groups (NTEE)",
+    "es": "Grupos de actividad de las organizaciones sin fines de lucro (NTEE)"
+   },
+   "sources": [
+    "irs_eo_bmf"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "nonprofit_series.json",
+     "fields": [
+      "npo_"
+     ]
+    }
+   ],
+   "recoded": "NTEE letters grouped into 10 NCCS major groups (nonprofits.py)"
+  },
+  {
+   "id": "nature_of_suit",
+   "name": {
+    "en": "Federal civil case groups (nature of suit)",
+    "es": "Grupos de casos civiles federales (naturaleza de la demanda)"
+   },
+   "sources": [
+    "fjc_idb_civil"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "federal_civil.json",
+     "fields": [
+      "groups"
+     ]
+    }
+   ],
+   "recoded": "Nature-of-suit codes grouped (federal_civil.py)"
+  },
+  {
+   "id": "visitor_segments",
+   "name": {
+    "en": "Visitor segments (FPR visitor economy model)",
+    "es": "Segmentos de visitantes (modelo de economía del visitante de FPR)"
+   },
+   "sources": [
+    "fpr_vep"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "visitor_economy.json",
+     "fields": [
+      "HOTEL_END",
+      "CRUISE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prtc_regions",
+   "name": {
+    "en": "Tourism regions (PRTC)",
+    "es": "Regiones turísticas (CTPR)"
+   },
+   "sources": [
+    "prtc_regions"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "municipios.geojson",
+     "fields": [
+      "region"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prtc_lodging_types",
+   "name": {
+    "en": "Endorsed lodging types (PRTC)",
+    "es": "Tipos de alojamiento endosado (CTPR)"
+   },
+   "sources": [
+    "prtc_room_inventory"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "visitor_lodging.json",
+     "fields": [
+      "endorsed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "air_origin_regions",
+   "name": {
+    "en": "Air traffic origin regions",
+    "es": "Regiones de origen del tráfico aéreo"
+   },
+   "sources": [
+    "bts_t100_segment"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "air_routes.json",
+     "fields": [
+      "places"
+     ]
+    }
+   ],
+   "recoded": "Country codes grouped into 7 regions (air_travel.py)"
+  },
+  {
+   "id": "hmda_codes",
+   "name": {
+    "en": "Mortgage action and purpose codes (HMDA)",
+    "es": "Códigos de acción y propósito de hipotecas (HMDA)"
+   },
+   "sources": [
+    "hmda"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "credit_series.json",
+     "fields": [
+      "hmda_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icd10_rankable",
+   "name": {
+    "en": "Causes of death (NCHS rankable causes, ICD-10)",
+    "es": "Causas de muerte (causas clasificables del NCHS, CIE-10)"
+   },
+   "sources": [
+    "pr_death_records"
+   ],
+   "revision": "ICD-10, NCHS list of rankable causes",
+   "revision_from": {
+    "file": "deaths_cause.py",
+    "text": "rankable causes of death"
+   },
+   "uses": [
+    {
+     "file": "deaths_cause_series.json",
+     "fields": [
+      "deaths_heart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icd10_overdose_alcohol",
+   "name": {
+    "en": "Overdose and alcohol-induced deaths (ICD-10)",
+    "es": "Muertes por sobredosis e inducidas por alcohol (CIE-10)"
+   },
+   "sources": [
+    "pr_death_records"
+   ],
+   "revision": "ICD-10, CDC definition",
+   "revision_from": {
+    "file": "substance_deaths.py",
+    "text": "CDC's definition"
+   },
+   "uses": [
+    {
+     "file": "substance_deaths_series.json",
+     "fields": [
+      "deaths_overdose",
+      "deaths_alcohol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vsrr_drug_classes",
+   "name": {
+    "en": "Drugs on overdose death certificates (ICD-10 T codes)",
+    "es": "Drogas en los certificados de muerte por sobredosis (códigos T de la CIE-10)"
+   },
+   "sources": [
+    "cdc_vsrr_overdose"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "substance_use.json",
+     "fields": [
+      "drugs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icd10_heart_stroke",
+   "name": {
+    "en": "Heart disease and stroke (ICD-10)",
+    "es": "Enfermedad del corazón y derrame cerebral (CIE-10)"
+   },
+   "sources": [
+    "cdc_dhdsp"
+   ],
+   "revision": "ICD-10 I00-I09, I11, I13, I20-I51; I60-I69",
+   "revision_from": {
+    "file": "heart_stroke.py",
+    "text": "I60"
+   },
+   "uses": [
+    {
+     "file": "heart_stroke_series.json",
+     "fields": [
+      "hd_",
+      "stroke_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cancer_sites",
+   "name": {
+    "en": "Cancer sites (State Cancer Profiles)",
+    "es": "Localizaciones del cáncer (State Cancer Profiles)"
+   },
+   "sources": [
+    "nci_scp"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "cancer_types.json",
+     "fields": [
+      "types"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brfss_groups",
+   "name": {
+    "en": "BRFSS break-out groups (sex, age, income, education)",
+    "es": "Grupos de desglose del BRFSS (sexo, edad, ingreso, educación)"
+   },
+   "sources": [
+    "cdc_brfss"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "health_conditions.json",
+     "fields": [
+      "indicators"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brfss_indicators",
+   "name": {
+    "en": "BRFSS and CDI health indicators",
+    "es": "Indicadores de salud del BRFSS y del CDI"
+   },
+   "sources": [
+    "cdc_brfss",
+    "cdc_cdi"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "health_conditions.json",
+     "fields": [
+      "indicators"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hpsa_types",
+   "name": {
+    "en": "Health professional shortage areas: disciplines and types",
+    "es": "Áreas de escasez de profesionales de la salud: disciplinas y tipos"
+   },
+   "sources": [
+    "hrsa_hpsa"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "health_series.json",
+     "fields": [
+      "hpsa_pc_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hrsa_site_locations",
+   "name": {
+    "en": "Health center site locations",
+    "es": "Ubicaciones de los centros de salud"
+   },
+   "sources": [
+    "hrsa_sites"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "health_series.json",
+     "fields": [
+      "hc_sites",
+      "hc_vans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cms_provider_types",
+   "name": {
+    "en": "Medicare provider types",
+    "es": "Tipos de proveedores de Medicare"
+   },
+   "sources": [
+    "cms_provider_data"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "care_series.json",
+     "fields": [
+      "cms_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nucc_groups",
+   "name": {
+    "en": "Provider types (NUCC taxonomy)",
+    "es": "Tipos de proveedores (taxonomía NUCC)"
+   },
+   "sources": [
+    "cms_nppes"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "providers_series.json",
+     "fields": [
+      "prov_"
+     ]
+    }
+   ],
+   "recoded": "NUCC taxonomy prefixes grouped into 7 types (providers.py)"
+  },
+  {
+   "id": "samhsa_care_types",
+   "name": {
+    "en": "Behavioral health care types (SAMHSA)",
+    "es": "Tipos de servicios de salud conductual (SAMHSA)"
+   },
+   "sources": [
+    "samhsa_nsumhss"
+   ],
+   "revision": "N-SUMHSS 2024",
+   "revision_from": {
+    "file": "community_assets.py",
+    "text": "N-SUMHSS"
+   },
+   "uses": [
+    {
+     "file": "community_series.json",
+     "fields": [
+      "bh_su",
+      "bh_mh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ases_plans",
+   "name": {
+    "en": "Government health plans (Vital, Platino)",
+    "es": "Planes de salud del gobierno (Vital, Platino)"
+   },
+   "sources": [
+    "ases_beneficiarios"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "vital_enrolled",
+      "platino_enrolled"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicare_status",
+   "name": {
+    "en": "Medicare enrollment kinds",
+    "es": "Tipos de inscripción en Medicare"
+   },
+   "sources": [
+    "cms_medicare_enrollment"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "medicare_series.json",
+     "fields": [
+      "medicare_ma_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cip_fields_levels",
+   "name": {
+    "en": "Degree fields (CIP) and award levels (IPEDS)",
+    "es": "Campos de estudio (CIP) y niveles de grado (IPEDS)"
+   },
+   "sources": [
+    "nces_ipeds"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "degrees_series.json",
+     "fields": [
+      "deg_bachelor",
+      "deg_field_"
+     ]
+    }
+   ],
+   "recoded": "CIP families grouped into 6 broad fields (degrees.py)"
+  },
+  {
+   "id": "ccd_school_status",
+   "name": {
+    "en": "School status codes (CCD)",
+    "es": "Códigos de estado de las escuelas (CCD)"
+   },
+   "sources": [
+    "urban_ccd"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "education_series.json",
+     "fields": [
+      "sch_open",
+      "sch_closed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grade_spans",
+   "name": {
+    "en": "School grade spans",
+    "es": "Grados que ofrece cada escuela"
+   },
+   "sources": [
+    "urban_ccd"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "public_schools.geojson",
+     "fields": [
+      "grades"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crece_levels",
+   "name": {
+    "en": "META-PR / CRECE performance levels and subjects",
+    "es": "Niveles de ejecución y materias de las pruebas CRECE"
+   },
+   "sources": [
+    "dde_perfil_escolar"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "crece_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edfacts_subjects",
+   "name": {
+    "en": "Assessment subjects (EDFacts)",
+    "es": "Materias evaluadas (EDFacts)"
+   },
+   "sources": [
+    "urban_edfacts"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "proficiency_series.json",
+     "fields": [
+      "prof_read_pct",
+      "prof_math_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crdc_groups",
+   "name": {
+    "en": "Civil Rights Data Collection groups",
+    "es": "Grupos de la Recopilación de Datos de Derechos Civiles"
+   },
+   "sources": [
+    "urban_crdc"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "school_conditions_series.json",
+     "fields": [
+      "vars"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acs_age_groups",
+   "name": {
+    "en": "Age groups (ACS)",
+    "es": "Grupos de edad (ACS)"
+   },
+   "sources": [
+    "acs5"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "population_age.json",
+     "fields": [
+      "acs_age"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acs_table_classes",
+   "name": {
+    "en": "ACS table categories (income, commute, housing, language, insurance)",
+    "es": "Categorías de las tablas de la ACS (ingreso, viaje al trabajo, vivienda, idioma, seguro)"
+   },
+   "sources": [
+    "acs5"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "economy_series.json",
+     "fields": [
+      "hh_income_under_25k_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pep_age_groups",
+   "name": {
+    "en": "Age groups (Population Estimates)",
+    "es": "Grupos de edad (Estimados de Población)"
+   },
+   "sources": [
+    "census_pep"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "netmig_age_series.json",
+     "fields": [
+      "netmig_"
+     ]
+    }
+   ],
+   "recoded": "5-year AGEGRP collapsed to wider groups (netmig_age.py)"
+  },
+  {
+   "id": "labor_groups",
+   "name": {
+    "en": "Labor force age and children groups (ACS B23001)",
+    "es": "Grupos de edad e hijos de la fuerza laboral (ACS B23001)"
+   },
+   "sources": [
+    "acs5"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "women_labor.json",
+     "fields": [
+      "by_age_f"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svi_themes",
+   "name": {
+    "en": "Social Vulnerability Index themes",
+    "es": "Temas del Índice de Vulnerabilidad Social"
+   },
+   "sources": [
+    "cdc_svi"
+   ],
+   "revision": "SVI 2022",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "Social Vulnerability Index 2022"
+   },
+   "uses": [
+    {
+     "file": "svi_series.json",
+     "fields": [
+      "svi_overall",
+      "svi_housing_transport"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cre_risk_groups",
+   "name": {
+    "en": "Community Resilience Estimates risk groups",
+    "es": "Grupos de riesgo de las Estimaciones de Resiliencia Comunitaria"
+   },
+   "sources": [
+    "census_cre"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "hazard_series.json",
+     "fields": [
+      "cre_risk0_pct",
+      "cre_risk3_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chas_problems",
+   "name": {
+    "en": "Severe housing problems (CHAS)",
+    "es": "Problemas severos de vivienda (CHAS)"
+   },
+   "sources": [
+    "hud_chas"
+   ],
+   "revision": "CHAS 2016-2020",
+   "revision_from": {
+    "file": "conditions.py",
+    "text": "2016-2020"
+   },
+   "uses": [
+    {
+     "file": "conditions_series.json",
+     "fields": [
+      "chas_severe_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comunidades_types",
+   "name": {
+    "en": "Comunidades Especiales types",
+    "es": "Tipos de Comunidades Especiales"
+   },
+   "sources": [
+    "jp_comunidades_especiales"
+   ],
+   "revision": "Delimitation of 2006",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "Delimitation of the Comunidades Especiales (2006)"
+   },
+   "uses": [
+    {
+     "file": "comunidades.geojson",
+     "fields": [
+      "tipo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oz_designation",
+   "name": {
+    "en": "Opportunity Zone kinds (rural or not)",
+    "es": "Tipos de Zona de Oportunidad (rural o no)"
+   },
+   "sources": [
+    "treasury_oz"
+   ],
+   "revision": "2027 designations",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "2027 designations"
+   },
+   "uses": [
+    {
+     "file": "oz_tracts.geojson",
+     "fields": [
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fema_flood_zones",
+   "name": {
+    "en": "Flood zones (FEMA)",
+    "es": "Zonas de inundación (FEMA)"
+   },
+   "sources": [
+    "fema_nfhl"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "flood.geojson",
+     "fields": [
+      "FLD_ZONE",
+      "ZONE_SUBTY"
+     ]
+    },
+    {
+     "file": "places.json",
+     "fields": [
+      "flood_zone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saffir_simpson",
+   "name": {
+    "en": "Saffir-Simpson hurricane wind scale",
+    "es": "Escala de vientos de huracán Saffir-Simpson"
+   },
+   "sources": [
+    "nhc_hurdat2"
+   ],
+   "revision": "Saffir-Simpson Hurricane Wind Scale (NHC)",
+   "revision_from": {
+    "file": "dictionary_src/entries/hazards.json",
+    "text": "Saffir-Simpson Hurricane Wind Scale"
+   },
+   "uses": [
+    {
+     "file": "hurricanes.json",
+     "fields": [
+      "cat_near_pr"
+     ]
+    }
+   ],
+   "recoded": "Adds category 0 for storms below hurricane strength",
+   "entry": "hazards.hurricane_scale"
+  },
+  {
+   "id": "hurdat2_status",
+   "name": {
+    "en": "Storm status codes (HURDAT2)",
+    "es": "Códigos de estado de las tormentas (HURDAT2)"
+   },
+   "sources": [
+    "nhc_hurdat2"
+   ],
+   "revision": "HURDAT2 1851-2025",
+   "revision_from": {
+    "file": "dictionary_src/entries/hazards.json",
+    "text": "hurdat2-1851-2025"
+   },
+   "uses": [
+    {
+     "file": "hurricanes.json",
+     "fields": [
+      "track"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slosh_categories",
+   "name": {
+    "en": "Storm surge by hurricane category (SLOSH)",
+    "es": "Marejada ciclónica por categoría de huracán (SLOSH)"
+   },
+   "sources": [
+    "nhc_slosh"
+   ],
+   "revision": "SLOSH MOM, November 2018",
+   "revision_from": {
+    "file": "exposure.py",
+    "text": "PR_SLOSH_MOM_Inundation_11_2018"
+   },
+   "uses": [
+    {
+     "file": "exposure_municipio.json",
+     "fields": [
+      "surge_cat1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slr_scenarios",
+   "name": {
+    "en": "Sea level rise scenarios (NOAA)",
+    "es": "Escenarios de aumento del nivel del mar (NOAA)"
+   },
+   "sources": [
+    "noaa_slr_scenarios"
+   ],
+   "revision": "2022 report",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "2022 report"
+   },
+   "uses": [
+    {
+     "file": "exposure_municipio.json",
+     "fields": [
+      "slr_1ft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landslide_susceptibility",
+   "name": {
+    "en": "Landslide susceptibility classes (USGS)",
+    "es": "Clases de susceptibilidad a deslizamientos (USGS)"
+   },
+   "sources": [
+    "usgs_landslide_map"
+   ],
+   "revision": "Hughes and Schulz 2020, GIS layer 2021",
+   "revision_from": {
+    "file": "landslide.py",
+    "text": "2021"
+   },
+   "uses": [
+    {
+     "file": "landslide_series.json",
+     "fields": [
+      "vars"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drought_categories",
+   "name": {
+    "en": "Drought categories D0 to D4 (US Drought Monitor)",
+    "es": "Categorías de sequía D0 a D4 (Monitor de Sequía de EE. UU.)"
+   },
+   "sources": [
+    "usdm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "drought_series.json",
+     "fields": [
+      "drought_area_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nri_hazards",
+   "name": {
+    "en": "Hazard types (National Risk Index)",
+    "es": "Tipos de peligro (Índice Nacional de Riesgo)"
+   },
+   "sources": [
+    "fema_nri"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "environment_series.json",
+     "fields": [
+      "nri_eal_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storm_event_types",
+   "name": {
+    "en": "Storm event types (NOAA)",
+    "es": "Tipos de eventos de tormenta (NOAA)"
+   },
+   "sources": [
+    "noaa_storm_events"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "hazard_series.json",
+     "fields": [
+      "storm_events",
+      "storm_floods"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magnitude_types",
+   "name": {
+    "en": "Earthquake magnitude types",
+    "es": "Tipos de magnitud de los terremotos"
+   },
+   "sources": [
+    "usgs_comcat"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "earthquakes.geojson",
+     "fields": [
+      "mt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mmi_intensity",
+   "name": {
+    "en": "Shaking intensity (Modified Mercalli)",
+    "es": "Intensidad del movimiento (Mercalli Modificada)"
+   },
+   "sources": [
+    "usgs_shakemap"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "shakemap.geojson",
+     "fields": [
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nws_flood_categories",
+   "name": {
+    "en": "River flood categories (NWS)",
+    "es": "Categorías de inundación de ríos (NWS)"
+   },
+   "sources": [
+    "nws_nwps"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "river_gauges.geojson",
+     "fields": [
+      "nws"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fire_confidence",
+   "name": {
+    "en": "Fire detection confidence (VIIRS)",
+    "es": "Confianza de detección de fuegos (VIIRS)"
+   },
+   "sources": [
+    "nasa_firms"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "fires_series.json",
+     "fields": [
+      "vars"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "put2015",
+   "name": {
+    "en": "Land-use plan classes and groups (PUT 2015)",
+    "es": "Clases y grupos del Plan de Uso de Terrenos (PUT 2015)"
+   },
+   "sources": [
+    "jp_put2015"
+   ],
+   "revision": "PUT-2014, version of 30 November 2015",
+   "revision_from": {
+    "file": "landuse.py",
+    "text": "30-NOV-2015"
+   },
+   "uses": [
+    {
+     "file": "landuse.geojson",
+     "fields": [
+      "cls",
+      "group"
+     ]
+    },
+    {
+     "file": "places.json",
+     "fields": [
+      "land_use"
+     ]
+    }
+   ],
+   "recoded": "Variants of SREP drawn as SREP (landuse.py)",
+   "entry": "land.group_urban"
+  },
+  {
+   "id": "io_land_cover",
+   "name": {
+    "en": "Land cover classes (Impact Observatory, 9 classes)",
+    "es": "Clases de cobertura del terreno (Impact Observatory, 9 clases)"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "revision": "Annual LULC 9-class, version 2",
+   "revision_from": {
+    "file": "landcover.py",
+    "text": "version 2"
+   },
+   "uses": [
+    {
+     "file": "landcover_series.json",
+     "fields": [
+      "vars"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "padus_codes",
+   "name": {
+    "en": "Protected-area designations, GAP status and access (PAD-US)",
+    "es": "Designaciones, estado GAP y acceso de las áreas protegidas (PAD-US)"
+   },
+   "sources": [
+    "padus"
+   ],
+   "revision": "PAD-US 4.1",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "PAD-US 4.1"
+   },
+   "uses": [
+    {
+     "file": "protected.geojson",
+     "fields": [
+      "Des_Tp",
+      "GAP_Sts",
+      "Pub_Access"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drna_designations",
+   "name": {
+    "en": "Local protected-area designations (DRNA)",
+    "es": "Designaciones locales de áreas protegidas (DRNA)"
+   },
+   "sources": [
+    "drna_anp"
+   ],
+   "revision": "DRNA 2024",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "Áreas Naturales Protegidas 2024"
+   },
+   "uses": [
+    {
+     "file": "protected.geojson",
+     "fields": [
+      "Loc_Ds"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soil_orders",
+   "name": {
+    "en": "Soil orders (US Soil Taxonomy)",
+    "es": "Órdenes de suelo (Taxonomía de Suelos de EE. UU.)"
+   },
+   "sources": [
+    "usda_ssurgo"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "soils.geojson",
+     "fields": [
+      "order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soil_interpretations",
+   "name": {
+    "en": "Soil interpretations (farmland, dwellings, flooding, drainage)",
+    "es": "Interpretaciones de suelos (tierra agrícola, viviendas, inundación, drenaje)"
+   },
+   "sources": [
+    "usda_ssurgo"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "soils.geojson",
+     "fields": [
+      "farm",
+      "build",
+      "flood"
+     ]
+    }
+   ],
+   "recoded": "NRCS classes simplified (soils.py)"
+  },
+  {
+   "id": "geology_units",
+   "name": {
+    "en": "Young deposits (USGS geology)",
+    "es": "Depósitos recientes (geología del USGS)"
+   },
+   "sources": [
+    "usgs_geology_pr"
+   ],
+   "revision": "Bawiec 1998, Open-File Report 98-38",
+   "revision_from": {
+    "file": "soils.py",
+    "text": "98-38"
+   },
+   "uses": [
+    {
+     "file": "soils.geojson",
+     "fields": [
+      "geo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nwi_wetlands",
+   "name": {
+    "en": "Wetland types (NWI)",
+    "es": "Tipos de humedales (NWI)"
+   },
+   "sources": [
+    "usfws_nwi"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "environment_series.json",
+     "fields": [
+      "wetland_km2",
+      "mangrove_km2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "esa_status",
+   "name": {
+    "en": "Endangered Species Act status and taxon groups",
+    "es": "Estado bajo la Ley de Especies en Peligro y grupos taxonómicos"
+   },
+   "sources": [
+    "usfws_ecos",
+    "usfws_critical_habitat"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "birds.json",
+     "fields": [
+      "listed"
+     ]
+    },
+    {
+     "file": "critical_habitat.geojson",
+     "fields": [
+      "st"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "huc_codes",
+   "name": {
+    "en": "Hydrologic units (HUC8, HUC12)",
+    "es": "Unidades hidrológicas (HUC8, HUC12)"
+   },
+   "sources": [
+    "usgs_wbd"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "watersheds.geojson",
+     "fields": [
+      "huc8",
+      "huc12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stream_order",
+   "name": {
+    "en": "Stream order (Strahler)",
+    "es": "Orden de los ríos (Strahler)"
+   },
+   "sources": [
+    "usgs_nhdplus_hr"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "streams.geojson",
+     "fields": [
+      "order"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "epa_classes",
+   "name": {
+    "en": "EPA regulatory classes (RCRA, Clean Air Act, NPDES, nonattainment)",
+    "es": "Clases regulatorias de la EPA (RCRA, Ley de Aire Limpio, NPDES, no cumplimiento)"
+   },
+   "sources": [
+    "epa_echo_rcra",
+    "epa_echo_caa",
+    "epa_echo_cwa",
+    "epa_greenbook"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "infrastructure_series.json",
+     "fields": [
+      "hazwaste_large",
+      "air_major"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mtfcc",
+   "name": {
+    "en": "Street feature classes (MTFCC)",
+    "es": "Clases de vías (MTFCC)"
+   },
+   "sources": [
+    "census_tiger_lines"
+   ],
+   "revision": "TIGER/Line 2026",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "TIGER/Line 2026"
+   },
+   "uses": [
+    {
+     "file": "conditions_series.json",
+     "fields": [
+      "street_intersections"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eia_technologies",
+   "name": {
+    "en": "Power plant technologies (EIA-860M)",
+    "es": "Tecnologías de las plantas eléctricas (EIA-860M)"
+   },
+   "sources": [
+    "eia_860m"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "power_plants.geojson",
+     "fields": [
+      "tech",
+      "status"
+     ]
+    },
+    {
+     "file": "energy.json",
+     "fields": [
+      "by_tech"
+     ]
+    }
+   ],
+   "recoded": "15 technologies grouped into 8 (power_plants.py)"
+  },
+  {
+   "id": "luma_fuels",
+   "name": {
+    "en": "Generation fuels (LUMA)",
+    "es": "Combustibles de generación (LUMA)"
+   },
+   "sources": [
+    "luma_bureau"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "energy.json",
+     "fields": [
+      "gen_gwh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rate_classes",
+   "name": {
+    "en": "Electric rate schedules (GRS, GSS)",
+    "es": "Tarifas eléctricas (GRS, GSS)"
+   },
+   "sources": [
+    "nepr_rate_review"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "electricity_bill.json",
+     "fields": [
+      "rate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fcc_technologies",
+   "name": {
+    "en": "Broadband technologies and service tiers (FCC, BEAD)",
+    "es": "Tecnologías de banda ancha y niveles de servicio (FCC, BEAD)"
+   },
+   "sources": [
+    "fcc_bdc"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "broadband_series.json",
+     "fields": [
+      "bb_served_pct",
+      "bb_unserved_pct",
+      "bb_fiber_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nbi_codes",
+   "name": {
+    "en": "Bridge condition, owner and status codes (NBI)",
+    "es": "Códigos de condición, dueño y estado de los puentes (NBI)"
+   },
+   "sources": [
+    "fhwa_nbi"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "bridges.geojson",
+     "fields": [
+      "c",
+      "lr",
+      "o"
+     ]
+    }
+   ],
+   "recoded": "NBI owner codes grouped (transport_inventories.py)"
+  },
+  {
+   "id": "hpms_functional_class",
+   "name": {
+    "en": "Road functional classes (HPMS)",
+    "es": "Clases funcionales de las carreteras (HPMS)"
+   },
+   "sources": [
+    "fhwa_hpms"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "traffic_roads.geojson",
+     "fields": [
+      "f"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fars_codes",
+   "name": {
+    "en": "Crash person and vehicle types (FARS)",
+    "es": "Tipos de persona y vehículo en los choques (FARS)"
+   },
+   "sources": [
+    "nhtsa_fars"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "crashes_series.json",
+     "fields": [
+      "crash_walk_bike",
+      "crash_moto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nid_codes",
+   "name": {
+    "en": "Dam purpose, owner, condition and hazard (NID)",
+    "es": "Propósito, dueño, condición y peligro de las represas (NID)"
+   },
+   "sources": [
+    "usace_nid"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "dams.geojson",
+     "fields": [
+      "purpose",
+      "owner",
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faa_site_types",
+   "name": {
+    "en": "Airport site types, use and ownership (FAA)",
+    "es": "Tipos, uso y dueño de los aeropuertos (FAA)"
+   },
+   "sources": [
+    "faa_airports"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "airports.geojson",
+     "fields": [
+      "type",
+      "use",
+      "own"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_levels",
+   "name": {
+    "en": "EV charger levels (AFDC)",
+    "es": "Niveles de cargadores eléctricos (AFDC)"
+   },
+   "sources": [
+    "afdc_stations"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "ev_stations.geojson",
+     "fields": [
+      "kind",
+      "net"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gtfs_route_types",
+   "name": {
+    "en": "Transit route types (GTFS)",
+    "es": "Tipos de ruta de transporte (GTFS)"
+   },
+   "sources": [
+    "ati_gtfs",
+    "muni_gtfs"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "transit_routes.geojson",
+     "fields": [
+      "mode",
+      "label"
+     ]
+    }
+   ],
+   "recoded": "route_type codes named as modes (network.py)"
+  },
+  {
+   "id": "transport_kinds",
+   "name": {
+    "en": "Stop and station kinds",
+    "es": "Tipos de paradas y estaciones"
+   },
+   "sources": [
+    "osm",
+    "ati_gtfs",
+    "faa_airports"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "transport.json",
+     "fields": [
+      "kind"
+     ]
+    }
+   ],
+   "entry": "municipalities.stop_kinds"
+  },
+  {
+   "id": "osm_road_classes",
+   "name": {
+    "en": "Road classes (OpenStreetMap)",
+    "es": "Clases de vías (OpenStreetMap)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "roads.bin",
+     "fields": []
+    }
+   ],
+   "entry": "roads.class"
+  },
+  {
+   "id": "gazetteer_kinds",
+   "name": {
+    "en": "Place-name kinds",
+    "es": "Tipos de nombres de lugares"
+   },
+   "sources": [
+    "osm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "gazetteer.json",
+     "fields": [
+      "kinds"
+     ]
+    }
+   ],
+   "entry": "data.gazetteer_kinds"
+  },
+  {
+   "id": "police_townhall_types",
+   "name": {
+    "en": "Police station and town hall types (OpenStreetMap)",
+    "es": "Tipos de cuarteles de policía y alcaldías (OpenStreetMap)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "police_stations.geojson",
+     "fields": [
+      "type"
+     ]
+    },
+    {
+     "file": "town_halls.geojson",
+     "fields": [
+      "type"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power_voltage",
+   "name": {
+    "en": "Transmission line voltage (OpenStreetMap)",
+    "es": "Voltaje de las líneas de transmisión (OpenStreetMap)"
+   },
+   "sources": [
+    "osm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "power_lines.geojson",
+     "fields": [
+      "kv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "publico_types",
+   "name": {
+    "en": "Público route and link types",
+    "es": "Tipos de rutas y enlaces de públicos"
+   },
+   "sources": [
+    "iepr_publicos"
+   ],
+   "revision": "ACT map published 2020-03-19",
+   "revision_from": {
+    "file": "transit_links.py",
+    "text": "PUBLICOS_AS_OF = \"2020-03-19\""
+   },
+   "uses": [
+    {
+     "file": "publicos.geojson",
+     "fields": [
+      "type"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nrhp_types",
+   "name": {
+    "en": "Historic resource types (National Register)",
+    "es": "Tipos de recursos históricos (Registro Nacional)"
+   },
+   "sources": [
+    "nps_nrhp"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "historic_places.geojson",
+     "fields": [
+      "type"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "library_types",
+   "name": {
+    "en": "Library types (E-Rate)",
+    "es": "Tipos de bibliotecas (E-Rate)"
+   },
+   "sources": [
+    "usac_erate"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "libraries.geojson",
+     "fields": [
+      "type"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "building_sources",
+   "name": {
+    "en": "Building footprint sources (Overture)",
+    "es": "Fuentes de las huellas de edificios (Overture)"
+   },
+   "sources": [
+    "overture_buildings"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "buildings_series.json",
+     "fields": [
+      "bld_ml_pct"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overture_places",
+   "name": {
+    "en": "Place categories (Overture Maps) and the observatory's tourism types",
+    "es": "Categorías de lugares (Overture Maps) y tipos turísticos del observatorio"
+   },
+   "sources": [
+    "overture"
+   ],
+   "revision": "Overture release 2026-11-18.0",
+   "revision_from": {
+    "file": "site/data/tourism_places.json",
+    "text": "2026-11-18.0"
+   },
+   "uses": [
+    {
+     "file": "places.json",
+     "fields": [
+      "category",
+      "type",
+      "overture_category"
+     ]
+    }
+   ],
+   "recoded": "Overture categories mapped to 4 categories and 26 types (build.py)",
+   "entry": "places.category.accommodations"
+  },
+  {
+   "id": "essentials_kinds",
+   "name": {
+    "en": "Essential service kinds (supermarket, pharmacy, bank and more)",
+    "es": "Tipos de servicios esenciales (supermercado, farmacia, banco y más)"
+   },
+   "sources": [
+    "overture",
+    "osm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "essentials_series.json",
+     "fields": [
+      "ess_"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gii_framework",
+   "name": {
+    "en": "Global Innovation Index pillars and indicators",
+    "es": "Pilares e indicadores del Índice Mundial de Innovación"
+   },
+   "sources": [
+    "wipo_gii2020",
+    "wipo_gii2026"
+   ],
+   "revision": "GII 2020 method, GII 2026 database",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "Global Innovation Index 2026 database"
+   },
+   "uses": [
+    {
+     "file": "gii_profile.json",
+     "fields": [
+      "pillar",
+      "c26_status"
+     ]
+    }
+   ],
+   "recoded": "GII 2020 indicators mapped to GII 2026",
+   "crosswalk": "docs/analysis/gii-2021/gii_crosswalk.json"
+  },
+  {
+   "id": "wcrp_rvi_areas",
+   "name": {
+    "en": "Vulnerability index areas (WCRP RVI)",
+    "es": "Áreas del índice de vulnerabilidad (RVI del WCRP)"
+   },
+   "sources": [
+    "wcrp_rvi"
+   ],
+   "revision": "RVI 2022",
+   "revision_from": {
+    "file": "dictionary_src/sources.json",
+    "text": "RVI"
+   },
+   "uses": [
+    {
+     "file": "wcrp_rvi_barrio.json",
+     "fields": [
+      "method"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wcrp_social_assets",
+   "name": {
+    "en": "Social capital asset types (WCRP)",
+    "es": "Tipos de activos de capital social (WCRP)"
+   },
+   "sources": [
+    "wcrp_scm"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "wcrp_social.json",
+     "fields": [
+      "assets"
+     ]
+    }
+   ]
+  }
+ ]
+}
