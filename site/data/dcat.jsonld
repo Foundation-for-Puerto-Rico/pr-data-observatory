@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-14",
+   "modified": "2026-12-15",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -286,9 +286,9 @@
        "Agricultura"
       ]
      },
-     "issued": "2026-12-14",
-     "modified": "2026-12-14",
-     "version": "2",
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -521,6 +521,50 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#assisted_housing",
+     "@type": "dcat:Dataset",
+     "identifier": "assisted_housing",
+     "title": {
+      "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points",
+      "es": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points"
+     },
+     "description": {
+      "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points. 86 records and 10 fields.",
+      "es": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points. 86 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Public money"
+      ],
+      "es": [
+       "Vivienda",
+       "Dinero público"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hud_multifamily_assisted",
+      "https://observatory.foundationpr.org/dictionary.html#src-usda_rd_multifamily",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/assisted_housing.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 23574,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#audit_findings",
      "@type": "dcat:Dataset",
      "identifier": "audit_findings",
@@ -628,9 +672,9 @@
        "Economía del visitante"
       ]
      },
-     "issued": "2026-12-14",
-     "modified": "2026-12-14",
-     "version": "2",
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -1322,6 +1366,88 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#closed_schools",
+     "@type": "dcat:Dataset",
+     "identifier": "closed_schools",
+     "title": {
+      "en": "Public schools closed since 2010 (NCES Common Core of Data), points",
+      "es": "Escuelas públicas cerradas desde 2010 (NCES Common Core of Data), puntos"
+     },
+     "description": {
+      "en": "Public schools closed since 2010 (NCES Common Core of Data), points. 650 records and 9 fields.",
+      "es": "Escuelas públicas cerradas desde 2010 (NCES Common Core of Data), puntos. 650 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ccd",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/closed_schools.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 169024,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#colleges",
+     "@type": "dcat:Dataset",
+     "identifier": "colleges",
+     "title": {
+      "en": "Colleges and universities (NCES IPEDS), points sized by fall students",
+      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño"
+     },
+     "description": {
+      "en": "Colleges and universities (NCES IPEDS), points sized by fall students. 123 records and 10 fields.",
+      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño. 123 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ipeds",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/colleges.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 36733,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#community_series",
      "@type": "dcat:Dataset",
      "identifier": "community_series",
@@ -2008,6 +2134,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#dams",
+     "@type": "dcat:Dataset",
+     "identifier": "dams",
+     "title": {
+      "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points",
+      "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos"
+     },
+     "description": {
+      "en": "Dams of the National Inventory of Dams (USACE) with condition and hazard potential, points. 36 records and 16 fields.",
+      "es": "Represas del Inventario Nacional de Represas (USACE) con condición y potencial de riesgo, puntos. 36 registros y 16 campos."
+     },
+     "keyword": {
+      "en": [
+       "Infrastructure and mobility",
+       "Hazards"
+      ],
+      "es": [
+       "Infraestructura y movilidad",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usace_nid",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/dams.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 14163,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#deaths_cause_series",
      "@type": "dcat:Dataset",
      "identifier": "deaths_cause_series",
@@ -2205,8 +2374,8 @@
        "Economía"
       ]
      },
-     "issued": "2026-12-14",
-     "modified": "2026-12-14",
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
      "version": "1",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2263,7 +2432,7 @@
       ]
      },
      "issued": "2026-10-05",
-     "modified": "2026-12-14",
+     "modified": "2026-12-15",
      "version": "22",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
@@ -4651,6 +4820,182 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_barrio",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_barrio",
+     "title": {
+      "en": "Land cover by barrio, every year since 2017, 901 barrios (Impact Observatory 10 m)",
+      "es": "Cobertura del suelo por barrio, cada año desde 2017, 901 barrios (Impact Observatory 10 m)"
+     },
+     "description": {
+      "en": "Land cover by barrio, every year since 2017, 901 barrios (Impact Observatory 10 m). 7,208 records and 7 fields.",
+      "es": "Cobertura del suelo por barrio, cada año desde 2017, 901 barrios (Impact Observatory 10 m). 7,208 registros y 7 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2017",
+      "endDate": "2024"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_barrio.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 229809,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_series",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_series",
+     "title": {
+      "en": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m)",
+      "es": "Cobertura del suelo por municipio, cada año desde 2017: árboles, pastos y matorrales, cultivos, área construida, suelo desnudo, vegetación inundada y agua (Impact Observatory 10 m)"
+     },
+     "description": {
+      "en": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m). 632 records and 7 fields.",
+      "es": "Cobertura del suelo por municipio, cada año desde 2017: árboles, pastos y matorrales, cultivos, área construida, suelo desnudo, vegetación inundada y agua (Impact Observatory 10 m). 632 registros y 7 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2017",
+      "endDate": "2024"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 33742,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_surface",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_surface",
+     "title": {
+      "en": "Land cover image: its corners, size, year and classes",
+      "es": "Imagen de la cobertura del suelo: sus esquinas, su tamaño, su año y sus clases"
+     },
+     "description": {
+      "en": "Land cover image: its corners, size, year and classes. 1 records and 11 fields.",
+      "es": "Imagen de la cobertura del suelo: sus esquinas, su tamaño, su año y sus clases. 1 registros y 11 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_surface.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 1355,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landcover_surface_png",
+     "@type": "dcat:Dataset",
+     "identifier": "landcover_surface_png",
+     "title": {
+      "en": "Land cover image: the most common class of each 60 m cell in the latest year, as one Web Mercator picture (Impact Observatory 10 m)",
+      "es": "Imagen de la cobertura del suelo: la clase más común de cada celda de 60 m en el año más reciente, en una sola imagen Web Mercator (Impact Observatory 10 m)"
+     },
+     "description": {
+      "en": "Land cover image: the most common class of each 60 m cell in the latest year, as one Web Mercator picture (Impact Observatory 10 m). 2,476,925 records and 1 fields.",
+      "es": "Imagen de la cobertura del suelo: la clase más común de cada celda de 60 m en el año más reciente, en una sola imagen Web Mercator (Impact Observatory 10 m). 2,476,925 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-io_lulc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/landcover_surface.png",
+       "mediaType": "http://www.iana.org/assignments/media-types/image/png",
+       "byteSize": 234928,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#landslide_barrio",
      "@type": "dcat:Dataset",
      "identifier": "landslide_barrio",
@@ -5760,8 +6105,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-11",
-     "version": "9",
+     "modified": "2026-12-14",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -5777,7 +6122,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/place_access.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 648292,
+       "byteSize": 626741,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -5937,8 +6282,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-11-18",
-     "version": "5",
+     "modified": "2026-12-14",
+     "version": "6",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8079,26 +8424,30 @@
      "@type": "dcat:Dataset",
      "identifier": "tract_layers",
      "title": {
-      "en": "Persons per household and people living alone by census tract (Census ACS), map layer",
-      "es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa"
+      "en": "Households, homes, income and schooling by census tract (Census ACS), map layers",
+      "es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa"
      },
      "description": {
-      "en": "Persons per household and people living alone by census tract (Census ACS), map layer. 939 records and 9 fields.",
-      "es": "Personas por hogar y personas que viven solas por sector censal (Censo, ACS), capa del mapa. 939 registros y 9 campos."
+      "en": "Households, homes, income and schooling by census tract (Census ACS), map layers. 939 records and 29 fields.",
+      "es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa. 939 registros y 29 campos."
      },
      "keyword": {
       "en": [
        "Housing",
-       "Population and households"
+       "Population and households",
+       "Economy",
+       "Education"
       ],
       "es": [
        "Vivienda",
-       "Población y hogares"
+       "Población y hogares",
+       "Economía",
+       "Educación"
       ]
      },
      "issued": "2026-12-14",
      "modified": "2026-12-14",
-     "version": "1",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8113,7 +8462,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/tract_layers.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 1211904,
+       "byteSize": 1366916,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -11059,6 +11408,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-hud_multifamily_assisted",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "HUD — Multifamily Properties - Assisted (eGIS open data)"
+   },
+   "publisherName": "US Department of Housing and Urban Development (HUD), Office of Policy Development and Research (eGIS)",
+   "page": "https://hudgis-hud.opendata.arcgis.com/datasets/f4721da932a94b218bdb5a861fd7429e_0",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability"
+    },
+    "page": "https://www.usa.gov/government-copyright"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "HUD's own list of the multifamily properties it assists with a rent subsidy contract. Public housing and tax credit projects are in other HUD lists, separate sources of the register."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-hud_public_housing",
    "@type": "prov:Entity",
    "title": {
@@ -11116,6 +11487,28 @@
      "en": "IMF copyright and usage terms: reuse with attribution; commercial reuse needs the IMF's permission"
     },
     "page": "https://www.imf.org/en/About/copyright-and-terms"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-io_lulc",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Impact Observatory, Microsoft and Esri — 10m Annual Land Use Land Cover (9-class), version 2"
+   },
+   "publisherName": "Impact Observatory, with Microsoft and Esri",
+   "page": "https://registry.opendata.aws/io-lulc/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "CC BY 4.0; credit Impact Observatory, Microsoft and Esri"
+    },
+    "page": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "Impact Observatory's deep-learning model, trained on hand-labeled Sentinel-2 scenes, run on every year of ESA's Sentinel-2 images by Impact Observatory with Microsoft (Planetary Computer) and Esri. The observatory reads the published yearly maps and counts their pixels; it does not change a class."
+    }
    }
   },
   {
@@ -12036,6 +12429,21 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usace_nid",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "US Army Corps of Engineers — National Inventory of Dams (NID)"
+   },
+   "publisherName": "US Army Corps of Engineers (USACE)",
+   "page": "https://nid.sec.usace.army.mil/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-usaspending",
    "@type": "prov:Entity",
    "title": {
@@ -12087,6 +12495,27 @@
      "en": "US federal government work, public domain (17 U.S.C. 105); the publication states no license"
     },
     "page": "https://www.law.cornell.edu/uscode/text/17/105"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usda_rd_multifamily",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USDA Rural Development — Multi-Family Housing Section 514 and 515, Active Projects"
+   },
+   "publisherName": "US Department of Agriculture (USDA), Rural Development, Rural Housing Service",
+   "page": "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work (17 U.S.C. 105: no copyright in the United States). The page says Rural Development offers the datasets \"for public use\" and states no other license"
+    }
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "USDA Rural Development's own monthly list of the rural rental and farm labor housing projects it finances. HUD's eGIS republishes an older copy (coverage 2018), which the observatory does not read."
+    }
    }
   },
   {

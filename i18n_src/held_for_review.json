@@ -23,7 +23,15 @@
    "HUD, National LIHTC Database (release of {date})": "HUD, base de datos nacional de LIHTC (publicación de {date})",
    "Tax credit housing: HUD LIHTC Database": "Vivienda con crédito contributivo: base de datos LIHTC de HUD",
    "Rental housing built or rehabilitated with Low-Income Housing Tax Credits (LIHTC), as the Puerto Rico Housing Finance Authority reports it to HUD: every project placed in service since 1987, including a few no longer monitored for the credit's rules. HUD placed only some projects at a point; the others are counted in their municipio (a dataset in Home) but not drawn. Projects for people who are homeless or living with HIV, and care homes for older adults, are counted, never drawn or named. The pop-up gives the name, municipio, units, low-income units, year placed in service and source, never the address.": "Vivienda de alquiler construida o rehabilitada con Créditos Contributivos por Vivienda de Bajos Ingresos (LIHTC), según la Autoridad para el Financiamiento de la Vivienda de Puerto Rico la informa a HUD: cada proyecto puesto en servicio desde 1987, incluidos unos pocos que ya no se fiscalizan bajo las reglas del crédito. HUD ubicó en un punto solo algunos proyectos; los demás se cuentan en su municipio (un conjunto de datos en Explorar) pero no se dibujan. Los proyectos para personas sin hogar o que viven con VIH, y los hogares de cuido para personas mayores, se cuentan, pero nunca se dibujan ni se nombran. La ventana emergente muestra el nombre, el municipio, las unidades, las unidades de bajos ingresos, el año en que se puso en servicio y la fuente, nunca la dirección.",
-   "Low-Income Housing Tax Credit project": "Proyecto con crédito contributivo para vivienda de bajos ingresos"
+   "Low-Income Housing Tax Credit project": "Proyecto con crédito contributivo para vivienda de bajos ingresos",
+   "HUD rent subsidy": "Subsidio de renta de HUD",
+   "HUD, Multifamily Properties - Assisted (coverage {hud}); USDA Rural Development, active rural rental projects (report of {usda})": "HUD, Multifamily Properties - Assisted (cobertura {hud}); USDA Desarrollo Rural, proyectos activos de alquiler rural (informe del {usda})",
+   "Assisted housing: HUD, USDA Rural Development": "Vivienda con asistencia: HUD, USDA Desarrollo Rural",
+   "HUD-assisted rental building": "Edificio de alquiler con asistencia de HUD",
+   "Privately owned rental buildings where the federal government helps pay the rent or financed the building: buildings with a HUD rent subsidy contract, and rural rental projects with a USDA Rural Development loan. A point is drawn only for a building for families that the source placed at the building itself. HUD placed most of its buildings only at the center of a census tract; those, and housing for older adults or people with disabilities, are counted in the note and not drawn. The pop-up gives the units and how many have a subsidy.": "Edificios de alquiler de dueños privados donde el gobierno federal ayuda a pagar la renta o financió el edificio: edificios con un contrato de subsidio de renta de HUD y proyectos de alquiler rural con un préstamo de USDA Desarrollo Rural. Se dibuja un punto solo para un edificio para familias que la fuente ubicó en el edificio mismo. HUD ubicó la mayoría de sus edificios solo en el centro de un sector censal; esos, y la vivienda para adultos mayores o personas con discapacidades, se cuentan en la nota y no se dibujan. La ventana emergente da las unidades y cuántas tienen subsidio.",
+   "{units} units, {a} with a HUD rent subsidy": "{units} unidades, {a} con subsidio de renta de HUD",
+   "HUD, Multifamily Properties - Assisted (coverage {date})": "HUD, Multifamily Properties - Assisted (cobertura {date})",
+   "HUD lists {h} buildings with {hu} units (coverage {hd}); {hn} are drawn. USDA lists {u} rural rental projects with {uu} units (report of {ud}); {un} are drawn. Not drawn: buildings HUD placed only at the center of a census tract or block group, housing for older adults or for people with disabilities, and points that fall outside their municipio.": "HUD tiene {h} edificios con {hu} unidades (cobertura {hd}); se dibujan {hn}. USDA tiene {u} proyectos de alquiler rural con {uu} unidades (informe del {ud}); se dibujan {un}. No se dibujan: los edificios que HUD ubicó solo en el centro de un sector censal o grupo de bloques, la vivienda para adultos mayores o para personas con discapacidades, y los puntos que caen fuera de su municipio."
   },
   "labels_facilities": {
    "LIHTC projects (HUD)": "Proyectos LIHTC (HUD)",
@@ -63,6 +71,10 @@
   "lihtc": {
    "en": "Tax credit housing projects (HUD LIHTC), points",
    "es": "Proyectos de vivienda con crédito contributivo (LIHTC de HUD), puntos"
+  },
+  "assisted_housing": {
+   "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points",
+   "es": "Vivienda de alquiler con asistencia: edificios con subsidio de renta de HUD y proyectos de alquiler rural de USDA, puntos"
   }
  },
  "headlines": {
@@ -123,6 +135,14 @@
   "housing.fema_ia_amount": {
    "en": "The dollars the Federal Emergency Management Agency (FEMA) approved for households after disasters declared in a given year, by municipality. It shows aid approved, not damage and not necessarily money paid out.",
    "es": "Los dólares que FEMA (Agencia Federal para el Manejo de Emergencias) aprobó para hogares después de los desastres declarados en un año dado, por municipio. Muestra la ayuda aprobada, no los daños, y no necesariamente el dinero pagado."
+  },
+  "classes.wcrp_rvi_areas": {
+   "en": "Which edition of the list “Vulnerability index areas (WCRP RVI)” the observatory uses, where it comes from and which files hold it.",
+   "es": "Qué edición de la lista «Áreas del índice de vulnerabilidad (RVI del WCRP)» usa el observatorio, de dónde viene y qué archivos la contienen."
+  },
+  "classes.wcrp_social_assets": {
+   "en": "Which edition of the list “Social capital asset types (WCRP)” the observatory uses, where it comes from and which files hold it.",
+   "es": "Qué edición de la lista «Tipos de activos de capital social (WCRP)» usa el observatorio, de dónde viene y qué archivos la contienen."
   }
  },
  "released": [

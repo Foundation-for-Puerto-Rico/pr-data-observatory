@@ -320,15 +320,17 @@ class Row(unittest.TestCase):
                 self.assertIn(c, pp.TRANSIT_CLASSES)
                 self.assertEqual((c < 800, c <= 800, c <= 400), (m < 800, m <= 800, near), (m, near))
             d = pp.coarse_distance(m)
-            self.assertIn(d, pp.DISTANCE_CLASSES + (99999,))
-            self.assertEqual((d <= 400, d <= 800, d <= 1000), (m <= 400, m <= 800, m <= 1000), m)
+            self.assertIn(d, pp.DISTANCE_CLASSES + (None,))   # None: beyond the walk bound, published as a blank (status "capped")
+            far = float("inf") if d is None else d
+            self.assertEqual((far <= 400, far <= 800, far <= 1000), (m <= 400, m <= 800, m <= 1000), m)
+        self.assertIsNone(pp.coarse_distance(None), "a blank stays blank")
         for n in range(0, 60):
             self.assertEqual((pp.coarse_calls(n) > 0, pp.coarse_calls(n) >= 20), (n > 0, n >= 20), n)
         rows = [{"withheld": "residence"}, {}, {"withheld": "address"}]
-        doc = {"cap_m": 99999, "walk_bound_m": 1000, "n": 3, "ts_m": [1500, 120, 650], "ts_calls": [0, 30, 12], "ts_we": [0, 3, 1],
+        doc = {"walk_bound_m": 1000, "n": 3, "ts_m": [1500, 120, 650], "ts_calls": [0, 30, 12], "ts_we": [0, 3, 1],
                "tw_m": [1500, 140, 900], "tw_calls": [0, 30, 12], "tw_we": [0, 3, 1], "tw_straight": [0]}
         pp.coarsen_columns(doc, rows)
-        self.assertEqual((doc["ts_m"], doc["tw_m"], doc["ts_calls"], doc["ts_we"]), ([99999, 120, 800], [99999, 140, 1000], [0, 30, 1], [0, 3, 1]))   # row 0 has no road nearby: its walk is the straight line
+        self.assertEqual((doc["ts_m"], doc["tw_m"], doc["ts_calls"], doc["ts_we"]), ([None, 120, 800], [None, 140, 1000], [0, 30, 1], [0, 3, 1]))   # row 0 has no road nearby: its walk is the straight line
         self.assertEqual(pp.column_problems(doc, rows), [])
         r = pp.public_row({**self.FULL, "withheld": "residence", "transit_m": 333, "transit_400m": True})
         self.assertEqual(r["transit_m"], 400)

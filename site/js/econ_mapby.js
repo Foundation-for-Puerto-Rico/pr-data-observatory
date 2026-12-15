@@ -60,7 +60,7 @@ const MapBy = (() => {
   const HOW = () => ({ sum: T('the sum of its municipios (exact)'), pool: T('pooled: the sum of the parts over the sum of the base (exact)'), avg: T('the average of its municipios weighted by residents (estimate)'), 'avg-land': T('the average of its municipios weighted by land area (estimate)'), 'sum-split': T('the sum of its municipios, a split municipio counted by its share of residents in the district (estimate)'), 'pool-split': T('pooled, a split municipio counted by its share of residents in the district (estimate)') });
   function tip(i) {
     const u = st.units[i], U = st.U; if (!u || !U) return '';
-    const rows = st.fills.map(L => { const r = U.byArea(L, st.uev[L.id].y), v = r.a[i], how = r.how[i]; return `${esc(E.title(L, st.uev[L.id].y))}: <b>${esc(v == null ? T('No data') : E.fmt(L, v))}</b>${how ? ` <span title="${esc(HOW()[how])}">${esc(Core.mapby.MARK[how])}</span>` : ''}`; });
+    const rows = st.fills.map(L => { const r = U.byArea(L, st.uev[L.id].y), v = r.a[i], how = r.how[i]; return `${esc(E.title(L, st.uev[L.id].y))}: <b>${esc(v == null ? Core.text.blank(EC.V[L.key]) : E.fmt(L, v))}</b>${how ? ` <span title="${esc(HOW()[how])}">${esc(Core.mapby.MARK[how])}</span>` : ''}`; });
     const parts = u.ids.map((m, k) => u.w[k] < 1 ? T('{name} (part)', { name: EC.NM[m] }) : EC.NM[m]);
     return `<b>${esc(u.name)}</b><br>${rows.join('<br>')}<br><small>${esc(u.where || parts.join(', '))}</small>`;
   }

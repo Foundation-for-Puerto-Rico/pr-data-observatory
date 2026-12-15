@@ -86,7 +86,8 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
   `site/data/credits.json`, which `governance.py` builds from the source register and the data contract. A script that saves a file another
   way, or does not say where its data come from, fails the tests (`tests/download.test.js`). Three kinds of file are saved as they are: the
   visitor's own work (saved maps, scenarios, drawn areas), the map image, which draws the map's credit line itself, and a published data
-  file saved whole.
+  file saved whole. When the data say why a cell is blank, the same block names the status and what it means (rows "Blank cells"; data
+  standards, rule 8): a published file whose contract record gives its fields a status, or a reason a series gives for its blanks.
 - **The 12-month clock.** The link and terms of every data source are checked again at least every 12 months, and the text of every license
   of the register of licenses is read again as often. The build fails when a check has run out, and warns from 60 days before
   (`source_terms.py`, `contract.py`). From 13 December 2026 a check records what the reading of the terms found: the license as the

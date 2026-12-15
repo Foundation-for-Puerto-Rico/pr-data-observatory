@@ -1910,6 +1910,30 @@
    "en": "CMS's own registry of providers. Only individual providers are read: organizations are left out, because hospitals and clinics are already counted from CMS's facility lists."
   }
  },
+ "usace_nid": {
+  "id": "usace_nid",
+  "kind": "data",
+  "name": "US Army Corps of Engineers — National Inventory of Dams (NID)",
+  "publisher": "US Army Corps of Engineers (USACE)",
+  "url": "https://nid.sec.usace.army.mil/",
+  "more_links": [
+   {
+    "label": "NID national CSV (about 70 MB; for developers)",
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv"
+   }
+  ],
+  "licence": "US Government work, public domain",
+  "licence_class": "open",
+  "credit": "Source: US Army Corps of Engineers, National Inventory of Dams, read December 2026.",
+  "access": "The NID's national CSV, no key (69.9 MB on 2026-12-10; its first line gives the date the inventory was last updated, 2026-12-09). dams.py keeps the rows whose State is Puerto Rico (36) and only the fields it publishes.",
+  "cadence": "USACE updates the NID continually as states and federal agencies report; the freshness check reads the CSV's size every 30 days (refresh unit dams).",
+  "used_for": "The Dams map layer (dams.geojson): each dam's condition assessment, hazard potential, height, storage, purposes, kind of owner and Emergency Action Plan.",
+  "terms_note": "The observatory publishes the owner type only, never the owner's name (3 dams in Puerto Rico are privately owned). Hazard potential says what a failure would cost, not how likely one is. Condition assessments come from the state or federal agency that regulates the dam and can be years old (the latest inspections in the file are from 2019 to 2022).",
+  "verified": {
+   "date": "2026-12-10",
+   "status": "link-works"
+  }
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
@@ -2011,7 +2035,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key), one request per school year for Puerto Rico (fips=72). The build keeps ten columns (school id, year, county, status, type, level, students, teachers, charter, virtual) and drops names, addresses, telephone numbers and coordinates before anything is written to disk.",
-  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed).",
+  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory.",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the Common Core of Data of the National Center for Education Statistics (NCES), the publisher of record. The observatory reads the portal's copy."
@@ -2039,7 +2063,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Integrated Postsecondary Education Data System (IPEDS) directory and fall enrollment, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key): the directory and the undergraduate and graduate fall enrollment totals for Puerto Rico (fips=72), one request each per year. The build keeps the institution id, county, sector and enrollment and drops names, addresses, telephone numbers, web addresses and officers' names before anything is written to disk.",
-  "used_for": "Postsecondary institutions and their fall enrollment in each municipality (education_series.json: he_inst, he_enroll).",
+  "used_for": "Postsecondary institutions and their fall enrollment in each municipality (education_series.json: he_inst, he_enroll). Also the Colleges and universities map layer (colleges.geojson, colleges.py), which keeps each campus's name, point, control, level and system.",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the IPEDS directory and fall enrollment of the National Center for Education Statistics (NCES), the publisher of record. Degrees and certificates are read straight from NCES, because the portal had no completions after 2021 for Puerto Rico on 2026-11-18."
@@ -5254,43 +5278,6 @@
    "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2022, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
   }
  },
- "econ_census_2017": {
-  "id": "econ_census_2017",
-  "kind": "data",
-  "name": "U.S. Census Bureau — 2017 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA1700BASIC01)",
-  "publisher": "U.S. Census Bureau",
-  "url": "https://www.census.gov/data/tables/2017/econ/economic-census/puerto-rico.html",
-  "more_links": [
-   {
-    "label": "The table on data.census.gov (with its notes)",
-    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01"
-   },
-   {
-    "label": "The file the build reads",
-    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector00/IA1700BASIC01.zip"
-   }
-  ],
-  "licence": "Public domain (U.S. Government work)",
-  "licence_class": "open",
-  "short": {
-   "en": "2017 Economic Census of Island Areas",
-   "es": "Censo Económico de las Áreas Insulares de 2017"
-  },
-  "licence_url": "https://www.census.gov/about/policies/citation.html",
-  "credit": "Source: U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
-  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.8 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and the rows of the 18 sectors where the Bureau publishes one.",
-  "cadence": "A past census, for 2017: its table does not change.",
-  "used_for": "The 2017 figures of establishments with employees, their sales, employees and payroll by municipio (economy_series.json), and of the establishments, employees and sales of each of the 18 sectors (econ_census_series.json).",
-  "terms_note": "The Bureau adds statistical noise to the dollar and employee figures and flags how much (G low, H medium, J high). Where a figure did not meet its publication standards (flag S: high sampling variability, poor response quality or other concerns about quality) the table gives no sales or payroll and replaces the number of employees with a letter for a range; the observatory leaves those cells empty and does not turn the range into a number. Nothing identifies a business.",
-  "verified": {
-   "date": "2026-12-14",
-   "status": "link-works-licence-stated"
-  },
-  "authority": "authoritative",
-  "lineage": {
-   "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2017, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
-  }
- },
  "ocpr_estadisticas": {
   "id": "ocpr_estadisticas",
   "kind": "data",
@@ -5388,6 +5375,39 @@
   "verified": {
    "date": "2026-12-09",
    "status": "link-works-licence-stated"
+  }
+ },
+ "io_lulc": {
+  "id": "io_lulc",
+  "kind": "data",
+  "name": "Impact Observatory, Microsoft and Esri — 10m Annual Land Use Land Cover (9-class), version 2",
+  "publisher": "Impact Observatory, with Microsoft and Esri",
+  "url": "https://registry.opendata.aws/io-lulc/",
+  "more_links": [
+   {
+    "label": "Impact Observatory: terms of use and licence",
+    "url": "https://docs.impactobservatory.com/legal.html"
+   },
+   {
+    "label": "The STAC catalog the build reads",
+    "url": "https://api.impactobservatory.com/stac-aws/collections/io-10m-annual-lulc"
+   }
+  ],
+  "licence": "CC BY 4.0; credit Impact Observatory, Microsoft and Esri",
+  "licence_class": "open",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Land cover: Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, CC BY 4.0",
+  "access": "The yearly maps as Cloud Optimized GeoTIFFs in the open bucket io-10m-annual-lulc of the Registry of Open Data on AWS, no account; the files for Puerto Rico (UTM supercells 19Q and 20Q) are listed by Impact Observatory's STAC catalog. Only the tiles over Puerto Rico are read, by HTTP range requests.",
+  "cadence": "Yearly: a new year is added each January; version 2 runs from 2017.",
+  "used_for": "The share of each barrio's and municipio's land in trees, rangeland, crops, built area, bare ground and flooded vegetation, and its water, every year since 2017 (landcover_series.json, landcover_barrio.json), and the Land cover layer of the 2D map (landcover_surface.png).",
+  "terms_note": "A model's reading of Sentinel-2 images, not a survey: Impact Observatory states an average accuracy above 75%. All the years are taken from one version, as the publisher advises; a change of one or two points between years can be the model's noise.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "Impact Observatory's deep-learning model, trained on hand-labeled Sentinel-2 scenes, run on every year of ESA's Sentinel-2 images by Impact Observatory with Microsoft (Planetary Computer) and Esri. The observatory reads the published yearly maps and counts their pixels; it does not change a class."
   }
  },
  "nepr_factors": {
@@ -5498,6 +5518,104 @@
   "verified": {
    "date": "2026-12-10",
    "status": "link-works"
+  }
+ },
+ "hud_multifamily_assisted": {
+  "id": "hud_multifamily_assisted",
+  "kind": "data",
+  "name": "HUD — Multifamily Properties - Assisted (eGIS open data)",
+  "publisher": "US Department of Housing and Urban Development (HUD), Office of Policy Development and Research (eGIS)",
+  "url": "https://hudgis-hud.opendata.arcgis.com/datasets/f4721da932a94b218bdb5a861fd7429e_0",
+  "more_links": [
+   {
+    "label": "ArcGIS REST feature service (the build reads it)",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0"
+   },
+   {
+    "label": "HUD open data catalog (DCAT, states the license)",
+    "url": "https://hudgis-hud.opendata.arcgis.com/api/feed/dcat-us/1.1.json"
+   }
+  ],
+  "licence": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability",
+  "licence_class": "open",
+  "licence_url": "https://www.usa.gov/government-copyright",
+  "credit": "Source: US Department of Housing and Urban Development, Multifamily Properties - Assisted (eGIS), Puerto Rico, read December 2026.",
+  "access": "ArcGIS REST query of the feature service (no key), STD_ST = 'PR' (196 properties on 2026-12-14; date of coverage 09/2026, data last edited 2026-10-23). The build asks for eight fields only: the property id and name, total and assisted units, the client group type, the state and county codes and the geocoding accuracy code (LVL2KX), with the point. The manager's and agent's names, telephones and e-mails, the address, the inspection scores and the tenants' characteristics are not requested.",
+  "cadence": "HUD updates the layer quarterly. The freshness check reads the layer's last edit date every 7 days (refresh unit assisted_housing).",
+  "used_for": "The Assisted rental housing map layer (assisted_housing.geojson): the buildings with a HUD rent subsidy contract.",
+  "terms_note": "HUD says to map only addresses geocoded to the rooftop or the ZIP+4 centroid (LVL2KX R or 4); the others sit at the center of a block group or tract. The observatory follows that: 93 of Puerto Rico's 196 properties are counted, not drawn. Housing for older adults and for people with disabilities is counted, never drawn or named.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "HUD's own list of the multifamily properties it assists with a rent subsidy contract. Public housing and tax credit projects are in other HUD lists, separate sources of the register."
+  }
+ },
+ "usda_rd_multifamily": {
+  "id": "usda_rd_multifamily",
+  "kind": "data",
+  "name": "USDA Rural Development — Multi-Family Housing Section 514 and 515, Active Projects",
+  "publisher": "US Department of Agriculture (USDA), Rural Development, Rural Housing Service",
+  "url": "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+  "more_links": [
+   {
+    "label": "USDA Rural Development datasets (the page that links it)",
+    "url": "https://www.sc.egov.usda.gov/data/MFH.html"
+   }
+  ],
+  "licence": "US Government work (17 U.S.C. 105: no copyright in the United States). The page says Rural Development offers the datasets \"for public use\" and states no other license",
+  "licence_class": "open",
+  "credit": "Source: US Department of Agriculture, Rural Development, Multi-Family Housing Active Projects, report of November 17, 2026.",
+  "access": "The 'Active Projects - Comprehensive' .xlsx the page links (no key; 2.8 MB on 2026-12-14, report of 2026-11-17). The build reads the national file in memory, keeps the 82 Puerto Rico rows and eleven columns (project key and name, city, state, units, rental code, labor housing type, rental assistance units, date of operation, latitude and longitude) and deletes the file. The borrower's id, the management company, the address and the tax fields never reach the cache.",
+  "cadence": "USDA replaces the file about once a month, with the report date in its name. The freshness check reads the page every 30 days (refresh unit assisted_housing).",
+  "used_for": "The Assisted rental housing map layer (assisted_housing.geojson): the rural rental and farm labor housing projects with a USDA loan.",
+  "terms_note": "USDA publishes a point for each project and does not say how it placed it: the observatory draws a project only when its point lies in, or within 1 km of, the municipio of the project's city (71 of 82). The file's county code is USDA's own, not the Census code, and is not used. HUD's eGIS also republishes a USDA list (USDA Rural Housing Assets); its date of coverage is 2018, so the observatory reads USDA's own file.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "USDA Rural Development's own monthly list of the rural rental and farm labor housing projects it finances. HUD's eGIS republishes an older copy (coverage 2018), which the observatory does not read."
+  }
+ },
+ "econ_census_2017": {
+  "id": "econ_census_2017",
+  "kind": "data",
+  "name": "U.S. Census Bureau — 2017 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA1700BASIC01)",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/data/tables/2017/econ/economic-census/puerto-rico.html",
+  "more_links": [
+   {
+    "label": "The table on data.census.gov (with its notes)",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01"
+   },
+   {
+    "label": "The file the build reads",
+    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector00/IA1700BASIC01.zip"
+   }
+  ],
+  "licence": "Public domain (U.S. Government work)",
+  "licence_class": "open",
+  "short": {
+   "en": "2017 Economic Census of Island Areas",
+   "es": "Censo Económico de las Áreas Insulares de 2017"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.8 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and the rows of the 18 sectors where the Bureau publishes one.",
+  "cadence": "A past census, for 2017: its table does not change.",
+  "used_for": "The 2017 figures of establishments with employees, their sales, employees and payroll by municipio (economy_series.json), and of the establishments, employees and sales of each of the 18 sectors (econ_census_series.json).",
+  "terms_note": "The Bureau adds statistical noise to the dollar and employee figures and flags how much (G low, H medium, J high). Where a figure did not meet its publication standards (flag S: high sampling variability, poor response quality or other concerns about quality) the table gives no sales or payroll and replaces the number of employees with a letter for a range; the observatory leaves those cells empty and does not turn the range into a number. Nothing identifies a business.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2017, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
   }
  },
  "wqp_pr_beach": {

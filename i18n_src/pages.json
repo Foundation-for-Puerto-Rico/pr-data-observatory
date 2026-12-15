@@ -200,6 +200,14 @@
             "terrain.js"
           ]
         },
+        "landcover": {
+          "scopes": [
+            "landcover"
+          ],
+          "scripts": [
+            "landcover.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -730,6 +738,7 @@
         "common.js",
         "learn_items.js",
         "learn_page.js",
+        "learn_figs.js",
         "chatboot.js"
       ],
       "pick": [
@@ -752,12 +761,60 @@
             "learn_kit.js"
           ]
         },
+        "shapes": {
+          "scopes": [
+            "learn_do_shapes"
+          ],
+          "scripts": [
+            "learn_do_shapes.js"
+          ]
+        },
+        "attributes": {
+          "scopes": [
+            "learn_do_attributes"
+          ],
+          "scripts": [
+            "learn_do_attributes.js"
+          ]
+        },
+        "relations": {
+          "scopes": [
+            "learn_do_relations"
+          ],
+          "scripts": [
+            "learn_do_relations.js"
+          ]
+        },
         "classes": {
           "scopes": [
             "learn_do_classes"
           ],
           "scripts": [
             "learn_do_classes.js"
+          ]
+        },
+        "rates": {
+          "scopes": [
+            "learn_do_rates"
+          ],
+          "scripts": [
+            "learn_do_rates.js"
+          ]
+        },
+        "sure": {
+          "scopes": [
+            "learn_do_sure"
+          ],
+          "scripts": [
+            "learn_do_sure.js"
+          ]
+        },
+        "stack": {
+          "scopes": [
+            "learn_do_stack"
+          ],
+          "scripts": [
+            "learn_do_stack.js"
           ]
         }
       }
@@ -2273,6 +2330,33 @@
     },
     {
       "file": "slope_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "landcover_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "landcover_barrio.json",
       "paths": [
         "vars[].noValueWhy[].why"
       ],

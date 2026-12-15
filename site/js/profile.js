@@ -120,7 +120,7 @@ function csv() {
   const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), T('Value'), T('Margin of error'), T('Compared as'), T('Compared value'), T('Rank among the 78'), T('Puerto Rico')];
   const dn = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
   const rows = P.rows.map(r => [dn(r.dom), T(r.v.group), T(r.v.label), r.chip, r.val, r.moe, X.normLabel(r.L), r.cmp, r.rk ? r.rk.rank : null, r.prv]);
-  saveFile({ name: `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
+  saveFile({ name: `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)), blank: X.blanks(P.rows.map(r => r.v.key)) });
 }
 
 async function profInit() {
