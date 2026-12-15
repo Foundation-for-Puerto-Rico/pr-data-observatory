@@ -135,7 +135,7 @@ test('review: a stated reason explains, a star stands for any file, a reviewed i
   const res = DS.results({ R, files: 10, series: 0 }, rev);
   const f = res.rules.find(r => r.id === 'formats');
   assert.deepStrictEqual(f.exceptions[f.exceptions.length - 1], { reason: null, items: ['c.json'] }, 'a file with no stated reason is listed last, without a reason');
-  assert.ok(res.rules.find(r => r.id === 'comparability').open, 'a standard that is only counted says what is missing');
+  assert.ok(res.rules.find(r => r.id === 'description').open, 'a standard that is only counted says what is missing');
 });
 
 test('the page section: the state of each standard and the summary', () => {

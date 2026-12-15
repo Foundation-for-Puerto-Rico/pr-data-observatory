@@ -561,17 +561,14 @@
     "es": "Las fuentes dicen en cuál confiar"
    },
    "what": {
-    "en": "A source record says who has the authority over the figure and which publisher it came through.",
-    "es": "El registro de una fuente indica quién tiene la autoridad sobre la cifra y por cuál publicador llegó."
+    "en": "A source of figures states whether the figures are its own or a copy of another body's, or says in its lineage that it joins figures of others. Each subject that two or more sources report has a dictionary entry that says what differs between them (dictionary_src/comparability.json).",
+    "es": "Una fuente de cifras indica si las cifras son suyas o una copia de las de otro organismo, o dice en su linaje que junta cifras de otros. Cada tema que informan dos o más fuentes tiene una entrada del diccionario que dice qué difiere entre ellas (dictionary_src/comparability.json)."
    },
    "unit": "sources",
-   "checked": false,
-   "met": 95,
-   "of": 179,
-   "open": {
-    "en": "The other source records name the publisher and the license, but not which source to rely on when two measure the same subject.",
-    "es": "Los demás registros de fuentes nombran al publicador y la licencia, pero no en cuál fuente confiar cuando dos miden un mismo tema."
-   }
+   "checked": true,
+   "met": 167,
+   "of": 167,
+   "exceptions": []
   }
  ]
 }

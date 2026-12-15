@@ -1,0 +1,797 @@
+[
+ {
+  "id": "compare.residents",
+  "name": "Residents",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Residents”, and which one the observatory relies on for what.",
+  "definition": "4 sources of the observatory report residents. A count on census day, a yearly estimate and a five-year survey: three dates and methods. Each figure is cited with its source and its period. The UN's estimates only check the net migration.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "US Census Bureau — TIGERweb boundaries and counts: The Census Bureau's own boundaries and the 2010 and 2020 census counts it attaches to them, read from TIGERweb. Its 2020 housing units by municipio equal table H1 of the redistricting file. The cartographic boundary files only draw the outlines of census tracts and block groups. US Census Bureau — Population Estimates (municipios): The Census Bureau's yearly estimates of residents on July 1; the 2010 and 2020 values are April 1 values. The observatory's population series is this one. The 2020 Census counts residents and the American Community Survey estimates them over five years: three sources with different dates and methods, so each figure is cited with its source and its period. US Census Bureau — American Community Survey 5-year: The Census Bureau's survey estimates, each from 60 months of answers, with margins of error. Other sources of the register measure some of the same subjects in another way: the 2020 Census and the yearly population estimates (residents and housing units, on other dates), LAUS (unemployment: the series for the latest year, while this one compares municipios within one window) and the QCEW (jobs where the work is done, while this survey counts employed residents where they live). United Nations, World Population Prospects 2024: The United Nations' own estimates for Puerto Rico, which differ from the Census Bureau's. Read for the life table behind the estimate of net migration by age and for the UN's own net migration, which checks that estimate; the residents, births and deaths of the estimate come from the Census Bureau.",
+  "sources": [
+   "census_tiger",
+   "census_pep",
+   "acs5",
+   "un_wpp"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.housing_units_and_vacancy",
+  "name": "Housing units and vacancy",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Housing units and vacancy”, and which one the observatory relies on for what.",
+  "definition": "3 sources of the observatory report housing units and vacancy. The census count and the survey measure vacancy differently. Each is compared only with itself.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "US Census Bureau — 2010 and 2020 Census housing occupancy: The Census Bureau's count on census day (April 1) of 2010 and 2020: housing units, occupied and vacant, from table H1 of the redistricting file (PL 94-171). TIGERweb gives the same 2020 counts by municipio. The American Community Survey also estimates vacancy and measures it differently, so each source is compared only with itself. US Census Bureau — TIGERweb boundaries and counts: The Census Bureau's own boundaries and the 2010 and 2020 census counts it attaches to them, read from TIGERweb. Its 2020 housing units by municipio equal table H1 of the redistricting file. The cartographic boundary files only draw the outlines of census tracts and block groups. US Census Bureau — American Community Survey 5-year: The Census Bureau's survey estimates, each from 60 months of answers, with margins of error. Other sources of the register measure some of the same subjects in another way: the 2020 Census and the yearly population estimates (residents and housing units, on other dates), LAUS (unemployment: the series for the latest year, while this one compares municipios within one window) and the QCEW (jobs where the work is done, while this survey counts employed residents where they live).",
+  "sources": [
+   "census_decennial",
+   "census_tiger",
+   "acs5"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.jobs_and_work",
+  "name": "Jobs and work",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Jobs and work”, and which one the observatory relies on for what.",
+  "definition": "6 sources of the observatory report jobs and work. The QCEW and the Economic Census count jobs where the work is done. LAUS and the survey count residents where they live. LAUS is the series for the latest year of unemployment.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "BLS — Quarterly Census of Employment and Wages (QCEW): BLS's count of jobs at employers covered by unemployment insurance, placed where the work is done. Self-employed and informal work are not in it. LAUS and the American Community Survey count employed residents where they live, so the jobs counted here are not the jobs that a municipio's residents hold. U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01): The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2022, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections. BLS — Local Area Unemployment Statistics (LAUS): BLS's estimates of the labor force and of employed and unemployed residents, where they live: people, not jobs. The QCEW counts jobs where the work is done. The American Community Survey also estimates unemployment, over five years; LAUS is the series for the latest year. US Census Bureau — American Community Survey 5-year: The Census Bureau's survey estimates, each from 60 months of answers, with margins of error. Other sources of the register measure some of the same subjects in another way: the 2020 Census and the yearly population estimates (residents and housing units, on other dates), LAUS (unemployment: the series for the latest year, while this one compares municipios within one window) and the QCEW (jobs where the work is done, while this survey counts employed residents where they live). BLS — Occupational Employment and Wage Statistics (OEWS), state file: BLS's survey of wage and salary jobs by occupation, read for Puerto Rico as a whole. It leaves out the self-employed, so it is not the labor force survey measure that the Global Innovation Index takes from the International Labour Organization. US Census Bureau — County-to-County Commuting Flows (American Community Survey 2016-2020): The Census Bureau's own tabulation of the American Community Survey's place-of-work question; the only open origin-destination data for Puerto Rico (LEHD LODES does not cover it).",
+  "sources": [
+   "bls_qcew",
+   "econ_census_2022",
+   "bls_laus",
+   "acs5",
+   "bls_oews",
+   "census_commuting_flows"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.income",
+  "name": "Income",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Income”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report income. The same table of median household income: five-year estimates for municipios and smaller areas, one-year estimates for Puerto Rico and the United States.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "US Census Bureau — American Community Survey 5-year: The Census Bureau's survey estimates, each from 60 months of answers, with margins of error. Other sources of the register measure some of the same subjects in another way: the 2020 Census and the yearly population estimates (residents and housing units, on other dates), LAUS (unemployment: the series for the latest year, while this one compares municipios within one window) and the QCEW (jobs where the work is done, while this survey counts employed residents where they live). US Census Bureau — American Community Survey 1-year: The one-year estimates of the same survey, read only for the median household income of Puerto Rico and the United States (table B19013) on the Inflation page. The five-year estimates carry the same table for municipios and smaller areas.",
+  "sources": [
+   "acs5",
+   "acs1"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.prices",
+  "name": "Prices",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Prices”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report prices. DTRH's index is Puerto Rico's. BLS's covers the US city average and restates the dollar layers of the Analysis tab. They are measured differently.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "DTRH — Índice de Precios al Consumidor de Puerto Rico (consumer price index): DTRH's own index, the official consumer price index of Puerto Rico, read from DTRH's workbook and from DTRH's file on indicadores.pr; the two files agreed in 230 of 231 shared months on 2026-11-10. BLS's index covers the US city average and is measured differently, so part of the long-run gap between the two is measurement. BLS — Consumer Price Index (CPI-U, US city average): BLS's index for the US city average, not for Puerto Rico. The dollar layers of the Analysis tab are restated with it. Puerto Rico's own index is DTRH's, on the Inflation page; the two are measured differently.",
+  "sources": [
+   "dtrh_cpi",
+   "bls_cpi"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.expected_inflation",
+  "name": "Expected inflation",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Expected inflation”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report expected inflation. The Cleveland Fed's model gives the central path. The Philadelphia Fed's survey is a cross-check.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Federal Reserve Bank of Cleveland — inflation expectations: The Cleveland Fed's own model of expected US inflation: the central path of the projection on the Inflation page. The Philadelphia Fed's survey of forecasters is quoted beside it as a cross-check. Federal Reserve Bank of Philadelphia — Survey of Professional Forecasters, inflation forecasts: The Philadelphia Fed's own survey: the median of the forecasters' answers. Quoted as a cross-check beside the Cleveland Fed's expectations, which give the central path of the projection.",
+  "sources": [
+   "frbc_inflation_expectations",
+   "frbp_spf"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.deaths",
+  "name": "Deaths",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Deaths”, and which one the observatory relies on for what.",
+  "definition": "4 sources of the observatory report deaths. The Registro Demográfico's records, counted by residence, give the figures by municipio. CDC receives the same deaths and publishes its own counts and smoothed rates. They do not match one by one.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths): The Registro Demográfico's records of registered deaths, one row for each death, as the statistics institute published them. The observatory counts the residents of Puerto Rico in them, by year of death. CDC receives the same deaths through the National Vital Statistics System and publishes its own figures: overdose deaths that happened in Puerto Rico, and smoothed rates of heart disease and stroke. The figures of the two do not match one by one. CDC, National Center for Health Statistics — VSRR Provisional Drug Overdose Death Counts: CDC's provisional counts from the National Vital Statistics System: deaths that happened in Puerto Rico, wherever the person lived. The figures by municipio come from the Registro Demográfico's records, counted by residence and year of death. The two do not count the same deaths; 2018, 2019 and 2021 agree within 6%. CDC — Heart disease and stroke mortality by county (Interactive Atlas of Heart Disease and Stroke): CDC's own death rates for adults aged 35 and over, smoothed across neighbouring municipios. They rest on the same deaths as the Registro Demográfico's records, which CDC receives through the National Vital Statistics System. The rates the observatory computes from those records are not smoothed, so the two are not expected to match municipio by municipio. National Cancer Institute and CDC — State Cancer Profiles: The National Cancer Institute's and CDC's own tables of new cases and deaths by type of cancer, for Puerto Rico as a whole. The observatory's deaths by cause come from the Registro Demográfico's records; the years, the population estimates and the age groups differ, so the two are not the same figure.",
+  "sources": [
+   "pr_death_records",
+   "cdc_vsrr_overdose",
+   "cdc_dhdsp",
+   "nci_scp"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.health_plans",
+  "name": "Health plans",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Health plans”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report health plans. Platino plans are Medicare Advantage plans, so people in them are also in CMS's Medicare count.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio (monthly enrollment in the government health plan): ASES's own monthly counts of people enrolled, in the files listed on the statistics institute's product page. Platino plans are Medicare Advantage plans for people who have both Medicare and Medicaid, and CMS's Medicare enrollment includes people in plans of that kind. CMS — Medicare Monthly Enrollment: CMS's own enrollment counts. They include people in Medicare Advantage plans that coordinate with Medicaid; the Platino plans that ASES counts by municipio are plans of that kind.",
+  "sources": [
+   "ases_beneficiarios",
+   "cms_medicare_enrollment"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.air_passengers",
+  "name": "Air passengers",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Air passengers”, and which one the observatory relies on for what.",
+  "definition": "4 sources of the observatory report air passengers. BTS and FAA each count boardings: the island totals differ by less than 1%. The visitor model keeps a copy of BTS's table.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "BTS — T-100 Segment Summary by Origin Airport: BTS's own summary, by origin airport and year, of the T-100 segment data that airlines report. FAA publishes its own count of boardings: for 2023 to 2025 the two island totals differ by less than 1%, and FAA adds Ceiba's airport, which T-100 does not have. The Air travel page reads BTS's T-100 Segment file itself, by airport and month. BTS — T-100 Segment (All Carriers), Air Carrier Statistics (Form 41 Traffic): BTS's own file of the passengers, seats and flights that airlines report for each non-stop segment (T-100, Form 41 Traffic). FPR's visitor economy model keeps a copy of the same table: of 351 airport-months compared, 346 are equal. The yearly boardings by municipio come from BTS's summary by origin airport. FAA — Commercial Service Airports, passenger boardings (enplanements): FAA's own count of passengers boarding at commercial service airports. BTS's T-100 summary also counts boardings: for 2023 to 2025 the two island totals differ by less than 1%. FAA adds Ceiba's airport (RVR), which T-100 does not have. FPR — Visitor Economy Performance (VEP) model, results: FPR's own estimates, from its Visitor Economy Performance model; the inputs stay in the model and are not published. Two public sources are read through the model's copies: air passengers, which are BTS's T-100 table (346 of 351 airport-months compared are equal to BTS's file), and the Tourism Company's room inventory.",
+  "sources": [
+   "bts_t100",
+   "bts_t100_segment",
+   "faa_enplanements",
+   "fpr_vep"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.official_lists_and_openstreetmap",
+  "name": "Official lists and OpenStreetMap",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Official lists and OpenStreetMap”, and which one the observatory relies on for what.",
+  "definition": "6 sources of the observatory report official lists and openstreetmap. Where an official list exists it is used, and OpenStreetMap fills in or places the points.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "FAA airports (BTS National Transportation Atlas Database): FAA's own list of airports, read from the copy that BTS distributes in the National Transportation Atlas Database. The observatory treats it as the official airport list: OpenStreetMap aerodromes within 2 km of an FAA airport are dropped, and helipads and other small airfields come from OpenStreetMap. USGS — The National Map, National Structures Dataset: USGS's own National Structures Dataset. Chosen over OpenStreetMap for fire stations on 2026-10-17: USGS has 94 Puerto Rico stations and OpenStreetMap 77, of which 74 lie within 500 m of a USGS station. For police stations USGS has only 8, so that layer uses OpenStreetMap. US DOE Alternative Fuels Data Center — fueling stations (BTS National Transportation Atlas Database): The Alternative Fuels Data Center's own list of the stations reported to it, read from the copy that BTS distributes in the National Transportation Atlas Database and refreshes daily. OpenStreetMap also maps chargers: 11 in November 2026, against 26 public stations here. The two layers are shown side by side. CMS — Provider Data Catalog (hospitals, dialysis facilities, nursing homes, home health agencies, hospice): CMS's own lists of hospitals, dialysis facilities, nursing homes, home health agencies and hospice providers. The general hospitals of the drive time come from this list; each is placed at its OpenStreetMap building first and at HHS's geocoded address when OpenStreetMap has none. HHS — COVID-19 Reported Patient Impact and Hospital Capacity by Facility (geocoded hospital addresses): HHS's own geocoded hospital addresses; HHS stopped updating the dataset in 2024. Used only to place the hospitals of CMS's list that OpenStreetMap does not place: where both place a hospital, HHS's point lies a median 0.7 km from the building, which is why OpenStreetMap comes first. OpenStreetMap: Mapped by volunteers. Where an official list exists the observatory uses it and OpenStreetMap fills in: FAA's list for airports (OpenStreetMap aerodromes within 2 km of an FAA airport are dropped), USGS for fire stations (police stations stay with OpenStreetMap, where USGS has only 8), official GTFS feeds for the AMA, ATI and Bayamón routes, and CMS's list for hospitals, which OpenStreetMap only places on the map. Overture's buildings include OpenStreetMap's footprints.",
+  "sources": [
+   "faa_airports",
+   "usgs_structures",
+   "afdc_stations",
+   "cms_provider_data",
+   "hhs_hospital_capacity",
+   "osm"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.buildings_shops_and_roads",
+  "name": "Buildings, shops and roads",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Buildings, shops and roads”, and which one the observatory relies on for what.",
+  "definition": "5 sources of the observatory report buildings, shops and roads. Overture's buildings include OpenStreetMap's. Routes follow OpenStreetMap's roads; intersections are counted on the Census Bureau's lines; traffic comes from FHWA.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Overture Maps Foundation — Buildings: Overture's compilation of building footprints: OpenStreetMap first, then Google Open Buildings and Microsoft ML Buildings, traced from satellite images by machine learning. In release 2026-10-21.0, 1,500,399 of Puerto Rico's 2,157,363 buildings come from OpenStreetMap. Overture Maps Foundation — Places: Overture's compilation of places from Meta, Microsoft, Foursquare and others; each listing names its source dataset. For the distance to essentials, OpenStreetMap's supermarkets, pharmacies and banks that Overture lacks are added; adding them moves the island figure by 0.1 km or less. OpenStreetMap: Mapped by volunteers. Where an official list exists the observatory uses it and OpenStreetMap fills in: FAA's list for airports (OpenStreetMap aerodromes within 2 km of an FAA airport are dropped), USGS for fire stations (police stations stay with OpenStreetMap, where USGS has only 8), official GTFS feeds for the AMA, ATI and Bayamón routes, and CMS's list for hospitals, which OpenStreetMap only places on the map. Overture's buildings include OpenStreetMap's footprints. US Census Bureau — TIGER/Line Shapefiles, all lines (EDGES): The Census Bureau's own road edges, read to count street intersections. The road network that routes and distances follow comes from OpenStreetMap, not from these files. FHWA — Highway Performance Monitoring System (HPMS): FHWA's own road sections and traffic counts. The traffic layer and the municipio figures read FHWA's feature service; the Route analysis read the layer of the same system that BTS serves in the National Transportation Atlas Database.",
+  "sources": [
+   "overture_buildings",
+   "overture",
+   "osm",
+   "census_tiger_lines",
+   "fhwa_hpms"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.schools_and_colleges",
+  "name": "Schools and colleges",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Schools and colleges”, and which one the observatory relies on for what.",
+  "definition": "6 sources of the observatory report schools and colleges. The Urban Institute's portal republishes federal collections. Degrees are read straight from NCES. CRECE is not comparable with the earlier test results.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Urban Institute, Education Data Portal: NCES Common Core of Data school directory: The Urban Institute's Education Data Portal republishes the Common Core of Data of the National Center for Education Statistics (NCES), the publisher of record. The observatory reads the portal's copy. Urban Institute, Education Data Portal: NCES IPEDS directory and fall enrollment: The Urban Institute's Education Data Portal republishes the IPEDS directory and fall enrollment of the National Center for Education Statistics (NCES), the publisher of record. Degrees and certificates are read straight from NCES, because the portal had no completions after 2021 for Puerto Rico on 2026-11-18. NCES — IPEDS completions and institutional directory: NCES's own complete data files of IPEDS, read straight from NCES. The Urban Institute's portal republishes the IPEDS directory and fall enrollment, which the observatory reads from the portal; it had no completions after 2021 for Puerto Rico on 2026-11-18. Urban Institute, Education Data Portal: Civil Rights Data Collection: The Urban Institute's Education Data Portal republishes the Civil Rights Data Collection of the US Department of Education's Office for Civil Rights, the publisher of record; schools report their own figures to that office. Each school is placed in a municipio through the Common Core of Data directory of the same year. Urban Institute, Education Data Portal: EDFacts state assessments: The Urban Institute's Education Data Portal republishes EDFacts, the US Department of Education's file of state assessment results; the Department is the publisher of record. Checked against the Puerto Rico Department of Education's own META-PR results for 2016-17: all 1,272 schools match. CRECE, the Department's newer test, is not comparable with this series. Departamento de Educación de Puerto Rico — Perfil Escolar, Pruebas estandarizadas (CRECE): The Puerto Rico Department of Education's own shares, from its school profile site. CRECE is a new test and is not comparable with the META-PR results that EDFacts carries.",
+  "sources": [
+   "urban_ccd",
+   "urban_ipeds",
+   "nces_ipeds",
+   "urban_crdc",
+   "urban_edfacts",
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.protected_areas",
+  "name": "Protected areas",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Protected areas”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report protected areas. The DRNA's 2024 inventory replaces the 2018 records that PAD-US carries. Federal lands stay with PAD-US.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "DRNA — Áreas Naturales Protegidas 2024 (inventory of protected natural areas): The DRNA's own inventory of protected natural areas, the PACAT inventory brought up to September 2024: the areas the DRNA manages are updated, the others are as PACAT left them in 2018. It replaces the 2018 records that PAD-US carries. Its federal refuges and forests are left out, because PAD-US has them from the federal agencies. USGS — PAD-US 4.1 (protected areas): USGS's compilation of protected areas from federal, state and local agencies and nonprofit partners; USGS advises asking the managing agency for authoritative boundaries. The observatory keeps its federal lands, which come from the federal agencies themselves, and its local parks, from the Trust for Public Land. Its Commonwealth, municipal and private conservation lands (the PACAT inventory of December 2018) and its state marine reserves (NOAA's inventory of 2021) are replaced by the DRNA's 2024 inventory, which brings the PACAT inventory up to September 2024.",
+  "sources": [
+   "drna_anp",
+   "padus"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.electricity",
+  "name": "Electricity",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Electricity”, and which one the observatory relies on for what.",
+  "definition": "4 sources of the observatory report electricity. Rooftop solar comes from LUMA's filings. Power plants and the residential price come from EIA.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "LUMA Energy — filings with the Puerto Rico Energy Bureau (distributed generation data and monthly metrics): LUMA's own figures, as it files them with the Puerto Rico Energy Bureau; read from the Bureau's case pages. Rooftop solar comes from here; the power plants come from EIA's list of generators, and the residential price from EIA's sales report. EIA — Form EIA-860M, Monthly Update to the Annual Electric Generator Report: EIA's own monthly list of operating and planned generators; it lists a plant only once it is in commercial operation or reported as planned. Rooftop solar is not in it: LUMA reports it to the Energy Bureau (1,666 MW in September 2026, more than four times the renewable capacity of these plants). EIA — Form EIA-861M, Monthly Electric Power Industry Report (sales to ultimate customers): EIA's own monthly report of each utility's sales and revenue, read for the residential price of electricity. LUMA's filings with the Energy Bureau give sales by municipio. EIA — International Energy Data (bulk file INTL.zip): EIA's own international series for Puerto Rico. Its generation is net: it leaves out what the plants use themselves, while the Global Innovation Index takes gross production from the International Energy Agency.",
+  "sources": [
+   "luma_bureau",
+   "eia_860m",
+   "eia_861m",
+   "eia_intl"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.transit",
+  "name": "Transit",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Transit”, and which one the observatory relies on for what.",
+  "definition": "6 sources of the observatory report transit. Official feeds first. OpenStreetMap routes that name the AMA, ATI or Bayamón are left out, because those come from official feeds.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Autoridad de Transporte Integrado (ATI) — GTFS open data: ATI's own feed of Tren Urbano, AMA, Metrobús and AcuaExpreso. OpenStreetMap also maps routes; those that name the AMA, ATI or Bayamón are left out there, because they come from official feeds. Municipal transit GTFS feeds (National RTAP portal): Each municipality's own feed, downloaded from the National RTAP portal; the feed addresses are found through the Transitland Atlas registry. FTA — National Transit Database, Puerto Rico reporters: A copy of FTA's list of National Transit Database reporters, kept by the Transitland Atlas project; FTA is the publisher of record. Read as the checklist of the agencies that report to FTA. Routes and stops come from the feeds themselves and from OpenStreetMap. Instituto de Estadísticas de Puerto Rico — Mapa de rutas de porteadores públicos (Autoridad de Carreteras y Transportación): The transport authority's own list of público routes, as the statistics institute published it; the only open list of público routes with their lines. OpenStreetMap: Mapped by volunteers. Where an official list exists the observatory uses it and OpenStreetMap fills in: FAA's list for airports (OpenStreetMap aerodromes within 2 km of an FAA airport are dropped), USGS for fire stations (police stations stay with OpenStreetMap, where USGS has only 8), official GTFS feeds for the AMA, ATI and Bayamón routes, and CMS's list for hospitals, which OpenStreetMap only places on the map. Overture's buildings include OpenStreetMap's footprints. FPR — Eastern Region baseline (field survey and traced routes, 2025): FPR's own field survey and traced routes of 2025. Of the 59 route stretches FPR traced, the 21 that the observatory's transit layers already cover are left out. The dashboard's outage figures come from the Energy Bureau, which receives them from LUMA, and are not republished here.",
+  "sources": [
+   "ati_gtfs",
+   "muni_gtfs",
+   "ntd",
+   "iepr_publicos",
+   "osm",
+   "fpr_baseline"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.property_tax",
+  "name": "Property tax",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Property tax”, and which one the observatory relies on for what.",
+  "definition": "3 sources of the observatory report property tax. Rates from CRIM's tables. Values, billing and collections from the CRIM fiscal plan. The amount each municipio budgets from the Comptroller's workbook.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "Centro de Recaudación de Ingresos Municipales (CRIM) — Tipos contributivos sobre la propiedad mueble e inmueble (property tax rates by municipio): CRIM's own certified tables of tax rates, transcribed once by FPR from CRIM's scanned PDFs; each row keeps the address of its PDF. The other property tax series (properties, values, billing and collections) come from the CRIM fiscal plan that the Oversight Board certified. Financial Oversight and Management Board for Puerto Rico — CRIM fiscal plan as certified on 20 May 2022 (appendices 6, 9 and 10): The fiscal plan that the Oversight Board certified for the CRIM on 20 May 2022, with CRIM's figures, published on AAFAF's document site. It is the source of the properties, values, billing and collections by municipio; the tax rates come from CRIM's own tables. Oficina del Contralor de Puerto Rico — Estadísticas Municipales (workbook Banco Central Municipios): The Comptroller's own workbook of the figures that each municipio certified as complete and correct. Its property tax is the amount budgeted; billing and collections come from the CRIM fiscal plan. Its population and labor sheets are not read: the observatory has those from their first sources.",
+  "sources": [
+   "crim_tipos",
+   "fomb_crim_plan",
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.flooding_from_the_sea",
+  "name": "Flooding from the sea",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Flooding from the sea”, and which one the observatory relies on for what.",
+  "definition": "4 sources of the observatory report flooding from the sea. FEMA's flood area includes coastal surge, which NOAA's surge maps model apart. The counts overlap and are not added.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "FEMA National Flood Hazard Layer (NFHL): FEMA's own flood hazard zones; FEMA's printed map, its database and its study are the official designation, and the observatory draws a simplified copy. The 1% annual chance area includes coastal surge, which NOAA's storm surge maps model apart: the counts of the two overlap and are not added. NHC — SLOSH storm surge maps for Puerto Rico (Maximum of MEOWs, category 1 to 5, high tide): NOAA's own model maps of storm surge for each hurricane category: a near worst case, not one storm. FEMA's 1% annual chance flood area includes coastal surge, and every resident counted at category 1 is also inside it, so the two counts overlap and are not added. NOAA's sea level rise data do not model storm surge. NOAA — Sea Level Rise Viewer: NOAA's own sea level rise data: inundation at the highest high tides, with no storm surge, which NOAA's storm surge maps model. The Years clock of the 3D map picks one of these layers from the values of NOAA's 2022 scenarios. NOAA — Sea level rise scenarios (2022 report): Approximate values that FPR typed from the global mean sea level tables of NOAA's 2022 report; NOAA's report is the publisher of record, and some values differ from it. A year and a scenario pick the nearest layer of NOAA's Sea Level Rise Viewer.",
+  "sources": [
+   "fema_nfhl",
+   "nhc_slosh",
+   "noaa_slr",
+   "noaa_slr_scenarios"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.risk_and_vulnerability",
+  "name": "Risk and vulnerability",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Risk and vulnerability”, and which one the observatory relies on for what.",
+  "definition": "3 sources of the observatory report risk and vulnerability. FEMA leaves social vulnerability and community resilience empty for Puerto Rico. The Census Bureau's estimates fill part of that gap.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "FEMA — National Risk Index, county table: FEMA's own model of the expected yearly loss from natural hazards: an estimate, not a record of losses. FEMA leaves the composite risk score, social vulnerability and community resilience empty for Puerto Rico; the Census Bureau's Community Resilience Estimates fill part of that gap. Census Bureau — Community Resilience Estimates for Puerto Rico: The Census Bureau's own estimates of residents by number of risk factors, with margins of error. FEMA's National Risk Index leaves social vulnerability and community resilience empty for Puerto Rico; these estimates fill part of that gap. CDC/ATSDR — Social Vulnerability Index 2022: CDC/ATSDR's own ranks, built on 16 measures of the American Community Survey 2018-2022; the estimates behind the ranks stay in CDC's files. Puerto Rico is ranked apart from the states.",
+  "sources": [
+   "fema_nri",
+   "census_cre",
+   "cdc_svi"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.subsidized_housing",
+  "name": "Subsidized housing",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Subsidized housing”, and which one the observatory relies on for what.",
+  "definition": "3 sources of the observatory report subsidized housing. Two separate lists of HUD. The 2023 study's own table of tax credit projects has not been compared with HUD's database.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "HUD — Public Housing Developments (eGIS open data): HUD's own list of federally assisted public housing developments. Other subsidized housing is not in it: tax credit projects are in HUD's National LIHTC Database, a separate source of the register. HUD — National Low-Income Housing Tax Credit (LIHTC) Database: HUD's National LIHTC Database: projects as the Puerto Rico Housing Finance Authority reported them to HUD. The published release was saved from HUD USER; the build reads HUD's eGIS layer of the same database and replaces the release once the layer holds a newer one. FPR's 2023 housing study carries its own LIHTC table, from the CDBG-DR portal, which has not been compared with this database. The State of Housing in Puerto Rico (FPR, 2023): FPR's 2023 study, shown as published. It names the US Census among its sources: its 2020 population is 180 people below the total of the Census Bureau's redistricting file, which is the count the observatory's own series give. Its LIHTC projects came from the CDBG-DR portal; FPR has not compared them with HUD's National LIHTC Database, the source of the observatory's LIHTC layer and counts.",
+  "sources": [
+   "hud_public_housing",
+   "hud_lihtc",
+   "fpr_housing_2023"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.earthquakes",
+  "name": "Earthquakes",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Earthquakes”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report earthquakes. One USGS service lists both.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "USGS — ComCat earthquake catalog: USGS's own earthquake catalog, with the Puerto Rico Seismic Network. The same event web service lists the ShakeMap of each strong earthquake. USGS — ShakeMap: USGS's own maps of shaking, listed by the ComCat event web service for each earthquake of magnitude 5 or more.",
+  "sources": [
+   "usgs_comcat",
+   "usgs_shakemap"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.boundaries",
+  "name": "Boundaries",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Boundaries”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report boundaries. Areas and counts never come from the simplified outlines.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "US Census Bureau — TIGERweb boundaries and counts: The Census Bureau's own boundaries and the 2010 and 2020 census counts it attaches to them, read from TIGERweb. Its 2020 housing units by municipio equal table H1 of the redistricting file. The cartographic boundary files only draw the outlines of census tracts and block groups. US Census Bureau — Cartographic boundary files, 2020 (1:500,000): The Census Bureau's simplified outlines of census tracts and block groups, used only for drawing. Land areas come from the Bureau's own land-area field and counts from the 2020 block table, not from these files.",
+  "sources": [
+   "census_tiger",
+   "census_cartographic"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.education_series_of_the_innovation_index",
+  "name": "Education series of the innovation index",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Education series of the innovation index”, and which one the observatory relies on for what.",
+  "definition": "2 sources of the observatory report education series of the innovation index. The World Bank mirrors UNESCO's series. The one with the most recent year is used.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "UNESCO Institute for Statistics (UIS) — Data API: UIS's own series. The World Bank's World Development Indicators mirror some of them: when both publish a series, the one with the most recent year is used, and UIS's when they tie. World Bank — World Development Indicators (WDI): The World Bank's compilation: its own series and, for education, a mirror of UNESCO's. When UNESCO and the World Bank publish the same series, the one with the most recent year is used, and UNESCO's when they tie.",
+  "sources": [
+   "unesco_uis",
+   "wb_wdi"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.public_money",
+  "name": "Public money",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Same subject, several sources",
+  "kind": "method",
+  "plain": "What differs between the sources that report “Public money”, and which one the observatory relies on for what.",
+  "definition": "5 sources of the observatory report public money. The same dollars at different stages. They are never added together.",
+  "unit": "Rule (no unit)",
+  "value_type": "text",
+  "geography": "As in each source",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the sources' releases"
+  },
+  "method": "USAspending.gov — federal awards by place of performance: Federal awards as agencies report them to USAspending (DATA Act). Obligations by place of performance. FEMA Public Assistance, Hazard Mitigation and CDBG-DR prime awards land in San Juan here; for those, OpenFEMA and Vivienda are the sources that are added up (spending.py DEDUP_GROUPS). FEMA — OpenFEMA assistance and declarations data: FEMA's own project and subapplication records. Authoritative for Public Assistance and Hazard Mitigation dollars by applicant or benefiting municipio; COR3 and USAspending report the same obligations and are never added to them. Federal Audit Clearinghouse — single audits: Single audits filed by each municipio government: federal money spent in its fiscal year (July to June). The awards behind these dollars also appear in USAspending (as obligations, often to the Commonwealth) and in OpenFEMA; the stages differ, so they are never added together. Oficina de Gerencia y Presupuesto (OGP) — budget data sheets (Sábana) of the Government of Puerto Rico: OGP's own budget data sheets: the publisher of record for the Commonwealth budget. Federal funds in the budget (Fondos Federales) are also federal awards in USAspending (dedup group ogp_federal); the budget's figures are never added to USAspending's. Junta de Planificación — Programa de Inversiones de Cuatro Años (PICA): The Planning Board's program of recommended capital improvements of agencies and public corporations: a plan, not appropriations or spending. Part of it is funded by federal money (FEMA, HUD, EPA revolving funds) that USAspending and OpenFEMA also report, and by the Commonwealth budget's capital lines (OGP), so its figures are never added to those sources.",
+  "sources": [
+   "usaspending",
+   "openfema",
+   "fac",
+   "ogp",
+   "jp_pica"
+  ],
+  "source_detail": "dictionary_src/comparability.json",
+  "how_to_read": "Read figures from these sources side by side only with what differs in mind: another date, another method or another thing counted gives another number for what looks like the same subject. The method says what each source is and which one the observatory relies on for what.",
+  "see_also": [
+   "methods.std_overview"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ }
+]

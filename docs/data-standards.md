@@ -213,7 +213,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   - `secondary`: the file that was read is a copy or a compilation that another body made (a research institute's portal, a project's
     copy of a federal list, a study that repeats census figures). The lineage names the publisher of record.
   - No authority is stated for a source that joins its own figures with those of others (OpenStreetMap, Overture, the World Bank's
-    indicators), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
+    indicators and governance indicators, the Global Innovation Index, the IMF's World Economic Outlook, FPR's checks of the transit
+    apps), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
 - A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read, which
   other source of the register reports the same subject, and which one the observatory uses for what. Every sentence of a lineage
   restates what the source's record, a guide or a dictionary entry already says. It is written in English.
@@ -221,11 +222,15 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   in the catalog (section 12).
 - Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
   (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
-- How many source records state one or the other: **counted**, standard 12.
+- Every source of figures (kind `data` or `document`) states one or the other. **required** since 2026-12-15, standard 12
+  (`node tests/data_standards.js --check`). Map software states no figures and is not counted.
 
-**Subjects that more than one source reports.** Every source named in this table has a lineage. **required**
-(`tests/test_data_standards_guide.py`).
+**Subjects that more than one source reports.** The register is `dictionary_src/comparability.json` (decision 135, step 8).
+`python comparability.py` writes one dictionary entry of kind "method" for each subject (`compare.<id>`, group "Same subject, several
+sources"), whose method gives the lineage of each of its sources, and the table below; `--check` fails when they are not current or when
+a source named is not a data source with a lineage. **required** (`tests/test_comparability.py`, `tests/test_data_standards_guide.py`).
 
+<!-- comparability.py: the table below is written from dictionary_src/comparability.json -->
 | Subject | Sources | What to know |
 |---|---|---|
 | Residents | `census_tiger`, `census_pep`, `acs5`, `un_wpp` | A count on census day, a yearly estimate and a five-year survey: three dates and methods. Each figure is cited with its source and its period. The UN's estimates only check the net migration. |
@@ -250,7 +255,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 | Earthquakes | `usgs_comcat`, `usgs_shakemap` | One USGS service lists both. |
 | Boundaries | `census_tiger`, `census_cartographic` | Areas and counts never come from the simplified outlines. |
 | Education series of the innovation index | `unesco_uis`, `wb_wdi` | The World Bank mirrors UNESCO's series. The one with the most recent year is used. |
-| Public money | `usaspending`, `openfema`, `fac`, `ogp`, `jp_pica` | The same dollars at different stages. They are never added together (`docs/spending.md`). |
+| Public money | `usaspending`, `openfema`, `fac`, `ogp`, `jp_pica` | The same dollars at different stages. They are never added together. |
+<!-- comparability.py: end of the table -->
 
 ## 12. The catalog
 
@@ -341,7 +347,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
 | 11 | Files describe themselves | counted | 9 |
-| 12 | Sources say which one to rely on | counted | 11 |
+| 12 | Sources say which one to rely on | required | 11 |
 
 A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in
 `dictionary_src/standards_exceptions.json`. The Data management page shows it.

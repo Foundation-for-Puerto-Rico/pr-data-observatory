@@ -72,11 +72,10 @@ const RULES = [
     what: { en: 'A file states at its top when it was built and its sources.', es: 'Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes.' },
     open: { en: 'The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.',
       es: 'Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo.' } },
-  { id: 'comparability', unit: 'sources', checked: false,
+  { id: 'comparability', unit: 'sources', checked: true,   // required since step 8 of the plan: every source of figures says which one to rely on
     name: { en: 'Sources say which one to rely on', es: 'Las fuentes dicen en cuál confiar' },
-    what: { en: 'A source record says who has the authority over the figure and which publisher it came through.', es: 'El registro de una fuente indica quién tiene la autoridad sobre la cifra y por cuál publicador llegó.' },
-    open: { en: 'The other source records name the publisher and the license, but not which source to rely on when two measure the same subject.',
-      es: 'Los demás registros de fuentes nombran al publicador y la licencia, pero no en cuál fuente confiar cuando dos miden un mismo tema.' } },
+    what: { en: 'A source of figures states whether the figures are its own or a copy of another body\'s, or says in its lineage that it joins figures of others. Each subject that two or more sources report has a dictionary entry that says what differs between them (dictionary_src/comparability.json).',
+      es: 'Una fuente de cifras indica si las cifras son suyas o una copia de las de otro organismo, o dice en su linaje que junta cifras de otros. Cada tema que informan dos o más fuentes tiene una entrada del diccionario que dice qué difiere entre ellas (dictionary_src/comparability.json).' } },
 ];
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -228,7 +227,10 @@ function measure(root = ROOT) {
   }
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
   for (const c of classFaults(root, sources, byId, alias)) check('classes', c.id, c.faults);
-  for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
+  for (const id of Object.keys(sources)) {   // a record has an id; the file's other keys are notes. Map software states no figures
+    const s = sources[id]; if (!plain(s) || !s.id || s.kind === 'software') continue;
+    check('comparability', id, s.authority || (s.lineage && s.lineage.en) ? [] : [{ part: 'authority', detail: 'states neither an authority nor a lineage' }]);
+  }
   return { R, files, series: E.list().length, blanks };
 }
 

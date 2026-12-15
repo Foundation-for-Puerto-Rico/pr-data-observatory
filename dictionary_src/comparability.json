@@ -1,0 +1,317 @@
+{
+ "about": "The subjects that two or more sources of the register report (data standards, rule 12; decision 135, step 8). For each: its sources (ids of sources.json, each with a lineage that says which one to rely on for what) and what to know when reading them together, in English. comparability.py writes one dictionary entry for each subject (compare.<id>, group \"Same subject, several sources\") and the table of docs/data-standards.md, section 11.",
+ "subjects": [
+  {
+   "id": "residents",
+   "name": {
+    "en": "Residents",
+    "es": "Residentes"
+   },
+   "sources": [
+    "census_tiger",
+    "census_pep",
+    "acs5",
+    "un_wpp"
+   ],
+   "know": "A count on census day, a yearly estimate and a five-year survey: three dates and methods. Each figure is cited with its source and its period. The UN's estimates only check the net migration."
+  },
+  {
+   "id": "housing_units_and_vacancy",
+   "name": {
+    "en": "Housing units and vacancy",
+    "es": "Viviendas y desocupación"
+   },
+   "sources": [
+    "census_decennial",
+    "census_tiger",
+    "acs5"
+   ],
+   "know": "The census count and the survey measure vacancy differently. Each is compared only with itself."
+  },
+  {
+   "id": "jobs_and_work",
+   "name": {
+    "en": "Jobs and work",
+    "es": "Empleos y trabajo"
+   },
+   "sources": [
+    "bls_qcew",
+    "econ_census_2022",
+    "bls_laus",
+    "acs5",
+    "bls_oews",
+    "census_commuting_flows"
+   ],
+   "know": "The QCEW and the Economic Census count jobs where the work is done. LAUS and the survey count residents where they live. LAUS is the series for the latest year of unemployment."
+  },
+  {
+   "id": "income",
+   "name": {
+    "en": "Income",
+    "es": "Ingreso"
+   },
+   "sources": [
+    "acs5",
+    "acs1"
+   ],
+   "know": "The same table of median household income: five-year estimates for municipios and smaller areas, one-year estimates for Puerto Rico and the United States."
+  },
+  {
+   "id": "prices",
+   "name": {
+    "en": "Prices",
+    "es": "Precios"
+   },
+   "sources": [
+    "dtrh_cpi",
+    "bls_cpi"
+   ],
+   "know": "DTRH's index is Puerto Rico's. BLS's covers the US city average and restates the dollar layers of the Analysis tab. They are measured differently."
+  },
+  {
+   "id": "expected_inflation",
+   "name": {
+    "en": "Expected inflation",
+    "es": "Inflación esperada"
+   },
+   "sources": [
+    "frbc_inflation_expectations",
+    "frbp_spf"
+   ],
+   "know": "The Cleveland Fed's model gives the central path. The Philadelphia Fed's survey is a cross-check."
+  },
+  {
+   "id": "deaths",
+   "name": {
+    "en": "Deaths",
+    "es": "Muertes"
+   },
+   "sources": [
+    "pr_death_records",
+    "cdc_vsrr_overdose",
+    "cdc_dhdsp",
+    "nci_scp"
+   ],
+   "know": "The Registro Demográfico's records, counted by residence, give the figures by municipio. CDC receives the same deaths and publishes its own counts and smoothed rates. They do not match one by one."
+  },
+  {
+   "id": "health_plans",
+   "name": {
+    "en": "Health plans",
+    "es": "Planes de salud"
+   },
+   "sources": [
+    "ases_beneficiarios",
+    "cms_medicare_enrollment"
+   ],
+   "know": "Platino plans are Medicare Advantage plans, so people in them are also in CMS's Medicare count."
+  },
+  {
+   "id": "air_passengers",
+   "name": {
+    "en": "Air passengers",
+    "es": "Pasajeros aéreos"
+   },
+   "sources": [
+    "bts_t100",
+    "bts_t100_segment",
+    "faa_enplanements",
+    "fpr_vep"
+   ],
+   "know": "BTS and FAA each count boardings: the island totals differ by less than 1%. The visitor model keeps a copy of BTS's table."
+  },
+  {
+   "id": "official_lists_and_openstreetmap",
+   "name": {
+    "en": "Official lists and OpenStreetMap",
+    "es": "Listas oficiales y OpenStreetMap"
+   },
+   "sources": [
+    "faa_airports",
+    "usgs_structures",
+    "afdc_stations",
+    "cms_provider_data",
+    "hhs_hospital_capacity",
+    "osm"
+   ],
+   "know": "Where an official list exists it is used, and OpenStreetMap fills in or places the points."
+  },
+  {
+   "id": "buildings_shops_and_roads",
+   "name": {
+    "en": "Buildings, shops and roads",
+    "es": "Edificios, comercios y carreteras"
+   },
+   "sources": [
+    "overture_buildings",
+    "overture",
+    "osm",
+    "census_tiger_lines",
+    "fhwa_hpms"
+   ],
+   "know": "Overture's buildings include OpenStreetMap's. Routes follow OpenStreetMap's roads; intersections are counted on the Census Bureau's lines; traffic comes from FHWA."
+  },
+  {
+   "id": "schools_and_colleges",
+   "name": {
+    "en": "Schools and colleges",
+    "es": "Escuelas y universidades"
+   },
+   "sources": [
+    "urban_ccd",
+    "urban_ipeds",
+    "nces_ipeds",
+    "urban_crdc",
+    "urban_edfacts",
+    "dde_perfil_escolar"
+   ],
+   "know": "The Urban Institute's portal republishes federal collections. Degrees are read straight from NCES. CRECE is not comparable with the earlier test results."
+  },
+  {
+   "id": "protected_areas",
+   "name": {
+    "en": "Protected areas",
+    "es": "Áreas protegidas"
+   },
+   "sources": [
+    "drna_anp",
+    "padus"
+   ],
+   "know": "The DRNA's 2024 inventory replaces the 2018 records that PAD-US carries. Federal lands stay with PAD-US."
+  },
+  {
+   "id": "electricity",
+   "name": {
+    "en": "Electricity",
+    "es": "Electricidad"
+   },
+   "sources": [
+    "luma_bureau",
+    "eia_860m",
+    "eia_861m",
+    "eia_intl"
+   ],
+   "know": "Rooftop solar comes from LUMA's filings. Power plants and the residential price come from EIA."
+  },
+  {
+   "id": "transit",
+   "name": {
+    "en": "Transit",
+    "es": "Transporte"
+   },
+   "sources": [
+    "ati_gtfs",
+    "muni_gtfs",
+    "ntd",
+    "iepr_publicos",
+    "osm",
+    "fpr_baseline"
+   ],
+   "know": "Official feeds first. OpenStreetMap routes that name the AMA, ATI or Bayamón are left out, because those come from official feeds."
+  },
+  {
+   "id": "property_tax",
+   "name": {
+    "en": "Property tax",
+    "es": "Contribución sobre la propiedad"
+   },
+   "sources": [
+    "crim_tipos",
+    "fomb_crim_plan",
+    "ocpr_estadisticas"
+   ],
+   "know": "Rates from CRIM's tables. Values, billing and collections from the CRIM fiscal plan. The amount each municipio budgets from the Comptroller's workbook."
+  },
+  {
+   "id": "flooding_from_the_sea",
+   "name": {
+    "en": "Flooding from the sea",
+    "es": "Inundaciones desde el mar"
+   },
+   "sources": [
+    "fema_nfhl",
+    "nhc_slosh",
+    "noaa_slr",
+    "noaa_slr_scenarios"
+   ],
+   "know": "FEMA's flood area includes coastal surge, which NOAA's surge maps model apart. The counts overlap and are not added."
+  },
+  {
+   "id": "risk_and_vulnerability",
+   "name": {
+    "en": "Risk and vulnerability",
+    "es": "Riesgo y vulnerabilidad"
+   },
+   "sources": [
+    "fema_nri",
+    "census_cre",
+    "cdc_svi"
+   ],
+   "know": "FEMA leaves social vulnerability and community resilience empty for Puerto Rico. The Census Bureau's estimates fill part of that gap."
+  },
+  {
+   "id": "subsidized_housing",
+   "name": {
+    "en": "Subsidized housing",
+    "es": "Vivienda subsidiada"
+   },
+   "sources": [
+    "hud_public_housing",
+    "hud_lihtc",
+    "fpr_housing_2023"
+   ],
+   "know": "Two separate lists of HUD. The 2023 study's own table of tax credit projects has not been compared with HUD's database."
+  },
+  {
+   "id": "earthquakes",
+   "name": {
+    "en": "Earthquakes",
+    "es": "Terremotos"
+   },
+   "sources": [
+    "usgs_comcat",
+    "usgs_shakemap"
+   ],
+   "know": "One USGS service lists both."
+  },
+  {
+   "id": "boundaries",
+   "name": {
+    "en": "Boundaries",
+    "es": "Límites"
+   },
+   "sources": [
+    "census_tiger",
+    "census_cartographic"
+   ],
+   "know": "Areas and counts never come from the simplified outlines."
+  },
+  {
+   "id": "education_series_of_the_innovation_index",
+   "name": {
+    "en": "Education series of the innovation index",
+    "es": "Series de educación del índice de innovación"
+   },
+   "sources": [
+    "unesco_uis",
+    "wb_wdi"
+   ],
+   "know": "The World Bank mirrors UNESCO's series. The one with the most recent year is used."
+  },
+  {
+   "id": "public_money",
+   "name": {
+    "en": "Public money",
+    "es": "Dinero público"
+   },
+   "sources": [
+    "usaspending",
+    "openfema",
+    "fac",
+    "ogp",
+    "jp_pica"
+   ],
+   "know": "The same dollars at different stages. They are never added together."
+  }
+ ]
+}
