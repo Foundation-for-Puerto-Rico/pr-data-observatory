@@ -213,7 +213,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   - `secondary`: the file that was read is a copy or a compilation that another body made (a research institute's portal, a project's
     copy of a federal list, a study that repeats census figures). The lineage names the publisher of record.
   - No authority is stated for a source that joins its own figures with those of others (OpenStreetMap, Overture, the World Bank's
-    indicators), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
+    indicators and governance indicators, the Global Innovation Index, the IMF's World Economic Outlook, FPR's checks of the transit
+    apps), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
 - A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read, which
   other source of the register reports the same subject, and which one the observatory uses for what. Every sentence of a lineage
   restates what the source's record, a guide or a dictionary entry already says. It is written in English.
@@ -221,6 +222,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   in the catalog (section 12).
 - Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
   (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
+- Every source of figures (kind `data` or `document`) states an authority, or a lineage that says it joins the figures of others.
+  Map software states no figures. **required** since 2026-12-15 (`tests/test_data_standards_guide.py`).
 - Each subject of the table below: **required**, standard 12 (`tests/data_standards.js`, `compareFaults`).
 
 **Subjects that more than one source reports.** Every source named in this table has a lineage. **required**
