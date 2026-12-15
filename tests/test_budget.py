@@ -244,7 +244,7 @@ class LearnLessons(unittest.TestCase):
         for l in lessons:
             own = [f"js/learn_do_{l}_data.js", f"js/learn_do_{l}.js", f"i18n/es.learn.{l}.js"]
             self.assertEqual([f for f in parts[l]["files"] if "learn_do_" in f or f.startswith("i18n/")], own, f"{l}: its values, its script and its Spanish")
-            self.assertLessEqual(parts[l]["kb"], 13, f"{l}: a lesson adds its own part only, about the weight of the first one")
+            self.assertLessEqual(parts[l]["kb"], 14 if l == "overlay" else 13, f"{l}: a lesson adds its own part only, about the weight of the first one (B2 carries two real outlines and the points of a piece of the map)")
         self.assertEqual(parts["figures"]["files"], ["js/learn_figs.js"], "the figures of the lessons that are not yet lessons the visitor does: loaded when a lesson opens (decision 137, step 2)")
         self.assertLessEqual(parts["figures"]["kb"], 5, "five lessons are left in it since step 4")
         listed = [f for p in parts.values() for f in p["files"]]

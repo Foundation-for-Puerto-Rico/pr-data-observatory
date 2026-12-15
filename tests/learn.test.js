@@ -791,9 +791,13 @@ test('How many, how much, the part the visitor does: the mean falls and the medi
   assert.ok(h.includes(`Without the 3 largest barrios, the mean is <b>${fmt(D.means[3], 1)}</b>: it was ${fmt(D.means[0], 1)}. The median is still <b>${fmt(D.medians[3])}</b>.`));
   assert.strictEqual(total(bars(h)), D.n - 3, 'the barrios left out leave the chart');
   assert.ok(h.includes('stroke-dasharray'), 'where the two numbers stood with every barrio stays on the line');
+  slide('count1', 'drop', D.goals.one); slide('count1', 'drop', D.goals.moves);
   assert.strictEqual(done(els.lnCountGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  slide('count1', 'drop', D.goals.moves + 5); press('count2', 'step', 1);
+  assert.strictEqual(done(els.lnCountGoals.innerHTML), 0, 'more barrios left out than a goal asks for is not the goal');
+  slide('count1', 'drop', 2);
   // the challenge: only the largest, then the fewest that move the median
-  press('count2', 'step', -1); press('count2', 'step', -1);
+  press('count2', 'step', -1);
   let g = els.lnCountGoals.innerHTML;
   assert.strictEqual(done(g), 1);
   assert.ok(g.includes(`<b>Done.</b> Without ${D.top.barrio}, in ${D.top.municipality}, and its ${fmt(D.top.count)} tourism places, the mean falls from ${fmt(D.means[0], 1)} to ${fmt(D.means[1], 1)}. The median stays at ${fmt(D.medians[0])}.`));
