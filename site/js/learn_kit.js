@@ -161,7 +161,7 @@
   /** Pick a place from a menu, in the order of the alphabet: what a keyboard and a screen reader use in place of the small map. */
   const picker = (id, act, names, value, o) => {
     const by = names.map((n, i) => [n, i]).sort((a, b) => a[0].localeCompare(b[0], window.I18N && I18N.lang === 'es' ? 'es' : 'en'));
-    return `<select class="lk-pick" data-lk="${esc(id)}" data-act="${esc(act)}" aria-label="${esc(o.label)}"><option value="-1">${esc(o.none)}</option>` +
+    return `<select class="lk-pick" data-lk="${esc(id)}" data-act="${esc(act)}" aria-label="${esc(o.label)}">` + (o.none ? `<option value="-1">${esc(o.none)}</option>` : '') +
       by.map(([n, i]) => `<option value="${i}"${i === value ? ' selected' : ''}>${esc(n)}</option>`).join('') + `</select>`;
   };
   /** The small map of the municipios, drawn by the map's own code (Core.minimap.svg) on the outlines of js/learn_map.js. A click on a place picks it. */
