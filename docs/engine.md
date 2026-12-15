@@ -94,6 +94,12 @@ what a declaration lacks, and the data standards check stops a series that lacks
 cover different periods compares these words, so a federal fiscal year 2024 beside a calendar year 2024 is flagged. A test compares each declaration with
 the words of the series' dictionary entry (`tests/core.test.js`, "the kind of year agrees").
 
+**What a layer counts** (data standards, rule 12). `E.counts(key)` gives what a dataset counts (jobs, residents, housing units), in the page's
+language, from `site/data/series_counts.json`. `node tests/data_standards.js` writes that file from each series' dictionary entry (its `counts`,
+one of the `counted` list of `dictionary_src/units.json`). The Analysis tab fetches it the first time two layers are on (`ecRenderLegend`) and sets
+`E.counted`; until then `E.counts` gives null. When the visible layers count different things, the legend adds a note after the one on periods:
+jobs where the work is done beside employed residents, for example. Two counts of the same thing give no note.
+
 **The 2D map: a dataset is drawn only at a year it holds.** The map sets `E.strictYears` (`economy.js`). Then `E.evaluate` gives a layer no values
 (`off`) at a chosen year its dataset does not hold: nothing is carried over from an earlier year, and a snapshot is drawn at its own year only. The year
 `null` ("Latest") is not restricted: each dataset shows its own last period, a snapshot its date. The timeline (`site/js/ws_map.js`, `docs/workspace.md`)
