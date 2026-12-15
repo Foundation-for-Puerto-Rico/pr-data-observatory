@@ -260,6 +260,8 @@ Some sources are never checked, because they do not change or are not downloaded
 
 Each unit was rebuilt on 2026-10-15 in an empty copy of the repository, as a GitHub runner would run it. Medicare (7 s), health (10 s), infrastructure (113 s) and environment (152 s) work. Infrastructure and environment gave the same data as the published files: only the build date differed, and for environment the month of the download, which the comparison sets aside. So a rebuild would have published nothing. Health found one more HRSA site, which is a real change and waits for a review.
 
+A shell step that bash cannot read fails only on GitHub, after the work before it is done. On 2026-12-15 the drought and health rebuilds pushed their branches but opened no pull request: an apostrophe inside `"${moved:+ ...}"` began a quote that never closed. `tests/test_workflow_shell.py` now parses every `run:` step of every workflow with `bash -n`, so such a step fails the tests before it merges.
+
 Two units stay local:
 - **Education:** the Urban Institute's API timed out after 13 minutes of downloading every school year.
 - **Care:** it needs a file of census blocks that only the full build makes.
