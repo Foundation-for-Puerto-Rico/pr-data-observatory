@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,calculate,chat_bubble,close,computer,dark_mode,delete,draw,explore,grain,grid_view,groups,hexagon,history,info,join_inner,layers,light_mode,lightbulb,map,menu_book,my_location,open_in_new,palette,percent,polyline,print,quiz,receipt_long,route,scatter_plot,school,send,table_chart,upload_file,view_in_ar,visibility_off,warning&display=block">
 <link rel="stylesheet" href="css/twin.css?v=70">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/learn.css?v=8">
+<link rel="stylesheet" href="css/learn.css?v=9">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v=64" data-page="learn"></script>
@@ -178,12 +178,24 @@
     <p class="ln-small ln-noprint" id="lnAll" data-t="skip"></p>
   </section>
 
-  <section class="block lesson" id="lesson-shapes" data-lesson="shapes">
+  <section class="block lesson" id="lesson-shapes" data-lesson="shapes" data-do="shapes">
     <div class="eyebrow" data-gloss="off">Read a map · Spatial data: vector and raster</div>
     <h2><span class="ms-icon" aria-hidden="true">layers</span>Layers and shapes</h2>
     <div class="card ln-body">
       <p class="ln-q">What is a map made of?</p>
       <p>A map is a stack of layers. Each layer holds one kind of thing: stations, streams, barrios, temperature. Every layer draws its things in one of four ways.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnShapesGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Turn the layers on and off</h3>
+        <div class="ln-real ln-do" id="lnShapesFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <figure class="ln-fig">
         <svg viewBox="0 0 640 190" role="img" aria-labelledby="lnShapesT lnShapesD">
           <title id="lnShapesT">Four ways a layer draws things</title>
@@ -213,68 +225,107 @@
       </ul>
       <p>Points, lines and areas together are called vector data. A grid is raster data. You can see the difference when you zoom in: a vector shape stays sharp, and a grid shows its cells.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnShapesFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnShapesGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" id="lnShapesTry" href="index.html#l=places,watersheds,barrios,surfheat"><span class="ms-icon" aria-hidden="true">map</span>Open the four layers together</a></p>
       <p class="ln-small">On the map, the "On the map" panel lists the four layers. Hide one at a time to see what each adds, and zoom in until Surface heat shows its cells.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnShapesBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A point is a choice, not a fact. A hospital is a building with a size, but on a map of the whole island it is drawn as a point. The same thing can be a point on one map and an area on another.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnShapesCheck">
       <details class="ln-check"><summary>On a map of all of Puerto Rico, is a river a point, a line, an area or a grid?</summary><p>A line. On a map zoomed in to one bridge, the same river could be an area with two banks.</p></details>
       <details class="ln-check"><summary>You zoom far into Surface heat and see squares. Is the map broken?</summary><p>No. You are seeing the cells of the grid. Each cell holds one value, and nothing smaller than a cell can be shown.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/vector_data.html" target="_blank" rel="noopener">Vector data</a> and <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html" target="_blank" rel="noopener">Raster data</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-attributes" data-lesson="attributes">
+  <section class="block lesson" id="lesson-attributes" data-lesson="attributes" data-do="attributes">
     <div class="eyebrow" data-gloss="off">Read a map · Attribute data</div>
     <h2><span class="ms-icon" aria-hidden="true">table_chart</span>What a shape knows</h2>
     <div class="card ln-body">
       <p class="ln-q">What is behind a shape on the map?</p>
       <p>Every shape on a map has a row in a table. The shape says where. The row says what: a name, an area, a count, a rate. Each column of the table is an attribute. When you click a barrio and a box opens, you are reading its row.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnAttributesGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Read a row, then join a table</h3>
+        <div class="ln-real ln-do" id="lnAttributesFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>Two tables can be joined when they share a key. Each barrio has a code from the Census Bureau, its GEOID. A survey table that uses the same codes can be joined to the map, row by row, and every barrio gains the survey's columns.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnAttributesFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnAttributesGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#l=barrios"><span class="ms-icon" aria-hidden="true">map</span>See the barrios</a><a class="btn" href="index.html#mt=b:table"><span class="ms-icon" aria-hidden="true">map</span>See the map as a table</a></p>
+      <p class="ln-try"><a class="btn primary" id="lnAttributesTry" href="index.html#l=barrios"><span class="ms-icon" aria-hidden="true">map</span>See the barrios</a><a class="btn" href="index.html#mt=b:table"><span class="ms-icon" aria-hidden="true">map</span>See the map as a table</a></p>
       <p class="ln-small">Click a barrio to read its row. "See the map as a table" shows the rows of every place at once, and you can sort them by any column.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnAttributesBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A join needs the keys to match exactly. A name is a poor key, because several barrios in different municipios share a name. A code such as the GEOID names one barrio only.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnAttributesCheck">
       <details class="ln-check"><summary>Two barrios have the same name. Can you join a table to them by name?</summary><p>Not safely. Each row could land on the wrong barrio. Join by a code that is different for every barrio, such as the GEOID.</p></details>
       <details class="ln-check"><summary>The barrios layer has only a few columns. Does that mean the observatory knows only a few things about a barrio?</summary><p>No. Other tables, joined by the same code, add their columns: the survey, the heat, the broadband and more.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/3.40/en/docs/gentle_gis_introduction/vector_attribute_data.html" target="_blank" rel="noopener">Vector attribute data</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-relations" data-lesson="relations">
+  <section class="block lesson" id="lesson-relations" data-lesson="relations" data-do="relations">
     <div class="eyebrow" data-gloss="off">Read a map · Topology</div>
     <h2><span class="ms-icon" aria-hidden="true">polyline</span>How shapes relate</h2>
     <div class="card ln-body">
       <p class="ln-q">Which area holds this point, and do the areas fit together?</p>
       <p>Shapes on a map relate to each other. A point falls inside an area or outside it. Two areas share an edge or they do not. Small areas fit inside a larger one, the way barrios fill a municipio. GIS calls these relations topology.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnRelationsGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Move a point across an edge</h3>
+        <div class="ln-real ln-do" id="lnRelationsFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>Many answers depend on them. To count places by barrio, the computer asks of every point which barrio outline it falls inside. To make a region, it merges the outlines of the municipios you choose and erases the edges between them: a dissolve.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnRelationsFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnRelationsGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#mt=b:study:saRegH"><span class="ms-icon" aria-hidden="true">map</span>Open Build my region</a><a class="btn" href="index.html#l=barrios,places"><span class="ms-icon" aria-hidden="true">map</span>See places over the barrios</a></p>
       <p class="ln-small">Build my region merges the municipios or barrios you pick into one area and adds up what they hold. Zoom in on a beach to see points just past the drawn coast.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnRelationsBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> An outline is a drawing, not the ground. A coast drawn with fewer points cuts corners, and a place on the sand can land in the sea. Before you trust a count by area, ask what happens to the points that fall in no area.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnRelationsCheck">
       <details class="ln-check"><summary>The barrios of a municipio hold fewer places than the municipio. Where did the others go?</summary><p>Some points fall in no barrio, such as places on the shore past the drawn coast. Others have no point at all and were placed in their municipio another way.</p></details>
       <details class="ln-check"><summary>You merge three municipios into a region. Is the region's poverty rate the average of their three rates?</summary><p>No. Add up the people in poverty and the people counted, then divide. A plain average would count a small municipio as much as a large one.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/3.40/en/docs/gentle_gis_introduction/topology.html" target="_blank" rel="noopener">Topology</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
@@ -326,84 +377,135 @@
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-rates" data-lesson="rates">
+  <section class="block lesson" id="lesson-rates" data-lesson="rates" data-do="rates">
     <div class="eyebrow" data-gloss="off">Read a map · Normalization</div>
     <h2><span class="ms-icon" aria-hidden="true">percent</span>Counts and rates</h2>
     <div class="card ln-body">
       <p class="ln-q">Where is the most, and where is it most common?</p>
       <p>A map of counts mostly shows where people are. The largest city has the most restaurants, the most cars and the most of almost everything, because it has the most people.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnRatesGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Switch between a count and a rate</h3>
+        <div class="ln-real ln-do" id="lnRatesFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>To compare places fairly, divide the count by something: the residents, the land, the homes. The result is a rate. A count answers "where is the most?". A rate answers "where is it most common?". Neither is wrong. Decide which question you are asking before you read the colors.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnRatesFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnRatesGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#s=assets"><span class="ms-icon" aria-hidden="true">map</span>Municipios by count</a><a class="btn primary" href="index.html#s=assets_per_1000_residents"><span class="ms-icon" aria-hidden="true">map</span>Municipios per 1,000 residents</a></p>
-      <p class="ln-small">Open both and compare which municipios are darkest. In the Analysis tab, every dataset that is a count offers the same choice.</p>
+      <p class="ln-try"><a class="btn primary" href="index.html#s=assets"><span class="ms-icon" aria-hidden="true">map</span>Municipios by count</a><a class="btn primary" href="index.html#s=assets_per_1000_residents"><span class="ms-icon" aria-hidden="true">map</span>Municipios per 1,000 residents</a><a class="btn" href="index.html#s=assets_per_km2"><span class="ms-icon" aria-hidden="true">map</span>Municipios per km²</a></p>
+      <p class="ln-small">Open them and compare which municipios are darkest. In the Analysis tab, every dataset that is a count offers the same choice.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnRatesBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A rate in a small place jumps easily. Where few people live, a handful of places makes a very high rate. Look at the count behind any rate that surprises you.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnRatesCheck">
       <details class="ln-check"><summary>A municipio has the highest count and a middle rate. What does that tell you?</summary><p>It is large. It has a lot because many people live there, not because the thing is unusually common there.</p></details>
       <details class="ln-check"><summary>A map shades each municipio by its number of residents over 65. What does it mostly show?</summary><p>Where the most people live. To see where older residents are a larger part of the population, shade by the share of residents over 65.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://www.axismaps.com/guide/choropleth" target="_blank" rel="noopener">Choropleth maps</a>, in the Axis Maps cartography guide, explains why shaded maps need rates.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-sure" data-lesson="sure">
+  <section class="block lesson" id="lesson-sure" data-lesson="sure" data-do="sure">
     <div class="eyebrow" data-gloss="off">Read a map · Data age and margin of error</div>
     <h2><span class="ms-icon" aria-hidden="true">history</span>How old, how sure</h2>
     <div class="card ln-body">
       <p class="ln-q">When was this measured, and how close is it to the truth?</p>
       <p>Every value on a map was measured at some time, in some way. Before you compare two places, ask two questions.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnSureGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Set how wide a margin to accept</h3>
+        <div class="ln-real ln-do" id="lnSureFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <ul class="ln-list">
         <li><b>How old is it?</b> Many social figures come from the American Community Survey. Its estimates for small places pool five years of answers, so a figure labeled with one year describes the five years that end in it.</li>
         <li><b>How sure is it?</b> A survey asks a sample of homes, not all of them. Its estimates come with a margin of error: the true value is probably within that distance of the estimate. The fewer people a place has, the fewer answers it gets and the wider its margin.</li>
       </ul>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnSureFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnSureGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#e=poverty_pct.f"><span class="ms-icon" aria-hidden="true">map</span>Poverty by municipio</a><a class="btn" href="index.html#e=poverty_pct.b"><span class="ms-icon" aria-hidden="true">map</span>Poverty by barrio</a></p>
       <p class="ln-small">The legend counts the areas whose margin of error is above 30% of the estimate, and marks them on the map. On the barrio map, point to a barrio to read its estimate with its margin. The legend also says which years the figures describe.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnSureBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> Two estimates whose margins overlap may not differ at all. Before you say one barrio is poorer than another, check that the gap is larger than their margins.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnSureCheck">
       <details class="ln-check"><summary>A barrio's poverty rate is 40% ± 20. What do you know?</summary><p>That the true rate is probably between 20% and 60%. That is too wide to rank it against barrios near 40%.</p></details>
       <details class="ln-check"><summary>Why do municipios have narrower margins than barrios?</summary><p>A municipio has more people, so more homes answer the survey. More answers give a more precise estimate.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://www.census.gov/programs-surveys/acs/library/handbooks/general.html" target="_blank" rel="noopener">Understanding and Using American Community Survey Data</a>, by the US Census Bureau.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-stack" data-lesson="stack">
+  <section class="block lesson" id="lesson-stack" data-lesson="stack" data-do="stack">
     <div class="eyebrow" data-gloss="off">Read a map · Layers together</div>
     <h2><span class="ms-icon" aria-hidden="true">layers</span>Several layers at once</h2>
     <div class="card ln-body">
       <p class="ln-q">This map has colors, circles and lines. Which one answers my question?</p>
       <p>A map can carry several datasets at once because each one uses a different mark. Read the legend one mark at a time, then put them together.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnStackGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Add the datasets one at a time</h3>
+        <div class="ln-real ln-do" id="lnStackFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <ul class="ln-list">
         <li><b>Color</b> fills each municipio. One shaded dataset uses one color scale. Two datasets shaded together use a grid of nine colors: the legend says what each color holds, in words.</li>
         <li><b>Circles</b> sit on each municipio, and their area grows with the value. Over shading they are drawn hollow, so they do not hide its colors.</li>
         <li><b>Lines</b> follow roads or routes. Their width grows with what they carry, for example the workers on their way to work.</li>
       </ul>
-
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnStackFig" aria-live="polite" data-t="skip"></div>
       <p>The Analysis tab's view <b>Home and work</b> stacks three marks: the color says where a municipio fills (orange) or empties (purple) by day, the circles count its jobs, and the red lines are the roads its workers take (an estimate). With two marks or more, each legend block starts with the mark it explains. <b>Layer by layer</b>, at the top of the legend, shows the marks one at a time: first the color, then the circles, then the lines.</p>
 
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnStackGoal" data-t="skip"></div>
+      </div>
+
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#l=commute&amp;e=daytime_change_pct.f.value.purple.q.1.1.0.85.0,qcew_jobs.s.value.blue.q.1.1.0.75.1"><span class="ms-icon" aria-hidden="true">map</span>Home and work</a><a class="btn" href="index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,jobs_reach_45.f.value.green.q.1.1.0.85.0"><span class="ms-icon" aria-hidden="true">map</span>Two datasets together</a></p>
+      <p class="ln-try"><a class="btn primary" href="index.html#l=commute&amp;e=daytime_change_pct.f.value.purple.q.1.1.0.85.0,qcew_jobs.s.value.blue.q.1.1.0.75.1"><span class="ms-icon" aria-hidden="true">map</span>Home and work</a><a class="btn" href="index.html#e=commute_45plus_pct.f.value.blue.q.1.1.0.85.0,jobs_reach_45.f.value.green.q.1.1.0.85.0"><span class="ms-icon" aria-hidden="true">map</span>Two datasets together</a><a class="btn" href="index.html#e=poverty_pct.f.value.blue.q.1.0.0.85.0,bachelors_pct.f.value.green.q.1.0.0.85.0"><span class="ms-icon" aria-hidden="true">map</span>Poverty and degrees together</a></p>
       <p class="ln-small">Open the map's legend and choose Layer by layer. Under Workers on the roads, pick a municipio to see only its trips.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnStackBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> More layers are not more answers. Two or three marks is often the limit a reader can follow; past that, show the layers one at a time or make two maps side by side.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnStackCheck">
       <details class="ln-check"><summary>A municipio is dark purple and has a large hollow circle. What does that say?</summary><p>Read each mark on its own legend block: the color gives the shaded dataset's class, and the circle's area gives the other dataset's value. Together they describe one place from two sides; they do not say that one causes the other.</p></details>
       <details class="ln-check"><summary>Why are the circles hollow on a shaded map?</summary><p>So the color under them stays visible. A filled circle would cover the shading of a small municipio.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://www.axismaps.com/guide/multivariate-vs-univariate" target="_blank" rel="noopener">Univariate maps versus multivariate maps</a>, in the Axis Maps cartography guide.</p>
     </div>
@@ -766,7 +868,7 @@
 
 <script src="js/common.js?v=25"></script>
 <script src="js/learn_items.js?v=10"></script>
-<script src="js/learn_page.js?v=9"></script>
+<script src="js/learn_page.js?v=10"></script>
 <script src="js/chatboot.js?v=102"></script>
 </body>
 </html>

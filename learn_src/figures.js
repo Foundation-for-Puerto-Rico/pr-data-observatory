@@ -1,6 +1,6 @@
 // The figures of the Learn page that the map's own code must compute, so a lesson and the tool it opens give the same numbers (docs/learn.md).
 // learn.py runs this with Node and reads the JSON it prints:
-//   node learn_src/figures.js <site dir> <lng> <lat> <minutes,comma separated> <the registry's figures.classes, as JSON>
+//   node learn_src/figures.js <site dir> <lng> <lat> <minutes,comma separated> <the registry's figures.classes, as JSON> <its figures.read, as JSON>
 // walk: the area within a walk of so many minutes along mapped roads from the point, exactly as the Walking time tool traces it
 //       (Core.study.walkArea on js/roads.js's graph, 80 m a minute), with its residents (2020 Census blocks whose point is inside).
 // hex:  the tourism places the map draws, counted in hexagons of 10 km² exactly as "Places in hexagons" counts them (Core.hexbin).
@@ -117,4 +117,8 @@ const deg = hs.vars.find(v => v.key === 'bachelors_pct').years[yr].slice(0, name
 const cm = Stats.correlation(deg, vals, names.length), bd = AB.bachelors_pct.years[yr], bp = AB.poverty_pct.years[yr], cb = Stats.correlation(bd, bp, bd.length);
 const cause = { year: +yr, x: 'bachelors_pct', y: 'poverty_pct', muni: { r: +cm.r.toFixed(2), n: cm.n, points: deg.map((d, i) => [d, vals[i]]) }, barrio: { r: +cb.r.toFixed(2), n: cb.n } };
 
-process.stdout.write(JSON.stringify({ walk, hex, relations, classes, cause, map }));
+// the other lessons of "Read a map" that the visitor does (decision 137, step 3): learn_src/do_read.js, with the same files and the same code of the map
+const read = require('./do_read.js')(site, JSON.parse(process.argv[7] || '{}'), { Study, Classify, Palettes, MiniMap, Reliability: require(path.join(site, 'js', 'core', 'reliability.js')), names, hs, yr, muni, lng, lat,
+  barrios: JSON.parse(fs.readFileSync(path.join(site, 'data', 'barrios.geojson'), 'utf8')), places: JSON.parse(fs.readFileSync(path.join(site, 'data', 'places.json'), 'utf8')), ab });
+
+process.stdout.write(JSON.stringify({ walk, hex, relations, classes, cause, map, read }));
