@@ -39,6 +39,7 @@
     { id: 'economy', en: 'Economy', es: 'Economía', icon: 'work', rows: [
       { id: 'lyTractIncome', domain: 'economy', also: ['population'], key: 'tractincome', en: 'Income, poverty and work (census tracts)', es: 'Ingreso, pobreza y trabajo (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, E1 and E2 (tract_layers.py)
       { id: 'lyOz', domain: 'economy', also: ['communities', 'public-money'], key: 'oz', en: 'Opportunity Zones 2.0', es: 'Zonas de Oportunidad 2.0', src: { en: 'US Treasury', es: 'Tesoro de EE. UU.' }, views: B },
+      { id: 'lyNmtcTracts', domain: 'economy', also: ['communities', 'public-money'], key: 'nmtctracts', en: 'Low-income community tracts (New Markets Tax Credit)', es: 'Sectores de comunidades de bajos ingresos (Crédito Contributivo por Nuevos Mercados)', src: 'CDFI Fund', views: B },   // program_areas.py (decision 136)
     ] },
     { id: 'public-money', en: 'Public money', es: 'Dinero público', icon: 'account_balance', rows: [   // decision 127: who decides the budget, by district
       { id: 'lyDistricts', domain: 'public-money', also: ['communities'], key: 'districts', en: 'Legislative districts', es: 'Distritos legislativos', src: { en: 'Census, House, Senate', es: 'Censo, Cámara, Senado' }, views: B },
@@ -50,6 +51,7 @@
       { id: 'lyPubHousing', domain: 'housing', also: ['communities'], key: 'pubhousing', en: 'Public housing developments', es: 'Residenciales públicos', src: 'HUD', views: B },
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
       { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing', es: 'Vivienda de alquiler con asistencia', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
+      { id: 'lyQct', domain: 'housing', also: ['public-money'], key: 'qct', en: 'Qualified Census Tracts', es: 'Sectores censales cualificados', src: 'HUD', views: B },   // program_areas.py (decision 136)
     ] },
     { id: 'education', en: 'Education', es: 'Educación', icon: 'school', rows: [
       { id: 'lyLibraries', domain: 'education', also: ['communities'], key: 'libraries', en: 'Public libraries', es: 'Bibliotecas públicas', src: 'USAC E-Rate', views: B },

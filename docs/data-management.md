@@ -512,7 +512,7 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 9 | Lists of classes name their revision | required | The lists of classes in `dictionary_src/classifications.json` (step 7, 2026-12-14): each names its source and the revision the source states, or the stated reason it has none. | 27 of 99 |
 | 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
 | 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
-| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 91 of 174 on 2026-12-14; 91 of 175 with the dams; 93 of 177 with HUD's assisted properties and USDA's rural rental projects) |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 91 of 174 on 2026-12-14; 91 of 175 with the dams; 93 of 177 with HUD's assisted properties and USDA's rural rental projects; 95 of 179 with HUD's Qualified Census Tracts and the CDFI Fund's low-income communities) |
 
 Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
 settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
