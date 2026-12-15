@@ -1,0 +1,525 @@
+{
+ "_about": "Subjects that two or more sources measure (data standards, rule 12; decision 135, step 8): for each, its sources, what differs between them and which one is used for what, and the dictionary entries that hold its figures. comparisons.py writes a dictionary entry for each subject; node tests/data_standards.js checks the register against the sources and the dictionary. docs/data-standards.md, section 11, shows the same table.",
+ "subjects": [
+  {
+   "id": "residents",
+   "name": {
+    "en": "Residents",
+    "es": "Residentes"
+   },
+   "sources": [
+    "census_tiger",
+    "census_pep",
+    "acs5",
+    "un_wpp"
+   ],
+   "differs": {
+    "en": "A count on census day, a yearly estimate and a five-year survey: three dates and methods. Each figure is cited with its source and its period. The UN's estimates only check the net migration.",
+    "es": "Un conteo el día del censo, una estimación anual y una encuesta de cinco años: tres fechas y tres métodos. Cada cifra se cita con su fuente y su período. Las estimaciones de la ONU solo sirven para verificar la migración neta."
+   },
+   "entries": [
+    "municipalities.population_2020",
+    "housing.pop_change_since_2020_pct",
+    "population.acs_population",
+    "netmig_age.netmig_10_plus"
+   ]
+  },
+  {
+   "id": "housing_units",
+   "name": {
+    "en": "Housing units and vacancy",
+    "es": "Viviendas y desocupación"
+   },
+   "sources": [
+    "census_decennial",
+    "census_tiger",
+    "acs5"
+   ],
+   "differs": {
+    "en": "The census count and the survey measure vacancy differently. Each is compared only with itself.",
+    "es": "El conteo del censo y la encuesta miden la desocupación de forma distinta. Cada uno se compara solo consigo mismo."
+   },
+   "entries": [
+    "housing.census_housing_units",
+    "housing.census_vacancy_pct",
+    "housing.census_vacant_units",
+    "housing.vacancy_pct",
+    "housing.vacant_units",
+    "municipalities.residents_per_unit"
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": {
+    "en": "Jobs and work",
+    "es": "Empleos y trabajo"
+   },
+   "sources": [
+    "bls_qcew",
+    "econ_census_2022",
+    "bls_laus",
+    "acs5",
+    "bls_oews",
+    "census_commuting_flows"
+   ],
+   "differs": {
+    "en": "The QCEW and the Economic Census count jobs where the work is done. LAUS and the survey count residents where they live. LAUS is the series for the latest year of unemployment.",
+    "es": "El QCEW y el Censo Económico cuentan los empleos donde se hace el trabajo. LAUS y la encuesta cuentan a los residentes donde viven. LAUS es la serie del año más reciente de desempleo."
+   },
+   "entries": [
+    "economy.qcew_jobs",
+    "economy.ecn_employees",
+    "economy.laus_employed",
+    "economy.laus_unemp_rate",
+    "housing.unemployment_rate_pct",
+    "economy.workers_16plus",
+    "commuting.daytime_population",
+    "economy.jobs_per_employed_resident"
+   ]
+  },
+  {
+   "id": "income",
+   "name": {
+    "en": "Income",
+    "es": "Ingreso"
+   },
+   "sources": [
+    "acs5",
+    "acs1"
+   ],
+   "differs": {
+    "en": "The same table of median household income: five-year estimates for municipios and smaller areas, one-year estimates for Puerto Rico and the United States.",
+    "es": "La misma tabla de ingreso mediano del hogar: estimaciones de cinco años para municipios y áreas más pequeñas, estimaciones de un año para Puerto Rico y los Estados Unidos."
+   },
+   "entries": [
+    "housing.median_hh_income",
+    "municipalities.median_hh_income",
+    "econ_inflation.inflation"
+   ]
+  },
+  {
+   "id": "prices",
+   "name": {
+    "en": "Prices",
+    "es": "Precios"
+   },
+   "sources": [
+    "dtrh_cpi",
+    "bls_cpi"
+   ],
+   "differs": {
+    "en": "DTRH's index is Puerto Rico's. BLS's covers the US city average and restates the dollar layers of the Analysis tab. They are measured differently.",
+    "es": "El índice del DTRH es el de Puerto Rico. El del BLS cubre el promedio de las ciudades de los Estados Unidos y ajusta las capas en dólares de la pestaña de Análisis. Se miden de forma distinta."
+   },
+   "entries": [
+    "econ_inflation.inflation",
+    "measures.inflation_adjustment",
+    "layers.economy_inflation"
+   ]
+  },
+  {
+   "id": "expected_inflation",
+   "name": {
+    "en": "Expected inflation",
+    "es": "Inflación esperada"
+   },
+   "sources": [
+    "frbc_inflation_expectations",
+    "frbp_spf"
+   ],
+   "differs": {
+    "en": "The Cleveland Fed's model gives the central path. The Philadelphia Fed's survey is a cross-check.",
+    "es": "El modelo de la Fed de Cleveland da la trayectoria central. La encuesta de la Fed de Filadelfia sirve de verificación."
+   },
+   "entries": [
+    "econ_inflation.inflation"
+   ]
+  },
+  {
+   "id": "deaths",
+   "name": {
+    "en": "Deaths",
+    "es": "Muertes"
+   },
+   "sources": [
+    "pr_death_records",
+    "cdc_vsrr_overdose",
+    "cdc_dhdsp",
+    "nci_scp"
+   ],
+   "differs": {
+    "en": "The Registro Demográfico's records, counted by residence, give the figures by municipio. CDC receives the same deaths and publishes its own counts and smoothed rates. They do not match one by one.",
+    "es": "Los registros del Registro Demográfico, contados por residencia, dan las cifras por municipio. Los CDC reciben las mismas muertes y publican sus propios conteos y tasas suavizadas. No coinciden una por una."
+   },
+   "entries": [
+    "deaths_cause.deaths_heart_rate",
+    "heart_stroke.hd_deaths",
+    "deaths_cause.deaths_stroke_rate",
+    "heart_stroke.stroke_deaths"
+   ]
+  },
+  {
+   "id": "health_plans",
+   "name": {
+    "en": "Health plans",
+    "es": "Planes de salud"
+   },
+   "sources": [
+    "ases_beneficiarios",
+    "cms_medicare_enrollment"
+   ],
+   "differs": {
+    "en": "Platino plans are Medicare Advantage plans, so people in them are also in CMS's Medicare count.",
+    "es": "Los planes Platino son planes Medicare Advantage, así que sus afiliados también están en el conteo de Medicare de CMS."
+   },
+   "entries": [
+    "economy.platino_enrolled",
+    "economy.vital_platino_enrolled",
+    "health.medicare_benes",
+    "health.medicare_ma_pct"
+   ]
+  },
+  {
+   "id": "air_passengers",
+   "name": {
+    "en": "Air passengers",
+    "es": "Pasajeros aéreos"
+   },
+   "sources": [
+    "bts_t100",
+    "bts_t100_segment",
+    "faa_enplanements",
+    "fpr_vep"
+   ],
+   "differs": {
+    "en": "BTS and FAA each count boardings: the island totals differ by less than 1%. The visitor model keeps a copy of BTS's table.",
+    "es": "El BTS y la FAA cuentan cada uno los abordajes: los totales de la isla difieren en menos de 1 %. El modelo de visitantes guarda una copia de la tabla del BTS."
+   },
+   "entries": [
+    "infrastructure.air_passengers",
+    "infrastructure.air_enplanements_faa"
+   ]
+  },
+  {
+   "id": "official_lists_osm",
+   "name": {
+    "en": "Official lists and OpenStreetMap",
+    "es": "Listas oficiales y OpenStreetMap"
+   },
+   "sources": [
+    "faa_airports",
+    "usgs_structures",
+    "afdc_stations",
+    "cms_provider_data",
+    "hhs_hospital_capacity",
+    "osm"
+   ],
+   "differs": {
+    "en": "Where an official list exists it is used, and OpenStreetMap fills in or places the points.",
+    "es": "Donde existe una lista oficial, se usa esa, y OpenStreetMap completa o ubica los puntos."
+   },
+   "entries": [
+    "municipalities.airports",
+    "facilities.fire_stations",
+    "layers.evcharge",
+    "municipalities.ev_charging",
+    "health.cms_hospitals",
+    "conditions.hosp_drive_min"
+   ]
+  },
+  {
+   "id": "buildings_roads",
+   "name": {
+    "en": "Buildings, shops and roads",
+    "es": "Edificios, comercios y carreteras"
+   },
+   "sources": [
+    "overture_buildings",
+    "overture",
+    "osm",
+    "census_tiger_lines",
+    "fhwa_hpms"
+   ],
+   "differs": {
+    "en": "Overture's buildings include OpenStreetMap's. Routes follow OpenStreetMap's roads; intersections are counted on the Census Bureau's lines; traffic comes from FHWA.",
+    "es": "Los edificios de Overture incluyen los de OpenStreetMap. Las rutas siguen las carreteras de OpenStreetMap; las intersecciones se cuentan sobre las líneas de la Oficina del Censo; el tránsito viene de la FHWA."
+   },
+   "entries": [
+    "buildings.bld_n",
+    "conditions.street_intersections",
+    "infrastructure.traffic_vkt",
+    "layers.traffic_roads"
+   ]
+  },
+  {
+   "id": "schools",
+   "name": {
+    "en": "Schools and colleges",
+    "es": "Escuelas y universidades"
+   },
+   "sources": [
+    "urban_ccd",
+    "urban_ipeds",
+    "nces_ipeds",
+    "urban_crdc",
+    "urban_edfacts",
+    "dde_perfil_escolar"
+   ],
+   "differs": {
+    "en": "The Urban Institute's portal republishes federal collections. Degrees are read straight from NCES. CRECE is not comparable with the earlier test results.",
+    "es": "El portal del Urban Institute republica colecciones federales. Los grados se leen directamente del NCES. CRECE no es comparable con los resultados de pruebas anteriores."
+   },
+   "entries": [
+    "education.sch_enroll",
+    "education.he_enroll",
+    "degrees.deg_bachelor",
+    "proficiency.prof_math_pct",
+    "economy.crece_math_pct",
+    "school_conditions.crdc_absent_pct"
+   ]
+  },
+  {
+   "id": "protected_areas",
+   "name": {
+    "en": "Protected areas",
+    "es": "Áreas protegidas"
+   },
+   "sources": [
+    "drna_anp",
+    "padus"
+   ],
+   "differs": {
+    "en": "The DRNA's 2024 inventory replaces the 2018 records that PAD-US carries. Federal lands stay with PAD-US.",
+    "es": "El inventario de 2024 del DRNA reemplaza los registros de 2018 que trae PAD-US. Las tierras federales se quedan con PAD-US."
+   },
+   "entries": [
+    "places.protected_area",
+    "land.padus_manager",
+    "measures.route_protected"
+   ]
+  },
+  {
+   "id": "electricity",
+   "name": {
+    "en": "Electricity",
+    "es": "Electricidad"
+   },
+   "sources": [
+    "luma_bureau",
+    "eia_860m",
+    "eia_861m",
+    "eia_intl"
+   ],
+   "differs": {
+    "en": "Rooftop solar comes from LUMA's filings. Power plants and the residential price come from EIA.",
+    "es": "La energía solar en techos viene de los informes de LUMA. Las plantas eléctricas y el precio residencial vienen de la EIA."
+   },
+   "entries": [
+    "energy.en_batteries",
+    "infrastructure.power_plants",
+    "infrastructure.power_renewable_mw",
+    "energy.page"
+   ]
+  },
+  {
+   "id": "transit",
+   "name": {
+    "en": "Transit",
+    "es": "Transporte colectivo"
+   },
+   "sources": [
+    "ati_gtfs",
+    "muni_gtfs",
+    "ntd",
+    "iepr_publicos",
+    "osm",
+    "fpr_baseline"
+   ],
+   "differs": {
+    "en": "Official feeds first. OpenStreetMap routes that name the AMA, ATI or Bayamón are left out, because those come from official feeds.",
+    "es": "Primero las fuentes oficiales. Las rutas de OpenStreetMap que nombran a la AMA, la ATI o Bayamón se dejan fuera, porque esas vienen de fuentes oficiales."
+   },
+   "entries": [
+    "places.transit_m",
+    "municipalities.muni_system_routes",
+    "municipalities.muni_system",
+    "layers.publicos",
+    "layers.fpr_routes"
+   ]
+  },
+  {
+   "id": "property_tax",
+   "name": {
+    "en": "Property tax",
+    "es": "Contribución sobre la propiedad"
+   },
+   "sources": [
+    "crim_tipos",
+    "fomb_crim_plan",
+    "ocpr_estadisticas"
+   ],
+   "differs": {
+    "en": "Rates from CRIM's tables. Values, billing and collections from the CRIM fiscal plan. The amount each municipio budgets from the Comptroller's workbook.",
+    "es": "Las tasas vienen de las tablas del CRIM. Los valores, la facturación y el cobro vienen del plan fiscal del CRIM. Lo que presupuesta cada municipio viene del libro de trabajo del Contralor."
+   },
+   "entries": [
+    "economy.ptax_real_rate",
+    "economy.ptax_real_billed",
+    "economy.ptax_real_collected",
+    "economy.muni_budget_property_tax"
+   ]
+  },
+  {
+   "id": "coastal_flooding",
+   "name": {
+    "en": "Flooding from the sea",
+    "es": "Inundación desde el mar"
+   },
+   "sources": [
+    "fema_nfhl",
+    "nhc_slosh",
+    "noaa_slr",
+    "noaa_slr_scenarios"
+   ],
+   "differs": {
+    "en": "FEMA's flood area includes coastal surge, which NOAA's surge maps model apart. The counts overlap and are not added.",
+    "es": "El área inundable de FEMA incluye la marejada costera, que los mapas de marejada de NOAA modelan aparte. Los conteos se solapan y no se suman."
+   },
+   "entries": [
+    "places.sfha",
+    "exposure.pop_surge",
+    "hazards.slr_inundation",
+    "facility_exposure.fx_flood_n",
+    "facility_exposure.fx_slr_n"
+   ]
+  },
+  {
+   "id": "risk",
+   "name": {
+    "en": "Risk and vulnerability",
+    "es": "Riesgo y vulnerabilidad"
+   },
+   "sources": [
+    "fema_nri",
+    "census_cre",
+    "cdc_svi"
+   ],
+   "differs": {
+    "en": "FEMA leaves social vulnerability and community resilience empty for Puerto Rico. The Census Bureau's estimates fill part of that gap.",
+    "es": "FEMA deja vacías la vulnerabilidad social y la resiliencia comunitaria para Puerto Rico. Las estimaciones de la Oficina del Censo llenan parte de ese vacío."
+   },
+   "entries": [
+    "environment.nri_eal_total",
+    "environment.cre_risk3_pct",
+    "svi.svi_overall"
+   ]
+  },
+  {
+   "id": "subsidized_housing",
+   "name": {
+    "en": "Subsidized housing",
+    "es": "Vivienda subsidiada"
+   },
+   "sources": [
+    "hud_public_housing",
+    "hud_lihtc",
+    "fpr_housing_2023"
+   ],
+   "differs": {
+    "en": "Two separate lists of HUD. The 2023 study's own table of tax credit projects has not been compared with HUD's database.",
+    "es": null
+   },
+   "entries": [
+    "facilities.ph_units",
+    "facilities.lihtc_units",
+    "study.headline_figures"
+   ]
+  },
+  {
+   "id": "earthquakes",
+   "name": {
+    "en": "Earthquakes",
+    "es": "Terremotos"
+   },
+   "sources": [
+    "usgs_comcat",
+    "usgs_shakemap"
+   ],
+   "differs": {
+    "en": "One USGS service lists both.",
+    "es": "Un mismo servicio del USGS publica ambos."
+   },
+   "entries": [
+    "environment.quakes_m4",
+    "hazards.earthquakes_layer",
+    "hazards.shaking_layer"
+   ]
+  },
+  {
+   "id": "boundaries",
+   "name": {
+    "en": "Boundaries",
+    "es": "Límites"
+   },
+   "sources": [
+    "census_tiger",
+    "census_cartographic"
+   ],
+   "differs": {
+    "en": "Areas and counts never come from the simplified outlines.",
+    "es": "Las áreas y los conteos nunca salen de los contornos simplificados."
+   },
+   "entries": [
+    "geo.unit_km2",
+    "geo.unit_pop2020",
+    "geo.tracts_layer",
+    "geo.blockgroups_layer"
+   ]
+  },
+  {
+   "id": "gii_education",
+   "name": {
+    "en": "Education series of the innovation index",
+    "es": "Series de educación del índice de innovación"
+   },
+   "sources": [
+    "unesco_uis",
+    "wb_wdi"
+   ],
+   "differs": {
+    "en": "The World Bank mirrors UNESCO's series. The one with the most recent year is used.",
+    "es": "El Banco Mundial replica las series de la UNESCO. Se usa la que tenga el año más reciente."
+   },
+   "entries": [
+    "gii.upd_value",
+    "gii.upd_source",
+    "gii.components"
+   ]
+  },
+  {
+   "id": "public_money",
+   "name": {
+    "en": "Public money",
+    "es": "Dinero público"
+   },
+   "sources": [
+    "usaspending",
+    "openfema",
+    "fac",
+    "ogp",
+    "jp_pica"
+   ],
+   "differs": {
+    "en": "The same dollars at different stages. They are never added together (`docs/spending.md`).",
+    "es": "Los mismos dólares en etapas distintas. Nunca se suman entre sí (`docs/spending.md`)."
+   },
+   "entries": [
+    "economy.fed_awards_total",
+    "economy.fema_pa_obligated",
+    "economy.fac_expended",
+    "economy.spending_state",
+    "economy.spending_pica"
+   ]
+  }
+ ]
+}

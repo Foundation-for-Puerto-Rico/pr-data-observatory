@@ -1,0 +1,178 @@
+{
+ "compare.residents": {
+  "name": "Residentes: en qué difieren las fuentes",
+  "how_to_read": "Un conteo el día del censo, una estimación anual y una encuesta de cinco años: tres fechas y tres métodos. Cada cifra se cita con su fuente y su período. Las estimaciones de la ONU solo sirven para verificar la migración neta.",
+  "_en": {
+   "name": "c281c178",
+   "how_to_read": "a4708d9f"
+  }
+ },
+ "compare.housing_units": {
+  "name": "Viviendas y desocupación: en qué difieren las fuentes",
+  "how_to_read": "El conteo del censo y la encuesta miden la desocupación de forma distinta. Cada uno se compara solo consigo mismo.",
+  "_en": {
+   "name": "6278af96",
+   "how_to_read": "43430a0a"
+  }
+ },
+ "compare.jobs": {
+  "name": "Empleos y trabajo: en qué difieren las fuentes",
+  "how_to_read": "El QCEW y el Censo Económico cuentan los empleos donde se hace el trabajo. LAUS y la encuesta cuentan a los residentes donde viven. LAUS es la serie del año más reciente de desempleo.",
+  "_en": {
+   "name": "3e7bcb7d",
+   "how_to_read": "b4996669"
+  }
+ },
+ "compare.income": {
+  "name": "Ingreso: en qué difieren las fuentes",
+  "how_to_read": "La misma tabla de ingreso mediano del hogar: estimaciones de cinco años para municipios y áreas más pequeñas, estimaciones de un año para Puerto Rico y los Estados Unidos.",
+  "_en": {
+   "name": "19a27204",
+   "how_to_read": "9391b0c0"
+  }
+ },
+ "compare.prices": {
+  "name": "Precios: en qué difieren las fuentes",
+  "how_to_read": "El índice del DTRH es el de Puerto Rico. El del BLS cubre el promedio de las ciudades de los Estados Unidos y ajusta las capas en dólares de la pestaña de Análisis. Se miden de forma distinta.",
+  "_en": {
+   "name": "bf40b54a",
+   "how_to_read": "ab94bdd5"
+  }
+ },
+ "compare.expected_inflation": {
+  "name": "Inflación esperada: en qué difieren las fuentes",
+  "how_to_read": "El modelo de la Fed de Cleveland da la trayectoria central. La encuesta de la Fed de Filadelfia sirve de verificación.",
+  "_en": {
+   "name": "a0d495d3",
+   "how_to_read": "5ce2a6e5"
+  }
+ },
+ "compare.deaths": {
+  "name": "Muertes: en qué difieren las fuentes",
+  "how_to_read": "Los registros del Registro Demográfico, contados por residencia, dan las cifras por municipio. Los CDC reciben las mismas muertes y publican sus propios conteos y tasas suavizadas. No coinciden una por una.",
+  "_en": {
+   "name": "5c364b11",
+   "how_to_read": "48bf677a"
+  }
+ },
+ "compare.health_plans": {
+  "name": "Planes de salud: en qué difieren las fuentes",
+  "how_to_read": "Los planes Platino son planes Medicare Advantage, así que sus afiliados también están en el conteo de Medicare de CMS.",
+  "_en": {
+   "name": "7cc1f3bd",
+   "how_to_read": "6324b870"
+  }
+ },
+ "compare.air_passengers": {
+  "name": "Pasajeros aéreos: en qué difieren las fuentes",
+  "how_to_read": "El BTS y la FAA cuentan cada uno los abordajes: los totales de la isla difieren en menos de 1 %. El modelo de visitantes guarda una copia de la tabla del BTS.",
+  "_en": {
+   "name": "1aafe83d",
+   "how_to_read": "86ee2e11"
+  }
+ },
+ "compare.official_lists_osm": {
+  "name": "Listas oficiales y OpenStreetMap: en qué difieren las fuentes",
+  "how_to_read": "Donde existe una lista oficial, se usa esa, y OpenStreetMap completa o ubica los puntos.",
+  "_en": {
+   "name": "57d2a28a",
+   "how_to_read": "dd2a9b14"
+  }
+ },
+ "compare.buildings_roads": {
+  "name": "Edificios, comercios y carreteras: en qué difieren las fuentes",
+  "how_to_read": "Los edificios de Overture incluyen los de OpenStreetMap. Las rutas siguen las carreteras de OpenStreetMap; las intersecciones se cuentan sobre las líneas de la Oficina del Censo; el tránsito viene de la FHWA.",
+  "_en": {
+   "name": "c855405f",
+   "how_to_read": "4d3b2883"
+  }
+ },
+ "compare.schools": {
+  "name": "Escuelas y universidades: en qué difieren las fuentes",
+  "how_to_read": "El portal del Urban Institute republica colecciones federales. Los grados se leen directamente del NCES. CRECE no es comparable con los resultados de pruebas anteriores.",
+  "_en": {
+   "name": "b0cdb799",
+   "how_to_read": "a1bdce27"
+  }
+ },
+ "compare.protected_areas": {
+  "name": "Áreas protegidas: en qué difieren las fuentes",
+  "how_to_read": "El inventario de 2024 del DRNA reemplaza los registros de 2018 que trae PAD-US. Las tierras federales se quedan con PAD-US.",
+  "_en": {
+   "name": "25e415bd",
+   "how_to_read": "ffbaea87"
+  }
+ },
+ "compare.electricity": {
+  "name": "Electricidad: en qué difieren las fuentes",
+  "how_to_read": "La energía solar en techos viene de los informes de LUMA. Las plantas eléctricas y el precio residencial vienen de la EIA.",
+  "_en": {
+   "name": "fca59b8f",
+   "how_to_read": "d0ebd4c6"
+  }
+ },
+ "compare.transit": {
+  "name": "Transporte colectivo: en qué difieren las fuentes",
+  "how_to_read": "Primero las fuentes oficiales. Las rutas de OpenStreetMap que nombran a la AMA, la ATI o Bayamón se dejan fuera, porque esas vienen de fuentes oficiales.",
+  "_en": {
+   "name": "eeea0bac",
+   "how_to_read": "7957da35"
+  }
+ },
+ "compare.property_tax": {
+  "name": "Contribución sobre la propiedad: en qué difieren las fuentes",
+  "how_to_read": "Las tasas vienen de las tablas del CRIM. Los valores, la facturación y el cobro vienen del plan fiscal del CRIM. Lo que presupuesta cada municipio viene del libro de trabajo del Contralor.",
+  "_en": {
+   "name": "2e82ddbf",
+   "how_to_read": "9e2ad51b"
+  }
+ },
+ "compare.coastal_flooding": {
+  "name": "Inundación desde el mar: en qué difieren las fuentes",
+  "how_to_read": "El área inundable de FEMA incluye la marejada costera, que los mapas de marejada de NOAA modelan aparte. Los conteos se solapan y no se suman.",
+  "_en": {
+   "name": "a2556470",
+   "how_to_read": "ceed990e"
+  }
+ },
+ "compare.risk": {
+  "name": "Riesgo y vulnerabilidad: en qué difieren las fuentes",
+  "how_to_read": "FEMA deja vacías la vulnerabilidad social y la resiliencia comunitaria para Puerto Rico. Las estimaciones de la Oficina del Censo llenan parte de ese vacío.",
+  "_en": {
+   "name": "a975a27a",
+   "how_to_read": "abc275b7"
+  }
+ },
+ "compare.earthquakes": {
+  "name": "Terremotos: en qué difieren las fuentes",
+  "how_to_read": "Un mismo servicio del USGS publica ambos.",
+  "_en": {
+   "name": "46b47ab1",
+   "how_to_read": "7436f9da"
+  }
+ },
+ "compare.boundaries": {
+  "name": "Límites: en qué difieren las fuentes",
+  "how_to_read": "Las áreas y los conteos nunca salen de los contornos simplificados.",
+  "_en": {
+   "name": "b739d8c7",
+   "how_to_read": "8cbea38b"
+  }
+ },
+ "compare.gii_education": {
+  "name": "Series de educación del índice de innovación: en qué difieren las fuentes",
+  "how_to_read": "El Banco Mundial replica las series de la UNESCO. Se usa la que tenga el año más reciente.",
+  "_en": {
+   "name": "f549e1a0",
+   "how_to_read": "98d8470e"
+  }
+ },
+ "compare.public_money": {
+  "name": "Dinero público: en qué difieren las fuentes",
+  "how_to_read": "Los mismos dólares en etapas distintas. Nunca se suman entre sí (`docs/spending.md`).",
+  "_en": {
+   "name": "6025696f",
+   "how_to_read": "0c61dfbb"
+  }
+ }
+}
