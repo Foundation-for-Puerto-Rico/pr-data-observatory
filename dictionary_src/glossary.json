@@ -17021,5 +17021,127 @@
    "housing.median_year_built",
    "layers.home_tracts"
   ]
+ },
+ {
+  "id": "rural-rental-housing",
+  "term": "Rural rental housing",
+  "term_es": "Vivienda de alquiler rural",
+  "expansion": "",
+  "plain": "A USDA Rural Development program (Section 515 of the Housing Act of 1949) that lends money to build or repair rental apartments in rural areas for households with very low, low and moderate incomes.",
+  "plain_es": "Un programa de USDA Desarrollo Rural (Sección 515 de la Ley de Vivienda de 1949) que presta dinero para construir o reparar apartamentos de alquiler en áreas rurales para hogares de ingresos muy bajos, bajos y moderados.",
+  "source": {
+   "name": "eCFR, 7 CFR 3560.1 Applicability and purpose (direct multi-family housing loans and grants)",
+   "url": "https://www.ecfr.gov/current/title-7/section-3560.1",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "rural rental housing",
+    "rural rental projects",
+    "rural rental project",
+    "USDA rural rental loan"
+   ],
+   "es": [
+    "vivienda de alquiler rural",
+    "proyectos de alquiler rural",
+    "proyecto de alquiler rural",
+    "alquiler rural"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.assisted_housing"
+  ]
+ },
+ {
+  "id": "farm-labor-housing",
+  "term": "Farm labor housing",
+  "term_es": "Vivienda para trabajadores agrícolas",
+  "expansion": "",
+  "plain": "Housing for farm workers, on the farm or off it, financed by USDA Rural Development under Sections 514 and 516 of the Housing Act of 1949.",
+  "plain_es": "Vivienda para trabajadores agrícolas, dentro o fuera de la finca, financiada por USDA Desarrollo Rural bajo las Secciones 514 y 516 de la Ley de Vivienda de 1949.",
+  "source": {
+   "name": "eCFR, 7 CFR 3560.11 Definitions (Farm labor housing)",
+   "url": "https://www.ecfr.gov/current/title-7/section-3560.11",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "farm labor housing"
+   ],
+   "es": [
+    "vivienda para trabajadores agrícolas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.assisted_housing"
+  ]
+ },
+ {
+  "id": "usda-rental-assistance",
+  "term": "USDA rental assistance",
+  "term_es": "Asistencia de renta de USDA",
+  "expansion": "",
+  "plain": "The part of the rent that USDA Rural Development pays the owner of a rural rental or farm labor housing project for a low-income tenant: the difference between the approved cost of the unit and what the tenant pays (Section 521 of the Housing Act of 1949). It is tied to the project, not to the tenant.",
+  "plain_es": "La parte de la renta que USDA Desarrollo Rural le paga al dueño de un proyecto de alquiler rural o de vivienda para trabajadores agrícolas por un inquilino de bajos ingresos: la diferencia entre el costo aprobado de la unidad y lo que paga el inquilino (Sección 521 de la Ley de Vivienda de 1949). Va atada al proyecto, no al inquilino.",
+  "source": {
+   "name": "eCFR, 7 CFR 3560.11 Definitions (Rental assistance) and 3560.1 (Section 521 Rental Assistance)",
+   "url": "https://www.ecfr.gov/current/title-7/section-3560.11",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "USDA rental assistance"
+   ],
+   "es": [
+    "asistencia de renta de USDA"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.assisted_housing"
+  ]
+ },
+ {
+  "id": "control-of-institution",
+  "term": "Control of institution",
+  "term_es": "Control de la institución",
+  "expansion": "",
+  "plain": "Who runs a college or university, as IPEDS records it: a public body (public), a private organization that is not run for profit (private nonprofit), or a private business run for profit (private for-profit).",
+  "plain_es": "Quién dirige un colegio o universidad, según lo registra IPEDS: un organismo público (pública), una organización privada que no opera con fines de lucro (privada sin fines de lucro) o un negocio privado que opera con fines de lucro (privada con fines de lucro).",
+  "source": {
+   "name": "Urban Institute, Education Data Portal: IPEDS variable inst_control (Control of institution)",
+   "url": "https://educationdata.urban.org/api/v1/api-variables/?variable=inst_control",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "control of institution",
+    "private nonprofit",
+    "private for-profit"
+   ],
+   "es": [
+    "control de la institución",
+    "privada sin fines de lucro",
+    "privadas sin fines de lucro",
+    "privados sin fines de lucro",
+    "privada con fines de lucro",
+    "privadas con fines de lucro",
+    "privados con fines de lucro"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.colleges"
+  ]
  }
 ]

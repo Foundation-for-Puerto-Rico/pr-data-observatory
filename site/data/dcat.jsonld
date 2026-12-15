@@ -482,6 +482,50 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#assisted_housing",
+     "@type": "dcat:Dataset",
+     "identifier": "assisted_housing",
+     "title": {
+      "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points",
+      "es": "Vivienda de alquiler con asistencia: edificios con subsidio de renta de HUD y proyectos de alquiler rural de USDA, puntos"
+     },
+     "description": {
+      "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points. 86 records and 10 fields.",
+      "es": "Vivienda de alquiler con asistencia: edificios con subsidio de renta de HUD y proyectos de alquiler rural de USDA, puntos. 86 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Public money"
+      ],
+      "es": [
+       "Vivienda",
+       "Dinero público"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hud_multifamily_assisted",
+      "https://observatory.foundationpr.org/dictionary.html#src-usda_rd_multifamily",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/assisted_housing.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 23574,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#audit_findings",
      "@type": "dcat:Dataset",
      "identifier": "audit_findings",
@@ -1236,6 +1280,86 @@
        "downloadURL": "https://observatory.foundationpr.org/data/climb_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 19311,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#closed_schools",
+     "@type": "dcat:Dataset",
+     "identifier": "closed_schools",
+     "title": {
+      "en": "Public schools closed since 2010 (NCES Common Core of Data), points",
+      "es": "Escuelas públicas cerradas desde 2010 (NCES Common Core of Data), puntos"
+     },
+     "description": {
+      "en": "Public schools closed since 2010 (NCES Common Core of Data), points. 650 records and 9 fields.",
+      "es": "Escuelas públicas cerradas desde 2010 (NCES Common Core of Data), puntos. 650 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ccd",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/closed_schools.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 169024,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#colleges",
+     "@type": "dcat:Dataset",
+     "identifier": "colleges",
+     "title": {
+      "en": "Colleges and universities (NCES IPEDS), points sized by fall students",
+      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño"
+     },
+     "description": {
+      "en": "Colleges and universities (NCES IPEDS), points sized by fall students. 123 records and 10 fields.",
+      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño. 123 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-14",
+     "modified": "2026-12-14",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ipeds",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/colleges.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 36733,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -11133,6 +11257,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-hud_multifamily_assisted",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "HUD — Multifamily Properties - Assisted (eGIS open data)"
+   },
+   "publisherName": "US Department of Housing and Urban Development (HUD), Office of Policy Development and Research (eGIS)",
+   "page": "https://hudgis-hud.opendata.arcgis.com/datasets/f4721da932a94b218bdb5a861fd7429e_0",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability"
+    },
+    "page": "https://www.usa.gov/government-copyright"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-hud_public_housing",
    "@type": "prov:Entity",
    "title": {
@@ -12198,6 +12338,21 @@
      "en": "US federal government work, public domain (17 U.S.C. 105); the publication states no license"
     },
     "page": "https://www.law.cornell.edu/uscode/text/17/105"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usda_rd_multifamily",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USDA Rural Development — Multi-Family Housing Section 514 and 515, Active Projects"
+   },
+   "publisherName": "US Department of Agriculture (USDA), Rural Development, Rural Housing Service",
+   "page": "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work (17 U.S.C. 105: no copyright in the United States). The page says Rural Development offers the datasets \"for public use\" and states no other license"
+    }
    }
   },
   {

@@ -740,6 +740,34 @@
     "dams.geojson"
    ],
    "where": "ci"
+  },
+  "assisted_housing": {
+   "how": "python assisted_housing.py --refresh",
+   "runs": [
+    "python assisted_housing.py --refresh"
+   ],
+   "files": [
+    "assisted_housing.geojson"
+   ],
+   "where": "ci"
+  },
+  "colleges": {
+   "how": "python colleges.py --refresh",
+   "runs": [],
+   "files": [
+    "colleges.geojson"
+   ],
+   "where": "local",
+   "why": "The Urban Institute's API often times out, and hangs on a year it does not have yet (HTTP 524 after two minutes on 2026-12-14); a person runs it and reviews the diff."
+  },
+  "closed_schools": {
+   "how": "python closed_schools.py (where cache/facility_exposure holds the school directory of each year from 2010)",
+   "runs": [],
+   "files": [
+    "closed_schools.geojson"
+   ],
+   "where": "local",
+   "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
   }
  },
  "sources": [
@@ -1672,6 +1700,38 @@
    "unit": "facilities",
    "review": "human",
    "note": "HUD updates the layer quarterly; a person checks a new quarter (HUD program data)."
+  },
+  {
+   "id": "hud_multifamily_assisted",
+   "name": "HUD assisted multifamily properties",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0?f=json"
+    ],
+    "paths": [
+     "editingInfo.dataLastEditDate"
+    ]
+   },
+   "every_days": 7,
+   "hot_months": [],
+   "unit": "assisted_housing",
+   "review": "human",
+   "note": "HUD updates the layer quarterly; a person checks that a rebuild changed only what HUD changed and that no housing for older adults or people with disabilities is drawn."
+  },
+  {
+   "id": "usda_rd_multifamily",
+   "name": "USDA Rural Development active rural rental projects",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+    "pattern": "USDA_RD_MFH_Active_Projects-(\\d{4}-\\d{2}-\\d{2})\\.xlsx"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "assisted_housing",
+   "review": "human",
+   "note": "The file's name carries the report date; USDA replaces it about once a month. A person reviews the diff."
   },
   {
    "id": "hud_lihtc",

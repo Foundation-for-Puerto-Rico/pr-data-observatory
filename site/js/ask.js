@@ -99,18 +99,18 @@
   /* PROTECTED-BEGIN (tests/ask_words.js) */
   const PROTECTED = new Set(('acercan adjusts adulta adultas alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barril barros batches berrios bimbas bonito boquern botija ' +
     'botijas breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan cares carey cargan cargar caribe caridad carlos carola carolinas ' +
-    'casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cierra cifra codificacion colina collective combinando ' +
-    'comentarios comercio compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos cosechadas cresta critically cuales cuarta cubones ' +
-    'cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves desarrollado desserts divida diving dorados ejecuciones escobar especially essentially estacionales estacionar estadio estudiantiles ' +
-    'exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes garage generativa generative gentle gravel grazes guaonica guayabo guayabos guayana horses hostel hostels ' +
-    'immigrants incentivos informaban inmigracion inmigrantes intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall landuse lanes latas leading leaking legislature liability lijas ' +
-    'lindas lineal linear listan listar llanos llegan llenar llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini ' +
-    'marino markers matias mediation medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagadas pagados paints pajilla ' +
-    'palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos ' +
-    'pointy policiales polluters ponche prados preciso precisos principles programado propia proyectados puerca puerco qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale ' +
-    'resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl ' +
-    'terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ' +
-    'ventaja viales viendo writes writing yaguez').split(' '));
+    'casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cierra cifra codificacion colina colleagues collective ' +
+    'combinando comentarios comercio compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos cosechadas cresta critically cuales cuarta ' +
+    'cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves desarrollado desserts divida diving dorados ejecuciones escobar especially essentially estacionales estacionar estadio ' +
+    'estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes garage generativa generative gentle gravel grazes guaonica guayabo guayabos guayana horses hostel ' +
+    'hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall landuse lanes latas leading leaking legislature ' +
+    'liability lijas lindas lineal linear listan listar llanos llegan llenar llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares ' +
+    'marinas marini marino markers matias mediation medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagadas pagados ' +
+    'paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones ' +
+    'planillas plazos pointy policiales polluters ponche prados preciso precisos principles programado propia proyectados puerca puerco qualify quemando quemaos recorralos refuse refuses relied rellenados reporter ' +
+    'reproduction rescale resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion ' +
+    'terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano ' +
+    'vencen vender ventaja viales viendo writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
