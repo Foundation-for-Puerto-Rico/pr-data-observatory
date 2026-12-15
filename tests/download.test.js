@@ -264,3 +264,34 @@ test('the engine gives the sources of a list of datasets, and the comparison its
   const CP = require(path.join(ROOT, 'site', 'js', 'core', 'compare.js'));
   assert.strictEqual(typeof CP.table, 'function'); assert.strictEqual(CP.csv, undefined, 'the comparison writes no CSV text of its own');
 });
+
+test('a saved file says what its blank cells mean, in the words of value_status.json (data standards, rule 8; decision 135, step 6c)', () => {
+  const path = require('node:path'), fs = require('node:fs');
+  const C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', 'credits.json'), 'utf8'));
+  const vs = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dictionary_src', 'value_status.json'), 'utf8'));
+  const name = (id, lang) => vs.statuses.find(s => s.id === id).name[lang];
+  // a reason a series gives for a blank
+  const rows = [['GEOID', 'Deaths'], ['72001', null]];
+  const lines = D.build({ name: 'x.csv', rows, from: [], blank: ['Fewer than 10 deaths', 'Fewer than 10 deaths', 'not a known reason'] }, C, 'en', DAY, HREF).text.split('\n');
+  const bl = lines.filter(l => l.startsWith('Blank cells,'));
+  assert.strictEqual(bl.length, 1, 'each reason once; an unknown reason is left out');
+  assert.ok(bl[0].startsWith(`Blank cells,Fewer than 10 deaths,${name('withheld', 'en')},`), bl[0]);
+  assert.strictEqual(lines[1], '72001,', 'the blank cell itself stays empty');
+  // a published file whose record gives its fields a status, in Spanish
+  const es = D.build({ name: 'x.csv', rows: [['a']], from: ['place_access.json'] }, C, 'es', DAY, HREF).text.split('\n').filter(l => l.startsWith('Celdas en blanco,'));
+  assert.deepStrictEqual(es.map(l => l.split(',').slice(1, 3).join(',')), [`ts_m (límite 1000 m),${name('capped', 'es')}`, `tw_m (límite 1000 m),${name('capped', 'es')}`]);
+  // JSON and "#" files say the same
+  const j = JSON.parse(D.build({ name: 'x.json', data: { a: 1 }, from: ['population_blocks.json'] }, C, 'en', DAY, HREF).text);
+  assert.deepStrictEqual(j.credits.blank.map(b => b.status), ['capped', 'capped']);
+  assert.match(D.build({ name: 'x.csv', text: 'a\n1', from: [], blank: ['Withheld by USDA'] }, C, 'en', DAY, HREF).text, /^# blank: Withheld by USDA: Withheld by the source\. /m);
+  // the visitor's own work and a file with no blanks to explain say nothing
+  assert.doesNotMatch(D.build({ name: 'x.csv', rows: [['a']], from: ['inflation.json'] }, C, 'en', DAY, HREF).text, /Blank cells/);
+  assert.doesNotMatch(D.build({ name: 'x.csv', rows: [['a']], own: true, blank: ['Withheld by USDA'] }, C, 'en', DAY, HREF).text, /Blank cells/);
+});
+
+test('a map says the same words for a blank as the download: the reason of the series, or "No data" (core/text.js)', () => {
+  const Tx = require('../site/js/core/text.js');
+  assert.strictEqual(Tx.blank({ noValue: 'Withheld by USDA' }), 'Withheld by USDA');
+  assert.strictEqual(Tx.blank({}), 'No data');
+  assert.strictEqual(Tx.blank(null), 'No data');
+});

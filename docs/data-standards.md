@@ -131,7 +131,11 @@ for sums and proportions).
   held a number as a code: in `place_access.json` a blank `ts_m` or `tw_m` is more than 1,000 m (it was 99,999), and in `population_blocks.json` a
   blank straight-line distance is 9,999 m or more and a blank walk is more than 1,000 m (both were 9,999). The pages read such a blank as beyond the
   limit (`Infinity` in the browser), so every count and class stays as it was.
-- Not yet: map pop-ups and downloads name the status in one way everywhere (step 6c).
+- The pages and the saved files say it in the same words (step 6c, 2026-12-14). A map, a pop-up or a side-by-side map shows the reason the
+  series gives for a blank (such as "Fewer than 10 deaths"), or "No data" when it gives none (`Core.text.blank`). A saved file leaves the cell
+  empty, and its block has one "Blank cells" row for each field or reason it holds: the field or reason, the name of its status and what the
+  status means, in the visitor's language, from `dictionary_src/value_status.json` through `site/data/credits.json` (`site/js/download.js`). A JSON file
+  carries the same in `credits.blank`.
 
 ## 7. Small numbers
 
