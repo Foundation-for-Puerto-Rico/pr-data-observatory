@@ -16,6 +16,9 @@
     num: (n, d = 0) => typeof fmt === 'function' ? fmt(n, d) : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }),
     esc: (s) => typeof esc === 'function' ? esc(s) : escape(s),
     lang: () => root.I18N ? root.I18N.lang : 'en',
+    // what a map or a table says for a blank value, the same everywhere (data standards, rule 8; decision 135, step 6c): the reason the series
+    // gives (its noValue, such as "Fewer than 10 deaths") when it gives one, otherwise "No data". def: the series' definition, or null
+    blank: (def) => root.T ? root.T(def && def.noValue ? def.noValue : 'No data') : (def && def.noValue ? def.noValue : 'No data'),
     fill, escape,
   };
 });
