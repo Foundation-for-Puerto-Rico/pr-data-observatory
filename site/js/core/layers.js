@@ -43,6 +43,7 @@
     ] },
     { id: 'public-money', en: 'Public money', es: 'Dinero público', icon: 'account_balance', rows: [   // decision 127: who decides the budget, by district
       { id: 'lyDistricts', domain: 'public-money', also: ['communities'], key: 'districts', en: 'Legislative districts', es: 'Distritos legislativos', src: { en: 'Census, House, Senate', es: 'Censo, Cámara, Senado' }, views: B },
+      { id: 'lyMuniMoney', domain: 'public-money', also: ['economy', 'hazards'], key: 'munimoney', en: 'Public money per resident (municipios)', es: 'Dinero público por residente (municipios)', src: { en: 'Planning Board, USAspending, OpenFEMA', es: 'Junta de Planificación, USAspending, OpenFEMA' }, views: B },   // money_layers.py (decision 136, P4)
     ] },
     { id: 'housing', en: 'Housing', es: 'Vivienda', icon: 'home_work', rows: [
       { id: 'lyHomes', domain: 'housing', key: 'homes', en: 'Homes per km² (hexagons)', es: 'Viviendas por km² (hexágonos)', src: CENSUS, views: B },   // decision 136, H1: the hexagon grid's housing units, as a switch of its own
