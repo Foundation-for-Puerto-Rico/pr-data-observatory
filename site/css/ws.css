@@ -421,6 +421,13 @@ body.ws-nofilters .ws-filters { display: none; }
 .ws-flow-list { display: flex; flex-direction: column; gap: 8px; }
 .ws-flow-list h2 { font-size: 13px; font-weight: 500; margin: 12px 0 0; color: var(--ws-ink); }
 .ws-flow-list .btn { justify-content: center; }
+.ws-flow-list h2:first-child { margin-top: 0; }
+/* an example (decision 138): a card with the tag "Example", its topic, its name and the question it answers */
+.ws-tag { flex: none; align-self: center; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; background: var(--tint-blue-bg); color: var(--tint-blue-fg); }
+.ws-ex { width: 100%; padding: 10px 12px; }
+.ws-ex-top { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ws-ink-3); margin-bottom: 2px; }
+.ws-step-help { margin: 0; }
+.ws-empty-card .btn-row { justify-content: center; }
 .ws-flow-row { display: flex; align-items: center; gap: 4px; }
 .ws-flow-row .ws-tile { flex: 1; padding: 8px 10px; }
 .ws-steps { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 22px; }
@@ -451,6 +458,8 @@ body.ws-nofilters .ws-filters { display: none; }
   .ws-catbody, .ws-flows { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ws-sort span { display: none; }
   .ws-tiles.big { grid-template-columns: minmax(0, 1fr); }
+  .ws-save { flex-wrap: wrap; }
+  .ws-save .ws-tag { margin-right: 100%; }   /* the tag takes its own row, so the name keeps its width */
 }
 
 /* ── 25 Nov 2026: three panel tabs, the 2D / 3D switch, About and Terms ── */
