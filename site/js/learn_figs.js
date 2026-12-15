@@ -2,125 +2,15 @@
    called "In the observatory": the same idea on real data. Every figure comes from window.LEARN, which learn.py computes from the published data
    files (js/learn_items.js); nothing here is a typed number. Interface words are T() keys of the learn scope.
    This file is not part of the page's first load: js/learn_page.js adds it when a lesson is opened, or with the whole page (learn.html?view=all).
-   A lesson the visitor does (decision 137) draws itself from its own file and has nothing here. Nothing is stored and nothing is sent: the one
+   A lesson the visitor does (decision 137: all of "Read a map") draws itself from its own file and has nothing here. Nothing is stored and nothing is sent: the one
    file read is the rain gauges' own layer, when its lesson is opened. */
 (function () {
   'use strict';
   const L = window.LEARN;
   if (!L || !document.getElementById('lnCards')) return;
   const F = L.figures;
-  const byCode = (a, b) => (a < b ? -1 : a > b ? 1 : 0);   // code-point order, as learn.py sorts
   const gloss = (el) => { if (window.Core && Core.glossary && Core.glossary.mark) Core.glossary.mark(el); };
   const dist = (m) => (m >= 1000 ? T('{n} km', { n: fmt(m / 1000, m % 1000 ? 1 : 0) }) : T('{n} m', { n: fmt(m) }));
-
-  // ---- A1 Layers and shapes: what four real layers hold ----
-  function drawShapes() {
-    const el = document.getElementById('lnShapesFig'), s = F.shapes;
-    if (!el) return;
-    el.innerHTML = '<ul class="ln-list">' + [
-      Th('<b>Points.</b> Tourism places draws {n} points, one for each place.', { n: fmt(s.points) }),
-      Th('<b>Lines.</b> Watersheds and streams draws {n} stream lines.', { n: fmt(s.lines) }),
-      Th('<b>Areas.</b> Barrios draws {n} areas. Together they fill the {m} areas of the municipios.', { n: fmt(s.barrios), m: fmt(s.municipios) }),
-      Th('<b>Grid.</b> Surface heat is a grid of cells {size} m wide: {across} cells across and {down} down.', { size: fmt(s.cell_m), across: fmt(s.cells_across), down: fmt(s.cells_down) }),
-    ].map(h => `<li>${h}</li>`).join('') + '</ul>';
-    const a = document.getElementById('lnShapesTry');   // open the four layers over the same town the "What is near" lesson uses
-    if (a) a.href = `index.html#c=${F.near.lat},${F.near.lng},14&l=places,watersheds,barrios,surfheat`;
-    gloss(el);
-  }
-
-  const pm = (v, m, d) => T('{v} ± {m}', { v: fmt(v, d), m: fmt(m, d) });
-
-  // ---- A2 What a shape knows: the row behind one barrio, and what a join by its GEOID adds ----
-  function drawAttributes() {
-    const el = document.getElementById('lnAttributesFig'), a = F.attributes;
-    if (!el) return;
-    const tr = (k, v) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`;
-    el.innerHTML =
-      `<p>${Th('The barrio with the most tourism places is <b>{b}</b>, in {m}. Its row in the Barrios layer has {n} columns. Some of them:', { b: a.barrio, m: a.municipality, n: fmt(a.fields) })}</p>` +
-      `<table class="ln-table"><caption>${esc(T('From the map\'s layer'))}</caption><tbody>` +
-      tr(T('GEOID'), esc(a.geoid)) + tr(T('Area, km²'), fmt(a.km2, 1)) + tr(T('Tourism places'), fmt(a.assets)) +
-      tr(T('Places in the flood hazard area'), fmt(a.sfha)) + tr(T('Places to stay'), fmt(a.lodging)) + tr(T('Tourism places per km²'), fmt(a.per_km2, 1)) +
-      `</tbody></table>` +
-      `<table class="ln-table"><caption>${esc(T('Joined by its GEOID from the survey, {w}', { w: a.window }))}</caption><tbody>` +
-      tr(T('Residents'), esc(pm(a.residents[0], a.residents[1], 0))) + tr(T('Median household income, $'), esc(pm(a.income[0], a.income[1], 0))) + tr(T('Median age'), esc(pm(a.age[0], a.age[1], 1))) +
-      `</tbody></table>` +
-      `<p>${Th('The survey file has <b>{n}</b> datasets for every barrio. Its codes match <b>{j}</b> of the {b} barrios of the map, so the join leaves none out.', { n: fmt(a.acs_fields), j: fmt(a.joined), b: fmt(a.barrios) })}</p>` +
-      `<p>${Th('Names would not work as well: {k} barrio names are used by more than one barrio. "{name}" alone names {n}.', { k: fmt(a.shared_names), name: a.top_name.name, n: fmt(a.top_name.n) })}</p>`;
-    gloss(el);
-  }
-
-  // ---- A3 How shapes relate: places in barrios, and the points that fall in none ----
-  function drawRelations() {
-    const el = document.getElementById('lnRelationsFig'), r = F.relations;
-    if (!el) return;
-    el.innerHTML =
-      `<p>${Th('The {m} municipios are divided into <b>{b}</b> barrios. Every barrio lies in one municipio. {most} has the most, {n}; {one} is a single barrio.',
-        { m: fmt(r.municipios), b: fmt(r.barrios), most: r.most.name, n: fmt(r.most.n), one: r.one.join(', ') })}</p>` +
-      `<p>${Th('Of the {p} tourism places the observatory counts, <b>{in}</b> fall inside a barrio outline.', { p: fmt(r.places), in: fmt(r.in_barrio) })}</p>` +
-      `<p>${Th('<b>{l}</b> places have a point that falls in no barrio. {off} of them are also outside every municipio: past the drawn coast, a median of {med} m from it.',
-        { l: fmt(r.loose), off: fmt(r.off_island), med: fmt(r.median_m) })}</p>` +
-      `<p class="ln-small">${esc(T('Tested with the map\'s own point-in-polygon code. The places counted and not drawn have no point; they are placed in their barrio and municipio another way.'))}</p>`;
-    gloss(el);
-  }
-
-  // ---- A6 How old, how sure: margins of error by the size of the area ----
-  function drawSure() {
-    const el = document.getElementById('lnSureFig'), s = F.sure;
-    if (!el) return;
-    const bar = (x, label) => {   // the estimate and its margin on a scale of 0 to 100%
-      const a = Math.max(0, x.rate - x.moe), b = Math.min(100, x.rate + x.moe), P = (v) => 10 + v * 5.8;
-      return `<g><text x="10" y="${label.y}" font-size="12" font-weight="700" fill="#2A2E2E">${esc(label.t)}</text>` +
-        `<line x1="${P(a).toFixed(1)}" y1="${label.y + 14}" x2="${P(b).toFixed(1)}" y2="${label.y + 14}" stroke="#338CB3" stroke-width="8" stroke-linecap="round" opacity=".45"/>` +
-        `<circle cx="${P(x.rate).toFixed(1)}" cy="${label.y + 14}" r="5" fill="#205D7B"/></g>`;
-    };
-    const axis = [0, 25, 50, 75, 100].map(v => `<text x="${10 + v * 5.8}" y="112" font-size="11" text-anchor="middle" fill="#5C5E5E">${esc(T('{n}%', { n: fmt(v) }))}</text>`).join('');
-    const svg = `<svg viewBox="0 0 600 118" role="img" aria-label="${esc(T('Two poverty estimates with their margins of error'))}">` +
-      bar(s.big, { y: 14, t: T('{b}, {m}: {r} residents', { b: s.big.barrio, m: s.big.municipality, r: fmt(s.big.residents) }) }) +
-      bar(s.small, { y: 54, t: T('{b}, {m}: {r} residents', { b: s.small.barrio, m: s.small.municipality, r: fmt(s.small.residents) }) }) + axis + `</svg>`;
-    el.innerHTML =
-      `<p>${Th('The newest survey figures describe <b>{w}</b>: five years of answers pooled together.', { w: s.window })}</p>` +
-      `<p>${Th('Poverty rate, with its margin of error: <b>{a}</b> in {b} and <b>{c}</b> in {d}.', { a: pm(s.big.rate, s.big.moe, 1) + '%', b: s.big.barrio, c: pm(s.small.rate, s.small.moe, 1) + '%', d: s.small.barrio })}</p>` +
-      `<figure class="ln-fig">${svg}</figure>` +
-      `<table class="ln-table"><caption>${esc(T('Poverty rates with a margin of error above 30% of the estimate'))}</caption>` +
-      `<thead><tr><th scope="col">${esc(T('Areas'))}</th><th scope="col">${esc(T('With a rate'))}</th><th scope="col">${esc(T('Margin above 30%'))}</th><th scope="col">${esc(T('Share'))}</th></tr></thead><tbody>` +
-      `<tr><th scope="row">${esc(T('Municipios'))}</th><td>${fmt(s.muni.n)}</td><td>${fmt(s.muni.flagged)}</td><td>${fmt(s.muni.pct, 1)}%</td></tr>` +
-      `<tr><th scope="row">${esc(T('Barrios'))}</th><td>${fmt(s.barrio.n)}</td><td>${fmt(s.barrio.flagged)}</td><td>${fmt(s.barrio.pct, 1)}%</td></tr></tbody></table>` +
-      `<p>${Th('For median household income, {none} barrios have no published estimate, and {f} of the {n} that have one carry a margin above 30%.', { none: fmt(s.income_barrio.none), f: fmt(s.income_barrio.flagged), n: fmt(s.income_barrio.n) })}</p>` +
-      `<p class="ln-small">${esc(T('Margins at 90% confidence, as the Census Bureau publishes them. The 30% rule is the one the map uses to mark an area as less reliable.'))}</p>`;
-    gloss(el);
-  }
-
-  // ---- A5 Counts and rates: the same places as a count and per 1,000 residents ----
-  let ratesMode = 'count';
-  function drawRates() {
-    const el = document.getElementById('lnRatesFig'), r = F.rates;
-    if (!el) return;
-    const col = ratesMode === 'rate' ? 3 : 1, d = ratesMode === 'rate' ? 1 : 0;
-    const ranked = r.rows.slice().sort((a, b) => b[col] - a[col] || byCode(a[0], b[0]));
-    const follow = [r.top_count.name, r.top_rate.name];   // the two municipios the text follows, kept in view in both orders
-    const rows = ranked.map((row, i) => ({ row, rank: i + 1 })).filter(x => x.rank <= 8 || follow.includes(x.row[0]));
-    const max = ranked[0][col];
-    const chip = (mode, label) => `<button type="button" class="ln-chip" data-rates="${mode}" aria-pressed="${ratesMode === mode}">${esc(label)}</button>`;
-    let prev = 0;
-    const lis = rows.map(({ row, rank }) => {
-      const gap = rank - prev > 1 ? '<li class="ln-gap" aria-hidden="true">…</li>' : '';
-      prev = rank;
-      const cls = row[0] === r.top_count.name ? ' ln-a' : row[0] === r.top_rate.name ? ' ln-b' : '';
-      return gap + `<li class="ln-row${cls}"><span class="ln-rank">${fmt(rank)}</span><span class="ln-name">${esc(row[0])}</span>` +
-        `<span class="ln-track"><span class="ln-bar" style="width:${Math.max(1, Math.round(row[col] / max * 100))}%"></span></span>` +
-        `<span class="ln-num">${fmt(row[col], d)}</span></li>`;
-    }).join('');
-    el.innerHTML =
-      `<div class="ln-switch" role="group" aria-label="${esc(T('Show tourism places as'))}">${chip('count', T('A count'))}${chip('rate', T('Per 1,000 residents'))}</div>` +
-      `<p class="ln-cap">${esc(ratesMode === 'rate' ? T('Tourism places per 1,000 residents, by municipio: the eight highest') : T('Tourism places by municipio: the eight highest counts'))}</p>` +
-      `<ol class="ln-bars">${lis}</ol>` +
-      `<p>${Th('By count, <b>{a}</b> is first of the {k} municipios, with {n} tourism places. Per 1,000 residents it is number {rank}, with {rate}.',
-        { a: r.top_count.name, k: fmt(r.rows.length), n: fmt(r.top_count.count), rank: fmt(r.top_count.rank_by_rate), rate: fmt(r.top_count.rate, 1) })}</p>` +
-      `<p>${Th('Per 1,000 residents, <b>{b}</b> is first, with {rate}. It has {n} tourism places and {pop} residents, and is number {rank} by count.',
-        { b: r.top_rate.name, rate: fmt(r.top_rate.rate, 1), n: fmt(r.top_rate.count), pop: fmt(r.top_rate.residents), rank: fmt(r.top_rate.rank_by_count) })}</p>` +
-      `<p class="ln-small">${esc(T('Tourism places as the observatory counts them, and residents in the 2020 Census.'))}</p>`;
-    gloss(el);
-  }
 
   // ---- C1 The size of the area changes the answer: one survey figure by municipio and by barrio; the fullest area at three sizes ----
   function drawAreasize() {
@@ -175,17 +65,6 @@
       `<p>${Th('<b>{n}</b> tourism listings have no point and no name in the published file: {h} holiday rentals, and {a} rented units whose name is a street address. They still count in their barrio and municipio.', { n: fmt(o.withheld), h: fmt(o.reasons.holiday_rental || 0), a: fmt(o.reasons.address || 0) })}</p>` +
       `<p>${Th('{c} of them are among the {t} tourism places the map counts (confidence 0.50 or more, no places of worship).', { t: fmt(o.counted), c: fmt(o.counted_not_drawn) })}</p>` +
       `<p>${Th('For median household income in {w}, <b>{n}</b> of the {b} barrios have no published estimate.', { w: o.window, n: fmt(o.no_income), b: fmt(o.barrios) })}</p>`;
-    gloss(el);
-  }
-
-  // ---- A7 Several layers at once: one municipio read from two marks, a color and a circle ----
-  function drawStack() {
-    const el = document.getElementById('lnStackFig'), o = F.stack, RAMP = ['#BDE0F2', '#8FCAE8', '#5FAFDA', '#338CB3', '#205D7B'];   // core/palettes.js, blue
-    if (!el) return;
-    const row = ([m, v, p, k]) => `<li class="ln-row"><span class="ln-sw" style="background:${RAMP[k]}" aria-hidden="true"></span><svg width="34" height="34" aria-hidden="true"><circle cx="17" cy="17" r="${Math.max(4, Math.round(16 * Math.sqrt(p / o.max_pop)))}" fill="none" stroke="#B82415" stroke-width="2"/></svg>`
-      + `<span>${Th('<b>{m}</b>. Color: {v}% of residents in poverty, class {k} of 5. Circle: {p} residents.', { m: esc(m), v: fmt(v, 1), k: k + 1, p: fmt(p) })}</span></li>`;
-    el.innerHTML = `<ul class="ln-list ln-stack">${o.rows.map(row).join('')}</ul>`
-      + `<p>${Th('Two marks, two questions about one place: the color says how poor it is, the circle how many people live there. The most populous municipio is not the poorest, and a map with one mark would hide one of the two (poverty: survey {w}; residents: 2020 Census).', { w: o.window })}</p>`;
     gloss(el);
   }
 
@@ -349,13 +228,12 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.ln-chip');
     if (!b) return;
-    if (b.dataset.rates) { ratesMode = b.dataset.rates; drawRates(); const f = document.querySelector(`.ln-chip[data-rates="${ratesMode}"]`); if (f) f.focus(); }
-    else if (b.dataset.ring) { nearI = +b.dataset.ring; drawNear(); const f = document.querySelector(`.ln-chip[data-ring="${nearI}"]`); if (f) f.focus(); }
+    if (b.dataset.ring) { nearI = +b.dataset.ring; drawNear(); const f = document.querySelector(`.ln-chip[data-ring="${nearI}"]`); if (f) f.focus(); }
     else if (b.dataset.overlay) { overlayKey = b.dataset.overlay; drawOverlay(); const f = document.querySelector(`.ln-chip[data-overlay="${overlayKey}"]`); if (f) f.focus(); }
     else if (b.dataset.walk) { walkI = +b.dataset.walk; drawWalk(); const f = document.querySelector(`.ln-chip[data-walk="${walkI}"]`); if (f) f.focus(); }
   });
 
-  drawShapes(); drawAttributes(); drawRelations(); drawRates(); drawSure(); drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawStack(); drawOwndata(); drawQgis();
+  drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawOwndata(); drawQgis();
   // the rain gauges are a file of their own: it is read only when its lesson comes near the screen
   const between = document.getElementById('lesson-between');
   if (between && typeof IntersectionObserver === 'function') { const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); drawBetween(); } }, { rootMargin: '600px' }); io.observe(between); }

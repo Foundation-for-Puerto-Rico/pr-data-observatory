@@ -509,10 +509,10 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 6 | Dollar figures say which dollars | required since 2026-12-13 | The field `dollars` of the dictionary entry of a dollar series: `nominal` (dollars of each year, as reported), `acs_window_end` (dollars of the last year of a survey window), `assessed_1957` (the CRIM's 1957 values) or `unstated` (the source does not say). | 75 of 75 series |
 | 7 | Each figure has a value type | required | `count`, `rate`, `total$`, `level$`, `ratio` or `level`. | 658 of 658 series |
 | 8 | Missing values are blank, not a code | required | No Census survey code (-222222222 to -999999999) anywhere, and no number made of nines (9999, 99999, 999999, 9999999, -999, -9999) that repeats ten times or more outside a geometry. | 190 of 192 files |
-| 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
+| 9 | Lists of classes name their revision | required | The lists of classes in `dictionary_src/classifications.json` (step 7, 2026-12-14): each names its source and the revision the source states, or the stated reason it has none. | 27 of 99 |
 | 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
 | 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
-| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 91 of 174 on 2026-12-14; 91 of 175 with the dams) |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 91 of 174 on 2026-12-14; 91 of 175 with the dams; 93 of 177 with HUD's assisted properties and USDA's rural rental projects; 95 of 179 with HUD's Qualified Census Tracts and the CDFI Fund's low-income communities) |
 
 Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
 settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.

@@ -6204,6 +6204,73 @@
    "note": "One polygon per designated tract (178): g (tract GEOID), c (2 rural, 1 not rural), m (municipio), t (tract number), p (2020 Census residents), pv (poverty rate) and mr (median family income as a percent of the area's, ACS 2020-2024 as Treasury published them), b (up to three barrios with the most residents in the tract) and nb (barrios with residents). Outlines of the Census Bureau's 1:500,000 cartographic file, to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer oz). Built by opportunity_zones.py."
   },
   {
+   "id": "qct_tracts",
+   "file": "qct_tracts.geojson",
+   "title": {
+    "en": "Qualified Census Tracts for the housing tax credit (HUD), map layer",
+    "es": "Qualified Census Tracts for the housing tax credit (HUD), map layer"
+   },
+   "domains": [
+    "housing",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "tract"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2027,
+    "last": 2027
+   },
+   "sources": [
+    "hud_qct",
+    "census_cartographic"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per Qualified Census Tract of Puerto Rico in HUD's list for 2027 (224 of the 939 tracts with an outline): g (tract GEOID), t (tract number), m (municipio) and c (always 1). HUD's list gives the tracts only, with no figure for each. Outlines of the Census Bureau's cartographic file, to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer qct). Built by program_areas.py; docs/program-areas.md.",
+   "review": []
+  },
+  {
+   "id": "nmtc_tracts",
+   "file": "nmtc_tracts.geojson",
+   "title": {
+    "en": "Low-income community tracts for the New Markets Tax Credit, with the CDFI Fund's distress marks, map layer",
+    "es": "Sectores de comunidades de bajos ingresos para el Crédito Contributivo por Nuevos Mercados, con las marcas de dificultad del CDFI Fund, capa del mapa"
+   },
+   "domains": [
+    "economy",
+    "communities",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "tract"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2020,
+    "last": 2020
+   },
+   "sources": [
+    "cdfi_nmtc_lic",
+    "census_cartographic"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per census tract that the CDFI Fund lists as a low-income community for the New Markets Tax Credit (857 of the 981 tracts in its file, American Community Survey 2016-2020): g (tract GEOID), t (tract number), m (municipio), c (1 low-income community with no distress mark, 2 severe distress, 3 deep distress), pv (poverty rate, %), mr (median family income as a percent of the area's benchmark; absent in 18 tracts where the file gives none), ur (unemployment rate, %), mt (1 in a metropolitan area) and hm (1 when the tract qualifies as part of a high migration rural county). The 124 tracts that are not low-income communities are counted in the notes and not in the file. Outlines of the Census Bureau's cartographic file, to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer nmtctracts). Built by program_areas.py; docs/program-areas.md.",
+   "review": []
+  },
+  {
    "id": "spending_state",
    "file": "spending_state.json",
    "title": {
@@ -8733,6 +8800,107 @@
    "tier": "small",
    "published": "2026-12",
    "note": "36 dams on 2026-12-10 (NID updated 2026-12-09): name, NID ID, municipio (by the 2020 Census outline that holds the point), river, year completed, height (feet), storage (acre-feet), purposes, owner type, condition assessment and its date, last inspection, Emergency Action Plan and hazard potential. No owner names. Built by dams.py; docs/dams.md.",
+   "review": []
+  },
+  {
+   "id": "assisted_housing",
+   "file": "assisted_housing.geojson",
+   "title": {
+    "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points",
+    "es": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points"
+   },
+   "domains": [
+    "housing",
+    "public-money"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "hud_multifamily_assisted",
+    "usda_rd_multifamily",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "flags": [
+    "counts-only"
+   ],
+   "note": "One point per assisted rental building for families that its source placed at the building: 15 of the 196 properties of HUD's Multifamily Properties - Assisted (coverage 09/2026) and 71 of the 82 projects of USDA Rural Development's Active Projects file (report of 2026-11-17). Fields: name, type, p (hud or usda), municipio, geoid, units, assisted (units with a HUD subsidy contract or USDA rental assistance), farm (USDA farm labor housing), since (year a USDA project began to operate) and id. Not drawn, and counted in the file's notes: 93 HUD properties placed only at the center of a census tract or block group (HUD says to map only those placed at the building or the ZIP+4 area), housing for older adults (77 HUD, 6 USDA) and for people with disabilities (11 HUD), 2 USDA projects without a point and 3 whose point falls outside their municipio. No address, manager, agent, telephone or tenant figures. Built by assisted_housing.py; docs/assisted-housing.md.",
+   "review": []
+  },
+  {
+   "id": "colleges",
+   "file": "colleges.geojson",
+   "title": {
+    "en": "Colleges and universities (NCES IPEDS), points sized by fall students",
+    "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "urban_ipeds",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One point per active campus of the IPEDS directory of 2025 (123), at the point NCES publishes: name, type (control and level), municipio, geoid, students (undergraduate and graduate students in the fall of 2024, the newest fall enrollment; 168,847 in all), c (pub, np, fp), lv (4, 2, 1), deg, system and id (IPEDS unitid). Not in the file: 3 administrative offices of a system and 5 institutions IPEDS marks as not active. No address, telephone, administrator or web address. Built by colleges.py; docs/colleges.md.",
+   "review": []
+  },
+  {
+   "id": "closed_schools",
+   "file": "closed_schools.geojson",
+   "title": {
+    "en": "Public schools closed since 2010 (NCES Common Core of Data), points",
+    "es": "Escuelas públicas cerradas desde 2010 (NCES Common Core of Data), puntos"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2024,
+    "last": 2024
+   },
+   "sources": [
+    "urban_ccd",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One point per public school that the NCES directory lists as open in at least one school year from 2010-11 and does not list as open in 2024-25 (650), at the last point the directory gave it: name as NCES writes it, municipio, geoid, last (the last year it was open; 2016 is school year 2016-17), students and grades in that year, nces (its NCES id) and now (y when a school open in 2024-25 stands within 100 m: 48). A school that changed its NCES id appears as closed. No address or contact fields. Built by closed_schools.py from the directory cache of facility_exposure.py; docs/closed-schools.md.",
    "review": []
   }
  ]

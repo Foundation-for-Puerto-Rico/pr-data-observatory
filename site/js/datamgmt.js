@@ -345,7 +345,7 @@ else (() => {
   function startChecks() {
     const later = (spanish, src, start) => { const go = () => { const s = document.createElement('script'); s.src = 'js/' + src; s.onload = start; document.body.appendChild(s); }; spanish.then(go, go); };
     later(I18N.load('checks'), 'datachecks.js?v=5', () => DataChecks.start());
-    later(I18N.load('standards'), 'datastandards.js?v=3', () => DataStandards.start());
+    later(I18N.load('standards'), 'datastandards.js?v=4', () => DataStandards.start());
   }
   async function boot() {
     try { S.reg = await fetchJson('data/registry.json'); } catch (e) { $('#dmTbl').innerHTML = `<tbody><tr><td>${esc(T('The list of files could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; return; }
