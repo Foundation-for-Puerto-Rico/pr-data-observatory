@@ -189,7 +189,10 @@ Outside standard: the Consumer Price Index for All Urban Consumers (CPI-U) of th
 - **Files a page saves.** A table or a list saved from a page carries, inside the file, the credit and license of its sources
   (`site/js/download.js`; `docs/governance.md`, rule 4.1). Its name begins with `pr_` or names its page; the files of the registers begin
   with `pr_observatory_`. written.
-- **What a file says about itself** (when it was built, its sources, at its top): **counted**, standard 11.
+- **What a file says about itself.** At its top, when it was built (`built`) and its sources: `sources` (names, links and licenses),
+  `source` (a sentence) or `source_ids` (the ids of `dictionary_src/sources.json` that its contract record lists). `header.py` adds the
+  one a builder leaves out; `registry.py` runs it on every rebuild. A snapshot also states the date its source was read (section 3).
+  Five files cannot take a header, four lists and one table keyed by municipio; each is a stated exception. **required**: standard 11.
 
 Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 
@@ -213,7 +216,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   - `secondary`: the file that was read is a copy or a compilation that another body made (a research institute's portal, a project's
     copy of a federal list, a study that repeats census figures). The lineage names the publisher of record.
   - No authority is stated for a source that joins its own figures with those of others (OpenStreetMap, Overture, the World Bank's
-    indicators), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
+    indicators and governance indicators, the Global Innovation Index, the IMF's World Economic Outlook, FPR's checks of the transit
+    apps), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
 - A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read, which
   other source of the register reports the same subject, and which one the observatory uses for what. Every sentence of a lineage
   restates what the source's record, a guide or a dictionary entry already says. It is written in English.
@@ -221,6 +225,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   in the catalog (section 12).
 - Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
   (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
+- Every source of figures (kind `data` or `document`) states an authority, or a lineage that says it joins the figures of others.
+  Map software states no figures. **required** since 2026-12-15 (`tests/test_data_standards_guide.py`).
 - Each subject of the table below: **required**, standard 12 (`tests/data_standards.js`, `compareFaults`).
 
 **Subjects that more than one source reports.** Every source named in this table has a lineage. **required**
@@ -345,7 +351,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 8 | Missing values are blank, not a code | required | 6 |
 | 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
-| 11 | Files describe themselves | counted | 9 |
+| 11 | Files describe themselves | required | 9 |
 | 12 | Sources say how they differ | required | 11 |
 
 A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in

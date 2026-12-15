@@ -49,6 +49,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from datetime import date
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent
 ORIGINAL = ROOT / "docs" / "analysis" / "gii-2021" / "gii_original.json"
@@ -696,7 +697,7 @@ def build(refresh=False, check=False):
         bad = []
         for f, text in texts.items():
             old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(text), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(text), "built": None}:
                 bad.append(f.name)
         if bad:
             print(f"{', '.join(bad)}: not what the cache gives; run python gii.py")

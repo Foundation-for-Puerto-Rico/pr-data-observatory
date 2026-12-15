@@ -327,7 +327,7 @@ def sync_time(root=ROOT):
 
 
 # ── did a rebuild change anything but its date? ────────────────────────────
-STAMPS = {"built", "generated", "generated_at", "retrieved", "fetched", "as_of_run"}   # when a build ran, not what it found
+STAMPS = {"built", "generated", "generated_at", "retrieved", "fetched", "as_of_run", "source_ids"}   # when a build ran and the header's list of sources (header.py), not what it found
 
 
 def strip_stamps(x, extra=()):

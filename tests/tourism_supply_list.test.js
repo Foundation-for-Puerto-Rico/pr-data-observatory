@@ -143,7 +143,7 @@ test('on the published files, a list never holds more places than the page count
 });
 
 test('a row of a list shows no contact detail: the file of the lists has only names, points, yes-or-no signs and contributors', () => {
-  assert.deepStrictEqual(Object.keys(PUB).sort(), ['as_of', 'basis', 'categories', 'contributors', 'lat5', 'lng5', 'municipio', 'municipios', 'names', 'places', 'signs', 'source', 'sources', 'type', 'types']);
+  assert.deepStrictEqual(Object.keys(PUB).sort(), ['as_of', 'basis', 'built', 'categories', 'contributors', 'lat5', 'lng5', 'municipio', 'municipios', 'names', 'places', 'signs', 'source', 'sources', 'type', 'types']);
   const src = read('site/js/tourism_supply_list.js');
   assert.ok(!/\b(phone|website|social|email|address)s?\s*\[/.test(src.replace(/with_(website|phone|social)/g, '')), 'the script reads no column of contact details');
 });

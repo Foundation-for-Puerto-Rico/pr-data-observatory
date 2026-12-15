@@ -23,6 +23,7 @@ from datetime import date
 from pathlib import Path
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 OUT = hs.OUT
@@ -102,7 +103,7 @@ def build(check=False):
     log(f"tract_layers: {n['tracts']} tracts, ACS {n['window']}; with a value {n['with_value']}; less reliable {n['less_reliable']}")
     if check:
         old = json.loads(OUT_LAYER.read_text(encoding="utf-8")) if OUT_LAYER.exists() else None
-        if old is None or {**old, "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
+        if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
             print(f"{OUT_LAYER.name} is not what the inputs give: run python tract_layers.py")
             return 1
         print(f"{OUT_LAYER.name} matches its inputs")

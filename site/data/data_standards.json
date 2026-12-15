@@ -545,13 +545,32 @@
     "es": "Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes."
    },
    "unit": "files",
-   "checked": false,
-   "met": 107,
+   "checked": true,
+   "met": 201,
    "of": 206,
-   "open": {
-    "en": "The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.",
-    "es": "Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo."
-   }
+   "exceptions": [
+    {
+     "reason": {
+      "en": "The file is a list of records, and a list has no place for a header: the programs that read it expect the list. Its data contract states its sources, and the table of files on this page shows when it was last updated.",
+      "es": "El archivo es una lista de registros, y una lista no tiene dónde poner un encabezado: los programas que la leen esperan la lista. Su contrato de datos indica sus fuentes, y la tabla de archivos de esta página muestra cuándo se actualizó por última vez."
+     },
+     "items": [
+      "hurricanes.json",
+      "places.json",
+      "population_blocks.json",
+      "transport.json"
+     ]
+    },
+    {
+     "reason": {
+      "en": "The file is a table whose keys are the names of the municipios, so a header would read as one more municipio. Its data contract states its sources, and the table of files on this page shows when it was last updated.",
+      "es": "El archivo es una tabla cuyas claves son los nombres de los municipios, así que un encabezado se leería como un municipio más. Su contrato de datos indica sus fuentes, y la tabla de archivos de esta página muestra cuándo se actualizó por última vez."
+     },
+     "items": [
+      "municipalities.json"
+     ]
+    }
+   ]
   },
   {
    "id": "comparability",

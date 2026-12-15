@@ -34,6 +34,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
+import header
 
 MIN_CELLS60 = 28        # a hexagon of 1 km² holds about 278 cells of 60 m: t and g need a tenth of them with a value
 MIN_CELLS10 = 1000      # and about 10,000 cells of 10 m: s needs a tenth of them
@@ -199,7 +200,7 @@ def build(check=False):
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if check:
         old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
-        same = old is not None and {**old, "as_of": None} == {**json.loads(text), "as_of": None}
+        same = old is not None and {**header.bare(old, like=doc), "as_of": None} == {**json.loads(text), "as_of": None}
         print(f"  {OUT.name}: {'matches' if same else 'DIFFERS'}")
         return 0 if same else 1
     OUT.write_text(text, encoding="utf-8", newline="\n")

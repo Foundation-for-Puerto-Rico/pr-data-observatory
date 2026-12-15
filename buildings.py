@@ -33,6 +33,7 @@ from datetime import date
 from pathlib import Path
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "buildings"
@@ -276,7 +277,7 @@ def build(refresh=False, check=False):
     for path, d in ((OUT_SERIES, series), (OUT_BARRIO, barrio)):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python buildings.py")
                 status = 1
             else:

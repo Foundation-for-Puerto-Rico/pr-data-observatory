@@ -24,6 +24,7 @@ from pathlib import Path
 
 import contract
 import dcat
+import header
 import ledger
 
 DATA = Path(__file__).parent / "site" / "data"
@@ -266,6 +267,7 @@ def write(reg, day):
 def apply(log=print, day=None):
     """Update the ledger and rewrite registry.json when something changed. Returns True when registry.json was written."""
     day = day or ledger.today()
+    header.apply(log=log, today=day)   # first: a file a build just rewrote gets its header back
     cur = ledger.current()
     items = ledger.documented_items()
     before = ledger.load()
