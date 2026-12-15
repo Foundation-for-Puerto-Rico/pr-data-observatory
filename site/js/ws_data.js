@@ -134,7 +134,7 @@
     st.sources = ix.sources || {}; st.doms = cat.domains.slice().sort((a, b) => a.order - b.order); st.byDom = Object.fromEntries(cat.domains.map(d => [d.id, d]));
     st.snap = +((/(\d{4})/.exec(cat.snapshot || '') || [])[1]) || st.snap;
     const n = (k) => fmt(st.rows.filter(r => holds(r) === k).length);
-    el('dtLead').textContent = T('{n} documented entries: {a} datasets by year, {b} map layers and sets of places, and {c} documented only. {snapshot}.', { n: fmt(st.rows.length), a: n('series'), b: n('layer'), c: n('doc'), snapshot: snapshotLabel(cat.snapshot) });
+    el('dtLead').innerHTML = T('{n} documented entries: {a} datasets by year, {b} <span data-gloss="layer">map layers</span> and <span data-gloss="place">places</span>, and {c} documented only. {snapshot}.', { n: esc(fmt(st.rows.length)), a: esc(n('series')), b: esc(n('layer')), c: esc(n('doc')), snapshot: esc(snapshotLabel(cat.snapshot)) });   // the marked words open their glossary definition (js/core/glossary.js)
     fromHash(); wire(); draw();
     const want = parse(location.hash).open; if (want) detail(decodeURIComponent(want));
   }
