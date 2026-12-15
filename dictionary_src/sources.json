@@ -2034,7 +2034,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key), one request per school year for Puerto Rico (fips=72). The build keeps ten columns (school id, year, county, status, type, level, students, teachers, charter, virtual) and drops names, addresses, telephone numbers and coordinates before anything is written to disk.",
-  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed).",
+  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory.",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the Common Core of Data of the National Center for Education Statistics (NCES), the publisher of record. The observatory reads the portal's copy."
@@ -2062,7 +2062,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Integrated Postsecondary Education Data System (IPEDS) directory and fall enrollment, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key): the directory and the undergraduate and graduate fall enrollment totals for Puerto Rico (fips=72), one request each per year. The build keeps the institution id, county, sector and enrollment and drops names, addresses, telephone numbers, web addresses and officers' names before anything is written to disk.",
-  "used_for": "Postsecondary institutions and their fall enrollment in each municipality (education_series.json: he_inst, he_enroll).",
+  "used_for": "Postsecondary institutions and their fall enrollment in each municipality (education_series.json: he_inst, he_enroll). Also the Colleges and universities map layer (colleges.geojson, colleges.py), which keeps each campus's name, point, control, level and system.",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the IPEDS directory and fall enrollment of the National Center for Education Statistics (NCES), the publisher of record. Degrees and certificates are read straight from NCES, because the portal had no completions after 2021 for Puerto Rico on 2026-11-18."
@@ -5517,6 +5517,67 @@
   "verified": {
    "date": "2026-12-10",
    "status": "link-works"
+  }
+ },
+ "hud_multifamily_assisted": {
+  "id": "hud_multifamily_assisted",
+  "kind": "data",
+  "name": "HUD — Multifamily Properties - Assisted (eGIS open data)",
+  "publisher": "US Department of Housing and Urban Development (HUD), Office of Policy Development and Research (eGIS)",
+  "url": "https://hudgis-hud.opendata.arcgis.com/datasets/f4721da932a94b218bdb5a861fd7429e_0",
+  "more_links": [
+   {
+    "label": "ArcGIS REST feature service (the build reads it)",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0"
+   },
+   {
+    "label": "HUD open data catalog (DCAT, states the license)",
+    "url": "https://hudgis-hud.opendata.arcgis.com/api/feed/dcat-us/1.1.json"
+   }
+  ],
+  "licence": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability",
+  "licence_class": "open",
+  "licence_url": "https://www.usa.gov/government-copyright",
+  "credit": "Source: US Department of Housing and Urban Development, Multifamily Properties - Assisted (eGIS), Puerto Rico, read December 2026.",
+  "access": "ArcGIS REST query of the feature service (no key), STD_ST = 'PR' (196 properties on 2026-12-14; date of coverage 09/2026, data last edited 2026-10-23). The build asks for eight fields only: the property id and name, total and assisted units, the client group type, the state and county codes and the geocoding accuracy code (LVL2KX), with the point. The manager's and agent's names, telephones and e-mails, the address, the inspection scores and the tenants' characteristics are not requested.",
+  "cadence": "HUD updates the layer quarterly. The freshness check reads the layer's last edit date every 7 days (refresh unit assisted_housing).",
+  "used_for": "The Assisted rental housing map layer (assisted_housing.geojson): the buildings with a HUD rent subsidy contract.",
+  "terms_note": "HUD says to map only addresses geocoded to the rooftop or the ZIP+4 centroid (LVL2KX R or 4); the others sit at the center of a block group or tract. The observatory follows that: 93 of Puerto Rico's 196 properties are counted, not drawn. Housing for older adults and for people with disabilities is counted, never drawn or named.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "HUD's own list of the multifamily properties it assists with a rent subsidy contract. Public housing and tax credit projects are in other HUD lists, separate sources of the register."
+  }
+ },
+ "usda_rd_multifamily": {
+  "id": "usda_rd_multifamily",
+  "kind": "data",
+  "name": "USDA Rural Development — Multi-Family Housing Section 514 and 515, Active Projects",
+  "publisher": "US Department of Agriculture (USDA), Rural Development, Rural Housing Service",
+  "url": "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+  "more_links": [
+   {
+    "label": "USDA Rural Development datasets (the page that links it)",
+    "url": "https://www.sc.egov.usda.gov/data/MFH.html"
+   }
+  ],
+  "licence": "US Government work (17 U.S.C. 105: no copyright in the United States). The page says Rural Development offers the datasets \"for public use\" and states no other license",
+  "licence_class": "open",
+  "credit": "Source: US Department of Agriculture, Rural Development, Multi-Family Housing Active Projects, report of November 17, 2026.",
+  "access": "The 'Active Projects - Comprehensive' .xlsx the page links (no key; 2.8 MB on 2026-12-14, report of 2026-11-17). The build reads the national file in memory, keeps the 82 Puerto Rico rows and eleven columns (project key and name, city, state, units, rental code, labor housing type, rental assistance units, date of operation, latitude and longitude) and deletes the file. The borrower's id, the management company, the address and the tax fields never reach the cache.",
+  "cadence": "USDA replaces the file about once a month, with the report date in its name. The freshness check reads the page every 30 days (refresh unit assisted_housing).",
+  "used_for": "The Assisted rental housing map layer (assisted_housing.geojson): the rural rental and farm labor housing projects with a USDA loan.",
+  "terms_note": "USDA publishes a point for each project and does not say how it placed it: the observatory draws a project only when its point lies in, or within 1 km of, the municipio of the project's city (71 of 82). The file's county code is USDA's own, not the Census code, and is not used. HUD's eGIS also republishes a USDA list (USDA Rural Housing Assets); its date of coverage is 2018, so the observatory reads USDA's own file.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "USDA Rural Development's own monthly list of the rural rental and farm labor housing projects it finances. HUD's eGIS republishes an older copy (coverage 2018), which the observatory does not read."
   }
  }
 }

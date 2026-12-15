@@ -171,6 +171,8 @@ A source is checked daily during the months a release is expected, and otherwise
 | BTS ferry census (NCFO) | every 30 days | — | automatic after a code edit | after a person reviews it |
 | WCRP Risk and Vulnerability Indicators (ArcGIS, PlanningCDBG) | every 30 days | — | by hand (local) | after a person reviews it |
 | HUD public housing developments | every 7 days | — | automatic | after a person reviews it |
+| HUD assisted multifamily properties | every 7 days | — | automatic | after a person reviews it |
+| USDA Rural Development active rural rental projects | every 30 days | — | automatic | after a person reviews it |
 | HUD LIHTC database (tax credit housing projects) | every 7 days | — | automatic | after a person reviews it |
 | USGS structures (fire and EMS stations) | every 30 days | — | automatic | when the checks pass |
 | USAC E-Rate entities (libraries) | every 7 days | — | automatic | when the checks pass |

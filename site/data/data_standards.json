@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_standards.js (decision 135, step 2; docs/data-management.md, \"Data standards\"). The twelve data standards, how many files, series or records meet each, and the files that break a checked standard with the reason stated in dictionary_src/standards_exceptions.json. \"changed\" is the date a result last changed.",
  "changed": "2026-12-14",
- "files": 245,
+ "files": 248,
  "series": 665,
  "rules": [
   {
@@ -17,8 +17,8 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 148,
-   "of": 148,
+   "met": 151,
+   "of": 151,
    "exceptions": []
   },
   {
@@ -34,8 +34,8 @@
    },
    "unit": "records",
    "checked": true,
-   "met": 135,
-   "of": 135,
+   "met": 138,
+   "of": 138,
    "exceptions": []
   },
   {
@@ -68,8 +68,8 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 240,
-   "of": 245,
+   "met": 243,
+   "of": 248,
    "exceptions": [
     {
      "reason": {
@@ -166,8 +166,8 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 200,
-   "of": 200,
+   "met": 203,
+   "of": 203,
    "exceptions": [],
    "blanks": {
     "of": 166,
@@ -445,8 +445,8 @@
    },
    "unit": "files",
    "checked": true,
-   "met": 143,
-   "of": 200,
+   "met": 146,
+   "of": 203,
    "exceptions": [
     {
      "reason": {
@@ -546,8 +546,8 @@
    },
    "unit": "files",
    "checked": false,
-   "met": 103,
-   "of": 200,
+   "met": 105,
+   "of": 203,
    "open": {
     "en": "The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.",
     "es": "Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo."
@@ -566,8 +566,8 @@
    },
    "unit": "sources",
    "checked": false,
-   "met": 91,
-   "of": 175,
+   "met": 93,
+   "of": 177,
    "open": {
     "en": "The other source records name the publisher and the license, but not which source to rely on when two measure the same subject.",
     "es": "Los demás registros de fuentes nombran al publicador y la licencia, pero no en cuál fuente confiar cuando dos miden un mismo tema."
