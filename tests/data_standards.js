@@ -18,6 +18,7 @@ const path = require('path'), fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'site', 'data', 'data_standards.json');
+const COUNTS = path.join(ROOT, 'site', 'data', 'series_counts.json');   // what each series of the map counts (rule 12, step 8 of the plan): the legend says when two layers count different things
 const EXCEPTIONS = path.join(ROOT, 'dictionary_src', 'standards_exceptions.json');
 
 const SHARE = 0.9, MIN_ROWS = 5, MIN_LIST = 10;   // a field names (or codes) a municipio when 9 in 10 of its values do, over at least 5 rows; a list or the keys of an object, over at least 10
@@ -229,7 +230,20 @@ function measure(root = ROOT) {
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
   for (const c of classFaults(root, sources, byId, alias)) check('classes', c.id, c.faults);
   for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
-  return { R, files, series: E.list().length, blanks };
+  return { R, files, series: E.list().length, blanks, counted: countedOf(E.list(), entryOf, readJson(path.join(root, 'dictionary_src', 'units.json'))) };
+}
+
+/** What each series of the map counts, from its dictionary entry (rule 5): { counted: { id: { en, es } }, series: { key: id } }, keys in order.
+    The legend reads it (Core.engine E.counts) to say when the layers on the map count different things: jobs where the work is done, residents where they live. */
+function countedOf(list, entryOf, units) {
+  const series = {}, used = new Set();
+  for (const d of [...list].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))) {
+    const e = entryOf(d), id = e && e.counts;
+    if (id && units.counted[id]) { series[d.key] = id; used.add(id); }
+  }
+  const counted = {};
+  for (const id of [...used].sort()) counted[id] = { en: units.counted[id].en, es: units.counted[id].es };
+  return { counted, series };
 }
 
 /** Rule 9 (decision 135, step 7): each list of dictionary_src/classifications.json against the repository. Its sources are records of sources.json,
@@ -326,6 +340,7 @@ function results(m, rev) {
 }
 
 const today = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico (UTC-4, no daylight saving time)
+const COUNTS_ABOUT = 'Written by node tests/data_standards.js (decision 135, step 8): what each series of the map counts, from its dictionary entry (dictionary_src/units.json, "counted"). The legend says when the layers on the map count different things.';
 const ABOUT = 'Written by node tests/data_standards.js (decision 135, step 2; docs/data-management.md, "Data standards"). The twelve data standards, how many files, series or records meet each, and the files that break a checked standard with the reason stated in dictionary_src/standards_exceptions.json. "changed" is the date a result last changed.';
 
 function build(root = ROOT) {
@@ -338,6 +353,7 @@ const same = (a, b) => { if (!a || !b) return false; const { about: _a, changed:
 
 function main(argv) {
   const { m, rev, res } = build(), old = current();
+  const counts = JSON.stringify({ about: COUNTS_ABOUT, ...m.counted }) + '\n', countsOld = (() => { try { return fs.readFileSync(COUNTS, 'utf8'); } catch (e) { return null; } })();
   if (argv.includes('--list')) {
     for (const r of res.rules) {
       console.log(`${r.id}: ${r.met} of ${r.of} ${r.unit}${r.checked ? '' : ' (counted, not checked)'}`);
@@ -351,15 +367,17 @@ function main(argv) {
     for (const r of m.blanks.unknown) P.push(`the reason "${r}" given for blanks in a series has no status: add it to blank_reasons in dictionary_src/value_status.json (rule 8)`);
     for (const k of rev.stale) P.push(`a stated reason matches nothing: ${k} (remove it from dictionary_src/standards_exceptions.json)`);
     if (!same(old, res)) P.push('site/data/data_standards.json is not current: run node tests/data_standards.js and commit what it writes');
+    if (countsOld !== counts) P.push('site/data/series_counts.json is not current: run node tests/data_standards.js and commit what it writes');
     for (const p of P) console.error(p);
     if (!P.length) console.log(`data standards: ${res.files} files and ${res.series} series measured, every exception has its reason`);
     return P.length ? 1 : 0;
   }
+  if (countsOld !== counts) { fs.writeFileSync(COUNTS, counts); console.log(`series_counts.json: written (${Object.keys(m.counted.series).length} series)`); }
   if (same(old, res)) { console.log(`data_standards.json: unchanged (${res.files} files, ${res.series} series, ${rev.unexplained.length} without a reason)`); return 0; }
   fs.writeFileSync(OUT, JSON.stringify({ about: ABOUT, changed: today(), ...res }, null, 1) + '\n');
   console.log(`data_standards.json: written (${res.files} files, ${res.series} series, ${rev.unexplained.length} without a reason)`);
   return 0;
 }
 
-module.exports = { RULES, statusCount, classFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, statusCount, countedOf, classFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

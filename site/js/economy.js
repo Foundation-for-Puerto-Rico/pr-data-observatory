@@ -195,6 +195,8 @@ function ecRenderLegend() {
   if (EC.legendClosed === undefined) EC.legendClosed = isMobile();   // on a phone the legend starts folded so the map stays visible
   const mb = EC.mbOn ? MapBy.legend(isMobile()) : '';   // the map shaded by region or district: the areas' block in place of the municipios'
   const mbNo = !EC.mbOn && EC.mapBy && typeof MapBy !== 'undefined' ? MapBy.notice() : '';   // or why it stays by municipio (a percentile)
+  if (!EC.countsP && EC.layers.filter(l => l.visible).length > 1)   // what each layer counts, fetched the first time two layers are on (the legend's note on different things)
+    EC.countsP = Data.json('data/series_counts.json').then(d => { E.counted = d; ecRenderLegend(); }).catch(() => null);
   const parts = Core.stack.blocks(E, EC.layers, EC.eval, isMobile(), { biv: ecBivSel(), lines: ecLineBlocks(), region: ecWithinList(), fill: mb || null }), bar = ecBar();
   if (bar && EC.lvOk) parts[0] = EconLevel.legend(bar);
   box.innerHTML = parts.length ? `<div class="el-bar"><button type="button" class="el-toggle" aria-expanded="${!EC.legendClosed}" id="elToggle"><span class="ms-icon" aria-hidden="true">layers</span>${esc(T('Legend ({n})', { n: parts.length }))}<span class="ms-icon el-chev" aria-hidden="true">${EC.legendClosed ? 'keyboard_arrow_down' : 'keyboard_arrow_up'}</span></button>${ecLegTools()}</div><div class="el-body" ${EC.legendClosed ? 'hidden' : ''}>${ecStepBar(parts.length)}${mbNo}${parts.join('')}${ecSideLegend()}<button type="button" class="linklike el-table" data-ecbench="table">${esc(T('View the map as a table'))}</button></div>` : '';   // every map can be read as a table (WCAG): the workbench's Table view
