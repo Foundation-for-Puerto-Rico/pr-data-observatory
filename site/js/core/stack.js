@@ -146,6 +146,9 @@
     const mov = vis.filter(L => !time().isFixed(E.V[L.key])), com = mov.length > 1 ? mov.map(L => E.V[L.key].ys).reduce((a, ys) => a.filter(y => ys.includes(y))) : [], cy = com.length ? Math.max(...com) : null;
     const btn = years.size > 1 && cy != null && mov.some(L => evals[L.id].y !== cy) ? ` <button type="button" class="linklike" data-ecyear="${cy}">${esc(T('Match periods: {year}', { year: cy }))}</button>` : '';
     if (per.length > 1 && parts.length) parts[parts.length - 1] += `<div class="el-note el-period" role="note">${esc(T('The layers cover different periods ({periods}): compare them with care.', { periods: per.join(', ') }))}${btn}</div>`;
+    // layers that count different things (jobs where the work is done, residents where they live) are not parts of one whole (data standards, rule 12; E.counts)
+    const what = E.counts ? [...new Map(vis.map(L => E.counts(L.key)).filter(Boolean).map(c => [c.id, c.name])).values()] : [];
+    if (what.length > 1 && parts.length) parts[parts.length - 1] += `<div class="el-note el-counted" role="note">${esc(T('The layers count different things ({things}): compare them with care.', { things: what.join(', ') }))}</div>`;
     return parts;
   }
 

@@ -231,7 +231,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 the dictionary entries that hold each subject's figures. `python comparisons.py` writes one dictionary entry for each subject (`compare.<id>`,
 group "Comparing sources"), whose "how to read it" is the third column; each entry the register names links back to it (`dictionary.py`).
 A new source that measures one of these subjects, or a new subject, goes into the register first; this table repeats it
-(`tests/test_comparisons.py`). The Data page's search leaves these entries out: it finds datasets.
+(`tests/test_comparisons.py`). The Data page's search leaves these entries out: it finds datasets. On the map, the legend says when the
+layers on it count different things, such as jobs where the work is done beside employed residents (`docs/engine.md`, "What a layer counts").
 
 | Subject | Sources | What to know |
 |---|---|---|
