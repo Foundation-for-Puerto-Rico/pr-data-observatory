@@ -768,6 +768,17 @@
    ],
    "where": "local",
    "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
+  },
+  "program_areas": {
+   "how": "python program_areas.py --refresh",
+   "runs": [
+    "python program_areas.py --refresh"
+   ],
+   "files": [
+    "qct_tracts.geojson",
+    "nmtc_tracts.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -1718,6 +1729,42 @@
    "unit": "assisted_housing",
    "review": "human",
    "note": "HUD updates the layer quarterly; a person checks that a rebuild changed only what HUD changed and that no housing for older adults or people with disabilities is drawn."
+  },
+  {
+   "id": "hud_qct",
+   "name": "HUD Qualified Census Tracts",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0?f=json"
+    ],
+    "paths": [
+     "editingInfo.dataLastEditDate"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "program_areas",
+   "review": "human",
+   "note": "HUD names the tracts of the next year in the autumn, and has opened a new service for each year: a person checks HUD's eGIS for a newer service and points program_areas.py at it."
+  },
+  {
+   "id": "cdfi_nmtc_lic",
+   "name": "CDFI Fund NMTC low-income communities",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.cdfifund.gov/documents/geographic-reports",
+    "pattern": "NMTC_LIC_Eligibility_Dataset_([A-Za-z0-9_]+)\\.xlsx"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "program_areas",
+   "review": "human",
+   "note": "The file's name carries its date. A person reviews the diff: a newer survey moves tracts in and out of the list."
   },
   {
    "id": "usda_rd_multifamily",

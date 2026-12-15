@@ -42,8 +42,9 @@ if __name__ == "__main__":
 class BotMerge(unittest.TestCase):
     def test_the_bot_merges_directly_never_as_an_admin_and_falls_back_to_auto_merge(self):
         t = (WF.parent / "bot-merge.sh").read_text(encoding="utf-8")
-        self.assertIn('gh pr merge "$branch" --merge "$@"', t, "a direct merge: the App's exemption from the approval applies only to it")
-        self.assertIn('gh pr merge "$branch" --auto --merge "$@"', t, "if the merge keeps failing, auto-merge as before, for a person to finish")
+        self.assertIn('gh api -X PUT "repos/${GITHUB_REPOSITORY}/pulls/${number}/merge"', t,
+                      "a direct merge through the API: the App's exemption from the approval applies only to it, and gh pr merge refuses a blocked pull request on its own side")
+        self.assertIn('gh pr merge "$branch" --auto --merge', t, "if the merge keeps failing, auto-merge as before, for a person to finish")
         self.assertNotIn("--admin", t, "the ruleset that asks for the checks has no bypass: the bot never overrides it")
         self.assertIn("45 * 60", t, "the job does not wait forever")
 
