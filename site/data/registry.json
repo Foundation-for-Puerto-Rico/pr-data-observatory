@@ -1,25 +1,25 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170346709,
+ "total_bytes": 170471943,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.162,
+ "used_fraction": 0.163,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 257,
-  "bytes": 170346709,
-  "records": 11546297,
-  "fields": 3161,
-  "values": 16144222,
-  "items": 1433,
+  "files": 259,
+  "bytes": 170471943,
+  "records": 11576738,
+  "fields": 3185,
+  "values": 16178854,
+  "items": 1438,
   "vertices": 4653182,
-  "counted_files": 212,
-  "documenting_items": 983,
+  "counted_files": 214,
+  "documenting_items": 988,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-15"
  },
@@ -548,12 +548,12 @@
   },
   {
    "date": "2026-12-15",
-   "files": 257,
-   "bytes": 170346709,
-   "records": 11546297,
-   "fields": 3161,
-   "values": 16144222,
-   "items": 1433
+   "files": 259,
+   "bytes": 170471943,
+   "records": 11576738,
+   "fields": 3185,
+   "values": 16178854,
+   "items": 1438
   }
  ],
  "domain_names": {
@@ -1589,8 +1589,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 36604,
-   "gzip_bytes": 10930,
+   "bytes": 36716,
+   "gzip_bytes": 10957,
    "loaded_by": [
     {
      "route": "map",
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 472,
+   "versions": 473,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1649,8 +1649,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 34737,
-   "gzip_bytes": 8617,
+   "bytes": 34884,
+   "gzip_bytes": 8642,
    "loaded_by": [
     {
      "route": "profile",
@@ -1673,7 +1673,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 50,
+   "versions": 51,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1713,8 +1713,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 331909,
-   "gzip_bytes": 56997,
+   "bytes": 333565,
+   "gzip_bytes": 57248,
    "loaded_by": [
     {
      "route": "data",
@@ -1730,7 +1730,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1311,
+   "items": 1316,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1738,7 +1738,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 142,
+   "versions": 143,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2353,8 +2353,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 85589,
-   "gzip_bytes": 22308,
+   "bytes": 85676,
+   "gzip_bytes": 22319,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2371,7 +2371,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-15",
-   "versions": 14,
+   "versions": 15,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2610,8 +2610,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 175832,
-   "gzip_bytes": 35936,
+   "bytes": 176688,
+   "gzip_bytes": 36070,
    "loaded_by": [
     {
      "route": "governance",
@@ -2636,8 +2636,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-14",
-   "versions": 26,
+   "last_updated": "2026-12-15",
+   "versions": 27,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2676,7 +2676,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 21916,
-   "gzip_bytes": 6800,
+   "gzip_bytes": 6795,
    "loaded_by": [
     {
      "route": "governance",
@@ -2702,7 +2702,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-15",
-   "versions": 23,
+   "versions": 24,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2802,8 +2802,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6835165,
-   "gzip_bytes": 1453864,
+   "bytes": 6851772,
+   "gzip_bytes": 1455966,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2814,7 +2814,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-15",
-   "items": 1433,
+   "items": 1438,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2822,7 +2822,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 347,
+   "versions": 348,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3006,8 +3006,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 300006,
-   "gzip_bytes": 59589,
+   "bytes": 312381,
+   "gzip_bytes": 61334,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3017,7 +3017,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 116,
+   "items": 121,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3025,7 +3025,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 37,
+   "versions": 38,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3412,8 +3412,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 900958,
-   "gzip_bytes": 245896,
+   "bytes": 901093,
+   "gzip_bytes": 245956,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3431,7 +3431,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 157,
+   "versions": 158,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3470,8 +3470,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2341576,
-   "gzip_bytes": 522194,
+   "bytes": 2345676,
+   "gzip_bytes": 522682,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3487,7 +3487,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-15",
-   "items": 1433,
+   "items": 1438,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3495,7 +3495,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 262,
+   "versions": 263,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3505,8 +3505,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 504471,
-   "gzip_bytes": 138777,
+   "bytes": 505014,
+   "gzip_bytes": 138882,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3529,7 +3529,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-15",
-   "versions": 127,
+   "versions": 128,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3540,7 +3540,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1521,
-   "gzip_bytes": 586,
+   "gzip_bytes": 587,
    "loaded_by": [
     {
      "route": "governance",
@@ -3563,7 +3563,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 195,
+   "versions": 196,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3573,8 +3573,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1543554,
-   "gzip_bytes": 404465,
+   "bytes": 1548847,
+   "gzip_bytes": 405561,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3597,7 +3597,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 100,
+   "versions": 101,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6334,8 +6334,8 @@
   {
    "file": "landcover_barrio.json",
    "title": "Land cover by barrio, every year since 2017, 901 barrios (Impact Observatory 10 m)",
-   "bytes": 229849,
-   "gzip_bytes": 54763,
+   "bytes": 247232,
+   "gzip_bytes": 59838,
    "loaded_by": [],
    "title_es": "Cobertura del suelo por barrio, cada año desde 2017, 901 barrios (Impact Observatory 10 m)",
    "domains": [
@@ -6346,35 +6346,35 @@
    "tier": "small",
    "geography": "barrio",
    "time": "period",
-   "datasets": 7,
+   "datasets": 11,
    "years": [
     2017,
     2024
    ],
-   "built": "2026-12-14",
+   "built": "2026-12-15",
    "kind": "data",
    "records": 7208,
-   "fields": 7,
-   "values": 50456,
+   "fields": 11,
+   "values": 54060,
    "vertices": null,
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 1,
-   "documented_by": 7,
+   "last_updated": "2026-12-15",
+   "versions": 2,
+   "documented_by": 11,
    "review": {
     "status": "none",
     "flags": []
    },
    "map": {
     "e": "lc_bare_pct",
-    "n": 7
+    "n": 11
    }
   },
   {
    "file": "landcover_series.json",
    "title": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m)",
-   "bytes": 33742,
-   "gzip_bytes": 9158,
+   "bytes": 40764,
+   "gzip_bytes": 10390,
    "loaded_by": [
     {
      "route": "compare",
@@ -6390,28 +6390,28 @@
    "tier": "small",
    "geography": "municipio",
    "time": "period",
-   "datasets": 7,
+   "datasets": 11,
    "years": [
     2017,
     2024
    ],
-   "built": "2026-12-14",
+   "built": "2026-12-15",
    "kind": "data",
    "records": 632,
-   "fields": 7,
-   "values": 4424,
+   "fields": 11,
+   "values": 4740,
    "vertices": null,
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 1,
-   "documented_by": 7,
+   "last_updated": "2026-12-15",
+   "versions": 2,
+   "documented_by": 11,
    "review": {
     "status": "none",
     "flags": []
    },
    "map": {
     "e": "lc_bare_pct",
-    "n": 7
+    "n": 11
    }
   },
   {
@@ -6428,7 +6428,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-14",
+   "built": "2026-12-15",
    "kind": "data",
    "records": 1,
    "fields": 11,
@@ -6467,6 +6467,66 @@
    "vertices": null,
    "first_published": "2026-12-14",
    "last_updated": "2026-12-14",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
+   "file": "landcover_surface_change.json",
+   "title": "Land cover change image: its corners, size, periods and pairs of classes",
+   "bytes": 4429,
+   "gzip_bytes": 1290,
+   "loaded_by": [],
+   "title_es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases",
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "built": "2026-12-15",
+   "kind": "data",
+   "records": 1,
+   "fields": 15,
+   "values": 272,
+   "vertices": null,
+   "first_published": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "landchange"
+   }
+  },
+  {
+   "file": "landcover_surface_change.png",
+   "title": "Land cover change image: the 60 m cells whose class was one in 2017-2019 and another in 2022-2024 (Impact Observatory 10 m)",
+   "bytes": 54489,
+   "gzip_bytes": 53787,
+   "loaded_by": [],
+   "title_es": "Imagen del cambio en la cobertura del suelo: las celdas de 60 m cuya clase era una en 2017-2019 y otra en 2022-2024 (Impact Observatory 10 m)",
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "tier": "medium",
+   "geography": "raster",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 30440,
+   "fields": 1,
+   "values": 30440,
+   "vertices": null,
+   "first_published": "2026-12-15",
+   "last_updated": "2026-12-15",
    "versions": 1,
    "documented_by": 0,
    "review": {

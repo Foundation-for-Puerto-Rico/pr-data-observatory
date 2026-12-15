@@ -71,6 +71,9 @@ map.createPane('landcoverchange'); map.getPane('landcoverchange').style.zIndex =
 let lccMeta = null, lccPix = null, lccP = null, lccLayer = null, lccUrl = null, lccDrawn = null, lccStep = 0;
 const lccHidden = new Set();
 const lccSpan = (ys) => ys[0] + '–' + ys[ys.length - 1];
+/** True over a dark base map or a satellite picture, where two classes are drawn lighter (meta.classes[].color_dark). */
+const lccDark = () => (typeof bmH !== 'undefined' && bmH ? ['dark', 'fiord', 'imagery'].includes(bmH.name) : document.documentElement.dataset.theme === 'dark');
+let lccWasDark = false;
 /** Cells on a side of a drawn square at a zoom: 1 where a cell covers about a screen pixel or more. */
 const lccBlock = (zoom) => (zoom >= 11 ? 1 : zoom >= 10 ? 3 : 5);
 /** Per square of `k` cells, the pair (index of meta.pairs + 1, 0 = none) most of its changed cells have, among the pairs `show` lets through. */
@@ -97,7 +100,7 @@ function landcoverChangePaint() {
   const k = lccStep = lccBlock(map.getZoom()), P = lccMeta.pairs, byKey = new Map(lccMeta.classes.map(c => [c.key, c])), [w, s, e] = lccMeta.bounds;
   const d = lccDrawn = lccBlocks(lccPix, k, P.length, v => !lccHidden.has(P[v - 1].to));
   const cv = document.createElement('canvas'); cv.width = d.W; cv.height = d.H;
-  const cx = cv.getContext('2d'), im = cx.createImageData(d.W, d.H), rgb = P.map(p => lcHex(byKey.get(p.to).color));
+  const cx = cv.getContext('2d'), im = cx.createImageData(d.W, d.H), dark = lccWasDark = lccDark(), col = (c) => (dark ? c.color_dark : c.color), rgb = P.map(p => lcHex(col(byKey.get(p.to))));
   for (let i = 0, p = 0; i < d.idx.length; i++, p += 4) { const v = d.idx[i]; if (v) { const c = rgb[v - 1]; im.data[p] = c[0]; im.data[p + 1] = c[1]; im.data[p + 2] = c[2]; im.data[p + 3] = 255; } }
   cx.putImageData(im, 0, 0);
   cv.toBlob(b => {
@@ -111,11 +114,11 @@ function landcoverChangePaint() {
     if (old) URL.revokeObjectURL(old);
     if ($('#lyLandcoverChange').checked) lccLayer.addTo(map);
   });
-  const row = (c) => `<label class="row lu-cls"><input type="checkbox" data-lcc="${esc(c.key)}"${lccHidden.has(c.key) ? '' : ' checked'}><span class="sw" style="background:${c.color}"></span>${esc(T(c.en))} <small>${esc(T('{n} ha', { n: fmt(c.became_ha, 0) }))}</small></label>`;
+  const row = (c) => `<label class="row lu-cls"><input type="checkbox" data-lcc="${esc(c.key)}"${lccHidden.has(c.key) ? '' : ' checked'}><span class="sw" style="background:${col(c)}"></span>${esc(T(c.en))} <small>${esc(T('{n} ha', { n: fmt(c.became_ha, 0) }))}</small></label>`;
   const el = $('#landcoverChangeLegend');
   el.innerHTML = `<div class="legend-title">${esc(T('Land that became, {a} to {b}', { a: lccSpan(lccMeta.first), b: lccSpan(lccMeta.last) }))} <small>${esc(T('untick to hide'))}</small></div>`
     + lccMeta.classes.map(row).join('')
-    + `<div class="note">${k > 1 ? esc(T('Squares of {m} m are drawn larger than the land that changed; zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('Only cells that held one class in all three years of each period: {p}% of the land. Another {u}% of the cells had no steady class and are not judged. The maps are about 75% accurate on average, and part of the new trees may be regrowth after Hurricane María (2017).', { p: fmt(lccMeta.changed_pct, 1), u: fmt(lccMeta.unsettled_pct, 0) }))}</div>`;
+    + `<div class="note">${k > 1 ? esc(T('Squares of {m} m are drawn larger than the land that changed; zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('A cell counts only if it held one class in all three years of each period; {p}% of the land changed this way. Another {u}% of the cells had no steady class and are not judged. The maps are about 75% accurate on average, and part of the new trees may be regrowth after Hurricane María (2017).', { p: fmt(lccMeta.changed_pct, 1), u: fmt(lccMeta.unsettled_pct, 0) }))}</div>`;
   el.querySelectorAll('[data-lcc]').forEach(b => { b.onchange = () => { if (b.checked) lccHidden.delete(b.dataset.lcc); else lccHidden.add(b.dataset.lcc); landcoverChangePaint(); }; });
 }
 /** The old and new class under a point, for the map's pop-up: of the cell, or of most changed cells of the square drawn there. */
@@ -128,5 +131,8 @@ function landcoverChangeAt(ll) {
   const p = lccMeta.pairs[v - 1], name = (key) => T(lccMeta.classes.find(x => x.key === key).en);
   return [`<div class="pop-sec"><b>${esc(T('Land cover change'))}</b>: ${esc(T('{a} in {p}, {b} in {q}', { a: name(p.from), p: lccSpan(lccMeta.first), b: name(p.to), q: lccSpan(lccMeta.last) }))}<br><small>${esc(k > 1 ? T('Most common change in the {m} m square under the point.', { m: fmt(k * 60, 0) }) : T('Most common class of the 60 m cell under the point, the same in all three years of each period.'))}</small></div>`];
 }
+/** Called when the base map has changed: new colors when it went from light to dark or back. */
+function landcoverChangeBase() { if (lccLayer && map.hasLayer(lccLayer) && lccDark() !== lccWasDark) landcoverChangePaint(); }
+window.landcoverChangeBase = landcoverChangeBase;
 window.landcoverChangeOn = landcoverChangeOn; window.landcoverChangeOff = landcoverChangeOff; window.landcoverChangeAt = landcoverChangeAt;
 if (typeof module === 'object' && module.exports) module.exports = { lcIndex, lccBlock, lccBlocks };

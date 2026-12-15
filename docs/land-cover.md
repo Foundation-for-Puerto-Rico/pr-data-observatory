@@ -30,7 +30,7 @@ Impact Observatory, Microsoft and Esri, *10m Annual Land Use Land Cover (9-class
 
 **Checks that stop the build:** each year, Puerto Rico's trees between 40% and 80% of the land and built area between 6% and 25%; San Juan and Cataño more than 35% built; Maricao and Las Marías more than 70% trees; clouds under 2% of the points; the points cover 97% to 112% of the barrios' area; Puerto Rico's built share moves less than 3 points from one year to the next.
 
-**Colors.** Seven classes told apart by color alone, so every pair was measured with `docs/analysis/palettes-2026-10/colour_vision.py` (CIEDE2000 under normal vision and the three kinds of dichromacy). The closest pair is trees and built area under tritanopia, 7.3 apart (5 is clear). Crops are orange, not yellow: yellow crops sat 3.6 from rangeland under protanopia.
+**Colors.** Seven classes told apart by color alone, so every pair was measured with `docs/analysis/palettes-2026-10/colour_vision.py` (CIEDE2000 under normal vision and the three kinds of dichromacy). The closest pair is trees and built area under tritanopia, 7.3 apart (5 is clear). Crops are orange, not yellow: yellow crops sat 3.6 from rangeland under protanopia. The change layer draws small marks, so over a dark base map or a satellite picture its trees and built area take lighter colors (`ON_DARK`; closest pair 8.0).
 
 ```
 python landcover.py               # read the maps (first time: the tiles of 16 files) and write the four files

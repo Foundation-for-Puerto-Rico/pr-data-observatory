@@ -55,9 +55,11 @@ class Colors(unittest.TestCase):
         import colour_vision as cv
         import landcover
         rows = landcover.LAND + [landcover.WATER_ROW]
-        for kind in ("normal", "protan", "deutan", "tritan"):
-            for a, b in itertools.combinations(rows, 2):
-                self.assertGreater(cv.distance(a[4], b[4], kind), 5.0, (kind, a[0], b[0]))
+        light = {r[0]: r[4] for r in rows}
+        for colors in (light, {**light, **landcover.ON_DARK}):            # on a light base map, and the change layer's on a dark one
+            for kind in ("normal", "protan", "deutan", "tritan"):
+                for a, b in itertools.combinations(colors, 2):
+                    self.assertGreater(cv.distance(colors[a], colors[b], kind), 5.0, (kind, a, b))
 
 
 class Published(unittest.TestCase):

@@ -70,6 +70,8 @@ LAND = [("trees", 2, "Trees", "Árboles", "#47560F"),
         ("built", 7, "Built area", "Área construida", "#5C5F5F"),
         ("bare", 8, "Bare ground", "Suelo desnudo", "#C9A05A"),
         ("flooded", 4, "Flooded vegetation", "Vegetación inundada", "#3E9C8F")]
+# the change layer draws small marks, not a full cover: on a dark base map or a satellite picture these two classes need a lighter color to be seen
+ON_DARK = {"trees": "#6E8B3D", "built": "#E6E6E6"}
 WATER_ROW = ("water", 1, "Water", "Agua", "#5FAFDA")
 SURFACE_MIN_LON = heat.SURFACE_MIN_LON if hasattr(heat, "SURFACE_MIN_LON") else -67.35
 SAN_JUAN, CATANO, MARICAO, LAS_MARIAS = "72127", "72033", "72093", "72083"
@@ -351,7 +353,7 @@ def change_png(chg, X, Y, ref):
     ha = lambda m: round(int(m.sum()) * change.CELL_HA)
     meta = {"what": f"Cells of 60 m whose land cover class was one in {_P0} and another in {_P1} (Impact Observatory, Microsoft and Esri)", "image": OUT_CHANGE_PNG.name,
             "first": list(change.FIRST), "last": list(change.LAST), "version": VERSION, **geo,
-            "classes": [{"key": k, "code": code, "en": en, "es": es, "color": cl, "became_ha": ha(ch & (b == i)), "was_ha": ha(ch & (a == i))}
+            "classes": [{"key": k, "code": code, "en": en, "es": es, "color": cl, "color_dark": ON_DARK.get(k, cl), "became_ha": ha(ch & (b == i)), "was_ha": ha(ch & (a == i))}
                         for i, (k, code, en, es, cl) in enumerate(rows_)],
             "pairs": [{"index": i + 1, "from": f[0], "to": t[0], "color": c, "pixels": int(px[i])} for i, ((f, t, _), c) in enumerate(zip(pairs, colors))],
             "changed_ha": chg["notes"]["changed_ha"], "changed_pct": chg["pr"]["lcc_changed_pct"], "unsettled_pct": chg["notes"]["unsettled_pct"],
