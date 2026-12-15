@@ -129,6 +129,14 @@
    "name": "Sectores censales cualificados (capa del mapa)",
    "how_to_read": "224 sectores en 65 municipios son sectores censales cualificados para 2027. Según la definición de HUD, un sector cualifica cuando al menos la mitad de sus hogares tiene un ingreso menor del 60% del ingreso mediano del área, o cuando su tasa de pobreza es de al menos 25%. Encienda los proyectos de vivienda con crédito contributivo para ver cuáles están en uno."
   },
+  "compare.subsidized_housing": {
+   "name": "Vivienda subsidiada: en qué difieren las fuentes",
+   "how_to_read": "Dos listas separadas de HUD. La tabla propia de proyectos de crédito contributivo del estudio de 2023 no se ha comparado con la base de datos de HUD."
+  },
+  "compare.public_money": {
+   "name": "Dinero público: en qué difieren las fuentes",
+   "how_to_read": "Los mismos dólares en etapas distintas. Nunca se suman entre sí (`docs/spending.md`)."
+  },
   "layers.money_munis": {
    "name": "Dinero público por residente, por municipio (capa del mapa)",
    "how_to_read": "Los municipios más oscuros tienen más dólares por residente en la medida escogida. El plan de mejoras capitales es dinero planificado para los años fiscales 2026 a 2029, no dinero gastado. Las otras tres son dinero obligado o adjudicado en años pasados. Haga clic en un municipio para ver las cuatro, en dólares y en dólares por residente."
