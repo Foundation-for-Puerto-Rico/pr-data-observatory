@@ -7250,7 +7250,7 @@
     "census_tiger"
    ],
    "tier": "small",
-   "note": "7 datasets for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2017: six land classes as a share of the land and water as a share of the area, from the 36 pixels of 10 m of every 60 m cell of Impact Observatory's yearly maps (version 2); municipios and Puerto Rico pool their barrios. Built by landcover.py; docs/land-cover.md."
+   "note": "7 datasets for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2017: six land classes as a share of the land and water as a share of the area, from the 36 pixels of 10 m of every 60 m cell of Impact Observatory's yearly maps (version 2); municipios and Puerto Rico pool their barrios. Four more datasets, under 2024, give the share of the land that changed class from 2017-2019 to 2022-2024, became built area, became trees, and stopped being trees (landcover_change.py). Built by landcover.py; docs/land-cover.md."
   },
   {
    "id": "landcover_barrio",
@@ -7283,7 +7283,7 @@
     "census_tiger"
    ],
    "tier": "small",
-   "note": "The same 7 datasets as landcover_series.json for the 901 barrios, under the same keys, in the order of geo.ids (the crosswalk's). A 60 m cell belongs to the barrio whose outline holds its center. Built by landcover.py."
+   "note": "The same 11 datasets as landcover_series.json for the 901 barrios, under the same keys, in the order of geo.ids (the crosswalk's). A 60 m cell belongs to the barrio whose outline holds its center. Built by landcover.py."
   },
   {
    "id": "landcover_surface_png",
@@ -7338,6 +7338,60 @@
    ],
    "tier": "small",
    "note": "The corners (west, south, east, north), size, pixel size, year and classes (key, map code, English and Spanish names, color, pixels drawn) of landcover_surface.png. Built by landcover.py."
+  },
+  {
+   "id": "landcover_surface_change_png",
+   "file": "landcover_surface_change.png",
+   "title": {
+    "en": "Land cover change image: the 60 m cells whose class was one in 2017-2019 and another in 2022-2024 (Impact Observatory 10 m)",
+    "es": "Imagen del cambio en la cobertura del suelo: las celdas de 60 m cuya clase era una en 2017-2019 y otra en 2022-2024 (Impact Observatory 10 m)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "tier": "medium",
+   "note": "One color per pair of old and new class, transparent where nothing changed; same corners and size as landcover_surface.png. Built by landcover.py with landcover_change.py; docs/land-cover.md."
+  },
+  {
+   "id": "landcover_surface_change",
+   "file": "landcover_surface_change.json",
+   "title": {
+    "en": "Land cover change image: its corners, size, periods and pairs of classes",
+    "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "tier": "small",
+   "note": "The corners (west, south, east, north), size and periods of landcover_surface_change.png, the classes with the hectares each gained (became_ha) and lost (was_ha), and the pairs of old and new class with their color. Built by landcover.py."
   },
   {
    "id": "inflation",

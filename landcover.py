@@ -2,7 +2,8 @@
 shrubs), crops, built area, bare ground and flooded vegetation, and how much of the area is water; and the latest year as an image on the 2D map. Step B of the
 GeoAI sources plan (docs/geoai-sources-proposal-2026-11.md, HANDOFF decision 91; method in docs/land-cover.md).
 
-    python landcover.py             # build site/data/landcover_series.json, landcover_barrio.json, landcover_surface.json and landcover_surface.png
+    python landcover.py             # build site/data/landcover_series.json, landcover_barrio.json, landcover_surface.json and .png,
+                                    # landcover_surface_change.json and .png
     python landcover.py --year 2019 # count one year into the cache only (run several at once to read the maps faster)
     python landcover.py --check     # rebuild from the cache and exit 1 when a published file is not what it gives (no network, nothing written)
 
@@ -20,6 +21,7 @@ How it is made (docs/land-cover.md):
     includes a strip of sea.
   - The image: each cell's most common class in the latest year, one cell per pixel, in Web Mercator like the heat image (surface_image.py); Mona, Monito
     and Desecheo are left out of the image (not of the figures), as in the heat and slope images.
+  - The change (landcover_change.py): the cells that hold one class through 2017-2019 and another through 2022-2024, by barrio and as a second image.
   - Checks that stop the build: each year, Puerto Rico's trees between 40% and 80% of the land and built area between 6% and 30%; San Juan and Cataño more
     than 35% built; Maricao and Las Marias more than 70% trees; clouds under 2% of the points; the points counted cover 97% to 112% of the barrios' Census
     land and water area; Puerto Rico's built share changes by less than 3 points from one year to the next.
@@ -36,6 +38,7 @@ import heat
 import housing_series as hs
 import raster
 import surface_image
+import landcover_change as change
 import header
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +48,8 @@ OUT_SERIES = OUT / "landcover_series.json"
 OUT_BARRIO = OUT / "landcover_barrio.json"
 OUT_SURFACE = OUT / "landcover_surface.json"
 OUT_SURFACE_PNG = OUT / "landcover_surface.png"
+OUT_CHANGE = OUT / "landcover_surface_change.json"
+OUT_CHANGE_PNG = OUT / "landcover_surface_change.png"
 log = hs.log
 
 STAC = "https://api.impactobservatory.com/stac-aws/collections/io-10m-annual-lulc/items"
@@ -171,9 +176,11 @@ def compute(offline=False):
     mid = np.array([B.mids.index(B.ids[i][:5]) for i in range(nb)])
     area_km2 = sum(B.unit[b]["km2"] for b in B.ids)          # the crosswalk's km2: Census land area of the barrios
     rows_b, rows_m, rows_pr, notes_y = {}, {}, {}, {}
-    latest = None
+    latest, by_year = None, {}
+    order = [col[code] for _, code, *_ in LAND + [WATER_ROW]]
     for y in YEARS:
         cnt = year_counts(y, X, Y, lon, urls, offline)
+        by_year[y] = change.yearly_class(cnt, order)
         acc = np.zeros((nb, len(CODES)), dtype=np.float64)
         np.add.at(acc, lab, cnt.astype(np.float64))
         macc = np.zeros((len(B.mids), len(CODES)))
@@ -223,6 +230,7 @@ def compute(offline=False):
         p = rows_pr[y]
         log(f"  {y}: " + ", ".join(f"{k} {p[k]}%" for k, *_ in LAND) + f"; water {p['water']}% of the area; cover {notes_y[str(y)]['cover_of_area']:.2%}, "
             f"clouds {notes_y[str(y)]['clouds_share']:.3%}; San Juan built {rows_m[y][mi[SAN_JUAN]]['built']}%, Maricao trees {rows_m[y][mi[MARICAO]]['trees']}%")
+    chg = change_figures(by_year, lab, nb, mid, len(B.mids), bad)
     if bad:
         raise SystemExit("landcover: the figures fail their checks:\n  " + "\n  ".join(bad))
 
@@ -247,18 +255,22 @@ def compute(offline=False):
                 "years": {str(y): [None if r is None else r[field] for r in rows_m[y]] + [rows_pr[y][field]] for y in YEARS}}
     vs = [var(f"lc_{k}_pct", f"{en} (% of the land)", DEFS[k], k, "land (water, clouds and no data left out)") for k, _, en, *_ in LAND]
     vs.append(var("lc_water_pct", "Water (% of the area)", DEFS["water"], "water", "area (clouds and no data left out)"))
+    vs += [{"key": k, "group": G, "label": label, "unit": "%", "d": 2, "type": "rate", "sources": ["io_lulc", "census_tiger"], "ref": REF,
+            "definition": f"{what} {CHANGE_WHAT}", "family": "landcover", "counted": False, "barrioFile": OUT_BARRIO.name,
+            "years": {str(change.LAST[-1]): chg["muni"][k] + [chg["pr"][k]]}} for k, label, what in CHANGE_VARS]
     fields = [k for k, *_ in LAND] + ["water"]
     none = sorted({B.ids[i] for y in YEARS for i in range(nb) if rows_b[y][i] is None})
     barrio = {"level": "barrio", "years": YEARS, "geo": {"ids": B.ids},
               "vars": [{"key": f"lc_{k}_pct", **({"noValueWhy": [{"why": "No land in the land cover map", "ids": none}]} if none else {}),
-                        "years": {str(y): [None if r is None else r[k] for r in rows_b[y]] for y in YEARS}} for k in fields],
+                        "years": {str(y): [None if r is None else r[k] for r in rows_b[y]] for y in YEARS}} for k in fields]
+              + [{"key": k, "years": {str(change.LAST[-1]): chg["barrio"][k]}} for k, *_ in CHANGE_VARS],
               "notes": {"areas": nb, "source": "landcover.py; the municipio values and the method are in landcover_series.json"}}
     notes = {"version": VERSION, "years": YEARS, "files": {f"{z}_{y}": FILE.format(zone=z, year=y) for z in ZONES for y in YEARS},
              "grid": heat.grid_id(len(lab), shape, gtr), "points_per_cell": len(SUB) ** 2, "by_year": notes_y,
              "classes": {k: {"code": code, "en": en, "es": es, "color": c} for k, code, en, es, c in LAND + [WATER_ROW]},
              "checks": {"pr": {str(y): rows_pr[y] for y in YEARS}, "san_juan_built": {str(y): rows_m[y][mi[SAN_JUAN]]["built"] for y in YEARS},
                         "maricao_trees": {str(y): rows_m[y][mi[MARICAO]]["trees"] for y in YEARS}},
-             "no_value": {"barrios": none}}
+             "no_value": {"barrios": none}, "change": chg["notes"]}
     SOURCES = {"io_lulc": {"name": "Impact Observatory, Microsoft and Esri — 10m Annual Land Use Land Cover (9-class), version 2",
                            "url": "https://registry.opendata.aws/io-lulc/", "license": "CC BY 4.0",
                            "note": "Credit: Impact Observatory, Microsoft and Esri. Read from the Registry of Open Data on AWS (no account)."},
@@ -268,22 +280,93 @@ def compute(offline=False):
     series = {"as_of": str(YEARS[-1]), "years": YEARS, "geo": {"ids": B.mids + ["72"], "names": B.names + ["Puerto Rico"]}, "vars": vs, "sources": SOURCES,
               "notes": notes}
     surface = surface_png(latest, X, Y, REF)
-    return series, barrio, surface
+    return series, barrio, surface, change_png(chg, X, Y, REF)
 
 
-def surface_png(cnt, X, Y, ref):
-    """Each cell's most common class (water included; clouds and no data left out) as an indexed Web Mercator PNG, one cell per pixel, with its corners and
-    classes."""
+_P0, _P1 = (f"{p[0]}-{p[-1]}" for p in (change.FIRST, change.LAST))
+CHANGE_VARS = [("lcc_changed_pct", f"Land that changed cover class, {_P0} to {_P1} (% of the land)", "Land whose cover class changed."),
+               ("lcc_to_built_pct", f"Land that became built area, {_P0} to {_P1} (% of the land)", "Land that was another class and became built area: buildings, roads and "
+                "other paved or human-made surfaces."),
+               ("lcc_to_trees_pct", f"Land that became trees, {_P0} to {_P1} (% of the land)", "Land that was another class and became trees."),
+               ("lcc_from_trees_pct", f"Land that stopped being trees, {_P0} to {_P1} (% of the land)", "Land that was trees and became another class.")]
+CHANGE_WHAT = (f"The share of the area's 60 m cells, cells that are water in both periods left out. A cell counts as changed when its most common class is the same in "
+               f"every year of {_P0}, the same in every year of {_P1}, and the two differ; a cell that does not hold one class through a period is never counted. "
+               "The maps are a model's reading of satellite images, right for about three pixels in four on average, so an error that lasts for years can still count "
+               "as a change. The first period includes Hurricane Maria (September 2017) and the two years after it.")
+
+
+def change_figures(by_year, lab, nb, mid, nm, bad):
+    """The shares of land that changed, by barrio, municipio (pooled) and Puerto Rico, with the checks and the table of old class by new class."""
+    import numpy as np
+    a, b, ch = change.compare(by_year)
+    keys = [k for k, *_ in LAND] + ["water"]
+    W, T, C = keys.index("water"), keys.index("trees"), keys.index("built")
+    land = ~((a == W) & (b == W))
+    masks = {"lcc_changed_pct": ch, "lcc_to_built_pct": ch & (b == C), "lcc_to_trees_pct": ch & (b == T), "lcc_from_trees_pct": ch & (a == T)}
+    base = np.bincount(lab[land], minlength=nb).astype(float)
+    mbase = np.bincount(mid, weights=base, minlength=nm)
+    share = lambda n, d: None if d <= 0 else round(float(n / d * 100), 2)
+    out = {"barrio": {}, "muni": {}, "pr": {}}
+    for k, m in masks.items():
+        n = np.bincount(lab[m], minlength=nb).astype(float)
+        out["barrio"][k] = [share(x, d) for x, d in zip(n, base)]
+        out["muni"][k] = [share(x, d) for x, d in zip(np.bincount(mid, weights=n, minlength=nm), mbase)]
+        out["pr"][k] = share(n.sum(), base.sum())
+    table = np.zeros((len(keys), len(keys)), dtype=np.int64)
+    np.add.at(table, (a[ch], b[ch]), 1)
+    placebo = int(change.compare(by_year, *change.PLACEBO)[2].sum())
+    straight = float((by_year[change.FIRST[0]] != by_year[change.LAST[-1]]).mean() * 100)
+    unsettled = float(((a < 0) | (b < 0)).mean() * 100)
+    out["notes"] = {"first": list(change.FIRST), "last": list(change.LAST), "cell_ha": change.CELL_HA, "cells": int(len(lab)), "land_cells": int(land.sum()),
+                    "changed_cells": int(ch.sum()), "changed_ha": round(ch.sum() * change.CELL_HA), "unsettled_pct": round(unsettled, 1),
+                    "first_year_vs_last_year_pct": round(straight, 1), "alternating_years_ha": round(placebo * change.CELL_HA),
+                    "from_to_ha": {keys[i]: {keys[j]: round(table[i, j] * change.CELL_HA) for j in range(len(keys)) if table[i, j]} for i in range(len(keys)) if table[i].any()}}
+    n = out["notes"]
+    log(f"  change {_P0} to {_P1}: {n['changed_ha']:,} ha, {out['pr']['lcc_changed_pct']}% of the land; unsettled {n['unsettled_pct']}% of the cells; alternating years "
+        f"{n['alternating_years_ha']:,} ha; {change.FIRST[0]} against {change.LAST[-1]} {n['first_year_vs_last_year_pct']}%")
+    if not change.CHANGED[0] <= out["pr"]["lcc_changed_pct"] <= change.CHANGED[1]:
+        bad.append(f"{out['pr']['lcc_changed_pct']}% of Puerto Rico's land changed class (expected {change.CHANGED[0]} to {change.CHANGED[1]})")
+    if placebo > change.PLACEBO_MAX * ch.sum():
+        bad.append(f"alternating years find {placebo:,} changed cells against {int(ch.sum()):,} (expected under {change.PLACEBO_MAX:.0%})")
+    if unsettled > change.UNSETTLED_MAX:
+        bad.append(f"{unsettled:.1f}% of the cells hold no class through a period (expected under {change.UNSETTLED_MAX}%)")
+    out["cells"] = (a, b, ch)
+    return out
+
+
+def change_png(chg, X, Y, ref):
+    """The changed cells as an image like surface_png's: one color per pair of old and new class (change.pair_color), transparent where nothing changed."""
     import numpy as np
     rows_ = LAND + [WATER_ROW]
-    pick = np.array([CODES.index(code) for _, code, *_ in rows_])
-    sub = cnt[:, pick].astype(np.int16)
-    best = sub.argmax(axis=1)                                   # ties: the first class in LAND order, then water
-    val = np.where(sub.max(axis=1) > 0, best + 1, 0).astype(np.float32)
-    val[val == 0] = np.nan
+    a, b, ch = chg["cells"]
+    pair = np.where(ch, a.astype(np.int16) * len(rows_) + b, -1)
+    used = sorted(int(p) for p in np.unique(pair[ch]))
+    val = np.zeros(len(X), dtype=np.uint8)
+    for i, p in enumerate(used):
+        val[pair == p] = i + 1
+    pairs = [(rows_[p // len(rows_)], rows_[p % len(rows_)], p // len(rows_)) for p in used]
+    colors = [change.pair_color(t[4], k) for _, t, k in pairs]
+    png, idx, geo = class_png(val, X, Y, colors)
+    px = np.bincount(idx.ravel(), minlength=len(pairs) + 1)[1:]
+    ha = lambda m: round(int(m.sum()) * change.CELL_HA)
+    meta = {"what": f"Cells of 60 m whose land cover class was one in {_P0} and another in {_P1} (Impact Observatory, Microsoft and Esri)", "image": OUT_CHANGE_PNG.name,
+            "first": list(change.FIRST), "last": list(change.LAST), "version": VERSION, **geo,
+            "classes": [{"key": k, "code": code, "en": en, "es": es, "color": cl, "became_ha": ha(ch & (b == i)), "was_ha": ha(ch & (a == i))}
+                        for i, (k, code, en, es, cl) in enumerate(rows_)],
+            "pairs": [{"index": i + 1, "from": f[0], "to": t[0], "color": c, "pixels": int(px[i])} for i, ((f, t, _), c) in enumerate(zip(pairs, colors))],
+            "changed_ha": chg["notes"]["changed_ha"], "changed_pct": chg["pr"]["lcc_changed_pct"], "unsettled_pct": chg["notes"]["unsettled_pct"],
+            "left_out_west_of": SURFACE_MIN_LON, "source": ref}
+    log(f"  change image: {geo['size'][0]} x {geo['size'][1]} px, {len(pairs)} pairs of classes, {len(png) / 1024:.0f} KB")
+    return {"png": png, "meta": meta}
+
+
+def class_png(val, X, Y, colors):
+    """The cells' values (0: none, 1..N: a color of `colors`) as an indexed Web Mercator PNG, one cell per pixel: (png, the pixels' values, its corners and size). Every
+    image drawn from the same cells has the same corners and size, whatever cells have a value."""
+    import numpy as np
     lon, lat = raster.transform_points(X, Y, heat.EPSG, 4326)
     lon, lat = np.asarray(lon), np.asarray(lat)
-    keep = np.isfinite(val) & (lon >= SURFACE_MIN_LON)
+    keep = (lon >= SURFACE_MIN_LON)
     pad = 0.01
     w, e = float(lon[keep].min()) - pad, float(lon[keep].max()) + pad
     s, n = float(lat[keep].min()) - pad, float(lat[keep].max()) + pad
@@ -295,31 +378,42 @@ def surface_png(cnt, X, Y, ref):
         px = (mx1 - mx0) / surface_image.MAX_PX; W, H = surface_image.MAX_PX, int(math.ceil((my1 - my0) / px))
     c = np.rint((X - X.min()) / res).astype(np.int64); r = np.rint((Y.max() - Y) / res).astype(np.int64)
     full = np.zeros((int(r.max()) + 1, int(c.max()) + 1), dtype=np.uint8)
-    full[r[keep], c[keep]] = val[keep].astype(np.uint8)
+    full[r[keep], c[keep]] = val[keep]
     cols, rws = np.meshgrid(np.arange(W), np.arange(H))
     gx, gy = raster.transform_points(mx0 + (cols.ravel() + 0.5) * px, my1 - (rws.ravel() + 0.5) * px, 3857, heat.EPSG)
     ci = np.floor((np.asarray(gx) - (X.min() - res / 2)) / res).astype(np.int64); ri = np.floor(((Y.max() + res / 2) - np.asarray(gy)) / res).astype(np.int64)
     ok = (ci >= 0) & (ci < full.shape[1]) & (ri >= 0) & (ri < full.shape[0])
     idx = np.zeros(ci.shape, dtype=np.uint8); idx[ok] = full[ri[ok], ci[ok]]
     idx = idx.reshape(H, W)
-    palette = [surface_image._rgb(cl) for *_, cl in rows_]
-    png = surface_image.png_indexed(idx, palette)
+    png = surface_image.png_indexed(idx, [surface_image._rgb(cl) for cl in colors])
     (cw, ce), (cs, cn) = raster.transform_points([mx0, mx0 + W * px], [my1 - H * px, my1], 3857, 4326)
+    return png, idx, {"bounds": [round(cw, 6), round(cs, 6), round(ce, 6), round(cn, 6)], "size": [W, H], "pixel_m": round(px * math.cos(math.radians((s + n) / 2)), 1)}
+
+
+def surface_png(cnt, X, Y, ref):
+    """Each cell's most common class (water included; clouds and no data left out) as an indexed Web Mercator PNG, one cell per pixel, with its corners and
+    classes."""
+    import numpy as np
+    rows_ = LAND + [WATER_ROW]
+    pick = np.array([CODES.index(code) for _, code, *_ in rows_])
+    sub = cnt[:, pick].astype(np.int16)
+    best = sub.argmax(axis=1)                                   # ties: the first class in LAND order, then water
+    val = np.where(sub.max(axis=1) > 0, best + 1, 0).astype(np.uint8)
+    png, idx, geo = class_png(val, X, Y, [cl for *_, cl in rows_])
     shares = np.bincount(idx.ravel(), minlength=len(rows_) + 1)[1:]
     meta = {"what": f"Land cover in {YEARS[-1]}: the most common class of the 10 m pixels of each 60 m cell (Impact Observatory, Microsoft and Esri)",
             "image": OUT_SURFACE_PNG.name, "year": YEARS[-1], "version": VERSION,
-            "bounds": [round(cw, 6), round(cs, 6), round(ce, 6), round(cn, 6)], "size": [W, H],
-            "pixel_m": round(px * math.cos(math.radians((s + n) / 2)), 1),
+            **geo,
             "classes": [{"index": i + 1, "key": k, "code": code, "en": en, "es": es, "color": cl, "pixels": int(shares[i])} for i, (k, code, en, es, cl) in enumerate(rows_)],
             "cells_drawn": int((idx > 0).sum()), "left_out_west_of": SURFACE_MIN_LON, "source": ref}
-    log(f"  surface: {W} x {H} px of {meta['pixel_m']} m, {len(png) / 1024:.0f} KB")
+    log(f"  surface: {geo['size'][0]} x {geo['size'][1]} px of {meta['pixel_m']} m, {len(png) / 1024:.0f} KB")
     return {"png": png, "meta": meta}
 
 
 def build(check=False):
-    series, barrio, surface = compute(offline=check)
+    series, barrio, surface, chg = compute(offline=check)
     status = 0
-    for path, d in ((OUT_SERIES, series), (OUT_BARRIO, barrio), (OUT_SURFACE, surface["meta"])):
+    for path, d in ((OUT_SERIES, series), (OUT_BARRIO, barrio), (OUT_SURFACE, surface["meta"]), (OUT_CHANGE, chg["meta"])):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
             if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
@@ -330,13 +424,14 @@ def build(check=False):
             continue
         path.write_text(json.dumps({"built": date.today().isoformat(), **d}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         log(f"wrote {path.name}: {path.stat().st_size / 1024:.1f} KB")
-    if check:
-        same = OUT_SURFACE_PNG.exists() and OUT_SURFACE_PNG.read_bytes() == surface["png"]
-        print(f"{OUT_SURFACE_PNG.name} {'matches the cache' if same else 'is not what the cache gives: run python landcover.py'}")
-        status = status or (0 if same else 1)
-    else:
-        OUT_SURFACE_PNG.write_bytes(surface["png"])
-        log(f"wrote {OUT_SURFACE_PNG.name}: {len(surface['png']) / 1024:.0f} KB")
+    for path, png in ((OUT_SURFACE_PNG, surface["png"]), (OUT_CHANGE_PNG, chg["png"])):
+        if check:
+            same = path.exists() and path.read_bytes() == png
+            print(f"{path.name} {'matches the cache' if same else 'is not what the cache gives: run python landcover.py'}")
+            status = status or (0 if same else 1)
+        else:
+            path.write_bytes(png)
+            log(f"wrote {path.name}: {len(png) / 1024:.0f} KB")
     return status
 
 
