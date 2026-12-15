@@ -344,3 +344,19 @@ test('any two datasets of the map are both drawn when the map opens, and the lab
   assert.ok(keys.length > 500 && n === keys.length * (keys.length - 1) / 2, `${n} pairs of ${keys.length} datasets`);
   assert.ok(each > 50000, `${each} pairs share no year and open at "Latest of each"`);
 });
+
+test('the Data page subtitle is one sentence, and each of its three terms has a glossary entry in both languages', () => {
+  const html = read('site/data.html'), css = read('site/css/twin.css');
+  const sub = /<div class="brand"><b>Data<\/b><span data-t="html">(.*?)<\/span><\/div>/.exec(html);
+  assert.ok(sub, 'the subtitle is translated as one unit (data-t="html"), so its marked words keep their place in the Spanish sentence');
+  const ids = [...sub[1].matchAll(/<span data-gloss="([\w-]+)">/g)].map(m => m[1]);
+  assert.deepStrictEqual(ids, ['dataset', 'layer', 'place']);
+  const gl = JSON.parse(read('dictionary_src/glossary.json'));
+  for (const id of ids) { const g = gl.find(x => x.id === id); assert.ok(g && g.plain && g.plain_es && g.source && g.source.url, `${id} has a sourced definition in English and Spanish`); }
+  const es = JSON.parse(read('i18n_src/es/workspace_pages.json'))[sub[1]];
+  assert.ok(es, 'the subtitle has its Spanish');
+  assert.deepStrictEqual([...es.matchAll(/<span data-gloss="([\w-]+)">/g)].map(m => m[1]), ids, 'the Spanish marks the same three terms');
+  assert.doesNotMatch(html.replace(/<nav[\s\S]*?<\/nav>/, '') + read('site/js/ws_data.js'), /sets? of places/, 'the page calls them places');
+  // ws.css and twin.css style the subtitle as ".topbar .brand span" (a block, cut with an ellipsis): a marked word is a span inside it and must stay in the line
+  assert.match(css, /\.topbar \.brand span span \{[^}]*display: inline !important;/, 'a glossary word in a top bar subtitle is not put on a line of its own');
+});
