@@ -59,6 +59,7 @@ from shapely.prepared import prep
 import housing_series as hs
 import roads
 import xlsx_read
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "transit_links"
@@ -785,7 +786,7 @@ def build(refresh=False, check=False):
     for path, d in ((OUT_JSON, doc), (OUT_LINKS, layer), (OUT_PUBLICOS, pub_layer), (OUT_TT, tt_layer)):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python transit_links.py")
                 status = 1
             else:

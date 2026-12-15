@@ -48,6 +48,7 @@ from pathlib import Path
 import requests
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "nightlights"
@@ -505,7 +506,7 @@ def build(refresh=False, check=False, keep=False, since=FIRST_YEAR):
     for path, d in zip((OUT_SERIES, OUT_BARRIO, OUT_MONTHLY), assemble(B, S)):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python nightlights.py")
                 status = 1
             else:

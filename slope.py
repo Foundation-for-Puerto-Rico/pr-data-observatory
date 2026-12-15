@@ -35,6 +35,7 @@ import climb
 import housing_series as hs
 import raster
 import surface_image
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
@@ -287,7 +288,7 @@ def build(check=False):
     for path, d in files:
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python slope.py")
                 status = 1
             else:

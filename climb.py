@@ -36,6 +36,7 @@ import requests
 
 import housing_series as hs
 import raster
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
@@ -315,7 +316,7 @@ def build(check=False):
     status = 0
     for path, d in ((OUT_SERIES, series), (OUT_BARRIO, barrio)):
         old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        same = old is not None and {**old, "built": None} == {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}
+        same = old is not None and {**header.bare(old), "built": None} == {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}
         if check:
             print(f"{path.name} matches the cache" if same else f"{path.name} is not what the cache gives: run python climb.py")
             status |= 0 if same else 1

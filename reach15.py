@@ -145,7 +145,7 @@ def build(data_dir=DATA, as_of=None):
 
 def same(a, b):
     """The same timetable and area, whatever the day it was picked on."""
-    strip = lambda d: {k: v for k, v in d.items() if k != "as_of"}
+    strip = lambda d: {k: v for k, v in d.items() if k not in ("as_of", "built", "source_ids")}   # built and source_ids: the header (header.py)
     return strip(a) == strip(json.loads(json.dumps(b)))
 
 

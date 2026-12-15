@@ -285,11 +285,10 @@ test('the section links to each standard, to the one guide and to the catalog in
 test('the gaps say what is still missing of the standards and the catalog, and no longer what is done', () => {
   const html = read('site/governance.html'), gaps = html.slice(html.indexOf('id="gaps"'), html.indexOf('id="related"'));
   assert.ok(!html.includes('the catalog is not in a format that other catalogs read'));
-  assert.ok(gaps.includes('Some data standards are counted and not yet required'));
   assert.ok(gaps.includes('No program checks a new file against one rule for small numbers.'));
   assert.ok(gaps.includes('gives a link for contact and no e-mail address, so it does not meet DCAT-US'));
   const ds = JSON.parse(read('site/data/data_standards.json'));
-  assert.ok(ds.rules.some(r => !r.checked), 'when every standard is required, take the first of these gaps off the page');
+  assert.strictEqual(gaps.includes('Some data standards are counted and not yet required'), ds.rules.some(r => !r.checked), 'the gap is on the page only while a standard is counted');
 });
 
 test('every text of the standards section has its Spanish', () => {
