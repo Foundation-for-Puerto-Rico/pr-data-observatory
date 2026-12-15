@@ -214,12 +214,41 @@
   }
   const card = (id, title, body, note) => `<section class="ws-w${W.closed.has(id) ? ' closed' : ''}" data-w="${id}"><header><h3>${html(title)}</h3><button type="button" class="icon-btn small" data-wfold="${id}" aria-expanded="${!W.closed.has(id)}" aria-label="${html(T('Show or hide: {name}', { name: title }))}">${icon(W.closed.has(id) ? 'expand_more' : 'expand_less')}</button></header><div class="ws-w-body">${body}${note ? `<p class="ws-how">${html(note)}</p>` : ''}</div></section>`;
 
+  /** The layers of places on the map, once js/points.js is in: it loads, with its Spanish, the first time such a layer is on. */
+  let ptP = null;
+  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/points.js?v=1')]).catch(e => { ptP = null; throw e; })); }
+  function pointLayers() {
+    if (window.PointsView) return PointsView.list();
+    if (typeof Facilities !== 'undefined' && Facilities.doc && !ptP) pointLib().then(onChange, () => {});   // no connection: the Insights stay as they were, and the next change tries again
+    return [];
+  }
+  /** A layer that is on and whose file, or js/points.js, is still on its way (app.js FAC_KEYS: the layers js/facilities.js draws). */
+  const pointsComing = () => typeof FAC_KEYS !== 'undefined' && FAC_KEYS.some(k => { const e = el(LAYER_KEYS[k]); return e && e.checked && (typeof Facilities === 'undefined' || !Facilities.doc(k) || !window.PointsView); });
+  const forOptions = (key, ps) => [...state().layers.map(l => [l.key, T(meta(l.key).label)]), ...ps.map(p => [p.key, p.label])].map(([k, l]) => `<option value="${html(k)}"${k === key ? ' selected' : ''}>${html(l)}</option>`).join('');
+  const fold = (id) => { W.closed.has(id) ? W.closed.delete(id) : W.closed.add(id); store.set('twin.ws.closed', [...W.closed]); widgets(); };
+  /** The workbench from the "On the map" panel: the list of places when there are some, else the table of the datasets. Again: it closes. */
+  function bench() {
+    const c = el('ebClose'); if (document.body.classList.contains('bench-open') && c) return void c.click();
+    const go = () => ECON.api.ready().then(ok => { if (ok) window.ECON.api.benchOpen(pointLayers().length ? 'places' : 'table'); });
+    (typeof Facilities === 'undefined' ? Promise.resolve() : pointLib()).then(go, go).catch(() => {});   // econ_shell.js says what could not be loaded
+  }
+  /** The workbench's Places tab (js/economy.js calls it). */
+  function placesTab(box) {
+    box.innerHTML = `<div class="empty" role="status">${html(T('Loading…'))}</div>`;
+    pointLib().then(() => { if (box.isConnected) PointsView.bench(box); }, () => { if (box.isConnected) box.innerHTML = `<div class="empty" role="status">${html(T('The list could not be loaded. Check your connection and open it again.'))}</div>`; });
+  }
   function widgets() {
     const body = el('wsRightBody'), bar = el('wsFilter'); if (!body) return;
-    const a = engine(), L = a ? focusLayer() : null;
+    const a = engine(), ps = pointLayers(), L = a ? focusLayer() : null, pt = ps.find(p => p.key === W.key) || (L ? null : ps[0]);
+    if (pt) {   // a layer of places: its points are counted (js/points.js). W.key keeps only what the person chose, so a dataset added later shows first
+      PointsView.insights({ k: pt.k, W, bar, body, card, regionOf, munis: typeof S !== 'undefined' && S.muniFc ? S.muniFc.features.map(f => f.properties.municipality) : [], options: forOptions(pt.key, ps), again: widgets, fold });
+      return;
+    }
     if (!L) {
       bar.innerHTML = '';
-      body.innerHTML = `<div class="ws-empty">${icon('bar_chart')}<p>${html(T('Insights show figures and charts for a dataset on the map. They follow the timeline.'))}</p><button type="button" class="btn primary" id="wsAdd">${icon('add')}${html(T('Add a dataset'))}</button></div>`;
+      const other = window.ActiveLayers && ActiveLayers.count() > 0;
+      if (other && pointsComing()) { body.innerHTML = `<div class="ws-empty" role="status"><p>${html(T('Loading…'))}</p></div>`; return; }
+      body.innerHTML = `<div class="ws-empty">${icon('bar_chart')}<p>${html(other ? T('The layers on the map have no figures by municipio. Add a dataset, or a layer of places such as Public schools, to see figures and charts.') : T('Insights show figures and charts for a dataset or a layer of places on the map.'))}</p><button type="button" class="btn primary" id="wsAdd">${icon('add')}${html(T('Add a dataset'))}</button></div>`;
       el('wsAdd').onclick = () => { if (typeof showTab === 'function') showTab('economy'); };
       return;
     }
@@ -232,7 +261,7 @@
       <p class="ws-how">${html(fc ? T('The figures below count only these municipios. The map and the workbench still show all of them.') : T('Click a region or drag across the histogram to filter the figures below.'))}</p>${typeof S !== 'undefined' && S.focus === 'hide' && S.selected ? `<p class="ws-how ws-focusnote">${html(T('The map shows {name} alone. The figures below still cover the municipios named above: they are not figures for {name}.', { name: S.selected }))}</p>` : ''}
       <div class="ws-chips">${[...W.regions].map(r => `<button type="button" class="ws-chip" data-unregion="${html(r)}">${html(r)} ${icon('close')}</button>`).join('')}${W.range ? `<button type="button" class="ws-chip" data-unrange="1">${html(T('{lo} to {hi}', { lo: f(W.range[0]), hi: f(W.range[1]) }))} ${icon('close')}</button>` : ''}</div>
       <label class="ws-switch"><input type="checkbox" id="wsView"${W.view ? ' checked' : ''}><span></span>${html(T('Only what the map shows'))}</label>
-      <label class="ws-for">${html(T('Figures for'))} <select id="wsFor">${state().layers.map(l => `<option value="${html(l.key)}"${l.key === L.key ? ' selected' : ''}>${html(T(meta(l.key).label))}</option>`).join('')}</select></label>`;
+      <label class="ws-for">${html(T('Figures for'))} <select id="wsFor">${forOptions(L.key, ps)}</select></label>`;
     // key figure
     const out = [card('figure', T('Key figure'), `<div class="ws-big">${html(f(head.v))}</div><div class="ws-sub">${html(head.how)} · ${html(per ? per.text : '')}</div>`,
       fc || d.pr == null ? T('A figure for part of the island is worked out from the municipal values, as the line above says. It is not an official figure for that area.') : T("Puerto Rico's own published value for this period."))];
@@ -280,7 +309,7 @@
     el('wsInfo').onclick = () => engine().info(L.key);
     bar.querySelectorAll('[data-unregion]').forEach(b => { b.onclick = () => { W.regions.delete(b.dataset.unregion); widgets(); }; });
     bar.querySelectorAll('[data-unrange]').forEach(b => { b.onclick = () => { W.range = null; widgets(); }; });
-    body.querySelectorAll('[data-wfold]').forEach(b => { b.onclick = () => { const id = b.dataset.wfold; W.closed.has(id) ? W.closed.delete(id) : W.closed.add(id); store.set('twin.ws.closed', [...W.closed]); widgets(); }; });
+    body.querySelectorAll('[data-wfold]').forEach(b => { b.onclick = () => fold(b.dataset.wfold); });
     body.querySelectorAll('[data-region]').forEach(b => { b.onclick = () => { const r = b.dataset.region; W.regions.has(r) ? W.regions.delete(r) : W.regions.add(r); widgets(); }; });
     body.querySelectorAll('[data-place]').forEach(b => { b.onclick = () => engine().show({ clear: false, stay: true, select: b.dataset.place }); });
     const ln = el('wsLine'); if (ln) ln.onclick = (e) => { const p = e.target.closest('[data-y]'); let y = p ? +p.dataset.y : null;
@@ -372,7 +401,7 @@
 
   // ── When something changes ───────────────────────────────────────────────────
   let queued = false;
-  function onChange() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; if (engine() && tlSig() !== TL.sig) tlBuild(); else if (ready) { tlTicks(); tlSync(); } else tlSync(); widgets(); track(); keep(); }); }
+  function onChange() { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; if (engine() && tlSig() !== TL.sig) tlBuild(); else if (ready) { tlTicks(); tlSync(); } else tlSync(); widgets(); if (window.PointsView) PointsView.sync(); track(); keep(); }); }
   // the map as it is, for Explore's "Continue where you left off" and for Data's "Add to my map" (the address is written 250 ms after a change)
   let kt = 0; function keep() { clearTimeout(kt); kt = setTimeout(() => store.set('twin.ws.last', location.hash), 600); }
   function start() {
@@ -391,6 +420,6 @@
     });
     if (engine()) { tlBuild(); onChange(); }
   }
-  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync, latest: tlLatest, label: tlLabel }, widgets, filters: W, history: H, period, _test: { aggregate, median } };
+  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync, latest: tlLatest, label: tlLabel }, widgets, bench, places: placesTab, filters: W, history: H, period, _test: { aggregate, median } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
