@@ -11,30 +11,12 @@ module.exports = function (site, spec, X) {
   const distinct = (a, what) => { if (new Set(a).size !== a.length) throw new Error(`${what}: the choices are not all different (${a.join(', ')})`); return a; };
   const need = (ok, what) => { if (!ok) throw new Error(what); };
   const by = (f) => (p, q) => f(p) - f(q);
-  const M_LAT = 110574, mLng = (la) => 111320 * Math.cos(la * Math.PI / 180);   // the flat projection of the map's own tools (Core.study.ring)
-  const rings = (g) => (g.type === 'Polygon' ? g.coordinates : g.coordinates.flat());
+  const { M_LAT, mLng, rings, clip, d1, toPath } = require('./draw.js');   // the flat projection of the map's own tools, and the cut of an outline to a drawing
   const counted = places.filter(p => (p.confidence || 0) >= 0.5 && p.type !== 'Places of Worship');   // the map's own basis for tourism places
   const drawn = counted.filter(p => isFinite(p.lat) && isFinite(p.lng));
   const B = barrios.features.map(f => ({ p: f.properties, g: f.geometry, box: Study.bbox(f.geometry) }));
   const inBarrio = (x, y, list) => (list || B).find(b => x >= b.box[0] && x <= b.box[2] && y >= b.box[1] && y <= b.box[3] && Study.inside(b.g, x, y));
 
-  // a polygon ring cut to a box (Sutherland-Hodgman), so a small drawing carries only what it shows
-  function clip(ring, x0, y0, x1, y1) {
-    const edges = [[(p) => p[0] >= x0, (a, b) => [x0, a[1] + (b[1] - a[1]) * (x0 - a[0]) / (b[0] - a[0])]], [(p) => p[0] <= x1, (a, b) => [x1, a[1] + (b[1] - a[1]) * (x1 - a[0]) / (b[0] - a[0])]],
-      [(p) => p[1] >= y0, (a, b) => [a[0] + (b[0] - a[0]) * (y0 - a[1]) / (b[1] - a[1]), y0]], [(p) => p[1] <= y1, (a, b) => [a[0] + (b[0] - a[0]) * (y1 - a[1]) / (b[1] - a[1]), y1]]];
-    let out = ring;
-    for (const [inside, cut] of edges) {
-      const src = out; out = [];
-      for (let i = 0; i < src.length; i++) {
-        const a = src[(i + src.length - 1) % src.length], b = src[i];
-        if (inside(b)) { if (!inside(a)) out.push(cut(a, b)); out.push(b); } else if (inside(a)) out.push(cut(a, b));
-      }
-      if (!out.length) break;
-    }
-    return out;
-  }
-  const d1 = (v) => String(+v.toFixed(1));
-  const toPath = (pts, close) => { let s = '', px = null, py = null; pts.forEach(([x, y], k) => { if (k && Math.abs(x - px) < .5 && Math.abs(y - py) < .5) return; s += (s ? 'L' : 'M') + d1(x) + ' ' + d1(y); px = x; py = y; }); return s + (close ? 'Z' : ''); };
   /** The outlines of some barrios on a flat drawing of w by h, with the point (lng0, lat0) at its center and `mpp` meters to a unit: one path each, cut to the drawing. */
   function sketch(list, lng0, lat0, w, h, mpp) {
     const k = mLng(lat0), Xp = (x) => w / 2 + (x - lng0) * k / mpp, Yp = (y) => h / 2 - (y - lat0) * M_LAT / mpp, pad = 6;

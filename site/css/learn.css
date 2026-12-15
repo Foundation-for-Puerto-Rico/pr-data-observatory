@@ -192,3 +192,7 @@ ol.ln-cards .ln-card { flex: 1; scroll-margin-top: calc(var(--topbar-height) + 6
 .lk-box[aria-pressed="true"]{border-color:var(--color-text);box-shadow:inset 0 0 0 2px var(--color-surface)}
 .lk-box:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(51,140,179,.45)}
 @media print { .lk-box { border: 1px solid #999 !important; } }
+/* the figures of the lessons of "Ask a question" that the visitor does (decision 137, step 4) */
+.lk-wide{flex:1 1 180px;display:flex;max-width:300px}
+.lk-wide .lk-range{flex:1 1 auto;max-width:none}
+.lk-map .mm g>line{vector-effect:non-scaling-stroke}
