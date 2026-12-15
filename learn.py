@@ -407,7 +407,7 @@ def fig_qgis(attr, data=DATA):
 
 def fig_own_code(spec, centre, data=DATA):
     """The figures the map's own code computes (learn_src/figures.js, run with Node): a walk from the plaza and the places in hexagons (lessons B4 and B6)."""
-    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"])]
+    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"]), json.dumps(spec["ask"]), json.dumps(spec["near"])]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=600)
     except FileNotFoundError:
@@ -424,6 +424,25 @@ def fig_own_code(spec, centre, data=DATA):
     return out
 
 
+def agree(out, ask):
+    """The lessons of "Ask a question" that the visitor does count in Node (learn_src/do_ask.js) what this file counts for the rest of the page:
+    the two must give the same numbers, or the build stops."""
+    same = lambda a, b, what: None if a == b else (_ for _ in ()).throw(ValueError(f"{what}: learn.py gives {a}, learn_src/do_ask.js gives {b}"))
+    c, a = out["count"], ask["count"]
+    same((c["barrios"], c["total"], c["mean"], c["median"], c["none"], c["below_mean"], c["hist"]), (a["n"], a["total"], a["means"][0], a["medians"][0], a["none"], a["below"], a["hist"]), "lesson B1")
+    same((c["max"], c["max_barrio"]), (a["top"]["count"], a["top"]["barrio"]), "lesson B1, the largest barrio")
+    o = ask["overlay"]["island"]
+    same((out["overlay"]["places"], out["overlay"]["flood"]["inside"], out["overlay"]["flood"]["pct"]), (o["places"], o["inside"], o["pct"]), "lesson B2")
+    by_m = {r["m"]: r for r in ask["near"]["rings"]}
+    for r in out["near"]["rings"]:
+        if r["m"] in by_m:
+            same(r, by_m[r["m"]], f"lesson B3, the ring of {r['m']} m")
+    for w, s in zip(out["walk"]["steps"], ask["network"]["steps"]):
+        same(w, {k: s[k] for k in w}, f"lesson B4, the walk of {w['min']} minutes")
+    h, s = out["hex"], next(x for x in ask["concentrate"]["sizes"] if x["km2"] == out["hex"]["km2"])
+    same((h["cells"], h["places"], h["max"], h["half_cells"], h["one"]), (s["cells"], s["places"], s["max"], s["half"], s["one"]), "lesson B6")
+
+
 def figures(reg, data=DATA):
     spec = reg["figures"]
     out = {"shapes": fig_shapes(data), "near": fig_near(spec["near"], data), "rates": fig_rates(data), "count": fig_count(data), "overlay": fig_overlay(data)}
@@ -432,7 +451,8 @@ def figures(reg, data=DATA):
     out["hex"] = own["hex"]
     out["attributes"] = fig_attributes(data)
     out["relations"] = fig_relations(own["relations"], data)
-    out["_do"] = {"classes": own["classes"], **own["read"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
+    out["_do"] = {"classes": own["classes"], **own["read"], **own["ask"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
+    agree(out, own["ask"])
     out["_do"]["shapes"]["at"] = {k: out["near"][k] for k in ("place", "municipality", "lat", "lng")}   # the piece of the map of lesson A1 is around the plaza of lesson B3
     out["_map"] = own["map"]
     out["sure"] = fig_sure(data)
@@ -444,7 +464,6 @@ def figures(reg, data=DATA):
     out["qgis"] = fig_qgis(out["attributes"], data)
     if out["relations"]["places"] != out["shapes"]["counted"]:
         raise ValueError("the relations lesson and the layers lesson count different places")
-    out["land_km2"] = round(sum(m["land_km2"] for m in load_json(data / "municipalities.json").values()))   # the land the rain gauges stand for (lesson B5)
     if out["hex"]["places"] != out["shapes"]["points"]:
         raise ValueError(f"the hexagons count {out['hex']['places']} places, the layer draws {out['shapes']['points']}")
     if out["overlay"]["places"] != out["shapes"]["counted"]:
@@ -459,12 +478,15 @@ def do_js(lesson):
     return SITE / "js" / f"learn_do_{lesson}_data.js"
 
 
+FIGURE_OF = {"network": "walk", "concentrate": "hex"}   # the two lessons whose figure has another name than the lesson
+
+
 def page_figures(F, built, figs=None):
     """What the page's own file keeps of the figures. A lesson the visitor does keeps its values in a file of its own, loaded when the lesson is opened,
     so the page carries only what a figure of another lesson still quotes from it (site/js/learn_figs.js: F.<lesson>.<name>). learn.py still computes
     every figure: figures() checks that the lessons agree with each other, and the tests read them all."""
     figs = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8") if figs is None else figs
-    do = {l["id"] for l in built if l.get("do")}
+    do = {FIGURE_OF.get(l["id"], l["id"]) for l in built if l.get("do")}
     out = {}
     for k, v in F.items():
         if k not in do:

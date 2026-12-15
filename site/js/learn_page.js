@@ -66,7 +66,7 @@
   // the list (data-view="home" on <main>; learn.css), so nothing jumps when this script runs. ----
   const asked = {};
   const addJs = (src) => asked[src] || (asked[src] = new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = () => { s.remove(); delete asked[src]; fail(new Error(src)); }; document.head.appendChild(s); }));
-  const FIGS = 'js/learn_figs.js?v=2';   // the figures of the lessons that are not yet lessons the visitor does
+  const FIGS = 'js/learn_figs.js?v=3';   // the figures of the lessons that are not yet lessons the visitor does
   const main = $('lnMain'), ALL = /(^|[?&])view=all(&|$)/.test(location.search || '');
   let at = null;   // the lesson that is open
   function drawOpen(view) {
@@ -138,6 +138,12 @@
     rates: [MINI, MAP, 'js/learn_do_rates_data.js?v=1', 'js/learn_do_rates.js?v=1'],
     sure: ['js/learn_do_sure_data.js?v=1', 'js/learn_do_sure.js?v=1'],
     stack: [MINI, MAP, 'js/learn_do_stack_data.js?v=1', 'js/learn_do_stack.js?v=1'],
+    count: ['js/learn_do_count_data.js?v=1', 'js/learn_do_count.js?v=1'],
+    overlay: ['js/learn_do_overlay_data.js?v=1', 'js/learn_do_overlay.js?v=1'],
+    near: ['js/learn_do_near_data.js?v=1', 'js/learn_do_near.js?v=1'],
+    network: ['js/learn_do_network_data.js?v=1', 'js/learn_do_network.js?v=1'],
+    between: [MINI, MAP, 'js/learn_do_between_data.js?v=1', 'js/learn_do_between.js?v=1'],
+    concentrate: ['js/learn_do_concentrate_data.js?v=1', 'js/learn_do_concentrate.js?v=1'],
   };
   const open = (id) => Promise.all(KIT.concat(DO[id]).map(addJs)).catch((e) => console.error(e));   // a lesson that cannot load keeps its text, its map links and its questions
   for (const l of L.lessons) {
