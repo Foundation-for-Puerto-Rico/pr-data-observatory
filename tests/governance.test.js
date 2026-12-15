@@ -278,6 +278,7 @@ test('the section links to each standard, to the one guide and to the catalog in
   assert.ok(sec.includes('<a href="data-management.html#standards">Each standard and its result</a>'));
   assert.ok(sec.includes('href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/data-standards.md"'));
   assert.ok(sec.includes('<a href="data/dcat.jsonld">The catalog in DCAT</a>'));
+  assert.ok(sec.includes('<a href="data/datapackage.json">The schemas of the files, as a Data Package</a>'));
   assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'data-standards.md')) && fs.existsSync(path.join(ROOT, 'site', 'data', 'dcat.jsonld')));
   assert.ok(read('site/data-management.html').includes('id="standards"'), 'the link has a target');
 });
