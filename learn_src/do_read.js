@@ -128,7 +128,7 @@ module.exports = function (site, spec, X) {
     need(new Set(sort.map(s => s.kind)).size === 4, 'lesson A1: the layers to sort do not cover the four kinds');
     return {
       layers, order, cells: { across: heat.size[0], down: heat.size[1], m: Math.round(heat.pixel_m) },
-      guess: { answer: most.key, times: Math.floor(most.n / layers.find(l => l.key === 'places').n) },
+      guess: { answer: most.key, times: Math.round(most.n / layers.find(l => l.key === 'places').n) },
       map: { w, h, km: +(w * mpp / 1000).toFixed(1), areas, lines, points, grid },
       back: { answer: order[0] },
       practice: { sort: { items: sort.map(s => s.key), answer: Object.fromEntries(sort.map(s => [s.key, s.kind])) }, river: { answer: layers.find(l => l.key === 'streams').kind } },
