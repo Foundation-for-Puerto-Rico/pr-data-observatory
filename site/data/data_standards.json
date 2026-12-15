@@ -334,17 +334,103 @@
     "es": "Las listas de clases indican su revisión"
    },
    "what": {
-    "en": "A list of classes (industry sectors, age groups, flood zones, land uses) names its source and its revision.",
-    "es": "Una lista de clases (sectores de industria, grupos de edad, zonas de inundación, usos del terreno) indica su fuente y su revisión."
+    "en": "A list of classes (industry sectors, causes of death, flood zones, land uses) names its source and its revision, and says where the source states it. The register of lists names the files and fields that hold each one.",
+    "es": "Una lista de clases (sectores de industria, causas de muerte, zonas de inundación, usos del terreno) indica su fuente y su revisión, y dónde la fuente la declara. El registro de listas indica los archivos y campos que contienen cada una."
    },
    "unit": "lists",
-   "checked": false,
-   "met": 0,
-   "of": 0,
-   "open": {
-    "en": "No list of classes is registered yet. Each one follows its source, and the dictionary entry of each figure names that source.",
-    "es": "Todavía no hay ninguna lista de clases registrada. Cada una sigue a su fuente, y la ficha del diccionario de cada cifra nombra esa fuente."
-   }
+   "checked": true,
+   "met": 27,
+   "of": 99,
+   "exceptions": [
+    {
+     "reason": {
+      "en": "The source publishes these codes with its data and names no edition of them. The list is the one in the release the file was read from, and the file states the date of that release.",
+      "es": "La fuente publica estos códigos con sus datos y no nombra una edición de ellos. La lista es la de la publicación de la que se leyó el archivo, y el archivo indica la fecha de esa publicación."
+     },
+     "items": [
+      "acs_age_groups",
+      "acs_table_classes",
+      "ases_plans",
+      "assistance_listings",
+      "brfss_groups",
+      "brfss_indicators",
+      "building_sources",
+      "cancer_sites",
+      "ccd_school_status",
+      "cip_fields_levels",
+      "cms_provider_types",
+      "crdc_groups",
+      "cre_risk_groups",
+      "crece_levels",
+      "drought_categories",
+      "edfacts_subjects",
+      "eia_technologies",
+      "epa_classes",
+      "esa_status",
+      "ev_levels",
+      "faa_site_types",
+      "fac_compliance_requirements",
+      "fars_codes",
+      "fcc_technologies",
+      "fema_flood_zones",
+      "fema_incident_types",
+      "fema_pa_categories",
+      "fire_confidence",
+      "gazetteer_kinds",
+      "grade_spans",
+      "gtfs_route_types",
+      "hmda_codes",
+      "hpms_functional_class",
+      "hpsa_types",
+      "hrsa_site_locations",
+      "huc_codes",
+      "labor_groups",
+      "library_types",
+      "luma_fuels",
+      "magnitude_types",
+      "medicare_status",
+      "mmi_intensity",
+      "nature_of_suit",
+      "nbi_codes",
+      "nid_codes",
+      "nrhp_types",
+      "nri_hazards",
+      "ntee_groups",
+      "nucc_groups",
+      "nwi_wetlands",
+      "nws_flood_categories",
+      "ogp_stages_funds",
+      "osm_road_classes",
+      "pep_age_groups",
+      "police_townhall_types",
+      "power_voltage",
+      "prtc_lodging_types",
+      "prtc_regions",
+      "rate_classes",
+      "soil_interpretations",
+      "soil_orders",
+      "storm_event_types",
+      "stream_order",
+      "transport_kinds",
+      "type1_crimes",
+      "usaspending_award_types",
+      "vsrr_drug_classes",
+      "wcrp_social_assets"
+     ]
+    },
+    {
+     "reason": {
+      "en": "The observatory groups the source's codes into its own list in the script that builds the file; the script in the repository is that list's revision.",
+      "es": "El observatorio agrupa los códigos de la fuente en una lista propia, en el programa que construye el archivo; ese programa, en el repositorio, es la revisión de la lista."
+     },
+     "items": [
+      "air_origin_regions",
+      "essentials_kinds",
+      "spending_functions",
+      "visitor_segments"
+     ]
+    }
+   ]
   },
   {
    "id": "formats",

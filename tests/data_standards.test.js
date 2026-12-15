@@ -257,3 +257,21 @@ test('rule 8, step 6b: a file says what its blanks mean, and no file holds the o
   const recs = JSON.parse(fs.readFileSync(p.join(root, 'dictionary_src', 'datasets.json'), 'utf8')).datasets;
   for (const f of ['place_access.json', 'population_blocks.json']) assert.ok(Object.values(recs.find(r => r.file === f).value_status).every(v => v.blank === 'capped'), f);
 });
+
+test('rule 9, step 7: the register of lists of classes is checked against the repository', () => {
+  const fs = require('node:fs'), p = require('node:path'), os = require('node:os'), root = p.join(__dirname, '..');
+  const out = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'data_standards.json'), 'utf8'));
+  const r = out.rules.find(x => x.id === 'classes');
+  assert.ok(r.checked && r.of >= 90, 'every list is counted');
+  assert.ok(r.exceptions.every(g => g.reason && g.reason.en && g.reason.es), 'a list with no revision has a stated reason in both languages');
+  // a broken record shows each fault
+  const tmp = fs.mkdtempSync(p.join(os.tmpdir(), 'cls-'));
+  for (const d of ['dictionary_src', p.join('site', 'data')]) fs.mkdirSync(p.join(tmp, d), { recursive: true });
+  fs.writeFileSync(p.join(tmp, 'dictionary_src', 'classifications.json'), JSON.stringify({ lists: [{ id: 'x', sources: ['no_such_source'], revision: 'R1', revision_from: { file: 'a.txt', text: 'R1' }, uses: [{ file: 'f.json', fields: ['here', 'gone'] }, { file: 'nofile.json', fields: [] }], crosswalk: 'none.csv', entry: 'no.entry' }] }));
+  fs.writeFileSync(p.join(tmp, 'a.txt'), 'edition R2');
+  fs.writeFileSync(p.join(tmp, 'site', 'data', 'f.json'), '{"here": 1}');
+  const DS = require('./data_standards.js');
+  const f = DS.classFaults(tmp, { ok: { id: 'ok' } }, new Map(), {})[0].faults.map(x => x.part);
+  assert.deepStrictEqual(f.sort(), ['crosswalk', 'entry', 'field f.json gone', 'file nofile.json', 'revision_from', 'source no_such_source'].sort());
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
