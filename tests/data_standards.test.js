@@ -135,7 +135,7 @@ test('review: a stated reason explains, a star stands for any file, a reviewed i
   const res = DS.results({ R, files: 10, series: 0 }, rev);
   const f = res.rules.find(r => r.id === 'formats');
   assert.deepStrictEqual(f.exceptions[f.exceptions.length - 1], { reason: null, items: ['c.json'] }, 'a file with no stated reason is listed last, without a reason');
-  assert.ok(res.rules.find(r => r.id === 'comparability').open, 'a standard that is only counted says what is missing');
+  assert.ok(res.rules.find(r => r.id === 'description').open, 'a standard that is only counted says what is missing');
 });
 
 test('the page section: the state of each standard and the summary', () => {
@@ -273,5 +273,23 @@ test('rule 9, step 7: the register of lists of classes is checked against the re
   const DS = require('./data_standards.js');
   const f = DS.classFaults(tmp, { ok: { id: 'ok' } }, new Map(), {})[0].faults.map(x => x.part);
   assert.deepStrictEqual(f.sort(), ['crosswalk', 'entry', 'field f.json gone', 'file nofile.json', 'revision_from', 'source no_such_source'].sort());
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('rule 12: every subject that two or more sources measure says how they differ, and each fault is named', () => {
+  const fs = require('node:fs'), p = require('node:path'), os = require('node:os'), root = p.join(__dirname, '..');
+  const out = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'data_standards.json'), 'utf8'));
+  const r = out.rules.find(x => x.id === 'comparability');
+  assert.ok(r.checked && r.unit === 'subjects' && r.of >= 20 && r.met === r.of, 'every subject of the register meets the standard');
+  const tmp = fs.mkdtempSync(p.join(os.tmpdir(), 'cmp-'));
+  fs.mkdirSync(p.join(tmp, 'dictionary_src'), { recursive: true });
+  fs.writeFileSync(p.join(tmp, 'dictionary_src', 'comparisons.json'), JSON.stringify({ subjects: [
+    { id: 'x', sources: ['ok', 'no_lineage', 'gone'], differs: { en: '' }, entries: ['a.one', 'a.other', 'a.missing'] },
+    { id: 'y', sources: ['ok'], differs: { en: 'Differs.' }, entries: [] }] }));
+  const sources = { ok: { id: 'ok', lineage: 'From A.' }, no_lineage: { id: 'no_lineage' } };
+  const byId = new Map([['a.one', { id: 'a.one', sources: ['ok'], see_also: [] }], ['a.other', { id: 'a.other', sources: ['elsewhere'] }], ['compare.x', { id: 'compare.x' }]]);
+  const [x, y] = require('./data_standards.js').compareFaults(tmp, sources, byId, {});
+  assert.deepStrictEqual(x.faults.map(f => f.part).sort(), ['differs', 'entry a.missing', 'entry a.other', 'lineage no_lineage', 'link a.one', 'link a.other', 'source gone'].sort());
+  assert.deepStrictEqual(y.faults.map(f => f.part).sort(), ['entry', 'sources'], 'one source is not a comparison, and its entry is missing');
   fs.rmSync(tmp, { recursive: true, force: true });
 });

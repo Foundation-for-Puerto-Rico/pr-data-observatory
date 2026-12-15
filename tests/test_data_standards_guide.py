@@ -188,12 +188,12 @@ class SameSubject(unittest.TestCase):
             self.assertIn(word, unstated)
 
     def test_the_count_the_standards_table_gives_is_the_register_s(self):
-        """Standard 12 counts the source records that state one or the other (tests/data_standards.js); the Data management guide repeats it."""
-        n = sum(1 for v in self.sources.values() if v.get("authority") or v.get("lineage"))
+        """Standard 12 checks each subject of dictionary_src/comparisons.json (tests/data_standards.js, compareFaults); the Data management guide repeats the count."""
+        n = len(json.loads(read("dictionary_src/comparisons.json"))["subjects"])
         rule = next(r for r in json.loads(read("site/data/data_standards.json"))["rules"] if r["id"] == "comparability")
-        self.assertEqual((rule["met"], rule["of"]), (n, len(self.sources)))
+        self.assertEqual((rule["met"], rule["of"], rule["unit"]), (n, n, "subjects"))
         row = next(line for line in read("docs/data-management.md").splitlines() if line.startswith("| 12 | "))
-        self.assertIn(f"{n} of {len(self.sources)} ", row.split("|")[-2], "the table keeps the count of 2026-12-11 and adds the later ones with their date")
+        self.assertIn(f"{n} of {n} subjects", row.split("|")[-2], "the table gives the count of subjects, and keeps the earlier count of source records with its date")
 
     def test_the_page_s_first_file_does_not_carry_what_the_page_does_not_show(self):
         import dictionary
