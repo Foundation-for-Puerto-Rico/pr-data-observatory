@@ -44,7 +44,7 @@ class Comparisons(unittest.TestCase):
 
     def test_spanish_except_the_held_subjects(self):
         held = {s["id"] for s in self.reg["subjects"] if comparisons.held(s)}
-        self.assertEqual(held, {"subsidized_housing"}, "the subject that names HUD keeps its Spanish for review")
+        self.assertEqual(held, {"subsidized_housing", "public_money"}, "the subject that names HUD, and public money, keep their Spanish for Finance and Compliance")
         for s in self.reg["subjects"]:
             e = self.dict[f"compare.{s['id']}"]
             if s["id"] in held:

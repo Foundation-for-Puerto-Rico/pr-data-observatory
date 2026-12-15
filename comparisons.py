@@ -30,6 +30,7 @@ PLAIN_ES = "En qué difieren las fuentes que miden {name} y cuál usa el observa
 NAME = "{name}: how the sources differ"
 NAME_ES = "{name}: en qué difieren las fuentes"
 HOLD = re.compile(r"CDBG|LIHTC|WCRP|\bHUD\b", re.I)   # federal grant work: its Spanish waits for review (docs/i18n.md); the entry shows English
+HOLD_IDS = {"public_money"}   # the public money entries and the USAspending and OpenFEMA source cards keep their Spanish for Finance and Compliance (dictionary_src/es/held_for_review.json)
 
 
 def _load(p):
@@ -47,8 +48,8 @@ def _fp(v):
 
 
 def held(s):
-    """A subject about federal grant work (WCRP, CDBG, LIHTC, HUD): its Spanish waits for review and is not written here."""
-    return not s["differs"].get("es") or any(HOLD.search(t) for t in (s["name"]["en"], s["name"]["es"], s["differs"]["en"], s["differs"]["es"] or ""))
+    """A subject about federal grant work (WCRP, CDBG, LIHTC, HUD, public money): its Spanish waits for review and is not written here."""
+    return s["id"] in HOLD_IDS or not s["differs"].get("es") or any(HOLD.search(t) for t in (s["name"]["en"], s["name"]["es"], s["differs"]["en"], s["differs"]["es"] or ""))
 
 
 def _lower(name):
@@ -96,10 +97,10 @@ def plain_file(reg=None, current=None):
     """i18n_src/dictionary_plain.json with the summary of each subject in both languages (its other entries as they are)."""
     reg = _load(REG) if reg is None else reg
     current = _load(PLAIN_FILE) if current is None else current
-    out = {k: v for k, v in current.items() if not k.startswith(PREFIX)}
-    for s in reg["subjects"]:
-        if not held(s):
-            out[PREFIX + s["id"]] = {"en": PLAIN.format(name=_lower(s["name"]["en"])), "es": PLAIN_ES.format(name=s["name"]["es"][0].lower() + s["name"]["es"][1:])}
+    want = {PREFIX + s["id"]: {"en": PLAIN.format(name=_lower(s["name"]["en"])), "es": PLAIN_ES.format(name=s["name"]["es"][0].lower() + s["name"]["es"][1:])}
+            for s in reg["subjects"] if not held(s)}
+    out = {k: want.get(k, v) for k, v in current.items() if not k.startswith(PREFIX) or k in want}   # in place: classifications.py writes the same file
+    out.update({k: v for k, v in want.items() if k not in out})
     return out
 
 
