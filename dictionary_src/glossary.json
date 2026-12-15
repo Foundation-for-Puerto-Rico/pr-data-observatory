@@ -17021,5 +17021,43 @@
    "housing.median_year_built",
    "layers.home_tracts"
   ]
+ },
+ {
+  "id": "table-join",
+  "term": "Table join",
+  "term_es": "Unión de tablas",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Adding the columns of one table to the rows of another by matching a field that both tables carry, called the key: each barrio's row gains the survey's columns for the same GEOID. A join is exact only when the key names a single row on each side, as a code does and a place name often does not.",
+  "plain_es": "Añadir las columnas de una tabla a las filas de otra al hacer coincidir un campo que las dos tablas tienen, llamado clave: la fila de cada barrio recibe las columnas de la encuesta para el mismo GEOID. Una unión es exacta solo cuando la clave nombra una sola fila en cada lado, como hace un código y como muchas veces no hace el nombre de un lugar.",
+  "source": {
+   "name": "QGIS User Guide, The vector properties dialog: Joins Properties",
+   "url": "https://docs.qgis.org/3.40/en/docs/user_manual/working_with_vector/vector_properties.html#joins-properties",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "table join",
+    "table joins",
+    "a join",
+    "the join",
+    "join a table",
+    "joined by GEOID",
+    "joined by name",
+    "join by name"
+   ],
+   "es": [
+    "unión de tablas",
+    "uniones de tablas",
+    "una unión",
+    "la unión",
+    "unido por GEOID",
+    "unido por nombre"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
  }
 ]

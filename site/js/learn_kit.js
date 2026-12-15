@@ -6,7 +6,9 @@
      LearnKit.group(el, spec)      put each thing in a group, with a button for each group
      LearnKit.chips, stepper, slider   the controls of a figure (a switch, a stepper, a slider), as HTML
      LearnKit.picker, map              pick a place: a menu of the places and the small map of the municipios, as HTML
+     LearnKit.goals, practice, show    the list of a challenge's goals; the place of the two practice questions; the parts a lesson drew, into sight
    LearnKit.on(id, fn) hears the controls of a figure: fn(what, value, the control). LearnKit.say(text) reads a result to a screen reader.
+   LearnKit.list(names) joins names as a sentence does.
 
    It loads with a lesson when the lesson is opened (js/learn_page.js), never with the page. A right answer is never typed here or in a lesson's
    script: learn.py computes each from the published data (js/learn_do_<lesson>_data.js). Every control is a button, a native slider or a native
@@ -42,6 +44,8 @@
     if (!live && doc.body && doc.createElement) { live = doc.createElement('div'); live.className = 'lk-live'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); doc.body.appendChild(live); }
     if (live) live.textContent = plain(html);
   }
+  /** Names in a sentence, joined as the page's language joins them: "a, b and c". */
+  const list = (names) => { try { return new Intl.ListFormat(window.I18N && I18N.lang === 'es' ? 'es' : 'en', { type: 'conjunction' }).format(names); } catch (e) { return names.join(', '); } };
   const focus = (el, sel) => { const f = el.querySelector ? el.querySelector(sel) : null; if (f && f.focus) f.focus(); };
   const answerLine = (label, why) => `<p class="lk-print"><b>${esc(T('Answer: {a}.', { a: label }))}</b> ${why || ''}</p>`;   // on paper only
   const verdict = (ok, why) => `<p class="lk-say ${ok ? 'lk-yes' : 'lk-no'}"><b>${esc(ok ? T('Right.') : T('Not quite.'))}</b> ${why || ''}</p>`;
@@ -69,11 +73,11 @@
     const v = String(text == null ? '' : text).trim() === '' ? NaN : Number(text);
     return !isFinite(v) ? 'none' : v === answer ? 'exact' : Math.abs(v - answer) <= Math.abs(answer) * (within || 0) ? 'close' : v < answer ? 'low' : 'high';
   }
-  /** Estimate a number. spec: { id, q, answer, within, why, done(result) }: a number within the share `within` of the answer counts as close enough.
-      The answer can be asked for at any time, so no one is left without it. */
+  /** Estimate a number. spec: { id, q, answer, within, d, why, done(result) }: a number within the share `within` of the answer counts as close enough;
+      d is the decimals the answer is written with (none unless given). The answer can be asked for at any time, so no one is left without it. */
   function estimate(el, spec) {
     let text = '', res = '', shown = false;
-    const id = esc(spec.id), a = fmt(spec.answer);
+    const id = esc(spec.id), a = fmt(spec.answer, spec.d || 0);
     const says = () => (shown ? `<p class="lk-say lk-yes"><b>${esc(T('Answer: {a}.', { a }))}</b> ${spec.why || ''}</p>`
       : res === 'exact' ? verdict(true, spec.why)
         : res === 'close' ? `<p class="lk-say lk-yes"><b>${esc(T('Close enough.'))}</b> ${esc(T('The answer is {a}.', { a }))} ${spec.why || ''}</p>`
@@ -82,7 +86,7 @@
               : res === 'none' ? `<p class="lk-say lk-no">${esc(T('Type a number first.'))}</p>` : '');
     const draw = () => {
       el.innerHTML = `<form class="lk-ask" data-lk="${id}" novalidate><label class="lk-q" for="lk-${id}">${spec.q}</label><div class="lk-opts">` +
-        `<input type="number" inputmode="numeric" class="lk-num" id="lk-${id}" value="${esc(text)}" step="1">` +
+        `<input type="number" inputmode="${spec.d ? 'decimal' : 'numeric'}" class="lk-num" id="lk-${id}" value="${esc(text)}" step="${spec.d ? 'any' : '1'}">` +
         `<button type="submit" class="btn primary">${esc(T('Check my answer'))}</button>` +
         `<button type="button" class="btn" data-lk="${id}" data-act="show">${esc(T('Show the answer'))}</button></div>` +
         `${says()}${answerLine(a, spec.why)}</form>`;
@@ -144,9 +148,9 @@
   }
 
   // ---- the controls of a figure, as HTML: the lesson places them and hears them with on(id, fn) ----
-  /** A switch: one of a few choices. options: [{ v, label }]. */
+  /** A switch: one of a few choices. options: [{ v, label }]. With a Set as the value, each choice is on or off on its own. */
   const chips = (id, act, options, value, label) => `<span class="ln-switch" role="group" aria-label="${esc(label)}">` +
-    options.map(o => `<button type="button" class="ln-chip" data-lk="${esc(id)}" data-act="${esc(act)}" data-v="${esc(o.v)}" aria-pressed="${o.v === value}">${esc(o.label)}</button>`).join('') + `</span>`;
+    options.map(o => `<button type="button" class="ln-chip" data-lk="${esc(id)}" data-act="${esc(act)}" data-v="${esc(o.v)}" aria-pressed="${value && value.has ? value.has(o.v) : o.v === value}">${esc(o.label)}</button>`).join('') + `</span>`;
   /** A stepper: one less, the value, one more. o: { value, min, max, label, less, more }. At an end the button stays in place and says so (aria-disabled). */
   const stepper = (id, act, o) => `<span class="lk-step" role="group" aria-label="${esc(o.label)}">` +
     `<button type="button" class="lk-pm" data-lk="${esc(id)}" data-act="${esc(act)}" data-v="-1" aria-label="${esc(o.less)}" aria-disabled="${o.value <= o.min}">−</button>` +
@@ -164,7 +168,20 @@
   const map = (id, M, fills, o) => `<figure class="ln-fig lk-map" data-lk-map="${esc(id)}">` +
     Core.minimap.svg(M, fills, { cls: 'mm', id: esc(id), label: o.label, titles: o.titles, strong: new Set(o.picked >= 0 ? [o.picked] : []), thin: true }) + `</figure>`;
 
+  /** The goals of a challenge. list: [{ text, done }]: done is the reason, as HTML, once the figure has shown the goal. all: the line under them once every goal is reached. */
+  const goals = (list, all) => `<ol class="lk-goals">` + list.map(g => `<li class="${g.done ? 'lk-done' : ''}">${g.text}${g.done ? ` <span class="lk-say lk-yes"><b>${esc(T('Done.'))}</b> ${g.done}</span>` : ''}</li>`).join('') + `</ol>` +
+    (all && list.every(g => g.done) ? `<p class="lk-say lk-yes">${all}</p>` : '');
+  /** The two practice questions of lesson `Id` (as in id="ln<Id>Check") take the place of the two written into the page: the two elements to draw them in. */
+  const practice = (Id) => {
+    const c = doc.getElementById(`ln${Id}Check`);
+    if (c.setAttribute) c.setAttribute('data-t', 'skip');   // from here its words are T() keys
+    c.innerHTML = `<div id="ln${Id}P1"></div><div id="ln${Id}P2"></div>`;
+    return [doc.getElementById(`ln${Id}P1`), doc.getElementById(`ln${Id}P2`)];
+  };
+  /** The parts of a lesson that its script drew come into sight. */
+  const show = (lesson) => { if (doc.querySelectorAll) doc.querySelectorAll(`#lesson-${lesson} .ln-part[hidden]`).forEach(p => { p.hidden = false; }); };
+
   // the Spanish of these words (module 'kit') is in before a lesson draws: a lesson waits for LearnKit.ready
   const ready = I18N.load('kit').catch(() => {});
-  window.LearnKit = { on, say, plain, focus, choose, estimate, judge, order, group, chips, stepper, slider, picker, map, ready };
+  window.LearnKit = { on, say, plain, list, focus, choose, estimate, judge, order, group, chips, stepper, slider, picker, map, goals, practice, show, ready };
 })();

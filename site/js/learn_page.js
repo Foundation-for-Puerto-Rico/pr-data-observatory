@@ -4,7 +4,7 @@
    One lesson is open at a time (decision 137, step 2): the address says which, and learn.html?view=all is the whole page as before. A lesson the
    visitor marks as done gets a check mark, kept in this browser only.
    What a lesson draws is not part of the page's first load. The figures of "In the observatory" (js/learn_figs.js) are added when a lesson is
-   opened; a lesson the visitor does (decision 137; A4 is the first) adds its kit, script and values the same way (the end of this file). */
+   opened; a lesson the visitor does (decision 137; the seven of "Read a map") adds its kit, script and values the same way (the end of this file). */
 (function () {
   'use strict';
   const L = window.LEARN, cards = document.getElementById('lnCards');
@@ -66,7 +66,7 @@
   // the list (data-view="home" on <main>; learn.css), so nothing jumps when this script runs. ----
   const asked = {};
   const addJs = (src) => asked[src] || (asked[src] = new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = () => { s.remove(); delete asked[src]; fail(new Error(src)); }; document.head.appendChild(s); }));
-  const FIGS = 'js/learn_figs.js?v=1';   // the figures of the lessons that are not yet lessons the visitor does
+  const FIGS = 'js/learn_figs.js?v=2';   // the figures of the lessons that are not yet lessons the visitor does
   const main = $('lnMain'), ALL = /(^|[?&])view=all(&|$)/.test(location.search || '');
   let at = null;   // the lesson that is open
   function drawOpen(view) {
@@ -128,8 +128,17 @@
 
   // ---- the lessons the visitor does (docs/learn.md, "Lessons you do"; decision 137): the kit, the lesson's own script and its values are not part
   // of the page. They are added when the lesson comes near the screen, or when a link opens it, in this order; each lesson then draws itself. ----
-  const KIT = ['js/core/text.js?v=2', 'js/learn_kit.js?v=1'];
-  const DO = { classes: ['js/core/classify.js?v=2', 'js/core/minimap.js?v=2', 'js/learn_map.js?v=1', 'js/learn_do_classes_data.js?v=1', 'js/learn_do_classes.js?v=1'] };
+  const KIT = ['js/core/text.js?v=2', 'js/learn_kit.js?v=2'];
+  const MINI = 'js/core/minimap.js?v=2', MAP = 'js/learn_map.js?v=1';   // the small map's code, and the outlines of the 78 municipios
+  const DO = {   // each lesson: what it needs, then its values, then its script. Each file is named with its own version, so one can change alone
+    shapes: ['js/learn_do_shapes_data.js?v=1', 'js/learn_do_shapes.js?v=1'],
+    attributes: [MINI, 'js/learn_do_attributes_data.js?v=1', 'js/learn_do_attributes.js?v=1'],
+    relations: ['js/learn_do_relations_data.js?v=1', 'js/learn_do_relations.js?v=1'],
+    classes: ['js/core/classify.js?v=2', MINI, MAP, 'js/learn_do_classes_data.js?v=1', 'js/learn_do_classes.js?v=1'],
+    rates: [MINI, MAP, 'js/learn_do_rates_data.js?v=1', 'js/learn_do_rates.js?v=1'],
+    sure: ['js/learn_do_sure_data.js?v=1', 'js/learn_do_sure.js?v=1'],
+    stack: [MINI, MAP, 'js/learn_do_stack_data.js?v=1', 'js/learn_do_stack.js?v=1'],
+  };
   const open = (id) => Promise.all(KIT.concat(DO[id]).map(addJs)).catch((e) => console.error(e));   // a lesson that cannot load keeps its text, its map links and its questions
   for (const l of L.lessons) {
     const sec = l.do && DO[l.id] && document.getElementById('lesson-' + l.id);
