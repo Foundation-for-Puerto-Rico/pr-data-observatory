@@ -25,7 +25,7 @@ else DataStandards.start = function () {
   const LANG = I18N.lang, pick = (o) => o ? (o[LANG] || o.en) : '';
   const COUNT = {
     files: (a, b) => T('{a} of {b} files', { a, b }), series: (a, b) => T('{a} of {b} series', { a, b }),
-    records: (a, b) => T('{a} of {b} file records', { a, b }), sources: (a, b) => T('{a} of {b} source records', { a, b }),
+    records: (a, b) => T('{a} of {b} file records', { a, b }), sources: (a, b) => T('{a} of {b} source records', { a, b }), lists: (a, b) => T('{a} of {b} lists of classes', { a, b }),
   };
   const chip = (cls, icon, label) => `<span class="dm-st ${cls}"><span class="ms-icon" aria-hidden="true">${icon}</span>${esc(label)}</span>`;
   const fail = (e) => { $('#dsRules').innerHTML = `<tbody><tr><td>${esc(T('The data standards could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; };
@@ -48,7 +48,7 @@ else DataStandards.start = function () {
     return whyList(r);
   }
   function whyList(r) {
-    const many = (n) => r.unit === 'series' ? Tn(n, '{n} series', '{n} series') : Tn(n, '{n} file', '{n} files');
+    const many = (n) => r.unit === 'series' ? Tn(n, '{n} series', '{n} series') : r.unit === 'lists' ? Tn(n, '{n} list', '{n} lists') : Tn(n, '{n} file', '{n} files');
     return (r.exceptions || []).map(g => `<p class="ds-why">${esc(g.reason ? pick(g.reason) : T('No reason stated yet.'))}</p><details class="ds-items"><summary>${esc(many(g.items.length))}</summary><p>${g.items.map(esc).join(', ')}</p></details>`).join('') || '—';
   }
   function render(ds) {

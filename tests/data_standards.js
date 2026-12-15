@@ -61,11 +61,9 @@ const RULES = [
   { id: 'missing', unit: 'files', checked: true,
     name: { en: 'Missing values are blank, not a code', es: 'Los valores faltantes están en blanco, no son un código' },
     what: { en: 'No file holds a code among its numbers: not a survey code for "no estimate", and not a number made of nines that repeats. A blank or a special value takes a status from one list, matched to the international SDMX codes.', es: 'Ningún archivo guarda un código entre sus números: ni un código de encuesta para "sin estimado", ni un número hecho de nueves que se repite. Un valor en blanco o especial lleva un estado de una sola lista, alineada con los códigos internacionales SDMX.' } },
-  { id: 'classes', unit: 'lists', checked: false,
+  { id: 'classes', unit: 'lists', checked: true,
     name: { en: 'Lists of classes name their revision', es: 'Las listas de clases indican su revisión' },
-    what: { en: 'A list of classes (industry sectors, age groups, flood zones, land uses) names its source and its revision.', es: 'Una lista de clases (sectores de industria, grupos de edad, zonas de inundación, usos del terreno) indica su fuente y su revisión.' },
-    open: { en: 'No list of classes is registered yet. Each one follows its source, and the dictionary entry of each figure names that source.',
-      es: 'Todavía no hay ninguna lista de clases registrada. Cada una sigue a su fuente, y la ficha del diccionario de cada cifra nombra esa fuente.' } },
+    what: { en: 'A list of classes (industry sectors, causes of death, flood zones, land uses) names its source and its revision, and says where the source states it. The register of lists names the files and fields that hold each one.', es: 'Una lista de clases (sectores de industria, causas de muerte, zonas de inundación, usos del terreno) indica su fuente y su revisión, y dónde la fuente la declara. El registro de listas indica los archivos y campos que contienen cada una.' } },
   { id: 'formats', unit: 'files', checked: true,
     name: { en: 'Files use standard formats', es: 'Los archivos usan formatos estándar' },
     what: { en: 'Field names are lower case with underscores. Map files use the standard reference system (WGS 84), longitude before latitude, with no more than six decimals.', es: 'Los nombres de los campos van en minúsculas con guiones bajos. Los archivos de mapa usan el sistema de referencia estándar (WGS 84), longitud antes que latitud, con seis decimales como máximo.' } },
@@ -229,8 +227,31 @@ function measure(root = ROOT) {
     check('value_type', d.key, VALUE_TYPES.has(d.type) ? [] : [{ part: 'type', detail: `type ${JSON.stringify(d.type)}` }]);
   }
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
+  for (const c of classFaults(root, sources, byId, alias)) check('classes', c.id, c.faults);
   for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
   return { R, files, series: E.list().length, blanks };
+}
+
+/** Rule 9 (decision 135, step 7): each list of dictionary_src/classifications.json against the repository. Its sources are records of sources.json,
+    its revision is stated (a null revision is a fault the exceptions explain), the words of revision_from are in that file, each file it names is
+    published and holds each field it names (as a key or a value of the JSON text), and its crosswalk and dictionary entry exist. */
+function classFaults(root, sources, byId, alias) {
+  const reg = readJson(path.join(root, 'dictionary_src', 'classifications.json')), known = (id) => !!(sources[id] && sources[id].id) || !!(sources._aliases || {})[id];
+  const text = new Map(), read = (f) => { if (!text.has(f)) { try { text.set(f, fs.readFileSync(path.join(root, f), 'utf8')); } catch (e) { text.set(f, null); } } return text.get(f); };
+  return reg.lists.map(c => {
+    const faults = [];
+    for (const s of c.sources) if (!known(s)) faults.push({ part: 'source ' + s, detail: `its source ${s} is not in sources.json` });
+    if (!c.revision) faults.push({ part: 'revision', detail: 'names no revision' });
+    else if (!c.revision_from || !(read(c.revision_from.file) || '').includes(c.revision_from.text)) faults.push({ part: 'revision_from', detail: `the words ${JSON.stringify(c.revision_from && c.revision_from.text)} are not in ${c.revision_from && c.revision_from.file}` });
+    for (const u of c.uses) {
+      const t = read(path.join('site', 'data', u.file));
+      if (t == null) { faults.push({ part: 'file ' + u.file, detail: `${u.file} is not published` }); continue; }
+      for (const f of u.fields) if (!t.includes('"' + f)) faults.push({ part: `field ${u.file} ${f}`, detail: `${u.file} holds no field or value ${f}` });
+    }
+    if (c.crosswalk && read(c.crosswalk) == null) faults.push({ part: 'crosswalk', detail: `${c.crosswalk} is not in the repository` });
+    if (c.entry && !byId.get(alias[c.entry] || c.entry)) faults.push({ part: 'entry', detail: `no dictionary entry ${c.entry}` });
+    return { id: c.id, faults };
+  });
 }
 
 /** Rule 8's statuses (decision 135, step 6; dictionary_src/value_status.json). For the series the map loads: how many have blanks, how many say why
@@ -340,5 +361,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, statusCount, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, statusCount, classFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
