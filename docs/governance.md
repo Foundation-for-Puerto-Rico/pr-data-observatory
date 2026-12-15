@@ -210,6 +210,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
 | Inventory | `site/data/registry.json` (generated) | Every published file with its size, counts, dates and review: what the Data management page shows |
 | Catalog in DCAT | `site/data/dcat.jsonld` (generated) | The inventory in the format other catalogs read (W3C DCAT 3): each published file of figures or map layers with its dates, version, download address and sources (`docs/data-standards.md`, section 12) |
+| Schemas of the files | `site/data/datapackage.json` (generated) | The columns of each published file of figures or map layers, with type, meaning and unit, in the Data Package standard (`docs/data-standards.md`, section 12) |
 | Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
 | Glossary | `dictionary_src/glossary.json` | Every technical term with its definition and source |
 | Explained exceptions | `dictionary_src/audit_exceptions.json` | Every flag the consistency rules raise, with its reason |

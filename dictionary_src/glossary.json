@@ -16575,6 +16575,58 @@
   ]
  },
  {
+  "id": "data-package",
+  "term": "Data Package",
+  "term_es": "Data Package",
+  "plain": "An open standard for describing a set of data files in one file, datapackage.json: where each file is, its format, its sources and, for a table, the schema of its columns. A program that reads the standard can load the files with the right types. The observatory follows version 2, in the file data/datapackage.json.",
+  "plain_es": "Estándar abierto para describir un grupo de archivos de datos en un solo archivo, datapackage.json: dónde está cada archivo, su formato, sus fuentes y, si es una tabla, el esquema de sus columnas. Un programa que lee el estándar puede cargar los archivos con los tipos correctos. El observatorio sigue la versión 2, en el archivo data/datapackage.json.",
+  "source": {
+   "name": "Data Package standard, version 2",
+   "url": "https://datapackage.org/standard/data-package/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Data Package"
+   ],
+   "es": [
+    "Data Package"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
+  "id": "table-schema",
+  "term": "Table Schema",
+  "term_es": "Table Schema",
+  "plain": "The part of the Data Package standard that describes the columns of a table: the name, type and meaning of each one, which texts stand for a missing value, and which column identifies a row.",
+  "plain_es": "La parte del estándar Data Package que describe las columnas de una tabla: el nombre, el tipo y el significado de cada una, qué textos representan un valor que falta y qué columna identifica una fila.",
+  "source": {
+   "name": "Data Package standard, version 2: Table Schema",
+   "url": "https://datapackage.org/standard/table-schema/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Table Schema"
+   ],
+   "es": [
+    "Table Schema"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
   "id": "average-household-size",
   "term": "Average household size",
   "term_es": "Tamaño promedio del hogar",
