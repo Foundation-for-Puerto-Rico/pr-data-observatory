@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170016383,
+ "total_bytes": 170017895,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,12 +12,12 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 255,
-  "bytes": 170016383,
+  "bytes": 170017895,
   "records": 11546219,
   "fields": 3150,
-  "values": 16143217,
+  "values": 16143364,
   "items": 1432,
-  "vertices": 4639968,
+  "vertices": 4640049,
   "counted_files": 211,
   "documenting_items": 982,
   "first_published": "2026-10-01",
@@ -549,10 +549,10 @@
   {
    "date": "2026-12-15",
    "files": 255,
-   "bytes": 170016383,
+   "bytes": 170017895,
    "records": 11546219,
    "fields": 3150,
-   "values": 16143217,
+   "values": 16143364,
    "items": 1432
   }
  ],
@@ -1590,7 +1590,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36464,
-   "gzip_bytes": 10877,
+   "gzip_bytes": 10879,
    "loaded_by": [
     {
      "route": "map",
@@ -4210,8 +4210,8 @@
   {
    "file": "exposure_barrio.json",
    "title": "Residents and housing units exposed to flood, sea level rise, storm surge and protected land, and near transit, by barrio",
-   "bytes": 198821,
-   "gzip_bytes": 29485,
+   "bytes": 198861,
+   "gzip_bytes": 29512,
    "loaded_by": [],
    "title_es": "Residentes y unidades de vivienda expuestos a inundación, aumento del nivel del mar, marejada ciclónica y áreas protegidas, y cerca del transporte, por barrio",
    "domains": [
@@ -4233,7 +4233,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 8,
+   "versions": 7,
    "documented_by": 13,
    "review": {
     "status": "unstated",
@@ -4266,8 +4266,8 @@
   {
    "file": "exposure_municipio.json",
    "title": "Residents and housing units exposed to flood, sea level rise, storm surge and protected land, and near transit, by municipio",
-   "bytes": 32827,
-   "gzip_bytes": 9493,
+   "bytes": 32836,
+   "gzip_bytes": 9502,
    "loaded_by": [
     {
      "route": "profile",
@@ -4302,7 +4302,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 8,
+   "versions": 7,
    "documented_by": 13,
    "review": {
     "status": "unstated",
@@ -4335,8 +4335,8 @@
   {
    "file": "exposure_tract.json",
    "title": "Residents and housing units exposed to flood, sea level rise, storm surge and protected land, and near transit, by census tract",
-   "bytes": 226268,
-   "gzip_bytes": 35622,
+   "bytes": 226301,
+   "gzip_bytes": 35638,
    "loaded_by": [],
    "title_es": "Residentes y unidades de vivienda expuestos a inundación, aumento del nivel del mar, marejada ciclónica y áreas protegidas, y cerca del transporte, por sector censal",
    "domains": [
@@ -4358,7 +4358,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 8,
+   "versions": 7,
    "documented_by": 13,
    "review": {
     "status": "unstated",
@@ -6876,7 +6876,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4814,
+   "gzip_bytes": 4808,
    "loaded_by": [
     {
      "route": "map",
@@ -6918,7 +6918,7 @@
    "vertices": null,
    "first_published": "2026-10-01",
    "last_updated": "2026-12-15",
-   "versions": 23,
+   "versions": 22,
    "documented_by": 24,
    "review": {
     "status": "none",
@@ -6928,8 +6928,8 @@
   {
    "file": "municipalities.json",
    "title": "Municipality statistics (tourism, exposure, transit, housing indicators)",
-   "bytes": 166662,
-   "gzip_bytes": 23179,
+   "bytes": 166666,
+   "gzip_bytes": 23198,
    "loaded_by": [
     {
      "route": "map",
@@ -6974,7 +6974,7 @@
    "vertices": null,
    "first_published": "2026-10-01",
    "last_updated": "2026-12-15",
-   "versions": 21,
+   "versions": 20,
    "documented_by": 95,
    "review": {
     "status": "unstated",
@@ -7512,8 +7512,8 @@
   {
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
-   "bytes": 98488,
-   "gzip_bytes": 18653,
+   "bytes": 98493,
+   "gzip_bytes": 18663,
    "loaded_by": [
     {
      "route": "map",
@@ -7528,7 +7528,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-14",
+   "built": "2026-12-15",
    "kind": "data",
    "records": 484,
    "fields": 38,
@@ -7536,7 +7536,7 @@
    "vertices": 362,
    "first_published": "2026-10-02",
    "last_updated": "2026-12-15",
-   "versions": 13,
+   "versions": 12,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -7671,8 +7671,8 @@
   {
    "file": "place_access.json",
    "title": "Access of tourism places to transit stops with a current timetable (columns)",
-   "bytes": 626741,
-   "gzip_bytes": 110731,
+   "bytes": 626064,
+   "gzip_bytes": 110888,
    "loaded_by": [],
    "title_es": "Acceso de los lugares turísticos a paradas con horario vigente (columnas)",
    "domains": [
@@ -7687,11 +7687,11 @@
    "kind": "data",
    "records": 34668,
    "fields": 7,
-   "values": 187745,
+   "values": 187892,
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 12,
+   "versions": 11,
    "documented_by": 7,
    "review": {
     "status": "unstated",
@@ -10102,8 +10102,8 @@
   {
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
-   "bytes": 74643,
-   "gzip_bytes": 25733,
+   "bytes": 74657,
+   "gzip_bytes": 25742,
    "loaded_by": [
     {
      "route": "treach",
@@ -10125,7 +10125,7 @@
    "vertices": null,
    "first_published": "2026-11-24",
    "last_updated": "2026-12-15",
-   "versions": 22,
+   "versions": 21,
    "documented_by": 0,
    "review": {
     "status": "unstated",
@@ -10145,7 +10145,7 @@
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
    "bytes": 721891,
-   "gzip_bytes": 147802,
+   "gzip_bytes": 147803,
    "loaded_by": [
     {
      "route": "3d",
@@ -10167,7 +10167,7 @@
    "vertices": 31398,
    "first_published": "2026-10-01",
    "last_updated": "2026-12-15",
-   "versions": 21,
+   "versions": 20,
    "documented_by": 14,
    "review": {
     "status": "unstated",
@@ -10186,8 +10186,8 @@
   {
    "file": "transit_supply.json",
    "title": "Transit supply: scheduled service by stop pattern, route and stop, hour by hour",
-   "bytes": 874664,
-   "gzip_bytes": 81163,
+   "bytes": 874647,
+   "gzip_bytes": 81160,
    "loaded_by": [],
    "title_es": "Oferta de transporte colectivo: servicio programado por patrón de paradas, ruta y parada, hora por hora",
    "domains": [
@@ -10197,7 +10197,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-24",
+   "built": "2026-12-15",
    "kind": "data",
    "records": 5362,
    "fields": 44,
@@ -10205,7 +10205,7 @@
    "vertices": null,
    "first_published": "2026-10-09",
    "last_updated": "2026-12-15",
-   "versions": 7,
+   "versions": 6,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10224,8 +10224,8 @@
   {
    "file": "transport.json",
    "title": "Transit stops, stations, taxi stands, EV charging",
-   "bytes": 1561515,
-   "gzip_bytes": 129873,
+   "bytes": 1561501,
+   "gzip_bytes": 129874,
    "loaded_by": [],
    "title_es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos",
    "domains": [
@@ -10242,7 +10242,7 @@
    "vertices": 4486,
    "first_published": "2026-10-01",
    "last_updated": "2026-12-15",
-   "versions": 12,
+   "versions": 11,
    "documented_by": 21,
    "review": {
     "status": "unstated",
@@ -10261,8 +10261,8 @@
   {
    "file": "trips.json",
    "title": "Transit timetables (weekday)",
-   "bytes": 1513476,
-   "gzip_bytes": 287593,
+   "bytes": 1515591,
+   "gzip_bytes": 288272,
    "loaded_by": [
     {
      "route": "3d",
@@ -10281,10 +10281,10 @@
    "records": 3562,
    "fields": 8,
    "values": 177132,
-   "vertices": 20699,
+   "vertices": 20780,
    "first_published": "2026-10-01",
    "last_updated": "2026-12-15",
-   "versions": 11,
+   "versions": 10,
    "documented_by": 1,
    "review": {
     "status": "unstated",
