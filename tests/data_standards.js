@@ -73,11 +73,10 @@ const RULES = [
     what: { en: 'A file states at its top when it was built and its sources.', es: 'Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes.' },
     open: { en: 'The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.',
       es: 'Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo.' } },
-  { id: 'comparability', unit: 'sources', checked: false,
-    name: { en: 'Sources say which one to rely on', es: 'Las fuentes dicen en cuál confiar' },
-    what: { en: 'A source record says who has the authority over the figure and which publisher it came through.', es: 'El registro de una fuente indica quién tiene la autoridad sobre la cifra y por cuál publicador llegó.' },
-    open: { en: 'The other source records name the publisher and the license, but not which source to rely on when two measure the same subject.',
-      es: 'Los demás registros de fuentes nombran al publicador y la licencia, pero no en cuál fuente confiar cuando dos miden un mismo tema.' } },
+  { id: 'comparability', unit: 'subjects', checked: true,   // required since step 8 of the plan: dictionary_src/comparisons.json, compareFaults below
+    name: { en: 'Sources say how they differ', es: 'Las fuentes dicen en qué difieren' },
+    what: { en: 'Where two or more sources measure the same subject (residents, jobs, housing units, income, public money), the dictionary says what differs and which one the observatory uses for what. Each of those sources says which body has the authority over the figure and the path it took (its lineage), and the entries that hold the figures link to the subject.',
+      es: 'Cuando dos o más fuentes miden un mismo tema (residentes, empleos, viviendas, ingreso, dinero público), el diccionario dice en qué difieren y cuál usa el observatorio para qué. Cada una de esas fuentes indica qué organismo tiene la autoridad sobre la cifra y el camino que siguió (su linaje), y las entradas que contienen las cifras enlazan al tema.' } },
 ];
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -229,7 +228,7 @@ function measure(root = ROOT) {
   }
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
   for (const c of classFaults(root, sources, byId, alias)) check('classes', c.id, c.faults);
-  for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
+  for (const c of compareFaults(root, sources, byId, alias)) check('comparability', c.id, c.faults);
   return { R, files, series: E.list().length, blanks, counted: countedOf(E.list(), entryOf, readJson(path.join(root, 'dictionary_src', 'units.json'))) };
 }
 
@@ -265,6 +264,32 @@ function classFaults(root, sources, byId, alias) {
     if (c.crosswalk && read(c.crosswalk) == null) faults.push({ part: 'crosswalk', detail: `${c.crosswalk} is not in the repository` });
     if (c.entry && !byId.get(alias[c.entry] || c.entry)) faults.push({ part: 'entry', detail: `no dictionary entry ${c.entry}` });
     return { id: c.id, faults };
+  });
+}
+
+/** Rule 12 (decision 135, step 8): each subject of dictionary_src/comparisons.json. It names two sources or more, each a record of sources.json
+    with a lineage; it says what differs, in English (the Spanish may be held for review); each dictionary entry it names exists and shares a
+    source with it; and the dictionary has its entry (compare.<id>, comparisons.py), which the named entries link back to. */
+function compareFaults(root, sources, byId, alias) {
+  const reg = readJson(path.join(root, 'dictionary_src', 'comparisons.json')), rec = (id) => sources[(sources._aliases || {})[id] || id];
+  return reg.subjects.map(s => {
+    const faults = [], mine = new Set(s.sources.map(x => (sources._aliases || {})[x] || x));
+    if (s.sources.length < 2) faults.push({ part: 'sources', detail: 'names fewer than two sources' });
+    for (const x of s.sources) {
+      const r = rec(x);
+      if (!r || !r.id) faults.push({ part: 'source ' + x, detail: `its source ${x} is not in sources.json` });
+      else if (!r.lineage) faults.push({ part: 'lineage ' + x, detail: `its source ${x} states no lineage` });
+    }
+    if (!s.differs || !s.differs.en) faults.push({ part: 'differs', detail: 'says nothing of what differs' });
+    const own = byId.get('compare.' + s.id);
+    if (!own) faults.push({ part: 'entry', detail: `no dictionary entry compare.${s.id} (run python comparisons.py)` });
+    for (const id of s.entries) {
+      const e = byId.get(alias[id] || id);
+      if (!e) { faults.push({ part: 'entry ' + id, detail: `no dictionary entry ${id}` }); continue; }
+      if (!(e.sources || []).some(x => mine.has(x))) faults.push({ part: 'entry ' + id, detail: `${id} shares no source with the subject` });
+      if (own && !(e.see_also || []).includes(own.id)) faults.push({ part: 'link ' + id, detail: `${id} does not link back to compare.${s.id}` });
+    }
+    return { id: s.id, faults };
   });
 }
 
@@ -379,5 +404,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, statusCount, countedOf, classFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, statusCount, countedOf, classFaults, compareFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

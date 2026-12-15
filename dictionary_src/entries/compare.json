@@ -1,0 +1,867 @@
+[
+ {
+  "id": "compare.residents",
+  "name": "Residents: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure residents differ, and which one the observatory uses for what.",
+  "definition": "4 sources report residents: US Census Bureau — TIGERweb boundaries and counts; US Census Bureau — Population Estimates (municipios); US Census Bureau — American Community Survey 5-year; United Nations, World Population Prospects 2024. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "census_tiger",
+   "census_pep",
+   "acs5",
+   "un_wpp"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "A count on census day, a yearly estimate and a five-year survey: three dates and methods. Each figure is cited with its source and its period. The UN's estimates only check the net migration.",
+  "see_also": [
+   "municipalities.population_2020",
+   "housing.pop_change_since_2020_pct",
+   "population.acs_population",
+   "netmig_age.netmig_10_plus"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.housing_units",
+  "name": "Housing units and vacancy: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure housing units and vacancy differ, and which one the observatory uses for what.",
+  "definition": "3 sources report housing units and vacancy: US Census Bureau — 2010 and 2020 Census housing occupancy; US Census Bureau — TIGERweb boundaries and counts; US Census Bureau — American Community Survey 5-year. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "census_decennial",
+   "census_tiger",
+   "acs5"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The census count and the survey measure vacancy differently. Each is compared only with itself.",
+  "see_also": [
+   "housing.census_housing_units",
+   "housing.census_vacancy_pct",
+   "housing.census_vacant_units",
+   "housing.vacancy_pct",
+   "housing.vacant_units",
+   "municipalities.residents_per_unit"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.jobs",
+  "name": "Jobs and work: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure jobs and work differ, and which one the observatory uses for what.",
+  "definition": "6 sources report jobs and work: BLS — Quarterly Census of Employment and Wages (QCEW); U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01); BLS — Local Area Unemployment Statistics (LAUS); US Census Bureau — American Community Survey 5-year; BLS — Occupational Employment and Wage Statistics (OEWS), state file; US Census Bureau — County-to-County Commuting Flows (American Community Survey 2016-2020). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "bls_qcew",
+   "econ_census_2022",
+   "bls_laus",
+   "acs5",
+   "bls_oews",
+   "census_commuting_flows"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The QCEW and the Economic Census count jobs where the work is done. LAUS and the survey count residents where they live. LAUS is the series for the latest year of unemployment.",
+  "see_also": [
+   "economy.qcew_jobs",
+   "economy.ecn_employees",
+   "economy.laus_employed",
+   "economy.laus_unemp_rate",
+   "housing.unemployment_rate_pct",
+   "economy.workers_16plus",
+   "commuting.daytime_population",
+   "economy.jobs_per_employed_resident"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.income",
+  "name": "Income: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure income differ, and which one the observatory uses for what.",
+  "definition": "2 sources report income: US Census Bureau — American Community Survey 5-year; US Census Bureau — American Community Survey 1-year. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "acs5",
+   "acs1"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The same table of median household income: five-year estimates for municipios and smaller areas, one-year estimates for Puerto Rico and the United States.",
+  "see_also": [
+   "housing.median_hh_income",
+   "municipalities.median_hh_income",
+   "econ_inflation.inflation"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.prices",
+  "name": "Prices: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure prices differ, and which one the observatory uses for what.",
+  "definition": "2 sources report prices: DTRH — Índice de Precios al Consumidor de Puerto Rico (consumer price index); BLS — Consumer Price Index (CPI-U, US city average). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "dtrh_cpi",
+   "bls_cpi"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "DTRH's index is Puerto Rico's. BLS's covers the US city average and restates the dollar layers of the Analysis tab. They are measured differently.",
+  "see_also": [
+   "econ_inflation.inflation",
+   "measures.inflation_adjustment",
+   "layers.economy_inflation"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.expected_inflation",
+  "name": "Expected inflation: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure expected inflation differ, and which one the observatory uses for what.",
+  "definition": "2 sources report expected inflation: Federal Reserve Bank of Cleveland — inflation expectations; Federal Reserve Bank of Philadelphia — Survey of Professional Forecasters, inflation forecasts. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "frbc_inflation_expectations",
+   "frbp_spf"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The Cleveland Fed's model gives the central path. The Philadelphia Fed's survey is a cross-check.",
+  "see_also": [
+   "econ_inflation.inflation"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.deaths",
+  "name": "Deaths: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure deaths differ, and which one the observatory uses for what.",
+  "definition": "4 sources report deaths: Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths); CDC, National Center for Health Statistics — VSRR Provisional Drug Overdose Death Counts; CDC — Heart disease and stroke mortality by county (Interactive Atlas of Heart Disease and Stroke); National Cancer Institute and CDC — State Cancer Profiles. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "pr_death_records",
+   "cdc_vsrr_overdose",
+   "cdc_dhdsp",
+   "nci_scp"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The Registro Demográfico's records, counted by residence, give the figures by municipio. CDC receives the same deaths and publishes its own counts and smoothed rates. They do not match one by one.",
+  "see_also": [
+   "deaths_cause.deaths_heart_rate",
+   "heart_stroke.hd_deaths",
+   "deaths_cause.deaths_stroke_rate",
+   "heart_stroke.stroke_deaths"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.health_plans",
+  "name": "Health plans: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure health plans differ, and which one the observatory uses for what.",
+  "definition": "2 sources report health plans: Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio (monthly enrollment in the government health plan); CMS — Medicare Monthly Enrollment. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "ases_beneficiarios",
+   "cms_medicare_enrollment"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Platino plans are Medicare Advantage plans, so people in them are also in CMS's Medicare count.",
+  "see_also": [
+   "economy.platino_enrolled",
+   "economy.vital_platino_enrolled",
+   "health.medicare_benes",
+   "health.medicare_ma_pct"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.air_passengers",
+  "name": "Air passengers: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure air passengers differ, and which one the observatory uses for what.",
+  "definition": "4 sources report air passengers: BTS — T-100 Segment Summary by Origin Airport; BTS — T-100 Segment (All Carriers), Air Carrier Statistics (Form 41 Traffic); FAA — Commercial Service Airports, passenger boardings (enplanements); FPR — Visitor Economy Performance (VEP) model, results. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "bts_t100",
+   "bts_t100_segment",
+   "faa_enplanements",
+   "fpr_vep"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "BTS and FAA each count boardings: the island totals differ by less than 1%. The visitor model keeps a copy of BTS's table.",
+  "see_also": [
+   "infrastructure.air_passengers",
+   "infrastructure.air_enplanements_faa"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.official_lists_osm",
+  "name": "Official lists and OpenStreetMap: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure official lists and OpenStreetMap differ, and which one the observatory uses for what.",
+  "definition": "6 sources report official lists and OpenStreetMap: FAA airports (BTS National Transportation Atlas Database); USGS — The National Map, National Structures Dataset; US DOE Alternative Fuels Data Center — fueling stations (BTS National Transportation Atlas Database); CMS — Provider Data Catalog (hospitals, dialysis facilities, nursing homes, home health agencies, hospice); HHS — COVID-19 Reported Patient Impact and Hospital Capacity by Facility (geocoded hospital addresses); OpenStreetMap. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "faa_airports",
+   "usgs_structures",
+   "afdc_stations",
+   "cms_provider_data",
+   "hhs_hospital_capacity",
+   "osm"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Where an official list exists it is used, and OpenStreetMap fills in or places the points.",
+  "see_also": [
+   "municipalities.airports",
+   "facilities.fire_stations",
+   "layers.evcharge",
+   "municipalities.ev_charging",
+   "health.cms_hospitals",
+   "conditions.hosp_drive_min"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.buildings_roads",
+  "name": "Buildings, shops and roads: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure buildings, shops and roads differ, and which one the observatory uses for what.",
+  "definition": "5 sources report buildings, shops and roads: Overture Maps Foundation — Buildings; Overture Maps Foundation — Places; OpenStreetMap; US Census Bureau — TIGER/Line Shapefiles, all lines (EDGES); FHWA — Highway Performance Monitoring System (HPMS). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "overture_buildings",
+   "overture",
+   "osm",
+   "census_tiger_lines",
+   "fhwa_hpms"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Overture's buildings include OpenStreetMap's. Routes follow OpenStreetMap's roads; intersections are counted on the Census Bureau's lines; traffic comes from FHWA.",
+  "see_also": [
+   "buildings.bld_n",
+   "conditions.street_intersections",
+   "infrastructure.traffic_vkt",
+   "layers.traffic_roads"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.schools",
+  "name": "Schools and colleges: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure schools and colleges differ, and which one the observatory uses for what.",
+  "definition": "6 sources report schools and colleges: Urban Institute, Education Data Portal: NCES Common Core of Data school directory; Urban Institute, Education Data Portal: NCES IPEDS directory and fall enrollment; NCES — IPEDS completions and institutional directory; Urban Institute, Education Data Portal: Civil Rights Data Collection; Urban Institute, Education Data Portal: EDFacts state assessments; Departamento de Educación de Puerto Rico — Perfil Escolar, Pruebas estandarizadas (CRECE). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "urban_ccd",
+   "urban_ipeds",
+   "nces_ipeds",
+   "urban_crdc",
+   "urban_edfacts",
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The Urban Institute's portal republishes federal collections. Degrees are read straight from NCES. CRECE is not comparable with the earlier test results.",
+  "see_also": [
+   "education.sch_enroll",
+   "education.he_enroll",
+   "degrees.deg_bachelor",
+   "proficiency.prof_math_pct",
+   "economy.crece_math_pct",
+   "school_conditions.crdc_absent_pct"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.protected_areas",
+  "name": "Protected areas: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure protected areas differ, and which one the observatory uses for what.",
+  "definition": "2 sources report protected areas: DRNA — Áreas Naturales Protegidas 2024 (inventory of protected natural areas); USGS — PAD-US 4.1 (protected areas). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "drna_anp",
+   "padus"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The DRNA's 2024 inventory replaces the 2018 records that PAD-US carries. Federal lands stay with PAD-US.",
+  "see_also": [
+   "places.protected_area",
+   "land.padus_manager",
+   "measures.route_protected"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.electricity",
+  "name": "Electricity: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure electricity differ, and which one the observatory uses for what.",
+  "definition": "4 sources report electricity: LUMA Energy — filings with the Puerto Rico Energy Bureau (distributed generation data and monthly metrics); EIA — Form EIA-860M, Monthly Update to the Annual Electric Generator Report; EIA — Form EIA-861M, Monthly Electric Power Industry Report (sales to ultimate customers); EIA — International Energy Data (bulk file INTL.zip). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "luma_bureau",
+   "eia_860m",
+   "eia_861m",
+   "eia_intl"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Rooftop solar comes from LUMA's filings. Power plants and the residential price come from EIA.",
+  "see_also": [
+   "energy.en_batteries",
+   "infrastructure.power_plants",
+   "infrastructure.power_renewable_mw",
+   "energy.page"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.transit",
+  "name": "Transit: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure transit differ, and which one the observatory uses for what.",
+  "definition": "6 sources report transit: Autoridad de Transporte Integrado (ATI) — GTFS open data; Municipal transit GTFS feeds (National RTAP portal); FTA — National Transit Database, Puerto Rico reporters; Instituto de Estadísticas de Puerto Rico — Mapa de rutas de porteadores públicos (Autoridad de Carreteras y Transportación); OpenStreetMap; FPR — Eastern Region baseline (field survey and traced routes, 2025). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "ati_gtfs",
+   "muni_gtfs",
+   "ntd",
+   "iepr_publicos",
+   "osm",
+   "fpr_baseline"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Official feeds first. OpenStreetMap routes that name the AMA, ATI or Bayamón are left out, because those come from official feeds.",
+  "see_also": [
+   "places.transit_m",
+   "municipalities.muni_system_routes",
+   "municipalities.muni_system",
+   "layers.publicos",
+   "layers.fpr_routes"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.property_tax",
+  "name": "Property tax: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure property tax differ, and which one the observatory uses for what.",
+  "definition": "3 sources report property tax: Centro de Recaudación de Ingresos Municipales (CRIM) — Tipos contributivos sobre la propiedad mueble e inmueble (property tax rates by municipio); Financial Oversight and Management Board for Puerto Rico — CRIM fiscal plan as certified on 20 May 2022 (appendices 6, 9 and 10); Oficina del Contralor de Puerto Rico — Estadísticas Municipales (workbook Banco Central Municipios). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "crim_tipos",
+   "fomb_crim_plan",
+   "ocpr_estadisticas"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Rates from CRIM's tables. Values, billing and collections from the CRIM fiscal plan. The amount each municipio budgets from the Comptroller's workbook.",
+  "see_also": [
+   "economy.ptax_real_rate",
+   "economy.ptax_real_billed",
+   "economy.ptax_real_collected",
+   "economy.muni_budget_property_tax"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.coastal_flooding",
+  "name": "Flooding from the sea: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure flooding from the sea differ, and which one the observatory uses for what.",
+  "definition": "4 sources report flooding from the sea: FEMA National Flood Hazard Layer (NFHL); NHC — SLOSH storm surge maps for Puerto Rico (Maximum of MEOWs, category 1 to 5, high tide); NOAA — Sea Level Rise Viewer; NOAA — Sea level rise scenarios (2022 report). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "fema_nfhl",
+   "nhc_slosh",
+   "noaa_slr",
+   "noaa_slr_scenarios"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "FEMA's flood area includes coastal surge, which NOAA's surge maps model apart. The counts overlap and are not added.",
+  "see_also": [
+   "places.sfha",
+   "exposure.pop_surge",
+   "hazards.slr_inundation",
+   "facility_exposure.fx_flood_n",
+   "facility_exposure.fx_slr_n"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.risk",
+  "name": "Risk and vulnerability: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure risk and vulnerability differ, and which one the observatory uses for what.",
+  "definition": "3 sources report risk and vulnerability: FEMA — National Risk Index, county table; Census Bureau — Community Resilience Estimates for Puerto Rico; CDC/ATSDR — Social Vulnerability Index 2022. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "fema_nri",
+   "census_cre",
+   "cdc_svi"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "FEMA leaves social vulnerability and community resilience empty for Puerto Rico. The Census Bureau's estimates fill part of that gap.",
+  "see_also": [
+   "environment.nri_eal_total",
+   "environment.cre_risk3_pct",
+   "svi.svi_overall"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.subsidized_housing",
+  "name": "Subsidized housing: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure subsidized housing differ, and which one the observatory uses for what.",
+  "definition": "3 sources report subsidized housing: HUD — Public Housing Developments (eGIS open data); HUD — National Low-Income Housing Tax Credit (LIHTC) Database; The State of Housing in Puerto Rico (FPR, 2023). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "hud_public_housing",
+   "hud_lihtc",
+   "fpr_housing_2023"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Two separate lists of HUD. The 2023 study's own table of tax credit projects has not been compared with HUD's database.",
+  "see_also": [
+   "facilities.ph_units",
+   "facilities.lihtc_units",
+   "study.headline_figures"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.earthquakes",
+  "name": "Earthquakes: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure earthquakes differ, and which one the observatory uses for what.",
+  "definition": "2 sources report earthquakes: USGS — ComCat earthquake catalog; USGS — ShakeMap. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "usgs_comcat",
+   "usgs_shakemap"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "One USGS service lists both.",
+  "see_also": [
+   "environment.quakes_m4",
+   "hazards.earthquakes_layer",
+   "hazards.shaking_layer"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.boundaries",
+  "name": "Boundaries: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure boundaries differ, and which one the observatory uses for what.",
+  "definition": "2 sources report boundaries: US Census Bureau — TIGERweb boundaries and counts; US Census Bureau — Cartographic boundary files, 2020 (1:500,000). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "census_tiger",
+   "census_cartographic"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "Areas and counts never come from the simplified outlines.",
+  "see_also": [
+   "geo.unit_km2",
+   "geo.unit_pop2020",
+   "geo.tracts_layer",
+   "geo.blockgroups_layer"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.gii_education",
+  "name": "Education series of the innovation index: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure education series of the innovation index differ, and which one the observatory uses for what.",
+  "definition": "2 sources report education series of the innovation index: UNESCO Institute for Statistics (UIS) — Data API; World Bank — World Development Indicators (WDI). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "unesco_uis",
+   "wb_wdi"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The World Bank mirrors UNESCO's series. The one with the most recent year is used.",
+  "see_also": [
+   "gii.upd_value",
+   "gii.upd_source",
+   "gii.components"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "compare.public_money",
+  "name": "Public money: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure public money differ, and which one the observatory uses for what.",
+  "definition": "5 sources report public money: USAspending.gov — federal awards by place of performance; FEMA — OpenFEMA assistance and declarations data; Federal Audit Clearinghouse — single audits; Oficina de Gerencia y Presupuesto (OGP) — budget data sheets (Sábana) of the Government of Puerto Rico; Junta de Planificación — Programa de Inversiones de Cuatro Años (PICA). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "usaspending",
+   "openfema",
+   "fac",
+   "ogp",
+   "jp_pica"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The same dollars at different stages. They are never added together (`docs/spending.md`).",
+  "see_also": [
+   "economy.fed_awards_total",
+   "economy.fema_pa_obligated",
+   "economy.fac_expended",
+   "economy.spending_state",
+   "economy.spending_pica"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ }
+]

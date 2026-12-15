@@ -221,10 +221,15 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   in the catalog (section 12).
 - Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
   (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
-- How many source records state one or the other: **counted**, standard 12.
+- Each subject of the table below: **required**, standard 12 (`tests/data_standards.js`, `compareFaults`).
 
 **Subjects that more than one source reports.** Every source named in this table has a lineage. **required**
-(`tests/test_data_standards_guide.py`).
+(`tests/test_data_standards_guide.py`). The table is the register `dictionary_src/comparisons.json`, which also gives the Spanish and names
+the dictionary entries that hold each subject's figures. `python comparisons.py` writes one dictionary entry for each subject (`compare.<id>`,
+group "Comparing sources"), whose "how to read it" is the third column; each entry the register names links back to it (`dictionary.py`).
+A new source that measures one of these subjects, or a new subject, goes into the register first; this table repeats it
+(`tests/test_comparisons.py`). The Data page's search leaves these entries out: it finds datasets. On the map, the legend says when the
+layers on it count different things, such as jobs where the work is done beside employed residents (`docs/engine.md`, "What a layer counts").
 
 | Subject | Sources | What to know |
 |---|---|---|
@@ -341,7 +346,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
 | 11 | Files describe themselves | counted | 9 |
-| 12 | Sources say which one to rely on | counted | 11 |
+| 12 | Sources say how they differ | required | 11 |
 
 A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in
 `dictionary_src/standards_exceptions.json`. The Data management page shows it.
