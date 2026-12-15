@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 169908168,
+ "total_bytes": 169908145,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 255,
-  "bytes": 169908168,
+  "bytes": 169908145,
   "records": 11546219,
   "fields": 3150,
-  "values": 16143217,
+  "values": 16143214,
   "items": 1409,
   "vertices": 4639968,
   "counted_files": 211,
@@ -549,10 +549,10 @@
   {
    "date": "2026-12-15",
    "files": 255,
-   "bytes": 169908168,
+   "bytes": 169908145,
    "records": 11546219,
    "fields": 3150,
-   "values": 16143217,
+   "values": 16143214,
    "items": 1409
   }
  ],
@@ -656,8 +656,8 @@
    "id": "hrsa_sites",
    "count": 152,
    "parts": {
-    "permanent": 119,
-    "mobile_vans": 33
+    "permanent": 118,
+    "mobile_vans": 34
    },
    "file": "health_series.json",
    "doc": "health.sites_method"
@@ -1590,7 +1590,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36464,
-   "gzip_bytes": 10875,
+   "gzip_bytes": 10878,
    "loaded_by": [
     {
      "route": "map",
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 464,
+   "versions": 465,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -5540,8 +5540,8 @@
   {
    "file": "health_series.json",
    "title": "Health center sites and shortage-area designations, by municipio (HRSA)",
-   "bytes": 24016,
-   "gzip_bytes": 4986,
+   "bytes": 23993,
+   "gzip_bytes": 4997,
    "loaded_by": [
     {
      "route": "profile",
@@ -5570,15 +5570,15 @@
     2026,
     2026
    ],
-   "built": "2026-12-08",
+   "built": "2026-12-15",
    "kind": "data",
    "records": 79,
    "fields": 11,
-   "values": 611,
+   "values": 608,
    "vertices": null,
    "first_published": "2026-10-12",
-   "last_updated": "2026-12-08",
-   "versions": 5,
+   "last_updated": "2026-12-15",
+   "versions": 6,
    "documented_by": 11,
    "review": {
     "status": "open",
