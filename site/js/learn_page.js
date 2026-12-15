@@ -128,7 +128,7 @@
 
   // ---- the lessons the visitor does (docs/learn.md, "Lessons you do"; decision 137): the kit, the lesson's own script and its values are not part
   // of the page. They are added when the lesson comes near the screen, or when a link opens it, in this order; each lesson then draws itself. ----
-  const KIT = ['js/core/text.js?v=1', 'js/learn_kit.js?v=1'];
+  const KIT = ['js/core/text.js?v=2', 'js/learn_kit.js?v=1'];
   const DO = { classes: ['js/core/classify.js?v=2', 'js/core/minimap.js?v=2', 'js/learn_map.js?v=1', 'js/learn_do_classes_data.js?v=1', 'js/learn_do_classes.js?v=1'] };
   const open = (id) => Promise.all(KIT.concat(DO[id]).map(addJs)).catch((e) => console.error(e));   // a lesson that cannot load keeps its text, its map links and its questions
   for (const l of L.lessons) {

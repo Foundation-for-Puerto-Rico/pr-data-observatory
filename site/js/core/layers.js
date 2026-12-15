@@ -49,7 +49,7 @@
       { id: 'lyTractHome', domain: 'housing', key: 'tracthome', en: 'Home value, rent and age of homes (census tracts)', es: 'Valor de las viviendas, alquiler y edad de las viviendas (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, H4 and H5 (tract_layers.py)
       { id: 'lyPubHousing', domain: 'housing', also: ['communities'], key: 'pubhousing', en: 'Public housing developments', es: 'Residenciales públicos', src: 'HUD', views: B },
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
-      { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing (HUD and USDA)', es: 'Vivienda de alquiler con asistencia (HUD y USDA)', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
+      { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing', es: 'Vivienda de alquiler con asistencia', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
     ] },
     { id: 'education', en: 'Education', es: 'Educación', icon: 'school', rows: [
       { id: 'lyLibraries', domain: 'education', also: ['communities'], key: 'libraries', en: 'Public libraries', es: 'Bibliotecas públicas', src: 'USAC E-Rate', views: B },

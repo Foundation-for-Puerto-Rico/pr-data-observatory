@@ -487,11 +487,11 @@
      "identifier": "assisted_housing",
      "title": {
       "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points",
-      "es": "Vivienda de alquiler con asistencia: edificios con subsidio de renta de HUD y proyectos de alquiler rural de USDA, puntos"
+      "es": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points"
      },
      "description": {
       "en": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points. 86 records and 10 fields.",
-      "es": "Vivienda de alquiler con asistencia: edificios con subsidio de renta de HUD y proyectos de alquiler rural de USDA, puntos. 86 registros y 10 campos."
+      "es": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points. 86 registros y 10 campos."
      },
      "keyword": {
       "en": [
@@ -1307,6 +1307,7 @@
      "issued": "2026-12-14",
      "modified": "2026-12-14",
      "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -1347,6 +1348,7 @@
      "issued": "2026-12-14",
      "modified": "2026-12-14",
      "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -11270,6 +11272,12 @@
      "en": "U.S. Public Domain (the license HUD's open data catalog gives this dataset: the usa.gov public domain label); HUD adds a disclaimer of warranty and liability"
     },
     "page": "https://www.usa.gov/government-copyright"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "HUD's own list of the multifamily properties it assists with a rent subsidy contract. Public housing and tax credit projects are in other HUD lists, separate sources of the register."
+    }
    }
   },
   {
@@ -12352,6 +12360,12 @@
     "@type": "dcterms:RightsStatement",
     "label": {
      "en": "US Government work (17 U.S.C. 105: no copyright in the United States). The page says Rural Development offers the datasets \"for public use\" and states no other license"
+    }
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "USDA Rural Development's own monthly list of the rural rental and farm labor housing projects it finances. HUD's eGIS republishes an older copy (coverage 2018), which the observatory does not read."
     }
    }
   },

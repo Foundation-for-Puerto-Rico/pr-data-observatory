@@ -1,7 +1,7 @@
 {
  "built": "2026-12-14",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 168107936,
+ "total_bytes": 168112592,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 253,
-  "bytes": 168107936,
+  "bytes": 168112592,
   "records": 11545138,
   "fields": 3137,
   "values": 16135503,
@@ -540,7 +540,7 @@
   {
    "date": "2026-12-14",
    "files": 253,
-   "bytes": 168107936,
+   "bytes": 168112592,
    "records": 11545138,
    "fields": 3137,
    "values": 16135503,
@@ -989,7 +989,7 @@
    "bytes": 23574,
    "gzip_bytes": 3562,
    "loaded_by": [],
-   "title_es": "Vivienda de alquiler con asistencia: edificios con subsidio de renta de HUD y proyectos de alquiler rural de USDA, puntos",
+   "title_es": "Assisted rental housing: buildings with a HUD rent subsidy and USDA rural rental projects, points",
    "domains": [
     "housing",
     "public-money"
@@ -2344,8 +2344,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 80483,
-   "gzip_bytes": 20587,
+   "bytes": 84451,
+   "gzip_bytes": 22130,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2667,7 +2667,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 18359,
-   "gzip_bytes": 5745,
+   "gzip_bytes": 5744,
    "loaded_by": [
     {
      "route": "governance",
@@ -2793,8 +2793,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6568895,
-   "gzip_bytes": 1419399,
+   "bytes": 6569950,
+   "gzip_bytes": 1419650,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3200,8 +3200,8 @@
   {
    "file": "dictionary_detail_housing_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Housing domain, read when one is opened",
-   "bytes": 32065,
-   "gzip_bytes": 8739,
+   "bytes": 31637,
+   "gzip_bytes": 8580,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Vivienda, que se lee al abrir una",
    "domains": [
@@ -3211,7 +3211,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 75,
+   "items": 74,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3219,7 +3219,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-14",
-   "versions": 13,
+   "versions": 12,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3403,8 +3403,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 758577,
-   "gzip_bytes": 227438,
+   "bytes": 758822,
+   "gzip_bytes": 227531,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3422,7 +3422,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-14",
-   "versions": 156,
+   "versions": 155,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3496,8 +3496,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 473840,
-   "gzip_bytes": 133080,
+   "bytes": 473583,
+   "gzip_bytes": 132990,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3564,8 +3564,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1476695,
-   "gzip_bytes": 390041,
+   "bytes": 1476768,
+   "gzip_bytes": 390055,
    "loaded_by": [
     {
      "route": "dictionary",
