@@ -134,7 +134,7 @@ for sums and proportions).
 - The pages and the saved files say it in the same words (step 6c, 2026-12-14). A map, a pop-up or a side-by-side map shows the reason the
   series gives for a blank (such as "Fewer than 10 deaths"), or "No data" when it gives none (`Core.text.blank`). A saved file leaves the cell
   empty, and its block has one "Blank cells" row for each field or reason it holds: the field or reason, the name of its status and what the
-  status means, in the visitor's language, from `value_status.json` through `site/data/credits.json` (`site/js/download.js`). A JSON file
+  status means, in the visitor's language, from `dictionary_src/value_status.json` through `site/data/credits.json` (`site/js/download.js`). A JSON file
   carries the same in `credits.blank`.
 
 ## 7. Small numbers
