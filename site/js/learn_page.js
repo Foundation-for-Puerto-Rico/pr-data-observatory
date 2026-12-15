@@ -128,7 +128,7 @@
 
   // ---- the lessons the visitor does (docs/learn.md, "Lessons you do"; decision 137): the kit, the lesson's own script and its values are not part
   // of the page. They are added when the lesson comes near the screen, or when a link opens it, in this order; each lesson then draws itself. ----
-  const KIT = ['js/core/text.js?v=1', 'js/learn_kit.js?v=2'];
+  const KIT = ['js/core/text.js?v=2', 'js/learn_kit.js?v=2'];
   const MINI = 'js/core/minimap.js?v=2', MAP = 'js/learn_map.js?v=1';   // the small map's code, and the outlines of the 78 municipios
   const DO = {   // each lesson: what it needs, then its values, then its script. Each file is named with its own version, so one can change alone
     shapes: ['js/learn_do_shapes_data.js?v=1', 'js/learn_do_shapes.js?v=1'],

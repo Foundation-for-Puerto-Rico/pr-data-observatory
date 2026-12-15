@@ -36,6 +36,20 @@ class ValueStatus(unittest.TestCase):
         import access
         self.assertEqual(access.published_m(np.array([5, access.CAP_M, 400])), [5, None, 400])
 
+    def test_a_saved_file_can_name_every_status(self):
+        """credits.json carries what download.js needs to say what a blank cell means (decision 135, step 6c)."""
+        import governance
+        c = governance.credits()
+        for lang in ("en", "es"):
+            self.assertEqual(set(c["status"][lang]), {x["id"] for x in VS["statuses"]})
+            self.assertTrue(all(x["n"] and x["m"] for x in c["status"][lang].values()))
+            self.assertTrue(c["labels"][lang]["blank"] and c["labels"][lang]["limit"])
+        self.assertEqual(c["reasons"], VS["blank_reasons"])
+        declared = {r["file"] for r in DS["datasets"] if r.get("value_status")}
+        self.assertEqual(set(c["blank"]), declared)
+        self.assertIn(["tw_m", "capped", 1000], c["blank"]["place_access.json"])
+
+
 
 if __name__ == "__main__":
     unittest.main()

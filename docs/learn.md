@@ -197,7 +197,7 @@ Step 3 added four helpers and widened two kinds. A lesson uses them in place of 
 - **It loads when the lesson is opened.** `learn_page.js` adds the kit and the lesson's files when the lesson comes within 600 px of the screen, or when a link opens it. Until then, and if a file does not load, the lesson shows its text, its map links and its two questions as `<details>`; the parts the script draws are `hidden`.
 - **It prints.** A question prints with its answer and the reason. The figure prints as it stands.
 - **Both languages.** The kit and each lesson have their own Spanish module (`es.learn.kit.js`, `es.learn.<id>.js`), loaded before the lesson draws. Spanish uses "usted".
-- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 7 KB, the small map of the municipios 17 KB, the figures of the lessons that are not yet lessons the visitor does 8 KB (`learn_figs.js`), and each lesson its own part: A1 9 KB, A2 11 KB, A3 8 KB, A4 13 KB, A5 9 KB, A6 10 KB, A7 11 KB. A lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
+- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 8 KB, the small map of the municipios 17 KB, the figures of the lessons that are not yet lessons the visitor does 8 KB (`learn_figs.js`), and each lesson its own part: A1 9 KB, A2 11 KB, A3 8 KB, A4 13 KB, A5 9 KB, A6 10 KB, A7 11 KB. A lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
 
 ### The seven lessons of Read a map
 

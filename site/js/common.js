@@ -42,7 +42,7 @@ let netBusy = 0;   // data files being fetched: the glossary waits for none (bel
 const fetchJson = (path) => fetchRetry(path);
 // A page saves every file with saveFile: js/download.js adds the sources of the data, their licenses and the date (docs/governance.md, rule 4.1).
 function saveFile(o) {   // the script loads on the first save, in up to three tries
-  const load = (k) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/download.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); k ? setTimeout(() => load(k - 1).then(ok, no), 600) : no(new Error(s.src)); }; document.head.appendChild(s); });
+  const load = (k) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/download.js?v=2'; s.onload = ok; s.onerror = () => { s.remove(); k ? setTimeout(() => load(k - 1).then(ok, no), 600) : no(new Error(s.src)); }; document.head.appendChild(s); });
   return (saveFile.p = saveFile.p || load(2).catch(e => { saveFile.p = null; throw e; })).then(() => Download.save(o));
 }
 // The index of the dictionary and its sources (data/catalog_index.json, catalog.py) are not in catalog.json, so the map's first load stays small. Fetched once, on
