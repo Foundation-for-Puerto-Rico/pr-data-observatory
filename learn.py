@@ -407,7 +407,7 @@ def fig_qgis(attr, data=DATA):
 
 def fig_own_code(spec, centre, data=DATA):
     """The figures the map's own code computes (learn_src/figures.js, run with Node): a walk from the plaza and the places in hexagons (lessons B4 and B6)."""
-    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"])]
+    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"])]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=600)
     except FileNotFoundError:
@@ -432,7 +432,8 @@ def figures(reg, data=DATA):
     out["hex"] = own["hex"]
     out["attributes"] = fig_attributes(data)
     out["relations"] = fig_relations(own["relations"], data)
-    out["_do"] = {"classes": own["classes"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
+    out["_do"] = {"classes": own["classes"], **own["read"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
+    out["_do"]["shapes"]["at"] = {k: out["near"][k] for k in ("place", "municipality", "lat", "lng")}   # the piece of the map of lesson A1 is around the plaza of lesson B3
     out["_map"] = own["map"]
     out["sure"] = fig_sure(data)
     out["areasize"] = fig_areasize(data)
@@ -458,6 +459,23 @@ def do_js(lesson):
     return SITE / "js" / f"learn_do_{lesson}_data.js"
 
 
+def page_figures(F, built, figs=None):
+    """What the page's own file keeps of the figures. A lesson the visitor does keeps its values in a file of its own, loaded when the lesson is opened,
+    so the page carries only what a figure of another lesson still quotes from it (site/js/learn_figs.js: F.<lesson>.<name>). learn.py still computes
+    every figure: figures() checks that the lessons agree with each other, and the tests read them all."""
+    figs = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8") if figs is None else figs
+    do = {l["id"] for l in built if l.get("do")}
+    out = {}
+    for k, v in F.items():
+        if k not in do:
+            out[k] = v
+            continue
+        quoted = sorted(set(re.findall(r"\bF\." + re.escape(k) + r"\.(\w+)", figs)))
+        if quoted:
+            out[k] = {q: v[q] for q in quoted}   # a name the figure quotes and learn.py does not compute stops the build here
+    return out
+
+
 def items(reg, tools, es, data=DATA):
     """(the page's file, the files loaded when a lesson is opened): window.LEARN, and for each lesson the visitor does its values and answers, with the small map's outlines."""
     built = [l for l in reg["lessons"] if l["status"] == "built"]
@@ -474,7 +492,7 @@ def items(reg, tools, es, data=DATA):
                      "tools": [{"mt": t, "en": tools[t], "es": es[tools[t]]} for t in l.get("tools") or []],
                      "layers": l.get("layers") or [], **({"do": True} if l.get("do") else {})} for l in built],
         "planned": sum(1 for l in reg["lessons"] if l["status"] == "planned"),
-        "figures": F,
+        "figures": page_figures(F, built),
     }, later
 
 
