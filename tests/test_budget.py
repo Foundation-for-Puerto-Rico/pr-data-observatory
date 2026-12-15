@@ -139,7 +139,7 @@ class Routes(unittest.TestCase):
         html = (SITE / "3d.html").read_text(encoding="utf-8")
         js = (SITE / "js" / "twin3d.js").read_text(encoding="utf-8")
         files = [f for f in re.findall(r"file: '([\w.]+)'", (SITE / "js" / "core" / "facilities.js").read_text(encoding="utf-8")) if f not in self.ONLY_2D] + ["barrios.geojson", "population_blocks.json"]
-        self.assertEqual(len(files), 36)   # tract_layers.geojson, and hex_grid.geojson a second time for the Homes per km² switch (decision 136); subbarrios.geojson (docs/subbarrios.md); critical_habitat.geojson (docs/critical-habitat.md); public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121); commute_roads.geojson (decision 123); legislative_districts.geojson (decision 127)
+        self.assertEqual(len(files), 43)   # assisted_housing.geojson, colleges.geojson and closed_schools.geojson (decision 136, the point layers); tract_layers.geojson three more times for the home, income and schooling switches (decision 136); dams.geojson (docs/dams.md); tract_layers.geojson, and hex_grid.geojson a second time for the Homes per km² switch (decision 136); subbarrios.geojson (docs/subbarrios.md); critical_habitat.geojson (docs/critical-habitat.md); public_schools.geojson added (decision 107, step 3); hex_grid.geojson (step 9); earthquakes.geojson and shakemap.geojson (decision 121); commute_roads.geojson (decision 123); legislative_districts.geojson (decision 127)
         start = js[js.index("async function start()"):]
         for f in files:
             self.assertIn(f, r["on_use"])
@@ -238,7 +238,13 @@ class LearnLessons(unittest.TestCase):
     def test_each_part_has_its_own_limit_and_no_file_loads_without_one(self):
         r = budget.load_routes()["routes"]["learn"]
         parts = r["parts"]
-        self.assertEqual(sorted(parts), ["classes", "kit", "map"])
+        lessons = ["attributes", "classes", "rates", "relations", "shapes", "stack", "sure"]   # the seven lessons of "Read a map" (decision 137, steps 1 and 3)
+        self.assertEqual(sorted(parts), sorted(lessons + ["figures", "kit", "map"]))
+        for l in lessons:
+            own = [f"js/learn_do_{l}_data.js", f"js/learn_do_{l}.js", f"i18n/es.learn.{l}.js"]
+            self.assertEqual([f for f in parts[l]["files"] if "learn_do_" in f or f.startswith("i18n/")], own, f"{l}: its values, its script and its Spanish")
+            self.assertLessEqual(parts[l]["kb"], 13, f"{l}: a lesson adds its own part only, about the weight of the first one")
+        self.assertEqual(parts["figures"]["files"], ["js/learn_figs.js"], "the figures of the lessons that are not yet lessons the visitor does: loaded when a lesson opens (decision 137, step 2)")
         listed = [f for p in parts.values() for f in p["files"]]
         self.assertEqual(sorted(listed), sorted(r["deferred"]), "every file the page adds after it is ready is in one part, once")
         self.assertEqual(r["deferred_kb"], sum(p["kb"] for p in parts.values()))
@@ -249,7 +255,7 @@ class LearnLessons(unittest.TestCase):
             self.assertNotIn(f, html, f"{f} is not in the page's first load")
             if f.startswith("js/"):
                 self.assertRegex(page, re.escape(f"'{f}?v=") + r"\d+'", f"the page adds {f} itself, with a version")
-        self.assertEqual(sorted(f for f in listed if f.startswith("i18n/")), ["i18n/es.learn.classes.js", "i18n/es.learn.kit.js"], "the Spanish of the kit and of each lesson")
+        self.assertEqual(sorted(f for f in listed if f.startswith("i18n/")), sorted(f"i18n/es.learn.{m}.js" for m in lessons + ["kit"]), "the Spanish of the kit and of each lesson")
         self.assertEqual(r["budget"]["script_kb"], 66, "what the page loads first keeps its limit")
 
     def test_a_part_over_its_limit_fails_the_budget(self):

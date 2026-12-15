@@ -106,6 +106,36 @@ for sums and proportions).
 - A blank can mean three things: the source has no figure, the source withholds it, or it does not apply. A zero means that none were
   counted.
 - A figure the Observatory estimates is labeled an estimate.
+- **One list of statuses** (`dictionary_src/value_status.json`; decision 135, step 6). Every blank, and every value of a special kind, takes
+  one status, matched to the SDMX code list for observation status (`CL_OBS_STATUS`, version 2.3, SDMX Global Registry) where a code exists:
+
+  | Status | SDMX | Means |
+  |---|---|---|
+  | `withheld` | Q (confidentiality A) | the source has the figure but does not publish it, usually a small count |
+  | `not_applicable` | M | the figure cannot exist for this place, or the source measures it at another level |
+  | `not_covered` | L | the source did not cover the place |
+  | `too_few_observations` | L | the source looked but saw too little, for example too few cloud-free satellite views |
+  | `missing` | O | no figure and no reason given |
+  | `estimated` | E | worked out from other figures or a model |
+  | `provisional` | P | the source expects to revise it |
+  | `low_reliability` | U | uncertain: a 90% margin of error over 30% of the estimate |
+  | `partial` | R | leaves out part of what it names, for example an island total lacking some municipios |
+  | `capped` | none | a limit: the true figure is that much or more |
+
+- A series that has blanks says why in its `noValue`, and `blank_reasons` in the list ties that reason to a status. **required**: the
+  standards check fails on a reason with no status. A blank with no reason takes `missing`. The series marks `tag: "estimate"`, `tag: "near
+  real time"`, `moe` and `prPartial` take `estimated`, `provisional`, `low_reliability` and `partial` (`series_marks`). The Data management
+  page shows the list and how many series take each status.
+- A file says what a blank in one of its fields means in its contract record: `value_status`, a field mapped to `{"blank": status, ...}`
+  (`dictionary_src/datasets.json`; `contract.py` fails on a status that is not in the list). Step 6b (2026-12-14) used it for the two files that
+  held a number as a code: in `place_access.json` a blank `ts_m` or `tw_m` is more than 1,000 m (it was 99,999), and in `population_blocks.json` a
+  blank straight-line distance is 9,999 m or more and a blank walk is more than 1,000 m (both were 9,999). The pages read such a blank as beyond the
+  limit (`Infinity` in the browser), so every count and class stays as it was.
+- The pages and the saved files say it in the same words (step 6c, 2026-12-14). A map, a pop-up or a side-by-side map shows the reason the
+  series gives for a blank (such as "Fewer than 10 deaths"), or "No data" when it gives none (`Core.text.blank`). A saved file leaves the cell
+  empty, and its block has one "Blank cells" row for each field or reason it holds: the field or reason, the name of its status and what the
+  status means, in the visitor's language, from `dictionary_src/value_status.json` through `site/data/credits.json` (`site/js/download.js`). A JSON file
+  carries the same in `credits.blank`.
 
 ## 7. Small numbers
 
@@ -273,6 +303,26 @@ What the catalog does not say:
 Not done: the pages do not describe their datasets in schema.org terms, which is what dataset search engines read. That is step 9 of the
 standards plan, and it waits for the project lead's decision (c) in that plan.
 
+## 13a. Lists of classes
+
+A list of classes is a set of codes a source sorts things into: industry sectors (NAICS), causes of death (ICD-10), flood zones, land uses,
+land cover, school levels, road classes. `dictionary_src/classifications.json` registers every list the published data use (99 on
+2026-12-14), each with its sources (ids of `dictionary_src/sources.json`), its revision or edition as the source states it, the file of the repository
+where that is written and the words that say it (`revision_from`), the published files and fields that hold it, how the observatory groups
+it when it does (`recoded`), and the table that moves one revision or grouping to another (`crosswalk`).
+
+- `node tests/data_standards.js --check` fails when a source is not in the register of sources, when the words of `revision_from` are not
+  in that file, when a file the list names is not published or holds no such field, or when a crosswalk or a dictionary entry it names
+  does not exist. A list with no revision breaks standard 9 unless `dictionary_src/standards_exceptions.json` gives the reason. Two reasons are stated
+  today: the source publishes its codes with its data and names no edition of them (the list is the one in the release the file was read
+  from, whose date the file states), or the observatory groups the codes into its own list in the script that builds the file.
+- `python classifications.py` writes one dictionary entry of kind "category" for each list (`classes.<id>`, group "Lists of classes"),
+  and their Spanish names; `--check` fails when they are not current.
+- A new list goes into the register in the same pull request as the file that uses it.
+- Where a source changes the edition of its codes within a series, the observatory either recodes the years to one edition through a
+  table, or says in the series' dictionary entry which years use which edition. The QCEW industry series do the second (NAICS 2012, 2017
+  and 2022 by year).
+
 ## 13. The twelve measured standards
 
 `node tests/data_standards.js` measures these on every published JSON and GeoJSON file and on every series the map loads, and `--check`
@@ -288,7 +338,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 6 | Dollar figures say which dollars | required | 8 |
 | 7 | Each figure has a value type | required | 4 |
 | 8 | Missing values are blank, not a code | required | 6 |
-| 9 | Lists of classes name their revision | counted | (none registered yet) |
+| 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
 | 11 | Files describe themselves | counted | 9 |
 | 12 | Sources say which one to rely on | counted | 11 |

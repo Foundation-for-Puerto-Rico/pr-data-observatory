@@ -1,0 +1,155 @@
+[
+  {
+    "id": "layers.assisted_housing",
+    "name": "Assisted rental housing, HUD and USDA (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "housing",
+    "domains": [
+      "housing",
+      "public-money"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer of privately owned rental buildings where the federal government helps pay the rent or financed the building: buildings with a HUD rent subsidy contract and rural rental projects with a USDA Rural Development loan.",
+    "definition": "assisted_housing.geojson: one point per building that may be drawn (86 in Snapshot 2026-12: 15 of HUD and 71 of USDA), with name, type, p (hud or usda), municipio and geoid (its 5-digit Census code), units, assisted (units with a HUD subsidy contract, or with USDA rental assistance), farm (USDA farm labor housing), since (the year a USDA project began to operate) and id. Its notes count every property of each source, drawn or not.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "HUD updates its list quarterly and USDA replaces its file about once a month. The build checks HUD's layer every 7 days and USDA's page every 30 (refresh unit assisted_housing)."
+    },
+    "method": "assisted_housing.py reads the Puerto Rico rows of HUD's Multifamily Properties - Assisted and of USDA Rural Development's Active Projects file. A HUD property is drawn when HUD's geocoder placed it at the building or the ZIP+4 area (HUD's own rule for mapping); a USDA project is drawn at USDA's point when the point lies in, or within 1 km of, the municipio of the project's city. Housing for older adults or for people with disabilities, and any property whose name says it is a care home, is counted and never drawn or named. The 2D map and the 3D view draw the file from core/facilities.js, colored by program.",
+    "sources": [
+      "hud_multifamily_assisted",
+      "usda_rd_multifamily",
+      "census_tiger"
+    ],
+    "source_detail": "HUD, Multifamily Properties - Assisted (eGIS feature service; date of coverage 09/2026, last edited 2026-10-23), read 2026-12-14. USDA Rural Development, Multi-Family Housing Section 514 and 515 Active Projects - Comprehensive, report of 2026-11-17, read 2026-12-14.",
+    "how_to_read": "HUD lists 196 properties with 21,025 units in Puerto Rico (20,113 with a subsidy); 15 are drawn. USDA lists 82 projects with 4,549 units (3,842 with rental assistance); 71 are drawn. The map therefore shows most of the USDA projects and few of the HUD buildings: do not read the HUD points as the whole program. Click a point for its units.",
+    "caveats": [
+      "HUD placed 93 of its 196 properties only at the center of a census tract or block group. HUD says not to map those, so they are counted in the layer's note and not drawn.",
+      "Housing for older adults (77 HUD properties, 6 USDA projects) and for people with disabilities (11 HUD properties) is counted, never drawn or named.",
+      "USDA does not say how it placed each point. 2 projects have no point and 3 have a point outside their municipio; they are not drawn.",
+      "The two lists come from two agencies and are not added together: a project with a USDA loan that also holds a HUD rent subsidy contract would be on both.",
+      "Units are those of the whole property; assisted units are those with a subsidy contract, not households served."
+    ],
+    "see_also": [
+      "layers.lihtc",
+      "layers.public_housing"
+    ],
+    "where": {
+      "files": [
+        "assisted_housing.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=assisted"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.colleges",
+    "name": "Colleges and universities (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "education",
+    "domains": [
+      "education"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer of the college and university campuses that report to the National Center for Education Statistics, each circle sized by its students in the fall and colored by who controls the institution.",
+    "definition": "colleges.geojson: one point per active campus of the IPEDS directory (123 in the directory of 2025), with name, type (control and level), municipio and geoid (its 5-digit Census code), students (undergraduate and graduate students in the fall of 2024), c (pub public, np private nonprofit, fp private for-profit), lv (4 four years or more, 2 two years, 1 less than two years), deg (grants degrees), system (the university system IPEDS names) and id (IPEDS unitid).",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2025,
+      "last": 2025,
+      "frequency": "NCES publishes the directory each year and the fall enrollment about a year later. A person runs python colleges.py --refresh (the Urban Institute's API often times out)."
+    },
+    "method": "colleges.py asks the Urban Institute's Education Data API which years it holds, reads the newest IPEDS directory and the newest fall enrollment for Puerto Rico, and adds each campus's undergraduate and graduate students. It leaves out the administrative offices of a system and the institutions IPEDS marks as not active, and keeps no contact field. Each campus is placed in the municipio IPEDS gives when the point lies in or within 1 km of it, else in the municipio that holds the point. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "urban_ipeds",
+      "census_tiger"
+    ],
+    "source_detail": "NCES IPEDS directory of 2025 and fall enrollment of 2024, through the Urban Institute Education Data API, read 2026-12-14.",
+    "how_to_read": "123 campuses with 168,847 students in the fall of 2024: 19 public, 48 private nonprofit and 56 private for-profit. The circle's area follows the students. A university with several campuses has one circle for each; 39 of the for-profit campuses are schools of less than two years that give certificates.",
+    "caveats": [
+      "The students of an institution that teaches online or reports several sites as one campus are all at that campus's point: NUC University reports 30,794 students at one point in Bayamón.",
+      "The directory is of 2025 and the students are those of the fall of 2024, the newest year of each.",
+      "The point is the one NCES publishes for the campus's address.",
+      "Institutions that do not take part in federal student aid need not report to IPEDS and may be missing."
+    ],
+    "see_also": [
+      "layers.public_schools"
+    ],
+    "where": {
+      "files": [
+        "colleges.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=colleges"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.closed_schools",
+    "name": "Public schools closed since 2010 (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "education",
+    "domains": [
+      "education",
+      "communities"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer of the public schools that were open in some school year since 2010-11 and are not open now, each at the place where the school was.",
+    "definition": "closed_schools.geojson: one point per public school that the NCES school directory lists as open in at least one school year from 2010-11 and does not list as open in the newest year, 2024-25 (650), with name, municipio and geoid (its 5-digit Census code), last (the last year it was open: 2016 is school year 2016-17), students and grades in that year, nces (its NCES id) and now (y when a school that is open in the newest year stands within 100 m).",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2024,
+      "frequency": "NCES publishes each school year about two years after it starts. A person runs python closed_schools.py when the Public schools layer gains a year."
+    },
+    "method": "closed_schools.py reads the school directory of NCES's Common Core of Data for every school year from 2010-11 (the directory of the Public schools layer, with the same open statuses as the school counts by municipio: open, new, added, changed agency, reopened). A school is closed when it was open in one of those years and is not open in the newest. It is drawn at the newest point the directory gave it, in the municipio the directory gives when the point lies in or within 1 km of it. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "urban_ccd",
+      "census_tiger"
+    ],
+    "source_detail": "NCES Common Core of Data school directory, school years 2010-11 to 2024-25, through the Urban Institute Education Data API, read 2026-12-14.",
+    "how_to_read": "The directory lists 1,473 open public schools in 2010-11 and 862 in 2024-25. 650 schools that were open in between are not open now; 434 of them were last open in 2016-17 or 2017-18. The lighter points (48) are places where a school is open today within 100 meters. Click a point for the last year it was open and its students that year.",
+    "caveats": [
+      "The directory says where a school was, not what its building is today: it may be empty, sold, rented or in another public use.",
+      "A school that changed its NCES id appears as closed although it went on under the new id. The lighter points mark the cases where a school is open at the same place.",
+      "The last year open is the last year the directory lists the school as open; the directory's year 2016 is school year 2016-17.",
+      "Schools that closed before 2010-11 are not in the layer."
+    ],
+    "see_also": [
+      "layers.public_schools",
+      "education.sch_closed"
+    ],
+    "where": {
+      "files": [
+        "closed_schools.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=closedschools"
+        }
+      ]
+    }
+  }
+]

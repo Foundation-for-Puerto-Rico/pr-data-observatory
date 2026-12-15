@@ -1,0 +1,2903 @@
+[
+ {
+  "id": "classes.naics_qcew",
+  "name": "Industry sectors (NAICS) in the QCEW",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Industry sectors (NAICS) in the QCEW” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Industry sectors (NAICS) in the QCEW. Source: BLS — Quarterly Census of Employment and Wages (QCEW). Revision: NAICS 2012 for 2014-2016, NAICS 2017 for 2017-2021, NAICS 2022 from 2022, as dictionary_src/entries/econ_jobs.json states it. Held in economy_series.json (jobs_naics_11, accommodation_jobs).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "bls_qcew"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.naics_econ_census",
+  "name": "Industry sectors (NAICS) in the Economic Census of Island Areas",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Industry sectors (NAICS) in the Economic Census of Island Areas” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Industry sectors (NAICS) in the Economic Census of Island Areas. Source: U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01). Revision: NAICS 2022, as econ_census.py states it. Held in economy_series.json (ecn_noise).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "econ_census_2022"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.soc_major_groups",
+  "name": "Occupation major groups (SOC)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Occupation major groups (SOC)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Occupation major groups (SOC). Source: BLS — Occupational Employment and Wage Statistics (OEWS), state file. Revision: SOC 2018, as gii.py states it. Held in gii_profile.json (indicators).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "SOC 2018 major groups 11-29 taken as ISCO-08 groups 1-3 (gii.py).",
+  "sources": [
+   "bls_oews"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.usaspending_award_types",
+  "name": "Federal award types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Federal award types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Federal award types. Source: USAspending.gov — federal awards by place of performance. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (fed_contracts, fed_grants, fed_loans).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usaspending"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.assistance_listings",
+  "name": "Federal assistance listings (CFDA numbers)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Federal assistance listings (CFDA numbers)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Federal assistance listings (CFDA numbers). Source: USAspending.gov — federal awards by place of performance; Federal Audit Clearinghouse — single audits. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (fac_hhs, fac_hud). Crosswalk: dictionary_src/spending_crosswalk.csv.",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Grouped by agency prefix (economy_series.py).",
+  "sources": [
+   "usaspending",
+   "fac"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fac_compliance_requirements",
+  "name": "Single audit compliance requirements (A to P)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Single audit compliance requirements (A to P)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Single audit compliance requirements (A to P). Source: Federal Audit Clearinghouse — single audits. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in audit_findings.json (requirements).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fac"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fema_pa_categories",
+  "name": "FEMA Public Assistance damage categories (A to G, Z)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “FEMA Public Assistance damage categories (A to G, Z)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: FEMA Public Assistance damage categories (A to G, Z). Source: FEMA — OpenFEMA assistance and declarations data. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (fema_pa_cat_a). Crosswalk: dictionary_src/spending_crosswalk.csv.",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fema_incident_types",
+  "name": "Disaster incident types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Disaster incident types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Disaster incident types. Source: FEMA — OpenFEMA assistance and declarations data. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in spending_fema_pa.json (disasters).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "openfema"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.spending_functions",
+  "name": "Spending functions (FPR)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Spending functions (FPR)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Spending functions (FPR). Source: Oficina de Gerencia y Presupuesto (OGP) — budget data sheets (Sábana) of the Government of Puerto Rico. The observatory groups the source's codes into its own list in the script that builds the file; that script is the list's revision. Held in economy_series.json (function_category). Crosswalk: dictionary_src/spending_crosswalk.csv.",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "FPR's own groups, fed by OGP, CFDA, FEMA and Contralor codes.",
+  "sources": [
+   "ogp"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.ogp_stages_funds",
+  "name": "Budget stages and funds (OGP)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Budget stages and funds (OGP)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Budget stages and funds (OGP). Source: Oficina de Gerencia y Presupuesto (OGP) — budget data sheets (Sábana) of the Government of Puerto Rico. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in spending_state.json (stage).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "ogp"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.type1_crimes",
+  "name": "Type I crimes",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Type I crimes” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Type I crimes. Source: Policía de Puerto Rico — Delitos Tipo I (Type I crimes), published by the Instituto de Estadísticas de Puerto Rico. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (crime_type1, crime_violent, crime_property).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "ppr_type1"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.cpi_groups",
+  "name": "Consumer price index expenditure groups",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Consumer price index expenditure groups” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Consumer price index expenditure groups. Source: BLS — Consumer Price Index (CPI-U, US city average); DTRH — Índice de Precios al Consumidor de Puerto Rico (consumer price index). Revision: DTRH 2010 revision (2007 on), as inflation.py states it. Held in inflation.json (groups).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Each DTRH group paired with a BLS series (inflation.py).",
+  "sources": [
+   "bls_cpi",
+   "dtrh_cpi"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.ntee_groups",
+  "name": "Nonprofit activity groups (NTEE)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Nonprofit activity groups (NTEE)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Nonprofit activity groups (NTEE). Source: IRS — Exempt Organizations Business Master File Extract (EO BMF), Puerto Rico. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in nonprofit_series.json (npo_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "NTEE letters grouped into 10 NCCS major groups (nonprofits.py).",
+  "sources": [
+   "irs_eo_bmf"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nature_of_suit",
+  "name": "Federal civil case groups (nature of suit)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Federal civil case groups (nature of suit)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Federal civil case groups (nature of suit). Source: Federal Judicial Center, Integrated Database (IDB): civil cases filed, terminated and pending, 1988 to present. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in federal_civil.json (groups).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Nature-of-suit codes grouped (federal_civil.py).",
+  "sources": [
+   "fjc_idb_civil"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.visitor_segments",
+  "name": "Visitor segments (FPR visitor economy model)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Visitor segments (FPR visitor economy model)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Visitor segments (FPR visitor economy model). Source: FPR — Visitor Economy Performance (VEP) model, results. The observatory groups the source's codes into its own list in the script that builds the file; that script is the list's revision. Held in visitor_economy.json (HOTEL_END, CRUISE).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fpr_vep"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.prtc_regions",
+  "name": "Tourism regions (PRTC)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Tourism regions (PRTC)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Tourism regions (PRTC). Source: Puerto Rico Tourism Company — tourism regions. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in municipios.geojson (region).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "prtc_regions"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.prtc_lodging_types",
+  "name": "Endorsed lodging types (PRTC)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Endorsed lodging types (PRTC)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Endorsed lodging types (PRTC). Source: Puerto Rico Tourism Company — room inventory of endorsed lodging. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in visitor_lodging.json (endorsed).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "prtc_room_inventory"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.air_origin_regions",
+  "name": "Air traffic origin regions",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Air traffic origin regions” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Air traffic origin regions. Source: BTS — T-100 Segment (All Carriers), Air Carrier Statistics (Form 41 Traffic). The observatory groups the source's codes into its own list in the script that builds the file; that script is the list's revision. Held in air_routes.json (places).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Country codes grouped into 7 regions (air_travel.py).",
+  "sources": [
+   "bts_t100_segment"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.hmda_codes",
+  "name": "Mortgage action and purpose codes (HMDA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Mortgage action and purpose codes (HMDA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Mortgage action and purpose codes (HMDA). Source: FFIEC and CFPB — Home Mortgage Disclosure Act data (HMDA), Data Browser. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in credit_series.json (hmda_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "hmda"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.icd10_rankable",
+  "name": "Causes of death (NCHS rankable causes, ICD-10)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Causes of death (NCHS rankable causes, ICD-10)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Causes of death (NCHS rankable causes, ICD-10). Source: Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths). Revision: ICD-10, NCHS list of rankable causes, as deaths_cause.py states it. Held in deaths_cause_series.json (deaths_heart).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "pr_death_records"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.icd10_overdose_alcohol",
+  "name": "Overdose and alcohol-induced deaths (ICD-10)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Overdose and alcohol-induced deaths (ICD-10)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Overdose and alcohol-induced deaths (ICD-10). Source: Registro Demográfico de Puerto Rico — Defunciones registradas (registered deaths). Revision: ICD-10, CDC definition, as substance_deaths.py states it. Held in substance_deaths_series.json (deaths_overdose, deaths_alcohol).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "pr_death_records"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.vsrr_drug_classes",
+  "name": "Drugs on overdose death certificates (ICD-10 T codes)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Drugs on overdose death certificates (ICD-10 T codes)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Drugs on overdose death certificates (ICD-10 T codes). Source: CDC, National Center for Health Statistics — VSRR Provisional Drug Overdose Death Counts. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in substance_use.json (drugs).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cdc_vsrr_overdose"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.icd10_heart_stroke",
+  "name": "Heart disease and stroke (ICD-10)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Heart disease and stroke (ICD-10)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Heart disease and stroke (ICD-10). Source: CDC — Heart disease and stroke mortality by county (Interactive Atlas of Heart Disease and Stroke). Revision: ICD-10 I00-I09, I11, I13, I20-I51; I60-I69, as heart_stroke.py states it. Held in heart_stroke_series.json (hd_, stroke_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cdc_dhdsp"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.cancer_sites",
+  "name": "Cancer sites (State Cancer Profiles)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Cancer sites (State Cancer Profiles)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Cancer sites (State Cancer Profiles). Source: National Cancer Institute and CDC — State Cancer Profiles. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in cancer_types.json (types).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nci_scp"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.brfss_groups",
+  "name": "BRFSS break-out groups (sex, age, income, education)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “BRFSS break-out groups (sex, age, income, education)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: BRFSS break-out groups (sex, age, income, education). Source: CDC — Behavioral Risk Factor Surveillance System (BRFSS), prevalence data. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in health_conditions.json (indicators).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cdc_brfss"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.brfss_indicators",
+  "name": "BRFSS and CDI health indicators",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “BRFSS and CDI health indicators” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: BRFSS and CDI health indicators. Source: CDC — Behavioral Risk Factor Surveillance System (BRFSS), prevalence data; CDC — U.S. Chronic Disease Indicators. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in health_conditions.json (indicators).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cdc_brfss",
+   "cdc_cdi"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.hpsa_types",
+  "name": "Health professional shortage areas: disciplines and types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Health professional shortage areas: disciplines and types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Health professional shortage areas: disciplines and types. Source: HRSA — Health Professional Shortage Area (HPSA) designations. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in health_series.json (hpsa_pc_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "hrsa_hpsa"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.hrsa_site_locations",
+  "name": "Health center site locations",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Health center site locations” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Health center site locations. Source: HRSA — Health Center Service Delivery and Look-Alike Sites. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in health_series.json (hc_sites, hc_vans).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "hrsa_sites"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.cms_provider_types",
+  "name": "Medicare provider types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Medicare provider types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Medicare provider types. Source: CMS — Provider Data Catalog (hospitals, dialysis facilities, nursing homes, home health agencies, hospice). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in care_series.json (cms_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cms_provider_data"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nucc_groups",
+  "name": "Provider types (NUCC taxonomy)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Provider types (NUCC taxonomy)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Provider types (NUCC taxonomy). Source: CMS — National Plan and Provider Enumeration System (NPPES), monthly full file. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in providers_series.json (prov_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "NUCC taxonomy prefixes grouped into 7 types (providers.py).",
+  "sources": [
+   "cms_nppes"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.samhsa_care_types",
+  "name": "Behavioral health care types (SAMHSA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Behavioral health care types (SAMHSA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Behavioral health care types (SAMHSA). Source: SAMHSA — National Directories of substance use and mental health treatment facilities (N-SUMHSS). Revision: N-SUMHSS 2024, as community_assets.py states it. Held in community_series.json (bh_su, bh_mh).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "samhsa_nsumhss"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.ases_plans",
+  "name": "Government health plans (Vital, Platino)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Government health plans (Vital, Platino)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Government health plans (Vital, Platino). Source: Administración de Seguros de Salud de Puerto Rico (ASES) — Beneficiarios Plan Vital y Platino por región y municipio (monthly enrollment in the government health plan). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (vital_enrolled, platino_enrolled).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "ases_beneficiarios"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.medicare_status",
+  "name": "Medicare enrollment kinds",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Medicare enrollment kinds” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Medicare enrollment kinds. Source: CMS — Medicare Monthly Enrollment. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in medicare_series.json (medicare_ma_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cms_medicare_enrollment"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.cip_fields_levels",
+  "name": "Degree fields (CIP) and award levels (IPEDS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Degree fields (CIP) and award levels (IPEDS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Degree fields (CIP) and award levels (IPEDS). Source: NCES — IPEDS completions and institutional directory. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in degrees_series.json (deg_bachelor, deg_field_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "CIP families grouped into 6 broad fields (degrees.py).",
+  "sources": [
+   "nces_ipeds"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.ccd_school_status",
+  "name": "School status codes (CCD)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “School status codes (CCD)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: School status codes (CCD). Source: Urban Institute, Education Data Portal: NCES Common Core of Data school directory. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in education_series.json (sch_open, sch_closed).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "urban_ccd"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.grade_spans",
+  "name": "School grade spans",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “School grade spans” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: School grade spans. Source: Urban Institute, Education Data Portal: NCES Common Core of Data school directory. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in public_schools.geojson (grades).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "urban_ccd"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.crece_levels",
+  "name": "META-PR / CRECE performance levels and subjects",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “META-PR / CRECE performance levels and subjects” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: META-PR / CRECE performance levels and subjects. Source: Departamento de Educación de Puerto Rico — Perfil Escolar, Pruebas estandarizadas (CRECE). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (crece_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "dde_perfil_escolar"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.edfacts_subjects",
+  "name": "Assessment subjects (EDFacts)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Assessment subjects (EDFacts)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Assessment subjects (EDFacts). Source: Urban Institute, Education Data Portal: EDFacts state assessments. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in proficiency_series.json (prof_read_pct, prof_math_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "urban_edfacts"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.crdc_groups",
+  "name": "Civil Rights Data Collection groups",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Civil Rights Data Collection groups” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Civil Rights Data Collection groups. Source: Urban Institute, Education Data Portal: Civil Rights Data Collection. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in school_conditions_series.json (vars).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "urban_crdc"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.acs_age_groups",
+  "name": "Age groups (ACS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Age groups (ACS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Age groups (ACS). Source: US Census Bureau — American Community Survey 5-year. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in population_age.json (acs_age).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "acs5"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.acs_table_classes",
+  "name": "ACS table categories (income, commute, housing, language, insurance)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “ACS table categories (income, commute, housing, language, insurance)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: ACS table categories (income, commute, housing, language, insurance). Source: US Census Bureau — American Community Survey 5-year. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in economy_series.json (hh_income_under_25k_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "acs5"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.pep_age_groups",
+  "name": "Age groups (Population Estimates)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Age groups (Population Estimates)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Age groups (Population Estimates). Source: US Census Bureau — Population Estimates (municipios). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in netmig_age_series.json (netmig_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "5-year AGEGRP collapsed to wider groups (netmig_age.py).",
+  "sources": [
+   "census_pep"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.labor_groups",
+  "name": "Labor force age and children groups (ACS B23001)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Labor force age and children groups (ACS B23001)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Labor force age and children groups (ACS B23001). Source: US Census Bureau — American Community Survey 5-year. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in women_labor.json (by_age_f).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "acs5"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.svi_themes",
+  "name": "Social Vulnerability Index themes",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Social Vulnerability Index themes” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Social Vulnerability Index themes. Source: CDC/ATSDR — Social Vulnerability Index 2022. Revision: SVI 2022, as dictionary_src/sources.json states it. Held in svi_series.json (svi_overall, svi_housing_transport).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "cdc_svi"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.cre_risk_groups",
+  "name": "Community Resilience Estimates risk groups",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Community Resilience Estimates risk groups” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Community Resilience Estimates risk groups. Source: Census Bureau — Community Resilience Estimates for Puerto Rico. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in hazard_series.json (cre_risk0_pct, cre_risk3_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "census_cre"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.chas_problems",
+  "name": "Severe housing problems (CHAS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Severe housing problems (CHAS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Severe housing problems (CHAS). Source: HUD — Comprehensive Housing Affordability Strategy (CHAS) data by census tract. Revision: CHAS 2016-2020, as conditions.py states it. Held in conditions_series.json (chas_severe_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "hud_chas"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.comunidades_types",
+  "name": "Comunidades Especiales types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Comunidades Especiales types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Comunidades Especiales types. Source: Junta de Planificación — Delimitation of the Comunidades Especiales (2006). Revision: Delimitation of 2006, as dictionary_src/sources.json states it. Held in comunidades.geojson (tipo).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "jp_comunidades_especiales"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.oz_designation",
+  "name": "Opportunity Zone kinds (rural or not)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Opportunity Zone kinds (rural or not)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Opportunity Zone kinds (rural or not). Source: US Treasury — Qualified Opportunity Zones: 2027 designations and eligible tracts (Office of Tax Policy, Data Transparency; CDFI Fund lists). Revision: 2027 designations, as dictionary_src/sources.json states it. Held in oz_tracts.geojson (c).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "treasury_oz"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fema_flood_zones",
+  "name": "Flood zones (FEMA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Flood zones (FEMA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Flood zones (FEMA). Source: FEMA National Flood Hazard Layer (NFHL). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in flood.geojson (FLD_ZONE, ZONE_SUBTY); places.json (flood_zone).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fema_nfhl"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.saffir_simpson",
+  "name": "Saffir-Simpson hurricane wind scale",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Saffir-Simpson hurricane wind scale” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Saffir-Simpson hurricane wind scale. Source: NHC — HURDAT2 Atlantic hurricane database (1851-2025). Revision: Saffir-Simpson Hurricane Wind Scale (NHC), as dictionary_src/entries/hazards.json states it. Held in hurricanes.json (cat_near_pr).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Adds category 0 for storms below hurricane strength.",
+  "sources": [
+   "nhc_hurdat2"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14",
+  "see_also": [
+   "hazards.hurricane_scale"
+  ]
+ },
+ {
+  "id": "classes.hurdat2_status",
+  "name": "Storm status codes (HURDAT2)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Storm status codes (HURDAT2)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Storm status codes (HURDAT2). Source: NHC — HURDAT2 Atlantic hurricane database (1851-2025). Revision: HURDAT2 1851-2025, as dictionary_src/entries/hazards.json states it. Held in hurricanes.json (track).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nhc_hurdat2"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.slosh_categories",
+  "name": "Storm surge by hurricane category (SLOSH)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Storm surge by hurricane category (SLOSH)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Storm surge by hurricane category (SLOSH). Source: NHC — SLOSH storm surge maps for Puerto Rico (Maximum of MEOWs, category 1 to 5, high tide). Revision: SLOSH MOM, November 2018, as exposure.py states it. Held in exposure_municipio.json (surge_cat1).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nhc_slosh"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.slr_scenarios",
+  "name": "Sea level rise scenarios (NOAA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Sea level rise scenarios (NOAA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Sea level rise scenarios (NOAA). Source: NOAA — Sea level rise scenarios (2022 report). Revision: 2022 report, as dictionary_src/sources.json states it. Held in exposure_municipio.json (slr_1ft).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "noaa_slr_scenarios"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.landslide_susceptibility",
+  "name": "Landslide susceptibility classes (USGS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Landslide susceptibility classes (USGS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Landslide susceptibility classes (USGS). Source: USGS — Landslide susceptibility map of Puerto Rico (Hughes and Schulz, 2020). Revision: Hughes and Schulz 2020, GIS layer 2021, as landslide.py states it. Held in landslide_series.json (vars).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usgs_landslide_map"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.drought_categories",
+  "name": "Drought categories D0 to D4 (US Drought Monitor)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Drought categories D0 to D4 (US Drought Monitor)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Drought categories D0 to D4 (US Drought Monitor). Source: US Drought Monitor. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in drought_series.json (drought_area_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usdm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nri_hazards",
+  "name": "Hazard types (National Risk Index)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Hazard types (National Risk Index)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Hazard types (National Risk Index). Source: FEMA — National Risk Index, county table. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in environment_series.json (nri_eal_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fema_nri"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.storm_event_types",
+  "name": "Storm event types (NOAA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Storm event types (NOAA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Storm event types (NOAA). Source: NOAA NCEI — Storm Events Database. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in hazard_series.json (storm_events, storm_floods).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "noaa_storm_events"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.magnitude_types",
+  "name": "Earthquake magnitude types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Earthquake magnitude types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Earthquake magnitude types. Source: USGS — ComCat earthquake catalog. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in earthquakes.geojson (mt).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usgs_comcat"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.mmi_intensity",
+  "name": "Shaking intensity (Modified Mercalli)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Shaking intensity (Modified Mercalli)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Shaking intensity (Modified Mercalli). Source: USGS — ShakeMap. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in shakemap.geojson (c).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usgs_shakemap"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nws_flood_categories",
+  "name": "River flood categories (NWS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “River flood categories (NWS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: River flood categories (NWS). Source: NWS — National Water Prediction Service (flood stages of river gauges). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in river_gauges.geojson (nws).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nws_nwps"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fire_confidence",
+  "name": "Fire detection confidence (VIIRS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Fire detection confidence (VIIRS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Fire detection confidence (VIIRS). Source: NASA FIRMS — VIIRS 375 m active fire detections (NOAA-20). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in fires_series.json (vars).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nasa_firms"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.put2015",
+  "name": "Land-use plan classes and groups (PUT 2015)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Land-use plan classes and groups (PUT 2015)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Land-use plan classes and groups (PUT 2015). Source: Junta de Planificación — Land Use Plan (PUT 2015). Revision: PUT-2014, version of 30 November 2015, as landuse.py states it. Held in landuse.geojson (cls, group); places.json (land_use).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Variants of SREP drawn as SREP (landuse.py).",
+  "sources": [
+   "jp_put2015"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14",
+  "see_also": [
+   "land.group_urban"
+  ]
+ },
+ {
+  "id": "classes.io_land_cover",
+  "name": "Land cover classes (Impact Observatory, 9 classes)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Land cover classes (Impact Observatory, 9 classes)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Land cover classes (Impact Observatory, 9 classes). Source: Impact Observatory, Microsoft and Esri — 10m Annual Land Use Land Cover (9-class), version 2. Revision: Annual LULC 9-class, version 2, as landcover.py states it. Held in landcover_series.json (vars).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "io_lulc"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.padus_codes",
+  "name": "Protected-area designations, GAP status and access (PAD-US)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Protected-area designations, GAP status and access (PAD-US)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Protected-area designations, GAP status and access (PAD-US). Source: USGS — PAD-US 4.1 (protected areas). Revision: PAD-US 4.1, as dictionary_src/sources.json states it. Held in protected.geojson (Des_Tp, GAP_Sts, Pub_Access).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "padus"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.drna_designations",
+  "name": "Local protected-area designations (DRNA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Local protected-area designations (DRNA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Local protected-area designations (DRNA). Source: DRNA — Áreas Naturales Protegidas 2024 (inventory of protected natural areas). Revision: DRNA 2024, as dictionary_src/sources.json states it. Held in protected.geojson (Loc_Ds).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "drna_anp"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.soil_orders",
+  "name": "Soil orders (US Soil Taxonomy)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Soil orders (US Soil Taxonomy)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Soil orders (US Soil Taxonomy). Source: USDA NRCS — Soil Survey Geographic Database (SSURGO), Puerto Rico. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in soils.geojson (order).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usda_ssurgo"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.soil_interpretations",
+  "name": "Soil interpretations (farmland, dwellings, flooding, drainage)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Soil interpretations (farmland, dwellings, flooding, drainage)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Soil interpretations (farmland, dwellings, flooding, drainage). Source: USDA NRCS — Soil Survey Geographic Database (SSURGO), Puerto Rico. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in soils.geojson (farm, build, flood).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "NRCS classes simplified (soils.py).",
+  "sources": [
+   "usda_ssurgo"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.geology_units",
+  "name": "Young deposits (USGS geology)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Young deposits (USGS geology)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Young deposits (USGS geology). Source: USGS — Digital geologic map of Puerto Rico at 1:100,000 (Bawiec, 1998). Revision: Bawiec 1998, Open-File Report 98-38, as soils.py states it. Held in soils.geojson (geo).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usgs_geology_pr"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nwi_wetlands",
+  "name": "Wetland types (NWI)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Wetland types (NWI)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Wetland types (NWI). Source: US Fish and Wildlife Service — National Wetlands Inventory. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in environment_series.json (wetland_km2, mangrove_km2).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usfws_nwi"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.esa_status",
+  "name": "Endangered Species Act status and taxon groups",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Endangered Species Act status and taxon groups” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Endangered Species Act status and taxon groups. Source: US Fish and Wildlife Service, ECOS (Environmental Conservation Online System): species with a range in Puerto Rico; US Fish and Wildlife Service — Critical habitat for threatened and endangered species (final designations). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in birds.json (listed); critical_habitat.geojson (st).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usfws_ecos",
+   "usfws_critical_habitat"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.huc_codes",
+  "name": "Hydrologic units (HUC8, HUC12)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Hydrologic units (HUC8, HUC12)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Hydrologic units (HUC8, HUC12). Source: USGS — Watershed Boundary Dataset (WBD). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in watersheds.geojson (huc8, huc12).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usgs_wbd"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.stream_order",
+  "name": "Stream order (Strahler)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Stream order (Strahler)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Stream order (Strahler). Source: USGS — NHDPlus High Resolution (NHDPlus HR). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in streams.geojson (order).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usgs_nhdplus_hr"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.epa_classes",
+  "name": "EPA regulatory classes (RCRA, Clean Air Act, NPDES, nonattainment)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “EPA regulatory classes (RCRA, Clean Air Act, NPDES, nonattainment)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: EPA regulatory classes (RCRA, Clean Air Act, NPDES, nonattainment). Source: EPA ECHO — Hazardous waste handlers (RCRA); EPA ECHO — Clean Air Act, stationary sources of air pollution; EPA ECHO — Clean Water Act, wastewater discharge permits (NPDES); EPA — Green Book, non-attainment areas (lead 2008, sulfur dioxide 2010). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in infrastructure_series.json (hazwaste_large, air_major).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "epa_echo_rcra",
+   "epa_echo_caa",
+   "epa_echo_cwa",
+   "epa_greenbook"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.mtfcc",
+  "name": "Street feature classes (MTFCC)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Street feature classes (MTFCC)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Street feature classes (MTFCC). Source: US Census Bureau — TIGER/Line Shapefiles, all lines (EDGES). Revision: TIGER/Line 2026, as dictionary_src/sources.json states it. Held in conditions_series.json (street_intersections).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "census_tiger_lines"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.eia_technologies",
+  "name": "Power plant technologies (EIA-860M)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Power plant technologies (EIA-860M)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Power plant technologies (EIA-860M). Source: EIA — Form EIA-860M, Monthly Update to the Annual Electric Generator Report. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in power_plants.geojson (tech, status); energy.json (by_tech).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "15 technologies grouped into 8 (power_plants.py).",
+  "sources": [
+   "eia_860m"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.luma_fuels",
+  "name": "Generation fuels (LUMA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Generation fuels (LUMA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Generation fuels (LUMA). Source: LUMA Energy — filings with the Puerto Rico Energy Bureau (distributed generation data and monthly metrics). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in energy.json (gen_gwh).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "luma_bureau"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.rate_classes",
+  "name": "Electric rate schedules (GRS, GSS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Electric rate schedules (GRS, GSS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Electric rate schedules (GRS, GSS). Source: Puerto Rico Energy Bureau — PREPA rate review (case NEPR-AP-2023-0003) and the tariff books. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in electricity_bill.json (rate).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nepr_rate_review"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fcc_technologies",
+  "name": "Broadband technologies and service tiers (FCC, BEAD)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Broadband technologies and service tiers (FCC, BEAD)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Broadband technologies and service tiers (FCC, BEAD). Source: FCC — Broadband Data Collection, fixed broadband availability (National Broadband Map). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in broadband_series.json (bb_served_pct, bb_unserved_pct, bb_fiber_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fcc_bdc"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nbi_codes",
+  "name": "Bridge condition, owner and status codes (NBI)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Bridge condition, owner and status codes (NBI)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Bridge condition, owner and status codes (NBI). Source: FHWA — National Bridge Inventory. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in bridges.geojson (c, lr, o).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "NBI owner codes grouped (transport_inventories.py).",
+  "sources": [
+   "fhwa_nbi"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.hpms_functional_class",
+  "name": "Road functional classes (HPMS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Road functional classes (HPMS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Road functional classes (HPMS). Source: FHWA — Highway Performance Monitoring System (HPMS). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in traffic_roads.geojson (f).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fhwa_hpms"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.fars_codes",
+  "name": "Crash person and vehicle types (FARS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Crash person and vehicle types (FARS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Crash person and vehicle types (FARS). Source: NHTSA — Fatality Analysis Reporting System (FARS), Puerto Rico files. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in crashes_series.json (crash_walk_bike, crash_moto).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nhtsa_fars"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nid_codes",
+  "name": "Dam purpose, owner, condition and hazard (NID)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Dam purpose, owner, condition and hazard (NID)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Dam purpose, owner, condition and hazard (NID). Source: US Army Corps of Engineers — National Inventory of Dams (NID). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in dams.geojson (purpose, owner, c).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usace_nid"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.faa_site_types",
+  "name": "Airport site types, use and ownership (FAA)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Airport site types, use and ownership (FAA)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Airport site types, use and ownership (FAA). Source: FAA airports (BTS National Transportation Atlas Database). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in airports.geojson (type, use, own).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "faa_airports"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.ev_levels",
+  "name": "EV charger levels (AFDC)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “EV charger levels (AFDC)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: EV charger levels (AFDC). Source: US DOE Alternative Fuels Data Center — fueling stations (BTS National Transportation Atlas Database). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in ev_stations.geojson (kind, net).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "afdc_stations"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.gtfs_route_types",
+  "name": "Transit route types (GTFS)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Transit route types (GTFS)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Transit route types (GTFS). Source: Autoridad de Transporte Integrado (ATI) — GTFS open data; Municipal transit GTFS feeds (National RTAP portal). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in transit_routes.geojson (mode, label).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "route_type codes named as modes (network.py).",
+  "sources": [
+   "ati_gtfs",
+   "muni_gtfs"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.transport_kinds",
+  "name": "Stop and station kinds",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Stop and station kinds” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Stop and station kinds. Source: OpenStreetMap; Autoridad de Transporte Integrado (ATI) — GTFS open data; FAA airports (BTS National Transportation Atlas Database). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in transport.json (kind).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "osm",
+   "ati_gtfs",
+   "faa_airports"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14",
+  "see_also": [
+   "municipalities.stop_kinds"
+  ]
+ },
+ {
+  "id": "classes.osm_road_classes",
+  "name": "Road classes (OpenStreetMap)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Road classes (OpenStreetMap)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Road classes (OpenStreetMap). Source: OpenStreetMap. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in roads.bin.",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "osm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14",
+  "see_also": [
+   "roads.class"
+  ]
+ },
+ {
+  "id": "classes.gazetteer_kinds",
+  "name": "Place-name kinds",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Place-name kinds” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Place-name kinds. Source: OpenStreetMap. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in gazetteer.json (kinds).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "osm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14",
+  "see_also": [
+   "data.gazetteer_kinds"
+  ]
+ },
+ {
+  "id": "classes.police_townhall_types",
+  "name": "Police station and town hall types (OpenStreetMap)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Police station and town hall types (OpenStreetMap)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Police station and town hall types (OpenStreetMap). Source: OpenStreetMap. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in police_stations.geojson (type); town_halls.geojson (type).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "osm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.power_voltage",
+  "name": "Transmission line voltage (OpenStreetMap)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Transmission line voltage (OpenStreetMap)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Transmission line voltage (OpenStreetMap). Source: OpenStreetMap. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in power_lines.geojson (kv).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "osm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.publico_types",
+  "name": "Público route and link types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Público route and link types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Público route and link types. Source: Instituto de Estadísticas de Puerto Rico — Mapa de rutas de porteadores públicos (Autoridad de Carreteras y Transportación). Revision: ACT map published 2020-03-19, as transit_links.py states it. Held in publicos.geojson (type).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "iepr_publicos"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.nrhp_types",
+  "name": "Historic resource types (National Register)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Historic resource types (National Register)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Historic resource types (National Register). Source: National Park Service — National Register of Historic Places, public locations. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in historic_places.geojson (type).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "nps_nrhp"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.library_types",
+  "name": "Library types (E-Rate)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Library types (E-Rate)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Library types (E-Rate). Source: USAC — E-Rate Supplemental Entity Information (open data). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in libraries.geojson (type).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "usac_erate"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.building_sources",
+  "name": "Building footprint sources (Overture)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Building footprint sources (Overture)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Building footprint sources (Overture). Source: Overture Maps Foundation — Buildings. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in buildings_series.json (bld_ml_pct).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "overture_buildings"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.overture_places",
+  "name": "Place categories (Overture Maps) and the observatory's tourism types",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Place categories (Overture Maps) and the observatory's tourism types” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Place categories (Overture Maps) and the observatory's tourism types. Source: Overture Maps Foundation — Places. Revision: Overture release 2026-11-18.0, as site/data/tourism_places.json states it. Held in places.json (category, type, overture_category).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "Overture categories mapped to 4 categories and 26 types (build.py).",
+  "sources": [
+   "overture"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14",
+  "see_also": [
+   "places.category.accommodations"
+  ]
+ },
+ {
+  "id": "classes.essentials_kinds",
+  "name": "Essential service kinds (supermarket, pharmacy, bank and more)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Essential service kinds (supermarket, pharmacy, bank and more)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Essential service kinds (supermarket, pharmacy, bank and more). Source: Overture Maps Foundation — Places; OpenStreetMap. The observatory groups the source's codes into its own list in the script that builds the file; that script is the list's revision. Held in essentials_series.json (ess_).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "overture",
+   "osm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.gii_framework",
+  "name": "Global Innovation Index pillars and indicators",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Global Innovation Index pillars and indicators” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Global Innovation Index pillars and indicators. Source: Cornell University, INSEAD and WIPO — The Global Innovation Index 2020 (method and definitions); WIPO — Global Innovation Index 2026 database. Revision: GII 2020 method, GII 2026 database, as dictionary_src/sources.json states it. Held in gii_profile.json (pillar, c26_status). Crosswalk: docs/analysis/gii-2021/gii_crosswalk.json.",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "GII 2020 indicators mapped to GII 2026.",
+  "sources": [
+   "wipo_gii2020",
+   "wipo_gii2026"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.wcrp_rvi_areas",
+  "name": "Vulnerability index areas (WCRP RVI)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Vulnerability index areas (WCRP RVI)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Vulnerability index areas (WCRP RVI). Source: Hunter College for Foundation for Puerto Rico — WCRP Risk and Vulnerability Indicators (RVI), 2022. Revision: RVI 2022, as dictionary_src/sources.json states it. Held in wcrp_rvi_barrio.json (method).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "wcrp_rvi"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
+  "id": "classes.wcrp_social_assets",
+  "name": "Social capital asset types (WCRP)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Social capital asset types (WCRP)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Social capital asset types (WCRP). Source: Puerto Rico Department of Housing and Foundation for Puerto Rico — WCRP Social Capital Mapping tool, list of Comunidades Especiales. The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in wcrp_social.json (assets).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "wcrp_scm"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ }
+]

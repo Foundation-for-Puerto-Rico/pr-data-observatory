@@ -1031,6 +1031,18 @@
    "terms_note": "c82fb03d"
   }
  },
+ "io_lulc": {
+  "access": "Los mapas anuales como GeoTIFF optimizados para la nube en el depósito abierto io-10m-annual-lulc del Registry of Open Data de AWS, sin cuenta; los archivos de Puerto Rico (superceldas UTM 19Q y 20Q) los lista el catálogo STAC de Impact Observatory. Solo se leen los mosaicos sobre Puerto Rico, por solicitudes HTTP de rangos.",
+  "cadence": "Anual: cada enero se añade un año nuevo; la versión 2 comienza en 2017.",
+  "used_for": "La proporción del terreno de cada barrio y municipio en árboles, pastos y matorrales, cultivos, área construida, suelo desnudo y vegetación inundada, y su agua, cada año desde 2017 (landcover_series.json, landcover_barrio.json), y la capa Cobertura del suelo del mapa 2D (landcover_surface.png).",
+  "terms_note": "Es la lectura de un modelo sobre imágenes Sentinel-2, no una encuesta: Impact Observatory indica una exactitud promedio de más de 75 %. Todos los años se toman de una misma versión, como recomienda quien la publica; un cambio de uno o dos puntos entre años puede ser ruido del modelo.",
+  "_en": {
+   "access": "b638f0f8",
+   "cadence": "ed4bd830",
+   "used_for": "50dae445",
+   "terms_note": "400ca700"
+  }
+ },
  "nepr_factors": {
   "access": "Órdenes en PDF en la página del caso del Negociado de Energía, una cada trimestre (y una al año para los riders anuales), sin clave. LUMA recoge los factores de cada periodo en su tabla de factores, pero el sitio web de LUMA no permite el acceso automatizado (decisión 104 (d) del HANDOFF), así que los factores se copian a mano en energy_src/electricity_factors.csv, cada fila con la fecha de su orden. El programa descarga las 20 órdenes que puede encontrar (energy_src/electricity_orders.csv: 2022-03-31, 2022-07-31 y todas las órdenes desde 2023-05-24) y verifica cada factor con su texto; los periodos cuyas órdenes ningún programa puede leer se marcan como recopilados por FPR.",
   "cadence": "Trimestral: el Negociado fija los factores de combustible y de compra de energía de cada trimestre cerca del final del trimestre anterior; los demás riders una vez al año, para julio.",
