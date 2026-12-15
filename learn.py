@@ -327,7 +327,8 @@ def fig_areasize(data=DATA):
     names = h["geo"]["names"][:-1]
     mv = dict(zip(names, next(v for v in h["vars"] if v["key"] == "poverty_pct")["years"][y][:len(names)]))
     a, by, V = acs_barrios(data)
-    ok = [None if unreliable(v, m) else v for v, m in zip(V["poverty_pct"]["years"][y], V["poverty_pct"]["moe"][y])]   # only the estimates the map does not flag (lesson A6)
+    # only the estimates with a margin, and one the map does not flag (lesson A6). A rate of 100% comes with no margin: nothing says how sure it is
+    ok = [None if m is None or unreliable(v, m) else v for v, m in zip(V["poverty_pct"]["years"][y], V["poverty_pct"]["moe"][y])]
     bv = dict(zip(a["geo"]["ids"], ok))
     feats = load_json(data / "barrios.geojson")["features"]
     rows = [(f["properties"]["municipality"], f["properties"]["barrio"], bv.get(f["properties"]["geoid"])) for f in feats]

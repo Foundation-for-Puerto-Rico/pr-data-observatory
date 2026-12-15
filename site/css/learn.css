@@ -103,7 +103,8 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
   body.ln-print-guide #guide { break-inside: auto; }
   .ln-handout { break-before: page; border-width: 1px; }
 }
-.ln-plan th, .ln-plan td { text-align: left; vertical-align: top; }
+.ln-plan th, .ln-plan td { text-align: left; vertical-align: top; white-space: normal; }
+.ln-plan tbody th { white-space: nowrap; }
 .ln-stack{list-style:none;padding-left:0}.ln-stack .ln-row{display:flex;align-items:center;gap:6px;margin:4px 0}
 /* decision 137: the lessons the visitor does (js/learn_kit.js). A question, its options and what the lesson answers; the controls of a figure */
 .lk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

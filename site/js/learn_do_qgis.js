@@ -44,7 +44,7 @@
     K.order($('lnQgisGoal'), {
       id: 'qgisOrder', q: Th('You want the tourism places of each barrio for each km², worked out in QGIS. Put the steps in order.'),
       items: s.start.map(key => ({ key, label: label[key] })), answer: s.answer,
-      why: Th('Each step needs the one before it. The projection is easy to forget: the file is in degrees, and an area in square degrees means nothing. For Puerto Rico, choose {crs} (EPSG:{e}).', { crs: esc(D.crs), e: String(D.epsg) }),
+      why: Th('Each step needs the one before it. The projection is easy to forget: the file is in degrees, and an area in square degrees means nothing. For Puerto Rico, choose {crs} (EPSG:{e}).', { crs: D.crs, e: String(D.epsg) }),
     });
   }
 

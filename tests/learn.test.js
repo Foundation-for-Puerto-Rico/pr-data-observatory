@@ -139,13 +139,13 @@ function doing(lang, lessons = [], opts = {}) {
   const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && k in v ? v[k] : m));
   const word = (k, v) => fill(lang === 'es' ? SPANISH[k] : k, v);
   const Core = { classify: Classify, minimap: require(path.join(SITE, 'js', 'core', 'minimap.js')) };
-  const I18N = { lang, load: () => Promise.resolve() };
+  const I18N = { lang, load: () => Promise.resolve() }, esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ctx = {
     window: { LEARN_DO: Object.fromEntries(DOING.map(l => [l, DO(l)])), LEARN_MAP: MAP, Core, I18N }, Core, I18N,
     document: { getElementById: el, addEventListener: (type, fn) => { handlers[type] = fn; }, body: { appendChild: () => {} },
       createElement: () => ({ setAttribute: () => {}, set textContent(v) { said.push(v); } }) },
     fetchJson: () => (opts.gauges === null ? Promise.reject(new Error('offline')) : Promise.resolve(opts.gauges || GAUGES)),
-    T: word, Th: word, fmt, esc: (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
+    T: word, Th: (k, v) => word(k, v && Object.fromEntries(Object.entries(v).map(([n, x]) => [n, esc(x)]))), fmt, esc,   // Th escapes its values, as js/i18n.js does: a value escaped before it shows its code
   };
   vm.createContext(ctx);
   vm.runInContext(read('js/learn_kit.js'), ctx);
@@ -1343,6 +1343,7 @@ test('the five lessons of Judge a map and Take it further in Spanish: every sent
   for (const id of Object.keys(els)) {
     const h = els[id].innerHTML, text = h.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<option[^>]*>[^<]*<\/option>/g, '').replace(/<[^>]+>/g, ' ');
     assert.ok(!/undefined|NaN|\{\w+\}/.test(h), `${id}: a value left unfilled`);
+    assert.ok(!/&amp;(amp|lt|gt|quot);/.test(h), `${id}: a value escaped twice`);
     for (const en of ['Done.', 'Right.', 'Not quite.', ' the ', 'Choose', 'ourism places', ' and ', 'Poverty', 'Without', 'barrios are'])
       assert.ok(!text.includes(en), `${id} still says "${en}": ${text.slice(0, 200)}`);
   }

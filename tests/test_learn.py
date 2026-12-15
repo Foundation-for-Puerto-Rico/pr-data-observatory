@@ -780,10 +780,12 @@ class JudgeAndFurther(unittest.TestCase):
         import statistics
         t, pov = done("areasize"), self.var("poverty_pct")
         v, m = self.by_barrio("poverty_pct"), self.by_barrio("poverty_pct", "moe")
-        sure = lambda g: v.get(g) is not None and not learn.unreliable(v[g], m[g])
+        sure = lambda g: v.get(g) is not None and m[g] is not None and not learn.unreliable(v[g], m[g])
         by = [sorted(v[b["geoid"]] for b in self.barrios if b["municipality"] == n and sure(b["geoid"])) for n in self.names]
         self.assertEqual((t["names"], t["rates"], t["by"]), (self.names, pov, by))
         flat = [x for a in by for x in a]
+        self.assertTrue(any(v[g] == 100 and m[g] is None for g in v), "a rate of 100% has no margin of error: such a barrio is not drawn as a sure one")
+        self.assertLess(t["high"], 100)
         self.assertEqual((t["kept"], t["blank"], t["above"], t["below"]), (len(flat), len(self.barrios) - len(flat), sum(x > max(pov) for x in flat), sum(x < min(pov) for x in flat)))
         mid = statistics.median(pov)
         self.assertAlmostEqual(t["middle"], mid, delta=0.051)

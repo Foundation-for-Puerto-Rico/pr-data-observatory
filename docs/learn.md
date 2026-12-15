@@ -272,7 +272,7 @@ Step 5 of decision 137. Each lesson has the six parts above. Every value and eve
 What holds for them:
 
 - **The counts must agree.** `learn.agree()` also compares C1 (barrios kept, range, above, below) and C3 (withheld, reasons, barrios without income) with `learn.py`'s own counts.
-- **No barrio is named with its poverty rate.** C1's file holds the rates of each municipio's barrios in order, with no names. Only the barrios with the most tourism places for each km² are named, and with that figure alone. A barrio counts only where the map does not mark its estimate as less reliable.
+- **No barrio is named with its poverty rate.** C1's file holds the rates of each municipio's barrios in order, with no names. Only the barrios with the most tourism places for each km² are named, and with that figure alone. A barrio counts only where its estimate has a margin of error and the map does not mark it as less reliable. Thirteen barrios have a published rate of 100% with no margin (2020-2024). The map has no margin to judge them by, so it does not mark them. The lesson drew them until step 5; it now leaves them out, as its own text says.
 - **A small count is not a number.** In C3, a municipio with one to four places not drawn gets "fewer than five" (`MIN_SHOWN`, the limit of Count my points). The file holds `-1` for it, not the count. No withheld listing, point, name or barrio is in the file.
 - **D1's answers are the tool's.** Each of the eight versions of the file, and each sample file, is read at build time by `Core.study.points`, the reader of Count my points. A test reads the eight again.
 - **D1's sample rows are barrios**, at the middle of the box around their outline. No business or home is in a sample.

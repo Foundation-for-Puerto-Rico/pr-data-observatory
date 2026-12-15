@@ -22,9 +22,10 @@ module.exports = function (spec, X) {
   const areasize = (() => {
     const R = spec.areasize, v = AB.poverty_pct.years[yr], m = AB.poverty_pct.moe[yr];
     // each municipio's barrios whose rate the map does not mark as less reliable (Core.reliability), so a gap is not the noise of a small sample.
+    // A rate published with no margin is left out too: the map has nothing to judge it by, and the 13 barrios at 100% are the case (2020-2024).
     // The page gets the rates alone, in order: no barrio is named
     const by = names.map(() => []); let kept = 0;
-    for (const p of P) { const i = at.get(p.geoid); if (i == null || v[i] == null || Reliability.isUnreliable(v[i], m[i])) continue; by[M.get(p.municipality)].push(v[i]); kept++; }
+    for (const p of P) { const i = at.get(p.geoid); if (i == null || v[i] == null || m[i] == null || Reliability.isUnreliable(v[i], m[i])) continue; by[M.get(p.municipality)].push(v[i]); kept++; }
     by.forEach(a => a.sort(up));
     const hi = Math.max(...pov), lo = Math.min(...pov), all = by.flat(), above = all.filter(x => x > hi).length, below = all.filter(x => x < lo).length;
     need(above > 0 && below > 0, 'lesson C1: the barrios no longer run past the municipios at both ends');
