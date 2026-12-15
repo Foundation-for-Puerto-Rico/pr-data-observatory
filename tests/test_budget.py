@@ -240,13 +240,12 @@ class LearnLessons(unittest.TestCase):
         parts = r["parts"]
         lessons = ["attributes", "classes", "rates", "relations", "shapes", "stack", "sure"]   # the seven lessons of "Read a map" (decision 137, steps 1 and 3)
         lessons += ["between", "concentrate", "count", "near", "network", "overlay"]   # the six lessons of "Ask a question" (decision 137, step 4)
-        self.assertEqual(sorted(parts), sorted(lessons + ["figures", "kit", "map"]))
+        lessons += ["areasize", "cause", "leftout", "owndata", "qgis"]   # "Judge a map" and "Take it further" (decision 137, step 5)
+        self.assertEqual(sorted(parts), sorted(lessons + ["kit", "map"]))
         for l in lessons:
             own = [f"js/learn_do_{l}_data.js", f"js/learn_do_{l}.js", f"i18n/es.learn.{l}.js"]
             self.assertEqual([f for f in parts[l]["files"] if "learn_do_" in f or f.startswith("i18n/")], own, f"{l}: its values, its script and its Spanish")
             self.assertLessEqual(parts[l]["kb"], 14 if l == "overlay" else 13, f"{l}: a lesson adds its own part only, about the weight of the first one (B2 carries two real outlines and the points of a piece of the map)")
-        self.assertEqual(parts["figures"]["files"], ["js/learn_figs.js"], "the figures of the lessons that are not yet lessons the visitor does: loaded when a lesson opens (decision 137, step 2)")
-        self.assertLessEqual(parts["figures"]["kb"], 5, "five lessons are left in it since step 4")
         listed = [f for p in parts.values() for f in p["files"]]
         self.assertEqual(sorted(listed), sorted(r["deferred"]), "every file the page adds after it is ready is in one part, once")
         self.assertEqual(r["deferred_kb"], sum(p["kb"] for p in parts.values()))

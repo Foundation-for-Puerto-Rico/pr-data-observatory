@@ -422,7 +422,8 @@
    ],
    "glossary": [
     "modifiable-areal-unit-problem"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "cause",
@@ -443,7 +444,8 @@
     "correlation-r",
     "ecological-fallacy",
     "bivariate-map"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "leftout",
@@ -463,7 +465,8 @@
    "glossary": [
     "counted-not-drawn",
     "suppression"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "owndata",
@@ -487,7 +490,8 @@
    "glossary": [
     "geojson",
     "csv"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "qgis",
@@ -508,7 +512,8 @@
     "qgis",
     "map-projection",
     "geoid"
-   ]
+   ],
+   "do": true
   }
  ],
  "figures": {
@@ -681,6 +686,53 @@
     "top": 10,
     "close": 0.1,
     "alone": 2
+   }
+  },
+  "judge": {
+   "_about": "The lessons of 'Judge a map' and 'Take it further' that the visitor does (decision 137, step 5; learn_src/do_judge.js): sizes, the limits of each challenge, the numbers of one worked example and how close a typed estimate must be. Never an answer.",
+   "areasize": {
+    "_about": "C1. hex: the hexagon's size in km², one the map offers. top: how many of the fullest areas are listed. even: the barrios of a municipio are close together when the highest and lowest rate are within this many points, with even_n barrios or more. example: the two barrios of the worked example, invented: residents and poverty rate.",
+    "hex": 10,
+    "top": 3,
+    "even": 10,
+    "even_n": 3,
+    "example": {
+     "people": [
+      3000,
+      1000
+     ],
+     "rates": [
+      20,
+      60
+     ]
+    },
+    "close": 0.04
+   },
+   "cause": {
+    "_about": "C2. moves: by how many hundredths the correlation, as written, must move when one municipio is left out.",
+    "moves": 2,
+    "close": 0.03
+   },
+   "leftout": {
+    "_about": "C3. A municipio reaches the goals when at least one in so many of its tourism places is not drawn, and when at least one in so many of its barrios has no published income.",
+    "one_in_places": 10,
+    "one_in_barrios": 3
+   },
+   "owndata": {
+    "_about": "D1. The rows of the sample files.",
+    "rows": 3
+   },
+   "qgis": {
+    "_about": "D2. digits: the length of the code of a state, a municipio and a barrio in the Census Bureau's system. epsg, crs: the code and the name of the projection in meters for Puerto Rico. lat_m, lng_m: meters in a degree of latitude, and of longitude at the equator, as the map's own tools measure (Core.study.ring).",
+    "digits": [
+     2,
+     5,
+     10
+    ],
+    "epsg": 32161,
+    "lat_m": 110574,
+    "lng_m": 111320,
+    "crs": "NAD83 / Puerto Rico & Virgin Is."
    }
   }
  }
