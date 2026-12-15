@@ -25,6 +25,8 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 | 7 | Comunidades / Communities | Comunidades Especiales (Junta de Planificación, 2006), Comunidades WCRP (FPR), Alcaldías (OpenStreetMap), Lugares históricos (NPS, Registro Nacional) | the same four |
 | 8 | Economía del visitante / Visitor economy | Lugares turísticos (Overture) with its categories, confidence, worship and hexagons | Lugares turísticos with its categories and how to draw them |
 
+**Public money per resident (decision 136, P4, 2026-12-15).** Public money gained Dinero público por residente (municipios) (`munimoney`) after the legislative districts: one switch with a menu of four measures, off by default, in both views (docs/money-layers.md).
+
 **Program areas of decision 136 (2026-12-15).** Housing gained Sectores censales cualificados (HUD; `qct`) after the assisted rental housing. Economy gained Sectores de comunidades de bajos ingresos (Crédito Contributivo por Nuevos Mercados; CDFI Fund; `nmtctracts`) after the Opportunity Zones. Both are tracts where a tax incentive applies, off by default, in both views (docs/program-areas.md). The CDBG low and moderate income areas have no switch: the measure failed the reliability rule.
 
 **Point layers of decision 136 (2026-12-14).** Housing gained Vivienda de alquiler con asistencia (HUD, USDA; `assisted`, docs/assisted-housing.md) after the tax credit projects. Education gained Colegios y universidades (NCES IPEDS; `colleges`, docs/colleges.md) and Escuelas públicas cerradas desde 2010 (NCES CCD; `closedschools`, docs/closed-schools.md) after the public schools. All start off.
