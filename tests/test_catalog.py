@@ -171,7 +171,7 @@ class PublishedCatalog(unittest.TestCase):
 
     def test_the_spanish_words_are_those_of_the_spanish_summaries(self):
         words = load(DATA / "catalog_es.json")["words_es"]
-        have = {e["id"]: e["plain_es"] for e in self.dict["entries"] if e.get("plain_es") and not e["id"].startswith("classes.")}   # the lists of classes are not in the index
+        have = {e["id"]: e["plain_es"] for e in self.dict["entries"] if e.get("plain_es") and not e["id"].startswith(("classes.", "compare."))}   # the lists of classes are not in the index
         self.assertEqual(set(words), {i for i, t in have.items() if catalog.es_words(t)})
         self.assertIn("pobreza", words["housing.poverty_pct"].split(), "a Spanish page finds the poverty rate by its Spanish summary")
 
@@ -226,7 +226,7 @@ class PublishedCatalog(unittest.TestCase):
 
     def test_index_rows_are_the_dictionary_entries(self):
         fields, rows = self.cat["index"]["fields"], self.cat["index"]["rows"]
-        listed = [e for e in self.dict["entries"] if not e["id"].startswith("classes.")]   # the lists of classes (classifications.py) describe codes, not datasets: the index leaves them out
+        listed = [e for e in self.dict["entries"] if not e["id"].startswith(("classes.", "compare."))]   # the lists of classes and the subjects (comparisons.py) (classifications.py) describe codes, not datasets: the index leaves them out
         self.assertEqual(len(rows), len(listed))
         ids = [r[fields.index("id")] for r in rows]
         self.assertEqual(len(ids), len(set(ids)))
