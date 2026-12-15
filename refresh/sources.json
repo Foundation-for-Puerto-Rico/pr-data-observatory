@@ -74,7 +74,7 @@
    "why": "It needs cache/network/census_blocks_ids.json, which only the full build makes (test on 2026-10-15)."
   },
   "economy": {
-   "how": "python economy_series.py (delete the source's cache files first; see the source's note), then python federal_awards.py (federal money by function for the Public spending page), python federal_outlays.py --refresh (federal grants and contracts obligated and paid out), python unused_funds.py --refresh (federal grants that ended with an unpaid balance), python taken_back.py --refresh (federal grant money taken back), python cdbg_dr.py (disaster recovery subawards by municipio), python fema_pa_stage.py --refresh (FEMA Public Assistance by stage and age), python cdbg_regular.py (HUD's yearly CDBG by municipio) and python public_money_need.py (the Disaster funding and need page reads the FEMA series and the two CDBG files)",
+   "how": "python economy_series.py (delete the source's cache files first; see the source's note), then python federal_awards.py (federal money by function for the Public spending page), python federal_outlays.py --refresh (federal grants and contracts obligated and paid out), python unused_funds.py --refresh (federal grants that ended with an unpaid balance), python taken_back.py --refresh (federal grant money taken back), python cdbg_dr.py (disaster recovery subawards by municipio), python fema_pa_stage.py --refresh (FEMA Public Assistance by stage and age), python cdbg_regular.py (HUD's yearly CDBG by municipio) and python public_money_need.py (the Disaster funding and need page reads the FEMA series and the two CDBG files); then python money_layers.py (the Public money per resident map layer reads these files)",
    "runs": [],
    "where": "local"
   },
@@ -323,7 +323,7 @@
    "where": "ci"
   },
   "spending-pica": {
-   "how": "python pica.py --refresh (needs pdftotext from poppler)",
+   "how": "python pica.py --refresh (needs pdftotext from poppler); then python money_layers.py (the Public money per resident map layer reads these files)",
    "runs": [],
    "where": "local",
    "why": "The program is a PDF read with pdftotext, which the clean runner does not have."

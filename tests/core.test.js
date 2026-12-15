@@ -3014,3 +3014,15 @@ test('dictionary page: Spanish names, labels and how to read it are shown in Spa
   assert.deepStrictEqual([es.nameOf(open), es.nameOf(held), en.nameOf(open)], ['Empleos', 'Federal grants', 'Jobs']);
   assert.doesNotMatch(js, /dictionary\.es\.json/, 'the Spanish comes with the list and detail files, not a separate file');
 });
+
+test('legend: layers that count different things say so (data standards, rule 12; series_counts.json)', () => {
+  const X = tabEngine(), counted = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', 'series_counts.json'), 'utf8'));
+  const note = (keys) => { X.year = 2023; X.cache = {}; const Ls = keys.map((k, i) => { const L = X.makeLayer(k, i ? 'symbol' : 'fill', {}, []); L.id = i + 1; return L; }); return (stackLegend.blocks(X, Ls, X.evaluate(Ls), false).join('').match(/el-counted[^>]*>([^<]*)/) || [])[1] || ''; };
+  assert.strictEqual(note(['qcew_jobs', 'laus_employed']), '', 'before the page loads series_counts.json, no note');
+  X.counted = counted;
+  assert.strictEqual(X.counts('qcew_jobs').name, 'jobs');
+  assert.strictEqual(note(['qcew_jobs', 'laus_employed']), 'The layers count different things (jobs, residents): compare them with care.', 'jobs where the work is done beside employed residents');
+  assert.strictEqual(note(['laus_employed', 'laus_labor_force']), '', 'two counts of residents');
+  assert.strictEqual(X.counts('no_such_series'), null);
+  X.counted = null;
+});

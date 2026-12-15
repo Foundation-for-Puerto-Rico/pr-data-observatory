@@ -2066,6 +2066,33 @@
    "review": []
   },
   {
+   "id": "series_counts",
+   "file": "series_counts.json",
+   "title": {
+    "en": "What each series of the map counts",
+    "es": "Qué cuenta cada serie del mapa"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
    "id": "dictionary",
    "file": "dictionary.json",
    "title": {
@@ -6894,6 +6921,58 @@
      "summary": {
       "en": "Yearly CDBG by municipio; Compliance hold on CDBG content.",
       "es": "Subvenciones federales anuales de desarrollo comunitario por municipio; en revisión de Cumplimiento."
+     }
+    }
+   ]
+  },
+  {
+   "id": "money_munis",
+   "file": "money_munis.geojson",
+   "title": {
+    "en": "Public money per resident by municipio: capital plan, disaster recovery grants, FEMA Public Assistance and yearly CDBG, map layer",
+    "es": "Public money per resident by municipio: capital plan, disaster recovery grants, FEMA Public Assistance and yearly CDBG, map layer"
+   },
+   "domains": [
+    "public-money",
+    "economy",
+    "hazards"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "jp_pica",
+    "usaspending",
+    "openfema",
+    "census_pep"
+   ],
+   "licence_class": "unstated",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per municipio (78): g (GEOID), m (municipio), pop (residents, Census Bureau estimate of July 1, 2025) and four sums the observatory already publishes, each in dollars (_usd) and in dollars per resident: cp (the Planning Board's four-year capital program, fiscal years 2026 to 2029, project lines placed in a municipio; spending_pica.json), dr (subawards of the Department of Housing's CDBG-DR and CDBG-MIT grants, federal fiscal years 2019 to 2025; spending_cdbgdr.json), pa (FEMA Public Assistance, federal share obligated, 2017 to 2025; public_money_need.json) and cd (yearly CDBG entitlement grants and state program subawards, 2019 to 2025; spending_cdbg.json). Only money a source places in one municipio is in the file; notes.measures gives the dollars placed and the dollars for all of Puerto Rico for each. Outlines of municipios.geojson to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer munimoney). Built by money_layers.py; docs/money-layers.md.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "opened": "2026-12-15",
+     "owner": "compliance-reviewer",
+     "due": "2027-02-11",
+     "fields": [
+      "features"
+     ],
+     "note": "The same dollars as spending_pica.json, spending_cdbgdr.json, spending_cdbg.json and public_money_need.json, divided by residents; this file follows their open Compliance reviews of federal grant content (decision 21). Spanish that names HUD or CDBG is held for review.",
+     "summary": {
+      "en": "Public money per resident by municipio; follows the Compliance review of federal grant content.",
+      "es": "Dinero público por residente por municipio; sigue la revisión de Cumplimiento del contenido de fondos federales."
      }
     }
    ]
