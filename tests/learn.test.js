@@ -14,8 +14,8 @@ const LEARN = (() => { const js = read('js/learn_items.js'); return JSON.parse(j
 // five rain gauges for lesson B5, which reads the layer's own file: two 10.6 km apart in the east, one in the middle, two in the west
 const GAUGES = { features: [[-66.0, 18.0, 'Gauge Este'], [-66.1, 18.0, 'Gauge Sur'], [-66.5, 18.2, 'Gauge Centro'], [-67.1, 18.3, 'Gauge Oeste'], [-66.9, 18.4, 'Gauge Norte']].map(c => ({ properties: { name: c[2] }, geometry: { type: 'Point', coordinates: c.slice(0, 2) } })) };
 
-// learn_page.js run on a page that is only its named elements: what it writes into each is what a visitor reads. The figures of the lessons
-// (learn_figs.js) are drawn when a lesson is open: whole() is the page with every lesson open (learn.html?view=all).
+// learn_page.js run on a page that is only its named elements: what it writes into each is what a visitor reads. The files of a lesson
+// are only recorded: each lesson has its own tests. whole() is the page with every lesson open (learn.html?view=all).
 // opts: hash and search are the address it opens at; kept is what the browser already holds under twin.learn; store: false is a browser that keeps nothing
 function page(lang, opts = {}) {
   const els = {};
@@ -30,8 +30,7 @@ function page(lang, opts = {}) {
   const ctx = {
     window: win, I18N: { lang }, location: { hash: opts.hash || '', search: opts.search || '' }, console, URLSearchParams,
     document: { getElementById: el, querySelector: () => null, addEventListener: (type, fn) => { (handlers[type] = handlers[type] || []).push(fn); }, createElement: () => ({}),
-      // a script the page adds: the figures' file is run, as a browser would; the files of a lesson the visitor does are only recorded (they have their own tests)
-      head: { appendChild: (s) => { asked.push(s); if (/^js\/learn_figs\.js\?v=\d+$/.test(s.src)) vm.runInContext(read('js/learn_figs.js'), ctx); if (s.onload) s.onload(); } } },
+      head: { appendChild: (s) => { asked.push(s); if (s.onload) s.onload(); } } },
     T: (k, v) => fill(k, v), Th: (k, v) => fill(k, v), Tn: (n, one, other) => fill(n === 1 ? one : other, { n }),
     fmt, esc: (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
   };
@@ -72,38 +71,15 @@ test('the page draws a card for each built lesson, in its language, and says how
   }
 });
 
-test('step 5: the tools\' own limits, the parts of a GEOID, and every lesson has a card', () => {
-  const { els, fmt } = whole('en');
-  const F = LEARN.figures;
-  let h = els.lnOwndataFig.innerHTML;
-  assert.ok(h.includes(`up to ${fmt(F.owndata.max_points)} points`) && h.includes(`"fewer than ${fmt(F.owndata.min_shown)}"`));
-  h = els.lnQgisFig.innerHTML;
-  assert.ok(h.includes(`<b>${F.qgis.geoid.state}</b>`) && h.includes(`<b>${F.qgis.geoid.subdivision}</b>`) && h.includes('EPSG:32161'));
+test('every lesson draws itself: the page holds none of their figures, and no lesson is left to build', () => {
+  const { els } = whole('en');
+  assert.deepStrictEqual(Object.keys(LEARN), ['parts', 'lessons', 'planned'], 'no figure is part of the page');
+  assert.deepStrictEqual(PATH.map(l => l.id), DOING, 'every lesson is one the visitor does');
+  for (const id of DOING.map(cap)) assert.strictEqual(els[`ln${id}Fig`], undefined, `${id}: drawn by the lesson's own script, loaded when it is opened`);
   assert.strictEqual(LEARN.planned, 0);
   assert.strictEqual(els.lnMore.textContent, '', 'no "more lessons are planned" line once all are built');
-});
-
-test('step 4: two sizes of area, a correlation at each, and what is counted and not drawn', () => {
-  const { els, fmt } = whole('en');
-  const F = LEARN.figures;
-  let h = els.lnAreasizeFig.innerHTML;
-  assert.ok(h.includes(`<b>${F.areasize.spread.municipality}</b>`) && h.includes(`${fmt(F.areasize.barrio.above)} barrios are above`));
-  assert.ok(!h.includes(F.areasize.spread.high.barrio), 'the barrios of the widest spread are not named');
-  h = els.lnCauseFig.innerHTML;
-  assert.strictEqual((h.match(/<circle /g) || []).length, F.cause.muni.points.filter(p => p[0] != null && p[1] != null).length, 'one dot for each municipio');
-  assert.ok(h.includes(`<b>r = ${fmt(F.cause.muni.r, 2)}</b>`) && h.includes(`<b>r = ${fmt(F.cause.barrio.r, 2)}</b>`));
-  h = els.lnLeftoutFig.innerHTML;
-  assert.ok(h.includes(`<b>${fmt(F.leftout.withheld)}</b>`) && h.includes(fmt(F.leftout.reasons.holiday_rental)));
-});
-
-test('steps 3 and 4: the lessons of Read a map and of Ask a question draw themselves: the page holds none of their figures', () => {
-  const { els, fmt } = whole('en');
-  const F = LEARN.figures;
-  assert.strictEqual(F.classes, undefined, 'the classes of lesson A4 are not part of the page: the lesson loads them when it is opened');
-  for (const l of ['attributes', 'relations', 'sure', 'stack', 'shapes', 'near', 'overlay', 'walk', 'network', 'between', 'concentrate', 'land_km2']) assert.strictEqual(F[l], undefined, `${l}: its values are in the lesson's own file`);
-  assert.deepStrictEqual([Object.keys(F.rates), Object.keys(F.count), Object.keys(F.hex)], [['top_count'], ['max', 'max_barrio'], ['km2', 'max']], 'of a lesson the visitor does, the page keeps only what another lesson\'s figure quotes');
-  for (const id of DOING.map(cap)) assert.strictEqual(els[`ln${id}Fig`], undefined, `${id}: drawn by the lesson's own script, loaded when it is opened`);
-  assert.ok(els.lnAreasizeFig.innerHTML.includes(F.count.max_barrio) && els.lnAreasizeFig.innerHTML.includes(fmt(F.hex.max)), 'the lessons that are not yet lessons the visitor does keep their figures');
+  assert.ok(!fs.existsSync(path.join(SITE, 'js', 'learn_figs.js')), 'the file of the figures is gone');
+  assert.ok(!read('js/learn_page.js').includes('learn_figs'));
   const R = require(path.join(SITE, 'js', 'core', 'reliability.js'));
   assert.strictEqual(R.MOE_SHARE, 0.3, 'learn.py flags with the map\'s own share');
 });
@@ -149,7 +125,8 @@ const DO = (id) => { const js = read(`js/learn_do_${id}_data.js`), at = `window.
 const MAP = (() => { const js = read('js/learn_map.js'); return JSON.parse(js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1)); })();
 const Classify = require(path.join(SITE, 'js', 'core', 'classify.js'));
 const READ = ['shapes', 'attributes', 'relations', 'classes', 'rates', 'sure', 'stack'], ASK = ['count', 'overlay', 'near', 'network', 'between', 'concentrate'];
-const DOING = [...READ, ...ASK];   // the lessons the visitor does, in the order of the path
+const LAST = ['areasize', 'cause', 'leftout', 'owndata', 'qgis'];   // "Judge a map" and "Take it further"
+const DOING = [...READ, ...ASK, ...LAST];   // the lessons the visitor does, in the order of the path
 const SPANISH = Object.assign({}, ...['learn_kit', ...DOING.map(l => 'learn_do_' + l)].map(s => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', s + '.json'), 'utf8'))));
 const tick = () => new Promise(r => setImmediate(r));
 
@@ -1170,12 +1147,214 @@ test('the six lessons of Ask a question in Spanish: every sentence has its Spani
   assert.ok(els.lnConcentrateView1.innerHTML.includes('en rojo') && els.lnConcentrateGoals.innerHTML.includes('Los otros tamaños dan ') && / y \d/.test(els.lnConcentrateGoals.innerHTML), 'a list joined as Spanish joins it');
 });
 
+// ---- the five lessons of "Judge a map" and "Take it further" (decision 137, step 5) ----
+test('The size of the area, the part the visitor does: one dot for each area, the municipio followed, and the fullest area at each size', async () => {
+  const D = DO('areasize'), t = doing('en', ['areasize']), { els, press, choose, type, fmt } = t, pc = (v) => `${fmt(v, 1)}%`;
+  await tick();
+  assert.strictEqual(count(els.lnAreasizeView1.innerHTML, /<circle /g), 78, 'one dot for each municipio');
+  assert.ok(els.lnAreasizeView1.innerHTML.includes(`from <b>${pc(D.lo)}</b> to <b>${pc(D.hi)}</b>`));
+  press('areasize1', 'size', 'barrio');
+  let h = els.lnAreasizeView1.innerHTML;
+  assert.strictEqual(count(h, /<circle /g), D.kept, 'one dot for each barrio with a rate sure enough');
+  assert.ok(h.includes(`${fmt(D.above)} barrios are above the highest municipio, and ${fmt(D.below)} below the lowest`));
+  assert.ok([...h.matchAll(/cy="([\d.]+)"/g)].every(m => +m[1] > 2), 'the tallest stack fits the figure');
+  const i = D.goals.hides[0], b = D.by[i];
+  choose('areasize1', 'pick', i);
+  h = els.lnAreasizeView1.innerHTML;
+  assert.strictEqual(count(h, /fill="#B82415"/g), b.length, 'its barrios, and no other, are in red');
+  assert.ok(h.includes(`Its ${b.length} barrios drawn, in red, run from ${pc(b[0])} to ${pc(b[b.length - 1])}`) && h.includes('stroke-dasharray'));
+  const bare = D.by.findIndex(a => !a.length), one = D.by.findIndex(a => a.length === 1);
+  choose('areasize1', 'pick', bare); assert.ok(els.lnAreasizeView1.innerHTML.includes('None of its barrios has a rate sure enough to draw.'));
+  choose('areasize1', 'pick', one); assert.ok(els.lnAreasizeView1.innerHTML.includes('One of its barrios is drawn'));
+  assert.ok(!els.lnAreasizeGoals.innerHTML.includes('lk-done'), 'the first figure does not answer the challenge');
+  // no poverty rate for a hexagon, and the fullest area changes with the size
+  press('areasize1', 'size', 'hex');
+  assert.ok(!els.lnAreasizeView1.innerHTML.includes('<circle') && els.lnAreasizeView1.innerHTML.includes('publishes no poverty rate for a hexagon'));
+  press('areasize1', 'what', 'places');
+  const first = ['muni', 'barrio', 'hex'].map(z => { press('areasize1', 'size', z); return /this size: <b>([^<]+)<\/b>/.exec(els.lnAreasizeView1.innerHTML)[1]; });
+  assert.deepStrictEqual(first, [D.tops.muni[0].name, `${D.tops.barrio[0].name}, in ${D.tops.barrio[0].of}`, `A hexagon in ${D.tops.hex[0].of}`]);
+  for (const z of Object.values(D.tops)) assert.ok(z.every((x, k) => !k || z[k - 1].v >= x.v), 'the highest first');
+  // the challenge: only in its own figure, and only with the barrios drawn
+  press('areasize2', 'what', 'poverty'); press('areasize2', 'size', 'muni'); choose('areasize2', 'pick', i);
+  assert.strictEqual(done(els.lnAreasizeGoals.innerHTML), 0, 'the municipios alone show nothing of what they hide');
+  press('areasize2', 'size', 'barrio');
+  assert.strictEqual(done(els.lnAreasizeGoals.innerHTML), 1);
+  const other = D.names.findIndex((_, k) => !D.goals.hides.includes(k) && !D.goals.even.includes(k));
+  choose('areasize2', 'pick', other); assert.strictEqual(done(els.lnAreasizeGoals.innerHTML), 1, 'another municipio reaches nothing');
+  choose('areasize2', 'pick', D.goals.even[0]);
+  assert.strictEqual(done(els.lnAreasizeGoals.innerHTML), 2);
+  assert.ok(els.lnAreasizeGoals.innerHTML.includes('hides a lot in one municipio and little in another'));
+  tryAll(t, 'areasizeGuess', 4, D.guess.options.indexOf(D.guess.answer), 4);
+  tryAll(t, 'areasizeBack', D.back.classes, D.back.answer, 2);
+  const m = D.practice.mean;
+  assert.strictEqual(m.answer, (m.people[0] * m.rates[0] + m.people[1] * m.rates[1]) / (m.people[0] + m.people[1]));
+  type('areasizeP1', String(m.plain)); assert.strictEqual(said(els.lnAreasizeP1.innerHTML)[0], 'Too high.', 'the plain average of the two rates is not accepted');
+  type('areasizeP1', String(m.answer)); assert.strictEqual(said(els.lnAreasizeP1.innerHTML)[0], 'Right.');
+  tryAll(t, 'areasizeP2', 3, 1, 3);
+  // a poverty rate is never put beside a barrio's name: the rates come as numbers alone, and only the fullest barrios for tourism places are named
+  assert.ok(D.by.flat().every(v => typeof v === 'number'));
+  assert.deepStrictEqual([...new Set(D.tops.barrio.flatMap(Object.keys))].sort(), ['n', 'name', 'of', 'v']);
+});
+
+test('Two patterns that match, the part the visitor does: leave a municipio out and the correlation is the map\'s own without it', async () => {
+  const D = DO('cause'), t = doing('en', ['cause']), { els, press, choose, place, type, fmt } = t, St = require(path.join(SITE, 'js', 'core', 'stats.js'));
+  await tick();
+  assert.strictEqual(count(els.lnCauseView1.innerHTML, /<circle data-i=/g), 78);
+  D.names.forEach((n, i) => assert.strictEqual(D.without[i], +St.correlation(D.deg.filter((_, j) => j !== i), D.pov.filter((_, j) => j !== i), 77).r.toFixed(2), n));
+  const [s] = D.goals.stronger, [w] = D.goals.weaker, step = (i) => Math.round((Math.abs(D.without[i]) - Math.abs(D.r)) * 100) / 100;
+  assert.deepStrictEqual(D.names.map((_, i) => i).filter(i => step(i) >= D.moves), D.goals.stronger);
+  assert.deepStrictEqual(D.names.map((_, i) => i).filter(i => step(i) <= -D.moves), D.goals.weaker);
+  place('cause1', s);
+  assert.ok(els.lnCauseView1.innerHTML.includes(`Without <b>${D.names[s]}</b>`) && els.lnCauseView1.innerHTML.includes(`<b>r = ${fmt(D.without[s], 2)}</b>`), 'a click on a point leaves it out');
+  assert.strictEqual(count(els.lnCauseView1.innerHTML, /stroke-dasharray="3 2"/g), 1, 'the one left out is an empty ring');
+  assert.strictEqual(done(els.lnCauseGoals.innerHTML), 0, 'the first figure does not answer the challenge');
+  press('cause2', 'size', 'barrio');
+  assert.strictEqual(count(els.lnCauseView2.innerHTML, /<circle /g), D.barrio.n);
+  assert.ok(els.lnCauseView2.innerHTML.includes(`<b>r = ${fmt(D.barrio.r, 2)}</b>`) && !els.lnCauseCtl2.innerHTML.includes('<select') && !els.lnCauseView2.innerHTML.includes('data-lk-map'), 'a barrio is not named and cannot be chosen');
+  press('cause2', 'size', 'muni');
+  place('cause2', s); assert.strictEqual(done(els.lnCauseGoals.innerHTML), 1);
+  choose('cause2', 'pick', D.names.findIndex((_, i) => step(i) === 0)); assert.strictEqual(done(els.lnCauseGoals.innerHTML), 1);
+  choose('cause2', 'pick', w); assert.strictEqual(done(els.lnCauseGoals.innerHTML), 2);
+  tryAll(t, 'causeGuess', 3, D.guess.options.indexOf(D.r), 3);
+  tryAll(t, 'causeBack', D.back.options.length, D.back.options.indexOf(D.back.answer), 2);
+  tryAll(t, 'causeP1', 3, 1, 3);
+  type('causeP2', String(D.practice.people.answer)); assert.strictEqual(said(els.lnCauseP2.innerHTML)[0], 'Right.');
+  assert.strictEqual(D.practice.people.answer, Math.round(100 - Math.max(...D.pov)));
+});
+
+test('What a map leaves out, the part the visitor does: two gaps by municipio, and a small count is never a number', async () => {
+  const D = DO('leftout'), t = doing('en', ['leftout']), { els, press, choose, place, fmt } = t;
+  await tick();
+  assert.ok(els.lnLeftoutView1.innerHTML.includes(`<b>${fmt(D.all.counted)}</b>`) && els.lnLeftoutView1.innerHTML.includes(`<b>${fmt(D.all.off)}</b>`));
+  assert.ok(D.off.every(v => v === 0 || v === -1 || v >= D.least), 'a count under the limit is not in the file');
+  D.names.forEach((n, i) => {
+    place('leftout1', i);
+    const p = /<p class="lk-follow">([^<]+)</.exec(els.lnLeftoutView1.innerHTML)[1];
+    assert.ok(p.startsWith(n + ': ') && p.includes(D.off[i] === 0 ? 'all of them drawn' : D.off[i] < 0 ? `Fewer than ${D.least} of them` : `${fmt(D.total[i] - D.off[i])} drawn as points and ${fmt(D.off[i])} never drawn`), p);
+  });
+  assert.deepStrictEqual(fills(els.lnLeftoutView1.innerHTML).map(f => f === '#D9DCDC'), D.off.map(v => v === 0), 'gray only where nothing is left out');
+  press('leftout1', 'gap', 'income');
+  assert.deepStrictEqual(fills(els.lnLeftoutView1.innerHTML).map(f => f === '#D9DCDC'), D.none.map(v => v === 0));
+  assert.ok(els.lnLeftoutView1.innerHTML.includes(`<b>${fmt(D.all.none)}</b>`));
+  assert.strictEqual(done(els.lnLeftoutGoals.innerHTML), 0);
+  // the challenge: each goal asks for its own gap
+  const both = D.goals.privacy.find(i => D.goals.blank.includes(i)), p = D.goals.privacy.find(i => !D.goals.blank.includes(i));
+  choose('leftout1', 'pick', p); press('leftout2', 'gap', 'income');
+  assert.strictEqual(done(els.lnLeftoutGoals.innerHTML), 0, 'the goal of the places is not reached on the map of income');
+  press('leftout2', 'gap', 'places'); assert.strictEqual(done(els.lnLeftoutGoals.innerHTML), 1);
+  if (both != null) { choose('leftout2', 'pick', both); assert.strictEqual(done(els.lnLeftoutGoals.innerHTML), 1, 'nor the other way'); }
+  choose('leftout2', 'pick', D.goals.blank[0]); press('leftout2', 'gap', 'income');
+  assert.strictEqual(done(els.lnLeftoutGoals.innerHTML), 2);
+  tryAll(t, 'leftoutGuess', 4, D.guess.options.indexOf(D.all.withheld), 3);
+  tryAll(t, 'leftoutBack', 4, D.back.options.indexOf(D.back.answer), 4);
+  assert.strictEqual(D.back.points + D.back.answer, D.total[D.back.i]);
+  assert.ok(read('learn.html').includes('href="index.html#l=places,muni"'), 'the map opens with the outlines on: a click on a municipio needs them');
+  press('leftoutP1', 'put', '0:privacy'); press('leftoutP1', 'put', '1:suppression'); press('leftoutP1', 'put', '2:suppression'); press('leftoutP1', 'check');
+  assert.strictEqual(said(els.lnLeftoutP1.innerHTML)[0], 'Not quite.');
+  press('leftoutP1', 'put', '2:license'); press('leftoutP1', 'check'); assert.strictEqual(said(els.lnLeftoutP1.innerHTML)[0], 'Right.');
+  tryAll(t, 'leftoutP2', 3, 2, 3);
+});
+
+test('Bring your own data, the part the visitor does: the answers are the tool\'s own reader\'s', async () => {
+  const D = DO('owndata'), t = doing('en', ['owndata']), { els, press } = t, Study = require(path.join(SITE, 'js', 'core', 'study.js'));
+  await tick();
+  assert.strictEqual(Object.keys(D.states).length, 8);
+  for (const [k, s] of Object.entries(D.states)) {
+    const r = Study.points(s.text, 'points.csv');
+    assert.deepStrictEqual([s.error, s.rows, s.points, s.outside], r.error ? [r.error, undefined, undefined, undefined] : [undefined, r.rows, r.pts.length, r.outside], k);
+    k.split(' ').forEach((v, i) => press('owndata1', ['cols', 'sign', 'order'][i], v));
+    const h = els.lnOwndataView1.innerHTML;
+    assert.ok(h.includes(`>${s.text}</pre>`), `${k}: the file shown is the file read`);
+    assert.ok(h.includes(s.error ? 'The tool cannot read it.' : `reads ${s.rows} rows and counts ${s.points} points`), k);
+  }
+  assert.strictEqual(done(els.lnOwndataGoals.innerHTML), 0, 'the first file is not the one to repair');
+  assert.ok(els.lnOwndataView2.innerHTML.includes('The tool cannot read it.'), 'the second figure has a file of its own, and it starts broken');
+  press('owndata2', 'sign', 'minus'); press('owndata2', 'order', 'right');
+  assert.strictEqual(done(els.lnOwndataGoals.innerHTML), 0, 'without its column names nothing is read');
+  press('owndata2', 'order', 'swapped'); press('owndata2', 'cols', 'named');
+  assert.strictEqual(done(els.lnOwndataGoals.innerHTML), 1, 'read, and still in the wrong place');
+  press('owndata2', 'order', 'right');
+  assert.strictEqual(done(els.lnOwndataGoals.innerHTML), 2);
+  tryAll(t, 'owndataGuess', 3, 1, 3);
+  tryAll(t, 'owndataBack', 4, D.back.options.indexOf(D.limits.max_points), 3);
+  assert.deepStrictEqual(D.practice.files.answer, { comma: 'yes', address: 'no', points: 'yes', area: 'no' });
+  ['yes', 'no', 'yes', 'yes'].forEach((v, i) => press('owndataP1', 'put', `${i}:${v}`)); press('owndataP1', 'check');
+  assert.ok(els.lnOwndataP1.innerHTML.includes('3 of 4 are in the right group'));
+  press('owndataP1', 'put', '3:no'); press('owndataP1', 'check'); assert.strictEqual(said(els.lnOwndataP1.innerHTML)[0], 'Right.');
+  assert.ok(D.practice.few.n > 0 && D.practice.few.n < D.limits.min_shown);
+  tryAll(t, 'owndataP2', 3, 1, 3);
+});
+
+test('From the observatory to QGIS, the part the visitor does: the parts of a code, and the steps in order', async () => {
+  const D = DO('qgis'), t = doing('en', ['qgis']), { els, press, choose } = t, B = JSON.parse(read('data/barrios.geojson')).features.map(f => f.properties);
+  await tick();
+  assert.ok(!els.lnQgisCtl1.innerHTML.includes('value="-1"'), 'the figure always shows one code: its menu has no empty choice');
+  D.names.forEach((n, i) => {
+    choose('qgis1', 'pick', i);
+    const [barrio, id, k] = D.barrios[i];
+    for (const d of D.digits) {
+      press('qgis1', 'digits', d);
+      const h = els.lnQgisView1.innerHTML, like = B.filter(b => b.geoid.startsWith(id.slice(0, d)));
+      assert.ok(h.includes(`<b>${id.slice(0, d)}</b> is `), n);
+      assert.strictEqual(count(h, /ln-off/g), D.digits.filter(x => x > d).length, 'the digits not read are faded');
+      assert.strictEqual(like.length, d === 2 ? D.all : d === 5 ? k : 1, `${n}: what starts with ${d} digits`);
+      if (d === 5) assert.ok(like.every(b => b.municipality === n) && h.includes(k === 1 ? 'its only barrio' : `its ${k} barrios`));
+      if (d === 10) assert.ok(h.includes(`is ${barrio}, in ${n}. No other barrio has it.`));
+    }
+  });
+  const s = D.steps, order = s.start.slice();
+  press('qgisOrder', 'check');
+  assert.ok(els.lnQgisGoal.innerHTML.includes('0 of 5 are in the right place'), 'no step starts in its place');
+  for (let k = 0; k < s.answer.length; k++) for (let i = order.indexOf(s.answer[k]); i > k; i--) { press('qgisOrder', 'up', i); [order[i - 1], order[i]] = [order[i], order[i - 1]]; }
+  press('qgisOrder', 'check');
+  assert.strictEqual(said(els.lnQgisGoal.innerHTML)[0], 'Right.');
+  assert.ok(els.lnQgisGoal.innerHTML.includes('NAD83 / Puerto Rico &amp; Virgin Is. (EPSG:32161)'));
+  assert.ok(s.answer.indexOf('project') < s.answer.indexOf('area'), 'reproject before measuring');
+  tryAll(t, 'qgisGuess', 3, 0, 3);
+  tryAll(t, 'qgisBack', 4, D.back.options.indexOf(B.find(b => b.barrio === D.back.barrio && b.municipality === D.back.municipality).assets), 2);
+  tryAll(t, 'qgisP1', 3, 0, 2);
+  tryAll(t, 'qgisP2', 3, 0, 2);
+});
+
+test('the five lessons of Judge a map and Take it further in Spanish: every sentence has its Spanish, in usted, and no value is left unfilled', async () => {
+  const t = doing('es', LAST), { els, press, choose } = t;
+  await tick();
+  for (const l of LAST) {
+    const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', `learn_do_${l}.json`), 'utf8'));
+    const js = read(`js/learn_do_${l}.js`), keys = [...js.matchAll(/\bTh?\('((?:[^'\\]|\\.)+)'/g)].map(m => m[1].replace(/\\'/g, '\''));
+    assert.ok(keys.length >= 30, `${l}: ${keys.length} sentences`);
+    for (const k of keys) {
+      assert.strictEqual(typeof es[k], 'string', `${l}: no Spanish for: ${k}`);
+      assert.deepStrictEqual((es[k].match(/\{\w+\}/g) || []).sort(), (k.match(/\{\w+\}/g) || []).sort(), `${l}: the values of: ${k}`);
+      assert.ok(!/"/.test(es[k]), `«…», not straight quotes: ${es[k]}`);
+      assert.ok(!/\b(tú|tu|tus|te|ti|contigo)\b/i.test(es[k]), `usted, not tú: ${es[k]}`);
+      assert.ok(!/\d/.test(k.replace(/\{\w+\}/g, '')), `${l}: a number typed into a sentence: ${k}`);
+    }
+    assert.deepStrictEqual(Object.keys(es).filter(k => k !== '_about' && !keys.includes(k)), [], `${l}: Spanish for a sentence the lesson no longer says`);
+    assert.ok(!/\bTn\(/.test(js), `${l}: every sentence is a T() or Th() key`);
+  }
+  const A = DO('areasize'), C = DO('cause'), O = DO('leftout');
+  press('areasize2', 'size', 'barrio'); choose('areasize2', 'pick', A.goals.hides[0]); choose('areasize2', 'pick', A.goals.even[0]);
+  choose('cause2', 'pick', C.goals.stronger[0]); choose('cause2', 'pick', C.goals.weaker[0]);
+  choose('leftout2', 'pick', O.goals.privacy[0]); press('leftout2', 'gap', 'income'); choose('leftout2', 'pick', O.goals.blank[0]);
+  press('owndata2', 'cols', 'named'); press('owndata2', 'order', 'right'); press('owndata2', 'sign', 'minus');
+  for (const l of LAST) for (const q of ['Guess', 'Back', 'P2']) for (let i = 0; i < 3; i++) if (els[`ln${cap(l)}${q}`].innerHTML.includes('data-act="pick"')) press(l + q, 'pick', i);
+  press('qgisOrder', 'check');
+  for (const id of Object.keys(els)) {
+    const h = els[id].innerHTML, text = h.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<option[^>]*>[^<]*<\/option>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.ok(!/undefined|NaN|\{\w+\}/.test(h), `${id}: a value left unfilled`);
+    for (const en of ['Done.', 'Right.', 'Not quite.', ' the ', 'Choose', 'ourism places', ' and ', 'Poverty', 'Without', 'barrios are'])
+      assert.ok(!text.includes(en), `${id} still says "${en}": ${text.slice(0, 200)}`);
+  }
+  for (const l of LAST.filter(x => x !== 'qgis')) assert.strictEqual(done(els[`ln${cap(l)}Goals`].innerHTML), 2, `${l}: the goals reached are said in Spanish too`);
+});
+
 test('a lesson the visitor does loads when it is opened: its scripts are not in the page', () => {
   const { asked, els } = page('en');
   const html = read('learn.html'), srcs = asked.map(s => s.src);
   const own = (id) => [`js/learn_do_${id}_data.js`, `js/learn_do_${id}.js`];
   assert.deepStrictEqual(srcs.map(s => s.replace(/\?v=\d+$/, '')), ['js/core/text.js', 'js/learn_kit.js', ...own('shapes'), 'js/core/minimap.js', ...own('attributes'), ...own('relations'),
-    'js/core/classify.js', 'js/learn_map.js', ...own('classes'), ...own('rates'), ...own('sure'), ...own('stack'), ...ASK.flatMap(own)],
+    'js/core/classify.js', 'js/learn_map.js', ...own('classes'), ...own('rates'), ...own('sure'), ...own('stack'), ...[...ASK, ...LAST].flatMap(own)],
     'the kit first, then what each lesson needs, its own script last; a file two lessons share is asked for once (this page has no way to see which lesson is on the screen, so it asks for all)');
   for (const s of asked) {
     assert.match(s.src, /\?v=\d+$/, s.src);
@@ -1188,7 +1367,7 @@ test('a lesson the visitor does loads when it is opened: its scripts are not in 
   const all = fs.readdirSync(SITE).filter(f => f.endsWith('.html')).map(read).join('') + fs.readdirSync(path.join(SITE, 'js')).filter(f => f.endsWith('.js')).map(f => read('js/' + f)).join('');
   for (const m of ['text', 'classify', 'minimap']) assert.strictEqual(new Set([...all.matchAll(new RegExp(`core/${m}\\.js\\?v=(\\d+)`, 'g'))].map(x => x[1])).size, 1, `one version of core/${m}.js`);
   const lessons = LEARN.lessons.filter(l => l.do).map(l => l.id);
-  assert.deepStrictEqual(lessons, DOING, 'the seven lessons of Read a map and the six of Ask a question');
+  assert.deepStrictEqual(lessons, DOING, 'every lesson of the four parts');
   for (const l of DOING) assert.ok(html.includes(`<section class="block lesson" id="lesson-${l}" data-lesson="${l}" data-do="${l}">`), l);
   assert.strictEqual(html.match(/ data-do="/g).length, DOING.length);
 });
@@ -1325,31 +1504,6 @@ test('a mark on a finished lesson: set by the visitor, kept in this browser only
   const r = page('en', { hash: '#lesson-near' });
   r.press({ lk: 'near1', act: 'ring', v: '0' });
   assert.strictEqual(r.wrote.length, 0, 'a lesson\'s own switch stores nothing');
-});
-
-test('the figures of the lessons load when a lesson is opened: the list asks for none of their code', () => {
-  const figs = (p) => p.asked.map(s => s.src).filter(s => s.startsWith('js/learn_figs.js'));
-  const home = page('en');
-  assert.deepStrictEqual(figs(home), [], 'the list needs no figure');
-  assert.strictEqual(home.els.lnAreasizeFig, undefined);
-  home.go('#guide'); home.go('#part-ask');
-  for (const l of DOING) home.go('#lesson-' + l);
-  assert.deepStrictEqual(figs(home), [], 'neither does the guide, nor a lesson that draws itself (one the visitor does)');
-  home.go('#lesson-areasize');
-  assert.strictEqual(figs(home).length, 1);
-  assert.match(figs(home)[0], /^js\/learn_figs\.js\?v=\d+$/);
-  assert.ok(home.els.lnAreasizeFig.innerHTML.includes('<svg') && home.els.lnCauseFig.innerHTML.length > 0, 'the open lesson has its figure, and the others are ready');
-  home.go('#lesson-cause'); home.go('#lessons'); home.go('#lesson-shapes');
-  assert.strictEqual(figs(home).length, 1, 'asked once');
-  assert.strictEqual(figs(page('es', { hash: '#lesson-qgis' })).length, 1, 'a link straight to a lesson');
-  assert.strictEqual(figs(whole('en')).length, 1, 'the whole page');
-  const html = read('learn.html'), js = read('js/learn_page.js'), f = read('js/learn_figs.js');
-  assert.ok(!html.includes('learn_figs.js'), 'not part of the page\'s first load');
-  assert.ok(fs.existsSync(path.join(SITE, 'js', 'learn_figs.js')));
-  // each file does its own part: the page script draws no figure, and the figures' file keeps nothing
-  assert.ok(!/function draw(?!Cards|Open)\w+/.test(js) && !js.includes('L.figures'), 'no figure in the page script');
-  assert.strictEqual((f.match(/function draw\w+\(/g) || []).length, LEARN.lessons.length - DOING.length, 'one figure for each lesson that does not draw itself');
-  for (const word of ['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'sendBeacon', 'XMLHttpRequest', ' fetch(', 'fetchJson']) assert.ok(!f.includes(word), word);
 });
 
 test('every text of the path and the marks has its Spanish, in usted', () => {
