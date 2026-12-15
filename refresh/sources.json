@@ -958,7 +958,10 @@
     "kind": "walk",
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/data/5YRData/acsdt5y{y}-b25077.dat",
     "start": "2024",
-    "step": "year"
+    "step": "year",
+    "missing": [
+     401
+    ]
    },
    "every_days": 30,
    "hot_months": [
@@ -1455,7 +1458,10 @@
    "name": "EIA power plants (860M): counts by municipio and the Power plants layer",
    "probe": {
     "kind": "walk",
-    "url": "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{y}.xlsx",
+    "urls": [
+     "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{y}.xlsx",
+     "https://www.eia.gov/electricity/data/eia860m/archive/xls/{month}_generator{y}.xlsx"
+    ],
     "start": "2026-08",
     "step": "month",
     "ok": "spreadsheet"
@@ -1464,7 +1470,7 @@
    "hot_months": [],
    "unit": "infrastructure",
    "review": "auto",
-   "note": "A month not yet published answers 503, not 404."
+   "note": "Only the newest month stays under xls/; EIA moves the older ones to archive/xls/. A month it does not hold redirects to a page that answers 503, not 404."
   },
   {
    "id": "fhwa_nbi",
@@ -2267,7 +2273,10 @@
     "kind": "walk",
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/data/1YRData/acsdt1y{y}-b19013.dat",
     "start": "2025",
-    "step": "year"
+    "step": "year",
+    "missing": [
+     401
+    ]
    },
    "every_days": 30,
    "hot_months": [

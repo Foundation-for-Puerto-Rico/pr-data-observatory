@@ -133,6 +133,37 @@ class Probes(unittest.TestCase):
         p = {"probe": {"kind": "walk", "url": "https://e/{month}_generator{y}.xlsx", "start": "2026-08", "step": "month", "ok": "spreadsheet"}}
         self.assertEqual(F.probe(p, h, self.T), "2026-08")
 
+    def test_walk_reads_every_address_in_turn(self):
+        # EIA keeps only the newest month of 860M under xls/ and moves the older ones to archive/xls/; a month it does not hold redirects to a 503 page
+        x = {"Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+        h = FakeHttp({"https://e/archive/august_generator2026.xlsx": FakeResp(200, x), "https://e/archive/september_generator2026.xlsx": FakeResp(200, x),
+                      "https://e/october_generator2026.xlsx": FakeResp(200, x), "https://e/november_generator2026.xlsx": FakeResp(503, {"Content-Type": "text/html"}),
+                      "https://e/archive/november_generator2026.xlsx": FakeResp(503, {"Content-Type": "text/html"}),
+                      "https://e/august_generator2026.xlsx": FakeResp(503, {"Content-Type": "text/html"}), "https://e/september_generator2026.xlsx": FakeResp(503, {"Content-Type": "text/html"})})
+        p = {"probe": {"kind": "walk", "urls": ["https://e/{month}_generator{y}.xlsx", "https://e/archive/{month}_generator{y}.xlsx"], "start": "2026-08", "step": "month", "ok": "spreadsheet"}}
+        self.assertEqual(F.probe(p, h, self.T), "2026-10")
+        self.assertEqual(F.probe(p, h, self.T, last="2026-09"), "2026-10", "last month's file has moved to the archive")
+
+    def test_walk_missing_statuses_and_a_start_that_is_gone_says_what_it_got(self):
+        # www2.census.gov answers 401 for a file that is not there
+        h = FakeHttp({"https://c/2024.dat": FakeResp(200), "https://c/2025.dat": FakeResp(401)})
+        p = {"probe": {"kind": "walk", "url": "https://c/{y}.dat", "start": "2024", "step": "year"}}
+        with self.assertRaises(F.ProbeError):
+            F.probe(p, h, self.T)
+        p["probe"]["missing"] = [401]
+        self.assertEqual(F.probe(p, h, self.T), "2024")
+        self.assertEqual(F.probe(p, h, self.T, last="2025"), "2024", "a period seen before and gone now: walk again from the start")
+        with self.assertRaisesRegex(F.ProbeError, r"even 2024 is missing \(HTTP 401 for https://c/2024\.dat\)"):
+            F.probe(p, FakeHttp({"https://c/2024.dat": FakeResp(401)}), self.T, last="2025")
+
+    def test_scheduled_walks_name_their_addresses(self):
+        for s in SCHED["sources"]:
+            if s["probe"]["kind"] == "walk":
+                p = s["probe"]
+                self.assertTrue(bool(p.get("url")) != bool(p.get("urls")), f"{s['id']}: a walk has either url or urls")
+                self.assertTrue(all(isinstance(c, int) and c not in (200, 206) for c in p.get("missing", [])), s["id"])
+        self.assertIn("archive/xls/", " ".join(BY["eia_860m"]["probe"]["urls"]))
+
     def test_json_head_range_regex_calendar(self):
         h = FakeHttp({"https://j": FakeResp(200, js={"a": [{"b": 7}]}), "https://h": FakeResp(200, {"ETag": "x1", "Content-Length": "9"}),
                       "https://r": FakeResp(206, {"Content-Range": "bytes 0-0/14139704"}), "https://p": FakeResp(200, text="DelitosTipoI-2024-12 DelitosTipoI-2025-12")})

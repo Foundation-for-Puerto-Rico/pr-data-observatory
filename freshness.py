@@ -121,36 +121,51 @@ def pick(obj, path):
     return obj
 
 
-def exists(http, url, ok):
-    """Does a period's file exist? 'json-count': the API answers a count above 0; 'spreadsheet': 200 with a spreadsheet type; 'get': asks for one byte (a server that
-    answers HEAD with an error, such as EPA's Envirofacts downloads); default: 200."""
+def exists(http, url, ok, missing=()):
+    """Does a period's file exist? Returns (yes or no, the HTTP status that decided it). 'json-count': the API answers a count above 0; 'spreadsheet': 200 with a
+    spreadsheet type; 'get': asks for one byte (a server that answers HEAD with an error, such as EPA's Envirofacts downloads); default: 200. `missing`: more statuses
+    that mean "not published" on this server (www2.census.gov answers 401 for a file that is not there)."""
+    gone = (404, 410, *missing)
     if ok == "get":
         r = http.request("GET", url, headers={"Range": "bytes=0-0"}, stream=True); r.close()
-        if r.status_code in (404, 410):
-            return False
+        if r.status_code in gone:
+            return False, r.status_code
         if r.status_code not in (200, 206):
             raise ProbeError(f"HTTP {r.status_code} for {url}")
-        return True
+        return True, r.status_code
     if ok == "json-count":
         r = http.request("GET", url)
-        if r.status_code == 404:
-            return False
+        if r.status_code in gone:
+            return False, r.status_code
         if r.status_code != 200:
             raise ProbeError(f"HTTP {r.status_code} for {url}")
         try:
-            return (r.json().get("count") or 0) > 0
+            return (r.json().get("count") or 0) > 0, r.status_code
         except ValueError:
-            return False
+            return False, r.status_code
     r = http.request("HEAD", url)
     if r.status_code in (403, 405):   # some servers refuse HEAD: ask for one byte instead
         r = http.request("GET", url, headers={"Range": "bytes=0-0"}, stream=True); r.close()
-    if r.status_code in (404, 410) or (ok == "spreadsheet" and r.status_code == 503):   # EIA answers 503 for a month not yet published
-        return False
+    if r.status_code in gone or (ok == "spreadsheet" and r.status_code == 503):   # EIA sends a month it does not hold to a page that answers 503
+        return False, r.status_code
     if r.status_code not in (200, 206):   # a server error says nothing about the period: the check fails and is tried again
         raise ProbeError(f"HTTP {r.status_code} for {url}")
     if ok == "spreadsheet":
-        return any(k in r.headers.get("Content-Type", "").lower() for k in ("spreadsheet", "officedocument", "excel", "octet-stream"))
-    return True
+        return any(k in r.headers.get("Content-Type", "").lower() for k in ("spreadsheet", "officedocument", "excel", "octet-stream")), r.status_code
+    return True, r.status_code
+
+
+def published(http, p, period, today):
+    """Is `period` published at any of the probe's addresses? "urls" lists them in order (EIA keeps only the newest month of 860M under xls/ and moves the
+    others to archive/xls/), "url" is one. Returns (yes or no, what the last address answered)."""
+    said = ""
+    for t in p.get("urls") or [p["url"]]:
+        u = fill(t, period, today)
+        yes, status = exists(http, u, p.get("ok"), tuple(p.get("missing", ())))
+        if yes:
+            return True, ""
+        said = f"HTTP {status} for {u}"
+    return False, said
 
 
 def probe(src, http, today=None, last=None):
@@ -175,15 +190,20 @@ def probe(src, http, today=None, last=None):
     if kind == "walk":
         # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing
         period = last if last and len(last) == len(p["start"]) and last > p["start"] else p["start"]
-        newest = None
+        first, newest = period, None
         for _ in range(24):
-            if not exists(http, fill(p["url"], period, today), p.get("ok")):
+            yes, said = published(http, p, period, today)
+            if not yes:
                 break
             newest, period = period, step(period, p["step"])
         else:
-            raise ProbeError(f"24 periods in a row exist after {p['start']}: the check cannot tell the newest; look at the source")
+            raise ProbeError(f"24 periods in a row exist after {first}: the check cannot tell the newest; look at the source")
+        if newest is None and first != p["start"]:
+            # the newest period seen before is gone (a server can take a file back, or answer for it for a while): walk again from the start written in
+            # the schedule, so the check reports the period that is there now instead of failing every day
+            return probe(src, http, today)
         if newest is None:
-            raise ProbeError(f"even {p['start']} is missing: the address may have moved")
+            raise ProbeError(f"even {first} is missing ({said}): the address may have moved")
         return newest
     if kind == "json":
         vals = []
