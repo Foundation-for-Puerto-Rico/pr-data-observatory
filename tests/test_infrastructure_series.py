@@ -241,7 +241,7 @@ class ByBarrio(unittest.TestCase):
         text = (ROOT / "site" / "data" / "infrastructure_barrio.json").read_text(encoding="utf-8")
         for word in ("FacName", "FacLat", "FacLong", "SourceID", "FacStreet"):
             self.assertNotIn(word, text)
-        self.assertEqual(set(self.b), {"built", "level", "geo", "vars", "notes"})
+        self.assertEqual(set(self.b), {"built", "source_ids", "level", "geo", "vars", "notes"})
 
 
 if __name__ == "__main__":

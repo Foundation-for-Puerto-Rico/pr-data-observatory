@@ -33,6 +33,7 @@ from pathlib import Path
 
 import birds
 import hexgrid
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -227,7 +228,7 @@ def build(do_refresh=False, check=False):
         if not probs and all(month_file(y, m).exists() for y in years_of() for m in range(1, 13)):
             new = assemble()
             new["as_of"] = doc["as_of"]
-            if dump(new) != OUT.read_text(encoding="utf-8"):
+            if not header.same_text(OUT.read_text(encoding="utf-8"), dump(new)):
                 probs.append("site/data/birds_hex.geojson is not what the cache gives; run python birds_hex.py")
                 log("birds_hex: the published file differs from a rebuild")
         log("birds_hex: " + ("problems" if probs else "the privacy rule holds"))
@@ -243,7 +244,7 @@ def build(do_refresh=False, check=False):
         raise SystemExit("birds_hex: the file breaks the privacy rule; nothing written")
     if OUT.exists():
         old = json.loads(OUT.read_text(encoding="utf-8"))
-        if {k: v for k, v in old.items() if k != "as_of"} == {k: v for k, v in doc.items() if k != "as_of"}:
+        if {k: v for k, v in header.bare(old, like=doc).items() if k != "as_of"} == {k: v for k, v in doc.items() if k != "as_of"}:
             log("birds_hex.geojson is current")
             return 0
     OUT.write_text(dump(doc), encoding="utf-8", newline="\n")

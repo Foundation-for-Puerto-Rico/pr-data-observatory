@@ -27,6 +27,7 @@ from pathlib import Path
 import requests
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "svi"
@@ -133,7 +134,7 @@ def build(refresh=False, check=False):
         text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
         if check:
             old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-            same = old is not None and {**old, "built": None} == {**json.loads(text), "built": None}
+            same = old is not None and {**header.bare(old), "built": None} == {**json.loads(text), "built": None}
             print(f"  {p.name}: {'matches' if same else 'DIFFERS'}")
             stale += not same
             continue

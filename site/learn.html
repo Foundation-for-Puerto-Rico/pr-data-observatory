@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,calculate,chat_bubble,close,computer,dark_mode,delete,draw,explore,grain,grid_view,groups,hexagon,history,info,join_inner,layers,light_mode,lightbulb,map,menu_book,my_location,open_in_new,palette,percent,polyline,print,quiz,receipt_long,route,scatter_plot,school,send,table_chart,upload_file,view_in_ar,visibility_off,warning&display=block">
 <link rel="stylesheet" href="css/twin.css?v=70">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/learn.css?v=9">
+<link rel="stylesheet" href="css/learn.css?v=10">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v=64" data-page="learn"></script>
@@ -511,152 +511,254 @@
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-count" data-lesson="count">
+  <section class="block lesson" id="lesson-count" data-lesson="count" data-do="count">
     <div class="eyebrow" data-gloss="off">Ask a question · Descriptive analysis</div>
     <h2><span class="ms-icon" aria-hidden="true">calculate</span>How many, how much</h2>
     <div class="card ln-body">
       <p class="ln-q">How many are there, and how are they spread?</p>
       <p>The first thing to ask of a layer is the simplest: how many, how much, and in which places. GIS answers by putting each point in the area it falls in and then counting. That step is called a spatial join.</p>
-      <p>Then one number has to stand for all the areas. The mean, the total divided by the number of areas, is pulled up by a few very large ones. The median, the middle area when they are lined up by size, is not. When the two are far apart, a few areas hold most of the total and the mean describes almost none of them.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnCountFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnCountGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Leave out the largest barrios</h3>
+        <div class="ln-real ln-do" id="lnCountFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>After the count, one number has to stand for all the areas. The mean, the total divided by the number of areas, is pulled up by a few very large ones. The median, the middle area when they are lined up by size, is not. When the two are far apart, a few areas hold most of the total and the mean describes almost none of them.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnCountGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#mt=b:study:saPtsH"><span class="ms-icon" aria-hidden="true">map</span>Open Count my points</a><a class="btn" href="index.html#mt=b:table"><span class="ms-icon" aria-hidden="true">map</span>See the map as a table</a></p>
+      <p class="ln-try"><a class="btn primary" id="lnCountTry" href="index.html#l=barrios"><span class="ms-icon" aria-hidden="true">map</span>See the barrios</a><a class="btn" href="index.html#mt=b:study:saPtsH"><span class="ms-icon" aria-hidden="true">map</span>Open Count my points</a><a class="btn" href="index.html#mt=b:table"><span class="ms-icon" aria-hidden="true">map</span>See the map as a table</a></p>
       <p class="ln-small">Count my points counts a file of your own points by barrio or municipio. The file stays in your browser.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnCountBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A count depends on the areas you count in. The same points give different totals by barrio, by municipio and by hexagon, and a large area usually wins just by being large. To compare areas of very different size, use a rate or a density.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnCountCheck">
       <details class="ln-check"><summary>Ten barrios have 2 places each and one has 200. Which describes a typical barrio, the mean or the median?</summary><p>The median, which is 2. The mean is 20, more than ten of the eleven barrios have.</p></details>
       <details class="ln-check"><summary>A point sits exactly on the line between two barrios. What should the count do?</summary><p>Put it in one of them by a fixed rule, and say which. Counted in both, the barrios would add up to more than the total.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html" target="_blank" rel="noopener">Join attributes by location</a>, in the QGIS user guide, is the spatial join behind every count by area.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-overlay" data-lesson="overlay">
+  <section class="block lesson" id="lesson-overlay" data-lesson="overlay" data-do="overlay">
     <div class="eyebrow" data-gloss="off">Ask a question · Overlay analysis</div>
     <h2><span class="ms-icon" aria-hidden="true">join_inner</span>What overlaps</h2>
     <div class="card ln-body">
       <p class="ln-q">What falls inside what?</p>
       <p>Put one layer on top of another and ask where they meet. Which places are inside a flood zone? How much of this barrio is protected land? The answer is a count or a share, and sometimes a new layer cut along both sets of edges. This is an overlay.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnOverlayGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Put two layers over the places</h3>
+        <div class="ln-real ln-do" id="lnOverlayFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>An overlay is only as good as its two layers. A point drawn a few meters off, or a zone drawn at a coarse scale, moves things across the line.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnOverlayFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnOverlayGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#l=places,flood"><span class="ms-icon" aria-hidden="true">map</span>See places over the flood zones</a><a class="btn" href="index.html#mt=b:swipe"><span class="ms-icon" aria-hidden="true">map</span>Open Compare two maps</a></p>
+      <p class="ln-try"><a class="btn primary" id="lnOverlayTry" href="index.html#l=places,flood,barrios"><span class="ms-icon" aria-hidden="true">map</span>See places over the flood zones</a><a class="btn" href="index.html#mt=b:swipe"><span class="ms-icon" aria-hidden="true">map</span>Open Compare two maps</a></p>
       <p class="ln-small">Compare two maps slides between two layers on the same map, so you can see where they meet.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnOverlayBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> Inside the line is not the same as at risk. A flood zone is a regulatory map with its own date and its own margin: a place just outside it is not safe, and one inside may stand on high ground. An overlay says where two maps meet, not what will happen.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnOverlayCheck">
       <details class="ln-check"><summary>One municipio has 3 of its 4 places in a flood zone. Another has 400 of 2,000. Which has the larger share, and which has more places exposed?</summary><p>The first has the larger share, 75% against 20%. The second has far more places exposed. Read the share and the count together.</p></details>
       <details class="ln-check"><summary>Two layers were drawn at different scales. What happens along their edges?</summary><p>Thin slivers appear where the edges should match and do not. They come from the drawing, not from the ground.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html" target="_blank" rel="noopener">Vector overlay</a>, in the QGIS user guide, lists the overlay tools: clip, intersection, union and difference.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-near" data-lesson="near">
+  <section class="block lesson" id="lesson-near" data-lesson="near" data-do="near">
     <div class="eyebrow" data-gloss="off">Ask a question · Buffer and proximity</div>
     <h2><span class="ms-icon" aria-hidden="true">my_location</span>What is near</h2>
     <div class="card ln-body">
       <p class="ln-q">What is within reach of this place?</p>
       <p>Many questions about a place are questions about distance. How many clinics are within reach of this community? Who lives near this river? GIS answers them with a buffer: a ring drawn at a set distance around a point, a line or an area. Then it counts what falls inside.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnNearGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the distance</h3>
+        <div class="ln-real ln-do" id="lnNearFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>You choose the distance, and it should fit the question. A person walks about 400 m in five minutes. A car covers 5 km in a short drive.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnNearFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnNearGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" id="lnNearTry" href="index.html#l=places&amp;mt=b:study:saAroundH"><span class="ms-icon" aria-hidden="true">my_location</span>Open Area around a point</a><a class="btn" id="lnNearRings" href="index.html#l=stops,rings"><span class="ms-icon" aria-hidden="true">map</span>See the 400 m walk radius around transit stops</a></p>
       <p class="ln-small">The first button opens the tool with the map centered on the plaza. Press "Use the center of the map" and pick a distance: the summary gives the area and the residents. "Also count tourism places" adds the places. The figures match the ones above.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnNearBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A ring measures distance in a straight line. It crosses rivers, highways and hills as if they were not there. For the distance a person really walks, use Walking time in the Map tools, which follows the roads.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnNearCheck">
       <details class="ln-check"><summary>You double the distance of a ring. Does it hold twice as much land?</summary><p>No, four times as much. The area grows with the square of the distance, so a count can grow much faster than the distance.</p></details>
       <details class="ln-check"><summary>A ring of 400 m around a school crosses a river that has no bridge. Are the homes on the other side near the school?</summary><p>On the map, yes. For a child who walks, no. A ring answers "how far in a straight line", not "how far on foot".</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/vector_spatial_analysis_buffers.html" target="_blank" rel="noopener">Vector spatial analysis (buffers)</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-network" data-lesson="network">
+  <section class="block lesson" id="lesson-network" data-lesson="network" data-do="network">
     <div class="eyebrow" data-gloss="off">Ask a question · Network analysis</div>
     <h2><span class="ms-icon" aria-hidden="true">route</span>How to get there</h2>
     <div class="card ln-body">
       <p class="ln-q">How far is it by road?</p>
       <p>A ring assumes you can walk straight through everything. A network analysis follows the lines people really move on: streets, bus routes, pipes. It answers two questions: what is the shortest way from here to there, and what can be reached from here within a distance or a time.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnNetworkGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the minutes of the walk</h3>
+        <div class="ln-real ln-do" id="lnNetworkFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>The area you can reach along the roads is called a travel-time area. It is never larger than the ring of the same distance, and its shape follows the streets.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnNetworkFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnNetworkGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" id="lnWalkTry" href="index.html#mt=b:study:saWalkH"><span class="ms-icon" aria-hidden="true">route</span>Open Walking time</a><a class="btn" href="index.html#mt=l:lyGaps"><span class="ms-icon" aria-hidden="true">map</span>See residents far from service</a></p>
       <p class="ln-small">The first button opens the tool with the map centered on the plaza. Choose the minutes and press "Use the center of the map". The summary will be close to the figures above, not equal: a walk changes by several percent when its start moves a few meters.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnNetworkBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> The answer is only as complete as the network. This one has roads, not footpaths, stairs or a shortcut across a plaza, and it does not know a fence or a street that is too dangerous to cross. The walking speed is a planning value: an older adult or a child covers less ground.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnNetworkCheck">
       <details class="ln-check"><summary>Can a walking area be larger than the ring of the same distance?</summary><p>No. A straight line is the shortest way there is, so every point you can walk to is inside the ring.</p></details>
       <details class="ln-check"><summary>A footbridge opens over a river. What changes: the ring or the walking area?</summary><p>Only the walking area, and only once the bridge is on the map. The ring never noticed the river.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/networkanalysis.html" target="_blank" rel="noopener">Network analysis</a>, in the QGIS user guide, covers the shortest path and the service area.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-between" data-lesson="between">
+  <section class="block lesson" id="lesson-between" data-lesson="between" data-do="between">
     <div class="eyebrow" data-gloss="off">Ask a question · Spatial interpolation</div>
     <h2><span class="ms-icon" aria-hidden="true">grain</span>Between measurements</h2>
     <div class="card ln-body">
       <p class="ln-q">What is the value where nobody measured?</p>
       <p>Rain, groundwater and air quality are measured at a few stations. Interpolation estimates the value everywhere else from the stations around each spot. It produces a smooth, convincing map.</p>
-      <p>That is the danger. The colors between the stations are estimates, and the map does not show how unsure they are. With few stations, far apart, in mountains where rain changes over a short distance, the surface can be badly wrong and still look exact. This is why the observatory draws its stations as points and paints no surface between them.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnBetweenGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Find the gauges nearest to a municipio</h3>
+        <div class="ln-real ln-do" id="lnBetweenFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>An interpolated map hides a danger. The colors between the stations are estimates, and the map does not show how unsure they are. With few stations, far apart, in mountains where rain changes over a short distance, the surface can be badly wrong and still look exact. This is why the observatory draws its stations as points and paints no surface between them.</p>
       <p>A surface is sound when it starts from a measurement in every cell. The height of the ground in Puerto Rico was measured from the air in cells of about 10 m. Slope and Contour lines are worked out from that grid, not guessed between points that are far apart.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnBetweenFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnBetweenGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#l=rain,groundwater"><span class="ms-icon" aria-hidden="true">map</span>See the stations</a><a class="btn" href="index.html#mt=l:lyContours"><span class="ms-icon" aria-hidden="true">map</span>Open Contour lines</a><a class="btn" href="index.html#mt=l:lySlope"><span class="ms-icon" aria-hidden="true">map</span>Open Slope</a></p>
       <p class="ln-small">Zoom in on the stations and look at the land between two of them. Then turn on Slope: it has a value everywhere.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnBetweenBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A smooth map hides its gaps. Before you trust a surface, ask how many measurements are under it and where they are. If the map cannot show you its points, treat the colors between them as a guess.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnBetweenCheck">
       <details class="ln-check"><summary>Two rain gauges 15 km apart both recorded 20 mm. How much rain fell halfway between them?</summary><p>Nobody knows. Interpolation would say 20 mm, but a mountain between them could have had three times that, or none.</p></details>
       <details class="ln-check"><summary>Why can contour lines be trusted more than a rainfall surface?</summary><p>The height was measured in every small cell, so a contour only joins measured values. A rainfall surface fills the space between a few gauges.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/spatial_analysis_interpolation.html" target="_blank" rel="noopener">Spatial analysis (interpolation)</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-concentrate" data-lesson="concentrate">
+  <section class="block lesson" id="lesson-concentrate" data-lesson="concentrate" data-do="concentrate">
     <div class="eyebrow" data-gloss="off">Ask a question · Hot spots and clusters</div>
     <h2><span class="ms-icon" aria-hidden="true">hexagon</span>Where things concentrate</h2>
     <div class="card ln-body">
       <p class="ln-q">Where are there many, and is it more than chance?</p>
       <p>Thousands of pins hide each other. Count them in cells of equal size and the map shows how many are where. Hexagons of equal area are fair cells: none has more room than another, so a count is also a density.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnConcentrateGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the size of the hexagons</h3>
+        <div class="ln-real ln-do" id="lnConcentrateFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>A cell with many points is a concentration. A hot spot is a stronger claim: that high values sit closer together than chance would put them, shown by a statistical test. The observatory counts and does not run that test, so its maps show concentrations.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnConcentrateFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnConcentrateGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#l=places&amp;pv=hex10"><span class="ms-icon" aria-hidden="true">map</span>See places in hexagons</a><a class="btn" href="index.html#l=broadband"><span class="ms-icon" aria-hidden="true">map</span>See the broadband gaps in hexagons</a></p>
       <p class="ln-small">On the map, the Tourism places layer has a "Show places as" menu: change the size of the hexagons and watch the pattern change.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnConcentrateBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> Most concentration maps redraw the population. Restaurants, crashes and clinics are all densest where people are. To learn something new, compare each cell with what you would expect there: per resident, per home, per kilometer of road.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnConcentrateCheck">
       <details class="ln-check"><summary>A hexagon holds 300 restaurants. Is it a hot spot?</summary><p>It is a concentration. To call it a hot spot you need a test that compares it and its neighbors with the rest of the map.</p></details>
       <details class="ln-check"><summary>Why count in hexagons of equal area and not in barrios?</summary><p>Barrios differ in size, so a large one collects more points just by being large. Equal cells make the counts comparable.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x" target="_blank" rel="noopener">The Analysis of Spatial Association by Use of Distance Statistics</a>, by Getis and Ord (1992), is the paper behind the most used hot spot test.</p>
     </div>
@@ -867,8 +969,8 @@
 </main>
 
 <script src="js/common.js?v=25"></script>
-<script src="js/learn_items.js?v=10"></script>
-<script src="js/learn_page.js?v=10"></script>
+<script src="js/learn_items.js?v=11"></script>
+<script src="js/learn_page.js?v=11"></script>
 <script src="js/chatboot.js?v=107"></script>
 </body>
 </html>

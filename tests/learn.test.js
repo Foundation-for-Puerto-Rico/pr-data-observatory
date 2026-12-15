@@ -11,7 +11,8 @@ const read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
 const V = require(path.join(SITE, 'js', 'core', 'viewstate.js'));
 const LEARN = (() => { const js = read('js/learn_items.js'); return JSON.parse(js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1)); })();
 
-const GAUGES = { features: [[-66.0, 18.0], [-66.1, 18.0], [-66.5, 18.2]].map(c => ({ geometry: { type: 'Point', coordinates: c } })) };   // three gauges: 10.6 km, 10.6 km and far away
+// five rain gauges for lesson B5, which reads the layer's own file: two 10.6 km apart in the east, one in the middle, two in the west
+const GAUGES = { features: [[-66.0, 18.0, 'Gauge Este'], [-66.1, 18.0, 'Gauge Sur'], [-66.5, 18.2, 'Gauge Centro'], [-67.1, 18.3, 'Gauge Oeste'], [-66.9, 18.4, 'Gauge Norte']].map(c => ({ properties: { name: c[2] }, geometry: { type: 'Point', coordinates: c.slice(0, 2) } })) };
 
 // learn_page.js run on a page that is only its named elements: what it writes into each is what a visitor reads. The figures of the lessons
 // (learn_figs.js) are drawn when a lesson is open: whole() is the page with every lesson open (learn.html?view=all).
@@ -32,7 +33,6 @@ function page(lang, opts = {}) {
       // a script the page adds: the figures' file is run, as a browser would; the files of a lesson the visitor does are only recorded (they have their own tests)
       head: { appendChild: (s) => { asked.push(s); if (/^js\/learn_figs\.js\?v=\d+$/.test(s.src)) vm.runInContext(read('js/learn_figs.js'), ctx); if (s.onload) s.onload(); } } },
     T: (k, v) => fill(k, v), Th: (k, v) => fill(k, v), Tn: (n, one, other) => fill(n === 1 ? one : other, { n }),
-    fetchJson: () => Promise.resolve(GAUGES),
     fmt, esc: (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
   };
   ctx.window.Core = undefined;
@@ -72,22 +72,6 @@ test('the page draws a card for each built lesson, in its language, and says how
   }
 });
 
-test('What is near: a distance shows its own figures, every distance is in the table, and the links open the tool at the plaza', () => {
-  const { els, press, fmt } = whole('en');
-  const n = LEARN.figures.near;
-  let h = els.lnNearFig.innerHTML;
-  const def = n.rings.findIndex(r => r.m === 800);
-  assert.ok(h.includes(`data-ring="${def}" aria-pressed="true"`), 'opens on 800 m, the tool\'s own first distance');
-  for (const r of n.rings) assert.ok(h.includes(`<td>${fmt(r.places)}</td><td>${fmt(r.residents)}</td><td>${fmt(r.km2, 1)}</td>`), `${r.m} m is in the table`);
-  assert.ok(h.includes('<b>4 times</b>'), 'twice the distance, four times the area');
-  press({ ring: '0' });
-  h = els.lnNearFig.innerHTML;
-  assert.ok(h.includes('data-ring="0" aria-pressed="true"') && h.includes('This is the shortest distance.'));
-  assert.ok(h.includes(`<b>${fmt(n.rings[0].places)}</b>`));
-  assert.strictEqual(els.lnNearTry.href, `index.html#c=${n.lat},${n.lng},16&l=places&mt=b:study:saAroundH`);
-  assert.strictEqual(els.lnNearRings.href, `index.html#c=${n.lat},${n.lng},16&l=stops,rings`);
-});
-
 test('step 5: the tools\' own limits, the parts of a GEOID, and every lesson has a card', () => {
   const { els, fmt } = whole('en');
   const F = LEARN.figures;
@@ -112,43 +96,16 @@ test('step 4: two sizes of area, a correlation at each, and what is counted and 
   assert.ok(h.includes(`<b>${fmt(F.leftout.withheld)}</b>`) && h.includes(fmt(F.leftout.reasons.holiday_rental)));
 });
 
-test('step 3: the lessons of Read a map draw themselves: the page holds none of their figures', () => {
-  const { els } = whole('en');
+test('steps 3 and 4: the lessons of Read a map and of Ask a question draw themselves: the page holds none of their figures', () => {
+  const { els, fmt } = whole('en');
   const F = LEARN.figures;
   assert.strictEqual(F.classes, undefined, 'the classes of lesson A4 are not part of the page: the lesson loads them when it is opened');
-  for (const l of ['attributes', 'relations', 'sure', 'stack']) assert.strictEqual(F[l], undefined, `${l}: its values are in the lesson's own file`);
-  assert.deepStrictEqual([Object.keys(F.shapes), Object.keys(F.rates)], [['cell_m'], ['top_count']], 'of a lesson the visitor does, the page keeps only what another lesson\'s figure quotes');
-  for (const id of ['Shapes', 'Attributes', 'Relations', 'Classes', 'Rates', 'Sure', 'Stack']) assert.strictEqual(els[`ln${id}Fig`], undefined, `${id}: drawn by the lesson's own script, loaded when it is opened`);
-  assert.ok(els.lnNearFig.innerHTML.length > 0, 'the lessons that are not yet lessons the visitor does keep their figures');
+  for (const l of ['attributes', 'relations', 'sure', 'stack', 'shapes', 'near', 'overlay', 'walk', 'network', 'between', 'concentrate', 'land_km2']) assert.strictEqual(F[l], undefined, `${l}: its values are in the lesson's own file`);
+  assert.deepStrictEqual([Object.keys(F.rates), Object.keys(F.count), Object.keys(F.hex)], [['top_count'], ['max', 'max_barrio'], ['km2', 'max']], 'of a lesson the visitor does, the page keeps only what another lesson\'s figure quotes');
+  for (const id of DOING.map(cap)) assert.strictEqual(els[`ln${id}Fig`], undefined, `${id}: drawn by the lesson's own script, loaded when it is opened`);
+  assert.ok(els.lnAreasizeFig.innerHTML.includes(F.count.max_barrio) && els.lnAreasizeFig.innerHTML.includes(fmt(F.hex.max)), 'the lessons that are not yet lessons the visitor does keep their figures');
   const R = require(path.join(SITE, 'js', 'core', 'reliability.js'));
   assert.strictEqual(R.MOE_SHARE, 0.3, 'learn.py flags with the map\'s own share');
-});
-
-test('step 2: the count by barrio, the overlay, the walk beside its ring, the gauges and the hexagons', async () => {
-  const { els, press, fmt } = whole('en');
-  const F = LEARN.figures;
-  let h = els.lnCountFig.innerHTML;
-  assert.ok(h.includes(`<b>${fmt(F.count.mean, 1)}</b>`) && h.includes(`<b>${fmt(F.count.median)}</b>`) && h.includes(F.count.max_barrio));
-  assert.strictEqual((h.match(/class="ln-row"/g) || []).length, F.count.hist.length, 'one bar for each class');
-  assert.ok(h.includes('>none<') && h.includes(`>${fmt(F.count.bins[F.count.bins.length - 1])} or more<`));
-  h = els.lnOverlayFig.innerHTML;
-  assert.ok(h.includes('data-overlay="flood" aria-pressed="true"') && h.includes(`<b>${fmt(F.overlay.flood.inside)}</b>`) && h.includes(F.overlay.flood.top[0][0]));
-  press({ overlay: 'protected' });
-  h = els.lnOverlayFig.innerHTML;
-  assert.ok(h.includes('data-overlay="protected" aria-pressed="true"') && h.includes(`<b>${fmt(F.overlay.protected.inside)}</b>`) && h.includes('inside a protected area'));
-  h = els.lnNetworkFig.innerHTML;
-  const ten = F.walk.steps.find(s => s.min === 10);
-  assert.ok(h.includes('data-walk="1" aria-pressed="true"') && h.includes(`<b>${fmt(ten.residents)}</b>`) && h.includes(fmt(ten.ring_residents)), 'opens on 10 minutes, with the ring beside it');
-  press({ walk: '3' });
-  const twenty = F.walk.steps[3];
-  assert.ok(els.lnNetworkFig.innerHTML.includes(`<b>${fmt(twenty.residents)}</b>`));
-  assert.strictEqual(els.lnWalkTry.href, `index.html#c=${F.walk.lat},${F.walk.lng},15&mt=b:study:saWalkH`);
-  h = els.lnConcentrateFig.innerHTML;
-  assert.ok(h.includes(`<b>${fmt(F.hex.cells)}</b>`) && h.includes(`<b>${fmt(F.hex.half_cells)}</b>`));
-  await new Promise(r => setTimeout(r, 20));   // the gauges are read from their own file
-  h = els.lnBetweenFig.innerHTML;
-  assert.ok(h.includes('<b>3</b> rain gauges') && h.includes(`one gauge for every <b>${fmt(F.land_km2 / 3)}</b> km`), 'counted from the file, not typed');
-  assert.match(h, /nearest other gauge is 10\.6 km away/);
 });
 
 test('the glossary pop-up links to the lesson that teaches the term, when there is one', () => {
@@ -191,12 +148,14 @@ test('the help texts load on a map where the Analysis engine has not loaded (no 
 const DO = (id) => { const js = read(`js/learn_do_${id}_data.js`), at = `window.LEARN_DO.${id} = `; return JSON.parse(js.slice(js.indexOf(at) + at.length, js.lastIndexOf(';'))); };
 const MAP = (() => { const js = read('js/learn_map.js'); return JSON.parse(js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1)); })();
 const Classify = require(path.join(SITE, 'js', 'core', 'classify.js'));
-const DOING = ['shapes', 'attributes', 'relations', 'classes', 'rates', 'sure', 'stack'];   // the lessons the visitor does, in the order of the path
+const READ = ['shapes', 'attributes', 'relations', 'classes', 'rates', 'sure', 'stack'], ASK = ['count', 'overlay', 'near', 'network', 'between', 'concentrate'];
+const DOING = [...READ, ...ASK];   // the lessons the visitor does, in the order of the path
 const SPANISH = Object.assign({}, ...['learn_kit', ...DOING.map(l => 'learn_do_' + l)].map(s => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', s + '.json'), 'utf8'))));
 const tick = () => new Promise(r => setImmediate(r));
 
 // the kit, and the lessons asked for, run on a page that is only its named elements; the controls are pressed as the page's one listener hears them
-function doing(lang, lessons = []) {
+// opts.gauges: what the rain gauges' file gives lesson B5 (null: the file cannot be read)
+function doing(lang, lessons = [], opts = {}) {
   const els = {}, handlers = {}, said = [];
   const el = (id) => (els[id] = els[id] || { id, innerHTML: '', textContent: '', hidden: true });
   const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -208,6 +167,7 @@ function doing(lang, lessons = []) {
     window: { LEARN_DO: Object.fromEntries(DOING.map(l => [l, DO(l)])), LEARN_MAP: MAP, Core, I18N }, Core, I18N,
     document: { getElementById: el, addEventListener: (type, fn) => { handlers[type] = fn; }, body: { appendChild: () => {} },
       createElement: () => ({ setAttribute: () => {}, set textContent(v) { said.push(v); } }) },
+    fetchJson: () => (opts.gauges === null ? Promise.reject(new Error('offline')) : Promise.resolve(opts.gauges || GAUGES)),
     T: word, Th: word, fmt, esc: (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
   };
   vm.createContext(ctx);
@@ -763,7 +723,7 @@ test('Several layers at once, the part the visitor does: one color, two colors i
 });
 
 test('the six other lessons of Read a map in Spanish: every sentence has its Spanish, in usted, and no value is left unfilled', async () => {
-  const six = DOING.filter(l => l !== 'classes'), t = doing('es', six), { els, press, slide, choose } = t;
+  const six = READ.filter(l => l !== 'classes'), t = doing('es', six), { els, press, slide, choose } = t;
   await tick();
   // each lesson's own file translates every sentence its script says, and nothing else
   for (const l of six) {
@@ -803,12 +763,419 @@ test('the six other lessons of Read a map in Spanish: every sentence has its Spa
   assert.ok(els.lnRelationsP1.innerHTML.includes(`Usted une ${R.practice.region.names.slice(0, 2).join(', ')} y ${R.practice.region.names[2]} en una región.`));
 });
 
+// ---- the six lessons of "Ask a question" (decision 137, step 4): each on the model of lesson A4, each answer the data file's ----
+const Study = require(path.join(SITE, 'js', 'core', 'study.js')), Hexbin = require(path.join(SITE, 'js', 'core', 'hexbin.js'));
+const DATA = (f) => JSON.parse(read('data/' + f));
+const COUNTED = () => DATA('places.json').filter(p => (p.confidence || 0) >= 0.5 && p.type !== 'Places of Worship');
+const total = (a) => a.reduce((s, x) => s + x, 0);
+
+test('How many, how much, the part the visitor does: the mean falls and the median stays as the largest barrios are left out', async () => {
+  const D = DO('count'), t = doing('en', ['count']), { els, press, slide, type, fmt } = t;
+  await tick();
+  // the two numbers at every step, worked out here from the barrios' own file
+  const v = DATA('barrios.geojson').features.map(f => f.properties.assets).sort((a, b) => a - b);
+  const med = (a) => (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2);
+  assert.ok(D.means.length > 50 && D.means.length === D.medians.length && D.largest.length === D.means.length - 1);
+  D.means.forEach((m, k) => { const a = v.slice(0, v.length - k); assert.strictEqual(m, +(total(a) / a.length).toFixed(1), `the mean without ${k}`); assert.strictEqual(D.medians[k], med(a), `the median without ${k}`); });
+  assert.deepStrictEqual(D.largest, v.slice(-D.largest.length).reverse());
+  assert.deepStrictEqual([D.n, D.total, total(D.hist)], [v.length, total(v), v.length]);
+  assert.strictEqual(D.goals.moves, D.medians.findIndex(m => m !== D.medians[0]), 'the fewest barrios that move the median');
+  assert.ok(D.goals.one === 1 && D.medians[1] === D.medians[0] && D.means[1] < D.means[0] && D.goals.moves > 1);
+  const bars = (h) => [...h.matchAll(/<span class="ln-num">([\d,]+)<\/span>/g)].map(x => +x[1].replace(/,/g, ''));
+  let h = els.lnCountView1.innerHTML;
+  assert.ok(h.includes(`With all ${fmt(D.n)} barrios, the mean is <b>${fmt(D.means[0], 1)}</b> tourism places a barrio and the median is <b>${fmt(D.medians[0])}</b>.`));
+  assert.deepStrictEqual(bars(h), D.hist, 'one bar for each class');
+  assert.ok(h.includes('>none<') && h.includes(`>${fmt(D.bins[D.bins.length - 1])} or more<`));
+  slide('count1', 'drop', 3);
+  h = els.lnCountView1.innerHTML;
+  assert.ok(h.includes(`Without the 3 largest barrios, the mean is <b>${fmt(D.means[3], 1)}</b>: it was ${fmt(D.means[0], 1)}. The median is still <b>${fmt(D.medians[3])}</b>.`));
+  assert.strictEqual(total(bars(h)), D.n - 3, 'the barrios left out leave the chart');
+  assert.ok(h.includes('stroke-dasharray'), 'where the two numbers stood with every barrio stays on the line');
+  slide('count1', 'drop', D.goals.one); slide('count1', 'drop', D.goals.moves);
+  assert.strictEqual(done(els.lnCountGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  slide('count1', 'drop', D.goals.moves + 5); press('count2', 'step', 1);
+  assert.strictEqual(done(els.lnCountGoals.innerHTML), 0, 'more barrios left out than a goal asks for is not the goal');
+  slide('count1', 'drop', 2);
+  // the challenge: only the largest, then the fewest that move the median
+  press('count2', 'step', -1);
+  let g = els.lnCountGoals.innerHTML;
+  assert.strictEqual(done(g), 1);
+  assert.ok(g.includes(`<b>Done.</b> Without ${D.top.barrio}, in ${D.top.municipality}, and its ${fmt(D.top.count)} tourism places, the mean falls from ${fmt(D.means[0], 1)} to ${fmt(D.means[1], 1)}. The median stays at ${fmt(D.medians[0])}.`));
+  for (let k = 1; k < D.goals.moves; k++) { assert.strictEqual(done(els.lnCountGoals.innerHTML), 1, `not yet at ${k}`); press('count2', 'step', 1); }
+  g = els.lnCountGoals.innerHTML;
+  assert.strictEqual(done(g), 2);
+  assert.ok(g.includes(`It takes the ${D.goals.moves} largest barrios to move the median`) && g.includes('The mean follows the few largest barrios.'));
+  for (let k = 0; k < D.goals.moves + 3; k++) press('count2', 'step', -1);
+  assert.ok(els.lnCountView2.innerHTML.includes(`With all ${fmt(D.n)} barrios`) && els.lnCountStep2.innerHTML.includes('data-v="-1" aria-label="Leave out one barrio fewer" aria-disabled="true"'), 'the stepper stops at none');
+  // the questions
+  assert.strictEqual(D.guess.answer, med(v));
+  tryAll(t, 'countGuess', 4, D.guess.options.indexOf(D.guess.answer), 4);
+  const B = DATA('barrios.geojson').features.map(f => f.properties).sort((a, b) => b.assets - a.assets);
+  assert.deepStrictEqual([D.back.barrio, D.back.answer, D.top.barrio, D.top.count], [B[1].barrio, B[1].assets, B[0].barrio, B[0].assets], 'the second barrio, as its box on the map gives it');
+  tryAll(t, 'countBack', 4, D.back.options.indexOf(D.back.answer), 4);
+  assert.strictEqual(els.lnCountTry.href, `index.html#c=${D.back.at[0]},${D.back.at[1]},13&l=barrios`);
+  const l = D.practice.list;
+  assert.deepStrictEqual([l.answer, l.values.length % 2, l.reach], [med(l.values), 0, l.values.filter(x => x >= l.mean).length]);
+  assert.deepStrictEqual(l.values, B.filter(b => b.municipality === l.name).map(b => b.assets).sort((a, b) => a - b), 'the barrios of a real municipio');
+  type('countP1', String(l.answer));
+  assert.ok(els.lnCountP1.innerHTML.includes(`<b>Right.</b> With an even number of barrios, the median is halfway between the two in the middle: ${l.mid[0]} and ${l.mid[1]} give ${fmt(l.answer, 1)}.`));
+  type('countP1', String(l.mean));
+  assert.ok(els.lnCountP1.innerHTML.includes('<b>Too high.</b>'), 'the mean is not the median');
+  assert.ok(D.practice.border.in_barrios <= D.practice.border.counted && D.practice.border.counted === COUNTED().length);
+  tryAll(t, 'countP2', 3, ['both', 'one', 'none'].indexOf(D.practice.border.answer), 3);
+});
+
+test('What overlaps, the part the visitor does: two layers over the places of a real piece of the map, counted inside one, either or both', async () => {
+  const D = DO('overlay'), t = doing('en', ['overlay']), { els, press, type, fmt } = t, I = D.inside;
+  await tick();
+  const n = (g) => D.pts[g].length / 2;
+  assert.deepStrictEqual([D.n, I.flood, I.prot, I.both, I.either], [n('none') + n('flood') + n('prot') + n('both'), n('flood') + n('both'), n('prot') + n('both'), n('both'), n('flood') + n('prot') + n('both')], 'each place is in one group, and the counts are the groups\'');
+  assert.ok(I.both > 0 && I.both < Math.min(I.flood, I.prot) && D.d.flood.length > 500 && D.d.prot.length > 500);
+  // across the island: the build's flags against the map's own test on the outlines the map draws
+  const flood = DATA('flood.geojson').features.filter(f => f.properties.SFHA_TF === 'T').map(f => ({ g: f.geometry, box: Study.bbox(f.geometry) }));
+  const drawn = COUNTED().filter(p => isFinite(p.lat) && isFinite(p.lng));
+  const moved = drawn.filter(p => !!p.sfha !== flood.some(a => p.lng >= a.box[0] && p.lng <= a.box[2] && p.lat >= a.box[1] && p.lat <= a.box[3] && Study.inside(a.g, p.lng, p.lat))).length;
+  assert.deepStrictEqual([D.island.drawn, D.island.moved], [drawn.length, moved], 'the places that change sides between the full outlines and the drawn ones');
+  const muni = DATA('municipalities.json'), sum = (k) => total(Object.values(muni).map(m => m[k]));
+  assert.deepStrictEqual([D.island.places, D.island.inside, D.island.pct], [sum('assets'), sum('in_sfha'), +(sum('in_sfha') / sum('assets') * 100).toFixed(1)]);
+  let h = els.lnOverlayView1.innerHTML;
+  assert.ok(h.includes(`holds <b>${fmt(D.n)}</b> tourism places. Turn a layer on`) && !h.includes('<path'), 'no layer is on at the start');
+  assert.strictEqual(count(h, /<circle /g), D.n, 'one point for each place');
+  assert.ok(!els.lnOverlayCtl1.innerHTML.includes('data-act="mode"'), 'how to count two layers is asked once two are on');
+  press('overlay1', 'layer', 'flood');
+  h = els.lnOverlayView1.innerHTML;
+  assert.ok(h.includes(`<b>${fmt(I.flood)}</b> of the ${fmt(D.n)} places are inside the flood hazard area: ${fmt(I.flood / D.n * 100, 1)}%.`) && h.includes(`<path d="${D.d.flood}"`) && !h.includes(D.d.prot));
+  const red = (v) => count((v.split('fill="#B82415"').slice(1).join('')), /<circle /g);
+  assert.strictEqual(red(h), I.flood, 'the places inside are the red ones');
+  press('overlay1', 'layer', 'prot');
+  h = els.lnOverlayView1.innerHTML;
+  assert.ok(h.includes(`<b>${fmt(I.either)}</b> of the ${fmt(D.n)} places are inside at least one of the two layers`) && h.includes(`fewer than ${fmt(I.flood)} plus ${fmt(I.prot)}, because ${fmt(I.both)} places are inside both.`));
+  assert.strictEqual(red(h), I.either);
+  assert.ok(els.lnOverlayCtl1.innerHTML.includes('data-act="mode" data-v="either" aria-pressed="true"'));
+  assert.strictEqual(done(els.lnOverlayGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  // the challenge: inside both, then inside at least one. The second is not done before the first
+  press('overlay2', 'mode', 'either');
+  assert.strictEqual(done(els.lnOverlayGoals.innerHTML), 0, '"at least one" is how the figure starts: it counts once "both" was seen');
+  press('overlay2', 'mode', 'both');
+  let g = els.lnOverlayGoals.innerHTML;
+  assert.strictEqual(done(g), 1);
+  assert.ok(g.includes(`<b>Done.</b> ${fmt(I.both)} of the ${fmt(D.n)} places are inside the two layers at once.`));
+  assert.strictEqual(red(els.lnOverlayView2.innerHTML), I.both);
+  press('overlay2', 'mode', 'either');
+  g = els.lnOverlayGoals.innerHTML;
+  assert.strictEqual(done(g), 2);
+  assert.ok(g.includes(`${fmt(I.either)} places: ${fmt(I.flood)} in the flood hazard area plus ${fmt(I.prot)} in a protected area, less the ${fmt(I.both)} that both hold.`) && g.includes('An overlay answers the one you ask.'));
+  press('overlay2', 'layer', 'flood');
+  assert.ok(els.lnOverlayView2.innerHTML.includes(`<b>${fmt(I.prot)}</b> of the ${fmt(D.n)} places are inside a protected area`));
+  // the questions
+  assert.strictEqual(D.guess.answer, I.flood);
+  tryAll(t, 'overlayGuess', 4, D.guess.options.indexOf(D.guess.answer), 3);
+  const b = DATA('barrios.geojson').features.map(f => f.properties).find(x => x.barrio === D.back.barrio && x.municipality === D.back.municipality);
+  assert.deepStrictEqual([D.back.places, D.back.inside, D.back.answer], [b.assets, b.sfha, b.assets - b.sfha], 'the barrio\'s box on the map gives the two numbers; the answer is their difference');
+  tryAll(t, 'overlayBack', 4, D.back.options.indexOf(D.back.answer), 4);
+  assert.strictEqual(els.lnOverlayTry.href, `index.html#c=${D.back.at[0]},${D.back.at[1]},14&l=places,flood,barrios`);
+  const s = D.practice.share, two = D.practice.two, share = (m) => muni[m].in_sfha / muni[m].assets;
+  const most = Object.keys(muni).filter(m => muni[m].assets).sort((p, q) => share(q) - share(p))[0], count1 = Object.keys(muni).sort((p, q) => muni[q].in_sfha - muni[p].in_sfha)[0];
+  assert.deepStrictEqual([s.name, s.answer, two.a.name, two.b.name], [most, Math.round(share(most) * 100), most, count1], 'the municipio with the largest share, and the one with the most places inside');
+  type('overlayP1', String(s.answer));
+  assert.ok(els.lnOverlayP1.innerHTML.includes(`<b>Right.</b> ${fmt(s.inside)} divided by ${fmt(s.places)} is about ${s.answer}%`));
+  type('overlayP1', String(s.answer + 3));
+  assert.ok(els.lnOverlayP1.innerHTML.includes('<b>Close enough.</b>'));
+  tryAll(t, 'overlayP2', 3, 2, 3);
+  assert.strictEqual(two.answer, 'each');
+});
+
+// the plaza of lessons B3 and B4, and what a ring around it holds, counted here as the Area around a point tool counts
+const PLAZA = (D) => {
+  const k = 111320 * Math.cos(D.lat * Math.PI / 180), away = (lng, lat) => Math.hypot((lng - D.lng) * k, (lat - D.lat) * 110574);
+  const listed = DATA('places.json').filter(p => !p.withheld && isFinite(p.lat) && isFinite(p.lng)), blocks = DATA('population_blocks.json');
+  return { places: (m) => listed.filter(p => away(p.lng, p.lat) <= m).length, residents: (m) => total(blocks.filter(b => away(b[0], b[1]) <= m).map(b => b[2])) };
+};
+
+test('What is near, the part the visitor does: the distance of a ring around the plaza, and what it holds', async () => {
+  const D = DO('near'), t = doing('en', ['near']), { els, press, slide, type, fmt } = t, R = D.rings, P = PLAZA(D);
+  await tick();
+  const dist = (m) => (m >= 1000 ? `${fmt(m / 1000, m % 1000 ? 1 : 0)} km` : `${fmt(m)} m`);
+  for (const r of R) assert.deepStrictEqual([r.places, r.residents, r.km2], [P.places(r.m), P.residents(r.m), +(Math.PI * r.m * r.m / 1e6).toFixed(2)], `the ring of ${r.m} m`);
+  assert.ok(R.length >= 6 && R.every((r, i) => !i || r.m > R[i - 1].m) && D.tool.length >= 3);
+  assert.strictEqual(D.pts.length / 2, R[R.length - 1].places, 'the drawing holds the places of the widest ring');
+  let h = els.lnNearView1.innerHTML;
+  assert.ok(h.includes(`Within <b>${dist(R[D.start].m)}</b> of the plaza: <b>${fmt(R[D.start].places)}</b> tourism places and about <b>${fmt(R[D.start].residents)}</b> residents`));
+  assert.strictEqual(count(h, /<circle /g), D.pts.length / 2 + 3, 'every place, the two rings and the plaza');
+  for (const r of R) assert.ok(h.includes(`<td>${fmt(r.places)}</td><td>${fmt(r.residents)}</td><td>${fmt(r.km2, 1)}</td>`), `${r.m} m is in the table`);
+  const twice = R.findIndex(r => r.m === R[D.start].m * 2);
+  slide('near1', 'ring', twice);
+  h = els.lnNearView1.innerHTML;
+  assert.ok(h.includes('The distance is 2 times that of the ' + dist(R[D.start].m) + ' ring, and the area 4 times.'), 'twice the distance, four times the area');
+  assert.ok(h.includes(`<tr class="ln-on"><th scope="row">${dist(R[twice].m)}</th>`));
+  // the challenge: half of the places, then half of the residents, each at the shortest distance that holds it
+  const last = R[R.length - 1], half = (k) => R.findIndex(r => r[k] * 2 > last[k]);
+  assert.deepStrictEqual([D.goals.places, D.goals.residents], [half('places'), half('residents')]);
+  assert.ok(D.goals.places < D.goals.residents && D.goals.places !== D.start, 'the places gather nearer the plaza than the residents');
+  slide('near1', 'ring', D.goals.places);
+  assert.strictEqual(done(els.lnNearGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  press('near2', 'ring', R.length - 1);
+  assert.strictEqual(done(els.lnNearGoals.innerHTML), 0, 'the widest ring holds everything and is not the shortest');
+  press('near2', 'ring', D.goals.places);
+  let g = els.lnNearGoals.innerHTML;
+  assert.strictEqual(done(g), 1);
+  assert.ok(g.includes(`<b>Done.</b> At ${dist(R[D.goals.places].m)} the ring holds ${fmt(R[D.goals.places].places)} of the ${fmt(last.places)} tourism places within ${dist(last.m)}`));
+  press('near2', 'ring', D.goals.residents);
+  g = els.lnNearGoals.innerHTML;
+  assert.strictEqual(done(g), 2);
+  assert.ok(g.includes('The residents live farther out.') && g.includes('What is near depends on what you count.'));
+  // the questions
+  assert.strictEqual(D.guess.answer, Math.round(R[D.guess.b].km2 / R[D.guess.a].km2));
+  assert.strictEqual(R[D.guess.b].m, 2 * R[D.guess.a].m);
+  tryAll(t, 'nearGuess', 3, D.guess.options.indexOf(D.guess.answer), 3);
+  assert.deepStrictEqual(D.tool.map(i => R[i].m), [400, 800, 1000, 1600].filter(m => m <= last.m), 'the distances the tool offers (site/js/studyareas.js DIST), as far as the slider goes');
+  assert.match(read('js/studyareas.js'), /DIST = \[400, 800, 1000, 1600, 5000\]/);
+  assert.strictEqual(D.back.answer, P.residents(R[D.back.i].m));
+  tryAll(t, 'nearBack', D.back.options.length, D.back.options.indexOf(D.back.answer), D.back.options.length);
+  assert.strictEqual(els.lnNearTry.href, `index.html#c=${D.lat},${D.lng},16&l=places&mt=b:study:saAroundH`);
+  assert.strictEqual(els.lnNearRings.href, `index.html#c=${D.lat},${D.lng},16&l=stops,rings`);
+  const p = D.practice.triple;
+  assert.deepStrictEqual([R[p.b].m, p.answer], [3 * R[p.a].m, R[p.b].km2]);
+  type('nearP1', String(p.answer));
+  assert.ok(els.lnNearP1.innerHTML.includes(`<b>Right.</b> 3 times the distance gives 9 times the area: ${fmt(p.answer, 1)} km².`));
+  type('nearP1', String(+(R[p.a].km2 * 9).toFixed(1)));
+  assert.ok(/<b>(Close enough|Right)\.<\/b>/.test(els.lnNearP1.innerHTML), 'nine times the rounded area is close enough');
+  const w = DO('network').steps.find(s => s.m === R[D.practice.bridge.i].m);
+  assert.deepStrictEqual([D.practice.bridge.ring, D.practice.bridge.walk, D.practice.bridge.minutes], [R[D.practice.bridge.i].residents, w.residents, w.min], 'the walk of lesson B4, beside the ring of the same distance');
+  tryAll(t, 'nearP2', 3, 0, 3);
+});
+
+test('How to get there, the part the visitor does: a walk along the roads beside the ring of the same distance', async () => {
+  const D = DO('network'), t = doing('en', ['network']), { els, press, type, fmt } = t, W = D.steps, P = PLAZA(D);
+  await tick();
+  assert.deepStrictEqual(W.map(s => s.min), [5, 10, 15, 20], 'the minutes the tool offers');
+  assert.match(read('js/studyareas.js'), /WALK_MPM = 80[\s\S]*WALK_MIN = \[5, 10, 15, 20\]|WALK_MIN = \[5, 10, 15, 20\][\s\S]*WALK_MPM = 80/);
+  for (const s of W) {
+    assert.deepStrictEqual([s.m, s.ring_residents, s.ring_km2], [s.min * D.mpm, P.residents(s.m), +(Math.PI * s.m * s.m / 1e6).toFixed(2)], `the ring of ${s.min} minutes`);
+    // the shape drawn is the walk: its rows of cells add up to the walk's area, and none leaves the ring by more than a cell
+    let cells = 0, far = 0;
+    for (let k = 0; k < s.rects.length; k += 4) {
+      const [x0, y0, x1, y1] = s.rects.slice(k, k + 4);
+      assert.ok(x1 > x0 && y1 > y0);
+      cells += (x1 - x0) * (y1 - y0);
+      for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) far = Math.max(far, Math.hypot(x - D.at[0], y - D.at[1]) * D.cell);
+    }
+    assert.ok(Math.abs(cells * D.cell * D.cell / 1e6 - s.km2) < 0.02, `${s.min} minutes: ${cells} cells for ${s.km2} km²`);
+    assert.ok(far <= s.m + 2 * D.cell && s.km2 < s.ring_km2 && s.residents <= s.ring_residents, `${s.min} minutes: the walk stays inside its ring`);
+  }
+  let h = els.lnNetworkView1.innerHTML;
+  const now = (s) => `In <b>${s.min} minutes</b> (${s.m >= 1000 ? fmt(s.m / 1000, 1) + ' km' : s.m + ' m'}) the walk along mapped roads reaches about <b>${fmt(s.residents)}</b> residents.`;
+  assert.ok(els.lnNetworkCtl1.innerHTML.includes(`data-v="${D.start}" aria-pressed="true"`) && h.includes(now(W[D.start])), 'opens on the walk the registry names');
+  assert.ok(h.includes(`The walk reaches <b>${fmt(W[D.start].residents / W[D.start].ring_residents * 100)}%</b> of them.`));
+  for (const s of W) assert.ok(h.includes(`<td>${fmt(s.residents)}</td><td>${fmt(s.ring_residents)}</td><td>${fmt(s.km2, 1)}</td><td>${fmt(s.ring_km2, 1)}</td>`), `${s.min} minutes is in the table`);
+  assert.strictEqual(count(h, /<path d="M/g), 1, 'one shape for the walk');
+  // the challenge
+  const pct = W.map(s => s.residents / s.ring_residents);
+  assert.deepStrictEqual([D.goals.low, D.goals.promise], [pct.indexOf(Math.min(...pct)), W.findIndex(s => s.residents >= W[D.start].ring_residents)]);
+  assert.ok(D.goals.promise > D.start, 'by road it takes longer than the straight line says');
+  press('network1', 'walk', D.goals.low);
+  assert.ok(els.lnNetworkView1.innerHTML.includes(now(W[D.goals.low])));
+  assert.strictEqual(done(els.lnNetworkGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  press('network2', 'walk', D.goals.low);
+  let g = els.lnNetworkGoals.innerHTML;
+  assert.strictEqual(done(g), 1);
+  assert.ok(g.includes(`<b>Done.</b> In ${W[D.goals.low].min} minutes the walk reaches ${fmt(W[D.goals.low].residents)} of the ${fmt(W[D.goals.low].ring_residents)} residents of its ring`));
+  press('network2', 'walk', D.goals.promise);
+  g = els.lnNetworkGoals.innerHTML;
+  assert.strictEqual(done(g), 2);
+  assert.ok(g.includes(`It takes ${W[D.goals.promise].min} minutes: the walk reaches ${fmt(W[D.goals.promise].residents)} residents.`) && g.includes('A walk says who can arrive.'));
+  // the questions
+  assert.strictEqual(D.guess.answer, W[D.guess.i].residents);
+  tryAll(t, 'networkGuess', 3, D.guess.options.indexOf(D.guess.answer), 3);
+  assert.strictEqual(D.back.answer, W[D.back.i].residents);
+  const near = D.back.options.slice().sort((a, b) => Math.abs(a - D.back.answer) - Math.abs(b - D.back.answer));
+  assert.ok(Math.abs(near[1] - D.back.answer) > 0.3 * D.back.answer, 'the other choices are far from the walk: a summary a few percent off still has one closest');
+  tryAll(t, 'networkBack', 4, D.back.options.indexOf(D.back.answer), 4);
+  assert.strictEqual(els.lnWalkTry.href, `index.html#c=${D.lat},${D.lng},15&mt=b:study:saWalkH`);
+  const p = D.practice.share, s = W[p.i];
+  assert.strictEqual(p.answer, Math.round(s.residents / s.ring_residents * 100));
+  type('networkP1', String(p.answer));
+  assert.ok(els.lnNetworkP1.innerHTML.includes(`<b>Right.</b> ${fmt(s.residents)} divided by ${fmt(s.ring_residents)} is about ${p.answer}%.`));
+  tryAll(t, 'networkP2', 3, 1, 3);
+  assert.strictEqual(D.practice.larger.answer, 'no');
+});
+
+test('Between measurements, the part the visitor does: the gauges nearest to a municipio, read from the layer\'s own file, and no surface', async () => {
+  const D = DO('between'), t = doing('en', ['between']), { els, choose, place, type, fmt } = t;
+  await new Promise(r => setTimeout(r, 20));   // the gauges are read from their own file
+  const G = GAUGES.features.map(f => f.geometry.coordinates), N = D.names.length;
+  const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * 110.574);
+  const near = D.mid.map(m => G.map((g, j) => [km(m, g), j]).sort((p, q) => p[0] - q[0]));
+  const order = D.names.map((_, i) => i).sort((p, q) => near[q][0][0] - near[p][0][0] || (D.names[p] < D.names[q] ? -1 : 1)), rank = (i) => order.indexOf(i) + 1;
+  // what the build knows: the middle of each municipio and the projection of the small map
+  const fc = DATA('municipios.geojson');
+  D.names.forEach((n, i) => { const b = Study.bbox(fc.features.find(f => f.properties.municipality === n).geometry); assert.deepStrictEqual(D.mid[i], [+((b[0] + b[2]) / 2).toFixed(4), +((b[1] + b[3]) / 2).toFixed(4)], n); });
+  const mm = require(path.join(SITE, 'js', 'core', 'minimap.js')).project(fc, D.names, MAP.w);
+  assert.deepStrictEqual([D.proj.x0, D.proj.y1, D.proj.s], [mm.x0, mm.y1, +mm.s.toFixed(4)], 'the gauges are placed on the small map by its own projection');
+  assert.strictEqual(D.land_km2, Math.round(total(D.names.map(n => DATA('municipalities.json')[n].land_km2))));
+  let h = els.lnBetweenView1.innerHTML;
+  assert.ok(h.includes(`<b>${G.length}</b> rain gauges for ${fmt(D.land_km2)} km² of land: one for every <b>${fmt(D.land_km2 / G.length)}</b> km².`), 'counted from the file, not typed');
+  const apart = G.map((a, i) => Math.min(...G.filter((_, j) => j !== i).map(b => km(a, b)))).sort((a, b) => a - b);
+  assert.strictEqual(fmt(apart[0], 1), '10.6', 'the two gauges of the east');
+  assert.ok(h.includes(`the nearest other gauge is ${fmt(apart[(G.length - 1) / 2], 1)} km away (the median). The most isolated gauge is ${fmt(apart[G.length - 1], 1)} km from any other.`));
+  assert.strictEqual(count(h, /<circle /g), G.length, 'one point for each gauge');
+  assert.ok(!/<(image|rect|linearGradient|radialGradient)/.test(h) && new Set(fills(h)).size === 1, 'no surface between the gauges: every municipio has the same plain fill (decision 93 (c))');
+  assert.ok(!h.includes('<line') && !h.includes('<table'), 'nothing is followed at the start');
+  const far = order[0], close = order[N - 1];
+  choose('between1', 'pick', far);
+  h = els.lnBetweenView1.innerHTML;
+  assert.strictEqual(count(h, /<line /g), D.nearest, 'a line to each of its nearest gauges');
+  assert.strictEqual(count(h, /<tr><th scope="row">Gauge /g), D.nearest);
+  assert.ok(h.includes(`<b>${D.names[far]}</b>: the gauge nearest to its middle is ${GAUGES.features[near[far][0][1]].properties.name}, <b>${fmt(near[far][0][0], 1)} km</b> away. Of the ${N} municipios it is number 1,`));
+  assert.ok(h.includes(`<td>${fmt(near[far][D.nearest - 1][0], 1)}</td>`) && new Set(fills(h)).size === 2, 'only the municipio followed is marked');
+  assert.strictEqual(done(els.lnBetweenGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  // the challenge: one of the farthest, one of the nearest; a municipio in the middle reaches neither
+  choose('between2', 'pick', order[Math.floor(N / 2)]);
+  assert.strictEqual(done(els.lnBetweenGoals.innerHTML), 0);
+  choose('between2', 'pick', order[D.far - 1]);
+  let g = els.lnBetweenGoals.innerHTML;
+  assert.strictEqual(done(g), 1);
+  assert.ok(g.includes(`It is number ${D.far} of the ${N} municipios, counted from the farthest.`));
+  place('between2', close);
+  g = els.lnBetweenGoals.innerHTML;
+  assert.strictEqual(done(g), 2);
+  assert.ok(g.includes(`${D.names[close]}: ${GAUGES.features[near[close][0][1]].properties.name} is ${fmt(near[close][0][0], 1)} km from its middle.`) && g.includes('paints no surface between them'));
+  assert.ok(rank(close) > N - D.far && D.far * 2 < N);
+  // the questions: the two that need the gauges, and the two that need only what the build knows
+  const opts = [...els.lnBetweenGuess.innerHTML.matchAll(/data-act="pick" data-v="\d+" aria-pressed="\w+">([^<]+)</g)].map(m => m[1]);
+  assert.deepStrictEqual(opts, [far, order[Math.floor(N / 2)], close].map(i => D.names[i]).sort(), 'the farthest, one in the middle and the nearest, by name');
+  tryAll(t, 'betweenGuess', 3, opts.indexOf(D.names[far]), 3);
+  assert.deepStrictEqual([D.back.answer, D.back.cells], ['slope', DATA('slope_surface.json').cells_drawn], 'Slope has a value in every cell it draws');
+  tryAll(t, 'betweenBack', 3, ['rain', 'slope', 'both'].indexOf(D.back.answer), 3);
+  const heat = DATA('heat_surface.json');
+  assert.deepStrictEqual([D.cell_m, D.practice.cells.answer, D.practice.trust.cells], [Math.round(heat.pixel_m), Math.round(1e6 / (heat.pixel_m * heat.pixel_m)), heat.cells_drawn]);
+  type('betweenP1', String(D.practice.cells.answer));
+  assert.ok(els.lnBetweenP1.innerHTML.includes(`<b>Right.</b> One km² is 1,000,000 m². A cell of ${D.cell_m} m covers ${fmt(D.cell_m * D.cell_m)} m².`));
+  tryAll(t, 'betweenP2', 3, 0, 3);
+  // the layer's own file is the one thing this lesson reads: nothing is stored, nothing is sent, and no figure is built ahead from it
+  const js = read('js/learn_do_between.js');
+  assert.deepStrictEqual(js.match(/fetchJson\('[^']+'\)/g), ['fetchJson(\'data/rain_gauges.geojson\')']);
+  for (const word of ['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'sendBeacon', 'XMLHttpRequest', ' fetch(', 'method:']) assert.ok(!js.includes(word), word);
+  for (const l of ASK.filter(x => x !== 'between')) assert.ok(!read(`js/learn_do_${l}.js`).includes('fetch'), `${l} reads nothing`);
+  assert.ok(!JSON.stringify(D).includes('Gauge') && D.gauges === undefined, 'the data file holds no gauge');
+});
+
+test('Between measurements when the gauges cannot be read: the lesson keeps its practice questions and says so', async () => {
+  const t = doing('en', ['between'], { gauges: null }), { els } = t;
+  await new Promise(r => setTimeout(r, 20));
+  assert.ok(els.lnBetweenFig.innerHTML.includes('The rain gauges could not be read.'));
+  assert.ok(els.lnBetweenP1.innerHTML.includes('About how many cells cover one km²?') && els.lnBetweenP2.innerHTML.includes('contour lines'));
+  assert.strictEqual(els.lnBetweenGuess.innerHTML, '', 'no question that needs the gauges');
+  const few = doing('en', ['between'], { gauges: { features: GAUGES.features.slice(0, 2) } });
+  await new Promise(r => setTimeout(r, 20));
+  assert.ok(few.els.lnBetweenFig.innerHTML.includes('could not be read'), 'too few gauges to name the nearest ones');
+});
+
+test('Where things concentrate, the part the visitor does: the same places in hexagons of the three sizes the map offers', async () => {
+  const D = DO('concentrate'), t = doing('en', ['concentrate']), { els, press, type, fmt } = t, Z = D.sizes;
+  await tick();
+  assert.deepStrictEqual(Z.map(z => 'hex' + z.km2), [...read('index.html').matchAll(/<option value="(hex\d+)">/g)].map(m => m[1]), 'the sizes of the map\'s own menu');
+  const pts = COUNTED().filter(p => isFinite(p.lat) && isFinite(p.lng)).map(p => ({ lat: p.lat, lng: p.lng }));
+  const blocks = DATA('population_blocks.json').map(b => ({ lat: b[1], lng: b[0], w: b[2] }));
+  Z.forEach((z, i) => {
+    const bins = Hexbin.bin(pts, { area: z.km2 }), c = bins.cells.map(x => x.n).sort((a, b) => b - a);
+    let run = 0, half = 0; for (const n of c) { run += n; half++; if (run * 2 >= pts.length) break; }
+    assert.deepStrictEqual([z.cells, z.places, z.max, z.second, z.half, z.one], [c.length, pts.length, c[0], c[1], half, c.filter(n => n === 1).length], `hexagons of ${z.km2} km²`);
+    const marks = z.rows.join('').replace(/\./g, '');
+    assert.deepStrictEqual([marks.length, count(marks, /[5-9]/g)], [z.cells, z.half], 'one mark for each hexagon, and the fullest half told apart');
+    const top = (cells, f) => new Set(cells.slice().sort((a, b) => f(b) - f(a) || (a.id < b.id ? -1 : 1)).slice(0, D.top).map(x => x.id));
+    const a = top(bins.cells, x => x.n), b = top(Hexbin.bin(blocks, { area: z.km2 }).cells, x => x.w);
+    assert.strictEqual(z.people, [...a].filter(id => b.has(id)).length, `${z.km2} km²: the fullest for places that are also the fullest for residents`);
+    press('concentrate1', 'size', i);
+    const h = els.lnConcentrateView1.innerHTML;
+    assert.ok(h.includes(`fall in <b>${fmt(z.cells)}</b> hexagons of ${z.km2} km². The fullest holds <b>${fmt(z.max)}</b>, and ${fmt(z.one)} hold a single place.`));
+    assert.strictEqual(count(h, /M-?[\d.]+ -?[\d.]+l/g), z.cells, 'one hexagon drawn for each cell');
+  });
+  assert.strictEqual(done(els.lnConcentrateGoals.innerHTML), 0, 'a goal is reached only with the challenge\'s own controls');
+  press('concentrate1', 'size', D.start);
+  assert.ok(!els.lnConcentrateView1.innerHTML.includes('#B82415'));
+  press('concentrate1', 'mark', 'half');
+  let h = els.lnConcentrateView1.innerHTML;
+  assert.ok(h.includes(`Half of the places are in the <b>${fmt(Z[D.start].half)}</b> fullest hexagons, shown in red: ${fmt(Z[D.start].half / Z[D.start].cells * 100, 1)}% of the hexagons.`));
+  const red = total([...h.matchAll(/<path d="([^"]+)" fill="#B82415"/g)].map(m => count(m[1], /M/g)));
+  assert.strictEqual(red, Z[D.start].half, 'the red hexagons are the fullest half');
+  press('concentrate1', 'mark', 'half');
+  assert.ok(!els.lnConcentrateView1.innerHTML.includes('#B82415'), 'the mark comes off');
+  // the challenge
+  const share = Z.map(z => z.half / z.cells);
+  assert.deepStrictEqual([D.goals.tight, Z.map((z, i) => (z.max >= D.times * z.second ? i : -1)).filter(i => i >= 0)], [share.indexOf(Math.min(...share)), [D.goals.alone]]);
+  assert.ok(D.goals.tight !== D.start && D.goals.alone !== D.start && D.goals.tight !== D.goals.alone);
+  press('concentrate2', 'size', D.goals.tight);
+  let g = els.lnConcentrateGoals.innerHTML;
+  assert.strictEqual(done(g), 1);
+  assert.ok(g.includes(`<b>Done.</b> With hexagons of ${Z[D.goals.tight].km2} km², half of the places are in ${fmt(Z[D.goals.tight].half)} of the ${fmt(Z[D.goals.tight].cells)} hexagons`));
+  press('concentrate2', 'size', D.goals.alone);
+  g = els.lnConcentrateGoals.innerHTML;
+  assert.strictEqual(done(g), 2);
+  assert.ok(g.includes(`the fullest holds ${fmt(Z[D.goals.alone].max)} places and the next ${fmt(Z[D.goals.alone].second)}`) && g.includes('The size of the cell is a choice'));
+  // the questions
+  assert.strictEqual(D.guess.answer, Z[D.start].half);
+  tryAll(t, 'concentrateGuess', 4, D.guess.options.indexOf(D.guess.answer), 4);
+  assert.strictEqual(D.back.answer, Z[D.back.i].cells, 'the number the note under the map\'s legend gives');
+  assert.match(read('js/app.js'), /\{n\} places in \{h\} hexagons\./);
+  tryAll(t, 'concentrateBack', D.back.options.length, D.back.options.indexOf(D.back.answer), 4);
+  const p = D.practice.density, q = D.practice.people;
+  assert.strictEqual(p.answer, +(Z[D.start].max / Z[D.start].km2).toFixed(1));
+  type('concentrateP1', String(p.answer));
+  assert.ok(els.lnConcentrateP1.innerHTML.includes(`<b>Right.</b> ${fmt(Z[D.start].max)} divided by ${Z[D.start].km2} is ${fmt(p.answer, 1)} for each km².`));
+  assert.deepStrictEqual([q.answer, Z[q.low].people], [Z[q.i].people, Math.min(...Z.map(z => z.people))]);
+  assert.ok(q.answer > Z[q.low].people, 'at the largest size the fullest hexagons for places are more often the fullest for residents');
+  tryAll(t, 'concentrateP2', q.options.length, q.options.indexOf(q.answer), 3);
+});
+
+test('the six lessons of Ask a question in Spanish: every sentence has its Spanish, in usted, and no value is left unfilled', async () => {
+  const t = doing('es', ASK), { els, press, slide, choose } = t;
+  await new Promise(r => setTimeout(r, 20));
+  for (const l of ASK) {
+    const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', `learn_do_${l}.json`), 'utf8'));
+    const js = read(`js/learn_do_${l}.js`), keys = [...js.matchAll(/\bTh?\('((?:[^'\\]|\\.)+)'/g)].map(m => m[1].replace(/\\'/g, '\''));
+    assert.ok(keys.length >= 30, `${l}: ${keys.length} sentences`);
+    for (const k of keys) {
+      assert.strictEqual(typeof es[k], 'string', `${l}: no Spanish for: ${k}`);
+      assert.deepStrictEqual((es[k].match(/\{\w+\}/g) || []).sort(), (k.match(/\{\w+\}/g) || []).sort(), `${l}: the values of: ${k}`);
+      assert.ok(!/"/.test(es[k]), `«…», not straight quotes: ${es[k]}`);
+      assert.ok(!/\b(tú|tu|tus|te|ti|contigo)\b/i.test(es[k]), `usted, not tú: ${es[k]}`);
+      assert.ok(!/\d/.test(k.replace(/\{\w+\}/g, '')), `${l}: a number typed into a sentence: ${k}`);
+    }
+    assert.deepStrictEqual(Object.keys(es).filter(k => k !== '_about' && !keys.includes(k)), [], `${l}: Spanish for a sentence the lesson no longer says`);
+    assert.ok(!/\bTn\(/.test(js), `${l}: every sentence is a T() or Th() key`);
+  }
+  // the challenges and two answers of each question, so that their sentences are on the page too
+  const C = DO('count'), N = DO('near'), W = DO('network'), H = DO('concentrate');
+  slide('count1', 'drop', 1); slide('count1', 'drop', C.goals.moves + 1);
+  for (let k = 0; k < C.goals.moves; k++) press('count2', 'step', -1);
+  for (let k = 0; k < C.goals.moves - 1; k++) press('count2', 'step', 1);
+  press('overlay2', 'layer', 'flood'); press('overlay2', 'layer', 'prot'); press('overlay2', 'mode', 'both'); press('overlay2', 'mode', 'either');
+  slide('near1', 'ring', N.goals.places); press('near2', 'ring', N.goals.places); press('near2', 'ring', N.goals.residents);
+  press('network2', 'walk', W.goals.low); press('network2', 'walk', W.goals.promise);
+  choose('between2', 'pick', 0); for (let i = 0; i < DO('between').names.length; i++) choose('between2', 'pick', i); choose('between1', 'pick', 3);
+  press('concentrate2', 'size', H.goals.tight); press('concentrate2', 'size', H.goals.alone); press('concentrate1', 'mark', 'half');
+  for (const l of ASK) for (const q of ['Guess', 'Back', 'P2']) for (let i = 0; i < 3; i++) press(l + q, 'pick', i);
+  const text = (id) => els[id].innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<option[^>]*>[^<]*<\/option>/g, '').replace(/<[^>]+>/g, ' ');
+  for (const id of Object.keys(els)) {
+    assert.ok(!/undefined|NaN|\{\w+\}/.test(els[id].innerHTML), `${id}: a value left unfilled`);
+    for (const en of ['Done.', 'Right.', 'Not quite.', ' the ', ' of the ', 'Choose', 'Tourism places', 'tourism places', ' and ', 'Layers', 'residents', 'hexagons', 'minutes', 'gauges', 'barrios are', 'Ring'])
+      assert.ok(!text(id).includes(en), `${id} still says "${en}": ${text(id).slice(0, 200)}`);
+  }
+  for (const l of ASK) assert.strictEqual(done(els[`ln${cap(l)}Goals`].innerHTML), 2, `${l}: the goals reached are said in Spanish too`);
+  assert.ok(els.lnCountGoals.innerHTML.includes('<b>Logrado.</b> Sin ') && els.lnCountView1.innerHTML.includes('>Mediana '));
+  assert.ok(els.lnOverlayGoals.innerHTML.includes('«Dentro de las dos» y «dentro de al menos una» son dos preguntas'));
+  assert.ok(els.lnNearView1.innerHTML.includes('lugares turísticos y unos <b>') && els.lnNetworkView1.innerHTML.includes('La caminata alcanza al <b>'));
+  assert.ok(els.lnBetweenView1.innerHTML.includes('Los 3 pluviómetros más cercanos al centro de') && els.lnBetweenGoals.innerHTML.includes('no pinta ninguna superficie'));
+  assert.ok(els.lnConcentrateView1.innerHTML.includes('en rojo') && els.lnConcentrateGoals.innerHTML.includes('Los otros tamaños dan ') && / y \d/.test(els.lnConcentrateGoals.innerHTML), 'a list joined as Spanish joins it');
+});
+
 test('a lesson the visitor does loads when it is opened: its scripts are not in the page', () => {
   const { asked, els } = page('en');
   const html = read('learn.html'), srcs = asked.map(s => s.src);
   const own = (id) => [`js/learn_do_${id}_data.js`, `js/learn_do_${id}.js`];
   assert.deepStrictEqual(srcs.map(s => s.replace(/\?v=\d+$/, '')), ['js/core/text.js', 'js/learn_kit.js', ...own('shapes'), 'js/core/minimap.js', ...own('attributes'), ...own('relations'),
-    'js/core/classify.js', 'js/learn_map.js', ...own('classes'), ...own('rates'), ...own('sure'), ...own('stack')],
+    'js/core/classify.js', 'js/learn_map.js', ...own('classes'), ...own('rates'), ...own('sure'), ...own('stack'), ...ASK.flatMap(own)],
     'the kit first, then what each lesson needs, its own script last; a file two lessons share is asked for once (this page has no way to see which lesson is on the screen, so it asks for all)');
   for (const s of asked) {
     assert.match(s.src, /\?v=\d+$/, s.src);
@@ -821,7 +1188,7 @@ test('a lesson the visitor does loads when it is opened: its scripts are not in 
   const all = fs.readdirSync(SITE).filter(f => f.endsWith('.html')).map(read).join('') + fs.readdirSync(path.join(SITE, 'js')).filter(f => f.endsWith('.js')).map(f => read('js/' + f)).join('');
   for (const m of ['text', 'classify', 'minimap']) assert.strictEqual(new Set([...all.matchAll(new RegExp(`core/${m}\\.js\\?v=(\\d+)`, 'g'))].map(x => x[1])).size, 1, `one version of core/${m}.js`);
   const lessons = LEARN.lessons.filter(l => l.do).map(l => l.id);
-  assert.deepStrictEqual(lessons, DOING, 'the seven lessons of Read a map');
+  assert.deepStrictEqual(lessons, DOING, 'the seven lessons of Read a map and the six of Ask a question');
   for (const l of DOING) assert.ok(html.includes(`<section class="block lesson" id="lesson-${l}" data-lesson="${l}" data-do="${l}">`), l);
   assert.strictEqual(html.match(/ data-do="/g).length, DOING.length);
 });
@@ -956,27 +1323,24 @@ test('a mark on a finished lesson: set by the visitor, kept in this browser only
 
   // the switches of the lessons still work beside the marks
   const r = page('en', { hash: '#lesson-near' });
-  r.press({ ring: '0' });
+  r.press({ lk: 'near1', act: 'ring', v: '0' });
   assert.strictEqual(r.wrote.length, 0, 'a lesson\'s own switch stores nothing');
-  assert.ok(r.els.lnNearFig.innerHTML.includes('data-ring="0" aria-pressed="true"'));
 });
 
 test('the figures of the lessons load when a lesson is opened: the list asks for none of their code', () => {
   const figs = (p) => p.asked.map(s => s.src).filter(s => s.startsWith('js/learn_figs.js'));
   const home = page('en');
   assert.deepStrictEqual(figs(home), [], 'the list needs no figure');
-  assert.strictEqual(home.els.lnNearFig, undefined);
+  assert.strictEqual(home.els.lnAreasizeFig, undefined);
   home.go('#guide'); home.go('#part-ask');
   for (const l of DOING) home.go('#lesson-' + l);
   assert.deepStrictEqual(figs(home), [], 'neither does the guide, nor a lesson that draws itself (one the visitor does)');
-  home.go('#lesson-near');
+  home.go('#lesson-areasize');
   assert.strictEqual(figs(home).length, 1);
   assert.match(figs(home)[0], /^js\/learn_figs\.js\?v=\d+$/);
-  assert.ok(home.els.lnNearFig.innerHTML.includes('data-ring="') && home.els.lnCountFig.innerHTML.length > 0, 'the open lesson has its figure, and the others are ready');
-  home.go('#lesson-overlay'); home.go('#lessons'); home.go('#lesson-shapes');
+  assert.ok(home.els.lnAreasizeFig.innerHTML.includes('<svg') && home.els.lnCauseFig.innerHTML.length > 0, 'the open lesson has its figure, and the others are ready');
+  home.go('#lesson-cause'); home.go('#lessons'); home.go('#lesson-shapes');
   assert.strictEqual(figs(home).length, 1, 'asked once');
-  home.press({ ring: '0' });
-  assert.ok(home.els.lnNearFig.innerHTML.includes('data-ring="0" aria-pressed="true"'), 'a lesson\'s switch works after its code came');
   assert.strictEqual(figs(page('es', { hash: '#lesson-qgis' })).length, 1, 'a link straight to a lesson');
   assert.strictEqual(figs(whole('en')).length, 1, 'the whole page');
   const html = read('learn.html'), js = read('js/learn_page.js'), f = read('js/learn_figs.js');
@@ -985,7 +1349,7 @@ test('the figures of the lessons load when a lesson is opened: the list asks for
   // each file does its own part: the page script draws no figure, and the figures' file keeps nothing
   assert.ok(!/function draw(?!Cards|Open)\w+/.test(js) && !js.includes('L.figures'), 'no figure in the page script');
   assert.strictEqual((f.match(/function draw\w+\(/g) || []).length, LEARN.lessons.length - DOING.length, 'one figure for each lesson that does not draw itself');
-  for (const word of ['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'sendBeacon', 'XMLHttpRequest', ' fetch(']) assert.ok(!f.includes(word), word);
+  for (const word of ['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'sendBeacon', 'XMLHttpRequest', ' fetch(', 'fetchJson']) assert.ok(!f.includes(word), word);
 });
 
 test('every text of the path and the marks has its Spanish, in usted', () => {

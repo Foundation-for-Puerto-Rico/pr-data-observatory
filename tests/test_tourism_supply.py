@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import header
 import tourism_supply as M  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "site" / "data"
@@ -144,7 +145,8 @@ class ThePublishedFigures(unittest.TestCase):
         self.assertEqual(sorted(pin["names"]), sorted(p.get("name") or "" for p in drawn))
         withheld = {(p["municipality"], p["type"]) for p in M.counted(places) if p.get("withheld")}
         self.assertTrue(withheld, "the test needs withheld places to mean something")
-        self.assertEqual(M.pins(places, d), pin, "python tourism_supply.py rebuilds the same file")
+        fresh = M.pins(places, d)
+        self.assertEqual(fresh, header.bare(pin, like=fresh), "python tourism_supply.py rebuilds the same file")
 
     def test_the_rules_on_the_pins_catch_what_they_should(self):
         pin = json.loads((DATA / "tourism_places.json").read_text(encoding="utf-8"))

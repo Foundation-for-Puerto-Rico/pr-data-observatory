@@ -33,6 +33,7 @@ import math
 import sys
 from datetime import date
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -367,7 +368,7 @@ def main(argv=None):
         bad = 0
         for path, new in ((OUT, doc), (SERIES_OUT, ser)):
             old = json.loads(path.read_text(encoding="utf-8"))
-            same = {k: v for k, v in old.items() if k != "built"} == {k: v for k, v in json.loads(json.dumps(new)).items() if k != "built"}
+            same = {k: v for k, v in header.bare(old).items() if k != "built"} == {k: v for k, v in json.loads(json.dumps(new)).items() if k != "built"}
             log(f"{path.name} is current" if same else f"{path.name} differs from a rebuild: run python women_labor.py")
             bad += not same
         return 1 if bad else 0
