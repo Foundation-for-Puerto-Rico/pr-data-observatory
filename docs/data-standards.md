@@ -307,13 +307,13 @@ standards plan, and it waits for the project lead's decision (c) in that plan.
 
 A list of classes is a set of codes a source sorts things into: industry sectors (NAICS), causes of death (ICD-10), flood zones, land uses,
 land cover, school levels, road classes. `dictionary_src/classifications.json` registers every list the published data use (99 on
-2026-12-14), each with its sources (ids of `sources.json`), its revision or edition as the source states it, the file of the repository
+2026-12-14), each with its sources (ids of `dictionary_src/sources.json`), its revision or edition as the source states it, the file of the repository
 where that is written and the words that say it (`revision_from`), the published files and fields that hold it, how the observatory groups
 it when it does (`recoded`), and the table that moves one revision or grouping to another (`crosswalk`).
 
 - `node tests/data_standards.js --check` fails when a source is not in the register of sources, when the words of `revision_from` are not
   in that file, when a file the list names is not published or holds no such field, or when a crosswalk or a dictionary entry it names
-  does not exist. A list with no revision breaks standard 9 unless `standards_exceptions.json` gives the reason. Two reasons are stated
+  does not exist. A list with no revision breaks standard 9 unless `dictionary_src/standards_exceptions.json` gives the reason. Two reasons are stated
   today: the source publishes its codes with its data and names no edition of them (the list is the one in the release the file was read
   from, whose date the file states), or the observatory groups the codes into its own list in the script that builds the file.
 - `python classifications.py` writes one dictionary entry of kind "category" for each list (`classes.<id>`, group "Lists of classes"),

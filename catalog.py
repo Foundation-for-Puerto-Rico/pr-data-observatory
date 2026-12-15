@@ -229,6 +229,8 @@ def build_index(entries, sources, recs, series_keys, layers):
     fields = ["id", "name", "domain", "domains", "levels", "years", "timeline", "sources", "licence", "map", "ask"]   # ask: the words people use to ask for it (the chat, plan item 14), or null. No "kind": no reader of the index used it (the dictionary page reads dictionary.json), and dropping it keeps the catalog inside its 200 KB
     rows = []
     for e in entries:
+        if e["id"].startswith("classes."):   # the lists of classes (classifications.py) describe the observatory's codes, not a dataset: the dictionary page lists them
+            continue
         levels = []
         for f in e["where"].get("files", []):
             r = recs.get(f.partition(":")[0])
@@ -347,7 +349,7 @@ def build(with_weights=True):
         "domains": domains,
         "presets": views,
         "index": build_index(entries, dj["sources"], recs, series_keys, map_layers(by_id)),
-        "words_es": {e["id"]: w for e in entries if (w := es_words(e.get("plain_es")))},   # {entry id: the words of its Spanish summary}, for catalog_es.json
+        "words_es": {e["id"]: w for e in entries if not e["id"].startswith("classes.") and (w := es_words(e.get("plain_es")))},   # the lists of classes are not in the index either (build_index)   # {entry id: the words of its Spanish summary}, for catalog_es.json
     }
     used = {s for e in entries for s in e["sources"]}   # the data sources behind the index, for the catalog's Source filter
     out["sources"] = {sid: {"name": s["name"], "licence_class": s.get("licence_class")} for sid, s in dj["sources"].items() if sid in used and s.get("kind") == "data"}

@@ -11,6 +11,7 @@ table that moves one revision or grouping to another. This script writes one dic
     python classifications.py --check   fail when either is not current
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -47,6 +48,7 @@ def _fp(v):
 PLAIN = "Which edition of the list “{name}” the observatory uses, where it comes from and which files hold it."
 PLAIN_ES = "Qué edición de la lista «{name}» usa el observatorio, de dónde viene y qué archivos la contienen."
 PLAIN_FILE = ROOT / "i18n_src" / "dictionary_plain.json"
+HOLD = re.compile(r"CDBG|LIHTC|WCRP|\bHUD\b", re.I)   # federal grant work: its Spanish waits for review (docs/i18n.md); the entry shows English
 
 
 def plain(name, es=False):
@@ -59,7 +61,8 @@ def plain_file(reg=None, en=None, current=None):
     current = _load(PLAIN_FILE) if current is None else current
     out = {k: v for k, v in current.items() if not k.startswith("classes.")}
     for c in reg["lists"]:
-        out[f"classes.{c['id']}"] = {"en": plain(c["name"]["en"]), "es": plain(c["name"]["es"], es=True)}
+        if not held(c):
+            out[f"classes.{c['id']}"] = {"en": plain(c["name"]["en"]), "es": plain(c["name"]["es"], es=True)}
     return out
 
 
@@ -104,8 +107,13 @@ def spanish(reg=None, en=None):
     """The Spanish of each entry's name and "how to read it", with the fingerprint of the English they were made from."""
     reg = _load(REG) if reg is None else reg
     en = entries(reg) if en is None else en
-    names = {f"classes.{c['id']}": c["name"]["es"] for c in reg["lists"]}
-    return {e["id"]: {"name": names[e["id"]], "how_to_read": HOW_ES, "_en": {"name": _fp(e["name"]), "how_to_read": _fp(HOW)}} for e in en}
+    names = {f"classes.{c['id']}": c["name"]["es"] for c in reg["lists"] if not held(c)}
+    return {e["id"]: {"name": names[e["id"]], "how_to_read": HOW_ES, "_en": {"name": _fp(e["name"]), "how_to_read": _fp(HOW)}} for e in en if e["id"] in names}
+
+
+def held(c):
+    """A list about federal grant work (WCRP, CDBG, LIHTC, HUD): its Spanish name and summary wait for review and are not written here."""
+    return bool(HOLD.search(c["name"]["en"]) or HOLD.search(c["name"]["es"]))
 
 
 def _own():

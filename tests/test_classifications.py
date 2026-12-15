@@ -20,8 +20,10 @@ class Classifications(unittest.TestCase):
         self.assertEqual([e["id"] for e in en], [f"classes.{c['id']}" for c in reg["lists"]])
         self.assertTrue(all(e["kind"] == "category" and e["group"] == classifications.GROUP for e in en))
         es = classifications.spanish(reg, en)
-        self.assertEqual(set(es), {e["id"] for e in en})
-        self.assertTrue(all(x["name"] and x["name"] != e["name"] for e, x in ((e, es[e["id"]]) for e in en)), "every name is in Spanish")
+        held = {f"classes.{c['id']}" for c in reg["lists"] if classifications.held(c)}
+        self.assertEqual(set(es), {e["id"] for e in en} - held, "every name is in Spanish, except the held ones (federal grant work)")
+        self.assertEqual(held, {"classes.wcrp_rvi_areas", "classes.wcrp_social_assets"})
+        self.assertTrue(all(es[e["id"]]["name"] != e["name"] for e in en if e["id"] in es), "every name is in Spanish")
 
     def test_a_list_says_its_revision_or_why_it_has_none(self):
         reg = json.loads(classifications.REG.read_text(encoding="utf-8"))
