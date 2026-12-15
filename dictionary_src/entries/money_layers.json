@@ -1,0 +1,56 @@
+[
+  {
+    "id": "layers.money_munis",
+    "name": "Public money per resident, by municipio (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84); US dollars per resident",
+    "added": "2026-12-15",
+    "domain": "public-money",
+    "domains": [
+      "public-money",
+      "economy",
+      "hazards"
+    ],
+    "group": "Public money layers",
+    "plain": "A map layer that shades each municipio by public money per resident. A menu picks one of four sums: the four-year capital plan, disaster recovery grants, FEMA Public Assistance or the yearly community development grants.",
+    "definition": "money_munis.geojson: one polygon per municipio with pop (residents, Census Bureau estimate of July 1, 2025) and four sums in dollars (_usd) and in dollars per resident: cp (Planning Board capital program, fiscal years 2026 to 2029), dr (subawards of the Department of Housing's HUD CDBG-DR and CDBG-MIT grants, 2019 to 2025), pa (FEMA Public Assistance, federal share obligated, 2017 to 2025) and cd (yearly HUD CDBG grants, 2019 to 2025).",
+    "geography": "Municipios (78)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2025,
+      "last": 2025,
+      "frequency": "Rebuilt when one of the four spending files is rebuilt."
+    },
+    "method": "money_layers.py sums each spending file over its years by municipio, divides by one count of residents (the Census Bureau's estimate of July 1, 2025, which the spending files carry) and rounds to the dollar. It stops when the files list the municipios in different orders, carry different counts of residents, or when the CDBG sums of the page file and the spending files differ. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "jp_pica",
+      "usaspending",
+      "openfema",
+      "census_pep"
+    ],
+    "source_detail": "Puerto Rico Planning Board, PICA 2025-2026 to 2028-2029 (spending_pica.json, built 2026-11-04); USAspending (spending_cdbgdr.json, built 2026-11-17; spending_cdbg.json, built 2026-11-12); OpenFEMA Public Assistance (public_money_need.json, built 2026-11-17); Census Bureau Population Estimates, July 1, 2025.",
+    "how_to_read": "Darker municipios have more dollars per resident for the measure picked. The capital plan is money planned for fiscal years 2026 to 2029, not money spent. The other three are money obligated or awarded in past years. Click a municipio for all four, in dollars and in dollars per resident.",
+    "caveats": [
+      "Only money that a source places in one municipio is counted: $10.2 billion of the capital plan's $11.9 billion, $4.3 billion of $19.1 billion of disaster recovery grants, $8.5 billion of $38.9 billion of FEMA Public Assistance and $336 million of $382 million of yearly CDBG. The rest is recorded for the whole island or for an agency, so a low figure does not mean little was spent in a municipio.",
+      "A project recorded in one municipio can serve several, for example an aqueduct or a highway.",
+      "Small municipios can show high figures from one large project.",
+      "The four measures cover different years and stages (planned, awarded, obligated), so they are not added together.",
+      "The same count of residents (2025) divides money of several years."
+    ],
+    "see_also": [
+      "layers.oz_tracts"
+    ],
+    "where": {
+      "files": [
+        "money_munis.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Public money",
+          "href": "index.html#l=munimoney"
+        }
+      ]
+    }
+  }
+]
