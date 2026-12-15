@@ -17298,5 +17298,35 @@
    "layers.nmtc_tracts"
   ],
   "hold_es": "compliance"
+ },
+ {
+  "id": "place",
+  "term": "Place",
+  "term_es": "Lugar",
+  "expansion": "",
+  "plain": "One location drawn as a point on the map, such as a school, a hospital, a dam or a restaurant. Each place has a position and facts about it, such as its name and type. A file of places can be switched on as a map layer.",
+  "plain_es": "Una ubicación que se dibuja como un punto en el mapa, como una escuela, un hospital, una represa o un restaurante. Cada lugar tiene una posición y datos sobre él, como su nombre y su tipo. Un archivo de lugares se puede activar como capa del mapa.",
+  "source": {
+   "name": "Overture Maps Foundation, Places schema reference (places are point representations of real-world facilities, businesses, services or amenities)",
+   "url": "https://docs.overturemaps.org/schema/reference/places/place/",
+   "name_es": "Overture Maps Foundation, referencia del esquema de lugares (los lugares son representaciones en puntos de instalaciones, negocios, servicios o amenidades reales)",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "place",
+    "places"
+   ],
+   "es": [
+    "lugar",
+    "lugares"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.map_page"
+  ]
  }
 ]
