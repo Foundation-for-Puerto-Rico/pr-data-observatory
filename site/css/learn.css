@@ -103,7 +103,8 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
   body.ln-print-guide #guide { break-inside: auto; }
   .ln-handout { break-before: page; border-width: 1px; }
 }
-.ln-plan th, .ln-plan td { text-align: left; vertical-align: top; }
+.ln-plan th, .ln-plan td { text-align: left; vertical-align: top; white-space: normal; }
+.ln-plan tbody th { white-space: nowrap; }
 .ln-stack{list-style:none;padding-left:0}.ln-stack .ln-row{display:flex;align-items:center;gap:6px;margin:4px 0}
 /* decision 137: the lessons the visitor does (js/learn_kit.js). A question, its options and what the lesson answers; the controls of a figure */
 .lk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -144,6 +145,9 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
 .lk-goals li.lk-done{font-weight:600}
 .lk-goals .lk-say{display:block;margin-top:4px;padding:6px 10px;border-radius:var(--radius-md);font-weight:400}
 .ln-body p.lk-follow{border-left:3px solid var(--color-text);padding-left:10px}
+.lk-dots[data-lk-map] circle{cursor:pointer}
+.ln-geoid.ln-off{opacity:.4;border-style:dashed}
+.lk-file{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.6;margin:6px 0 8px;padding:10px 12px;max-width:520px;overflow-x:auto;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface)}
 html[data-theme=dark] .ln-chip[aria-pressed="true"]{color:#0E1216}
 .ln-strip svg{color:var(--color-text)}
 @media (max-width: 640px) { .lk-lab { min-width: 0; flex: 1 0 100%; } }
