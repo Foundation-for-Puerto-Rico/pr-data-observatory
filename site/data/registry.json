@@ -1,22 +1,22 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 168116566,
+ "total_bytes": 168597698,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.16,
+ "used_fraction": 0.161,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 253,
-  "bytes": 168116566,
+  "bytes": 168597698,
   "records": 11545138,
   "fields": 3137,
   "values": 16135503,
-  "items": 1308,
+  "items": 1407,
   "vertices": 4581460,
   "counted_files": 209,
   "documenting_items": 980,
@@ -549,11 +549,11 @@
   {
    "date": "2026-12-15",
    "files": 253,
-   "bytes": 168116566,
+   "bytes": 168597698,
    "records": 11545138,
    "fields": 3137,
    "values": 16135503,
-   "items": 1308
+   "items": 1407
   }
  ],
  "domain_names": {
@@ -1590,7 +1590,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36367,
-   "gzip_bytes": 10846,
+   "gzip_bytes": 10847,
    "loaded_by": [
     {
      "route": "map",
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 462,
+   "versions": 463,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1713,8 +1713,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 329674,
-   "gzip_bytes": 56342,
+   "bytes": 330978,
+   "gzip_bytes": 56793,
    "loaded_by": [
     {
      "route": "data",
@@ -1738,7 +1738,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 139,
+   "versions": 140,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2675,8 +2675,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 18359,
-   "gzip_bytes": 5744,
+   "bytes": 20945,
+   "gzip_bytes": 6568,
    "loaded_by": [
     {
      "route": "governance",
@@ -2702,7 +2702,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-15",
-   "versions": 16,
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2802,8 +2802,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6571248,
-   "gzip_bytes": 1419974,
+   "bytes": 6750959,
+   "gzip_bytes": 1435958,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2814,7 +2814,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-15",
-   "items": 1308,
+   "items": 1407,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2822,7 +2822,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 338,
+   "versions": 339,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3412,8 +3412,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 758822,
-   "gzip_bytes": 227531,
+   "bytes": 873713,
+   "gzip_bytes": 240299,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3423,15 +3423,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 226,
+   "items": 325,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-14",
-   "versions": 155,
+   "last_updated": "2026-12-15",
+   "versions": 156,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3441,8 +3441,8 @@
   {
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
-   "bytes": 61478,
-   "gzip_bytes": 19309,
+   "bytes": 92657,
+   "gzip_bytes": 21493,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -3452,15 +3452,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 204,
+   "items": 301,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-11",
-   "versions": 78,
+   "last_updated": "2026-12-15",
+   "versions": 79,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3470,8 +3470,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2237701,
-   "gzip_bytes": 507237,
+   "bytes": 2310734,
+   "gzip_bytes": 516182,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3487,7 +3487,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-15",
-   "items": 1308,
+   "items": 1407,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3495,7 +3495,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 255,
+   "versions": 256,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3505,8 +3505,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 473583,
-   "gzip_bytes": 132990,
+   "bytes": 499752,
+   "gzip_bytes": 137351,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3529,7 +3529,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-15",
-   "versions": 123,
+   "versions": 124,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3540,7 +3540,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1504,
-   "gzip_bytes": 584,
+   "gzip_bytes": 585,
    "loaded_by": [
     {
      "route": "governance",
@@ -3563,7 +3563,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 187,
+   "versions": 188,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3573,8 +3573,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1476768,
-   "gzip_bytes": 390055,
+   "bytes": 1529027,
+   "gzip_bytes": 400118,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3597,7 +3597,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 96,
+   "versions": 97,
    "documented_by": 0,
    "review": {
     "status": "none",

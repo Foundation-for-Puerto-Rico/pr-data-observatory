@@ -303,6 +303,26 @@ What the catalog does not say:
 Not done: the pages do not describe their datasets in schema.org terms, which is what dataset search engines read. That is step 9 of the
 standards plan, and it waits for the project lead's decision (c) in that plan.
 
+## 13a. Lists of classes
+
+A list of classes is a set of codes a source sorts things into: industry sectors (NAICS), causes of death (ICD-10), flood zones, land uses,
+land cover, school levels, road classes. `dictionary_src/classifications.json` registers every list the published data use (99 on
+2026-12-14), each with its sources (ids of `dictionary_src/sources.json`), its revision or edition as the source states it, the file of the repository
+where that is written and the words that say it (`revision_from`), the published files and fields that hold it, how the observatory groups
+it when it does (`recoded`), and the table that moves one revision or grouping to another (`crosswalk`).
+
+- `node tests/data_standards.js --check` fails when a source is not in the register of sources, when the words of `revision_from` are not
+  in that file, when a file the list names is not published or holds no such field, or when a crosswalk or a dictionary entry it names
+  does not exist. A list with no revision breaks standard 9 unless `dictionary_src/standards_exceptions.json` gives the reason. Two reasons are stated
+  today: the source publishes its codes with its data and names no edition of them (the list is the one in the release the file was read
+  from, whose date the file states), or the observatory groups the codes into its own list in the script that builds the file.
+- `python classifications.py` writes one dictionary entry of kind "category" for each list (`classes.<id>`, group "Lists of classes"),
+  and their Spanish names; `--check` fails when they are not current.
+- A new list goes into the register in the same pull request as the file that uses it.
+- Where a source changes the edition of its codes within a series, the observatory either recodes the years to one edition through a
+  table, or says in the series' dictionary entry which years use which edition. The QCEW industry series do the second (NAICS 2012, 2017
+  and 2022 by year).
+
 ## 13. The twelve measured standards
 
 `node tests/data_standards.js` measures these on every published JSON and GeoJSON file and on every series the map loads, and `--check`
@@ -318,7 +338,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 6 | Dollar figures say which dollars | required | 8 |
 | 7 | Each figure has a value type | required | 4 |
 | 8 | Missing values are blank, not a code | required | 6 |
-| 9 | Lists of classes name their revision | counted | (none registered yet) |
+| 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
 | 11 | Files describe themselves | counted | 9 |
 | 12 | Sources say which one to rely on | counted | 11 |
