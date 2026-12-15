@@ -12,21 +12,27 @@
  "{title}: the most, {n}, in {year}": "{title}: la mayor cantidad, {n}, en {year}",
  "The most: {n}, in {year}": "La mayor cantidad: {n}, en {year}",
  "{n} of {m} places": "{n} de {m} lugares",
- "{n} place": "{n} lugar",
- "{n} places": "{n} lugares",
+ "{n} place": [
+  "{n} lugar",
+  "{n} lugares"
+ ],
  "Clear filters": "Quitar los filtros",
  "The figures below count only these places. The map still shows all of them.": "Las cifras de abajo cuentan solo estos lugares. El mapa los sigue mostrando todos.",
  "Click a region to filter the figures below.": "Pulse una región para filtrar las cifras de abajo.",
  "Only what the map shows": "Solo lo que muestra el mapa",
  "Figures for": "Cifras de",
  "On the map": "En el mapa",
- "places, in {n} municipio": "lugares, en {n} municipio",
- "places, in {n} municipios": "lugares, en {n} municipios",
+ "places, in {n} municipio": [
+  "lugares, en {n} municipio",
+  "lugares, en {n} municipios"
+ ],
  "By kind": "Por clase",
  "The eight most common kinds. The workbench table has all of them.": "Las ocho clases más comunes. La tabla de la mesa de trabajo las tiene todas.",
  "Municipios with the most and the fewest": "Municipios con más y con menos",
- "The fewest: {c}, in {n} municipio": "La menor cantidad: {c}, en {n} municipio",
- "The fewest: {c}, in {n} municipios": "La menor cantidad: {c}, en {n} municipios",
+ "The fewest: {c}, in {n} municipio": [
+  "La menor cantidad: {c}, en {n} municipio",
+  "La menor cantidad: {c}, en {n} municipios"
+ ],
  "The fewest: {c}, in {names}": "La menor cantidad: {c}, en {names}",
  "A count, not a rate: a municipio with more residents often has more places. Click a municipio to open it on the map.": "Es una cantidad, no una tasa: un municipio con más residentes suele tener más lugares. Pulse un municipio para abrirlo en el mapa.",
  "The ranking of municipios needs every place. Turn off \"Only what the map shows\" to see it.": "La lista de municipios necesita todos los lugares. Desactive \"Solo lo que muestra el mapa\" para verla.",

@@ -68,3 +68,9 @@ test('the map: the panel has a Workbench button without a dataset, the workbench
   const C = data('credits.json'); for (const [k, L] of LAYERS) assert.ok(C.files[L.file], `${k}: credits.json names the source of ${L.file}`);
   assert.ok(JSON.parse(read('i18n_src/pages.json')).pages.map.modules.points.scripts.includes('points.js'));
 });
+
+test('the Spanish of every count has its singular and its plural', () => {
+  const es = JSON.parse(read('i18n_src/es/points.json')), calls = [...read('site/js/points.js').matchAll(/Tn\([^'"]*?'([^']*\{n\}[^']*)', '([^']*)'/g)];
+  assert.ok(calls.length >= 3, 'the calls of Tn are found');
+  for (const [, one] of calls) assert.ok(Array.isArray(es[one]) && es[one].length === 2 && es[one][0] !== es[one][1], `"${one}" needs [one, other] in points.json`);
+});
