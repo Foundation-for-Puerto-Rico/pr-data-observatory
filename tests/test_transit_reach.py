@@ -10,6 +10,7 @@ import sys
 import unittest
 from datetime import date
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -37,7 +38,7 @@ class Published(unittest.TestCase):
         cls.doc = transit_reach.build(as_of=date.fromisoformat(cls.old["as_of"]))
 
     def test_file_is_what_the_inputs_give(self):
-        self.assertEqual(transit_reach.dump(self.doc), (DATA / transit_reach.OUT).read_text(encoding="utf-8"))
+        self.assertTrue(header.same_text((DATA / transit_reach.OUT).read_text(encoding="utf-8"), transit_reach.dump(self.doc)), "run python transit_reach.py")
 
     def test_classes_cover_every_barrio_once(self):
         p, rows = self.doc["pr"], self.doc["barrios"]

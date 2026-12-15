@@ -25,6 +25,7 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -153,7 +154,7 @@ def build(check=False):
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            same = old is not None and {**old, "built": None} == {**json.loads(text), "built": None}
+            same = old is not None and {**header.bare(old), "built": None} == {**json.loads(text), "built": None}
             print(f"  {path.name}: {'matches' if same else 'DIFFERS'}")
             status |= 0 if same else 1
             continue

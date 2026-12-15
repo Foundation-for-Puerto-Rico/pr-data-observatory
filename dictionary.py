@@ -130,7 +130,7 @@ def inventory():
             inv[name] = {k for r in load_json(p)["reservoirs"] for k in r}
         elif name == "place_access.json":   # columns (one value per place, in the order of places.json); the other keys only describe them
             j = load_json(p)
-            inv[name] = {k for k, v in j.items() if isinstance(v, list)}
+            inv[name] = {k for k, v in j.items() if isinstance(v, list) and k != "source_ids"}   # source_ids: the header (header.py)
         elif p.suffix == ".json" and name not in FILE_LEVEL:
             j = load_json(p)
             fields = set()

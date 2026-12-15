@@ -62,7 +62,7 @@ class DataFile(unittest.TestCase):
         self.assertTrue(all(str(v["rho"]) != "-0.0" for v in self.d["rho"].values()))
 
     def test_no_person_is_named(self):
-        self.assertEqual(set(self.d), {"version", "built", "level", "geo", "population", "population_year", "land", "land_summers", "people", "moe", "acs_window", "rho", "inputs"})
+        self.assertEqual(set(self.d), {"version", "built", "source_ids", "level", "geo", "population", "population_year", "land", "land_summers", "people", "moe", "acs_window", "rho", "inputs"})
 
 
 class Page(unittest.TestCase):

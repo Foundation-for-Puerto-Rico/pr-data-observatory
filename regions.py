@@ -14,6 +14,7 @@ The map's Region tab, the regional area profile (profile.html?region=) and the W
 import json
 import sys
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site" / "data" / "geo" / "regions.json"
@@ -49,7 +50,7 @@ def main(argv=None):
     doc = build()
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if check:
-        same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
+        same = OUT.exists() and header.same_text(OUT.read_text(encoding="utf-8"), text)
         print("regions.json is current" if same else "regions.json differs: run python regions.py")
         return 0 if same else 1
     OUT.write_text(text, encoding="utf-8")

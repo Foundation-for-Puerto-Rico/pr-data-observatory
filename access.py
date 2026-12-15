@@ -390,7 +390,7 @@ def _same(a, b):
     """Equal apart from the as-of dates, so a day that changes nothing writes nothing (the nightly job commits only real changes)."""
     def strip(x):
         if isinstance(x, dict):
-            return {k: strip(v) for k, v in x.items() if k not in ("as_of", "access_as_of")}
+            return {k: strip(v) for k, v in x.items() if k not in ("as_of", "access_as_of", "source_ids")}
         if isinstance(x, list):
             return [strip(v) for v in x]
         return x

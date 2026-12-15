@@ -25,7 +25,7 @@ class DataFile(unittest.TestCase):
 
     def test_the_file_matches_a_rebuild_from_the_series(self):
         new = json.loads(json.dumps(P.build()))
-        self.assertEqual({k: v for k, v in self.d.items() if k != "built"}, {k: v for k, v in new.items() if k != "built"}, "run python public_money_need.py")
+        self.assertEqual({k: v for k, v in self.d.items() if k not in ("built", "source_ids")}, {k: v for k, v in new.items() if k != "built"}, "run python public_money_need.py")
 
     def test_78_municipios_in_every_column(self):
         d = self.d

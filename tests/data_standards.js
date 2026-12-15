@@ -68,11 +68,9 @@ const RULES = [
   { id: 'formats', unit: 'files', checked: true,
     name: { en: 'Files use standard formats', es: 'Los archivos usan formatos estándar' },
     what: { en: 'Field names are lower case with underscores. Map files use the standard reference system (WGS 84), longitude before latitude, with no more than six decimals.', es: 'Los nombres de los campos van en minúsculas con guiones bajos. Los archivos de mapa usan el sistema de referencia estándar (WGS 84), longitud antes que latitud, con seis decimales como máximo.' } },
-  { id: 'description', unit: 'files', checked: false,
+  { id: 'description', unit: 'files', checked: true,   // required since step 9 of the plan: header.py, headerFaults below
     name: { en: 'Files describe themselves', es: 'Los archivos se describen a sí mismos' },
-    what: { en: 'A file states at its top when it was built and its sources.', es: 'Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes.' },
-    open: { en: 'The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.',
-      es: 'Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo.' } },
+    what: { en: 'A file states at its top when it was built and its sources.', es: 'Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes.' } },
   { id: 'comparability', unit: 'subjects', checked: true,   // required since step 8 of the plan: dictionary_src/comparisons.json, compareFaults below
     name: { en: 'Sources say how they differ', es: 'Las fuentes dicen en qué difieren' },
     what: { en: 'Where two or more sources measure the same subject (residents, jobs, housing units, income, public money), the dictionary says what differs and which one the observatory uses for what. Each of those sources says which body has the authority over the figure and the path it took (its lineage), and the entries that hold the figures link to the subject.',
@@ -211,7 +209,7 @@ function measure(root = ROOT) {
     const pf = placeFaults(x); if (pf.length || x.coded) check('places', rec.file, pf, !x.coded);
     check('missing', rec.file, codesFound(x.codes).map(c => ({ part: String(c), detail: `holds the code ${c}` })));
     check('formats', rec.file, formatFaults(x));
-    count('description', plain(doc) && 'built' in doc && ('sources' in doc || 'source' in doc));
+    check('description', rec.file, headerFaults(doc, rec));
   }
   for (const rec of records) {
     const g = rec.geography || {};
@@ -243,6 +241,17 @@ function countedOf(list, entryOf, units) {
   const counted = {};
   for (const id of [...used].sort()) counted[id] = { en: units.counted[id].en, es: units.counted[id].es };
   return { counted, series };
+}
+
+/** Rule 11 (decision 135, step 9): the file says when it was built (`built`) and its sources: `sources`, `source` (a sentence; a list is a column of
+    its table) or `source_ids`, which header.py writes and which are those of the file's record in the data contract. */
+function headerFaults(doc, rec) {
+  if (!plain(doc)) return [{ part: '(list)', detail: 'is a list, which has no top to state them in' }];
+  const faults = [], ids = doc.source_ids;
+  if (!('built' in doc)) faults.push({ part: 'built', detail: 'states no date it was built (run python registry.py)' });
+  if (!('sources' in doc || ids || ('source' in doc && !Array.isArray(doc.source)))) faults.push({ part: 'sources', detail: 'states no sources (run python registry.py)' });
+  if (ids && JSON.stringify(ids) !== JSON.stringify(rec.sources)) faults.push({ part: 'source_ids', detail: 'its source_ids are not the sources of its contract record (run python registry.py)' });
+  return faults;
 }
 
 /** Rule 9 (decision 135, step 7): each list of dictionary_src/classifications.json against the repository. Its sources are records of sources.json,
@@ -404,5 +413,5 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { RULES, statusCount, countedOf, classFaults, compareFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, statusCount, countedOf, classFaults, compareFaults, headerFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
