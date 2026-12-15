@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 169385768,
+ "total_bytes": 169534728,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 256,
-  "bytes": 169385768,
+  "bytes": 169534728,
   "records": 11545540,
   "fields": 3217,
   "values": 16144194,
@@ -549,7 +549,7 @@
   {
    "date": "2026-12-15",
    "files": 256,
-   "bytes": 169385768,
+   "bytes": 169534728,
    "records": 11545540,
    "fields": 3217,
    "values": 16144194,
@@ -1656,8 +1656,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 36637,
-   "gzip_bytes": 10908,
+   "bytes": 36638,
+   "gzip_bytes": 10909,
    "loaded_by": [
     {
      "route": "map",
@@ -1692,7 +1692,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 466,
+   "versions": 467,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2677,8 +2677,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 175832,
-   "gzip_bytes": 35936,
+   "bytes": 188745,
+   "gzip_bytes": 37412,
    "loaded_by": [
     {
      "route": "governance",
@@ -2703,8 +2703,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-14",
-   "versions": 26,
+   "last_updated": "2026-12-15",
+   "versions": 27,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2714,8 +2714,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 1147311,
-   "gzip_bytes": 98528,
+   "bytes": 1283171,
+   "gzip_bytes": 104755,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2731,8 +2731,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-10",
-   "versions": 16,
+   "last_updated": "2026-12-15",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2869,8 +2869,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7010986,
-   "gzip_bytes": 1451792,
+   "bytes": 7011172,
+   "gzip_bytes": 1451822,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2889,7 +2889,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 341,
+   "versions": 342,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3498,7 +3498,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 158,
+   "versions": 159,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3641,7 +3641,7 @@
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
    "bytes": 1592076,
-   "gzip_bytes": 405064,
+   "gzip_bytes": 405065,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3664,7 +3664,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 99,
+   "versions": 100,
    "documented_by": 0,
    "review": {
     "status": "none",
