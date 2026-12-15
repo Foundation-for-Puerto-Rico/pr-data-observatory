@@ -6205,6 +6205,73 @@
    "note": "One polygon per designated tract (178): g (tract GEOID), c (2 rural, 1 not rural), m (municipio), t (tract number), p (2020 Census residents), pv (poverty rate) and mr (median family income as a percent of the area's, ACS 2020-2024 as Treasury published them), b (up to three barrios with the most residents in the tract) and nb (barrios with residents). Outlines of the Census Bureau's 1:500,000 cartographic file, to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer oz). Built by opportunity_zones.py."
   },
   {
+   "id": "qct_tracts",
+   "file": "qct_tracts.geojson",
+   "title": {
+    "en": "Qualified Census Tracts for the housing tax credit (HUD), map layer",
+    "es": "Qualified Census Tracts for the housing tax credit (HUD), map layer"
+   },
+   "domains": [
+    "housing",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "tract"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2027,
+    "last": 2027
+   },
+   "sources": [
+    "hud_qct",
+    "census_cartographic"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per Qualified Census Tract of Puerto Rico in HUD's list for 2027 (224 of the 939 tracts with an outline): g (tract GEOID), t (tract number), m (municipio) and c (always 1). HUD's list gives the tracts only, with no figure for each. Outlines of the Census Bureau's cartographic file, to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer qct). Built by program_areas.py; docs/program-areas.md.",
+   "review": []
+  },
+  {
+   "id": "nmtc_tracts",
+   "file": "nmtc_tracts.geojson",
+   "title": {
+    "en": "Low-income community tracts for the New Markets Tax Credit, with the CDFI Fund's distress marks, map layer",
+    "es": "Sectores de comunidades de bajos ingresos para el Crédito Contributivo por Nuevos Mercados, con las marcas de dificultad del CDFI Fund, capa del mapa"
+   },
+   "domains": [
+    "economy",
+    "communities",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "tract"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2020,
+    "last": 2020
+   },
+   "sources": [
+    "cdfi_nmtc_lic",
+    "census_cartographic"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per census tract that the CDFI Fund lists as a low-income community for the New Markets Tax Credit (857 of the 981 tracts in its file, American Community Survey 2016-2020): g (tract GEOID), t (tract number), m (municipio), c (1 low-income community with no distress mark, 2 severe distress, 3 deep distress), pv (poverty rate, %), mr (median family income as a percent of the area's benchmark; absent in 18 tracts where the file gives none), ur (unemployment rate, %), mt (1 in a metropolitan area) and hm (1 when the tract qualifies as part of a high migration rural county). The 124 tracts that are not low-income communities are counted in the notes and not in the file. Outlines of the Census Bureau's cartographic file, to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer nmtctracts). Built by program_areas.py; docs/program-areas.md.",
+   "review": []
+  },
+  {
    "id": "spending_state",
    "file": "spending_state.json",
    "title": {

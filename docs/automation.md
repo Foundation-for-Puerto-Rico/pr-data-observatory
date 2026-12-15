@@ -172,6 +172,8 @@ A source is checked daily during the months a release is expected, and otherwise
 | WCRP Risk and Vulnerability Indicators (ArcGIS, PlanningCDBG) | every 30 days | — | by hand (local) | after a person reviews it |
 | HUD public housing developments | every 7 days | — | automatic | after a person reviews it |
 | HUD assisted multifamily properties | every 7 days | — | automatic | after a person reviews it |
+| HUD Qualified Census Tracts | every 30 days | Sep, Oct, Nov | automatic | after a person reviews it |
+| CDFI Fund NMTC low-income communities | every 30 days | — | automatic | after a person reviews it |
 | USDA Rural Development active rural rental projects | every 30 days | — | automatic | after a person reviews it |
 | HUD LIHTC database (tax credit housing projects) | every 7 days | — | automatic | after a person reviews it |
 | USGS structures (fire and EMS stations) | every 30 days | — | automatic | when the checks pass |

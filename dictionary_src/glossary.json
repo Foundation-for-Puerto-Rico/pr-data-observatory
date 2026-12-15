@@ -17181,5 +17181,122 @@
   "see_also": [
    "layers.colleges"
   ]
+ },
+ {
+  "id": "qualified-census-tract",
+  "term": "Qualified Census Tract",
+  "term_es": "Sector censal cualificado",
+  "expansion": "",
+  "plain": "A census tract that HUD names for the federal housing tax credit: at least half of its households have an income below 60% of the area's median, or its poverty rate is at least 25%. A tax credit housing project there earns a larger credit.",
+  "plain_es": "Un sector censal que HUD nombra para el crédito contributivo federal de vivienda: al menos la mitad de sus hogares tiene un ingreso menor del 60% del ingreso mediano del área, o su tasa de pobreza es de al menos 25%. Un proyecto de vivienda con crédito contributivo recibe allí un crédito mayor.",
+  "source": {
+   "name": "HUD, Qualified Census Tracts (eGIS open data, description of the dataset)",
+   "url": "https://hudgis-hud.opendata.arcgis.com/datasets/f55f80843c9a436ba8e578a54cdd8cea_0",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Qualified Census Tract",
+    "Qualified Census Tracts"
+   ],
+   "es": [
+    "sector censal cualificado",
+    "sectores censales cualificados"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.qct_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "low-income-community-new-markets-tax-credit",
+  "term": "Low-income community (New Markets Tax Credit)",
+  "term_es": "Comunidad de bajos ingresos (Crédito Contributivo por Nuevos Mercados)",
+  "expansion": "",
+  "plain": "For the New Markets Tax Credit, a census tract with a poverty rate of 20% or more, or a median family income at or below 80% of its area's (the metropolitan area's or Puerto Rico's, whichever is greater; Puerto Rico's outside a metropolitan area). Investments in these tracts can qualify for the credit.",
+  "plain_es": "Para el Crédito Contributivo por Nuevos Mercados, un sector censal con una tasa de pobreza de 20% o más, o con un ingreso familiar mediano igual o menor al 80% del de su área (el del área metropolitana o el de Puerto Rico, el que sea mayor; el de Puerto Rico fuera de un área metropolitana). Las inversiones en estos sectores pueden cualificar para el crédito.",
+  "source": {
+   "name": "CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (notes of the file), citing 26 U.S.C. 45D(e)",
+   "url": "https://www.cdfifund.gov/documents/geographic-reports",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "low-income community",
+    "low-income communities",
+    "low-income community tracts"
+   ],
+   "es": [
+    "comunidad de bajos ingresos",
+    "comunidades de bajos ingresos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.nmtc_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "severe-distress",
+  "term": "Severe distress",
+  "term_es": "Dificultad severa",
+  "expansion": "",
+  "plain": "A mark the CDFI Fund gives a low-income community tract with a poverty rate above 30%, a median family income at or below 60% of its area's, or an unemployment rate at least 1.5 times the national rate.",
+  "plain_es": "Una marca que el CDFI Fund le da a un sector de comunidad de bajos ingresos con una tasa de pobreza mayor de 30%, un ingreso familiar mediano igual o menor al 60% del de su área, o una tasa de desempleo de al menos 1.5 veces la tasa nacional.",
+  "source": {
+   "name": "CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (notes of the file)",
+   "url": "https://www.cdfifund.gov/documents/geographic-reports",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "severe distress"
+   ],
+   "es": [
+    "dificultad severa"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.nmtc_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "deep-distress",
+  "term": "Deep distress",
+  "term_es": "Dificultad profunda",
+  "expansion": "",
+  "plain": "A mark the CDFI Fund gives a low-income community tract with a poverty rate above 40%, a median family income at or below 40% of its area's, or an unemployment rate at least 2.5 times the national rate.",
+  "plain_es": "Una marca que el CDFI Fund le da a un sector de comunidad de bajos ingresos con una tasa de pobreza mayor de 40%, un ingreso familiar mediano igual o menor al 40% del de su área, o una tasa de desempleo de al menos 2.5 veces la tasa nacional.",
+  "source": {
+   "name": "CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (notes of the file)",
+   "url": "https://www.cdfifund.gov/documents/geographic-reports",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "deep distress"
+   ],
+   "es": [
+    "dificultad profunda"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.nmtc_tracts"
+  ],
+  "hold_es": "compliance"
  }
 ]

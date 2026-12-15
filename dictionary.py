@@ -734,6 +734,12 @@ def build(write=True):
             id_alias[f"economy.{k['key']}"] = f"housing.{k['key']}"
     # Spanish summaries (i18n_src/dictionary_plain.json, by entry id): used only while they translate the current English plain
     plain_es = load_json(PLAIN_ES) if PLAIN_ES.exists() else {}
+    # each entry a subject of comparisons.json names links back to that subject (comparisons.py, data standards rule 12)
+    back = {}
+    for k, e in merged.items():
+        if k.startswith("compare."):
+            for r in e.get("see_also") or []:
+                back.setdefault(r, []).append(k)
     out_entries = []
     for k, e in merged.items():
         x = {a: b for a, b in e.items() if not a.startswith("_")}
@@ -743,6 +749,8 @@ def build(write=True):
         x["sources"] = [resolve(s, sources, aliases) or s for s in x.get("sources", [])]
         x["sources"] = list(OrderedDict.fromkeys(x["sources"]))
         x["authored"] = not e.get("_autofilled")
+        if k in back:
+            x["see_also"] = list(OrderedDict.fromkeys((x.get("see_also") or []) + back[k]))
         if e.get("kind") == "variable" and (u := unit_of(e, U)):
             x.update(u)
             x.update(unit_names(x, U))

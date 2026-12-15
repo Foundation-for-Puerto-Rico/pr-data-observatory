@@ -10,7 +10,7 @@ on:
       unit:
         description: "What to rebuild"
         type: choice
-        options: [medicare, infrastructure, environment, health, gateways, facilities, lihtc, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, broadband, spending, oz, critical_habitat, dams, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy, assisted_housing]
+        options: [medicare, infrastructure, environment, health, gateways, facilities, lihtc, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, broadband, spending, oz, critical_habitat, dams, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy, assisted_housing, program_areas]
       sources:
         description: "The sources with a new release, comma-separated (they decide whether a person must review)"
         type: string
@@ -185,7 +185,7 @@ jobs:
           if [ "$review" = "auto" ]; then
             note="Routine source: this pull request merges itself when the required checks pass."
           else
-            note="**A person reviews this before it merges**: a new vintage, a licence under review or public money (refresh/sources.json, \"review\").${moved:+ Years moved: ${moved}. A new year of data needs a fresh check of its source's terms: read them again and run \`python source_terms.py --renew ID --found verified|stated|unclear\` on this branch, or the Tests workflow fails (docs/governance.md, rule 4.1).}"
+            note="**A person reviews this before it merges**: a new vintage, a licence under review or public money (refresh/sources.json, \"review\").${moved:+ Years moved: ${moved}. A new year of data needs a fresh check of the terms of its source: read them again and run \`python source_terms.py --renew ID --found verified|stated|unclear\` on this branch, or the Tests workflow fails (docs/governance.md, rule 4.1).}"
           fi
           # a newer rebuild of the same data replaces an older one that is still open
           for n in $(gh pr list --state open --json number,headRefName --jq ".[] | select(.headRefName | startswith(\"bot/rebuild-${UNIT}-\")) | .number"); do
