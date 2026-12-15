@@ -73,6 +73,7 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
 .ln-pair { margin-bottom: 8px; }
 .ln-table td, .ln-table th { white-space: nowrap; }
 @media (max-width: 640px) { .ln-table { display: block; overflow-x: auto; max-width: 100%; } }
+.ln-table.ln-wrap th:first-child, .ln-table.ln-wrap thead th { white-space: normal; }   /* a table whose first column is words: it wraps, so the table fits a phone without scrolling sideways */
 
 @media (max-width: 640px) {
   .ln-body { padding: 16px 14px; }
@@ -82,7 +83,7 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
   .ln-table th, .ln-table td { padding-right: 8px; }
 }
 @media print {
-  .topbar, .toc, .skip, .ln-try, .ln-switch, #chatFab, .chat-fab { display: none !important; }
+  body.research .topbar, .toc, .skip, .ln-try, .ln-switch, #chatFab, .chat-fab { display: none !important; }   /* "body.research": css/ws.css keeps the top bar on screens up to 900 px wide, and a printed page is one */
   .page { padding-top: 0; }
   .ln-check > p { display: block; }
   .lesson { break-inside: avoid-page; }
@@ -151,3 +152,43 @@ html[data-theme=dark] .ln-chip[aria-pressed="true"]{color:#0E1216}
   .ln-body p.lk-print { display: block; }
   .lk-opt { border: 1px solid #999 !important; background: none !important; color: inherit !important; font-weight: 400 !important; }
 }
+/* one lesson at a time, and the path through the four parts (decision 137, step 2). The page's own HTML is the lesson list (data-view="home"
+   on <main>), so nothing jumps when learn_page.js runs; the script then says what is open. A link straight to a lesson or to the guide shows it
+   alone at once. With ?view=all the page is whole from the start (a line in the page's head marks <html> with "ln-all"). */
+html:not(.ln-all) .ln-page[data-view="home"] > .lesson:not(:target), html:not(.ln-all) .ln-page[data-view="home"] > #guide:not(:target) { display: none; }
+html:not(.ln-all) .ln-page[data-view="home"]:has(> .lesson:target, > #guide:target) > :is(#lnHero, #lessons, #about) { display: none; }
+.ln-stage { margin: 0 0 24px; }
+.ln-stage h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; font-size: 17px; color: var(--color-primary-dark); scroll-margin-top: calc(var(--topbar-height) + 52px); }
+.ln-letter { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-primary-dark); color: #fff; font-size: 14px; }
+html[data-theme=dark] .ln-letter { color: #0E1216; }
+.ln-count, .ln-done { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; padding: 2px 9px; border-radius: 999px; background: var(--tint-green-bg); color: var(--tint-green-fg); }
+.ln-stage > p { font-size: 14px; line-height: 1.5; color: var(--color-text-muted); max-width: 760px; margin: 0 0 10px; }
+ol.ln-cards { list-style: none; padding: 0; margin: 0; }
+ol.ln-cards > li { display: flex; }
+ol.ln-cards .ln-card { flex: 1; scroll-margin-top: calc(var(--topbar-height) + 60px); }
+.ln-code { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ln-nav, .ln-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.ln-nav[hidden], .ln-end[hidden] { display: none; }
+.ln-end { margin: -16px 0 36px; }
+.ln-nav .btn, .ln-end .btn, .ln-progress .btn, .ln-try .btn { text-decoration: none; min-height: 40px; font-size: 13.5px; }
+.ln-where { font-size: 13px; color: var(--color-text-muted); margin: 0 auto 0 4px; }
+.ln-end p { flex-basis: 100%; margin: 0; }
+.ln-progress p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--color-text-muted); max-width: 900px; margin: 0 0 8px; }
+.ln-progress:focus { outline: none; }
+@media print { .ln-nav, .ln-end, .ln-progress, #lnAll { display: none !important; } }
+/* a lesson printed alone starts under the notice and runs on: it is not kept for a page of its own */
+@media print { .ln-page[data-view="lesson"] > .lesson, .ln-page[data-view="lesson"] > .lesson .card { break-inside: auto; } }
+/* the figures of the lessons of "Read a map" that the visitor does (decision 137, step 3) */
+.lk-sketch{max-width:600px}
+.lk-sketch svg{border-radius:var(--radius-md);border:1px solid var(--color-border)}
+.lk-narrow{max-width:340px}
+.lk-map .mm g>circle{vector-effect:non-scaling-stroke;stroke-width:2px}
+.lk-legend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start;margin:4px 0 10px}
+.lk-legend>.lk-now{flex:1 1 240px;margin-top:6px}
+.lk-grid{display:inline-grid;gap:3px;align-items:center;font-size:12px;color:var(--color-text-muted)}
+.lk-side{padding-right:6px;text-align:right}
+.lk-foot{text-align:center}
+.lk-box{font:inherit;font-size:14px;font-weight:700;min-height:44px;border:2px solid transparent;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums}
+.lk-box[aria-pressed="true"]{border-color:var(--color-text);box-shadow:inset 0 0 0 2px var(--color-surface)}
+.lk-box:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(51,140,179,.45)}
+@media print { .lk-box { border: 1px solid #999 !important; } }

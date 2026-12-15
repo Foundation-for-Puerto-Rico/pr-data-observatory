@@ -47,6 +47,7 @@ const ecNormOptions = (v) => Core.normalize.options(v);
 const ecOut = (L) => E.out(L);
 const ecCalc = (L, y) => E.calc(L, y);
 const ecFmt = (L, x, compact) => E.fmt(L, x, compact);
+const ecBlank = (L) => Core.text.blank(EC.V[L.key]);   // a blank value: the series' reason, or "No data" (core/text.js)
 
 // ── Classes and colors: Core.classify and Core.palettes ─────────────────────
 const ecPool = (L, current) => E.pool(L, current);
@@ -164,7 +165,7 @@ function ecLevelDraw(L) {   // a shaded layer by barrio: js/econ_level.js and it
 // Settings > Area of any shaded layer: the municipios (the default), its barrios, or a larger area for the whole map: the tourism regions, the senatorial or the
 // representative districts. The one or two shaded datasets are then drawn on those areas, one value each (core/mapby.js, js/econ_mapby.js, loaded on first use
 // with profile_region.js, whose rules make the values). The link keeps it as mb=tourism, senate or house.
-const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=8', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=1'];
+const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=9', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
 function ecArea(L, val) {   // Settings > Area: the municipios, the barrios of this layer, or a larger area for the whole map
   EC.biv = null;   // a chosen color names other places once the areas change
   if (MAPBY_RE.test(val)) { EC.mapBy = val; EC.layers.forEach(l => { l.level = ''; }); }
@@ -378,7 +379,7 @@ function ecRelation() {
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
-  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=6'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=7'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
 }
 function ecSideOpen() {
   if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }
@@ -502,7 +503,7 @@ function ecBenchTable() {
   $('#ebBody').innerHTML = `<div class="eb-tools"><label>${esc(T('Find'))} <input type="search" id="ebFind" value="${esc(st.find)}" placeholder="${esc(T('Municipality'))}"></label><span class="ec-count">${esc(Tn(rows.length - 1, '{n} municipality', '{n} municipalities'))} · ${esc(Tn(vis.length, '{n} layer', '{n} layers'))}</span><button type="button" class="btn small" id="ebCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>${sc ? `<div class="note eb-scope">${esc(sc.text)} ${esc(T('Puerto Rico\'s row is its own published figure, not a figure for these municipios.'))} <button type="button" class="linklike" id="ebScopeOff">${esc(T('Show all municipios'))}</button></div>` : ''}${rel.some(x => x.n.flagged) ? `<div class="note rel-note">${esc(Core.reliability.flagKey())}</div>` : ''}<div class="eb-scroll" tabindex="0" role="region" aria-label="${esc(T('Table of the visible layers by municipality, scrollable'))}"><table class="ec-tbl wide"><thead><tr><th scope="col"><button type="button" class="sortb" data-c="-1">${esc(T('Municipality'))}${st.col < 0 ? ' ▲' : ''}</button></th>${vis.map((L, c) => `<th scope="col" class="num"><button type="button" class="sortb" data-c="${c}">${esc(T(EC.V[L.key].label))}${st.col === c ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</button><small>${esc(ecChip(L))}${L.norm !== 'value' ? ' · ' + esc(ecLc(T((ecNormOptions(EC.V[L.key]).find(o => o[0] === L.norm) || [0, L.norm])[1]))) : ''}</small></th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${r.i === EC.PR ? 'total' : ''} ${r.i === EC.selected ? 'me' : ''}"><th scope="row">${esc(r.n)}</th>${vis.map((L, c) => `<td class="num${rel[c].flagged[r.i] ? ' unrel' : ''}">${esc(r.vals[c] == null && E.missing(L, r.i) || ecFmt(L, r.vals[c]))}${rel[c].flagged[r.i] ? `<span class="sr-only"> (${esc(Core.reliability.lessReliable())})</span>` : ''}${c === st.col && r.i !== EC.PR ? rk(r.i) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#ebFind').oninput = e => { st.find = e.target.value; ecBenchTable(); $('#ebFind').focus(); };
   $('#ebBody').querySelector('thead').onclick = e => { const b = e.target.closest('.sortb'); if (!b) return; const c = +b.dataset.c; st.dir = st.col === c ? -st.dir : (c < 0 ? 1 : -1); st.col = c; ecBenchTable(); };
-  $('#ebCsv').onclick = () => saveFile({ name: 'pr_economy_layers.csv', rows: [['GEOID', T('Municipality'), ...vis.map(L => `${T(EC.V[L.key].label)} (${ecChip(L)}; ${L.norm})`)], ...EC.NM.map((n, i) => [EC.ids[i], n, ...vis.map(L => EC.eval[L.id].a[i])]).filter((r, i) => !sc || i === EC.PR || sc.names.has(EC.NM[i]))], from: E.from(vis.map(L => L.key)), note: [E.periodNote(vis.map(L => L.key)), sc ? sc.text : ''].filter(Boolean).join(' ') });
+  $('#ebCsv').onclick = () => saveFile({ name: 'pr_economy_layers.csv', rows: [['GEOID', T('Municipality'), ...vis.map(L => `${T(EC.V[L.key].label)} (${ecChip(L)}; ${L.norm})`)], ...EC.NM.map((n, i) => [EC.ids[i], n, ...vis.map(L => EC.eval[L.id].a[i])]).filter((r, i) => !sc || i === EC.PR || sc.names.has(EC.NM[i]))], from: E.from(vis.map(L => L.key)), blank: E.blanks(vis.map(L => L.key)), note: [E.periodNote(vis.map(L => L.key)), sc ? sc.text : ''].filter(Boolean).join(' ') });
   const so = $('#ebScopeOff'); if (so) so.onclick = () => Workspace.scopeOff();
   $('#ebBody').onclick = ecBenchClicks;
 }
@@ -524,7 +525,7 @@ function ecNeedChart(tab) {
 const WB_VIEWS = new Set(['scatter', 'trend', 'matrix', 'multiples', 'swipe', 'composite']);
 function ecWorkbenchLib() {
   if (EC.wbOk) return Promise.resolve();
-  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=2', CX_JS, 'js/workbench.js?v=4'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
+  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=2', CX_JS, 'js/workbench.js?v=5'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
 }
 function ecBenchLater(tab) {   // "Loading…" until the view's script is in, then the view; a message when it could not be loaded
   const body = $('#ebBody');
@@ -615,7 +616,7 @@ async function ecLevelCsv(key, level) {
   await ecLoadLevel(level);
   const t = Core.adapters.levelTable(E, key, level, { name: (n) => n && (I18N.lang === 'es' ? n.es : n.en), municipality: (id) => { const i = EC.ids.indexOf(id.slice(0, 5)); return i < 0 ? '' : EC.NM[i]; } });
   if (!t) { const err = new Error('no values below the municipality'); err.noLevel = true; throw err; }
-  saveFile({ name: `pr_${level}_${key}.csv`, rows: [t.header, ...t.rows], from: E.from(key), note: E.periodNote(key) });
+  saveFile({ name: `pr_${level}_${key}.csv`, rows: [t.header, ...t.rows], from: E.from(key), blank: E.blanks(key), note: E.periodNote(key) });
 }
 /** What the status line of the area buttons says: nothing while another file is still loading; when the last one ends, how every request ended (named by its level when there are several). */
 function ecAreaStatus(outcomes, busy) {
@@ -654,7 +655,7 @@ function ecInfo(key) {
     const said = ecAreaStatus(outcomes, !!$('#ecDlgBody').querySelector('[data-eclevel][aria-busy]'));   // while another file is still loading its message stays; the last one to end says how every request ended, for a screen reader too
     if (st && said != null) { st.textContent = said; outcomes.length = 0; }
   }; });
-  $('#ecDlCsv').onclick = () => { const hasM = !!v.moe; saveFile({ name: `pr_economy_${key}.csv`, rows: [['GEOID', T('Municipality'), ...v.ys.flatMap(y => hasM ? [String(y), T('{year} margin of error', { year: y })] : [String(y)])], ...EC.NM.map((n, i) => [EC.ids[i], n, ...v.ys.flatMap(y => hasM ? [(v.years[y] || [])[i], ((v.moe || {})[y] || [])[i]] : [(v.years[y] || [])[i]])])], from: E.from(key), note: E.periodNote(key) }); };
+  $('#ecDlCsv').onclick = () => { const hasM = !!v.moe; saveFile({ name: `pr_economy_${key}.csv`, rows: [['GEOID', T('Municipality'), ...v.ys.flatMap(y => hasM ? [String(y), T('{year} margin of error', { year: y })] : [String(y)])], ...EC.NM.map((n, i) => [EC.ids[i], n, ...v.ys.flatMap(y => hasM ? [(v.years[y] || [])[i], ((v.moe || {})[y] || [])[i]] : [(v.years[y] || [])[i]])])], from: E.from(key), blank: E.blanks(key), note: E.periodNote(key) }); };
   if (!dlg.open) dlg.showModal();
 }
 

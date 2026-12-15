@@ -98,5 +98,162 @@
         }
       ]
     }
+  },
+  {
+    "id": "layers.home_tracts",
+    "name": "Home value, rent and age of homes, by census tract (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "housing",
+    "domains": [
+      "housing"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer of the census tracts shaded by the median value of owner-occupied homes, by the median gross rent or by the median year in which the homes were built, from the American Community Survey.",
+    "definition": "Three properties of tract_layers.geojson for the 2020-2024 survey: hv (median value of owner-occupied housing units, US dollars, ACS table B25077), gr (median gross rent of renter-occupied units that pay cash rent, US dollars per month, B25064) and yb (median year the structure was built, all housing units, B25035). Each has its margin of error at 90% confidence (_m) and 1 in _u when the margin is above 30% of the estimate.",
+    "geography": "Census tracts of the 2020 Census (939 with an outline; tracts that are all water have none)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2024,
+      "frequency": "Rebuilt with python tract_layers.py when acs_tract.json gains a newer five-year window (yearly)."
+    },
+    "method": "tract_layers.py copies the newest window of each measure from acs_tract.json (acs_small.py, docs/small-area.md) onto the tract outlines of geo/tracts.geojson and flags a value as less reliable by the observatory's rule (a margin of error above 30% of the estimate). A measure is in the file only while under half of the tracts with a value are flagged. Nothing is downloaded and no value is recalculated.",
+    "sources": [
+      "acs5",
+      "census_cartographic"
+    ],
+    "source_detail": "US Census Bureau, American Community Survey 5-year estimates 2020-2024 by census tract (the observatory's acs_tract.json); outlines of the Census cartographic boundary file.",
+    "how_to_read": "Pick the measure under the layer. Home value is the owner's own estimate of what the home would sell for, not a sale price or an appraisal. Rent is less reliable in 330 of the 857 tracts with a value, and 82 tracts have no published rent: read it as a broad pattern. For year built, darker tracts have older homes; half of a tract's homes are older than the year shown and half are newer.",
+    "caveats": [
+      "Survey estimates, not counts: every value has a margin of error, given in the pop-up.",
+      "A tract with no published value is gray.",
+      "The outlines are for drawing only, not for measuring area.",
+      "Dollar amounts are in the dollars of 2024, the last year of the window.",
+      "Vacant homes and rent as a share of income are published by tract in the Analysis tab but are not measures of this layer: in 2020-2024 each is less reliable in more than half of the tracts."
+    ],
+    "see_also": [
+      "housing.median_home_value",
+      "housing.median_gross_rent",
+      "housing.median_year_built",
+      "layers.household_tracts"
+    ],
+    "where": {
+      "files": [
+        "tract_layers.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=tracthome"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.income_tracts",
+    "name": "Income, poverty and work, by census tract (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "economy",
+    "domains": [
+      "economy",
+      "population"
+    ],
+    "group": "Economy layers",
+    "plain": "A map layer of the census tracts shaded by median household income, by the share of people below the poverty level or by the share of residents aged 16 and over who work, from the American Community Survey.",
+    "definition": "Three properties of tract_layers.geojson for the 2020-2024 survey: mi (median household income in the past 12 months, US dollars, ACS table B19013), pv (people below the poverty level, % of the people for whom poverty status is determined, B17001) and em (employed civilians, % of all residents aged 16 and over, B23025: the employment-to-population ratio). Each has its margin of error at 90% confidence (_m) and 1 in _u when the margin is above 30% of the estimate.",
+    "geography": "Census tracts of the 2020 Census (939 with an outline; tracts that are all water have none)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2024,
+      "frequency": "Rebuilt with python tract_layers.py when acs_tract.json gains a newer five-year window (yearly)."
+    },
+    "method": "tract_layers.py copies the newest window of each measure from acs_tract.json (acs_small.py, docs/small-area.md) onto the tract outlines of geo/tracts.geojson and flags a value as less reliable by the observatory's rule (a margin of error above 30% of the estimate). A measure is in the file only while under half of the tracts with a value are flagged. Nothing is downloaded and no value is recalculated.",
+    "sources": [
+      "acs5",
+      "census_cartographic"
+    ],
+    "source_detail": "US Census Bureau, American Community Survey 5-year estimates 2020-2024 by census tract (the observatory's acs_tract.json); outlines of the Census cartographic boundary file.",
+    "how_to_read": "Pick the measure under the layer. Income is less reliable in 331 of the 911 tracts with a value and poverty in 319 of 920: read both as broad patterns and check the margin in the pop-up before comparing two tracts. Residents who work counts everyone aged 16 and over, including retired people and students, so a tract with many older residents shows a low share.",
+    "caveats": [
+      "Survey estimates, not counts: every value has a margin of error, given in the pop-up.",
+      "A tract with no published value is gray.",
+      "The outlines are for drawing only, not for measuring area.",
+      "Dollar amounts are in the dollars of 2024, the last year of the window.",
+      "Residents who work is not the unemployment rate. Unemployment and households with no vehicle are published by tract in the Analysis tab but are not measures of this layer: in 2020-2024 each is less reliable in more than nine in ten tracts."
+    ],
+    "see_also": [
+      "housing.median_hh_income",
+      "housing.poverty_pct",
+      "housing.employment_rate_pct",
+      "layers.home_tracts"
+    ],
+    "where": {
+      "files": [
+        "tract_layers.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Economy",
+          "href": "index.html#l=tractincome"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.schooling_tracts",
+    "name": "Adults with a bachelor's degree, by census tract (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84)",
+    "added": "2026-12-14",
+    "domain": "education",
+    "domains": [
+      "education"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer of the census tracts shaded by the share of adults aged 25 and over whose highest degree is a bachelor's degree or a higher one, from the American Community Survey.",
+    "definition": "The property ba of tract_layers.geojson for the 2020-2024 survey: adults 25 and over with a bachelor's, master's, professional school or doctorate degree, % of all adults 25 and over (ACS table B15002), with its margin of error at 90% confidence (ba_m) and 1 in ba_u when the margin is above 30% of the estimate.",
+    "geography": "Census tracts of the 2020 Census (939 with an outline; tracts that are all water have none)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2024,
+      "frequency": "Rebuilt with python tract_layers.py when acs_tract.json gains a newer five-year window (yearly)."
+    },
+    "method": "tract_layers.py copies the newest window of each measure from acs_tract.json (acs_small.py, docs/small-area.md) onto the tract outlines of geo/tracts.geojson and flags a value as less reliable by the observatory's rule (a margin of error above 30% of the estimate). A measure is in the file only while under half of the tracts with a value are flagged. Nothing is downloaded and no value is recalculated.",
+    "sources": [
+      "acs5",
+      "census_cartographic"
+    ],
+    "source_detail": "US Census Bureau, American Community Survey 5-year estimates 2020-2024 by census tract (the observatory's acs_tract.json); outlines of the Census cartographic boundary file.",
+    "how_to_read": "Darker tracts have a larger share of adults with a university degree. The value is less reliable in 350 of the 921 tracts with a value: check the margin in the pop-up before comparing two tracts.",
+    "caveats": [
+      "Survey estimates, not counts: every value has a margin of error, given in the pop-up.",
+      "A tract with no published value is gray.",
+      "The outlines are for drawing only, not for measuring area.",
+      "Adults with no high school diploma are published by tract in the Analysis tab but are not a measure of this layer: in 2020-2024 the value is less reliable in more than half of the tracts."
+    ],
+    "see_also": [
+      "housing.bachelors_pct",
+      "layers.income_tracts"
+    ],
+    "where": {
+      "files": [
+        "tract_layers.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=tractschool"
+        }
+      ]
+    }
   }
 ]

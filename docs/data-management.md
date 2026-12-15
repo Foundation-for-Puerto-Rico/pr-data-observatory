@@ -28,7 +28,8 @@ them as terms (section 8).
   record is a group of fields (`by_category.ATTRACTIONS`). A cell that holds a list (24 hourly counts, the stop times of a trip) is one field. A field is
   counted when at least one record has a value in it; in a file with several tables, the fields of each table are counted (`(table, field)` pairs).
 - **Value (data point)**: a non-null scalar in a field of a record. A list cell counts its non-null elements. **Missing**: `null`, an absent key, the empty
-  string, NaN. A coded value (99,999 meters: beyond the search limit) is a value.
+  string, NaN. A blank that is a limit (a distance beyond the search limit, status "capped" in the data contract's `value_status`) counts as missing
+  here too; until 2026-12-14 those distances were written as 99,999 and 9,999 and counted as values.
 - **Not values**: metadata (titles, labels, units, definitions, notes, sources, about, build stamps, method and check blocks, the `type` members of GeoJSON);
   geometry coordinates (counted as vertices); the keys a file stores once as a lookup (`geo.ids`, `geo.names`, the `years` list), which identify a record but
   are not observations of it; and lookup tables (the land-use legend, the CPI deflator of `economy_series.json`, the gazetteer). A key stored *inside* each
@@ -488,6 +489,7 @@ section "Data standards" (`#standards`), after the data checks.
 | Piece | What it does |
 |---|---|
 | `tests/data_standards.js` | Measures the twelve standards on every published JSON and GeoJSON file (235 on 2026-12-11) and on every series the map's engine loads (658). `node tests/data_standards.js` writes `site/data/data_standards.json`; `--check` fails when a file breaks a required standard with no stated reason, when a stated reason matches nothing, or when the file is not current; `--list` prints what was found. |
+| `dictionary_src/value_status.json` | The one list of value statuses (step 6): each status with its SDMX code, its name and meaning in both languages, `blank_reasons` (each series' `noValue` tied to a status; a reason with none fails `--check`) and `series_marks`. The row of standard 8 shows how many series have blanks, how many say why, and the list with the number of series that take each status (`#value-status`). |
 | `dictionary_src/standards_exceptions.json` | The files that differ from a required standard, in groups: the standard, the reason in English and Spanish, and the items (`"file: part"`, or `"*: part"` for a part that every file may have). A group with `"ok": true` and a `note` holds items a person reviewed that do not break the standard (a field of transit operators named after towns); the page does not show those. |
 | `site/data/data_standards.json` | What the page shows: each standard with its name and what it asks in both languages, how many files, series or records meet it, and the files that differ under each reason. It holds no values, so a refresh that breaks no standard leaves it as it is; `changed` is the date the results last changed. Contract record `data_standards` (`system.docs`). |
 | `site/js/datastandards.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `standards` (`i18n_src/es/datastandards.json`); route `datamgmt` lists both under `deferred` and the file under `later`. |
@@ -507,10 +509,10 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 6 | Dollar figures say which dollars | required since 2026-12-13 | The field `dollars` of the dictionary entry of a dollar series: `nominal` (dollars of each year, as reported), `acs_window_end` (dollars of the last year of a survey window), `assessed_1957` (the CRIM's 1957 values) or `unstated` (the source does not say). | 75 of 75 series |
 | 7 | Each figure has a value type | required | `count`, `rate`, `total$`, `level$`, `ratio` or `level`. | 658 of 658 series |
 | 8 | Missing values are blank, not a code | required | No Census survey code (-222222222 to -999999999) anywhere, and no number made of nines (9999, 99999, 999999, 9999999, -999, -9999) that repeats ten times or more outside a geometry. | 190 of 192 files |
-| 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
+| 9 | Lists of classes name their revision | required | The lists of classes in `dictionary_src/classifications.json` (step 7, 2026-12-14): each names its source and the revision the source states, or the stated reason it has none. | 27 of 99 |
 | 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
 | 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
-| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 90 of 173 on 2026-12-14) |
+| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13; 91 of 174 on 2026-12-14; 91 of 175 with the dams; 93 of 177 with HUD's assisted properties and USDA's rural rental projects) |
 
 Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
 settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
@@ -523,7 +525,7 @@ When a file is fixed, its item becomes stale and the check asks to remove it.
 **First run (2026-12-11).** No file was changed. The check found, and the page lists with reasons: 15 files that identify municipios by name with no code
 (18 fields); four files whose date of the data is a five-year range or a number; two distance fields that hold a code or a cap (99,999 in `place_access.json`,
 9,999 in `population_blocks.json`); and 56 files with field names that are not in lower case with underscores (51 series files with settings the map reads by
-name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them. Numbers that look
+name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them; step 6b (2026-12-14) turned the two distance codes into blanks with a status. Numbers that look
 like codes and are not were reviewed and left: -99 is a longitude in the hurricane tracks, and the few single values of 9,999 or 999,999 are real figures, which
 is why a number made of nines counts only when it repeats ten times.
 

@@ -276,7 +276,7 @@ function wire() {
   });
   $('#cmpCsv').onclick = () => {
     const pos = CMP.s.m.map((_, k) => k), rows = rowsNow(pos).filter(r => !r.pending), ids = CMP.s.m;
-    saveFile({ name: 'compare_' + ids.join('_') + '.csv', rows: CP.table(rows, ids, ids.map(nameOf)), from: rows.flatMap(r => r.key === CP.AREA ? ['census_tiger'] : CMP.E.from(r.key)), note: CMP.E.periodNote(rows.filter(r => r.key !== CP.AREA).map(r => r.key)) });
+    saveFile({ name: 'compare_' + ids.join('_') + '.csv', rows: CP.table(rows, ids, ids.map(nameOf)), from: rows.flatMap(r => r.key === CP.AREA ? ['census_tiger'] : CMP.E.from(r.key)), blank: CMP.E.blanks(rows.filter(r => r.key !== CP.AREA).map(r => r.key)), note: CMP.E.periodNote(rows.filter(r => r.key !== CP.AREA).map(r => r.key)) });
   };
   $('#cmpBrief').onclick = briefOpen;   // js/compare_brief.js puts its own opening here once it is loaded
   $('#cmpLink').onclick = () => { const done = () => say(T('Link copied. It opens this comparison as it is now.')); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(done, () => say(T('Copy the address from the address bar: this browser did not allow the copy.'))); };

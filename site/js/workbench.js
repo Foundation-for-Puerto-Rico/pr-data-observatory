@@ -83,7 +83,7 @@ function ecClassFill(L, y, a) {   // the colors of one shaded map of layer L in 
   return { fills: a.slice(0, EC.PR).map(x => { const c = Core.classify.classOf(b, x); return c < 0 ? Core.palettes.NOVAL : cols[c]; }), rows: cols.map((c, i) => ({ color: c, label: b.div ? Core.stack.divLabels(E, L, b)[i] : Core.classify.single(b, i) ? E.fmt(L, b.edges[i], true) : T('{from} to {to}', { from: E.fmt(L, b.edges[i], true), to: E.fmt(L, b.edges[i + 1], true) }) })).filter((_, i) => !Core.classify.hidden(b, i)) };
 }
 const ecMiniLegend = (rows) => `<div class="mm-legend">${rows.map(r => `<span><i style="background:${r.color}"></i>${esc(r.label)}</span>`).join('')}<span><i style="background:${Core.palettes.NOVAL}"></i>${esc(T('No data'))}</span></div>`;
-const ecTitles = (L, a) => EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${a[i] == null ? T('No data') : ecFmt(L, a[i])}`);
+const ecTitles = (L, a) => EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${a[i] == null ? ecBlank(L) : ecFmt(L, a[i])}`);
 function ecBenchMultiples() {
   const vis = ecVisible(); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a layer to see small multiples.'))}</div>`; return; }
   const st = EC.sm = EC.sm || { by: 'year', id: vis[0].id }; if (!vis.find(l => l.id === st.id)) st.id = vis[0].id;
@@ -107,7 +107,7 @@ function ecBenchSwipe() {
   const st = EC.sw = EC.sw || { a: vis[0].id, b: vis[1].id, pos: 50 };
   if (!vis.find(l => l.id === st.a)) st.a = vis[0].id; if (!vis.find(l => l.id === st.b) || st.b === st.a) st.b = vis.find(l => l.id !== st.a).id;
   const A = vis.find(l => l.id === st.a), B = vis.find(l => l.id === st.b), ea = EC.eval[A.id], eb = EC.eval[B.id], fa = ecClassFill(A, ea.y, ea.a), fb = ecClassFill(B, eb.y, eb.a), P = ecPaths();
-  const titles = EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${ecLabel(A)} ${ea.a[i] == null ? T('No data') : ecFmt(A, ea.a[i])} · ${ecLabel(B)} ${eb.a[i] == null ? T('No data') : ecFmt(B, eb.a[i])}`);
+  const titles = EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${ecLabel(A)} ${ea.a[i] == null ? ecBlank(A) : ecFmt(A, ea.a[i])} · ${ecLabel(B)} ${eb.a[i] == null ? ecBlank(B) : ecFmt(B, eb.a[i])}`);
   const g = (f) => P.d.map((d, i) => d ? `<path d="${d}" fill="${f.fills[i]}"><title>${esc(titles[i])}</title></path>` : '').join(''), x = P.w * st.pos / 100;
   const opt = (sel) => vis.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(ecLabel(l))}</option>`).join('');
   $('#ebBody').innerHTML = `<div class="eb-tools"><label>${esc(T('Left'))} <select id="swA">${opt(st.a)}</select></label><label>${esc(T('Right'))} <select id="swB">${opt(st.b)}</select></label><span class="note">${esc(T('Drag the slider to move the divider: the left side shows one layer, the right side the other. Each keeps its own classes.'))}</span></div>

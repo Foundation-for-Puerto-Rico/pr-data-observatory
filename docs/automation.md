@@ -171,6 +171,8 @@ A source is checked daily during the months a release is expected, and otherwise
 | BTS ferry census (NCFO) | every 30 days | — | automatic after a code edit | after a person reviews it |
 | WCRP Risk and Vulnerability Indicators (ArcGIS, PlanningCDBG) | every 30 days | — | by hand (local) | after a person reviews it |
 | HUD public housing developments | every 7 days | — | automatic | after a person reviews it |
+| HUD assisted multifamily properties | every 7 days | — | automatic | after a person reviews it |
+| USDA Rural Development active rural rental projects | every 30 days | — | automatic | after a person reviews it |
 | HUD LIHTC database (tax credit housing projects) | every 7 days | — | automatic | after a person reviews it |
 | USGS structures (fire and EMS stations) | every 30 days | — | automatic | when the checks pass |
 | USAC E-Rate entities (libraries) | every 7 days | — | automatic | when the checks pass |
@@ -222,6 +224,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | Puerto Rico Tourism Company room inventory (through FPR's VEP model) | with the VEP model | — | automatic | after a person reviews it |
 | BTS T-100 Segment (All Carriers) | every 30 days | — | by hand (local) | after a person reviews it |
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
+| Impact Observatory 10 m land cover (yearly maps) | every 30 days | Jan, Feb | by hand (local) after a code edit | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
 | USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |
@@ -234,6 +237,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | Energy Bureau orders on the bill's factors (NEPR-MI-2020-0001) | every 30 days | Mar, Jun, Sep, Dec | by hand (local) | after a person reviews it |
 | EIA Electric Power Annual (Puerto Rico tables 12.1 to 12.4) | every 30 days | Oct, Nov | by hand (local) | after a person reviews it |
 | EIA Brent spot price, monthly | every 30 days | — | by hand (local) | after a person reviews it |
+| USACE National Inventory of Dams | every 30 days | — | automatic | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.
