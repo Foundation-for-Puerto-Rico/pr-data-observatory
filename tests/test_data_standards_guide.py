@@ -169,6 +169,12 @@ class SameSubject(unittest.TestCase):
             self.assertNotRegex(text, r"[\w.+-]+@[\w-]+\.[a-z]{2,}", sid)
             self.assertNotRegex(text, r"https?://", f"{sid}: the address of a source is in its record, not in its lineage")
 
+    def test_every_source_of_figures_says_whose_figures_they_are(self):
+        """Step 8: a source of figures states its authority, or a lineage that says it joins the figures of others. Map software states none."""
+        silent = sorted(k for k, v in self.sources.items() if v.get("kind") != "software" and not (v.get("authority") or ((v.get("lineage") or {}).get("en") or "").strip()))
+        self.assertEqual(silent, [])
+        self.assertGreaterEqual(sum(1 for v in self.sources.values() if v.get("kind") != "software"), 160)
+
     def test_the_three_cases_of_authority(self):
         s = section("11. When two sources report the same thing")
         self.assertEqual(contract.AUTHORITY, ["authoritative", "secondary"])
@@ -182,7 +188,7 @@ class SameSubject(unittest.TestCase):
             if re.search(r"\b(A copy|republishes|typed from)\b", first):
                 self.assertEqual(v.get("authority"), "secondary", sid)
         none = sorted(k for k, v in self.sources.items() if v.get("lineage") and not v.get("authority"))
-        self.assertEqual(none, ["fomb_crim_plan", "osm", "overture", "overture_buildings", "wb_wdi"], "the guide names the sources that state no authority")
+        self.assertEqual(none, ["fomb_crim_plan", "imf_weo", "live_transit_checks", "osm", "overture", "overture_buildings", "wb_wdi", "wb_wgi", "wipo_gii2020", "wipo_gii2026"], "the guide names the sources that state no authority")
         unstated = s[s.index("No authority is stated"):s.index("The lineage says which is which.")]
         for word in ("OpenStreetMap", "Overture", "World Bank", "CRIM fiscal plan"):
             self.assertIn(word, unstated)
