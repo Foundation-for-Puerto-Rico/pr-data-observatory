@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170337787,
+ "total_bytes": 170339138,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 257,
-  "bytes": 170337787,
+  "bytes": 170339138,
   "records": 11546297,
   "fields": 3161,
   "values": 16144222,
@@ -549,7 +549,7 @@
   {
    "date": "2026-12-15",
    "files": 257,
-   "bytes": 170337787,
+   "bytes": 170339138,
    "records": 11546297,
    "fields": 3161,
    "values": 16144222,
@@ -1589,8 +1589,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 36558,
-   "gzip_bytes": 10922,
+   "bytes": 36557,
+   "gzip_bytes": 10924,
    "loaded_by": [
     {
      "route": "map",
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 470,
+   "versions": 471,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10878,8 +10878,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 234882,
-   "gzip_bytes": 68597,
+   "bytes": 236234,
+   "gzip_bytes": 69186,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -10896,8 +10896,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-14",
-   "versions": 88,
+   "last_updated": "2026-12-15",
+   "versions": 89,
    "documented_by": 3,
    "review": {
     "status": "none",
