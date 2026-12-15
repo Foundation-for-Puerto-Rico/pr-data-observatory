@@ -746,7 +746,6 @@
         "common.js",
         "learn_items.js",
         "learn_page.js",
-        "learn_figs.js",
         "chatboot.js"
       ],
       "pick": [
@@ -871,6 +870,46 @@
           ],
           "scripts": [
             "learn_do_concentrate.js"
+          ]
+        },
+        "areasize": {
+          "scopes": [
+            "learn_do_areasize"
+          ],
+          "scripts": [
+            "learn_do_areasize.js"
+          ]
+        },
+        "cause": {
+          "scopes": [
+            "learn_do_cause"
+          ],
+          "scripts": [
+            "learn_do_cause.js"
+          ]
+        },
+        "leftout": {
+          "scopes": [
+            "learn_do_leftout"
+          ],
+          "scripts": [
+            "learn_do_leftout.js"
+          ]
+        },
+        "owndata": {
+          "scopes": [
+            "learn_do_owndata"
+          ],
+          "scripts": [
+            "learn_do_owndata.js"
+          ]
+        },
+        "qgis": {
+          "scopes": [
+            "learn_do_qgis"
+          ],
+          "scripts": [
+            "learn_do_qgis.js"
           ]
         }
       }
