@@ -459,7 +459,7 @@ def build(data_dir=DATA, as_of=None, refresh=False, cache=None, out=None, slr=No
 
 def _same(a, b):
     """Equal apart from the dates, so a night that changes nothing writes nothing."""
-    skip = ("as_of", "built")
+    skip = ("as_of", "built", "source_ids")
     return {k: v for k, v in a.items() if k not in skip} == {k: v for k, v in b.items() if k not in skip}
 
 

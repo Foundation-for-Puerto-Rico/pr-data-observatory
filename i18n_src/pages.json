@@ -152,6 +152,14 @@
             "facilities.js"
           ]
         },
+        "points": {
+          "scopes": [
+            "points"
+          ],
+          "scripts": [
+            "points.js"
+          ]
+        },
         "catalog": {
           "scopes": [
             "catalog"
@@ -755,7 +763,6 @@
         "common.js",
         "learn_items.js",
         "learn_page.js",
-        "learn_figs.js",
         "chatboot.js"
       ],
       "pick": [
@@ -832,6 +839,150 @@
           ],
           "scripts": [
             "learn_do_stack.js"
+          ]
+        },
+        "pair": {
+          "scopes": [
+            "learn_do_pair"
+          ],
+          "scripts": [
+            "learn_do_pair.js"
+          ]
+        },
+        "relief": {
+          "scopes": [
+            "learn_do_relief"
+          ],
+          "scripts": [
+            "learn_do_relief.js"
+          ]
+        },
+        "count": {
+          "scopes": [
+            "learn_do_count"
+          ],
+          "scripts": [
+            "learn_do_count.js"
+          ]
+        },
+        "overlay": {
+          "scopes": [
+            "learn_do_overlay"
+          ],
+          "scripts": [
+            "learn_do_overlay.js"
+          ]
+        },
+        "near": {
+          "scopes": [
+            "learn_do_near"
+          ],
+          "scripts": [
+            "learn_do_near.js"
+          ]
+        },
+        "network": {
+          "scopes": [
+            "learn_do_network"
+          ],
+          "scripts": [
+            "learn_do_network.js"
+          ]
+        },
+        "between": {
+          "scopes": [
+            "learn_do_between"
+          ],
+          "scripts": [
+            "learn_do_between.js"
+          ]
+        },
+        "concentrate": {
+          "scopes": [
+            "learn_do_concentrate"
+          ],
+          "scripts": [
+            "learn_do_concentrate.js"
+          ]
+        },
+        "conditions": {
+          "scopes": [
+            "learn_do_conditions"
+          ],
+          "scripts": [
+            "learn_do_conditions.js"
+          ]
+        },
+        "regions": {
+          "scopes": [
+            "learn_do_regions"
+          ],
+          "scripts": [
+            "learn_do_regions.js"
+          ]
+        },
+        "years": {
+          "scopes": [
+            "learn_do_years"
+          ],
+          "scripts": [
+            "learn_do_years.js"
+          ]
+        },
+        "areasize": {
+          "scopes": [
+            "learn_do_areasize"
+          ],
+          "scripts": [
+            "learn_do_areasize.js"
+          ]
+        },
+        "cause": {
+          "scopes": [
+            "learn_do_cause"
+          ],
+          "scripts": [
+            "learn_do_cause.js"
+          ]
+        },
+        "leftout": {
+          "scopes": [
+            "learn_do_leftout"
+          ],
+          "scripts": [
+            "learn_do_leftout.js"
+          ]
+        },
+        "source": {
+          "scopes": [
+            "learn_do_source"
+          ],
+          "scripts": [
+            "learn_do_source.js"
+          ]
+        },
+        "owndata": {
+          "scopes": [
+            "learn_do_owndata"
+          ],
+          "scripts": [
+            "learn_do_owndata.js"
+          ]
+        },
+        "qgis": {
+          "scopes": [
+            "learn_do_qgis"
+          ],
+          "scripts": [
+            "learn_do_qgis.js"
+          ]
+        },
+        "workflow": {
+          "scopes": [
+            "learn_do_workflow"
+          ],
+          "scripts": [
+            "learn_do_workflow.js"
           ]
         }
       }
@@ -1458,6 +1609,7 @@
         "common",
         "workspace_pages",
         "wsflowmap",
+        "workflows",
         "chat"
       ],
       "scripts": [
@@ -1466,7 +1618,8 @@
         "chatboot.js"
       ],
       "pick": [
-        "chat"
+        "chat",
+        "workspace_pages"
       ],
       "modules": {
         "glossary": {

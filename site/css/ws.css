@@ -280,6 +280,12 @@ body.ws-noright .ws-right, body.chat-open .ws-right { display: none; }
 .ws-chart .hit { cursor: pointer; }
 .ws-chart.hist .hit { cursor: ew-resize; touch-action: none; }
 .ws-bars { display: flex; flex-direction: column; gap: 2px; }
+.ws-kind { padding: 4px 6px; display: flex; flex-direction: column; gap: 3px; }
+.ws-kind .bl { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.ws-kind .bl b { font-weight: 400; }
+.ws-kind .bl em { font-style: normal; font-weight: 500; }
+.ws-kind .tr { display: block; height: 6px; background: var(--ws-bg); border-radius: 3px; overflow: hidden; }
+.ws-kind .tr i { display: block; height: 100%; background: var(--ws-blue-600); border-radius: 3px; }
 button.ws-bar { width: 100%; border: 0; background: none; padding: 4px 6px; border-radius: 6px; display: flex; flex-direction: column; gap: 3px; text-align: left; font: inherit; color: inherit; cursor: pointer; position: static; height: auto; }
 button.ws-bar:hover { background: var(--ws-bg); }
 button.ws-bar .bl { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
@@ -343,6 +349,8 @@ body.ws-map .al-panel { border-radius: var(--ws-r); }
 body.ws-page { background: var(--ws-bg); }
 .ws-wrap { max-width: 1280px; margin: 0 auto; padding: calc(var(--ws-top) + 28px) 32px 64px; }
 .ws-head h1 { margin: 0; font-size: 26px; font-weight: 700; color: var(--ws-ink); }
+.ws-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ws-head-row .btn { min-height: 40px; text-decoration: none; }
 .ws-head p { margin: 4px 0 0; color: var(--ws-ink-3); font-size: 14px; line-height: 1.45; max-width: 900px; }
 .ws-sec { margin-top: 28px; }
 .ws-sec h2, .ws-results-head h2, .ws-filters h2 { margin: 0 0 4px; font-size: 17px; font-weight: 500; color: var(--ws-ink); }
@@ -415,6 +423,13 @@ body.ws-nofilters .ws-filters { display: none; }
 .ws-flow-list { display: flex; flex-direction: column; gap: 8px; }
 .ws-flow-list h2 { font-size: 13px; font-weight: 500; margin: 12px 0 0; color: var(--ws-ink); }
 .ws-flow-list .btn { justify-content: center; }
+.ws-flow-list h2:first-child { margin-top: 0; }
+/* an example (decision 138): a card with the tag "Example", its topic, its name and the question it answers */
+.ws-tag { flex: none; align-self: center; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; background: var(--tint-blue-bg); color: var(--tint-blue-fg); }
+.ws-ex { width: 100%; padding: 10px 12px; }
+.ws-ex-top { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ws-ink-3); margin-bottom: 2px; }
+.ws-step-help { margin: 0; }
+.ws-empty-card .btn-row { justify-content: center; }
 .ws-flow-row { display: flex; align-items: center; gap: 4px; }
 .ws-flow-row .ws-tile { flex: 1; padding: 8px 10px; }
 .ws-steps { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 22px; }
@@ -445,6 +460,8 @@ body.ws-nofilters .ws-filters { display: none; }
   .ws-catbody, .ws-flows { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ws-sort span { display: none; }
   .ws-tiles.big { grid-template-columns: minmax(0, 1fr); }
+  .ws-save { flex-wrap: wrap; }
+  .ws-save .ws-tag { margin-right: 100%; }   /* the tag takes its own row, so the name keeps its width */
 }
 
 /* ── 25 Nov 2026: three panel tabs, the 2D / 3D switch, About and Terms ── */

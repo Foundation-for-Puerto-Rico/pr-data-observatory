@@ -271,7 +271,7 @@ def main(argv=None):
         old = load(OUT) if OUT.exists() else None
         for x in (old, doc):
             if x:
-                x.pop("built", None)
+                x.pop("built", None), x.pop("source_ids", None)
         ok = old == doc
         log("wcrp_social: current" if ok else "wcrp_social: rebuild needed (python wcrp_social.py)")
         return 0 if ok else 1

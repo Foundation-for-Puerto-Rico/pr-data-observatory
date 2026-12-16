@@ -35,6 +35,7 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -180,7 +181,7 @@ def main(argv=None):
     new = build()
     if a.check:
         old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-        same = {k: v for k, v in old.items() if k != "built"} == {k: v for k, v in json.loads(json.dumps(new)).items() if k != "built"}
+        same = {k: v for k, v in header.bare(old).items() if k != "built"} == {k: v for k, v in json.loads(json.dumps(new)).items() if k != "built"}
         print("public_money_need.json is current" if same else "public_money_need.json differs from its sources: run python public_money_need.py")
         return 0 if same else 1
     OUT.write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

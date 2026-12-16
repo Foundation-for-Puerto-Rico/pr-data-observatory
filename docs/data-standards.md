@@ -13,6 +13,7 @@ Where a reader of the site sees the standards:
   (`docs/data-management.md`, section 14).
 - **Data dictionary**, group "Data standards": each standard explained for a reader of the figures (`dictionary_src/entries/data_standards.json`).
 - **The catalog**: `site/data/dcat.jsonld`, the published files in the format other catalogs read (section 12).
+- **The schemas of the files**: `site/data/datapackage.json`, the columns of each file in the Data Package standard (section 12).
 
 How strongly each rule is kept, in the words this guide uses:
 
@@ -90,7 +91,8 @@ For estimates from a sample survey, which here means the American Community Surv
 | Rule | Kept by |
 |---|---|
 | An estimate keeps the margin of error its publisher gives, at 90% confidence, in a field of its own. | written (`docs/engine.md`, `docs/small-area.md`) |
-| An estimate is marked **less reliable** when its margin is above 30% of its value, or when the estimate is zero and has a margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| An estimate is marked **less reliable** when its margin is above 30% of its value, when the estimate is zero and has a margin, or when it is a share of exactly 100% with no margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE` and `isWhole`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| An estimate with no margin for another reason is not marked, and the legend says how many there are. | **required** (`site/js/core/reliability.js`, `bare`; `tests/core.test.js`) |
 | The mark shows wherever the figure does: hatching on a shaded map, a dashed outline on a symbol, a row in the legend with its count, italics and a note in pop-ups and tables, and text for screen readers. | **required** (`tests/core.test.js`, `tests/browser/expected.json`) |
 | The margin of a sum is the square root of the sum of the squared margins. The margin of a share uses the Census Bureau's formula for a proportion. Margins are never added or averaged. | **required** (`small_area.py`, `housing_series.py`, `commuting.py`; `tests/test_small_area.py`) |
 | A series worked out from two others carries no margin, and its card says so. | written (`docs/adding-data.md`) |
@@ -189,7 +191,10 @@ Outside standard: the Consumer Price Index for All Urban Consumers (CPI-U) of th
 - **Files a page saves.** A table or a list saved from a page carries, inside the file, the credit and license of its sources
   (`site/js/download.js`; `docs/governance.md`, rule 4.1). Its name begins with `pr_` or names its page; the files of the registers begin
   with `pr_observatory_`. written.
-- **What a file says about itself** (when it was built, its sources, at its top): **counted**, standard 11.
+- **What a file says about itself.** At its top, when it was built (`built`) and its sources: `sources` (names, links and licenses),
+  `source` (a sentence) or `source_ids` (the ids of `dictionary_src/sources.json` that its contract record lists). `header.py` adds the
+  one a builder leaves out; `registry.py` runs it on every rebuild. A snapshot also states the date its source was read (section 3).
+  Five files cannot take a header, four lists and one table keyed by municipio; each is a stated exception. **required**: standard 11.
 
 Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 
@@ -306,7 +311,24 @@ What the catalog does not say:
 - **An e-mail address.** DCAT-US 3.0, the metadata standard of the United States federal government, requires a contact with a name and
   an e-mail address that is monitored (https://resources.data.gov/standards/catalog/dcat-us-3/, read on 2026-12-13). The catalog gives a
   link instead, so it follows DCAT 3 and is not a DCAT-US file. Which address answers for the datasets is a decision of FPR.
-- **The variables of each file.** They are in the data dictionary. The catalog describes files, not fields.
+- **The variables of each file.** They are in the data dictionary and in the Data Package below. The catalog describes files, not fields.
+
+**The schemas of the files.** `site/data/datapackage.json` describes the columns of the same files in the Data Package standard, version 2
+(https://datapackage.org/standard/data-package/, read on 2026-12-15). `datapackage.py` builds it and `registry.py` writes and checks it, like
+the catalog. Nothing in it is written by hand: names, meanings and units come from the data dictionary, and each type from the values in the file.
+
+| Kind of file | What it gets |
+|---|---|
+| A table: a list of records, or a member of the file that is one | A tabular resource: `type`, `dialect` (the member that holds the records) and `schema`, a Table Schema. One resource for each member |
+| GeoJSON, series by area and year, and `municipalities.json` | The same column descriptions in `observatory:records`, which also says where the records are. The standard does not count these files as tables, and it allows extra properties |
+| A file of another shape (nested tables, columns stored as lists) and images | Its title, size and sources, and the addresses of its dictionary entries |
+
+- A column with no entry of its own in the dictionary has its name and type and no description.
+- A key is stated (`primaryKey`) when the contract names it and its values are unique, and a link to the municipios or barrios
+  (`observatory:joins`) when every value is one of theirs.
+- A blank is JSON `null`. What it means is in the dictionary entry of the column (section 6).
+- The tables that a page builds and saves as CSV have no schema: their columns depend on what the visitor chose and on the language. Each
+  carries its sources and the meaning of its blanks inside the file (section 9).
 
 Not done: the pages do not describe their datasets in schema.org terms, which is what dataset search engines read. That is step 9 of the
 standards plan, and it waits for the project lead's decision (c) in that plan.
@@ -348,7 +370,7 @@ runs on every pull request. The results are on the Data management page; what ea
 | 8 | Missing values are blank, not a code | required | 6 |
 | 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
-| 11 | Files describe themselves | counted | 9 |
+| 11 | Files describe themselves | required | 9 |
 | 12 | Sources say how they differ | required | 11 |
 
 A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in

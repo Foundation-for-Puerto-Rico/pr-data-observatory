@@ -4,6 +4,7 @@
 //  - the timeline takes its years from the engine and names each layer's real period by the engine's own rule: no year is written in the script;
 //  - a figure for part of the island is a sum for a count or a dollar total and the median of the municipal values otherwise, and says which;
 //  - a point is inside an outline or not, a hole takes it out, and a point near an edge is found;
+//  - the examples of the Workflows page are marked as examples, name the columns and codes they use as the published file has them, and say what the figures mean;
 //  - the three workspace pages are registered for Spanish and for the page-weight budget, and read registries, not lists kept by hand.
 // Run: node --test tests/workspace.test.js
 const test = require('node:test');
@@ -136,6 +137,54 @@ test('a point is inside an outline, outside it, in a hole or near its edge', () 
   const real = W.index([{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-66.10, 18.40], [-66.09, 18.40], [-66.09, 18.41], [-66.10, 18.41], [-66.10, 18.40]]] } }]);
   assert.ok(W.edge(real, -66.09998, 18.405, 5) <= 5, 'about 2 m inside the west edge: close enough to fall on either side');
   assert.strictEqual(W.edge(real, -66.095, 18.405, 5), Infinity, 'the middle of the area is far from any edge');
+});
+
+test('the examples open marked as examples, run on the named columns and say what the figures mean', async () => {
+  const body = { innerHTML: '', addEventListener() {} }, sq = (x) => ({ type: 'Polygon', coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] });
+  // five bridges in two square municipios: three in poor condition (two in the first), one good, one tunnel
+  const bridges = { notes: { adt_years: [2000, 2023] }, features: [['P', 100, .5], ['P', 50, .6], ['G', 900, .4], ['P', 7, 1.5], ['T', 1, 1.6]].map(([c, a, x], i) => ({ type: 'Feature', properties: { name: 'B' + i, c, a, y: 1960 + i }, geometry: { type: 'Point', coordinates: [x, .5] } })) };
+  const ctx = load('site/js/ws_flows.js', { document: { readyState: 'loading', addEventListener() {}, getElementById: (id) => (id === 'wfBody' ? body : null) }, fetchJson: async (f) => { assert.strictEqual(f, 'data/bridges.geojson'); return bridges; }, btoa, atob, escape, unescape, location: { search: '', hash: '', href: 'https://example.test/workflows.html', pathname: '/workflows.html' } });   // the link to the map carries the workflow as a token
+  const W = ctx.window.Workflows, S = W.state, X = W._test;
+  S.sources = [{ file: 'public_schools.geojson', title: 'Public schools' }];
+  assert.deepStrictEqual([...X.EXAMPLES().map(x => x.id)], ['schools'], 'an example is offered only when the registry holds its file');
+  S.sources.push({ file: 'bridges.geojson', title: 'Bridges and tunnels' });
+  assert.deepStrictEqual([...X.EXAMPLES().map(x => x.id)], ['bridges', 'schools'], 'the transportation example comes first');
+  S.muni = X.index([{ type: 'Feature', properties: { GEOID: '72001', municipality: 'Adjuntas' }, geometry: sq(0) }, { type: 'Feature', properties: { GEOID: '72003', municipality: 'Aguada' }, geometry: sq(1) }]);
+
+  bridges.features.push({ type: 'Feature', properties: { name: 'B5', c: 'F', a: 3, y: 1990, geoid: '72003' }, geometry: { type: 'Point', coordinates: [9, 9] } });   // over water, outside both outlines: the file says its municipio
+  assert.strictEqual(W.example('no-such-example'), false);
+  assert.strictEqual(W.example('bridges'), true); await W.run();
+  assert.strictEqual(S.W.example, 'bridges'); assert.strictEqual(S.results.length, 4, 'the four steps ran');
+  assert.strictEqual(S.results[1].rows.length, 3, 'the bridges in poor condition are kept; the good one and the tunnel leave the list');
+  assert.strictEqual(S.results[0].rows[5].g, '72003', 'a place takes the municipio its source gives it; one without takes the municipio its point falls in');
+  const t = S.results[2].table;
+  assert.deepStrictEqual([t.by['72001'].n, t.by['72001'].sum, t.by['72003'].n, t.by['72003'].sum], [2, 150, 1, 7]);
+  assert.deepStrictEqual([t.label, t.csv], ['Daily traffic, vehicles a day', 'daily_traffic_vehicles_a_day'], 'the table and the download name the column in words');
+  assert.strictEqual(S.notes.length, 2, 'what "poor" means, and what adding up daily traffic counts');
+  assert.match(S.notes[0], /does not mean unsafe/); assert.match(S.notes[1], /counted twice\. The counts were taken in different years, from 2000 to 2023\./, "the years come from the file's own notes");
+  const html = body.innerHTML;
+  assert.strictEqual(html.split('<span class="ws-tag">Example</span>').length - 1, 3, 'the tag: on the two cards of the list and beside the name of the open example');
+  assert.doesNotMatch(html, /\(example\)/, 'no example looks like a button that creates something');
+  for (const s of ['<h2>Examples</h2>', 'Transportation', 'Condition (c)', '<option value="P" selected>Poor (P)</option>', 'Keeps the places whose column matches the value.', 'the example stays as it is']) assert.ok(html.includes(s), s);
+  const sum = /<select data-wf="sum"[^>]*>(.*?)<\/select>/s.exec(html)[1];
+  assert.ok(sum.includes('<option value="a" selected>Daily traffic, vehicles a day (a)</option>') && !sum.includes('value="y"'), 'only a column whose values can be added up is offered: never the year built');
+  assert.ok(html.includes(S.notes[0]) && html.includes('It counts the places left on the list'), 'the note under the result is about this result, not about flood zones');
+  assert.match(read('site/js/ws_flows.js'), /\/\^#example=\(\[a-z\]\+\)\$\//, 'workflows.html#example=<id> opens an example');
+
+  // against the published files: every column and code an example or NAMES uses is in the file, and no code of a named column is left without a name
+  for (const x of X.EXAMPLES()) {
+    const fs_ = JSON.parse(read('site/data/' + x.file)).features, N = X.NAMES()[x.file] || {};
+    assert.strictEqual(x.steps[0].op, 'source'); assert.strictEqual(x.steps[0].ref, x.file); assert.strictEqual(x.steps[x.steps.length - 1].op, 'output');
+    for (const st of x.steps) {
+      if (st.op === 'filter') { assert.ok(fs_.some(f => String(f.properties[st.field]) === st.value), `${x.id}: the file has rows where ${st.field} is ${st.value}`); if (N[st.field]) assert.ok(N[st.field][1][st.value], `${x.id}: ${st.value} has a name`); }
+      if (st.op === 'group' && st.sum) { assert.ok(fs_.some(f => typeof f.properties[st.sum] === 'number') && fs_.every(f => f.properties[st.sum] == null || typeof f.properties[st.sum] === 'number'), `${x.id}: ${st.sum} is a number, or blank, in every row`); if (Object.keys(N).length) assert.ok(N[st.sum][2], `${x.id}: ${st.sum} can be added up`); }
+    }
+    for (const [c, [, codes]] of Object.entries(N)) {
+      assert.ok(fs_.some(f => c in f.properties), `${x.file}: the column ${c} exists`);
+      if (codes) for (const v of new Set(fs_.map(f => f.properties[c]).filter(v => v != null))) assert.ok(codes[v], `${x.file}: the code ${v} of ${c} has a name`);
+    }
+  }
+  assert.ok(JSON.parse(read('dictionary_src/routes.json')).routes.workflows.on_use.includes('bridges.geojson'), 'routes.json: the Workflows page loads the bridges on use');
 });
 
 test('the workspace pages read registries and are registered for Spanish and for the budget', () => {

@@ -446,7 +446,22 @@ def ngrams(words, wanted, firsts, longest):
     return out
 
 
-@unittest.skipUnless(CACHE.exists(), "the Overture cache (cache/overture_pr_places.geojson) is not here")
+def cache_release():
+    """The Overture release of the local cache (its .state file), or None."""
+    try:
+        return json.loads(CACHE.with_name(CACHE.name + ".state").read_text(encoding="utf-8")).get("last_release")
+    except (OSError, ValueError):
+        return None
+
+
+def published_release():
+    """The Overture release the site publishes (tourism_supply.json)."""
+    return json.loads((ROOT / "site" / "data" / "tourism_supply.json").read_text(encoding="utf-8"))["sources"]["overture"]["release"]
+
+
+# The names are read from the cache: an older release than the published one reads today's drawn names against yesterday's withheld ones and fails on
+# names that are no longer withheld. Refresh the cache (places_refresh.py) to run it.
+@unittest.skipUnless(CACHE.exists() and cache_release() == published_release(), "the Overture cache (cache/overture_pr_places.geojson) is not here, or is not the published release")
 class HiddenNames(unittest.TestCase):
     """No tracked text file may hold the name of a withheld place: code, docs, tests, places_review.json, HANDOFF and the generated files refer to a
     withheld place by its Overture id only. The names come from the full rows of the cache, read and decided as build.py does."""

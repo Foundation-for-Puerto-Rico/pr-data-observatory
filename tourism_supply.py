@@ -34,6 +34,7 @@ import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -278,7 +279,7 @@ def pins(places, doc, contrib=None):
             "signs": [r[5] for r in rows], "source": [r[6] for r in rows], "sources": {k: doc["sources"][k] for k in ("overture", "census_tiger")}}
 
 
-PIN_FIELDS = {"as_of", "basis", "types", "categories", "municipios", "contributors", "places", *PIN_COLUMNS, "sources"}
+PIN_FIELDS = {"as_of", "basis", "types", "categories", "municipios", "contributors", "places", *PIN_COLUMNS, "sources", "built"}
 
 
 def pin_problems(pin, doc):
@@ -349,7 +350,8 @@ def build(check=False):
         bad_pins = pin_problems(pub_pins, pub)
         for b in bad_pins:
             log("  RULE: " + b)
-        same_pins = pub_pins == json.loads(dump(pins(places, doc)))
+        new_pins = json.loads(dump(pins(places, doc)))
+        same_pins = header.bare(pub_pins, like=new_pins) == new_pins
         log(f"  tourism_places.json: {'matches' if same_pins else 'DIFFERS from a rebuild'}")
         return 1 if bad or bad_pins or not same or not same_pins else 0
     bad = problems(doc)
