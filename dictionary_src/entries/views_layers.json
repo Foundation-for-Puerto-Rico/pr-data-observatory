@@ -70,8 +70,8 @@
   ],
   "group": "2D map: page and controls",
   "kind": "method",
-  "plain": "The About tab explains what the PR Data Observatory is, who it is for, how to start and how to cite it. It says that Foundation for Puerto Rico (FPR) developed the observatory as a tool for public use and benefit. It also shows seven headline counts.",
-  "definition": "The 2D map's About tab has these parts, in order. An introduction says what the observatory is and that it is free, needs no account and is built from open and public data. Seven counts follow. Then come a list of the fields the observatory covers (written from the registry, so it grows with the observatory); a list of four groups the observatory is for; six 'Start here' steps, with buttons for the chat and the data dictionary; five example questions for the chat; a guide to the eight tabs and to the top bar; a note on where the data come from; six 'Keep in mind' points; and a privacy note. The tab ends with a closing section that gives the citation line and the current snapshot, and says where to send a correction or a dataset to add. Five of the seven counts come from meta.json when the page loads. The other two come from dictionary_summary.json when the tab is first opened. The 3D + Time view has its own About tab. It has a short description, a 'How to use it' list of five items (move around, pick a clock, turn layers on and off, plan a route, see it in 2D) and a 'Sources, licenses and how to cite' section with a button that opens the data dictionary. The codes below list the counts and summarize each part.",
+  "plain": "The About page explains what the PR Data Observatory is, who it is for, how to start and how to cite it. It says that the observatory is an initiative of Foundation for Puerto Rico (FPR) and a tool for public use and benefit. It also shows three headline counts.",
+  "definition": "The About page has these parts, in order. An introduction says what the observatory is, that it is an initiative of FPR, and that the data can be used on a map or without one. Three counts follow: municipalities, documented items and data sources. Then come a list of the fields the observatory covers (written from the registry, so it grows with the observatory); a list of four groups the observatory is for; six 'Start here' steps, with buttons for the chat and the data dictionary; five example questions for the chat; a guide to the eight tabs and to the top bar; a note on where the data come from; six 'Keep in mind' points; and a privacy note. The tab ends with a closing section that gives the citation line and the current snapshot, and says where to send a correction or a dataset to add. The count of municipalities comes from meta.json and the other two from dictionary_summary.json, when the page loads. The 3D + Time view has its own About tab. It has a short description, a 'How to use it' list of five items (move around, pick a clock, turn layers on and off, plan a route, see it in 2D) and a 'Sources, licenses and how to cite' section with a button that opens the data dictionary. The codes below list the counts and summarize each part.",
   "unit": "tab",
   "value_type": "text",
   "geography": "Puerto Rico, 78 municipalities",
@@ -79,9 +79,9 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "The five counts from meta.json are rebuilt with each snapshot. The two dictionary counts change when the dictionary changes."
+   "frequency": "The count of municipalities does not change. The two dictionary counts change when the dictionary changes."
   },
-  "method": "app.js (renderAbout, loadAboutNumbers). The five counts are read from data/meta.json. The two dictionary counts are fetched from data/dictionary_summary.json the first time the tab is opened, and they are left out if the file does not load. The texts are in index.html and 3d.html. The tab's cite line reads 'Foundation for Puerto Rico, PR Data Observatory' followed by the snapshot label. The last line of the tab gives the same label and the build date.",
+  "method": "ws_about.js on about.html. The count of municipalities is read from data/meta.json and the two dictionary counts from data/dictionary_summary.json; they are left out if the file does not load. The texts are in about.html and 3d.html. The tab's cite line reads 'Foundation for Puerto Rico, PR Data Observatory' followed by the snapshot label. The last line of the tab gives the same label and the build date.",
   "sources": [
    "census_tiger",
    "overture",
@@ -90,12 +90,10 @@
    "osm",
    "fpr_twin"
   ],
-  "source_detail": "meta.json (counts, network and transport fields) and dictionary_summary.json (the number of dictionary items and of data sources). Cite line on the tab: 'Foundation for Puerto Rico, PR Data Observatory, <snapshot label>'. The tab asks you to credit the original sources as well, which the data dictionary writes out.",
-  "how_to_read": "Quote a count with the snapshot label. The tourism place count follows the default counting rules (see Related), not the filters you set on the Map layers tab.",
+  "source_detail": "meta.json (the count of municipalities and the snapshot label) and dictionary_summary.json (the number of dictionary items and of data sources). Cite line on the tab: 'Foundation for Puerto Rico, PR Data Observatory, <snapshot label>'. The tab asks you to credit the original sources as well, which the data dictionary writes out.",
+  "how_to_read": "Quote a count with the snapshot label.",
   "caveats": [
-   "The counts are the observatory's own counts of listings and mapped points. They are not counts of businesses, visitors or services in operation.",
-   "The stops-and-stations count includes stops of operators whose timetable has expired and stops that volunteers mapped in OpenStreetMap.",
-   "The tab calls the observatory free, with no account, and built from open and public data. It also says that not every source has an open license: some, such as the municipal transit feeds and the Junta de Planificación's maps, state no license.",
+   "Not every source has an open license: some, such as the municipal transit feeds and the Junta de Planificación's maps, state no license.",
    "The tab also says that hazards are mapped zones, that timetables are not live and that survey numbers are estimates. The entries on those layers give the details.",
    "The tab suggests setting disaster and federal money beside housing and the economy. Federal and recovery amounts in the observatory are amounts obligated (committed) or approved. They are not money spent, damage or need.",
    "The Privacy section says that what you type in the search box or the chat stays in your browser, except the online address lookup. The chat also has a button that opens a GitHub request form with your unanswered questions in the web address. See the entry on what the chat keeps on your device."
@@ -122,8 +120,8 @@
    "files": [],
    "view": [
     {
-     "label": "2D map: About tab (open the tab)",
-     "href": "index.html"
+     "label": "About page",
+     "href": "about.html"
     },
     {
      "label": "3D + Time view: About tab (open the tab)",
@@ -133,12 +131,8 @@
   },
   "values": {
    "Municipalities": "78. The municipios of Puerto Rico (counts.municipalities).",
-   "Residents (2020 Census)": "3,285,874. The 2020 Census count of residents (counts.population_2020). It is not a current estimate.",
-   "Tourism places": "24,209 in Snapshot 2026-10 (built 2026-10-02). Overture listings with confidence 0.50 or more, with places of worship left out (counts.tourism_places).",
-   "Transit routes, all operators": "165 in Snapshot 2026-10. It includes 16 routes mapped in OpenStreetMap that have no timetable (network.routes).",
-   "Stops and stations": "4,360 in Snapshot 2026-10: 3,781 scheduled stops, 459 OpenStreetMap bus stops, 91 bus stations, 16 Tren Urbano stations and 13 ferry terminals. In Snapshot 2026-10 the airports (25), taxi stands (9) and electric vehicle charging points (11) are not counted.",
    "Documented datasets, variables and measures": "The number of items in the data dictionary. It is read from dictionary_summary.json, so it grows as entries are added.",
-   "Data sources, each with its license": "The number of data sources in the dictionary, not counting software and base-map sources. It is read from dictionary_summary.json.",
+   "Data sources": "The number of data sources in the dictionary, not counting software and base-map sources. It is read from dictionary_summary.json.",
    "What the observatory covers": "A list of the fields (domains) of the registry with their descriptions, written when the page loads, so a new field appears with no change to the page. A field with no data yet is marked. A line under the list says that the observatory keeps growing.",
    "Who the observatory is for": "The tab names four groups: residents and community groups; local and island planners; researchers, students and journalists; and funders, nonprofits and recovery teams.",
    "Start here: six steps": "1. Start with the overview (the Topics tab gives one headline figure for each field; the Catalog tab finds any dataset and adds it to the map). 2. Turn on layers (Map layers tab). 3. Click a municipality or a place (Municipality tab). 4. Put economic data on the map (Analysis tab). 5. Ask a question (the Ask button, in English or Spanish). 6. Check and share: open the Data dictionary, copy a link and download tables as comma-separated values (CSV) files.",
