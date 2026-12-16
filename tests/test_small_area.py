@@ -117,6 +117,25 @@ class PopulationArithmetic(unittest.TestCase):
         r["B01003_001"] = [1000, None]
         self.assertIsNone(sa.derive_pop(r)["acs_population"][1], "no margin is made up for a controlled total")
 
+    def test_the_education_shares_keep_the_margin_of_their_numerator_when_the_adult_total_is_fixed(self):
+        r = self.rec()
+        r.update(cells("B15002", {n: 7 for n in (15, 16, 17, 18, 32, 33, 34, 35)}, 3))
+        own = (sa.derive_pop(r)["acs_no_hs_pct"], hs.derive(r, 2024)["bachelors_pct"])
+        r["B15002_001"] = [700, None]             # the Census Bureau fixes the number of adults 25 and over and prints no margin (code -555555555)
+        no_hs, deg = sa.derive_pop(r)["acs_no_hs_pct"], hs.derive(r, 2024)["bachelors_pct"]
+        self.assertEqual((no_hs[0], deg[0]), (own[0][0], own[1][0]), "the estimate does not depend on the margin")
+        self.assertAlmostEqual(no_hs[1], (3 ** 2 * 16) ** 0.5 / 700 * 100, places=2)
+        self.assertAlmostEqual(deg[1], (3 ** 2 * 8) ** 0.5 / 700 * 100, places=2)
+
+    def test_a_margin_missing_for_another_reason_stays_missing(self):
+        self.assertEqual(hs.fixed_total((700, None)), (700, 0.0))
+        self.assertEqual(hs.fixed_total((700, 12)), (700, 12), "a total with a margin keeps it")
+        self.assertEqual(hs.fixed_total((None, None)), (None, None), "no estimate, nothing to fix")
+        self.assertEqual(hs.pct((70, 5), (700, None)), (10.0, None), "the formula itself makes no margin up")
+        r = self.rec()
+        r["B21001_001"] = [800, None]
+        self.assertIsNone(sa.derive_pop(r)["acs_veteran_pct"][1], "only the totals named in acs_small.FIXED_TOTALS, and those of B01001 and B16004, are given a margin of zero")
+
     def test_an_empty_cell_gives_no_value_never_a_zero(self):
         r = self.rec()
         r["B18101_001"] = [None, None]            # the Census Bureau gives no estimate for the area
@@ -324,6 +343,13 @@ class PublishedFiles(unittest.TestCase):
         self.assertEqual(missing(self.docs["acs_barrio.json"]), {str(y): 1 for y in sa.VINTAGES})
         self.assertEqual(missing(self.docs["acs_tract.json"]), {str(y): 0 for y in sa.VINTAGES})
         self.assertEqual(missing(self.docs["acs_blockgroup.json"]), {str(y): 0 for y in sa.VINTAGES})
+
+    def test_the_two_education_shares_have_a_margin_in_every_municipio_and_window(self):
+        for name, key in (("housing_series.json", "bachelors_pct"), ("population_series.json", "acs_no_hs_pct")):
+            v = next(x for x in json.loads((ROOT / "site" / "data" / name).read_text(encoding="utf-8"))["vars"] if x["key"] == key)
+            self.assertEqual(set(v["years"]), set(v["moe"]), key)
+            for y, est in v["years"].items():
+                self.assertEqual([i for i, (e, m) in enumerate(zip(est, v["moe"][y])) if e is None or not m], [], f"{key} {y}: a value with no margin, or a margin of zero")
 
     def test_what_the_documents_say_about_missing_estimates_is_what_the_files_hold(self):
         rent = {lv: sum(1 for x in next(v for v in self.docs[name]["vars"] if v["key"] == "median_gross_rent")["years"][str(sa.VINTAGES[-1])] if x is None) for lv, name in sa.FILES.items() if lv != "block-group"}

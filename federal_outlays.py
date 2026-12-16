@@ -175,7 +175,7 @@ def build(refresh=False, check=False, today=None):
                 raise ValueError(f"{g} FY{years[yi]}: rows do not add up to the totals")
     doc = {"version": 1, "built": date.today().isoformat(), "source": "usaspending", "unit": "USD", "level": "federal_to_pr",
            "fiscal_year_basis": "federal_oct_sep", "year_is": "signed", "stage": ["obligated", "outlaid"],
-           "crosswalk": "reviewed 2026-11-09 (dictionary_src/spending_crosswalk.csv, HANDOFF decisions 76 and 92)",
+           "crosswalk": "reviewed 2026-11-09 (dictionary_src/spending_crosswalk.csv)",
            "years": years, "groups": groups, "functions": functions, "confidence": confs, "agencies": dict(sorted(agencies.items())),
            "totals": tot, "rows": rows,
            "excluded": {k: {"why": EXCLUDE[k], "obligated": [round(x) for x in v["obligated"]], "paid": [round(x) for x in v["paid"]]} for k, v in sorted(excluded.items())},

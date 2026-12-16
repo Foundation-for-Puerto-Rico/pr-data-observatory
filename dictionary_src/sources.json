@@ -45,7 +45,7 @@
   "credit": "Source: Overture Maps Foundation, overturemaps.org, Places theme, release 2026-11-18.0, accessed 11 December 2026 (Meta, Microsoft, Foursquare, AllThePlaces and others). Foursquare records: © Foursquare Labs, Inc., Apache License 2.0, transformed to the Overture schema",
   "access": "The overturemaps command-line tool downloads the Places theme from Overture's public cloud-hosted files, cut to a box around Puerto Rico (west -67.97, south 17.85, east -65.20, north 18.57). The tourism places come from Overture release 2026-11-18.0, downloaded on 11 December 2026 (places_refresh.py). The distance to essentials and the jobs within reach were built with release 2026-10-21.0.",
   "cadence": "Overture releases the Places theme every month. The observatory checks for a new release every week. It renews the tourism places after a person has read the new listings against the privacy rule and Overture's attribution page against the licenses (refresh unit places).",
-  "used_for": "Every tourism place on the maps (name, category, location, address, website, confidence score and source dataset) and every count, density and exposure figure built from those places. Also the road distance from where residents live to the nearest supermarket, food store, pharmacy and bank or cooperativa, by barrio and municipio (essentials_series.json, essentials_barrio.json; only the distances, never the shops). Also, to spread each municipio's jobs over its business places in the estimate of jobs within reach (jobs_reach_series.json; no place is published).",
+  "used_for": "Every tourism place on the maps (name, category, location, address, website, confidence score and source dataset) and every count, density and exposure figure built from those places. Also the road distance from where residents live to the nearest supermarket, food store, pharmacy and bank or cooperativa, by barrio and municipio (essentials_series.json, essentials_barrio.json; only the distances, never the shops). Also, to spread each municipio's jobs over its business places in the estimate of jobs within reach (jobs_reach_series.json; no place is published). Also the point of each private school of the E-Rate program on the map (private_schools.geojson).",
   "terms_note": "The license depends on who contributed the record: CDLA-Permissive-2.0 for Meta, Microsoft and others, Apache 2.0 for Foursquare and CC0 1.0 for AllThePlaces. From release 2026-11-18.0 the observatory publishes 34,668 listings. The listed source is Meta for 34,099, Microsoft for 239, Foursquare for 220, AllThePlaces for 100, Uberall for 6 and OpenTravel Alliance for 4; the last two also carry the CDLA-Permissive-2.0. Overture's other themes (Buildings, Divisions, Transportation) use ODbL; the observatory also uses Buildings, under its own source card (overture_buildings). Overture suggests citing 'Overture Maps Foundation, overturemaps.org' with the access date. Foursquare's notice asks anyone who uses its records to keep attribution to Foursquare (including the full text of its NOTICE.txt), to give recipients a copy of the Apache 2.0 license and to mark any changes; Overture's attribution page carries Foursquare's copyright line. The CDLA-Permissive-2.0 asks anyone who shares the data to make the text of the license available with it, and sets no conditions on the results of an analysis. The observatory carries the three license texts and Foursquare's notice, followed by FPR's notice of changes, in its licenses folder; a notice there says in plain language what to do when copying or sharing the list (links above). A refresh stops when a record carries a license that is not one of these three. Listings are third-party business records, not an official register. FPR classifies and de-duplicates them. Phone numbers, emails and social-media links are not published.",
   "verified": {
    "date": "2026-12-11",
@@ -2783,15 +2783,44 @@
   "licence_class": "open",
   "licence_url": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf",
   "credit": "Source: Universal Service Administrative Company, E-Rate Supplemental Entity Information",
-  "access": "Socrata API (no key), physical_state = 'PR' and entity_type = 'Library', asking only for the entity number and name, type, status, city, county, state, the public, main, bookmobile and kiosk flags and the point. Contacts, telephone, e-mail, web address and street address are never requested.",
+  "access": "Socrata API (no key), physical_state = 'PR' and entity_type = 'Library' (for private schools: 'School' and private_school = 'Yes'), asking only for the entity number and name, type, status, city, county, state, the public, main, bookmobile and kiosk flags and the point. Contacts, telephone, e-mail, web address and street address are never requested.",
   "cadence": "USAC updates the dataset daily (2026-10-16 on 2026-10-17). The observatory re-reads it when the data are rebuilt (python facilities.py --refresh usac).",
-  "used_for": "Public libraries on the 2D map (libraries.geojson) and their count in each municipio (facility_series.json: libraries). Also the road distance to the nearest library, by barrio and municipio (essentials_series.json, essentials_barrio.json).",
+  "used_for": "Public libraries on the 2D map (libraries.geojson) and their count in each municipio (facility_series.json: libraries). Also the road distance to the nearest library, by barrio and municipio (essentials_series.json, essentials_barrio.json). Also which schools are private, and the municipio of their address, for the Private schools in the E-Rate program map layer (private_schools.geojson).",
   "terms_note": "IMLS's Public Libraries Survey has no Puerto Rico rows, so USAC's list is the only machine-readable national source. In Puerto Rico it includes community technology centers and other community libraries registered as public libraries. Some of USAC's points fall in another town: those libraries are counted in the municipio of their address and not drawn. A few names carry a telephone number, which the build removes.",
   "verified": {
    "date": "2026-10-17",
    "status": "link-works"
   },
   "authority": "authoritative"
+ },
+ "usac_erate_requests": {
+  "id": "usac_erate_requests",
+  "kind": "data",
+  "name": "USAC — E-Rate Recipient Details And Commitments (open data)",
+  "publisher": "Universal Service Administrative Company (USAC), for the Federal Communications Commission's E-Rate program",
+  "url": "https://opendata.usac.org/E-rate/E-Rate-Recipient-Details-And-Commitments/avi8-svp9",
+  "more_links": [
+   {
+    "label": "Socrata API (the build reads it)",
+    "url": "https://opendata.usac.org/resource/avi8-svp9.json"
+   }
+  ],
+  "licence": "Public Domain (stated on the dataset)",
+  "licence_class": "open",
+  "licence_url": "https://opendata.usac.org/E-rate/E-Rate-Recipient-Details-And-Commitments/avi8-svp9",
+  "credit": "Source: Universal Service Administrative Company, E-Rate Recipient Details And Commitments",
+  "access": "Socrata API (no key), ros_physical_state = 'PR' and ros_entity_type = 'School', asking only for each school's entity number and the newest funding year of a request that names it. Contacts and amounts are never requested.",
+  "cadence": "USAC updates the dataset daily; a funding year's requests arrive mostly in its filing window, early in the year. The freshness check counts the private schools named in requests every 30 days.",
+  "used_for": "Which private schools a recent E-Rate request names, for the Private schools in the E-Rate program map layer (private_schools.geojson).",
+  "terms_note": "The dataset states Public Domain. It holds one row for each recipient and line of a request from funding year 2016 on, funded or not; the observatory reads only which schools are named and in which year.",
+  "verified": {
+   "date": "2026-12-15",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "USAC's own record of the requests for E-Rate discounts (FCC Form 471) and of the schools and libraries each one names. Authoritative for who is named in a request; it is not a list of every school."
+  }
  },
  "irs_eo_bmf": {
   "id": "irs_eo_bmf",

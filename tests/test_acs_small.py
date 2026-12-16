@@ -123,6 +123,16 @@ class Values(unittest.TestCase):
         self.assertEqual(acs_small.margin("0"), 0)
         self.assertEqual(acs_small.margin("1731"), 1731)
 
+    def test_a_fixed_total_is_read_only_with_the_census_bureaus_code(self):
+        cols = ["GEO_ID", "B15002_E001", "B15002_M001", "B15002_E002", "B15002_M002"]
+        row = lambda m1, m2="-222222222": [f"0500000US72001|700|{m1}|340|{m2}".encode()]
+        self.assertEqual(acs_small.parse_rows(cols, row("-555555555"), "municipio")["72001"]["B15002_001"], [700, None])
+        self.assertEqual(acs_small.parse_rows(cols, row("41"), "municipio")["72001"]["B15002_001"], [700, 41])
+        for other in ("-222222222", "-333333333", "", "."):
+            with self.assertRaises(ValueError, msg=f"a margin of {other!r} is missing, not fixed"):
+                acs_small.parse_rows(cols, row(other), "municipio")
+        self.assertEqual(acs_small.parse_rows(cols, [b"0500000US72001|-666666666|-222222222|1|1"], "municipio")["72001"]["B15002_001"], [None, None], "no estimate: nothing to check")
+
     def test_rows_are_keyed_by_the_geoid_the_twin_uses(self):
         cols = HEADER.split("|")
         cases = {"tract": ("1400000US72001956400", "72001956400"), "block-group": ("1500000US720019564001", "720019564001"),
