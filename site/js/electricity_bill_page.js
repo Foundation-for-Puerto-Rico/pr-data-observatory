@@ -1,5 +1,5 @@
 /* What we pay for electricity, a page of the Knowledge Area (electricity-bill.html; docs/electricity-bill.md).
-   Reads data/electricity_bill.json (electricity_bill.py: the Energy Bureau's factors and the tariff books' base rates, kept by hand; EIA's annual
+   Reads data/electricity_bill.json (electricity_bill.py: the factors read from the Energy Bureau's orders and the tariff books' base rates; EIA's annual
    tables and the Brent price) and draws
      1 a bill piece by piece, for a home (GRS) or a small business (GSS), any kWh and any period since May 2019 (the calculator),
      2 each charge of an 800 kWh home bill, month by month,
@@ -13,7 +13,7 @@
   const loc = () => (root.I18N && root.I18N.lang === 'es' ? 'es-PR' : 'en-US');
   const tr = (s, p) => (root.T ? root.T(s, p) : String(s).replace(/\{(\w+)\}/g, (_, k) => (p && k in p ? p[k] : '{' + k + '}')));
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const usd = (v) => v == null || !isFinite(v) ? '—' : '$' + fmt(v, 2);
+  const usd = (v) => v == null || !isFinite(v) ? '—' : (v < 0 ? '-$' : '$') + fmt(Math.abs(v), 2);
   const usd0 = (v) => v == null || !isFinite(v) ? '—' : '$' + fmt(v, 0);
   const cents = (v) => tr('{v}¢ per kWh', { v: fmt(v, 2) });
   const pct = (v, d = 0) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
@@ -33,13 +33,14 @@
     { id: 'ee', name: 'Energy efficiency (EE)', f: ['ee'] },
     { id: 'pension', name: 'Pensions (provisional)', f: ['pension'] },
     { id: 'provisional', name: 'Provisional rate', f: ['provisional'] },
+    { id: 'refund', name: 'Refund (TUP)', f: ['tup'] },   // below zero: July 2019 to June 2020
   ];
   // The groups of the chart of section 2
   const GROUPS = [
     { id: 'base', name: 'Base rate (customer and energy charges)', parts: ['customer', 'energy'] },
     { id: 'fuel', name: 'Fuel (FCA)', parts: ['fuel'] },
     { id: 'power', name: 'Purchased power (PPCA)', parts: ['power'] },
-    { id: 'other', name: 'Municipalities, subsidies and efficiency', parts: ['cilt', 'subsidy', 'ee'] },
+    { id: 'other', name: 'Municipalities, subsidies and efficiency, less the refund of 2019-20', parts: ['cilt', 'subsidy', 'ee', 'refund'] },
     { id: 'prov', name: 'Pensions and provisional rate (Sep 2025 to Jun 2026)', parts: ['pension', 'provisional'] },
   ];
 
@@ -76,14 +77,11 @@
 
   let D;
   const S = { rate: 'GRS', kwh: 800, p: null };
-  const periodName = (per) => {   // the months the period is in force ('October to December 2026', 'October 2019 to May 2020'): a later order can replace its last months
-    const [a, b] = per.in_force || [per.from, per.to];
+  const periodName = (per) => {   // the months the period is in force ('October to December 2026')
+    const a = per.from, b = per.to;
     return a === b ? monthName(a) : tr('{a} to {b}', { a: a.slice(0, 4) === b.slice(0, 4) ? monthOnly(a) : monthName(a), b: monthName(b) });
   };
-  const orderUrl = (d) => (D.factors.orders.find(o => o.date === d) || {}).url;
-  const sourceCell = (per) => per.src === 'bureau'
-    ? per.checked.map(d => `<a href="${esc_(orderUrl(d))}" rel="noopener" target="_blank">${esc_(dayName(d))}</a>`).join(', ')
-    : esc_(tr('Compiled by FPR'));
+  const sourceCell = (per) => per.orders.map(i => D.factors.orders[i]).map(o => `<a href="${esc_(o.url)}" rel="noopener" target="_blank">${esc_(dayName(o.date))}</a>`).join('; ');
   fetchJson('data/electricity_bill.json').then((d) => {
     D = d; S.p = D.factors.periods.length - 1;
     controls(); renderNow(); renderBill(); renderHistory(); renderAverage(); renderDrivers();
@@ -117,9 +115,10 @@
     const parts = billParts(D, S.rate, S.kwh, S.p), per = D.factors.periods[S.p];
     if (!parts) { $('#ebBill').innerHTML = ''; return; }
     const t = total(parts), shown = PARTS.map((x, j) => ({ x, v: parts[j] })).filter(r => Math.abs(r.v) > 0.004);
+    const charges = shown.filter(r => r.v > 0), sum = total(charges.map(r => r.v));   // the bar shows the charges; a refund is in the table only
     const who = S.rate === 'GRS' ? tr('a home (GRS rate)') : tr('a small business (GSS rate)');
     $('#ebBill').innerHTML = `<div class="eb-stack" role="img" aria-label="${esc_(tr('The bill of {who} for {k} kWh, {per}: {t}', { who, k: fmt(S.kwh), per: periodName(per), t: usd(t) }))}">${
-      shown.map(r => `<i class="eb-${r.x.id}" style="width:${t > 0 ? (100 * r.v / t).toFixed(2) : 0}%" title="${esc_(tr(r.x.name) + ': ' + usd(r.v))}"></i>`).join('')}</div>
+      charges.map(r => `<i class="eb-${r.x.id}" style="width:${sum > 0 ? (100 * r.v / sum).toFixed(2) : 0}%" title="${esc_(tr(r.x.name) + ': ' + usd(r.v))}"></i>`).join('')}</div>
       <table class="pm-table eb-table"><caption class="sr-only">${esc_(tr('The bill of {who} for {k} kWh, {per}: {t}', { who, k: fmt(S.kwh), per: periodName(per), t: usd(t) }))}</caption>
       <thead><tr><th scope="col">${esc_(tr('Charge'))}</th><th scope="col" class="num">${esc_(tr('Price per kWh'))}</th><th scope="col" class="num">${esc_(tr('Dollars'))}</th><th scope="col" class="num">${esc_(tr('Share'))}</th></tr></thead><tbody>${
       shown.map(r => `<tr><th scope="row"><i class="eb-key eb-${r.x.id}" aria-hidden="true"></i>${esc_(tr(r.x.name))}</th><td class="num">${r.x.id === 'customer' ? esc_(tr('a month')) : S.kwh ? esc_(cents(100 * r.v / S.kwh)) : '—'}</td><td class="num">${usd(r.v)}</td><td class="num">${t > 0 ? pct(100 * r.v / t) : '—'}</td></tr>`).join('')}
@@ -173,10 +172,10 @@
     $('#ebHistoryRead').textContent = tr('The bill of an 800 kWh home went from {a} in {ma} to {b} in {mb}; the lowest was {c}, in {mc}. Fuel and purchased power were between {f0} and {f1} of the bill; the base rate stayed the same from {ma} to June 2026.', {
       a: usd(tot[0]), ma: monthName(M[0]), b: usd(tot[k]), mb: monthName(M[k]), c: usd(tot[lo]), mc: monthName(M[lo]), f0: pct(Math.min(...fuelShare)), f1: pct(Math.max(...fuelShare)) });
     const P = D.factors.periods, keys = D.factors.keys;
-    $('#ebPeriods').innerHTML = `<table class="pm-table eb-ptable"><caption class="sr-only">${esc_(tr("The factors of each period, in cents per kWh, as the Energy Bureau's orders set them"))}</caption><thead><tr><th scope="col">${esc_(tr('Period'))}</th><th scope="col">${esc_(tr('Order'))}</th><th scope="col">${esc_(tr('Checked in the orders of'))}</th>${
+    $('#ebPeriods').innerHTML = `<table class="pm-table eb-ptable"><caption class="sr-only">${esc_(tr("The factors of each period, in cents per kWh, as the Energy Bureau's orders set them"))}</caption><thead><tr><th scope="col">${esc_(tr('Period'))}</th><th scope="col">${esc_(tr('Set by the orders of'))}</th>${
       keys.map(k => `<th scope="col" class="num">${esc_(k.toUpperCase().replace('_', '-'))}</th>`).join('')}<th scope="col" class="num">${esc_(tr('800 kWh home bill'))}</th></tr></thead><tbody>${
-      P.map((per, p) => [per, p]).reverse().map(([per, p]) => `<tr><th scope="row">${esc_(periodName(per))}</th><td>${esc_(per.order)}</td><td>${sourceCell(per)}</td>${per.f.map(v => `<td class="num">${fmt(v * 100, 3)}</td>`).join('')}<td class="num">${usd(total(billParts(D, 'GRS', 800, p)))}</td></tr>`).join('')}</tbody></table>
-      <p class="pm-src">${esc_(tr("{n} of {t} periods: every factor is printed in an Energy Bureau order that a script reads from energia.pr.gov. The other {f}, marked \"Compiled by FPR\", come from LUMA's table of factors, because the orders that set them cannot be read by a script.", { n: P.filter(x => x.src === 'bureau').length, t: P.length, f: P.filter(x => x.src !== 'bureau').length }))}</p>`;
+      P.map((per, p) => [per, p]).reverse().map(([per, p]) => `<tr><th scope="row">${esc_(periodName(per))}</th><td>${sourceCell(per)}</td>${per.f.map(v => `<td class="num">${fmt(v * 100, 3)}</td>`).join('')}<td class="num">${usd(total(billParts(D, 'GRS', 800, p)))}</td></tr>`).join('')}</tbody></table>
+      <p class="pm-src">${esc_(tr("The factors are those printed in {t} orders of the Energy Bureau, published on energia.pr.gov. {s} of the orders are scanned images, read with text recognition software; each of their factors appears at least twice in the orders.", { t: D.factors.orders.length, s: D.factors.orders.filter(o => o.scan).length }))}</p>`;
   }
 
   function renderAverage() {

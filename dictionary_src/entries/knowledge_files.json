@@ -560,7 +560,7 @@
   "group": "Electricity bill",
   "kind": "table",
   "plain": "Each charge of the electricity bill since May 2019, the base rates of homes and small businesses, what customers pay on average each year, and the price of oil.",
-  "definition": "electricity_bill.json: factors (keys, the charges that change during the year; billed, those a regular customer pays; periods, each with its dates, the date of the Energy Bureau's order, the charges and src: bureau when every charge was checked against the Bureau's orders, fpr when FPR compiled them from LUMA's table; months); base (the customer and energy charges of the residential rate GRS and the small business rate GSS); reference (bills printed in the Bureau's orders, used as a check); eia (customers, sales, revenue and price by sector each year, with the US price); and brent (the monthly price of oil).",
+  "definition": "electricity_bill.json: factors (keys, the charges that change during the year; billed, those a regular customer pays; periods, each with its months, the orders of the Energy Bureau that set its charges, and the charges; orders, each with its date, case, address and scan: 1 when it is a scanned image; months); base (the customer and energy charges of the residential rate GRS and the small business rate GSS); reference (bills printed in the Bureau's orders, used as a check); eia (customers, sales, revenue and price by sector each year, with the US price); and brent (the monthly price of oil).",
   "unit": "dollars per kWh (factors, base energy charges); cents per kWh (average prices); MWh; thousands of dollars; dollars a barrel",
   "value_type": "level",
   "geography": "Puerto Rico as a whole",
@@ -570,7 +570,7 @@
    "last": 2026,
    "frequency": "When the Energy Bureau sets new factors, about every quarter; the averages by sector once a year."
   },
-  "method": "electricity_bill.py reads the factors and base rates from tables kept by hand, checks the factors against the Energy Bureau's orders that a program can read, and adds the US Energy Information Administration's yearly figures and the price of Brent oil.",
+  "method": "A program reads the factors from the Energy Bureau's orders; electricity_bill.py puts them in force month by month, adds the base rates from a table kept by hand, and adds the US Energy Information Administration's yearly figures and the price of Brent oil.",
   "sources": [
    "nepr_factors",
    "nepr_rate_review",
@@ -579,7 +579,7 @@
   ],
   "how_to_read": "To estimate a bill, add the customer charge, the energy charge for the kWh used, and the sum of the factors times the kWh. Leave out the factor fos: it is a credit only some subsidized customers receive.",
   "caveats": [
-   "Periods marked fpr could not be checked against an order by a program.",
+   "The orders with scan 1 were read from an image with text recognition software; each of their factors appears at least twice in the orders.",
    "Average bills by sector mix customers of every size.",
    "Only two rates are here: the general residential rate and the small business rate."
   ],
