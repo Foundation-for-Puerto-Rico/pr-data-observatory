@@ -403,7 +403,9 @@ Adding the drought datasets (decision 107, step 5) took the area profile's scrip
 
 **Point layers on the dictionary page (decision 136, 2026-12-15).** The entries of the assisted rental housing, colleges and closed schools layers and four glossary terms, merged with the lists of classes, bring the page's data to 504.1 KB. The budget goes from 504 to 510 KB.
 
-**Land cover change on the dictionary page (decision 91, step B, 2026-12-15).** The layer's entry and its four datasets bring the page's data to 510.4 KB. The budget goes from 510 to 512 KB. On the map, the change image (53 KB) loads the first time the layer is switched on, with the script the land cover layer already uses.
+**Homes FEMA inspected on the dictionary page (decision 136, H9, 2026-12-15).** The entry of the layer, its source record and two glossary terms bring the page's data to 511.1 KB. The budget goes from 510 to 512 KB.
+
+**Land cover change on the dictionary page (decision 91, step B, 2026-12-15).** The layer's entry and its four datasets and the inspected homes of the paragraph above, bring the page's data to 511.5 of its 512 KB. On the map, the change image (53 KB) loads the first time the layer is switched on, with the script the land cover layer already uses.
 
 **Public money per resident on the Data management page (decision 136, P4, 2026-12-15).** One more published file (`money_munis.geojson`) and its open review bring the page's data to 42.2 KB. The budget goes from 42 to 44 KB.
 

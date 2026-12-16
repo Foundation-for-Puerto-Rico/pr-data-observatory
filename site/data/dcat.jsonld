@@ -3140,6 +3140,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#fema_homes_zip",
+     "@type": "dcat:Dataset",
+     "identifier": "fema_homes_zip",
+     "title": {
+      "en": "Homes FEMA inspected after disasters, by ZIP code: María, Fiona, the 2020 earthquakes and Irene (OpenFEMA), map layer",
+      "es": "Viviendas inspeccionadas por FEMA tras desastres, por código postal: María, Fiona, los terremotos de 2020 e Irene (OpenFEMA), capa del mapa"
+     },
+     "description": {
+      "en": "Homes FEMA inspected after disasters, by ZIP code: María, Fiona, the 2020 earthquakes and Irene (OpenFEMA), map layer. 132 records and 31 fields.",
+      "es": "Viviendas inspeccionadas por FEMA tras desastres, por código postal: María, Fiona, los terremotos de 2020 e Irene (OpenFEMA), capa del mapa. 132 registros y 31 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Hazards",
+       "Public money"
+      ],
+      "es": [
+       "Vivienda",
+       "Riesgos",
+       "Dinero público"
+      ]
+     },
+     "issued": "2026-12-15",
+     "modified": "2026-12-15",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-openfema_housing_assistance",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/fema_homes_zip.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 325963,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#ferry_routes",
      "@type": "dcat:Dataset",
      "identifier": "ferry_routes",
@@ -12146,6 +12191,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "FEMA's own project and subapplication records. Authoritative for Public Assistance and Hazard Mitigation dollars by applicant or benefiting municipio; COR3 and USAspending report the same obligations and are never added to them."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-openfema_housing_assistance",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "FEMA — OpenFEMA Housing Assistance Program Data (owners and renters)"
+   },
+   "publisherName": "Federal Emergency Management Agency (FEMA)",
+   "page": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work; OpenFEMA terms apply"
+    },
+    "page": "https://www.fema.gov/about/openfema/terms-conditions"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "FEMA's own count of registrations for Individual Assistance, inspections and aid approved, summed by FEMA by disaster, county, city and ZIP code. Authoritative for those counts; it holds only households that registered."
     }
    }
   },

@@ -781,6 +781,16 @@
     "nmtc_tracts.geojson"
    ],
    "where": "ci"
+  },
+  "fema_homes": {
+   "how": "python fema_homes.py --refresh",
+   "runs": [
+    "python fema_homes.py --refresh"
+   ],
+   "files": [
+    "fema_homes_zip.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -1195,6 +1205,29 @@
    "unit": "economy",
    "review": "human",
    "note": "Public money: held for Compliance (decision 21)."
+  },
+  {
+   "id": "openfema_housing_assistance",
+   "name": "OpenFEMA Housing Assistance (owners and renters)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27&$top=1&$select=disasterNumber&$inlinecount=allpages",
+     "https://www.fema.gov/api/open/v2/HousingAssistanceRenters?$filter=state%20eq%20%27PR%27&$top=1&$select=disasterNumber&$inlinecount=allpages"
+    ],
+    "paths": [
+     "metadata.count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "fema_homes",
+   "review": "human",
+   "note": "The row count for Puerto Rico moves when FEMA adds a disaster or revises one. A person reviews the diff and adds a new large disaster to DISASTERS in fema_homes.py."
   },
   {
    "id": "fac",
