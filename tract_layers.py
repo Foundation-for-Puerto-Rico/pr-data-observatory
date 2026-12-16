@@ -10,7 +10,7 @@ No download: both inputs are the observatory's own files.
 
 Writes site/data/tract_layers.geojson, one polygon per tract with land: g (GEOID), m (municipio), hh (households), and for each measure of MEASURES its value
 in the newest window, its margin of error (<name>_m) and 1 in <name>_u when the value is less reliable by the observatory's rule (reliability.js: a margin
-above 30% of the estimate, or an estimate of zero with any margin). A tract with no households has no values. docs/tract-layers.md has the details.
+above 30% of the estimate, an estimate of zero with any margin, or a share of exactly 100% with no margin). A tract with no households has no values. docs/tract-layers.md has the details.
 
 A measure is in the file only while under half of the tracts with a value are less reliable (docs/small-area.md); the build stops otherwise. Overcrowded
 homes, the vacancy measures, rent as a share of income, unemployment, households with no vehicle and adults with no diploma fail that test in 2020-2024.
@@ -76,7 +76,8 @@ def assemble():
             v, m = var[key]["years"][window][i], (var[key].get("moe") or {}).get(window, [None] * len(geo))[i]
             p[name] = None if v is None else round(v, dec)
             p[name + "_m"] = None if v is None or m is None else round(m, dec)
-            if v is not None and m is not None and m > 0 and (v == 0 or m / abs(v) > UNRELIABLE):   # reliability.js isUnreliable: an estimate of zero with any margin counts
+            wide = v is not None and m is not None and m > 0 and (v == 0 or m / abs(v) > UNRELIABLE)   # reliability.js isUnreliable: an estimate of zero with any margin counts
+            if wide or (key.endswith("_pct") and v == 100 and not m):   # isWhole: a share of exactly 100% has no margin, and is not a sure value
                 p[name + "_u"] = 1
         out.append({"type": "Feature", "geometry": f["geometry"], "properties": p})
     if no_row:

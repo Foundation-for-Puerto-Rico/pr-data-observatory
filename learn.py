@@ -290,9 +290,14 @@ def fig_relations(own, data=DATA):
             "no_point_no_barrio": sum(1 for p in places if not p.get("barrio") and "lat" not in p), **own}
 
 
+def whole_share(v, moe):
+    """Core.reliability.isWhole, for a share: exactly 100% with no margin of error, which the map marks too."""
+    return v == 100 and not moe
+
+
 def fig_sure(data=DATA):
     """How sure a survey figure is, by the size of the area (lesson A6): the poverty rate of the municipios and of the barrios in the newest
-    five-year window, and how many carry a margin of error above 30% of the estimate, the rule the map hatches (Core.reliability)."""
+    five-year window, and how many the map hatches (Core.reliability): a margin of error above 30% of the estimate, or a rate of exactly 100% with no margin."""
     h = load_json(data / "housing_series.json")
     y = str(h["latest"]["acs"])
     names = h["geo"]["names"][:-1]   # the last place is Puerto Rico as a whole
@@ -304,17 +309,18 @@ def fig_sure(data=DATA):
     bv, bm = V["poverty_pct"]["years"][y], V["poverty_pct"]["moe"][y]
     iv, im = V["median_hh_income"]["years"][y], V["median_hh_income"]["moe"][y]
     pop = V["acs_population"]["years"][y]
-    def level(vals, moes):
+    def level(vals, moes, share=True):
         n = sum(1 for v in vals if v is not None)
-        bad = sum(1 for v, m in zip(vals, moes) if unreliable(v, m))
-        return {"n": n, "flagged": bad, "pct": round(bad / n * 100, 1), "none": sum(1 for v in vals if v is None)}
+        whole = sum(1 for v, m in zip(vals, moes) if share and whole_share(v, m))
+        bad = whole + sum(1 for v, m in zip(vals, moes) if unreliable(v, m))
+        return {"n": n, "flagged": bad, "whole": whole, "pct": round(bad / n * 100, 1), "none": sum(1 for v in vals if v is None)}
     # two barrios with a published rate, to read the margin: the most populous, and the one at the tenth of the barrios with the fewest residents
     feats = load_json(data / "barrios.geojson")["features"]
     names_b = {f["properties"]["geoid"]: (f["properties"]["barrio"], f["properties"]["municipality"]) for f in feats}
     have = sorted((pop[i], a["geo"]["ids"][i], i) for i in range(len(pop)) if bv[i] is not None and pop[i])
     big, small = have[-1], have[len(have) // 10]
     ex = lambda t: {"barrio": names_b[t[1]][0], "municipality": names_b[t[1]][1], "residents": t[0], "rate": bv[t[2]], "moe": bm[t[2]]}
-    return {"window": a["notes"]["windows"][-1], "year": int(y), "muni": level(mv, mm), "barrio": level(bv, bm), "income_barrio": level(iv, im),
+    return {"window": a["notes"]["windows"][-1], "year": int(y), "muni": level(mv, mm), "barrio": level(bv, bm), "income_barrio": level(iv, im, share=False),
             "big": ex(big), "small": ex(small)}
 
 
