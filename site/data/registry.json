@@ -1,7 +1,7 @@
 {
  "built": "2026-12-16",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 171346734,
+ "total_bytes": 171346751,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 263,
-  "bytes": 171346734,
-  "records": 11577960,
-  "fields": 3241,
-  "values": 16193743,
+  "bytes": 171346751,
+  "records": 11577990,
+  "fields": 3250,
+  "values": 16194013,
   "items": 1460,
   "vertices": 4669204,
   "counted_files": 218,
@@ -558,10 +558,10 @@
   {
    "date": "2026-12-16",
    "files": 263,
-   "bytes": 171346734,
-   "records": 11577960,
-   "fields": 3241,
-   "values": 16193743,
+   "bytes": 171346751,
+   "records": 11577990,
+   "fields": 3250,
+   "values": 16194013,
    "items": 1460
   }
  ],
@@ -841,9 +841,9 @@
    "time": "period",
    "built": "2026-12-16",
    "kind": "data",
-   "records": null,
-   "fields": null,
-   "values": null,
+   "records": 30,
+   "fields": 9,
+   "values": 270,
    "vertices": null,
    "first_published": "2026-12-16",
    "last_updated": "2026-12-16",
@@ -1637,7 +1637,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 37121,
-   "gzip_bytes": 11081,
+   "gzip_bytes": 11080,
    "loaded_by": [
     {
      "route": "map",
@@ -1672,7 +1672,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-16",
-   "versions": 492,
+   "versions": 493,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2849,8 +2849,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6899985,
-   "gzip_bytes": 1474947,
+   "bytes": 6899983,
+   "gzip_bytes": 1474936,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2869,7 +2869,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 362,
+   "versions": 363,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3610,7 +3610,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 204,
+   "versions": 205,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -11108,8 +11108,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 248384,
-   "gzip_bytes": 72542,
+   "bytes": 248403,
+   "gzip_bytes": 72549,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11127,7 +11127,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 91,
+   "versions": 92,
    "documented_by": 3,
    "review": {
     "status": "none",
