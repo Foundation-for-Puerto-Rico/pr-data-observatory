@@ -169,7 +169,7 @@ def build(refresh=False, check=False, today=None):
             rows.append([f"{pre or 'contracts'}.*", "Other programs", groups.index(g), functions.index(fn), confs.index("low"), [round(x) for x in v]])
     rows.sort(key=lambda r: (r[2], -sum(r[5]), r[0]))
     doc = {"version": 1, "built": retrieved, "source": "usaspending", "unit": "USD", "level": "federal_to_pr", "fiscal_year_basis": "federal_oct_sep",
-           "stage": "obligated", "crosswalk": "reviewed 2026-11-09 (dictionary_src/spending_crosswalk.csv, HANDOFF decisions 76 and 92)", "years": years,
+           "stage": "obligated", "crosswalk": "reviewed 2026-11-09 (dictionary_src/spending_crosswalk.csv)", "years": years,
            "groups": groups, "functions": functions, "confidence": confs, "agencies": dict(sorted(agencies.items())),
            "totals": {g: [round(v) for v in totals[g]] for g in groups}, "rows": rows,
            "dedup": dict(DEDUP), "unmapped": sorted(UNMAPPED)}
