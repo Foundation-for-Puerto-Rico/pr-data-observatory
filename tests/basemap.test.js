@@ -285,7 +285,7 @@ test('a base-map failure has its own notice: never the message bar, which may ho
   const bm = fs.readFileSync(path.join(SITE, 'js', 'core', 'basemap.js'), 'utf8');
   assert.doesNotMatch(bm, /activelayers|toast/);
   const app = read('js/app.js');
-  assert.match(app, /onState: \(st, msg\) => \{ osmiSync\(st\); if \(st === 'off'\) Core\.basemap\.notice\(map\.getContainer\(\), msg\); \}/);   // osmiSync: the OSM inspector's toggle follows the base map (docs/basemap.md, section 8)
+  assert.match(app, /onState: \(st, msg\) => \{ osmiSync\(st\); if \(window\.landcoverChangeBase\) window\.landcoverChangeBase\(\); if \(st === 'off'\) Core\.basemap\.notice\(map\.getContainer\(\), msg\); \}/);   // osmiSync: the OSM inspector's toggle follows the base map (docs/basemap.md, section 8)
   const t = read('js/twin3d.js');
   assert.match(t, /const baseNotice = \(\) => Core\.basemap\.notice\(map\.getContainer\(\), /);
   for (const f of ['plainStyle', 'hideBase']) {
