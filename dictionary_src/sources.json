@@ -2093,7 +2093,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key), one request per school year for Puerto Rico (fips=72). The build keeps ten columns (school id, year, county, status, type, level, students, teachers, charter, virtual) and drops names, addresses, telephone numbers and coordinates before anything is written to disk.",
-  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory.",
+  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory. Also the students per teacher and the five-year change of each school in the Public schools by a measure map layer (school_measures.geojson).",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the Common Core of Data of the National Center for Education Statistics (NCES), the publisher of record. The observatory reads the portal's copy."

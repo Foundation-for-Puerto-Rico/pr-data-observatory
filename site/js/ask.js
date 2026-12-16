@@ -105,12 +105,12 @@
     'estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran garage generativa generative gentle gravel grazes guaonica guayabo guayabos guayana horses ' +
     'hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall landuse lanes latas leading leaking ' +
     'legislature liability lijas lindas lineal linear listan listar llanos llegan llenar llenas llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas ' +
-    'mareas mares marinas marini marino markers matias mediation medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada ' +
-    'pagadas pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela ' +
-    'piensa pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles propia proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse ' +
-    'refuses relied rellenados reporter reproduction rescale resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites ' +
-    'tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian ' +
-    'varias varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
+    'mareas mares marinas marini marino markers matias mediation medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagadas ' +
+    'pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa ' +
+    'pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles propia proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses ' +
+    'relied rellenados reporter reproduction rescale resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites tariff ' +
+    'tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias ' +
+    'varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────

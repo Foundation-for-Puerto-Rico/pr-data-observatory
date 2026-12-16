@@ -27,6 +27,8 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 
 **Public money per resident (decision 136, P4, 2026-12-15).** Public money gained Dinero público por residente (municipios) (`munimoney`) after the legislative districts: one switch with a menu of four measures, off by default, in both views (docs/money-layers.md).
 
+**Public schools by a measure (decision 136, D4, 2026-12-16).** Education gained Escuelas públicas según una medida (NCES CCD; `schoolmeasures`, docs/school-measures.md) before the closed public schools: points, off by default, in both views. Its points are colored by a measure chosen under the layer (`sized.measures` in `core/facilities.js`: `prop`, `title`, `breaks`, `colors`, `labels`, `none`), as the hexagon grid chooses its shading; a point with no value is gray.
+
 **Private schools (decision 136, D3, 2026-12-15).** Education gained Escuelas privadas en el programa E-Rate (USAC; `privateschools`, docs/private-schools.md) after the closed public schools: points, off by default, in both views.
 
 **Homes FEMA inspected (decision 136, H9, 2026-12-15).** Housing gained Viviendas inspeccionadas por FEMA tras desastres (códigos postales) (`femahomes`) after the Qualified Census Tracts: one switch with a menu of four disasters, by ZIP code area, off by default, in both views (docs/fema-homes.md). No count from 1 to 9 is published.
