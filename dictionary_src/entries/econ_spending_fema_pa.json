@@ -21,7 +21,7 @@
   },
   "method": "fema_pa_stage.py reads every Puerto Rico row of OpenFEMA's Public Assistance Funded Projects Details: its process step, federal share obligated, first obligation date, disaster, damage category and county code. Closed is Project Closed Out; open is Obligated; pending is any Pending step. Age counts from the first obligation to the day the data were read.",
   "how_to_read": "Compare the share closed out and the age of what is open between municipios or disasters. A large share of old open money points to where to ask; large permanent works take years.",
-  "cautions": [
+  "caveats": [
    "About three quarters of the dollars are recorded as Statewide and name no municipio: a municipio's figure is only the part that names it.",
    "These are obligations, not payments: OpenFEMA does not publish what was paid on each project.",
    "Closed out is FEMA's final reconciliation of costs; an open project can be finished on the ground and still waiting for its documents.",
