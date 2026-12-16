@@ -281,9 +281,9 @@
   "catalog.json": {
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 476,
+   "versions": 477,
    "kind": "documentation",
-   "hash": "j0d6971795046205b",
+   "hash": "jec7bf5777cd1f04f",
    "bytes": 36655,
    "records": null,
    "fields": null,
@@ -294,7 +294,7 @@
   "catalog_domains.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 52,
+   "versions": 54,
    "kind": "documentation",
    "hash": "j9d281ebb1d89e85e",
    "bytes": 35218,
@@ -320,7 +320,7 @@
   "catalog_index.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 144,
+   "versions": 146,
    "kind": "documentation",
    "hash": "j1e645d501c00f0d8",
    "bytes": 337549,
@@ -514,7 +514,7 @@
   "credits.json": {
    "first_published": "2026-12-12",
    "last_updated": "2026-12-15",
-   "versions": 15,
+   "versions": 17,
    "kind": "documentation",
    "hash": "j83f75f9abed417cd",
    "bytes": 86369,
@@ -598,8 +598,8 @@
   },
   "data_checks.json": {
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-14",
-   "versions": 26,
+   "last_updated": "2026-12-15",
+   "versions": 28,
    "kind": "documentation",
    "hash": "jaa3f5c22aa6fb81d",
    "bytes": 175832,
@@ -625,7 +625,7 @@
   "data_standards.json": {
    "first_published": "2026-12-12",
    "last_updated": "2026-12-15",
-   "versions": 24,
+   "versions": 26,
    "kind": "documentation",
    "hash": "j4a582fabf38444f2",
    "bytes": 21916,
@@ -662,7 +662,7 @@
   "dictionary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 350,
+   "versions": 351,
    "kind": "documentation",
    "hash": "j2199d33b953deb81",
    "bytes": 6862763,
@@ -753,7 +753,7 @@
   "dictionary_detail_environment.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 38,
+   "versions": 40,
    "kind": "documentation",
    "hash": "j9b88f2b5c358ff3a",
    "bytes": 305504,
@@ -935,7 +935,7 @@
   "dictionary_detail_system.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 158,
+   "versions": 160,
    "kind": "documentation",
    "hash": "j5c96fcb7265678c2",
    "bytes": 901110,
@@ -961,7 +961,7 @@
   "dictionary_list.json": {
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 265,
+   "versions": 266,
    "kind": "documentation",
    "hash": "j2612526c74ae1f87",
    "bytes": 2368763,
@@ -974,7 +974,7 @@
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
    "last_updated": "2026-12-15",
-   "versions": 129,
+   "versions": 131,
    "kind": "documentation",
    "hash": "j6633b27bb75f293f",
    "bytes": 513842,
@@ -987,7 +987,7 @@
   "dictionary_summary.json": {
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 198,
+   "versions": 199,
    "kind": "documentation",
    "hash": "jcca7c121e4dbfa25",
    "bytes": 1521,
@@ -1000,7 +1000,7 @@
   "dictionary_words.json": {
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 102,
+   "versions": 104,
    "kind": "documentation",
    "hash": "j56db52bf0fd2d525",
    "bytes": 1561024,
@@ -1737,8 +1737,8 @@
   },
   "landcover_barrio.json": {
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 1,
+   "last_updated": "2026-12-15",
+   "versions": 3,
    "kind": "data",
    "hash": "jcb24c562af62d7c4",
    "bytes": 229849,
@@ -1749,8 +1749,8 @@
   },
   "landcover_series.json": {
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 1,
+   "last_updated": "2026-12-15",
+   "versions": 3,
    "kind": "data",
    "hash": "j3a18b13b85d799f2",
    "bytes": 33742,
@@ -3144,7 +3144,34 @@
    "vertices": null
   }
  },
- "removed": {},
+ "removed": {
+  "landcover_surface_change.json": {
+   "first_published": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "versions": 1,
+   "kind": "data",
+   "hash": "j7a92028dbd91e0dd",
+   "bytes": 4429,
+   "records": 1,
+   "fields": 15,
+   "values": 272,
+   "vertices": null,
+   "removed": "2026-12-15"
+  },
+  "landcover_surface_change.png": {
+   "first_published": "2026-12-15",
+   "last_updated": "2026-12-15",
+   "versions": 1,
+   "kind": "data",
+   "hash": "b5f29a168e4bed89d",
+   "bytes": 54489,
+   "records": 30440,
+   "fields": 1,
+   "values": 30440,
+   "vertices": null,
+   "removed": "2026-12-15"
+  }
+ },
  "history": [
   {
    "date": "2026-10-01",
