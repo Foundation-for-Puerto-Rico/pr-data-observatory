@@ -129,7 +129,7 @@ The map's startup scripts were at 249.1 of their 250 KB and `catalog.json` at 20
 
 The area profile's Spanish bundle is smaller too (50.0 to 43.6 KB): it shared the scopes whose strings moved. The 3D view, Housing and the dictionary change by 0.2 to 0.5 KB (`common.js`, `i18n.js`, the dictionary's text about these files).
 
-**Size tests** (`tests/test_catalog.py`): `catalog.json` at most 36 KB (10.5 KB compressed) and with no index (32 KB until 2026-12-02, when the 15-minute reach page and its data file took it to 32.1 KB; 34 KB until 2026-12-10, when the tourism supply page and the critical habitat layer took it to 34,968 bytes); `catalog_index.json` at most 320 KB (56 KB compressed; 52 KB until 2026-12-09, when the government health plan entries took it to 52.2 KB); `catalog_es.json` at most 176 KB (160 KB until 2026-12-04, when the election turnout entries took it to 160.3 KB; 44 KB compressed since 2026-11-18, when the degrees entries took it to 40.1 KB). Each has room for a few hundred more entries.
+**Size tests** (`tests/test_catalog.py`): `catalog.json` at most 36 KB (10.5 KB compressed) and with no index (32 KB until 2026-12-02, when the 15-minute reach page and its data file took it to 32.1 KB; 34 KB until 2026-12-10, when the tourism supply page and the critical habitat layer took it to 34,968 bytes); `catalog_index.json` at most 352 KB (60 KB compressed; 56 KB until 2026-12-15, when the entries of the files that had none took it to 57.0 KB; 52 KB until 2026-12-09, when the government health plan entries took it to 52.2 KB); `catalog_es.json` at most 176 KB (160 KB until 2026-12-04, when the election turnout entries took it to 160.3 KB; 44 KB compressed since 2026-11-18, when the degrees entries took it to 40.1 KB). Each has room for a few hundred more entries.
 
 **Slow 4G** (`throttle.js`, two runs each, pages in Spanish):
 
@@ -404,6 +404,9 @@ Adding the drought datasets (decision 107, step 5) took the area profile's scrip
 **Point layers on the dictionary page (decision 136, 2026-12-15).** The entries of the assisted rental housing, colleges and closed schools layers and four glossary terms, merged with the lists of classes, bring the page's data to 504.1 KB. The budget goes from 504 to 510 KB.
 
 **Homes FEMA inspected on the dictionary page (decision 136, H9, 2026-12-15).** The entry of the layer, its source record and two glossary terms bring the page's data to 511.1 KB. The budget goes from 510 to 512 KB.
+
+**Files with no dictionary entry (2026-12-15).** 27 published files had none that said what they hold. 18 entries (`dictionary_src/entries/knowledge_files.json`) and five links from existing entries
+describe them: 5.5 KB more on the dictionary page before it is ready . The data budget goes from 512 to 520 KB. The catalog index lists the same entries: it reaches 57.0 KB compressed (budget 56 to 60 KB), and the Data page, which reads it first, 67.7 KB (budget 67 to 71 KB).
 
 **Public money per resident on the Data management page (decision 136, P4, 2026-12-15).** One more published file (`money_munis.geojson`) and its open review bring the page's data to 42.2 KB. The budget goes from 42 to 44 KB.
 
