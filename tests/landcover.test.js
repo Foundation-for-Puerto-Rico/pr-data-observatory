@@ -41,3 +41,27 @@ test('land cover: the published classes, their colors and the switch on the map'
   assert.match(app, /addJs\('js\/landcover\.js\?v=\d+'\)/);
   assert.match(app, /landcover: 'lyLandcover'/);
 });
+
+test('land cover change: every pair of classes reads back from its color, and its two classes are in the legend', () => {
+  const meta = JSON.parse(read('data/landcover_surface_change.json')), hex = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  assert.ok(meta.pairs.length > 20 && meta.pairs.every(p => p.from !== p.to));
+  const keys = new Set(meta.classes.map(c => c.key));
+  assert.ok(meta.pairs.every(p => keys.has(p.from) && keys.has(p.to)));
+  for (const off of [0, 1, -1]) {                                       // one step of blue either way, as a browser may round it
+    const px = new Uint8ClampedArray(meta.pairs.flatMap(p => { const [r, g, b] = hex(p.color); return [r, g, Math.max(0, Math.min(255, b + off)), 255]; }));
+    const { lcIndex } = load(px);
+    assert.deepStrictEqual([...lcIndex({ naturalWidth: meta.pairs.length, naturalHeight: 1 }, meta.pairs).idx], meta.pairs.map(p => p.index));
+  }
+  const sum = (k) => meta.classes.reduce((t, c) => t + c[k], 0);
+  assert.ok(Math.abs(sum('became_ha') - meta.changed_ha) <= 4 && Math.abs(sum('was_ha') - meta.changed_ha) <= 4, 'what was gained and what was lost are the same land');
+});
+
+test('land cover change: zoomed out, a square takes the most common change of its cells, without the hidden classes', () => {
+  const { lccBlock, lccBlocks } = load(new Uint8ClampedArray(0));
+  assert.deepStrictEqual([8, 9, 10, 11, 14].map(lccBlock), [5, 5, 3, 1, 1]);
+  const pix = { W: 4, H: 3, idx: Uint8Array.from([0, 1, 0, 0, 2, 2, 0, 3, 0, 0, 0, 0]) };
+  const all = lccBlocks(pix, 2, 3, () => true);
+  assert.deepStrictEqual([all.W, all.H, ...all.idx], [2, 2, 2, 3, 0, 0]);
+  assert.deepStrictEqual([...lccBlocks(pix, 2, 3, v => v !== 2).idx], [1, 3, 0, 0]);
+  assert.deepStrictEqual([...lccBlocks(pix, 1, 3, () => true).idx], [...pix.idx], 'at full detail every cell is its own square');
+});
