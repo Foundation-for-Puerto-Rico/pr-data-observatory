@@ -243,6 +243,8 @@ body.ws-noright .ws-right, body.chat-open .ws-right { display: none; }
 .ws-chip { border: 0; background: var(--ws-blue-50); color: var(--ws-blue-700); border-radius: 99px; padding: 3px 6px 3px 10px; font: 500 12px var(--font); display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
 .ws-chip .ms-icon { font-size: 15px; }
 .ws-switch { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ws-ink-2); cursor: pointer; }
+.ws-switch[hidden] { display: none; }
+.ctrl .ws-switch { justify-content: flex-start; margin: 8px 0 2px; }
 .ws-switch input { position: absolute; opacity: 0; }
 .ws-switch span { width: 30px; height: 18px; border-radius: 99px; background: var(--ws-line-2); position: relative; flex: none; }
 .ws-switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--ws-surface); transition: left .15s; }

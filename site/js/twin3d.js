@@ -1365,7 +1365,7 @@ function whenShown(el, now, go) {
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
 function startRegionFilter() {
-  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=6')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
     const view = Core.regionfilter.maplibre(map, { before: firstSymbolLayer, fit: b => fitTo(b, { padding: 60 }) });
     RF.ctl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view, value: RF.id, fit: !IN.c, districts: () => loadJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { RF.id = id; writeState(true); } });
     RF.id = RF.ctl.value(); writeState(true);   // an unknown region in the address is dropped
