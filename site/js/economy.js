@@ -159,7 +159,7 @@ const ecJs = {};
 const ecScripts = (files) => files.reduce((p, src) => p.then(() => ecJs[src] || (ecJs[src] = new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); delete ecJs[src]; fail(new Error(src)); }; document.body.appendChild(s); }))), Promise.resolve());
 function ecLevelDraw(L) {   // a shaded layer by barrio: js/econ_level.js and its Spanish (I18N.load), loaded on first use
   if (typeof EconLevel !== 'undefined' && (EC.lvOk || !L)) return EconLevel.draw(L);
-  if (L) (EC.lvP = EC.lvP || allIn([I18N.load('econ_level'), ecScripts(['js/econ_level.js?v=8'])]).then(() => { EC.lvOk = true; }, e => { EC.lvP = null; throw e; })).then(ecRender, () => toast(T('The barrio values could not be loaded. Check your connection and try again.')));
+  if (L) (EC.lvP = EC.lvP || allIn([I18N.load('econ_level'), ecScripts(['js/econ_level.js?v=9'])]).then(() => { EC.lvOk = true; }, e => { EC.lvP = null; throw e; })).then(ecRender, () => toast(T('The barrio values could not be loaded. Check your connection and try again.')));
 }
 // ── The map by region or district (decision 133, step 3b; docs/map-by.md) ────────
 // Settings > Area of any shaded layer: the municipios (the default), its barrios, or a larger area for the whole map: the tourism regions, the senatorial or the
@@ -346,7 +346,7 @@ function ecSkeleton() {
     <div class="note">${Th('<b>Where the work is versus where people live.</b> Jobs, wages and establishments are counted at the workplace (QCEW); income, poverty and commuting describe residents (ACS). San Juan and Guaynabo look rich in jobs partly because workers commute in. “Jobs per employed resident” shows it.')}</div>
     <div class="note">${Th('<b>Dollars.</b> Tick “inflation-adjusted” on a dollar layer to compare years in {year} dollars. The index is the US one, not a Puerto Rico index, so it is only an approximation of how prices changed on the island. ACS dollars are already in the final year of each five-year window.', { year: EC.cpiRef || T('recent') })}</div>
     <div class="note">${Th('<b>Small places and withheld data.</b> Survey figures (ACS, LAUS) are noisy for small municipalities; margins of error (±) are shown where published. The jobs data hide cells that would identify one employer, so some sectors are blank in small municipalities. The informal economy is not in the jobs data; self-employed residents are a rough window on it.')}</div>
-    <div class="note">${Th('<b>Hatching.</b> A hatched municipality has a less reliable value: a margin of error above 30% of the estimate, or fewer than 10 counted. The legend says which, and the values in the pop-up are in italics.')}</div>
+    <div class="note">${Th('<b>Hatching.</b> A hatched municipality has a less reliable value: a margin of error above 30% of the estimate, a share of exactly 100% with no margin, or fewer than 10 counted. The legend says which, and the values in the pop-up are in italics.')}</div>
     <h2 class="sec">${esc(T('Sources'))}</h2><div id="ecSources"></div>`;
 }
 function ecRenderPresets() {
@@ -469,18 +469,18 @@ function ecWire() {
 }
 
 // ── Workbench ────────────────────────────────────────────────────────────────
-function ecBenchOpen(tab) { if (typeof LanduseView !== 'undefined') LanduseView.close(); EC.bench.open = true; if (tab) EC.bench.tab = tab; document.body.classList.add('bench-open'); $('#econBench').hidden = false; setTimeout(() => map.invalidateSize(), 60); ecRenderBench(); }
-function ecBenchClose() { EC.bench.open = false; document.body.classList.remove('bench-open'); $('#econBench').hidden = true; Object.values(EC.charts).forEach(c => c && c.destroy()); EC.charts = {}; setTimeout(() => map.invalidateSize(), 60); }
+function ecBenchOpen(tab) { if (typeof LanduseView !== 'undefined') LanduseView.close(); EC.bench.open = true; if (tab) EC.bench.tab = tab; document.body.classList.add('bench-open'); $('#econBench').hidden = false; setTimeout(() => map.invalidateSize(), 60); ecRenderBench(); Core.activelayers.changed(); }
+function ecBenchClose() { EC.bench.open = false; document.body.classList.remove('bench-open'); $('#econBench').hidden = true; Object.values(EC.charts).forEach(c => c && c.destroy()); EC.charts = {}; setTimeout(() => map.invalidateSize(), 60); Core.activelayers.changed(); }
 function ecVisible() { return EC.layers.filter(l => l.visible && EC.eval[l.id] && EC.eval[l.id].a); }
 function ecRenderBench() {
   if (!EC.bench.open) return;
-  const tabs = [['inspect', T('Inspector')], ['table', T('Table')], ['scatter', T('Scatter')], ['trend', T('Trend')], ['matrix', T('Correlations')], ['multiples', T('Small multiples')], ['swipe', T('Compare two maps')], ['composite', T('Composite')], ['scenarios', T('Scenarios')], ['study', T('Study areas')]], t = EC.bench.tab;
-  $('#econBench').innerHTML = `<div class="eb-head"><div class="eb-tabs" role="tablist" aria-label="${esc(T('Workbench views'))}">${tabs.map(([id, l]) => `<button type="button" role="tab" aria-selected="${id === t}" class="${id === t ? 'active' : ''}" data-bt="${id}">${l}</button>`).join('')}</div><span class="eb-year">${esc(EC.year == null ? T('Latest year') : EC.year)}</span><button type="button" class="icon-btn small" id="ebClose" aria-label="${esc(T('Close the workbench'))}"><span class="ms-icon" aria-hidden="true">close</span></button></div><div class="eb-body" id="ebBody" role="tabpanel"></div>`;
+  const tabs = [['inspect', T('Inspector')], ['table', T('Table')], ['places', T('Places')], ['scatter', T('Scatter')], ['trend', T('Trend')], ['matrix', T('Correlations')], ['multiples', T('Small multiples')], ['swipe', T('Compare two maps')], ['composite', T('Composite')], ['scenarios', T('Scenarios')], ['study', T('Study areas')]], t = EC.bench.tab;
+  $('#econBench').innerHTML = `<div class="eb-head"><div class="eb-tabs" role="tablist" aria-label="${esc(T('Workbench views'))}">${tabs.map(([id, l]) => `<button type="button" role="tab" aria-selected="${id === t}" class="${id === t ? 'active' : ''}" data-bt="${id}">${l}</button>`).join('')}</div><span class="eb-year">${esc(t === 'places' ? '' : EC.year == null ? T('Latest year') : EC.year)}</span><button type="button" class="icon-btn small" id="ebClose" aria-label="${esc(T('Close the workbench'))}"><span class="ms-icon" aria-hidden="true">close</span></button></div><div class="eb-body" id="ebBody" role="tabpanel"></div>`;
   $('#ebClose').onclick = ecBenchClose;
   $('#econBench').querySelector('.eb-tabs').onclick = e => { const b = e.target.closest('[data-bt]'); if (b) { EC.bench.tab = b.dataset.bt; ecRenderBench(); } };
   Object.values(EC.charts).forEach(c => c && c.destroy()); EC.charts = {};
   if (WB_VIEWS.has(t) && !EC.wbOk) { ecBenchLater(t); return; }
-  ({ inspect: ecBenchInspect, table: ecBenchTable, scatter: () => ecBenchScatter(), trend: () => ecBenchTrend(), matrix: () => ecBenchMatrix(), multiples: () => ecBenchMultiples(), swipe: () => ecBenchSwipe(), composite: () => ecBenchComposite(), scenarios: ecBenchScenarios, study: ecBenchStudy })[t]();   // the arrows: js/workbench.js may not be in yet
+  ({ inspect: ecBenchInspect, table: ecBenchTable, places: () => Workspace.places($('#ebBody')), scatter: () => ecBenchScatter(), trend: () => ecBenchTrend(), matrix: () => ecBenchMatrix(), multiples: () => ecBenchMultiples(), swipe: () => ecBenchSwipe(), composite: () => ecBenchComposite(), scenarios: ecBenchScenarios, study: ecBenchStudy })[t]();   // the arrows: js/workbench.js may not be in yet
 }
 const ecMuniSelect = (id, sel) => `<select id="${id}" aria-label="${esc(T('Municipality'))}">${EC.NM.map((n, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
 function ecBenchInspect() {
@@ -491,7 +491,7 @@ function ecBenchInspect() {
 }
 function ecBenchClicks(e) { const b = e.target.closest('[data-ecinfo]'); if (b) ecInfo(b.dataset.ecinfo); }
 function ecBenchTable() {
-  const vis = ecVisible(); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a layer to see the table.'))}</div>`; return; }
+  const vis = ecVisible(); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a dataset by municipio to see the table.'))}</div>`; return; }
   const st = EC.tbl = EC.tbl || { col: -1, dir: -1, find: '' };
   let rows = EC.NM.map((n, i) => ({ n, i, vals: vis.map(L => EC.eval[L.id].a[i]) }));
   const pr = rows.pop(); if (st.find) rows = rows.filter(r => ecNorm(r.n).includes(ecNorm(st.find)));
@@ -527,7 +527,7 @@ function ecNeedChart(tab) {
 const WB_VIEWS = new Set(['scatter', 'trend', 'matrix', 'multiples', 'swipe', 'composite']);
 function ecWorkbenchLib() {
   if (EC.wbOk) return Promise.resolve();
-  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=2', CX_JS, 'js/workbench.js?v=5'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
+  return EC.wbP || (EC.wbP = allIn([I18N.load('workbench'), ecScripts(['js/core/minimap.js?v=2', CX_JS, 'js/workbench.js?v=6'])]).then(() => { EC.wbOk = true; }, e => { EC.wbP = null; throw e; }));
 }
 function ecBenchLater(tab) {   // "Loading…" until the view's script is in, then the view; a message when it could not be loaded
   const body = $('#ebBody');

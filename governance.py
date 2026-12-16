@@ -89,7 +89,7 @@ def _ordered(counter, order):
 
 # The inventory of published files (registry.py) does not list itself. Its record is left out here too, so that this page and the
 # Data management page give the same number of published files.
-INVENTORY = ("registry.json", "dcat.jsonld")   # the inventory, and the same inventory in DCAT (dcat.py)
+INVENTORY = ("registry.json", "dcat.jsonld", "datapackage.json")   # the inventory, and the same inventory in DCAT (dcat.py) and as a Data Package (datapackage.py)
 
 
 def summary(sources=None, datasets=None, reg=None, pages=None):

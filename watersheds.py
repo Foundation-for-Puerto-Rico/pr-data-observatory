@@ -37,6 +37,7 @@ from pathlib import Path
 import requests
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "watersheds"
@@ -279,7 +280,7 @@ def build(refresh=False, check=False):
     for path, d in files.items():
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         if check:
-            same = path.exists() and path.read_text(encoding="utf-8") == text
+            same = path.exists() and header.same_text(path.read_text(encoding="utf-8"), text)
             print(f"{path.name} {'matches the cache' if same else 'is not what the cache gives: run python watersheds.py'}")
             status = status or (0 if same else 1)
             continue

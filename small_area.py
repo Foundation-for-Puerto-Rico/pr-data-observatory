@@ -33,6 +33,7 @@ from pathlib import Path
 import acs_small
 import economy_series as es
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 OUT = hs.OUT
@@ -569,7 +570,7 @@ def build(refresh=False, check=False, vintages=None):
         p = OUT / name
         if check:
             old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-            same = old is not None and {**old, "built": None} == {**json.loads(dump(doc)), "built": None}
+            same = old is not None and {**header.bare(old), "built": None} == {**json.loads(dump(doc)), "built": None}
             print(f"  {name}: {'matches' if same else 'DIFFERS'}")
             stale += not same
             continue

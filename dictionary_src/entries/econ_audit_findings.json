@@ -21,12 +21,12 @@
   },
   "method": "audit_findings.py asks the Federal Audit Clearinghouse API for the audits with auditee state PR from audit year 2019, then for their findings and for their award lines with a finding. The API lists a finding once per award line; the script counts one finding per audit and reference number, with a flag set when any of its lines sets it. In the breakdowns by agency and by program a finding counts once in each agency or program it touches.",
   "how_to_read": "Read the share repeated next to the number of findings: programs with many audited bodies have more findings. The two latest audit years are incomplete, because audits arrive late.",
-  "cautions": [
+  "caveats": [
    "A finding is not a loss and is not proof that money was misused: it says a rule was not followed or a control was weak, and many findings are small.",
    "Questioned costs are a yes or no. The Clearinghouse publishes no amount.",
    "A repeated finding does not say why the problem was not corrected; some corrections take more than a year.",
    "The breakdowns by agency and by program add up to more than the findings, because a finding can touch several programs.",
-   "No body is named in the file. Federal grant content: its Compliance review is open (HANDOFF decisions 21 and 110)."
+   "No body is named in the file."
   ],
   "sources": [
    "fac"

@@ -160,15 +160,16 @@ Five classes for one shaded layer, three for each of two shaded layers together 
 
 ## Reliability (`reliability.js`)
 
-Three things make a value less reliable than it looks. The observatory flags each one in the same way on the map, in the legend, in the pop-up and the tables, and on the Housing page.
+Four things make a value less reliable than it looks. The observatory flags each one in the same way on the map, in the legend, in the pop-up and the tables, and on the Housing page.
 
 | Flag | Rule | Why this threshold |
 |---|---|---|
 | **margin of error** | a published 90% margin above **30% of the estimate**; an estimate of zero with any margin counts. For a change since a base year, either of the two years | 30% is the rule the Housing page has always used; here it is applied everywhere, and zero estimates with a margin (across all years, 299 cells of the Housing series and 242 of the economy series) are now italic there too |
+| **share of 100%** | a survey share of **exactly 100% with no margin of error** (`isWhole`) | every home that answered said the same; the proportion formula gives a margin of zero, which would read as exact, so `small_area.clean` publishes none. A sample of a few homes is not a sure value |
 | **small number** | a rate or share built on a count of **fewer than 10** (not zero): `per1000`, `perHU`, `shareJobs`, `shareArea`, `lq` of a count, and a rate whose dataset names the count it rests on (`counted`; `counted: false` opts a dataset out: administrative counts and federal formula figures, such as health centers and shortage areas, are not estimates from a few cases) | a convention, not a statistical test; 10 is the usual point below which a count is treated as small |
 | **withheld** | the source hides a figure that could identify one employer (QCEW sector series); the place has no value, and the legend says so | the definition of those series says it; a blank can also mean the sector has no employers there |
 
-How it shows: a hatched municipality on a shaded map (a dark line beside a white one, so it reads on pale and dark colors and in print), a dashed outline on a symbol, a legend row in words ("Hatched: margin of error above 30% of the estimate", with a count), italics in the pop-up and the workbench table with a sentence under them, and hidden text for screen readers. **Margins of error are not carried through a rescaling**: the flags describe the published estimate, and the legend says so when a view other than "as published" is flagged. Each dataset's card lists the standing cautions of its kind (a survey estimate, counted at the workplace, a derived series, an area is not its people).
+How it shows: a hatched municipality on a shaded map (a dark line beside a white one, so it reads on pale and dark colors and in print), a dashed outline on a symbol, a legend row in words ("Hatched: margin of error above 30% of the estimate", with a count), italics in the pop-up and the workbench table with a sentence under them, and hidden text for screen readers. **Margins of error are not carried through a rescaling**: the flags describe the published estimate, and the legend says so when a view other than "as published" is flagged. **An estimate with no margin for any other reason is not flagged**, because nothing says it is rough: the legend counts it in a line of its own ("76 values have no margin of error, so they are not marked"), and the dataset's card says why a margin can be missing. Most are totals the Census Bureau fixes to its own estimates (docs/small-area.md, section 3). Each dataset's card lists the standing cautions of its kind (a survey estimate, counted at the workplace, a derived series, an area is not its people).
 
 ## Adapters (`adapters.js`)
 

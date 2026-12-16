@@ -404,7 +404,7 @@ class Wiring(unittest.TestCase):
     def test_it_is_not_listed_in_the_inventory_or_counted_as_a_published_file(self):
         self.assertIn(dcat.NAME, ledger.NOT_LISTED)
         self.assertIn("registry.json", ledger.NOT_LISTED)
-        self.assertEqual(set(governance.INVENTORY), {"registry.json", dcat.NAME})
+        self.assertEqual(set(governance.INVENTORY), {"registry.json", dcat.NAME, "datapackage.json"})
         self.assertNotIn(dcat.NAME, {f["file"] for f in load(DATA / "registry.json")["files"]})
 
     def test_it_has_a_contract_record_as_a_generated_file_of_the_site(self):

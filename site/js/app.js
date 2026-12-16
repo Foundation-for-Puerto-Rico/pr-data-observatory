@@ -529,7 +529,7 @@ const MT_LINK = (/(?:^#|&)mt=([\w:.-]+)(?=&|$)/.exec(location.hash) || [])[1] ||
 // The lesson of the Learn page that teaches a tool or a layer (js/learn_links.js, written by learn.py; decision 106, step 2): loaded the first time a help
 // button is pressed or the Tools pane opens. A layer's "?" shows the link under its text.
 let llP = null;
-const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=7').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=9').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
 const lessonName = (l) => T('Lesson: {title}', { title: l[1][I18N.lang === 'es' ? 'es' : 'en'] || l[1].en });
 document.addEventListener('click', (e) => {
   const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
@@ -568,7 +568,7 @@ function renderAbout() {
 // ── Shareable state: #Municipality&c=lat,lng,zoom&l=layers&s=shading ──────────
 // The schema is shared with the 3D view (js/core/viewstate.js, docs/view-state.md): what this map does not use (the 3D camera's b= and p=, a layer or a measure
 // of the 3D view only, a key of a later version) is kept as it came, and the 3D link carries the whole address.
-const LAYER_KEYS = { surfheat: 'lySurfHeat', places: 'lyPlaces', flood: 'lyFlood', slr: 'lySlr', routes: 'lyRoutes', stops: 'lyStops', hubs: 'lyHubs', taxi: 'lyTaxi', prot: 'lyProt', landuse: 'lyLanduse', soil: 'lySoil', slide: 'lySlide', slope: 'lySlope', contours: 'lyContours', landcover: 'lyLandcover', watersheds: 'lyWatersheds', comunidades: 'lyComunidades', wcrp: 'lyWcrp', oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', townhalls: 'lyTownhalls', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', barrios: 'lyBarrios', muni: 'lyMuni', rings: 'walkRings', now: 'lyNow', gaps: 'lyGaps', xfer: 'lyXfer', districts: 'lyDistricts', birds: 'lyBirds', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', assisted: 'lyAssisted', colleges: 'lyColleges', closedschools: 'lyClosedSchools', qct: 'lyQct', nmtctracts: 'lyNmtcTracts', munimoney: 'lyMuniMoney' };
+const LAYER_KEYS = { surfheat: 'lySurfHeat', places: 'lyPlaces', flood: 'lyFlood', slr: 'lySlr', routes: 'lyRoutes', stops: 'lyStops', hubs: 'lyHubs', taxi: 'lyTaxi', prot: 'lyProt', landuse: 'lyLanduse', soil: 'lySoil', slide: 'lySlide', slope: 'lySlope', contours: 'lyContours', landcover: 'lyLandcover', landchange: 'lyLandcoverChange', watersheds: 'lyWatersheds', comunidades: 'lyComunidades', wcrp: 'lyWcrp', oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', townhalls: 'lyTownhalls', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', barrios: 'lyBarrios', muni: 'lyMuni', rings: 'walkRings', now: 'lyNow', gaps: 'lyGaps', xfer: 'lyXfer', districts: 'lyDistricts', birds: 'lyBirds', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', assisted: 'lyAssisted', colleges: 'lyColleges', closedschools: 'lyClosedSchools', qct: 'lyQct', nmtctracts: 'lyNmtcTracts', munimoney: 'lyMuniMoney', femahomes: 'lyFemaHomes' };
 let hashTimer = null, ready = false;
 // The base map the viewer chose (bm=<a name of OPTIONS in js/core/basemap.js>, which loads after ready, so the names are listed here too: a test keeps them
 // equal), carried in the address and in the 3D link; null: none chosen, so each view opens on the viewer's default kept in this browser, or on its own
@@ -652,6 +652,7 @@ map.on('click', e => {
   if (S.soil && $('#lySoil').checked) sections.push(...soilAt(e.latlng));   // js/soil.js
   if (window.slopeAt && $('#lySlope').checked) sections.push(...slopeAt(e.latlng));   // js/terrain.js
   if (window.landcoverAt && $('#lyLandcover').checked) sections.push(...landcoverAt(e.latlng));   // js/landcover.js
+  if (window.landcoverChangeAt && $('#lyLandcoverChange').checked) sections.push(...landcoverChangeAt(e.latlng));
   if (window.shedAt && $('#lyWatersheds').checked) sections.push(...shedAt(e.latlng));
   if ($('#lyComunidades').checked && S.comunidades) featuresAt(S.comunidades, e.latlng, () => true, 1).forEach(f => sections.push(comunidadPopup(f.properties, false)));
   const bf = $('#lyBarrios').checked && S.barrios ? featuresAt(S.barrios, e.latlng, () => true, 1)[0] : null;
@@ -681,11 +682,12 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=41')).then(() => addJs('js/facilities.js?v=24')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
-['oz', 'nmtctracts', 'qct', 'munimoney', 'habitat', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'closedschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=42')).then(() => addJs('js/facilities.js?v=25')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'closedschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'];
+FAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
-const helpLoad = () => helpP || (helpP = allIn([I18N.load('help'), helpJs = helpJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/help.js?v=15'; s.onload = ok; s.onerror = () => { s.remove(); helpJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); })]).catch(e => { helpP = null; throw e; }));
+const helpLoad = () => helpP || (helpP = allIn([I18N.load('help'), helpJs = helpJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/help.js?v=16'; s.onload = ok; s.onerror = () => { s.remove(); helpJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); })]).catch(e => { helpP = null; throw e; }));
 document.addEventListener('click', e => { const h = e.target.closest('[data-help]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); (key.startsWith('fac_') ? facLoad() : helpLoad()).then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);
 $('#lyMuni').onchange = e => { if (muniLayer) { e.target.checked ? (map.addLayer(muniLayer), map.getZoom() >= 10 && map.addLayer(labelLayer)) : (map.removeLayer(muniLayer), map.removeLayer(labelLayer)); } writeHash(); };
 $('#lySlr').onchange = e => { setSlr(e.target.checked); writeHash(); };
@@ -706,7 +708,9 @@ const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.t
 Core.activelayers.mount(Core.activelayers.combine(
   Core.activelayers.switches(Object.entries(LAYER_KEYS).filter(([k]) => k !== 'muni').map(([, id]) => $('#' + id)), { walkRings: () => T('Walk rings') }, { walkRings: () => map.hasLayer(ringLayer) }),   // the rings count while they are drawn (zoom 14 and stops or stations on)
   Core.activelayers.econ(() => typeof ECON !== 'undefined' && ECON.api),
-  Core.activelayers.plan(() => typeof Plan !== 'undefined' && Plan.root ? Plan : null)), $('#map'));
+  Core.activelayers.plan(() => typeof Plan !== 'undefined' && Plan.root ? Plan : null),
+  // the panel's Workbench button while no dataset by municipio is on the map (with one, the dataset cards bring their own): places open as a list (js/points.js)
+  { ...Core.activelayers.state(() => null, () => {}), actions: () => ECON.api.active().length ? [] : [{ label: T('Workbench'), icon: 'table_view', on: document.body.classList.contains('bench-open'), run: () => Workspace.bench() }] }), $('#map'));
 // Map space (review 2026-11-05): what covers the map, in px from each edge: the chip and message at the top, the On the map panel pinned on the right of a wide screen,
 // the legend at the bottom. Pop-ups open inside what is left, and the island's whole view is centered in it (a pan, not a padded fit: that would drop a zoom level).
 function mapInsets() {
@@ -790,8 +794,9 @@ const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 // Land cover: js/landcover.js, loaded on first use (GeoAI sources step B; docs/land-cover.md)
 let lcLoadP = null;
-const landcoverLoad = () => lcLoadP || (lcLoadP = allIn([I18N.load('landcover'), addJs('js/landcover.js?v=1')]).catch(e => { lcLoadP = null; throw e; }));
+const landcoverLoad = () => lcLoadP || (lcLoadP = allIn([I18N.load('landcover'), addJs('js/landcover.js?v=2')]).catch(e => { lcLoadP = null; throw e; }));
 $('#lyLandcover').onchange = guarded(async e => { $('#landcoverLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await landcoverLoad(); await window.landcoverOn(); } else if (window.landcoverOff) window.landcoverOff(); });
+$('#lyLandcoverChange').onchange = guarded(async e => { $('#landcoverChangeLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await landcoverLoad(); await window.landcoverChangeOn(); } else if (window.landcoverChangeOff) window.landcoverChangeOff(); });
 async function loadComunidades() {
   if (!ceLayer) {
     S.comunidades = await getJson('data/comunidades.geojson', 'Comunidades Especiales');   // the program's name, the same in Spanish
@@ -900,7 +905,7 @@ function startBasemap() {
   const off = () => map.getContainer().dataset.basemap = 'off';
   (window.Core.basemap ? Promise.resolve() : addJs('js/core/basemap.js?v=8')).then(() => {
     const B = Core.basemap;
-    bmH = Core.basemap.leaflet(map, { style: bmLink || B.stored(), onState: (st, msg) => { osmiSync(st); if (st === 'off') Core.basemap.notice(map.getContainer(), msg); } });   // its own notice: the message bar may hold an Undo
+    bmH = Core.basemap.leaflet(map, { style: bmLink || B.stored(), onState: (st, msg) => { osmiSync(st); if (window.landcoverChangeBase) window.landcoverChangeBase(); if (st === 'off') Core.basemap.notice(map.getContainer(), msg); } });   // its own notice: the message bar may hold an Undo
     // a pick is kept as the viewer's default only once its style has loaded (keep), as in 3D; a style that loads also takes away a pending failure notice
     bmCtl = B.control($('#basemap'), { value: bmH.name, onPick: n => { bmLink = n; bmH.set(n, { keep: true }); writeHash(); } });
   }, () => { off(); osmiSync('off'); });

@@ -5,6 +5,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -23,7 +24,7 @@ class Outlines(unittest.TestCase):
         self.out = json.loads((D / "geo" / "mapby.geojson").read_text(encoding="utf-8"))["features"]
 
     def test_published_is_a_fresh_build(self):
-        self.assertEqual((D / "geo" / "mapby.geojson").read_text(encoding="utf-8"), G.build())
+        self.assertTrue(header.same_text((D / "geo" / "mapby.geojson").read_text(encoding="utf-8"), G.build()), "run python mapby_geo.py")
 
     def test_each_outline_covers_its_parts(self):
         munis = {str(f["properties"]["GEOID"])[:5]: shape(f["geometry"]) for f in json.loads((D / "municipios.geojson").read_text(encoding="utf-8"))["features"]}

@@ -42,6 +42,7 @@ from shapely.strtree import STRtree
 
 import exposure
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "facility_exposure"
@@ -451,7 +452,7 @@ def build(refresh=False, check=False):
         bad = 0
         for path, d in files:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            same = old is not None and drop(old) == drop(json.loads(json.dumps(d, ensure_ascii=False)))
+            same = old is not None and drop(header.bare(old)) == drop(json.loads(json.dumps(d, ensure_ascii=False)))
             print(f"  {path.name}: {'matches' if same else 'DIFFERS'}")
             bad += not same
         return 1 if bad else 0
