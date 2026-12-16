@@ -2917,7 +2917,7 @@
   "licence": "EPA Standard Open Data License: unless otherwise specified, data EPA produces are in the public domain (17 U.S.C. 105); EPA disclaims any warranty",
   "licence_class": "open",
   "licence_url": "https://edg.epa.gov/EPA_Data_License.html",
-  "credit": "Source: US EPA, Toxics Release Inventory, Basic Data File for Puerto Rico (reporting year 2024), downloaded October 2026",
+  "credit": "Source: US EPA, Toxics Release Inventory, Basic Data File for Puerto Rico (reporting year 2024 for the count of facilities, 2025 for the pounds released), downloaded October and December 2026",
   "access": "Envirofacts' download service (no key): the Basic Data File of Puerto Rico for the newest reporting year EPA has published (the build tries this year and the three before). One row per chemical; the build keeps one row per facility with its TRI id, name, industry sector, reporting year and point. Street addresses, parent companies and the rest are dropped as the file is read.",
   "cadence": "EPA publishes a reporting year's data the following summer and revises it later. The observatory re-reads it when the conditions unit is rebuilt (python conditions.py --refresh tri).",
   "used_for": "TRI facilities in each barrio and municipio (conditions_series.json and conditions_barrio.json: epa_tri). Pounds of toxic chemicals released, in total and to the air, in each municipio (infrastructure_series.json: tri_release_lb, tri_air_lb). No name or point is published.",
