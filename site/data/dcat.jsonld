@@ -2401,8 +2401,8 @@
       "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
      },
      "description": {
-      "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil. 217 records and 28 fields.",
-      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 28 campos."
+      "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil. 217 records and 29 fields.",
+      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 29 campos."
      },
      "keyword": {
       "en": [
@@ -2415,8 +2415,8 @@
       ]
      },
      "issued": "2026-12-14",
-     "modified": "2026-12-14",
-     "version": "1",
+     "modified": "2026-12-16",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -2432,7 +2432,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/electricity_bill.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 19605,
+       "byteSize": 20147,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -11951,7 +11951,7 @@
     "en": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)"
    },
    "publisherName": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico), on filings by LUMA Energy",
-   "page": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2020-0001",
+   "page": "https://energia.pr.gov/numero_orden/nerp-mi-2020-0001/",
    "rights": {
     "@type": "dcterms:RightsStatement",
     "label": {
@@ -11962,7 +11962,7 @@
    "provenance": {
     "@type": "dcterms:ProvenanceStatement",
     "label": {
-     "en": "The Energy Bureau sets every factor in its orders; LUMA tabulates them in its table of factors, which bars scripts. The build checks each period against the orders a script can read: every period from May 2023 on but January to March 2024 (a scanned order) is confirmed there. The factors of the other periods (May 2019 to May 2023, and January to March 2024) are compiled by FPR from LUMA's table, because the orders that set them cannot be read by a script; the page marks them \"Compiled by FPR\"."
+     "en": "The Energy Bureau sets every factor in its orders, and every factor here is read from the order that sets it. A check stops the build when a factor does not appear at least twice in the orders."
     }
    }
   },
