@@ -183,7 +183,7 @@ def build():
   <nav class="views" aria-label="{t("Views")}">
     <a class="btn" href="index.html" title="{t("Map: every layer and tool, in 2D or 3D")}"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">{t("Map")}</span></a>
     <a class="btn" href="explore.html" title="{t("Map Gallery: ready-made maps, topics and your saved maps")}"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">{t("Map Gallery")}</span></a>
-    <a class="btn" href="data.html" title="{t("Data: every dataset, map layer and set of places")}"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">{t("Data")}</span></a>
+    <a class="btn" href="data.html" title="{t("Data: datasets, map layers and places")}"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">{t("Data")}</span></a>
     <a class="btn" href="workflows.html" title="{t("Workflows: steps that turn data into a result on the map")}"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">{t("Workflows")}</span></a>
     <a class="btn" href="knowledge.html" aria-current="page" title="{t("Knowledge: FPR studies, analyses and tools")}"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">{t("Knowledge")}</span></a>
     <a class="btn" href="dictionary.html" title="{t("Data Dictionary: meanings, sources, licenses, how to cite")}"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">{t("Data Dictionary")}</span></a>

@@ -21,7 +21,7 @@
   },
   "method": "federal_awards.py asks USAspending.gov's API (spending_by_category) for the obligations with place of performance Puerto Rico in each finished federal fiscal year, once for each award type: assistance by assistance listing, contracts by awarding agency. Each listing takes its function from the function crosswalk (dictionary_src/spending_crosswalk.csv), or else its agency's default function (low confidence); a contract takes its awarding agency's default. Loans are the estimated cost to the government, not the amount lent.",
   "how_to_read": "Compare the functions of one year, or one function across years. An obligation is a commitment to pay, recorded when the award is made or changed, so a large multi-year grant can show up in a single year.",
-  "cautions": [
+  "caveats": [
    "Never add these figures to the Commonwealth budget: the budget's federal funds are federal grants here too.",
    "FEMA Public Assistance and Hazard Mitigation are also in the FEMA disaster funding page, from OpenFEMA; do not add the two.",
    "The function of each program comes from a crosswalk reviewed on 2026-11-09 (UN COFOG); programs without their own row take their agency's function.",

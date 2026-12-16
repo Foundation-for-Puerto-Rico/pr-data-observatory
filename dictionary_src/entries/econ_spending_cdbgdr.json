@@ -21,7 +21,7 @@
   },
   "method": "cdbg_dr.py asks USAspending.gov's API (spending_by_geography) for each final federal fiscal year, filtered to the Department of Housing's disaster grant numbers: subawards by municipio, subawards for Puerto Rico as a whole and the prime grants for Puerto Rico as a whole. The yearly block grants and the COVID grant are left out.",
   "how_to_read": "Compare municipios per resident over the same years. Read the subawards next to the prime grants: they are the part of the money that is placed, not all of it.",
-  "cautions": [
+  "caveats": [
    "Subawards are part of the prime grants and are already inside the federal money by function: never add the two.",
    "Only first-tier subawards the Department reports under the federal transparency law (FFATA), usually $30,000 or more, are here; its own program spending is not placed.",
    "A subaward is placed where the work is reported, which can differ from where the people it helps live.",

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/economy.css?v=42">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
-<script src="js/i18n.js?v=120" data-page="map"></script>
+<script src="js/i18n.js?v=121" data-page="map"></script>
 </head>
 <body class="ws-map">
 <noscript><div style="padding:16px;background:#FFE9A8;color:#5A3500;position:relative;z-index:3000">This map needs JavaScript. The Housing page lists its tables without it.</div></noscript>
@@ -45,7 +45,7 @@
   <nav class="views" aria-label="Views">
     <a class="btn" href="index.html" aria-current="page" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
     <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
-    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="data.html" title="Data: datasets, map layers and places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
     <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
     <a class="btn" href="knowledge.html" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
     <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
@@ -167,6 +167,10 @@
     <div class="layer">
       <label><input type="checkbox" id="lyQct"><span class="sw" style="background:#00796B"></span><span class="ly-name">Qualified Census Tracts <small class="src" translate="no">HUD</small></span></label>
       <button type="button" class="help-btn" data-help="fac_qct" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyFemaHomes"><span class="sw" style="background:linear-gradient(90deg,#fee5d9,#fb6a4a,#a50f15)"></span><span class="ly-name">Homes FEMA inspected after disasters (ZIP codes) <small class="src" translate="no">OpenFEMA</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_femahomes" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">school</span>Education</h2>
@@ -619,15 +623,15 @@
 <script src="js/core/legend.js?v=3"></script>
 <script src="js/core/stack.js?v=25"></script>
 <script src="js/core/activelayers.js?v=15"></script>
-<script src="js/core/viewstate.js?v=41"></script>
+<script src="js/core/viewstate.js?v=42"></script>
 <script src="js/access.js?v=10"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/plan.js?v=10"></script>
 <script src="js/core/cleanview.js?v=1"></script>
-<script src="js/app.js?v=160"></script>
+<script src="js/app.js?v=161"></script>
 <script src="js/network.js?v=21"></script>
 <script src="js/econ_shell.js?v=76"></script>
-<script src="js/chatboot.js?v=107"></script>
+<script src="js/chatboot.js?v=108"></script>
 <script src="js/catalog.js?v=17"></script>
 <script src="js/ws_map.js?v=11"></script>
 </body>
