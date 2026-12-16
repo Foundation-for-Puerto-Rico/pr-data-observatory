@@ -31,15 +31,35 @@ class Method(unittest.TestCase):
         self.assertEqual(sorted(set(cols.tolist())), [0, 1, 2, 3, 4, 5])
 
 
+@unittest.skipIf(np is None, "numpy is not installed")
+class Change(unittest.TestCase):
+    def test_only_a_class_held_through_both_periods_counts(self):
+        import landcover_change as change
+        years = change.FIRST + (2020, 2021) + change.LAST
+        cells = {"steady": [0] * 8, "changed": [0, 0, 0, 1, 1, 3, 3, 3], "flips in the first": [0, 1, 0, 1, 1, 3, 3, 3], "flips in the last": [0, 0, 0, 0, 0, 3, 0, 3],
+                 "one odd year between": [0, 0, 0, 3, 0, 0, 0, 0], "no data one year": [0, 0, -1, 1, 1, 3, 3, 3]}
+        by_year = {y: np.array([c[i] for c in cells.values()], dtype=np.int8) for i, y in enumerate(years)}
+        a, b, ch = change.compare(by_year)
+        self.assertEqual([k for k, x in zip(cells, ch) if x], ["changed"])
+        self.assertEqual((a[1], b[1]), (0, 3))
+        self.assertEqual([a[2], b[3], a[5]], [-1, -1, -1])
+
+    def test_a_cell_with_only_clouds_has_no_class(self):
+        import landcover_change as change
+        self.assertEqual(change.yearly_class(np.array([[0, 5, 9], [0, 0, 36]]), [0, 1]).tolist(), [1, -1])
+
+
 class Colors(unittest.TestCase):
     def test_every_pair_of_classes_is_told_apart_under_each_vision(self):
         sys.path.insert(0, str(ROOT / "docs" / "analysis" / "palettes-2026-10"))
         import colour_vision as cv
         import landcover
         rows = landcover.LAND + [landcover.WATER_ROW]
-        for kind in ("normal", "protan", "deutan", "tritan"):
-            for a, b in itertools.combinations(rows, 2):
-                self.assertGreater(cv.distance(a[4], b[4], kind), 5.0, (kind, a[0], b[0]))
+        light = {r[0]: r[4] for r in rows}
+        for colors in (light, {**light, **landcover.ON_DARK}):            # on a light base map, and the change layer's on a dark one
+            for kind in ("normal", "protan", "deutan", "tritan"):
+                for a, b in itertools.combinations(colors, 2):
+                    self.assertGreater(cv.distance(colors[a], colors[b], kind), 5.0, (kind, a, b))
 
 
 class Published(unittest.TestCase):
@@ -53,7 +73,7 @@ class Published(unittest.TestCase):
         n = len(self.s["geo"]["ids"])
         self.assertEqual(n, 79)
         self.assertEqual(self.s["geo"]["ids"][-1], "72")
-        land = [v for v in self.s["vars"] if v["key"] != "lc_water_pct"]
+        land = [v for v in self.s["vars"] if v["key"].startswith("lc_") and v["key"] != "lc_water_pct"]
         self.assertEqual(len(land), 6)
         for y in map(str, self.s["years"]):
             for i in range(n):
@@ -66,8 +86,19 @@ class Published(unittest.TestCase):
         self.assertEqual(len(self.b["geo"]["ids"]), 901)
         self.assertEqual([v["key"] for v in self.b["vars"]], [v["key"] for v in self.s["vars"]])
         for v in self.b["vars"]:
-            self.assertEqual(sorted(v["years"]), sorted(map(str, self.s["years"])))
+            self.assertEqual(sorted(v["years"]), ["2024"] if v["key"].startswith("lcc_") else sorted(map(str, self.s["years"])))
             self.assertTrue(all(len(col) == 901 for col in v["years"].values()))
+
+    def test_the_change_shares_hold_together(self):
+        v = {x["key"]: x["years"]["2024"] for x in self.s["vars"] if x["key"].startswith("lcc_")}
+        self.assertEqual(len(v), 4)
+        for i, name in enumerate(self.s["geo"]["names"]):
+            self.assertLessEqual(v["lcc_to_built_pct"][i] + v["lcc_to_trees_pct"][i], v["lcc_changed_pct"][i] + 0.02, name)
+            self.assertLessEqual(v["lcc_to_trees_pct"][i] + v["lcc_from_trees_pct"][i], v["lcc_changed_pct"][i] + 0.02, name)
+        n = self.s["notes"]["change"]
+        self.assertLess(n["alternating_years_ha"], 0.15 * n["changed_ha"])
+        c = json.loads((DATA / "landcover_surface_change.json").read_text(encoding="utf-8"))
+        self.assertEqual((c["bounds"], c["size"], c["changed_ha"]), (self.m["bounds"], self.m["size"], n["changed_ha"]))
 
     def test_the_image_and_its_classes(self):
         png = (DATA / self.m["image"]).read_bytes()
