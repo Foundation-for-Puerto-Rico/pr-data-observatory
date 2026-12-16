@@ -224,6 +224,8 @@ def validate(entries, sources, aliases, inv, known_ids=None, domain_ids=None):
             P.append((sev, f, i, msg))
         for k in sorted(k for k in set(e) - KNOWN if not k.startswith("_")):   # a misspelled field would be left out of the page with no notice
             err(f"unknown field '{k}' (the fields of an entry are in dictionary.py, KNOWN)")
+        for k in sorted(k for k, v in e.items() if not k.startswith("_") and "HANDOFF" in json.dumps(v)):   # readers see this text
+            err(f"'{k}' names HANDOFF, an internal log: state the rule itself")
         for k in REQUIRED:
             if k not in e or e[k] in (None, "", [], {}):
                 if k == "where" and isinstance(e.get("where"), dict) and "files" in e["where"]:

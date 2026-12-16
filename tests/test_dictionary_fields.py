@@ -21,6 +21,13 @@ class Fields(unittest.TestCase):
     def test_no_entry_has_one(self):
         self.assertEqual([e["id"] for e in self.entries if self.errors(e)], [])
 
+    def test_no_public_text_names_the_internal_log(self):
+        e = dict(self.entries[0])
+        bad = D.validate([{**e, "method": "Left out (HANDOFF decision 1)."}], {}, {}, {})
+        self.assertTrue(any(sev == "error" and "internal log" in m for sev, _, _, m in bad))
+        for p in sorted(D.DATA.glob("dictionary*.json")):   # the entries, the sources, the groups and the glossary
+            self.assertNotIn("HANDOFF", p.read_text(encoding="utf-8"), p.name)
+
     def test_the_cautions_of_the_public_money_entries_reach_the_page(self):
         page = {}
         for p in D.DATA.glob("dictionary_detail_*.json"):
