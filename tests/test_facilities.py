@@ -55,7 +55,7 @@ class Kept(unittest.TestCase):
         self.assertIn("physical_state='PR' AND entity_type='Library'", fa.fetch_usac.__code__.co_consts)
 
     def test_names_lose_telephones_and_web_addresses(self):
-        self.assertEqual(fa.clean_name("Villa Valle Verde A Y B, 829-3343"), "Villa Valle Verde A Y B")
+        self.assertEqual(fa.clean_name("Biblioteca Ejemplo A Y B, 829-3343"), "Biblioteca Ejemplo A Y B")
         self.assertEqual(fa.clean_name("Centro (787) 555-1234"), "Centro")
         self.assertEqual(fa.clean_name("Biblioteca info@example.org"), "Biblioteca")
         self.assertEqual(fa.clean_name("Centro www.example.org"), "Centro")
