@@ -21,7 +21,7 @@
   },
   "method": "federal_outlays.py asks USAspending.gov's award search for every grant (award types 02 to 05) and contract (A to D) with place of performance Puerto Rico signed in each federal fiscal year from 2020, with its Award Amount (obligation over the award's life) and Total Outlays. USAspending has outlays from fiscal year 2020, so older awards are not read. Each program takes its function from the function crosswalk; a contract takes its awarding agency's default. FEMA Public Assistance (97.036) is left out.",
   "how_to_read": "Read the share paid out of each function or signing year: a low share means money committed and not yet paid to the recipients, which is usual for large multi-year grants such as disaster recovery. Older signing years have had more time to pay out.",
-  "cautions": [
+  "caveats": [
    "Paid out is what the federal Treasury paid to the recipient (for example, a Commonwealth agency), not what the recipient has spent on the work.",
    "Contract outlays are often not reported: about a third of the contracts report none, so the contracts' share paid out is understated.",
    "Never add these figures to the federal money by year of obligation: they are the same awards counted by the year they were signed.",
