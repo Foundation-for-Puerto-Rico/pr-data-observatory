@@ -232,7 +232,7 @@ def build(refresh=False, check=False):
     rows = sorted([[a, funds.index(f), concepts.index(c), functions.index(fn), [round(x) for x in vals]] for (a, f, c, fn), vals in agg.items()],
                   key=lambda r: (r[0], r[1], r[2], r[3]))
     doc = {"version": 1, "built": retrieved, "source": "ogp", "unit": "USD", "level": "state", "fiscal_year_basis": "pr_jul_jun",
-           "crosswalk": "reviewed 2026-11-09 (dictionary_src/spending_crosswalk.csv, HANDOFF decisions 76 and 92)", "years": sorted({y for y, _ in keys}),
+           "crosswalk": "reviewed 2026-11-09 (dictionary_src/spending_crosswalk.csv)", "years": sorted({y for y, _ in keys}),
            "columns": [{"year": y, "stage": s, "sheet": chosen[(y, s)][0].replace("__", "/"), "stated_total": round(chosen[(y, s)][2]),
                         "total": round(sum(r[4][i] for r in rows))} for i, (y, s) in enumerate(keys)],
            "agencies": dict(sorted(agencies.items())), "funds": funds, "concepts": concepts, "functions": functions, "rows": rows,
