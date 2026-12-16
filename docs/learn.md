@@ -1,6 +1,6 @@
 # Learn: lessons on maps and spatial analysis
 
-The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a question, with the observatory's own data and tools as the examples. HANDOFF decision 106; the plan, the 17 lessons and the five steps are in `docs/learn-proposal-2026-11.md`. **All five steps are built: the page, all seventeen lessons, the printable workshop guide, the link that opens a map tool, and the links from the map's tools, layers and glossary pop-ups to their lesson.** Decision 137 made every lesson one the visitor does, and its step 6 added six more: **24 lessons** in all ("The six lessons of step 6").
+The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a question, with the observatory's own data and tools as the examples. HANDOFF decision 106; the plan, the 17 lessons and the five steps are in `docs/learn-proposal-2026-11.md`. **All five steps are built: the page, all seventeen lessons, the printable workshop guide, the link that opens a map tool, and the links from the map's tools, layers and glossary pop-ups to their lesson.** Decision 137 made every lesson one the visitor does, and its step 6 added six more ("The six lessons of step 6"). Decision 138 added one about the Workflows page: **25 lessons** in all.
 
 | Lesson | Part | What it teaches | Real example |
 |---|---|---|---|
@@ -28,6 +28,7 @@ The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a 
 | `learn_src/do_more.js` | Called by `figures.js`: the values and the right answers of the six lessons that step 6 of decision 137 added (A8, A9, B7, B8, B9, C4). |
 | `learn_src/png8.js` | Reads the pixels of the Surface heat image, for `do_read.js` (A2) and `do_more.js` (A9). |
 | `learn_profile.py`, `learn_src/profile.json` | The heights of the ground along one line from coast to coast, for lesson A9, read once from the USGS 3D Elevation Program and kept in the repository. `python learn_profile.py --check` checks the file without the network. The build does not run the script. |
+| `learn_src/do_flow.js` | Run by `learn.py`: the values and the right answers of lesson D3 (decision 138), computed by the Workflows page's own code, `site/js/ws_flows.js`. |
 | `learn_src/draw.js` | What `do_read.js` and `do_ask.js` share to make a drawing: meters to a degree, the rings of a shape, clipping to a box, and an SVG path. |
 | `site/learn.html` | The page: the lessons' own text, in English, and one card drawing for each built lesson (`<symbol id="lg-<id>">`). |
 | `site/js/learn_page.js` | Draws the lesson list (the path through the four parts), opens one lesson at a time and keeps the visitor's marks. It adds the kit and the lesson's own files when a lesson is opened. |
@@ -62,7 +63,7 @@ Each lesson has:
 
 **No lesson types a figure.** `learn.py` computes every value from the published data files and writes it to the lesson's own file, loaded when the lesson is opened. `learn_items.js` holds the list of the lessons and no figure.
 
-All 24 lessons are lessons the visitor does ("Lessons you do"). `learn.py` still computes the rows of the tables below by itself, for three uses: `figures()` checks with them that the lessons count the same places, `tests/test_learn.py` works each lesson's answers out a second time against them, and `learn.agree()` stops the build when a lesson and `learn.py` count differently ("The six lessons of Ask a question", "The five lessons of Judge a map and Take it further").
+All 25 lessons are lessons the visitor does ("Lessons you do"). `learn.py` still computes the rows of the tables below by itself, for three uses: `figures()` checks with them that the lessons count the same places, `tests/test_learn.py` works each lesson's answers out a second time against them, and `learn.agree()` stops the build when a lesson and `learn.py` count differently ("The six lessons of Ask a question", "The five lessons of Judge a map and Take it further").
 
 | Lesson | Figure | Read from |
 |---|---|---|
@@ -202,7 +203,7 @@ Step 3 added four helpers and widened two kinds. A lesson uses them in place of 
 - **It loads when the lesson is opened.** `learn_page.js` adds the kit and the lesson's files when the lesson comes within 600 px of the screen, or when a link opens it. Until then, and if a file does not load, the lesson shows its text, its map links and its two questions as `<details>`; the parts the script draws are `hidden`.
 - **It prints.** A question prints with its answer and the reason. The figure prints as it stands.
 - **Both languages.** The kit and each lesson have their own Spanish module (`es.learn.kit.js`, `es.learn.<id>.js`), loaded before the lesson draws. Spanish uses "usted".
-- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 8 KB, the small map of the municipios 17 KB, and each lesson its own part: A1 9 KB, A2 11 KB, A3 8 KB, A4 13 KB, A5 9 KB, A6 10 KB, A7 11 KB, B1 8 KB, B2 14 KB, B3 9 KB, B4 9 KB, B5 9 KB, B6 10 KB, C1 11 KB, C2 11 KB, C3 9 KB, D1 7 KB, D2 8 KB, A8 10 KB, A9 9 KB, B7 9 KB, B8 8 KB, B9 11 KB, C4 8 KB. A lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
+- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 8 KB, the small map of the municipios 17 KB, and each lesson its own part: A1 9 KB, A2 11 KB, A3 8 KB, A4 13 KB, A5 9 KB, A6 10 KB, A7 11 KB, B1 8 KB, B2 14 KB, B3 9 KB, B4 9 KB, B5 9 KB, B6 10 KB, C1 11 KB, C2 11 KB, C3 9 KB, D1 7 KB, D2 8 KB, D3 8 KB, A8 10 KB, A9 9 KB, B7 9 KB, B8 8 KB, B9 11 KB, C4 8 KB. A lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
 
 ### The seven lessons of Read a map
 
@@ -331,6 +332,21 @@ A test of `tests/learn.test.js` lists the map tools that no lesson names. It rep
 - **The workshop guide did not change.** Its plan still fits in 90 minutes with the lessons it had.
 - **The questions on the real map were answered on the local preview on 2026-12-15** and gave the lessons' answers: 5 municipios high in both (A8), 1.3 times (A9), 20 of 78 (B7), Porta del Sol Sur with 29.2% (B8), 2024 (B9) and the Census Bureau's terms (C4).
 
+### D3, Steps that give a result (decision 138, 15 December 2026)
+
+The lesson that the button "Learn how to use Workflows" opens, beside the title of `workflows.html`. It teaches the idea of a workflow and the five things to do on that page.
+
+| Guess first | The figure, and what changes it | Challenge | On the real page | Read from |
+|---|---|---|---|---|
+| Which results change when the second step changes | Five steps on the public schools, each with what it gives. Change the limit of students (second step) or the flood area (third step): each step says "As before" or "Worked out again" | Fewer than half of the schools on the list; then more of them inside, with the same list | The schools inside the flood area in one municipio, in the example "Public schools in the 1% flood zone" | `public_schools.geojson`, `flood.geojson`, `municipios.geojson` |
+
+- **The numbers are the page's.** `learn_src/do_flow.js` runs `ws_flows.js` itself on every setting the lesson offers, and on the schools example as it opens. A change in how the page counts changes the lesson at the next build. `tests/test_learn.py` counts the schools again with another tool (shapely).
+- **It quotes no bridge figure.** An automated rebuild writes `bridges.geojson`, so a number from it would go stale here (the first rule of "The figures"). The lesson links to the bridges example, which computes its own.
+- **The order question is checked, not assumed.** The build runs the 24 orders of the four steps on the page's code and stops unless exactly one gives a table that says how many places lie inside.
+- **The second practice question says what the page can do.** A test fails when the page gets a new kind of step, so that someone reads the question again.
+- **The names of the steps, the columns and the buttons are the page's own,** in both languages (a test compares them).
+- **One new glossary term:** workflow.
+
 ### How to turn a lesson into one the visitor does
 
 1. In `learn_src/lessons.json`, give the lesson `"do": true`, and put what its figure needs under `figures.<id>` (sizes of drawings, steps of sliders and tolerances; never an answer).
@@ -381,7 +397,7 @@ The Learn page opens on the lesson list. A lesson opens alone. The address says 
 
 - **Nothing jumps.** The page's own HTML is the list (`data-view="home"` on `<main>`; a rule in `learn.css` hides the lessons). A link straight to a lesson shows it before any script runs (`:target`). `learn_page.js` then sets what is open (`hidden` on each section).
 - **Without scripts** the page shows every lesson (`<noscript>` in the page's head).
-- **The path.** The lessons run A1 to D2 in the order of the registry's parts. "Previous lesson" and "Next lesson" cross from one part to the next. The first lesson has no previous and the last has no next.
+- **The path.** The lessons run A1 to D3 in the order of the registry's parts. "Previous lesson" and "Next lesson" cross from one part to the next. The first lesson has no previous and the last has no next.
 - **Moving.** What opens starts at the top of the screen, and its heading takes the keyboard focus. Back on the list, the visitor is at the card of the lesson just left.
 - **The bar under the top bar.** A part's name opens the list at that part. In the whole page it goes to the part's first lesson, as before; that is also where it goes without scripts.
 - **Printing.** A lesson that is open prints alone, without its buttons, and starts right under the notice. The guide still prints alone from its own button. The whole page prints from `?view=all`. The site's top bar and menu stay off the paper: `css/ws.css` shows them on screens up to 900 px wide with `!important`, a printed page is that narrow, and so the print rule of `learn.css` names `body.research .topbar` to win. Before this step they printed on every page.

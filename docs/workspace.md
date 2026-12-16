@@ -78,6 +78,7 @@ A layer of places (schools, colleges, bridges, libraries…) has points and no v
 - **Insights.** With no dataset by municipio on the map, the first layer of places shows. With one, the dataset shows, and "Figures for" lists both. The figures are the number of places, the layer's own note, the kinds (the classes of its colors, or its types), the ten municipios with the most and those with the fewest, and the tourism regions. Closed schools also show the last school year open.
 - **Filters.** A region, or "Only what the map shows", which counts the points inside the map's frame. With that switch on there is no ranking of municipios: part of a municipio can be outside the frame.
 - **They are counts, not rates**, and the panel says so.
+- **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
 - **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
 
 ### What is kept in the browser
@@ -133,6 +134,8 @@ Three things changed for every workflow, not only the examples:
 `tests/workspace.test.js` runs the transportation example on a small file, and checks every column and code that an example or `NAMES` uses against the published files: a code the source adds later fails the test until it has a name.
 
 To add an example: add it to `EXAMPLES`, add its file to the page's `on_use` list in `dictionary_src/routes.json`, give its columns words in `NAMES` if they are codes, and write the Spanish in `i18n_src/es/workspace_pages.json`.
+
+**The button "Learn how to use Workflows"** beside the title opens lesson D3 of the Learn page, "Steps that give a result" (`learn.html#lesson-workflow`; `docs/learn.md`). The lesson runs this page's code when it is built, so a change to a step, to the schools example or to a button's words needs `python learn.py` and a look at the lesson.
 
 ## A new page
 

@@ -125,7 +125,7 @@ const DO = (id) => { const js = read(`js/learn_do_${id}_data.js`), at = `window.
 const MAP = (() => { const js = read('js/learn_map.js'); return JSON.parse(js.slice(js.indexOf('{'), js.lastIndexOf('}') + 1)); })();
 const Classify = require(path.join(SITE, 'js', 'core', 'classify.js'));
 const READ = ['shapes', 'attributes', 'relations', 'classes', 'rates', 'sure', 'stack'], ASK = ['count', 'overlay', 'near', 'network', 'between', 'concentrate'];
-const LAST = ['areasize', 'cause', 'leftout', 'owndata', 'qgis'];   // "Judge a map" and "Take it further"
+const LAST = ['areasize', 'cause', 'leftout', 'owndata', 'qgis', 'workflow'];   // "Judge a map" and "Take it further"
 const SIX = ['pair', 'relief', 'conditions', 'regions', 'years', 'source'];   // the six lessons added in step 6
 const DOING = [...READ, 'pair', 'relief', ...ASK, 'conditions', 'regions', 'years', ...LAST.slice(0, 3), 'source', ...LAST.slice(3)];   // the lessons the visitor does, in the order of the path
 const SPANISH = Object.assign({}, ...['learn_kit', ...DOING.map(l => 'learn_do_' + l)].map(s => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', s + '.json'), 'utf8'))));
@@ -1317,6 +1317,60 @@ test('From the observatory to QGIS, the part the visitor does: the parts of a co
   tryAll(t, 'qgisP2', 3, 0, 2);
 });
 
+test('Steps that give a result, the part the visitor does: a change reaches the steps after it, and the numbers are the Workflows page\'s', async () => {
+  const D = DO('workflow'), t = doing('en', ['workflow']), { els, press } = t, tags = (n) => [...els['lnWorkflowView' + n].innerHTML.matchAll(/<span class="lk-tag">([^<]+)</g)].map(m => m[1]);
+  await tick();
+  assert.deepStrictEqual(tags(1), [], 'nothing is marked before a change');
+  const others = D.sizes.filter(s => s !== D.start.size);
+  for (const s of [...others, D.start.size]) {
+    press('workflow1', 'size', String(s));
+    assert.deepStrictEqual(tags(1), ['As before', ...Array(4).fill('Worked out again')], 'the second step and every one after it');
+    const x = D.states[s + ' ' + D.start.area], h = els.lnWorkflowView1.innerHTML;
+    for (const w of [`${x.kept} of ${x.all} schools kept.`, `${x.inside} of ${x.kept} schools lie inside.`, `A table with ${x.municipios} rows`]) assert.ok(h.includes(w), w);
+    for (const [n, all, inside] of x.top) assert.ok(h.includes(`<th scope="row">${n}</th><td>${all}</td><td>${inside}</td>`), n);
+  }
+  press('workflow1', 'area', D.areas[1]);
+  assert.deepStrictEqual(tags(1), ['As before', 'As before', ...Array(3).fill('Worked out again')]);
+  press('workflow1', 'size', '400');
+  assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 0, 'the figure does not finish the challenge');
+  press('workflow2', 'area', D.areas[1]); assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 0, 'more schools inside, but the whole list is still there');
+  press('workflow2', 'size', String(D.sizes[0])); assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 0, 'a longer list');
+  press('workflow2', 'size', '400'); assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 1);
+  press('workflow2', 'area', D.areas[1]); assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 1, 'the same choice again changes nothing');
+  press('workflow2', 'area', D.areas[0]); assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 1, 'fewer inside is not the goal');
+  press('workflow2', 'area', D.areas[1]); assert.strictEqual(done(els.lnWorkflowGoals.innerHTML), 2);
+  tryAll(t, 'workflowGuess', 3, 1, 3);
+  tryAll(t, 'workflowBack', 4, D.back.options.indexOf(D.back.answer), 3);
+  const o = D.practice.order.start.slice(), a = D.practice.order.answer;
+  press('workflowP1', 'check'); assert.ok(els.lnWorkflowP1.innerHTML.includes('0 of 4 are in the right place'), 'no step starts in its place');
+  for (let k = 0; k < a.length; k++) for (let i = o.indexOf(a[k]); i > k; i--) { press('workflowP1', 'up', i); [o[i - 1], o[i]] = [o[i], o[i - 1]]; }
+  press('workflowP1', 'check'); assert.strictEqual(said(els.lnWorkflowP1.innerHTML)[0], 'Right.');
+  ['yes', 'no', 'yes', 'no'].forEach((v, i) => press('workflowP2', 'put', `${i}:${v}`)); press('workflowP2', 'check');
+  assert.strictEqual(said(els.lnWorkflowP2.innerHTML)[0], 'Right.');
+});
+
+test('the Workflows page has a button that opens its lesson, and the lesson opens the examples the page has', () => {
+  const wf = read('workflows.html'), js = read('js/ws_flows.js'), sec = /<section class="block lesson" id="lesson-workflow"[\s\S]*?<\/section>/.exec(read('learn.html'))[0];
+  assert.match(wf, /<a class="btn" href="learn\.html#lesson-workflow">.*Learn how to use Workflows<\/a>/);
+  const links = [...sec.matchAll(/workflows\.html#example=([a-z]+)"/g)].map(m => m[1]);
+  assert.deepStrictEqual(links, ['bridges', 'schools']);
+  for (const id of links) assert.ok(js.includes(`{ id: '${id}', file: `), `the page has the example ${id}`);
+  // the step names and column names are the page's, in both languages; so are the buttons the lesson tells the visitor to press
+  const own = read('js/learn_do_workflow.js'), es = (s) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', s + '.json'), 'utf8')), P = es('workspace_pages'), L = es('learn_do_workflow'), T = es('learn');
+  for (const k of ['Source: a set of places', 'Keep the rows where', 'Mark the ones that lie inside', 'Summarize by municipio', 'Output: a table to download', 'Places', 'Inside']) {
+    assert.ok(js.includes(`T('${k}')`) && own.includes(`T('${k}')`), k);
+    assert.strictEqual(L[k], P[k], k);
+  }
+  const pressed = Object.entries(T).filter(([k]) => /^(Open an example, or|Choose from the menus|Press <b>Run|Download the table)/.test(k));
+  assert.strictEqual(pressed.length, 4);
+  for (const [k, v] of pressed) { const b = /<b>([^<]+)<\/b>/, en = b.exec(k)[1]; assert.strictEqual(b.exec(v)[1], (P[en] || P[en + ':']).replace(/:$/, ''), `the button's own Spanish: ${en}`); }
+  // what the second practice question says the page can do: it has those places and areas, and no step that measures a distance
+  const files = JSON.parse(read('data/registry.json')).files;
+  for (const f of ['libraries.geojson', 'historic_places.geojson', 'public_schools.geojson']) assert.ok(files.some(x => x.file === f && /\bpoints\b/i.test(x.title)), `${f} is a set of places of the page`);
+  assert.ok(files.some(x => x.file === 'protected.geojson') && js.includes("['protected', "));
+  assert.deepStrictEqual([.../const OPS = \(\) => \(\{(.*)\}\)/.exec(js)[1].matchAll(/(\w+): T\(/g)].map(m => m[1]), ['source', 'filter', 'within', 'group', 'output'], 'a new kind of step: read the lesson again');
+});
+
 // every sentence of these lessons has its Spanish, with the same values, in usted and with no number typed into it, and nothing is left over
 function inUsted(lessons) {
   for (const l of lessons) {
@@ -1344,6 +1398,7 @@ test('the five lessons of Judge a map and Take it further in Spanish: every sent
   choose('cause2', 'pick', C.goals.stronger[0]); choose('cause2', 'pick', C.goals.weaker[0]);
   choose('leftout2', 'pick', O.goals.privacy[0]); press('leftout2', 'gap', 'income'); choose('leftout2', 'pick', O.goals.blank[0]);
   press('owndata2', 'cols', 'named'); press('owndata2', 'order', 'right'); press('owndata2', 'sign', 'minus');
+  press('workflow2', 'size', '400'); press('workflow2', 'area', 'flood:all'); press('workflowP1', 'check'); press('workflowP2', 'check');
   for (const l of LAST) for (const q of ['Guess', 'Back', 'P2']) for (let i = 0; i < 3; i++) if (els[`ln${cap(l)}${q}`].innerHTML.includes('data-act="pick"')) press(l + q, 'pick', i);
   press('qgisOrder', 'check');
   for (const id of Object.keys(els)) {
@@ -1618,7 +1673,7 @@ test('one lesson at a time: the address says what is open, and the whole page st
   // the path crosses from one part to the next, and stops at its two ends
   const step = (id) => { home.go('#lesson-' + id); return [/rel="prev" href="#lesson-(\w+)"/, /rel="next" href="#lesson-(\w+)"/].map(re => (re.exec(home.els.lnBar.innerHTML) || [])[1]); };
   PATH.forEach((l, i) => assert.deepStrictEqual(step(l.id), [(PATH[i - 1] || {}).id, (PATH[i + 1] || {}).id], l.id));
-  assert.deepStrictEqual([PATH[0].id, PATH[PATH.length - 1].id], ['shapes', 'qgis']);
+  assert.deepStrictEqual([PATH[0].id, PATH[PATH.length - 1].id], ['shapes', 'workflow']);
   assert.ok(!home.els.lnEnd.innerHTML.includes('rel="next"'), 'the last lesson offers the list, not a next lesson');
   home.go('#lesson-count');
   assert.ok(home.els.lnBar.innerHTML.includes('Ask a question: lesson 1 of 9') && home.els.lnBar.innerHTML.includes('rel="prev" href="#lesson-relief"'));
@@ -1674,7 +1729,7 @@ test('a mark on a finished lesson: set by the visitor, kept in this browser only
   assert.match(cards, /<span class="ln-code">A5<span class="ln-done"><span aria-hidden="true">✓ <\/span>Marked as done<\/span><\/span><b>Counts and rates<\/b>/);
   assert.ok(cards.includes('Read a map<span class="ln-count">1 of 9 done</span></h3>') && count(cards, /class="ln-count"/g) === 1, 'the part says how many');
   assert.ok(p.els.lnStart.innerHTML.includes('href="#lesson-shapes">Continue with A1: Layers and shapes</a>'), 'the path goes on at the first lesson without a mark');
-  assert.ok(p.els.lnProgress.innerHTML.startsWith('<p>1 of 24 lessons marked as done. The marks are kept only in this browser. Nothing is sent. <button type="button" class="btn" data-ln="clear">Clear my progress</button>'));
+  assert.ok(p.els.lnProgress.innerHTML.startsWith('<p>1 of ' + PATH.length + ' lessons marked as done. The marks are kept only in this browser. Nothing is sent. <button type="button" class="btn" data-ln="clear">Clear my progress</button>'));
 
   // more marks are kept in the order of the path, whatever the order they were set in
   p.go('#lesson-qgis'); p.press({ ln: 'mark' });
@@ -1702,14 +1757,14 @@ test('a mark on a finished lesson: set by the visitor, kept in this browser only
   const back = page('es', { kept: 'classes,nosuch,<script>,shapes' });
   assert.strictEqual(count(back.els.lnCards.innerHTML, /class="ln-done"/g), 2);
   assert.ok(back.els.lnStart.innerHTML.includes('href="#lesson-attributes">Continue with A2: '));
-  assert.ok(back.els.lnProgress.innerHTML.startsWith('<p>2 of 24 lessons marked as done.'), 'only lessons count');
+  assert.ok(back.els.lnProgress.innerHTML.startsWith(`<p>2 of ${PATH.length} lessons marked as done.`), 'only lessons count');
   assert.strictEqual(back.wrote.length, 0, 'reading the marks writes nothing');
   back.go('#lesson-attributes'); back.press({ ln: 'mark' });
   assert.strictEqual(back.held.get('twin.learn'), 'shapes,attributes,classes', 'what was not a lesson is gone at the next write');
   const every = page('en', { kept: PATH.map(l => l.id).join(',') });
   assert.strictEqual(every.els.lnStart.innerHTML, '');
   assert.strictEqual(count(every.els.lnCards.innerHTML, /class="ln-done"/g), LEARN.lessons.length);
-  assert.ok(every.els.lnProgress.innerHTML.includes('24 of 24 lessons marked as done.'));
+  assert.ok(every.els.lnProgress.innerHTML.includes(`${PATH.length} of ${PATH.length} lessons marked as done.`));
 
   // a browser that keeps nothing: the page works, and a mark lasts while the page is open
   const none = page('en', { store: false, hash: '#lesson-near' });

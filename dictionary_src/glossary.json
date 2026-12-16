@@ -6920,8 +6920,8 @@
   "id": "e-rate",
   "term": "E-Rate",
   "expansion": "",
-  "plain": "The federal Schools and Libraries Program of the Universal Service Fund, run by USAC, which discounts telecommunications and internet services for schools and libraries. The observatory's public libraries are those registered in it.",
-  "plain_es": "El Programa federal de Escuelas y Bibliotecas del Fondo de Servicio Universal, administrado por USAC, que da descuentos en telecomunicaciones e internet a escuelas y bibliotecas. Las bibliotecas públicas del observatorio son las inscritas en él.",
+  "plain": "The federal Schools and Libraries Program of the Universal Service Fund, run by USAC, which discounts telecommunications and internet services for schools and libraries. The observatory's public libraries are those registered in it. Its private schools layer shows those that a recent request names.",
+  "plain_es": "El Programa federal de Escuelas y Bibliotecas del Fondo de Servicio Universal, administrado por USAC, que da descuentos en telecomunicaciones e internet a escuelas y bibliotecas. Las bibliotecas públicas del observatorio son las inscritas en él. Su capa de escuelas privadas muestra las que nombra una solicitud reciente.",
   "source": {
    "name": "USAC, E-Rate program",
    "url": "https://www.usac.org/e-rate/",
@@ -6939,7 +6939,8 @@
   "highlight": true,
   "priority": 2,
   "see_also": [
-   "facilities.libraries"
+   "facilities.libraries",
+   "layers.private_schools"
   ]
  },
  {
@@ -17603,5 +17604,92 @@
   "case_sensitive": false,
   "highlight": true,
   "priority": 2
+ },
+ {
+  "id": "workflow",
+  "term": "Workflow",
+  "term_es": "Flujo de trabajo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A list of steps that turns data into a result. Each step works with what the step before it gave, so the same list can be run again, checked by someone else, or changed in one place.",
+  "plain_es": "Una lista de pasos que convierte datos en un resultado. Cada paso trabaja con lo que dio el paso anterior, así que la misma lista se puede ejecutar otra vez, la puede revisar otra persona o se puede cambiar en un solo lugar.",
+  "source": {
+   "name": "QGIS User Guide, The model designer (Definition of the workflow)",
+   "url": "https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "workflow",
+    "workflows"
+   ],
+   "es": [
+    "flujo de trabajo",
+    "flujos de trabajo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "private-school",
+  "term": "Private school",
+  "term_es": "Escuela privada",
+  "expansion": "",
+  "plain": "A school that is not supported mainly by public funds and that teaches one or more of the grades from kindergarten to 12.",
+  "plain_es": "Una escuela que no se sostiene principalmente con fondos públicos y que enseña uno o más de los grados de kínder a duodécimo.",
+  "source": {
+   "name": "National Center for Education Statistics, Private School Universe Survey",
+   "url": "https://nces.ed.gov/surveys/pss/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "private school",
+    "private schools"
+   ],
+   "es": [
+    "escuela privada",
+    "escuelas privadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.private_schools"
+  ]
+ },
+ {
+  "id": "funding-year-e-rate",
+  "term": "Funding year (E-Rate)",
+  "term_es": "Año de financiamiento (E-Rate)",
+  "expansion": "",
+  "plain": "The year of the E-Rate program, from July 1 to June 30 of the next year. Funding year 2026 starts on July 1, 2026.",
+  "plain_es": "El año del programa E-Rate, del 1 de julio al 30 de junio del año siguiente. El año de financiamiento 2026 empieza el 1 de julio de 2026.",
+  "source": {
+   "name": "USAC, E-Rate program, Get started",
+   "url": "https://www.usac.org/e-rate/get-started/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "funding year",
+    "funding years"
+   ],
+   "es": [
+    "año de financiamiento",
+    "años de financiamiento"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.private_schools",
+   "e-rate"
+  ]
  }
 ]
