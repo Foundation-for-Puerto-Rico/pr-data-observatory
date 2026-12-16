@@ -6529,6 +6529,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#private_schools",
+     "@type": "dcat:Dataset",
+     "identifier": "private_schools",
+     "title": {
+      "en": "Private schools in the E-Rate program (USAC; location from Overture Maps), points",
+      "es": "Escuelas privadas en el programa E-Rate (USAC; ubicación de Overture Maps), puntos"
+     },
+     "description": {
+      "en": "Private schools in the E-Rate program (USAC; location from Overture Maps), points. 228 records and 10 fields.",
+      "es": "Escuelas privadas en el programa E-Rate (USAC; ubicación de Overture Maps), puntos. 228 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usac_erate",
+      "https://observatory.foundationpr.org/dictionary.html#src-usac_erate_requests",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/private_schools.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 66013,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#proficiency_series",
      "@type": "dcat:Dataset",
      "identifier": "proficiency_series",
@@ -12633,6 +12676,28 @@
      "en": "Public Domain (stated on the dataset)"
     },
     "page": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usac_erate_requests",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USAC — E-Rate Recipient Details And Commitments (open data)"
+   },
+   "publisherName": "Universal Service Administrative Company (USAC), for the Federal Communications Commission's E-Rate program",
+   "page": "https://opendata.usac.org/E-rate/E-Rate-Recipient-Details-And-Commitments/avi8-svp9",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public Domain (stated on the dataset)"
+    },
+    "page": "https://opendata.usac.org/E-rate/E-Rate-Recipient-Details-And-Commitments/avi8-svp9"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "USAC's own record of the requests for E-Rate discounts (FCC Form 471) and of the schools and libraries each one names. Authoritative for who is named in a request; it is not a list of every school."
+    }
    }
   },
   {

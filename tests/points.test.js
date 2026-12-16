@@ -74,3 +74,10 @@ test('the Spanish of every count has its singular and its plural', () => {
   assert.ok(calls.length >= 3, 'the calls of Tn are found');
   for (const [, one] of calls) assert.ok(Array.isArray(es[one]) && es[one].length === 2 && es[one][0] !== es[one][1], `"${one}" needs [one, other] in points.json`);
 });
+
+test('a layer with places that have no point says so under the ranking of municipios; the others do not', () => {
+  const d = data('private_schools.geojson'), drawn = new Set(d.features.map(f => f.properties.municipio));
+  assert.ok(Object.entries(d.notes.by_municipio).some(([m, v]) => v[0] > 0 && !drawn.has(m)), 'a municipio with schools and no point exists');
+  assert.match(P.noPoint(d), /a municipio with 0 here can still have some/);
+  for (const [k, , x] of LAYERS) if (k !== 'privateschools') assert.strictEqual(P.noPoint(x), '', k);
+});

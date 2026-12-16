@@ -151,5 +151,61 @@
         }
       ]
     }
+  },
+  {
+    "id": "layers.private_schools",
+    "name": "Private schools in the E-Rate program (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-15",
+    "domain": "education",
+    "domains": [
+      "education",
+      "communities"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer of the private schools that a recent request for E-Rate discounts names. E-Rate is the federal program that discounts internet service for schools and libraries, so a private school that does not take part is not here.",
+    "definition": "private_schools.geojson: one point per active private school of USAC's E-Rate registry that a request for one of the two newest funding years (2025 and 2026) names and that has one sure place of the same name in Overture Maps, with name, municipio and geoid (its 5-digit Census code), students (full-time, as the school reported them), prek (y when it has prekindergarten), year (the newest funding year of a request), id (USAC's entity number), by and lic (the contributor and license of the Overture record).",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2025,
+      "last": 2026,
+      "frequency": "USAC updates its data daily. A person rebuilds the layer when a new funding year has requests or a new Overture release is read (refresh unit private_schools)."
+    },
+    "method": "private_schools.py reads the active entities that USAC marks as private schools in Puerto Rico and keeps those that a request for one of the two newest funding years names, funded or not. Charter schools, which are public, are left out. USAC derives its points from addresses, and they are often wrong in Puerto Rico, so each school is drawn at the Overture place of the same name in the municipio of its address. Names match when their words are the same, accents, punctuation, legal forms and the municipio's name aside, or when a person read the pair and confirmed it (44 schools). When places of the name stand more than 500 m apart, USAC's point picks the one within 500 m of it; otherwise the school is not drawn. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "usac_erate",
+      "usac_erate_requests",
+      "overture",
+      "census_tiger"
+    ],
+    "source_detail": "USAC, E-Rate Supplemental Entity Information and E-Rate Recipient Details And Commitments, read 2026-12-15. Overture Maps Foundation, Places, release 2026-11-18.0, downloaded 2026-12-11; 227 of the 228 points come from records contributed by Meta and one from Foursquare.",
+    "how_to_read": "USAC's registry has 617 active private schools in Puerto Rico; requests for funding years 2025 and 2026 name 363 of them, and 228 have a point. Click a point for the students the school reported and for how many private schools of the municipio have a point.",
+    "caveats": [
+      "It is not a list of every private school: a school that does not take part in E-Rate is not here.",
+      "135 of the 363 schools have no point, so a municipio with few points can have more private schools. The pop-up gives both counts.",
+      "The point is where Overture Maps places the school. Of 45 that OpenStreetMap also has, 41 stand within 500 meters of its point, and half within 40 meters.",
+      "Schools that report fewer than 10 students and schools of a sensitive kind are counted, not drawn or named.",
+      "The students are the ones the school reported to the program, which can be from an earlier year.",
+      "Being named in a request does not mean that it was funded."
+    ],
+    "see_also": [
+      "layers.public_schools",
+      "layers.closed_schools",
+      "layers.colleges"
+    ],
+    "where": {
+      "files": [
+        "private_schools.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=privateschools"
+        }
+      ]
+    }
   }
 ]
