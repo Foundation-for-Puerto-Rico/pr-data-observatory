@@ -1,7 +1,7 @@
 {
  "built": "2026-12-16",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170835654,
+ "total_bytes": 170851736,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 261,
-  "bytes": 170835654,
+  "bytes": 170851736,
   "records": 11575910,
   "fields": 3229,
   "values": 16179619,
@@ -558,7 +558,7 @@
   {
    "date": "2026-12-16",
    "files": 261,
-   "bytes": 170835654,
+   "bytes": 170851736,
    "records": 11575910,
    "fields": 3229,
    "values": 16179619,
@@ -1598,8 +1598,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 36815,
-   "gzip_bytes": 10992,
+   "bytes": 36944,
+   "gzip_bytes": 11021,
    "loaded_by": [
     {
      "route": "map",
@@ -1634,7 +1634,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-16",
-   "versions": 485,
+   "versions": 487,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2811,8 +2811,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6893080,
-   "gzip_bytes": 1472855,
+   "bytes": 6893626,
+   "gzip_bytes": 1473067,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2831,7 +2831,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 358,
+   "versions": 359,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3421,8 +3421,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 902064,
-   "gzip_bytes": 246316,
+   "bytes": 902610,
+   "gzip_bytes": 246530,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3440,7 +3440,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-16",
-   "versions": 162,
+   "versions": 163,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3479,8 +3479,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2380771,
-   "gzip_bytes": 531893,
+   "bytes": 2380830,
+   "gzip_bytes": 531920,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3504,7 +3504,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-16",
-   "versions": 272,
+   "versions": 273,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3582,8 +3582,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1568107,
-   "gzip_bytes": 412693,
+   "bytes": 1568280,
+   "gzip_bytes": 412750,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3606,7 +3606,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-16",
-   "versions": 109,
+   "versions": 110,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -11035,8 +11035,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 233755,
-   "gzip_bytes": 68330,
+   "bytes": 248384,
+   "gzip_bytes": 72542,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11054,7 +11054,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 90,
+   "versions": 91,
    "documented_by": 3,
    "review": {
     "status": "none",
