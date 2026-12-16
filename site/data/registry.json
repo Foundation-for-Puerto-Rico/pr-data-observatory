@@ -1,7 +1,7 @@
 {
  "built": "2026-12-16",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 171323395,
+ "total_bytes": 171326549,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 262,
-  "bytes": 171323395,
+  "bytes": 171326549,
   "records": 11577960,
-  "fields": 3240,
-  "values": 16193706,
+  "fields": 3241,
+  "values": 16193743,
   "items": 1459,
   "vertices": 4669204,
   "counted_files": 217,
@@ -558,10 +558,10 @@
   {
    "date": "2026-12-16",
    "files": 262,
-   "bytes": 171323395,
+   "bytes": 171326549,
    "records": 11577960,
-   "fields": 3240,
-   "values": 16193706,
+   "fields": 3241,
+   "values": 16193743,
    "items": 1459
   }
  ],
@@ -1599,7 +1599,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36999,
-   "gzip_bytes": 11044,
+   "gzip_bytes": 11047,
    "loaded_by": [
     {
      "route": "map",
@@ -1634,7 +1634,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-16",
-   "versions": 488,
+   "versions": 490,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2811,8 +2811,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6896364,
-   "gzip_bytes": 1473823,
+   "bytes": 6896945,
+   "gzip_bytes": 1474085,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2831,7 +2831,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 360,
+   "versions": 361,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3247,8 +3247,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 566564,
-   "gzip_bytes": 138504,
+   "bytes": 566619,
+   "gzip_bytes": 138543,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3266,7 +3266,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-16",
-   "versions": 48,
+   "versions": 49,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3479,8 +3479,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2383238,
-   "gzip_bytes": 532421,
+   "bytes": 2384142,
+   "gzip_bytes": 532762,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3504,7 +3504,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-16",
-   "versions": 274,
+   "versions": 275,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3514,8 +3514,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 514375,
-   "gzip_bytes": 142373,
+   "bytes": 514304,
+   "gzip_bytes": 142374,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3538,7 +3538,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-16",
-   "versions": 135,
+   "versions": 136,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3549,7 +3549,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1521,
-   "gzip_bytes": 589,
+   "gzip_bytes": 590,
    "loaded_by": [
     {
      "route": "governance",
@@ -3572,7 +3572,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 202,
+   "versions": 203,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3582,8 +3582,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1568416,
-   "gzip_bytes": 412804,
+   "bytes": 1568474,
+   "gzip_bytes": 412852,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3606,7 +3606,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-16",
-   "versions": 111,
+   "versions": 112,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3868,8 +3868,8 @@
   {
    "file": "electricity_bill.json",
    "title": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
-   "bytes": 19605,
-   "gzip_bytes": 4454,
+   "bytes": 20147,
+   "gzip_bytes": 4406,
    "loaded_by": [
     {
      "route": "electricitybill",
@@ -3888,12 +3888,12 @@
    "built": "2026-09-30",
    "kind": "data",
    "records": 217,
-   "fields": 28,
-   "values": 987,
+   "fields": 29,
+   "values": 1024,
    "vertices": null,
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 1,
+   "last_updated": "2026-12-16",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -5200,8 +5200,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 249294,
-   "gzip_bytes": 85648,
+   "bytes": 249784,
+   "gzip_bytes": 85842,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -5218,7 +5218,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-16",
-   "versions": 135,
+   "versions": 136,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5228,8 +5228,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 269857,
-   "gzip_bytes": 94997,
+   "bytes": 270412,
+   "gzip_bytes": 95213,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -5246,7 +5246,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-16",
-   "versions": 135,
+   "versions": 136,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5256,8 +5256,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 33251,
-   "gzip_bytes": 10394,
+   "bytes": 33271,
+   "gzip_bytes": 10402,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -5274,7 +5274,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-16",
-   "versions": 123,
+   "versions": 124,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5284,8 +5284,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 34365,
-   "gzip_bytes": 11996,
+   "bytes": 34385,
+   "gzip_bytes": 12006,
    "loaded_by": [
     {
      "route": "map",
@@ -5475,7 +5475,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-16",
-   "versions": 123,
+   "versions": 124,
    "documented_by": 0,
    "review": {
     "status": "none",
