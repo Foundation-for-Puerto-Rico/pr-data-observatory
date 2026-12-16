@@ -247,7 +247,7 @@ def build():
     return {"version": 1, "built": date.today().isoformat(),
             "about": "What the WCRP page's Social Capital map needs that no other published file holds: the residents each per-1,000 rate divides by, the Comunidades Especiales "
                      "of each municipio, and the community-asset flags of the WCRP Social Capital Mapping list matched to those polygons. Arrays follow geo.ids (the last is Puerto Rico). "
-                     "Built by wcrp_social.py; WCRP-derived; published with the 'In review' marker (HANDOFF decision 51).",
+                     "Built by wcrp_social.py; WCRP-derived; published with the 'In review' marker.",
             "geo": {"ids": ids, "names": names},
             "population": {"year": int(year), "basis": (pv.get("basis") or {}).get(year, ""), "ref": "US Census Bureau, Population Estimates (housing_series.json)", "values": pv["years"][year]},
             "comunidades": {"ref": "Junta de Planificación, Comunidades Especiales, 2006 delimitation and inventory (comunidades.geojson)", "polygons": polygons, "housing_units": units},
