@@ -408,13 +408,13 @@ def fig_qgis(attr, data=DATA):
 
 def fig_own_code(spec, centre, data=DATA):
     """The figures the map's own code computes (learn_src/figures.js, run with Node): a walk from the plaza and the places in hexagons (lessons B4 and B6)."""
-    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"]), json.dumps(spec["ask"]), json.dumps(spec["near"]), json.dumps(spec["judge"]), json.dumps(fig_owndata(data.parent))]
+    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"]), json.dumps(spec["ask"]), json.dumps(spec["near"]), json.dumps(spec["judge"]), json.dumps(fig_owndata(data.parent)), json.dumps(spec["more"])]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=600)
     except FileNotFoundError:
         raise ValueError("Node is needed to compute the walking and hexagon figures (learn_src/figures.js): it was not found")
     if r.returncode:
-        raise ValueError("learn_src/figures.js failed: " + (r.stderr or r.stdout)[-400:])
+        raise ValueError("learn_src/figures.js failed: " + (r.stderr or r.stdout)[:600])
     out = json.loads(r.stdout)
     blocks = load_json(data / "population_blocks.json")
     for w in out["walk"]:   # the ring of the same distance, measured as lesson B3 measures it, beside each walk
@@ -464,7 +464,7 @@ def figures(reg, data=DATA):
     out["hex"] = own["hex"]
     out["attributes"] = fig_attributes(data)
     out["relations"] = fig_relations(own["relations"], data)
-    out["_do"] = {"classes": own["classes"], **own["read"], **own["ask"], **own["judge"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
+    out["_do"] = {"classes": own["classes"], **own["read"], **own["ask"], **own["judge"], **own["more"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
     out["_do"]["shapes"]["at"] = {k: out["near"][k] for k in ("place", "municipality", "lat", "lng")}   # the piece of the map of lesson A1 is around the plaza of lesson B3
     out["_do"].update(fig_flow(spec["flow"], data))   # lesson D3, by the Workflows page's own code
     out["_map"] = own["map"]

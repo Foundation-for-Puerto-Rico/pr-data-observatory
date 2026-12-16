@@ -280,6 +280,12 @@ body.ws-noright .ws-right, body.chat-open .ws-right { display: none; }
 .ws-chart .hit { cursor: pointer; }
 .ws-chart.hist .hit { cursor: ew-resize; touch-action: none; }
 .ws-bars { display: flex; flex-direction: column; gap: 2px; }
+.ws-kind { padding: 4px 6px; display: flex; flex-direction: column; gap: 3px; }
+.ws-kind .bl { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.ws-kind .bl b { font-weight: 400; }
+.ws-kind .bl em { font-style: normal; font-weight: 500; }
+.ws-kind .tr { display: block; height: 6px; background: var(--ws-bg); border-radius: 3px; overflow: hidden; }
+.ws-kind .tr i { display: block; height: 100%; background: var(--ws-blue-600); border-radius: 3px; }
 button.ws-bar { width: 100%; border: 0; background: none; padding: 4px 6px; border-radius: 6px; display: flex; flex-direction: column; gap: 3px; text-align: left; font: inherit; color: inherit; cursor: pointer; position: static; height: auto; }
 button.ws-bar:hover { background: var(--ws-bg); }
 button.ws-bar .bl { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }

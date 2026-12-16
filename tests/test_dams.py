@@ -111,7 +111,7 @@ class MapWiring(unittest.TestCase):
         """The 2D map turns a facility layer on from its list of keys in app.js; without 'dams' there the checkbox drew nothing (fixed 2026-12-14)."""
         site = M.ROOT / "site" / "js"
         app = (site / "app.js").read_text(encoding="utf-8")
-        keys = app[app.index("['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat'"):app.index("].forEach(k => { $('#' + LAYER_KEYS[k]).onchange")]
+        keys = app[app.index("['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat'"):app.index("];\nFAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange")]
         self.assertIn("'dams'", keys)
         self.assertIn("dams: 'lyDams'", app)
         self.assertIn("dams: 'lyDams'", (site / "twin3d.js").read_text(encoding="utf-8"))

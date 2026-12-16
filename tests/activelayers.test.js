@@ -38,9 +38,10 @@ function page2d(actions = null) {
   if (actions) api.actions = actions;
   const Plan = fakePlan(), ECON = { api };
   let adapter = null;
+  const bench = { open: false };   // the workbench, as the panel's button opens and closes it
   const Core = { activelayers: { ...AL, mount: (a) => { adapter = a; } } }, $ = (q) => els[q.slice(1)], T = (s) => s;
   const map = { zoom: 12, hasLayer: (l) => l === ringLayer && els.walkRings.checked && map.zoom >= 14 && (els.lyStops.checked || els.lyHubs.checked) }, ringLayer = {};   // updateRings() (app.js): the rings are drawn at zoom 14 with stops or stations on
-  new Function('Core', 'LAYER_KEYS', '$', 'T', 'ECON', 'Plan', 'map', 'ringLayer', 'Core.activelayers.mount(' + mountCall(app) + ');')(Core, LAYER_KEYS, $, T, ECON, Plan, map, ringLayer);
+  new Function('Core', 'LAYER_KEYS', '$', 'T', 'ECON', 'Plan', 'map', 'ringLayer', 'document', 'Workspace', 'Core.activelayers.mount(' + mountCall(app) + ');')(Core, LAYER_KEYS, $, T, ECON, Plan, map, ringLayer, { body: { classList: { contains: () => bench.open } } }, { bench: () => { bench.open = !bench.open; } });
   // the hash as writeHash() writes it (app.js)
   const hash = () => ['l=' + Object.entries(LAYER_KEYS).filter(([, id]) => els[id].checked).map(([k]) => k).join(','), els.choro.value ? 's=' + els.choro.value : '', EC.layers.length ? 'e=' + EC.layers.map(l => l.key + '.' + l.id).join(',') : '', EC.ix ? 'ix=' + EC.ix : '', EC.scenario ? 'sc=' + EC.scenario : '', Plan.encode() ? 'r=' + Plan.encode() : ''].filter(Boolean).join('&');
   const randomize = () => {
@@ -278,10 +279,14 @@ test('the legends drag by their title too, and the 3D legends start under their 
 
 test('2D: the panel\'s buttons come from the Economy tab: Side by side with two datasets on the map, none before it loads (decision 132, step 4)', () => {
   const p = page2d();
-  assert.deepStrictEqual(p.adapter.actions(), [], 'the Economy tab\'s api has no actions: no button');
+  const w = p.adapter.actions();
+  assert.deepStrictEqual(w.map(x => [x.label, x.icon, x.on]), [['Workbench', 'table_view', false]], 'no dataset by municipio: the Workbench button alone, so places open as a list (js/points.js)');
+  w[0].run(); assert.strictEqual(p.adapter.actions()[0].on, true, 'pressed: the button says it is on');
+  p.EC.layers = [{ id: 1, key: 'ds' }];
+  assert.deepStrictEqual(p.adapter.actions(), [], 'with a dataset, its card brings the button; the Economy tab\'s api has no actions');
   let side = false, runs = 0;
   ECON_ACTIONS.on = () => [{ label: 'Side by side', icon: 'grid_view', on: side, run: () => { runs++; side = !side; } }];
-  const q = page2d(ECON_ACTIONS.on), a = q.adapter.actions();
+  const q = page2d(ECON_ACTIONS.on); q.EC.layers = [{ id: 1, key: 'a' }, { id: 2, key: 'b' }]; const a = q.adapter.actions();
   assert.deepStrictEqual(a.map(x => [x.label, x.icon, x.on]), [['Side by side', 'grid_view', false]]);
   a[0].run(); assert.deepStrictEqual([runs, q.adapter.actions()[0].on], [1, true], 'pressed: the button says it is on');
   assert.deepStrictEqual(AL.combine({ list: () => [] }, { list: () => [], actions: () => [{ label: 'x' }] }).actions().map(x => x.label), ['x'], 'parts without actions add none');

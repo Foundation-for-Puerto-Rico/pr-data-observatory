@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170939551,
+ "total_bytes": 170949202,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 260,
-  "bytes": 170939551,
+  "bytes": 170949202,
   "records": 11576870,
   "fields": 3216,
   "values": 16181357,
@@ -549,7 +549,7 @@
   {
    "date": "2026-12-15",
    "files": 260,
-   "bytes": 170939551,
+   "bytes": 170949202,
    "records": 11576870,
    "fields": 3216,
    "values": 16181357,
@@ -1590,7 +1590,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36767,
-   "gzip_bytes": 10978,
+   "gzip_bytes": 10980,
    "loaded_by": [
     {
      "route": "map",
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 477,
+   "versions": 478,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2802,8 +2802,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6879370,
-   "gzip_bytes": 1469183,
+   "bytes": 6882503,
+   "gzip_bytes": 1470116,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2822,7 +2822,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 351,
+   "versions": 352,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3470,8 +3470,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2372896,
-   "gzip_bytes": 529739,
+   "bytes": 2376029,
+   "gzip_bytes": 530684,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3495,7 +3495,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 266,
+   "versions": 267,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3563,7 +3563,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 199,
+   "versions": 200,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5191,8 +5191,8 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 246532,
-   "gzip_bytes": 84746,
+   "bytes": 247900,
+   "gzip_bytes": 85186,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -5209,7 +5209,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-15",
-   "versions": 132,
+   "versions": 133,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5219,8 +5219,8 @@
   {
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 266897,
-   "gzip_bytes": 93988,
+   "bytes": 268329,
+   "gzip_bytes": 94500,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -5237,7 +5237,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-15",
-   "versions": 132,
+   "versions": 133,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5247,8 +5247,8 @@
   {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 32789,
-   "gzip_bytes": 10287,
+   "bytes": 33061,
+   "gzip_bytes": 10351,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -5265,7 +5265,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-15",
-   "versions": 121,
+   "versions": 122,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5275,8 +5275,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 33851,
-   "gzip_bytes": 11829,
+   "bytes": 34164,
+   "gzip_bytes": 11937,
    "loaded_by": [
     {
      "route": "map",
@@ -5466,7 +5466,7 @@
    "vertices": null,
    "first_published": "2026-10-19",
    "last_updated": "2026-12-15",
-   "versions": 121,
+   "versions": 122,
    "documented_by": 0,
    "review": {
     "status": "none",

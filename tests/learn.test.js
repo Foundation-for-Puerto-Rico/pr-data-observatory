@@ -126,7 +126,8 @@ const MAP = (() => { const js = read('js/learn_map.js'); return JSON.parse(js.sl
 const Classify = require(path.join(SITE, 'js', 'core', 'classify.js'));
 const READ = ['shapes', 'attributes', 'relations', 'classes', 'rates', 'sure', 'stack'], ASK = ['count', 'overlay', 'near', 'network', 'between', 'concentrate'];
 const LAST = ['areasize', 'cause', 'leftout', 'owndata', 'qgis', 'workflow'];   // "Judge a map" and "Take it further"
-const DOING = [...READ, ...ASK, ...LAST];   // the lessons the visitor does, in the order of the path
+const SIX = ['pair', 'relief', 'conditions', 'regions', 'years', 'source'];   // the six lessons added in step 6
+const DOING = [...READ, 'pair', 'relief', ...ASK, 'conditions', 'regions', 'years', ...LAST.slice(0, 3), 'source', ...LAST.slice(3)];   // the lessons the visitor does, in the order of the path
 const SPANISH = Object.assign({}, ...['learn_kit', ...DOING.map(l => 'learn_do_' + l)].map(s => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', s + '.json'), 'utf8'))));
 const tick = () => new Promise(r => setImmediate(r));
 
@@ -1370,10 +1371,9 @@ test('the Workflows page has a button that opens its lesson, and the lesson open
   assert.deepStrictEqual([.../const OPS = \(\) => \(\{(.*)\}\)/.exec(js)[1].matchAll(/(\w+): T\(/g)].map(m => m[1]), ['source', 'filter', 'within', 'group', 'output'], 'a new kind of step: read the lesson again');
 });
 
-test('the lessons of Judge a map and Take it further in Spanish: every sentence has its Spanish, in usted, and no value is left unfilled', async () => {
-  const t = doing('es', LAST), { els, press, choose } = t;
-  await tick();
-  for (const l of LAST) {
+// every sentence of these lessons has its Spanish, with the same values, in usted and with no number typed into it, and nothing is left over
+function inUsted(lessons) {
+  for (const l of lessons) {
     const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', `learn_do_${l}.json`), 'utf8'));
     const js = read(`js/learn_do_${l}.js`), keys = [...js.matchAll(/\bTh?\('((?:[^'\\]|\\.)+)'/g)].map(m => m[1].replace(/\\'/g, '\''));
     assert.ok(keys.length >= 30, `${l}: ${keys.length} sentences`);
@@ -1382,11 +1382,17 @@ test('the lessons of Judge a map and Take it further in Spanish: every sentence 
       assert.deepStrictEqual((es[k].match(/\{\w+\}/g) || []).sort(), (k.match(/\{\w+\}/g) || []).sort(), `${l}: the values of: ${k}`);
       assert.ok(!/"/.test(es[k]), `«…», not straight quotes: ${es[k]}`);
       assert.ok(!/\b(tú|tu|tus|te|ti|contigo)\b/i.test(es[k]), `usted, not tú: ${es[k]}`);
-      assert.ok(!/\d/.test(k.replace(/\{\w+\}/g, '')), `${l}: a number typed into a sentence: ${k}`);
+      assert.ok(!/\d/.test(k.replace(/\{\w+\}|\b3D\b/g, '')), `${l}: a number typed into a sentence: ${k}`);
     }
     assert.deepStrictEqual(Object.keys(es).filter(k => k !== '_about' && !keys.includes(k)), [], `${l}: Spanish for a sentence the lesson no longer says`);
     assert.ok(!/\bTn\(/.test(js), `${l}: every sentence is a T() or Th() key`);
   }
+}
+
+test('the five lessons of Judge a map and Take it further in Spanish: every sentence has its Spanish, in usted, and no value is left unfilled', async () => {
+  const t = doing('es', LAST), { els, press, choose } = t;
+  await tick();
+  inUsted(LAST);
   const A = DO('areasize'), C = DO('cause'), O = DO('leftout');
   press('areasize2', 'size', 'barrio'); choose('areasize2', 'pick', A.goals.hides[0]); choose('areasize2', 'pick', A.goals.even[0]);
   choose('cause2', 'pick', C.goals.stronger[0]); choose('cause2', 'pick', C.goals.weaker[0]);
@@ -1405,12 +1411,223 @@ test('the lessons of Judge a map and Take it further in Spanish: every sentence 
   for (const l of LAST.filter(x => x !== 'qgis')) assert.strictEqual(done(els[`ln${cap(l)}Goals`].innerHTML), 2, `${l}: the goals reached are said in Spanish too`);
 });
 
+// ---- the six lessons added in step 6 of decision 137 ----
+test('Two datasets on one map, the part the visitor does: nine boxes, and the same municipios as points', async () => {
+  const D = DO('pair'), t = doing('en', ['pair']), { els, press, choose, place, type, fmt } = t, W = ['low', 'middle', 'high'];
+  await tick();
+  assert.deepStrictEqual(fills(els.lnPairView1.innerHTML), D.box.map(b => D.grid[b]), 'each municipio has the color of its box');
+  assert.strictEqual(count(els.lnPairView1.innerHTML, />\?<\/button>/g), 9, 'the counts are not given before a box is opened');
+  for (let k = 0; k < 9; k++) {
+    press('pair1', 'box', k);
+    const h = els.lnPairView1.innerHTML, inside = D.names.filter((_, i) => D.box[i] === k);
+    assert.ok(h.includes(`<b>Rent: ${W[k % 3]}. Empty homes: ${W[Math.floor(k / 3)]}.</b> Municipios in this box (${D.n[k]}): ${inside[0]}`), k);
+    assert.strictEqual(inside.length, D.n[k]);
+    assert.strictEqual(fills(h).filter(f => f !== '#EEF0F0').length, D.n[k], 'the map keeps the municipios of the box and no other');
+  }
+  assert.strictEqual(done(els.lnPairGoals.innerHTML), 0, 'the challenge counts its own controls only');
+  press('pair1', 'box', 8);
+  assert.strictEqual(fills(els.lnPairView1.innerHTML).filter(f => f === '#EEF0F0').length, 0, 'pressed again, the box closes');
+  press('pair1', 'view', 'dots');
+  assert.strictEqual(count(els.lnPairView1.innerHTML, /<circle data-i/g), 78);
+  // the limits drawn on the points are those of the boxes
+  D.box.forEach((b, i) => assert.strictEqual(b, D.lim.b.filter(x => D.b[i] > x).length * 3 + D.lim.a.filter(x => D.a[i] > x).length, D.names[i]));
+  choose('pair2', 'pick', D.box.indexOf(0)); press('pair2', 'box', (D.goals.full + 1) % 9);
+  assert.strictEqual(done(els.lnPairGoals.innerHTML), 0);
+  press('pair2', 'box', D.goals.full); assert.strictEqual(done(els.lnPairGoals.innerHTML), 1);
+  place('pair2', D.box.indexOf(D.goals.both)); assert.strictEqual(done(els.lnPairGoals.innerHTML), 2);
+  assert.strictEqual(D.n[D.goals.full], Math.max(...D.n));
+  type('pairGuess', String(D.guess.answer)); assert.ok(els.lnPairGuess.innerHTML.includes('<b>Right.</b>'));
+  type('pairGuess', String(D.guess.answer * 2)); assert.ok(els.lnPairGuess.innerHTML.includes('<b>Too high.</b>'));
+  tryAll(t, 'pairBack', D.back.options.length, D.back.options.indexOf(D.n[8]), 2);
+  tryAll(t, 'pairP1', 3, 1, 3);
+  tryAll(t, 'pairP2', 3, 0, 3);
+});
+
+test('The 3D view, the part the visitor does: the same ground at any exaggeration, and the heat of its surface', async () => {
+  const D = DO('relief'), t = doing('en', ['relief']), { els, press, slide, fmt } = t;
+  await tick();
+  const peak = () => { const ys = [...els.lnReliefView1.innerHTML.matchAll(/L[\d.]+ ([\d.]+)/g)].map(m => +m[1]); return 78 - Math.min(...ys); };
+  slide('relief1', 'ex', D.exag.min); const one = peak();
+  assert.ok(Math.abs(one / 620 - D.z[D.top] / 1000 / D.km) < .001, 'at one time, up and across have one scale');
+  slide('relief1', 'ex', D.exag.max); assert.ok(Math.abs(peak() / one - D.exag.max) < .02);
+  const text = () => /<p class="lk-now">([^<]+)</.exec(els.lnReliefView1.innerHTML)[1];
+  const before = text(); slide('relief1', 'ex', D.exag.open); assert.strictEqual(text(), before, 'the exaggeration changes no number');
+  D.z.forEach((z, i) => {
+    slide('relief1', 'at', i);
+    assert.ok(text().includes(`the ground is ${fmt(z)} m high`) && text().includes(D.t[i] == null ? 'no heat value here' : `at ${fmt(D.t[i], 1)} °C`), i);
+  });
+  assert.strictEqual(done(els.lnReliefGoals.innerHTML), 0);
+  press('relief1', 'color', 'heat');
+  assert.ok(new Set(els.lnReliefView1.innerHTML.match(/<path d="[^"]+" fill="#\w+"/g).map(x => x.slice(-8))).size > 2, 'colored by heat');
+  assert.ok(els.lnReliefView1.innerHTML.includes('21.4 °C to 45.4 °C') || els.lnReliefView1.innerHTML.includes(`${fmt(D.lo, 1)} °C to ${fmt(D.hi, 1)} °C`));
+  slide('relief2', 'at', D.top); assert.strictEqual(done(els.lnReliefGoals.innerHTML), 1);
+  slide('relief2', 'at', D.goals.hot[0]); assert.strictEqual(done(els.lnReliefGoals.innerHTML), 2);
+  D.goals.hot.forEach(i => assert.ok(D.t[i] - D.cool >= D.goals.hotter));
+  assert.ok(read('3d.html').includes(`id="exag" min="${D.exag.min}" max="${D.exag.max}" step="${D.exag.step}" value="${D.back.answer}"`), 'the answer is the 3D view\'s own');
+  tryAll(t, 'reliefGuess', 3, 0, 2);
+  tryAll(t, 'reliefBack', 3, 1, 3);
+  tryAll(t, 'reliefP1', 3, 1, 3);
+  ['ground', 'number', 'ground'].forEach((g, i) => press('reliefP2', 'put', `${i}:${g}`)); press('reliefP2', 'check');
+  assert.ok(els.lnReliefP2.innerHTML.includes('2 of 3 are in the right group'));
+  press('reliefP2', 'put', '2:color'); press('reliefP2', 'check'); assert.strictEqual(said(els.lnReliefP2.innerHTML)[0], 'Right.');
+});
+
+test('Side by side, the part the visitor does: every choice of conditions, counted as the map\'s own side by side counts them', async () => {
+  const D = DO('conditions'), t = doing('en', ['conditions']), { els, press, choose, place } = t, C = ['', 'hi', 'lo', 'gt', 'lt'];
+  await tick();
+  assert.strictEqual(count(els.lnConditionsView1.innerHTML, /<figure /g), 3, 'one map for each dataset');
+  place('conditions1', D.practice.dark.i);
+  assert.strictEqual(count(els.lnConditionsView1.innerHTML, /pointer-events="none"><path/g), 3, 'the municipio is marked in every map');
+  // the map's own rule: above the limit of the top third, up to the limit of the lowest, and above or below the island's value
+  const ok = (d, c, i) => { const v = D.vals[d][i]; return c === 'hi' ? v > D.lim[d][1] : c === 'lo' ? v <= D.lim[d][0] : c === 'gt' ? v > D.pr[d] : v < D.pr[d]; };
+  let few = false, none = false;
+  for (const a of C) for (const b of C) for (const c of C) {
+    const cs = [a, b, c]; cs.forEach((x, d) => press('conditions2', 'c' + d, x));
+    const n = D.names.filter((_, i) => cs.some(Boolean) && cs.every((x, d) => !x || ok(d, x, i))).length, h = els.lnConditionsView2.innerHTML;
+    assert.strictEqual(fills(h).filter(f => f === '#3B4994').length, n, cs.join(' '));
+    if (cs.some(Boolean)) assert.ok(h.includes(n ? `<b>${n} of 78</b>` : '<b>No municipio</b>'), cs.join(' '));
+    if (cs.every(Boolean)) { few = few || (n > 0 && n <= D.few); none = none || n === 0; }
+  }
+  assert.ok(few && none);
+  const u = doing('en', ['conditions']); await tick();
+  const set = (cs) => cs.forEach((x, d) => u.press('conditions2', 'c' + d, x));
+  set(['hi', 'hi', 'hi']); assert.strictEqual(done(u.els.lnConditionsGoals.innerHTML), 0, `${D.guess.answer} are not a few`);
+  u.place('conditions2', 3); assert.ok(!u.els.lnConditionsView2.innerHTML.includes('pointer-events="none"><path'), 'the result\'s map chooses nothing');
+  tryAll(t, 'conditionsGuess', 4, D.guess.options.indexOf(D.guess.answer), 4);
+  tryAll(t, 'conditionsBack', D.back.options.length, D.back.options.indexOf(D.back.answer), 3);
+  tryAll(t, 'conditionsP1', 2, 1, 2);
+  tryAll(t, 'conditionsP2', 2, 1, 2);
+  choose('conditions1', 'pick', -1);
+});
+
+test('Regions and districts, the part the visitor does: the region\'s own value, and who changes side', async () => {
+  const D = DO('regions'), t = doing('en', ['regions']), { els, press, choose, place, type, fmt } = t, pc = (v) => `${fmt(v, 1)}%`;
+  await tick();
+  D.regs.forEach((g, k) => {
+    choose('regions1', 'r', k);
+    for (const [by, v] of [['region', g.v], ['pr', D.pr]]) {
+      press('regions1', 'by', by);
+      const f = fills(els.lnRegionsView1.innerHTML);
+      assert.deepStrictEqual(f, D.names.map((_, i) => (!g.ids.includes(i) ? '#EEF0F0' : D.rate[i] > v ? D.ramp[1] : D.ramp[0])), `${g.name.en}, ${by}`);
+      assert.ok(els.lnRegionsView1.innerHTML.includes(`<b>${g.name.en}: ${pc(g.v)}</b>`) && els.lnRegionsView1.innerHTML.includes(`${f.filter(x => x === D.ramp[1]).length} of ${g.ids.length} municipios.`));
+    }
+  });
+  assert.strictEqual(done(els.lnRegionsGoals.innerHTML), 0);
+  const [k, i] = D.goals.low[0], [m, j] = D.goals.high[0];
+  choose('regions1', 'r', k); place('regions2', D.regs[k].ids.find(x => !D.goals.low.concat(D.goals.high).some(([a, b]) => a === k && b === x)));
+  assert.strictEqual(done(els.lnRegionsGoals.innerHTML), 0);
+  place('regions2', i); assert.strictEqual(done(els.lnRegionsGoals.innerHTML), 1);
+  choose('regions2', 'r', m); choose('regions2', 'pick', j); assert.strictEqual(done(els.lnRegionsGoals.innerHTML), 2);
+  assert.ok(D.rate[i] < D.pr && D.rate[i] > D.regs[k].v && D.rate[j] > D.pr && D.rate[j] < D.regs[m].v);
+  tryAll(t, 'regionsGuess', 2, 1, 2);
+  tryAll(t, 'regionsBack', 3, D.back.options.findIndex(o => o.name.en === D.back.answer), 3);
+  type('regionsP1', String(D.practice.pool.plain)); assert.ok(els.lnRegionsP1.innerHTML.includes('<b>Too high.</b>'), 'the plain average of the two rates is not close enough');
+  type('regionsP1', String(D.practice.pool.answer)); assert.ok(els.lnRegionsP1.innerHTML.includes('<b>Right.</b>'));
+  ['whole', 'split', 'split'].forEach((g, x) => press('regionsP2', 'put', `${x}:${g}`)); press('regionsP2', 'check');
+  assert.strictEqual(said(els.lnRegionsP2.innerHTML)[0], 'Right.');
+});
+
+test('Change over time, the part the visitor does: each year, its average of five, and the years two windows share', async () => {
+  const D = DO('years'), t = doing('en', ['years']), { els, slide, choose, type, fmt } = t, W = D.window, last = D.years.length - 1;
+  await tick();
+  const mean = (p, k) => { let s = 0; for (let i = k - W + 1; i <= k; i++) s += D.jobs[p][i]; return s / W; };
+  for (const p of [D.pr, 0, 30]) {
+    choose('years1', 'p', p);
+    for (let k = W - 1; k <= last; k++) {
+      slide('years1', 'a', k); const h = els.lnYearsView1.innerHTML;
+      assert.ok(h.includes(`<b>${D.years[k]}:</b> ${fmt(D.jobs[p][k])} jobs`) && h.includes(`The average of ${D.years[k] - W + 1}-${D.years[k]} is ${fmt(Math.round(mean(p, k)))}`), `${D.names[p]} ${D.years[k]}`);
+    }
+  }
+  for (let a = W - 1; a <= last; a++) for (let b = W - 1; b <= last; b++) {
+    slide('years1', 'a', a); slide('years1', 'b', b);
+    const s = D.years.filter((_, k) => k > a - W && k <= a && k > b - W && k <= b).length, h = els.lnYearsView1.innerHTML;
+    assert.ok(h.includes(s === 0 ? 'share no year.' : s === W ? 'The two windows are the same.' : `share ${s} of their ${W} years`), `${a} ${b}`);
+  }
+  assert.strictEqual(done(els.lnYearsGoals.innerHTML), 0);
+  choose('years1', 'p', D.pr); slide('years1', 'b', last); slide('years2', 'a', last - W + 1); assert.strictEqual(done(els.lnYearsGoals.innerHTML), 0, 'one year shared');
+  slide('years2', 'a', last - W); assert.strictEqual(done(els.lnYearsGoals.innerHTML), 1);
+  const ch = (a, b) => 100 * (a / b - 1);
+  D.goals.both.forEach(([p, y]) => { const k = D.years.indexOf(y); assert.ok(ch(D.jobs[p][k], D.jobs[p][k - 1]) < -D.fall + .06 && mean(p, k) > mean(p, k - 1), `${D.names[p]} ${y}`); });
+  const [p, y] = D.goals.both[0]; choose('years2', 'p', p); slide('years2', 'a', D.years.indexOf(y)); assert.strictEqual(done(els.lnYearsGoals.innerHTML), 2);
+  tryAll(t, 'yearsGuess', 3, D.guess.options.indexOf(D.guess.answer), 3);
+  tryAll(t, 'yearsBack', 3, D.back.options.indexOf(D.back.answer), 3);
+  tryAll(t, 'yearsP1', 3, D.practice.apart.options.indexOf(D.practice.apart.answer), 2);
+  type('yearsP2', String(W)); assert.ok(els.lnYearsP2.innerHTML.includes('<b>Right.</b>'));
+  type('yearsP2', String(W - 1)); assert.ok(els.lnYearsP2.innerHTML.includes('<b>Too low.</b>'));
+});
+
+test('Where a number comes from, the part the visitor does: what a caption still lacks, and the license that requires a credit', async () => {
+  const D = DO('source'), t = doing('en', ['source']), { els, press } = t;
+  await tick();
+  assert.ok(els.lnSourceView1.innerHTML.includes('a reader cannot know how old the numbers are and who made them.'));
+  press('source1', 'part', 'period'); press('source1', 'part', 'source');
+  assert.ok(els.lnSourceView1.innerHTML.includes('A reader can find this number again.'));
+  assert.strictEqual(done(els.lnSourceGoals.innerHTML), 0, 'the challenge counts its own controls only');
+  press('source2', 'part', 'colors'); assert.strictEqual(done(els.lnSourceGoals.innerHTML), 0, 'not the shortest');
+  press('source2', 'part', 'colors'); assert.strictEqual(done(els.lnSourceGoals.innerHTML), 1);
+  press('source2', 'set', 'roads');
+  assert.ok(els.lnSourceView2.innerHTML.includes('a reader cannot know what the source asks of the people who use its data'));
+  assert.strictEqual(done(els.lnSourceGoals.innerHTML), 1);
+  press('source2', 'part', 'licence'); assert.strictEqual(done(els.lnSourceGoals.innerHTML), 2);
+  const S = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dictionary_src', 'sources.json'), 'utf8'));
+  D.sets.forEach(s => assert.ok(Object.values(S).some(x => x.licence === s.licence && x.licence_url === s.url), s.key));
+  tryAll(t, 'sourceGuess', 3, 1, 3);
+  tryAll(t, 'sourceBack', 3, 0, 3);
+  ['old', 'may', 'who'].forEach((g, i) => press('sourceP1', 'put', `${i}:${g}`)); press('sourceP1', 'check'); assert.strictEqual(said(els.lnSourceP1.innerHTML)[0], 'Right.');
+  tryAll(t, 'sourceP2', 3, 1, 3);
+});
+
+test('the six lessons of step 6 in Spanish: every sentence has its Spanish, in usted, and no value is left unfilled', async () => {
+  const t = doing('es', SIX), { els, press, choose, slide } = t;
+  await tick();
+  inUsted(SIX);
+  const P = DO('pair'), L = DO('relief'), G = DO('regions'), Y = DO('years'), terms = DO('source').sets.flatMap(s => [s.licence, s.name]);   // a source's name and its license stay in their own words
+  press('pair2', 'box', P.goals.full); choose('pair2', 'pick', P.box.indexOf(8));
+  press('relief2', 'color', 'heat'); slide('relief2', 'at', L.top); slide('relief2', 'at', L.goals.hot[0]);
+  choose('conditions1', 'pick', 3);
+  for (const a of ['hi', 'lo', 'gt', 'lt']) for (const b of ['hi', 'lo', 'gt', 'lt']) for (const c of ['hi', 'lo', 'gt', 'lt']) [a, b, c].forEach((x, d) => press('conditions2', 'c' + d, x));
+  for (const [k, i] of [G.goals.low[0], G.goals.high[0]]) { choose('regions2', 'r', k); choose('regions2', 'pick', i); }
+  slide('years2', 'b', 4); slide('years2', 'a', 11); choose('years2', 'p', Y.goals.both[0][0]); slide('years2', 'a', Y.years.indexOf(Y.goals.both[0][1]));
+  press('source2', 'part', 'period'); press('source2', 'part', 'source'); press('source2', 'set', 'roads'); press('source2', 'part', 'licence');
+  for (const l of SIX) for (const q of ['Guess', 'Back', 'P1', 'P2']) for (let i = 0; i < 3; i++) if ((els[`ln${cap(l)}${q}`].innerHTML.match(/data-act="pick"/g) || []).length > i) press(l + q, 'pick', i);
+  for (const id of Object.keys(els)) {
+    const h = els[id].innerHTML, text = terms.reduce((x, s) => x.split(s).join(''), h).replace(/<option[^>]*>[^<]*<\/option>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.ok(!/undefined|NaN|\{\w+\}/.test(h), `${id}: a value left unfilled`);
+    assert.ok(!/&amp;(amp|lt|gt|quot);/.test(h), `${id}: a value escaped twice`);
+    for (const en of ['Done.', 'Right.', 'Not quite.', ' the ', 'Choose', ' municipios in ', 'Poverty', 'Above', 'share '])
+      assert.ok(!text.includes(en), `${id} still says "${en}": ${text.slice(0, 200)}`);
+  }
+  for (const l of SIX) assert.strictEqual(done(els[`ln${cap(l)}Goals`].innerHTML), 2, `${l}: the goals reached are said in Spanish too`);
+});
+
+test('the sentences the six lessons add to the page have their Spanish', () => {
+  const html = read('learn.html'), es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', 'learn.json'), 'utf8'));
+  const bare = (s) => s.replace(/<span class="ms-icon"[^>]*>[^<]*<\/span>/g, '').replace(/\s+/g, ' ').trim();
+  let n = 0;
+  for (const l of SIX) {
+    const sec = new RegExp(`<section class="block lesson" id="lesson-${l}"[\\s\\S]*?</section>`).exec(html)[0];
+    for (const m of sec.matchAll(/<(p|li|h2|h3|summary|div)((?: [a-z-]+="[^"]*")*)>((?:(?!<(?:p|li|h2|h3|summary|div)[ >])[\s\S])*?)<\/\1>/g)) {
+      const t = bare(m[3]);
+      for (const k of /ln-try/.test(m[2]) ? [...t.matchAll(/<a class="btn[^>]*>(.*?)<\/a>/g)].map(x => x[1]) : t ? [t] : []) { n++; assert.ok(es[k], `${l}: no Spanish for: ${k}`); }
+    }
+  }
+  assert.ok(n > 120, `${n} sentences`);
+});
+
+// The map tools that no lesson names yet. It reports and does not block: a tool can be added to the map before its lesson (docs/learn.md, "A tool with no lesson").
+test('the map tools with no lesson: a list, not a failure', (t) => {
+  const tools = Array.from(read('index.html').matchAll(/class="mt-tool" data-mt="([^"]+)"/g), m => m[1]), taught = new Set(LEARN.lessons.flatMap(l => l.tools.map(x => x.mt)));
+  const gap = tools.filter(x => !taught.has(x));
+  t.diagnostic(gap.length ? `${gap.length} of ${tools.length} map tools have no lesson: ${gap.join(', ')}` : `every one of the ${tools.length} map tools has a lesson`);
+  assert.ok(tools.length > 20);
+});
+
 test('a lesson the visitor does loads when it is opened: its scripts are not in the page', () => {
   const { asked, els } = page('en');
   const html = read('learn.html'), srcs = asked.map(s => s.src);
   const own = (id) => [`js/learn_do_${id}_data.js`, `js/learn_do_${id}.js`];
   assert.deepStrictEqual(srcs.map(s => s.replace(/\?v=\d+$/, '')), ['js/core/text.js', 'js/learn_kit.js', ...own('shapes'), 'js/core/minimap.js', ...own('attributes'), ...own('relations'),
-    'js/core/classify.js', 'js/learn_map.js', ...own('classes'), ...own('rates'), ...own('sure'), ...own('stack'), ...[...ASK, ...LAST].flatMap(own)],
+    'js/core/classify.js', 'js/learn_map.js', ...own('classes'), ...own('rates'), ...own('sure'), ...own('stack'), ...DOING.slice(READ.length).flatMap(own)],
     'the kit first, then what each lesson needs, its own script last; a file two lessons share is asked for once (this page has no way to see which lesson is on the screen, so it asks for all)');
   for (const s of asked) {
     assert.match(s.src, /\?v=\d+$/, s.src);
@@ -1447,7 +1664,7 @@ test('one lesson at a time: the address says what is open, and the whole page st
   assert.deepStrictEqual(home.open(), ['rates']);
   assert.ok(LIST.every(id => home.els[id].hidden) && home.els.guide.hidden && !home.els.lnBar.hidden && !home.els.lnEnd.hidden);
   const bar = home.els.lnBar.innerHTML, end = home.els.lnEnd.innerHTML;
-  assert.ok(bar.includes('href="#lessons"') && bar.includes('<span class="ln-where">Read a map: lesson 5 of 7</span>'), bar);
+  assert.ok(bar.includes('href="#lessons"') && bar.includes('<span class="ln-where">Read a map: lesson 5 of 9</span>'), bar);
   assert.ok(bar.includes('<a class="btn" rel="prev" href="#lesson-classes" title="A4 · Colors and classes">Previous lesson</a>'), bar);
   assert.ok(bar.includes('<a class="btn" rel="next" href="#lesson-sure" title="A6 · How old, how sure">Next lesson</a>'), bar);
   assert.ok(end.includes('<a class="btn" rel="next" href="#lesson-sure">Next: A6 · How old, how sure<span aria-hidden="true"> →</span></a>'), end);
@@ -1459,7 +1676,7 @@ test('one lesson at a time: the address says what is open, and the whole page st
   assert.deepStrictEqual([PATH[0].id, PATH[PATH.length - 1].id], ['shapes', 'workflow']);
   assert.ok(!home.els.lnEnd.innerHTML.includes('rel="next"'), 'the last lesson offers the list, not a next lesson');
   home.go('#lesson-count');
-  assert.ok(home.els.lnBar.innerHTML.includes('Ask a question: lesson 1 of 6') && home.els.lnBar.innerHTML.includes('rel="prev" href="#lesson-stack"'));
+  assert.ok(home.els.lnBar.innerHTML.includes('Ask a question: lesson 1 of 9') && home.els.lnBar.innerHTML.includes('rel="prev" href="#lesson-relief"'));
 
   // the guide alone, a part of the list, and an address that is neither (the skip link) changes nothing
   home.go('#guide');
@@ -1510,7 +1727,7 @@ test('a mark on a finished lesson: set by the visitor, kept in this browser only
   const cards = p.els.lnCards.innerHTML;
   assert.strictEqual(count(cards, /class="ln-done"/g), 1);
   assert.match(cards, /<span class="ln-code">A5<span class="ln-done"><span aria-hidden="true">✓ <\/span>Marked as done<\/span><\/span><b>Counts and rates<\/b>/);
-  assert.ok(cards.includes('Read a map<span class="ln-count">1 of 7 done</span></h3>') && count(cards, /class="ln-count"/g) === 1, 'the part says how many');
+  assert.ok(cards.includes('Read a map<span class="ln-count">1 of 9 done</span></h3>') && count(cards, /class="ln-count"/g) === 1, 'the part says how many');
   assert.ok(p.els.lnStart.innerHTML.includes('href="#lesson-shapes">Continue with A1: Layers and shapes</a>'), 'the path goes on at the first lesson without a mark');
   assert.ok(p.els.lnProgress.innerHTML.startsWith('<p>1 of ' + PATH.length + ' lessons marked as done. The marks are kept only in this browser. Nothing is sent. <button type="button" class="btn" data-ln="clear">Clear my progress</button>'));
 

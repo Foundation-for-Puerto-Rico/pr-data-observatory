@@ -17500,6 +17500,111 @@
   "hold_es": "compliance"
  },
  {
+  "id": "vertical-exaggeration",
+  "term": "Vertical exaggeration",
+  "term_es": "Exageración vertical",
+  "expansion": "",
+  "plain": "How many times higher than its true height a 3D view or a profile draws the ground. It makes gentle slopes visible; the heights in the data do not change.",
+  "plain_es": "Cuántas veces más alto que su altura real se dibuja el terreno en una vista 3D o en un perfil. Deja ver las pendientes suaves; las alturas de los datos no cambian.",
+  "source": {
+   "name": "Esri GIS Dictionary, vertical exaggeration",
+   "url": "https://support.esri.com/en-us/gis-dictionary/vertical-exaggeration",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "vertical exaggeration",
+    "terrain exaggeration"
+   ],
+   "es": [
+    "exageración vertical",
+    "exageración del terreno"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "attribute-query",
+  "term": "Attribute query",
+  "term_es": "Consulta por atributos",
+  "expansion": "",
+  "plain": "A request for the places whose values meet one or more conditions, such as a poverty rate above a limit. The map keeps the places that meet them all.",
+  "plain_es": "Petición de los lugares cuyos valores cumplen una o más condiciones, como una tasa de pobreza sobre un límite. El mapa conserva los lugares que las cumplen todas.",
+  "source": {
+   "name": "Esri GIS Dictionary, attribute query",
+   "url": "https://support.esri.com/en-us/gis-dictionary/attribute-query",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "attribute query",
+    "attribute queries"
+   ],
+   "es": [
+    "consulta por atributos",
+    "consultas por atributos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "moving-average",
+  "term": "Moving average",
+  "term_es": "Media móvil",
+  "expansion": "",
+  "plain": "The average of a fixed number of years in a row, worked out again for each year as the group of years moves forward. It smooths out single years and shows changes late.",
+  "plain_es": "El promedio de un número fijo de años seguidos, que se calcula de nuevo para cada año a medida que el grupo de años avanza. Suaviza los años sueltos y muestra los cambios con retraso.",
+  "source": {
+   "name": "NIST/SEMATECH e-Handbook of Statistical Methods, Single Moving Average",
+   "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "moving average",
+    "moving averages"
+   ],
+   "es": [
+    "media móvil",
+    "medias móviles",
+    "promedio móvil"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "small-multiples",
+  "term": "Small multiples",
+  "term_es": "Pequeños múltiplos",
+  "expansion": "",
+  "plain": "Several small maps or charts of the same kind, one beside the other, each with one dataset, one year or one group, so that they can be compared.",
+  "plain_es": "Varios mapas o gráficas pequeños del mismo tipo, uno al lado del otro, cada uno con un conjunto de datos, un año o un grupo, para poder compararlos.",
+  "source": {
+   "name": "UK Government Analysis Function, Data visualisation: charts",
+   "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "small multiples",
+    "small multiple"
+   ],
+   "es": [
+    "pequeños múltiplos",
+    "mapas pequeños"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
   "id": "workflow",
   "term": "Workflow",
   "term_es": "Flujo de trabajo",
