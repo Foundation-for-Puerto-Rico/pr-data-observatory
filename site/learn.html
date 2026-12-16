@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,calculate,chat_bubble,close,computer,dark_mode,delete,draw,explore,grain,grid_view,groups,hexagon,history,info,join_inner,layers,light_mode,lightbulb,map,menu_book,my_location,open_in_new,palette,percent,polyline,print,quiz,receipt_long,route,scatter_plot,school,send,table_chart,upload_file,view_in_ar,visibility_off,warning&display=block">
-<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,apps,calculate,chat_bubble,close,computer,dark_mode,delete,draw,explore,grain,grid_on,grid_view,groups,hexagon,history,image,info,join_inner,layers,light_mode,lightbulb,link,map,menu_book,my_location,open_in_new,palette,percent,polyline,print,quiz,receipt_long,route,scatter_plot,school,select_all,send,table_chart,terrain,timeline,upload_file,verified,view_column,view_in_ar,visibility_off,warning,water_drop&display=block">
+<link rel="stylesheet" href="css/twin.css?v=71">
 <link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/learn.css?v=9">
+<link rel="stylesheet" href="css/learn.css?v=13">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
-<script src="js/i18n.js?v=64" data-page="learn"></script>
+<script src="js/i18n.js?v=66" data-page="learn"></script>
 <script>if (/(^|[?&])view=all(&|$)/.test(location.search)) document.documentElement.classList.add('ln-all');</script>
 <noscript><style>.ln-page[data-view] > section { display: block !important; }</style></noscript>
 </head>
@@ -28,7 +28,7 @@
   <nav class="views" aria-label="Views">
     <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
     <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
-    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="data.html" title="Data: datasets, map layers and places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
     <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
     <a class="btn" href="knowledge.html" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
     <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
@@ -119,6 +119,13 @@
     <g stroke="#FFFFFF" stroke-width="1"><polygon points="104,56 110,24 152,20 160,44 134,58" fill="#8FCAE8"/><polygon points="152,20 196,26 214,52 160,44" fill="#338CB3"/><polygon points="134,58 160,44 214,52 180,60" fill="#5FAFDA"/></g>
     <rect x="96" y="66" width="80" height="6" rx="1" fill="#8C8E8E"/>
   </symbol>
+  <symbol id="lg-workflow" viewBox="0 0 272 76">
+    <g fill="#FFFFFF" stroke="#205D7B" stroke-width="1.5"><rect x="14" y="20" width="50" height="36" rx="5"/><rect x="80" y="20" width="50" height="36" rx="5"/><rect x="146" y="20" width="50" height="36" rx="5"/><rect x="212" y="20" width="46" height="36" rx="5"/></g>
+    <g fill="#8C8E8E"><polygon points="68,34 76,38 68,42"/><polygon points="134,34 142,38 134,42"/><polygon points="200,34 208,38 200,42"/></g>
+    <g fill="#338CB3"><circle cx="26" cy="32" r="4"/><circle cx="40" cy="44" r="4"/><circle cx="52" cy="30" r="4"/><circle cx="28" cy="48" r="4"/><circle cx="92" cy="32" r="4"/><circle cx="106" cy="44" r="4"/><circle cx="118" cy="30" r="4"/></g>
+    <path d="M150 50 C160 34 176 50 192 36 V52 H150z" fill="#BDE0F2"/><g fill="#FFA600"><circle cx="172" cy="46" r="4"/></g><g fill="#338CB3"><circle cx="158" cy="30" r="4"/><circle cx="184" cy="28" r="4"/></g>
+    <g fill="#205D7B"><rect x="219" y="27" width="32" height="5"/></g><g fill="#8C8E8E"><rect x="219" y="36" width="20" height="4"/><rect x="243" y="36" width="8" height="4"/><rect x="219" y="44" width="16" height="4"/><rect x="243" y="44" width="8" height="4"/></g>
+  </symbol>
   <symbol id="lg-rates" viewBox="0 0 272 76">
     <line x1="24" y1="62" x2="120" y2="62" stroke="#8C8E8E" stroke-width="1"/>
     <rect x="34" y="10" width="20" height="52" fill="#205D7B"/><rect x="62" y="36" width="20" height="26" fill="#5FAFDA"/><rect x="90" y="52" width="20" height="10" fill="#FFA600"/>
@@ -154,6 +161,37 @@
   </symbol>
   <symbol id="lg-concentrate" viewBox="0 0 272 76">
     <g stroke="#FFFFFF" stroke-width="1.2"><polygon points="57.3,9.5 57.3,22.5 46.0,29.0 34.7,22.5 34.7,9.5 46.0,3.0" fill="#BDE0F2"/><polygon points="79.8,9.5 79.8,22.5 68.5,29.0 57.3,22.5 57.3,9.5 68.5,3.0" fill="#8FCAE8"/><polygon points="102.3,9.5 102.3,22.5 91.0,29.0 79.8,22.5 79.8,9.5 91.0,3.0" fill="#5FAFDA"/><polygon points="124.8,9.5 124.8,22.5 113.5,29.0 102.3,22.5 102.3,9.5 113.5,3.0" fill="#338CB3"/><polygon points="147.3,9.5 147.3,22.5 136.1,29.0 124.8,22.5 124.8,9.5 136.1,3.0" fill="#338CB3"/><polygon points="169.8,9.5 169.8,22.5 158.6,29.0 147.3,22.5 147.3,9.5 158.6,3.0" fill="#338CB3"/><polygon points="192.4,9.5 192.4,22.5 181.1,29.0 169.8,22.5 169.8,9.5 181.1,3.0" fill="#5FAFDA"/><polygon points="214.9,9.5 214.9,22.5 203.6,29.0 192.4,22.5 192.4,9.5 203.6,3.0" fill="#8FCAE8"/><polygon points="68.5,29.0 68.5,42.0 57.3,48.5 46.0,42.0 46.0,29.0 57.3,22.5" fill="#BDE0F2"/><polygon points="91.0,29.0 91.0,42.0 79.8,48.5 68.5,42.0 68.5,29.0 79.8,22.5" fill="#8FCAE8"/><polygon points="113.5,29.0 113.5,42.0 102.3,48.5 91.0,42.0 91.0,29.0 102.3,22.5" fill="#5FAFDA"/><polygon points="136.1,29.0 136.1,42.0 124.8,48.5 113.5,42.0 113.5,29.0 124.8,22.5" fill="#205D7B"/><polygon points="158.6,29.0 158.6,42.0 147.3,48.5 136.1,42.0 136.1,29.0 147.3,22.5" fill="#205D7B"/><polygon points="181.1,29.0 181.1,42.0 169.8,48.5 158.6,42.0 158.6,29.0 169.8,22.5" fill="#338CB3"/><polygon points="203.6,29.0 203.6,42.0 192.4,48.5 181.1,42.0 181.1,29.0 192.4,22.5" fill="#5FAFDA"/><polygon points="226.1,29.0 226.1,42.0 214.9,48.5 203.6,42.0 203.6,29.0 214.9,22.5" fill="#8FCAE8"/><polygon points="57.3,48.5 57.3,61.5 46.0,68.0 34.7,61.5 34.7,48.5 46.0,42.0" fill="#BDE0F2"/><polygon points="79.8,48.5 79.8,61.5 68.5,68.0 57.3,61.5 57.3,48.5 68.5,42.0" fill="#8FCAE8"/><polygon points="102.3,48.5 102.3,61.5 91.0,68.0 79.8,61.5 79.8,48.5 91.0,42.0" fill="#5FAFDA"/><polygon points="124.8,48.5 124.8,61.5 113.5,68.0 102.3,61.5 102.3,48.5 113.5,42.0" fill="#338CB3"/><polygon points="147.3,48.5 147.3,61.5 136.1,68.0 124.8,61.5 124.8,48.5 136.1,42.0" fill="#338CB3"/><polygon points="169.8,48.5 169.8,61.5 158.6,68.0 147.3,61.5 147.3,48.5 158.6,42.0" fill="#338CB3"/><polygon points="192.4,48.5 192.4,61.5 181.1,68.0 169.8,61.5 169.8,48.5 181.1,42.0" fill="#5FAFDA"/><polygon points="214.9,48.5 214.9,61.5 203.6,68.0 192.4,61.5 192.4,48.5 203.6,42.0" fill="#8FCAE8"/></g>
+  </symbol>
+  <symbol id="lg-pair" viewBox="0 0 272 76">
+    <g stroke="#FFFFFF" stroke-width="1.5"><rect x="40" y="49" width="21" height="21" fill="#e8e8e8"/><rect x="61" y="49" width="21" height="21" fill="#ace4e4"/><rect x="82" y="49" width="21" height="21" fill="#5ac8c8"/><rect x="40" y="28" width="21" height="21" fill="#dfb0d6"/><rect x="61" y="28" width="21" height="21" fill="#a5add3"/><rect x="82" y="28" width="21" height="21" fill="#5698b9"/><rect x="40" y="7" width="21" height="21" fill="#be64ac"/><rect x="61" y="7" width="21" height="21" fill="#8c62aa"/><rect x="82" y="7" width="21" height="21" fill="#3b4994"/></g>
+    <g fill="#2A2E2E"><circle cx="150" cy="18" r="3.5"/><circle cx="166" cy="28" r="3.5"/><circle cx="176" cy="22" r="3.5"/><circle cx="188" cy="40" r="3.5"/><circle cx="204" cy="46" r="3.5"/><circle cx="220" cy="56" r="3.5"/></g>
+    <path d="M138 8V66H236" fill="none" stroke="#8C8E8E" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="lg-relief" viewBox="0 0 272 76">
+    <path d="M24 62L70 48 100 14 122 30 150 40 190 52 248 62Z" fill="#79901E"/>
+    <path d="M24 62L70 55 100 38 122 46 150 51 190 57 248 62Z" fill="#47560F"/>
+    <line x1="16" y1="63" x2="256" y2="63" stroke="#338CB3" stroke-width="2"/>
+  </symbol>
+  <symbol id="lg-conditions" viewBox="0 0 272 76">
+    <rect x="30" y="22" width="44" height="30" rx="6" fill="#5FAFDA"/>
+    <rect x="86" y="22" width="44" height="30" rx="6" fill="#A6BF33"/>
+    <rect x="142" y="22" width="44" height="30" rx="6" fill="#FFC83C"/>
+    <text x="207" y="44" font-size="20" font-weight="700" fill="#8C8E8E" text-anchor="middle">=</text>
+    <rect x="222" y="22" width="30" height="30" rx="6" fill="#3B4994"/>
+  </symbol>
+  <symbol id="lg-regions" viewBox="0 0 272 76">
+    <g stroke="#FFFFFF" stroke-width="1.5"><rect x="40" y="10" width="40" height="28" fill="#E6E6E6"/><rect x="80" y="10" width="40" height="28" fill="#E0803A"/><rect x="120" y="10" width="40" height="28" fill="#8FCAE8"/><rect x="160" y="10" width="40" height="28" fill="#E6E6E6"/><rect x="40" y="38" width="40" height="28" fill="#E6E6E6"/><rect x="80" y="38" width="40" height="28" fill="#8FCAE8"/><rect x="120" y="38" width="40" height="28" fill="#E0803A"/><rect x="160" y="38" width="40" height="28" fill="#E6E6E6"/></g>
+    <rect x="80" y="10" width="80" height="56" fill="none" stroke="#205D7B" stroke-width="3"/>
+  </symbol>
+  <symbol id="lg-years" viewBox="0 0 272 76">
+    <polyline points="30,30 66,26 102,34 138,60 174,24 210,16 246,12" fill="none" stroke="#205D7B" stroke-width="2.5"/>
+    <polyline points="102,36 138,40 174,38 210,32 246,26" fill="none" stroke="#B82415" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="66" y="66" width="108" height="6" rx="3" fill="#E0803A"/>
+  </symbol>
+  <symbol id="lg-source" viewBox="0 0 272 76">
+    <polygon points="40,52 48,14 112,10 140,32 106,56" fill="#8FCAE8" stroke="#205D7B" stroke-width="1.5"/>
+    <g fill="#8C8E8E"><rect x="160" y="16" width="76" height="6" rx="3"/><rect x="160" y="30" width="58" height="6" rx="3"/></g>
+    <rect x="160" y="44" width="68" height="6" rx="3" fill="#205D7B"/><path d="M236 46l4 4 8-9" fill="none" stroke="#47560F" stroke-width="3"/>
   </symbol>
 </svg>
 
@@ -232,7 +270,7 @@
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" id="lnShapesTry" href="index.html#l=places,watersheds,barrios,surfheat"><span class="ms-icon" aria-hidden="true">map</span>Open the four layers together</a></p>
-      <p class="ln-small">On the map, the "On the map" panel lists the four layers. Hide one at a time to see what each adds, and zoom in until Surface heat shows its cells.</p>
+      <p class="ln-small">On the map, the "On the map" panel lists the four layers. Hide one at a time to see what each adds, and zoom in until Surface heat shows its cells. <a href="index.html#mt=l:lyWatersheds">Watersheds and streams</a> has areas and lines, and <a href="index.html#mt=l:lyLandcover">Land cover</a> is a grid.</p>
       <div class="ln-part" hidden><div class="ln-do" id="lnShapesBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A point is a choice, not a fact. A hospital is a building with a size, but on a map of the whole island it is drawn as a point. The same thing can be a point on one map and an area on another.</div>
@@ -511,271 +549,740 @@
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-count" data-lesson="count">
+  <section class="block lesson" id="lesson-pair" data-lesson="pair" data-do="pair">
+    <div class="eyebrow" data-gloss="off">Read a map · Bivariate map</div>
+    <h2><span class="ms-icon" aria-hidden="true">grid_on</span>Two datasets on one map</h2>
+    <div class="card ln-body">
+      <p class="ln-q">Do the places with high rents also have many empty homes?</p>
+      <p>One map can answer a question about two datasets. It gives each place one color that stands for both. The legend is a small table of nine boxes.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnPairGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Read the nine boxes</h3>
+        <div class="ln-real ln-do" id="lnPairFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>The map cuts each dataset into three groups with about the same number of municipios: low, middle and high. Three by three makes nine boxes, and each box has a color.</p>
+      <ul class="ln-list">
+        <li><b>The corners say the most.</b> High in both, low in both, or high in only one.</li>
+        <li><b>The count of each box says if the two go together.</b> If they had nothing to do with each other, every box would hold about the same number.</li>
+        <li><b>The scatter plot shows the same thing as points.</b> Each municipio is a dot. The limits of the groups cut the drawing into the same nine boxes.</li>
+      </ul>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnPairGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="index.html#e=median_gross_rent.f,vacancy_pct.f"><span class="ms-icon" aria-hidden="true">map</span>Rent and empty homes together</a></p>
+      <p class="ln-small">Each box of the map's legend has its count. Select one to keep only its municipios. "See the relation (scatter plot)", under the legend, shows them as points.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnPairBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> High and low compare the municipios with each other. A high rent here is high for Puerto Rico. It may be low somewhere else. And two datasets that go together do not prove that one causes the other.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnPairCheck">
+      <details class="ln-check"><summary>The box "high in both" is nearly empty. What does that tell you?</summary><p>That the two datasets are seldom high in the same place. It does not say why.</p></details>
+      <details class="ln-check"><summary>Why does the map use three groups of each dataset, and not five?</summary><p>Five by five would be twenty-five colors. A reader cannot tell so many apart, or find them in the legend.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/bivariate-colors.html" target="_blank" rel="noopener">Bivariate colors</a>, in the Esri documentation, shows how the nine colors are made.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-relief" data-lesson="relief" data-do="relief">
+    <div class="eyebrow" data-gloss="off">Read a map · Terrain and vertical exaggeration</div>
+    <h2><span class="ms-icon" aria-hidden="true">terrain</span>The 3D view</h2>
+    <div class="card ln-body">
+      <p class="ln-q">How high are the mountains of Puerto Rico, really?</p>
+      <p>The 3D view draws the height of the land, and can put other measures on top of it. To read it well, know what each height and each color stands for.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnReliefGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Cross the island, from coast to coast</h3>
+        <div class="ln-real ln-do" id="lnReliefFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>A 3D view uses height for two different things, and color for a third.</p>
+      <ul class="ln-list">
+        <li><b>The ground.</b> The shape of the land, from measured heights. <b>Vertical exaggeration</b> draws it higher than it is, so that the shape can be seen.</li>
+        <li><b>The columns.</b> A column stands on each municipio and grows with a number: residents, jobs or another dataset. It is not land.</li>
+        <li><b>The color of the ground.</b> A measure laid over it. Surface heat, for example, says how hot the ground and the roofs are on a clear summer morning.</li>
+      </ul>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnReliefGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="3d.html"><span class="ms-icon" aria-hidden="true">view_in_ar</span>Open the 3D view</a><a class="btn" href="index.html#mt=b:study:saDrainH"><span class="ms-icon" aria-hidden="true">water_drop</span>Open What drains here</a></p>
+      <p class="ln-small">In the 3D view, hold the right button of the mouse and drag to turn and tilt. On a phone, use two fingers.</p>
+      <p class="ln-small">What drains here uses the height of the land too. Pick a point on a river, and the tool finds the ground whose rain flows to it.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnReliefBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> Tall things hide what is behind them. Turn the view before you say that a place has nothing. To compare exact values, use the 2D map or a table.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnReliefCheck">
+      <details class="ln-check"><summary>Two people print the same mountain at two exaggerations. Who has the right one?</summary><p>Both, if each print says its exaggeration. The height in meters is the same in both.</p></details>
+      <details class="ln-check"><summary>The surface of a town center is far hotter than the forest. Is the air as hot?</summary><p>Not necessarily. The satellite measures the roofs and the ground. The air a person feels can be much cooler.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://support.esri.com/en-us/gis-dictionary/vertical-exaggeration" target="_blank" rel="noopener">Vertical exaggeration</a>, in the Esri GIS dictionary, and <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener">the 3D Elevation Program</a> of the US Geological Survey, which measures the heights.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-count" data-lesson="count" data-do="count">
     <div class="eyebrow" data-gloss="off">Ask a question · Descriptive analysis</div>
     <h2><span class="ms-icon" aria-hidden="true">calculate</span>How many, how much</h2>
     <div class="card ln-body">
       <p class="ln-q">How many are there, and how are they spread?</p>
       <p>The first thing to ask of a layer is the simplest: how many, how much, and in which places. GIS answers by putting each point in the area it falls in and then counting. That step is called a spatial join.</p>
-      <p>Then one number has to stand for all the areas. The mean, the total divided by the number of areas, is pulled up by a few very large ones. The median, the middle area when they are lined up by size, is not. When the two are far apart, a few areas hold most of the total and the mean describes almost none of them.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnCountFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnCountGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Leave out the largest barrios</h3>
+        <div class="ln-real ln-do" id="lnCountFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>After the count, one number has to stand for all the areas. The mean, the total divided by the number of areas, is pulled up by a few very large ones. The median, the middle area when they are lined up by size, is not. When the two are far apart, a few areas hold most of the total and the mean describes almost none of them.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnCountGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#mt=b:study:saPtsH"><span class="ms-icon" aria-hidden="true">map</span>Open Count my points</a><a class="btn" href="index.html#mt=b:table"><span class="ms-icon" aria-hidden="true">map</span>See the map as a table</a></p>
+      <p class="ln-try"><a class="btn primary" id="lnCountTry" href="index.html#l=barrios"><span class="ms-icon" aria-hidden="true">map</span>See the barrios</a><a class="btn" href="index.html#mt=b:study:saPtsH"><span class="ms-icon" aria-hidden="true">map</span>Open Count my points</a><a class="btn" href="index.html#mt=b:table"><span class="ms-icon" aria-hidden="true">map</span>See the map as a table</a></p>
       <p class="ln-small">Count my points counts a file of your own points by barrio or municipio. The file stays in your browser.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnCountBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A count depends on the areas you count in. The same points give different totals by barrio, by municipio and by hexagon, and a large area usually wins just by being large. To compare areas of very different size, use a rate or a density.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnCountCheck">
       <details class="ln-check"><summary>Ten barrios have 2 places each and one has 200. Which describes a typical barrio, the mean or the median?</summary><p>The median, which is 2. The mean is 20, more than ten of the eleven barrios have.</p></details>
       <details class="ln-check"><summary>A point sits exactly on the line between two barrios. What should the count do?</summary><p>Put it in one of them by a fixed rule, and say which. Counted in both, the barrios would add up to more than the total.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html" target="_blank" rel="noopener">Join attributes by location</a>, in the QGIS user guide, is the spatial join behind every count by area.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-overlay" data-lesson="overlay">
+  <section class="block lesson" id="lesson-overlay" data-lesson="overlay" data-do="overlay">
     <div class="eyebrow" data-gloss="off">Ask a question · Overlay analysis</div>
     <h2><span class="ms-icon" aria-hidden="true">join_inner</span>What overlaps</h2>
     <div class="card ln-body">
       <p class="ln-q">What falls inside what?</p>
       <p>Put one layer on top of another and ask where they meet. Which places are inside a flood zone? How much of this barrio is protected land? The answer is a count or a share, and sometimes a new layer cut along both sets of edges. This is an overlay.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnOverlayGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Put two layers over the places</h3>
+        <div class="ln-real ln-do" id="lnOverlayFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>An overlay is only as good as its two layers. A point drawn a few meters off, or a zone drawn at a coarse scale, moves things across the line.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnOverlayFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnOverlayGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#l=places,flood"><span class="ms-icon" aria-hidden="true">map</span>See places over the flood zones</a><a class="btn" href="index.html#mt=b:swipe"><span class="ms-icon" aria-hidden="true">map</span>Open Compare two maps</a></p>
-      <p class="ln-small">Compare two maps slides between two layers on the same map, so you can see where they meet.</p>
+      <p class="ln-try"><a class="btn primary" id="lnOverlayTry" href="index.html#l=places,flood,barrios"><span class="ms-icon" aria-hidden="true">map</span>See places over the flood zones</a><a class="btn" href="index.html#mt=b:swipe"><span class="ms-icon" aria-hidden="true">map</span>Open Compare two maps</a></p>
+      <p class="ln-small">Compare two maps slides between two layers on the same map, so you can see where they meet. <a href="index.html#mt=l:lySlr">Sea level rise</a> is another layer to lay over the places.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnOverlayBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> Inside the line is not the same as at risk. A flood zone is a regulatory map with its own date and its own margin: a place just outside it is not safe, and one inside may stand on high ground. An overlay says where two maps meet, not what will happen.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnOverlayCheck">
       <details class="ln-check"><summary>One municipio has 3 of its 4 places in a flood zone. Another has 400 of 2,000. Which has the larger share, and which has more places exposed?</summary><p>The first has the larger share, 75% against 20%. The second has far more places exposed. Read the share and the count together.</p></details>
       <details class="ln-check"><summary>Two layers were drawn at different scales. What happens along their edges?</summary><p>Thin slivers appear where the edges should match and do not. They come from the drawing, not from the ground.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html" target="_blank" rel="noopener">Vector overlay</a>, in the QGIS user guide, lists the overlay tools: clip, intersection, union and difference.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-near" data-lesson="near">
+  <section class="block lesson" id="lesson-near" data-lesson="near" data-do="near">
     <div class="eyebrow" data-gloss="off">Ask a question · Buffer and proximity</div>
     <h2><span class="ms-icon" aria-hidden="true">my_location</span>What is near</h2>
     <div class="card ln-body">
       <p class="ln-q">What is within reach of this place?</p>
       <p>Many questions about a place are questions about distance. How many clinics are within reach of this community? Who lives near this river? GIS answers them with a buffer: a ring drawn at a set distance around a point, a line or an area. Then it counts what falls inside.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnNearGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the distance</h3>
+        <div class="ln-real ln-do" id="lnNearFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>You choose the distance, and it should fit the question. A person walks about 400 m in five minutes. A car covers 5 km in a short drive.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnNearFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnNearGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" id="lnNearTry" href="index.html#l=places&amp;mt=b:study:saAroundH"><span class="ms-icon" aria-hidden="true">my_location</span>Open Area around a point</a><a class="btn" id="lnNearRings" href="index.html#l=stops,rings"><span class="ms-icon" aria-hidden="true">map</span>See the 400 m walk radius around transit stops</a></p>
-      <p class="ln-small">The first button opens the tool with the map centered on the plaza. Press "Use the center of the map" and pick a distance: the summary gives the area and the residents. "Also count tourism places" adds the places. The figures match the ones above.</p>
+      <p class="ln-small">The first button opens the tool with the map centered on the plaza. Press "Use the center of the map" and pick a distance: the summary gives the area and the residents. "Also count tourism places" adds the places. The figures match the ones above. To measure a straight line between two points, use <a href="index.html#mt=m:line">Measure distance and area</a>.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnNearBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A ring measures distance in a straight line. It crosses rivers, highways and hills as if they were not there. For the distance a person really walks, use Walking time in the Map tools, which follows the roads.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnNearCheck">
       <details class="ln-check"><summary>You double the distance of a ring. Does it hold twice as much land?</summary><p>No, four times as much. The area grows with the square of the distance, so a count can grow much faster than the distance.</p></details>
       <details class="ln-check"><summary>A ring of 400 m around a school crosses a river that has no bridge. Are the homes on the other side near the school?</summary><p>On the map, yes. For a child who walks, no. A ring answers "how far in a straight line", not "how far on foot".</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/vector_spatial_analysis_buffers.html" target="_blank" rel="noopener">Vector spatial analysis (buffers)</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-network" data-lesson="network">
+  <section class="block lesson" id="lesson-network" data-lesson="network" data-do="network">
     <div class="eyebrow" data-gloss="off">Ask a question · Network analysis</div>
     <h2><span class="ms-icon" aria-hidden="true">route</span>How to get there</h2>
     <div class="card ln-body">
       <p class="ln-q">How far is it by road?</p>
       <p>A ring assumes you can walk straight through everything. A network analysis follows the lines people really move on: streets, bus routes, pipes. It answers two questions: what is the shortest way from here to there, and what can be reached from here within a distance or a time.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnNetworkGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the minutes of the walk</h3>
+        <div class="ln-real ln-do" id="lnNetworkFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>The area you can reach along the roads is called a travel-time area. It is never larger than the ring of the same distance, and its shape follows the streets.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnNetworkFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnNetworkGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" id="lnWalkTry" href="index.html#mt=b:study:saWalkH"><span class="ms-icon" aria-hidden="true">route</span>Open Walking time</a><a class="btn" href="index.html#mt=l:lyGaps"><span class="ms-icon" aria-hidden="true">map</span>See residents far from service</a></p>
       <p class="ln-small">The first button opens the tool with the map centered on the plaza. Choose the minutes and press "Use the center of the map". The summary will be close to the figures above, not equal: a walk changes by several percent when its start moves a few meters.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnNetworkBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> The answer is only as complete as the network. This one has roads, not footpaths, stairs or a shortcut across a plaza, and it does not know a fence or a street that is too dangerous to cross. The walking speed is a planning value: an older adult or a child covers less ground.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnNetworkCheck">
       <details class="ln-check"><summary>Can a walking area be larger than the ring of the same distance?</summary><p>No. A straight line is the shortest way there is, so every point you can walk to is inside the ring.</p></details>
       <details class="ln-check"><summary>A footbridge opens over a river. What changes: the ring or the walking area?</summary><p>Only the walking area, and only once the bridge is on the map. The ring never noticed the river.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/networkanalysis.html" target="_blank" rel="noopener">Network analysis</a>, in the QGIS user guide, covers the shortest path and the service area.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-between" data-lesson="between">
+  <section class="block lesson" id="lesson-between" data-lesson="between" data-do="between">
     <div class="eyebrow" data-gloss="off">Ask a question · Spatial interpolation</div>
     <h2><span class="ms-icon" aria-hidden="true">grain</span>Between measurements</h2>
     <div class="card ln-body">
       <p class="ln-q">What is the value where nobody measured?</p>
       <p>Rain, groundwater and air quality are measured at a few stations. Interpolation estimates the value everywhere else from the stations around each spot. It produces a smooth, convincing map.</p>
-      <p>That is the danger. The colors between the stations are estimates, and the map does not show how unsure they are. With few stations, far apart, in mountains where rain changes over a short distance, the surface can be badly wrong and still look exact. This is why the observatory draws its stations as points and paints no surface between them.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnBetweenGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Find the gauges nearest to a municipio</h3>
+        <div class="ln-real ln-do" id="lnBetweenFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>An interpolated map hides a danger. The colors between the stations are estimates, and the map does not show how unsure they are. With few stations, far apart, in mountains where rain changes over a short distance, the surface can be badly wrong and still look exact. This is why the observatory draws its stations as points and paints no surface between them.</p>
       <p>A surface is sound when it starts from a measurement in every cell. The height of the ground in Puerto Rico was measured from the air in cells of about 10 m. Slope and Contour lines are worked out from that grid, not guessed between points that are far apart.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnBetweenFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnBetweenGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#l=rain,groundwater"><span class="ms-icon" aria-hidden="true">map</span>See the stations</a><a class="btn" href="index.html#mt=l:lyContours"><span class="ms-icon" aria-hidden="true">map</span>Open Contour lines</a><a class="btn" href="index.html#mt=l:lySlope"><span class="ms-icon" aria-hidden="true">map</span>Open Slope</a></p>
       <p class="ln-small">Zoom in on the stations and look at the land between two of them. Then turn on Slope: it has a value everywhere.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnBetweenBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A smooth map hides its gaps. Before you trust a surface, ask how many measurements are under it and where they are. If the map cannot show you its points, treat the colors between them as a guess.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnBetweenCheck">
       <details class="ln-check"><summary>Two rain gauges 15 km apart both recorded 20 mm. How much rain fell halfway between them?</summary><p>Nobody knows. Interpolation would say 20 mm, but a mountain between them could have had three times that, or none.</p></details>
       <details class="ln-check"><summary>Why can contour lines be trusted more than a rainfall surface?</summary><p>The height was measured in every small cell, so a contour only joins measured values. A rainfall surface fills the space between a few gauges.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/spatial_analysis_interpolation.html" target="_blank" rel="noopener">Spatial analysis (interpolation)</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-concentrate" data-lesson="concentrate">
+  <section class="block lesson" id="lesson-concentrate" data-lesson="concentrate" data-do="concentrate">
     <div class="eyebrow" data-gloss="off">Ask a question · Hot spots and clusters</div>
     <h2><span class="ms-icon" aria-hidden="true">hexagon</span>Where things concentrate</h2>
     <div class="card ln-body">
       <p class="ln-q">Where are there many, and is it more than chance?</p>
       <p>Thousands of pins hide each other. Count them in cells of equal size and the map shows how many are where. Hexagons of equal area are fair cells: none has more room than another, so a count is also a density.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnConcentrateGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the size of the hexagons</h3>
+        <div class="ln-real ln-do" id="lnConcentrateFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>A cell with many points is a concentration. A hot spot is a stronger claim: that high values sit closer together than chance would put them, shown by a statistical test. The observatory counts and does not run that test, so its maps show concentrations.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnConcentrateFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnConcentrateGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#l=places&amp;pv=hex10"><span class="ms-icon" aria-hidden="true">map</span>See places in hexagons</a><a class="btn" href="index.html#l=broadband"><span class="ms-icon" aria-hidden="true">map</span>See the broadband gaps in hexagons</a></p>
       <p class="ln-small">On the map, the Tourism places layer has a "Show places as" menu: change the size of the hexagons and watch the pattern change.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnConcentrateBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> Most concentration maps redraw the population. Restaurants, crashes and clinics are all densest where people are. To learn something new, compare each cell with what you would expect there: per resident, per home, per kilometer of road.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnConcentrateCheck">
       <details class="ln-check"><summary>A hexagon holds 300 restaurants. Is it a hot spot?</summary><p>It is a concentration. To call it a hot spot you need a test that compares it and its neighbors with the rest of the map.</p></details>
       <details class="ln-check"><summary>Why count in hexagons of equal area and not in barrios?</summary><p>Barrios differ in size, so a large one collects more points just by being large. Equal cells make the counts comparable.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x" target="_blank" rel="noopener">The Analysis of Spatial Association by Use of Distance Statistics</a>, by Getis and Ord (1992), is the paper behind the most used hot spot test.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-areasize" data-lesson="areasize">
+  <section class="block lesson" id="lesson-conditions" data-lesson="conditions" data-do="conditions">
+    <div class="eyebrow" data-gloss="off">Ask a question · Small multiples and attribute query</div>
+    <h2><span class="ms-icon" aria-hidden="true">view_column</span>Side by side, and where all conditions hold</h2>
+    <div class="card ln-body">
+      <p class="ln-q">Where are poverty, empty homes and the age of the residents all high?</p>
+      <p>Two datasets can share one map. For three or more, use one map for each, and then ask where all your conditions hold.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnConditionsGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Find one place in three maps</h3>
+        <div class="ln-real ln-do" id="lnConditionsFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>There are two ways to read three or four datasets together.</p>
+      <ul class="ln-list">
+        <li><b>Side by side.</b> One small map for each dataset, all with the same outline. You look for the same place in every map.</li>
+        <li><b>Conditions.</b> Each dataset gets a question with a yes or a no, such as "Is it above Puerto Rico?". The map keeps only the places that answer yes to all. Map makers call this a query.</li>
+      </ul>
+      <p>Every condition you add leaves fewer places, or the same. It never brings one in.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnConditionsGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="index.html#e=poverty_pct.f,vacancy_pct.f,median_age.f&amp;sv=1"><span class="ms-icon" aria-hidden="true">map</span>Three maps side by side</a><a class="btn" href="index.html#e=poverty_pct.f,vacancy_pct.f,median_age.f&amp;mt=b:multiples"><span class="ms-icon" aria-hidden="true">apps</span>Open Small multiples</a></p>
+      <p class="ln-small">Each map has a menu called Condition. When you choose one, a new map shows the municipios that meet all of them, and lists their names. Small multiples shows up to eight maps, or one dataset through the years.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnConditionsBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> A limit is a choice. A municipio a little under the limit is left out, and may be almost the same as one that passes. Look at the values before you make a list of places.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnConditionsCheck">
+      <details class="ln-check"><summary>No municipio meets your conditions. Did the map fail?</summary><p>No. It answered: the conditions do not happen together at this size of area. An easier limit, or smaller areas, may give another answer.</p></details>
+      <details class="ln-check"><summary>Why do the maps have different colors?</summary><p>Each has its own dataset, with its own numbers and limits. Different colors remind you not to compare the shades of one with the shades of another.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/" target="_blank" rel="noopener">Data visualisation: charts</a>, by the UK Government Analysis Function, explains when small multiples help.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-regions" data-lesson="regions" data-do="regions">
+    <div class="eyebrow" data-gloss="off">Ask a question · Aggregation and pooled rates</div>
+    <h2><span class="ms-icon" aria-hidden="true">select_all</span>Regions and districts</h2>
+    <div class="card ln-body">
+      <p class="ln-q">Is this municipio high, or only high beside its neighbors?</p>
+      <p>A municipio can be compared with all of Puerto Rico, or with its own region. The two answers can be opposite, and both are right.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnRegionsGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Compare inside a region</h3>
+        <div class="ln-real ln-do" id="lnRegionsFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>A region has a value of its own. To get a rate for it, add the counts of its municipios first and divide after. This is a <b>pooled rate</b>. Do not average the rates of the municipios: a small one would count as much as a large one.</p>
+      <ul class="ln-list">
+        <li><b>Regions made of whole municipios.</b> The tourism regions and the Eastern Region. Their sums are exact.</li>
+        <li><b>Districts.</b> A senatorial or representative district can take a part of a municipio. The map then gives an estimate, and marks it.</li>
+      </ul>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnRegionsGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="index.html#mb=tourism&amp;e=vacancy_pct.f"><span class="ms-icon" aria-hidden="true">map</span>Empty homes by tourism region</a><a class="btn" href="index.html#l=districts"><span class="ms-icon" aria-hidden="true">map</span>See the legislative districts</a></p>
+      <p class="ln-small">To look inside one region, open Map layers, then Reference, and choose it in the Region menu. Its municipios keep their color, and the rest turn pale.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnRegionsBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> A good value for a region can hide a municipio that is far from it. Say the region, and then look inside.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnRegionsCheck">
+      <details class="ln-check"><summary>A report says that a municipio is "above average". What do you ask?</summary><p>Above the average of what. Of Puerto Rico, of its region, or of all the municipios with the same weight? The answer can change.</p></details>
+      <details class="ln-check"><summary>Can you get the median age of a region from the medians of its municipios?</summary><p>Not exactly. A median cannot be added. The map gives an average weighted by residents, and marks it as an estimate.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="dictionary.html#glossary">The glossary of the data dictionary</a> explains pooled rates and weighted averages.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-years" data-lesson="years" data-do="years">
+    <div class="eyebrow" data-gloss="off">Ask a question · Time series and moving average</div>
+    <h2><span class="ms-icon" aria-hidden="true">timeline</span>Change over time</h2>
+    <div class="card ln-body">
+      <p class="ln-q">Did it really change, or are these the same years counted twice?</p>
+      <p>Some data describe one year. Others describe five years together. To compare two moments, know which kind you have.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnYearsGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>One year against five</h3>
+        <div class="ln-real ln-do" id="lnYearsFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>Three rules help to read change.</p>
+      <ul class="ln-list">
+        <li><b>One year is quick and jumpy.</b> It shows a storm or a closed factory at once. It can also show a change that is gone the next year.</li>
+        <li><b>A window of five years is steady and slow.</b> The survey joins five years so that small places have enough answers. A change arrives in it little by little.</li>
+        <li><b>Compare windows that share no year.</b> Two windows that overlap use some of the same answers, so they look more alike than the years were.</li>
+      </ul>
+      <p>When the map shows two datasets that end in different years, its timeline stays on the last year that both have. If they have no year in common, it says "Latest of each", and each dataset gives its own year.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnYearsGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="index.html#e=qcew_jobs.s,poverty_pct.f"><span class="ms-icon" aria-hidden="true">map</span>Jobs and poverty, with the timeline</a></p>
+      <p class="ln-small">Move the timeline to see the two datasets in another year. A survey year on the timeline is the last year of its window.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnYearsBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> Look at where the axis starts. A chart that does not start at zero makes a small change look large. It is useful to see the change, and you should say it.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnYearsCheck">
+      <details class="ln-check"><summary>The poverty rate of the window that ends this year is lower than that of the window that ended last year. Did poverty fall this year?</summary><p>You cannot tell. The two windows share four years. The difference comes from the year that left and the year that came in.</p></details>
+      <details class="ln-check"><summary>Why not always use data of a single year?</summary><p>For a small municipio, the answers of one year are too few, and the margin of error is wide. Five years give a steadier number.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html" target="_blank" rel="noopener">Comparing ACS data</a>, by the US Census Bureau, says which years of the survey can be compared.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-areasize" data-lesson="areasize" data-do="areasize">
     <div class="eyebrow" data-gloss="off">Judge a map · Modifiable areal unit problem</div>
     <h2><span class="ms-icon" aria-hidden="true">grid_view</span>The size of the area changes the answer</h2>
     <div class="card ln-body">
       <p class="ln-q">Would the map say the same thing with smaller areas?</p>
       <p>A map that adds things up by area shows the areas as much as the things. Large areas average out their differences. Small areas show them, along with more noise. Draw the same data by municipio, by barrio or in equal hexagons, and the highest place, the range and even the pattern can change.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnAreasizeGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change the size of the area</h3>
+        <div class="ln-real ln-do" id="lnAreasizeFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>No size of area is the right one. Choose the one that fits your question, and check whether the answer holds at another size.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnAreasizeFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnAreasizeGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#e=poverty_pct.f.value.blue.q.1.0"><span class="ms-icon" aria-hidden="true">map</span>Poverty by municipio</a><a class="btn" href="index.html#e=poverty_pct.b"><span class="ms-icon" aria-hidden="true">map</span>Poverty by barrio</a><a class="btn" href="index.html#l=places&amp;pv=hex10"><span class="ms-icon" aria-hidden="true">map</span>Places in hexagons</a></p>
       <p class="ln-small">Open the poverty rate by municipio, then by barrio, and look at one municipio: one color becomes many.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnAreasizeBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A municipio's figure is an average of very different places. Before you describe a neighborhood with it, look for a figure for a smaller area.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnAreasizeCheck">
       <details class="ln-check"><summary>A municipio is in the lightest class. Can one of its barrios be in the darkest?</summary><p>Yes. The municipio's rate averages all its barrios, so one barrio can be far above it while the others pull the average down.</p></details>
       <details class="ln-check"><summary>Why not always use the smallest areas?</summary><p>Smaller areas have fewer people, so their survey estimates are less sure, and some are not published at all. Small and sure rarely go together.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://gistbok-ltb.ucgis.org/current/concept/FC-07-026" target="_blank" rel="noopener">Problems of scale and zoning</a>, in the GIS&amp;T Body of Knowledge of UCGIS.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-cause" data-lesson="cause">
+  <section class="block lesson" id="lesson-cause" data-lesson="cause" data-do="cause">
     <div class="eyebrow" data-gloss="off">Judge a map · Correlation and the ecological fallacy</div>
     <h2><span class="ms-icon" aria-hidden="true">scatter_plot</span>Two patterns that match are not a cause</h2>
     <div class="card ln-body">
       <p class="ln-q">Two maps look alike. Does one explain the other?</p>
       <p>When two measures rise and fall together across places, they are correlated. The correlation, r, runs from −1 to 1: near 1 or −1 the two move together closely, near 0 they do not. A correlation says nothing about why. A third thing can drive both, or the cause can run the other way.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnCauseGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Leave a municipio out</h3>
+        <div class="ln-real ln-do" id="lnCauseFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>A correlation between areas is also not a fact about people. A barrio with a high poverty rate has residents who are not poor. Reading what is true of an area as true of each person in it is the ecological fallacy.</p>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnCauseFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnCauseGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#e=bachelors_pct.f,poverty_pct.f"><span class="ms-icon" aria-hidden="true">map</span>See the two together</a></p>
       <p class="ln-small">With two shaded layers, the map draws them together in nine colors: a bivariate map. Its legend shows which places are high in one, the other, or both.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnCauseBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> A strong correlation across municipios does not tell you what happens inside a home. To learn about people, you need data about people, not about areas.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnCauseCheck">
       <details class="ln-check"><summary>Places with more ice cream sales have more drownings. Does ice cream cause drowning?</summary><p>No. Hot weather brings both: more people buy ice cream and more people swim.</p></details>
       <details class="ln-check"><summary>Municipios with more graduates have lower poverty. Is every graduate above the poverty line?</summary><p>No. The pattern is about municipios, not about people. Some graduates are poor, and many people without a degree are not.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://gistbok-ltb.ucgis.org/current/concept/FC-07-026" target="_blank" rel="noopener">Problems of scale and zoning</a>, in the GIS&amp;T Body of Knowledge of UCGIS, links the ecological fallacy to the size of the areas.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-leftout" data-lesson="leftout">
+  <section class="block lesson" id="lesson-leftout" data-lesson="leftout" data-do="leftout">
     <div class="eyebrow" data-gloss="off">Judge a map · Privacy, suppression and licenses</div>
     <h2><span class="ms-icon" aria-hidden="true">visibility_off</span>What a map leaves out, and why</h2>
     <div class="card ln-body">
       <p class="ln-q">What is missing from this map, and on purpose?</p>
       <p>Every map leaves things out. Some gaps are choices that protect people, and a careful map says where they are.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnLeftoutGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>See what is left out</h3>
+        <div class="ln-real ln-do" id="lnLeftoutFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>Three reasons leave something out on purpose.</p>
       <ul class="ln-list">
         <li><b>Privacy.</b> A home is never drawn or named. A holiday rental is counted in its barrio and municipio, but has no point on the map.</li>
         <li><b>Suppression.</b> A source may hold back a figure that is too unsure, or that could identify one person or one employer. The place shows "no data".</li>
         <li><b>Licenses.</b> Some data can be read but not published again. The observatory links to it instead of copying it.</li>
       </ul>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnLeftoutFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnLeftoutGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
-      <p class="ln-try"><a class="btn primary" href="index.html#l=places"><span class="ms-icon" aria-hidden="true">map</span>See the tourism places</a><a class="btn" href="index.html#e=median_hh_income.b"><span class="ms-icon" aria-hidden="true">map</span>Income by barrio, with its gaps</a></p>
-      <p class="ln-small">Click a municipio: its count of tourism places includes the ones not drawn. On the income map, barrios with no published estimate show as "no data".</p>
+      <p class="ln-try"><a class="btn primary" href="index.html#l=places,muni"><span class="ms-icon" aria-hidden="true">map</span>See the tourism places</a><a class="btn" href="index.html#e=median_hh_income.b"><span class="ms-icon" aria-hidden="true">map</span>Income by barrio, with its gaps</a></p>
+      <p class="ln-small">Click a municipio: its count of tourism places includes the ones not drawn. On the income map, barrios with no published estimate show as "no data". <a href="index.html#mt=b:study:saCrimH">Property parcels (CRIM)</a> is an example of a license: the tool opens the official site at the point you pick, and copies nothing.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnLeftoutBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> "No data" is not zero. A blank barrio may have many people; the survey could not publish a reliable figure for it.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnLeftoutCheck">
       <details class="ln-check"><summary>You count the points of a layer in a barrio and get fewer than the barrio's own count. Is one of them wrong?</summary><p>Not necessarily. Places counted and not drawn are in the barrio's count but have no point to count.</p></details>
       <details class="ln-check"><summary>A barrio shows "no data" for income. Should you color it as the poorest?</summary><p>No. Leave it blank and say why. Filling it with a guess would draw a fact that nobody measured.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://www.census.gov/programs-surveys/acs/library/handbooks/general.html" target="_blank" rel="noopener">Understanding and Using American Community Survey Data</a>, by the US Census Bureau, explains why some estimates are not published.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-owndata" data-lesson="owndata">
+  <section class="block lesson" id="lesson-source" data-lesson="source" data-do="source">
+    <div class="eyebrow" data-gloss="off">Judge a map · Metadata and citation</div>
+    <h2><span class="ms-icon" aria-hidden="true">verified</span>Where a number comes from</h2>
+    <div class="card ln-body">
+      <p class="ln-q">Who says so, for which years, and may I use it?</p>
+      <p>A number without its source cannot be checked. A good caption lets any reader find the same number again.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnSourceGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Write the caption of a map</h3>
+        <div class="ln-real ln-do" id="lnSourceFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>A caption answers four questions.</p>
+      <ul class="ln-list">
+        <li><b>What does it measure?</b> A share of residents, a count of homes, the heat of the surface.</li>
+        <li><b>For which years?</b> The years the data describe, and not the day you downloaded them.</li>
+        <li><b>Who made the data?</b> The office or the project, and the name of the dataset.</li>
+        <li><b>What does the license ask?</b> Some data have no copyright. Others are open with conditions, and the usual one is to give credit.</li>
+      </ul>
+      <p>The data dictionary of the observatory has all four for every dataset, with a citation ready to copy.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnSourceGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the map</h3>
+      <p class="ln-try"><a class="btn primary" href="dictionary.html#housing.poverty_pct"><span class="ms-icon" aria-hidden="true">menu_book</span>The poverty rate in the dictionary</a><a class="btn" href="index.html#mt=i:png"><span class="ms-icon" aria-hidden="true">image</span>Save the map as an image</a><a class="btn" href="index.html#mt=c:copy"><span class="ms-icon" aria-hidden="true">link</span>Copy a link to the map</a></p>
+      <p class="ln-small">An image saved from the map carries its title, its legend and its sources. A link opens the same map again, so a reader can check it. To give someone several maps in order, save each one in <a href="index.html#mt=b:scenarios">Scenarios</a>.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnSourceBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> Where you found a number is not always where it comes from. A report, a news story or a chat can repeat a number and change it. Follow it to the office that made it.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnSourceCheck">
+      <details class="ln-check"><summary>You find two values for the same measure and the same place. What do you compare first?</summary><p>The years, then the definition, and then the source. Most differences come from the first two.</p></details>
+      <details class="ln-check"><summary>The data are free to use and have no copyright. Should you still give the source?</summary><p>Yes. The license may not require it, but without the source no one can check your number.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://www.census.gov/about/policies/citation.html" target="_blank" rel="noopener">Citing Census Bureau data</a>, and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">the credit that OpenStreetMap asks for</a>.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-owndata" data-lesson="owndata" data-do="owndata">
     <div class="eyebrow" data-gloss="off">Take it further · Your points and areas</div>
     <h2><span class="ms-icon" aria-hidden="true">upload_file</span>Bring your own data</h2>
     <div class="card ln-body">
       <p class="ln-q">Can I put my own places on the observatory's map?</p>
       <p>Yes. Three tools read your own data and compare it with the observatory's: Count my points counts a file of points by barrio and municipio; Draw an area outlines a place by hand; Study areas loads a file of areas and measures who lives there and what is there.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnOwndataGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Break a small file</h3>
+        <div class="ln-real ln-do" id="lnOwndataFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
       <p>Your file is read in your browser. It is never uploaded and never kept, and the points you load are not drawn on the shared map. Close the page and it is gone.</p>
       <ul class="ln-list">
         <li><b>Points:</b> a CSV with a latitude and a longitude column (named lat and lon, latitude and longitude, or latitud and longitud), or a GeoJSON of points.</li>
         <li><b>Areas:</b> a GeoJSON of polygons, such as the outline of a neighborhood or a project.</li>
       </ul>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnOwndataFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnOwndataGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#mt=m:area"><span class="ms-icon" aria-hidden="true">draw</span>Open Draw an area</a><a class="btn" href="index.html#mt=b:study:saPtsH"><span class="ms-icon" aria-hidden="true">map</span>Open Count my points</a><a class="btn" href="index.html#mt=b:study:saLoadH"><span class="ms-icon" aria-hidden="true">map</span>Open Study areas</a></p>
       <p class="ln-small">No file at hand? Draw an area, then download the tourism places inside it as a CSV from Study areas. That file has lat and lon columns: load it into Count my points.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnOwndataBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> Check your file before you share a result. A latitude and a longitude swapped put a point in the sea or the wrong country, and a list of people's homes is personal data even when it is only points.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnOwndataCheck">
       <details class="ln-check"><summary>Your file's points land off the coast of Africa. What went wrong?</summary><p>Most likely the longitude lost its minus sign, or the two columns are swapped. Puerto Rico's longitudes are negative, about −65 to −68.</p></details>
       <details class="ln-check"><summary>A barrio shows "fewer than 5" for your points. Why not the exact number?</summary><p>A very small count can point to one home or one person. The tool rounds it away, the same care the observatory takes with its own data.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://geojson.org/" target="_blank" rel="noopener">GeoJSON</a>, the open format the tools read for points and areas.</p>
     </div>
   </section>
 
-  <section class="block lesson" id="lesson-qgis" data-lesson="qgis">
+  <section class="block lesson" id="lesson-qgis" data-lesson="qgis" data-do="qgis">
     <div class="eyebrow" data-gloss="off">Take it further · Desktop GIS</div>
     <h2><span class="ms-icon" aria-hidden="true">computer</span>From the observatory to QGIS</h2>
     <div class="card ln-body">
       <p class="ln-q">How do I take this data further than the website goes?</p>
       <p>Every layer of the observatory is a file you can download from the Data dictionary, with its source and license. QGIS is a free, open-source GIS program for your computer. With it you can open those files, join your own tables to them, and make your own maps.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnQgisGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Read the code of a barrio</h3>
+        <div class="ln-real ln-do" id="lnQgisFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>Four steps take a layer from the website to a map of your own.</p>
       <ol class="ln-list">
         <li>Download a layer, such as the barrios, from its entry in the Data dictionary.</li>
         <li>In QGIS, drag the file into the map. Open its attribute table to see each barrio's row.</li>
@@ -783,20 +1290,75 @@
         <li>Before you measure distances or areas, choose a map projection in meters for Puerto Rico.</li>
       </ol>
 
-      <h3>In the observatory</h3>
-      <div class="ln-real" id="lnQgisFig" aria-live="polite" data-t="skip"></div>
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnQgisGoal" data-t="skip"></div>
+      </div>
 
       <h3>Try it on the map</h3>
       <p class="ln-try"><a class="btn primary" href="index.html#l=barrios"><span class="ms-icon" aria-hidden="true">map</span>See the barrios</a><a class="btn" href="dictionary.html"><span class="ms-icon" aria-hidden="true">menu_book</span>Open the Data dictionary</a><a class="btn" href="https://qgis.org/" target="_blank" rel="noopener"><span class="ms-icon" aria-hidden="true">open_in_new</span>Get QGIS</a></p>
       <p class="ln-small">Each entry of the Data dictionary lists its files, how to cite it and its license. Keep the credit when you use the data.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnQgisBack" data-t="skip"></div></div>
 
       <div class="note caution"><b>Watch out.</b> The files store longitude and latitude in degrees. A degree of longitude is not the same length as a degree of latitude, so measure areas and distances only after you reproject the layer to a projection in meters.</div>
 
       <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnQgisCheck">
       <details class="ln-check"><summary>A GEOID starts with 72. What does that tell you?</summary><p>That the place is in Puerto Rico: 72 is Puerto Rico's code in the Census Bureau's system. The next three digits name the municipio.</p></details>
       <details class="ln-check"><summary>You join a table and half the barrios get no values. What should you check first?</summary><p>That the GEOIDs match exactly: the same number of digits, and stored as text, so no leading zero is lost.</p></details>
+      </div>
 
       <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/3.40/en/docs/gentle_gis_introduction/coordinate_reference_systems.html" target="_blank" rel="noopener">Coordinate reference systems</a>, in "A Gentle Introduction to GIS" by the QGIS project.</p>
+    </div>
+  </section>
+
+  <section class="block lesson" id="lesson-workflow" data-lesson="workflow" data-do="workflow">
+    <div class="eyebrow" data-gloss="off">Take it further · Workflow</div>
+    <h2><span class="ms-icon" aria-hidden="true">account_tree</span>Steps that give a result</h2>
+    <div class="card ln-body">
+      <p class="ln-q">How do I turn a question into a list of steps, and change one of them?</p>
+      <p>The Workflows page answers a question in steps. You choose a set of places, keep some of them, mark the ones inside an area, and count them by municipio. Each step shows what it gave, so you can see where a number comes from.</p>
+
+      <div class="ln-part" hidden>
+        <h3>Guess first</h3>
+        <div class="ln-do" id="lnWorkflowGuess" data-t="skip"></div>
+      </div>
+
+      <div class="ln-part" hidden>
+        <h3>Change one step</h3>
+        <div class="ln-real ln-do" id="lnWorkflowFig" data-t="skip"></div>
+      </div>
+
+      <h3>The idea</h3>
+      <p>A workflow is a list of steps. Each step works with what the step before it gave. That is why their order matters, and why you can change one step and keep the rest.</p>
+      <p>To use the Workflows page:</p>
+      <ol class="ln-list">
+        <li>Open an example, or choose <b>New empty workflow</b>.</li>
+        <li>Choose from the menus of each step. The buttons after <b>Add a step</b> put a new one at the end.</li>
+        <li>Press <b>Run</b>. Read the line under each step: it says what the step gave, or what it still needs.</li>
+        <li>Change a step and press <b>Run</b> again.</li>
+        <li>Download the table. <b>Save</b> keeps your own copy in your browser, and the example stays as it is.</li>
+      </ol>
+
+      <div class="ln-part" hidden>
+        <h3>Challenge</h3>
+        <div class="ln-do" id="lnWorkflowGoal" data-t="skip"></div>
+      </div>
+
+      <h3>Try it on the Workflows page</h3>
+      <p class="ln-try"><a class="btn primary" href="workflows.html#example=bridges"><span class="ms-icon" aria-hidden="true">account_tree</span>Open the bridges example</a><a class="btn" href="workflows.html#example=schools"><span class="ms-icon" aria-hidden="true">school</span>Open the schools example</a><a class="btn" href="workflows.html"><span class="ms-icon" aria-hidden="true">account_tree</span>Start your own</a></p>
+      <p class="ln-small">The bridges example asks which municipios have the most bridges in poor condition, and how much traffic crosses them. An example runs by itself when it opens.</p>
+      <div class="ln-part" hidden><div class="ln-do" id="lnWorkflowBack" data-t="skip"></div></div>
+
+      <div class="note caution"><b>Watch out.</b> A list of steps can run without an error and still answer another question. Read how many places each step kept before you use the table. A place counts as inside when its point is inside: that does not say whether the building has ever flooded.</div>
+
+      <h3><span class="ms-icon" aria-hidden="true">quiz</span>Check yourself</h3>
+      <div class="ln-do" id="lnWorkflowCheck">
+      <details class="ln-check"><summary>You change the third step of a list. Do you have to look at the first two again?</summary><p>No. They come before the change, so they give what they gave before. Look at the third and at every step after it.</p></details>
+      <details class="ln-check"><summary>Why do you mark the places inside an area before you count them?</summary><p>Because the count uses the marks. A table made before the marks says how many places there are, not how many lie inside.</p></details>
+      </div>
+
+      <p class="ln-more"><b>Go further.</b> <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html" target="_blank" rel="noopener">The model designer</a>, in the QGIS user guide, builds a list of steps like this one with every tool of QGIS.</p>
     </div>
   </section>
 
@@ -866,9 +1428,9 @@
   </section>
 </main>
 
-<script src="js/common.js?v=25"></script>
-<script src="js/learn_items.js?v=10"></script>
-<script src="js/learn_page.js?v=10"></script>
-<script src="js/chatboot.js?v=106"></script>
+<script src="js/common.js?v=27"></script>
+<script src="js/learn_items.js?v=14"></script>
+<script src="js/learn_page.js?v=15"></script>
+<script src="js/chatboot.js?v=110"></script>
 </body>
 </html>

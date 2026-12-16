@@ -215,7 +215,7 @@
   }
  },
  "infrastructure.energy": {
-  "summary": "This area describes how electricity is made and used in Puerto Rico. It holds EIA's inventory of power plants of 1 MW or more (each plant on the map with its capacity by technology, and the plants, capacity and renewable capacity of each municipio) and OpenStreetMap's transmission lines of 230, 115 and 38 kV. Keep two limits in mind: rooftop solar, which LUMA counted at 1,666 MW in September 2026, is not in EIA's inventory, so the renewable capacity here leaves most of Puerto Rico's solar out; and the 38 kV lines are about half mapped. Rooftop solar and batteries by municipio, reliability and cost are planned (HANDOFF decision 104).",
+  "summary": "This area describes how electricity is made and used in Puerto Rico. It holds EIA's inventory of power plants of 1 MW or more (each plant on the map with its capacity by technology, and the plants, capacity and renewable capacity of each municipio) and OpenStreetMap's transmission lines of 230, 115 and 38 kV. Keep two limits in mind: rooftop solar, which LUMA counted at 1,666 MW in September 2026, is not in EIA's inventory, so the renewable capacity here leaves most of Puerto Rico's solar out; and the 38 kV lines are about half mapped.",
   "groups": {
    "Power plants": "EIA's monthly inventory of power plants of 1 MW or more (EIA-860M): each plant on the map, and the plants, capacity and renewable capacity of each municipality.",
    "Power grid": "OpenStreetMap's high-voltage lines by voltage (230, 115 and 38 kV), simplified to about 100 m; substations counted, not drawn.",

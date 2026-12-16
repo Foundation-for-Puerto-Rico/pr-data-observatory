@@ -19,7 +19,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -34,7 +34,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -84,7 +84,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -99,7 +99,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -144,7 +144,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -159,7 +159,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -204,7 +204,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -219,7 +219,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -267,7 +267,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -282,7 +282,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -330,7 +330,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -345,7 +345,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -393,7 +393,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -408,7 +408,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [
@@ -456,7 +456,7 @@
    "last": 2025,
    "frequency": "One value per municipal fiscal year (1 July to 30 June). An audit is due nine months after the year ends; in the 2026-10 snapshot FY2025 is the latest, with 65 of 78 filed."
   },
-  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY, HANDOFF decision 70). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
+  "method": "economy_series.py, functions fac_audits, fac_awards and fac_values (FAC_AGENCIES). The build reads the list of Puerto Rico audits from the FAC API (general, auditee_state PR, most recent submissions, no contact fields), keeps those of the 78 municipio governments (fac_municipio: name patterns such as 'MUNICIPALITY OF', 'MUNICIPIO DE' and 'AUTONOMOUS MUNICIPALITY OF', leaving out housing projects and other bodies named after a municipio; a typo'd name is taken by an EIN that belongs to one municipio only), then reads their award lines (federal_awards) once per fiscal year and sums amount_expended. The award lines of every audit add up to its reported total. Puerto Rico = the sum of the municipios that filed; notes.fac_filed in economy_series.json counts them. The API needs an api.data.gov key (FAC_API_KEY). Checks: docs/analysis/public-money-v2-2026-10/fac_check.py.",
   "sources": [
    "fac"
   ],
@@ -471,7 +471,7 @@
    "Municipal fiscal years run from 1 July to 30 June and are named by the year they end: FY2024 is July 2023 to June 2024. Federal fiscal years (October to September) are used by the USAspending series, so the two do not line up exactly.",
    "Matched by name: the auditee names were matched to the 78 municipios, and two with typos in their names were matched by their EIN (employer identification number). One municipio filed two identical audits for FY2024; one is kept.",
    "Values are in dollars of each year, not adjusted for inflation.",
-   "These series are about federal grant money. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21).",
+   "These series are about federal grant money.",
    "Per resident, per km² or per 1,000 residents, the Puerto Rico value is divided by the residents or land of the municipios that filed, not of the whole island: in a year when some audits are not filed yet (13 of 78 for fiscal year 2025), dividing by every resident would understate it."
   ],
   "see_also": [

@@ -15,7 +15,7 @@ The housing inventory. It draws the property `h` (housing units of the 2020 Cens
 | `hs` | Persons per household (average household size, ACS table B25010) | `avg_household_size` |
 | `la` | People living alone, % of households | `acs_living_alone_pct` |
 
-Each has its margin of error at 90% confidence (`_m`) and 1 in `_u` when the margin is above 30% of the estimate, the observatory's rule for "less reliable" (`site/js/core/reliability.js`). Nothing is downloaded and no value is recalculated.
+Each has its margin of error at 90% confidence (`_m`) and 1 in `_u` when the margin is above 30% of the estimate or the value is a share of exactly 100% with no margin (one tract, for poverty), the observatory's rule for "less reliable" (`site/js/core/reliability.js`). Nothing is downloaded and no value is recalculated.
 
 - **Source and license.** US Census Bureau, American Community Survey 5-year estimates (source `acs5`) and the Census cartographic boundary file: US Government work.
 - **What the reader must know.** Measured on the file of 2026-12-14 (ACS 2020-2024, 920 tracts with a value): persons per household runs from 1.90 (5th percentile) to 2.98 (95th), the middle tract has 2.45, and the middle margin of error is 0.29. Many neighboring tracts differ by less than the margin. One tract is flagged less reliable for persons per household and 459 for people living alone. The layer's note states the count for the measure in view, the pop-up gives each value with its margin, and the help text says so.
@@ -32,7 +32,7 @@ Three more switches read the same file, one in each topic group, so the tract ou
 | | | `gr` | Median gross rent, US dollars per month (B25064) | `median_gross_rent` | 330 of 857 |
 | | | `yb` | Median year the structure was built (B25035) | `median_year_built` | 0 of 915 |
 | `tractincome`, `lyTractIncome` | Economy | `mi` | Median household income, US dollars per year (B19013) | `median_hh_income` | 331 of 911 |
-| | | `pv` | People below the poverty level, % (B17001) | `poverty_pct` | 319 of 920 |
+| | | `pv` | People below the poverty level, % (B17001) | `poverty_pct` | 320 of 920 (319 with a wide margin, 1 at exactly 100% with none) |
 | | | `em` | Employed civilians, % of residents 16 and over (B23025) | `employment_rate_pct` | 117 of 921 |
 | `tractschool`, `lyTractSchool` | Education | `ba` | Adults 25 and over with a bachelor's degree or higher, % (B15002) | `bachelors_pct` | 350 of 921 |
 

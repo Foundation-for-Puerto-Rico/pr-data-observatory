@@ -22,6 +22,7 @@ from datetime import date
 from pathlib import Path
 
 import housing_series as hs
+import header
 
 OUT = hs.OUT
 OUT_LAYER = OUT / "money_munis.geojson"
@@ -114,13 +115,13 @@ def build(check=False):
     log("money_layers: " + "; ".join(f"{k} ${m['placed_usd']:,} placed of ${m['total_usd']:,}" for k, m in n["measures"].items()))
     if check:
         old = json.loads(OUT_LAYER.read_text(encoding="utf-8")) if OUT_LAYER.exists() else None
-        if old is None or {**old, "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
+        if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
             print(f"{OUT_LAYER.name} is not what the inputs give: run python money_layers.py")
             return 1
         print(f"{OUT_LAYER.name} matches its inputs")
         return 0
     old = json.loads(OUT_LAYER.read_text(encoding="utf-8")) if OUT_LAYER.exists() else {}
-    same = {**old, "built": None} == {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}
+    same = {**header.bare(old), "built": None} == {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}
     layer["built"] = old["built"] if same and old.get("built") else date.today().isoformat()
     OUT_LAYER.write_text(json.dumps(layer, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     log(f"wrote {OUT_LAYER.name}: {OUT_LAYER.stat().st_size / 1024:.1f} KB")

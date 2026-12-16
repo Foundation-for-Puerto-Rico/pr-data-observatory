@@ -219,7 +219,7 @@ test('tooltip: the term, its expansion, the definition, the source with its date
 
 test('tooltip: a definition held for review shows its English text marked lang="en" on Spanish pages, as the dictionary does', () => {
   const defs = readData('glossary_defs_es.json').terms, held = SRC.filter(t => t.hold_es);
-  assert.strictEqual(held.length, 49);   // the four program area terms (decision 136: Qualified Census Tract, low-income community, severe and deep distress), and 13, the six FEMA terms of Public money v2, step 1, the six program terms of step 2, the four audit terms of step 3, the four tax credit terms of step 4, subaward, subrecipient and outlay (Public spending, decision 96), project closeout (decision 109) and the four CDBG terms (decision 100)
+  assert.strictEqual(held.length, 50);   // valid registration (FEMA) of the inspected homes layer (decision 136, H9), the four program area terms (decision 136: Qualified Census Tract, low-income community, severe and deep distress), and 13, the six FEMA terms of Public money v2, step 1, the six program terms of step 2, the four audit terms of step 3, the four tax credit terms of step 4, subaward, subrecipient and outlay (Public spending, decision 96), project closeout (decision 109) and the four CDBG terms (decision 100)
   for (const t of held) {
     const d = defs[t.id];
     assert.strictEqual(d[2], t.plain, t.id);

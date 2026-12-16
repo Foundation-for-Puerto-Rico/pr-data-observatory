@@ -53,6 +53,7 @@
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
       { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing', es: 'Vivienda de alquiler con asistencia', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
       { id: 'lyQct', domain: 'housing', also: ['public-money'], key: 'qct', en: 'Qualified Census Tracts', es: 'Sectores censales cualificados', src: 'HUD', views: B },   // program_areas.py (decision 136)
+      { id: 'lyFemaHomes', domain: 'housing', also: ['hazards', 'public-money'], key: 'femahomes', en: 'Homes FEMA inspected after disasters (ZIP codes)', es: 'Viviendas inspeccionadas por FEMA tras desastres (códigos postales)', src: 'OpenFEMA', views: B },   // fema_homes.py (decision 136, H9)
     ] },
     { id: 'education', en: 'Education', es: 'Educación', icon: 'school', rows: [
       { id: 'lyLibraries', domain: 'education', also: ['communities'], key: 'libraries', en: 'Public libraries', es: 'Bibliotecas públicas', src: 'USAC E-Rate', views: B },
@@ -77,6 +78,7 @@
       { id: 'lyLanduse', domain: 'environment.land', also: ['housing'], key: 'landuse', en: 'Land Use Plan (2015)', es: 'Plan de Uso de Terrenos (2015)', src: 'Junta de Planificación', views: B },
       { id: 'lySoil', domain: 'environment.land', also: ['hazards'], key: 'soil', en: 'Soils', es: 'Suelos', src: 'USDA NRCS SSURGO', views: B },
       { id: 'lyLandcover', domain: 'environment.land', also: ['environment'], key: 'landcover', en: 'Land cover', es: 'Cobertura del suelo', src: 'Impact Observatory', views: D2, why: 'a preview on the 2D map first: the 3D view has no land cover layer yet' },
+      { id: 'lyLandcoverChange', domain: 'environment.land', also: ['environment'], key: 'landchange', en: 'Land cover change', es: 'Cambio en la cobertura del suelo', src: 'Impact Observatory', views: D2, why: 'a preview on the 2D map first, like the land cover layer' },
       { id: 'lySlope', domain: 'environment.land', also: ['hazards'], key: 'slope', en: 'Slope', es: 'Pendiente', src: 'USGS 3DEP', views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },
       { id: 'lyContours', domain: 'environment.land', key: 'contours', en: 'Contour lines', es: 'Curvas de nivel', src: 'USGS 3DEP', views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },
     ] },
