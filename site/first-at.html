@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/first_at.css?v=1">
 <link rel="stylesheet" href="css/ws.css?v=3">
-<script src="js/i18n.js?v=66" data-page="firstat"></script>
+<script src="js/i18n.js?v=67" data-page="firstat"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -27,7 +27,7 @@
   <nav class="views" aria-label="Views">
     <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
     <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
-    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="data.html" title="Data: datasets, map layers and places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
     <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
     <a class="btn" href="knowledge.html" aria-current="page" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
     <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
@@ -304,7 +304,7 @@
     <h2><span class="ms-icon" aria-hidden="true">info</span>How it is computed</h2>
     <div class="note"><b>The measures.</b> 180 measures from the Observatory's municipio data where ranking first reads as a distinction: farms and crops, jobs and pay, schools and degrees, services nearby, land and nature, people and homes. Deaths, disease, crime, poverty, hazard losses, vacant homes and shortages are left out. For distances, drive times and a few others, the lowest value is first.</div>
     <div class="note"><b>For its population.</b> Counts of farms, offices, organizations, providers and the like are divided by the latest population estimate, per 1,000 residents, so a large municipio does not lead by size alone. A small municipio can lead with a handful: one library in a small town is many per resident.</div>
-    <div class="note"><b>Survey estimates.</b> 45 measures come from the ACS, which has a margin of error. Their first place counts only when the leader's lead over the second is larger than the two margins combined (90% confidence). In 30 of them it is not, and they give no first place to anyone.</div>
+    <div class="note"><b>Survey estimates.</b> 45 measures come from the ACS, which has a margin of error. Their first place counts only when the leader's lead over the second is larger than the two margins combined (90% confidence). In 29 of them it is not, and they give no first place to anyone.</div>
     <div class="note"><b>One measure each.</b> A municipio that is first at several measures keeps one, and each measure goes to one municipio only, chosen so that as many municipios as possible are first at something; among equals, the measure where the lead is widest. Equal values share a place; a place shared by more than three municipios is left out. A municipio first at nothing that is still free gets its best place among the measures no one holds.</div>
     <div class="note"><b>Years.</b> Each measure uses its latest year, shown beside the figure, and only if that year has a value for at least 70 of the 78 municipios. Wetlands and mangroves are from the 1983 inventory, the latest there is; school proficiency is from 2018.</div>
     <div class="note"><b>More detail.</b> The code is docs/analysis/first-at-2026-12/rank.py and make_page.py in the project repository, with the list of measures and the rules in docs/first-at.md. The idea comes from Information is Beautiful's chart of the countries of the world, each the best at something.</div>
