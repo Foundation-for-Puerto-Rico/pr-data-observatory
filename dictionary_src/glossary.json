@@ -17498,5 +17498,33 @@
    "layers.fema_homes_zip"
   ],
   "hold_es": "compliance"
+ },
+ {
+  "id": "workflow",
+  "term": "Workflow",
+  "term_es": "Flujo de trabajo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A list of steps that turns data into a result. Each step works with what the step before it gave, so the same list can be run again, checked by someone else, or changed in one place.",
+  "plain_es": "Una lista de pasos que convierte datos en un resultado. Cada paso trabaja con lo que dio el paso anterior, así que la misma lista se puede ejecutar otra vez, la puede revisar otra persona o se puede cambiar en un solo lugar.",
+  "source": {
+   "name": "QGIS User Guide, The model designer (Definition of the workflow)",
+   "url": "https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "workflow",
+    "workflows"
+   ],
+   "es": [
+    "flujo de trabajo",
+    "flujos de trabajo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
  }
 ]

@@ -425,6 +425,14 @@ def fig_own_code(spec, centre, data=DATA):
     return out
 
 
+def fig_flow(spec, data=DATA):
+    """The values and answers of lesson D3, computed by the Workflows page's own code (learn_src/do_flow.js, run with Node)."""
+    r = subprocess.run(["node", str(ROOT / "learn_src" / "do_flow.js"), str(data.parent), json.dumps(spec)], capture_output=True, text=True, encoding="utf-8", timeout=600)
+    if r.returncode:
+        raise ValueError("learn_src/do_flow.js failed: " + (r.stderr or r.stdout)[:600])
+    return json.loads(r.stdout)
+
+
 def agree(out, ask, judge):
     """Two lessons of "Judge a map" and those of "Ask a question" count in Node (learn_src/do_ask.js, do_judge.js) what this file counts by itself:
     the two must give the same numbers, or the build stops."""
@@ -458,6 +466,7 @@ def figures(reg, data=DATA):
     out["relations"] = fig_relations(own["relations"], data)
     out["_do"] = {"classes": own["classes"], **own["read"], **own["ask"], **own["judge"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
     out["_do"]["shapes"]["at"] = {k: out["near"][k] for k in ("place", "municipality", "lat", "lng")}   # the piece of the map of lesson A1 is around the plaza of lesson B3
+    out["_do"].update(fig_flow(spec["flow"], data))   # lesson D3, by the Workflows page's own code
     out["_map"] = own["map"]
     out["sure"] = fig_sure(data)
     out["areasize"] = fig_areasize(data)

@@ -45,8 +45,8 @@
     "es": "Ir más lejos"
    },
    "goal": {
-    "en": "Your own data on the map, and the observatory's data in QGIS.",
-    "es": "Sus propios datos en el mapa, y los datos del observatorio en QGIS."
+    "en": "Your own data on the map, the observatory's data in QGIS, and a list of steps of your own.",
+    "es": "Sus propios datos en el mapa, los datos del observatorio en QGIS y una lista de pasos propia."
    }
   }
  ],
@@ -514,6 +514,26 @@
     "geoid"
    ],
    "do": true
+  },
+  {
+   "id": "workflow",
+   "code": "D3",
+   "part": "further",
+   "status": "built",
+   "title": {
+    "en": "Steps that give a result",
+    "es": "Pasos que dan un resultado"
+   },
+   "term": {
+    "en": "Workflow",
+    "es": "Flujo de trabajo"
+   },
+   "tools": [],
+   "layers": [],
+   "glossary": [
+    "workflow"
+   ],
+   "do": true
   }
  ],
  "figures": {
@@ -734,6 +754,21 @@
     "lng_m": 111320,
     "crs": "NAD83 / Puerto Rico & Virgin Is."
    }
+  },
+  "flow": {
+   "_about": "D3. What the lesson's list of steps offers: the limits of students of its second step and the areas of its third (ids of the Workflows page, site/js/ws_flows.js), the limit it starts at, and how many municipios its table shows. learn_src/do_flow.js runs the page's own code on every setting.",
+   "sizes": [
+    100,
+    200,
+    300,
+    400
+   ],
+   "areas": [
+    "flood:sfha",
+    "flood:all"
+   ],
+   "start": 200,
+   "top": 3
   }
  }
 }
