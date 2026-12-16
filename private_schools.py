@@ -250,7 +250,7 @@ def assemble(usac, ov):
         raise SystemExit(f"private_schools: only {notes['schools']} schools: a field or a code changed; read the source before publishing")
     notes = {**dict(sorted(notes.items())), "drawn": len(feats), "funding_years": [newest - YEARS + 1, newest], "read": usac["read"], "overture_release": ov["release"], "overture_accessed": ov["accessed"],
              "by_municipio": {M.name_of[g]: [total[g], drawn[g]] for g in sorted(total)}, "licence_texts": "licenses/", "notice": f"licenses/{pr.NOTICE}"}
-    return {"type": "FeatureCollection", "source": "usac_erate", "source_ids": ["usac_erate", "usac_erate_requests", "overture"], "vintage": usac["read"], "as_of": usac["read"], "notes": notes,
+    return {"type": "FeatureCollection", "source": "usac_erate", "source_ids": ["usac_erate", "usac_erate_requests", "overture", "census_tiger"], "vintage": usac["read"], "as_of": usac["read"], "notes": notes,
             "features": sorted(feats, key=lambda x: (x["properties"]["geoid"], x["properties"]["name"], x["properties"]["id"]))}, missing
 
 
