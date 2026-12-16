@@ -139,7 +139,7 @@ def document(inside, away, from_out):
                                             "note": "Workers 16 years and over by the municipio where they live and the one where they work, with a 90 percent margin of error for each flow."},
                         "census_2020": {"name": "US Census Bureau, 2020 Census: residents by municipio", "url": "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-main.html",
                                         "license": "US Government work; cite the Census Bureau as the source", "note": basis}},
-            "notes": {"kind": "calculated: arithmetic on published figures, nothing assumed (HANDOFF decision 107)",
+            "notes": {"kind": "calculated: arithmetic on published figures, nothing assumed",
                       "formula": "daytime population = residents + workers who come in - workers who leave (US Census Bureau, Calculating Commuter-Adjusted Population Estimates)",
                       "period": f"flows of {tl.FLOWS_PERIOD}, labeled {YEAR}; residents of the 2020 Census",
                       "outside_puerto_rico": f"{leave_out:,} workers who live in Puerto Rico work outside it and {come_out:,} who work in it live outside it; both are counted",
