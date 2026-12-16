@@ -21,12 +21,11 @@
   },
   "method": "unused_funds.py asks USAspending.gov's award search for every grant (award types 02 to 05) with place of performance Puerto Rico signed in each federal fiscal year from 2020, with its Award Amount (obligation over the award's life), its Total Outlays and its End Date. An award has ended when its end date is more than one year before the read date: the 120 days a recipient has to draw down (2 CFR 200.344) and the agency's year to close the award have passed. The balance not paid out is the obligation minus the outlays, never below zero. Ended awards that report no outlay are counted apart and not as unpaid.",
   "how_to_read": "Read the number of grants next to the dollars: one large grant can put a program or an agency near the top. Older end years are less likely to be paid.",
-  "cautions": [
+  "caveats": [
    "A balance not paid out is not proof that money was lost: a grant can be extended, an agency can pay a late claim, and USAspending can be behind on what was paid.",
    "Medicaid is kept apart: its ended awards show billions not paid out, more likely a gap in what USAspending reports as paid than money not paid. Never add it to the other programs.",
    "The agency is the federal agency that awarded the grant, not the body in Puerto Rico that received it. No recipient is in the file.",
-   "Never add these figures to the federal grants obligated and paid out: they are the same awards.",
-   "Federal grant content: its Compliance review is open (HANDOFF decisions 21 and 110)."
+   "Never add these figures to the federal grants obligated and paid out: they are the same awards."
   ],
   "sources": [
    "usaspending"

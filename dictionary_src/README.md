@@ -54,7 +54,7 @@ overview, catalog and chat read it. Adding a domain is adding one object to it; 
 
 ### Required fields
 `id`, `name`, `domain`, `domains`, `group`, `kind`, `plain`, `definition`, `unit`, `value_type`, `geography`, `coverage`, `method`, `sources`, `where.files`, `added`.
-Optional but expected where they apply: `source_detail`, `how_to_read`, `caveats`, `see_also`, `where.view`, `values` (for coded fields), `example`, `status`.
+Optional but expected where they apply: `source_detail`, `how_to_read`, `caveats`, `see_also`, `where.view`, `values` (for coded fields), `example`, `status`. Any other field name stops the build, so a misspelled one cannot hide its text.
 
 ### Controlled vocabularies
 - **domain** and **domains**: ids from `domains.json` (`python dictionary.py --domains` writes the current list to `docs/domains.md`). `domain` is the **primary** domain: what the thing measures *about*.
