@@ -349,6 +349,8 @@ body.ws-map .al-panel { border-radius: var(--ws-r); }
 body.ws-page { background: var(--ws-bg); }
 .ws-wrap { max-width: 1280px; margin: 0 auto; padding: calc(var(--ws-top) + 28px) 32px 64px; }
 .ws-head h1 { margin: 0; font-size: 26px; font-weight: 700; color: var(--ws-ink); }
+.ws-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ws-head-row .btn { min-height: 40px; text-decoration: none; }
 .ws-head p { margin: 4px 0 0; color: var(--ws-ink-3); font-size: 14px; line-height: 1.45; max-width: 900px; }
 .ws-sec { margin-top: 28px; }
 .ws-sec h2, .ws-results-head h2, .ws-filters h2 { margin: 0 0 4px; font-size: 17px; font-weight: 500; color: var(--ws-ink); }
