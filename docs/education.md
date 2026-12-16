@@ -43,7 +43,7 @@ Urban codes a missing value as a negative number (-1 missing, -2 not applicable,
 - **School points on the map.** The CCD has coordinates for each school. They are not published here; a school layer is an institution layer (not personal data) and could come later if FPR wants it.
 - **Adults without a high school diploma** (ACS B15002, the table that already gives `bachelors_pct`). Adding it means rebuilding the Housing series of every year, which takes hours; it waits for the next full build.
 - **The chat.** It does not yet recognize words such as "schools" or "students" (item 14 builds the chat's vocabulary from the registry).
-- **Head Start, College Scorecard, Civil Rights Data Collection, E-Rate.** Still `checked` in `wanted.json`: Head Start and the Scorecard state no license, the CRDC adds little for Puerto Rico, and E-Rate (which covers private schools) is the next candidate.
+- **Head Start, College Scorecard, Civil Rights Data Collection, E-Rate.** Still `checked` in `wanted.json`: Head Start and the Scorecard state no license, the CRDC adds little for Puerto Rico, and E-Rate became the Private schools in the E-Rate program layer on 2026-12-15 (`docs/private-schools.md`).
 
 ## How to update
 
