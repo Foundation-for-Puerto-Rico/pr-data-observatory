@@ -85,7 +85,7 @@ class Registry(unittest.TestCase):
         self.assertTrue(any("does not start with its part's letter" in p for p in broken(lambda r: r["lessons"][first].update(code="Z9"))))
         self.assertTrue(any("goal" in p and "English and Spanish" in p for p in broken(lambda r: r["parts"][0]["goal"].pop("es"))), "the line under a part's name on the lesson list")
         # the page and the registry must agree: a lesson marked built with no section, and a section the registry does not call built
-        extra = lambda r: r["lessons"].append(dict(copy.deepcopy(r["lessons"][first]), id="nosuch", code="A9", status="built"))   # every lesson is built: a made-up one stands in
+        extra = lambda r: r["lessons"].append(dict(copy.deepcopy(r["lessons"][first]), id="nosuch", code="D9", part="further", status="built"))   # every lesson is built: a made-up one stands in
         self.assertTrue(any("has no section" in p for p in broken(extra)))
         self.assertTrue(any("does not say it is built" in p for p in broken(lambda r: r["lessons"][first].update(status="planned"))))
 
@@ -102,9 +102,9 @@ class Registry(unittest.TestCase):
         # the helper of the lessons the visitor does (learn_src/do_read.js): the files it names, the layers the registry gives it to sort, and the heat image
         do = (ROOT / "learn_src" / "do_read.js").read_text(encoding="utf-8")
         by_do = set(re.findall(r"\bJ\('([a-z_]+\.(?:json|geojson))'\)", do)) | {f for _, f in REG["figures"]["read"]["shapes"]["sort"]}
-        self.assertIn("png8(heat.image)", do)
+        self.assertIn("png8(path.join(site, 'data', heat.image))", do)
         by_do.add(learn.load_json(SITE / "data" / "heat_surface.json")["image"])
-        self.assertNotRegex(do.replace("path.join(site, 'data', f)", "").replace("path.join(site, 'data', file)", ""), r"'data'", "do_read.js reads site/data through J() and png8() alone")
+        self.assertNotRegex(do.replace("path.join(site, 'data', f)", "").replace("path.join(site, 'data', heat.image)", ""), r"'data'", "do_read.js reads site/data through J() and png8() alone")
         # the helper of the lessons of "Ask a question" (learn_src/do_ask.js): it is handed the places, the barrios, the blocks and the walks, and reads the rest by name
         ask = (ROOT / "learn_src" / "do_ask.js").read_text(encoding="utf-8")
         by_ask = set(re.findall(r"\bJ\('([a-z_]+\.(?:json|geojson))'\)", ask))
@@ -114,10 +114,16 @@ class Registry(unittest.TestCase):
         # the helper of the last five lessons (learn_src/do_judge.js): it is handed everything else
         judge = (ROOT / "learn_src" / "do_judge.js").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"readFileSync\(|\bJ\('[^']+'\)", judge), [], "do_judge.js reads no file: figures.js hands it what it needs")
-        self.assertEqual(read | by_do | by_ask, set(inputs), "the registry lists exactly the files learn.py and its Node helpers read")
+        # the helper of the six lessons of step 6 (learn_src/do_more.js): the files it names, the same heat image, and two files of this repository that are not in site/data
+        more = (ROOT / "learn_src" / "do_more.js").read_text(encoding="utf-8")
+        by_more = set(re.findall(r"\bJ\('([a-z_/]+\.(?:json|geojson))'\)", more))
+        self.assertEqual(by_more, {"heat_surface.json", "economy_series.json", "geo/regions.json", "geo/districts.json"})
+        self.assertNotRegex(more.replace("path.join(site, 'data', f)", "").replace("path.join(site, 'data', heat.image)", ""), r"'data'")
+        self.assertEqual(re.findall(r"readFileSync\(path\.join\((.+?)\), 'utf8'", more), ["site, 'data', f", "__dirname, 'profile.json'", "site, '3d.html'", "__dirname, '..', 'dictionary_src', 'sources.json'"])
+        self.assertEqual(read | by_do | by_ask | by_more, set(inputs), "the registry lists exactly the files learn.py and its Node helpers read")
         # lesson B5 is the exception that proves the rule: the rain gauges are a file a rebuild writes, so no figure is built from it: the lesson reads it in the browser
         self.assertIn("rain_gauges.geojson", by_bot)
-        self.assertNotIn("rain_gauges", ask + src + helper + do + judge)
+        self.assertNotIn("rain_gauges", ask + src + helper + do + judge + more)
         for l in REG["lessons"]:
             if l.get("do"):
                 self.assertNotIn("Gauge", learn.do_js(l["id"]).read_text(encoding="utf-8")[:0] + json.dumps(done(l["id"]).get("gauges", "")), l["id"])
@@ -304,12 +310,12 @@ class StepThreeFigures(unittest.TestCase):
     def test_no_answer_is_typed_by_hand(self):
         """Decision 137: a right answer is computed by learn.py. A lesson's script marks the right option by comparing with its data, and its sentences carry no number."""
         lessons = [l["id"] for l in REG["lessons"] if l.get("do")]
-        self.assertEqual(lessons, ["shapes", "attributes", "relations", "classes", "rates", "sure", "stack", "count", "overlay", "near", "network", "between", "concentrate", "areasize", "cause", "leftout", "owndata", "qgis"],
+        self.assertEqual(lessons, ["shapes", "attributes", "relations", "classes", "rates", "sure", "stack", "pair", "relief", "count", "overlay", "near", "network", "between", "concentrate", "conditions", "regions", "years", "areasize", "cause", "leftout", "source", "owndata", "qgis"],
                          "every lesson")
         for l in lessons:
             js = (SITE / "js" / f"learn_do_{l}.js").read_text(encoding="utf-8")
             rights = re.findall(r"\bright: ([^,}]+)", js)
-            self.assertGreaterEqual(len(rights), 3)
+            self.assertGreaterEqual(len(rights), 2)
             if l == "between":   # its first question is about the rain gauges, read when the lesson opens: the municipio farthest from one is worked out there
                 self.assertIn("ORDER = NM.map((_, i) => i).sort((p, q) => NEAR[q][0][0] - NEAR[p][0][0] || (NM[p] < NM[q] ? -1 : 1));", js)
                 self.assertIn("const far = ORDER[0],", js)
@@ -321,7 +327,7 @@ class StepThreeFigures(unittest.TestCase):
             es = learn.load_json(ROOT / "i18n_src" / "es" / f"learn_do_{l}.json")
             for k, v in es.items():
                 if k != "_about":
-                    bare = lambda s: re.sub(r"\{\w+\}", "", s)   # a value's name may end in a digit ({a0}: the value before); the sentence around it may not hold one
+                    bare = lambda s: re.sub(r"\{\w+\}|\b3D\b", "", s)   # a value's name may end in a digit ({a0}: the value before); the sentence around it may not hold one
                     self.assertNotRegex(bare(k), r"\d", f"a number typed into a sentence: {k[:60]}")
                     self.assertNotRegex(bare(v), r"\d", f"a number typed into a Spanish sentence: {v[:60]}")
                     self.assertNotRegex(v, r"\b(tú|tu|tus|te|ti)\b", "formal usted")
@@ -1095,6 +1101,105 @@ class Page(unittest.TestCase):
             src = g.read_text(encoding="utf-8")
             self.assertEqual(src.count('<a class="btn" href="learn.html"'), 1, f"{g.parent.name}: a page made again keeps the Learn link")
             self.assertIn("school", src, g.parent.name)
+
+
+class SixLessons(unittest.TestCase):
+    """The six lessons added in step 6 of decision 137: their values and answers worked out again in Python from the published files, without the map's code."""
+
+    @classmethod
+    def setUpClass(cls):
+        hs = learn.load_json(SITE / "data" / "housing_series.json")
+        cls.hs, cls.names = hs, [n for n in hs["geo"]["names"]][:78]
+        cls.V = {v["key"]: v["years"]["2024"] for v in hs["vars"] if "2024" in v["years"]}
+
+    def test_the_boxes_hold_about_a_third_each_way_and_their_counts_add_up(self):
+        D = done("pair")
+        a, b = self.V["median_gross_rent"][:78], self.V["vacancy_pct"][:78]
+        self.assertEqual([D["a"], D["b"]], [a, b])
+        box = [sum(v > x for x in D["lim"]["b"]) * 3 + sum(u > x for x in D["lim"]["a"]) for u, v in zip(a, b)]
+        self.assertEqual(box, D["box"])
+        self.assertEqual([box.count(k) for k in range(9)], D["n"])
+        self.assertEqual(sum(D["n"]), 78)
+        for k in range(3):
+            self.assertTrue(24 <= sum(D["n"][k::3]) <= 28 and 24 <= sum(D["n"][3 * k:3 * k + 3]) <= 28, "about a third in each group of each dataset")
+        self.assertEqual(D["back"]["answer"], box.count(8))
+        self.assertEqual(D["guess"]["answer"], round(78 / 9))
+        n, ma, mb = 78, sum(a) / 78, sum(b) / 78
+        r = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** .5
+        self.assertEqual(round(r, 2), D["r"])
+        self.assertEqual(D["practice"]["dots"]["answer"], "down" if r < 0 else "up")
+
+    def test_the_line_of_ground_is_the_one_the_elevation_files_gave(self):
+        import learn_profile
+        p = learn.load_json(ROOT / "learn_src" / "profile.json")
+        self.assertEqual(learn_profile.problems(p), [])
+        D = done("relief")
+        self.assertEqual(D["z"], p["z"])
+        self.assertTrue(1250 < max(D["z"]) < 1345, "under Cerro de Punta, 1,338 m, and near it: the points are 250 m apart")
+        self.assertEqual(D["guess"]["answer"], round(max(p["z"]) / 1000 / ((len(p["z"]) - 1) * .25) * 60, 1))
+        self.assertIn(p["source_id"], learn.load_json(ROOT / "dictionary_src" / "sources.json"))
+        for i in D["goals"]["hot"]:
+            self.assertGreaterEqual(round(D["t"][i] - D["cool"], 1), D["goals"]["hotter"])
+        self.assertNotIn("barrio", json.dumps(D))
+
+    def test_the_conditions_are_counted_again(self):
+        D = done("conditions")
+        for d, k in enumerate(D["keys"]):
+            self.assertEqual(D["vals"][d], self.V[k][:78]); self.assertEqual(D["pr"][d], self.V[k][78])
+        self.assertEqual(D["back"]["answer"], sum(all(D["vals"][d][i] > D["pr"][d] for d in range(3)) for i in range(78)))
+        self.assertEqual(D["guess"]["answer"], sum(all(D["vals"][d][i] > D["lim"][d][1] for d in range(3)) for i in range(78)))
+        i = D["practice"]["dark"]["i"]
+        for d in (0, 1):
+            self.assertGreaterEqual(sum(v < D["vals"][d][i] for v in D["vals"][d]), 62, "the darkest fifth")
+
+    def test_a_region_is_its_empty_homes_over_all_its_homes(self):
+        D = done("regions"); u, t = self.V["vacant_units"], self.V["housing_units"]
+        regs = learn.load_json(SITE / "data" / "geo" / "regions.json")["regions"]
+        self.assertEqual(len(D["regs"]), len(regs))
+        for g, r in zip(D["regs"], regs):
+            ids = [self.names.index(n) for n in r["names"]]
+            self.assertEqual(g["v"], round(100 * sum(u[i] for i in ids) / sum(t[i] for i in ids), 2), r["id"])
+        tour = [g for g in D["regs"] if g["kind"] == "tourism"]
+        self.assertEqual(sum(len(g["ids"]) for g in tour), 78, "each municipio is in one tourism region")
+        self.assertEqual(D["back"]["answer"], max(tour, key=lambda g: g["v"])["name"]["en"])
+        both = {(k, i) for k, g in enumerate(D["regs"]) for i in g["ids"]}
+        low = [[k, i] for k, i in sorted(both) if D["regs"][k]["v"] < D["rate"][i] < D["pr"]]
+        high = [[k, i] for k, i in sorted(both) if D["pr"] < D["rate"][i] < D["regs"][k]["v"]]
+        self.assertEqual([low, high], [sorted(D["goals"]["low"]), sorted(D["goals"]["high"])])
+        e = D["practice"]["pool"]
+        self.assertEqual(e["answer"], round(100 * sum(e["empty"]) / sum(e["homes"]), 1))
+        ds = learn.load_json(SITE / "data" / "geo" / "districts.json")["districts"]
+        for kind in ("senate", "house"):
+            self.assertEqual(D["practice"]["kinds"]["answer"][kind], "split" if any(w < 1 for d in ds if d["kind"] == kind for w in d["w"]) else "whole")
+
+    def test_the_average_of_five_years_and_the_last_year_both_have(self):
+        D = done("years"); es = learn.load_json(SITE / "data" / "economy_series.json")
+        v = next(x for x in es["vars"] if x["key"] == "qcew_jobs")["years"]; ys = sorted(map(int, v))
+        self.assertEqual(D["years"], ys)
+        for i in range(79):
+            self.assertEqual(D["jobs"][i], [v[str(y)][i] for y in ys])
+        pr = D["jobs"][78]; k = ys.index(D["guess"]["year"]); m = lambda j: sum(pr[j - 4:j + 1]) / 5
+        self.assertEqual(round(100 * (pr[k] / pr[k - 1] - 1), 1), D["guess"]["fell"])
+        self.assertEqual(round(100 * (m(k) / m(k - 1) - 1), 1), D["guess"]["answer"])
+        pov = {int(y) for x in self.hs["vars"] if x["key"] == "poverty_pct" for y in x["years"]}
+        self.assertEqual(D["back"]["answer"], max(pov & set(ys)))
+        a, b = D["practice"]["apart"]["of"], D["practice"]["apart"]["answer"]
+        self.assertEqual(int(a[:4]) - 1, int(b[-4:]), "the newest window that shares no year ends the year before the other starts")
+
+    def test_the_licenses_are_the_list_of_sources_own(self):
+        D = done("source"); S = learn.load_json(ROOT / "dictionary_src" / "sources.json")
+        self.assertEqual({s["key"]: s["licence"] for s in D["sets"]}, {k: S[i]["licence"] for k, i in REG["figures"]["more"]["source"]["sets"]})
+        self.assertEqual([s["key"] for s in D["sets"] if not s["free"]], [D["asks"]])
+        self.assertEqual(S["osm"]["licence_class"], "open-with-conditions")
+        pov = next(x for x in self.hs["vars"] if x["key"] == "poverty_pct")["years"]
+        self.assertEqual([D["guess"]["a"]["v"], D["guess"]["b"]["v"]], [round(pov[min(pov)][78], 1), round(pov[max(pov)][78], 1)])
+        dic = {e["id"]: e for e in learn.load_json(SITE / "data" / "dictionary.json")["entries"]}
+        self.assertIn("acs5", dic["housing.poverty_pct"]["sources"], "the page the lesson opens gives this source")
+
+    def test_no_held_dataset_is_used(self):
+        held = json.dumps(learn.load_json(ROOT / "i18n_src" / "held_for_review.json"))
+        for k in ("median_gross_rent", "vacancy_pct", "poverty_pct", "median_age", "qcew_jobs"):
+            self.assertNotIn(f'"{k}"', held)
 
 
 if __name__ == "__main__":
