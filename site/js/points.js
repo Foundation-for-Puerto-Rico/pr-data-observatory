@@ -95,12 +95,12 @@
   function insights(x) {
     const { k, W, bar, body, card } = x, L = Facilities.LAYERS[k], d = Facilities.doc(k), sc = scope(x.again), ar = sc && sc.area, b = W.view && typeof map !== 'undefined' ? map.getBounds() : null;
     const inMap = (f) => !b || b.contains([f.geometry.coordinates[1], f.geometry.coordinates[0]]);
-    if (sc) W.regions.clear();   // one area at a time
-    const seenF = d.features.filter(f => inMap(f) && (!ar || ar.has(f))), feats = seenF.filter(f => !W.regions.size || W.regions.has(x.regionOf(f.properties.municipio)));
-    const munis = x.munis.filter(n => (!W.regions.size || W.regions.has(x.regionOf(n))) && (!ar || ar.ids.has(x.codeOf(n)))), on = sc || W.regions.size || W.view;
+    const R = sc ? new Set() : W.regions;   // one area at a time
+    const seenF = d.features.filter(f => inMap(f) && (!ar || ar.has(f))), feats = seenF.filter(f => !R.size || R.has(x.regionOf(f.properties.municipio)));
+    const munis = x.munis.filter(n => (!R.size || R.has(x.regionOf(n))) && (!ar || ar.ids.has(x.codeOf(n)))), on = sc || R.size || W.view;
     bar.innerHTML = `<div class="ws-scope">${icon('filter_alt')}<b>${esc(sc && sc.wait ? sc.title : on ? T('{n} of {m} places', { n: fmt(feats.length), m: fmt(d.features.length) }) : Tn(d.features.length, '{n} place', '{n} places'))}</b>${on ? `<button type="button" class="linklike" id="wsClear">${icon('restart_alt')}${esc(T('Clear filters'))}</button>` : ''}</div>
       <p class="ws-how">${esc(ar ? T('The figures below count only this area: {name}. The map shows the other places faded.', { name: sc.title }) : on ? T('The figures below count only these places. The map still shows all of them.') : picked() ? T('Click a region to filter the figures below.') : T('Click a region to filter the figures below, or pick a district or a municipality in the Region menu (Map layers, Reference).'))}</p>
-      <div class="ws-chips">${[...W.regions].map(r => `<button type="button" class="ws-chip" data-unregion="${esc(r)}">${esc(r)} ${icon('close')}</button>`).join('')}</div>
+      <div class="ws-chips">${[...R].map(r => `<button type="button" class="ws-chip" data-unregion="${esc(r)}">${esc(r)} ${icon('close')}</button>`).join('')}</div>
       ${areaSwitch('wsArea')}<label class="ws-switch"><input type="checkbox" id="wsView"${W.view ? ' checked' : ''}><span></span>${esc(T('Only what the map shows'))}</label>
       <label class="ws-for">${esc(T('Figures for'))} <select id="wsFor">${x.options}</select></label>`;
     if (sc && sc.wait) { body.innerHTML = `<div class="ws-empty" role="status"><p>${esc(sc.wait)}</p></div>`; return wireBar(x); }
@@ -113,7 +113,7 @@
         T('A count, not a rate: a municipio with more residents often has more places. Click a municipio to open it on the map.') + (ar && ar.split.size ? ' ' + T('A municipio divided between districts counts only its places inside this one.') : '') + noPoint(d)));
     } else out.push(`<p class="ws-none">${esc(T('The ranking of municipios needs every place. Turn off "Only what the map shows" to see it.'))}</p>`);
     const regs = ar ? [] : tally(seenF, f => x.regionOf(f.properties.municipio));
-    if (regs.length) { const mx = regs[0][1]; out.push(card('region', T('By tourism region'), `<div class="ws-bars">${regs.map(([r, n]) => `<button type="button" class="ws-bar${W.regions.size && !W.regions.has(r) ? ' off' : ''}${W.regions.has(r) ? ' on' : ''}" data-region="${esc(r)}" aria-pressed="${W.regions.has(r)}"><span class="bl"><b>${esc(r)}</b><em>${esc(fmt(n))}</em></span><span class="tr"><i style="width:${Math.max(2, n / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`, T('Click a region to filter.'))); }
+    if (regs.length) { const mx = regs[0][1]; out.push(card('region', T('By tourism region'), `<div class="ws-bars">${regs.map(([r, n]) => `<button type="button" class="ws-bar${R.size && !R.has(r) ? ' off' : ''}${R.has(r) ? ' on' : ''}" data-region="${esc(r)}" aria-pressed="${R.has(r)}"><span class="bl"><b>${esc(r)}</b><em>${esc(fmt(n))}</em></span><span class="tr"><i style="width:${Math.max(2, n / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`, T('Click a region to filter.'))); }
     if (B.from !== k) { B.from = B.k = k; B.col = 0; B.dir = 1; B.find = ''; if (B.box) B.sig = ''; }   // the layer chosen here is the one the Places tab shows next (sync)
     body.innerHTML = `<div class="ws-about"><b>${esc(T(L.label))}</b><button type="button" class="linklike" data-help="fac_${esc(k)}">${icon('info')}${esc(T('What it means, source and cautions'))}</button><button type="button" class="linklike" id="ptTable">${icon('table_view')}${esc(T('See the list of places'))}</button></div>` + out.join('');
     const $1 = (id) => document.getElementById(id), again = x.again;

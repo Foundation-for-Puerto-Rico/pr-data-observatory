@@ -306,8 +306,8 @@ class PublishedCatalog(unittest.TestCase):
         whole catalog 100-200 KB; since the index left it, the first read has a budget of its own, so that growing past it is a decision (docs/performance.md)."""
         raw = (DATA / "catalog.json").read_bytes()
         self.assertNotIn(b'"index"', raw, "the index of the dictionary is read on first use, from catalog_index.json")
-        self.assertLessEqual(len(raw), 36 * 1024)   # 32 KB until 2026-12-02, when the 15-minute reach page and its file took it to 32.1 KB; 34 KB until 2026-12-10, when tourism supply (#155) and critical habitat (#154) took it to 34,968 bytes
-        self.assertLessEqual(len(gzip.compress(raw, 6)), 11 * 1024)   # 10 KB until 2026-12-09, when the legislative districts file (decision 127) took it to 10.0 KB; 10.5 KB until 2026-12-14, when the land cover files (decision 91, step B) took it to 10.5 KB
+        self.assertLessEqual(len(raw), 37 * 1024)   # 32 KB until 2026-12-02, when the 15-minute reach page and its file took it to 32.1 KB; 34 KB until 2026-12-10, when tourism supply (#155) and critical habitat (#154) took it to 34,968 bytes; 36 KB until 2026-12-16, when the count of rows live in part for each domain of the wanted-data list (#228) took it to 36,896 bytes
+        self.assertLessEqual(len(gzip.compress(raw, 6)), 11 * 1024)   # 10 KB until 2026-12-09, when the legislative districts file (decision 127) took it to 10.0 KB; 10.5 KB until 2026-12-14, when the land cover files (decision 91, step B) took it to 10.5 KB; the electricity bill page (#168) and the wishlist reconciliation (#228) added to it the same day
 
     def test_the_files_read_on_first_use_stay_inside_their_budget(self):
         """The index (182 KB, 28 KB compressed on 2026-10-18; it grows by about 225 bytes, 35 compressed, for each dictionary entry) and the Spanish words (117 KB, 30 KB

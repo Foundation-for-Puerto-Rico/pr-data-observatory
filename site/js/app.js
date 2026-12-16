@@ -316,7 +316,7 @@ function renderMuni(name) {
   const rankAll = Object.values(S.muni).sort((a, b) => b.assets - a.assets).map(x => x.municipality);
   const rankSfha = Object.values(S.muni).filter(x => x.sfha_pct != null).sort((a, b) => b.sfha_pct - a.sfha_pct).map(x => x.municipality);
   $('#muniBody').innerHTML = `
-    <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof"><a href="profile.html?area=${muniGeoid(name)}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(T('Area profile: every dataset for {name}, with its rank and trend', { name }))}</a></div>` : ''}</div></div>
+    <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof"><a href="profile.html?area=${muniGeoid(name)}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(T('Area profile: every dataset for {name}, with its rank and trend', { name }))}</a></div>` : ''}<p class="note" id="muniYearNote" hidden></p></div></div>
     <h3 class="sec">${icon('place', { size: 14 })}${esc(T('Visitor economy'))}</h3>
     <div class="kpis">
       <div class="kpi"><div class="v">${fmt(nPlaces)}</div><div class="l">${esc(loaded ? T('tourism places (current filters)') : T('tourism places (default filters)'))}</div></div>
@@ -389,8 +389,10 @@ function flyToPlace(id) {
 
 // ── Rankings ───────────────────────────────────────────────────────────────
 // Rankings rank any dataset of the layer engine (navigation plan, decision 81 (e)): the menu lists every dataset by group, in the order of the layer menu, with the normalizations
-// it allows; the value is the dataset's latest year. The datasets load the first time the tab opens (economy.js ready()).
-let rankDesc = true, rankBuilt = false;
+// it allows. The value is of the year of the map's timeline, so the ranking and the map never show two different years; with the timeline on "Latest" it is the
+// dataset's latest year, and "Show the latest available" asks for that whatever the map shows. A dataset with no figure for the map's year says so and ranks nothing.
+// The datasets load the first time the tab opens (economy.js ready()). ws_map.js draws the ranking again when the year changes.
+let rankDesc = true, rankBuilt = false, rankLatest = false;
 async function renderRank() {
   const by = $('#rankBy'), nm = $('#rankNorm'), api = typeof ECON !== 'undefined' && ECON.api;
   if (!rankBuilt) {
@@ -401,16 +403,22 @@ async function renderRank() {
   }
   const key = by.value, opts = api.normOptions(key);
   if (nm.dataset.key !== key) { nm.innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(T(l))}</option>`).join(''); nm.value = 'value'; nm.dataset.key = key; nm.disabled = opts.length < 2; }
-  const norm = nm.value || 'value', r = api.values(key, { norm }), names = api.places(), pr = names.length - 1;
+  const norm = nm.value || 'value', mapYear = api.state().year == null ? null : api.state().year, ask = rankLatest ? null : mapYear;
+  const r = api.values(key, ask == null ? { norm } : { norm, year: ask }), names = api.places(), pr = names.length - 1;
+  const sw = (text) => ` <button type="button" class="linklike" id="rankYearSw">${esc(text)}</button>`, swWire = () => { const b = $('#rankYearSw'); if (b) b.onclick = () => { rankLatest = !rankLatest; renderRank(); }; };
+  if (ask != null && (!r || r.year !== ask)) {   // the map is on a year this dataset has no figure for: nothing of another year is ranked under it
+    $('#rankBody').innerHTML = `<div class="note">${esc(T('No figures for {year}, the year of the map. This dataset has: {years}.', { year: ask, years: (api.meta(key).ys || []).join(', ') }))}${sw(T('Show the latest available'))}</div>`; swWire(); return;
+  }
+  const yearNote = ask != null ? ' ' + esc(T('It is the year of the map.')) + sw(T('Show the latest available')) : mapYear != null ? ' ' + esc(T('The latest available, not the year of the map ({year}).', { year: mapYear })) + sw(T('Follow the map')) : '';
   if (!r) { $('#rankBody').innerHTML = `<div class="empty">${esc(T('No values for this dataset.'))}</div>`; return; }
   const rows = names.slice(0, pr).map((n, i) => [n, r.values[i]]).filter(x => x[1] != null).sort((a, b) => rankDesc ? b[1] - a[1] : a[1] - b[1]);
   const label = T(api.meta(key).label), isl = r.values[pr], n = rows.length;
   const mo = norm === 'value' && api.moe ? api.moe(key, r.year) : null, rr = mo && Core.stats.rankRanges(r.values, mo, pr);   // with margins: the ranks each place could hold
   const rng = (m) => { const t = Core.stats.rangeAt(rr, names.indexOf(m), n, rankDesc); return t && ` <small title="${esc(T('The ranks it could hold, given the margins of error (90%)'))}">${t}</small>`; };
-  $('#rankBody').innerHTML = `<div class="note">${esc(T('{n} municipalities with a value, {year}.', { n: rows.length, year: r.year }))}${isl == null ? '' : ' ' + esc(T('Puerto Rico: {v}', { v: api.fmt(key, isl, norm) }))}</div>`
+  $('#rankBody').innerHTML = `<div class="note">${esc(T('{n} municipalities with a value, {year}.', { n: rows.length, year: r.year }))}${isl == null ? '' : ' ' + esc(T('Puerto Rico: {v}', { v: api.fmt(key, isl, norm) }))}${yearNote}</div>`
     + `<table class="rank"><thead><tr><th scope="col">#</th><th scope="col">${esc(T('Municipality'))}</th><th class="sorted" aria-sort="${rankDesc ? 'descending' : 'ascending'}" style="text-align:right"><button type="button" class="linklike sortbtn" id="rankHead">${esc(label)} ${rankDesc ? '▼' : '▲'}</button></th></tr></thead><tbody>
     ${rows.map(([n, v], i) => `<tr class="row ${n === S.selected ? 'me' : ''}" data-m="${esc(n)}"><td class="num">${i + 1}${rng(n)}</td><td><button type="button" class="linklike" data-m="${esc(n)}">${esc(n)}</button></td><td class="num"><b>${esc(api.fmt(key, v, norm))}</b></td></tr>`).join('')}</tbody></table>`;
-  $('#rankHead').onclick = () => { rankDesc = !rankDesc; renderRank(); };
+  $('#rankHead').onclick = () => { rankDesc = !rankDesc; renderRank(); }; swWire();
   $('#rankBody').querySelectorAll('tr.row').forEach(tr => tr.onclick = () => selectMuni(tr.dataset.m));
 }
 // "Show on the map": the ranked dataset, shaded, on the map

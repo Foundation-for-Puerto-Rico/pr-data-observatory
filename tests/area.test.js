@@ -64,3 +64,10 @@ test('off until it is turned on, kept in the address, and named in the download'
   assert.match(pts, /note: ar \? areaText\(sc\) : undefined/);
   assert.ok(JSON.parse(read('i18n_src/pages.json')).pages.map.modules.points.scripts.includes('core/area.js'));
 });
+
+test('one area at a time: the area takes the place of the tourism regions of the Insights', () => {
+  const ws = read('site/js/ws_map.js'), pts = read('site/js/points.js');
+  assert.match(ws, /function area\(\) \{ if \(MapArea\.on\(\)\) W\.regions\.clear\(\); onChange\(\);/, 'the filter leaves the address, the map and the table too');
+  assert.match(ws, /widgets, area, bench/);
+  assert.match(pts, /const R = sc \? new Set\(\) : W\.regions;/);
+});
