@@ -134,7 +134,7 @@
     relations: ['js/learn_do_relations_data.js?v=1', 'js/learn_do_relations.js?v=1'],
     classes: ['js/core/classify.js?v=2', MINI, MAP, 'js/learn_do_classes_data.js?v=1', 'js/learn_do_classes.js?v=1'],
     rates: [MINI, MAP, 'js/learn_do_rates_data.js?v=1', 'js/learn_do_rates.js?v=1'],
-    sure: ['js/learn_do_sure_data.js?v=1', 'js/learn_do_sure.js?v=1'],
+    sure: ['js/learn_do_sure_data.js?v=2', 'js/learn_do_sure.js?v=2'],
     stack: [MINI, MAP, 'js/learn_do_stack_data.js?v=1', 'js/learn_do_stack.js?v=1'],
     pair: [MINI, MAP, 'js/learn_do_pair_data.js?v=1', 'js/learn_do_pair.js?v=1'],
     relief: ['js/learn_do_relief_data.js?v=1', 'js/learn_do_relief.js?v=1'],
