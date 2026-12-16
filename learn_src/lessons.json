@@ -64,7 +64,10 @@
     "en": "Spatial data: vector and raster",
     "es": "Datos espaciales: vectorial y ráster"
    },
-   "tools": [],
+   "tools": [
+    "l:lyLandcover",
+    "l:lyWatersheds"
+   ],
    "layers": [
     "places",
     "watersheds",
@@ -223,9 +226,56 @@
    "glossary": [
     "layer",
     "legend",
-    "bivariate-map",
     "proportional-symbol-map",
     "commuting-flow"
+   ],
+   "do": true
+  },
+  {
+   "id": "pair",
+   "code": "A8",
+   "part": "read",
+   "status": "built",
+   "title": {
+    "en": "Two datasets on one map",
+    "es": "Dos conjuntos de datos en un mapa"
+   },
+   "term": {
+    "en": "Bivariate map",
+    "es": "Mapa bivariado"
+   },
+   "tools": [],
+   "layers": [],
+   "glossary": [
+    "bivariate-map",
+    "tercile",
+    "scatter-plot"
+   ],
+   "do": true
+  },
+  {
+   "id": "relief",
+   "code": "A9",
+   "part": "read",
+   "status": "built",
+   "title": {
+    "en": "The 3D view",
+    "es": "La vista 3D"
+   },
+   "term": {
+    "en": "Terrain and vertical exaggeration",
+    "es": "Terreno y exageración vertical"
+   },
+   "tools": [
+    "b:study:saDrainH"
+   ],
+   "layers": [
+    "terrain"
+   ],
+   "glossary": [
+    "vertical-exaggeration",
+    "3dep",
+    "land-surface-temperature"
    ],
    "do": true
   },
@@ -274,12 +324,14 @@
    "tools": [
     "b:swipe",
     "b:composite",
-    "b:study:saLoadH"
+    "b:study:saLoadH",
+    "l:lySlr"
    ],
    "layers": [
     "flood",
     "prot",
-    "places"
+    "places",
+    "slr"
    ],
    "glossary": [
     "overlay",
@@ -303,7 +355,8 @@
    },
    "tools": [
     "b:study:saAroundH",
-    "l:walkRings"
+    "l:walkRings",
+    "m:line"
    ],
    "layers": [
     "places",
@@ -403,6 +456,77 @@
    "do": true
   },
   {
+   "id": "conditions",
+   "code": "B7",
+   "part": "ask",
+   "status": "built",
+   "title": {
+    "en": "Side by side, and where all conditions hold",
+    "es": "Lado a lado, y dónde se cumplen todas las condiciones"
+   },
+   "term": {
+    "en": "Small multiples and attribute query",
+    "es": "Mapas pequeños y consulta por atributos"
+   },
+   "tools": [
+    "b:multiples"
+   ],
+   "layers": [],
+   "glossary": [
+    "small-multiples",
+    "attribute-query"
+   ],
+   "do": true
+  },
+  {
+   "id": "regions",
+   "code": "B8",
+   "part": "ask",
+   "status": "built",
+   "title": {
+    "en": "Regions and districts",
+    "es": "Regiones y distritos"
+   },
+   "term": {
+    "en": "Aggregation and pooled rates",
+    "es": "Agregación y tasas agrupadas"
+   },
+   "tools": [],
+   "layers": [
+    "districts"
+   ],
+   "glossary": [
+    "pooled-rate",
+    "region",
+    "weighted-average",
+    "senatorial-district",
+    "representative-district"
+   ],
+   "do": true
+  },
+  {
+   "id": "years",
+   "code": "B9",
+   "part": "ask",
+   "status": "built",
+   "title": {
+    "en": "Change over time",
+    "es": "Cambio en el tiempo"
+   },
+   "term": {
+    "en": "Time series and moving average",
+    "es": "Serie de tiempo y media móvil"
+   },
+   "tools": [],
+   "layers": [],
+   "glossary": [
+    "time-series",
+    "moving-average",
+    "annual-average"
+   ],
+   "do": true
+  },
+  {
    "id": "areasize",
    "code": "C1",
    "part": "judge",
@@ -460,11 +584,41 @@
     "en": "Privacy, suppression and licenses",
     "es": "Privacidad, supresión y licencias"
    },
-   "tools": [],
+   "tools": [
+    "b:study:saCrimH"
+   ],
    "layers": [],
    "glossary": [
     "counted-not-drawn",
     "suppression"
+   ],
+   "do": true
+  },
+  {
+   "id": "source",
+   "code": "C4",
+   "part": "judge",
+   "status": "built",
+   "title": {
+    "en": "Where a number comes from",
+    "es": "De dónde sale un número"
+   },
+   "term": {
+    "en": "Metadata and citation",
+    "es": "Metadatos y cita"
+   },
+   "tools": [
+    "i:png",
+    "c:copy",
+    "b:scenarios"
+   ],
+   "layers": [],
+   "glossary": [
+    "metadata",
+    "license",
+    "public-domain",
+    "open-data",
+    "odbl"
    ],
    "do": true
   },
@@ -547,7 +701,10 @@
    "flood.geojson",
    "protected.geojson",
    "landcover_surface.json",
-   "slope_surface.json"
+   "slope_surface.json",
+   "economy_series.json",
+   "geo/regions.json",
+   "geo/districts.json"
   ],
   "walk_minutes": [
    5,
@@ -733,6 +890,101 @@
     "lat_m": 110574,
     "lng_m": 111320,
     "crs": "NAD83 / Puerto Rico & Virgin Is."
+   }
+  },
+  "more": {
+   "_about": "The six lessons of step 6 (decision 137; learn_src/do_more.js): the datasets, the limits of each challenge, the numbers of the worked examples and how close a typed estimate must be. Never an answer.",
+   "pair": {
+    "_about": "A8. a, b: the two datasets, across and up, as the map places them. raise: dollars added to every municipio's rent in the practice.",
+    "a": "median_gross_rent",
+    "b": "vacancy_pct",
+    "raise": 100,
+    "close": 0.12
+   },
+   "relief": {
+    "_about": "A9. page_cm: the width of the drawing in the first question. near: how many points from the highest one still count as it. hotter: degrees C over the highest point. hill, times: the hill of the practice in meters, and the exaggeration.",
+    "page_cm": 60,
+    "near": 2,
+    "hotter": 10,
+    "hill": 300,
+    "times": 2
+   },
+   "conditions": {
+    "_about": "B7. keys: the three datasets; d: decimals of each; ramps: their colors. few: the most municipios that still count as a few.",
+    "keys": [
+     "poverty_pct",
+     "vacancy_pct",
+     "median_age"
+    ],
+    "d": [
+     1,
+     1,
+     1
+    ],
+    "ramps": [
+     "blue",
+     "green",
+     "gold"
+    ],
+    "few": 3
+   },
+   "regions": {
+    "_about": "B8. part over whole is rate. colors: below, above. example: two municipios, invented: homes and empty homes.",
+    "part": "vacant_units",
+    "whole": "housing_units",
+    "rate": "vacancy_pct",
+    "colors": [
+     "#8FCAE8",
+     "#E0803A"
+    ],
+    "example": {
+     "homes": [
+      10000,
+      2000
+     ],
+     "empty": [
+      1000,
+      1000
+     ]
+    },
+    "close": 0.03
+   },
+   "years": {
+    "_about": "B9. key: a measure with a value for every municipio every year; with: the survey measure beside it on the real map. window: the years of a survey window. fall: percent. event: the year of the first question.",
+    "key": "qcew_jobs",
+    "with": "poverty_pct",
+    "window": 5,
+    "fall": 5,
+    "event": 2020
+   },
+   "source": {
+    "_about": "C4. sets: the datasets and their source in dictionary_src/sources.json. parts: the parts of a caption. check: the ones without which nobody can find the number again.",
+    "sets": [
+     [
+      "poverty",
+      "acs5"
+     ],
+     [
+      "roads",
+      "osm"
+     ],
+     [
+      "heat",
+      "usgs_landsat_c2_st"
+     ]
+    ],
+    "parts": [
+     "what",
+     "period",
+     "source",
+     "licence",
+     "colors"
+    ],
+    "check": [
+     "what",
+     "period",
+     "source"
+    ]
    }
   }
  }

@@ -521,7 +521,7 @@ const MT_LINK = (/(?:^#|&)mt=([\w:.-]+)(?=&|$)/.exec(location.hash) || [])[1] ||
 // The lesson of the Learn page that teaches a tool or a layer (js/learn_links.js, written by learn.py; decision 106, step 2): loaded the first time a help
 // button is pressed or the Tools pane opens. A layer's "?" shows the link under its text.
 let llP = null;
-const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=7').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=8').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
 const lessonName = (l) => T('Lesson: {title}', { title: l[1][I18N.lang === 'es' ? 'es' : 'en'] || l[1].en });
 document.addEventListener('click', (e) => {
   const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
@@ -674,7 +674,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=42')).then(() => addJs('js/facilities.js?v=24')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=42')).then(() => addJs('js/facilities.js?v=25')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'closedschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;

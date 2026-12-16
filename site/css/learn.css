@@ -186,6 +186,7 @@ ol.ln-cards .ln-card { flex: 1; scroll-margin-top: calc(var(--topbar-height) + 6
 .lk-sketch{max-width:600px}
 .lk-sketch svg{border-radius:var(--radius-md);border:1px solid var(--color-border)}
 .lk-narrow{max-width:340px}
+.lk-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}   /* three small maps side by side; one under the other on a phone */
 .lk-map .mm g>circle{vector-effect:non-scaling-stroke;stroke-width:2px}
 .lk-legend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start;margin:4px 0 10px}
 .lk-legend>.lk-now{flex:1 1 240px;margin-top:6px}
