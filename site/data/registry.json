@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170936914,
+ "total_bytes": 170945163,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 260,
-  "bytes": 170936914,
+  "bytes": 170945163,
   "records": 11576870,
   "fields": 3216,
   "values": 16181357,
@@ -549,7 +549,7 @@
   {
    "date": "2026-12-15",
    "files": 260,
-   "bytes": 170936914,
+   "bytes": 170945163,
    "records": 11576870,
    "fields": 3216,
    "values": 16181357,
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 476,
+   "versions": 477,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2675,8 +2675,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 21916,
-   "gzip_bytes": 6798,
+   "bytes": 22003,
+   "gzip_bytes": 6812,
    "loaded_by": [
     {
      "route": "governance",
@@ -2702,7 +2702,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-15",
-   "versions": 25,
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2802,8 +2802,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6878498,
-   "gzip_bytes": 1468915,
+   "bytes": 6881747,
+   "gzip_bytes": 1469605,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2822,7 +2822,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 350,
+   "versions": 351,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3006,8 +3006,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 317879,
-   "gzip_bytes": 63150,
+   "bytes": 321128,
+   "gzip_bytes": 63846,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3025,7 +3025,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 39,
+   "versions": 40,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3470,8 +3470,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2372024,
-   "gzip_bytes": 529466,
+   "bytes": 2372082,
+   "gzip_bytes": 529505,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3495,7 +3495,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 265,
+   "versions": 266,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3573,8 +3573,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1566313,
-   "gzip_bytes": 412022,
+   "bytes": 1567496,
+   "gzip_bytes": 412371,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3597,7 +3597,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 103,
+   "versions": 104,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6421,8 +6421,8 @@
   {
    "file": "landcover_series.json",
    "title": "Land cover by municipio, every year since 2017: trees, rangeland, crops, built area, bare ground, flooded vegetation and water (Impact Observatory 10 m)",
-   "bytes": 40764,
-   "gzip_bytes": 10390,
+   "bytes": 41187,
+   "gzip_bytes": 10574,
    "loaded_by": [
     {
      "route": "compare",
@@ -6451,7 +6451,7 @@
    "vertices": null,
    "first_published": "2026-12-14",
    "last_updated": "2026-12-15",
-   "versions": 2,
+   "versions": 3,
    "documented_by": 11,
    "review": {
     "status": "none",
