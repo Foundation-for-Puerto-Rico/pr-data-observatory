@@ -57,7 +57,7 @@
     if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '', time: P.CAL, times: { en_batteries: P.DATE, en_battery_mwh: P.DATE, en_ami_pct: P.DATE } });
     if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // vegetation fire detections by year and the last 12 months (NASA FIRMS, NOAA-20; docs/fires.md)
     if (d.landcover) A.seriesFile(E, d.landcover, { dict: 'landcover.', group: '', time: P.CAL });   // land cover shares by year (Impact Observatory 10 m; docs/land-cover.md)
-    if (d.treeloss) A.seriesFile(E, d.treeloss, { dict: 'treeloss.', group: '', time: P.CAL });   // tree cover loss by year (Hansen Global Forest Change; docs/tree-cover-loss.md)
+    if (d.treeloss) A.seriesFile(E, d.treeloss, { dict: 'treeloss.', group: '', time: P.CAL });   // docs/tree-cover-loss.md
     if (d.medi) A.seriesFile(E, d.medi, { dict: 'health.', group: 'Health care · ', time: P.CAL });   // Medicare enrollment every year since 2013, from CMS (docs/health.md)
     if (d.infra) A.snapshotFile(E, d.infra, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // drinking water systems (EPA ECHO) and power plants (EIA-860M) (docs/infrastructure.md)
     if (d.traffic) A.seriesFile(E, d.traffic, { dict: 'infrastructure.', group: '', time: P.CAL });
