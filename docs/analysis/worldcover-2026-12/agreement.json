@@ -1,0 +1,765 @@
+{
+ "maps": {
+  "io": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class), v02",
+  "esa": {
+   "2020": "ESA WorldCover 10 m 2020 v100",
+   "2021": "ESA WorldCover 10 m 2021 v200"
+  }
+ },
+ "classes_matched": {
+  "10": "trees",
+  "20": "range",
+  "30": "range",
+  "40": "crops",
+  "50": "built",
+  "60": "bare",
+  "90": "flooded",
+  "95": "flooded",
+  "80": "water"
+ },
+ "credit": "© ESA WorldCover project / Contains modified Copernicus Sentinel data (2020, 2021) processed by ESA WorldCover consortium. CC BY 4.0.",
+ "points_per_cell": 36,
+ "cells": 2485382,
+ "years": {
+  "2020": {
+   "points": 89473752,
+   "points_compared_pct": 99.89,
+   "by_point": {
+    "agree_pct": 72.8,
+    "kappa": 0.503,
+    "classes": {
+     "trees": {
+      "io_pct_of_land": 57.5,
+      "esa_pct_of_land": 73.1,
+      "io_also_esa_pct": 96.0,
+      "esa_also_io_pct": 75.3,
+      "overlap_pct": 73.0
+     },
+     "range": {
+      "io_pct_of_land": 14.0,
+      "esa_pct_of_land": 15.0,
+      "io_also_esa_pct": 63.2,
+      "esa_also_io_pct": 58.9,
+      "overlap_pct": 43.8
+     },
+     "crops": {
+      "io_pct_of_land": 2.8,
+      "esa_pct_of_land": 0.8,
+      "io_also_esa_pct": 23.7,
+      "esa_also_io_pct": 77.9,
+      "overlap_pct": 22.2
+     },
+     "built": {
+      "io_pct_of_land": 25.1,
+      "esa_pct_of_land": 7.7,
+      "io_also_esa_pct": 30.5,
+      "esa_also_io_pct": 98.4,
+      "overlap_pct": 30.4
+     },
+     "bare": {
+      "io_pct_of_land": 0.1,
+      "esa_pct_of_land": 1.2,
+      "io_also_esa_pct": 59.8,
+      "esa_also_io_pct": 3.6,
+      "overlap_pct": 3.6
+     },
+     "flooded": {
+      "io_pct_of_land": 0.7,
+      "esa_pct_of_land": 2.1,
+      "io_also_esa_pct": 76.1,
+      "esa_also_io_pct": 23.3,
+      "overlap_pct": 21.7
+     },
+     "water": {
+      "io_pct_of_land": null,
+      "esa_pct_of_land": null,
+      "io_also_esa_pct": 64.5,
+      "esa_also_io_pct": 88.4,
+      "overlap_pct": 59.5
+     }
+    },
+    "io_read_by_esa_pct": {
+     "trees": {
+      "trees": 96.0,
+      "range": 2.7,
+      "crops": 0.0,
+      "built": 0.0,
+      "bare": 0.1,
+      "flooded": 1.2,
+      "water": 0.0
+     },
+     "range": {
+      "trees": 29.6,
+      "range": 63.2,
+      "crops": 0.9,
+      "built": 0.5,
+      "bare": 0.8,
+      "flooded": 5.0,
+      "water": 0.0
+     },
+     "crops": {
+      "trees": 16.6,
+      "range": 48.8,
+      "crops": 23.7,
+      "built": 0.8,
+      "bare": 7.0,
+      "flooded": 3.0,
+      "water": 0.1
+     },
+     "built": {
+      "trees": 53.2,
+      "range": 12.8,
+      "crops": 0.2,
+      "built": 30.5,
+      "bare": 3.0,
+      "flooded": 0.1,
+      "water": 0.1
+     },
+     "bare": {
+      "trees": 2.7,
+      "range": 5.3,
+      "crops": 0.1,
+      "built": 9.5,
+      "bare": 59.8,
+      "flooded": 17.7,
+      "water": 4.8
+     },
+     "flooded": {
+      "trees": 6.6,
+      "range": 5.2,
+      "crops": 0.0,
+      "built": 0.1,
+      "bare": 2.5,
+      "flooded": 76.1,
+      "water": 9.6
+     },
+     "water": {
+      "trees": 14.7,
+      "range": 3.4,
+      "crops": 0.1,
+      "built": 0.6,
+      "bare": 4.8,
+      "flooded": 11.9,
+      "water": 64.5
+     }
+    }
+   },
+   "by_cell": {
+    "agree_pct": 73.1,
+    "kappa": 0.5,
+    "classes": {
+     "trees": {
+      "io_pct_of_land": 57.8,
+      "esa_pct_of_land": 74.8,
+      "io_also_esa_pct": 96.7,
+      "esa_also_io_pct": 74.6,
+      "overlap_pct": 72.7
+     },
+     "range": {
+      "io_pct_of_land": 13.9,
+      "esa_pct_of_land": 14.3,
+      "io_also_esa_pct": 63.4,
+      "esa_also_io_pct": 61.4,
+      "overlap_pct": 45.4
+     },
+     "crops": {
+      "io_pct_of_land": 2.7,
+      "esa_pct_of_land": 0.8,
+      "io_also_esa_pct": 24.1,
+      "esa_also_io_pct": 82.3,
+      "overlap_pct": 22.9
+     },
+     "built": {
+      "io_pct_of_land": 24.9,
+      "esa_pct_of_land": 7.3,
+      "io_also_esa_pct": 29.3,
+      "esa_also_io_pct": 99.0,
+      "overlap_pct": 29.2
+     },
+     "bare": {
+      "io_pct_of_land": 0.1,
+      "esa_pct_of_land": 0.7,
+      "io_also_esa_pct": 64.1,
+      "esa_also_io_pct": 6.8,
+      "overlap_pct": 6.5
+     },
+     "flooded": {
+      "io_pct_of_land": 0.6,
+      "esa_pct_of_land": 2.1,
+      "io_also_esa_pct": 77.7,
+      "esa_also_io_pct": 23.6,
+      "overlap_pct": 22.1
+     },
+     "water": {
+      "io_pct_of_land": null,
+      "esa_pct_of_land": null,
+      "io_also_esa_pct": 65.8,
+      "esa_also_io_pct": 87.7,
+      "overlap_pct": 60.2
+     }
+    },
+    "io_read_by_esa_pct": {
+     "trees": {
+      "trees": 96.7,
+      "range": 2.1,
+      "crops": 0.0,
+      "built": 0.0,
+      "bare": 0.0,
+      "flooded": 1.2,
+      "water": 0.0
+     },
+     "range": {
+      "trees": 29.9,
+      "range": 63.4,
+      "crops": 0.7,
+      "built": 0.3,
+      "bare": 0.6,
+      "flooded": 5.0,
+      "water": 0.0
+     },
+     "crops": {
+      "trees": 16.7,
+      "range": 49.4,
+      "crops": 24.1,
+      "built": 0.5,
+      "bare": 6.3,
+      "flooded": 2.9,
+      "water": 0.1
+     },
+     "built": {
+      "trees": 57.4,
+      "range": 11.8,
+      "crops": 0.1,
+      "built": 29.3,
+      "bare": 1.2,
+      "flooded": 0.1,
+      "water": 0.1
+     },
+     "bare": {
+      "trees": 1.4,
+      "range": 4.4,
+      "crops": 0.0,
+      "built": 8.1,
+      "bare": 64.1,
+      "flooded": 18.2,
+      "water": 3.8
+     },
+     "flooded": {
+      "trees": 6.3,
+      "range": 4.7,
+      "crops": 0.0,
+      "built": 0.0,
+      "bare": 2.2,
+      "flooded": 77.7,
+      "water": 9.1
+     },
+     "water": {
+      "trees": 15.9,
+      "range": 3.1,
+      "crops": 0.0,
+      "built": 0.5,
+      "bare": 3.1,
+      "flooded": 11.6,
+      "water": 65.8
+     }
+    }
+   }
+  },
+  "2021": {
+   "points": 89473752,
+   "points_compared_pct": 99.94,
+   "by_point": {
+    "agree_pct": 74.2,
+    "kappa": 0.53,
+    "classes": {
+     "trees": {
+      "io_pct_of_land": 57.3,
+      "esa_pct_of_land": 72.1,
+      "io_also_esa_pct": 96.0,
+      "esa_also_io_pct": 76.2,
+      "overlap_pct": 73.8
+     },
+     "range": {
+      "io_pct_of_land": 14.0,
+      "esa_pct_of_land": 16.0,
+      "io_also_esa_pct": 63.3,
+      "esa_also_io_pct": 55.4,
+      "overlap_pct": 42.0
+     },
+     "crops": {
+      "io_pct_of_land": 2.6,
+      "esa_pct_of_land": 0.8,
+      "io_also_esa_pct": 25.5,
+      "esa_also_io_pct": 87.4,
+      "overlap_pct": 24.6
+     },
+     "built": {
+      "io_pct_of_land": 25.3,
+      "esa_pct_of_land": 9.3,
+      "io_also_esa_pct": 36.2,
+      "esa_also_io_pct": 98.2,
+      "overlap_pct": 36.0
+     },
+     "bare": {
+      "io_pct_of_land": 0.1,
+      "esa_pct_of_land": 0.2,
+      "io_also_esa_pct": 53.3,
+      "esa_also_io_pct": 15.9,
+      "overlap_pct": 14.0
+     },
+     "flooded": {
+      "io_pct_of_land": 0.6,
+      "esa_pct_of_land": 1.5,
+      "io_also_esa_pct": 64.2,
+      "esa_also_io_pct": 26.8,
+      "overlap_pct": 23.3
+     },
+     "water": {
+      "io_pct_of_land": null,
+      "esa_pct_of_land": null,
+      "io_also_esa_pct": 74.7,
+      "esa_also_io_pct": 84.7,
+      "overlap_pct": 65.8
+     }
+    },
+    "io_read_by_esa_pct": {
+     "trees": {
+      "trees": 96.0,
+      "range": 3.1,
+      "crops": 0.0,
+      "built": 0.1,
+      "bare": 0.0,
+      "flooded": 0.8,
+      "water": 0.0
+     },
+     "range": {
+      "trees": 31.6,
+      "range": 63.3,
+      "crops": 0.5,
+      "built": 0.6,
+      "bare": 0.2,
+      "flooded": 3.7,
+      "water": 0.0
+     },
+     "crops": {
+      "trees": 21.9,
+      "range": 48.7,
+      "crops": 25.5,
+      "built": 1.2,
+      "bare": 1.2,
+      "flooded": 1.4,
+      "water": 0.1
+     },
+     "built": {
+      "trees": 47.2,
+      "range": 15.8,
+      "crops": 0.1,
+      "built": 36.2,
+      "bare": 0.5,
+      "flooded": 0.1,
+      "water": 0.1
+     },
+     "bare": {
+      "trees": 1.6,
+      "range": 15.0,
+      "crops": 0.2,
+      "built": 8.9,
+      "bare": 53.3,
+      "flooded": 9.6,
+      "water": 11.4
+     },
+     "flooded": {
+      "trees": 11.8,
+      "range": 5.5,
+      "crops": 0.3,
+      "built": 0.1,
+      "bare": 0.9,
+      "flooded": 64.2,
+      "water": 17.3
+     },
+     "water": {
+      "trees": 14.1,
+      "range": 2.7,
+      "crops": 0.0,
+      "built": 0.5,
+      "bare": 1.2,
+      "flooded": 6.7,
+      "water": 74.7
+     }
+    }
+   },
+   "by_cell": {
+    "agree_pct": 74.5,
+    "kappa": 0.529,
+    "classes": {
+     "trees": {
+      "io_pct_of_land": 57.6,
+      "esa_pct_of_land": 73.7,
+      "io_also_esa_pct": 96.9,
+      "esa_also_io_pct": 75.7,
+      "overlap_pct": 73.9
+     },
+     "range": {
+      "io_pct_of_land": 14.0,
+      "esa_pct_of_land": 15.0,
+      "io_also_esa_pct": 63.3,
+      "esa_also_io_pct": 58.7,
+      "overlap_pct": 43.8
+     },
+     "crops": {
+      "io_pct_of_land": 2.6,
+      "esa_pct_of_land": 0.7,
+      "io_also_esa_pct": 25.9,
+      "esa_also_io_pct": 89.7,
+      "overlap_pct": 25.1
+     },
+     "built": {
+      "io_pct_of_land": 25.1,
+      "esa_pct_of_land": 8.8,
+      "io_also_esa_pct": 34.8,
+      "esa_also_io_pct": 98.7,
+      "overlap_pct": 34.6
+     },
+     "bare": {
+      "io_pct_of_land": 0.1,
+      "esa_pct_of_land": 0.2,
+      "io_also_esa_pct": 54.9,
+      "esa_also_io_pct": 21.1,
+      "overlap_pct": 18.0
+     },
+     "flooded": {
+      "io_pct_of_land": 0.6,
+      "esa_pct_of_land": 1.5,
+      "io_also_esa_pct": 65.3,
+      "esa_also_io_pct": 27.5,
+      "overlap_pct": 24.0
+     },
+     "water": {
+      "io_pct_of_land": null,
+      "esa_pct_of_land": null,
+      "io_also_esa_pct": 75.5,
+      "esa_also_io_pct": 84.0,
+      "overlap_pct": 66.0
+     }
+    },
+    "io_read_by_esa_pct": {
+     "trees": {
+      "trees": 96.9,
+      "range": 2.3,
+      "crops": 0.0,
+      "built": 0.0,
+      "bare": 0.0,
+      "flooded": 0.8,
+      "water": 0.0
+     },
+     "range": {
+      "trees": 32.0,
+      "range": 63.3,
+      "crops": 0.4,
+      "built": 0.5,
+      "bare": 0.2,
+      "flooded": 3.7,
+      "water": 0.0
+     },
+     "crops": {
+      "trees": 22.0,
+      "range": 48.9,
+      "crops": 25.9,
+      "built": 0.9,
+      "bare": 1.1,
+      "flooded": 1.3,
+      "water": 0.1
+     },
+     "built": {
+      "trees": 50.4,
+      "range": 14.2,
+      "crops": 0.1,
+      "built": 34.8,
+      "bare": 0.3,
+      "flooded": 0.1,
+      "water": 0.1
+     },
+     "bare": {
+      "trees": 2.1,
+      "range": 13.4,
+      "crops": 0.2,
+      "built": 7.8,
+      "bare": 54.9,
+      "flooded": 10.5,
+      "water": 11.0
+     },
+     "flooded": {
+      "trees": 11.8,
+      "range": 5.0,
+      "crops": 0.3,
+      "built": 0.0,
+      "bare": 0.7,
+      "flooded": 65.3,
+      "water": 17.0
+     },
+     "water": {
+      "trees": 14.7,
+      "range": 2.6,
+      "crops": 0.0,
+      "built": 0.3,
+      "bare": 0.6,
+      "flooded": 6.3,
+      "water": 75.5
+     }
+    }
+   }
+  }
+ },
+ "changed_cells": {
+  "trees in both periods": {
+   "with_a_building_pct": 4.9,
+   "buildings_per_ha": 0.21,
+   "under_roofs_pct": 0.2,
+   "ha": 451149,
+   "esa_same_both_years_pct": 98.5,
+   "esa_class_pct": {
+    "trees": 98.9,
+    "range": 0.6,
+    "built": 0.0,
+    "bare": 0.0,
+    "flooded": 0.6,
+    "water": 0.0
+   }
+  },
+  "trees to range": {
+   "with_a_building_pct": 2.8,
+   "buildings_per_ha": 0.1,
+   "under_roofs_pct": 0.1,
+   "ha": 816,
+   "esa_same_both_years_pct": 70.1,
+   "esa_class_pct": {
+    "trees": 69.1,
+    "range": 27.8,
+    "flooded": 3.1
+   }
+  },
+  "trees to built": {
+   "with_a_building_pct": 47.3,
+   "buildings_per_ha": 2.83,
+   "under_roofs_pct": 2.6,
+   "ha": 1761,
+   "esa_same_both_years_pct": 88.6,
+   "esa_class_pct": {
+    "trees": 94.2,
+    "range": 5.0,
+    "built": 0.1,
+    "bare": 0.7
+   }
+  },
+  "range in both periods": {
+   "with_a_building_pct": 2.4,
+   "buildings_per_ha": 0.1,
+   "under_roofs_pct": 0.1,
+   "ha": 67947,
+   "esa_same_both_years_pct": 85.6,
+   "esa_class_pct": {
+    "trees": 15.5,
+    "range": 79.8,
+    "crops": 0.1,
+    "built": 0.2,
+    "bare": 0.1,
+    "flooded": 4.3,
+    "water": 0.0
+   }
+  },
+  "range to trees": {
+   "with_a_building_pct": 2.6,
+   "buildings_per_ha": 0.1,
+   "under_roofs_pct": 0.1,
+   "ha": 4583,
+   "esa_same_both_years_pct": 77.4,
+   "esa_class_pct": {
+    "trees": 77.1,
+    "range": 21.1,
+    "built": 0.1,
+    "flooded": 1.7
+   }
+  },
+  "range to crops": {
+   "with_a_building_pct": 1.5,
+   "buildings_per_ha": 0.05,
+   "under_roofs_pct": 0.1,
+   "ha": 636,
+   "esa_same_both_years_pct": 71.8,
+   "esa_class_pct": {
+    "trees": 19.5,
+    "range": 74.8,
+    "crops": 0.9,
+    "built": 0.3,
+    "bare": 0.6,
+    "flooded": 4.0
+   }
+  },
+  "range to built": {
+   "with_a_building_pct": 39.9,
+   "buildings_per_ha": 3.1,
+   "under_roofs_pct": 4.3,
+   "ha": 856,
+   "esa_same_both_years_pct": 77.5,
+   "esa_class_pct": {
+    "trees": 26.0,
+    "range": 65.9,
+    "crops": 0.1,
+    "built": 1.7,
+    "bare": 6.1,
+    "flooded": 0.2
+   }
+  },
+  "crops in both periods": {
+   "with_a_building_pct": 2.9,
+   "buildings_per_ha": 0.13,
+   "under_roofs_pct": 0.2,
+   "ha": 14142,
+   "esa_same_both_years_pct": 68.8,
+   "esa_class_pct": {
+    "trees": 14.7,
+    "range": 47.7,
+    "crops": 34.8,
+    "built": 0.5,
+    "bare": 1.7,
+    "flooded": 0.5,
+    "water": 0.1
+   }
+  },
+  "crops to range": {
+   "with_a_building_pct": 1.8,
+   "buildings_per_ha": 0.08,
+   "under_roofs_pct": 0.1,
+   "ha": 468,
+   "esa_same_both_years_pct": 78.3,
+   "esa_class_pct": {
+    "trees": 15.0,
+    "range": 83.6,
+    "crops": 0.8,
+    "built": 0.2,
+    "bare": 0.1,
+    "flooded": 0.3
+   }
+  },
+  "built in both periods": {
+   "with_a_building_pct": 80.9,
+   "buildings_per_ha": 10.11,
+   "under_roofs_pct": 14.1,
+   "ha": 186566,
+   "esa_same_both_years_pct": 86.9,
+   "esa_class_pct": {
+    "trees": 50.6,
+    "range": 10.1,
+    "crops": 0.0,
+    "built": 38.9,
+    "bare": 0.2,
+    "flooded": 0.0,
+    "water": 0.1
+   }
+  },
+  "built to trees": {
+   "with_a_building_pct": 42.1,
+   "buildings_per_ha": 2.16,
+   "under_roofs_pct": 2.5,
+   "ha": 1153,
+   "esa_same_both_years_pct": 94.5,
+   "esa_class_pct": {
+    "trees": 96.3,
+    "range": 3.3,
+    "built": 0.1,
+    "flooded": 0.3
+   }
+  },
+  "bare in both periods": {
+   "with_a_building_pct": 5.1,
+   "buildings_per_ha": 0.21,
+   "under_roofs_pct": 0.2,
+   "ha": 284,
+   "esa_same_both_years_pct": 78.9,
+   "esa_class_pct": {
+    "trees": 0.2,
+    "range": 2.3,
+    "built": 4.7,
+    "bare": 87.1,
+    "flooded": 4.3,
+    "water": 1.4
+   }
+  },
+  "flooded in both periods": {
+   "with_a_building_pct": 0.5,
+   "buildings_per_ha": 0.02,
+   "under_roofs_pct": 0.0,
+   "ha": 3785,
+   "esa_same_both_years_pct": 80.9,
+   "esa_class_pct": {
+    "trees": 4.3,
+    "range": 1.5,
+    "bare": 0.3,
+    "flooded": 82.5,
+    "water": 11.3
+   }
+  },
+  "water in both periods": {
+   "with_a_building_pct": 1.8,
+   "buildings_per_ha": 0.08,
+   "under_roofs_pct": 0.1,
+   "ha": 7634,
+   "esa_same_both_years_pct": 83.7,
+   "esa_class_pct": {
+    "trees": 11.3,
+    "range": 1.1,
+    "built": 0.2,
+    "bare": 0.2,
+    "flooded": 2.4,
+    "water": 84.8
+   }
+  }
+ },
+ "became_built_and_already_built_in_2021": {
+  "trees to built": {
+   "with_a_building_pct": 48.4,
+   "buildings_per_ha": 2.93,
+   "under_roofs_pct": 2.7,
+   "ha": 1126,
+   "esa_same_both_years_pct": 86.3,
+   "esa_class_pct": {
+    "trees": 93.1,
+    "range": 5.7,
+    "built": 0.1,
+    "bare": 1.1
+   }
+  },
+  "range to built": {
+   "with_a_building_pct": 41.6,
+   "buildings_per_ha": 3.43,
+   "under_roofs_pct": 5.0,
+   "ha": 504,
+   "esa_same_both_years_pct": 75.7,
+   "esa_class_pct": {
+    "trees": 25.7,
+    "range": 63.5,
+    "built": 2.0,
+    "bare": 8.7,
+    "flooded": 0.2
+   }
+  }
+ },
+ "built_in_2021": {
+  "both maps": {
+   "ha": 77426,
+   "with_a_building_pct": 90.8,
+   "buildings_per_ha": 15.68,
+   "under_roofs_pct": 24.5
+  },
+  "only Impact Observatory": {
+   "ha": 145091,
+   "with_a_building_pct": 67.3,
+   "buildings_per_ha": 5.33,
+   "under_roofs_pct": 5.7
+  }
+ },
+ "buildings": {
+  "release": "2026-10-21.0",
+  "counted": 2153135
+ }
+}
