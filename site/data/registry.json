@@ -1,7 +1,7 @@
 {
- "built": "2026-12-15",
+ "built": "2026-12-16",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 170939927,
+ "total_bytes": 170942224,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,16 +12,16 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 260,
-  "bytes": 170939927,
+  "bytes": 170942224,
   "records": 11576870,
   "fields": 3216,
-  "values": 16181357,
+  "values": 16181358,
   "items": 1457,
   "vertices": 4668114,
   "counted_files": 215,
   "documenting_items": 1007,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-15"
+  "last_updated": "2026-12-16"
  },
  "history": [
   {
@@ -549,10 +549,19 @@
   {
    "date": "2026-12-15",
    "files": 260,
-   "bytes": 170939927,
+   "bytes": 170948862,
    "records": 11576870,
    "fields": 3216,
-   "values": 16181357,
+   "values": 16181358,
+   "items": 1457
+  },
+  {
+   "date": "2026-12-16",
+   "files": 260,
+   "bytes": 170942224,
+   "records": 11576870,
+   "fields": 3216,
+   "values": 16181358,
    "items": 1457
   }
  ],
@@ -1590,7 +1599,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36767,
-   "gzip_bytes": 10984,
+   "gzip_bytes": 10981,
    "loaded_by": [
     {
      "route": "map",
@@ -1624,8 +1633,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-15",
-   "versions": 478,
+   "last_updated": "2026-12-16",
+   "versions": 479,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1683,8 +1692,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 174534,
-   "gzip_bytes": 44857,
+   "bytes": 174550,
+   "gzip_bytes": 44858,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1703,7 +1712,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 117,
+   "versions": 118,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2802,8 +2811,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6878960,
-   "gzip_bytes": 1469368,
+   "bytes": 6879888,
+   "gzip_bytes": 1469666,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2813,7 +2822,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-16",
    "items": 1457,
    "kind": "documentation",
    "records": null,
@@ -2821,8 +2830,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-15",
-   "versions": 352,
+   "last_updated": "2026-12-16",
+   "versions": 353,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2908,8 +2917,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
-   "versions": 48,
+   "last_updated": "2026-12-16",
+   "versions": 49,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2938,7 +2947,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-15",
-   "versions": 20,
+   "versions": 21,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3198,7 +3207,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
+   "last_updated": "2026-12-16",
    "versions": 28,
    "documented_by": 0,
    "review": {
@@ -3256,7 +3265,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
+   "last_updated": "2026-12-16",
    "versions": 48,
    "documented_by": 0,
    "review": {
@@ -3372,7 +3381,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-15",
+   "last_updated": "2026-12-16",
    "versions": 29,
    "documented_by": 0,
    "review": {
@@ -3412,8 +3421,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 901201,
-   "gzip_bytes": 245976,
+   "bytes": 902129,
+   "gzip_bytes": 246270,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3430,8 +3439,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
-   "versions": 160,
+   "last_updated": "2026-12-16",
+   "versions": 161,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3470,8 +3479,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2374777,
-   "gzip_bytes": 530266,
+   "bytes": 2374912,
+   "gzip_bytes": 530311,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3486,7 +3495,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-16",
    "items": 1457,
    "kind": "documentation",
    "records": null,
@@ -3494,8 +3503,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
-   "versions": 267,
+   "last_updated": "2026-12-16",
+   "versions": 268,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3521,14 +3530,14 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-16",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-15",
+   "last_updated": "2026-12-16",
    "versions": 131,
    "documented_by": 0,
    "review": {
@@ -3540,7 +3549,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1521,
-   "gzip_bytes": 587,
+   "gzip_bytes": 588,
    "loaded_by": [
     {
      "route": "governance",
@@ -3555,7 +3564,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-16",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3573,8 +3582,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1565017,
-   "gzip_bytes": 411770,
+   "bytes": 1565298,
+   "gzip_bytes": 411859,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3589,15 +3598,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-16",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-15",
-   "versions": 104,
+   "last_updated": "2026-12-16",
+   "versions": 105,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -10161,8 +10170,8 @@
   {
    "file": "tract_layers.geojson",
    "title": "Households, homes, income and schooling by census tract (Census ACS), map layers",
-   "bytes": 1366975,
-   "gzip_bytes": 310847,
+   "bytes": 1366984,
+   "gzip_bytes": 310851,
    "loaded_by": [],
    "title_es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa",
    "domains": [
@@ -10178,11 +10187,11 @@
    "kind": "data",
    "records": 939,
    "fields": 29,
-   "values": 21180,
+   "values": 21181,
    "vertices": 50514,
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 2,
+   "last_updated": "2026-12-15",
+   "versions": 3,
    "documented_by": 4,
    "review": {
     "status": "none",

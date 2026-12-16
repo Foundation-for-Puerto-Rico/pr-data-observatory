@@ -60,7 +60,7 @@ class TestTractLayers(unittest.TestCase):
         for p in self.props:
             for name, (key, _) in M.MEASURES.items():   # the rule of site/js/core/reliability.js (isUnreliable), on the published estimate and margin, before rounding
                 v, m = var[key]["years"][window][row[p["g"]]], var[key]["moe"][window][row[p["g"]]]
-                want = v is not None and m is not None and m > 0 and (v == 0 or m / abs(v) > M.UNRELIABLE)
+                want = v is not None and m is not None and m > 0 and (v == 0 or m / abs(v) > M.UNRELIABLE) or (key.endswith("_pct") and v == 100 and not m)   # a share of exactly 100% with no margin is marked too
                 self.assertEqual(bool(p.get(name + "_u")), want, (p["g"], name))
                 flagged += want
                 plain += not want
