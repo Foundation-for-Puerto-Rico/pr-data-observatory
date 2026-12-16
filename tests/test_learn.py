@@ -120,6 +120,12 @@ class Registry(unittest.TestCase):
         self.assertEqual(by_more, {"heat_surface.json", "economy_series.json", "geo/regions.json", "geo/districts.json"})
         self.assertNotRegex(more.replace("path.join(site, 'data', f)", "").replace("path.join(site, 'data', heat.image)", ""), r"'data'")
         self.assertEqual(re.findall(r"readFileSync\(path\.join\((.+?)\), 'utf8'", more), ["site, 'data', f", "__dirname, 'profile.json'", "site, '3d.html'", "__dirname, '..', 'dictionary_src', 'sources.json'"])
+        # lesson D3 (learn_src/do_flow.js): the Workflows page's own code asks for its files by name, and gets these and no other
+        flow = (ROOT / "learn_src" / "do_flow.js").read_text(encoding="utf-8")
+        self.assertEqual(flow.count("'data'"), 1, "do_flow.js reads site/data in one place")
+        by_flow = set(re.findall(r"'([a-z_]+\.geojson)'", flow))
+        self.assertEqual(by_flow, {"public_schools.geojson", "flood.geojson", "municipios.geojson"})
+        self.assertLessEqual(by_flow, set(inputs))
         self.assertEqual(read | by_do | by_ask | by_more, set(inputs), "the registry lists exactly the files learn.py and its Node helpers read")
         # lesson B5 is the exception that proves the rule: the rain gauges are a file a rebuild writes, so no figure is built from it: the lesson reads it in the browser
         self.assertIn("rain_gauges.geojson", by_bot)
@@ -310,7 +316,7 @@ class StepThreeFigures(unittest.TestCase):
     def test_no_answer_is_typed_by_hand(self):
         """Decision 137: a right answer is computed by learn.py. A lesson's script marks the right option by comparing with its data, and its sentences carry no number."""
         lessons = [l["id"] for l in REG["lessons"] if l.get("do")]
-        self.assertEqual(lessons, ["shapes", "attributes", "relations", "classes", "rates", "sure", "stack", "pair", "relief", "count", "overlay", "near", "network", "between", "concentrate", "conditions", "regions", "years", "areasize", "cause", "leftout", "source", "owndata", "qgis"],
+        self.assertEqual(lessons, ["shapes", "attributes", "relations", "classes", "rates", "sure", "stack", "pair", "relief", "count", "overlay", "near", "network", "between", "concentrate", "conditions", "regions", "years", "areasize", "cause", "leftout", "source", "owndata", "qgis", "workflow"],
                          "every lesson")
         for l in lessons:
             js = (SITE / "js" / f"learn_do_{l}.js").read_text(encoding="utf-8")
@@ -878,6 +884,46 @@ class JudgeAndFurther(unittest.TestCase):
             self.assertIn(str(REG["figures"]["judge"]["qgis"][k]), st, "a degree, as the map's own tools measure it")
 
 
+    def test_d3_the_steps_counted_again(self):
+        """Lesson D3 comes from the Workflows page's own code. Here the schools are counted again from the files: kept by their students, and inside by
+        another point-in-polygon test (shapely), with the municipio the school's own file gives it."""
+        from shapely import STRtree
+        from shapely.geometry import Point, shape
+        t = done("workflow")
+        load = lambda f: learn.load_json(SITE / "data" / f)["features"]
+        schools = load("public_schools.geojson")
+        name = {f["properties"]["GEOID"]: f["properties"]["municipality"] for f in load("municipios.geojson")}
+        zones = [(f["properties"], shape(f["geometry"])) for f in load("flood.geojson")]
+        wide = lambda p: p["FLD_ZONE"] != "X" or "0.2" in (p.get("ZONE_SUBTY") or "")
+        tests = {"flood:sfha": lambda p: p["SFHA_TF"] == "T", "flood:all": wide}
+        inside = {}
+        for area, test in tests.items():
+            shapes = [g for p, g in zones if test(p)]
+            tree = STRtree(shapes)
+            inside[area] = [len(tree.query(Point(s["geometry"]["coordinates"]), predicate="within")) > 0 for s in schools]
+        self.assertEqual(sorted(t["areas"]), sorted(tests))
+        self.assertEqual(len(t["states"]), len(t["sizes"]) * len(t["areas"]))
+        def table(keep, area):
+            by = {}
+            for s, i in zip(schools, inside[area]):
+                if keep(s["properties"]):
+                    o = by.setdefault(name[s["properties"]["geoid"]], [0, 0])
+                    o[0] += 1
+                    o[1] += i
+            return by
+        for size in t["sizes"]:
+            for area in t["areas"]:
+                x, by = t["states"][f"{size} {area}"], table(lambda p: (p["students"] or 0) > size, area)
+                self.assertEqual((x["all"], x["kept"], x["inside"], x["municipios"]), (len(schools), sum(o[0] for o in by.values()), sum(o[1] for o in by.values()), len(by)), f"{size} {area}")
+                for n, all_, in_ in x["top"]:
+                    self.assertEqual([all_, in_], by[n])
+                self.assertGreaterEqual(min(r[2] for r in x["top"]), sorted((o[1] for o in by.values()), reverse=True)[len(x["top"]) - 1], "the municipios with the most inside")
+        by = table(lambda p: True, "flood:sfha")
+        rank = sorted(by, key=lambda n: -by[n][1])
+        self.assertEqual((t["back"]["first"], t["back"]["municipality"], t["back"]["all"], t["back"]["answer"]), (rank[0], rank[1], *by[rank[1]]))
+        self.assertEqual(t["practice"]["order"]["answer"], ["source", "within", "group", "output"])
+
+
 class StepFourFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -1044,7 +1090,7 @@ class Page(unittest.TestCase):
             m = re.search(rf'<section class="block lesson" id="lesson-{l["id"]}".*?</section>', PAGE, re.S)
             self.assertTrue(m, l["id"])
             sec = m.group(0)
-            self.assertIn("<h3>Try it on the map</h3>", sec)
+            self.assertIn("<h3>Try it on the Workflows page</h3>" if l["id"] == "workflow" else "<h3>Try it on the map</h3>", sec)
             self.assertTrue(l.get("do"), l["id"])
             if l.get("do"):   # a lesson the visitor does (decision 137): guess, change the figure, the idea, a challenge, the map, practice
                 cap = l["id"].capitalize()

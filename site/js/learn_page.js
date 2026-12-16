@@ -153,6 +153,7 @@
     source: ['js/learn_do_source_data.js?v=1', 'js/learn_do_source.js?v=1'],
     owndata: ['js/learn_do_owndata_data.js?v=1', 'js/learn_do_owndata.js?v=1'],
     qgis: ['js/learn_do_qgis_data.js?v=1', 'js/learn_do_qgis.js?v=1'],
+    workflow: ['js/learn_do_workflow_data.js?v=1', 'js/learn_do_workflow.js?v=1'],
   };
   const open = (id) => Promise.all(KIT.concat(DO[id]).map(addJs)).catch((e) => console.error(e));   // a lesson that cannot load keeps its text, its map links and its questions
   for (const l of L.lessons) {
