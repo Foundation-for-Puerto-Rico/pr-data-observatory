@@ -443,6 +443,8 @@ def validate_datasets(ds, reg, sources, aliases, data_dir=DATA, scan=True):
         except ValueError as e:
             err(f"not valid JSON: {e}")
             continue
+        if any("HANDOFF" in s for s in walk_strings(data)):
+            err(f"{f} names HANDOFF, an internal log: state the rule itself")
         if r.get("generated"):
             continue
         # join keys
