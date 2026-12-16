@@ -3,10 +3,10 @@
 
    Four things make a value less reliable than it looks:
      margin of error   a survey estimate (ACS) whose published margin (90% confidence) is above 30% of the estimate; an estimate of zero with any margin counts
-     share of 100%     a survey share of exactly 100%: every home that answered said the same. The formula for the margin of a share gives zero there, which would read as exact, so it has no margin (small_area.clean)
+     share of 100%     a survey share of exactly 100%, which has no margin (small_area.clean)
      small number      a rate or a share built on fewer than 10 counted: one more or one less moves it a lot (a dataset of administrative counts, such as the health center sites HRSA lists, says `counted: false`: a site is a site, the count is not an estimate from a few cases)
      withheld          the source hides a figure that could identify one employer (QCEW), so the place has no value
-   An estimate with no margin for any other reason (a total the Census Bureau fixes to its own estimate, a share of such a total) is not flagged: the legend counts it, so a blank does not look like certainty.
+   Any other estimate with no margin is counted in the legend, not flagged.
    The flags describe the published estimates. Margins of error are not carried through a normalization (per 1,000 residents, index, change ...); the layer says so.
 
      Reliability.isUnreliable(value, moe)    true when a margin of error is above 30% of the estimate
@@ -29,7 +29,7 @@
   /** A margin of error above 30% of the estimate. An estimate of zero has no share to compute, and any margin on it is too wide to read. */
   const isUnreliable = (value, moe) => value != null && moe != null && moe > 0 && (value === 0 || moe / Math.abs(value) > MOE_SHARE);
 
-  /** A survey share of exactly 100% with no margin of error (or one of zero): a small sample that agreed, not a sure value. Asked only of a series that has margins. */
+  /** A share of exactly 100% with no margin of error. Asked only of a series that has margins. */
   const isWhole = (value, moe, unit) => unit === '%' && value === 100 && !(moe > 0);
 
   const baseYear = (v, base) => { const ys = v.ys.filter(k => k <= base); return ys.length ? ys[ys.length - 1] : null; };
@@ -42,10 +42,10 @@
     if (E.units) { if (v.withheld) out.withheld = a.slice(0, pr).filter(x => x == null).length; return out; }   // the areas of the map by region or district (mapby.js): a municipio's margin or count says nothing of an area, so none is flagged
     if (v.moe && v.moe[y] && v.years[y]) {
       const val = v.years[y], m = v.moe[y], yb = L.norm === 'change' ? baseYear(v, E.base) : null, vb = yb != null ? v.years[yb] : null, mb = yb != null ? v.moe[yb] : null;   // a change is as uncertain as the less certain of its two years
-      out.moe = Array.from({ length: pr }, (_, i) => a[i] != null && (isUnreliable(val[i], m[i]) || !!(mb && vb && isUnreliable(vb[i], mb[i]))));
       const either = (f) => Array.from({ length: pr }, (_, i) => a[i] != null && (f(val[i], m[i]) || !!(mb && vb && f(vb[i], mb[i]))));
+      out.moe = either(isUnreliable);
       out.whole = either((x, e) => isWhole(x, e, v.unit));
-      out.bare = either((x, e) => x != null && !(e > 0));   // no margin: kept below only where nothing is flagged
+      out.bare = either((x, e) => x != null && !(e > 0));
       out.notCarried = L.norm !== 'value';
     }
     let counted = null;   // the count each value rests on
@@ -60,10 +60,8 @@
     return out;
   }
 
-  /** How many values have no margin of error and no mark: the line of a legend (the municipios' and the barrios'). */
   const bareNote = (n) => Tn(n, '{n} value has no margin of error, so it is not marked', '{n} values have no margin of error, so they are not marked');
 
-  /** Does a survey dataset have a value with no margin, by municipio or at a level it has loaded? */
   const blankMargins = (v) => [v, ...Object.values(v.levels || {})].some(x => x.moe && Object.keys(x.moe).some(y => (x.years[y] || []).some((e, i) => e != null && !(x.moe[y][i] > 0))));
 
   /** The lines under a layer in a legend. A shaded layer is hatched where it is flagged, a layer of symbols has a dashed outline; both are also written, so color is never the only cue. */
@@ -71,7 +69,7 @@
   function notes(E, L, ev, keep) {
     const r0 = assess(E, L, ev), fill = L.mode !== 'symbol', swatch = fill ? 'hatch' : 'dash', out = [];
     const cnt = (f) => (f ? f.filter((x, i) => x && keep(i)).length : 0);
-    const r = !keep ? r0 : { ...r0, n: { moe: cnt(r0.moe), whole: cnt(r0.whole), bare: cnt(r0.bare), small: cnt(r0.small), flagged: cnt(r0.flagged) }, withheld: r0.withheld ? ev.a.slice(0, E.geo.pr).filter((x, i) => x == null && keep(i)).length : 0 };
+    const r = !keep ? r0 : { ...r0, n: Object.fromEntries(Object.keys(r0.n).map(k => [k, cnt(r0[k])])), withheld: r0.withheld ? ev.a.slice(0, E.geo.pr).filter((x, i) => x == null && keep(i)).length : 0 };
     if (r.n.moe) out.push({ kind: 'moe', n: r.n.moe, swatch, label: fill ? T('Hatched: margin of error above 30% of the estimate') : T('Dashed outline: margin of error above 30% of the estimate') });
     if (r.n.whole) out.push({ kind: 'whole', n: r.n.whole, swatch, label: fill ? T('Hatched: a share of exactly 100%, with no margin of error') : T('Dashed outline: a share of exactly 100%, with no margin of error') });
     if (r.n.small) out.push({ kind: 'small', n: r.n.small, swatch, label: fill ? T('Hatched: fewer than 10 counted') : T('Dashed outline: fewer than 10 counted') });
