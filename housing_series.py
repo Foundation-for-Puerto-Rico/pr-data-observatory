@@ -30,6 +30,8 @@ from pathlib import Path
 
 import requests
 
+import acs_small
+
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "housing"
 OUT = ROOT / "site" / "data"
@@ -218,6 +220,7 @@ def acs_table_based(year, refresh=False, tables=None):
                 if "_m" in k:
                     continue
                 m = rec.get(k.replace("_", "_m", 1))
+                acs_small.check_fixed_total(k, v, m, f"ACS {year} {gid}")
                 tgt[k] = [_est(v), _moe(m)]
         log(f"    ACS {year} {t}: {len(rows)} geographies")
     for t, n in tables.items():
@@ -264,6 +267,14 @@ class Cells:
             e += v
             m += (mm or 0) ** 2
         return e, sqrt(m)
+
+
+def fixed_total(cell):
+    """A total the Census Bureau fixes to its own estimate, with a margin of zero: the Bureau prints none and says it may be treated as zero, so a share of it
+    keeps the margin of the part that was surveyed. The files of 2010 to 2020 print that zero themselves; those of 2021 on print a code that the readers turn
+    into None. Only for the cells of acs_small.FIXED_TOTALS, whose code the readers check: any other missing margin stays missing (pct)."""
+    e, m = cell
+    return (e, 0.0) if e is not None and m is None else cell
 
 
 def pct(num, den, subset=True):
@@ -343,7 +354,7 @@ def derive(rec, year):
     emp_pop = one("B23025", 1)
     put("employment_rate_pct", *pct(one("B23025", 4), emp_pop))
     put("unemployment_rate_pct", *pct(one("B23025", 5), one("B23025", 3)))
-    adults = one("B15002", 1)
+    adults = fixed_total(one("B15002", 1))
     put("bachelors_pct", *pct(c.sum("B15002", [15, 16, 17, 18, 32, 33, 34, 35]), adults))
     put("overcrowded_pct", *pct(c.sum("B25014", [5, 6, 7, 11, 12, 13]), one("B25014", 1)))
     units = one("B25024", 1)
