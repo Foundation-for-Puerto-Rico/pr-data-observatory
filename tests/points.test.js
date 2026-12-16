@@ -53,6 +53,13 @@ test('a municipio with no places is in "the fewest", with a zero', () => {
   assert.deepStrictEqual(r, { top: [['Ponce', 2], ['Añasco', 1]], min: 0, fewest: ['Lares'], withAny: 2, n: 3 });
 });
 
+test('the total of an area: only a column that adds up, and the places with no figure are told', () => {
+  const s = [pt('a', 'Ponce', { students: 5 }), pt('b', 'Ponce', { students: 1 }), pt('c', 'Ponce')];
+  assert.strictEqual(P.added('schools', s), 'Students: 6 (1 place has no figure)');
+  assert.strictEqual(P.added('closedschools', s), '', 'each closed school has the count of another year');
+  assert.strictEqual(P.added('schools', [pt('c', 'Ponce')]), '');
+});
+
 test('the table searches without accents and keeps the places with no value last, both ways', () => {
   const d = { features: [pt('Uno', 'Añasco', { students: 5 }), pt('Dos', 'Ponce'), pt('Tres', 'Lares', { students: 90 })] }, t = P.table('schools', F.LAYERS.schools, d);
   const names = (st) => plain(P.pick(t.rows, { col: 0, dir: 1, find: '', ...st })).map(r => r.v[0]);

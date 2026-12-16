@@ -601,6 +601,7 @@ function writeHash() {
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)
+      ra: MapArea.on() ? '1' : null,   // count only the places inside it (docs/regions.md, "Count only this area")
       mf: S.focus === 'hide' ? '1' : S.focus === 'show' ? 's' : null,   // the municipality in focus: alone, or with its surroundings (docs/municipality-focus.md)
       qm: !$('#lyQuakes').checked ? null : typeof Facilities === 'undefined' ? undefined : Core.facilities.quakeMin() > 2.5 ? String(Core.facilities.quakeMin()) : null,   // the earthquakes' minimum magnitude, while the layer is on; as it came until the layer's script has read it
     });
@@ -631,7 +632,8 @@ function applyHash() {
   }
   if (!h.muni && S.focus) setFocus(null);   // a pasted address with no municipality
   if (S.focus) h.rg = null;   // one scope at a time: the municipality in focus wins over a region in the same address
-  if (rfCtl && (h.rg || null) !== rfCtl.value()) { rgLink = rfCtl.set(h.rg || null); regionChanged(); }   // a pasted address with another region, or none
+  if (rfCtl && (h.ra === '1') !== areaOn) areaOn = h.ra === '1';
+  if (rfCtl && (h.rg || null) !== rfCtl.value()) { rgLink = rfCtl.set(h.rg || null); regionChanged(); } else if (rfCtl) areaSync();   // a pasted address with another region, or none
   if (BM_NAMES.test(h.bm || '') && h.bm !== bmLink) { bmLink = h.bm; if (bmH) { bmH.set(bmLink); bmCtl.set(bmLink); } }   // a pasted address with another base map
   const c = h.c && h.c.split(',').map(Number);
   if (c && c.length === 3 && c.every(Number.isFinite)) { const h = mapHome.split(',').map(Number); map.setView([c[0], c[1]], c[2], { animate: false }); if (c[2] === h[2] && Math.abs(c[0] - h[0]) < 1e-3) mapHome = viewKey(); }   // a link at the whole-island view (perhaps shifted beside the panel) is still home
@@ -703,7 +705,7 @@ $('#rankBy').onchange = () => { rankDesc = true; renderRank(); }; $('#rankNorm')
 $('#dlCsv').onclick = () => { const t = csvTable(Object.values(S.muni)); if (t) saveFile({ name: `pr_observatory_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`, rows: t, from: ['municipalities.json'] }); };
 initPanel(); initTabs(); initFolds($('#tab-layers'));
 const regionWanted = (/[#&]rg=([\w-]+)/.exec(location.hash) || [])[1];   // a regional profile's "Open on the map" sends #rg=<id> (docs/regions.md); read now, before the map rewrites the address
-const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
+const regionTab = !!regionWanted && !/^([sr]d|m)-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) or one municipio (m-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
 // The "layers on" chip at the top of the map (core/activelayers.js). Límites, the municipality boundaries, is the reference layer: it stays on and is never counted.
 Core.activelayers.mount(Core.activelayers.combine(
   Core.activelayers.switches(Object.entries(LAYER_KEYS).filter(([k]) => k !== 'muni').map(([, id]) => $('#' + id)), { walkRings: () => T('Walk rings') }, { walkRings: () => map.hasLayer(ringLayer) }),   // the rings count while they are drawn (zoom 14 and stops or stations on)
@@ -925,8 +927,8 @@ let rfP = null;
 /** The region filter's menu and outlines, made once: when the Reference group is first opened, at once for an address with a region, or when the two-dataset
     legend's "Groups within" picks a region (setRegionFilter). Resolves when the control is ready. */
 function regionLoad(fit) {
-  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
+  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=6')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, scope: () => (MapArea.on() ? T('The Insights, the list of places and its download count only the places inside it. The legends and the datasets by municipio still cover all of Puerto Rico.') : null), more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
     rgLink = rfCtl.value(); writeHash(); regionChanged();   // an unknown region in the address is dropped
   }, () => { rfP = null; $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }
@@ -944,7 +946,21 @@ function setRegionFilter(id) {
   if (!rfCtl) rgLink = id;   // the menu is made with it, so its first report is this region, not none
   return regionLoad(false).then(() => { if (rfCtl) regionPicked(rfCtl.set(id)); });
 }
-function regionChanged() { if (window.ECON && typeof ECON.region === 'function') ECON.region(); }   // the shaded layers' groups follow the region (economy.js ecRegionChanged)
+// "Count only this area" (off until a person turns it on; ra=1 in the address): the layers of places are counted inside the region picked above, in the Insights
+// and in the workbench's Places tab (js/points.js, core/area.js). The same switch is under the Region menu, in the Insights and in the Places tab.
+let areaOn = /[#&]ra=1(&|$)/.test(location.hash);
+const MapArea = {
+  region: () => (rfCtl ? rfCtl.region() : null), on: () => areaOn && !!rgLink,
+  set(on) { areaOn = !!on; writeHash(); areaSync(); },
+};
+function areaSync() {
+  if (!rgLink) areaOn = false;
+  $('#regionCountRow').hidden = !rgLink; $('#regionCount').checked = areaOn;
+  if (rfCtl) rfCtl.note();
+  if (window.Workspace) Workspace.area();
+}
+$('#regionCount').onchange = (e) => MapArea.set(e.target.checked);
+function regionChanged() { areaSync(); if (window.ECON && typeof ECON.region === 'function') ECON.region(); }   // the shaded layers' groups follow the region (economy.js ecRegionChanged)
 // The OSM inspector: the "Inspect map" toggle under the base map; core/osminspect.js and its Spanish load the first time it is used (docs/basemap.md, section 8).
 // It works only while an OpenStreetMap base map is drawn (not the USGS pictures); while it is on it takes the map's clicks before the observatory's layers.
 let osmiP = null, osmiM = null;
