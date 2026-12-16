@@ -42,7 +42,7 @@ Built 2026-10-06. The observatory now publishes American Community Survey (ACS) 
 
 - **The cell numbers are checked against the Census Bureau's own labels** (its keyless variable definitions, `api.census.gov/data/<year>/acs/acs5/groups/<table>.json`) **in every vintage** at every build, and the build stops if one differs. The labels of the five tables are committed (`tests/fixtures/acs_labels`), so the same check runs in the tests without the cache or the network.
 - **Margins** follow the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squared margins; a share uses the proportion formula (`housing_series.pct`). A margin is at the 90% confidence level and is never added or averaged across areas.
-- **A controlled total has no margin.** The Census Bureau forces some totals to its own population or housing estimates and prints no margin for them (marked *****: the estimate has no sampling error and its margin may be treated as zero). The total population of the island and of 76 of the 78 municipalities is one (only Culebra and Maricao have a margin), and so is the number of women in 52 municipalities in 2020-2024. `derive_pop` treats a total without a margin as having none, so a share of it keeps the margin of its numerator; the population count itself has no margin there and the Economy tab shows none. It is still the Census Bureau's estimate, not a count of everyone. (`housing_series.pct` would drop the margin of the share, which is why the controlled total is handled first.) The municipal series made before item 7 still follow the older rule (`housing_series.pct` leaves a share's margin blank when its denominator has none): the bachelor's share has a margin for only 5 of the 78 municipalities in 2020-2024, because the Census Bureau controls the adult total of the other 73 (documented in `housing.bachelors_pct`; HANDOFF decision 30). Its barrio and tract values have a margin.
+- **A controlled total has no margin.** The Census Bureau forces some totals to its own population or housing estimates and prints no margin for them (marked *****: the estimate has no sampling error and its margin may be treated as zero). The total population of the island and of 76 of the 78 municipalities is one (only Culebra and Maricao have a margin), and so is the number of women in 52 municipalities in 2020-2024. `derive_pop` treats a total without a margin as having none, so a share of it keeps the margin of its numerator; the population count itself has no margin there and the Economy tab shows none. It is still the Census Bureau's estimate, not a count of everyone. (`housing_series.pct` would drop the margin of the share, which is why the controlled total is handled first.) **Adults 25 and over** (B15002, cell 1) follow the same rule since 2026-12-15 (HANDOFF decision 30), through `housing_series.fixed_total`: the bachelor's share and the share without a diploma. See "The two education shares" below.
 - **Two things the Census Bureau prints are not estimates, and `small_area.clean` leaves them empty.** A **median at the edge of an open-ended interval** arrives as its boundary with no margin (code -333333333, marked ***): 51 for "rent is 50% or more of income", 2,499 for "under $2,500", 1938 for "built before 1939"; and a **median of 0** is the same edge in the oldest window (2017-2021 prints a median year built of 0 for two tracts and two barrios; the raw code is the same -333333333, and later windows print the boundary 1938 or a real median, 1946 to 1965). In 2020-2024 that is rent as a share of income in 74 census tracts, rent as a share of income in 47 barrios, median household income in 4 census tracts, median household income in 1 barrio, median year built in 2 census tracts, median home value in 1 barrio. A **share of exactly 100%** gets a margin of zero from the proportion formula (the numerator is the whole), which would read as exact: it is published without a margin. In 2020-2024 that is the owner-occupied share in 45 barrios, 1 census tract and 50 block groups, the share of detached homes in 59 barrios and 3 tracts, the share with an internet subscription in 39 barrios and 4 tracts, and the share of family households in 22 barrios. The formula also gives zero when the numerator's margin is exactly the share times the denominator's margin (43.64% of 440, 50% of 8 and 88.46% of 1,664 in three published values), and that margin is dropped too. A share of 0% keeps the margin the formula gives. A share of 100% from 141 households with a margin of 58 is not exact.
 - **Nulls are not zeros.** The reader turns the Census Bureau's negative codes into `null`; a missing cell in a sum gives no value, not a share of what is left.
 - **Windows and geography.** Windows 2017-2021 to 2020-2024 (table-based vintages 2021 to 2024) all use the 2020 geography, so no crosswalk is needed between them. Barrios are the Census Bureau's own county-subdivision rows: they do not nest in tracts and are never made from tracts. Adjacent windows share four of their five years, so the change from one window to the next is not a trend.
@@ -51,12 +51,29 @@ Built 2026-10-06. The observatory now publishes American Community Survey (ACS) 
 
 | Level | Values with no margin | Why |
 |---|---|---|
-| Municipio | 76 of 78 for the population; 73 for adults with a bachelor's degree; 73 for adults without a diploma; 52 for the share of women; and, in the age table, 47 to 74 for six of the five-year bands | the Census Bureau fixes the total, or the cells, to its own estimates and prints no margin. For the two education shares only the total is fixed: the number of adults with the degree is a survey figure with a margin, and `housing_series.pct` leaves the share's margin blank |
+| Municipio | 76 of 78 for the population; 52 for the share of women; and, in the age table, 47 to 74 for six of the five-year bands | the Census Bureau fixes the total, or the cells, to its own estimates and prints no margin |
 | Barrio (14 of 40 variables) | 230: 228 shares of exactly 100%, 1 population count, 1 share of women of 50% | the proportion formula gives zero at 100%, and `clean` drops it; a fixed total; the formula also gave zero |
 | Census tract (7 of 40 variables) | 13, all shares of exactly 100% | as above |
 | Block group (3 of 13 variables) | 58, all shares of exactly 100% | as above |
 
 The map, the pop-up, the tables and the CSV by area mark a share of exactly 100% with no margin as less reliable (`reliability.isWhole`). The other values with no margin are not marked; the legend counts them. The barrio share of homes that pay $250 or more for electricity (`energy_barrio.json`) has one value of 100% with a margin of 0, which is marked too.
+
+### The two education shares (2026-12-15)
+
+`bachelors_pct` (`housing_series.py`) and `acs_no_hs_pct` (`small_area.py`) are shares of adults 25 and over. The Census Bureau fixes that total in most municipalities, and the share had no margin there in the windows labeled 2021 to 2024.
+
+- **The cells are fixed totals, not missing values.** In the Bureau's files of 2021 to 2024 every blank margin of the total has the code -555555555: 71, 68, 72 and 73 municipalities. The files of 2010 to 2020 print 0 for the same totals (70 to 77 of the 79 rows), so those windows already had the margin this rule gives. The cells of the numerators all have a margin of their own. In 2021 to 2024 the island, the barrios and the census tracts have no fixed adult total.
+- **The rule covers that total only.** `acs_small.FIXED_TOTALS` names the cell, and both readers stop if its margin is blank with any other code (`check_fixed_total`). `housing_series.pct` still gives no margin when one is missing for another reason.
+- **What changed.** Margins only; every estimate is the same.
+
+| Window | Margins added, each share | Less reliable, bachelor's (before, after) | Less reliable, no diploma (before, after) |
+|---|---|---|---|
+| 2017-2021 | 71 | 3, 3 | 2, 2 |
+| 2018-2022 | 68 | 3, 3 | 2, 2 |
+| 2019-2023 | 72 | 3, 3 | 1, 1 |
+| 2020-2024 | 73 | 2, 2 | 1, 1 |
+
+None of the 568 new margins is above 30% of its estimate: the values already marked belong to the small municipalities whose total is not fixed.
 
 ## 4. How rough are they (2020-2024, measured on the published files)
 
@@ -88,7 +105,7 @@ Each cell is the **typical margin of error as a share of the estimate** (the med
 | Population below the poverty level (`poverty_pct`) | 9% / 1% | 31% / 53% (margin for 872 of 885) | 27% / 35% (margin for 919 of 920) | not published |
 | Unemployment rate (ACS survey) (`unemployment_rate_pct`) | 28% / 45% | 82% / 96% (margin for 875 of 876) | 72% / >99% | not published |
 | Employment rate, residents 16+ (ACS) (`employment_rate_pct`) | 6% / 0% | 30% / 50% (margin for 881 of 885) | 21% / 13% | not published |
-| Adults 25+ with a bachelor's degree or higher (`bachelors_pct`) | no margin for 73 of 78 | 38% / 66% | 26% / 38% | not published |
+| Adults 25+ with a bachelor's degree or higher (`bachelors_pct`) | 11% / 3% | 38% / 66% | 26% / 38% | not published |
 | Households with no vehicle (`no_vehicle_hh_pct`) | 20% / 10% | 71% / 93% | 54% / 96% | not published |
 | Households with an internet subscription (`internet_subscription_pct`) | 3% / 0% | 14% / 16% (margin for 844 of 883) | 10% / <1% (margin for 916 of 920) | not published |
 | Households with no internet access (`no_internet_pct`) | 14% / 4% | 53% / 85% (margin for 879 of 883) | 45% / 89% (margin for 919 of 920) | not published |
@@ -99,7 +116,7 @@ Each cell is the **typical margin of error as a share of the estimate** (the med
 | Veterans, % of civilians 18 and older (`acs_veteran_pct`) | 35% / 62% | 96% / 98% | 88% / 100% | not published |
 | People with a disability, % of people outside institutions (`acs_disability_pct`) | 8% / 4% | 27% / 45% | 21% / 17% | not published |
 | People without health insurance, % of people outside institutions (`acs_uninsured_pct`) | 24% / 33% | 81% / 96% | 65% / >99% | not published |
-| Adults 25+ without a high school diploma, % of adults 25+ (`acs_no_hs_pct`) | no margin for 73 of 78 | 36% / 62% | 32% / 57% | not published |
+| Adults 25+ without a high school diploma, % of adults 25+ (`acs_no_hs_pct`) | 12% / 1% | 36% / 62% | 32% / 57% | not published |
 | People aged 18 to 44, % of all people (`acs_age18to44_pct`) | 5% / 0% | 24% / 39% | 18% / 7% | not published |
 | People aged 45 to 64, % of all people (`acs_age45to64_pct`) | 5% / 0% | 20% / 31% | 16% / 4% | not published |
 | People who speak English less than "very well", % of people 5 and older (`acs_english_lt_very_well_pct`) | 3% / 0% | 10% / 10% | 9% / <1% | not published |
