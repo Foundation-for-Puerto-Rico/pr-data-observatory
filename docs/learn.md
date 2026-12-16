@@ -1,6 +1,6 @@
 # Learn: lessons on maps and spatial analysis
 
-The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a question, with the observatory's own data and tools as the examples. HANDOFF decision 106; the plan, the 17 lessons and the five steps are in `docs/learn-proposal-2026-11.md`. **All five steps are built: the page, all seventeen lessons, the printable workshop guide, the link that opens a map tool, and the links from the map's tools, layers and glossary pop-ups to their lesson.**
+The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a question, with the observatory's own data and tools as the examples. HANDOFF decision 106; the plan, the 17 lessons and the five steps are in `docs/learn-proposal-2026-11.md`. **All five steps are built: the page, all seventeen lessons, the printable workshop guide, the link that opens a map tool, and the links from the map's tools, layers and glossary pop-ups to their lesson.** Decision 137 made every lesson one the visitor does, and its step 6 added six more: **24 lessons** in all ("The six lessons of step 6").
 
 | Lesson | Part | What it teaches | Real example |
 |---|---|---|---|
@@ -25,6 +25,9 @@ The Learn page (`learn.html`, "Aprende" in Spanish) teaches how a map answers a 
 | `learn_src/do_read.js` | Called by `figures.js`: the values and the right answers of the six lessons of "Read a map" that step 3 of decision 137 rebuilt (A1, A2, A3, A5, A6, A7). |
 | `learn_src/do_ask.js` | Called by `figures.js`: the values and the right answers of the six lessons of "Ask a question" that step 4 of decision 137 rebuilt (B1 to B6). |
 | `learn_src/do_judge.js` | Called by `figures.js`: the values and the right answers of the five lessons of "Judge a map" and "Take it further" that step 5 of decision 137 rebuilt (C1, C2, C3, D1, D2). |
+| `learn_src/do_more.js` | Called by `figures.js`: the values and the right answers of the six lessons that step 6 of decision 137 added (A8, A9, B7, B8, B9, C4). |
+| `learn_src/png8.js` | Reads the pixels of the Surface heat image, for `do_read.js` (A2) and `do_more.js` (A9). |
+| `learn_profile.py`, `learn_src/profile.json` | The heights of the ground along one line from coast to coast, for lesson A9, read once from the USGS 3D Elevation Program and kept in the repository. `python learn_profile.py --check` checks the file without the network. The build does not run the script. |
 | `learn_src/draw.js` | What `do_read.js` and `do_ask.js` share to make a drawing: meters to a degree, the rings of a shape, clipping to a box, and an SVG path. |
 | `site/learn.html` | The page: the lessons' own text, in English, and one card drawing for each built lesson (`<symbol id="lg-<id>">`). |
 | `site/js/learn_page.js` | Draws the lesson list (the path through the four parts), opens one lesson at a time and keeps the visitor's marks. It adds the kit and the lesson's own files when a lesson is opened. |
@@ -59,7 +62,7 @@ Each lesson has:
 
 **No lesson types a figure.** `learn.py` computes every value from the published data files and writes it to the lesson's own file, loaded when the lesson is opened. `learn_items.js` holds the list of the lessons and no figure.
 
-All 18 lessons are lessons the visitor does ("Lessons you do"). `learn.py` still computes the rows of the tables below by itself, for three uses: `figures()` checks with them that the lessons count the same places, `tests/test_learn.py` works each lesson's answers out a second time against them, and `learn.agree()` stops the build when a lesson and `learn.py` count differently ("The six lessons of Ask a question", "The five lessons of Judge a map and Take it further").
+All 24 lessons are lessons the visitor does ("Lessons you do"). `learn.py` still computes the rows of the tables below by itself, for three uses: `figures()` checks with them that the lessons count the same places, `tests/test_learn.py` works each lesson's answers out a second time against them, and `learn.agree()` stops the build when a lesson and `learn.py` count differently ("The six lessons of Ask a question", "The five lessons of Judge a map and Take it further").
 
 | Lesson | Figure | Read from |
 |---|---|---|
@@ -153,7 +156,7 @@ Rules (decision 106 (e) and (g)): a lesson states methods and facts, recommends 
 
 ## Lessons you do (decision 137)
 
-A lesson can ask the visitor to act, not only to read. The plan is HANDOFF decision 137. Its step 1 built the kit and rebuilt **A4, Colors and classes**, as the model. Its step 3 rebuilt the six other lessons of "Read a map" on that model: **A1, A2, A3, A5, A6 and A7**. Its step 4 rebuilt the six lessons of "Ask a question": **B1 to B6**. Its step 5 rebuilt the last five, of "Judge a map" and "Take it further": **C1, C2, C3, D1 and D2**. Every lesson now has this form.
+A lesson can ask the visitor to act, not only to read. The plan is HANDOFF decision 137. Its step 1 built the kit and rebuilt **A4, Colors and classes**, as the model. Its step 3 rebuilt the six other lessons of "Read a map" on that model: **A1, A2, A3, A5, A6 and A7**. Its step 4 rebuilt the six lessons of "Ask a question": **B1 to B6**. Its step 5 rebuilt the last five, of "Judge a map" and "Take it further": **C1, C2, C3, D1 and D2**. Its step 6 added six new ones: **A8, A9, B7, B8, B9 and C4**. Every lesson has this form.
 
 ### The parts of such a lesson
 
@@ -199,7 +202,7 @@ Step 3 added four helpers and widened two kinds. A lesson uses them in place of 
 - **It loads when the lesson is opened.** `learn_page.js` adds the kit and the lesson's files when the lesson comes within 600 px of the screen, or when a link opens it. Until then, and if a file does not load, the lesson shows its text, its map links and its two questions as `<details>`; the parts the script draws are `hidden`.
 - **It prints.** A question prints with its answer and the reason. The figure prints as it stands.
 - **Both languages.** The kit and each lesson have their own Spanish module (`es.learn.kit.js`, `es.learn.<id>.js`), loaded before the lesson draws. Spanish uses "usted".
-- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 8 KB, the small map of the municipios 17 KB, and each lesson its own part: A1 9 KB, A2 11 KB, A3 8 KB, A4 13 KB, A5 9 KB, A6 10 KB, A7 11 KB, B1 8 KB, B2 14 KB, B3 9 KB, B4 9 KB, B5 9 KB, B6 10 KB, C1 11 KB, C2 11 KB, C3 9 KB, D1 7 KB, D2 8 KB. A lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
+- **Each part has its own weight limit** (`dictionary_src/routes.json`, `"parts"`; `python budget.py`): the kit 8 KB, the small map of the municipios 17 KB, and each lesson its own part: A1 9 KB, A2 11 KB, A3 8 KB, A4 13 KB, A5 9 KB, A6 10 KB, A7 11 KB, B1 8 KB, B2 14 KB, B3 9 KB, B4 9 KB, B5 9 KB, B6 10 KB, C1 11 KB, C2 11 KB, C3 9 KB, D1 7 KB, D2 8 KB, A8 10 KB, A9 9 KB, B7 9 KB, B8 8 KB, B9 11 KB, C4 8 KB. A lesson reuses the kit and the small map, and adds only its own part. What the page loads first stays within its 66 KB. See `docs/performance.md`.
 
 ### The seven lessons of Read a map
 
@@ -290,10 +293,48 @@ What holds for them:
 - **The five links of "On the real map" were answered on the local preview on 2026-12-15** and gave the lesson's answer: C1's municipio in the lightest class, C2's box with 1, C3's 141 counted and 116 drawn, D1's note with the same limits, and D2's barrio with 383.
 - **No new glossary term.**
 
+### The six lessons of step 6
+
+Step 6 of decision 137. Six new lessons about parts of the map that had none. Each has the six parts above. Every value and every right answer is computed by `learn_src/do_more.js` with the map's own code where the map has code for it (`Core.classify`, `Core.palettes`, `Core.stats.correlation`).
+
+| Lesson | Guess first | The figure, and what changes it | Challenge | On the real map | Read from |
+|---|---|---|---|---|---|
+| A8 Two datasets on one map | How many municipios each of the nine boxes would hold if the two had nothing to do with each other | Median rent and the share of empty homes: the nine-box legend, the small map or the same municipios as points. A box opened shows its count and its names | The fullest box; then a municipio high in both | The count of the box high in both | `housing_series.json` |
+| A9 The 3D view | The true height of the highest mountain if the line across the island is drawn 60 cm wide | A real line of ground from the south coast to the north coast, through Cerro de Punta: its exaggeration, a point to move, and the color of its surface heat | The highest ground; then ground at least 10 °C hotter than by the highest point | The exaggeration the 3D view opens with | `learn_src/profile.json`, `heat_surface.json` and its image, `3d.html` |
+| B7 Side by side, and where all conditions hold | In how many municipios poverty, empty homes and median age are all high | Three small maps with one municipio marked in all. Then a condition on each, and one map of the places that meet them all | Three conditions that one to three municipios meet; then three that none meets | How many are above Puerto Rico in all three | `housing_series.json` |
+| B8 Regions and districts | Whether a municipio above Puerto Rico is always above its region too | A region's municipios, above and below the region's own value or Puerto Rico's | A municipio below Puerto Rico and above its region; then the reverse | The tourism region with the largest share of empty homes | `housing_series.json`, `geo/regions.json`, `geo/districts.json` |
+| B9 Change over time | How much the average of five years moved when the jobs of one year fell | Jobs each year and the average of the five years that end in it. Two windows to move, with the years they share | Two windows with no year in common; then a place and a year where jobs fell by 5% or more while the average rose | The year the timeline shows for two datasets that end in different years | `economy_series.json`, `housing_series.json` |
+| C4 Where a number comes from | What to look for when two reports give two poverty rates | The caption of a map, part by part, and what a reader still cannot know | The shortest caption that lets someone find the number again; then the map whose license requires a credit, with its license | The license the data dictionary gives for the poverty rate | `dictionary_src/sources.json`, `housing_series.json`, `heat_surface.json` |
+
+What holds for them:
+
+- **A word answer has a guard too.** Where the right answer is a word and not a number, `do_more.js` holds it behind a `need()` that looks at the data or at the map's own page. The build stops when it is no longer true: for example, if a new year of data made rent and empty homes rise together, or if two regions tied.
+- **The conditions are the map's.** High, low, above and below Puerto Rico follow the rules of the map's side by side (`docs/side-by-side.md`). The build tries all 64 choices of three conditions and stops if a goal cannot be reached, or if one more condition ever let a municipio in.
+- **A region's value is exact.** B8 uses the share of empty homes because the region's value is a sum over a sum (empty homes over all homes). Nothing is estimated.
+- **The peak has no heat value.** The satellite image has none for the highest point itself. The nearest point of the line that has one, 250 or 500 m away, speaks for it, and the text says "by the highest point".
+- **The heights are between points 250 m apart,** so the highest is 1,305 m and not the 1,338 m of the summit. The text says "the highest ground on the way".
+- **The names of the sources and their licenses stay in English** on the Spanish page, as in the data dictionary, and the lesson says so.
+
+### A tool with no lesson
+
+A test of `tests/learn.test.js` lists the map tools that no lesson names. It reports and never fails, so a new tool can reach the map before its lesson. Ten tools had none before step 6, and now none is missing. Each got a sentence in the lesson that fits it: Measure distance and area (B3), What drains here (A9), Property parcels (C3), Land cover and Watersheds and streams (A1), Sea level rise (B2), Small multiples (B7), and Scenarios, Save the map as an image and Copy a link to this view (C4).
+
+### Step 6 (decision 137), decided in the work, for the project lead's OK
+
+- **The codes.** A8, A9, B7, B8, B9 and C4: each lesson is the last of its part. D3 is left free for the Workflows lesson of decision 138.
+- **Ten tools and not nine.** The plan counted nine tools without a lesson. The map has one more since then.
+- **A8 uses median rent and empty homes,** a pair that no other lesson uses. They are not opposites: every box has some municipios in it. The lesson says that the two go together loosely, and gives no cause.
+- **The nine-box legend's term moved from A7 to A8,** so the pop-up of "Bivariate map" opens the lesson about it. A7 keeps its first look at the nine colors.
+- **B9 uses the count of jobs** (QCEW), because it has a value for each year and each municipio. The survey gives no yearly value for most municipios, so its windows are shown with an average of five years of jobs.
+- **C4 takes the sources from the list in the repository** (`dictionary_src/sources.json`) and not from the published credits file, which an automated rebuild writes.
+- **Four new glossary terms,** each with a source read on 2026-12-15: vertical exaggeration, attribute query, moving average and small multiples.
+- **The workshop guide did not change.** Its plan still fits in 90 minutes with the lessons it had.
+- **The questions on the real map were answered on the local preview on 2026-12-15** and gave the lessons' answers: 5 municipios high in both (A8), 1.3 times (A9), 20 of 78 (B7), Porta del Sol Sur with 29.2% (B8), 2024 (B9) and the Census Bureau's terms (C4).
+
 ### How to turn a lesson into one the visitor does
 
 1. In `learn_src/lessons.json`, give the lesson `"do": true`, and put what its figure needs under `figures.<id>` (sizes of drawings, steps of sliders and tolerances; never an answer).
-2. Compute its values and answers in `learn.py` (or in Node, `learn_src/figures.js`, `learn_src/do_read.js`, `learn_src/do_ask.js` and `learn_src/do_judge.js`, where the map's own code must do it) and return them in `out["_do"]["<id>"]`. Use `distinct()` for the options of a question, so the build stops if two are equal.
+2. Compute its values and answers in `learn.py` (or in Node, `learn_src/figures.js`, `learn_src/do_read.js`, `learn_src/do_ask.js`, `learn_src/do_judge.js` and `learn_src/do_more.js`, where the map's own code must do it) and return them in `out["_do"]["<id>"]`. Use `distinct()` for the options of a question, so the build stops if two are equal.
 3. Write `site/js/learn_do_<id>.js` with the kit. Words are `T()` keys; numbers are placeholders.
 4. In `learn.html`, mark the section `data-do="<id>"`, and add the parts the script draws: each a `<div class="ln-part" hidden>` with its heading and an empty `<div class="ln-do" id="ln<Id>Guess" data-t="skip">` (then `Fig`, `Goal`, `Back`). Wrap the two `<details>` questions in `<div class="ln-do" id="ln<Id>Check">`.
 5. In `learn_page.js`, list the lesson's files in `DO`, its own script last.
@@ -376,6 +417,7 @@ No points, no count of days in a row, no ranks, accounts or tracking: decision 1
 - For the six lessons of step 3: `tests/test_learn.py` (`LessonsYouDo`) works each lesson's answers out again in Python from the published files (the neighbors of a municipio from the shared corners of the outlines, the region's rate weighted by residents, the counts in the nine boxes), checks that every file `do_read.js` reads is in the registry's `figures.inputs`, and that the page's file holds no figure. `tests/learn.test.js` runs each lesson as a visitor would: every option of every question (the right one is the data's, and each gives its own reason), every control of the figure, both goals of the challenge, and one pass in Spanish that fails on a sentence without Spanish, on a "tú" form, on a value left unfilled or on an English word left on the page.
 - For the six lessons of step 4 (decision 137): `tests/test_learn.py` (`AskAQuestion`) works each lesson's answers out again in Python (the mean and the median at each step, the rings, the walks beside `learn.py`'s, the middles of the municipios, the marks of the hexagons), replays six changes that `learn.agree()` must catch, and checks that `do_ask.js` reads only files in the registry's `figures.inputs` and that no gauge is in a file the build writes. `tests/learn.test.js` runs each lesson as a visitor would, counts again from the published files with the map's own modules (the places inside each ring, the cells of each walk, the hexagons of the three sizes), runs B5 on five made-up gauges and on a file that cannot be read, and checks the Spanish of every sentence.
 - For the five lessons of step 5 (decision 137): `tests/test_learn.py` (`JudgeAndFurther`) works each lesson's answers out again in Python from the published files (the barrios kept and their range, the correlation without each municipio, the boxes of the two-color legend, the counts not drawn, the parts of every code), checks that a small count, a withheld listing and a barrio's name beside a poverty rate are in no file, and that `do_judge.js` reads nothing from disk. `tests/learn.test.js` runs each lesson as a visitor would, recomputes the 78 correlations with the map's own module, reads D1's eight files with the tool's own reader, and checks the Spanish of every sentence.
+- For the six lessons of step 6 (decision 137): `tests/test_learn.py` (`SixLessons`) works the answers out again in Python from the published files (the boxes and the correlation, the conditions, each region's sum over its sum, the averages of five years, the licenses), and checks that `do_more.js` reads only the files it names. `tests/learn.test.js` runs each lesson as a visitor would: all nine boxes, every point of the line, all 125 choices of conditions, every region both ways, every pair of windows and every part of the caption; then all six in Spanish.
 - For one lesson at a time and the marks: `tests/learn.test.js` checks that the list asks for none of the figures' code and that a lesson does, once; it opens the page at each address, walks the path from the first lesson to the last, sets and takes back marks, clears them, reads back a store that holds something else, and runs the page in a browser that keeps nothing. `tests/test_learn.py` checks that the page script touches the browser's store in one place, under one name, and writes lesson ids only. `tests/i18n_core.test.js` checks the address the language switch goes to.
 - By hand on 2026-11-14 (headless and in the preview): the page in English and Spanish, the three "Try it" links on a fresh load, and the tool's summary against the lesson's figures.
 

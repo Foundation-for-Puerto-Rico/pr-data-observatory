@@ -70,6 +70,17 @@ The widgets compute no statistic of their own, with one rule that is theirs. A f
 
 A filter in the widgets changes the widgets only, and the panel says so.
 
+### Places (points) in the Insights and the workbench
+
+A layer of places (schools, colleges, bridges, libraries…) has points and no value by municipio, so the engine does not know it. `site/js/points.js` counts its points from the file the layer already loaded. It loads, with its Spanish, the first time such a layer is on.
+
+- **Which layers.** Every layer of `js/facilities.js` whose features are all points with a `municipio`. Nothing is listed by hand. Areas, lines and the earthquakes (no municipio) are not counted, nor are the transit stops, the stations, the taxi stands and the tourism places, which `app.js` draws.
+- **Insights.** With no dataset by municipio on the map, the first layer of places shows. With one, the dataset shows, and "Figures for" lists both. The figures are the number of places, the layer's own note, the kinds (the classes of its colors, or its types), the ten municipios with the most and those with the fewest, and the tourism regions. Closed schools also show the last school year open.
+- **Filters.** A region, or "Only what the map shows", which counts the points inside the map's frame. With that switch on there is no ranking of municipios: part of a municipio can be outside the frame.
+- **They are counts, not rates**, and the panel says so.
+- **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
+- **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
+
 ### What is kept in the browser
 
 | Key | What |
