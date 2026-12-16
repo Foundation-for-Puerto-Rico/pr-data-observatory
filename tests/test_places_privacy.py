@@ -428,10 +428,13 @@ class Published(unittest.TestCase):
 REGISTERS = ["site/data/" + f for f in ("gazetteer.json", "barrios.geojson", "comunidades.geojson", "public_housing.geojson", "housing.json", "municipios.geojson",
              "protected.geojson", "transport.json", "libraries.geojson", "historic_places.geojson", "town_halls.geojson", "fire_stations.geojson",
              "police_stations.geojson", "wcrp.geojson", "operators.json", "transit_routes.geojson", "geo/crosswalk.json",
-             "lihtc.geojson", "publicos.geojson", "visitor_lodging.json")] + ["wcrp_comunidades.csv"]
+             "lihtc.geojson", "publicos.geojson", "visitor_lodging.json",
+             "assisted_housing.geojson", "dams.geojson")] + ["wcrp_comunidades.csv"]
 # lihtc: HUD's register of tax credit housing; its care homes are never drawn (test_facilities). publicos: the route names of the público register name
 # the barrios and neighborhoods a route serves. visitor_lodging: the Tourism Company's inventory of endorsed lodging, which are public businesses
 # (both added 2026-12-11, with Overture release 2026-11-18.0).
+# assisted_housing: the HUD and USDA lists of assisted rental developments. dams: the National Inventory of Dams. Both added 2026-12-16: 11 withheld
+# listings have the name of one of these (10 developments and 1 dam, read one by one); none is the name of a person or of a private home.
 
 
 def ngrams(words, wanted, firsts, longest):

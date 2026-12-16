@@ -1083,7 +1083,7 @@
    "last": 2026,
    "frequency": "The regions change only when regions.py changes. The outlines are the municipal boundaries of municipios.geojson."
   },
-  "method": "core/regionfilter.js (split, leaflet, maplibre, control), loaded by app.js and twin3d.js on use (the first time the Reference group opens, or at ready when the address has rg=), with geo/regions.json. The address key rg= is read and written by core/viewstate.js. HANDOFF decision 113.",
+  "method": "core/regionfilter.js (split, leaflet, maplibre, control), loaded by app.js and twin3d.js on use (the first time the Reference group opens, or at ready when the address has rg=), with geo/regions.json. The address key rg= is read and written by core/viewstate.js.",
   "sources": [
    "census_tiger",
    "prtc_regions"
