@@ -32,6 +32,7 @@ const Facilities = (() => {
     F.noteEl(k, document).hidden = !on;
     if (k === 'commute') cmRender();
     if (k === 'districts') distShow(F.DIST.pick, false);
+    Core.activelayers.changed();   // the file is in: the Insights and the workbench can count its places (js/points.js)
     if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, st.docs[k]).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]); });   // the latest USGS readings, each time the layer is switched on (at most every 10 minutes); the legend stays
   }
   function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; if (k === 'commute') cmRender(); if (k === 'districts') distShow(F.DIST.pick, false); }
@@ -129,6 +130,9 @@ const Facilities = (() => {
   }
   document.addEventListener('change', (e) => { const t = e.target; if (!t || !t.matches || !t.matches('[data-quake-min]')) return; const el = quakeMin(+t.value), p = el && el.querySelector('[data-quake-min]'); if (p) p.focus(); });   // focus stays on the picker, drawn anew
   F.addHelp(HELP);   // the help buttons of these layers (app.js loads this script on the first click)
-  return { show, hide, quakeMin, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }),
+  // For js/points.js: a layer's file once it is loaded, the words of its note, and one of its points opened on the map
+  const doc = (k) => st.docs[k] || null, note = (k) => (st.docs[k] ? F.noteText(k, st.docs[k], T('Home tab')) : '');
+  function open(k, f) { const l = st.layers[k] && st.layers[k].getLayers().find(x => x.feature === f); if (!l) return false; map.setView(l.getLatLng(), Math.max(map.getZoom(), 14), { animate: false }); l.openPopup(); return true; }
+  return { show, hide, quakeMin, doc, note, open, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }),
     tool: () => { const ec = document.getElementById('ecCommute'); if (ec) ec.innerHTML = cmOn() ? cmTool() : ''; } } };   // the Analysis tab draws its copy of the picker when its panel is built
 })();
