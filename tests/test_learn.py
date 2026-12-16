@@ -315,7 +315,10 @@ class StepThreeFigures(unittest.TestCase):
         for l in lessons:
             js = (SITE / "js" / f"learn_do_{l}.js").read_text(encoding="utf-8")
             rights = re.findall(r"\bright: ([^,}]+)", js)
-            self.assertGreaterEqual(len(rights), 3)
+            if l == "workflow":   # two questions with options, one to put in order and one to sort
+                self.assertEqual((len(rights), len(re.findall(r"\banswer: ", js))), (2, 2))
+            else:
+                self.assertGreaterEqual(len(rights), 3)
             if l == "between":   # its first question is about the rain gauges, read when the lesson opens: the municipio farthest from one is worked out there
                 self.assertIn("ORDER = NM.map((_, i) => i).sort((p, q) => NEAR[q][0][0] - NEAR[p][0][0] || (NM[p] < NM[q] ? -1 : 1));", js)
                 self.assertIn("const far = ORDER[0],", js)

@@ -1540,14 +1540,14 @@ test('a mark on a finished lesson: set by the visitor, kept in this browser only
   const back = page('es', { kept: 'classes,nosuch,<script>,shapes' });
   assert.strictEqual(count(back.els.lnCards.innerHTML, /class="ln-done"/g), 2);
   assert.ok(back.els.lnStart.innerHTML.includes('href="#lesson-attributes">Continue with A2: '));
-  assert.ok(back.els.lnProgress.innerHTML.startsWith('<p>2 of 18 lessons marked as done.'), 'only lessons count');
+  assert.ok(back.els.lnProgress.innerHTML.startsWith(`<p>2 of ${PATH.length} lessons marked as done.`), 'only lessons count');
   assert.strictEqual(back.wrote.length, 0, 'reading the marks writes nothing');
   back.go('#lesson-attributes'); back.press({ ln: 'mark' });
   assert.strictEqual(back.held.get('twin.learn'), 'shapes,attributes,classes', 'what was not a lesson is gone at the next write');
   const every = page('en', { kept: PATH.map(l => l.id).join(',') });
   assert.strictEqual(every.els.lnStart.innerHTML, '');
   assert.strictEqual(count(every.els.lnCards.innerHTML, /class="ln-done"/g), LEARN.lessons.length);
-  assert.ok(every.els.lnProgress.innerHTML.includes('18 of 18 lessons marked as done.'));
+  assert.ok(every.els.lnProgress.innerHTML.includes(`${PATH.length} of ${PATH.length} lessons marked as done.`));
 
   // a browser that keeps nothing: the page works, and a mark lasts while the page is open
   const none = page('en', { store: false, hash: '#lesson-near' });
