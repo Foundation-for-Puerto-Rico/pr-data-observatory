@@ -81,7 +81,7 @@
     const a = per.from, b = per.to;
     return a === b ? monthName(a) : tr('{a} to {b}', { a: a.slice(0, 4) === b.slice(0, 4) ? monthOnly(a) : monthName(a), b: monthName(b) });
   };
-  const sourceCell = (per) => per.orders.map(i => D.factors.orders[i]).map(o => `<a href="${esc_(o.url)}" rel="noopener" target="_blank">${esc_(dayName(o.date))}</a>`).join(', ');
+  const sourceCell = (per) => per.orders.map(i => D.factors.orders[i]).map(o => `<a href="${esc_(o.url)}" rel="noopener" target="_blank">${esc_(dayName(o.date))}</a>`).join('; ');
   fetchJson('data/electricity_bill.json').then((d) => {
     D = d; S.p = D.factors.periods.length - 1;
     controls(); renderNow(); renderBill(); renderHistory(); renderAverage(); renderDrivers();

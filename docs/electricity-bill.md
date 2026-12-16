@@ -38,7 +38,7 @@ Every factor is read from the order that sets it. Until December 2026 the factor
 - **The guard.** Each factor must be printed at least twice in the orders (an order repeats it in its text, and the next orders quote it), so one misread digit stops the program. The reference bills (below) are a second check.
 - **When a factor applies.** From the month after its order until a later order sets it again. The order of 2020-05-30 corrected June 2020, and the one of 2025-07-31 corrected the purchased power factor of August and September 2025. `periods` in the data file are the runs of months under the same orders.
 
-**A factor that was ordered and never charged.** The order of 2019-09-27 set an energy efficiency charge (EE) of 0.1121 cents from October 2019, and later orders say that it was not implemented (2020-03-27, note 2; 2020-06-28, note 2). It is in `NOT_APPLIED`, and EE starts in July 2024.
+**A factor that was ordered and never charged.** The order of 2019-09-27 set an energy efficiency charge (EE) of 0.1121 cents from October 2019. The order of 2019-09-30 moved it to November, and the one of 2019-10-24 cancelled it and kept the rest of the September order; the order of 2020-03-27 (note 2) says it was not implemented. It is in `NOT_APPLIED`, and EE starts in July 2024.
 
 The change was checked on 2026-12-16 against the hand copy, month by month (92 months, 9 factors, 828 values): 826 are the same. The orders showed two errors in the hand copy:
 

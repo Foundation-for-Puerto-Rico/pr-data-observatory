@@ -56,7 +56,7 @@ NO_FACTORS = {
     "2026-12-14": "gives LUMA until December 15 to file its calculations for January to March 2027",
 }
 # a factor an order set and that was never charged, with the order that says so
-NOT_APPLIED = {("2019-09-27", "ee"): "order of 2020-03-27, note 2: 'The EE rider has not been implemented.'"}
+NOT_APPLIED = {("2019-09-27", "ee"): "cancelled by the order of 2019-10-24, which keeps the rest of the order"}
 PROVISIONAL = "2025-07-31"   # case NEPR-AP-2023-0003: two charges from September 2025 until the permanent rates of July 2026, stated in the text and not in a table
 log = ins.log
 
