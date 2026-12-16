@@ -246,7 +246,9 @@ def compute(offline=False):
                      "plantations.",
             "range": "Rangeland: open areas covered in grasses or shrubs with little or no taller vegetation, including pastures and scrub.",
             "crops": "Crops: cereals, grasses and other crops planted by people, not at tree height.",
-            "built": "Built area: buildings, roads, parking lots and other paved or human-made surfaces, including large homogeneous ones.",
+            "built": "Built area: buildings, roads, parking lots and other paved or human-made surfaces, including large homogeneous ones."
+                     " The class takes in the yards and trees between homes: ESA WorldCover, a second 10 m map, reads 9% of Puerto Rico's land as built in 2021 where this "
+                     "one reads 25% (landcover_check.py).",
             "bare": "Bare ground: rock or soil with very sparse or no vegetation for the whole year, such as beaches, quarries and dry riverbeds.",
             "flooded": "Flooded vegetation: vegetation in water for much of the year, such as mangroves and herbaceous wetlands.",
             "water": "Water: areas where water is present through most of the year, such as lagoons, reservoirs, rivers and the sea inside the outlines."}
@@ -288,7 +290,8 @@ def compute(offline=False):
 _P0, _P1 = (f"{p[0]}-{p[-1]}" for p in (change.FIRST, change.LAST))
 CHANGE_VARS = [("lcc_changed_pct", f"Land that changed cover class, {_P0} to {_P1} (% of the land)", "Land whose cover class changed."),
                ("lcc_to_built_pct", f"Land that became built area, {_P0} to {_P1} (% of the land)", "Land that was another class and became built area: buildings, roads and "
-                "other paved or human-made surfaces."),
+                "other paved or human-made surfaces, with the yards and trees between homes. It is not a count of new construction: of the land that went from trees to "
+                "built area, 47% of the cells hold a building today, about the same as of the land that went from built area to trees (42%)."),
                ("lcc_to_trees_pct", f"Land that became trees, {_P0} to {_P1} (% of the land)", "Land that was another class and became trees."),
                ("lcc_from_trees_pct", f"Land that stopped being trees, {_P0} to {_P1} (% of the land)", "Land that was trees and became another class.")]
 CHANGE_WHAT = (f"The share of the area's 60 m cells, cells that are water in both periods left out. A cell counts as changed when its most common class is the same in "
