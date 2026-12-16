@@ -977,7 +977,7 @@
    "name": "Census ACS 5-year",
    "probe": {
     "kind": "walk",
-    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/data/5YRData/acsdt5y{y}-b25077.dat",
+    "url": "https://api.census.gov/data/{y}/acs/acs5.json",
     "start": "2024",
     "step": "year"
    },
@@ -989,7 +989,8 @@
    ],
    "unit": "housing",
    "review": "human",
-   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page"
+   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page",
+   "note": "Checked on the Census API's list of datasets (200 once a 5-year window is out, 404 before), which the Census Bureau opens the same day as the summary files. Since 2026-12-13 the runner's HEAD on the www2.census.gov summary file answered as missing even for 2024, which a browser still opens, and an unreleased window's file there answers 401, not 404."
   },
   {
    "id": "census_pep",
@@ -1499,7 +1500,10 @@
    "name": "EIA power plants (860M): counts by municipio and the Power plants layer",
    "probe": {
     "kind": "walk",
-    "url": "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{y}.xlsx",
+    "urls": [
+     "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{y}.xlsx",
+     "https://www.eia.gov/electricity/data/eia860m/archive/xls/{month}_generator{y}.xlsx"
+    ],
     "start": "2026-08",
     "step": "month",
     "ok": "spreadsheet"
@@ -1508,7 +1512,7 @@
    "hot_months": [],
    "unit": "infrastructure",
    "review": "auto",
-   "note": "A month not yet published answers 503, not 404."
+   "note": "A month not yet published answers 503, not 404. Only the newest month stays under xls/; EIA moves the older ones to archive/xls/, so both are tried."
   },
   {
    "id": "fhwa_nbi",

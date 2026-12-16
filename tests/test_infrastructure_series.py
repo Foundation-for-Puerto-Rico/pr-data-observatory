@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +12,28 @@ import infrastructure_series as inf  # noqa: E402
 
 DATA = ROOT / "site" / "data"
 BANNED = re.compile(r"(?i)\bname\b|plant name|entity|pwsname|address|phone|email|contact")   # "Nameplate Capacity" is a capacity, not a name
+
+
+class EiaAddresses(unittest.TestCase):
+    """EIA keeps only the newest EIA-860M month under xls/ and moves the older ones to archive/xls/; a month not yet out answers 503 at both."""
+    class R:
+        def __init__(self, code, content=b""):
+            self.status_code, self.content = code, content
+
+    def answer(self, table):
+        return lambda url, **kw: table.get(url, self.R(503, b"<html>"))
+
+    def test_newest_month_then_archive_then_none(self):
+        new, old = inf.EIA.format(month="october", year=2026), inf.EIA_ARCHIVE.format(month="august", year=2026)
+        with mock.patch.object(inf.requests, "get", self.answer({new: self.R(200, b"PK..."), old: self.R(200, b"PK...")})):
+            self.assertEqual(inf.eia_860m("october", 2026).content[:2], b"PK")
+            self.assertEqual(inf.eia_860m("august", 2026).content[:2], b"PK", "an older month is read from the archive")
+            self.assertIsNone(inf.eia_860m("november", 2026), "503 is a month not yet out")
+
+    def test_another_error_stops_the_build(self):
+        with mock.patch.object(inf.requests, "get", self.answer({inf.EIA.format(month="october", year=2026): self.R(500)})):
+            with self.assertRaises(SystemExit):
+                inf.eia_860m("october", 2026)
 
 
 class Kept(unittest.TestCase):

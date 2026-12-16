@@ -173,11 +173,12 @@ def probe(src, http, today=None, last=None):
             out.append(m.group(1))
         return " | ".join(out)
     if kind == "walk":
-        # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing
+        # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing.
+        # "urls" lists more than one address for a period (EIA moves a month from xls/ to archive/xls/ when the next comes out): it exists if any answers.
         period = last if last and len(last) == len(p["start"]) and last > p["start"] else p["start"]
         newest = None
         for _ in range(24):
-            if not exists(http, fill(p["url"], period, today), p.get("ok")):
+            if not any(exists(http, fill(u, period, today), p.get("ok")) for u in (p.get("urls") or [p["url"]])):
                 break
             newest, period = period, step(period, p["step"])
         else:
