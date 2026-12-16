@@ -79,5 +79,8 @@ test('a layer with places that have no point says so under the ranking of munici
   const d = data('private_schools.geojson'), drawn = new Set(d.features.map(f => f.properties.municipio));
   assert.ok(Object.entries(d.notes.by_municipio).some(([m, v]) => v[0] > 0 && !drawn.has(m)), 'a municipio with schools and no point exists');
   assert.match(P.noPoint(d), /a municipio with 0 here can still have some/);
-  for (const [k, , x] of LAYERS) if (k !== 'privateschools') assert.strictEqual(P.noPoint(x), '', k);
+  const l = data('libraries.geojson');
+  assert.ok(Object.values(l.notes.by_municipio).some(([n, k]) => n > 0 && k === 0), 'a municipio with libraries and no point exists');
+  assert.match(P.noPoint(l), /a municipio with 0 here can still have some/);
+  for (const [k, , x] of LAYERS) if (k !== 'privateschools' && k !== 'libraries') assert.strictEqual(P.noPoint(x), '', k);
 });
