@@ -17,6 +17,7 @@
   // More columns of the table, by layer: [property, heading, how it is written]. Every layer has name, municipio and kind.
   const COLS = {
     schools: [['students', TK('Students'), 'n'], ['grades', TK('Grades')]],
+    schoolmeasures: [['students', TK('Students'), 'n'], ['teachers', TK('Teachers'), 'n'], ['ratio', TK('Students per teacher'), 'n'], ['change', TK('Change in five years (%)'), 'n'], ['grades', TK('Grades')]],
     closedschools: [['last', TK('Last school year open'), 'sy'], ['students', TK('Students that year'), 'n'], ['grades', TK('Grades')]],
     colleges: [['students', TK('Students'), 'n']],
     privateschools: [['students', TK('Students'), 'n'], ['year', TK('Funding year')]],

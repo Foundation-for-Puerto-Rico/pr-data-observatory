@@ -771,6 +771,15 @@
    "where": "local",
    "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
   },
+  "school_measures": {
+   "how": "python school_measures.py --refresh (after facility_exposure.py, whose Public schools layer gives the schools and the points)",
+   "runs": [],
+   "files": [
+    "school_measures.geojson"
+   ],
+   "where": "local",
+   "why": "It must be read for the same year as the Public schools layer, which a person rebuilds, and the Urban Institute's API often times out (see the unit education)."
+  },
   "private_schools": {
    "how": "python private_schools.py --refresh (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python private_schools.py --review (lists the schools with no pin and the nearest names, for a person to add the sure pairs to SAME)",
    "runs": [],
