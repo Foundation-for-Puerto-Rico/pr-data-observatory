@@ -4808,8 +4808,8 @@
       ]
      },
      "issued": "2026-12-14",
-     "modified": "2026-12-15",
-     "version": "2",
+     "modified": "2026-12-16",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -7258,6 +7258,46 @@
        "downloadURL": "https://observatory.foundationpr.org/data/school_conditions_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 9569,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#school_measures",
+     "@type": "dcat:Dataset",
+     "identifier": "school_measures",
+     "title": {
+      "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points",
+      "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos"
+     },
+     "description": {
+      "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points. 862 records and 14 fields.",
+      "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos. 862 registros y 14 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ccd"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/school_measures.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 259229,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]

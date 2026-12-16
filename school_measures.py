@@ -129,7 +129,7 @@ def assemble(schools, now_rows, old_rows):
              "not_open_before": why["n"], "no_students_one_year": why["s"], "year": year, "year_before": year - SPAN, "students_before_same_grades": totals["before"],
              "students_now_same_grades": totals["now"], "ratio_all": round(totals["ratio_students"] / totals["ratio_teachers"], 1),
              "source": "school_measures.py: NCES Common Core of Data school directory (Urban Institute Education Data API)"}
-    return {"type": "FeatureCollection", "source_ids": ["urban_ccd"], "vintage": f"{year}-{(year + 1) % 100:02d}", "as_of": str(year), "notes": notes, "features": feats}
+    return {"type": "FeatureCollection", "source_ids": ["urban_ccd"], "vintage": str(year), "as_of": str(year), "notes": notes, "features": feats}
 
 
 def build(refresh=False, check=False):

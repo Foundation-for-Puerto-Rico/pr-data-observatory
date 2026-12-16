@@ -29,7 +29,7 @@ class PublishedFile(unittest.TestCase):
         key = lambda d: {f["properties"]["nces"]: (f["geometry"]["coordinates"], f["properties"].get("students") or None, f["properties"]["geoid"]) for f in d["features"]}   # noqa: E731
         other = published("public_schools.geojson")
         self.assertEqual(key(self.doc), key(other))
-        self.assertEqual(self.doc["vintage"], other["vintage"])
+        self.assertEqual((self.doc["vintage"], self.doc["notes"]["year"]), (str(other["school_year"]), other["school_year"]))
 
     def test_only_the_documented_fields(self):
         for p in self.props:
