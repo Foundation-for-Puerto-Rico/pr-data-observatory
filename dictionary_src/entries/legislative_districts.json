@@ -13,7 +13,7 @@
   ],
   "group": "Legislative districts",
   "plain": "The 40 representative districts and 8 senatorial districts from which the House and the Senate of Puerto Rico are elected, with each district's representative and senators, their official e-mail and telephone, and the municipios, barrios and residents inside it.",
-  "definition": "legislative_districts.geojson: one polygon per representative district (40), with n (the district's number), s (its senatorial district, 1 to 8; district n is in senatorial district n/5 rounded up), p (residents, 2020 Census) and hu (housing units, 2020 Census). The file also holds senate (the 8 senatorial districts: number, Roman numeral, name, representative districts, residents and housing units), districts (for each representative district, its municipios and barrios with their residents and housing units inside it, and the share of each municipio's residents), members (the 53 representatives and 28 senators the chambers list on their websites: chamber, district or at large, name, official e-mail, telephone and official page; party is not kept) and notes (the plan, the counts, and the differences between the chambers' lists and the boundaries).",
+  "definition": "legislative_districts.geojson: one polygon per representative district (40), with n (the district's number), s (its senatorial district, 1 to 8; district n is in senatorial district n/5 rounded up), p (residents, 2020 Census) and hu (housing units, 2020 Census). The file also holds senate (the 8 senatorial districts: number, Roman numeral, name, representative districts, residents and housing units), districts (for each representative district, its municipios and barrios with their residents and housing units inside it, and the share of each municipio's residents), members (the 53 representatives and 28 senators the chambers list on their websites: chamber, district or at large, name, official e-mail, telephone and official page; party is not kept) and notes (the plan, the counts, and the differences between the chambers' lists and the boundaries). geo/districts.json gives each of the 48 districts its municipios (ids), the share of each municipio's 2020 residents who live in the district (w) and its residents (pop); the map by district uses it to add up municipios.",
   "geography": "Representative and senatorial districts (plan of 2022); municipios and barrios inside them",
   "coverage": {
    "timeline": "snapshot",
@@ -42,7 +42,8 @@
   ],
   "where": {
    "files": [
-    "legislative_districts.geojson:*"
+    "legislative_districts.geojson:*",
+    "geo/districts.json:*"
    ],
    "view": [
     {

@@ -102,6 +102,13 @@ class Published(unittest.TestCase):
             if not part(r):
                 self.assertEqual(bool(r.get("observatory:entries")), r["path"] in known, r["name"])
 
+    def test_every_data_file_is_described_in_the_dictionary(self):
+        """An entry about the codes of places alone does not say what a file holds."""
+        waiting = {"wcrp_poligonos.geojson"}   # its outlines are being checked against the plans (open review in datasets.json)
+        known = {ref.split(":")[0] for e in dcat._load(dcat.DATA / "dictionary.json")["entries"] if e["id"] != "methods.std_places" for ref in e["where"].get("files") or []}
+        missing = {f["file"] for f in self.reg["files"] if f["kind"] == "data"} - known
+        self.assertEqual(missing, waiting, "write an entry in dictionary_src/entries/ with where.files naming the file")
+
     def test_it_is_not_counted_as_a_published_file(self):
         self.assertIn(P.NAME, ledger.NOT_LISTED)
         self.assertNotIn(P.NAME, {f["file"] for f in self.reg["files"]})
