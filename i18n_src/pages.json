@@ -1129,6 +1129,33 @@
         }
       }
     },
+    "act60": {
+      "file": "act60.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "act60",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "inflation": {
       "file": "inflation.html",
       "scopes": [

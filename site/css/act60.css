@@ -1,0 +1,25 @@
+.page.act { --yearbar-h: 0px; max-width: 1060px; line-height: 1.55; font-size: 16px; }
+.act section { scroll-margin-top: calc(var(--topbar-height) + 54px); padding: clamp(16px, 4vw, 38px); background: var(--color-surface); margin-bottom: 20px; border-radius: var(--radius-lg); }
+.act h2, .act strong, .act summary, .act a { color: var(--color-primary-dark); }
+.act h2 { margin: 0; line-height: 1.2; font-size: clamp(22px, 3vw, 29px); }
+.act p { max-width: 79ch; margin: 14px 0 5px; }
+.act .hero p:first-of-type { font-size: clamp(19px, 2.4vw, 24px); max-width: 62ch; }
+.act .refs, .act .ref { font-size: 13px; }
+.act a { text-underline-offset: 3px; text-decoration: underline; }
+.act .plots { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 28px; margin: 24px 0; }
+.act figure { margin: 0; font-variant-numeric: tabular-nums; }
+.act figcaption { font-weight: 700; min-height: 3.2em; border-top: 2px solid var(--color-border); padding-top: 10px; }
+.act .pair { display: flex; justify-content: space-between; gap: 6px; }
+.act .track { background: var(--color-bg); height: 14px; margin: 4px 0 15px; }
+.act .track i { display: block; height: 100%; background: var(--color-primary-strong); border-radius: 0 5px 5px 0; }
+.act .track:last-of-type i { background: #13796e; }
+.act details { margin-top: 16px; padding: 14px 0 0; border-top: 1px solid var(--color-border); }
+.act summary { cursor: pointer; font-weight: 700; }
+.act .split { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin: 12px 0; font-variant-numeric: tabular-nums; font-size: 14px; }
+.act .split div { background: repeating-linear-gradient(120deg, var(--color-border) 0 3px, transparent 3px 6px); }
+.act .split i { display: block; height: 24px; background: var(--color-primary-strong); }
+.act .scroll { overflow: auto; }
+.act table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.act td, .act th { padding: 10px; text-align: right; border-bottom: 1px solid var(--color-border); }
+.act th:first-child { text-align: left; min-width: 145px; }
+@media print { .act .track { print-color-adjust: exact; } .act figure { break-inside: avoid; } }

@@ -267,6 +267,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#act60",
+     "@type": "dcat:Dataset",
+     "identifier": "act60",
+     "title": {
+      "en": "Act 60 in Puerto Rico",
+      "es": "Ley 60 en Puerto Rico"
+     },
+     "description": {
+      "en": "Act 60 in Puerto Rico",
+      "es": "Ley 60 en Puerto Rico"
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-ddec_incentives"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/act60.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 12248,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#agriculture_series",
      "@type": "dcat:Dataset",
      "identifier": "agriculture_series",
@@ -10724,6 +10764,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The Puerto Rico Department of Education's own shares, from its school profile site. CRECE is a new test and is not comparable with the META-PR results that EDFacts carries."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-ddec_incentives",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "DDEC • Performance Evaluation of Economic Incentives (2024)"
+   },
+   "publisherName": "Departamento de Desarrollo Económico y Comercio de Puerto Rico",
+   "page": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license identified in the report"
+    },
+    "page": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "DDEC analysis of tax returns and annual reports."
     }
    }
   },
