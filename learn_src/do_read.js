@@ -3,7 +3,8 @@
 // code where the map has code for it. learn_src/figures.js calls this and learn.py writes each lesson's part to site/js/learn_do_<id>_data.js.
 // Nothing here is a typed answer: a number in this file is a size of a drawing, a tolerance, or a wrong choice offered beside the right one.
 'use strict';
-const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const fs = require('fs'), path = require('path');
+const png8 = require('./png8.js');
 
 module.exports = function (site, spec, X) {
   const J = (f) => JSON.parse(fs.readFileSync(path.join(site, 'data', f), 'utf8'));
@@ -34,28 +35,6 @@ module.exports = function (site, spec, X) {
     need(types.size === 1, `${file}: a layer of more than one kind of shape (${[...types].join(', ')})`);
     return { Point: 'point', LineString: 'line', Polygon: 'area' }[[...types][0]];
   };
-  /** The pixels of an 8-bit indexed PNG (surface_image.py writes the heat image so: index 0 has no value, 1..N are the steps of the stored range). */
-  function png8(file) {
-    const b = fs.readFileSync(path.join(site, 'data', file)), idat = []; let i = 8, w = 0, h = 0;
-    while (i < b.length) {
-      const n = b.readUInt32BE(i), t = b.toString('latin1', i + 4, i + 8);
-      if (t === 'IHDR') { w = b.readUInt32BE(i + 8); h = b.readUInt32BE(i + 12); need(b[i + 16] === 8 && b[i + 17] === 3 && b[i + 20] === 0, `${file}: not an 8-bit indexed image`); }
-      else if (t === 'IDAT') idat.push(b.subarray(i + 8, i + 8 + n));
-      i += 12 + n;
-    }
-    const raw = zlib.inflateSync(Buffer.concat(idat)), px = new Uint8Array(w * h);
-    for (let y = 0; y < h; y++) {
-      const f = raw[y * (w + 1)], o = y * (w + 1) + 1;
-      for (let x = 0; x < w; x++) {
-        const a = x ? px[y * w + x - 1] : 0, u = y ? px[(y - 1) * w + x] : 0, c = x && y ? px[(y - 1) * w + x - 1] : 0;
-        let p = 0;
-        if (f === 1) p = a; else if (f === 2) p = u; else if (f === 3) p = (a + u) >> 1;
-        else if (f === 4) { const q = a + u - c, pa = Math.abs(q - a), pb = Math.abs(q - u), pc = Math.abs(q - c); p = pa <= pb && pa <= pc ? a : pb <= pc ? u : c; }
-        px[y * w + x] = (raw[o + x] + p) & 255;
-      }
-    }
-    return { w, h, px };
-  }
   const shapes = (() => {
     const S = spec.shapes, streams = J('streams.geojson');
     const files = { places: 'places.json', streams: 'streams.geojson', barrios: 'barrios.geojson', surfheat: 'heat_surface.json' };
@@ -90,7 +69,7 @@ module.exports = function (site, spec, X) {
     }
     const points = drawn.filter(p => p.lng >= box[0] && p.lng <= box[2] && p.lat >= box[1] && p.lat <= box[3]).map(p => [Math.round(sk.Xp(p.lng)), Math.round(sk.Yp(p.lat))]);
     // the cells of Surface heat in the piece: each cell's own value, from the image the map draws (the steps of its stored range)
-    const img = png8(heat.image), [bw, bs, be, bn] = heat.bounds, st = heat.stored, mercY = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+    const img = png8(path.join(site, 'data', heat.image)), [bw, bs, be, bn] = heat.bounds, st = heat.stored, mercY = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
     need(img.w === heat.size[0] && img.h === heat.size[1], 'lesson A1: the heat image is not the size its file says');
     const invY = (my) => (2 * Math.atan(Math.exp(my)) - Math.PI / 2) * 180 / Math.PI, my0 = mercY(bs), my1 = mercY(bn);
     const colLng = (c) => bw + c / img.w * (be - bw), rowLat = (r) => invY(my1 - r / img.h * (my1 - my0));
@@ -279,9 +258,11 @@ module.exports = function (site, spec, X) {
     const over = (v, m, share) => v != null && m != null && m > 0 && (v === 0 || m / Math.abs(v) > share);   // Core.reliability.isUnreliable, at any share
     const rule = Reliability.MOE_SHARE;
     need([[10, 3.1], [10, 3], [0, 1], [10, 0]].every(([v, m]) => over(v, m, rule) === Reliability.isUnreliable(v, m)), 'lesson A6: the rule here is not the map\'s own');
+    const whole = (v, m) => v.filter((x, i) => Reliability.isWhole(x, m[i], '%')).length, wb = whole(bv, bm), wm = whole(mv, mm);   // a rate of exactly 100% with no margin: marked on the map, kept at no limit
+    need(wb && !wm, 'lesson A6: no barrio has a rate of exactly 100% with no margin, or a municipio has one: its text says otherwise');
     const have = (a) => a.filter(v => v != null).length, flagged = (v, m, s) => v.filter((x, i) => over(x, m[i], s)).length;
     const nb = have(bv), nm = have(mv), limits = [];
-    for (let p = R.min; p <= R.max; p += R.step) limits.push({ pct: p, muni: nm - flagged(mv, mm, p / 100), barrio: nb - flagged(bv, bm, p / 100) });
+    for (let p = R.min; p <= R.max; p += R.step) limits.push({ pct: p, muni: nm - flagged(mv, mm, p / 100), barrio: nb - wb - flagged(bv, bm, p / 100) });
     const at = limits.find(l => l.pct === Math.round(rule * 100));
     need(at, 'lesson A6: the limits offered do not include the map\'s own');
     const half = limits.find(l => l.barrio > nb / 2);
@@ -292,7 +273,7 @@ module.exports = function (site, spec, X) {
     let close = 0, far = 0;
     for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { if (apart(i, j)) far++; else close++; }
     need(close && far && apart(order[0], order[order.length - 1]), 'lesson A6: every pair of municipios is apart, or none is, or the highest and the lowest are not');
-    const fb = flagged(bv, bm, rule), fm = flagged(mv, mm, rule), fi = flagged(iv, im, rule), none = bv.length - nb;
+    const fb = wb + flagged(bv, bm, rule), fm = flagged(mv, mm, rule), fi = flagged(iv, im, rule), none = bv.length - nb;
     // a barrio with few residents, to read a margin: the one at the tenth of the barrios with the fewest residents (as the lesson's figure had)
     const small = bv.map((v, i) => [bp[i], i]).filter(t => bv[t[1]] != null && t[0]).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
     const s = small[Math.floor(small.length / 10)][1], sb = B.find(b => b.p.geoid === ab.geo.ids[s]);
@@ -300,7 +281,7 @@ module.exports = function (site, spec, X) {
     const mr = med(names.map(n => muni[n].population_2020)), br = med(bp);
     need(mr > br, 'lesson A6: the municipios do not have more residents than the barrios');
     return {
-      window: ab.notes.windows[ab.notes.windows.length - 1], year: +yr, rule: Math.round(rule * 100), limits, n: { muni: nm, barrio: nb }, names, rate: mv, moe: mm, first: order[0], last: order[order.length - 1],
+      window: ab.notes.windows[ab.notes.windows.length - 1], year: +yr, rule: Math.round(rule * 100), limits, n: { muni: nm, barrio: nb, whole: wb }, names, rate: mv, moe: mm, first: order[0], last: order[order.length - 1],
       guess: { answer: fb, options: distinct([Math.round(nb * fm / nm), Math.round(nb / 4), fb, nb].sort((p, q) => p - q), 'lesson A6: Guess first'), muni: fm, as_muni: Math.round(nb * fm / nm), quarter: Math.round(nb / 4) },
       goal: { more_than: Math.floor(nb / 2), at: half.pct },
       back: { answer: fm, options: distinct([fm, none, fi, fb].sort((p, q) => p - q), 'lesson A6: On the real map'), barrio: fb, none, income: fi },

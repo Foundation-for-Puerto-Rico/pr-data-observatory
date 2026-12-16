@@ -143,6 +143,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | BLS consumer prices (CPI) | every 30 days | Jan | by hand (local) | after a person reviews it |
 | USAspending federal awards | every 30 days | Nov | by hand (local) | after a person reviews it |
 | OpenFEMA assistance | every 30 days | — | by hand (local) | after a person reviews it |
+| OpenFEMA Housing Assistance (owners and renters) | every 30 days | Sep, Oct, Nov | automatic | after a person reviews it |
 | Federal Audit Clearinghouse single audits | every 30 days | — | by hand (local) | after a person reviews it |
 | CDFI Fund New Markets Tax Credit public data release | every 30 days | Jul, Aug | by hand (local) | after a person reviews it |
 | Police Type I crimes (December reports) | every 30 days | Jan, Feb, Mar | by hand (local) | after a person reviews it |

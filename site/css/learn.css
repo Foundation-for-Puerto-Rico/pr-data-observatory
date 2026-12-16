@@ -103,7 +103,8 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
   body.ln-print-guide #guide { break-inside: auto; }
   .ln-handout { break-before: page; border-width: 1px; }
 }
-.ln-plan th, .ln-plan td { text-align: left; vertical-align: top; }
+.ln-plan th, .ln-plan td { text-align: left; vertical-align: top; white-space: normal; }
+.ln-plan tbody th { white-space: nowrap; }
 .ln-stack{list-style:none;padding-left:0}.ln-stack .ln-row{display:flex;align-items:center;gap:6px;margin:4px 0}
 /* decision 137: the lessons the visitor does (js/learn_kit.js). A question, its options and what the lesson answers; the controls of a figure */
 .lk-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -144,6 +145,9 @@ body.research .page a.ln-card:not(.btn) { display: flex; flex-direction: column;
 .lk-goals li.lk-done{font-weight:600}
 .lk-goals .lk-say{display:block;margin-top:4px;padding:6px 10px;border-radius:var(--radius-md);font-weight:400}
 .ln-body p.lk-follow{border-left:3px solid var(--color-text);padding-left:10px}
+.lk-dots[data-lk-map] circle{cursor:pointer}
+.ln-geoid.ln-off{opacity:.4;border-style:dashed}
+.lk-file{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.6;margin:6px 0 8px;padding:10px 12px;max-width:520px;overflow-x:auto;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface)}
 html[data-theme=dark] .ln-chip[aria-pressed="true"]{color:#0E1216}
 .ln-strip svg{color:var(--color-text)}
 @media (max-width: 640px) { .lk-lab { min-width: 0; flex: 1 0 100%; } }
@@ -182,6 +186,7 @@ ol.ln-cards .ln-card { flex: 1; scroll-margin-top: calc(var(--topbar-height) + 6
 .lk-sketch{max-width:600px}
 .lk-sketch svg{border-radius:var(--radius-md);border:1px solid var(--color-border)}
 .lk-narrow{max-width:340px}
+.lk-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}   /* three small maps side by side; one under the other on a phone */
 .lk-map .mm g>circle{vector-effect:non-scaling-stroke;stroke-width:2px}
 .lk-legend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start;margin:4px 0 10px}
 .lk-legend>.lk-now{flex:1 1 240px;margin-top:6px}
@@ -196,3 +201,11 @@ ol.ln-cards .ln-card { flex: 1; scroll-margin-top: calc(var(--topbar-height) + 6
 .lk-wide{flex:1 1 180px;display:flex;max-width:300px}
 .lk-wide .lk-range{flex:1 1 auto;max-width:none}
 .lk-map .mm g>line{vector-effect:non-scaling-stroke}
+/* lesson D3: a list of steps, each with what it gives (decision 138) */
+.lk-steps{margin:8px 0 12px;padding-left:24px;max-width:760px}
+.lk-steps>li{margin-bottom:8px;padding:8px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.lk-steps>li.lk-again{border-left:4px solid var(--color-primary)}
+.lk-steps li p{margin:4px 0 0;font-size:14px}
+.lk-set{display:inline-block;font-size:13.5px;padding:1px 8px;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.lk-tag{font-size:12px;color:var(--color-text-muted);margin-left:6px}
+.lk-again .lk-tag{color:var(--color-text);font-weight:700}

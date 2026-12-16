@@ -6291,6 +6291,54 @@
    "review": []
   },
   {
+   "id": "fema_homes_zip",
+   "file": "fema_homes_zip.geojson",
+   "title": {
+    "en": "Homes FEMA inspected after disasters, by ZIP code: María, Fiona, the 2020 earthquakes and Irene (OpenFEMA), map layer",
+    "es": "Viviendas inspeccionadas por FEMA tras desastres, por código postal: María, Fiona, los terremotos de 2020 e Irene (OpenFEMA), capa del mapa"
+   },
+   "domains": [
+    "housing",
+    "hazards",
+    "public-money"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:z"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2011,
+    "last": 2022
+   },
+   "sources": [
+    "openfema_housing_assistance",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per 2020 Census ZIP Code Tabulation Area of Puerto Rico (132): z (ZIP code), city (the city FEMA's rows name most for it), hu (2020 Census housing units) and, for Hurricane María (ma, 2017), Hurricane Fiona (fi, 2022), the earthquakes of 2020 (eq) and Hurricane Irene (ir, 2011): _reg (valid registrations for Individual Assistance), _dmg (inspected households where the inspector recorded damage, owners and renters), _own and _rent (the same, apart), _usd (aid approved under the Individuals and Households Program, dollars) and the bare key (damaged homes per 100 housing units; absent where the area has fewer than 500 housing units). A count from 1 to 9 is never in the file: the disaster's figures are left out and _s is 1. Registrations whose ZIP code has no area (post office boxes, mistyped codes) are counted in notes.disasters and not drawn. Outlines generalized by TIGERweb: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer femahomes). Built by fema_homes.py; docs/fema-homes.md.",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "opened": "2026-12-15",
+     "owner": "compliance-reviewer",
+     "due": "2027-02-13",
+     "fields": [
+      "features"
+     ],
+     "note": "FEMA Individual Assistance content (registrations, inspected damage and aid approved, summed by ZIP code; no household is named and no count under 10 is published). Federal grant content needs Finance and Compliance review before external communication (HANDOFF decisions 9, 21 and 72), as for the FEMA dollars of public_money_need.json.",
+     "summary": {
+      "en": "FEMA housing assistance by ZIP code; follows the Compliance review of federal grant content.",
+      "es": "Asistencia de vivienda de FEMA por código postal; sigue la revisión de Cumplimiento del contenido de fondos federales."
+     }
+    }
+   ]
+  },
+  {
    "id": "nmtc_tracts",
    "file": "nmtc_tracts.geojson",
    "title": {
@@ -7250,7 +7298,7 @@
     "census_tiger"
    ],
    "tier": "small",
-   "note": "7 datasets for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2017: six land classes as a share of the land and water as a share of the area, from the 36 pixels of 10 m of every 60 m cell of Impact Observatory's yearly maps (version 2); municipios and Puerto Rico pool their barrios. Built by landcover.py; docs/land-cover.md."
+   "note": "7 datasets for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2017: six land classes as a share of the land and water as a share of the area, from the 36 pixels of 10 m of every 60 m cell of Impact Observatory's yearly maps (version 2); municipios and Puerto Rico pool their barrios. Four more datasets, under 2024, give the share of the land that changed class from 2017-2019 to 2022-2024, became built area, became trees, and stopped being trees (landcover_change.py). Built by landcover.py; docs/land-cover.md."
   },
   {
    "id": "landcover_barrio",
@@ -7283,7 +7331,7 @@
     "census_tiger"
    ],
    "tier": "small",
-   "note": "The same 7 datasets as landcover_series.json for the 901 barrios, under the same keys, in the order of geo.ids (the crosswalk's). A 60 m cell belongs to the barrio whose outline holds its center. Built by landcover.py."
+   "note": "The same 11 datasets as landcover_series.json for the 901 barrios, under the same keys, in the order of geo.ids (the crosswalk's). A 60 m cell belongs to the barrio whose outline holds its center. Built by landcover.py."
   },
   {
    "id": "landcover_surface_png",
@@ -7338,6 +7386,60 @@
    ],
    "tier": "small",
    "note": "The corners (west, south, east, north), size, pixel size, year and classes (key, map code, English and Spanish names, color, pixels drawn) of landcover_surface.png. Built by landcover.py."
+  },
+  {
+   "id": "landcover_surface_change_png",
+   "file": "landcover_surface_change.png",
+   "title": {
+    "en": "Land cover change image: the 60 m cells whose class was one in 2017-2019 and another in 2022-2024 (Impact Observatory 10 m)",
+    "es": "Imagen del cambio en la cobertura del suelo: las celdas de 60 m cuya clase era una en 2017-2019 y otra en 2022-2024 (Impact Observatory 10 m)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "tier": "medium",
+   "note": "One color per pair of old and new class, transparent where nothing changed; same corners and size as landcover_surface.png. Built by landcover.py with landcover_change.py; docs/land-cover.md."
+  },
+  {
+   "id": "landcover_surface_change",
+   "file": "landcover_surface_change.json",
+   "title": {
+    "en": "Land cover change image: its corners, size, periods and pairs of classes",
+    "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "io_lulc"
+   ],
+   "tier": "small",
+   "note": "The corners (west, south, east, north), size and periods of landcover_surface_change.png, the classes with the hectares each gained (became_ha) and lost (was_ha), and the pairs of old and new class with their color. Built by landcover.py."
   },
   {
    "id": "inflation",

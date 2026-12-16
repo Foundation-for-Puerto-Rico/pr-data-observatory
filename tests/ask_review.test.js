@@ -193,6 +193,17 @@ test('crisis topics: no stand-in, no ranking, nothing shaded, the 988 line and t
   }
 });
 
+test('a barrio at exactly 100% with no margin of error is marked in a ranking and when it is asked for alone', async () => {
+  const d = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'site', 'data', 'acs_barrio.json'), 'utf8')), v = d.vars.find(x => x.key === 'poverty_pct'), y = String(Math.max(...d.windows));
+  const ids = d.geo.ids.filter((g, i) => v.years[y][i] === 100 && v.moe[y][i] == null), names = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'site', 'data', 'barrios.geojson'), 'utf8')).features.map(f => f.properties);
+  const p = names.find(q => ids.includes(q.geoid)), n = names.filter(q => q.municipality === p.municipality && ids.includes(q.geoid)).length;
+  const o = await ask(`¿qué barrios de ${p.municipality} tienen más pobreza?`);
+  assert.ok(o.text.includes('poco confiable: sin margen de error') && o.text.includes(`${n} de `) && /exactamente 100% sin margen de error/.test(o.text), o.text.slice(0, 500));
+  const e = await ask(`which barrios of ${p.municipality} have the most poverty?`, 'en');
+  assert.ok(/unreliable: no margin of error/.test(e.text) && /exactly 100% with no margin of error/.test(e.text), e.text.slice(0, 500));
+  const b = await ask(`pobreza en el barrio ${p.barrio} de ${p.municipality}`);
+  assert.ok(/poco confiable: exactamente 100%, sin margen de error/.test(b.text), b.text.slice(0, 300));
+});
 test('misspelt municipios after a placing word or at the end of a question with a topic; barrio names still protected', async () => {
   for (const [q, lang, p] of [['escuelas en Toa Vaja', 'es', 'Toa Baja'], ['schools in Toa Vaja', 'en', 'Toa Baja'], ['poverty Aguadila', 'en', 'Aguadilla'], ['pobreza en culbra', 'es', 'Culebra'], ['unemployment in Sabana Grnade', 'en', 'Sabana Grande']])
     assert.strictEqual((await ask(q, lang)).select, p, q);

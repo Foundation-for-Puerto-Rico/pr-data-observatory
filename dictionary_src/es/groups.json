@@ -334,7 +334,7 @@
   }
  },
  "infrastructure.energy": {
-  "summary": "Esta área describe cómo se produce y se usa la electricidad en Puerto Rico. Contiene el inventario de la EIA de las plantas de energía de 1 MW o más (cada planta en el mapa con su capacidad por tecnología, y las plantas, la capacidad y la capacidad renovable de cada municipio) y las líneas de transmisión de 230, 115 y 38 kV de OpenStreetMap. Tenga en cuenta dos límites: la energía solar en techos, que LUMA contó en 1,666 MW en septiembre de 2026, no está en el inventario de la EIA, así que la capacidad renovable de aquí deja fuera la mayor parte de la energía solar de Puerto Rico; y las líneas de 38 kV están mapeadas a medias. La energía solar en techos y las baterías por municipio, la confiabilidad y el costo están planificados (decisión 104 de HANDOFF).",
+  "summary": "Esta área describe cómo se produce y se usa la electricidad en Puerto Rico. Contiene el inventario de la EIA de las plantas de energía de 1 MW o más (cada planta en el mapa con su capacidad por tecnología, y las plantas, la capacidad y la capacidad renovable de cada municipio) y las líneas de transmisión de 230, 115 y 38 kV de OpenStreetMap. Tenga en cuenta dos límites: la energía solar en techos, que LUMA contó en 1,666 MW en septiembre de 2026, no está en el inventario de la EIA, así que la capacidad renovable de aquí deja fuera la mayor parte de la energía solar de Puerto Rico; y las líneas de 38 kV están mapeadas a medias.",
   "groups": {
    "Power plants": "El inventario mensual de la EIA de las plantas de energía de 1 MW o más (EIA-860M): cada planta en el mapa, y las plantas, la capacidad y la capacidad renovable de cada municipio.",
    "Power grid": "Las líneas de alto voltaje de OpenStreetMap por voltaje (230, 115 y 38 kV), simplificadas a unos 100 m; las subestaciones se cuentan, no se dibujan.",
@@ -342,7 +342,7 @@
    "Energy by municipio": "Baterías, ventas de electricidad y contadores inteligentes por municipio según los informes de LUMA, y los hogares que pagan $250 o más al mes de electricidad por municipio y barrio (ACS)."
   },
   "_en": {
-   "summary": "10e54d3e",
+   "summary": "e0367d7b",
    "groups.Power plants": "dab6f2f5",
    "groups.Power grid": "a24f785e",
    "groups.Energy page": "9286c557",
