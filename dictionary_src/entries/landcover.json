@@ -486,7 +486,8 @@
   "see_also": [
    "landcover.lc_trees_pct",
    "landcover.lc_built_pct",
-   "land.slope_layer"
+   "land.slope_layer",
+   "land.landcover_change_layer"
   ],
   "where": {
    "files": [
@@ -501,5 +502,308 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "landcover.lcc_changed_pct",
+  "name": "Land that changed cover class, 2017-2019 to 2022-2024 (% of the land)",
+  "ask": {
+   "en": [
+    "land cover change",
+    "land change"
+   ],
+   "es": [
+    "cambio de cobertura del suelo",
+    "cambio del terreno"
+   ]
+  },
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment"
+  ],
+  "group": "Environment · Land cover (Impact Observatory)",
+  "kind": "variable",
+  "plain": "Out of every 100 parts of the area's land, how many were one kind of cover in 2017-2019 and another in 2022-2024.",
+  "definition": "Land whose cover class changed between 2017-2019 and 2022-2024.",
+  "unit": "percent",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2024,
+   "last": 2024,
+   "frequency": "Rebuilt with python landcover.py; the periods move when Impact Observatory adds a year and landcover_change.py is changed."
+  },
+  "method": "landcover_change.py takes, for every 60 m cell of landcover.py, its most common class in each year. A cell counts as changed when that class is the same in 2017, 2018 and 2019, the same in 2022, 2023 and 2024, and the two differ. A cell that does not hold one class through a period is never counted as changed. The share is of the area's cells, cells that are water in both periods left out; municipios and Puerto Rico pool their barrios' cells. Checks at every build: between 0.3% and 4% of Puerto Rico's land changed; the same rule on alternating years (2017, 2019, 2021 against 2018, 2020, 2022), where a lasting change cannot show, finds at most 15% as much; at most 25% of the cells hold no class through a period.",
+  "sources": [
+   "io_lulc",
+   "census_tiger"
+  ],
+  "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "Puerto Rico: 1.28%. Highest: Dorado (3.31%), San Sebastián (2.96%), Vega Alta (2.92%). Values under about 0.1% rest on few cells.",
+  "caveats": [
+   "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
+   "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
+   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",
+   "1,153 ha read as built area and then as trees. Built land seldom becomes forest, so part of this is likely the model reading tree cover over homes and streets."
+  ],
+  "see_also": [
+   "landcover.lcc_to_built_pct",
+   "landcover.lcc_to_trees_pct",
+   "landcover.lcc_from_trees_pct",
+   "land.landcover_change_layer"
+  ],
+  "where": {
+   "files": [
+    "landcover_series.json:lcc_changed_pct",
+    "landcover_barrio.json:lcc_changed_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Land cover (Impact Observatory)): shade municipalities, or barrios (Settings > Area), by",
+     "href": "index.html#e=lcc_changed_pct.f.value.gold.q.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "landcover.lcc_to_built_pct",
+  "name": "Land that became built area, 2017-2019 to 2022-2024 (% of the land)",
+  "ask": {
+   "en": [
+    "new built area",
+    "urban growth",
+    "development"
+   ],
+   "es": [
+    "nueva área construida",
+    "crecimiento urbano"
+   ]
+  },
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment"
+  ],
+  "group": "Environment · Land cover (Impact Observatory)",
+  "kind": "variable",
+  "plain": "Out of every 100 parts of the area's land, how many became buildings, roads or other paved ground between 2017-2019 and 2022-2024.",
+  "definition": "Land that was another class in 2017-2019 and built area in 2022-2024: buildings, roads and other paved or human-made surfaces.",
+  "unit": "percent",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2024,
+   "last": 2024,
+   "frequency": "Rebuilt with python landcover.py; the periods move when Impact Observatory adds a year and landcover_change.py is changed."
+  },
+  "method": "landcover_change.py takes, for every 60 m cell of landcover.py, its most common class in each year. A cell counts as changed when that class is the same in 2017, 2018 and 2019, the same in 2022, 2023 and 2024, and the two differ. A cell that does not hold one class through a period is never counted as changed. The share is of the area's cells, cells that are water in both periods left out; municipios and Puerto Rico pool their barrios' cells. Checks at every build: between 0.3% and 4% of Puerto Rico's land changed; the same rule on alternating years (2017, 2019, 2021 against 2018, 2020, 2022), where a lasting change cannot show, finds at most 15% as much; at most 25% of the cells hold no class through a period.",
+  "sources": [
+   "io_lulc",
+   "census_tiger"
+  ],
+  "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "Puerto Rico: 0.31%. Highest: Rincón (1.7%), Dorado (1.01%), Las Piedras (0.75%). Values under about 0.1% rest on few cells.",
+  "caveats": [
+   "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
+   "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed."
+  ],
+  "see_also": [
+   "landcover.lcc_changed_pct",
+   "landcover.lcc_to_trees_pct",
+   "landcover.lcc_from_trees_pct",
+   "land.landcover_change_layer"
+  ],
+  "where": {
+   "files": [
+    "landcover_series.json:lcc_to_built_pct",
+    "landcover_barrio.json:lcc_to_built_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Land cover (Impact Observatory)): shade municipalities, or barrios (Settings > Area), by",
+     "href": "index.html#e=lcc_to_built_pct.f.value.gold.q.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "landcover.lcc_to_trees_pct",
+  "name": "Land that became trees, 2017-2019 to 2022-2024 (% of the land)",
+  "ask": {
+   "en": [
+    "new trees",
+    "forest regrowth"
+   ],
+   "es": [
+    "nuevos árboles",
+    "recuperación del bosque"
+   ]
+  },
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment"
+  ],
+  "group": "Environment · Land cover (Impact Observatory)",
+  "kind": "variable",
+  "plain": "Out of every 100 parts of the area's land, how many became trees between 2017-2019 and 2022-2024.",
+  "definition": "Land that was another class in 2017-2019 and trees in 2022-2024.",
+  "unit": "percent",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2024,
+   "last": 2024,
+   "frequency": "Rebuilt with python landcover.py; the periods move when Impact Observatory adds a year and landcover_change.py is changed."
+  },
+  "method": "landcover_change.py takes, for every 60 m cell of landcover.py, its most common class in each year. A cell counts as changed when that class is the same in 2017, 2018 and 2019, the same in 2022, 2023 and 2024, and the two differ. A cell that does not hold one class through a period is never counted as changed. The share is of the area's cells, cells that are water in both periods left out; municipios and Puerto Rico pool their barrios' cells. Checks at every build: between 0.3% and 4% of Puerto Rico's land changed; the same rule on alternating years (2017, 2019, 2021 against 2018, 2020, 2022), where a lasting change cannot show, finds at most 15% as much; at most 25% of the cells hold no class through a period.",
+  "sources": [
+   "io_lulc",
+   "census_tiger"
+  ],
+  "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "Puerto Rico: 0.68%. Highest: Vega Alta (2.56%), Mayagüez (2.55%), San Sebastián (1.61%). Values under about 0.1% rest on few cells.",
+  "caveats": [
+   "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
+   "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
+   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",
+   "1,153 ha read as built area and then as trees. Built land seldom becomes forest, so part of this is likely the model reading tree cover over homes and streets."
+  ],
+  "see_also": [
+   "landcover.lcc_changed_pct",
+   "landcover.lcc_to_built_pct",
+   "landcover.lcc_from_trees_pct",
+   "land.landcover_change_layer"
+  ],
+  "where": {
+   "files": [
+    "landcover_series.json:lcc_to_trees_pct",
+    "landcover_barrio.json:lcc_to_trees_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Land cover (Impact Observatory)): shade municipalities, or barrios (Settings > Area), by",
+     "href": "index.html#e=lcc_to_trees_pct.f.value.gold.q.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "landcover.lcc_from_trees_pct",
+  "name": "Land that stopped being trees, 2017-2019 to 2022-2024 (% of the land)",
+  "ask": {
+   "en": [
+    "tree loss",
+    "forest loss"
+   ],
+   "es": [
+    "pérdida de árboles",
+    "pérdida de bosque"
+   ]
+  },
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment"
+  ],
+  "group": "Environment · Land cover (Impact Observatory)",
+  "kind": "variable",
+  "plain": "Out of every 100 parts of the area's land, how many were trees in 2017-2019 and another kind of cover in 2022-2024.",
+  "definition": "Land that was trees in 2017-2019 and another class in 2022-2024.",
+  "unit": "percent",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2024,
+   "last": 2024,
+   "frequency": "Rebuilt with python landcover.py; the periods move when Impact Observatory adds a year and landcover_change.py is changed."
+  },
+  "method": "landcover_change.py takes, for every 60 m cell of landcover.py, its most common class in each year. A cell counts as changed when that class is the same in 2017, 2018 and 2019, the same in 2022, 2023 and 2024, and the two differ. A cell that does not hold one class through a period is never counted as changed. The share is of the area's cells, cells that are water in both periods left out; municipios and Puerto Rico pool their barrios' cells. Checks at every build: between 0.3% and 4% of Puerto Rico's land changed; the same rule on alternating years (2017, 2019, 2021 against 2018, 2020, 2022), where a lasting change cannot show, finds at most 15% as much; at most 25% of the cells hold no class through a period.",
+  "sources": [
+   "io_lulc",
+   "census_tiger"
+  ],
+  "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "Puerto Rico: 0.3%. Highest: Rincón (1.38%), San Sebastián (1.08%), Naguabo (0.89%). Values under about 0.1% rest on few cells.",
+  "caveats": [
+   "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
+   "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed."
+  ],
+  "see_also": [
+   "landcover.lcc_changed_pct",
+   "landcover.lcc_to_built_pct",
+   "landcover.lcc_to_trees_pct",
+   "land.landcover_change_layer"
+  ],
+  "where": {
+   "files": [
+    "landcover_series.json:lcc_from_trees_pct",
+    "landcover_barrio.json:lcc_from_trees_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Land cover (Impact Observatory)): shade municipalities, or barrios (Settings > Area), by",
+     "href": "index.html#e=lcc_from_trees_pct.f.value.gold.q.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "land.landcover_change_layer",
+  "name": "Land cover change (Impact Observatory, image of 60 m cells)",
+  "group": "Terrain: map layers",
+  "kind": "layer",
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment"
+  ],
+  "plain": "A map of the land that was one kind of cover in 2017-2019 and another in 2022-2024, drawn in the color of what it became.",
+  "definition": "landcover_surface_change.png is an indexed Web Mercator image of 3649 x 1210 pixels of about 60 m, with a color only where a cell changed class: one color per pair of old and new class. landcover_surface_change.json gives its corners, size, pairs, and the hectares that each class gained and lost. The 2D map draws the new class's color. Below zoom 11 it draws squares of 3 or 5 cells (180 m or 300 m), each in the class most of its changed cells became, because a single cell would be too small to see; those squares are larger than the land that changed.",
+  "unit": "class",
+  "value_type": "geometry",
+  "geography": "Puerto Rico, Vieques and Culebra (Mona, Monito and Desecheo are not drawn)",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Rebuilt with landcover.py when Impact Observatory adds a year."
+  },
+  "method": "landcover_change.py takes, for every 60 m cell of landcover.py, its most common class in each year. A cell counts as changed when that class is the same in 2017, 2018 and 2019, the same in 2022, 2023 and 2024, and the two differ. A cell that does not hold one class through a period is never counted as changed. The share is of the area's cells, cells that are water in both periods left out; municipios and Puerto Rico pool their barrios' cells. Checks at every build: between 0.3% and 4% of Puerto Rico's land changed; the same rule on alternating years (2017, 2019, 2021 against 2018, 2020, 2022), where a lasting change cannot show, finds at most 15% as much; at most 25% of the cells hold no class through a period.",
+  "sources": [
+   "io_lulc"
+  ],
+  "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "The color is what the land became; click a mark for what it was. 11,345 ha changed in all. The largest move is from rangeland to trees (4,583 ha), then trees to built area (1,761 ha).",
+  "caveats": [
+   "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
+   "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
+   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",
+   "When the map is zoomed out the squares exaggerate the area: read the hectares in the legend or the shares by barrio."
+  ],
+  "see_also": [
+   "landcover.lcc_changed_pct",
+   "landcover.lcc_to_built_pct",
+   "land.landcover_layer"
+  ],
+  "where": {
+   "files": [
+    "landcover_surface_change.json:*",
+    "landcover_surface_change.png:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Land and protected areas, Land cover change",
+     "href": "index.html#l=landchange"
+    }
+   ]
+  },
+  "added": "2026-12-15"
  }
 ]

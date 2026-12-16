@@ -405,6 +405,8 @@ Adding the drought datasets (decision 107, step 5) took the area profile's scrip
 
 **Homes FEMA inspected on the dictionary page (decision 136, H9, 2026-12-15).** The entry of the layer, its source record and two glossary terms bring the page's data to 511.1 KB. The budget goes from 510 to 512 KB.
 
+**Land cover change on the dictionary page (decision 91, step B, 2026-12-15).** The layer's entry and its four datasets and the inspected homes of the paragraph above, brought the page's data to 511.5 of its 512 KB. On the map, the change image (53 KB) loads the first time the layer is switched on, with the script the land cover layer already uses.
+
 **Files with no dictionary entry (2026-12-15).** 27 published files had none that said what they hold. 18 entries (`dictionary_src/entries/knowledge_files.json`) and five links from existing entries
 describe them: 5.5 KB more on the dictionary page before it is ready . The data budget goes from 512 to 520 KB. The catalog index lists the same entries: it reaches 57.0 KB compressed (budget 56 to 60 KB), and the Data page, which reads it first, 67.7 KB (budget 67 to 71 KB).
 
