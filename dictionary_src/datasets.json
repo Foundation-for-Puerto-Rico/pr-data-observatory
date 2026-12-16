@@ -1929,6 +1929,33 @@
    "review": []
   },
   {
+   "id": "datapackage",
+   "file": "datapackage.json",
+   "title": {
+    "en": "Schemas of the published data files, as a Data Package: the columns of each file with their type, meaning and unit",
+    "es": "Esquemas de los archivos de datos publicados, como Data Package: las columnas de cada archivo con su tipo, significado y unidad"
+   },
+   "domains": [
+    "system.docs"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fpr_twin"
+   ],
+   "licence_class": "own",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "generated": true,
+   "review": []
+  },
+  {
    "id": "data_checks",
    "file": "data_checks.json",
    "title": {

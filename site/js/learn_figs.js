@@ -2,15 +2,14 @@
    called "In the observatory": the same idea on real data. Every figure comes from window.LEARN, which learn.py computes from the published data
    files (js/learn_items.js); nothing here is a typed number. Interface words are T() keys of the learn scope.
    This file is not part of the page's first load: js/learn_page.js adds it when a lesson is opened, or with the whole page (learn.html?view=all).
-   A lesson the visitor does (decision 137: all of "Read a map") draws itself from its own file and has nothing here. Nothing is stored and nothing is sent: the one
-   file read is the rain gauges' own layer, when its lesson is opened. */
+   A lesson the visitor does (decision 137: all of "Read a map" and of "Ask a question") draws itself from its own file and has nothing here.
+   Nothing is stored and nothing is sent. */
 (function () {
   'use strict';
   const L = window.LEARN;
   if (!L || !document.getElementById('lnCards')) return;
   const F = L.figures;
   const gloss = (el) => { if (window.Core && Core.glossary && Core.glossary.mark) Core.glossary.mark(el); };
-  const dist = (m) => (m >= 1000 ? T('{n} km', { n: fmt(m / 1000, m % 1000 ? 1 : 0) }) : T('{n} m', { n: fmt(m) }));
 
   // ---- C1 The size of the area changes the answer: one survey figure by municipio and by barrio; the fullest area at three sizes ----
   function drawAreasize() {
@@ -93,151 +92,5 @@
     gloss(el);
   }
 
-  // ---- B3 What is near: what each distance around a public plaza holds ----
-  let nearI = 1;   // 800 m, the distance the Area around a point tool opens with
-  function drawNear() {
-    const el = document.getElementById('lnNearFig'), n = F.near;
-    if (!el) return;
-    const ring = n.rings[nearI], base = n.rings[0], R = 92, C = 104;
-    const chips = n.rings.map((r, i) => `<button type="button" class="ln-chip" data-ring="${i}" aria-pressed="${i === nearI}">${esc(dist(r.m))}</button>`).join('');
-    // the chosen ring fills the drawing; the shorter distances are drawn inside it at the same scale
-    const inner = n.rings.slice(0, nearI).map(r => `<circle cx="${C}" cy="${C}" r="${(R * r.m / ring.m).toFixed(1)}" fill="none" stroke="#338CB3" stroke-width="1" stroke-dasharray="3 3"/>`).join('');
-    const svg = `<svg viewBox="0 0 208 208" role="img" aria-label="${esc(T('A ring of {d} around the plaza, with the shorter distances inside it', { d: dist(ring.m) }))}">` +
-      `<circle cx="${C}" cy="${C}" r="${R}" fill="#BDE0F2" stroke="#338CB3" stroke-width="2"/>${inner}` +
-      `<line x1="${C}" y1="${C}" x2="${C + R}" y2="${C}" stroke="#205D7B" stroke-width="1.5"/>` +
-      `<text x="${C + R / 2}" y="${C - 6}" font-size="13" font-weight="700" fill="#205D7B" text-anchor="middle">${esc(dist(ring.m))}</text>` +
-      `<circle cx="${C}" cy="${C}" r="6" fill="#FF4D38" stroke="#FFFFFF" stroke-width="2"/></svg>`;
-    const times = ring.m / base.m, x = times * times;
-    const stat = (v, label) => `<div class="ln-stat"><b>${v}</b><span>${esc(label)}</span></div>`;
-    const tr = (r, i) => `<tr${i === nearI ? ' class="ln-on"' : ''}><th scope="row">${esc(dist(r.m))}</th><td>${fmt(r.places)}</td><td>${fmt(r.residents)}</td><td>${fmt(r.km2, 1)}</td></tr>`;
-    el.innerHTML =
-      `<p>${Th('Around <b>{place}</b>, in {muni}. Choose a distance:', { place: n.place, muni: n.municipality })}</p>` +
-      `<div class="ln-switch" role="group" aria-label="${esc(T('Distance of the ring'))}">${chips}</div>` +
-      `<div class="ln-near">${svg}<div>` +
-      `<div class="ln-stats">${stat(fmt(ring.places), T('tourism places'))}${stat(fmt(ring.residents), T('residents, about'))}${stat(fmt(ring.km2, 1), T('km² of land and sea'))}</div>` +
-      `<p>${nearI ? Th('This ring holds <b>{x} times</b> the area of the {d} ring, for a distance {t} times as long.', { x: fmt(x, x % 1 ? 1 : 0), d: dist(base.m), t: fmt(times, times % 1 ? 1 : 0) })
-        : esc(T('This is the shortest distance. Choose a longer one and watch how fast the area grows.'))}</p>` +
-      `</div></div>` +
-      `<table class="ln-table"><caption>${esc(T('Every distance, in a straight line from the plaza'))}</caption>` +
-      `<thead><tr><th scope="col">${esc(T('Distance'))}</th><th scope="col">${esc(T('Tourism places'))}</th><th scope="col">${esc(T('Residents'))}</th><th scope="col">${esc(T('Area, km²'))}</th></tr></thead>` +
-      `<tbody>${n.rings.map(tr).join('')}</tbody></table>` +
-      `<p class="ln-small">${esc(T('Counted as the Area around a point tool counts them: every listed tourism place that has a point, and the residents of the 2020 Census blocks whose point falls inside the ring.'))}</p>`;
-    const at = `c=${n.lat},${n.lng},16`;
-    const a = document.getElementById('lnNearTry'), b = document.getElementById('lnNearRings');
-    if (a) a.href = `index.html#${at}&l=places&mt=b:study:saAroundH`;
-    if (b) b.href = `index.html#${at}&l=stops,rings`;
-    gloss(el);
-  }
-
-  // ---- B1 How many, how much: tourism places counted by barrio ----
-  function drawCount() {
-    const el = document.getElementById('lnCountFig'), c = F.count;
-    if (!el) return;
-    const label = (i) => (i === 0 ? T('none') : i === c.bins.length - 1 ? T('{n} or more', { n: fmt(c.bins[i]) }) : T('{a} to {b}', { a: fmt(c.bins[i]), b: fmt(c.bins[i + 1] - 1) }));
-    const max = Math.max(...c.hist);
-    const bars = c.hist.map((n, i) => `<li class="ln-row"><span class="ln-name">${esc(label(i))}</span>` +
-      `<span class="ln-track"><span class="ln-bar" style="width:${Math.max(1, Math.round(n / max * 100))}%"></span></span><span class="ln-num">${fmt(n)}</span></li>`).join('');
-    el.innerHTML =
-      `<p>${Th('Tourism places are counted in <b>{b}</b> barrios: {t} in all.', { b: fmt(c.barrios), t: fmt(c.total) })}</p>` +
-      `<p>${Th('The mean is <b>{mean}</b> places a barrio. The median barrio has <b>{median}</b>. {below} of the {b} barrios are below the mean.', { mean: fmt(c.mean, 1), median: fmt(c.median), below: fmt(c.below_mean), b: fmt(c.barrios) })}</p>` +
-      `<p>${Th('{barrio}, in {muni}, has {max}. {none} barrios have none. The tenth of the barrios with the most hold {share}% of all the places.', { barrio: c.max_barrio, muni: c.max_municipio, max: fmt(c.max), none: fmt(c.none), share: fmt(c.top_decile_share, 1) })}</p>` +
-      `<p class="ln-cap">${esc(T('Barrios by the number of tourism places they hold'))}</p><ol class="ln-bars ln-hist">${bars}</ol>` +
-      `<p class="ln-small">${esc(T('Tourism places as the observatory counts them, by the barrio each one falls in.'))}</p>`;
-    gloss(el);
-  }
-
-  // ---- B2 What overlaps: tourism places inside another layer ----
-  let overlayKey = 'flood';
-  function drawOverlay() {
-    const el = document.getElementById('lnOverlayFig'), o = F.overlay;
-    if (!el) return;
-    const L2 = o[overlayKey];
-    const chip = (k, label) => `<button type="button" class="ln-chip" data-overlay="${k}" aria-pressed="${overlayKey === k}">${esc(label)}</button>`;
-    const rows = L2.top.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3], 1)}%</td></tr>`).join('');
-    el.innerHTML =
-      `<div class="ln-switch" role="group" aria-label="${esc(T('Layer placed under the tourism places'))}">${chip('flood', T('Flood hazard area'))}${chip('protected', T('Protected areas'))}</div>` +
-      `<p>${overlayKey === 'flood'
-        ? Th('<b>{n}</b> of the {t} tourism places are inside FEMA\'s Special Flood Hazard Area: <b>{pct}%</b>.', { n: fmt(L2.inside), t: fmt(o.places), pct: fmt(L2.pct, 1) })
-        : Th('<b>{n}</b> of the {t} tourism places are inside a protected area: <b>{pct}%</b>.', { n: fmt(L2.inside), t: fmt(o.places), pct: fmt(L2.pct, 1) })}</p>` +
-      `<table class="ln-table"><caption>${esc(T('The five municipios with the largest share inside'))}</caption>` +
-      `<thead><tr><th scope="col">${esc(T('Municipio'))}</th><th scope="col">${esc(T('Inside'))}</th><th scope="col">${esc(T('Tourism places'))}</th><th scope="col">${esc(T('Share'))}</th></tr></thead><tbody>${rows}</tbody></table>` +
-      `<p>${esc(Tn(L2.none, '{n} municipio has no place inside.', '{n} municipios have no place inside.'))}</p>` +
-      `<p class="ln-small">${esc(T('Each place is a point; the build checks which outline it falls in.'))}</p>`;
-    gloss(el);
-  }
-
-  // ---- B4 How to get there: a walk along the roads beside the ring of the same distance ----
-  let walkI = 1;   // 10 minutes
-  function drawWalk() {
-    const el = document.getElementById('lnNetworkFig'), w = F.walk;
-    if (!el) return;
-    const s = w.steps[walkI];
-    const chips = w.steps.map((x, i) => `<button type="button" class="ln-chip" data-walk="${i}" aria-pressed="${i === walkI}">${esc(T('{n} minutes', { n: fmt(x.min) }))}</button>`).join('');
-    const pair = (label, a, b2, d) => `<li class="ln-row ln-b"><span class="ln-name">${esc(T('Ring'))}</span><span class="ln-track"><span class="ln-bar" style="width:100%"></span></span><span class="ln-num">${fmt(a, d)}</span></li>` +
-      `<li class="ln-row ln-a"><span class="ln-name">${esc(T('Walk'))}</span><span class="ln-track"><span class="ln-bar" style="width:${Math.max(1, Math.round(b2 / a * 100))}%"></span></span><span class="ln-num">${fmt(b2, d)}</span></li>`;
-    const tr = (x, i) => `<tr${i === walkI ? ' class="ln-on"' : ''}><th scope="row">${esc(T('{n} minutes', { n: fmt(x.min) }))}</th><td>${esc(dist(x.m))}</td><td>${fmt(x.residents)}</td><td>${fmt(x.ring_residents)}</td><td>${fmt(x.km2, 1)}</td><td>${fmt(x.ring_km2, 1)}</td></tr>`;
-    el.innerHTML =
-      `<p>${Th('A walk from <b>{place}</b>, in {muni}, at 4.8 km an hour. Choose the minutes:', { place: w.place, muni: w.municipality })}</p>` +
-      `<div class="ln-switch" role="group" aria-label="${esc(T('Minutes of the walk'))}">${chips}</div>` +
-      `<p>${Th('In <b>{min} minutes</b> ({d}) the walk along mapped roads reaches about <b>{r}</b> residents. The ring of {d} holds {rr}. The walk reaches <b>{pct}%</b> of them.',
-        { min: fmt(s.min), d: dist(s.m), r: fmt(s.residents), rr: fmt(s.ring_residents), pct: fmt(s.residents / s.ring_residents * 100) })}</p>` +
-      `<p class="ln-cap">${esc(T('Residents'))}</p><ol class="ln-bars ln-pair">${pair('', s.ring_residents, s.residents, 0)}</ol>` +
-      `<p class="ln-cap">${esc(T('Area, km²'))}</p><ol class="ln-bars ln-pair">${pair('', s.ring_km2, s.km2, 1)}</ol>` +
-      `<table class="ln-table"><caption>${esc(T('Every walk, beside the ring of the same distance'))}</caption>` +
-      `<thead><tr><th scope="col">${esc(T('Walk'))}</th><th scope="col">${esc(T('Distance'))}</th><th scope="col">${esc(T('Residents, walk'))}</th><th scope="col">${esc(T('Residents, ring'))}</th><th scope="col">${esc(T('km², walk'))}</th><th scope="col">${esc(T('km², ring'))}</th></tr></thead>` +
-      `<tbody>${w.steps.map(tr).join('')}</tbody></table>` +
-      `<p class="ln-small">${esc(T('Traced as the Walking time tool traces it, on the mapped roads; residents of the 2020 Census blocks whose point falls inside.'))}</p>`;
-    const a = document.getElementById('lnWalkTry');
-    if (a) a.href = `index.html#c=${w.lat},${w.lng},15&mt=b:study:saWalkH`;
-    gloss(el);
-  }
-
-  // ---- B5 Between measurements: how far apart the rain gauges are (read from the layer's own file when the lesson comes into view) ----
-  let rainP = null;
-  function drawBetween() {
-    const el = document.getElementById('lnBetweenFig');
-    if (!el || rainP) return;
-    el.innerHTML = `<p class="ln-small">${esc(T('Reading the rain gauges…'))}</p>`;
-    rainP = fetchJson('data/rain_gauges.geojson').then((g) => {   // common.js: tried again once when a download fails
-      const pts = g.features.map(f => f.geometry.coordinates).filter(c => Array.isArray(c) && isFinite(c[0]) && isFinite(c[1]));
-      const km = (a, b2) => Math.hypot((a[0] - b2[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b2[1]) * 110.574);
-      const near = pts.map((a, i) => Math.min(...pts.filter((_, j) => j !== i).map(b2 => km(a, b2)))).sort((x, y) => x - y);
-      const median = near.length % 2 ? near[(near.length - 1) / 2] : (near[near.length / 2 - 1] + near[near.length / 2]) / 2;
-      el.innerHTML =
-        `<p>${Th('<b>Rainfall</b> draws <b>{n}</b> rain gauges for {km2} km² of land: one gauge for every <b>{per}</b> km².', { n: fmt(pts.length), km2: fmt(F.land_km2), per: fmt(F.land_km2 / pts.length) })}</p>` +
-        `<p>${Th('From a gauge, the nearest other gauge is {med} km away (the median). The most isolated gauge is <b>{max} km</b> from any other.', { med: fmt(median, 1), max: fmt(near[near.length - 1], 1) })}</p>` +
-        `<p>${Th('<b>Surface heat</b> has a measured value in every cell of {m} m.', { m: fmt(F.shapes.cell_m) })}</p>` +
-        `<p class="ln-small">${esc(T('The gauges are read from the layer\'s own file as you open this lesson, so the count is today\'s.'))}</p>`;
-      gloss(el);
-    }, () => { rainP = null; el.innerHTML = `<p class="ln-small">${esc(T('The rain gauges could not be read. Check your connection and open the lesson again.'))}</p>`; });
-  }
-
-  // ---- B6 Where things concentrate: tourism places counted in hexagons of equal area ----
-  function drawHex() {
-    const el = document.getElementById('lnConcentrateFig'), h = F.hex;
-    if (!el) return;
-    el.innerHTML =
-      `<p>${Th('The <b>{p}</b> tourism places on the map fall in <b>{c}</b> hexagons of {a} km².', { p: fmt(h.places), c: fmt(h.cells), a: fmt(h.km2) })}</p>` +
-      `<p>${Th('Half of the places are in only <b>{h}</b> of those hexagons ({pct}%). The ten fullest hold {t}% of all the places.', { h: fmt(h.half_cells), pct: fmt(h.half_pct_of_cells, 1), t: fmt(h.top10_pct, 1) })}</p>` +
-      `<p>${Th('The fullest hexagon has {max} places. {one} hexagons have a single place.', { max: fmt(h.max), one: fmt(h.one) })}</p>` +
-      `<p class="ln-small">${esc(T('Counted as "Places in hexagons" counts them, with the map\'s own filters.'))}</p>`;
-    gloss(el);
-  }
-
-  // a pressed chip redraws its lesson and keeps the keyboard focus on the same choice
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('.ln-chip');
-    if (!b) return;
-    if (b.dataset.ring) { nearI = +b.dataset.ring; drawNear(); const f = document.querySelector(`.ln-chip[data-ring="${nearI}"]`); if (f) f.focus(); }
-    else if (b.dataset.overlay) { overlayKey = b.dataset.overlay; drawOverlay(); const f = document.querySelector(`.ln-chip[data-overlay="${overlayKey}"]`); if (f) f.focus(); }
-    else if (b.dataset.walk) { walkI = +b.dataset.walk; drawWalk(); const f = document.querySelector(`.ln-chip[data-walk="${walkI}"]`); if (f) f.focus(); }
-  });
-
-  drawNear(); drawCount(); drawOverlay(); drawWalk(); drawHex(); drawAreasize(); drawCause(); drawLeftout(); drawOwndata(); drawQgis();
-  // the rain gauges are a file of their own: it is read only when its lesson comes near the screen
-  const between = document.getElementById('lesson-between');
-  if (between && typeof IntersectionObserver === 'function') { const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); drawBetween(); } }, { rootMargin: '600px' }); io.observe(between); }
-  else if (between) drawBetween();
-  const toBetween = () => { if (location.hash === '#lesson-between') drawBetween(); };   // a link straight to the lesson
-  window.addEventListener('hashchange', toBetween); toBetween();
+  drawAreasize(); drawCause(); drawLeftout(); drawOwndata(); drawQgis();
 })();

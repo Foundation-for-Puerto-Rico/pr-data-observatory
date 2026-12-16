@@ -1,6 +1,7 @@
 // The figures of the Learn page that the map's own code must compute, so a lesson and the tool it opens give the same numbers (docs/learn.md).
 // learn.py runs this with Node and reads the JSON it prints:
 //   node learn_src/figures.js <site dir> <lng> <lat> <minutes,comma separated> <the registry's figures.classes, as JSON> <its figures.read, as JSON>
+//                             <its figures.ask, as JSON> <its figures.near, as JSON>
 // walk: the area within a walk of so many minutes along mapped roads from the point, exactly as the Walking time tool traces it
 //       (Core.study.walkArea on js/roads.js's graph, 80 m a minute), with its residents (2020 Census blocks whose point is inside).
 // hex:  the tourism places the map draws, counted in hexagons of 10 km² exactly as "Places in hexagons" counts them (Core.hexbin).
@@ -16,13 +17,16 @@ const R = new ctx.Roads(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength
 const blocks = JSON.parse(fs.readFileSync(path.join(site, 'data', 'population_blocks.json'), 'utf8'));   // [lon, lat, residents, ...]
 const WALK_MPM = 80;   // site/js/studyareas.js: 4.8 km/h
 
+const walked = [];   // the same walks with their outlines, for the lesson that draws them (learn_src/do_ask.js)
 const walk = mins.map((min) => {
   const w = Study.walkArea(R, lng, lat, min * WALK_MPM);
   if (!w) throw new Error('no walkable road near the point');
   const box = Study.bbox(w.geometry);
   let residents = 0;
   for (const k of blocks) if (k[0] >= box[0] && k[0] <= box[2] && k[1] >= box[1] && k[1] <= box[3] && Study.inside(w.geometry, k[0], k[1])) residents += k[2];
-  return { min, m: min * WALK_MPM, km2: +Study.areaKm2(w.geometry).toFixed(2), residents };
+  const one = { min, m: min * WALK_MPM, km2: +Study.areaKm2(w.geometry).toFixed(2), residents };
+  walked.push({ ...one, g: w.geometry });
+  return one;
 });
 
 const places = JSON.parse(fs.readFileSync(path.join(site, 'data', 'places.json'), 'utf8'))
@@ -118,7 +122,10 @@ const cm = Stats.correlation(deg, vals, names.length), bd = AB.bachelors_pct.yea
 const cause = { year: +yr, x: 'bachelors_pct', y: 'poverty_pct', muni: { r: +cm.r.toFixed(2), n: cm.n, points: deg.map((d, i) => [d, vals[i]]) }, barrio: { r: +cb.r.toFixed(2), n: cb.n } };
 
 // the other lessons of "Read a map" that the visitor does (decision 137, step 3): learn_src/do_read.js, with the same files and the same code of the map
+const barrioFc = JSON.parse(fs.readFileSync(path.join(site, 'data', 'barrios.geojson'), 'utf8')), allPlaces = JSON.parse(fs.readFileSync(path.join(site, 'data', 'places.json'), 'utf8'));
 const read = require('./do_read.js')(site, JSON.parse(process.argv[7] || '{}'), { Study, Classify, Palettes, MiniMap, Reliability: require(path.join(site, 'js', 'core', 'reliability.js')), names, hs, yr, muni, lng, lat,
-  barrios: JSON.parse(fs.readFileSync(path.join(site, 'data', 'barrios.geojson'), 'utf8')), places: JSON.parse(fs.readFileSync(path.join(site, 'data', 'places.json'), 'utf8')), ab });
+  barrios: barrioFc, places: allPlaces, ab });
+// the lessons of "Ask a question" that the visitor does (decision 137, step 4): learn_src/do_ask.js
+const ask = require('./do_ask.js')(site, JSON.parse(process.argv[8] || '{}'), { Study, Classify, Palettes, Hexbin, names, muni, barrios: barrioFc, places: allPlaces, blocks, walk: walked, mm, plaza: JSON.parse(process.argv[9] || '{}') });
 
-process.stdout.write(JSON.stringify({ walk, hex, relations, classes, cause, map, read }));
+process.stdout.write(JSON.stringify({ walk, hex, relations, classes, cause, map, read, ask }));

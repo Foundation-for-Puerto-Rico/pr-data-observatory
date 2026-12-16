@@ -40,6 +40,7 @@ import requests
 import facilities as fa
 import housing_series as hs
 import xlsx_lite
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "assisted_housing"
@@ -237,7 +238,7 @@ def build(refresh=False, check=False):
         f"USDA {n['usda']['drawn']} drawn of {n['usda']['properties']} (report of {n['usda']['report_date']})")
     if check:
         old = json.loads(OUT_LAYER.read_text(encoding="utf-8")) if OUT_LAYER.exists() else None
-        if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+        if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
             print(f"{OUT_LAYER.name} is not what the cache gives: run python assisted_housing.py")
             return 1
         print(f"{OUT_LAYER.name} matches the cache")

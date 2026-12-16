@@ -123,8 +123,8 @@ def problems(doc, supply=None):
     """What breaks the rules or the arithmetic: a list of sentences (empty when the file is sound)."""
     bad = []
     n_m, n_t = len(doc["municipios"]["ids"]), len(doc["types"])
-    if set(doc) - {"basis", "categories", "types", "municipios", "releases", "years", "built"}:
-        bad.append(f"fields {sorted(set(doc) - {'basis', 'categories', 'types', 'municipios', 'releases', 'years', 'built'})} beyond the counts")
+    if set(doc) - {"basis", "categories", "types", "municipios", "releases", "years", "built", "source_ids"}:
+        bad.append(f"fields {sorted(set(doc) - {'basis', 'categories', 'types', 'municipios', 'releases', 'years', 'built', 'source_ids'})} beyond the counts")
     if len({tuple(t) for t in doc["types"]}) != n_t or any(t[0] not in doc["categories"] for t in doc["types"]):
         bad.append("types repeat or fall outside the four categories")
     rels = [r["release"] for r in doc["releases"]]
