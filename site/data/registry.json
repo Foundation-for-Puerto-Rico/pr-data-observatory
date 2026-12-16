@@ -1,7 +1,7 @@
 {
  "built": "2026-12-16",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 171034653,
+ "total_bytes": 171033186,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 261,
-  "bytes": 171034653,
+  "bytes": 171033186,
   "records": 11577098,
   "fields": 3226,
   "values": 16183450,
@@ -558,7 +558,7 @@
   {
    "date": "2026-12-16",
    "files": 261,
-   "bytes": 171034653,
+   "bytes": 171033186,
    "records": 11577098,
    "fields": 3226,
    "values": 16183450,
@@ -1599,7 +1599,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36817,
-   "gzip_bytes": 11002,
+   "gzip_bytes": 11005,
    "loaded_by": [
     {
      "route": "map",
@@ -1634,7 +1634,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-16",
-   "versions": 483,
+   "versions": 484,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2087,8 +2087,8 @@
   {
    "file": "commuting_series.json",
    "title": "Daytime population and commuting by municipio, calculated from the Census Bureau's commuting flows of 2016-2020 and the 2020 Census",
-   "bytes": 7881,
-   "gzip_bytes": 3374,
+   "bytes": 7858,
+   "gzip_bytes": 3360,
    "loaded_by": [
     {
      "route": "profile",
@@ -2121,8 +2121,8 @@
    "values": 474,
    "vertices": null,
    "first_published": "2026-11-14",
-   "last_updated": "2026-11-25",
-   "versions": 2,
+   "last_updated": "2026-12-16",
+   "versions": 3,
    "documented_by": 3,
    "review": {
     "status": "none",
@@ -4400,8 +4400,8 @@
   {
    "file": "facility_exposure_series.json",
    "title": "Public facilities, public school students and main roads inside FEMA's 1% flood area, NOAA's 3 ft sea level rise area and the USGS high landslide susceptibility classes, by municipio (overlaid from the observatory's layers)",
-   "bytes": 24576,
-   "gzip_bytes": 4855,
+   "bytes": 24553,
+   "gzip_bytes": 4838,
    "loaded_by": [
     {
      "route": "compare",
@@ -4430,8 +4430,8 @@
    "values": 1333,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-11-25",
-   "versions": 5,
+   "last_updated": "2026-12-16",
+   "versions": 6,
    "documented_by": 17,
    "review": {
     "status": "unstated",
@@ -9281,8 +9281,8 @@
   {
    "file": "spending_federal.json",
    "title": "Federal money in Puerto Rico by function, program and award type (USAspending obligations, federal fiscal years)",
-   "bytes": 100172,
-   "gzip_bytes": 40598,
+   "bytes": 100143,
+   "gzip_bytes": 40576,
    "loaded_by": [
     {
      "route": "publicspending",
@@ -9304,8 +9304,8 @@
    "values": 13860,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-11-18",
-   "versions": 3,
+   "last_updated": "2026-12-16",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "open",
@@ -9432,8 +9432,8 @@
   {
    "file": "spending_outlays.json",
    "title": "Federal grants and contracts in Puerto Rico: obligated and paid out, by function and signing year (USAspending)",
-   "bytes": 26445,
-   "gzip_bytes": 11719,
+   "bytes": 26416,
+   "gzip_bytes": 11699,
    "loaded_by": [
     {
      "route": "publicspending",
@@ -9455,8 +9455,8 @@
    "values": 2704,
    "vertices": null,
    "first_published": "2026-11-13",
-   "last_updated": "2026-11-13",
-   "versions": 1,
+   "last_updated": "2026-12-16",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "open",
@@ -9542,8 +9542,8 @@
   {
    "file": "spending_state.json",
    "title": "Commonwealth budget: spent, approved and proposed by agency, fund, function and concept of expense (OGP)",
-   "bytes": 103168,
-   "gzip_bytes": 28488,
+   "bytes": 103139,
+   "gzip_bytes": 28457,
    "loaded_by": [
     {
      "route": "publicspending",
@@ -9565,8 +9565,8 @@
    "values": 14840,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-11-18",
-   "versions": 4,
+   "last_updated": "2026-12-16",
+   "versions": 5,
    "documented_by": 1,
    "review": {
     "status": "open",
@@ -11035,8 +11035,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 235067,
-   "gzip_bytes": 68672,
+   "bytes": 233755,
+   "gzip_bytes": 68330,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11054,7 +11054,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-16",
-   "versions": 89,
+   "versions": 90,
    "documented_by": 3,
    "review": {
     "status": "none",
@@ -11294,8 +11294,8 @@
   {
    "file": "wcrp_social.json",
    "title": "WCRP Social Capital map: community assets of the Comunidades Especiales and municipio counts",
-   "bytes": 40993,
-   "gzip_bytes": 12221,
+   "bytes": 40971,
+   "gzip_bytes": 12202,
    "loaded_by": [
     {
      "route": "wcrp",
@@ -11322,8 +11322,8 @@
    "values": 7287,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-10-19",
-   "versions": 1,
+   "last_updated": "2026-12-16",
+   "versions": 2,
    "documented_by": 2,
    "review": {
     "status": "cleared",
