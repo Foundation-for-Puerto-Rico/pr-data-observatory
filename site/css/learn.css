@@ -201,3 +201,11 @@ ol.ln-cards .ln-card { flex: 1; scroll-margin-top: calc(var(--topbar-height) + 6
 .lk-wide{flex:1 1 180px;display:flex;max-width:300px}
 .lk-wide .lk-range{flex:1 1 auto;max-width:none}
 .lk-map .mm g>line{vector-effect:non-scaling-stroke}
+/* lesson D3: a list of steps, each with what it gives (decision 138) */
+.lk-steps{margin:8px 0 12px;padding-left:24px;max-width:760px}
+.lk-steps>li{margin-bottom:8px;padding:8px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.lk-steps>li.lk-again{border-left:4px solid var(--color-primary)}
+.lk-steps li p{margin:4px 0 0;font-size:14px}
+.lk-set{display:inline-block;font-size:13.5px;padding:1px 8px;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.lk-tag{font-size:12px;color:var(--color-text-muted);margin-left:6px}
+.lk-again .lk-tag{color:var(--color-text);font-weight:700}

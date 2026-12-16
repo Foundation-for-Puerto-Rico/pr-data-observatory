@@ -134,6 +134,8 @@ Three things changed for every workflow, not only the examples:
 
 To add an example: add it to `EXAMPLES`, add its file to the page's `on_use` list in `dictionary_src/routes.json`, give its columns words in `NAMES` if they are codes, and write the Spanish in `i18n_src/es/workspace_pages.json`.
 
+**The button "Learn how to use Workflows"** beside the title opens lesson D3 of the Learn page, "Steps that give a result" (`learn.html#lesson-workflow`; `docs/learn.md`). The lesson runs this page's code when it is built, so a change to a step, to the schools example or to a button's words needs `python learn.py` and a look at the lesson.
+
 ## A new page
 
 1. Copy the `<header class="topbar">` of an existing page, with its eight links. `tests/test_learn.py` checks the Learn link on every page.
