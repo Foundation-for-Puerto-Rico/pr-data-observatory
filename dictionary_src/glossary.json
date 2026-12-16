@@ -17438,6 +17438,68 @@
   ]
  },
  {
+  "id": "zip-code-tabulation-area",
+  "term": "ZIP Code Tabulation Area",
+  "term_es": "Área de Tabulación por Código Postal",
+  "expansion": "ZCTA",
+  "expansion_es": "",
+  "plain": "An area the Census Bureau draws from census blocks to stand for a postal ZIP code, so that data by ZIP code can be put on a map. It follows the ZIP code most addresses in each block use, so its edges are approximate, and a ZIP code used only for post office boxes has no area.",
+  "plain_es": "Un área que el Negociado del Censo dibuja con bloques censales para representar un código postal, de modo que los datos por código postal puedan ponerse en un mapa. Sigue el código postal que usa la mayoría de las direcciones de cada bloque, así que sus bordes son aproximados, y un código postal que solo se usa para apartados postales no tiene área.",
+  "source": {
+   "name": "US Census Bureau, ZIP Code Tabulation Areas (ZCTAs)",
+   "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "ZIP Code Tabulation Area",
+    "ZIP Code Tabulation Areas",
+    "ZIP code area",
+    "ZIP code areas"
+   ],
+   "es": [
+    "Área de Tabulación por Código Postal",
+    "áreas de código postal"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.fema_homes_zip"
+  ]
+ },
+ {
+  "id": "valid-registration-fema",
+  "term": "Valid registration (FEMA)",
+  "term_es": "Solicitud válida (FEMA)",
+  "expansion": "",
+  "plain": "A household's application for FEMA Individual Assistance that counts in FEMA's figures: the applicant is in a state and county declared for Individual Assistance and registered within the period FEMA set for the disaster.",
+  "plain_es": "La solicitud de un hogar a la Asistencia Individual de FEMA que cuenta en las cifras de FEMA: el solicitante está en un estado y condado declarados para Asistencia Individual y solicitó dentro del periodo que FEMA fijó para el desastre.",
+  "source": {
+   "name": "FEMA, OpenFEMA Dataset: Housing Assistance Program Data - Owners - v2 (data dictionary, field validRegistrations)",
+   "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "valid registrations",
+    "valid registration"
+   ],
+   "es": [
+    "solicitudes válidas",
+    "solicitud válida"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.fema_homes_zip"
+  ],
+  "hold_es": "compliance"
+ },
+ {
   "id": "vertical-exaggeration",
   "term": "Vertical exaggeration",
   "term_es": "Exageración vertical",
