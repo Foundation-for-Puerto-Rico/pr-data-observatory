@@ -91,7 +91,8 @@ For estimates from a sample survey, which here means the American Community Surv
 | Rule | Kept by |
 |---|---|
 | An estimate keeps the margin of error its publisher gives, at 90% confidence, in a field of its own. | written (`docs/engine.md`, `docs/small-area.md`) |
-| An estimate is marked **less reliable** when its margin is above 30% of its value, or when the estimate is zero and has a margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| An estimate is marked **less reliable** when its margin is above 30% of its value, when the estimate is zero and has a margin, or when it is a share of exactly 100% with no margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE` and `isWhole`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| An estimate with no margin for another reason is not marked, and the legend says how many there are. | **required** (`site/js/core/reliability.js`, `bare`; `tests/core.test.js`) |
 | The mark shows wherever the figure does: hatching on a shaded map, a dashed outline on a symbol, a row in the legend with its count, italics and a note in pop-ups and tables, and text for screen readers. | **required** (`tests/core.test.js`, `tests/browser/expected.json`) |
 | The margin of a sum is the square root of the sum of the squared margins. The margin of a share uses the Census Bureau's formula for a proportion. Margins are never added or averaged. | **required** (`small_area.py`, `housing_series.py`, `commuting.py`; `tests/test_small_area.py`) |
 | A series worked out from two others carries no margin, and its card says so. | written (`docs/adding-data.md`) |
