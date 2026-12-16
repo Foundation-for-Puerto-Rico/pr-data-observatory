@@ -543,6 +543,7 @@ kbd { font: 11px ui-monospace, Consolas, monospace; background: var(--color-bg);
 
 /* ── Land use: classes on the map, and the analysis panel (js/landuse_view.js) ── */
 .legend-box label.lu-cls { cursor: pointer; }
+.lcc-img { image-rendering: pixelated; }   /* land cover change: each cell keeps its edges and its color */
 .legend-box label.lu-cls input { margin: 0; accent-color: var(--color-primary); }
 .legend-box .legend-title small { font-weight: 400; color: var(--color-text-muted); margin-left: 4px; }
 .lu-open { margin: 4px 0 2px; }
