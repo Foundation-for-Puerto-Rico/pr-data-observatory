@@ -21,7 +21,7 @@
   },
   "method": "ogp_budget.py reads every OGP data sheet (Sábana) linked from www.presupuestos.pr.gov: one line per agency, fund, program, concept and object of expense, in thousands of dollars. Each fiscal year and stage comes from the newest sheet whose lines add up to its stated total within 0.5% (the FY27 approved sheet leaves out lines with no FY27 money, so its FY25 and FY26 columns are not used; a draft marked Privileged & Confidential is not read). Each line's function and concept come from the function crosswalk (dictionary_src/spending_crosswalk.csv): debt amortization and pensions are debt_pensions whatever the agency, a few programs and objects of the custodial accounts have their own function, and every other line takes its agency's. The lines are added up by agency, fund, concept and function.",
   "how_to_read": "Compare an approved column with the actual one of the same year to see how far spending ran from the budget, and the proposed with the approved to see what the Legislature changed. Never add two columns: they are different stages, or different years, of the same money.",
-  "cautions": [
+  "caveats": [
    "The function of each line comes from a crosswalk reviewed on 2026-11-09 (UN COFOG); about one dollar in twenty of FY2025 to FY2027 is 'other' (one in nine in FY2024, whose custodial lines use other codes), mostly the lottery, the Gaming Commission and lines of the custodial accounts that mix several purposes.",
    "The sheets cover the agencies in the fiscal plan, not public corporations with their own budgets (the electric and water utilities, for example).",
    "Federal funds in the budget are also federal awards in USAspending: never add the two.",
