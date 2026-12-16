@@ -144,6 +144,22 @@
   "layers.fema_homes_zip": {
    "name": "Viviendas inspeccionadas por FEMA tras desastres, por código postal (capa del mapa)",
    "how_to_read": "Los códigos postales más oscuros tuvieron más viviendas con daños por cada 100 viviendas. Tras el huracán María los inspectores registraron daños en 366,332 viviendas de hogares que solicitaron; tras el huracán Fiona, 62,798; tras los terremotos de 2020, 28,577; tras el huracán Irene, 25,010. Haga clic en un código postal para ver las solicitudes, las viviendas con daños de dueños e inquilinos y la ayuda aprobada de cada desastre."
+  },
+  "communities.federal_civil": {
+   "name": "Casos civiles federales presentados en Puerto Rico por año, naturaleza del pleito y base de jurisdicción",
+   "how_to_read": "Un caso presentado es una reclamación hecha, no una reclamación probada. Mire una naturaleza del pleito a la vez, porque un alza en el total puede venir de un solo tipo de caso.",
+   "_en": {
+    "name": "8b4b283c",
+    "how_to_read": "2df13bcc"
+   }
+  },
+  "economy.ssi_gap": {
+   "name": "Seguridad de Ingreso Suplementario (SSI) y Puerto Rico: lo que pagaría el programa, por municipio (estimado)",
+   "how_to_read": "La cantidad de un municipio es una parte de un solo estimado para la isla; no es una cifra del Seguro Social ni un conteo de las personas que cualificarían.",
+   "_en": {
+    "name": "2a8310ae",
+    "how_to_read": "28bd2cc6"
+   }
   }
  },
  "sources": {
@@ -218,6 +234,13 @@
   "US dollars of federal share obligated, by year of disaster declaration (not adjusted for inflation)": "Dólares estadounidenses de la parte federal obligada, por año de la declaración de desastre (no ajustados por inflación)",
   "US dollars of subsidy cost (the estimated federal cost of loans and loan guarantees) in the federal fiscal year (not adjusted for inflation)": "Dólares estadounidenses de costo del subsidio (el costo federal estimado de los préstamos y las garantías de préstamo) en el año fiscal federal (no ajustados por inflación)",
   "households (applicants approved for FEMA assistance), by year of disaster declaration": "hogares (solicitantes aprobados para asistencia de FEMA), por año de la declaración de desastre",
-  "units (count); US dollars as printed in the study (the page gives no price year)": "unidades (conteo); dólares estadounidenses tal como aparecen en el estudio (la página no indica el año de los precios)"
+  "units (count); US dollars as printed in the study (the page gives no price year)": "unidades (conteo); dólares estadounidenses tal como aparecen en el estudio (la página no indica el año de los precios)",
+  "Federal civil cases": "Casos civiles federales",
+  "Puerto Rico as a whole (US District Court for the District of Puerto Rico)": "Puerto Rico en su conjunto (Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico)",
+  "When the Federal Judicial Center's file holds the whole next year.": "Cuando el archivo del Federal Judicial Center contiene completo el año siguiente.",
+  "cases filed": "casos presentados",
+  "Supplemental Security Income (SSI)": "Seguridad de Ingreso Suplementario (SSI)",
+  "US dollars (not adjusted for inflation); people; dollars per resident": "dólares (sin ajustar por inflación); personas; dólares por residente",
+  "When the actuary publishes a new estimate, or the survey or the payment for one person changes. The split is for one year.": "Cuando el actuario publica un estimado nuevo, o cambia la encuesta o el pago para una persona. El reparto es de un solo año."
  }
 }

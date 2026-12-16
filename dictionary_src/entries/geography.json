@@ -560,7 +560,7 @@
     "group": "Geography crosswalk",
     "kind": "table",
     "plain": "The regions the observatory offers: the 15 municipios of the Eastern Region of FPR's Eastern Region Strategic Vision and the seven tourism regions. A region's figures are always added up from its municipios.",
-    "definition": "The file geo/regions.json lists 8 regions. Each has an id (ersv, or the crosswalk's reg- code), a kind (planning or tourism), a name in Spanish and English, its source, and the codes and names of its municipios. Figures are not stored: counts are added from the municipios, shares whose parts are published are pooled (the sum of the parts over the sum of the base), and any other rate, median or level is shown as the range of its municipios (map) or as the average of its municipios weighted by residents, marked as an estimate (regional profile).",
+    "definition": "The file geo/regions.json lists 8 regions. Each has an id (ersv, or the crosswalk's reg- code), a kind (planning or tourism), a name in Spanish and English, its source, and the codes and names of its municipios. Figures are not stored: counts are added from the municipios, shares whose parts are published are pooled (the sum of the parts over the sum of the base), and any other rate, median or level is shown as the range of its municipios (map) or as the average of its municipios weighted by residents, marked as an estimate (regional profile). geo/mapby.geojson holds the outlines the map draws when it shades the seven tourism regions (kind tourism) or the 8 senatorial districts (kind senate).",
     "unit": "table of regions",
     "value_type": "code",
     "geography": "8 regions: 1 FPR planning region and 7 tourism regions, each a set of whole municipios",
@@ -573,7 +573,9 @@
     "method": "regions.py reads the tourism region of each municipio from the crosswalk (geo.crosswalk) and the Eastern Region's list from the program, checks that each Eastern Region code has the name the crosswalk gives it, and writes the file. python regions.py --check compares a rebuild with the published file. The seven tourism regions cover the 78 municipios once each (tests/profile_region.test.js).",
     "sources": [
       "fpr_twin",
-      "prtc_regions"
+      "prtc_regions",
+      "census_tiger",
+      "census_tiger_sld"
     ],
     "source_detail": "FPR, Eastern Region Economic Development Council, Human Capital Demographic Profile (2025): the list of the 15 municipios; the crosswalk for the tourism regions",
     "how_to_read": "Choose a region in the map's Region tab, or open profile.html?region=ersv. The Eastern Region (ERSV) is Canóvanas, Ceiba, Culebra, Fajardo, Humacao, Juncos, Las Piedras, Loíza, Luquillo, Maunabo, Naguabo, Río Grande, San Lorenzo, Vieques and Yabucoa: 409,525 residents in the 2020 Census.",
@@ -587,7 +589,8 @@
     ],
     "where": {
       "files": [
-        "geo/regions.json:*"
+        "geo/regions.json:*",
+        "geo/mapby.geojson:*"
       ],
       "view": [
         {
