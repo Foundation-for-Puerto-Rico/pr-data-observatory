@@ -1,7 +1,7 @@
 {
  "built": "2026-12-15",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 171032186,
+ "total_bytes": 171034483,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 261,
-  "bytes": 171032186,
+  "bytes": 171034483,
   "records": 11577098,
   "fields": 3226,
-  "values": 16183449,
+  "values": 16183450,
   "items": 1458,
   "vertices": 4668342,
   "counted_files": 216,
@@ -549,10 +549,10 @@
   {
    "date": "2026-12-15",
    "files": 261,
-   "bytes": 171032186,
+   "bytes": 171034483,
    "records": 11577098,
    "fields": 3226,
-   "values": 16183449,
+   "values": 16183450,
    "items": 1458
   }
  ],
@@ -1590,7 +1590,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 36817,
-   "gzip_bytes": 11006,
+   "gzip_bytes": 11001,
    "loaded_by": [
     {
      "route": "map",
@@ -1625,7 +1625,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-15",
-   "versions": 478,
+   "versions": 479,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1683,8 +1683,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 174534,
-   "gzip_bytes": 44857,
+   "bytes": 174550,
+   "gzip_bytes": 44858,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1703,7 +1703,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 117,
+   "versions": 118,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2802,8 +2802,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6889625,
-   "gzip_bytes": 1471961,
+   "bytes": 6890553,
+   "gzip_bytes": 1472261,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2822,7 +2822,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-15",
-   "versions": 352,
+   "versions": 353,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2909,7 +2909,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 47,
+   "versions": 48,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2938,7 +2938,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-15",
-   "versions": 20,
+   "versions": 21,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3412,8 +3412,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 901245,
-   "gzip_bytes": 246006,
+   "bytes": 902173,
+   "gzip_bytes": 246301,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3431,7 +3431,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 159,
+   "versions": 160,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3470,8 +3470,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2379544,
-   "gzip_bytes": 531490,
+   "bytes": 2379679,
+   "gzip_bytes": 531534,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3495,7 +3495,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-15",
-   "versions": 267,
+   "versions": 268,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3573,8 +3573,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1567445,
-   "gzip_bytes": 412401,
+   "bytes": 1567726,
+   "gzip_bytes": 412488,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3597,7 +3597,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-15",
-   "versions": 104,
+   "versions": 105,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -10192,8 +10192,8 @@
   {
    "file": "tract_layers.geojson",
    "title": "Households, homes, income and schooling by census tract (Census ACS), map layers",
-   "bytes": 1366975,
-   "gzip_bytes": 310847,
+   "bytes": 1366984,
+   "gzip_bytes": 310851,
    "loaded_by": [],
    "title_es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa",
    "domains": [
@@ -10209,11 +10209,11 @@
    "kind": "data",
    "records": 939,
    "fields": 29,
-   "values": 21180,
+   "values": 21181,
    "vertices": 50514,
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-14",
-   "versions": 2,
+   "last_updated": "2026-12-15",
+   "versions": 3,
    "documented_by": 4,
    "review": {
     "status": "none",

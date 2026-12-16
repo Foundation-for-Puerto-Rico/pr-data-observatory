@@ -339,6 +339,9 @@ class StepThreeFigures(unittest.TestCase):
         self.assertGreater(s["big"]["residents"], s["small"]["residents"])
         self.assertLess(s["big"]["moe"], s["small"]["moe"])
         self.assertTrue(learn.unreliable(0, 1) and learn.unreliable(10, 3.1) and not learn.unreliable(10, 3) and not learn.unreliable(10, 0))
+        self.assertTrue(learn.whole_share(100, None) and learn.whole_share(100, 0) and not learn.whole_share(100, 2) and not learn.whole_share(99.9, None))
+        self.assertGreater(s["barrio"]["whole"], 0)
+        self.assertEqual(s["muni"]["whole"], 0, "the lesson says only barrios have a rate of exactly 100% with no margin")
         js = (SITE / "js" / "core" / "reliability.js").read_text(encoding="utf-8")
         self.assertIn(f"const MOE_SHARE = {learn.MOE_SHARE}, ", js, "the lesson flags what the map flags")
 
@@ -530,7 +533,7 @@ class LessonsYouDo(unittest.TestCase):
     def test_a6_how_sure(self):
         s, F = done("sure"), self.F["sure"]
         self.assertEqual((s["window"], s["year"], s["rule"]), (F["window"], F["year"], round(learn.MOE_SHARE * 100)))
-        self.assertEqual(s["n"], {"muni": F["muni"]["n"], "barrio": F["barrio"]["n"]})
+        self.assertEqual(s["n"], {"muni": F["muni"]["n"], "barrio": F["barrio"]["n"], "whole": F["barrio"]["whole"]})
         g, k = s["guess"], s["back"]
         self.assertEqual((g["answer"], g["muni"]), (F["barrio"]["flagged"], F["muni"]["flagged"]), "as learn.py counts them on its own, with the map's rule")
         self.assertEqual(g["as_muni"], round(F["muni"]["flagged"] / F["muni"]["n"] * F["barrio"]["n"]))
