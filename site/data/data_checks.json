@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-15",
- "series": 669,
+ "changed": "2026-12-16",
+ "series": 670,
  "places": 79,
  "rules": [
   {
@@ -1578,9 +1578,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 49,
+    "series": 50,
     "facts": 6,
-    "no_figure": 43,
+    "no_figure": 44,
     "done": "2026-12-08"
    },
    {
@@ -3300,6 +3300,25 @@
     "why": {
      "en": "The US Fish and Wildlife Service publishes each designation as an outline, with its species and Federal Register rule, not areas by municipio or barrio. The land in critical habitat and the species counts are made by the observatory: it lays the outlines over the 2020 Census barrios and measures them (critical_habitat.py; docs/critical-habitat.md). No publisher states the result.",
      "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada designación como un contorno, con su especie y la regla del Registro Federal, no áreas por municipio o barrio. La tierra en hábitat crítico y los conteos de especies los hace el observatorio: superpone los contornos a los barrios del Censo 2020 y los mide (critical_habitat.py; docs/critical-habitat.md). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Tree cover loss, Hansen Global Forest Change (1 series)",
+     "es": "Pérdida de cobertura arbórea, Hansen Global Forest Change (1 serie)"
+    },
+    "series": [
+     "tcl_year_pct"
+    ],
+    "labels": [
+     {
+      "en": "Tree cover lost in the year (% of the tree cover of 2000)",
+      "es": "Cobertura arbórea perdida en el año (% de la cobertura arbórea de 2000)"
+     }
+    ],
+    "why": {
+     "en": "The maps give a year per pixel, not shares by area; the observatory counts the pixels by barrio (treeloss.py). The publisher states no figure for Puerto Rico with this cut-off.",
+     "es": "Los mapas dan un año por píxel, no proporciones por área; el observatorio cuenta los píxeles por barrio (treeloss.py). Quien los publica no da una cifra para Puerto Rico con este umbral."
     }
    },
    {

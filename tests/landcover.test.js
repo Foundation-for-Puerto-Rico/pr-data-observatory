@@ -65,3 +65,42 @@ test('land cover change: zoomed out, a square takes the most common change of it
   assert.deepStrictEqual([...lccBlocks(pix, 2, 3, v => v !== 2).idx], [1, 3, 0, 0]);
   assert.deepStrictEqual([...lccBlocks(pix, 1, 3, () => true).idx], [...pix.idx], 'at full detail every cell is its own square');
 });
+
+test('tree cover loss: each year reads back from its color and falls in one period of the legend', () => {
+  const meta = JSON.parse(read('data/treeloss_surface.json')), hex = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  for (const off of [0, 1, -1]) {
+    const px = new Uint8ClampedArray(meta.years.flatMap(y => { const [r, g, b] = hex(y.color); return [r, g, Math.max(0, Math.min(255, b + off)), 255]; }));
+    const { lcIndex } = load(px);
+    assert.deepStrictEqual([...lcIndex({ naturalWidth: meta.years.length, naturalHeight: 1 }, meta.years).idx], meta.years.map(y => y.index));
+  }
+  assert.ok(meta.tree_cover_2000_pct > 45 && meta.tree_cover_2000_pct < 70, 'the legend states it');
+  const { tlPeriod } = load(new Uint8ClampedArray(0));
+  const per = meta.years.map((y, i) => tlPeriod(meta, i + 1));
+  assert.deepStrictEqual([per[0], per[9], per[10], per[15], per[16], per[17], per[24]], [0, 0, 1, 1, 2, 3, 3]);
+  assert.strictEqual(meta.periods[2].from, 2017); assert.strictEqual(meta.periods[2].to, 2017);
+});
+
+test('tree cover loss: the value under a point, at a cell and in a square', () => {
+  const { lccValue } = load(new Uint8ClampedArray(0)), B = [0, 0, 4, 4], pix = { W: 4, H: 4 };
+  const d = { k: 1, W: 4, H: 4, idx: Uint8Array.from({ length: 16 }, (_, i) => i + 1) };
+  assert.strictEqual(lccValue(d, B, pix, { lng: 0.5, lat: 3.5 }), 1);
+  assert.strictEqual(lccValue(d, B, pix, { lng: 3.5, lat: 0.5 }), 16);
+  assert.strictEqual(lccValue(d, B, pix, { lng: 4.5, lat: 0.5 }), 0, 'outside the picture');
+  assert.strictEqual(lccValue({ k: 2, W: 2, H: 2, idx: Uint8Array.from([1, 2, 3, 4]) }, B, pix, { lng: 3.5, lat: 3.5 }), 2);
+});
+
+test('tree cover loss: a square knows how much of it was lost, so that it can be drawn fainter', () => {
+  const { lccBlocks } = load(new Uint8ClampedArray(0)), pix = { W: 4, H: 2, idx: Uint8Array.from([1, 0, 2, 2, 0, 0, 2, 1]) };
+  const d = lccBlocks(pix, 2, 2, () => true);
+  assert.deepStrictEqual([...d.idx], [1, 2]); assert.deepStrictEqual([...d.part], [0.25, 1]);
+  assert.deepStrictEqual([...lccBlocks(pix, 2, 2, v => v !== 2).part], [0.25, 0.25], 'a hidden period does not count');
+});
+
+test('tree cover loss: the switch, its legend and what it must say', () => {
+  const html = read('index.html'), app = read('js/app.js'), js = read('js/landcover.js');
+  assert.ok(html.includes('id="lyTreeLoss"') && html.includes('id="treeLossLegend"'));
+  assert.match(app, /treeloss: 'lyTreeLoss'/);
+  assert.match(js, /it is not deforestation/); assert.match(js, /Years before 2011 were made with an older method/);
+  assert.match(js, /Hansen\/UMD\/Google\/USGS\/NASA/, 'the credit the publisher asks for');
+  assert.doesNotMatch(js, /may be regrowth after Hurricane/, 'measured on 2026-12-16: docs/tree-cover-loss.md');
+});

@@ -724,6 +724,18 @@
    "where": "local",
    "why": "Impact Observatory adds a year each January; a person adds it to YEARS after reading the release notes, and reads the build's checks (built area, trees, clouds, cover) before publishing."
   },
+  "treeloss": {
+   "how": "set VERSION and LAST in treeloss.py to the new release, then python treeloss.py (downloads about 14 MB) and python treeloss.py --landcover (needs the cache of landcover.py)",
+   "runs": [],
+   "files": [
+    "treeloss_series.json",
+    "treeloss_barrio.json",
+    "treeloss_surface.json",
+    "treeloss_surface.png"
+   ],
+   "where": "local",
+   "why": "Each release has a new address and can change earlier years; a person reads the release notes and the build's checks before publishing."
+  },
   "electricity_bill": {
    "how": "python electricity_bill.py --refresh (five EIA Excel files and the Brent file, about 120 KB; no key), then python docs/analysis/electricity-bill-2026-12/make_page.py and python i18n.py",
    "runs": [],
@@ -2746,6 +2758,25 @@
    "review": "human",
    "code_edit": "landcover.YEARS lists the years built",
    "note": "The number of maps the STAC catalog lists over Puerto Rico (16 for 2017-2024, two a year); a new year adds two. landcover.py builds only the years in YEARS, so a new year needs that line changed."
+  },
+  {
+   "id": "hansen_gfc",
+   "name": "Hansen Global Forest Change (yearly tree cover loss)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen?prefix=GFC-&delimiter=/",
+    "pattern": "GFC-(\\d{4})-v"
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "treeloss",
+   "review": "human",
+   "code_edit": "treeloss.VERSION and treeloss.LAST name the release",
+   "note": "The newest release in the publisher's public bucket (2025 is version 1.13). A new one adds a year and can change earlier ones."
   },
   {
    "id": "usfws_ecos",

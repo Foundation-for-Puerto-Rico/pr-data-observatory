@@ -1,0 +1,120 @@
+[
+ {
+  "id": "treeloss.tcl_year_pct",
+  "name": "Tree cover lost in the year (% of the tree cover of 2000)",
+  "ask": {
+   "en": [
+    "tree cover loss",
+    "forest lost by year",
+    "trees lost to hurricane maría"
+   ],
+   "es": [
+    "pérdida de cobertura arbórea",
+    "bosque perdido por año",
+    "árboles perdidos por el huracán María"
+   ]
+  },
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment",
+   "hazards"
+  ],
+  "group": "Environment · Tree cover loss (Hansen)",
+  "kind": "variable",
+  "plain": "Out of every 100 parts of the area that had trees in 2000, how many lost them in the year.",
+  "definition": "The pixels of about 30 m that lost their tree cover in the year, as a share of the area's pixels with tree cover in 2000 (trees taller than 5 m over 30% or more of the pixel).",
+  "unit": "percent",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico; also 901 barrios",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2001,
+   "last": 2025,
+   "frequency": "Yearly: each release of the maps adds a year; rebuilt with python treeloss.py."
+  },
+  "method": "treeloss.py reads three layers of the maps over Puerto Rico: canopy cover in 2000, year of loss, and land or water. A pixel of about 30 m had tree cover when trees taller than 5 m covered 30% or more of it in 2000, the cut-off Global Forest Watch uses. Each pixel goes to the 60 m cell of the observatory's grid that holds its center, and so to that cell's barrio; municipios and Puerto Rico pool their barrios. The value is the pixels lost in the year divided by the pixels with tree cover in 2000. Checks at every build: tree cover in 2000 between 45% and 70% of the land; 2017 the largest year, between 5% and 20%; every other year under 1%; Río Grande and Jayuya lost at least ten times the share of Lajas and Guánica in 2017.",
+  "sources": [
+   "hansen_gfc",
+   "census_tiger"
+  ],
+  "source_detail": "Hansen/UMD/Google/USGS/NASA, Global Forest Change 2000-2025, version 1.13 (March 2026), tile 20N_070W, files lossyear, treecover2000 and datamask; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "Puerto Rico in 2017, the year of Hurricane María: 10.69%. No other year passed 0.25%. Highest in 2017: Loíza (36.44%), Río Grande (33.75%), Jayuya (30.69%). Lowest: Culebra (0.00%), Lajas (0.09%).",
+  "caveats": [
+   "Loss is not deforestation: damage by a hurricane, fire and clearing all count, even where the trees grew back. Of the land that lost its tree cover in 2017, 96.3% still reads as trees in the 2019 land cover map and 97.5% in the 2024 one.",
+   "The publisher says the maps show trends and that counts of pixels must not be used as a definitive estimate of area. An average of three years reads a trend better than one year.",
+   "Years before 2011 were made with an older method, so a difference between a year before and a year after can be the method's.",
+   "A pixel counts once. Trees that grew after 2000, and trees lost a second time, are not counted.",
+   "A barrio with less than 25 hectares of tree cover in 2000 has no value (77 of 901): a few pixels would move it by whole points."
+  ],
+  "see_also": [
+   "land.treeloss_layer",
+   "landcover.lc_trees_pct",
+   "landcover.lcc_from_trees_pct"
+  ],
+  "where": {
+   "files": [
+    "treeloss_series.json:tcl_year_pct",
+    "treeloss_barrio.json:tcl_year_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Tree cover loss (Hansen)): shade municipalities, or barrios (Settings > Area), by",
+     "href": "index.html#e=tcl_year_pct.f.value.gold.q.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-16"
+ },
+ {
+  "id": "land.treeloss_layer",
+  "name": "Tree cover loss (Hansen, image of 60 m cells)",
+  "group": "Terrain: map layers",
+  "kind": "layer",
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "environment",
+   "hazards"
+  ],
+  "plain": "A map of where trees were lost since 2001, colored by when.",
+  "definition": "treeloss_surface.png is an indexed Web Mercator image of 3649 x 1210 pixels of about 60 m, with a color only where at least half of a cell's land lost its tree cover: one color per year, the year most of it was lost. treeloss_surface.json gives its corners, size, years and periods. The 2D map draws four periods: 2001-2010 (older method), 2011-2016, 2017 (Hurricane María) and 2018-2025. Below zoom 11 it draws squares of 3 or 5 cells (180 m or 300 m), in the most common year of their cells, fainter where fewer of their cells lost tree cover.",
+  "unit": "class",
+  "value_type": "geometry",
+  "geography": "Puerto Rico, Vieques and Culebra (Mona, Monito and Desecheo are not drawn)",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Rebuilt with treeloss.py when a release of the maps adds a year."
+  },
+  "method": "See treeloss.tcl_year_pct. A cell is drawn when half of its land pixels or more lost their tree cover in any year; its year is the one with the most lost pixels.",
+  "sources": [
+   "hansen_gfc"
+  ],
+  "source_detail": "Hansen/UMD/Google/USGS/NASA, Global Forest Change 2000-2025, version 1.13 (March 2026), tile 20N_070W, files lossyear, treecover2000 and datamask; barrio outlines of the observatory's crosswalk (Census 2020).",
+  "how_to_read": "Click a mark for its year. The percentages of the legend are shares of the tree cover of 2000: 2.1% lost in 2001-2010, 0.9% in 2011-2016, 10.7% in 2017 and 1.1% in 2018-2025.",
+  "caveats": [
+   "Loss is not deforestation: damage by a hurricane, fire and clearing all count, even where the trees grew back. Of the land that lost its tree cover in 2017, 96.3% still reads as trees in the 2019 land cover map and 97.5% in the 2024 one.",
+   "The publisher says the maps show trends and that counts of pixels must not be used as a definitive estimate of area. An average of three years reads a trend better than one year.",
+   "Years before 2011 were made with an older method, so a difference between a year before and a year after can be the method's.",
+   "When the map is zoomed out, the faintest squares still show more than the land that changed: read the shares in the legend or by barrio."
+  ],
+  "see_also": [
+   "treeloss.tcl_year_pct",
+   "land.landcover_change_layer",
+   "land.landcover_layer"
+  ],
+  "where": {
+   "files": [
+    "treeloss_surface.json:*",
+    "treeloss_surface.png:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Land and protected areas, Tree cover loss",
+     "href": "index.html#l=treeloss"
+    }
+   ]
+  },
+  "added": "2026-12-16"
+ }
+]

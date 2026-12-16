@@ -1043,6 +1043,18 @@
    "terms_note": "400ca700"
   }
  },
+ "hansen_gfc": {
+  "access": "GeoTIFF de 10 por 10 grados en un depósito público de Google Cloud Storage, sin cuenta. Puerto Rico está en el mosaico 20N_070W; solo se leen sus filas, con una solicitud HTTP de rango por capa (lossyear, treecover2000, datamask).",
+  "cadence": "Anual: cada versión añade un año y tiene un número y una dirección nuevos.",
+  "used_for": "La proporción de la cobertura arbórea de 2000 que cada municipio y barrio perdió en cada año desde 2001 (treeloss_series.json, treeloss_barrio.json), y la capa Pérdida de cobertura arbórea del mapa 2D (treeloss_surface.png).",
+  "terms_note": "Quien publica los mapas dice que son un indicador relativo de tendencias y que el conteo de píxeles no debe usarse como estimado definitivo de área; el observatorio muestra proporciones. Los años antes de 2011 no se han vuelto a hacer con el método más nuevo, así que no son del todo comparables con los posteriores. La pérdida es la de la cobertura arbórea por cualquier causa, no deforestación.",
+  "_en": {
+   "access": "2bb73965",
+   "cadence": "248e2cba",
+   "used_for": "a07ed5ae",
+   "terms_note": "d659cdf8"
+  }
+ },
  "nepr_factors": {
   "access": "Órdenes en PDF en la página del caso del Negociado de Energía, una cada trimestre (y una al año para los riders anuales), sin clave. LUMA recoge los factores de cada periodo en su tabla de factores, pero el sitio web de LUMA no permite el acceso automatizado, así que los factores se copian a mano en energy_src/electricity_factors.csv, cada fila con la fecha de su orden. El programa descarga las 20 órdenes que puede encontrar (energy_src/electricity_orders.csv: 2022-03-31, 2022-07-31 y todas las órdenes desde 2023-05-24) y verifica cada factor con su texto; los periodos cuyas órdenes ningún programa puede leer se marcan como recopilados por FPR.",
   "cadence": "Trimestral: el Negociado fija los factores de combustible y de compra de energía de cada trimestre cerca del final del trimestre anterior; los demás riders una vez al año, para julio.",
