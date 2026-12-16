@@ -240,7 +240,7 @@ class LearnLessons(unittest.TestCase):
         parts = r["parts"]
         lessons = ["attributes", "classes", "rates", "relations", "shapes", "stack", "sure"]   # the seven lessons of "Read a map" (decision 137, steps 1 and 3)
         lessons += ["between", "concentrate", "count", "near", "network", "overlay"]   # the six lessons of "Ask a question" (decision 137, step 4)
-        lessons += ["areasize", "cause", "leftout", "owndata", "qgis"]   # "Judge a map" and "Take it further" (decision 137, step 5)
+        lessons += ["areasize", "cause", "leftout", "owndata", "qgis", "workflow"]   # "Judge a map" and "Take it further" (decision 137, step 5)
         lessons += ["pair", "relief", "conditions", "regions", "years", "source"]   # the six lessons added in step 6
         self.assertEqual(sorted(parts), sorted(lessons + ["kit", "map"]))
         for l in lessons:
