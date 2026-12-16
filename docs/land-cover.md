@@ -35,6 +35,7 @@ Impact Observatory, Microsoft and Esri, *10m Annual Land Use Land Cover (9-class
 ```
 python landcover.py               # read the maps (first time: the tiles of 16 files) and write the four files
 python landcover.py --year 2019   # count one year into the cache only; several can run at once
+python landcover_check.py         # the comparison with ESA WorldCover (about 45 MB the first time; needs the maps' tiles in cache/landcover/ and cache/buildings/)
 python landcover.py --check       # rebuild from the cache, no network; exit 1 if a published file differs
 ```
 
@@ -64,10 +65,48 @@ The last row is the flicker that passes the rule by chance, about 7% of what the
 | Rangeland | Crops | 636 |
 | Crops | Rangeland | 468 |
 
-- **Built area to trees is a warning.** Built land seldom becomes forest. Part of those 1,153 ha is likely the model reading tree cover over homes and streets in one period and not in the other, and the same can happen the other way. The ESA WorldCover check is the next way to measure it.
+- **Built area to trees is a warning.** Built land seldom becomes forest. Many of those 1,153 ha are homes among trees that the model reads as built in one period and as trees in the other, and the same happens the other way (next section).
 - **Hurricane María.** The first period holds September 2017 and the two years after it, so part of the new trees may be regrowth. This has not been measured; Hansen tree-cover loss by year would help.
 - **Where.** New built area is largest in Rincón (1.70% of the land), Dorado (1.01%) and Las Piedras (0.75%). New trees are largest in Vega Alta (2.56%), Mayagüez (2.55%) and San Sebastián (1.61%).
 - **The image.** One color per pair of classes: the new class's color, with three more steps of blue for each place of the old class, so the page reads both from one picture. At the island's scale a 60 m cell is smaller than a screen pixel, so below zoom 11 the page draws squares of 180 or 300 m in the most common change of their cells, and the legend says they are larger than the land that changed.
+
+## A second map: ESA WorldCover (2026-12-15)
+
+`landcover_check.py` compares this map with ESA WorldCover 10 m of 2020 (v100) and 2021 (v200), at the same 89.5 million points, and counts the building footprints of `buildings.py` in each cell. Every figure is in `docs/analysis/worldcover-2026-12/agreement.json`. Neither map is the truth: agreement says how sure a class is, not which map is right.
+
+The two maps agree on 72.8% of the points in 2020 and 74.2% in 2021 (kappa 0.50 and 0.53). Comparing each cell's most common class gives almost the same (73.1% and 74.5%), so the disagreement is not about pixels that do not line up.
+
+| 2021 | This map, % of the land | ESA, % of the land | ESA agrees, % of this map's class | This map agrees, % of ESA's class |
+|---|---|---|---|---|
+| Trees | 57.3 | 72.1 | 96.0 | 76.2 |
+| Rangeland (ESA shrubland and grassland) | 14.0 | 16.0 | 63.3 | 55.4 |
+| Crops | 2.6 | 0.8 | 25.5 | 87.4 |
+| Built area | 25.3 | 9.3 | 36.2 | 98.2 |
+| Bare ground | 0.1 | 0.2 | 53.3 | 15.9 |
+| Flooded vegetation (ESA wetland and mangroves) | 0.6 | 1.5 | 64.2 | 26.8 |
+| Water (not land) | | | 74.7 | 84.7 |
+
+- **Trees are sure where this map shows them** (96%). It shows fewer than ESA.
+- **Built area is the main difference.** ESA's built land is almost all inside this map's. In the other two thirds of this map's built area ESA sees trees, mostly, and grass. That land is not empty: it holds 5.3 buildings a hectare, with roofs on 5.7% of it, against 15.7 and 24.5% where both maps say built. It is mostly homes among yards and trees, which this map calls built and ESA does not.
+- **Crops are weak.** ESA confirms a quarter of them and reads grass or shrubs in about half.
+
+**What it says about the change.** ESA has no map of 2017-2019 or 2022-2024, so it cannot confirm a change. The footprints have one date only (Overture's October 2026 release, traced from pictures of many dates). Together they show which changes are plausible. ESA's columns count the cells where its two maps agree.
+
+| Cells | Hectares | Hold a building today | Buildings a hectare | ESA trees | ESA built |
+|---|---|---|---|---|---|
+| Built area in both periods | 186,566 | 80.9% | 10.1 | 50.6% | 38.9% |
+| Trees in both periods | 451,149 | 4.9% | 0.2 | 98.9% | 0.0% |
+| Rangeland in both periods | 67,947 | 2.4% | 0.1 | 15.5% | 0.2% |
+| Trees to built area | 1,761 | 47.3% | 2.8 | 94.2% | 0.1% |
+| Built area to trees | 1,153 | 42.1% | 2.2 | 96.3% | 0.1% |
+| Rangeland to built area | 856 | 39.9% | 3.1 | 26.0% | 1.7% |
+| Rangeland to trees | 4,583 | 2.6% | 0.1 | 77.1% | 0.1% |
+
+- **Trees to built area and built area to trees look alike today.** Real construction would hold clearly more buildings than land that stopped being built. Many of both are homes among trees that the maps read one way and then the other. Neither is proof of construction or of regrowth, and the legend and the dictionary say so.
+- **Rangeland to built area is more plausible:** the cells hold about as many buildings as those, but land that stayed rangeland holds almost none. The footprints have no date, so when they were built is not known.
+- **Rangeland to trees is the best supported:** ESA already read trees in 77.1% of those cells, against 15.5% of steady rangeland.
+
+ESA WorldCover is CC BY 4.0: © ESA WorldCover project / Contains modified Copernicus Sentinel data (2020, 2021) processed by ESA WorldCover consortium. [Data on AWS](https://registry.opendata.aws/esa-worldcover-vito/).
 
 ## How to read it
 
@@ -87,10 +126,10 @@ The last row is the flicker that passes the rule by chance, about 7% of what the
 
 Water is 1.1% to 1.2% of the area, bare ground 0.1% to 0.3% and flooded vegetation 0.6% to 0.7% of the land. Clouds cover 0.01% to 0.21% of the points, and the points cover 100.9% of the barrios' area (the Census outlines' land and water area). In 2024 the most built municipios are San Juan (83.9%), Bayamón (68.4%) and Trujillo Alto (67.5%); the most wooded are Maricao (94.5%), Ciales (91.9%) and Las Marías (91.7%); Santa Isabel has the most crops (47.8%) and Lajas the most rangeland (40.4%).
 
-- **Built area is broad.** About a quarter of Puerto Rico's land reads as built, more than the 25% first set as the check's ceiling, which was raised to 30%. Part of it may be land between scattered homes and along rural roads read as built at 10 m; this has not been measured. The ESA WorldCover check (a later step) will say how far other maps differ.
+- **Built area is broad.** About a quarter of Puerto Rico's land reads as built, more than the 25% first set as the check's ceiling, which was raised to 30%. The comparison with ESA WorldCover (above) measures why: two thirds of it are homes among yards and trees.
 - **Year-to-year noise.** Trees move from 55.2% to 61.6% and rangeland from 15.4% to 10.7% between 2019 and 2024, mostly in 2024. Read such moves as the model's reading of each year's images until the other sources confirm them; the change layer counts only classes held for three years.
 
 ## Not done here
 
-- The **ESA WorldCover check**, **Hansen tree-cover loss** and the **"How the land changed" page**: later steps of section B.
+- **Hansen tree-cover loss** and the **"How the land changed" page**: later steps of section B.
 - **3D view:** no land cover or change layer yet.
