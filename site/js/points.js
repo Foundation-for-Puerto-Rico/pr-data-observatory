@@ -19,6 +19,7 @@
     schools: [['students', TK('Students'), 'n'], ['grades', TK('Grades')]],
     closedschools: [['last', TK('Last school year open'), 'sy'], ['students', TK('Students that year'), 'n'], ['grades', TK('Grades')]],
     colleges: [['students', TK('Students'), 'n']],
+    privateschools: [['students', TK('Students'), 'n'], ['year', TK('Funding year')]],
     pubhousing: [['units', TK('Housing units'), 'n']],
     lihtc: [['units', TK('Housing units'), 'n'], ['year', TK('Year placed in service')]],
     assisted: [['units', TK('Housing units'), 'n']],
@@ -49,6 +50,9 @@
     return { top: all.filter(r => r[1] > 0).slice(0, TOP), min, fewest: all.filter(r => r[1] === min).map(r => r[0]), withAny: all.filter(r => r[1] > 0).length, n: all.length };
   }
 
+  /** A file that counts places it has no point for (notes.by_municipio: { municipio: [known, with a point] }): a municipio with no point can still have some. */
+  function noPoint(d) { const n = Object.values((d.notes && d.notes.by_municipio) || {}).some(v => v[0] > v[1]); return n ? ' ' + T('Only places with a point on the map are counted. Others are known but have no point, so a municipio with 0 here can still have some.') : ''; }
+
   const bars = (rows) => { const mx = Math.max(1, ...rows.map(r => r.n)); return `<div class="ws-bars">${rows.map(r => `<div class="ws-kind"><span class="bl"><b>${esc(T(r.label))}</b><em>${esc(fmt(r.n))}</em></span><span class="tr"><i style="width:${Math.max(2, r.n / mx * 100).toFixed(1)}%${r.color ? `;background:${esc(r.color)}` : ''}"></i></span></div>`).join('')}</div>`; };
   function yearChart(rows, Y, color, w = 300, h = 120) {
     const m = { l: 6, r: 6, t: 8, b: 20 }, mx = Math.max(1, ...rows.map(r => r[1])), bw = (w - m.l - m.r) / rows.length, top = rows.reduce((a, b) => (b[1] > a[1] ? b : a)), mid = rows[Math.floor(rows.length / 2)];
@@ -75,7 +79,7 @@
     if (!W.view) {   // part of a municipio can be outside the map: its count would be wrong, and "none" would be too
       const r = byMuni(feats, munis);
       if (r.top.length) out.push(card('rank', T('Municipios with the most and the fewest'), `<ol class="ws-rank">${r.top.map(([n, c], i) => `<li><button type="button" data-ptplace="${esc(n)}"><span class="n">${i + 1}</span><span class="nm">${esc(n)}</span><span class="v">${esc(fmt(c))}</span></button></li>`).join('')}</ol><div class="ws-sub">${esc(r.fewest.length > NAMES ? Tn(r.fewest.length, 'The fewest: {c}, in {n} municipio', 'The fewest: {c}, in {n} municipios', { c: fmt(r.min) }) : T('The fewest: {c}, in {names}', { c: fmt(r.min), names: r.fewest.join(', ') }))}</div>`,
-        T('A count, not a rate: a municipio with more residents often has more places. Click a municipio to open it on the map.')));
+        T('A count, not a rate: a municipio with more residents often has more places. Click a municipio to open it on the map.') + noPoint(d)));
     } else out.push(`<p class="ws-none">${esc(T('The ranking of municipios needs every place. Turn off "Only what the map shows" to see it.'))}</p>`);
     const regs = tally(seenF, f => x.regionOf(f.properties.municipio));
     if (regs.length) { const mx = regs[0][1]; out.push(card('region', T('By tourism region'), `<div class="ws-bars">${regs.map(([r, n]) => `<button type="button" class="ws-bar${W.regions.size && !W.regions.has(r) ? ' off' : ''}${W.regions.has(r) ? ' on' : ''}" data-region="${esc(r)}" aria-pressed="${W.regions.has(r)}"><span class="bl"><b>${esc(r)}</b><em>${esc(fmt(n))}</em></span><span class="tr"><i style="width:${Math.max(2, n / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`, T('Click a region to filter.'))); }
@@ -125,5 +129,5 @@
   /** A layer went on or off: the open Places tab follows. */
   function sync() { if (B.box && B.box.isConnected && B.box.querySelector('#ptFor, .empty') && list().map(l => l.k).join() !== B.sig) bench(B.box); }
 
-  window.PointsView = { list, insights, bench, sync, _test: { isPoints, kinds, years, byMuni, table, pick, COLS, YEARS, schoolYear } };
+  window.PointsView = { list, insights, bench, sync, _test: { isPoints, kinds, years, byMuni, noPoint, table, pick, COLS, YEARS, schoolYear } };
 })();
