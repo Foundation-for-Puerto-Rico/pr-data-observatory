@@ -132,7 +132,7 @@ def derive_pop(rec):
     put("acs_veteran_pct", *hs.pct(one("B21001", 2), one("B21001", 1)))
     put("acs_disability_pct", *hs.pct(c.sum("B18101", DISABILITY), one("B18101", 1)))
     put("acs_uninsured_pct", *hs.pct(c.sum("B27010", NO_COVERAGE), one("B27010", 1)))
-    put("acs_no_hs_pct", *hs.pct(c.sum("B15002", NO_DIPLOMA), one("B15002", 1)))
+    put("acs_no_hs_pct", *hs.pct(c.sum("B15002", NO_DIPLOMA), hs.fixed_total(one("B15002", 1))))
     five = one("B16004", 1)
     if five[0] is not None and five[1] is None:   # the people 5 and older of the island and of most municipios are a controlled total, as B01001's (above)
         five = (five[0], 0.0)
