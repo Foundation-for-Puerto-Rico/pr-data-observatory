@@ -2,6 +2,7 @@
 // learn.py runs this with Node and reads the JSON it prints:
 //   node learn_src/figures.js <site dir> <lng> <lat> <minutes,comma separated> <the registry's figures.classes, as JSON> <its figures.read, as JSON>
 //                             <its figures.ask, as JSON> <its figures.near, as JSON> <its figures.judge, as JSON> <the tools' limits, as JSON (learn.py: fig_owndata)>
+//                             <its figures.more, as JSON>
 // walk: the area within a walk of so many minutes along mapped roads from the point, exactly as the Walking time tool traces it
 //       (Core.study.walkArea on js/roads.js's graph, 80 m a minute), with its residents (2020 Census blocks whose point is inside).
 // hex:  the tourism places the map draws, counted in hexagons of 10 km² exactly as "Places in hexagons" counts them (Core.hexbin).
@@ -132,4 +133,7 @@ const ask = require('./do_ask.js')(site, JSON.parse(process.argv[8] || '{}'), { 
 const judge = require('./do_judge.js')(JSON.parse(process.argv[10] || '{}'), { Study, Classify, Palettes, Hexbin, Stats, Reliability: require(path.join(site, 'js', 'core', 'reliability.js')), names, hs, yr, muni,
   barrios: barrioFc, places: allPlaces, ab, limits: JSON.parse(process.argv[11] || '{}') });
 
-process.stdout.write(JSON.stringify({ walk, hex, relations, classes, cause, map, read, ask, judge }));
+// the six lessons added in step 6: learn_src/do_more.js
+const more = require('./do_more.js')(site, JSON.parse(process.argv[12] || '{}'), { Classify, Palettes, Stats, names, hs, yr });
+
+process.stdout.write(JSON.stringify({ walk, hex, relations, classes, cause, map, read, ask, judge, more }));
