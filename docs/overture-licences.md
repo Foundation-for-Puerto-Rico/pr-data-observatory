@@ -37,6 +37,7 @@ no conditions (section 3.1). The data come with no warranty (section 4).
   the `sources.overture` block of `tourism_places.json` and `tourism_supply.json`.
 - The file a reader downloads from the map (the places of a municipio, CSV) carries three columns for it: `license` (the licence of the contributor
   of the row, from `meta.json`), `credit` (Overture and the release) and `terms_of_reuse` (the address of the notice). `site/js/app.js`, `placeTerms`.
+- `private_schools.geojson` takes the point of one record for each private school: its fields `by` and `lic` name the contributor and the license, and its notes point to the notice (`private_schools.py`, `docs/private-schools.md`).
 - Counts, shares, densities and maps of counts are results.
 
 **Apache License 2.0 (Foursquare).** Whoever distributes the data must give a copy of the licence, say what was changed, and keep the attribution to

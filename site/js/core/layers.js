@@ -61,6 +61,7 @@
       { id: 'lySchools', domain: 'education', key: 'schools', en: 'Public schools', es: 'Escuelas públicas', src: 'NCES', views: B },
       { id: 'lyColleges', domain: 'education', key: 'colleges', en: 'Colleges and universities', es: 'Colegios y universidades', src: 'NCES IPEDS', views: B },   // colleges.py (decision 136)
       { id: 'lyClosedSchools', domain: 'education', key: 'closedschools', en: 'Public schools closed since 2010', es: 'Escuelas públicas cerradas desde 2010', src: 'NCES', views: B },   // closed_schools.py (decision 136)
+      { id: 'lyPrivateSchools', domain: 'education', key: 'privateschools', en: 'Private schools in the E-Rate program', es: 'Escuelas privadas en el programa E-Rate', src: 'USAC', views: B },   // private_schools.py (decision 136, D3)
     ] },
     { id: 'environment', en: 'Environment and climate', es: 'Ambiente y clima', icon: 'forest', rows: [
       { id: 'lySurfHeat', domain: 'environment', also: ['health', 'hazards'], key: 'surfheat', en: 'Surface heat, summer mornings and nights', es: 'Calor de la superficie, mañanas y noches de verano', src: 'USGS Landsat', views: B },   // the 60 m image of heat.py (decision 88)

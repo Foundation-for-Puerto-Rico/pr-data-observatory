@@ -769,6 +769,15 @@
    "where": "local",
    "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
   },
+  "private_schools": {
+   "how": "python private_schools.py --refresh (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python private_schools.py --review (lists the schools with no pin and the nearest names, for a person to add the sure pairs to SAME)",
+   "runs": [],
+   "files": [
+    "private_schools.geojson"
+   ],
+   "where": "local",
+   "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ."
+  },
   "program_areas": {
    "how": "python program_areas.py --refresh",
    "runs": [
@@ -857,7 +866,7 @@
    "hot_months": [],
    "unit": "places",
    "review": "human",
-   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh)."
+   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools come from the same download (unit private_schools)."
   },
   {
    "id": "fema_nfhl",
@@ -1874,6 +1883,29 @@
    "unit": "facilities",
    "review": "auto",
    "note": "USAC updates the whole dataset daily, so its date says nothing; the check counts the active public libraries of Puerto Rico."
+  },
+  {
+   "id": "usac_erate_requests",
+   "name": "USAC E-Rate requests (private schools)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://opendata.usac.org/resource/avi8-svp9.json?%24select=max%28funding_year%29%20as%20year%2C%20count%28distinct%20ros_entity_number%29%20as%20n&%24where=ros_physical_state%3D%27PR%27%20AND%20ros_entity_type%3D%27School%27%20AND%20ros_subtype%20like%20%27%25Private%20School%25%27%20AND%20funding_year%20%3E%3D%20%272025%27"
+    ],
+    "paths": [
+     "0.year",
+     "0.n"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "private_schools",
+   "review": "human",
+   "note": "The newest funding year and the private schools that requests from funding year 2025 on name. A new funding year moves the two-year window of private_schools.py."
   },
   {
    "id": "irs_eo_bmf",
