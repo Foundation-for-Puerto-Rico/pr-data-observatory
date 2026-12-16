@@ -819,13 +819,19 @@ test('reliability: a survey share of exactly 100% with no margin is flagged; any
   assert.deepStrictEqual(at('q', { norm: 'value' }).n, [], 'a series that is not a survey has no margins to miss');
   assert.ok(reliability.cautions(Y.V.s).some(c => c.kind === 'noMargin') && !reliability.cautions(Y.V.q).some(c => c.kind === 'noMargin'));
 });
-test('reliability: the municipios with no margin in the published survey series are counted in the legend and not hatched', () => {
-  const X = realEngine(), { L, ev } = layerOf(X, 'bachelors_pct', { norm: 'value' }), v = X.V.bachelors_pct;
+test('reliability: the municipios with no margin in the published survey series are counted in the legend and not hatched', { skip: !haveData('population_series.json') }, () => {
+  const X = realEngine(); adapters.seriesFile(X, readData('population_series.json'), { dict: 'population.', group: 'Population · ' });
+  const { L, ev } = layerOf(X, 'acs_female_pct', { norm: 'value' }), v = X.V.acs_female_pct;
   const want = v.years[ev.y].slice(0, 78).filter((x, i) => x != null && v.moe[ev.y][i] == null).length;
   assert.ok(want > 0);
   const html = stackLegend.blocks(X, [L], { 1: ev }, false).join('');
   assert.ok(html.includes(`<div class="el-note">${want} values have no margin of error, so they are not marked</div>`), html.slice(-400));
   assert.strictEqual(X.reliability(L, ev).n.whole, 0);
+  for (const k of ['bachelors_pct', 'acs_no_hs_pct']) {   // their total is fixed too, but the part that was surveyed has a margin (housing_series.fixed_total)
+    const b = layerOf(X, k, { norm: 'value' });
+    assert.strictEqual(X.reliability(b.L, b.ev).n.bare, 0, k);
+    assert.ok(!/no margin of error/.test(stackLegend.blocks(X, [b.L], { 1: b.ev }, false).join('')), k);
+  }
 });
 /** The legend of the barrio map (js/econ_level.js) for layer L of engine X: the page's script run with a stand-in for Leaflet. The tooltip of each barrio is kept in `tips`. */
 async function barrioLegend(X, L, tips = {}) {

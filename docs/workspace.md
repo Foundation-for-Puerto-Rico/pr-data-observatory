@@ -78,6 +78,7 @@ A layer of places (schools, colleges, bridges, libraries…) has points and no v
 - **Insights.** With no dataset by municipio on the map, the first layer of places shows. With one, the dataset shows, and "Figures for" lists both. The figures are the number of places, the layer's own note, the kinds (the classes of its colors, or its types), the ten municipios with the most and those with the fewest, and the tourism regions. Closed schools also show the last school year open.
 - **Filters.** A region, or "Only what the map shows", which counts the points inside the map's frame. With that switch on there is no ranking of municipios: part of a municipio can be outside the frame.
 - **They are counts, not rates**, and the panel says so.
+- **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
 - **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
 
 ### What is kept in the browser
@@ -202,3 +203,32 @@ the chat's answers that pair datasets with no shared year, and every pair of the
 113,191 with no shared year) open with each dataset drawn and a label that names no year a dataset does not show. The views that open at "Latest of
 each" are Bridges and drinking water (the grid: bridges 2025, water 2026, all nine colors, 6 to 12 municipios each) and Landslides (residents on highly
 susceptible land 2020, landslides mapped after María 2017, both snapshots).
+
+## One year, one filter (14 December 2026)
+
+Before this date a visitor could set the timeline to 2012 and still read 2022 figures in the rankings and in the area profile, with nothing on the page to say so. The Insights' filters changed the Insights only.
+
+**The year.** The map's timeline is the year of the analysis. `ECON.api.state().year` holds it; `null` means "Latest", where each dataset shows its own latest period.
+
+| Where | What it does with the year |
+|---|---|
+| Map, legend, Insights, workbench | Follow the timeline (as before). |
+| Rankings (`renderRank` in `app.js`) | Rank the values of the map's year. A dataset with no figure for that year ranks nothing and lists the years it has. "Show the latest available" switches to the dataset's latest year, and the note says it is not the map's year. |
+| Area profile and regional profile (`profile.html?y=2012`) | Each row is the figure its source gives for that year, with the rank and Puerto Rico's value of the same year. A dataset without that year is left out and counted in a note. The "Period" menu offers "Latest available" and every year some dataset has. |
+| Comparison (`compare.html#y=`) | Already took a year; links from the map and from a profile now carry it. |
+| Links (`carryYear` in `ws_map.js`) | A link to a profile or a comparison gets the map's year when it is followed. On "Latest" it carries none. |
+| Municipality panel | A current snapshot (places, stops, services). It does not follow the timeline and says so when a year is chosen. |
+| Downloads | The profile's CSV has the year in its name and a period column; the workbench CSV states its period in its notes (as before). |
+
+Rules the code keeps: no figure of another year is ever shown under the chosen year; nothing is interpolated; a dataset without the year is "left out", never zero; a five-year estimate is labeled with its window (2018–2022), a fiscal or school year with its own label, by the engine's `chip`.
+
+**The filter.** The Insights' filters (regions, a range of values, "only what the map shows") are kept in the address as `wf=`, so a copied link, a saved map and a reload give them back. `ws_map.js` alone reads and writes this key; `core/viewstate.js` keeps keys it does not know. Format: `k:<dataset>;r:<region>|<region>;v:<low>~<high>;m;a`.
+
+With the switch "Also on the map and in the table" (`a`), `Workspace.scope()` gives the set of municipios to:
+
+- the map: a veil over the municipios left out (pane `wsveil`). The colors and the legend's classes do not change;
+- the workbench table and its CSV: only those rows, plus Puerto Rico's own published row, with a note that says so.
+
+What does not follow, and says so in the Insights panel: the legend and its classes, the rankings, the scatter and the correlations. Puerto Rico's row is always the published island figure, never a sum of the filtered municipios.
+
+Tests: `tests/analysis_context.test.js`.

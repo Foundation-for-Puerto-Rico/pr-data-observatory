@@ -170,6 +170,7 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "Puerto Rico in 2024: 2.8% (2017: 2.8%). Highest: Santa Isabel (47.8%), Juana Díaz (18.3%), Lajas (17.4%). Lowest: Adjuntas (0.0%), Aguas Buenas (0.0%).",
   "caveats": [
+   "Crops are the least sure of the large classes: ESA WorldCover reads crops in 26% of this map's cropland in 2021 and grass or shrubs in about half.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: read changes between years as a trend over several years, not one year's jump.",
    "A 60 m cell across a barrio's edge counts whole in the barrio that holds its center.",
    "All years come from version 2 of the maps; a new version would replace every year."
@@ -235,6 +236,7 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "Puerto Rico in 2024: 24.0% (2017: 23.8%). Highest: San Juan (83.9%), Bayamón (68.4%), Trujillo Alto (67.5%). Lowest: Maricao (4.7%), Ciales (7.3%).",
   "caveats": [
+   "Built area is broad. ESA WorldCover, a second 10 m map, reads 9% of Puerto Rico's land as built in 2021 where this one reads 25%. Nearly all of ESA's built land (98%) is inside this map's; in the rest ESA mostly sees trees and grass. That land holds about 5 buildings a hectare, so it is mostly homes among yards and trees, not empty land.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: read changes between years as a trend over several years, not one year's jump.",
    "A 60 m cell across a barrio's edge counts whole in the barrio that holds its center.",
    "All years come from version 2 of the maps; a new version would replace every year."
@@ -481,7 +483,8 @@
   "how_to_read": "Dark green is trees, pale green grass and shrubs, orange crops, gray built area, tan bare ground, teal flooded vegetation, blue water. Untick classes in the legend to see one alone. The shares by barrio and year are in Explore.",
   "caveats": [
    "A model's reading of Sentinel-2 images, about 75% accurate on average: read changes between years as a trend over several years, not one year's jump.",
-   "Each cell shows only its most common class: a cell half trees and half built area shows one of them."
+   "Each cell shows only its most common class: a cell half trees and half built area shows one of them.",
+   "Built area is broad. ESA WorldCover, a second 10 m map, reads 9% of Puerto Rico's land as built in 2021 where this one reads 25%. Nearly all of ESA's built land (98%) is inside this map's; in the rest ESA mostly sees trees and grass. That land holds about 5 buildings a hectare, so it is mostly homes among yards and trees, not empty land."
   ],
   "see_also": [
    "landcover.lc_trees_pct",
@@ -542,10 +545,11 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "Puerto Rico: 1.28%. Highest: Dorado (3.31%), San Sebastián (2.96%), Vega Alta (2.92%). Values under about 0.1% rest on few cells.",
   "caveats": [
+   "Changes between trees and built area are not proof of construction or of regrowth. Today 47% of the cells that went from trees to built area hold a building, and so do 42% of those that went from built area to trees; where ESA WorldCover's maps of 2020 and 2021 agree, they read trees in more than nine of ten of both. Many are homes among trees that the maps read one way and then the other.",
+   "Grass and shrubs that became trees is the best supported change: where ESA WorldCover's maps of 2020 and 2021 agree, they already read trees in 77% of those cells, against 16% of the cells that stayed grass and shrubs.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
-   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",
-   "1,153 ha read as built area and then as trees. Built land seldom becomes forest, so part of this is likely the model reading tree cover over homes and streets."
+   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured."
   ],
   "see_also": [
    "landcover.lcc_to_built_pct",
@@ -588,7 +592,7 @@
   ],
   "group": "Environment · Land cover (Impact Observatory)",
   "kind": "variable",
-  "plain": "Out of every 100 parts of the area's land, how many became buildings, roads or other paved ground between 2017-2019 and 2022-2024.",
+  "plain": "Out of every 100 parts of the area's land, how many the maps read as another kind of cover in 2017-2019 and as built area in 2022-2024. Built area includes the yards and trees between homes, so it is not a count of new construction.",
   "definition": "Land that was another class in 2017-2019 and built area in 2022-2024: buildings, roads and other paved or human-made surfaces.",
   "unit": "percent",
   "value_type": "rate",
@@ -607,6 +611,7 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "Puerto Rico: 0.31%. Highest: Rincón (1.7%), Dorado (1.01%), Las Piedras (0.75%). Values under about 0.1% rest on few cells.",
   "caveats": [
+   "Changes between trees and built area are not proof of construction or of regrowth. Today 47% of the cells that went from trees to built area hold a building, and so do 42% of those that went from built area to trees; where ESA WorldCover's maps of 2020 and 2021 agree, they read trees in more than nine of ten of both. Many are homes among trees that the maps read one way and then the other.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed."
   ],
@@ -669,10 +674,11 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "Puerto Rico: 0.68%. Highest: Vega Alta (2.56%), Mayagüez (2.55%), San Sebastián (1.61%). Values under about 0.1% rest on few cells.",
   "caveats": [
+   "Changes between trees and built area are not proof of construction or of regrowth. Today 47% of the cells that went from trees to built area hold a building, and so do 42% of those that went from built area to trees; where ESA WorldCover's maps of 2020 and 2021 agree, they read trees in more than nine of ten of both. Many are homes among trees that the maps read one way and then the other.",
+   "Grass and shrubs that became trees is the best supported change: where ESA WorldCover's maps of 2020 and 2021 agree, they already read trees in 77% of those cells, against 16% of the cells that stayed grass and shrubs.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
-   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",
-   "1,153 ha read as built area and then as trees. Built land seldom becomes forest, so part of this is likely the model reading tree cover over homes and streets."
+   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured."
   ],
   "see_also": [
    "landcover.lcc_changed_pct",
@@ -733,6 +739,7 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "Puerto Rico: 0.3%. Highest: Rincón (1.38%), San Sebastián (1.08%), Naguabo (0.89%). Values under about 0.1% rest on few cells.",
   "caveats": [
+   "Changes between trees and built area are not proof of construction or of regrowth. Today 47% of the cells that went from trees to built area hold a building, and so do 42% of those that went from built area to trees; where ESA WorldCover's maps of 2020 and 2021 agree, they read trees in more than nine of ten of both. Many are homes among trees that the maps read one way and then the other.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed."
   ],
@@ -782,6 +789,8 @@
   "source_detail": "Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, files 19Q_2017.tif to 19Q_2024.tif and 20Q_2017.tif to 20Q_2024.tif on the Registry of Open Data on AWS; barrio outlines of the observatory's crosswalk (Census 2020).",
   "how_to_read": "The color is what the land became; click a mark for what it was. 11,345 ha changed in all. The largest move is from rangeland to trees (4,583 ha), then trees to built area (1,761 ha).",
   "caveats": [
+   "Changes between trees and built area are not proof of construction or of regrowth. Today 47% of the cells that went from trees to built area hold a building, and so do 42% of those that went from built area to trees; where ESA WorldCover's maps of 2020 and 2021 agree, they read trees in more than nine of ten of both. Many are homes among trees that the maps read one way and then the other.",
+   "Grass and shrubs that became trees is the best supported change: where ESA WorldCover's maps of 2020 and 2021 agree, they already read trees in 77% of those cells, against 16% of the cells that stayed grass and shrubs.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
    "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",

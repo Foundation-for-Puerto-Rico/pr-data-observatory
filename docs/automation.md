@@ -179,6 +179,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | HUD LIHTC database (tax credit housing projects) | every 7 days | — | automatic | after a person reviews it |
 | USGS structures (fire and EMS stations) | every 30 days | — | automatic | when the checks pass |
 | USAC E-Rate entities (libraries) | every 7 days | — | automatic | when the checks pass |
+| USAC E-Rate requests (private schools) | every 30 days | Mar, Apr, May | by hand (local) | after a person reviews it |
 | IRS exempt organizations (EO BMF, Puerto Rico) | every 14 days | — | automatic | when the checks pass |
 | EPA Toxics Release Inventory (Puerto Rico file) | every 30 days | Jul, Aug, Sep, Oct | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |
 | EPA Facility Registry Service (RMP and NPL) | every 30 days | — | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |

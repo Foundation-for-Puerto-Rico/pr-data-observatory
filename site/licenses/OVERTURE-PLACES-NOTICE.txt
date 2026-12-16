@@ -25,6 +25,10 @@ In data/places.json the field "source" names the contributor of each record.
 The full texts are in this folder: CDLA-Permissive-2.0.txt, Apache-2.0.txt and
 CC0-1.0.txt. Foursquare's notice is in FOURSQUARE-NOTICE.txt.
 
+One more file, data/private_schools.geojson, takes from these records only the
+point of each private school. Its fields "by" and "lic" name the contributor
+and the licence of the record.
+
 WHAT FOUNDATION FOR PUERTO RICO CHANGED
 
 - It kept only the records inside a box around Puerto Rico that fit its four
@@ -86,6 +90,10 @@ En data/places.json, el campo "source" nombra al contribuyente de cada
 registro. Los textos completos están en esta carpeta, en inglés, su idioma
 oficial: CDLA-Permissive-2.0.txt, Apache-2.0.txt y CC0-1.0.txt. El aviso de
 Foursquare está en FOURSQUARE-NOTICE.txt.
+
+Otro archivo, data/private_schools.geojson, toma de estos registros solo el
+punto de cada escuela privada. Sus campos "by" y "lic" nombran al
+contribuyente y la licencia del registro.
 
 QUÉ CAMBIÓ FOUNDATION FOR PUERTO RICO
 

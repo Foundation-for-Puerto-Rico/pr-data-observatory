@@ -9206,6 +9206,40 @@
    "published": "2026-12",
    "review": [],
    "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
+  },
+  {
+   "id": "private_schools",
+   "file": "private_schools.geojson",
+   "title": {
+    "en": "Private schools in the E-Rate program (USAC; location from Overture Maps), points",
+    "es": "Escuelas privadas en el programa E-Rate (USAC; ubicación de Overture Maps), puntos"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2025,
+    "last": 2026
+   },
+   "sources": [
+    "usac_erate",
+    "usac_erate_requests",
+    "overture",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One point per private school of Puerto Rico that an E-Rate request for funding year 2025 or 2026 names and that has one sure place of the same name in Overture Maps (228 of 363 on 2026-12-15): name (USAC's), municipio, geoid, students (full-time students as the school reported them), prek (y when it has prekindergarten), year (the newest funding year of a request), id (USAC's entity number) and by and lic (the contributor and the license of the Overture record whose point it is). notes.by_municipio gives the schools and the points of each municipio. Not drawn, only counted: 106 with no place of the name, 17 with several, 6 that report fewer than 10 students and 5 of a sensitive kind; one has no municipio. No contact, telephone, e-mail, web or street address. Built by private_schools.py; docs/private-schools.md.",
+   "review": []
   }
  ]
 }
