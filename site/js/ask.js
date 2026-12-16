@@ -107,10 +107,10 @@
     'legislature liability lijas lindas lineal linear listan listar llanos llegan llenar llenas llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas ' +
     'mareas mares marinas marini marino markers matias mediation medidas medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada ' +
     'pagadas pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela ' +
-    'piensa pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles programado propia proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos ' +
-    'refuse refuses relied rellenados reporter reproduction rescale resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping ' +
-    'suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles ' +
-    'varian varias varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
+    'piensa pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles propia proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse ' +
+    'refuses relied rellenados reporter reproduction rescale resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports stones stopping suites ' +
+    'tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian ' +
+    'varias varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
@@ -230,7 +230,7 @@
     ['teachers', 'maestros|maestras|docentes|profesores', 'teachers|teaching staff', 'sch_teachers|sch_ptr', ''],
     ['universities', 'recintos|upr|universidad de puerto rico|instituciones postsecundarias', 'postsecondary|higher education institutions', 'he_inst|he_enroll', ''],
     ['dropout', 'desercion escolar|abandono escolar|desertores|no terminaron la escuela|sin cuarto ano|sin diploma', 'dropout*|drop out|high school dropouts', 'acs_no_hs_pct', '', { proxy: { es: 'no hay tasas de deserción escolar; muestro los adultos de 25 años o más sin diploma de escuela superior', en: 'there are no dropout rates; adults 25 and over without a high school diploma stand in' } }],
-    ['private_schools', 'colegios|colegios privados|escuelas privadas', 'private schools', '', '', { missing: { es: 'el observatorio no tiene datos de colegios privados', en: 'the observatory has no private-school data' }, near: 'sch_open|sch_enroll' }],
+    ['private_schools', 'colegios|colegio privado|colegios privados|escuela privada|escuelas privadas', 'private school|private schools', '', 'lyPrivateSchools'],   // private_schools.py (decision 136, D3)
     ['libraries', 'biblioteca|bibliotecas', 'library|libraries', 'libraries', 'lyLibraries'],
     // safety
     ['crime', 'crimen|criminalidad|delito*|delincuencia|inseguridad|seguridad|seguridad publica|que tan seguro|violencia|robos|robo|asaltos|criminal*', 'crime|crimes|criminality|safety|public safety|how safe|violence|robbery|robberies', 'crime_type1|crime_violent|crime_property|crime_murders', '', {}],

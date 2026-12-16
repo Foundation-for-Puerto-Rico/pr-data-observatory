@@ -137,6 +137,12 @@ class DatasetTests(unittest.TestCase):
         (self.dir / "extra.json").write_text("{}", encoding="utf-8")
         self.assertIn("no contract record", messages(self.check()[0]))
 
+    def test_a_file_that_names_the_internal_log_fails(self):
+        p = self.dir / "rent.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        p.write_text(json.dumps({**d, "notes": {"kind": "calculated (HANDOFF decision 1)"}}), encoding="utf-8")
+        self.assertIn("internal log", messages(errors(self.check()[0])))
+
     def test_missing_file_fails(self):
         r = dict(self.rec, file="gone.json")
         self.assertIn("not in site/data", messages(self.check(r, self.geo_rec)[0]))
