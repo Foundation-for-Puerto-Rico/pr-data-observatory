@@ -53,6 +53,7 @@
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
       { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing', es: 'Vivienda de alquiler con asistencia', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
       { id: 'lyQct', domain: 'housing', also: ['public-money'], key: 'qct', en: 'Qualified Census Tracts', es: 'Sectores censales cualificados', src: 'HUD', views: B },   // program_areas.py (decision 136)
+      { id: 'lyFemaHomes', domain: 'housing', also: ['hazards', 'public-money'], key: 'femahomes', en: 'Homes FEMA inspected after disasters (ZIP codes)', es: 'Viviendas inspeccionadas por FEMA tras desastres (códigos postales)', src: 'OpenFEMA', views: B },   // fema_homes.py (decision 136, H9)
     ] },
     { id: 'education', en: 'Education', es: 'Educación', icon: 'school', rows: [
       { id: 'lyLibraries', domain: 'education', also: ['communities'], key: 'libraries', en: 'Public libraries', es: 'Bibliotecas públicas', src: 'USAC E-Rate', views: B },

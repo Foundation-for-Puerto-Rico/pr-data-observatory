@@ -321,7 +321,7 @@ the catalog. Nothing in it is written by hand: names, meanings and units come fr
 |---|---|
 | A table: a list of records, or a member of the file that is one | A tabular resource: `type`, `dialect` (the member that holds the records) and `schema`, a Table Schema. One resource for each member |
 | GeoJSON, series by area and year, and `municipalities.json` | The same column descriptions in `observatory:records`, which also says where the records are. The standard does not count these files as tables, and it allows extra properties |
-| A file of another shape (nested tables, columns stored as lists) and images | Its title, size and sources, and the addresses of its dictionary entries, when it has any |
+| A file of another shape (nested tables, columns stored as lists) and images | Its title, size and sources, and the addresses of its dictionary entries |
 
 - A column with no entry of its own in the dictionary has its name and type and no description.
 - A key is stated (`primaryKey`) when the contract names it and its values are unique, and a link to the municipios or barrios

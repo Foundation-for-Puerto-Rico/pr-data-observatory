@@ -27,6 +27,8 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 
 **Public money per resident (decision 136, P4, 2026-12-15).** Public money gained Dinero público por residente (municipios) (`munimoney`) after the legislative districts: one switch with a menu of four measures, off by default, in both views (docs/money-layers.md).
 
+**Homes FEMA inspected (decision 136, H9, 2026-12-15).** Housing gained Viviendas inspeccionadas por FEMA tras desastres (códigos postales) (`femahomes`) after the Qualified Census Tracts: one switch with a menu of four disasters, by ZIP code area, off by default, in both views (docs/fema-homes.md). No count from 1 to 9 is published.
+
 **Program areas of decision 136 (2026-12-15).** Housing gained Sectores censales cualificados (HUD; `qct`) after the assisted rental housing. Economy gained Sectores de comunidades de bajos ingresos (Crédito Contributivo por Nuevos Mercados; CDFI Fund; `nmtctracts`) after the Opportunity Zones. Both are tracts where a tax incentive applies, off by default, in both views (docs/program-areas.md). The CDBG low and moderate income areas have no switch: the measure failed the reliability rule.
 
 **Point layers of decision 136 (2026-12-14).** Housing gained Vivienda de alquiler con asistencia (HUD, USDA; `assisted`, docs/assisted-housing.md) after the tax credit projects. Education gained Colegios y universidades (NCES IPEDS; `colleges`, docs/colleges.md) and Escuelas públicas cerradas desde 2010 (NCES CCD; `closedschools`, docs/closed-schools.md) after the public schools. All start off.
