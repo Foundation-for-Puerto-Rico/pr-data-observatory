@@ -36,3 +36,12 @@
 @media (max-width: 560px) { .act .loan-row { grid-template-columns: 1fr; } }
 @media print { .act .loan-plot, .act .loan-key { print-color-adjust: exact; break-inside: avoid; } }
 @media print { .act .track { print-color-adjust: exact; } .act figure { break-inside: avoid; } }
+
+#approvals { table-layout: fixed; }
+#approvals th, #approvals td { padding: 8px 4px; overflow-wrap: anywhere; }
+#approvals th:first-child { width: 19%; text-align: left; }
+#approvals th:last-child { width: 17%; }
+#approvals i { display: block; height: 6px; margin: 4px 0 0 auto; background: #4299c1; }
+#approvals td:nth-child(3) i { background: #cc8739; }
+#approvals tbody tr:last-child { border-top: 2px dashed currentColor; }
+@media (max-width: 560px) { #approvals thead { font-size: 12px; } #approvals tbody { font-size: 14px; } }
