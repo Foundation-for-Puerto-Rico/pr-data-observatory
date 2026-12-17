@@ -21,6 +21,7 @@ import json
 import sys
 import unicodedata
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).parent
 D = ROOT / "site" / "data"
@@ -68,7 +69,7 @@ def build(check=False):
            "municipios": rows}
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if check:
-        same = OUT.exists() and json.loads(OUT.read_text(encoding="utf-8")) == json.loads(text)
+        same = OUT.exists() and header.bare(json.loads(OUT.read_text(encoding="utf-8"))) == json.loads(text)
         print(f"  spending_municipio.json {'is current' if same else 'differs: run python municipio_view.py'}")
         return same
     OUT.write_text(text, encoding="utf-8", newline="\n")

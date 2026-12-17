@@ -70,6 +70,17 @@ The widgets compute no statistic of their own, with one rule that is theirs. A f
 
 A filter in the widgets changes the widgets only, and the panel says so.
 
+### Places (points) in the Insights and the workbench
+
+A layer of places (schools, colleges, bridges, libraries…) has points and no value by municipio, so the engine does not know it. `site/js/points.js` counts its points from the file the layer already loaded. It loads, with its Spanish, the first time such a layer is on.
+
+- **Which layers.** Every layer of `js/facilities.js` whose features are all points with a `municipio`. Nothing is listed by hand. Areas, lines and the earthquakes (no municipio) are not counted, nor are the transit stops, the stations, the taxi stands and the tourism places, which `app.js` draws.
+- **Insights.** With no dataset by municipio on the map, the first layer of places shows. With one, the dataset shows, and "Figures for" lists both. The figures are the number of places, the layer's own note, the kinds (the classes of its colors, or its types), the ten municipios with the most and those with the fewest, and the tourism regions. Closed schools also show the last school year open.
+- **Filters.** A region, or "Only what the map shows", which counts the points inside the map's frame. With that switch on there is no ranking of municipios: part of a municipio can be outside the frame. "Count only: {area}" counts the places inside the area of the Region menu, a district or one municipio too, here and in the Places tab (`docs/regions.md`, "Count only this area").
+- **They are counts, not rates**, and the panel says so.
+- **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
+- **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
+
 ### What is kept in the browser
 
 | Key | What |
@@ -95,6 +106,36 @@ Nothing in the workspace is a list kept by hand.
 | The timeline's years, the widgets' datasets | The engine (`core/datasets.js`) | `docs/adding-data.md` |
 
 So adding a dataset is what it was (`docs/adding-data.md`): once the build has run and the generated files are committed, the dataset is in Data, on the map and on the timeline. A new area file for Workflows is the one exception: add a line to `AREAS` in `ws_flows.js`.
+
+## The examples of the Workflows page (15 December 2026)
+
+The Workflows page opens with ready-made examples, so a visitor sees a workflow run before building one (HANDOFF decision 138, step 1). They are the `EXAMPLES` list of `ws_flows.js`.
+
+| Example | Steps | What it teaches |
+|---|---|---|
+| Bridges in poor condition, by municipio (Transportation) | Source: bridges and tunnels (`bridges.geojson`). Keep the rows where the condition is poor. Summarize by municipio and add up the daily traffic. Output. | The step that keeps rows |
+| Public schools in the 1% flood zone (Education and hazards) | Source: public schools. Mark the ones inside the FEMA 1% flood area. Summarize by municipio and add up the students. Output. | The step that tests places against an area |
+
+What holds for every example:
+
+- **It is marked.** Each card of the list, and the open example, carry the tag "Example". No example has the "+" of a button that creates something.
+- **It cannot be overwritten.** An example is written in the script. "Save" keeps the visitor's own copy in the browser, and the copy loses the tag.
+- **It has an address.** `workflows.html#example=bridges` and `workflows.html#example=schools` open and run an example. An id the page does not know opens nothing.
+- **It is offered only when its file is there.** An example whose file of places is not in `data/registry.json` is left out of the list.
+- **Nothing runs until the visitor asks.** The page opens as before; a click on an example runs it.
+
+Three things changed for every workflow, not only the examples:
+
+- **Each step says what it does** in one sentence under its name (`HELP`).
+- **Columns and codes have words** where the file's own are short codes (`NAMES`): the bridges' `c` reads "Condition (c)" and its `P` reads "Poor (P)". A column with a list of codes gets a menu for the value, not a text box. For a file in `NAMES`, "add up" offers only the columns whose values can be added (daily traffic, length), never a year or a rating. A file that is not in `NAMES` works as before. The words come from the docstring of the script that writes the file (`transport_inventories.py`).
+- **A place takes the municipio its source gives it** (the `geoid` of its row), and the municipio its point falls in only when the file gives none. On 2026-12-15 six of the 2,430 bridges had a point outside every municipio outline (a bridge over water) and one a point in the next municipio; each is now counted where the bridge inventory places it. All 862 public schools fall in the municipio their file names, so the schools example gives the same counts as before.
+- **The note under a result is about that result.** A workflow with no "inside an area" step no longer gets the sentence about flood zones. A column with a known limit adds its own sentence (`CAVEATS`): what "poor" means, and that daily traffic added over bridges counts a vehicle once for each bridge it crosses. The years of the traffic counts are read from the file's own notes, never typed.
+
+`tests/workspace.test.js` runs the transportation example on a small file, and checks every column and code that an example or `NAMES` uses against the published files: a code the source adds later fails the test until it has a name.
+
+To add an example: add it to `EXAMPLES`, add its file to the page's `on_use` list in `dictionary_src/routes.json`, give its columns words in `NAMES` if they are codes, and write the Spanish in `i18n_src/es/workspace_pages.json`.
+
+**The button "Learn how to use Workflows"** beside the title opens lesson D3 of the Learn page, "Steps that give a result" (`learn.html#lesson-workflow`; `docs/learn.md`). The lesson runs this page's code when it is built, so a change to a step, to the schools example or to a button's words needs `python learn.py` and a look at the lesson.
 
 ## A new page
 
@@ -162,3 +203,32 @@ the chat's answers that pair datasets with no shared year, and every pair of the
 113,191 with no shared year) open with each dataset drawn and a label that names no year a dataset does not show. The views that open at "Latest of
 each" are Bridges and drinking water (the grid: bridges 2025, water 2026, all nine colors, 6 to 12 municipios each) and Landslides (residents on highly
 susceptible land 2020, landslides mapped after María 2017, both snapshots).
+
+## One year, one filter (14 December 2026)
+
+Before this date a visitor could set the timeline to 2012 and still read 2022 figures in the rankings and in the area profile, with nothing on the page to say so. The Insights' filters changed the Insights only.
+
+**The year.** The map's timeline is the year of the analysis. `ECON.api.state().year` holds it; `null` means "Latest", where each dataset shows its own latest period.
+
+| Where | What it does with the year |
+|---|---|
+| Map, legend, Insights, workbench | Follow the timeline (as before). |
+| Rankings (`renderRank` in `app.js`) | Rank the values of the map's year. A dataset with no figure for that year ranks nothing and lists the years it has. "Show the latest available" switches to the dataset's latest year, and the note says it is not the map's year. |
+| Area profile and regional profile (`profile.html?y=2012`) | Each row is the figure its source gives for that year, with the rank and Puerto Rico's value of the same year. A dataset without that year is left out and counted in a note. The "Period" menu offers "Latest available" and every year some dataset has. |
+| Comparison (`compare.html#y=`) | Already took a year; links from the map and from a profile now carry it. |
+| Links (`carryYear` in `ws_map.js`) | A link to a profile or a comparison gets the map's year when it is followed. On "Latest" it carries none. |
+| Municipality panel | A current snapshot (places, stops, services). It does not follow the timeline and says so when a year is chosen. |
+| Downloads | The profile's CSV has the year in its name and a period column; the workbench CSV states its period in its notes (as before). |
+
+Rules the code keeps: no figure of another year is ever shown under the chosen year; nothing is interpolated; a dataset without the year is "left out", never zero; a five-year estimate is labeled with its window (2018–2022), a fiscal or school year with its own label, by the engine's `chip`.
+
+**The filter.** The Insights' filters (regions, a range of values, "only what the map shows") are kept in the address as `wf=`, so a copied link, a saved map and a reload give them back. `ws_map.js` alone reads and writes this key; `core/viewstate.js` keeps keys it does not know. Format: `k:<dataset>;r:<region>|<region>;v:<low>~<high>;m;a`.
+
+With the switch "Also on the map and in the table" (`a`), `Workspace.scope()` gives the set of municipios to:
+
+- the map: a veil over the municipios left out (pane `wsveil`). The colors and the legend's classes do not change;
+- the workbench table and its CSV: only those rows, plus Puerto Rico's own published row, with a note that says so.
+
+What does not follow, and says so in the Insights panel: the legend and its classes, the rankings, the scatter and the correlations. Puerto Rico's row is always the published island figure, never a sum of the filtered municipios.
+
+Tests: `tests/analysis_context.test.js`.

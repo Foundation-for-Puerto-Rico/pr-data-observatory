@@ -24,6 +24,7 @@ from shapely.geometry import mapping, shape
 import shapely
 
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "subbarrios"
@@ -98,7 +99,7 @@ def build(refresh=False, check=False):
         f"{n['residents_2020']:,} residents and {n['housing_units_2020']:,} housing units in 2020")
     if check:
         old = json.loads(OUT_LAYER.read_text(encoding="utf-8")) if OUT_LAYER.exists() else None
-        if old is None or {**old, "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
+        if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(layer, ensure_ascii=False)), "built": None}:
             print(f"{OUT_LAYER.name} is not what the cache gives: run python subbarrios.py")
             return 1
         print(f"{OUT_LAYER.name} matches the cache")

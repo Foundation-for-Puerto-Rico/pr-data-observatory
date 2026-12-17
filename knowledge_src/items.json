@@ -97,6 +97,41 @@
       "datasets": ["landslides_maria", "landslide_barrio", "soils", "rain_gauges"], "related": ["urbanheat"], "reviewer": []
     },
     {
+      "id": "act60",
+      "label": {
+        "en": "Act 60",
+        "es": "Ley 60"
+      },
+      "icon": "account_balance",
+      "page": "act60.html",
+      "status": "published",
+      "review": true,
+      "ai": true,
+      "title": {
+        "en": "Act 60 in Puerto Rico",
+        "es": "Ley 60 en Puerto Rico"
+      },
+      "kind": "analysis",
+      "domains": [
+        "economy"
+      ],
+      "audience": "public",
+      "updated": "2026-12",
+      "cite": "#sources",
+      "summary": {
+        "en": "Trace jobs, wages, taxes, home purchases and donations under the former Acts 20 and 22.",
+        "es": "Explore los empleos, salarios, contribuciones, compras de propiedades y donativos bajo las antiguas leyes 20 y 22."
+      },
+      "datasets": [
+        "act60"
+      ],
+      "related": [
+        "housing",
+        "inflation"
+      ],
+      "reviewer": []
+    },
+    {
       "id": "inflation", "label": { "en": "Inflation", "es": "Inflación" }, "icon": "price_change", "page": "inflation.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Inflation in Puerto Rico and the United States", "es": "La inflación en Puerto Rico y en Estados Unidos" },
       "kind": "analysis", "domains": ["economy"], "audience": "public", "updated": "2026-11", "cite": "#sources",

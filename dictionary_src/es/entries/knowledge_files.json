@@ -1,0 +1,130 @@
+{
+ "infrastructure.air_travel": {
+  "name": "Viajes aéreos hacia y desde Puerto Rico: pasajeros, asientos, vuelos y carga por aeropuerto y ruta (BTS T-100)",
+  "how_to_read": "Lea las entradas y salidas como asientos ocupados en vuelos, no como personas ni visitantes. Compare un mes con el mismo mes de otro año, porque los viajes varían por temporada.",
+  "_en": {
+   "name": "feddf09c",
+   "how_to_read": "2186eba4"
+  }
+ },
+ "economy.visitor_air": {
+  "name": "Pasajeros aéreos que llegan a Puerto Rico por mes, aeropuerto y origen (BTS T-100, del modelo de economía del visitante de FPR)",
+  "how_to_read": "Úselo para ver de dónde vienen los vuelos que llegan. Para salidas, rutas y años antes de 2014, use los archivos de viajes aéreos, que leen a BTS directamente.",
+  "_en": {
+   "name": "a56f4cc1",
+   "how_to_read": "915c522e"
+  }
+ },
+ "economy.visitor_economy": {
+  "name": "Economía del visitante de Puerto Rico: visitantes, noches, gasto y empleos sostenidos (modelo de FPR)",
+  "how_to_read": "Mire primero el campo kind: un año proyectado (projected) todavía no se ha observado. Compare el gasto entre tipos de alojamiento junto con el número de noches, porque el gasto total depende de cuántas personas se quedan.",
+  "_en": {
+   "name": "46b8da2c",
+   "how_to_read": "97b37ca5"
+  }
+ },
+ "economy.visitor_lodging": {
+  "name": "Hospederías en Puerto Rico: las endosadas con sus habitaciones y la lista de FPR de las no endosadas",
+  "how_to_read": "Sume habitaciones solo en las hospederías endosadas. Las dos listas las prepararon organizaciones distintas: léalas lado a lado y no las sume en un solo total.",
+  "_en": {
+   "name": "5e1822ba",
+   "how_to_read": "aa0f1dae"
+  }
+ },
+ "economy.tourism_supply": {
+  "name": "Oferta turística: lugares turísticos por categoría, tipo, municipio y región, en el mapa y en el tiempo (Overture)",
+  "how_to_read": "Compare los municipios por lugares por residente o por km², no solo por el conteo. Un cambio entre versiones puede venir de una mejora en los datos del mapa, no de que un negocio abriera o cerrara.",
+  "_en": {
+   "name": "3509cada",
+   "how_to_read": "5e741075"
+  }
+ },
+ "environment.birds": {
+  "name": "Aves informadas en Puerto Rico: listas de cotejo, especies y registros por municipio y mes (eBird)",
+  "how_to_read": "Lea las especies junto con las listas de cotejo: en un municipio con muchas listas, más personas han ido a observar. Pocas especies puede significar pocas visitas.",
+  "_en": {
+   "name": "c507eb92",
+   "how_to_read": "905e3192"
+  }
+ },
+ "health.conditions_survey": {
+  "name": "Condiciones de salud de los adultos: parte con cada una de 15 condiciones crónicas y factores de riesgo (CDC BRFSS)",
+  "how_to_read": "Use las partes ajustadas por edad para comparar con Estados Unidos, porque los adultos de Puerto Rico tienen mayor edad. Si dos intervalos de confianza se solapan, la diferencia puede ser casualidad.",
+  "_en": {
+   "name": "71ad790d",
+   "how_to_read": "74116f7d"
+  }
+ },
+ "health.cancer_types": {
+  "name": "Cáncer por tipo: casos nuevos y muertes por cada 100,000, por sexo, con Estados Unidos (Perfiles Estatales de Cáncer del NCI)",
+  "how_to_read": "Compare tasas, no números de casos, con Estados Unidos. Una tasa más baja de casos nuevos puede significar menos cáncer o menos pruebas.",
+  "_en": {
+   "name": "8f37bd59",
+   "how_to_read": "38056bb1"
+  }
+ },
+ "health.substance_use": {
+  "name": "Uso de sustancias: muertes por sobredosis por mes y droga, y consumo de alcohol, vapeo y cigarrillo (CDC)",
+  "how_to_read": "La cifra de cada mes cubre los 12 meses que terminan en él, así que dos meses seguidos comparten 11 meses: compare el mismo mes de dos años. No sume las drogas: una muerte con dos drogas cuenta en ambas.",
+  "_en": {
+   "name": "67af01a9",
+   "how_to_read": "b461f6cf"
+  }
+ },
+ "environment.urban_heat": {
+  "name": "Calor urbano: calor de la superficie en verano y verdor junto a medidas de los residentes, por barrio",
+  "how_to_read": "La temperatura es la de los techos, el pavimento y las copas de los árboles, no la del aire. Una correlación cercana a 0 significa que las dos medidas no suben y bajan juntas entre barrios; nunca demuestra una causa.",
+  "_en": {
+   "name": "dd9574a8",
+   "how_to_read": "8c52743b"
+  }
+ },
+ "environment.upstream": {
+  "name": "Qué hay aguas arriba de cada embalse y medidor de río: terreno, residentes, edificios, plantas de aguas residuales y terreno protegido",
+  "how_to_read": "Los conteos dicen qué hay en el terreno, no qué llega al agua. Los sitios de un mismo río comparten terreno, así que nunca los sume.",
+  "_en": {
+   "name": "7c4defa0",
+   "how_to_read": "f0f3bf1f"
+  }
+ },
+ "infrastructure.electricity_bill": {
+  "name": "Lo que Puerto Rico paga por la luz: los cargos de la factura, las facturas promedio y el precio del petróleo",
+  "how_to_read": "Para estimar una factura, sume el cargo por cliente, el cargo por energía de los kWh usados y la suma de los factores por los kWh. Deje fuera el factor fos: es un crédito que solo reciben algunos clientes con subsidio.",
+  "_en": {
+   "name": "f1fe2d56",
+   "how_to_read": "cccedd57"
+  }
+ },
+ "transit.reach_by_barrio": {
+  "name": "Transporte por barrio: paradas con horario vigente, otro servicio o nada en las listas",
+  "how_to_read": "La clase 3 dice que el barrio tiene al menos una parada con horario, no que todos sus residentes vivan cerca ni que el servicio sea frecuente.",
+  "_en": {
+   "name": "d503ed96",
+   "how_to_read": "19fedd56"
+  }
+ },
+ "transit.reach_15": {
+  "name": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable en el área metropolitana de San Juan",
+  "how_to_read": "El archivo contiene el horario, no las áreas alcanzadas: abra la página para verlas. Un horario es lo que planifica el operador, no lo que corrió ese día.",
+  "_en": {
+   "name": "63082496",
+   "how_to_read": "63884ffe"
+  }
+ },
+ "hazards.landslides_maria_model": {
+  "name": "Deslizamientos del huracán María por barrio: deslizamientos, pendiente, lluvia, suelo y el valor esperado de un modelo",
+  "how_to_read": "Un valor positivo de res marca un barrio con más deslizamientos de los que el modelo espera según su terreno y su lluvia; uno negativo, menos. El modelo muestra qué va junto, no qué causó un deslizamiento.",
+  "_en": {
+   "name": "3d2d5a90",
+   "how_to_read": "1850b272"
+  }
+ },
+ "facility_exposure.point_flags": {
+  "name": "Marcas de riesgo de los puntos de instalaciones: área inundable, aumento del nivel del mar y susceptibilidad a deslizamientos",
+  "how_to_read": "Una marca dice dónde está el punto, no que el edificio se inunde ni que el terreno se deslice.",
+  "_en": {
+   "name": "3bce1e28",
+   "how_to_read": "dbb6a717"
+  }
+ }
+}

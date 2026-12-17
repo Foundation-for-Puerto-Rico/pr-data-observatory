@@ -25,6 +25,7 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
+import header
 
 ROOT = Path(__file__).parent
 D = ROOT / "site" / "data"
@@ -94,7 +95,7 @@ def build(check=False):
            "house": house, "senate": senate}
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if check:
-        same = OUT.exists() and json.loads(OUT.read_text(encoding="utf-8")) == json.loads(text)
+        same = OUT.exists() and header.bare(json.loads(OUT.read_text(encoding="utf-8"))) == json.loads(text)
         print(f"  spending_district.json {'is current' if same else 'differs: run python district_view.py'}")
         return same
     OUT.write_text(text, encoding="utf-8", newline="\n")
@@ -193,7 +194,7 @@ def weights(check=False):
     doc = {"version": 1, "built": ld["built"], "plan_of": ld["notes"]["plan"], "residents_year": 2020, "districts": out}
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if check:
-        same = WEIGHTS.exists() and json.loads(WEIGHTS.read_text(encoding="utf-8")) == json.loads(text)
+        same = WEIGHTS.exists() and header.bare(json.loads(WEIGHTS.read_text(encoding="utf-8"))) == json.loads(text)
         print(f"  geo/districts.json {'is current' if same else 'differs: run python district_view.py'}")
         return same
     WEIGHTS.write_text(text, encoding="utf-8", newline="\n")

@@ -1011,10 +1011,10 @@ async function chRankInside(st, k, year, n) {
   const api = chApi(), es = st.lang === 'es', pl = st.places[0], pid = api.placeId(pl);
   const s = pid && api.levelSeries ? await api.levelSeries(k, 'barrio', year).catch(() => null) : null; if (!s || !s.values) return null;
   const name = (x) => x && typeof x === 'object' ? (es ? x.es : x.en) || x.en || x.es : x;
-  const rows = s.ids.map((id, j) => ({ id: String(id), name: name(s.names[j]), v: s.values[j], m: s.moe ? s.moe[j] : null })).filter(x => x.id.startsWith(pid) && x.v != null && isFinite(x.v)).sort((a, b) => st.dir === 'asc' ? a.v - b.v : b.v - a.v);
+  const rows = s.ids.map((id, j) => ({ id: String(id), name: name(s.names[j]), v: s.values[j], m: s.moe ? s.moe[j] : null, whole: chWhole(api, k, s, j) })).filter(x => x.id.startsWith(pid) && x.v != null && isFinite(x.v)).sort((a, b) => st.dir === 'asc' ? a.v - b.v : b.v - a.v);
   if (rows.length < 2) return null;
   const per = (s.meta && s.meta.period) || year, top = rows.slice(0, Math.max(n, 5)), rate = (api.meta(k) || {}).type === 'rate';
-  let html = chP(`${B(es ? `Barrios de ${pl}` : `Barrios of ${pl}`)} · ${esc(chLabel(k))}${per ? ' · ' + per : ''}${st.dir === 'asc' ? ` — ${es ? 'los más bajos' : 'lowest'}` : ''}`) + chTable(['Barrio', chClip(chLabel(k), 34)], top.map(x => [x.name, chVal(k, x.v) + (x.m != null && isFinite(x.m) ? ` ±${rate ? fmt(x.m, 1) : chVal(k, x.m)}` : '') + (chUnreliable(x.v, x.m) ? (es ? ' (poco confiable)' : ' (unreliable)') : '')]), st.lang);
+  let html = chP(`${B(es ? `Barrios de ${pl}` : `Barrios of ${pl}`)} · ${esc(chLabel(k))}${per ? ' · ' + per : ''}${st.dir === 'asc' ? ` — ${es ? 'los más bajos' : 'lowest'}` : ''}`) + chTable(['Barrio', chClip(chLabel(k), 34)], top.map(x => [x.name, chVal(k, x.v) + (x.m != null && isFinite(x.m) ? ` ±${rate ? fmt(x.m, 1) : chVal(k, x.m)}` : '') + (x.whole ? (es ? ' (poco confiable: sin margen de error)' : ' (unreliable: no margin of error)') : chUnreliable(x.v, x.m) ? (es ? ' (poco confiable)' : ' (unreliable)') : '')]), st.lang);
   html += chMoeRead(top, rows, st.lang, es ? `barrios de ${pl}` : `barrios of ${pl}`);
   await api.show({ layers: [{ key: k, mode: 'fill', norm: 'value', level: 'barrio' }], year, context: [...new Set([...(st.ctx || []), 'lyBarrios'])], select: pl });
   CH.ctx = { keys: [k], year, muni: pl }; st.level = 'barrio';
@@ -1024,11 +1024,14 @@ async function chRankInside(st, k, year, n) {
 // variation over 30%, the Census Bureau's and most statistical agencies' threshold); two estimates differ when |a − b| / √(SEa² + SEb²) > 1.645, SE = MOE / 1.645
 // (the Census Bureau's test at 90% confidence).
 const chUnreliable = (v, m) => m != null && isFinite(m) && v != null && isFinite(v) && (v === 0 ? m > 0 : m / Math.abs(v) > 0.5);
+// a survey share of exactly 100% has no margin of error (the formula gives zero): a small sample that agreed, not a sure value (Core.reliability.isWhole)
+const chWhole = (api, k, s, j) => !!s.moe && (api.meta(k) || {}).unit === '%' && s.values[j] === 100 && !(s.moe[j] > 0);
 const chDiffers = (a, b) => a.m == null || b.m == null || !isFinite(a.m) || !isFinite(b.m) ? true : Math.abs(a.v - b.v) / Math.sqrt((a.m / 1.645) ** 2 + (b.m / 1.645) ** 2) > 1.645;
 function chMoeRead(top, rows, lang, what) {   // the notes under a ranked table of survey estimates: how many are unreliable, and which of the first are not distinguishable from the first
-  const es = lang === 'es', bad = rows.filter(x => chUnreliable(x.v, x.m)).length, tie = top.slice(1).filter(x => !chDiffers(top[0], x)).map(x => x.name);
+  const es = lang === 'es', bad = rows.filter(x => chUnreliable(x.v, x.m)).length, whole = rows.filter(x => x.whole).length, tie = top.slice(1).filter(x => !chDiffers(top[0], x)).map(x => x.name);
   const out = [es ? `${rows.length} ${what} con valor.` : `${rows.length} ${what} with a value.`];
   if (bad) out.push(es ? `${bad} de ${rows.length} son estimados poco confiables (margen de error mayor que la mitad del estimado): úselos con cautela.` : `${bad} of ${rows.length} are unreliable estimates (a margin of error larger than half the estimate): use them with care.`);
+  if (whole) out.push(es ? `${whole} de ${rows.length} ${whole === 1 ? 'es' : 'son'} exactamente 100% sin margen de error: ${whole === 1 ? 'viene' : 'vienen'} de muy pocas respuestas y tampoco ${whole === 1 ? 'es confiable' : 'son confiables'}.` : `${whole} of ${rows.length} ${whole === 1 ? 'is' : 'are'} exactly 100% with no margin of error: very few homes answered, so ${whole === 1 ? 'it is' : 'they are'} not reliable either.`);
   const all = tie.length === top.length - 1 && tie.length > 1;
   if (tie.length) out.push(es ? `${all ? 'Los siguientes' : tie.join(', ')} ${tie.length === 1 ? 'no se distingue' : 'no se distinguen'} estadísticamente de ${top[0].name} (al 90% de confianza, la prueba de la Oficina del Censo): el orden entre ellos puede deberse al margen de error.` : `${all ? 'The next ones' : tie.join(', ')} ${tie.length === 1 ? 'is' : 'are'} not statistically different from ${top[0].name} (at 90% confidence, the Census Bureau's test): their order may be the margin of error.`);
   else if (top.length > 1 && top[0].m != null) out.push(es ? `${top[0].name} se distingue estadísticamente de los siguientes (al 90% de confianza).` : `${top[0].name} is statistically different from the next ones (at 90% confidence).`);
@@ -1103,8 +1106,8 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=23') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=29').catch(() => null) : null]));
-    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=23');
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=30') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=39').catch(() => null) : null]));
+    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=30');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)
     const idx = typeof S !== 'undefined' && S.catalog ? withIndex(S.catalog).catch(() => null) : null;
@@ -1525,7 +1528,7 @@ Object.assign(Handlers, {
     }
     const k0 = k; { const k = kk;
     const m = s.moe ? s.moe[j] : null, rate = (api.meta(k) || {}).type === 'rate', per = (s.meta && s.meta.period) || '', mv = chVec(k), i = api.placeIndex(r.muni);
-    let html = chP(`${B(where)}: ${esc(chLabel(k))}${per ? ' · ' + esc(per) : ''} → ${B(chVal(k, v))}${m != null && isFinite(m) ? ` (±${esc(rate ? fmt(m, 1) : chVal(k, m))})` : ''}${chUnreliable(v, m) ? esc(es ? ' (poco confiable: margen de error mayor que la mitad del estimado)' : ' (unreliable: a margin of error larger than half the estimate)') : ''}.`);
+    let html = chP(`${B(where)}: ${esc(chLabel(k))}${per ? ' · ' + esc(per) : ''} → ${B(chVal(k, v))}${m != null && isFinite(m) ? ` (±${esc(rate ? fmt(m, 1) : chVal(k, m))})` : ''}${chUnreliable(v, m) ? esc(es ? ' (poco confiable: margen de error mayor que la mitad del estimado)' : ' (unreliable: a margin of error larger than half the estimate)') : chWhole(api, k, s, j) ? esc(es ? ' (poco confiable: exactamente 100%, sin margen de error)' : ' (unreliable: exactly 100%, with no margin of error)') : ''}.`);
     if (mv && i >= 0) html += chP(`${esc(r.muni)}: ${esc(chCell(k, mv.values[i], i, 'value'))} · ${esc(t.island)}: ${esc(chVal(k, mv.values[mv.values.length - 1]))}.`);
     if ((api.meta(k) || {}).moe) html += `<p class="ch-note">${chMoeNote(st.lang)}</p>`;
     await api.show({ layers: [{ key: k, mode: 'fill', norm: 'value', level: 'barrio' }], context: [...new Set([...(st.ctx || []), 'lyBarrios'])], select: r.muni });

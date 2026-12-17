@@ -535,7 +535,7 @@
       "Very small areas: in 2020-2024, 30 of the 901 barrios have fewer than 50 estimated residents and 60 census tracts have none. 14 of those barrios show both a share of people with a disability and a share of veterans; one with 8 estimated residents reads 100% with a disability, plus or minus 580 points. Do not quote such a value: its margin says it is not known.",
       "The margin of a sum is the Census Bureau's approximation (the square root of the sum of the squares of the margins of the cells): it can overstate the margin.",
       "Not published below the municipality: cost burden (the share of renters or owners paying 30% or more of income), because its margin is about 36 points for a tract and 55 for a block group; the affordability measures of the 2023 study (maximum affordable loan, affordability ratio), which are calculations with assumptions and not survey figures; and the rental and homeowner vacancy rates, whose denominators are a handful of homes.",
-      "The municipal series made before item 7 leave a share's margin blank when its denominator has none: the bachelor's share (housing.bachelors_pct) has a margin for only 5 of the 78 municipalities in 2020-2024 because the Census Bureau controls the adult total of the other 73, while its barrio and tract values have one. The Population series follows the Census Bureau's rule instead.",
+      "The municipal shares of adults with a bachelor's degree and of adults without a high school diploma follow the same rule since 2026-12-15: in 2020-2024 the Census Bureau controls the adult total of 73 of the 78 municipalities. Before that date those shares had no margin there. No barrio or census tract has a controlled adult total.",
       "The map shows municipalities. The areas below are in the files, in the CSV by area (the information button of a dataset on the Analysis tab; it marks the less reliable values and says where a margin is missing) and in the layer engine, as the levels barrio, tract and block-group."
     ],
     "see_also": [
@@ -560,7 +560,7 @@
     "group": "Geography crosswalk",
     "kind": "table",
     "plain": "The regions the observatory offers: the 15 municipios of the Eastern Region of FPR's Eastern Region Strategic Vision and the seven tourism regions. A region's figures are always added up from its municipios.",
-    "definition": "The file geo/regions.json lists 8 regions. Each has an id (ersv, or the crosswalk's reg- code), a kind (planning or tourism), a name in Spanish and English, its source, and the codes and names of its municipios. Figures are not stored: counts are added from the municipios, shares whose parts are published are pooled (the sum of the parts over the sum of the base), and any other rate, median or level is shown as the range of its municipios (map) or as the average of its municipios weighted by residents, marked as an estimate (regional profile).",
+    "definition": "The file geo/regions.json lists 8 regions. Each has an id (ersv, or the crosswalk's reg- code), a kind (planning or tourism), a name in Spanish and English, its source, and the codes and names of its municipios. Figures are not stored: counts are added from the municipios, shares whose parts are published are pooled (the sum of the parts over the sum of the base), and any other rate, median or level is shown as the range of its municipios (map) or as the average of its municipios weighted by residents, marked as an estimate (regional profile). geo/mapby.geojson holds the outlines the map draws when it shades the seven tourism regions (kind tourism) or the 8 senatorial districts (kind senate).",
     "unit": "table of regions",
     "value_type": "code",
     "geography": "8 regions: 1 FPR planning region and 7 tourism regions, each a set of whole municipios",
@@ -573,7 +573,9 @@
     "method": "regions.py reads the tourism region of each municipio from the crosswalk (geo.crosswalk) and the Eastern Region's list from the program, checks that each Eastern Region code has the name the crosswalk gives it, and writes the file. python regions.py --check compares a rebuild with the published file. The seven tourism regions cover the 78 municipios once each (tests/profile_region.test.js).",
     "sources": [
       "fpr_twin",
-      "prtc_regions"
+      "prtc_regions",
+      "census_tiger",
+      "census_tiger_sld"
     ],
     "source_detail": "FPR, Eastern Region Economic Development Council, Human Capital Demographic Profile (2025): the list of the 15 municipios; the crosswalk for the tourism regions",
     "how_to_read": "Choose a region in the map's Region tab, or open profile.html?region=ersv. The Eastern Region (ERSV) is Canóvanas, Ceiba, Culebra, Fajardo, Humacao, Juncos, Las Piedras, Loíza, Luquillo, Maunabo, Naguabo, Río Grande, San Lorenzo, Vieques and Yabucoa: 409,525 residents in the 2020 Census.",
@@ -587,7 +589,8 @@
     ],
     "where": {
       "files": [
-        "geo/regions.json:*"
+        "geo/regions.json:*",
+        "geo/mapby.geojson:*"
       ],
       "view": [
         {

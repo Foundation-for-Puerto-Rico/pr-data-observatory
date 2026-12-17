@@ -443,6 +443,8 @@ def validate_datasets(ds, reg, sources, aliases, data_dir=DATA, scan=True):
         except ValueError as e:
             err(f"not valid JSON: {e}")
             continue
+        if any("HANDOFF" in s for s in walk_strings(data)):
+            err(f"{f} names HANDOFF, an internal log: state the rule itself")
         if r.get("generated"):
             continue
         # join keys
@@ -559,6 +561,21 @@ def validate_credentials(today=None, reg=None):
     return P
 
 
+def validate_value_status(ds=None, vs=None):
+    """What a blank means in a file (docs/data-standards.md, rule 8; decision 135, step 6b): each record's value_status maps a field to
+    {"blank": status, ...}, and the status is one of dictionary_src/value_status.json."""
+    ds = ds if ds is not None else load_json(SRC / "datasets.json")
+    vs = vs if vs is not None else load_json(SRC / "value_status.json")
+    ids = {x["id"] for x in vs.get("statuses", [])}
+    P = []
+    for r in ds.get("datasets", []):
+        for field, v in (r.get("value_status") or {}).items():
+            st = v.get("blank") if isinstance(v, dict) else None
+            if st not in ids:
+                P.append(("error", "datasets.json", r.get("id", "?"), f"value_status of {field}: {st!r} is not a status of dictionary_src/value_status.json"))
+    return P
+
+
 def validate_policy_review(today=None, policy=None):
     """The yearly review of the policy (docs/governance.md, section 6): a warning 60 days before POLICY["review_by"] and after it."""
     import governance
@@ -584,7 +601,7 @@ def validate_all(data_dir=DATA, entry_ids=None, scan=True):
     ds = load_datasets()
     src = load_json(SRC / "sources.json")
     aliases = src.pop("_aliases", {})
-    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials() + validate_withdrawals() + validate_policy_review()
+    P = validate_registry(reg, entry_ids, accent_tokens()) + validate_sources(src) + validate_licences(src) + validate_credits() + validate_terms(src) + validate_credentials() + validate_withdrawals() + validate_policy_review() + validate_value_status()
     P2, reviews = validate_datasets(ds, reg, src, aliases, data_dir, scan)
     return P + P2, reviews
 

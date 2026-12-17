@@ -181,7 +181,7 @@ const Catalog = (() => {
   }
 
   // What is planned: the wanted datasets of a field (site/data/wanted.json, a candidate list: source, license and terms are still to be confirmed before anything is harvested).
-  const WANTED_STATUS = () => ({ candidate: T('Candidate'), checked: T('Checked'), building: T('Building'), blocked: T('Blocked') });   // a dataset already live is not listed as planned
+  const WANTED_STATUS = () => ({ candidate: T('Candidate'), checked: T('Checked'), building: T('Building'), blocked: T('Blocked'), partial: T('Published in part') });   // a dataset already live is not listed as planned, unless part of it is still missing ('gap' in wanted.json)
   async function togglePlanned(btn) {
     const box = $('#pl-' + btn.dataset.planned), open = box.hidden;
     btn.setAttribute('aria-expanded', String(open)); box.hidden = !open;
@@ -190,8 +190,8 @@ const Catalog = (() => {
     try {
       st.wanted = st.wanted || await fetchJson('data/wanted.json');
       const id = btn.dataset.planned, labels = WANTED_STATUS();
-      const rows = st.wanted.items.filter(i => i.status !== 'live' && (i.domain === id || String(i.domain).startsWith(id + '.')));
-      box.innerHTML = `<ul class="plain-list">${rows.map(i => `<li><b>${esc(i.title)}</b> <span class="tag">${esc(labels[i.status] || i.status)}</span><br><small>${esc(i.source || '')}</small></li>`).join('')}</ul><div class="note">${esc(T('A wish list, not a promise: each source, license and the terms of use are checked before anything is added. The titles are in English for now.'))}</div>`;
+      const rows = st.wanted.items.filter(i => (i.status !== 'live' || i.gap) && (i.domain === id || String(i.domain).startsWith(id + '.')));
+      box.innerHTML = `<ul class="plain-list">${rows.map(i => `<li><b>${esc(i.title)}</b> <span class="tag">${esc(labels[i.status === 'live' ? 'partial' : i.status] || i.status)}</span><br><small>${esc(i.source || '')}</small>${i.gap ? `<br><small>${esc(T('Still missing:'))} ${esc(i.gap)}</small>` : ''}</li>`).join('')}</ul><div class="note">${esc(T('A wish list, not a promise: each source, license and the terms of use are checked before anything is added. The titles are in English for now.'))}</div>`;
       box.dataset.ready = '1';
     } catch { box.innerHTML = `<div class="note">${esc(T('The list could not be loaded. Try again in a moment.'))}</div>`; }
   }

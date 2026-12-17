@@ -86,7 +86,8 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
   `site/data/credits.json`, which `governance.py` builds from the source register and the data contract. A script that saves a file another
   way, or does not say where its data come from, fails the tests (`tests/download.test.js`). Three kinds of file are saved as they are: the
   visitor's own work (saved maps, scenarios, drawn areas), the map image, which draws the map's credit line itself, and a published data
-  file saved whole.
+  file saved whole. When the data say why a cell is blank, the same block names the status and what it means (rows "Blank cells"; data
+  standards, rule 8): a published file whose contract record gives its fields a status, or a reason a series gives for its blanks.
 - **The 12-month clock.** The link and terms of every data source are checked again at least every 12 months, and the text of every license
   of the register of licenses is read again as often. The build fails when a check has run out, and warns from 60 days before
   (`source_terms.py`, `contract.py`). From 13 December 2026 a check records what the reading of the terms found: the license as the
@@ -209,6 +210,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
 | Inventory | `site/data/registry.json` (generated) | Every published file with its size, counts, dates and review: what the Data management page shows |
 | Catalog in DCAT | `site/data/dcat.jsonld` (generated) | The inventory in the format other catalogs read (W3C DCAT 3): each published file of figures or map layers with its dates, version, download address and sources (`docs/data-standards.md`, section 12) |
+| Schemas of the files | `site/data/datapackage.json` (generated) | The columns of each published file of figures or map layers, with type, meaning and unit, in the Data Package standard (`docs/data-standards.md`, section 12) |
 | Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
 | Glossary | `dictionary_src/glossary.json` | Every technical term with its definition and source |
 | Explained exceptions | `dictionary_src/audit_exceptions.json` | Every flag the consistency rules raise, with its reason |
@@ -241,10 +243,9 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | A published data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file a page makes from the data does (rule 4.1). | 2 |
 | FPR has not stated a license for its own figures and text. The source register says "FPR work; no license stated". The code is under the MIT License (`LICENSE`), which does not cover the data. | 2 |
 | For 61 of the 154 data sources the last check recorded that the link works, and no more. Those checks count until they run out (the first on 3 October 2027); the reading that replaces each one says what the terms state (rule 4.1). | 3 |
-| A program cannot compare 18 of the 84 terms pages: 7 servers refuse programs, 6 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
+| A program cannot compare 19 of the 85 terms pages: 7 servers refuse programs, 7 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
 | The references of the terms pages were taken on 12 December 2026, not on the day each source was last checked: a page that changed between the two days is not reported. | 3 |
-| 27 data sources state no license; 57 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
-| Some of the twelve measured data standards are counted and not yet required: the field each one needs is not in every file (`docs/data-management.md`, section 14). | Decision 135 |
+| 28 data sources state no license; 59 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
 | No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it (`docs/data-standards.md`, section 7). | Decision 135 |
 | The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government. Which address answers for the datasets is a decision of FPR. | FPR |
 | The pages do not describe their datasets in schema.org terms, which dataset search engines read. | Decision 135, step 9 |

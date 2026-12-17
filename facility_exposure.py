@@ -22,7 +22,8 @@ What is laid on what:
   main roads        site/data/traffic_roads.geojson: the arterials and major collectors with a traffic count, cut by municipio
 
 Left out on purpose: bridges (a bridge over a river stands in the flood area by design). Public housing developments whose location is approximate are not
-drawn and are not tested. 74 of the 1,099 library points lie within 150 m of an open public school and may be the same building: both are counted.
+drawn and are not tested. Nor are the libraries with no sure place (library_points.py): of USAC's 1,228 libraries, the 66 the map draws are tested. A library within 150 m
+of an open public school may be the same building: both are counted.
 
 Output: facility_exposure_series.json (78 municipios and Puerto Rico, in the shape of health_series.json: one snapshot).
 """
@@ -42,6 +43,7 @@ from shapely.strtree import STRtree
 
 import exposure
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "facility_exposure"
@@ -131,7 +133,7 @@ STACKED = {}   # {kind: points left out because two or more points of the layer 
 
 def facility_points():
     """[{kind, layer, geoid, x, y}] of the point layers the map draws. Points that share their coordinates with another point of the same layer are left out
-    (STACKED): several facilities listed at one address (for example a municipio's technology centers at its main library, as E-Rate lists them) are not where
+    (STACKED): several facilities listed at one address (for example two public housing developments) are not where
     the buildings stand, and counting each would multiply one spot's hazard by the size of the stack."""
     from collections import Counter
     out = []
@@ -428,9 +430,9 @@ def document(refresh=False, offline=False):
             "sources": {"fema_nfhl": {"name": "FEMA National Flood Hazard Layer, as the observatory's flood layer (flood.geojson)", "url": "https://www.fema.gov/flood-maps/national-flood-hazard-layer", "license": "US Government work; FEMA's metadata lists no access constraints"},
                         "noaa_slr": {"name": "NOAA Office for Coastal Management, Sea Level Rise Viewer data for Puerto Rico (3 ft above mean higher high water, connected to the ocean)", "url": "https://coast.noaa.gov/slrdata/", "license": "No license stated; NOAA's disclaimer applies"},
                         "usgs_landslide_map": {"name": "USGS landslide susceptibility map of Puerto Rico (Hughes and Schulz, 2020; GIS layer, 2021), read from the first author's tile copy as landslide.py does", "url": "https://doi.org/10.5066/P990ZP4C", "license": "US federal government data (public domain); the data release states CC0 1.0"},
-                        "fx_layers": {"name": "PR Data Observatory facility layers (USGS, OpenStreetMap, HUD, EIA, FAA), the NCES school directory through the Urban Institute's Education Data API, and FHWA HPMS main roads",
-                                      "url": "https://observatory.foundationpr.org/dictionary.html", "license": "Each layer keeps its source's terms: US federal sources (USGS, HUD, EIA, FAA, NCES, FHWA); police stations and city halls are OpenStreetMap (ODbL); the Education Data API asks for credit (ODC-By)"}},
-            "notes": {"kind": "overlaid: one published layer laid on another (HANDOFF decision 107)", "flood_area": "FEMA's 1% annual chance flood area (Special Flood Hazard Area), from the observatory's simplified flood layer",
+                        "fx_layers": {"name": "PR Data Observatory facility layers (USGS, OpenStreetMap, HUD, USAC with the location of Overture Maps, EIA, FAA), the NCES school directory through the Urban Institute's Education Data API, and FHWA HPMS main roads",
+                                      "url": "https://observatory.foundationpr.org/dictionary.html", "license": "Each layer keeps its source's terms: US federal sources (USGS, HUD, EIA, FAA, NCES, FHWA); police stations and city halls are OpenStreetMap (ODbL); libraries are USAC's open data at the place of Overture Maps (CDLA-Permissive-2.0 or Apache 2.0); the Education Data API asks for credit (ODC-By)"}},
+            "notes": {"kind": "overlaid: one published layer laid on another", "flood_area": "FEMA's 1% annual chance flood area (Special Flood Hazard Area), from the observatory's simplified flood layer",
                       "sea_level_rise": f"NOAA's extent of {SLR_FT} ft of sea level rise above mean higher high water, connected to the ocean; low-lying areas not connected are left out",
                       "landslide": "the USGS susceptibility classes High, Very High and Extremely High under each point (zoom-15 tiles, about 4.5 m); roads read every 20 m; Vieques and Culebra are not in the map",
                       "tested_slr": {k: {"facilities": v[0], "in_the_area": int(v[1])} for k, v in sorted(c_slr.items())},
@@ -438,7 +440,7 @@ def document(refresh=False, offline=False):
                       "landslide_points_without_a_class": no_class,
                       "school_year": year, "schools_without_a_point": no_point,
                       "tested": {k: {"facilities": v[0], "in_the_flood_area": int(v[1])} for k, v in sorted(counts.items())},
-                      "main_road_km": round(total_km, 1), "left_out": "bridges (over water by design), public housing developments whose location is approximate, and points that share their coordinates with another point of the same layer (several facilities listed at one address)",
+                      "main_road_km": round(total_km, 1), "left_out": "bridges (over water by design), public housing developments whose location is approximate, libraries with no sure place, and points that share their coordinates with another point of the same layer (several facilities listed at one address)",
                       "left_out_stacked": dict(sorted(STACKED.items())), "overlap": "library points within 150 m of an open public school may be the same building; both are counted",
                       "drawn": "the public schools as a map layer (public_schools.geojson) and the hazard flags of every facility point in its pop-up (facility_hazards.json)"}}
 
@@ -451,7 +453,7 @@ def build(refresh=False, check=False):
         bad = 0
         for path, d in files:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            same = old is not None and drop(old) == drop(json.loads(json.dumps(d, ensure_ascii=False)))
+            same = old is not None and drop(header.bare(old)) == drop(json.loads(json.dumps(d, ensure_ascii=False)))
             print(f"  {path.name}: {'matches' if same else 'DIFFERS'}")
             bad += not same
         return 1 if bad else 0

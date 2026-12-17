@@ -278,6 +278,7 @@ test('the section links to each standard, to the one guide and to the catalog in
   assert.ok(sec.includes('<a href="data-management.html#standards">Each standard and its result</a>'));
   assert.ok(sec.includes('href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/data-standards.md"'));
   assert.ok(sec.includes('<a href="data/dcat.jsonld">The catalog in DCAT</a>'));
+  assert.ok(sec.includes('<a href="data/datapackage.json">The schemas of the files, as a Data Package</a>'));
   assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'data-standards.md')) && fs.existsSync(path.join(ROOT, 'site', 'data', 'dcat.jsonld')));
   assert.ok(read('site/data-management.html').includes('id="standards"'), 'the link has a target');
 });
@@ -285,11 +286,10 @@ test('the section links to each standard, to the one guide and to the catalog in
 test('the gaps say what is still missing of the standards and the catalog, and no longer what is done', () => {
   const html = read('site/governance.html'), gaps = html.slice(html.indexOf('id="gaps"'), html.indexOf('id="related"'));
   assert.ok(!html.includes('the catalog is not in a format that other catalogs read'));
-  assert.ok(gaps.includes('Some data standards are counted and not yet required'));
   assert.ok(gaps.includes('No program checks a new file against one rule for small numbers.'));
   assert.ok(gaps.includes('gives a link for contact and no e-mail address, so it does not meet DCAT-US'));
   const ds = JSON.parse(read('site/data/data_standards.json'));
-  assert.ok(ds.rules.some(r => !r.checked), 'when every standard is required, take the first of these gaps off the page');
+  assert.strictEqual(gaps.includes('Some data standards are counted and not yet required'), ds.rules.some(r => !r.checked), 'the gap is on the page only while a standard is counted');
 });
 
 test('every text of the standards section has its Spanish', () => {

@@ -35,6 +35,7 @@ from shapely.geometry import box, mapping, shape
 from shapely.ops import polygonize, unary_union
 
 import environment_series as es
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "shakemap"
@@ -205,7 +206,7 @@ def dump(doc):
 def main(argv):
     if "--check" in argv:
         doc = build(offline=True)
-        same = OUT.exists() and OUT.read_text(encoding="utf-8") == dump(doc)
+        same = OUT.exists() and header.same_text(OUT.read_text(encoding="utf-8"), dump(doc))
         print("shakemap.geojson " + ("same" if same else "DIFFERS"))
         return 0 if same else 1
     doc = build(refresh="--refresh" in argv)

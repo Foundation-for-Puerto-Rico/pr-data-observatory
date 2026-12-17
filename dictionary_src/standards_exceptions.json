@@ -59,26 +59,6 @@
    ]
   },
   {
-   "rule": "missing",
-   "reason": {
-    "en": "Among the distances from each place to its nearest transit stop, 99,999 is a code for a place beyond the search limit, not a distance in meters. The file names the code in its field cap_m.",
-    "es": "Entre las distancias de cada lugar a su parada de transporte más cercana, 99,999 es un código para un lugar fuera del límite de búsqueda, no una distancia en metros. El archivo nombra el código en su campo cap_m."
-   },
-   "items": [
-    "place_access.json: 99999"
-   ]
-  },
-  {
-   "rule": "missing",
-   "reason": {
-    "en": "The distance from each block to its nearest transit stop is capped: 9,999 means 9,999 meters or more.",
-    "es": "La distancia de cada bloque a su parada de transporte más cercana tiene un tope: 9,999 significa 9,999 metros o más."
-   },
-   "items": [
-    "population_blocks.json: 9999"
-   ]
-  },
-  {
    "rule": "formats",
    "reason": {
     "en": "Each series file carries settings that the map reads by name, written with a capital letter inside the word (noPerHU, noIsland, noValue, noShare, noValueWhy, dPer, barrioFile). They are settings of the map, not data fields.",
@@ -131,6 +111,120 @@
    "items": [
     "protected.geojson: Buffer",
     "protected.geojson: Src"
+   ]
+  },
+  {
+   "rule": "classes",
+   "reason": {
+    "en": "The source publishes these codes with its data and names no edition of them. The list is the one in the release the file was read from, and the file states the date of that release.",
+    "es": "La fuente publica estos códigos con sus datos y no nombra una edición de ellos. La lista es la de la publicación de la que se leyó el archivo, y el archivo indica la fecha de esa publicación."
+   },
+   "items": [
+    "usaspending_award_types: revision",
+    "assistance_listings: revision",
+    "fac_compliance_requirements: revision",
+    "fema_pa_categories: revision",
+    "fema_incident_types: revision",
+    "ogp_stages_funds: revision",
+    "type1_crimes: revision",
+    "ntee_groups: revision",
+    "nature_of_suit: revision",
+    "prtc_regions: revision",
+    "prtc_lodging_types: revision",
+    "hmda_codes: revision",
+    "vsrr_drug_classes: revision",
+    "cancer_sites: revision",
+    "brfss_groups: revision",
+    "brfss_indicators: revision",
+    "hpsa_types: revision",
+    "hrsa_site_locations: revision",
+    "cms_provider_types: revision",
+    "nucc_groups: revision",
+    "ases_plans: revision",
+    "medicare_status: revision",
+    "cip_fields_levels: revision",
+    "ccd_school_status: revision",
+    "grade_spans: revision",
+    "crece_levels: revision",
+    "edfacts_subjects: revision",
+    "crdc_groups: revision",
+    "acs_age_groups: revision",
+    "acs_table_classes: revision",
+    "pep_age_groups: revision",
+    "labor_groups: revision",
+    "cre_risk_groups: revision",
+    "fema_flood_zones: revision",
+    "drought_categories: revision",
+    "nri_hazards: revision",
+    "storm_event_types: revision",
+    "magnitude_types: revision",
+    "mmi_intensity: revision",
+    "nws_flood_categories: revision",
+    "fire_confidence: revision",
+    "soil_orders: revision",
+    "soil_interpretations: revision",
+    "nwi_wetlands: revision",
+    "esa_status: revision",
+    "huc_codes: revision",
+    "stream_order: revision",
+    "epa_classes: revision",
+    "eia_technologies: revision",
+    "luma_fuels: revision",
+    "rate_classes: revision",
+    "fcc_technologies: revision",
+    "nbi_codes: revision",
+    "hpms_functional_class: revision",
+    "fars_codes: revision",
+    "nid_codes: revision",
+    "faa_site_types: revision",
+    "ev_levels: revision",
+    "gtfs_route_types: revision",
+    "transport_kinds: revision",
+    "osm_road_classes: revision",
+    "gazetteer_kinds: revision",
+    "police_townhall_types: revision",
+    "power_voltage: revision",
+    "nrhp_types: revision",
+    "library_types: revision",
+    "building_sources: revision",
+    "wcrp_social_assets: revision"
+   ]
+  },
+  {
+   "rule": "classes",
+   "reason": {
+    "en": "The observatory groups the source's codes into its own list in the script that builds the file; the script in the repository is that list's revision.",
+    "es": "El observatorio agrupa los códigos de la fuente en una lista propia, en el programa que construye el archivo; ese programa, en el repositorio, es la revisión de la lista."
+   },
+   "items": [
+    "spending_functions: revision",
+    "visitor_segments: revision",
+    "air_origin_regions: revision",
+    "essentials_kinds: revision"
+   ]
+  },
+  {
+   "rule": "description",
+   "reason": {
+    "en": "The file is a list of records, and a list has no place for a header: the programs that read it expect the list. Its data contract states its sources, and the table of files on this page shows when it was last updated.",
+    "es": "El archivo es una lista de registros, y una lista no tiene dónde poner un encabezado: los programas que la leen esperan la lista. Su contrato de datos indica sus fuentes, y la tabla de archivos de esta página muestra cuándo se actualizó por última vez."
+   },
+   "items": [
+    "places.json: (list)",
+    "hurricanes.json: (list)",
+    "transport.json: (list)",
+    "population_blocks.json: (list)"
+   ]
+  },
+  {
+   "rule": "description",
+   "reason": {
+    "en": "The file is a table whose keys are the names of the municipios, so a header would read as one more municipio. Its data contract states its sources, and the table of files on this page shows when it was last updated.",
+    "es": "El archivo es una tabla cuyas claves son los nombres de los municipios, así que un encabezado se leería como un municipio más. Su contrato de datos indica sus fuentes, y la tabla de archivos de esta página muestra cuándo se actualizó por última vez."
+   },
+   "items": [
+    "municipalities.json: built",
+    "municipalities.json: sources"
    ]
   }
  ]

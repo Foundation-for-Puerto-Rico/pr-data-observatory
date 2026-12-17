@@ -264,8 +264,12 @@ function placesFilter() {
 const TOPS = ['hubs-', 'wcrp-', 'plan-'];
 const topBefore = (prefix) => { const up = TOPS.slice(TOPS.indexOf(prefix) + 1); return (map.getStyle().layers.find(l => up.some(p => l.id.startsWith(p))) || {}).id; };
 const PLACES_UNDER = /^(wcrp-|hubs-|plan-)/;   // the layers drawn on top of the places: the WCRP pins, the stations, the planned route (the route lines are under them, as on the 2D map)
+// A distance beyond the limit is Infinity in the browser (access.js, beyond: a blank in place_access.json, status "capped"). Map features carry it as a flag,
+// so the value survives the map library, and a click reads it back.
+const farProps = (p) => ({ ...(p.ts_m === Infinity ? { ts_m: null, ts_far: 1 } : {}), ...(p.tw_m === Infinity ? { tw_m: null, tw_far: 1 } : {}) });
+const farBack = (q) => ({ ...q, ...(q.ts_far ? { ts_m: Infinity } : {}), ...(q.tw_far ? { tw_m: Infinity } : {}) });
 function addPlaces() {
-  const fc = { type: 'FeatureCollection', features: S.places.filter(placeDrawn).map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { name: p.name, category: p.category, type: p.type, municipality: p.municipality, confidence: p.confidence, sfha: p.sfha ? 1 : 0, flood_zone: p.flood_zone, transit_m: p.transit_m, transit_400m: p.transit_400m ? 1 : 0, ts_m: p.ts_m, ts_calls: p.ts_calls, ts_we: p.ts_we, tw_m: p.tw_m, tw_calls: p.tw_calls, tw_we: p.tw_we, tw_straight: p.tw_straight } })) };
+  const fc = { type: 'FeatureCollection', features: S.places.filter(placeDrawn).map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lng, p.lat] }, properties: { name: p.name, category: p.category, type: p.type, municipality: p.municipality, confidence: p.confidence, sfha: p.sfha ? 1 : 0, flood_zone: p.flood_zone, transit_m: p.transit_m, transit_400m: p.transit_400m ? 1 : 0, ts_m: p.ts_m, ts_calls: p.ts_calls, ts_we: p.ts_we, tw_m: p.tw_m, tw_calls: p.tw_calls, tw_we: p.tw_we, tw_straight: p.tw_straight, ...farProps(p) } })) };
   map.addSource('places', { type: 'geojson', data: fc });
   const before = map.getStyle().layers.map(l => l.id).find(id => PLACES_UNDER.test(id));   // the points: above the municipalities, their columns, the hazard layers (which go in under the municipal lines), the route lines and the base map's labels; under the layers that are added on top (none yet: the top)
   const heatBefore = map.getStyle().layers.map(l => l.id).find(id => /^routes-/.test(id)) || slotBefore('routes-');   // the heat map stays under the route lines, which would vanish under it in San Juan
@@ -276,7 +280,7 @@ function addPlaces() {
     'circle-color': CAT_COLOR, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2, 14, 5, 17, 9], 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 11, .4, 13, .95],
     'circle-stroke-color': ['case', ['==', ['get', 'sfha'], 1], '#0B3D5C', '#ffffff'], 'circle-stroke-width': ['case', ['==', ['get', 'sfha'], 1], 2, .8] } }, before);
   $('#placesCount').textContent = `(${fmt(S.places.filter(p => p.confidence >= .5 && p.type !== 'Places of Worship' && placeDrawn(p)).length)})`;
-  clickable('places-pts', 'point', f => placeHtml(f.properties));
+  clickable('places-pts', 'point', f => placeHtml(farBack(f.properties)));
   hoverCursor('places-pts');
 }
 function updatePlacesMode() {
@@ -351,7 +355,7 @@ function setMetric(key) {
 // same), each normalized as a shaded map of the Economy tab starts it (counts per 1,000 residents, dollar totals per resident, the rest as published), in the year chosen.
 // The shared engine, its data files and, in Spanish, the map page's names of the datasets load only then, so the 3D view's first load does not carry them (docs/engine.md).
 const ENG = { E: null, loading: null, filled: false, h: 'poverty_pct', c: '', y: null, ho: {}, co: {}, failed: [] };   // ho, co: the rescaling the chat asked for (ask3d.js); the menus reset them
-const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=8', 'core/engine.js?v=21', 'core/hexbin.js?v=1', 'core/adapters.js?v=18', 'core/datasets.js?v=37'];   // the versions index.html loads, so the browser can reuse them
+const ENGINE_JS = ['core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=8', 'core/reliability.js?v=9', 'core/engine.js?v=23', 'core/hexbin.js?v=1', 'core/adapters.js?v=19', 'core/datasets.js?v=38'];   // the versions index.html loads, so the browser can reuse them
 function engineLoad() {
   if (ENG.E) return Promise.resolve(ENG.E);
   return ENG.loading || (ENG.loading = (async () => {
@@ -572,12 +576,12 @@ async function setGaps(on) {
   if (!on) { $('#gapNote').textContent = ''; return; }
   const blocks = await Data.json('data/population_blocks.json');
   if (!$('#lyGaps').checked) return;
-  const walk = blocks.length > 0 && blocks[0].length > 4, dist = b => walk ? b[4] : b[3];   // [lon, lat, residents, meters straight, meters walked along mapped roads]
+  const walk = blocks.length > 0 && blocks[0].length > 4, beyondM = v => v == null ? Infinity : v, dist = b => beyondM(walk ? b[4] : b[3]);   // [lon, lat, residents, meters straight, meters walked along mapped roads]; a blank is 9,999 m or more straight, more than 1 km walked (status "capped")
   const people = blocks.filter(b => dist(b) > 800).reduce((a, b) => a + b[2], 0), all = blocks.reduce((a, b) => a + b[2], 0);
   if (!map.getSource('gaps')) {
-    map.addSource('gaps', { type: 'geojson', data: { type: 'FeatureCollection', features: blocks.filter(b => dist(b) > 800 && b[2] >= 40).map(b => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [b[0], b[1]] }, properties: { n: b[2], s: b[3], m: walk ? b[4] : null } })) } });
+    map.addSource('gaps', { type: 'geojson', data: { type: 'FeatureCollection', features: blocks.filter(b => dist(b) > 800 && b[2] >= 40).map(b => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [b[0], b[1]] }, properties: { n: b[2], s: b[3] == null ? fmt(9999) + '+' : fmt(b[3]), w: walk ? 1 : 0, m: walk && b[4] != null ? b[4] : -1 } })) } });
     map.addLayer({ id: 'gaps-pts', type: 'circle', source: 'gaps', paint: { 'circle-radius': ['min', 14, ['+', 2, ['*', ['sqrt', ['get', 'n']], .45]]], 'circle-color': '#FFA600', 'circle-opacity': .45, 'circle-stroke-color': '#B56D00', 'circle-stroke-width': .6 } }, slotBefore('gaps-'));
-    clickable('gaps-pts', 'point', ({ properties: p }) => `<div class="pop"><div class="meta">${p.m != null ? (p.m >= 9999 ? Th('<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), s: fmt(p.s) }) : Th('<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), m: fmt(p.m), s: fmt(p.s) })) : Th('<b>{n}</b> residents · {m} m to the nearest scheduled stop', { n: fmt(p.n), m: fmt(p.s) })}</div></div>`);
+    clickable('gaps-pts', 'point', ({ properties: p }) => `<div class="pop"><div class="meta">${p.w ? (p.m < 0 ? Th('<b>{n}</b> residents · more than 1 km walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), s: p.s }) : Th('<b>{n}</b> residents · {m} m walking to the nearest scheduled stop ({s} m in a straight line)', { n: fmt(p.n), m: fmt(p.m), s: p.s })) : Th('<b>{n}</b> residents · {m} m to the nearest scheduled stop', { n: fmt(p.n), m: p.s })}</div></div>`);
     hoverCursor('gaps-pts');
   }
   $('#gapNote').innerHTML = walk ? Th('<b>{n}</b> residents ({pct}%) live more than an 800 m walk from any scheduled stop, along mapped roads. Circles show census blocks with 40 or more residents.', { n: fmt(people), pct: fmt(people / all * 100) })
@@ -1108,7 +1112,7 @@ initTabs(); initPanel(); initFolds($('#tab-layers'));
 // the camera are settings of the view, not data, so they are not counted and "Turn all off" leaves them as they are. Límites (the municipal lines) is the reference layer, as on
 // the 2D map: on when the view opens, never counted. The walk rings count while they are drawn (zoom 14, and stops or stations on).
 Core.activelayers.mount(Core.activelayers.combine(
-  Core.activelayers.switches(['lyBarrios', 'lyCols', 'lyOz', 'lyHabitat', 'lySubbarrios', 'lyDistricts', 'lySurfHeat', 'lyFlood', 'lySlr', 'lyProt', 'lyDumping', 'lyBroadband', 'lyHexgrid', 'lyPowerLines', 'lyPlants', 'lyReservoirs', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyLanduse', 'lySoil', 'lySlide', 'lyHomes', 'lyHhSize', 'lyPubHousing', 'lyLihtc', 'lyRoutes', 'lyFprRoutes', 'lyPublicos', 'lyLinks', 'lyTraffic', 'lyCommute', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyQuakes', 'lyShaking', 'lyStops', 'lyHubs', 'lyTaxi', 'walkRings', 'lyTrips', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyHistoric', 'lyComunidades', 'lyWcrp', 'lyPlaces', 'lySupRoutes', 'lySupStops', 'lyStorms', 'lyGaps', 'lyXfer'].map(id => $('#' + id)),
+  Core.activelayers.switches(['lyBarrios', 'lyCols', 'lyOz', 'lySchoolMeasures', 'lyPrivateSchools', 'lyFemaHomes', 'lyMuniMoney', 'lyNmtcTracts', 'lyQct', 'lyHabitat', 'lyDams', 'lySubbarrios', 'lyDistricts', 'lySurfHeat', 'lyFlood', 'lySlr', 'lyProt', 'lyDumping', 'lyBroadband', 'lyHexgrid', 'lyPowerLines', 'lyPlants', 'lyReservoirs', 'lyRivers', 'lyGroundwater', 'lyRain', 'lyLanduse', 'lySoil', 'lySlide', 'lyHomes', 'lyHhSize', 'lyTractHome', 'lyTractIncome', 'lyTractSchool', 'lyPubHousing', 'lyLihtc', 'lyAssisted', 'lyRoutes', 'lyFprRoutes', 'lyPublicos', 'lyLinks', 'lyTraffic', 'lyCommute', 'lyBridges', 'lyAirports', 'lyFerries', 'lyEvCharge', 'lyQuakes', 'lyShaking', 'lyStops', 'lyHubs', 'lyTaxi', 'walkRings', 'lyTrips', 'lyFire', 'lyPolice', 'lyTownhalls', 'lyLibraries', 'lySchools', 'lyColleges', 'lyClosedSchools', 'lyHistoric', 'lyComunidades', 'lyWcrp', 'lyPlaces', 'lySupRoutes', 'lySupStops', 'lyStorms', 'lyGaps', 'lyXfer'].map(id => $('#' + id)),
     { lyCols: () => $('#metric').value === '__any' ? (ENG.E && ENG.E.V[ENG.h] ? T(ENG.E.V[ENG.h].label) : '') : $('#metric').selectedOptions[0].text, walkRings: () => T('Walk rings') },   // the columns by their measure
     { walkRings: () => ringsDrawn() }),
   Core.activelayers.plan(() => Plan.root ? Plan : null),
@@ -1231,8 +1235,8 @@ map.on('zoomend', () => { if ($('#walkRings').checked) Core.activelayers.changed
 // The public facilities: core/facilities.js (shared with the 2D map), js/facilities3d.js and their Spanish load the first time one of their layers or help buttons is used; each layer's file on first use
 let facP = null, facJs = null;
 const addJs = (src, integrity) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; } s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=36')).then(() => addJs('js/facilities3d.js?v=18')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
-const FAC = { oz: 'lyOz', habitat: 'lyHabitat', subbarrios: 'lySubbarrios', homes: 'lyHomes', hhsize: 'lyHhSize', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', districts: 'lyDistricts' };
+const facLoad = () => facP || (facP = Promise.allSettled([I18N.load('facilities'), facJs = facJs || (Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=45')).then(() => addJs('js/facilities3d.js?v=19')).catch(e => { facJs = null; throw e; })]).then(r => { const bad = r.find(x => x.status === 'rejected'); if (bad) throw bad.reason; }).catch(e => { facP = null; throw e; }));
+const FAC = { oz: 'lyOz', schoolmeasures: 'lySchoolMeasures', privateschools: 'lyPrivateSchools', femahomes: 'lyFemaHomes', munimoney: 'lyMuniMoney', nmtctracts: 'lyNmtcTracts', qct: 'lyQct', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', assisted: 'lyAssisted', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', townhalls: 'lyTownhalls', libraries: 'lyLibraries', schools: 'lySchools', colleges: 'lyColleges', closedschools: 'lyClosedSchools', historic: 'lyHistoric', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', districts: 'lyDistricts' };
 Object.entries(FAC).forEach(([k, id]) => { $('#' + id).onchange = async e => { try { if (e.target.checked) { await facLoad(); await Facilities3D.show(k); } else if (typeof Facilities3D !== 'undefined') Facilities3D.hide(k); } catch { e.target.checked = false; refreshFolds(); toast(T('That layer could not be loaded. Check your connection and try again.'), 6000); } }; });
 document.addEventListener('click', e => { const h = e.target.closest('[data-help^="fac_"]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); facLoad().then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);   // a help text that has not arrived: load it, then press the button again
 // Soils and Landslide susceptibility: js/soil.js (the 2D map's tables, legends and pop-up), js/soil3d.js and their Spanish, loaded the first time either layer or its help is used
@@ -1361,7 +1365,7 @@ function whenShown(el, now, go) {
   mo.observe(body, { attributes: true, attributeFilter: ['hidden'] });
 }
 function startRegionFilter() {
-  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+  whenShown($('#regionFilter'), RF.id, () => (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=6')).then(() => Promise.all([loadJson('data/geo/regions.json'), loadJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
     const view = Core.regionfilter.maplibre(map, { before: firstSymbolLayer, fit: b => fitTo(b, { padding: 60 }) });
     RF.ctl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view, value: RF.id, fit: !IN.c, districts: () => loadJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: id => { RF.id = id; writeState(true); } });
     RF.id = RF.ctl.value(); writeState(true);   // an unknown region in the address is dropped
@@ -1496,7 +1500,7 @@ async function start() {
 // text, as on the 2D map. The link map loads the first time a help button is pressed, never with the page.
 {
   let llP = null;
-  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=6').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+  const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=9').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
   document.addEventListener('click', (e) => {
     const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
     a.hidden = true;

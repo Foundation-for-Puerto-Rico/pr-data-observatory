@@ -89,7 +89,7 @@ def _ordered(counter, order):
 
 # The inventory of published files (registry.py) does not list itself. Its record is left out here too, so that this page and the
 # Data management page give the same number of published files.
-INVENTORY = ("registry.json", "dcat.jsonld")   # the inventory, and the same inventory in DCAT (dcat.py)
+INVENTORY = ("registry.json", "dcat.jsonld", "datapackage.json")   # the inventory, and the same inventory in DCAT (dcat.py) and as a Data Package (datapackage.py)
 
 
 def summary(sources=None, datasets=None, reg=None, pages=None):
@@ -298,7 +298,7 @@ def unstated(sources=None, datasets=None, reg=None):
     return {"sources": len(need), "files": len(set().union(*files.values())), "kinds": kinds}
 
 
-DOWNLOAD_LABELS = ("sources", "licence", "credit", "url", "from", "none", "note")   # the words site/js/download.js writes into a saved file
+DOWNLOAD_LABELS = ("sources", "licence", "credit", "url", "from", "none", "note", "blank", "limit")   # the words site/js/download.js writes into a saved file
 
 
 def _resolve(sid, sources, alias):
@@ -309,7 +309,10 @@ def credits(sources=None, datasets=None, reg=None):
     """What a saved file says about its sources (site/js/download.js; docs/governance.md, rule 4.1): for each published file the ids of its sources,
     and for each of those sources its name (n), license or terms (l), credit line (c) and the address of the license (u). `alias` gives the id of
     the register for the ids the series files use for their sources, `groups` the sources behind an id that stands for several of them
-    (licences.json, `download.groups`: each item is a source or a published file), and `labels` the words of the block in each language."""
+    (licences.json, `download.groups`: each item is a source or a published file), and `labels` the words of the block in each language.
+    What a blank cell means (data standards, rule 8; decision 135, step 6c) comes from value_status.json: `status` gives, in each language, the name
+    (n) and meaning (m) of each status, `reasons` the status of each reason a series gives for a blank (`noValue`), and `blank` the fields of a
+    published file whose blanks have a status (its record's `value_status`: [field, status, limit in meters or null])."""
     sources = _load(SRC / "sources.json") if sources is None else sources
     datasets = _load(SRC / "datasets.json") if datasets is None else datasets
     reg = _load(LICENCES) if reg is None else reg
@@ -340,8 +343,11 @@ def credits(sources=None, datasets=None, reg=None):
         rec = {"n": x.get("name"), "l": x.get("licence")}
         rec.update({k: x[f] for k, f in (("c", "credit"), ("u", "licence_url")) if x.get(f)})
         out[sid] = rec
+    vs = _load(SRC / "value_status.json")
+    status = {lang: {s["id"]: {"n": s["name"][lang], "m": s["means"][lang]} for s in vs["statuses"]} for lang in LANGS}
+    blank = {r["file"]: [[f, x["blank"], x.get("limit_m")] for f, x in r["value_status"].items()] for r in datasets["datasets"] if r.get("value_status")}
     return {"labels": {lang: down[lang] for lang in LANGS if lang in down}, "sources": out, "alias": {a: k for a, k in alias.items() if a != k and k in out},
-            "groups": groups, "files": files}
+            "groups": groups, "files": files, "status": status, "reasons": dict(vs["blank_reasons"]), "blank": blank}
 
 
 def credit_problems(sources=None, datasets=None, reg=None):

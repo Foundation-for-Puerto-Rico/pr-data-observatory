@@ -35,7 +35,7 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "overture",
       "osm",
@@ -103,7 +103,7 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "overture",
       "osm",
@@ -169,7 +169,7 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "overture",
       "osm",
@@ -237,7 +237,7 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "overture",
       "osm",
@@ -292,8 +292,8 @@
     ],
     "group": "Distance to essentials",
     "kind": "variable",
-    "plain": "How far residents live from the nearest library on the map, along the roads, on average.",
-    "definition": "The average road distance from where the area's residents live to the nearest library, in kilometers, each 2020 Census block weighted by its residents. Libraries are the ones the map draws: USAC's E-Rate list of public libraries, which in Puerto Rico also holds community, church and university libraries and municipal technology centers, so it counts more places than the municipal libraries alone. An estimate: distance along the mapped roads in either direction, not a driving route or a time. The places come from a directory, so a shop that closed may still be counted and one that opened may be missing. Blocks with no road within 2 km, or no road to any place of the kind, are left out.",
+    "plain": "How far residents live from the nearest library whose place is known, along the roads, on average.",
+    "definition": "The average road distance from where the area's residents live to the nearest library, in kilometers, each 2020 Census block weighted by its residents. Libraries are the ones the map draws (the libraries of USAC's E-Rate list that have a sure place), Overture's libraries that the map lacks and OpenStreetMap's that both lack; university libraries count and school libraries do not. Most of USAC's list are community technology centers whose place no source gives. They are not counted here, so the real distance to a place with public computers can be shorter. An estimate: distance along the mapped roads in either direction, not a driving route or a time. The places come from a directory, so a shop that closed may still be counted and one that opened may be missing. Blocks with no road within 2 km, or no road to any place of the kind, are left out.",
     "unit": "km",
     "value_type": "rate",
     "geography": "78 municipalities, Puerto Rico and 901 barrios",
@@ -303,16 +303,17 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "usac_erate",
+      "overture",
       "osm",
       "census_tiger"
     ],
     "source_detail": "Estimated by the observatory: road distance over the OpenStreetMap road graph (roads.bin) from each 2020 Census block with residents to the nearest point of the kind, averaged over residents (essentials.py)",
-    "how_to_read": "Puerto Rico: 2.41 km on average. Farthest: Utuado (5.19 km), Maricao (4.96 km), Adjuntas (4.76 km).",
+    "how_to_read": "Puerto Rico: 4.9 km on average. Farthest: Maricao (19.74 km), Adjuntas (19.61 km), Coamo (15.81 km).",
     "caveats": [
-      "The libraries are USAC's E-Rate list of public libraries, which in Puerto Rico also holds community, church and university libraries and municipal technology centers, so the distance is shorter than to a municipal library.",
+      "It uses the 160 libraries whose place is known. USAC's list has 1,228, most of them community technology centers that no source places surely, so a library nearer than the one measured can exist.",
       "A road distance, not a travel time: it does not say whether people have a car, how often a bus passes or how steep the road is."
     ],
     "see_also": [
@@ -368,7 +369,7 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "usgs_structures",
       "osm",
@@ -433,7 +434,7 @@
       "last": 2026,
       "frequency": "Rebuilt by hand with python essentials.py --refresh (Overture release 2026-10-21.0, OpenStreetMap extract of 2026-11-17)."
     },
-    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; libraries and fire stations from the map's own layers, with OpenStreetMap's fire stations that USGS lacks. No time is estimated and no traffic is assumed.",
+    "method": "essentials.py searches the road graph the map uses (roads.bin, from OpenStreetMap) outward from every place of a kind at once, in both directions of every road (one-way streets are read as two-way: a distance, not a driving route). Each 2020 Census block with residents is snapped to the nearest road joined to the network within 2 km; its distance is the road distance to the nearest place, plus the straight lines from the block and the place to their roads. A barrio's or municipio's figure is the average over its residents. Shops come from Overture's places (confidence 0.5 or more) and OpenStreetMap's that Overture lacks; fire stations from the map's own layer, with OpenStreetMap's that USGS lacks; libraries from the map's own layer, with Overture's and OpenStreetMap's that it lacks. No time is estimated and no traffic is assumed.",
     "sources": [
       "overture",
       "osm",

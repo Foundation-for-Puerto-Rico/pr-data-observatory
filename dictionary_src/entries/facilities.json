@@ -154,7 +154,7 @@
    "A project counts from the year it was placed in service; projects placed in service since the release are missing until HUD's next one.",
    "Where HUD has no census tract for a project (163 of 245), the project counts in the municipio of the city HUD lists, which may be a mailing city: a few projects may count in a neighboring municipio.",
    "9 projects are no longer monitored for the credit's rules (their affordability period ended or another reason); they still count, and their units may no longer be rent-restricted.",
-   "These are about a federal tax credit program. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21)."
+   "These are about a federal tax credit program."
   ],
   "see_also": [
    "facilities.lihtc_units",
@@ -216,7 +216,7 @@
    "Where HUD has no census tract for a project (163 of 245), the project counts in the municipio of the city HUD lists, which may be a mailing city: a few projects may count in a neighboring municipio.",
    "9 projects are no longer monitored for the credit's rules (their affordability period ended or another reason); they still count, and their units may no longer be rent-restricted.",
    "Per 1,000 housing units uses the survey's count of housing units, an estimate with a margin of error.",
-   "These are about a federal tax credit program. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21)."
+   "These are about a federal tax credit program."
   ],
   "see_also": [
    "facilities.lihtc_li_units",
@@ -279,7 +279,7 @@
    "Where HUD has no census tract for a project (163 of 245), the project counts in the municipio of the city HUD lists, which may be a mailing city: a few projects may count in a neighboring municipio.",
    "9 projects are no longer monitored for the credit's rules (their affordability period ended or another reason); they still count, and their units may no longer be rent-restricted.",
    "Per 1,000 housing units uses the survey's count of housing units, an estimate with a margin of error.",
-   "These are about a federal tax credit program. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21)."
+   "These are about a federal tax credit program."
   ],
   "see_also": [
    "facilities.lihtc_units",
@@ -1249,7 +1249,7 @@
    "About two in three projects are not drawn: HUD could place them only by city. The municipio counts include them.",
    "Projects that serve people who are homeless or living with HIV, and care homes for older adults, are never drawn or named; they are in the counts.",
    "9 projects are no longer monitored for the credit's rules (their affordability period ended or another reason); they still count, and their units may no longer be rent-restricted.",
-   "These are about a federal tax credit program. Their Spanish summaries are held for Finance and Compliance review (HANDOFF decision 21)."
+   "These are about a federal tax credit program."
   ],
   "see_also": [
    "facilities.lihtc_projects",
@@ -1398,24 +1398,25 @@
    "education"
   ],
   "group": "Libraries",
-  "plain": "Libraries registered as public libraries in the E-Rate program, on the map, with their name, type and municipio.",
-  "definition": "libraries.geojson: one point per active public library of USAC's E-Rate list whose point lies within 1 km of the municipio of its address, with name, type (main library, library or branch, library kiosk, bookmobile), municipio and geoid. 1,099 of 1,228 libraries on 2026-11-07.",
-  "geography": "Points in all 78 municipios",
+  "plain": "The libraries registered as public libraries in the E-Rate program whose place is known, on the map, with their name, type and municipio.",
+  "definition": "libraries.geojson: one point per active public library of USAC's E-Rate list that has one sure place of the same name in Overture Maps, with name, type (main library, library or branch, library kiosk, bookmobile), municipio, geoid, USAC's entity number (id) and the contributor and license of the Overture record (by, lic). 66 of 1,228 libraries on 2026-12-16.",
+  "geography": "Points in 44 of the 78 municipios",
   "coverage": {
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
    "frequency": "One snapshot, each count in its source's vintage (HUD coverage 2026-09, USGS loads to 2026-07-17, OpenStreetMap 2026-10-17, USAC 2026-11-07). Rebuilt with python facilities.py --refresh."
   },
-  "method": "facilities.py keeps USAC's active Puerto Rico libraries marked public. A library whose point falls more than 1 km outside the municipio of its address (107) or that has no point (21) is counted there but not drawn. Any telephone number written into a name is removed. The 2D map (facilities.js) and the 3D view (facilities3d.js) draw it with core/facilities.js, which holds its file, color, pop-up and note.",
+  "method": "facilities.py keeps USAC's active Puerto Rico libraries marked public. USAC's own points are often wrong: half of those that could be compared with a place of the same name stood more than 0.5 km from it. So library_points.py draws a library at the Overture place of the same name in its municipio (release 2026-11-18.0), or at one a person matched by hand (48 names that differ). When places of the name stand more than 500 m apart, USAC's point picks one or the library is not drawn. 1,154 libraries have no sure place and 8 are of a sensitive kind: they are counted in their municipio but not drawn. Any telephone number written into a name is removed. The 2D map (facilities.js) and the 3D view (facilities3d.js) draw it with core/facilities.js, which holds its file, color, pop-up and note.",
   "sources": [
-   "usac_erate"
+   "usac_erate",
+   "overture"
   ],
-  "source_detail": "USAC open data 7i5i-83qf",
-  "how_to_read": "Switch the layer on in the Map layers tab of the 2D map or the 3D view (Community services, Education and culture: Public libraries). Both views draw the same points, with the same note on what is counted but not drawn and the same pop-up. Click a point for the library's name, type, municipio and source.",
+  "source_detail": "USAC open data 7i5i-83qf (which libraries); Overture Maps Places, release 2026-11-18.0 (where they stand)",
+  "how_to_read": "Switch the layer on in the Map layers tab of the 2D map or the 3D view (Community services, Education and culture: Public libraries). Both views draw the same points, with the same note on what is counted but not drawn and the same pop-up. Click a point for the library's name, type, municipio and source, and for how many libraries its municipio has and how many have a point.",
   "caveats": [
    "Most entries are community technology centers and community libraries registered as public libraries, not municipal libraries.",
-   "USAC's points are entered by the applicants; some are off by a street or more."
+   "Most libraries are not drawn, because no sure place was found for them. An area with no point can still have libraries: 34 municipios have libraries on the list and none on the map. notes.by_municipio gives both counts for each municipio."
   ],
   "see_also": [
    "facilities.libraries"
@@ -1425,7 +1426,10 @@
     "libraries.geojson:name",
     "libraries.geojson:type",
     "libraries.geojson:municipio",
-    "libraries.geojson:geoid"
+    "libraries.geojson:geoid",
+    "libraries.geojson:id",
+    "libraries.geojson:by",
+    "libraries.geojson:lic"
    ],
    "view": [
     {

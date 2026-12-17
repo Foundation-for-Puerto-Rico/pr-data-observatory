@@ -18,6 +18,7 @@ const path = require('path'), fs = require('fs');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'site', 'data', 'data_standards.json');
+const COUNTS = path.join(ROOT, 'site', 'data', 'series_counts.json');   // what each series of the map counts (rule 12, step 8 of the plan): the legend says when two layers count different things
 const EXCEPTIONS = path.join(ROOT, 'dictionary_src', 'standards_exceptions.json');
 
 const SHARE = 0.9, MIN_ROWS = 5, MIN_LIST = 10;   // a field names (or codes) a municipio when 9 in 10 of its values do, over at least 5 rows; a list or the keys of an object, over at least 10
@@ -60,25 +61,20 @@ const RULES = [
     what: { en: 'A series is a count, a rate, a dollar total, a dollar level, a ratio or a level. The type decides whether the map may add it up across places.', es: 'Una serie es un conteo, una tasa, un total en dólares, un nivel en dólares, una razón o un nivel. El tipo decide si el mapa puede sumarla entre lugares.' } },
   { id: 'missing', unit: 'files', checked: true,
     name: { en: 'Missing values are blank, not a code', es: 'Los valores faltantes están en blanco, no son un código' },
-    what: { en: 'No file holds a code among its numbers: not a survey code for "no estimate", and not a number made of nines that repeats.', es: 'Ningún archivo guarda un código entre sus números: ni un código de encuesta para "sin estimado", ni un número hecho de nueves que se repite.' } },
-  { id: 'classes', unit: 'lists', checked: false,
+    what: { en: 'No file holds a code among its numbers: not a survey code for "no estimate", and not a number made of nines that repeats. A blank or a special value takes a status from one list, matched to the international SDMX codes.', es: 'Ningún archivo guarda un código entre sus números: ni un código de encuesta para "sin estimado", ni un número hecho de nueves que se repite. Un valor en blanco o especial lleva un estado de una sola lista, alineada con los códigos internacionales SDMX.' } },
+  { id: 'classes', unit: 'lists', checked: true,
     name: { en: 'Lists of classes name their revision', es: 'Las listas de clases indican su revisión' },
-    what: { en: 'A list of classes (industry sectors, age groups, flood zones, land uses) names its source and its revision.', es: 'Una lista de clases (sectores de industria, grupos de edad, zonas de inundación, usos del terreno) indica su fuente y su revisión.' },
-    open: { en: 'No list of classes is registered yet. Each one follows its source, and the dictionary entry of each figure names that source.',
-      es: 'Todavía no hay ninguna lista de clases registrada. Cada una sigue a su fuente, y la ficha del diccionario de cada cifra nombra esa fuente.' } },
+    what: { en: 'A list of classes (industry sectors, causes of death, flood zones, land uses) names its source and its revision, and says where the source states it. The register of lists names the files and fields that hold each one.', es: 'Una lista de clases (sectores de industria, causas de muerte, zonas de inundación, usos del terreno) indica su fuente y su revisión, y dónde la fuente la declara. El registro de listas indica los archivos y campos que contienen cada una.' } },
   { id: 'formats', unit: 'files', checked: true,
     name: { en: 'Files use standard formats', es: 'Los archivos usan formatos estándar' },
     what: { en: 'Field names are lower case with underscores. Map files use the standard reference system (WGS 84), longitude before latitude, with no more than six decimals.', es: 'Los nombres de los campos van en minúsculas con guiones bajos. Los archivos de mapa usan el sistema de referencia estándar (WGS 84), longitud antes que latitud, con seis decimales como máximo.' } },
-  { id: 'description', unit: 'files', checked: false,
+  { id: 'description', unit: 'files', checked: true,   // required since step 9 of the plan: header.py, headerFaults below
     name: { en: 'Files describe themselves', es: 'Los archivos se describen a sí mismos' },
-    what: { en: 'A file states at its top when it was built and its sources.', es: 'Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes.' },
-    open: { en: 'The other files state one of the two, or neither. The data contract has the sources and the license of every file, and the table of files on this page shows when each file was first published and last updated.',
-      es: 'Los demás archivos indican una de las dos cosas, o ninguna. El contrato de datos tiene las fuentes y la licencia de todos los archivos, y la tabla de archivos de esta página muestra cuándo se publicó por primera vez y cuándo se actualizó por última vez cada archivo.' } },
-  { id: 'comparability', unit: 'sources', checked: false,
-    name: { en: 'Sources say which one to rely on', es: 'Las fuentes dicen en cuál confiar' },
-    what: { en: 'A source record says who has the authority over the figure and which publisher it came through.', es: 'El registro de una fuente indica quién tiene la autoridad sobre la cifra y por cuál publicador llegó.' },
-    open: { en: 'The other source records name the publisher and the license, but not which source to rely on when two measure the same subject.',
-      es: 'Los demás registros de fuentes nombran al publicador y la licencia, pero no en cuál fuente confiar cuando dos miden un mismo tema.' } },
+    what: { en: 'A file states at its top when it was built and its sources.', es: 'Un archivo indica al inicio cuándo se compiló y cuáles son sus fuentes.' } },
+  { id: 'comparability', unit: 'subjects', checked: true,   // required since step 8 of the plan: dictionary_src/comparisons.json, compareFaults below
+    name: { en: 'Sources say how they differ', es: 'Las fuentes dicen en qué difieren' },
+    what: { en: 'Where two or more sources measure the same subject (residents, jobs, housing units, income, public money), the dictionary says what differs and which one the observatory uses for what. Each of those sources says which body has the authority over the figure and the path it took (its lineage), and the entries that hold the figures link to the subject.',
+      es: 'Cuando dos o más fuentes miden un mismo tema (residentes, empleos, viviendas, ingreso, dinero público), el diccionario dice en qué difieren y cuál usa el observatorio para qué. Cada una de esas fuentes indica qué organismo tiene la autoridad sobre la cifra y el camino que siguió (su linaje), y las entradas que contienen las cifras enlazan al tema.' } },
 ];
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -213,12 +209,13 @@ function measure(root = ROOT) {
     const pf = placeFaults(x); if (pf.length || x.coded) check('places', rec.file, pf, !x.coded);
     check('missing', rec.file, codesFound(x.codes).map(c => ({ part: String(c), detail: `holds the code ${c}` })));
     check('formats', rec.file, formatFaults(x));
-    count('description', plain(doc) && 'built' in doc && ('sources' in doc || 'source' in doc));
+    check('description', rec.file, headerFaults(doc, rec));
   }
   for (const rec of records) {
     const g = rec.geography || {};
     if (CENSUS_LEVELS.has(g.level) || CENSUS_LEVELS.has(g.joins_to)) check('boundaries', rec.file, boundaryFaults(g));
   }
+  const blanks = statusCount(E.list(), readJson(path.join(root, 'dictionary_src', 'value_status.json')), records);
   const dict = readJson(path.join(dir, 'dictionary.json')), byId = new Map(dict.entries.map(e => [e.id, e])), alias = dict.id_alias || {};
   const entryOf = (d) => [d.dictId, 'economy.' + d.key].map(id => byId.get(alias[id] || id)).find(Boolean);
   for (const d of E.list()) {
@@ -228,8 +225,107 @@ function measure(root = ROOT) {
     check('value_type', d.key, VALUE_TYPES.has(d.type) ? [] : [{ part: 'type', detail: `type ${JSON.stringify(d.type)}` }]);
   }
   const sources = readJson(path.join(root, 'dictionary_src', 'sources.json'));
-  for (const id of Object.keys(sources)) if (plain(sources[id]) && sources[id].id) count('comparability', !!(sources[id].authority || sources[id].lineage));   // a record has an id; the file's other keys are notes
-  return { R, files, series: E.list().length };
+  for (const c of classFaults(root, sources, byId, alias)) check('classes', c.id, c.faults);
+  for (const c of compareFaults(root, sources, byId, alias)) check('comparability', c.id, c.faults);
+  return { R, files, series: E.list().length, blanks, counted: countedOf(E.list(), entryOf, readJson(path.join(root, 'dictionary_src', 'units.json'))) };
+}
+
+/** What each series of the map counts, from its dictionary entry (rule 5): { counted: { id: { en, es } }, series: { key: id } }, keys in order.
+    The legend reads it (Core.engine E.counts) to say when the layers on the map count different things: jobs where the work is done, residents where they live. */
+function countedOf(list, entryOf, units) {
+  const series = {}, used = new Set();
+  for (const d of [...list].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))) {
+    const e = entryOf(d), id = e && e.counts;
+    if (id && units.counted[id]) { series[d.key] = id; used.add(id); }
+  }
+  const counted = {};
+  for (const id of [...used].sort()) counted[id] = { en: units.counted[id].en, es: units.counted[id].es };
+  return { counted, series };
+}
+
+/** Rule 11 (decision 135, step 9): the file says when it was built (`built`) and its sources: `sources`, `source` (a sentence; a list is a column of
+    its table) or `source_ids`, which header.py writes and which are those of the file's record in the data contract. */
+function headerFaults(doc, rec) {
+  if (!plain(doc)) return [{ part: '(list)', detail: 'is a list, which has no top to state them in' }];
+  const faults = [], ids = doc.source_ids;
+  if (!('built' in doc)) faults.push({ part: 'built', detail: 'states no date it was built (run python registry.py)' });
+  if (!('sources' in doc || ids || ('source' in doc && !Array.isArray(doc.source)))) faults.push({ part: 'sources', detail: 'states no sources (run python registry.py)' });
+  if (ids && JSON.stringify(ids) !== JSON.stringify(rec.sources)) faults.push({ part: 'source_ids', detail: 'its source_ids are not the sources of its contract record (run python registry.py)' });
+  return faults;
+}
+
+/** Rule 9 (decision 135, step 7): each list of dictionary_src/classifications.json against the repository. Its sources are records of sources.json,
+    its revision is stated (a null revision is a fault the exceptions explain), the words of revision_from are in that file, each file it names is
+    published and holds each field it names (as a key or a value of the JSON text), and its crosswalk and dictionary entry exist. */
+function classFaults(root, sources, byId, alias) {
+  const reg = readJson(path.join(root, 'dictionary_src', 'classifications.json')), known = (id) => !!(sources[id] && sources[id].id) || !!(sources._aliases || {})[id];
+  const text = new Map(), read = (f) => { if (!text.has(f)) { try { text.set(f, fs.readFileSync(path.join(root, f), 'utf8')); } catch (e) { text.set(f, null); } } return text.get(f); };
+  return reg.lists.map(c => {
+    const faults = [];
+    for (const s of c.sources) if (!known(s)) faults.push({ part: 'source ' + s, detail: `its source ${s} is not in sources.json` });
+    if (!c.revision) faults.push({ part: 'revision', detail: 'names no revision' });
+    else if (!c.revision_from || !(read(c.revision_from.file) || '').includes(c.revision_from.text)) faults.push({ part: 'revision_from', detail: `the words ${JSON.stringify(c.revision_from && c.revision_from.text)} are not in ${c.revision_from && c.revision_from.file}` });
+    for (const u of c.uses) {
+      const t = read(path.join('site', 'data', u.file));
+      if (t == null) { faults.push({ part: 'file ' + u.file, detail: `${u.file} is not published` }); continue; }
+      for (const f of u.fields) if (!t.includes('"' + f)) faults.push({ part: `field ${u.file} ${f}`, detail: `${u.file} holds no field or value ${f}` });
+    }
+    if (c.crosswalk && read(c.crosswalk) == null) faults.push({ part: 'crosswalk', detail: `${c.crosswalk} is not in the repository` });
+    if (c.entry && !byId.get(alias[c.entry] || c.entry)) faults.push({ part: 'entry', detail: `no dictionary entry ${c.entry}` });
+    return { id: c.id, faults };
+  });
+}
+
+/** Rule 12 (decision 135, step 8): each subject of dictionary_src/comparisons.json. It names two sources or more, each a record of sources.json
+    with a lineage; it says what differs, in English (the Spanish may be held for review); each dictionary entry it names exists and shares a
+    source with it; and the dictionary has its entry (compare.<id>, comparisons.py), which the named entries link back to. */
+function compareFaults(root, sources, byId, alias) {
+  const reg = readJson(path.join(root, 'dictionary_src', 'comparisons.json')), rec = (id) => sources[(sources._aliases || {})[id] || id];
+  return reg.subjects.map(s => {
+    const faults = [], mine = new Set(s.sources.map(x => (sources._aliases || {})[x] || x));
+    if (s.sources.length < 2) faults.push({ part: 'sources', detail: 'names fewer than two sources' });
+    for (const x of s.sources) {
+      const r = rec(x);
+      if (!r || !r.id) faults.push({ part: 'source ' + x, detail: `its source ${x} is not in sources.json` });
+      else if (!r.lineage) faults.push({ part: 'lineage ' + x, detail: `its source ${x} states no lineage` });
+    }
+    if (!s.differs || !s.differs.en) faults.push({ part: 'differs', detail: 'says nothing of what differs' });
+    const own = byId.get('compare.' + s.id);
+    if (!own) faults.push({ part: 'entry', detail: `no dictionary entry compare.${s.id} (run python comparisons.py)` });
+    for (const id of s.entries) {
+      const e = byId.get(alias[id] || id);
+      if (!e) { faults.push({ part: 'entry ' + id, detail: `no dictionary entry ${id}` }); continue; }
+      if (!(e.sources || []).some(x => mine.has(x))) faults.push({ part: 'entry ' + id, detail: `${id} shares no source with the subject` });
+      if (own && !(e.see_also || []).includes(own.id)) faults.push({ part: 'link ' + id, detail: `${id} does not link back to compare.${s.id}` });
+    }
+    return { id: s.id, faults };
+  });
+}
+
+/** Rule 8's statuses (decision 135, step 6; dictionary_src/value_status.json). For the series the map loads: how many have blanks, how many say why
+    (their noValue, tied to a status by blank_reasons), the blanks by status (a blank with no reason is "missing"), the series marked as a whole
+    (an estimate, provisional, with margins, partial), and the reasons that no status takes (unknown). */
+function statusCount(list, vs, records = []) {
+  const reasons = vs.blank_reasons || {}, marks = vs.series_marks || {}, by = {}, marked = {}, unknown = new Set();
+  let of = 0, said = 0;
+  const hasBlank = (d) => Object.values(d.years || {}).some(a => Array.isArray(a) && a.some(v => v == null));
+  for (const d of list) {
+    if (d.noValue && !reasons[d.noValue]) unknown.add(d.noValue);
+    if (hasBlank(d)) {
+      of++;
+      const st = (d.noValue && reasons[d.noValue]) || 'missing';
+      if (st !== 'missing') said++;
+      by[st] = (by[st] || 0) + 1;
+    }
+    for (const [k, st] of Object.entries(marks)) {
+      const [f, v] = k.split(':');
+      if (v === undefined ? !!d[f] : d[f] === v) marked[st] = (marked[st] || 0) + 1;
+    }
+  }
+  const files = {};   // the files whose contract record says what a blank in a field means (value_status; step 6b)
+  for (const r of records) for (const v of Object.values(r.value_status || {})) if (v && v.blank) (files[v.blank] = files[v.blank] || new Set()).add(r.file);
+  const statuses = (vs.statuses || []).map(x => ({ id: x.id, sdmx: x.sdmx, blank: x.blank, name: x.name, means: x.means, series: (x.blank ? by[x.id] : marked[x.id]) || 0, files: files[x.id] ? files[x.id].size : 0 }));
+  return { of, said, statuses, unknown: [...unknown].sort() };
 }
 
 /** Every fault against the stated groups (dictionary_src/standards_exceptions.json). For each checked rule: how many units meet it, the units that
@@ -272,10 +368,13 @@ function results(m, rev) {
     out.exceptions = v.groups.concat(v.fresh.length ? [{ reason: null, items: v.fresh }] : []);
     return out;
   });
+  const miss = rules.find(r => r.id === 'missing');
+  if (miss && m.blanks) miss.blanks = { of: m.blanks.of, said: m.blanks.said, statuses: m.blanks.statuses };
   return { files: m.files, series: m.series, rules };
 }
 
 const today = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico (UTC-4, no daylight saving time)
+const COUNTS_ABOUT = 'Written by node tests/data_standards.js (decision 135, step 8): what each series of the map counts, from its dictionary entry (dictionary_src/units.json, "counted"). The legend says when the layers on the map count different things.';
 const ABOUT = 'Written by node tests/data_standards.js (decision 135, step 2; docs/data-management.md, "Data standards"). The twelve data standards, how many files, series or records meet each, and the files that break a checked standard with the reason stated in dictionary_src/standards_exceptions.json. "changed" is the date a result last changed.';
 
 function build(root = ROOT) {
@@ -288,6 +387,7 @@ const same = (a, b) => { if (!a || !b) return false; const { about: _a, changed:
 
 function main(argv) {
   const { m, rev, res } = build(), old = current();
+  const counts = JSON.stringify({ about: COUNTS_ABOUT, ...m.counted }) + '\n', countsOld = (() => { try { return fs.readFileSync(COUNTS, 'utf8'); } catch (e) { return null; } })();
   if (argv.includes('--list')) {
     for (const r of res.rules) {
       console.log(`${r.id}: ${r.met} of ${r.of} ${r.unit}${r.checked ? '' : ' (counted, not checked)'}`);
@@ -298,17 +398,20 @@ function main(argv) {
   if (argv.includes('--check')) {
     const P = [];
     for (const f of rev.unexplained) P.push(`"${f.item}" breaks the standard "${f.rule}" (${f.detail}): fix the file, or add that item with its reason to dictionary_src/standards_exceptions.json`);
+    for (const r of m.blanks.unknown) P.push(`the reason "${r}" given for blanks in a series has no status: add it to blank_reasons in dictionary_src/value_status.json (rule 8)`);
     for (const k of rev.stale) P.push(`a stated reason matches nothing: ${k} (remove it from dictionary_src/standards_exceptions.json)`);
     if (!same(old, res)) P.push('site/data/data_standards.json is not current: run node tests/data_standards.js and commit what it writes');
+    if (countsOld !== counts) P.push('site/data/series_counts.json is not current: run node tests/data_standards.js and commit what it writes');
     for (const p of P) console.error(p);
     if (!P.length) console.log(`data standards: ${res.files} files and ${res.series} series measured, every exception has its reason`);
     return P.length ? 1 : 0;
   }
+  if (countsOld !== counts) { fs.writeFileSync(COUNTS, counts); console.log(`series_counts.json: written (${Object.keys(m.counted.series).length} series)`); }
   if (same(old, res)) { console.log(`data_standards.json: unchanged (${res.files} files, ${res.series} series, ${rev.unexplained.length} without a reason)`); return 0; }
   fs.writeFileSync(OUT, JSON.stringify({ about: ABOUT, changed: today(), ...res }, null, 1) + '\n');
   console.log(`data_standards.json: written (${res.files} files, ${res.series} series, ${rev.unexplained.length} without a reason)`);
   return 0;
 }
 
-module.exports = { RULES, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
+module.exports = { RULES, statusCount, countedOf, classFaults, compareFaults, headerFaults, inspect, badDates, vintageOnly, unitFaults, dollarFaults, boundaryFaults, codesFound, formatFaults, placeFaults, measure, review, results, build, same, current, norm, decimals, ISO_DATE, FIELD_NAME };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

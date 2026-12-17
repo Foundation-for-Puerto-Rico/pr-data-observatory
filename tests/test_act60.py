@@ -1,0 +1,73 @@
+"""Protect the Act 60 denominators, chart geometry and evidence trail."""
+import json
+from pathlib import Path
+import re
+import unittest
+
+SITE = Path(__file__).resolve().parents[1] / 'site'
+
+
+class Act60(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((SITE / 'data/act60.json').read_text('utf8'))
+        self.page = (SITE / 'act60.html').read_text('utf8')
+
+    def test_provenance_and_payroll(self):
+        for year in self.data['years']:
+            rows = [r for r in self.data['rows'] if r['year'] == year]
+            by_measure = {r['measure']: r['value'] for r in rows}
+            self.assertEqual(len(rows), 10)
+            self.assertEqual(len(by_measure), 10)
+            for row in rows:
+                self.assertTrue(row['source'].startswith('https://docs.pr.gov/'))
+                self.assertRegex(row['source_locator'], r'^Fig (17|18|20|21|22)$')
+                self.assertIn(f"{row['value']:,}</td>", self.page)
+            self.assertEqual(by_measure['Direct jobs'] * by_measure['Mean direct salary'],
+                             by_measure['Implied direct payroll'])
+            self.assertLessEqual(by_measure['Reporting donors'], by_measure['Decrees'])
+            self.assertIn(f"{by_measure['Corporate income tax']/by_measure['Total fiscal benefits including corporate tax']:.5%}", self.page)
+
+    def test_summary_and_method_are_separate(self):
+        annual = self.page.split('id="approvals"')[1].split('</table>')[0]
+        self.assertEqual(annual.count('<th scope="row">'), 7)
+        for total in ('0','1,413','1,724','1,015','1,244','1,452','874'):
+            self.assertIn(f'<strong>{total}</strong>', annual)
+        self.assertIn('Jan–Jul', annual)
+        intro = self.page.split('id="jobs">')[1].split('</section>')[0]
+        self.assertIn('22,192', intro)
+        self.assertIn('$47,248', intro)
+        self.assertIn('$1.05 billion', intro)
+        self.assertIn('<details id="employment-method">', self.page)
+        spanish = (SITE / 'i18n/es.act60.js').read_text('utf8')
+        self.assertIn('$1,049 millones', spanish)
+        self.assertNotIn('Queda por determinar', spanish)
+
+    def test_housing_context(self):
+        housing = json.loads((SITE / 'data/housing_series.json').read_text('utf8'))
+        metrics = {v['key']: v['years']['2024'] for v in housing['vars']
+                   if v['key'] in ('max_affordable_loan', 'median_home_value')}
+        table = self.page.split('id="housing-comparison"')[1].split('</table>')[0]
+        self.assertEqual(table.count('<th scope="row">'), 78)
+        for i, name in enumerate(housing['geo']['names']):
+            loan, value = metrics['max_affordable_loan'][i], metrics['median_home_value'][i]
+            if name == 'Puerto Rico':
+                self.assertIn(f'by ${value-loan:,.0f}', self.page)
+            else:
+                self.assertIn(f'{name}</th><td>${loan:,.0f}</td><td>${value:,.0f}</td>', table)
+        self.assertEqual(self.page.count('class="loan-row"'), 6)
+        self.assertIn('state_of_housing.pdf#page=33', self.page)
+        self.assertIn('2019-Summary-results.pdf#page=12', self.page)
+        self.assertIn('scenario assumed', self.page)
+
+    def test_charts_and_references(self):
+        charts = re.findall(r'<figure>(.*?)</figure>', self.page, re.S)
+        self.assertEqual(len(charts), 6)
+        for chart in charts:
+            values = [int(x.replace(',', '')) for x in re.findall(r'<strong>\$?([\d,]+)</strong>', chart)]
+            self.assertEqual(len(values), len(self.data['years']))
+            self.assertEqual([f'{x/max(values):.5%}' for x in values],
+                             re.findall(r'width:([.\d]+%)', chart))
+            self.assertIn('DDEC · Fig', chart)
+        self.assertIn('periodismoinvestigativo.com', self.page)
+        self.assertIn('www.gao.gov', self.page)
+        self.assertIn('www.irs.gov', self.page)

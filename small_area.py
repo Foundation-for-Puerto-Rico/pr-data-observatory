@@ -33,6 +33,7 @@ from pathlib import Path
 import acs_small
 import economy_series as es
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 OUT = hs.OUT
@@ -131,7 +132,7 @@ def derive_pop(rec):
     put("acs_veteran_pct", *hs.pct(one("B21001", 2), one("B21001", 1)))
     put("acs_disability_pct", *hs.pct(c.sum("B18101", DISABILITY), one("B18101", 1)))
     put("acs_uninsured_pct", *hs.pct(c.sum("B27010", NO_COVERAGE), one("B27010", 1)))
-    put("acs_no_hs_pct", *hs.pct(c.sum("B15002", NO_DIPLOMA), one("B15002", 1)))
+    put("acs_no_hs_pct", *hs.pct(c.sum("B15002", NO_DIPLOMA), hs.fixed_total(one("B15002", 1))))
     five = one("B16004", 1)
     if five[0] is not None and five[1] is None:   # the people 5 and older of the island and of most municipios are a controlled total, as B01001's (above)
         five = (five[0], 0.0)
@@ -569,7 +570,7 @@ def build(refresh=False, check=False, vintages=None):
         p = OUT / name
         if check:
             old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-            same = old is not None and {**old, "built": None} == {**json.loads(dump(doc)), "built": None}
+            same = old is not None and {**header.bare(old), "built": None} == {**json.loads(dump(doc)), "built": None}
             print(f"  {name}: {'matches' if same else 'DIFFERS'}")
             stale += not same
             continue

@@ -7,6 +7,10 @@
    "name": {
     "en": "Read a map",
     "es": "Leer un mapa"
+   },
+   "goal": {
+    "en": "What a map is made of, and how to read its shapes, its colors and its numbers.",
+    "es": "De qué está hecho un mapa, y cómo leer sus formas, sus colores y sus números."
    }
   },
   {
@@ -15,6 +19,10 @@
    "name": {
     "en": "Ask a question",
     "es": "Hacer una pregunta"
+   },
+   "goal": {
+    "en": "Count, overlap, measure what is near and find where things concentrate.",
+    "es": "Contar, superponer, medir lo que está cerca y hallar dónde se concentran las cosas."
    }
   },
   {
@@ -23,6 +31,10 @@
    "name": {
     "en": "Judge a map",
     "es": "Evaluar un mapa"
+   },
+   "goal": {
+    "en": "What can make a map mislead, and what a map leaves out.",
+    "es": "Qué puede hacer que un mapa engañe, y qué deja fuera un mapa."
    }
   },
   {
@@ -31,6 +43,10 @@
    "name": {
     "en": "Take it further",
     "es": "Ir más lejos"
+   },
+   "goal": {
+    "en": "Your own data on the map, the observatory's data in QGIS, and a list of steps of your own.",
+    "es": "Sus propios datos en el mapa, los datos del observatorio en QGIS y una lista de pasos propia."
    }
   }
  ],
@@ -48,12 +64,16 @@
     "en": "Spatial data: vector and raster",
     "es": "Datos espaciales: vectorial y ráster"
    },
-   "tools": [],
+   "tools": [
+    "l:lyLandcover",
+    "l:lyWatersheds"
+   ],
    "layers": [
     "places",
     "watersheds",
     "barrios",
-    "surfheat"
+    "surfheat",
+    "landcover"
    ],
    "glossary": [
     "layer",
@@ -61,7 +81,8 @@
     "vector-data",
     "raster-data",
     "gis"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "attributes",
@@ -84,8 +105,10 @@
    ],
    "glossary": [
     "attribute",
-    "geoid"
-   ]
+    "geoid",
+    "table-join"
+   ],
+   "do": true
   },
   {
    "id": "relations",
@@ -110,7 +133,8 @@
     "topology",
     "point-in-polygon",
     "dissolve"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "classes",
@@ -158,7 +182,8 @@
     "per-1-000-residents",
     "denominator",
     "choropleth-map"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "sure",
@@ -180,7 +205,8 @@
     "sampling-error",
     "estimate",
     "five-year-window"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "stack",
@@ -200,10 +226,58 @@
    "glossary": [
     "layer",
     "legend",
-    "bivariate-map",
     "proportional-symbol-map",
     "commuting-flow"
-   ]
+   ],
+   "do": true
+  },
+  {
+   "id": "pair",
+   "code": "A8",
+   "part": "read",
+   "status": "built",
+   "title": {
+    "en": "Two datasets on one map",
+    "es": "Dos conjuntos de datos en un mapa"
+   },
+   "term": {
+    "en": "Bivariate map",
+    "es": "Mapa bivariado"
+   },
+   "tools": [],
+   "layers": [],
+   "glossary": [
+    "bivariate-map",
+    "tercile",
+    "scatter-plot"
+   ],
+   "do": true
+  },
+  {
+   "id": "relief",
+   "code": "A9",
+   "part": "read",
+   "status": "built",
+   "title": {
+    "en": "The 3D view",
+    "es": "La vista 3D"
+   },
+   "term": {
+    "en": "Terrain and vertical exaggeration",
+    "es": "Terreno y exageración vertical"
+   },
+   "tools": [
+    "b:study:saDrainH"
+   ],
+   "layers": [
+    "terrain"
+   ],
+   "glossary": [
+    "vertical-exaggeration",
+    "3dep",
+    "land-surface-temperature"
+   ],
+   "do": true
   },
   {
    "id": "count",
@@ -231,7 +305,8 @@
     "median",
     "average-mean",
     "spatial-join"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "overlay",
@@ -249,18 +324,21 @@
    "tools": [
     "b:swipe",
     "b:composite",
-    "b:study:saLoadH"
+    "b:study:saLoadH",
+    "l:lySlr"
    ],
    "layers": [
     "flood",
     "prot",
-    "places"
+    "places",
+    "slr"
    ],
    "glossary": [
     "overlay",
     "point-in-polygon",
     "sfha"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "near",
@@ -277,7 +355,8 @@
    },
    "tools": [
     "b:study:saAroundH",
-    "l:walkRings"
+    "l:walkRings",
+    "m:line"
    ],
    "layers": [
     "places",
@@ -288,7 +367,8 @@
     "buffer",
     "straight-line-distance",
     "walking-distance-along-mapped-roads"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "network",
@@ -316,7 +396,8 @@
     "network-analysis",
     "travel-time-area-isochrone",
     "walking-distance-along-mapped-roads"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "between",
@@ -344,7 +425,8 @@
    "glossary": [
     "spatial-interpolation",
     "contour-line"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "concentrate",
@@ -370,7 +452,79 @@
     "hot-spot",
     "hexagon-grid",
     "statistically-significant"
-   ]
+   ],
+   "do": true
+  },
+  {
+   "id": "conditions",
+   "code": "B7",
+   "part": "ask",
+   "status": "built",
+   "title": {
+    "en": "Side by side, and where all conditions hold",
+    "es": "Lado a lado, y dónde se cumplen todas las condiciones"
+   },
+   "term": {
+    "en": "Small multiples and attribute query",
+    "es": "Mapas pequeños y consulta por atributos"
+   },
+   "tools": [
+    "b:multiples"
+   ],
+   "layers": [],
+   "glossary": [
+    "small-multiples",
+    "attribute-query"
+   ],
+   "do": true
+  },
+  {
+   "id": "regions",
+   "code": "B8",
+   "part": "ask",
+   "status": "built",
+   "title": {
+    "en": "Regions and districts",
+    "es": "Regiones y distritos"
+   },
+   "term": {
+    "en": "Aggregation and pooled rates",
+    "es": "Agregación y tasas agrupadas"
+   },
+   "tools": [],
+   "layers": [
+    "districts"
+   ],
+   "glossary": [
+    "pooled-rate",
+    "region",
+    "weighted-average",
+    "senatorial-district",
+    "representative-district"
+   ],
+   "do": true
+  },
+  {
+   "id": "years",
+   "code": "B9",
+   "part": "ask",
+   "status": "built",
+   "title": {
+    "en": "Change over time",
+    "es": "Cambio en el tiempo"
+   },
+   "term": {
+    "en": "Time series and moving average",
+    "es": "Serie de tiempo y media móvil"
+   },
+   "tools": [],
+   "layers": [],
+   "glossary": [
+    "time-series",
+    "moving-average",
+    "annual-average"
+   ],
+   "do": true
   },
   {
    "id": "areasize",
@@ -392,7 +546,8 @@
    ],
    "glossary": [
     "modifiable-areal-unit-problem"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "cause",
@@ -413,7 +568,8 @@
     "correlation-r",
     "ecological-fallacy",
     "bivariate-map"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "leftout",
@@ -428,12 +584,43 @@
     "en": "Privacy, suppression and licenses",
     "es": "Privacidad, supresión y licencias"
    },
-   "tools": [],
+   "tools": [
+    "b:study:saCrimH"
+   ],
    "layers": [],
    "glossary": [
     "counted-not-drawn",
     "suppression"
-   ]
+   ],
+   "do": true
+  },
+  {
+   "id": "source",
+   "code": "C4",
+   "part": "judge",
+   "status": "built",
+   "title": {
+    "en": "Where a number comes from",
+    "es": "De dónde sale un número"
+   },
+   "term": {
+    "en": "Metadata and citation",
+    "es": "Metadatos y cita"
+   },
+   "tools": [
+    "i:png",
+    "c:copy",
+    "b:scenarios"
+   ],
+   "layers": [],
+   "glossary": [
+    "metadata",
+    "license",
+    "public-domain",
+    "open-data",
+    "odbl"
+   ],
+   "do": true
   },
   {
    "id": "owndata",
@@ -457,7 +644,8 @@
    "glossary": [
     "geojson",
     "csv"
-   ]
+   ],
+   "do": true
   },
   {
    "id": "qgis",
@@ -478,7 +666,28 @@
     "qgis",
     "map-projection",
     "geoid"
-   ]
+   ],
+   "do": true
+  },
+  {
+   "id": "workflow",
+   "code": "D3",
+   "part": "further",
+   "status": "built",
+   "title": {
+    "en": "Steps that give a result",
+    "es": "Pasos que dan un resultado"
+   },
+   "term": {
+    "en": "Workflow",
+    "es": "Flujo de trabajo"
+   },
+   "tools": [],
+   "layers": [],
+   "glossary": [
+    "workflow"
+   ],
+   "do": true
   }
  ],
  "figures": {
@@ -504,7 +713,18 @@
    "population_blocks.json",
    "roads.bin",
    "acs_barrio.json",
-   "housing_series.json"
+   "housing_series.json",
+   "heat_surface.png",
+   "public_schools.geojson",
+   "transit_routes.geojson",
+   "power_lines.geojson",
+   "flood.geojson",
+   "protected.geojson",
+   "landcover_surface.json",
+   "slope_surface.json",
+   "economy_series.json",
+   "geo/regions.json",
+   "geo/districts.json"
   ],
   "walk_minutes": [
    5,
@@ -519,6 +739,288 @@
    "few": 5,
    "many": 20,
    "close": 0.1
+  },
+  "read": {
+   "_about": "The lessons of Read a map that the visitor does (decision 137, step 3; learn_src/do_read.js). These are sizes of drawings, steps of sliders, tolerances and which layers to sort: never an answer. The build stops if a question's choices are not all different or a goal of a challenge cannot be reached.",
+   "shapes": {
+    "_about": "A1. The piece of the map around the plaza: w by h units, mpp meters to a unit. sort: six other layers to sort by how they draw, each with the file its kind is read from.",
+    "w": 600,
+    "h": 360,
+    "mpp": 3,
+    "sort": [
+     [
+      "schools",
+      "public_schools.geojson"
+     ],
+     [
+      "transit",
+      "transit_routes.geojson"
+     ],
+     [
+      "power",
+      "power_lines.geojson"
+     ],
+     [
+      "flood",
+      "flood.geojson"
+     ],
+     [
+      "protected",
+      "protected.geojson"
+     ],
+     [
+      "landcover",
+      "landcover_surface.json"
+     ]
+    ]
+   },
+   "attributes": {
+    "_about": "A2. The width of the small map of one municipio's barrios.",
+    "w": 300
+   },
+   "relations": {
+    "_about": "A3. The line the point moves along: found in steps of step_m toward the coast, drawn with `stops` positions, starting `lead` times its length behind the shared edge and ending past_m past the coast; the drawing is w by h with pad around the line. Two municipios touch when touch_corners corners of one are within touch_m of the other's outline.",
+    "toward": "north",
+    "step_m": 20,
+    "lead": 0.35,
+    "past_m": 300,
+    "stops": 40,
+    "w": 360,
+    "h": 400,
+    "pad": 24,
+    "touch_m": 30,
+    "touch_corners": 3
+   },
+   "rates": {
+    "_about": "A5. The top of the order the challenge speaks of, and how close a worked rate must be (a share of the answer).",
+    "top": 10,
+    "close": 0.1
+   },
+   "sure": {
+    "_about": "A6. The limits on the margin of error the slider offers, in percent of the estimate, and how close a typed value must be (a share of the answer).",
+    "min": 10,
+    "max": 100,
+    "step": 5,
+    "close": 0.02
+   },
+   "stack": {
+    "_about": "A7. The small map's width, the smallest and largest circle, the share of a municipio a filled circle hides before it counts as hidden, and how close an estimate must be (a share of the answer).",
+    "w": 200,
+    "r_min": 1.2,
+    "r_max": 7,
+    "hidden": 0.5,
+    "close": 0.15
+   }
+  },
+  "ask": {
+   "_about": "The lessons of 'Ask a question' that the visitor does (learn_src/do_ask.js): sizes of drawings, steps of controls and how close a typed estimate must be. Never an answer.",
+   "count": {
+    "max_drop": 90,
+    "bins": [
+     0,
+     1,
+     6,
+     11,
+     26,
+     51,
+     101,
+     501
+    ],
+    "small": 6
+   },
+   "overlay": {
+    "w": 600,
+    "h": 360,
+    "mpp": 8,
+    "near": 2,
+    "close": 0.1
+   },
+   "near": {
+    "w": 340,
+    "min": 200,
+    "max": 1600,
+    "step": 200,
+    "start": 400,
+    "close": 0.1
+   },
+   "network": {
+    "cell_m": 25,
+    "close": 0.1,
+    "start": 1
+   },
+   "between": {
+    "nearest": 3,
+    "far": 10,
+    "close": 0.15
+   },
+   "concentrate": {
+    "sizes": [
+     2,
+     10,
+     50
+    ],
+    "start": 10,
+    "top": 10,
+    "close": 0.1,
+    "alone": 2
+   }
+  },
+  "judge": {
+   "_about": "The lessons of 'Judge a map' and 'Take it further' that the visitor does (decision 137, step 5; learn_src/do_judge.js): sizes, the limits of each challenge, the numbers of one worked example and how close a typed estimate must be. Never an answer.",
+   "areasize": {
+    "_about": "C1. hex: the hexagon's size in km², one the map offers. top: how many of the fullest areas are listed. even: the barrios of a municipio are close together when the highest and lowest rate are within this many points, with even_n barrios or more. example: the two barrios of the worked example, invented: residents and poverty rate.",
+    "hex": 10,
+    "top": 3,
+    "even": 10,
+    "even_n": 3,
+    "example": {
+     "people": [
+      3000,
+      1000
+     ],
+     "rates": [
+      20,
+      60
+     ]
+    },
+    "close": 0.04
+   },
+   "cause": {
+    "_about": "C2. moves: by how many hundredths the correlation, as written, must move when one municipio is left out.",
+    "moves": 2,
+    "close": 0.03
+   },
+   "leftout": {
+    "_about": "C3. A municipio reaches the goals when at least one in so many of its tourism places is not drawn, and when at least one in so many of its barrios has no published income.",
+    "one_in_places": 10,
+    "one_in_barrios": 3
+   },
+   "owndata": {
+    "_about": "D1. The rows of the sample files.",
+    "rows": 3
+   },
+   "qgis": {
+    "_about": "D2. digits: the length of the code of a state, a municipio and a barrio in the Census Bureau's system. epsg, crs: the code and the name of the projection in meters for Puerto Rico. lat_m, lng_m: meters in a degree of latitude, and of longitude at the equator, as the map's own tools measure (Core.study.ring).",
+    "digits": [
+     2,
+     5,
+     10
+    ],
+    "epsg": 32161,
+    "lat_m": 110574,
+    "lng_m": 111320,
+    "crs": "NAD83 / Puerto Rico & Virgin Is."
+   }
+  },
+  "flow": {
+   "_about": "D3. What the lesson's list of steps offers: the limits of students of its second step and the areas of its third (ids of the Workflows page, site/js/ws_flows.js), the limit it starts at, and how many municipios its table shows. learn_src/do_flow.js runs the page's own code on every setting.",
+   "sizes": [
+    100,
+    200,
+    300,
+    400
+   ],
+   "areas": [
+    "flood:sfha",
+    "flood:all"
+   ],
+   "start": 200,
+   "top": 3
+   },
+  "more": {
+   "_about": "The six lessons of step 6 (decision 137; learn_src/do_more.js): the datasets, the limits of each challenge, the numbers of the worked examples and how close a typed estimate must be. Never an answer.",
+   "pair": {
+    "_about": "A8. a, b: the two datasets, across and up, as the map places them. raise: dollars added to every municipio's rent in the practice.",
+    "a": "median_gross_rent",
+    "b": "vacancy_pct",
+    "raise": 100,
+    "close": 0.12
+   },
+   "relief": {
+    "_about": "A9. page_cm: the width of the drawing in the first question. near: how many points from the highest one still count as it. hotter: degrees C over the highest point. hill, times: the hill of the practice in meters, and the exaggeration.",
+    "page_cm": 60,
+    "near": 2,
+    "hotter": 10,
+    "hill": 300,
+    "times": 2
+   },
+   "conditions": {
+    "_about": "B7. keys: the three datasets; d: decimals of each; ramps: their colors. few: the most municipios that still count as a few.",
+    "keys": [
+     "poverty_pct",
+     "vacancy_pct",
+     "median_age"
+    ],
+    "d": [
+     1,
+     1,
+     1
+    ],
+    "ramps": [
+     "blue",
+     "green",
+     "gold"
+    ],
+    "few": 3
+   },
+   "regions": {
+    "_about": "B8. part over whole is rate. colors: below, above. example: two municipios, invented: homes and empty homes.",
+    "part": "vacant_units",
+    "whole": "housing_units",
+    "rate": "vacancy_pct",
+    "colors": [
+     "#8FCAE8",
+     "#E0803A"
+    ],
+    "example": {
+     "homes": [
+      10000,
+      2000
+     ],
+     "empty": [
+      1000,
+      1000
+     ]
+    },
+    "close": 0.03
+   },
+   "years": {
+    "_about": "B9. key: a measure with a value for every municipio every year; with: the survey measure beside it on the real map. window: the years of a survey window. fall: percent. event: the year of the first question.",
+    "key": "qcew_jobs",
+    "with": "poverty_pct",
+    "window": 5,
+    "fall": 5,
+    "event": 2020
+   },
+   "source": {
+    "_about": "C4. sets: the datasets and their source in dictionary_src/sources.json. parts: the parts of a caption. check: the ones without which nobody can find the number again.",
+    "sets": [
+     [
+      "poverty",
+      "acs5"
+     ],
+     [
+      "roads",
+      "osm"
+     ],
+     [
+      "heat",
+      "usgs_landsat_c2_st"
+     ]
+    ],
+    "parts": [
+     "what",
+     "period",
+     "source",
+     "licence",
+     "colors"
+    ],
+    "check": [
+     "what",
+     "period",
+     "source"
+    ]
+   }
   }
  }
 }

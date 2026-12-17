@@ -39,7 +39,7 @@ PARTS = {OUT_INDEX: ("index", "sources"), OUT_ES: ("words_es",), OUT_VIEWS: ("pr
 VERSION = 1
 GZ_LEVEL = 6   # an estimate of what a server sends; GitHub Pages compresses on the fly
 
-SERIES_FILES = {"housing_series.json": "housing", "economy_series.json": "economy", "health_series.json": "health", "population_series.json": "population", "commuting_series.json": "population", "svi_series.json": "hazards", "credit_series.json": "economy", "drought_series.json": "hazards", "storm_recovery_series.json": "hazards", "essentials_series.json": "communities", "cutoff_series.json": "hazards", "jobs_reach_series.json": "economy", "netmig_age_series.json": "population", "degrees_series.json": "education", "school_conditions_series.json": "education", "proficiency_series.json": "education", "providers_series.json": "health", "heart_stroke_series.json": "health", "deaths_cause_series.json": "health", "substance_deaths_series.json": "health", "opioid_prescribing_series.json": "health", "turnout_series.json": "communities", "facility_exposure_series.json": "hazards", "education_series.json": "education", "medicare_series.json": "health", "care_series.json": "health", "infrastructure_series.json": "infrastructure", "bridges_series.json": "infrastructure", "traffic_series.json": "infrastructure", "crashes_series.json": "infrastructure", "environment_series.json": "environment", "hazard_series.json": "environment", "gateway_series.json": "infrastructure", "facility_series.json": "facilities", "community_series.json": "community", "nonprofit_series.json": "nonprofits", "agriculture_series.json": "agriculture", "conditions_series.json": "conditions", "landslide_series.json": "landslide", "critical_habitat_series.json": "critical_habitat", "heat_series.json": "heat", "vegetation_series.json": "vegetation", "buildings_series.json": "buildings", "fires_series.json": "fires", "night_heat_series.json": "night_heat", "climb_series.json": "climb", "slope_series.json": "slope", "nightlights_series.json": "nightlights", "broadband_series.json": "broadband", "energy_series.json": "energy", "wcrp_rvi_barrio.json": "wcrp", "labor_sex_series.json": "labor_sex"}
+SERIES_FILES = {"housing_series.json": "housing", "economy_series.json": "economy", "health_series.json": "health", "population_series.json": "population", "commuting_series.json": "population", "svi_series.json": "hazards", "credit_series.json": "economy", "drought_series.json": "hazards", "storm_recovery_series.json": "hazards", "essentials_series.json": "communities", "cutoff_series.json": "hazards", "jobs_reach_series.json": "economy", "netmig_age_series.json": "population", "degrees_series.json": "education", "school_conditions_series.json": "education", "proficiency_series.json": "education", "providers_series.json": "health", "heart_stroke_series.json": "health", "deaths_cause_series.json": "health", "substance_deaths_series.json": "health", "opioid_prescribing_series.json": "health", "turnout_series.json": "communities", "facility_exposure_series.json": "hazards", "education_series.json": "education", "medicare_series.json": "health", "care_series.json": "health", "infrastructure_series.json": "infrastructure", "bridges_series.json": "infrastructure", "traffic_series.json": "infrastructure", "crashes_series.json": "infrastructure", "environment_series.json": "environment", "hazard_series.json": "environment", "gateway_series.json": "infrastructure", "facility_series.json": "facilities", "community_series.json": "community", "nonprofit_series.json": "nonprofits", "agriculture_series.json": "agriculture", "conditions_series.json": "conditions", "landslide_series.json": "landslide", "critical_habitat_series.json": "critical_habitat", "heat_series.json": "heat", "vegetation_series.json": "vegetation", "buildings_series.json": "buildings", "fires_series.json": "fires", "landcover_series.json": "landcover", "night_heat_series.json": "night_heat", "climb_series.json": "climb", "slope_series.json": "slope", "nightlights_series.json": "nightlights", "broadband_series.json": "broadband", "energy_series.json": "energy", "wcrp_rvi_barrio.json": "wcrp", "labor_sex_series.json": "labor_sex"}
 
 
 def load(p):
@@ -229,6 +229,8 @@ def build_index(entries, sources, recs, series_keys, layers):
     fields = ["id", "name", "domain", "domains", "levels", "years", "timeline", "sources", "licence", "map", "ask"]   # ask: the words people use to ask for it (the chat, plan item 14), or null. No "kind": no reader of the index used it (the dictionary page reads dictionary.json), and dropping it keeps the catalog inside its 200 KB
     rows = []
     for e in entries:
+        if e["id"].startswith(("classes.", "compare.")):   # the lists of classes (classifications.py) describe the observatory's codes, not a dataset: the dictionary page lists them
+            continue
         levels = []
         for f in e["where"].get("files", []):
             r = recs.get(f.partition(":")[0])
@@ -266,7 +268,8 @@ def wanted_counts(domains):
         dom = it.get("domain")
         while dom:
             if dom in out:
-                out[dom][it.get("status", "candidate")] = out[dom].get(it.get("status", "candidate"), 0) + 1
+                st = "partial" if it.get("status") == "live" and it.get("gap") else it.get("status", "candidate")   # live in part: 'gap' says what is still missing (tests/test_wanted.py)
+                out[dom][st] = out[dom].get(st, 0) + 1
             dom = dom.rpartition(".")[0]
     return out
 
@@ -347,7 +350,7 @@ def build(with_weights=True):
         "domains": domains,
         "presets": views,
         "index": build_index(entries, dj["sources"], recs, series_keys, map_layers(by_id)),
-        "words_es": {e["id"]: w for e in entries if (w := es_words(e.get("plain_es")))},   # {entry id: the words of its Spanish summary}, for catalog_es.json
+        "words_es": {e["id"]: w for e in entries if not e["id"].startswith(("classes.", "compare.")) and (w := es_words(e.get("plain_es")))},   # the lists of classes are not in the index either (build_index)   # {entry id: the words of its Spanish summary}, for catalog_es.json
     }
     used = {s for e in entries for s in e["sources"]}   # the data sources behind the index, for the catalog's Source filter
     out["sources"] = {sid: {"name": s["name"], "licence_class": s.get("licence_class")} for sid, s in dj["sources"].items() if sid in used and s.get("kind") == "data"}

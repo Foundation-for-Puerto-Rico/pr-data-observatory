@@ -108,7 +108,9 @@ class Glossary(unittest.TestCase):
                          "subaward", "subrecipient",   # Public spending stage lines (decision 96, step 1, 2026-11-11)
                          "outlay", "period-of-performance", "audit-finding", "repeated-finding", "questioned-costs",   # Public spending, obligated and paid out (decision 96, step 2, 2026-11-13)
                          "project-closeout",   # Public spending, FEMA by stage and age (decision 109, step 2, 2026-11-17)
-                         "cdbg", "cdbg-mit", "entitlement-grant-cdbg", "cdbg-state-program"})   # Disaster funding and need, HUD CDBG (decision 100, 2026-11-12)
+                         "cdbg", "cdbg-mit", "entitlement-grant-cdbg", "cdbg-state-program",
+                         "qualified-census-tract", "low-income-community-new-markets-tax-credit", "severe-distress", "deep-distress",
+                         "valid-registration-fema"})   # program areas (decision 136, 2026-12-15); before them:   # Disaster funding and need, HUD CDBG (decision 100, 2026-11-12)
 
     def test_observatory_sources_have_spanish_names_and_real_dates(self):
         from datetime import date
