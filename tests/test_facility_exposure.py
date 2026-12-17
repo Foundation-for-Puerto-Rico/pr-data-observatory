@@ -198,7 +198,9 @@ class PublishedFile(unittest.TestCase):
         n = self.doc["notes"]
         self.assertTrue(n["kind"].startswith("overlaid"))
         self.assertIn("public_schools.geojson", n["drawn"])
-        self.assertGreater(n["left_out_stacked"]["Libraries"], 0)
+        self.assertGreater(n["left_out_stacked"]["Public housing developments"], 0)
+        drawn = json.loads((fx.hs.OUT / "libraries.geojson").read_text(encoding="utf-8"))["features"]
+        self.assertEqual(n["tested"]["Libraries"]["facilities"] + n["left_out_stacked"].get("Libraries", 0), len(drawn), "the libraries tested are the ones the map draws")
         for v in self.doc["vars"]:
             self.assertIn("(overlaid)", v["label"])
             self.assertTrue(any(w in v["definition"] for w in ("not that it floods", "may be raised", "not when or whether", "not that a slide will happen")), v["key"])

@@ -89,7 +89,6 @@ MEASURES = [
     ("energy", "en_ami_pct", "as", "max", "share of customers with smart meters", "proporción de clientes con contadores inteligentes"),
     ("environment", "wetland_pct", "as", "max", "share of land in wetlands", "proporción de tierra en humedales"),
     ("environment", "mangrove_km2", "as", "max", "most mangroves", "más mangles"),
-    ("essentials", "ess_library_km", "as", "min", "shortest road distance to a library", "distancia más corta por carretera a una biblioteca"),
     ("essentials", "ess_pharmacy_km", "as", "min", "shortest road distance to a pharmacy", "distancia más corta por carretera a una farmacia"),
     ("facility", "libraries", "k", "max", "public libraries for its population", "bibliotecas públicas para su población"),
     ("facility", "fire_stations", "k", "max", "fire and EMS stations for its population", "estaciones de bomberos y emergencias médicas para su población"),
