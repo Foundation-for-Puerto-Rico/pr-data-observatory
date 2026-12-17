@@ -171,3 +171,39 @@ body.cmp-page { height: auto; min-height: 100%; overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { .cmp * { transition: none !important; animation: none !important; } }
 @media print { .cmp-panel, .cmp-backdrop, .cmp-mapbtn, .cmp-controls, .cmp-tools, .cmp-addbox, .cmp-place .icon-btn, .cmp-table td.act, .cmp-table th.act { display: none; } }
+
+/* ── The brief (js/compare_brief.js): the comparison as a page to print, save as a PDF or send ── */
+/* the comparison is moved out of sight, not removed: its maps keep their size, so they are right when the brief closes (a map in a box of no size cannot place itself) */
+body.cmp-briefing .cmp-shell { position: absolute; left: -200vw; top: 0; width: 100vw; visibility: hidden; }
+body.cmp-briefing .cmp-backdrop { display: none; }
+.cmp-brief { max-width: 960px; margin: 0 auto; padding: calc(var(--topbar-height, 56px) + 20px) 20px 64px; color: var(--color-text); font-size: 15px; line-height: 1.5; }
+.cmp-brief[hidden] { display: none; }
+.cmp-brief-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+.cmp-brief-said { font-size: 13px; color: var(--color-text-muted); }
+.cmp-brief .kicker { margin: 0; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-muted); }
+.cmp-brief h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.2; }
+.cmp-brief h1:focus { outline: none; }
+.cmp-brief .meta { margin: 0 0 8px; color: var(--color-text-muted); font-size: 13.5px; }
+.cmp-brief h2 { margin: 26px 0 8px; font-size: 18px; }
+.cmp-brief ul { margin: 6px 0; padding-left: 20px; }
+.cmp-brief li { margin: 4px 0; }
+.cmp-brief-scroll { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); background: var(--color-surface); }
+.cmp-brief-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cmp-brief-table th, .cmp-brief-table td { padding: 7px 10px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.cmp-brief-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-brief-table th small { display: block; font-weight: 400; color: var(--color-text-muted); }
+.cmp-brief-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-brief-table .miss { color: var(--color-text-muted); font-style: italic; white-space: normal; }
+.cmp-brief-link { margin-top: 24px; font-size: 12.5px; color: var(--color-text-muted); overflow-wrap: anywhere; }
+@media (max-width: 600px) { .cmp-brief { padding-left: 12px; padding-right: 12px; } .cmp-brief h1 { font-size: 21px; } .cmp-brief-actions .btn { flex: 1 1 auto; justify-content: center; } }
+@media print {
+  body.cmp-briefing { background: #fff; }
+  body.cmp-briefing > :not(#cmpBriefDoc), body.cmp-briefing .cmp-brief-actions { display: none !important; }   /* only the brief is printed: no bar, no side rail, no chat, no buttons */
+  body.cmp-briefing .cmp-brief { max-width: none; padding: 0; color: #000; font-size: 11pt; }
+  body.cmp-briefing .cmp-brief .kicker, body.cmp-briefing .cmp-brief .meta, body.cmp-briefing .cmp-brief .note, body.cmp-briefing .cmp-brief-link, body.cmp-briefing .cmp-brief-table th small, body.cmp-briefing .cmp-brief-table .miss { color: #333; }
+  body.cmp-briefing .cmp-brief-scroll { overflow: visible; border: 0; background: none; }
+  body.cmp-briefing .cmp-brief-table { font-size: 9.5pt; }
+  body.cmp-briefing .cmp-brief-table th, body.cmp-briefing .cmp-brief-table td { border-bottom: 1px solid #999; color: #000; }
+  body.cmp-briefing .cmp-brief-table .num { white-space: normal; }
+  body.cmp-briefing .cmp-brief h2 { break-after: avoid; } body.cmp-briefing .cmp-brief tr, body.cmp-briefing .cmp-brief li { break-inside: avoid; }
+}
