@@ -7,21 +7,21 @@ The observatory already counted the residents, housing units and buildings insid
 ## What is laid on what
 
 - **The flood area:** FEMA's 1% annual chance flood area (the Special Flood Hazard Area) of the observatory's flood layer, `flood.geojson`, by the same rule as the exposure series.
-- **Facilities:** the point layers the map draws (fire and EMS stations, police stations, city halls, libraries, public housing developments, power plants, airports) and the public schools open in school year 2024 (NCES school directory, through the Urban Institute's Education Data API, no key), each with its students.
+- **Facilities:** the point layers the map draws (fire and EMS stations, police stations, city halls, libraries with a sure place, public housing developments, power plants, airports) and the public schools open in school year 2024 (NCES school directory, through the Urban Institute's Education Data API, no key), each with its students.
 - **Main roads:** `traffic_roads.geojson`, the arterials and major collectors with a traffic count (5,346.1 km). Each line is cut by the municipio outlines and each piece by the flood polygons.
 
 ## What it shows
 
-In Puerto Rico, **327 of the 2,274 facilities** tested stand in the 1% flood area (14.4%).
+In Puerto Rico, **195 of the 1,461 facilities** tested stand in the 1% flood area (13.3%).
 
 | Kind | Tested | In the 1% flood area | Share |
 |---|---|---|---|
 | Airports and heliports | 17 | 3 | 18% |
 | City halls | 65 | 10 | 15% |
 | Fire and EMS stations | 94 | 10 | 11% |
-| Libraries | 883 | 145 | 16% |
+| Libraries | 66 | 12 | 18% |
 | Police stations | 141 | 27 | 19% |
-| Power plants | 68 | 13 | 19% |
+| Power plants | 72 | 14 | 19% |
 | Public housing developments | 144 | 23 | 16% |
 | Public schools | 862 | 96 | 11% |
 
@@ -34,7 +34,8 @@ In Puerto Rico, **327 of the 2,274 facilities** tested stand in the 1% flood are
 - **The flood layer is a simplified copy** of FEMA's map, and FEMA's 1% area is the regulatory map: it has no sea level rise, and some places flood that it does not show.
 - **Bridges are left out.** A bridge over a river stands in the flood area by design.
 - **Public housing developments whose location is approximate** are not drawn on the map and are not tested.
-- **Points that share their coordinates with another point of the same layer are not tested** (234: libraries 216, public housing developments 18). Several facilities listed at one address, such as a municipio's technology centers at its main library, are not where the buildings stand; counting each would multiply one spot's hazard by the size of the stack.
+- **Points that share their coordinates with another point of the same layer are not tested** (18 public housing developments). Several facilities listed at one address are not where the buildings stand; counting each would multiply one spot's hazard by the size of the stack.
+- **Libraries with no sure place are not tested.** USAC lists 1,228 libraries; the 66 the map draws are tested (`docs/library-points.md`). The figures say nothing about the others.
 - **Library points within 150 m of an open public school may be the same building; both are counted.**
 - **A share in a municipio with few facilities** moves a lot with one building: read the count beside it.
 
@@ -42,16 +43,16 @@ In Puerto Rico, **327 of the 2,274 facilities** tested stand in the 1% flood are
 
 The same points and roads laid on NOAA's extent of **3 ft of sea level rise** above mean higher high water, connected to the ocean (the height of the exposure series headline). Five datasets: facilities (count and share), the share of public school students, and main-road km (count and share). Roads are read every 20 m: NOAA's coastline is too detailed to cut every road piece by it in reasonable time.
 
-In Puerto Rico, **17 of 2,274 facilities** (0.7%), 0.1% of public school students and **17.0 km** of main road (0.3%) stand in that area.
+In Puerto Rico, **5 of 1,461 facilities** (0.3%), 0.1% of public school students and **17.0 km** of main road (0.3%) stand in that area.
 
 | Kind | Tested | In the 3 ft area |
 |---|---|---|
 | Airports and heliports | 17 | 0 |
 | City halls | 65 | 0 |
 | Fire and EMS stations | 94 | 0 |
-| Libraries | 883 | 12 |
+| Libraries | 66 | 0 |
 | Police stations | 141 | 2 |
-| Power plants | 68 | 1 |
+| Power plants | 72 | 1 |
 | Public housing developments | 144 | 0 |
 | Public schools | 862 | 2 |
 
@@ -61,16 +62,16 @@ It says where a building stands today, not when or whether the sea reaches it. W
 
 The class of the USGS landslide susceptibility map (Hughes and Schulz, 2020) under each point, read from the same zoom-15 tiles as `landslide.py`. A point counts when its cell is **High, Very High or Extremely High**, the most susceptible 30% of the main island. Roads are read every 20 m. Vieques and Culebra are not in the map, so they have no value and Puerto Rico's figure is of the main island.
 
-On the main island, **26 of 2,249 facilities** (1.2%), 0.0% of public school students and **474.3 km** of main road (8.9%) stand on that land. 2 points fall on a cell with no class and count as not high.
+On the main island, **3 of 1,443 facilities** (0.2%), 0.0% of public school students and **474.3 km** of main road (8.9%) stand on that land. 1 point falls on a cell with no class and counts as not high.
 
 | Kind | Tested | On High or higher |
 |---|---|---|
 | Airports and heliports | 14 | 0 |
 | City halls | 63 | 0 |
 | Fire and EMS stations | 92 | 0 |
-| Libraries | 876 | 23 |
+| Libraries | 66 | 0 |
 | Police stations | 140 | 0 |
-| Power plants | 66 | 3 |
+| Power plants | 70 | 3 |
 | Public housing developments | 143 | 0 |
 | Public schools | 855 | 0 |
 
@@ -84,6 +85,10 @@ It says what the ground is rated, not that a slide will happen. It is not a subs
 ## Correction (2026-11-16)
 
 The first figures (PRs #261 and #264) counted every point, including stacks of facilities listed at one address. The largest were libraries: 17 technology centers at one point in Guaynabo, 12 in Ciales, 12 in Villalba. Those stacks carried 42 of the 68 facilities first counted on high landslide land, which put Ciales and Villalba at the top of that list, and 27 of the 356 first counted in the flood area. With stacked points left out: 327 facilities in the flood area, 17 in the 3 ft sea level rise area and 26 on high landslide land. Students and roads did not change.
+
+## Correction (2026-12-16)
+
+The library points were USAC's own, and a test against Overture Maps, OpenStreetMap and the Census geocoder found them often wrong (`docs/library-points.md`). Only the 66 libraries with a sure place are tested now, where 883 were. The facilities in the flood area went from 327 to 195, in the 3 ft sea level rise area from 17 to 5 and on high landslide land from 26 to 3. The same rebuild took in four power plants added to their layer since (one in the flood area). Schools, students and roads did not change.
 
 ## Checks (`tests/test_facility_exposure.py`)
 

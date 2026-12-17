@@ -17,7 +17,7 @@ Each source is read through its live service, never a static copy. HUD's LIHTC d
 | Tax credit housing projects (LIHTC) | HUD, National LIHTC Database: the release saved from HUD USER under decision 71; from now on HUD's eGIS layer `LIHTC/FeatureServer/0`, once it holds a newer release (`python facilities.py --only lihtc`, unit `lihtc`) | US Government work (17 U.S.C. 105) | release of 2026-05-28: projects placed in service 1987 to 2024 | 245 projects, 22,890 low-income units; 67 drawn |
 | Fire and EMS stations | USGS The National Map, National Structures Dataset, layer 51 (ArcGIS REST) | US federal data, public domain | newest load 2026-07-17 | 94 |
 | Police stations | OpenStreetMap, `amenity=police`, through the Overpass API | ODbL 1.0, credit © OpenStreetMap contributors | OSM data of 2026-10-17 | 141 (144 features; 3 mapped twice) |
-| Public libraries | USAC E-Rate Supplemental Entity Information (Socrata) | Public Domain (stated on the dataset) | updated 2026-10-16; USAC updates daily | 1,229 placed; 1,101 drawn |
+| Public libraries | USAC E-Rate Supplemental Entity Information (Socrata) | Public Domain (stated on the dataset) | updated 2026-10-16; USAC updates daily | 1,229 placed; 1,101 drawn (since 2026-12-16: 1,228 placed, 66 drawn, at the place of Overture Maps; `docs/library-points.md`) |
 | Nonprofits (counts only) | IRS Exempt Organizations Business Master File, Puerto Rico file | US federal work, public domain (17 U.S.C. 105); the IRS states no license | file of 2026-10-13; about monthly | 2,572 organizations |
 
 **Why these sources:**
@@ -47,7 +47,7 @@ HUD USER, where HUD first releases the database each spring (`LIHTCPUB.ZIP`), an
 - **Tax credit housing (LIHTC).** Every project counts in the county of its 2020 tract, or the municipio of the city HUD lists (163 of 245). Drawn only where HUD placed it at a point in a 2020 tract within 1 km of that municipio (67). The 20 projects for people who are homeless or living with HIV, or whose name says they are a care home (an égida, a "Hogar ...", "Golden Living": the sensitive-place words of `places_privacy.py`), are counted, never drawn or named (2026-11-05: 14 care-home names, 6 of them drawn before). No address is kept. The pop-up adds units, low-income units and the year placed in service.
 - **Libraries.** The list holds active E-Rate entities of type Library that USAC marks as public.
   - Each library is placed in the municipio of its address: the city or county, or a known postal place such as Río Piedras.
-  - It is drawn only where USAC's point lies within 1 km of that municipio. 107 points fall in another town and 21 have no point.
+  - It is drawn only at a sure place of the same name in Overture Maps, 66 of 1,228 on 2026-12-16. USAC's own points are often wrong (`docs/library-points.md`). Until then it was drawn where USAC's point lay within 1 km of that municipio.
   - In Puerto Rico most entries are community technology centers and community libraries, not only municipal libraries. The dictionary and the help text say so.
 - **Police.** The type (municipal, state, or agency not stated) is read from the name and operator tags. A node and its building outline with the same name, within 30 m, count once.
 - **Nonprofits.**
@@ -82,10 +82,12 @@ HUD USER, where HUD first releases the database each spring (`LIHTCPUB.ZIP`), an
 | Unit | Command | Where | Review |
 |---|---|---|---|
 | `facilities` | `python facilities.py --refresh hud,usgs,usac` | a runner (`rebuild.yml`) | a person (HUD is `human`) |
+| `library_points` (the libraries' points) | `python facilities.py --only usac`, then `python library_points.py --review` | by hand | a person |
 | `nonprofits` | `python nonprofits.py --refresh` | a runner | automatic |
 | `reservoirs` | `python reservoirs.py --refresh`, then `python river_gauges.py --refresh`, `python groundwater.py --refresh` and `python rain_gauges.py --refresh` (the unit rebuilds the four USGS Water Data files) | a runner, once a month (calendar rule `month`) | automatic |
 | `osm` (police) | `python facilities.py --refresh osm` | by hand | a person |
 
+- **Libraries on a runner.** A runner has no Overture download, so it keeps the published points and renews the list and the counts.
 - **Police on a runner.** A runner cannot reach Overpass, so a clean runner rebuilds the police layer from its published file.
 - **Freshness checks** (`refresh/sources.json`):
   - HUD's last edit date;
