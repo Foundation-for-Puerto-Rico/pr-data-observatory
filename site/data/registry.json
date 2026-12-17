@@ -10751,7 +10751,12 @@
    "title": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m)",
    "bytes": 14453,
    "gzip_bytes": 4965,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
    "title_es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m)",
    "domains": [
     "environment.land",
