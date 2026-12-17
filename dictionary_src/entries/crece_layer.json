@@ -1,0 +1,55 @@
+[
+  {
+    "id": "layers.crece_munis",
+    "name": "CRECE test results by municipio (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84); percent of students tested",
+    "added": "2026-12-17",
+    "domain": "education",
+    "domains": [
+      "education"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer that shades each municipio by the share of public school students who reached the level 'proficient' or higher on CRECE, Puerto Rico's standardized test, in 2024-25. A menu picks the subject: Spanish, math, English or science.",
+    "definition": "crece_munis.geojson: one polygon per municipio (78) with g (GEOID), m (municipio) and the percent of public school students at 'Proficiente' or 'Sobresaliente' on CRECE in the school year 2024-25, all tested grades together: sp (Spanish), ma (math), en (English) and sc (science). The same shares as the CRECE series of economy_series.json; notes.island_pct gives Puerto Rico's share for each subject.",
+    "geography": "Municipios (78)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2025,
+      "last": 2025,
+      "frequency": "Rebuilt when the CRECE series is rebuilt. One school year, 2024-25 (stored as 2025)."
+    },
+    "method": "crece_layers.py copies the newest school year that all four CRECE series of economy_series.json hold (crece_results.py reads them from the Department of Education's Perfil Escolar) onto the outlines of municipios.geojson, rounded to 4 decimals. It downloads nothing. It stops when a series is missing, when the four subjects share no year, or when a municipio has no outline. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "dde_perfil_escolar"
+    ],
+    "source_detail": "Departamento de Educación de Puerto Rico, Perfil Escolar, 'Pruebas estandarizadas', school year 2024-25, all students, read 2026-12-09 (economy_series.json); outlines of municipios.geojson.",
+    "how_to_read": "Darker municipios have a larger share of students at proficient or higher in the subject picked. The four subjects share one set of classes (under 35%, 35 to 44.9%, 45 to 54.9%, 55 to 64.9%, 65% or more), so a color means the same share in every subject. In Puerto Rico 50.6% of the students tested were proficient in Spanish, 42.9% in math, 39.4% in English and 50.9% in science. Barranquitas has the highest share in Spanish, math and English, and Maunabo the lowest. Click a municipio for its four shares beside Puerto Rico's.",
+    "caveats": [
+      "One school year. CRECE is a new test: do not compare these shares with the META-PR results of earlier years.",
+      "Puerto Rico sets its own test and its own line for 'proficient': do not compare these shares with a state's.",
+      "Public schools of the Department of Education, grouped by municipio as the Department's site gives them. Private schools are not in it.",
+      "The site gives no count of students by municipio. In a small municipio a few students move the share.",
+      "The site states no license. The observatory publishes the shares with credit to the Department; a license review is open."
+    ],
+    "see_also": [
+      "economy.crece_spanish_pct",
+      "economy.crece_math_pct",
+      "economy.crece_english_pct",
+      "economy.crece_science_pct",
+      "layers.school_measures"
+    ],
+    "where": {
+      "files": [
+        "crece_munis.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=crece"
+        }
+      ]
+    }
+  }
+]
