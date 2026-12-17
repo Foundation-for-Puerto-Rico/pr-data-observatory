@@ -4,7 +4,7 @@
      filter    keep the rows where a column compares with a value
      within    mark the places that lie inside the outlines of an area file (flood zones, protected areas, watersheds…)
      group     count them by municipio, and add up a column
-     output    the table, to download
+     output    the table, to download, or to show on the map
 
    Everything runs in the browser on the published files; nothing is uploaded. The sources are not listed by hand: they are the files of points in
    data/registry.json (registry.py), so a new one appears on its own. The areas are the outline files below that the registry holds.
@@ -114,6 +114,43 @@
     const cv = CAVEATS(src)[(S.W.steps[0] || {}).ref] || {}; S.notes = [...new Set(cols)].map(c => cv[c]).filter(Boolean);
     S.results = results; S.running = false; render();
   }
+  /** Run a workflow without the page: the map does, for the workflow a link carries (js/flow_map.js). Gives the table and its name, or throws the failing step's own sentence. */
+  async function compute(W) {
+    await load(); S.W = W; await run();
+    const last = S.results[S.results.length - 1];
+    if (!last || last.error) throw new Error((last && last.error) || T('The workflow has no steps.'));
+    if (!last.out) throw new Error(T('The workflow does not end with an output step.'));
+    return { table: last.out, name: (W.steps[W.steps.length - 1].name || W.name) };
+  }
+  /** The table as figures by municipio, for the map: one variable for each column. Every municipio gets a figure: one with no such place has 0, which is a true count of the file and not a gap. */
+  function variables(t, W) {
+    const src = S.sources.find(s => s.file === (W.steps.find(x => x.op === 'source') || {}).ref), area = S.areas.find(a => a[0] === (W.steps.filter(x => x.op === 'within').pop() || {}).area);
+    const ids = [...new Set(S.muni.map(m => m.p.GEOID))], col = (f) => Object.fromEntries(ids.map(id => [id, t.by[id] ? f(t.by[id]) : 0]));
+    const vars = [{ id: 'n', what: T('places'), by: col(o => o.n) }];
+    if (t.marked) vars.push({ id: 'in', what: T('places inside: {area}', { area: area ? area[1] : '' }), by: col(o => o.n_in) });
+    if (t.fld) vars.push({ id: 'sum', what: t.fld, by: col(o => o.sum) });
+    if (t.fld && t.marked) vars.push({ id: 'sumin', what: T('{column} at the places inside', { column: t.fld }), by: col(o => o.sum_in) });
+    return { source: src ? src.title.split(/,| \(/)[0] : '', files: t.from.slice(), vars, filtered: W.steps.some(x => x.op === 'filter') };
+  }
+  // A workflow as the text a link carries (wfo=), and back. Only the steps and the names: none of the result, which the opening browser counts again from the
+  // published files. fromToken gives null for anything that is not a workflow of this page: an unknown step, too many steps, text that is not this format.
+  const STEP_KEYS = { source: ['ref'], filter: ['field', 'cmp', 'value'], within: ['area'], group: ['sum'], output: ['name'] };
+  const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+  const tidy = (st) => { const o = { op: st.op }; STEP_KEYS[st.op].forEach(k => { if (st[k] != null && st[k] !== '') o[k] = String(st[k]).slice(0, 120); }); return o; };
+  function toToken(W) { return b64(JSON.stringify({ n: String(W.name || '').slice(0, 80), s: W.steps.filter(st => STEP_KEYS[st.op]).map(tidy) })); }
+  function fromToken(t) {
+    try {
+      if (typeof t !== 'string' || t.length > 4000 || !/^[A-Za-z0-9_-]+$/.test(t)) return null;
+      const o = JSON.parse(unb64(t)); if (!o || !Array.isArray(o.s) || !o.s.length || o.s.length > 12 || o.s.some(st => !st || !STEP_KEYS[st.op])) return null;
+      return { id: 'link', name: String(o.n || '').slice(0, 80), steps: o.s.map(tidy) };
+    } catch (e) { return null; }
+  }
+  /** The engine's key of one column of a workflow's result: the same link gives the same key, so the layer of a link finds its dataset. */
+  const keyOf = (token, id) => 'flow_' + [...(token + '|' + id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+  /** The address that shades the result on the map: the first column a reader wants (the places inside, when the workflow marks them), and the workflow. */
+  const canLink = () => typeof btoa === 'function' && typeof location !== 'undefined';   // a page has both; a script that runs the workflows outside a page (learn.py) has neither, and gets no link
+  function mapHref(W, t) { const tok = toToken(W); return 'index.html' + location.search + '#e=' + keyOf(tok, t.marked ? 'in' : 'n') + '.f.value&wfo=' + tok; }   // the counts as counted, not per 1,000 residents
   const csvCell = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'workflow';
   function plainCsv(t, name) {
@@ -150,6 +187,7 @@
       <p class="ws-muted ws-step-help">${esc(HELP()[stp.op])}</p><div class="ws-step-ctl">${ctl}</div>${r ? (r.error ? `<p class="ws-bad" role="alert">${icon('error')}${esc(r.error)}</p>` : `<p class="ws-ok">${icon('check_circle')}${esc(r.text)}</p>${look}`) : `<p class="ws-muted">${esc(S.running ? T('Running…') : T('Not run yet.'))}</p>`}</li>`;
   }
   function render() {
+    if (!el('wfBody')) return;   // on the map there is no page to draw (compute)
     const saved = store.get('twin.flows', []), W = S.W, last = S.results[S.results.length - 1], done = !S.running && W && S.results.length === W.steps.length && last && last.out, ops = OPS(), EX = EXAMPLES(), tag = `<span class="ws-tag">${esc(T('Example'))}</span>`;
     el('wfBody').innerHTML = `<div class="ws-flows"><aside class="ws-flow-list">${EX.length ? `<h2>${esc(T('Examples'))}</h2>` : ''}${EX.map(x => `<button type="button" class="ws-tile ws-ex${W && W.example === x.id ? ' on' : ''}" data-wf="example" data-ex="${esc(x.id)}"><span><span class="ws-ex-top">${tag}${esc(x.topic)}</span><b>${esc(x.name)}</b><i>${esc(x.ask)}</i></span></button>`).join('')}<button type="button" class="btn" data-wf="new">${icon('add')}${esc(T('New empty workflow'))}</button>
         <h2>${esc(T('Saved in this browser'))}</h2>${saved.map(w => `<div class="ws-flow-row"><button type="button" class="ws-tile${W && W.id === w.id ? ' on' : ''}" data-wf="open" data-id="${esc(w.id)}"><span><b>${esc(w.name)}</b><i>${esc(Tn(w.steps.length, '{n} step', '{n} steps'))}</i></span></button><button type="button" class="icon-btn small" data-wf="forget" data-id="${esc(w.id)}" aria-label="${esc(T('Delete {name}', { name: w.name }))}">${icon('delete')}</button></div>`).join('') || `<p class="ws-muted">${esc(T('None yet.'))}</p>`}
@@ -158,8 +196,8 @@
         <ol class="ws-steps">${W.steps.map(stepCard).join('')}</ol>
         <div class="ws-step-ctl"><span class="ws-muted">${esc(T('Add a step:'))}</span>${['filter', 'within', 'group', 'output'].map(k => `<button type="button" class="btn small" data-wf="add" data-op="${k}">${esc(ops[k].split(':')[0])}</button>`).join('')}</div>
         ${done ? `<div class="ws-flow-out"><p><b>${esc(T('What this result says, and what it does not.'))}</b> ${esc(W.steps.some(x => x.op === 'within') ? T("It counts places whose point lies inside an area's outline. It does not know a building's floor height, whether it has flooded, or where the people who use it live. Only the point is tested, not the whole property.") : T('It counts the places left on the list, by municipio.'))}${S.notes.map(n => ' ' + esc(n)).join('')}</p>
-          <div class="btn-row"><button type="button" class="btn primary" data-wf="csv">${icon('download')}${esc(T('Download the table (CSV)'))}</button><button type="button" class="btn" data-wf="mapcsv">${icon('map')}${esc(T('Download it for the map'))}</button></div>
-          <p class="ws-muted">${esc(T('To shade the result on the map: download it for the map, then on the map open Tools, Map tools, Scenarios and add it as a model output. The map labels it as computed, not observed.'))}</p></div>` : ''}`
+          <div class="btn-row">${canLink() ? `<a class="btn primary" id="wfToMap" href="${esc(mapHref(W, last.out))}">${icon('map')}${esc(T('Show on map'))}</a>` : ''}<button type="button" class="btn" data-wf="csv">${icon('download')}${esc(T('Download the table (CSV)'))}</button><button type="button" class="btn" data-wf="mapcsv">${icon('download')}${esc(T('Download it for the map'))}</button></div>
+          <p class="ws-muted">${esc(T('Show on map shades the 78 municipios by this result. The map names it "Computed from…", so it is not read as a figure a source published. The link holds the steps, not the numbers: whoever opens it gets the result counted again from the published files, so you can copy it or save the map.'))}</p></div>` : ''}`
         : `<div class="ws-empty-card"><b>${esc(T('A workflow is a list of steps with a result at each one.'))}</b><p>${esc(EX.length ? T('Open an example to see one run, step by step. Then change a step, or start an empty workflow.') : T('Start an empty workflow.'))}</p><div class="btn-row">${EX.map((x, i) => `<button type="button" class="btn${i ? '' : ' primary'}" data-wf="example" data-ex="${esc(x.id)}">${esc(T('Open the example: {name}', { name: x.name }))}</button>`).join('')}</div></div>`}</section></div>`;
   }
   /** Open an example by its id and run it; false when there is none by that id. */
@@ -168,6 +206,7 @@
   function wire() {
     const body = el('wfBody'), name = () => { const n = el('wfName'); if (n && S.W) S.W.name = (n.value || S.W.name).trim().slice(0, 80); };
     body.addEventListener('click', (e) => {
+      const a = e.target.closest('#wfToMap'); if (a && S.W) { name(); const out = (S.results[S.results.length - 1] || {}).out; if (out) a.setAttribute('href', mapHref(S.W, out)); return; }   // the name as it is typed now
       const b = e.target.closest('button'); if (!b || !b.dataset.wf) return; const k = b.dataset.wf, i = +b.dataset.i, saved = store.get('twin.flows', []);
       if (k === 'example') example(b.dataset.ex);
       else if (k === 'new') { S.W = { id: 'wf' + Date.now(), name: T('My workflow'), steps: [{ op: 'source', ref: (S.sources[0] || {}).file }] }; S.results = []; render(); }
@@ -183,18 +222,25 @@
       if (k === 'field' && ((N[st.field] || [])[1] || (N[t.value] || [])[1])) st.value = '';   // a column with its own list of values: the value of the other column does not carry over
       st[k] = t.value; S.results = S.results.slice(0, i); render(); });
   }
+  /** What a run needs: the registry's files of points, the outline files it holds, and the municipios' outlines. Read once; a failure is tried again on the next call. */
+  let loading = null;
+  function load() {
+    return loading || (loading = Promise.all([fetchJson('data/registry.json'), fetchJson('data/municipios.geojson')]).then(([reg, muni]) => { setUp(reg, muni); }, (e) => { loading = null; throw e; }));
+  }
   async function start() {
+    if (!el('wfBody')) return;   // loaded by the map for a link's workflow: nothing to draw here
     el('wfBody').innerHTML = `<div class="ws-empty-card" role="status">${esc(T('Loading the list of files…'))}</div>`;
-    let reg, muni;
-    try { [reg, muni] = await Promise.all([fetchJson('data/registry.json'), fetchJson('data/municipios.geojson')]); }
+    try { await load(); }
     catch (e) { el('wfBody').innerHTML = `<div class="ws-empty-card" role="alert"><b>${esc(T('The list of files could not be loaded.'))}</b><p>${esc(T('Check your connection.'))}</p><button type="button" class="btn" id="wfRetry">${esc(T('Try again'))}</button></div>`; el('wfRetry').onclick = start; return; }
+    wire(); window.addEventListener('hashchange', fromHash); if (!fromHash()) render();
+  }
+  function setUp(reg, muni) {
     const files = reg.files || [], have = new Set(files.map(f => f.file));
     S.muni = index(muni.features);
     // every published file of points, by its own title (the registry says "points" in it); the newest file of points appears here without an edit
     S.sources = files.filter(f => /\.geojson$/.test(f.file) && /\bpoints\b/i.test(f.title || '') && (f.records || 0) <= 20000).map(f => ({ file: f.file, title: (I18N.lang === 'es' && f.title_es) || f.title })).sort((a, b) => a.title.localeCompare(b.title));
     S.areas = AREAS().filter(a => have.has(a[2]));
-    wire(); window.addEventListener('hashchange', fromHash); if (!fromHash()) render();
   }
-  window.Workflows = { state: S, run, example, _test: { inPoly, index, hit, edge, plainCsv, mapCsv, EXAMPLES, NAMES, CAVEATS } };
+  window.Workflows = { state: S, run, example, compute, variables, toToken, fromToken, keyOf, mapHref, _test: { inPoly, index, hit, edge, plainCsv, mapCsv, EXAMPLES, NAMES, CAVEATS } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

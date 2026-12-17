@@ -75,6 +75,25 @@
     return out;
   }
 
+  /** What a brief may say about a table and nothing more (js/compare_brief.js). rows: what row() returned; names: the municipalities, in the order of the cells.
+      facts: for each row with a value in two or more municipalities, who has the highest and who the lowest (ties named together), or that all are the same.
+      gaps: each cell without a value, with the reason the row or the cell gives. No score, no rank across indicators, no "better" or "worse". */
+  function brief(rows, names) {
+    const facts = [], gaps = [];
+    rows.forEach(r => {
+      if (!r || r.pending) return;
+      if (r.status === 'none') { gaps.push({ label: r.label, period: '', who: null, why: r.why || T('No data') }); return; }
+      const have = [];
+      r.cells.forEach((c, k) => { if (c.status === 'value') have.push({ c, k }); else gaps.push({ label: r.label, period: r.period, who: names[k], why: c.text || T('Not reported') }); });
+      if (have.length < 2) return;
+      const hi = Math.max(...have.map(x => x.c.value)), lo = Math.min(...have.map(x => x.c.value)), partial = have.length < r.cells.length;
+      const at = (v) => { const xs = have.filter(x => x.c.value === v); return { who: xs.map(x => names[x.k]), text: xs[0].c.text }; };
+      if (hi === lo) facts.push({ label: r.label, period: r.period, same: true, who: have.map(x => names[x.k]), text: have[0].c.text, partial });
+      else facts.push({ label: r.label, period: r.period, same: false, high: at(hi), low: at(lo), partial });
+    });
+    return { facts, gaps };
+  }
+
   /** The topics: the first part of each dataset's group ("Housing · Flood insurance" is Housing), in the order the pages list groups.
       A page names a topic by the first part of T(sample). */
   function topics(E, sortGroups) {
@@ -84,5 +103,5 @@
     return order.map(g => ({ id: g.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), group: g, sample: E.V[by.get(g)[0]].group || g, keys: by.get(g) }));   // sample: a whole group name, which is what the pages have Spanish for
   }
 
-  return { OVERVIEW, AREA, row, difference, trend, table, topics, normOf };
+  return { OVERVIEW, AREA, row, difference, trend, table, brief, topics, normOf };
 });

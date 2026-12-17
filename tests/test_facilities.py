@@ -17,7 +17,7 @@ PHONE_TEXT = re.compile(r"(?<![\d-])(?:\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]\d{4}(?!\d
 EMAIL_TEXT = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 POINT_FILES = ("public_housing.geojson", "lihtc.geojson", "fire_stations.geojson", "police_stations.geojson", "libraries.geojson")
 PROPS = {"public_housing.geojson": {"name", "type", "municipio", "geoid", "units"}, "lihtc.geojson": {"name", "type", "municipio", "geoid", "units", "li_units", "year"}, "fire_stations.geojson": {"name", "type", "municipio", "geoid"},
-         "police_stations.geojson": {"name", "type", "municipio", "geoid", "osm"}, "libraries.geojson": {"name", "type", "municipio", "geoid"}}
+         "police_stations.geojson": {"name", "type", "municipio", "geoid", "osm"}, "libraries.geojson": {"name", "type", "municipio", "geoid", "id", "by", "lic"}}
 # shelters for people at risk must never be published (owner rule): no layer of shelters is built, and no facility's name may describe one
 PROTECTED_SHELTER = re.compile(r"(?i)violencia|dom[eé]stic|maltrat|albergue|hogar (?:de|para) (?:ni[nñ]|menor|mujer|v[ií]ctima)|refugio|shelter|safe ?house|casa protegida|menores")
 
@@ -55,7 +55,7 @@ class Kept(unittest.TestCase):
         self.assertIn("physical_state='PR' AND entity_type='Library'", fa.fetch_usac.__code__.co_consts)
 
     def test_names_lose_telephones_and_web_addresses(self):
-        self.assertEqual(fa.clean_name("Villa Valle Verde A Y B, 829-3343"), "Villa Valle Verde A Y B")
+        self.assertEqual(fa.clean_name("Biblioteca Ejemplo A Y B, 829-3343"), "Biblioteca Ejemplo A Y B")
         self.assertEqual(fa.clean_name("Centro (787) 555-1234"), "Centro")
         self.assertEqual(fa.clean_name("Biblioteca info@example.org"), "Biblioteca")
         self.assertEqual(fa.clean_name("Centro www.example.org"), "Centro")
@@ -68,6 +68,7 @@ class Munis:
     """A stand-in for facilities.Munis with two square municipios."""
     names, ids = ["Adjuntas", "Aguada"], ["72001", "72003"]
     name_of = dict(zip(ids, names))
+    geom_of = {"72001": type("Box", (), {"bounds": (-67, 18, -66, 19)}), "72003": type("Box", (), {"bounds": (-68, 18, -67, 19)})}
 
     def at(self, lon, lat, tol_km=2.0):
         return "72001" if -67 < lon < -66 and 18 < lat < 19 else "72003" if -68 < lon < -67 and 18 < lat < 19 else None
@@ -152,14 +153,15 @@ class Rules(unittest.TestCase):
         with self.assertRaises(SystemExit):
             fa.points(sources(osm=[{"osm": "n1", "amenity": "social_facility", "name": "X", "operator": None, "police": None, "lon": -66.5, "lat": 18.2}]), self.M)
 
-    def test_libraries_active_public_placed_by_address_drawn_where_the_point_agrees(self):
-        out = fa.points(sources(usac=[lib("1"), lib("2", status="Closed"), lib("3", public="No"), lib("4", lon="-67.5"), lib("5", lon="", lat=""), lib("1")]), self.M)
-        feats, counts, notes = out["usac"]
-        self.assertEqual(counts["libraries"]["72001"], 3)   # 1, 4 (its point is in Aguada, its address in Adjuntas) and 5 (no point); 1 once
-        self.assertEqual([f["properties"]["name"] for f in feats], ["Biblioteca 1"])
-        self.assertEqual(notes["not_active_or_not_public"], 2)
-        self.assertEqual(notes["not_drawn_point_in_another_municipio"], 1)
-        self.assertEqual(notes["not_drawn_no_point"], 1)
+    def test_libraries_active_public_placed_by_address_drawn_at_the_overture_place(self):
+        places = {"release": "r", "accessed": "d", "places": [["Biblioteca 1", -66.48, 18.21, "meta", "CDLA-Permissive-2.0", .9], ["Biblioteca 4", -66.5, 18.2, "Foursquare", "Apache-2.0", .9]]}
+        rows = [lib("1"), lib("2", status="Closed"), lib("3", public="No"), lib("4", lon="-67.5"), lib("5", lon="", lat=""), lib("1")]
+        feats, counts, notes = fa.points({**sources(usac=rows), "library_places": places}, self.M)["usac"]
+        self.assertEqual(counts["libraries"]["72001"], 3)   # 1, 4 (USAC's point is in Aguada, its address in Adjuntas) and 5 (no place); 1 once
+        self.assertEqual([(f["properties"]["name"], f["geometry"]["coordinates"], f["properties"]["by"]) for f in sorted(feats, key=lambda f: f["properties"]["id"])],
+                         [("Biblioteca 1", [-66.48, 18.21], "Meta"), ("Biblioteca 4", [-66.5, 18.2], "Foursquare")], "the point is the place's, not USAC's")
+        self.assertEqual((notes["not_active_or_not_public"], notes["not_drawn_no_sure_place"], notes["libraries"], notes["drawn"]), (2, 1, 3, 2))
+        self.assertEqual(list(notes["by_municipio"].values()), [[3, 2]])
 
     def test_police_twice_mapped_counts_once_and_types(self):
         osm = [{"osm": "n1", "amenity": "police", "name": "Policía Municipal de Adjuntas", "operator": None, "police": None, "lon": -66.5, "lat": 18.2},

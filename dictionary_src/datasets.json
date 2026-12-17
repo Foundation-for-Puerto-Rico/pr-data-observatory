@@ -3441,7 +3441,7 @@
    "published": "2026-11",
    "review": [],
    "tier": "small",
-   "note": "7 estimates for the 78 municipios and Puerto Rico (the key list ends with 72; decision 107, step 6; essentials.py): the average road distance from where residents live to the nearest place of each kind, each 2020 Census block weighted by its residents, and the share of residents more than 5 km from a supermarket. Shops from Overture places (release 2026-10-21.0) and OpenStreetMap; libraries and fire stations from the map's layers. Only distances are published, never the shops. docs/essentials.md."
+   "note": "7 estimates for the 78 municipios and Puerto Rico (the key list ends with 72; decision 107, step 6; essentials.py): the average road distance from where residents live to the nearest place of each kind, each 2020 Census block weighted by its residents, and the share of residents more than 5 km from a supermarket. Shops from Overture places (release 2026-10-21.0) and OpenStreetMap; libraries and fire stations from the map's layers, with the ones that Overture (libraries) and OpenStreetMap add. Only distances are published, never the shops. docs/essentials.md."
   },
   {
    "id": "essentials_barrio",
@@ -3915,7 +3915,7 @@
    "tier": "small",
    "published": "2026-11",
    "generated": true,
-   "note": "For each tested facility layer (fire and EMS stations, police stations, city halls, libraries, public housing, power plants, airports), the points that stand in FEMA's 1% flood area, NOAA's 3 ft sea level rise area or on USGS High or higher landslide susceptibility land, keyed by longitude and latitude to 5 decimals (257 points). Points not listed have no flag. Built by facility_exposure.py; the 2D map and the 3D view read it with the first tested layer.",
+   "note": "For each tested facility layer (fire and EMS stations, police stations, city halls, libraries, public housing, power plants, airports), the points that stand in FEMA's 1% flood area, NOAA's 3 ft sea level rise area or on USGS High or higher landslide susceptibility land, keyed by longitude and latitude to 5 decimals (102 points). Points not listed have no flag. Built by facility_exposure.py; the 2D map and the 3D view read it with the first tested layer.",
    "review": []
   },
   {
@@ -4674,8 +4674,8 @@
    "id": "libraries",
    "file": "libraries.geojson",
    "title": {
-    "en": "Public libraries (USAC E-Rate), points",
-    "es": "Bibliotecas públicas (USAC E-Rate), puntos"
+    "en": "Public libraries (USAC E-Rate; location from Overture Maps), points",
+    "es": "Bibliotecas públicas (USAC E-Rate; ubicación de Overture Maps), puntos"
    },
    "domains": [
     "education"
@@ -4692,13 +4692,15 @@
     "last": 2026
    },
    "sources": [
-    "usac_erate"
+    "usac_erate",
+    "overture",
+    "census_tiger"
    ],
-   "licence_class": "open",
+   "licence_class": "open-with-conditions",
    "cadence": "snapshot",
    "tier": "small",
    "published": "2026-10",
-   "note": "Active E-Rate libraries that USAC marks as public libraries, drawn where USAC's point falls within 1 km of the municipio of the library's address (1,099 of 1,228 on 2026-11-07): name (any telephone number in it removed), type (main library, library or branch, kiosk, bookmobile), municipio and GEOID. No contact, telephone, e-mail or address. In Puerto Rico the list includes community technology centers registered as public libraries. Built by facilities.py; loaded by the 2D map on first use.",
+   "note": "Active E-Rate libraries that USAC marks as public libraries, drawn where the library has one sure place of the same name in Overture Maps (66 of 1,228 on 2026-12-16): name (USAC's, any telephone number in it removed), type (main library, library or branch, kiosk, bookmobile), municipio, GEOID, id (USAC's entity number) and by and lic (the contributor and the license of the Overture record whose point it is). notes.by_municipio gives the libraries and the points of each municipio. Not drawn, only counted: 1,154 with no sure place and 8 of a sensitive kind. No contact, telephone, e-mail or address. In Puerto Rico the list includes community technology centers registered as public libraries. Built by facilities.py and library_points.py; docs/library-points.md; loaded by the 2D map on first use.",
    "review": []
   },
   {

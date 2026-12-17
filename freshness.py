@@ -71,13 +71,14 @@ def due(src, entry, today):
 
 # ── the checks ─────────────────────────────────────────────────────────────
 class Http:
-    """requests with retries and a polite user agent. `contact` adds FRESHNESS_CONTACT (an FPR role address; BLS refuses anonymous requests)."""
+    """requests with retries and a polite user agent. With `contact`, the user agent is FRESHNESS_CONTACT alone (an FPR role address): download.bls.gov
+    answers 403 to any user agent that is not a bare email address, even one that holds the address after other text (checked 2026-12-17)."""
     def __init__(self, tries=3, wait=(3, 10, 20), timeout=30):
         import requests
         self.s, self.tries, self.wait, self.timeout = requests.Session(), tries, wait, timeout
 
     def request(self, method, url, contact=False, **kw):
-        ua = UA + (f" contact: {os.environ['FRESHNESS_CONTACT']}" if contact and os.environ.get("FRESHNESS_CONTACT") else "")
+        ua = os.environ["FRESHNESS_CONTACT"].strip() if contact and os.environ.get("FRESHNESS_CONTACT", "").strip() else UA
         headers = {"User-Agent": ua, **kw.pop("headers", {})}
         last = None
         for k in range(self.tries):

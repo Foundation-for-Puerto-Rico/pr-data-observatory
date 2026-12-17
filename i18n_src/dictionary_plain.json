@@ -2981,8 +2981,8 @@
   "es": "Los cuarteles de la policía tal como los trazaron los voluntarios de OpenStreetMap, con su nombre, tipo y municipio."
  },
  "layers.libraries": {
-  "en": "Libraries registered as public libraries in the E-Rate program, on the map, with their name, type and municipio.",
-  "es": "Las bibliotecas inscritas como bibliotecas públicas en el programa E-Rate, en el mapa, con su nombre, tipo y municipio."
+  "en": "The libraries registered as public libraries in the E-Rate program whose place is known, on the map, with their name, type and municipio.",
+  "es": "Las bibliotecas inscritas como bibliotecas públicas en el programa E-Rate cuyo lugar se conoce, en el mapa, con su nombre, tipo y municipio."
  },
  "facilities.ph_devs": {
   "en": "How many public housing developments HUD lists in each municipio.",
@@ -4133,8 +4133,8 @@
   "es": "A qué distancia, por carretera, viven en promedio los residentes de la sucursal de banco o cooperativa más cercana."
  },
  "essentials.ess_library_km": {
-  "en": "How far residents live from the nearest library on the map, along the roads, on average.",
-  "es": "A qué distancia, por carretera, viven en promedio los residentes de la biblioteca más cercana del mapa."
+  "en": "How far residents live from the nearest library whose place is known, along the roads, on average.",
+  "es": "A qué distancia, por carretera, viven en promedio los residentes de la biblioteca más cercana cuyo lugar se conoce."
  },
  "essentials.ess_fire_km": {
   "en": "How far residents live from the nearest fire or EMS station, along the roads, on average.",
@@ -5195,5 +5195,25 @@
  "economy.act60": {
   "en": "Jobs, pay and taxes at export firms, plus investor decrees, donors and donations.",
   "es": "Empleos, salarios y contribuciones de empresas exportadoras, decretos de inversionistas, donantes y donativos."
+ },
+ "critical_habitat.ch_land_km2": {
+  "en": "How much land the US Fish and Wildlife Service has designated as critical habitat for a threatened or endangered species: land the species needs to survive and recover.",
+  "es": "Cuánta tierra designó el Servicio de Pesca y Vida Silvestre de Estados Unidos (USFWS) como hábitat crítico de una especie amenazada o en peligro de extinción: la tierra que la especie necesita para sobrevivir y recuperarse."
+ },
+ "critical_habitat.ch_land_pct": {
+  "en": "What share of the land is designated critical habitat for a threatened or endangered species.",
+  "es": "Qué parte de la tierra está designada como hábitat crítico de una especie amenazada o en peligro de extinción."
+ },
+ "critical_habitat.ch_species": {
+  "en": "How many threatened or endangered species have designated critical habitat in the area.",
+  "es": "Cuántas especies amenazadas o en peligro de extinción tienen hábitat crítico designado en el área."
+ },
+ "layers.critical_habitat": {
+  "en": "A map layer of the areas the US Fish and Wildlife Service has designated as critical habitat for threatened and endangered species in Puerto Rico, colored by the kind of species: amphibians, reptiles, sea turtles, birds, insects and plants.",
+  "es": "Una capa del mapa con las áreas que el Servicio de Pesca y Vida Silvestre de Estados Unidos (USFWS) designó como hábitat crítico de especies amenazadas y en peligro de extinción en Puerto Rico, con un color para cada tipo de especie: anfibios, reptiles, tortugas marinas, aves, insectos y plantas."
+ },
+ "layers.subbarrios": {
+  "en": "A map layer of the Census Bureau's subbarrios: the parts some barrios are divided into, mostly in San Juan. Each is colored by how many people live in it for each square kilometer of land, from the 2020 Census.",
+  "es": "Una capa del mapa con los subbarrios del Negociado del Censo: las partes en que se dividen algunos barrios, sobre todo en San Juan. Cada uno tiene un color según cuántas personas viven en él por cada km² de tierra, con datos del Censo 2020."
  }
 }
