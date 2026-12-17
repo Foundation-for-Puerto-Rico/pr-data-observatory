@@ -177,15 +177,19 @@ def probe(src, http, today=None, last=None):
         # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing.
         # "urls" lists more than one address for a period (EIA moves a month from xls/ to archive/xls/ when the next comes out): it exists if any answers.
         period = last if last and len(last) == len(p["start"]) and last > p["start"] else p["start"]
-        newest = None
+        first, newest = period, None
         for _ in range(24):
             if not any(exists(http, fill(u, period, today), p.get("ok")) for u in (p.get("urls") or [p["url"]])):
                 break
             newest, period = period, step(period, p["step"])
         else:
             raise ProbeError(f"24 periods in a row exist after {p['start']}: the check cannot tell the newest; look at the source")
+        if newest is None and first != p["start"]:
+            # the newest period seen before is gone (a server can answer for a file for a while and then take it back): walk again from the start
+            # written in the schedule, so the check reports the period that is there now instead of failing every day
+            return probe(src, http, today)
         if newest is None:
-            raise ProbeError(f"even {p['start']} is missing: the address may have moved")
+            raise ProbeError(f"even {first} is missing: the address may have moved")
         return newest
     if kind == "json":
         vals = []

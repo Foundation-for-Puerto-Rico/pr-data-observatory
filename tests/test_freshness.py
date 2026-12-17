@@ -141,6 +141,14 @@ class Probes(unittest.TestCase):
         p = {"probe": {"kind": "walk", "urls": ["https://e/xls/{month}_generator{y}.xlsx", "https://e/archive/{month}_generator{y}.xlsx"], "start": "2026-08", "step": "month", "ok": "spreadsheet"}}
         self.assertEqual(F.probe(p, h, self.T), "2026-10")
 
+    def test_walk_starts_again_when_the_period_seen_before_is_gone(self):
+        # the ACS 5-year check failed from 2026-12-13: it had seen 2025 once, and 2025 was gone the next days
+        h = FakeHttp({"https://c/2024.json": FakeResp(200)})
+        p = {"probe": {"kind": "walk", "url": "https://c/{y}.json", "start": "2024", "step": "year"}}
+        self.assertEqual(F.probe(p, h, self.T, last="2025"), "2024")
+        with self.assertRaisesRegex(F.ProbeError, "even 2024 is missing"):
+            F.probe(p, FakeHttp({}), self.T, last="2025")
+
     def test_json_head_range_regex_calendar(self):
         h = FakeHttp({"https://j": FakeResp(200, js={"a": [{"b": 7}]}), "https://h": FakeResp(200, {"ETag": "x1", "Content-Length": "9"}),
                       "https://r": FakeResp(206, {"Content-Range": "bytes 0-0/14139704"}), "https://p": FakeResp(200, text="DelitosTipoI-2024-12 DelitosTipoI-2025-12")})
