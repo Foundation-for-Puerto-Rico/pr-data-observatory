@@ -9175,6 +9175,36 @@
    "published": "2026-12",
    "note": "One point per private school of Puerto Rico that an E-Rate request for funding year 2025 or 2026 names and that has one sure place of the same name in Overture Maps (228 of 363 on 2026-12-15): name (USAC's), municipio, geoid, students (full-time students as the school reported them), prek (y when it has prekindergarten), year (the newest funding year of a request), id (USAC's entity number) and by and lic (the contributor and the license of the Overture record whose point it is). notes.by_municipio gives the schools and the points of each municipio. Not drawn, only counted: 106 with no place of the name, 17 with several, 6 that report fewer than 10 students and 5 of a sensitive kind; one has no municipio. No contact, telephone, e-mail, web or street address. Built by private_schools.py; docs/private-schools.md.",
    "review": []
+  },
+  {
+   "id": "act60",
+   "file": "act60.json",
+   "title": {
+    "en": "Act 60 in Puerto Rico",
+    "es": "Ley 60 en Puerto Rico"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2020,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "ddec_incentives"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "DDEC 2024 figures 17–22. Jobs associated with participating firms. Indirect jobs and fiscal benefits are estimates. Payroll equals direct jobs times mean annual pay."
   }
  ]
 }
