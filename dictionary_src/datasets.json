@@ -1670,6 +1670,7 @@
     "ases_beneficiarios",
     "ocpr_informes",
     "econ_census_2022",
+    "econ_census_2017",
     "ocpr_estadisticas",
     "dde_perfil_escolar"
    ],
@@ -9263,6 +9264,101 @@
    "published": "2026-12",
    "note": "One point per public school that the NCES directory lists as open in at least one school year from 2010-11 and does not list as open in 2024-25 (650), at the last point the directory gave it: name as NCES writes it, municipio, geoid, last (the last year it was open; 2016 is school year 2016-17), students and grades in that year, nces (its NCES id) and now (y when a school open in 2024-25 stands within 100 m: 48). A school that changed its NCES id appears as closed. No address or contact fields. Built by closed_schools.py from the directory cache of facility_exposure.py; docs/closed-schools.md.",
    "review": []
+  },
+  {
+   "id": "ag_regions",
+   "file": "ag_regions.json",
+   "title": {
+    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
+    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+   },
+   "domains": [
+    "economy.agriculture"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "point",
+    "first": 2018,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "usda_agcensus_pr"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Tables 44 to 78 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
+  },
+  {
+   "id": "econ_census_series",
+   "file": "econ_census_series.json",
+   "title": {
+    "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "point",
+    "first": 2017,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "econ_census_2022",
+    "econ_census_2017"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Three figures (establishments with paid employees, their employees, their sales) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "review": []
+  },
+  {
+   "id": "beach_water",
+   "file": "beach_water.geojson",
+   "title": {
+    "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
+    "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "period",
+    "first": 2024,
+    "last": 2025,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "wqp_pr_beach"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
   },
   {
    "id": "private_schools",

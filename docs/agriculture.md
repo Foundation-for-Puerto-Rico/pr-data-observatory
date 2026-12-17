@@ -12,7 +12,8 @@ AC-22-A-52), issued July 2024:
 It is a US federal government work, in the public domain (17 U.S.C. 105). No key is needed. The census is taken every five years.
 
 The build reads the text edition of the whole volume (3 MB) and takes **Table 88, "Municipio Summary Highlights: 2022"**, the only table of the census
-that is published by municipio. Tables 20 to 81 give each crop's land and production by agricultural region, not by municipio, and are not read.
+that is published by municipio. Tables 20 to 81 give each crop's land and production by agricultural region, not by municipio. Since 14 December 2026
+Tables 44 to 78 are read into a file of their own, by region (see "Crops by agricultural region" below).
 
 ## What is published
 
@@ -96,6 +97,53 @@ left empty and named, and the registrations (contract record, source, topic, Spa
 | Dictionary | `dictionary_src/entries/agriculture.json` (25 entries), `sources.json` (`usda_agcensus_pr`), `datasets.json` (`agriculture_series`), `groups.json` |
 | Spanish | `i18n_src/es/labels_economy.json`; the topic's name and description carry their Spanish in `domains.json` |
 | Tests | `tests/test_agriculture.py` |
+
+## Crops by agricultural region (added 14 December 2026)
+
+`site/data/ag_regions.json`, built by `ag_regions.py` from the same volume.
+
+The census publishes each crop for Puerto Rico and for **eight agricultural regions**, never for a municipio. The file keeps them that way: for the island
+and each region, the farms that grow each of **34 crops**, the cuerdas in the crop and the quantity harvested, for the census years **2022 and 2018**
+(Tables 44 to 78; rambutan has 2022 only).
+
+| Region | Municipios |
+|---|---|
+| Region 1 - Utuado | 4: Adjuntas, Ciales, Jayuya, Utuado |
+| Region 2 - Arecibo | 12 |
+| Region 3 - Mayagüez | 7 |
+| Region 4 - Ponce | 7 |
+| Region 5 - Caguas | 29, from Bayamón and San Juan to Vieques and Culebra |
+| Region 6 - Naranjito | 7 |
+| Region 7 - Lares | 4: Lares, Las Marías, Maricao, San Sebastián |
+| Region 8 - San Germán | 8 |
+
+Puerto Rico in 2022: coffee on 2,983 farms and 18,961 cuerdas, 53,940 hundredweight harvested (21,490 in 2018); plantains on 2,741 farms and 15,874 cuerdas.
+Region 1 - Utuado has 7,130 of the coffee cuerdas and Region 7 - Lares 6,553.
+
+**The rules.**
+
+- A regional figure is the region's. It is never divided among the municipios of the region and never shown as the figure of one of them. The file lists
+  each region's municipios only so that a page can say which region a municipio is in. No value in the file is for a municipio
+  (`tests/test_ag_regions.py` checks that every row has nine values: the island and eight regions).
+- `(D)`, a figure USDA withholds, and `(NA)`, not available, are `null`, never zero; `flags` names each one (209 withheld, 24 not available). A dash is
+  the census's zero and is kept as 0. `(Z)`, less than half a unit, is kept as 0 and flagged (9 figures).
+- Nothing is estimated. A withheld figure is not worked out from the island's total.
+- The quantity harvested is in the unit of each table: hundredweight, tons, thousands of fruit or hundreds of fruit. `crops` names the unit of each crop.
+- 2018 was the first census after Hurricane María (September 2017).
+
+The build stops when a table is not the one expected, when a region is missing, or when the regions of a row with nothing withheld do not add up to
+Puerto Rico's figure (within rounding).
+
+**Where it is.** The Data page and the data dictionary ("Crops by agricultural region"). There is no page or map view of the regions yet: the map shades
+municipios, and a regional figure must not be drawn on a municipio as if it were its own.
+
+**Not read:** Table 62 (fruits and coconuts together), and Tables 79 to 81 (vegetables, nursery crops and grasses), which hold several crops each.
+
+```
+python ag_regions.py           # build the file from the cached volume
+python ag_regions.py --check   # no network: does the file match the cache?
+python ag_regions.py --show    # the island row of each crop
+```
 
 ## Not done
 
