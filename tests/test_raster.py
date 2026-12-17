@@ -295,6 +295,56 @@ class Roundtrip(unittest.TestCase):
         self.assertEqual(cog.level_transform(1), (60.0, 0.0, 500000.0, 0.0, -60.0, 2050000.0))
 
 
+class Strips(unittest.TestCase):
+    """raster.strip_window: a TIFF in strips (Hansen Global Forest Change), read for a small area."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+
+    def write(self, a, compression=5, per=3, tiled=False):
+        h, w = a.shape
+        enc = {1: bytes, 5: lzw_encode, 8: zlib.compress}[compression]
+        strips = [enc(a[r:r + per].tobytes()) for r in range(0, h, per)]
+        n = len(strips)
+        tags = [(256, 4, [w]), (257, 4, [h]), (258, 3, [8]), (259, 3, [compression]), (262, 3, [1]), (273, 4, None), (277, 3, [1]), (278, 4, [per]), (279, 4, [len(s) for s in strips]),
+                (33550, 12, [0.5, 0.5, 0.0]), (33922, 12, [0.0, 0.0, 0.0, 10.0, 20.0, 0.0])]
+        size = {3: 2, 4: 4, 12: 8}
+        extra = 8 + 2 + 12 * len(tags) + 4
+        data = extra + sum(size[t] * (n if v is None else len(v)) for _, t, v in tags if size[t] * (n if v is None else len(v)) > 4)
+        offs = [data + sum(len(s) for s in strips[:i]) for i in range(n)]
+        head, tail = struct.pack("<2sHIH", b"II", 42, 8, len(tags)), b""
+        for tag, typ, v in tags:
+            v = offs if v is None else v
+            raw = struct.pack("<%d%s" % (len(v), {3: "H", 4: "I", 12: "d"}[typ]), *v)
+            if len(raw) > 4:
+                at = extra + len(tail); tail += raw; raw = struct.pack("<I", at)
+            head += struct.pack("<HHI", tag, typ, len(v)) + raw.ljust(4, b"\0")
+        f = Path(self.tmp.name) / f"s{compression}_{per}.tif"
+        f.write_bytes(head + b"\0" * 4 + tail + b"".join(strips))
+        return str(f)
+
+    def test_the_pixels_whose_center_is_in_the_box(self):
+        a = np.random.default_rng(3).integers(0, 6, (11, 9), dtype=np.uint8)
+        for comp in (1, 5, 8):
+            for per in (1, 3, 11):
+                got, t = raster.strip_window(self.write(a, comp, per), (11.1, 16.0, 13.0, 18.6))   # columns 2-5, rows 3-7
+                np.testing.assert_array_equal(got, a[3:8, 2:6], f"compression {comp}, {per} rows a strip")
+                self.assertEqual(t, (0.5, 0.0, 11.0, 0.0, -0.5, 18.5))
+
+    def test_a_tiled_file_is_refused(self):
+        f = str(Path(self.tmp.name) / "t.tif")
+        write_tiff(f, [demo("u1")])
+        with self.assertRaises(raster.RasterError):
+            raster.strip_window(f, (0, 0, 1, 1))
+
+    def test_lzw_stops_when_the_block_is_full(self):
+        """Some writers give the end mark one bit narrower than the specification when the block ends where the codes widen: what follows the last pixel is not read."""
+        data = bytes(np.random.default_rng(5).integers(0, 256, 3000, dtype=np.uint8))
+        enc = lzw_encode(data)
+        self.assertEqual(raster.lzw_decode(enc, 3000), data)
+        self.assertGreaterEqual(len(raster.lzw_decode(enc, 1000)), 1000)
+        self.assertEqual(raster.lzw_decode(enc, 1000)[:1000], data[:1000])
+
+
 class Georeferencing(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()

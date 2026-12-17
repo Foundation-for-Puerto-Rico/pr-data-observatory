@@ -220,8 +220,9 @@ class Level:
 
 # ── decoding ────────────────────────────────────────────────────────────────
 
-def lzw_decode(data):
-    """TIFF LZW (MSB-first codes, 9 to 12 bits, early change), as in the TIFF 6.0 specification, section 13."""
+def lzw_decode(data, size=None):
+    """TIFF LZW (MSB-first codes, 9 to 12 bits, early change), as in the TIFF 6.0 specification, section 13. With `size`, the bytes the block holds, it stops once
+    they are out: some writers end a block with an EndOfInformation code one bit narrower than the specification's when the block ends right where the codes widen."""
     out = bytearray()
     table = [bytes([i]) for i in range(256)] + [b"", b""]   # 256 = Clear, 257 = EndOfInformation
     width, bitpos, nbits = 9, 0, len(data) * 8
@@ -249,6 +250,8 @@ def lzw_decode(data):
         else:
             raise RasterError(f"LZW code {code} beyond the table ({len(table)})")
         out += entry
+        if size is not None and len(out) >= size:
+            break
         prev = entry
         n = len(table) + 1                    # early change: widen one code before the table fills
         if n >= 2048:
@@ -266,7 +269,7 @@ def decode_tile(raw, level):
     if c in (8, 32946):
         raw = zlib.decompress(raw)
     elif c == 5:
-        raw = lzw_decode(raw)
+        raw = lzw_decode(raw, level.th * level.tw * level.dtype.itemsize)
     th, tw, dt = level.th, level.tw, level.dtype
     need = th * tw * dt.itemsize
     if len(raw) < need:                         # a short last tile: pad (the padding is outside the image and is cut off)
@@ -280,6 +283,36 @@ def decode_tile(raw, level):
     if level.predictor == 2:                    # horizontal differencing, with the wrap-around of the sample type
         a = np.cumsum(a, axis=1, dtype=a.dtype)
     return a
+
+
+def strip_window(src, bounds, session=None):
+    """(array, transform) of the pixels whose center is in `bounds` (west, south, east, north, in the file's own coordinates), from a striped, single-band, 8-bit
+    GeoTIFF without predictor. COG reads tiled files; some publishers still give strips (Hansen Global Forest Change: one row per strip), and the rows of a small
+    area are one short range of the file, so only that range is downloaded."""
+    source = _Source(src, session=session)
+    tags = _Header(source).ifds[0]
+    if TAG["tile_width"] in tags or 273 not in tags or 279 not in tags:
+        raise RasterError("not a striped TIFF: read it with COG")
+    W, H, comp = _one(tags, "width"), _one(tags, "height"), _one(tags, "compression", 1)
+    if _one(tags, "spp", 1) != 1 or _one(tags, "bits", 1) != 8 or _one(tags, "predictor", 1) != 1 or comp not in (1, 5, 8, 32946):
+        raise RasterError("only single-band 8-bit strips without predictor are read (no compression, LZW or Deflate)")
+    per = min(tags[278][0] if 278 in tags else H, H)
+    a, _, c, _, e, f = COG._transform(tags)
+    w, s, ea, n = bounds
+    c0, c1 = max(0, math.ceil((w - c) / a - 0.5)), min(W, math.ceil((ea - c) / a - 0.5))
+    r0, r1 = max(0, math.ceil((n - f) / e - 0.5)), min(H, math.ceil((s - f) / e - 0.5))
+    if c1 <= c0 or r1 <= r0:
+        raise RasterError("the bounds hold no pixel of the file")
+    k0, k1, off, cnt = r0 // per, (r1 - 1) // per + 1, tags[273], tags[279]
+    lo, hi = min(off[k0:k1]), max(off[k] + cnt[k] for k in range(k0, k1))
+    buf, rows = source.read(lo, hi - lo), []
+    for k in range(k0, k1):
+        raw, need = buf[off[k] - lo:off[k] - lo + cnt[k]], (min(H, (k + 1) * per) - k * per) * W
+        raw = lzw_decode(raw, need) if comp == 5 else zlib.decompress(raw) if comp != 1 else raw
+        if len(raw) < need:
+            raise RasterError(f"strip {k} holds {len(raw)} bytes, not {need}")
+        rows.append(np.frombuffer(raw[:need], np.uint8).reshape(-1, W)[:, c0:c1])
+    return np.vstack(rows)[r0 - k0 * per:r1 - k0 * per].copy(), (a, 0.0, c + c0 * a, 0.0, e, f + r0 * e)
 
 
 # ── georeferencing ──────────────────────────────────────────────────────────

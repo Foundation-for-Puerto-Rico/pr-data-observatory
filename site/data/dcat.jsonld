@@ -9040,6 +9040,182 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_barrio",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_barrio",
+     "title": {
+      "en": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m)",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m)"
+     },
+     "description": {
+      "en": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m). 20,600 records and 1 fields.",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m). 20,600 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2001",
+      "endDate": "2025"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_barrio.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 119385,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_series",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_series",
+     "title": {
+      "en": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m)",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m)"
+     },
+     "description": {
+      "en": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m). 1,975 records and 1 fields.",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m). 1,975 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2001",
+      "endDate": "2025"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 14453,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_surface",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_surface",
+     "title": {
+      "en": "Tree cover loss image: its corners, size, years and periods",
+      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+     },
+     "description": {
+      "en": "Tree cover loss image: its corners, size, years and periods. 1 records and 12 fields.",
+      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos. 1 registros y 12 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_surface.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 2302,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_surface_png",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_surface_png",
+     "title": {
+      "en": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change)",
+      "es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change)"
+     },
+     "description": {
+      "en": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change). 227,628 records and 1 fields.",
+      "es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change). 227,628 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_surface.png",
+       "mediaType": "http://www.iana.org/assignments/media-types/image/png",
+       "byteSize": 175258,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#trips",
      "@type": "dcat:Dataset",
      "identifier": "trips",
@@ -11594,6 +11770,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The Cornell Lab of Ornithology's eBird Observation Dataset, which the Lab sends to GBIF once a year. The observatory reads GBIF's copy, under CC BY 4.0, and not the eBird API or the eBird Basic Dataset, which have their own non-commercial terms."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "University of Maryland — Hansen Global Forest Change 2000-2025, version 1.13"
+   },
+   "publisherName": "University of Maryland, with Google, USGS and NASA",
+   "page": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "CC BY 4.0; credit Source: Hansen/UMD/Google/USGS/NASA"
+    },
+    "page": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The University of Maryland's model, run on Landsat images of every year, marks the pixels of about 30 m that went from forest to not forest and the year it was detected. The observatory counts those with canopy cover of 30% or more in 2000 by barrio; it does not change a pixel."
     }
    }
   },

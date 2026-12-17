@@ -549,7 +549,7 @@
    "Grass and shrubs that became trees is the best supported change: where ESA WorldCover's maps of 2020 and 2021 agree, they already read trees in 77% of those cells, against 16% of the cells that stayed grass and shrubs.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
-   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured."
+   "The new trees are not mainly regrowth after Hurricane María: tree cover was lost in 2017 on 0.8% of the land that went from rangeland to trees, against 11.5% of the land that was trees in both periods (Hansen Global Forest Change)."
   ],
   "see_also": [
    "landcover.lcc_to_built_pct",
@@ -678,7 +678,7 @@
    "Grass and shrubs that became trees is the best supported change: where ESA WorldCover's maps of 2020 and 2021 agree, they already read trees in 77% of those cells, against 16% of the cells that stayed grass and shrubs.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
-   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured."
+   "The new trees are not mainly regrowth after Hurricane María: tree cover was lost in 2017 on 0.8% of the land that went from rangeland to trees, against 11.5% of the land that was trees in both periods (Hansen Global Forest Change)."
   ],
   "see_also": [
    "landcover.lcc_changed_pct",
@@ -747,7 +747,8 @@
    "landcover.lcc_changed_pct",
    "landcover.lcc_to_built_pct",
    "landcover.lcc_to_trees_pct",
-   "land.landcover_change_layer"
+   "land.landcover_change_layer",
+   "treeloss.tcl_year_pct"
   ],
   "where": {
    "files": [
@@ -793,13 +794,14 @@
    "Grass and shrubs that became trees is the best supported change: where ESA WorldCover's maps of 2020 and 2021 agree, they already read trees in 77% of those cells, against 16% of the cells that stayed grass and shrubs.",
    "A model's reading of Sentinel-2 images, about 75% accurate on average: an error that lasts for years can count as a change. Use it to find places to check.",
    "17% of Puerto Rico's cells hold no class through one of the periods and are never counted, so real changes there are missed.",
-   "The first period includes Hurricane Maria (September 2017) and the two years after it: part of the new trees may be regrowth. How much has not been measured.",
+   "The new trees are not mainly regrowth after Hurricane María: tree cover was lost in 2017 on 0.8% of the land that went from rangeland to trees, against 11.5% of the land that was trees in both periods (Hansen Global Forest Change).",
    "When the map is zoomed out the squares exaggerate the area: read the hectares in the legend or the shares by barrio."
   ],
   "see_also": [
    "landcover.lcc_changed_pct",
    "landcover.lcc_to_built_pct",
-   "land.landcover_layer"
+   "land.landcover_layer",
+   "land.treeloss_layer"
   ],
   "where": {
    "files": [
