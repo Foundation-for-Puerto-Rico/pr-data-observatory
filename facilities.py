@@ -5,6 +5,7 @@ libraries, as points on the 2D map and the 3D view and as counts for the 78 muni
     python facilities.py --refresh             # download every source again
     python facilities.py --refresh hud,usac    # download only these sources again (hud, lihtc, usgs, osm, usac); the others come from the cache
     python facilities.py --only lihtc          # rebuild only the LIHTC layer and counts, when HUD's eGIS layer holds a newer release than the published one
+    python facilities.py --only usac           # read USAC again and rebuild only the libraries layer and its count, with the Overture places of cache/ (library_points.py)
     python facilities.py --check               # rebuild from the cache and exit 1 when a published file is not what the cache gives (no network, nothing written)
 
 Sources, no key, each read through its live service (never a static copy), each layer labeled with its own vintage:
@@ -27,14 +28,15 @@ Sources, no key, each read through its live service (never a static copy), each 
   usgs  USGS The National Map, National Structures Dataset (ArcGIS REST, layer "Fire Stations/EMS Stations"; US federal data, public domain).
   osm   OpenStreetMap through the Overpass API (amenity=police; Open Database License 1.0, credit "© OpenStreetMap contributors").
   usac  USAC open data, "E-Rate Supplemental Entity Information" (Socrata, updated daily; license: Public Domain, as the dataset states): active entities of
-        type Library that USAC marks as a public library. Each library is placed in the municipio of its address; its pin is drawn only where USAC's
-        coordinates fall within 1 km of that municipio, because some coordinates point to another town.
+        type Library that USAC marks as a public library. Each library is counted in the municipio of its address and drawn at the place of the same name in
+        Overture Maps, because USAC's own coordinates are often wrong in Puerto Rico; one with no sure place is not drawn (library_points.py).
 
 Why these sources (2026-10-17): for fire stations USGS has 94 points and OpenStreetMap 77, of which 74 lie within 500 m of a USGS point; for police stations
 USGS has 8 and OpenStreetMap 144. So each layer takes the more complete source. IMLS's Public Libraries Survey has no Puerto Rico rows, so libraries come from USAC.
 
 What is kept. Only the columns in KEEP reach the cache, and a published point carries only its name, its type, its municipio (name and GEOID) and, for public
-housing, its number of units; for an LIHTC project, its units, low-income units and year placed in service. Telephone numbers, e-mail addresses, contact and director names, street addresses and web addresses are never requested or
+housing, its number of units; for an LIHTC project, its units, low-income units and year placed in service; for a library, USAC's entity number and the
+contributor and license of the Overture record whose point it is. Telephone numbers, e-mail addresses, contact and director names, street addresses and web addresses are never requested or
 are dropped as each row is read (HUD's layer has the housing authority's telephone and e-mail and its director's; USAC's has contacts; OSM has addresses).
 
 Outputs:
@@ -85,7 +87,7 @@ KEEP = {   # the only columns that reach the cache; a test checks that none of t
     "usac": ["entity_number", "entity_name", "entity_type", "status", "physical_city", "physical_county", "physical_state", "public_library", "main_branch", "bookmobile", "kiosk", "latitude", "longitude"],
 }
 HUD_PRECISE = {"R", "4"}   # LVL2KX: interpolated rooftop or ZIP+4 centroid, the only codes HUD says to map
-NEAR_KM = 1.0   # a library's pin is drawn when its coordinates fall within this distance of the municipio of its address
+NEAR_KM = 1.0   # a pin is drawn when its point falls within this distance of the municipio of its address
 FLOORS = {"hud": 250, "lihtc": 200, "usgs": 70, "osm": 100, "usac": 900}   # 2026-10-17: 304 developments, 94 fire stations, 144 police features, 1,231 public libraries; 2026-10-31: 245 LIHTC projects
 LIHTC_SENSITIVE = re.compile(r"(?i)aids|hiv|vih|sida")   # TRGT_SPC: housing for people living with HIV is counted, never drawn or named
 
@@ -496,8 +498,11 @@ def points(srcs, M):
         feats.append(feature(r["lon"], r["lat"], nm, police_type(r), f, M, osm=r.get("osm")))
     notes = {**notes, "stations": sum(n.values()), "drawn": len(feats), "types": dict(Counter(x["properties"]["type"] for x in feats))}
     out["osm"] = (feats, {"police_stations": n}, srcs["osm"]["notes"] if srcs["osm"].get("from_published") else dict(notes))
-    # libraries: active E-Rate libraries marked public; placed by the address's municipio, drawn when the point agrees within 1 km
-    feats, n, notes, ids = [], Counter(), Counter(), set()
+    # libraries: active E-Rate libraries marked public; counted in the address's municipio, drawn at the Overture place of the same name (library_points.py)
+    import library_points
+    feats, n, drawn, notes, ids = [], Counter(), Counter(), Counter(), set()
+    ov = srcs.get("library_places") or {"release": None, "accessed": None, "places": []}
+    ix = library_points.index(ov, M)
     for r in srcs["usac"]["rows"]:
         if r.get("physical_state") != "PR" or r.get("entity_type") != "Library":
             raise SystemExit("facilities: USAC returned a row that is not a Puerto Rico library")
@@ -507,7 +512,7 @@ def points(srcs, M):
         if r["entity_number"] in ids:
             continue
         ids.add(r["entity_number"])
-        lon, lat = (float(r["longitude"]), float(r["latitude"])) if r.get("latitude") and r.get("longitude") else (None, None)
+        lon, lat = (float(r["longitude"]), float(r["latitude"])) if r.get("latitude") and r.get("longitude") else (None, None)   # USAC's point: only for an address with no municipio
         f = M.named(r.get("physical_city"), r.get("physical_county"))
         if f is None and lon is not None:
             f = M.at(lon, lat, tol_km=0.5)
@@ -516,13 +521,16 @@ def points(srcs, M):
             notes["not_placed"] += 1
             continue
         n[f] += 1
-        if lon is None:
-            notes["not_drawn_no_point"] += 1
-        elif not M.near(f, lon, lat, NEAR_KM):
-            notes["not_drawn_point_in_another_municipio"] += 1
-        else:
-            feats.append(feature(lon, lat, clean_name(r["entity_name"]), library_type(r), f, M))
-    notes = {**notes, "libraries": sum(n.values()), "drawn": len(feats)}
+        p, why = library_points.locate(r, f, ix)
+        if p is None:
+            notes["not_drawn_" + why] += 1
+            continue
+        drawn[f] += 1
+        feats.append(feature(p[0], p[1], clean_name(r["entity_name"]), library_type(r), f, M, id=r["entity_number"], by=p[2], lic=p[3]))
+    notes = {**dict(sorted(notes.items())), "libraries": sum(n.values()), "drawn": len(feats)}
+    if srcs["usac"]["rows"]:
+        notes = {**notes, "overture_release": ov["release"], "overture_accessed": ov["accessed"], "by_municipio": {M.name_of[g]: [n[g], drawn[g]] for g in sorted(n)},
+                 "licence_texts": "licenses/", "notice": "licenses/OVERTURE-PLACES-NOTICE.txt"}
     out["usac"] = (feats, {"libraries": n}, dict(notes))
     return out
 
@@ -554,8 +562,10 @@ def compute(refresh=(), offline=False):
             log("  osm: no cache, the published police points are kept")
             continue
         srcs[k] = source(k, k in refresh, offline)
+    import library_points
+    srcs["library_places"] = library_points.places("usac" in refresh, offline)
     built = points(srcs, M)
-    V = {k: s.get("vintage") for k, s in srcs.items() if s is not None}
+    V = {k: s.get("vintage") for k, s in srcs.items() if s is not None and k in FILES}
     kept = {}   # the LIHTC values as published, when its source was not read
     if srcs["lihtc"] is None:
         pub = json.loads((OUT / FILES["lihtc"]).read_text(encoding="utf-8"))
@@ -582,9 +592,7 @@ def compute(refresh=(), offline=False):
         var("police_stations", "Infrastructure · Emergency services", "Police stations (OpenStreetMap)",
             "Police stations and other police facilities mapped in OpenStreetMap (amenity=police), in the municipio that holds each point. A station mapped twice (a point and its building, same name, within 30 m) counts once. Volunteers map them, so a missing station is possible.",
             {str(year): col(built["osm"][1]["police_stations"])}, ["osm"], f"OpenStreetMap, data of {V['osm']}", noPerHU=True),
-        var("libraries", "Education · Libraries", "Public libraries (USAC E-Rate)",
-            "Active libraries registered for the federal E-Rate program that USAC marks as public libraries, in the municipio of their address. In Puerto Rico the list includes community technology centers and other community libraries registered as public libraries, not only municipal libraries.",
-            {str(year): col(built["usac"][1]["libraries"])}, ["usac_erate"], f"USAC E-Rate Supplemental Entity Information, updated {V['usac']}", noPerHU=True),
+        library_var(year, col(built["usac"][1]["libraries"]), V["usac"]),
     ]
     notes = {"public_housing": built["hud"][2], "lihtc": built["lihtc"][2], "fire_stations": built["usgs"][2], "police_stations": built["osm"][2], "libraries": built["usac"][2],
              "vintages": {"hud_public_housing": V["hud"], "hud_lihtc": V["lihtc"], "usgs_structures": V["usgs"], "osm": V["osm"], "usac_erate": V["usac"]}}
@@ -592,6 +600,13 @@ def compute(refresh=(), offline=False):
               "sources": {k: SOURCES[k] for k in ("hud_public_housing", "hud_lihtc", "usgs_structures", "osm", "usac_erate")}, "notes": notes}
     layers = {FILES[k]: layer(k, feats, nt, V[k], thru) for k, (feats, _, nt) in built.items()}
     return layers, series
+
+
+def library_var(year, values, vintage):
+    """The count of libraries ([78 municipios + Puerto Rico]) as a dataset of facility_series.json."""
+    return var("libraries", "Education · Libraries", "Public libraries (USAC E-Rate)",
+               "Active libraries registered for the federal E-Rate program that USAC marks as public libraries, in the municipio of their address. In Puerto Rico the list includes community technology centers and other community libraries registered as public libraries, not only municipal libraries.",
+               {str(year): values}, ["usac_erate"], f"USAC E-Rate Supplemental Entity Information, updated {vintage}", noPerHU=True)
 
 
 def lihtc_vars(year, vals, thru, vintage):
@@ -613,7 +628,7 @@ def lihtc_vars(year, vals, thru, vintage):
 
 def layer(k, feats, notes, vintage, thru=None):
     sid = {"hud": "hud_public_housing", "lihtc": "hud_lihtc", "usgs": "usgs_structures", "osm": "osm", "usac": "usac_erate"}[k]
-    extra = {"placed_in_service_through": thru} if k == "lihtc" else {}
+    extra = {"placed_in_service_through": thru} if k == "lihtc" else {"source_ids": ["usac_erate", "overture", "census_tiger"]} if k == "usac" else {}
     return {"type": "FeatureCollection", "source": sid, "vintage": vintage, "as_of": vintage, **extra, "notes": notes,
             "features": sorted(feats, key=lambda x: (x["properties"]["geoid"], x["properties"]["name"] or "", x["geometry"]["coordinates"]))}
 
@@ -641,6 +656,25 @@ def build_lihtc():
     d["sources"]["hud_lihtc"] = SOURCES["hud_lihtc"]
     OUT_SERIES.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"updated {OUT_SERIES.name}: the three LIHTC counts ({notes['projects']} projects, {notes['drawn']} drawn)")
+    return 0
+
+
+def build_usac():
+    """Read USAC again and rebuild only the libraries layer and its count, with the Overture places of cache/ (the refresh unit library_points: a person runs
+    it after a new Overture release, then reads python library_points.py --review). The other layers and counts keep their own data and vintages."""
+    import library_points
+    src, M = source("usac", refresh=True), Munis()
+    feats, counts, notes = points({"hud": {"rows": []}, "lihtc": None, "usgs": {"rows": []}, "osm": {"rows": []}, "usac": src, "library_places": library_points.places(refresh=True)}, M)["usac"]
+    path = OUT / FILES["usac"]
+    path.write_text(json.dumps({**layer("usac", feats, notes, src["vintage"]), "built": date.today().isoformat()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    d = json.loads(OUT_SERIES.read_text(encoding="utf-8"))
+    n = counts["libraries"]
+    new = library_var(d["years"][0], [n.get(f, 0) for f in M.ids] + [sum(n.values())], src["vintage"])
+    d["vars"] = [new if v["key"] == "libraries" else v for v in d["vars"]]
+    d["notes"]["libraries"] = notes
+    d["notes"]["vintages"]["usac_erate"] = src["vintage"]
+    OUT_SERIES.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    log(f"wrote {path.name} and the count of {OUT_SERIES.name}: " + ", ".join(f"{k} {v}" for k, v in notes.items() if isinstance(v, int)))
     return 0
 
 
@@ -679,7 +713,8 @@ if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if "--only" in sys.argv:
-        if sys.argv[sys.argv.index("--only") + 1:][:1] != ["lihtc"]:
-            raise SystemExit("facilities.py: --only takes lihtc (the LIHTC layer and its counts alone)")
-        raise SystemExit(build_lihtc())
+        only = {"lihtc": build_lihtc, "usac": build_usac}.get(*sys.argv[sys.argv.index("--only") + 1:][:1] or [None])
+        if only is None:
+            raise SystemExit("facilities.py: --only takes lihtc or usac (one layer and its counts alone)")
+        raise SystemExit(only())
     raise SystemExit(build(parse_refresh(sys.argv), "--check" in sys.argv))

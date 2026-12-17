@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-16",
+   "modified": "2026-12-17",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -262,6 +262,46 @@
        "downloadURL": "https://observatory.foundationpr.org/data/acs_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 1616546,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#act60",
+     "@type": "dcat:Dataset",
+     "identifier": "act60",
+     "title": {
+      "en": "Act 60 in Puerto Rico",
+      "es": "Ley 60 en Puerto Rico"
+     },
+     "description": {
+      "en": "Act 60 in Puerto Rico. 30 records and 9 fields.",
+      "es": "Ley 60 en Puerto Rico. 30 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-ddec_incentives"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/act60.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 12248,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2655,8 +2695,8 @@
       ]
      },
      "issued": "2026-11-18",
-     "modified": "2026-11-18",
-     "version": "1",
+     "modified": "2026-12-17",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2678,7 +2718,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/essentials_barrio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 43466,
+       "byteSize": 43661,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2708,8 +2748,8 @@
       ]
      },
      "issued": "2026-11-18",
-     "modified": "2026-12-11",
-     "version": "3",
+     "modified": "2026-12-17",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2731,7 +2771,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/essentials_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 16222,
+       "byteSize": 16505,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2971,8 +3011,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-12-16",
-     "version": "6",
+     "modified": "2026-12-17",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2995,7 +3035,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/facility_exposure_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 24553,
+       "byteSize": 24676,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3009,8 +3049,8 @@
       "es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes)"
      },
      "description": {
-      "en": "Hazard flags of the facility points (for their pop-ups). 257 records and 3 fields.",
-      "es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes). 257 registros y 3 campos."
+      "en": "Hazard flags of the facility points (for their pop-ups). 102 records and 3 fields.",
+      "es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes). 102 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -3023,8 +3063,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-11-16",
-     "version": "1",
+     "modified": "2026-12-17",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3040,7 +3080,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/facility_hazards.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 7143,
+       "byteSize": 3256,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3070,8 +3110,8 @@
       ]
      },
      "issued": "2026-10-17",
-     "modified": "2026-11-25",
-     "version": "6",
+     "modified": "2026-12-17",
+     "version": "7",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2026",
@@ -3092,7 +3132,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/facility_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 10711,
+       "byteSize": 12224,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4566,8 +4606,8 @@
       ]
      },
      "issued": "2026-11-13",
-     "modified": "2026-11-13",
-     "version": "1",
+     "modified": "2026-12-17",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -4609,8 +4649,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-12-08",
-     "version": "10",
+     "modified": "2026-12-17",
+     "version": "11",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2026",
@@ -4633,7 +4673,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/infrastructure_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 25244,
+       "byteSize": 25250,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -5255,12 +5295,12 @@
      "@type": "dcat:Dataset",
      "identifier": "libraries",
      "title": {
-      "en": "Public libraries (USAC E-Rate), points",
-      "es": "Bibliotecas públicas (USAC E-Rate), puntos"
+      "en": "Public libraries (USAC E-Rate; location from Overture Maps), points",
+      "es": "Bibliotecas públicas (USAC E-Rate; ubicación de Overture Maps), puntos"
      },
      "description": {
-      "en": "Public libraries (USAC E-Rate), points. 1,099 records and 4 fields.",
-      "es": "Bibliotecas públicas (USAC E-Rate), puntos. 1,099 registros y 4 campos."
+      "en": "Public libraries (USAC E-Rate; location from Overture Maps), points. 66 records and 7 fields.",
+      "es": "Bibliotecas públicas (USAC E-Rate; ubicación de Overture Maps), puntos. 66 registros y 7 campos."
      },
      "keyword": {
       "en": [
@@ -5271,20 +5311,22 @@
       ]
      },
      "issued": "2026-10-17",
-     "modified": "2026-12-13",
-     "version": "3",
+     "modified": "2026-12-17",
+     "version": "4",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
-      "https://observatory.foundationpr.org/dictionary.html#src-usac_erate"
+      "https://observatory.foundationpr.org/dictionary.html#src-usac_erate",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
      ],
      "distribution": [
       {
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/libraries.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 221678,
+       "byteSize": 19089,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7263,6 +7305,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#school_measures",
+     "@type": "dcat:Dataset",
+     "identifier": "school_measures",
+     "title": {
+      "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points",
+      "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos"
+     },
+     "description": {
+      "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points. 862 records and 14 fields.",
+      "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos. 862 registros y 14 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ccd"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/school_measures.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 259226,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#shakemap",
      "@type": "dcat:Dataset",
      "identifier": "shakemap",
@@ -8805,8 +8887,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-16",
-     "version": "22",
+     "modified": "2026-12-17",
+     "version": "23",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -8979,8 +9061,8 @@
        "Ambiente y clima"
       ]
      },
-     "issued": "2026-12-16",
-     "modified": "2026-12-16",
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
      "version": "1",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
@@ -9027,8 +9109,8 @@
        "Ambiente y clima"
       ]
      },
-     "issued": "2026-12-16",
-     "modified": "2026-12-16",
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
      "version": "1",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
@@ -9073,8 +9155,8 @@
        "Suelo y áreas protegidas"
       ]
      },
-     "issued": "2026-12-16",
-     "modified": "2026-12-16",
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
      "version": "1",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
@@ -9113,8 +9195,8 @@
        "Suelo y áreas protegidas"
       ]
      },
-     "issued": "2026-12-16",
-     "modified": "2026-12-16",
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
      "version": "1",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
@@ -10860,6 +10942,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The Puerto Rico Department of Education's own shares, from its school profile site. CRECE is a new test and is not comparable with the META-PR results that EDFacts carries."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-ddec_incentives",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "DDEC • Performance Evaluation of Economic Incentives (2024)"
+   },
+   "publisherName": "Departamento de Desarrollo Económico y Comercio de Puerto Rico",
+   "page": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license identified in the report"
+    },
+    "page": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "DDEC analysis of tax returns and annual reports."
     }
    }
   },

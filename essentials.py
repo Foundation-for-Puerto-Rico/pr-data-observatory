@@ -13,9 +13,10 @@ What is measured from what:
                 (department store, superstore), not their pharmacy, optician or money-transfer listings.
   pharmacy      Overture places of the categories pharmacy and drugstore (confidence 0.5 or more).
   bank          Overture places of the categories bank, credit union and bank or credit union (confidence 0.5 or more): banks and cooperativas. ATMs are not.
-  library       the libraries the map draws (libraries.geojson: USAC's E-Rate list of public libraries, facilities.py). In Puerto Rico the list also holds
-                community, church and university libraries and municipal technology centers (centros tecnológicos), so it counts more places than the
-                municipal public libraries alone; the label says "a library", not "a public library".
+  library       the libraries the map draws (libraries.geojson: the libraries of USAC's E-Rate list that have a sure place, library_points.py), Overture's
+                libraries (category library and a library's name, confidence 0.5 or more; school libraries left out) with none of those within 300 m, and
+                OpenStreetMap's with neither. University libraries count, so the label says "a library", not "a public library". Most of USAC's list are
+                technology centers whose place no source gives (docs/library-points.md): they are not here, so the distance can be longer than the real one.
   grocery       any food store: every Overture place of a grocery category (colmados included) and the supermarkets above. Small towns often have no
                 supermarket by the rule, only colmados and "super colmados"; this measure shows the difference.
   fire          the fire and EMS stations the map draws (fire_stations.geojson: USGS, facilities.py), and OpenStreetMap's fire stations with no USGS point
@@ -70,19 +71,21 @@ SUPERMARKET_NAMES = re.compile(
     r"\bsuper ?mercados?\b|\bsupermarket|\bsuper ?max\b|\becono\b|\bselectos\b|^(supermercados? )?pueblo\b|^(supermercados? )?amigo\b|\bmr\.? ?special\b|\bralph|\bfamcoop\b|\bagranel\b|"
     r"\bcentro ahorros\b|\bplaza loiza\b|\bmi gente\b|\bmega fresh\b|\bfresh ?mart\b|\bhatillo kash\b|\bnapo\b|\bpitusa\b|\bsuper ahorros\b|"
     r"\bp ?& ?g\b|\bcada dia\b|\bsuper ?descuentos\b|\bwalmart\b|\bcostco\b|\bsam'?s club\b")
+LIBRARY_NAMES = re.compile(r"\bbib(lio|io|lo)teca|\blibrary\b|\bbibliolab\b")   # with two misspellings the directories hold
+SCHOOL_LIBRARY = re.compile(r"\bescolar\b|\bescuela\b|\bschool of\b")
 ANY_CATEGORY = re.compile(r"\bwalmart\b|\bcostco\b|\bsam'?s club\b")
 STORE = GROCERY | {"department_store", "superstore", "discount_store", "wholesale_grocer", "shopping"}   # Walmart, Costco and Sam's Club count in these (not their pharmacy, optician or money-transfer listings)
 CORNER = re.compile(r"\bcolmado|\bmini ?market|\bto go\b|\bgasolinera|\bcafetin\b")
 
 SOURCES = {
     "overture": {"name": "Overture Maps Foundation, Places theme", "url": "https://docs.overturemaps.org/guides/places/",
-                 "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0", "note": "Supermarkets, pharmacies and banks or cooperativas, as points; only the distances are published."},
+                 "license": "Varies by contributor: CDLA-Permissive-2.0, Apache 2.0 or CC0 1.0", "note": "Supermarkets, pharmacies, banks or cooperativas and libraries, as points; only the distances are published."},
     "usac_erate": {"name": "USAC E-Rate open data: public libraries", "url": "https://opendata.usac.org/",
-                   "license": "Open data (USAC terms of use)", "note": "The public libraries the map draws (libraries.geojson)."},
+                   "license": "Open data (USAC terms of use)", "note": "Which public libraries there are; the map (libraries.geojson) draws the ones with a sure place."},
     "usgs_structures": {"name": "USGS National Structures Dataset: fire stations and EMS", "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map",
                         "license": "US Government work (no US copyright)", "note": "The fire and EMS stations the map draws (fire_stations.geojson)."},
     "osm": {"name": "OpenStreetMap", "url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0",
-            "note": "The road graph (roads.bin) the distances follow, and the check of the shop points."},
+            "note": "The road graph (roads.bin) the distances follow, the check of the shop points, and the places Overture lacks."},
     "census_tiger": {"name": "US Census Bureau, 2020 Census blocks and barrio outlines", "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
                      "license": "US Government work (no US copyright)", "note": "Where residents live: each block's 2020 residents and internal point."},
 }
@@ -119,6 +122,8 @@ def classify(category, name):
         return "pharmacy"
     if category in BANK:
         return "bank"
+    if category == "library" and LIBRARY_NAMES.search(n) and not SCHOOL_LIBRARY.search(n):
+        return "library"
     return None
 
 
@@ -147,7 +152,7 @@ def osm_points():
     """[[kind, lon, lat]] of OpenStreetMap supermarkets, pharmacies and banks, for the check (needs `osmium`)."""
     import osmium
     want = {("shop", "supermarket"): "supermarket", ("shop", "wholesale"): "supermarket", ("amenity", "pharmacy"): "pharmacy", ("shop", "chemist"): "pharmacy", ("amenity", "bank"): "bank",
-            ("amenity", "fire_station"): "fire"}
+            ("amenity", "fire_station"): "fire", ("amenity", "library"): "library"}
     out = []
 
     class H(osmium.SimpleHandler):
@@ -208,7 +213,7 @@ def write_points(osm_file=None):
         log(f"  no osmium: the OpenStreetMap check keeps the {len(osm)} points of the last run (pip install osmium to read the extract again)")
     doc = {"overture_release": state.get("last_release"), "overture_places": len(raw["features"]), "osm_file": osm_file, "points": pts, "osm": osm}
     POINTS.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    log(f"  wrote {POINTS.name}: " + ", ".join(f"{k} {sum(1 for p in pts if p[0] == k)}" for k in ("supermarket", "pharmacy", "bank")) + f"; OpenStreetMap {len(osm)}")
+    log(f"  wrote {POINTS.name}: " + ", ".join(f"{k} {sum(1 for p in pts if p[0] == k)}" for k in ("supermarket", "pharmacy", "bank", "library")) + f"; OpenStreetMap {len(osm)}")
 
 
 def facility_points(name):
@@ -291,7 +296,7 @@ def share_far(blocks, unit_of, n, vals, far=FAR_KM):
 
 
 LABEL = {"supermarket": "a supermarket", "grocery": "a food store (supermarket or colmado)", "pharmacy": "a pharmacy", "bank": "a bank or cooperativa", "library": "a library", "fire": "a fire or EMS station"}
-SRC = {"supermarket": ["overture"], "grocery": ["overture"], "pharmacy": ["overture"], "bank": ["overture"], "library": ["usac_erate"], "fire": ["usgs_structures"]}
+SRC = {"supermarket": ["overture"], "grocery": ["overture"], "pharmacy": ["overture"], "bank": ["overture"], "library": ["usac_erate", "overture"], "fire": ["usgs_structures"]}
 KEY = {"supermarket": "ess_supermarket_km", "grocery": "ess_grocery_km", "pharmacy": "ess_pharmacy_km", "bank": "ess_bank_km", "library": "ess_library_km", "fire": "ess_fire_km"}
 
 
@@ -348,6 +353,8 @@ def assemble(kinds_points, blocks, block_muni, block_barrio, muni_ids, muni_name
             pr, _ = roll_up(blocks, isl, 1, v)
             notes["kinds"][k]["overture_alone"] = {"points": len(alone[k]), "island_mean_km": pr[0], "far_pct": share_far(blocks, isl, 1, v)[0] if k == "supermarket" else None}
             notes["kinds"][k]["osm_added"] = len(kinds_points[k]) - len(alone[k])
+    if pts_doc.get("libraries_drawn"):
+        notes["kinds"]["library"]["from_the_map_layer"] = pts_doc["libraries_drawn"]
     notes.update({"overture_release": pts_doc.get("overture_release"), "osm_file": pts_doc.get("osm_file"), "min_confidence": MIN_CONF, "far_km": FAR_KM,
                   "blocks_with_residents": sum(1 for _, p, _, _ in blocks if p > 0), "residents": total})
     series = {"as_of": date.today().isoformat(), "years": [year], "geo": {"ids": [*muni_ids, "72"], "names": [*muni_names, "Puerto Rico"]}, "vars": vars_, "sources": SOURCES, "notes": notes}
@@ -365,8 +372,9 @@ DEF_TAIL = {
                     "chain), plus Walmart, Costco and Sam's Club, and OpenStreetMap's supermarkets that Overture lacks; corner stores (colmados) are left out."),
     "pharmacy": "Pharmacies are Overture's places in the pharmacy and drugstore categories, and OpenStreetMap's pharmacies that Overture lacks.",
     "bank": "Banks and cooperativas are Overture's places in the bank and credit union categories, and OpenStreetMap's banks that Overture lacks; ATMs are not counted.",
-    "library": ("Libraries are the ones the map draws: USAC's E-Rate list of public libraries, which in Puerto Rico also holds community, church and university "
-                "libraries and municipal technology centers, so it counts more places than the municipal libraries alone."),
+    "library": ("Libraries are the ones the map draws (the libraries of USAC's E-Rate list that have a sure place), Overture's libraries that the map lacks and "
+                "OpenStreetMap's that both lack; university libraries count and school libraries do not. Most of USAC's list are community technology centers whose place "
+                "no source gives. They are not counted here, so the real distance to a place with public computers can be shorter."),
     "fire": "Stations are the fire and EMS stations the map draws (USGS), and OpenStreetMap's fire stations that USGS lacks (Jayuya's, on 2026-11-18).",
     "grocery": ("Food stores are every place in Overture's grocery categories, colmados (corner stores) included, and the supermarkets above. In small towns "
                 "the nearest food store is often a colmado or a 'super colmado' that the supermarket rule leaves out."),
@@ -393,6 +401,10 @@ def inputs():
     pts_doc = json.loads(POINTS.read_text(encoding="utf-8"))
     kp = combined(pts_doc)
     kp["library"] = facility_points("libraries.geojson")
+    drawn = len(kp["library"])
+    for source in (pts_doc["points"], pts_doc.get("osm") or []):   # Overture's libraries the map lacks, then OpenStreetMap's that both lack
+        kp["library"] += [p[1:] for p in source if p[0] == "library" and matched_share([p[1:]], kp["library"]) == 0]
+    pts_doc["libraries_drawn"] = drawn
     usgs = facility_points("fire_stations.geojson")
     kp["fire"] = usgs + [p[1:] for p in (pts_doc.get("osm") or []) if p[0] == "fire" and matched_share([p[1:]], usgs) == 0]   # stations USGS lacks
     cache = ROOT / "cache"

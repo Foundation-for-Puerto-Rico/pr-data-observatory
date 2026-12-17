@@ -271,7 +271,7 @@
 
   /** The layers of places on the map, once js/points.js is in: it loads, with its Spanish, the first time such a layer is on. */
   let ptP = null;
-  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/core/area.js?v=1').then(() => addJs('js/points.js?v=3'))]).catch(e => { ptP = null; throw e; })); }
+  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/core/area.js?v=1').then(() => addJs('js/points.js?v=4'))]).catch(e => { ptP = null; throw e; })); }
   function pointLayers() {
     if (window.PointsView) return PointsView.list();
     if (typeof Facilities !== 'undefined' && Facilities.doc && !ptP) pointLib().then(onChange, () => {});   // no connection: the Insights stay as they were, and the next change tries again

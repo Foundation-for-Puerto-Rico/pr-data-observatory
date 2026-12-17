@@ -2981,8 +2981,8 @@
   "es": "Los cuarteles de la policía tal como los trazaron los voluntarios de OpenStreetMap, con su nombre, tipo y municipio."
  },
  "layers.libraries": {
-  "en": "Libraries registered as public libraries in the E-Rate program, on the map, with their name, type and municipio.",
-  "es": "Las bibliotecas inscritas como bibliotecas públicas en el programa E-Rate, en el mapa, con su nombre, tipo y municipio."
+  "en": "The libraries registered as public libraries in the E-Rate program whose place is known, on the map, with their name, type and municipio.",
+  "es": "Las bibliotecas inscritas como bibliotecas públicas en el programa E-Rate cuyo lugar se conoce, en el mapa, con su nombre, tipo y municipio."
  },
  "facilities.ph_devs": {
   "en": "How many public housing developments HUD lists in each municipio.",
@@ -4133,8 +4133,8 @@
   "es": "A qué distancia, por carretera, viven en promedio los residentes de la sucursal de banco o cooperativa más cercana."
  },
  "essentials.ess_library_km": {
-  "en": "How far residents live from the nearest library on the map, along the roads, on average.",
-  "es": "A qué distancia, por carretera, viven en promedio los residentes de la biblioteca más cercana del mapa."
+  "en": "How far residents live from the nearest library whose place is known, along the roads, on average.",
+  "es": "A qué distancia, por carretera, viven en promedio los residentes de la biblioteca más cercana cuyo lugar se conoce."
  },
  "essentials.ess_fire_km": {
   "en": "How far residents live from the nearest fire or EMS station, along the roads, on average.",
@@ -5191,5 +5191,9 @@
  "facility_exposure.point_flags": {
   "en": "Which of the public facilities on the map stand in FEMA's flood area, in NOAA's 3 ft sea level rise area or on land highly susceptible to landslides. The map shows it when you click a facility.",
   "es": "Cuáles de las instalaciones públicas del mapa están en el área inundable de FEMA, en el área de aumento del nivel del mar de 3 pies de NOAA o en terreno muy susceptible a deslizamientos. El mapa lo muestra al hacer clic en una instalación."
+ },
+ "economy.act60": {
+  "en": "Jobs, pay and taxes at export firms, plus investor decrees, donors and donations.",
+  "es": "Empleos, salarios y contribuciones de empresas exportadoras, decretos de inversionistas, donantes y donativos."
  }
 }

@@ -783,6 +783,15 @@
    "where": "local",
    "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
   },
+  "school_measures": {
+   "how": "python school_measures.py --refresh (after facility_exposure.py, whose Public schools layer gives the schools and the points)",
+   "runs": [],
+   "files": [
+    "school_measures.geojson"
+   ],
+   "where": "local",
+   "why": "It must be read for the same year as the Public schools layer, which a person rebuilds, and the Urban Institute's API often times out (see the unit education)."
+  },
   "private_schools": {
    "how": "python private_schools.py --refresh (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python private_schools.py --review (lists the schools with no pin and the nearest names, for a person to add the sure pairs to SAME)",
    "runs": [],
@@ -791,6 +800,15 @@
    ],
    "where": "local",
    "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ."
+  },
+  "library_points": {
+   "how": "python facilities.py --only usac (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python library_points.py --review (lists the libraries with no point and the nearest names, for a person to add the sure pairs to SAME), then python facility_exposure.py and python essentials.py",
+   "runs": [],
+   "files": [
+    "libraries.geojson"
+   ],
+   "where": "local",
+   "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ. The automatic run of the unit facilities keeps the published points and renews the list and the counts."
   },
   "program_areas": {
    "how": "python program_areas.py --refresh",
@@ -880,7 +898,7 @@
    "hot_months": [],
    "unit": "places",
    "review": "human",
-   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools come from the same download (unit private_schools)."
+   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools and of the public libraries come from the same download (units private_schools and library_points)."
   },
   {
    "id": "fema_nfhl",
@@ -2998,6 +3016,7 @@
   }
  ],
  "static": [
+    {"id": "ddec_incentives", "why": "Fixed 2024 evaluation of the 2020 to 2022 tax years. A subsequent evaluation needs a separate review."},
   {
    "id": "usda_agcensus_pr_2012",
    "why": "A past census (2012, with 2007 beside it): the volume does not change."
