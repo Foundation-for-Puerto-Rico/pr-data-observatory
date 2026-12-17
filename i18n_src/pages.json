@@ -72,6 +72,15 @@
             "economy.js"
           ]
         },
+        "flowmap": {
+          "scopes": [
+            "flowmap"
+          ],
+          "scripts": [
+            "ws_flows.js",
+            "flow_map.js"
+          ]
+        },
         "scenarios": {
           "scopes": [
             "scenarios"
@@ -574,6 +583,14 @@
         "access"
       ],
       "modules": {
+        "comparebrief": {
+          "scopes": [
+            "comparebrief"
+          ],
+          "scripts": [
+            "compare_brief.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -1619,6 +1636,7 @@
       "scopes": [
         "common",
         "workspace_pages",
+        "wsflowmap",
         "workflows",
         "chat"
       ],
