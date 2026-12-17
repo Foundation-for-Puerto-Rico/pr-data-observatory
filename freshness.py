@@ -154,6 +154,16 @@ def exists(http, url, ok):
     return True
 
 
+def answered(http, url):
+    """What the server said for an address, for the message of a failed check: the status, and where a redirect ended."""
+    try:
+        r = http.request("HEAD", url)
+    except ProbeError as e:
+        return str(e)
+    end = getattr(r, "url", url) or url
+    return f"HEAD {url} answered {r.status_code}" + (f" at {end}" if end != url else "")
+
+
 def probe(src, http, today=None, last=None):
     """The fingerprint of a source's latest release, as a string. `last` is the fingerprint of the previous run (a walk starts from it)."""
     p, today = src["probe"], today or date.today()
@@ -185,7 +195,7 @@ def probe(src, http, today=None, last=None):
         else:
             raise ProbeError(f"24 periods in a row exist after {p['start']}: the check cannot tell the newest; look at the source")
         if newest is None:
-            raise ProbeError(f"even {p['start']} is missing: the address may have moved")
+            raise ProbeError(f"even {p['start']} is missing: the address may have moved ({answered(http, fill((p.get('urls') or [p['url']])[0], p['start'], today))})")
         return newest
     if kind == "json":
         vals = []
