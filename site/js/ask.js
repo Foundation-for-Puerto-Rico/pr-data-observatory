@@ -110,7 +110,7 @@
     'penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles propia proyectados puerca puerco puestas qualifies qualify ' +
     'quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero roofers router sabalos scopes seguida segura senala ' +
     'shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan ' +
-    'traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
+    'traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo vuelto writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────

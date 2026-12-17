@@ -66,7 +66,7 @@ The last row is the flicker that passes the rule by chance, about 7% of what the
 | Crops | Rangeland | 468 |
 
 - **Built area to trees is a warning.** Built land seldom becomes forest. Many of those 1,153 ha are homes among trees that the model reads as built in one period and as trees in the other, and the same happens the other way (next section).
-- **Hurricane María.** The first period holds September 2017 and the two years after it, so part of the new trees may be regrowth. This has not been measured; Hansen tree-cover loss by year would help.
+- **Hurricane María.** The first period holds September 2017 and the two years after it, but the new trees are not regrowth after the storm: only 0.8% of the land that went from rangeland to trees lost tree cover in 2017, against 11.5% of the land that stayed trees (`docs/tree-cover-loss.md`).
 - **Where.** New built area is largest in Rincón (1.70% of the land), Dorado (1.01%) and Las Piedras (0.75%). New trees are largest in Vega Alta (2.56%), Mayagüez (2.55%) and San Sebastián (1.61%).
 - **The image.** One color per pair of classes: the new class's color, with three more steps of blue for each place of the old class, so the page reads both from one picture. At the island's scale a 60 m cell is smaller than a screen pixel, so below zoom 11 the page draws squares of 180 or 300 m in the most common change of their cells, and the legend says they are larger than the land that changed.
 
@@ -131,5 +131,5 @@ Water is 1.1% to 1.2% of the area, bare ground 0.1% to 0.3% and flooded vegetati
 
 ## Not done here
 
-- **Hansen tree-cover loss** and the **"How the land changed" page**: later steps of section B.
+- **Tree cover loss by year** (Hansen): built on 2026-12-16, `docs/tree-cover-loss.md`. The **"How the land changed" page** is a later step of section B.
 - **3D view:** no land cover or change layer yet.
