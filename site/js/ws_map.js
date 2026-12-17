@@ -271,7 +271,7 @@
 
   /** The layers of places on the map, once js/points.js is in: it loads, with its Spanish, the first time such a layer is on. */
   let ptP = null;
-  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/points.js?v=2')]).catch(e => { ptP = null; throw e; })); }
+  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/core/area.js?v=1').then(() => addJs('js/points.js?v=4'))]).catch(e => { ptP = null; throw e; })); }
   function pointLayers() {
     if (window.PointsView) return PointsView.list();
     if (typeof Facilities !== 'undefined' && Facilities.doc && !ptP) pointLib().then(onChange, () => {});   // no connection: the Insights stay as they were, and the next change tries again
@@ -293,12 +293,20 @@
     box.innerHTML = `<div class="empty" role="status">${html(T('Loading…'))}</div>`;
     pointLib().then(() => { if (box.isConnected) PointsView.bench(box); }, () => { if (box.isConnected) box.innerHTML = `<div class="empty" role="status">${html(T('The list could not be loaded. Check your connection and open it again.'))}</div>`; });
   }
+  /** "Count only this area" is on and the Insights show a dataset by municipio: it is not counted by area, and the panel says so. */
+  function areaNote() {
+    const r = typeof MapArea !== 'undefined' && MapArea.on() ? MapArea.region() : null; if (!r) return '';
+    const to = r.district ? 'district=' + r.id : r.kind === 'muni' ? 'area=' + r.ids[0] : 'region=' + r.id;
+    return `<p class="ws-how">${html(T('"Count only this area" works with layers of places. These figures are not limited to it ({name}).', { name: r.title }))} <a href="profile.html?${encodeURI(to)}">${html(T('See its profile, with every dataset'))}</a></p>`;
+  }
+  /** The area of the Region menu, or its switch, changed (app.js areaSync). One area at a time: it takes the place of the Insights' tourism regions. */
+  function area() { if (MapArea.on()) W.regions.clear(); onChange(); if (window.PointsView) PointsView.redo(); }
   function widgets() {
     const body = el('wsRightBody'), bar = el('wsFilter'); if (!body) return;
     scopeChanged();   // the address, the veil and the table follow the filters as they are now
     const a = engine(), ps = pointLayers(), L = a ? focusLayer() : null, pt = ps.find(p => p.key === W.key) || (L ? null : ps[0]);
     if (pt) {   // a layer of places: its points are counted (js/points.js). W.key keeps only what the person chose, so a dataset added later shows first
-      PointsView.insights({ k: pt.k, W, bar, body, card, regionOf, munis: typeof S !== 'undefined' && S.muniFc ? S.muniFc.features.map(f => f.properties.municipality) : [], options: forOptions(pt.key, ps), again: widgets, fold });
+      PointsView.insights({ k: pt.k, W, bar, body, card, regionOf, codeOf: (n) => { const f = S.muniFc.features.find(g => g.properties.municipality === n); return f ? String(f.properties.GEOID).slice(0, 5) : ''; }, munis: typeof S !== 'undefined' && S.muniFc ? S.muniFc.features.map(f => f.properties.municipality) : [], options: forOptions(pt.key, ps), again: widgets, fold });
       return;
     }
     if (!L) {
@@ -317,7 +325,7 @@
     bar.innerHTML = `<div class="ws-scope">${icon('filter_alt')}<b>${html(scope)}</b>${fc ? `<button type="button" class="linklike" id="wsClear">${icon('restart_alt')}${html(T('Clear filters'))}</button>` : ''}</div>
       <p class="ws-how">${html(fc ? (W.apply ? T('The figures below count only these municipios. The map covers the others and the workbench table lists only these. The legend, the classes and the rankings still cover all of Puerto Rico.') : T('The figures below count only these municipios. The map and the workbench still show all of them.')) : T('Click a region or drag across the histogram to filter the figures below.'))}</p>${typeof S !== 'undefined' && S.focus === 'hide' && S.selected ? `<p class="ws-how ws-focusnote">${html(T('The map shows {name} alone. The figures below still cover the municipios named above: they are not figures for {name}.', { name: S.selected }))}</p>` : ''}
       <div class="ws-chips">${[...W.regions].map(r => `<button type="button" class="ws-chip" data-unregion="${html(r)}">${html(r)} ${icon('close')}</button>`).join('')}${W.range ? `<button type="button" class="ws-chip" data-unrange="1">${html(T('{lo} to {hi}', { lo: f(W.range[0]), hi: f(W.range[1]) }))} ${icon('close')}</button>` : ''}</div>
-      <label class="ws-switch"><input type="checkbox" id="wsView"${W.view ? ' checked' : ''}><span></span>${html(T('Only what the map shows'))}</label>
+      <label class="ws-switch"><input type="checkbox" id="wsView"${W.view ? ' checked' : ''}><span></span>${html(T('Only what the map shows'))}</label>${areaNote()}
       ${fc ? `<label class="ws-switch"><input type="checkbox" id="wsApply"${W.apply ? ' checked' : ''}><span></span>${html(T('Also on the map and in the table'))}</label>` : ''}
       <label class="ws-for">${html(T('Figures for'))} <select id="wsFor">${forOptions(L.key, ps)}</select></label>`;
     // key figure
@@ -495,6 +503,6 @@
     });
     if (engine()) { tlBuild(); onChange(); }
   }
-  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync, latest: tlLatest, label: tlLabel }, widgets, bench, places: placesTab, filters: W, scope, scopeOff: () => { W.apply = false; widgets(); }, history: H, period, _test: { aggregate, median } };
+  window.Workspace = { start, timeline: { set: tlSet, step: tlStep, play: tlPlay, stop: tlStop, years: () => years.slice(), sync: tlSync, latest: tlLatest, label: tlLabel }, widgets, area, bench, places: placesTab, filters: W, scope, scopeOff: () => { W.apply = false; widgets(); }, history: H, period, _test: { aggregate, median } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

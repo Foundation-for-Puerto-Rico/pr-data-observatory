@@ -34,6 +34,13 @@ test('a bill is the customer charge, the energy charge by block and the factors,
   assert.strictEqual(periodOf(D, '2019-01'), -1);
 });
 
+test('a refund is a piece below zero that lowers the bill', () => {
+  const R = { base: D.base, factors: { keys: ['fca', 'tup'], periods: [{ from: '2019-07', to: '2019-07', f: [0.1, -0.008] }], months: ['2019-07'], period_of: [0] } };
+  const p = billParts(R, 'GRS', 800, 0), i = PARTS.findIndex(x => x.id === 'refund');
+  assert.ok(Math.abs(p[i] + 6.4) < 1e-9);
+  assert.ok(Math.abs(total(p) - (4 + 425 * 0.05 + 375 * 0.06 + 80 - 6.4)) < 1e-9);
+});
+
 test('every piece belongs to one group of the chart', () => {
   const ids = GROUPS.flatMap(g => g.parts).sort();
   assert.deepStrictEqual(ids, PARTS.map(p => p.id).sort());

@@ -8979,7 +8979,7 @@
    "cadence": "as-needed",
    "published": "2026-12",
    "review": [],
-   "note": "The data of the Knowledge Area page electricity-bill.html, which loads it (electricity_bill.py; docs/electricity-bill.md). factors: every period of the Energy Bureau's orders since May 2019 (case NEPR-MI-2020-0001) with its order date and the factors FCA, PPCA, FOS, CILTA, SUBA-HH, SUBA-NHH, EE, pension and provisional in dollars per kWh, and for each month the period in force (the later order where two overlap); base: the customer and energy charges of the GRS and GSS rates from the 2019 and FY2027 tariff books; reference: the Bureau's reference bills that the computation must match; eia: Puerto Rico's customers, sales (MWh), revenue (thousand dollars) and average price (cents per kWh) for homes, businesses and industry each year since 2015, with the United States' average price; brent: the monthly Brent price since 2015. The factors and base rates are kept by hand in energy_src/ (LUMA's site bars scripts)."
+   "note": "The data of the Knowledge Area page electricity-bill.html, which loads it (electricity_bill.py; docs/electricity-bill.md). factors: every period of the Energy Bureau's orders since May 2019 (case NEPR-MI-2020-0001) with its order date and the factors FCA, PPCA, FOS, CILTA, SUBA-HH, SUBA-NHH, EE, pension, provisional and TUP (a refund, below zero, from July 2019 to June 2020) in dollars per kWh, and for each month the period in force (the later order where two overlap); base: the customer and energy charges of the GRS and GSS rates from the 2019 and FY2027 tariff books; reference: the Bureau's reference bills that the computation must match; eia: Puerto Rico's customers, sales (MWh), revenue (thousand dollars) and average price (cents per kWh) for homes, businesses and industry each year since 2015, with the United States' average price; brent: the monthly Brent price since 2015. The factors are read from the Energy Bureau's orders (electricity_orders.py); the base rates are kept by hand in energy_src/electricity_base_rates.csv."
   },
   {
    "id": "dams",
@@ -9082,6 +9082,37 @@
    "review": []
   },
   {
+   "id": "school_measures",
+   "file": "school_measures.geojson",
+   "title": {
+    "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points",
+    "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2024,
+    "last": 2024
+   },
+   "sources": [
+    "urban_ccd"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One point per public school open in 2024-25, the schools and points of public_schools.geojson (862): name, municipio, geoid, grades and nces (as in public_schools.geojson), students, teachers (full-time equivalents), ratio (students per teacher), kind (special: a special education school; vocational), before (students five school years earlier), change (the change in percent, only where the grades are the same) and, where there is no change, why (g other grades, with grades_before; u no grades given in a year; n not open then; s no student count in a year). 854 schools have students and teachers; 598 have a change since 2019-20, 222 changed their grades, 13 had no grades given, 20 were not open then and 9 have no student count in one of the years. Built by school_measures.py; docs/school-measures.md.",
+   "review": []
+  },
+  {
    "id": "closed_schools",
    "file": "closed_schools.geojson",
    "title": {
@@ -9146,6 +9177,36 @@
    "published": "2026-12",
    "note": "One point per private school of Puerto Rico that an E-Rate request for funding year 2025 or 2026 names and that has one sure place of the same name in Overture Maps (228 of 363 on 2026-12-15): name (USAC's), municipio, geoid, students (full-time students as the school reported them), prek (y when it has prekindergarten), year (the newest funding year of a request), id (USAC's entity number) and by and lic (the contributor and the license of the Overture record whose point it is). notes.by_municipio gives the schools and the points of each municipio. Not drawn, only counted: 106 with no place of the name, 17 with several, 6 that report fewer than 10 students and 5 of a sensitive kind; one has no municipio. No contact, telephone, e-mail, web or street address. Built by private_schools.py; docs/private-schools.md.",
    "review": []
+  },
+  {
+   "id": "act60",
+   "file": "act60.json",
+   "title": {
+    "en": "Act 60 in Puerto Rico",
+    "es": "Ley 60 en Puerto Rico"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": "none"
+   },
+   "time": {
+    "type": "period",
+    "first": 2020,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "ddec_incentives"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "DDEC 2024 figures 17–22. Jobs associated with participating firms. Indirect jobs and fiscal benefits are estimates. Payroll equals direct jobs times mean annual pay."
   }
  ]
 }

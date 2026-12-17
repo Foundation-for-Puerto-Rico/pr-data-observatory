@@ -16815,6 +16815,31 @@
   "priority": 2
  },
  {
+  "id": "tup",
+  "term": "TUP",
+  "term_es": "TUP",
+  "expansion": "True-up Provisional Rate Increase Rider",
+  "expansion_es": "Cláusula de ajuste para reconciliar la tarifa provisional",
+  "plain": "A refund in the electricity bills of July 2019 to June 2020: 0.7771 cents per kWh. It gave back to customers what the provisional rate of August 2016 to April 2019 had collected above the permanent rate.",
+  "plain_es": "Una devolución en las facturas de electricidad de julio de 2019 a junio de 2020: 0.7771 centavos por kWh. Les devolvió a los clientes lo que la tarifa provisional de agosto de 2016 a abril de 2019 había cobrado por encima de la tarifa permanente.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 28 June 2019, case CEPR-AP-2015-0001",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2019/06/Resolution-and-Order-CEPR-AP-2015-0001-NEPR-AP-2018-0003-2.pdf",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "TUP"
+   ],
+   "es": [
+    "TUP"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
   "id": "sdmx",
   "term": "SDMX",
   "term_es": "SDMX",
@@ -17690,6 +17715,66 @@
   "see_also": [
    "layers.private_schools",
    "e-rate"
+  ]
+ },
+ {
+  "id": "students-per-teacher",
+  "term": "Students per teacher",
+  "term_es": "Estudiantes por maestro",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The students of a school divided by its teachers, with teachers counted as full-time equivalents. It is not the size of a class, because special education teachers and other special teachers count too.",
+  "plain_es": "Los estudiantes de una escuela divididos entre sus maestros, contados como equivalentes a tiempo completo. No es el tamaño de un salón, porque también cuentan los maestros de educación especial y otros maestros especiales.",
+  "source": {
+   "name": "National Center for Education Statistics (NCES), Common Core of Data, Glossary",
+   "url": "https://nces.ed.gov/ccd/commonfiles/glossary.asp",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "students per teacher",
+    "student/teacher ratio"
+   ],
+   "es": [
+    "estudiantes por maestro"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.school_measures",
+   "education.sch_ptr"
+  ]
+ },
+ {
+  "id": "full-time-equivalents-teachers",
+  "term": "Full-time equivalents (teachers)",
+  "term_es": "Equivalentes a tiempo completo (maestros)",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A way to count teachers by the time they work: a part-time position counts as its share of a full-time position, so two half-time teachers count as one.",
+  "plain_es": "Una forma de contar maestros según el tiempo que trabajan: un puesto a tiempo parcial cuenta como su parte de un puesto a tiempo completo, así que dos maestros a medio tiempo cuentan como uno.",
+  "source": {
+   "name": "National Center for Education Statistics (NCES), Common Core of Data, Glossary",
+   "url": "https://nces.ed.gov/ccd/commonfiles/glossary.asp",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "teachers (full-time equivalents)",
+    "full-time equivalent teachers"
+   ],
+   "es": [
+    "maestros (equivalentes a tiempo completo)",
+    "maestros, contados como equivalentes a tiempo completo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.school_measures"
   ]
  }
 ]

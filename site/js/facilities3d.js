@@ -22,9 +22,10 @@ const Facilities3D = (() => {
   document.addEventListener('change', (e) => { const t = e.target; if (!t || !t.matches || !t.matches('[data-quake-min]')) return; const el = quakeMin(+t.value), p = el && el.querySelector('[data-quake-min]'); if (p) p.focus(); });   // focus stays on the picker, drawn anew
   const stepOf = (k) => { const a = F.areaSpec(k); return ['step', ['to-number', ['get', a.prop], -1], '#e0e0e0', 0, a.colors[0], ...a.breaks.flatMap((b, i) => [b, a.colors[i + 1]])]; };
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): new fill colors and legend
-    const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !F.LAYERS[k].area) return;
-    F.LAYERS[k].area.pick = +e.target.value;
-    if (map.getLayer('fac-' + k)) { map.setPaintProperty('fac-' + k, 'fill-color', stepOf(k)); if (F.LAYERS[k].area.events) map.setFilter('fac-' + k, F.areaFilter(k, docs[k])); }   // the shaking: another earthquake
+    const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !(F.LAYERS[k].area || F.sizedSpec(k))) return;
+    (F.LAYERS[k].area || F.LAYERS[k].sized).pick = +e.target.value;
+    if (F.sizedSpec(k)) { if (docs[k] && map.getSource('fac-' + k)) { docs[k].features.forEach(f => { f.properties._c = F.sizedStyle(k, f.properties).color; }); map.getSource('fac-' + k).setData(docs[k]); } }   // points: the color of each circle
+    else if (map.getLayer('fac-' + k)) { map.setPaintProperty('fac-' + k, 'fill-color', stepOf(k)); if (F.LAYERS[k].area.events) map.setFilter('fac-' + k, F.areaFilter(k, docs[k])); }   // the shaking: another earthquake
     if (docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, docs[k], T('Columns by municipality → Any dataset'))) + F.legendHtml(k, docs[k]);
   });
   async function show(k) {
