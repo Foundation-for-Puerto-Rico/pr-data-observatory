@@ -143,7 +143,7 @@ test('the examples open marked as examples, run on the named columns and say wha
   const body = { innerHTML: '', addEventListener() {} }, sq = (x) => ({ type: 'Polygon', coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] });
   // five bridges in two square municipios: three in poor condition (two in the first), one good, one tunnel
   const bridges = { notes: { adt_years: [2000, 2023] }, features: [['P', 100, .5], ['P', 50, .6], ['G', 900, .4], ['P', 7, 1.5], ['T', 1, 1.6]].map(([c, a, x], i) => ({ type: 'Feature', properties: { name: 'B' + i, c, a, y: 1960 + i }, geometry: { type: 'Point', coordinates: [x, .5] } })) };
-  const ctx = load('site/js/ws_flows.js', { document: { readyState: 'loading', addEventListener() {}, getElementById: (id) => (id === 'wfBody' ? body : null) }, fetchJson: async (f) => { assert.strictEqual(f, 'data/bridges.geojson'); return bridges; } });
+  const ctx = load('site/js/ws_flows.js', { document: { readyState: 'loading', addEventListener() {}, getElementById: (id) => (id === 'wfBody' ? body : null) }, fetchJson: async (f) => { assert.strictEqual(f, 'data/bridges.geojson'); return bridges; }, btoa, atob, escape, unescape, location: { search: '', hash: '', href: 'https://example.test/workflows.html', pathname: '/workflows.html' } });   // the link to the map carries the workflow as a token
   const W = ctx.window.Workflows, S = W.state, X = W._test;
   S.sources = [{ file: 'public_schools.geojson', title: 'Public schools' }];
   assert.deepStrictEqual([...X.EXAMPLES().map(x => x.id)], ['schools'], 'an example is offered only when the registry holds its file');

@@ -13,6 +13,15 @@
    What the panel shows while a person looks for data (the search text, the open groups, where it is scrolled) is UI below: it is not in the address, so
    typing in the search makes no history entry. */
 
+const CMP_BRIEF = { start: /(^#|&)brief=1(?=&|$)/.test(location.hash), p: null };   // the brief (js/compare_brief.js) is loaded on first use: its key is read here, before this file rewrites the address
+function briefLib() {   // the brief's code and its Spanish, once
+  return CMP_BRIEF.p || (CMP_BRIEF.p = Promise.all([I18N.load('comparebrief'), new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/compare_brief.js?v=1'; s.onload = ok; s.onerror = () => fail(new Error('js/compare_brief.js')); document.head.appendChild(s); })])
+    .catch(e => { CMP_BRIEF.p = null; throw e; }));
+}
+function briefOpen() {   // the Brief button, before the file is here
+  const b = document.getElementById('cmpBrief'), say = document.getElementById('cmpStatus');
+  briefLib().then(() => CmpBrief.open(), () => { if (say) say.textContent = T('The brief could not be loaded. Check your connection and try again.'); if (b) b.focus(); });
+}
 const CMP = { E: Core.engine.create(), ix: null, fc: null, muni: null, year: 2026, complete: false, failed: [], s: null, maps: new Map(), fitKey: '', B: null, bmWait: null, focus: null, sizes: null };
 const UI = { q: '', open: null, drawer: false, opener: null };   // the data panel as the person left it: never in the address
 const MF = Core.munifocus, CP = Core.compare;
@@ -51,7 +60,7 @@ function commit(patch, focus) {
   if (h !== location.hash) history.pushState(null, '', location.pathname + location.search + h);
   render();
 }
-window.addEventListener('popstate', () => { if (CMP.ix) { readState(); render(); } });
+window.addEventListener('popstate', () => { if (typeof CmpBrief !== 'undefined') CmpBrief.nav(); if (CMP.ix) { readState(); render(); } });   // the brief first: it reads the address before the drawing rewrites it
 
 // ── The selection: the rows of the table and the row on the maps ────────────
 const rowName = (r) => (r.key === CP.AREA ? T('Land area') : CMP.E.V[r.key] ? CMP.E.title({ key: r.key, norm: r.norm }, CMP.s.year) : r.key);
@@ -269,6 +278,7 @@ function wire() {
     const pos = CMP.s.m.map((_, k) => k), rows = rowsNow(pos).filter(r => !r.pending), ids = CMP.s.m;
     saveFile({ name: 'compare_' + ids.join('_') + '.csv', rows: CP.table(rows, ids, ids.map(nameOf)), from: rows.flatMap(r => r.key === CP.AREA ? ['census_tiger'] : CMP.E.from(r.key)), blank: CMP.E.blanks(rows.filter(r => r.key !== CP.AREA).map(r => r.key)), note: CMP.E.periodNote(rows.filter(r => r.key !== CP.AREA).map(r => r.key)) });
   };
+  $('#cmpBrief').onclick = briefOpen;   // js/compare_brief.js puts its own opening here once it is loaded
   $('#cmpLink').onclick = () => { const done = () => say(T('Link copied. It opens this comparison as it is now.')); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(done, () => say(T('Copy the address from the address bar: this browser did not allow the copy.'))); };
   $('#cmpSave').onclick = saveView;
   matchMedia('(max-width: 760px)').addEventListener('change', () => render());
@@ -465,6 +475,8 @@ function render() {
   renderPlaces(); renderControls(); renderPanel(); renderMaps(); renderLegend(); renderTable(); renderTrend();
   document.title = (CMP.s.m.length ? CMP.s.m.map(nameOf).join(' · ') + ' · ' : '') + T('Compare municipalities · PR Data Observatory');
   if (CMP.focus) { const el = document.querySelector(CMP.focus); if (el && !el.disabled) el.focus({ preventScroll: true }); CMP.focus = null; }   // the keyboard stays where the person was
+  if (typeof CmpBrief !== 'undefined') CmpBrief.sync();   // the brief (js/compare_brief.js) shows what the page holds now
+  else if (CMP_BRIEF.start) briefLib().then(() => CmpBrief.sync(), () => { CMP_BRIEF.start = false; });   // a link to a brief: its code is fetched, then it is drawn
 }
 
 boot().catch(e => { $('#cmpStatus').textContent = T('The comparison could not load its data ({error}). Check your connection and reload the page.', { error: e.message }); });
