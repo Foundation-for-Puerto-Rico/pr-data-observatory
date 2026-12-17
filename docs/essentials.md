@@ -13,7 +13,7 @@ The code is `essentials.py`, the tests are `tests/test_essentials.py`, the files
 | Any food store (supermarket or colmado) (`ess_grocery_km`) | 1,496 | 1.88 | 1.29 | 1.92 |
 | Pharmacy (`ess_pharmacy_km`) | 1,018 | 2.24 | 1.49 | 2.3 |
 | Bank or cooperativa (`ess_bank_km`) | 488 | 3.44 | 2.56 | 3.53 |
-| Library (map layer) (`ess_library_km`) | 1,099 | 2.41 | 1.78 | — |
+| Library (`ess_library_km`) | 160 | 4.90 | 3.86 | — |
 | Fire or EMS station (`ess_fire_km`) | 98 | 4.58 | 4.07 | — |
 
 16.0% of residents live more than 5 km by road from a supermarket (17.4% from Overture's places alone).
@@ -26,7 +26,7 @@ The code is `essentials.py`, the tests are `tests/test_essentials.py`, the files
 | Any food store | The same, plus every Overture place of a grocery category | Colmados included. |
 | Pharmacy | Overture (pharmacy, drugstore) and OpenStreetMap pharmacies Overture lacks | |
 | Bank or cooperativa | Overture (bank, credit union) and OpenStreetMap banks Overture lacks | ATMs are not counted. FDIC branches are not used: since 2023 half sit at the center of their ZIP code (`docs/credit.md`). |
-| Library | `libraries.geojson` (USAC E-Rate list, `facilities.py`) | In Puerto Rico the list also holds community, church and university libraries and municipal technology centers, so the label says "a library", not "a public library". |
+| Library | `libraries.geojson` (the 66 libraries of USAC's E-Rate list with a sure place, `library_points.py`), Overture's libraries the map lacks, and OpenStreetMap's that both lack | Overture's category library with a library's name; school libraries are left out and university libraries count, so the label says "a library", not "a public library". |
 | Fire or EMS station | `fire_stations.geojson` (USGS), and OpenStreetMap fire stations with no USGS point within 300 m | USGS lacks Jayuya's station. |
 
 "Lacks" means no point of the same kind within 300 m. OpenStreetMap is Geofabrik's Puerto Rico extract (puerto-rico-261117.osm.pbf), read with `osmium`.
@@ -42,6 +42,8 @@ Blocks with no road within 2 km, or no road path to a place of the kind, have no
 - **Check.** Of OpenStreetMap's places, 76.0% of 292 supermarkets, 87.1% of 387 pharmacies and 84.1% of 308 banks have an Overture place of the same kind within 300 m. The rest are added.
 - **Range.** The last column of the table: the island figure from Overture alone. Adding OpenStreetMap moves it by 0.1 km or less. A shop that closed but is still listed shortens a distance; that error is not measured.
 - **Small towns.** In Maricao, Comerío and Santa Isabel neither directory lists a supermarket by the rule; the food stores there are colmados and "super colmados". The distance to any food store shows it: Maricao is 14.96 km from a supermarket and 5.61 km from a food store on average.
+
+- **Libraries (2026-12-16).** The places were USAC's 1,099 points, which a test found often wrong (`docs/library-points.md`). Now they are the 160 libraries whose place is known, and the island average went from 2.41 to 4.90 km. The change is in what is known, not in how many libraries there are. Most of USAC's list are community technology centers whose place no source gives, so the distance can be longer than the real one to a place with public computers. No other distance changed.
 
 ## 5. Rebuilding
 

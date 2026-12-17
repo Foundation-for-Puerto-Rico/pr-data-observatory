@@ -113,9 +113,10 @@ const Facilities = (() => {
   document.addEventListener('click', (e) => { const b = e.target && e.target.closest && e.target.closest('[data-commute-side]'); if (!b || b.dataset.commuteSide === CM.side) return; CM.side = b.dataset.commuteSide; cmRender(true); });
 
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): restyle the drawn layer and its legend
-    const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !F.LAYERS[k].area) return;
-    F.LAYERS[k].area.pick = +e.target.value;
-    if (st.layers[k] && F.LAYERS[k].area.events) { st.layers[k].clearLayers(); st.layers[k].addData(st.docs[k]); }   // another earthquake: its bands, through the filter
+    const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !(F.LAYERS[k].area || F.sizedSpec(k))) return;
+    (F.LAYERS[k].area || F.LAYERS[k].sized).pick = +e.target.value;
+    if (F.sizedSpec(k)) { if (st.layers[k]) st.layers[k].eachLayer(l => { const z = F.sizedStyle(k, l.feature.properties); l.setStyle({ fillColor: z.color }); }); }   // points: the color of each circle
+    else if (st.layers[k] && F.LAYERS[k].area.events) { st.layers[k].clearLayers(); st.layers[k].addData(st.docs[k]); }   // another earthquake: its bands, through the filter
     else if (st.layers[k]) st.layers[k].setStyle(st.layers[k].options.style);
     if (st.docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]);
   });

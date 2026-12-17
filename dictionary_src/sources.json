@@ -45,7 +45,7 @@
   "credit": "Source: Overture Maps Foundation, overturemaps.org, Places theme, release 2026-11-18.0, accessed 11 December 2026 (Meta, Microsoft, Foursquare, AllThePlaces and others). Foursquare records: © Foursquare Labs, Inc., Apache License 2.0, transformed to the Overture schema",
   "access": "The overturemaps command-line tool downloads the Places theme from Overture's public cloud-hosted files, cut to a box around Puerto Rico (west -67.97, south 17.85, east -65.20, north 18.57). The tourism places come from Overture release 2026-11-18.0, downloaded on 11 December 2026 (places_refresh.py). The distance to essentials and the jobs within reach were built with release 2026-10-21.0.",
   "cadence": "Overture releases the Places theme every month. The observatory checks for a new release every week. It renews the tourism places after a person has read the new listings against the privacy rule and Overture's attribution page against the licenses (refresh unit places).",
-  "used_for": "Every tourism place on the maps (name, category, location, address, website, confidence score and source dataset) and every count, density and exposure figure built from those places. Also the road distance from where residents live to the nearest supermarket, food store, pharmacy and bank or cooperativa, by barrio and municipio (essentials_series.json, essentials_barrio.json; only the distances, never the shops). Also, to spread each municipio's jobs over its business places in the estimate of jobs within reach (jobs_reach_series.json; no place is published). Also the point of each private school of the E-Rate program on the map (private_schools.geojson).",
+  "used_for": "Every tourism place on the maps (name, category, location, address, website, confidence score and source dataset) and every count, density and exposure figure built from those places. Also the road distance from where residents live to the nearest supermarket, food store, pharmacy and bank or cooperativa, by barrio and municipio (essentials_series.json, essentials_barrio.json; only the distances, never the shops). Also, to spread each municipio's jobs over its business places in the estimate of jobs within reach (jobs_reach_series.json; no place is published). Also the point of each private school and each public library of the E-Rate program on the map (private_schools.geojson, libraries.geojson), and, for the road distance to a library, the libraries that the map does not draw (only the distances, never the places).",
   "terms_note": "The license depends on who contributed the record: CDLA-Permissive-2.0 for Meta, Microsoft and others, Apache 2.0 for Foursquare and CC0 1.0 for AllThePlaces. From release 2026-11-18.0 the observatory publishes 34,668 listings. The listed source is Meta for 34,099, Microsoft for 239, Foursquare for 220, AllThePlaces for 100, Uberall for 6 and OpenTravel Alliance for 4; the last two also carry the CDLA-Permissive-2.0. Overture's other themes (Buildings, Divisions, Transportation) use ODbL; the observatory also uses Buildings, under its own source card (overture_buildings). Overture suggests citing 'Overture Maps Foundation, overturemaps.org' with the access date. Foursquare's notice asks anyone who uses its records to keep attribution to Foursquare (including the full text of its NOTICE.txt), to give recipients a copy of the Apache 2.0 license and to mark any changes; Overture's attribution page carries Foursquare's copyright line. The CDLA-Permissive-2.0 asks anyone who shares the data to make the text of the license available with it, and sets no conditions on the results of an analysis. The observatory carries the three license texts and Foursquare's notice, followed by FPR's notice of changes, in its licenses folder; a notice there says in plain language what to do when copying or sharing the list (links above). A refresh stops when a record carries a license that is not one of these three. Listings are third-party business records, not an official register. FPR classifies and de-duplicates them. Phone numbers, emails and social-media links are not published.",
   "verified": {
    "date": "2026-12-11",
@@ -2094,7 +2094,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key), one request per school year for Puerto Rico (fips=72). The build keeps ten columns (school id, year, county, status, type, level, students, teachers, charter, virtual) and drops names, addresses, telephone numbers and coordinates before anything is written to disk.",
-  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory.",
+  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory. Also the students per teacher and the five-year change of each school in the Public schools by a measure map layer (school_measures.geojson).",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the Common Core of Data of the National Center for Education Statistics (NCES), the publisher of record. The observatory reads the portal's copy."
@@ -2787,7 +2787,7 @@
   "access": "Socrata API (no key), physical_state = 'PR' and entity_type = 'Library' (for private schools: 'School' and private_school = 'Yes'), asking only for the entity number and name, type, status, city, county, state, the public, main, bookmobile and kiosk flags and the point. Contacts, telephone, e-mail, web address and street address are never requested.",
   "cadence": "USAC updates the dataset daily (2026-10-16 on 2026-10-17). The observatory re-reads it when the data are rebuilt (python facilities.py --refresh usac).",
   "used_for": "Public libraries on the 2D map (libraries.geojson) and their count in each municipio (facility_series.json: libraries). Also the road distance to the nearest library, by barrio and municipio (essentials_series.json, essentials_barrio.json). Also which schools are private, and the municipio of their address, for the Private schools in the E-Rate program map layer (private_schools.geojson).",
-  "terms_note": "IMLS's Public Libraries Survey has no Puerto Rico rows, so USAC's list is the only machine-readable national source. In Puerto Rico it includes community technology centers and other community libraries registered as public libraries. Some of USAC's points fall in another town: those libraries are counted in the municipio of their address and not drawn. A few names carry a telephone number, which the build removes.",
+  "terms_note": "IMLS's Public Libraries Survey has no Puerto Rico rows, so USAC's list is the only machine-readable national source. In Puerto Rico it includes community technology centers and other community libraries registered as public libraries. USAC's points are often wrong in Puerto Rico (tested on 2026-12-16: half of those that could be compared stood more than 0.5 km from the place of the same name), so each library is drawn at its place in Overture Maps, and one with no sure place is counted in the municipio of its address and not drawn. A few names carry a telephone number, which the build removes.",
   "verified": {
    "date": "2026-10-17",
    "status": "link-works"
@@ -2918,7 +2918,7 @@
   "licence": "EPA Standard Open Data License: unless otherwise specified, data EPA produces are in the public domain (17 U.S.C. 105); EPA disclaims any warranty",
   "licence_class": "open",
   "licence_url": "https://edg.epa.gov/EPA_Data_License.html",
-  "credit": "Source: US EPA, Toxics Release Inventory, Basic Data File for Puerto Rico (reporting year 2024), downloaded October 2026",
+  "credit": "Source: US EPA, Toxics Release Inventory, Basic Data File for Puerto Rico (reporting year 2024 for the count of facilities, 2025 for the pounds released), downloaded October and December 2026",
   "access": "Envirofacts' download service (no key): the Basic Data File of Puerto Rico for the newest reporting year EPA has published (the build tries this year and the three before). One row per chemical; the build keeps one row per facility with its TRI id, name, industry sector, reporting year and point. Street addresses, parent companies and the rest are dropped as the file is read.",
   "cadence": "EPA publishes a reporting year's data the following summer and revises it later. The observatory re-reads it when the conditions unit is rebuilt (python conditions.py --refresh tri).",
   "used_for": "TRI facilities in each barrio and municipio (conditions_series.json and conditions_barrio.json: epa_tri). Pounds of toxic chemicals released, in total and to the air, in each municipio (infrastructure_series.json: tri_release_lb, tri_air_lb). No name or point is published.",
@@ -5576,7 +5576,7 @@
   "kind": "data",
   "name": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)",
   "publisher": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico), on filings by LUMA Energy",
-  "url": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2020-0001",
+  "url": "https://energia.pr.gov/numero_orden/nerp-mi-2020-0001/",
   "more_links": [
    {
     "label": "Order of 2026-06-30 on the factors of July to September 2026 (PDF)",
@@ -5592,10 +5592,10 @@
   "licence_url": "https://energia.pr.gov/",
   "authority": "authoritative",
   "lineage": {
-   "en": "The Energy Bureau sets every factor in its orders; LUMA tabulates them in its table of factors, which bars scripts. The build checks each period against the orders a script can read: every period from May 2023 on but January to March 2024 (a scanned order) is confirmed there. The factors of the other periods (May 2019 to May 2023, and January to March 2024) are compiled by FPR from LUMA's table, because the orders that set them cannot be read by a script; the page marks them \"Compiled by FPR\"."
+   "en": "The Energy Bureau sets every factor in its orders, and every factor here is read from the order that sets it. A check stops the build when a factor does not appear at least twice in the orders."
   },
   "credit": "Source: Puerto Rico Energy Bureau, orders in case NEPR-MI-2020-0001",
-  "access": "PDF orders on the Energy Bureau's case page, one each quarter (and one a year for the annual riders), no key. LUMA tabulates every period's factors in its table of factors (Tabla de Factores), but LUMA's own website bars automated access, so the factors are copied by hand into energy_src/electricity_factors.csv, each row with the date of its order. The build downloads the 20 orders a script can find (energy_src/electricity_orders.csv: 2022-03-31, 2022-07-31 and every order from 2023-05-24 on) and checks every factor against their text; the periods whose orders no script can read are marked as compiled by FPR.",
+  "access": "PDF orders listed on the Energy Bureau's page of the case, one each quarter (and one a year for the annual riders), no key. electricity_orders.py reads that page, downloads the orders that set factors (case NEPR-MI-2020-0001; CEPR-AP-2015-0001 for 2019; the order of 2025-07-31 in NEPR-AP-2023-0003 for the pension and provisional charges) and takes the factors from each order's table of effective dates. The orders of 2019 and most of 2020, and the order of 2023-12-21, are scanned images, read with text recognition software.",
   "cadence": "Quarterly: the Bureau sets each quarter's fuel and purchased power factors near the end of the quarter before; the other riders once a year, for July.",
   "used_for": "The factors of every bill on the page What we pay for electricity (electricity_bill.json: factors), from May 2019.",
   "terms_note": "Each order prints a reference bill (800 kWh for a home, 1,200 kWh for a small business); electricity_bill.py fails if its computation does not match those of October 2025 to December 2026 and the home bills of August to December 2023.",
@@ -5812,6 +5812,33 @@
   "verified": {
    "date": "2026-12-15",
    "status": "verified"
+  }
+ },
+ "ddec_incentives": {
+  "id": "ddec_incentives",
+  "kind": "data",
+  "name": "DDEC • Performance Evaluation of Economic Incentives (2024)",
+  "publisher": "Departamento de Desarrollo Económico y Comercio de Puerto Rico",
+  "url": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+  "licence": "No reuse license identified in the report",
+  "licence_class": "unstated",
+  "short": {
+   "en": "DDEC incentives evaluation",
+   "es": "Evaluación de incentivos del DDEC"
+  },
+  "licence_url": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+  "credit": "DDEC, Performance Evaluation of Economic Incentives, 2024, figures 17–22.",
+  "access": "Public PDF, figures 17–22. No key required.",
+  "cadence": "2024 evaluation covering 2020–2022.",
+  "used_for": "Export services and resident investor indicators.",
+  "terms_note": "The figures examined state no reuse license.",
+  "verified": {
+   "date": "2026-12-16",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "DDEC analysis of tax returns and annual reports."
   }
  },
  "econ_census_2017": {
