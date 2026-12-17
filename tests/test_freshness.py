@@ -171,6 +171,26 @@ class Probes(unittest.TestCase):
             F.probe(p, FakeHttp({"https://t/2024.csv": FakeResp(206), "https://t/2025.csv": FakeResp(500)}), self.T)
 
 
+class UserAgent(unittest.TestCase):
+    def test_contact_sends_the_address_alone(self):
+        # download.bls.gov answers 403 to any user agent that is not a bare email address (checked 2026-12-17)
+        import os
+        seen = []
+        h = F.Http(tries=1)
+        h.s.request = lambda method, url, headers=None, **kw: seen.append(headers["User-Agent"]) or FakeResp(200)
+        old = os.environ.pop("FRESHNESS_CONTACT", None)
+        try:
+            h.request("HEAD", "https://b", contact=True)
+            os.environ["FRESHNESS_CONTACT"] = "data@example.org"
+            h.request("HEAD", "https://b", contact=True)
+            h.request("HEAD", "https://c")
+        finally:
+            os.environ.pop("FRESHNESS_CONTACT", None)
+            if old is not None:
+                os.environ["FRESHNESS_CONTACT"] = old
+        self.assertEqual(seen, [F.UA, "data@example.org", F.UA])
+
+
 class Runs(unittest.TestCase):
     def sched(self):
         return {"units": {"u": {"where": "ci", "how": "python u.py"}, "l": {"where": "local", "how": "python l.py"}},

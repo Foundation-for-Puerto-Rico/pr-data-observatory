@@ -248,7 +248,7 @@ Some sources are never checked, because they do not change or are not downloaded
 
 ### Settings the checks use
 
-- **`FRESHNESS_CONTACT`** (optional repository variable): an FPR role mailbox, such as a data team address, never a person's. The Bureau of Labor Statistics refuses requests that do not name a contact, so the unemployment and CPI checks fail until it is set.
+- **`FRESHNESS_CONTACT`** (optional repository variable): an FPR role mailbox, such as a data team address, never a person's. The Bureau of Labor Statistics refuses requests that do not name a contact, so the unemployment and CPI checks fail until it is set. It must be the address alone (`name@domain`): the checks send it as the whole User-Agent, because download.bls.gov answers 403 to any other form.
 - **`BOT_APP_ID` and `BOT_APP_PRIVATE_KEY`:** the App of part 1. Without them, rebuilds push their branch and ask for the pull request to be opened by hand.
 
 ### Running it by hand

@@ -251,9 +251,10 @@ def bls_annual(series, first, last, refresh=False, offline=False):
 
 
 def bls_headers():
-    """bls.gov refuses requests without a descriptive User-Agent; like freshness.py, add FRESHNESS_CONTACT (an FPR role mailbox) when it is set."""
-    contact = os.environ.get("FRESHNESS_CONTACT")
-    return {"User-Agent": UA["User-Agent"] + (f" contact: {contact}" if contact else "")}
+    """bls.gov answers 403 to any User-Agent that is not a bare email address; like freshness.py, send FRESHNESS_CONTACT (an FPR role mailbox) alone
+    when it is set."""
+    contact = os.environ.get("FRESHNESS_CONTACT", "").strip()
+    return {"User-Agent": contact or UA["User-Agent"]}
 
 
 def parse_intl(data, keep=(EIA_GEN, EIA_ENERGY, EIA_LOWC)):

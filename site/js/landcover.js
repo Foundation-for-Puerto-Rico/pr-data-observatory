@@ -49,7 +49,7 @@ function landcoverPaint() {
   const row = (c) => `<label class="row lu-cls"><input type="checkbox" data-lc="${esc(c.key)}"${lcHidden.has(c.key) ? '' : ' checked'}><span class="sw" style="background:${c.color}"></span>${esc(T(c.en))}</label>`;
   $('#landcoverLegend').innerHTML = `<div class="legend-title">${esc(T('Land cover in {y}', { y: lcMeta.year }))} <small>${esc(T('untick to hide'))}</small></div>`
     + lcMeta.classes.map(row).join('')
-    + `<div class="note">${esc(T('The most common class of the 10 m pixels of each cell of about {m} m, from a model reading Sentinel-2 images (about 75% accurate on average); Mona and Desecheo are not drawn. The shares by barrio and year since {y0} are in Explore (Environment).', { m: fmt(lcMeta.pixel_m, 0), y0: 2017 }))}</div>`;
+    + `<div class="note">${esc(T('The most common class of the 10 m pixels of each cell of about {m} m, from a model reading Sentinel-2 images (about 75% accurate on average); Mona and Desecheo are not drawn. The shares by barrio and year since {y0} are in Explore (Environment).', { m: fmt(lcMeta.pixel_m, 0), y0: 2017 }))} ${esc(T('Built area takes in the yards and trees between homes: a second map (ESA WorldCover) reads 9% of the land as built in 2021, this one 25%.'))}</div>`;
   $('#landcoverLegend').querySelectorAll('[data-lc]').forEach(b => { b.onchange = () => { if (b.checked) lcHidden.delete(b.dataset.lc); else lcHidden.add(b.dataset.lc); landcoverPaint(); }; });
 }
 /** The class under a point, for the map's pop-up. */
@@ -118,7 +118,7 @@ function landcoverChangePaint() {
   const el = $('#landcoverChangeLegend');
   el.innerHTML = `<div class="legend-title">${esc(T('Land that became, {a} to {b}', { a: lccSpan(lccMeta.first), b: lccSpan(lccMeta.last) }))} <small>${esc(T('untick to hide'))}</small></div>`
     + lccMeta.classes.map(row).join('')
-    + `<div class="note">${k > 1 ? esc(T('Squares of {m} m are drawn larger than the land that changed; zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('A cell counts only if it held one class in all three years of each period; {p}% of the land changed this way. Another {u}% of the cells had no steady class and are not judged. The maps are about 75% accurate on average, and part of the new trees may be regrowth after Hurricane María (2017).', { p: fmt(lccMeta.changed_pct, 1), u: fmt(lccMeta.unsettled_pct, 0) }))}</div>`;
+    + `<div class="note">${k > 1 ? esc(T('Squares of {m} m are drawn larger than the land that changed; zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('A cell counts only if it held one class in all three years of each period; {p}% of the land changed this way. Another {u}% of the cells had no steady class and are not judged. The maps are about 75% accurate on average, and part of the new trees may be regrowth after Hurricane María (2017).', { p: fmt(lccMeta.changed_pct, 1), u: fmt(lccMeta.unsettled_pct, 0) }))} ${esc(T('Changes between trees and built area are the least certain: many are homes among trees that the maps read one way and then the other.'))}</div>`;
   el.querySelectorAll('[data-lcc]').forEach(b => { b.onchange = () => { if (b.checked) lccHidden.delete(b.dataset.lcc); else lccHidden.add(b.dataset.lcc); landcoverChangePaint(); }; });
 }
 /** The old and new class under a point, for the map's pop-up: of the cell, or of most changed cells of the square drawn there. */

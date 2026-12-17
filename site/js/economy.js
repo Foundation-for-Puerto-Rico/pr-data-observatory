@@ -165,7 +165,7 @@ function ecLevelDraw(L) {   // a shaded layer by barrio: js/econ_level.js and it
 // Settings > Area of any shaded layer: the municipios (the default), its barrios, or a larger area for the whole map: the tourism regions, the senatorial or the
 // representative districts. The one or two shaded datasets are then drawn on those areas, one value each (core/mapby.js, js/econ_mapby.js, loaded on first use
 // with profile_region.js, whose rules make the values). The link keeps it as mb=tourism, senate or house.
-const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=8', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
+const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=9', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
 function ecArea(L, val) {   // Settings > Area: the municipios, the barrios of this layer, or a larger area for the whole map
   EC.biv = null;   // a chosen color names other places once the areas change
   if (MAPBY_RE.test(val)) { EC.mapBy = val; EC.layers.forEach(l => { l.level = ''; }); }
@@ -381,7 +381,7 @@ function ecRelation() {
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
-  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=6'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=7'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
 }
 function ecSideOpen() {
   if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }
@@ -495,15 +495,18 @@ function ecBenchTable() {
   const st = EC.tbl = EC.tbl || { col: -1, dir: -1, find: '' };
   let rows = EC.NM.map((n, i) => ({ n, i, vals: vis.map(L => EC.eval[L.id].a[i]) }));
   const pr = rows.pop(); if (st.find) rows = rows.filter(r => ecNorm(r.n).includes(ecNorm(st.find)));
+  const sc = window.Workspace && Workspace.scope ? Workspace.scope() : null;   // the Insights' filters with "Also on the map and in the table" on (ws_map.js): the municipios they count, and the words that say so
+  if (sc) rows = rows.filter(r => sc.names.has(r.n));
   if (st.col >= 0) rows.sort((a, b) => ((a.vals[st.col] == null) - (b.vals[st.col] == null)) || st.dir * ((a.vals[st.col] ?? 0) - (b.vals[st.col] ?? 0))); else rows.sort((a, b) => a.n.localeCompare(b.n, 'es'));
   rows = [pr, ...rows];
   const rel = vis.map(L => E.reliability(L, EC.eval[L.id]));
   const sL = st.col >= 0 && vis[st.col], sm = sL && E.moe(sL, EC.eval[sL.id].y), rr = sm && Core.stats.rankRanges(EC.eval[sL.id].a, sm, EC.PR), nn = rr ? rr.filter(Boolean).length : 0;
   const rk = (i) => { const t = Core.stats.rangeAt(rr, i, nn, st.dir < 0); return t && `<small class="rk" title="${esc(T('The ranks it could hold, given the margins of error (90%)'))}">${t}</small>`; };
-  $('#ebBody').innerHTML = `<div class="eb-tools"><label>${esc(T('Find'))} <input type="search" id="ebFind" value="${esc(st.find)}" placeholder="${esc(T('Municipality'))}"></label><span class="ec-count">${esc(Tn(rows.length - 1, '{n} municipality', '{n} municipalities'))} · ${esc(Tn(vis.length, '{n} layer', '{n} layers'))}</span><button type="button" class="btn small" id="ebCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>${rel.some(x => x.n.flagged) ? `<div class="note rel-note">${esc(Core.reliability.flagKey())}</div>` : ''}<div class="eb-scroll" tabindex="0" role="region" aria-label="${esc(T('Table of the visible layers by municipality, scrollable'))}"><table class="ec-tbl wide"><thead><tr><th scope="col"><button type="button" class="sortb" data-c="-1">${esc(T('Municipality'))}${st.col < 0 ? ' ▲' : ''}</button></th>${vis.map((L, c) => `<th scope="col" class="num"><button type="button" class="sortb" data-c="${c}">${esc(T(EC.V[L.key].label))}${st.col === c ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</button><small>${esc(ecChip(L))}${L.norm !== 'value' ? ' · ' + esc(ecLc(T((ecNormOptions(EC.V[L.key]).find(o => o[0] === L.norm) || [0, L.norm])[1]))) : ''}</small></th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${r.i === EC.PR ? 'total' : ''} ${r.i === EC.selected ? 'me' : ''}"><th scope="row">${esc(r.n)}</th>${vis.map((L, c) => `<td class="num${rel[c].flagged[r.i] ? ' unrel' : ''}">${esc(r.vals[c] == null && E.missing(L, r.i) || ecFmt(L, r.vals[c]))}${rel[c].flagged[r.i] ? `<span class="sr-only"> (${esc(Core.reliability.lessReliable())})</span>` : ''}${c === st.col && r.i !== EC.PR ? rk(r.i) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('#ebBody').innerHTML = `<div class="eb-tools"><label>${esc(T('Find'))} <input type="search" id="ebFind" value="${esc(st.find)}" placeholder="${esc(T('Municipality'))}"></label><span class="ec-count">${esc(Tn(rows.length - 1, '{n} municipality', '{n} municipalities'))} · ${esc(Tn(vis.length, '{n} layer', '{n} layers'))}</span><button type="button" class="btn small" id="ebCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>${sc ? `<div class="note eb-scope">${esc(sc.text)} ${esc(T('Puerto Rico\'s row is its own published figure, not a figure for these municipios.'))} <button type="button" class="linklike" id="ebScopeOff">${esc(T('Show all municipios'))}</button></div>` : ''}${rel.some(x => x.n.flagged) ? `<div class="note rel-note">${esc(Core.reliability.flagKey())}</div>` : ''}<div class="eb-scroll" tabindex="0" role="region" aria-label="${esc(T('Table of the visible layers by municipality, scrollable'))}"><table class="ec-tbl wide"><thead><tr><th scope="col"><button type="button" class="sortb" data-c="-1">${esc(T('Municipality'))}${st.col < 0 ? ' ▲' : ''}</button></th>${vis.map((L, c) => `<th scope="col" class="num"><button type="button" class="sortb" data-c="${c}">${esc(T(EC.V[L.key].label))}${st.col === c ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</button><small>${esc(ecChip(L))}${L.norm !== 'value' ? ' · ' + esc(ecLc(T((ecNormOptions(EC.V[L.key]).find(o => o[0] === L.norm) || [0, L.norm])[1]))) : ''}</small></th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${r.i === EC.PR ? 'total' : ''} ${r.i === EC.selected ? 'me' : ''}"><th scope="row">${esc(r.n)}</th>${vis.map((L, c) => `<td class="num${rel[c].flagged[r.i] ? ' unrel' : ''}">${esc(r.vals[c] == null && E.missing(L, r.i) || ecFmt(L, r.vals[c]))}${rel[c].flagged[r.i] ? `<span class="sr-only"> (${esc(Core.reliability.lessReliable())})</span>` : ''}${c === st.col && r.i !== EC.PR ? rk(r.i) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#ebFind').oninput = e => { st.find = e.target.value; ecBenchTable(); $('#ebFind').focus(); };
   $('#ebBody').querySelector('thead').onclick = e => { const b = e.target.closest('.sortb'); if (!b) return; const c = +b.dataset.c; st.dir = st.col === c ? -st.dir : (c < 0 ? 1 : -1); st.col = c; ecBenchTable(); };
-  $('#ebCsv').onclick = () => saveFile({ name: 'pr_economy_layers.csv', rows: [['GEOID', T('Municipality'), ...vis.map(L => `${T(EC.V[L.key].label)} (${ecChip(L)}; ${L.norm})`)], ...EC.NM.map((n, i) => [EC.ids[i], n, ...vis.map(L => EC.eval[L.id].a[i])])], from: E.from(vis.map(L => L.key)), blank: E.blanks(vis.map(L => L.key)), note: E.periodNote(vis.map(L => L.key)) });
+  $('#ebCsv').onclick = () => saveFile({ name: 'pr_economy_layers.csv', rows: [['GEOID', T('Municipality'), ...vis.map(L => `${T(EC.V[L.key].label)} (${ecChip(L)}; ${L.norm})`)], ...EC.NM.map((n, i) => [EC.ids[i], n, ...vis.map(L => EC.eval[L.id].a[i])]).filter((r, i) => !sc || i === EC.PR || sc.names.has(EC.NM[i]))], from: E.from(vis.map(L => L.key)), blank: E.blanks(vis.map(L => L.key)), note: [E.periodNote(vis.map(L => L.key)), sc ? sc.text : ''].filter(Boolean).join(' ') });
+  const so = $('#ebScopeOff'); if (so) so.onclick = () => Workspace.scopeOff();
   $('#ebBody').onclick = ecBenchClicks;
 }
 // Chart.js is loaded the first time the Scatter or Trend view opens, not with the page (plan item 13: the map's first load stays within its budget; docs/performance.md)
@@ -559,6 +562,10 @@ function ecIxApply(spec, addLayer) {   // the composite as a dataset of the engi
 function ecScenarioLib() {   // the scripts and their Spanish (I18N.load): the view renders once both are in
   if (EC.scOk) return Promise.resolve();
   return EC.scP || (EC.scP = allIn([I18N.load('scenarios'), ecScripts(['js/core/scenario.js?v=2', 'js/scenarios.js?v=4'])]).then(() => { EC.scOk = true; }, e => { EC.scP = null; throw e; }));
+}
+function ecFlowLib() {   // a workflow's result on the map: the workflow code, the file that adds its result to the engine, and their Spanish
+  if (EC.flOk) return Promise.resolve();
+  return EC.flP || (EC.flP = allIn([I18N.load('flowmap'), ecScripts(['js/ws_flows.js?v=4', 'js/flow_map.js?v=1'])]).then(() => { EC.flOk = true; }, e => { EC.flP = null; throw e; }));
 }
 function ecBenchScenarios() {
   const body = $('#ebBody');
@@ -748,6 +755,10 @@ function econBoot() {
     }
     const h = EC.pending;   // the link the page opened with: the address has been rewritten since
     if (h.sc) { try { await ecScenarioLib(); await Scenarios.restore(safeDecode(h.sc)); } catch { /* the scenario is not in this browser: the layers of the link that need it are skipped */ } }   // a scenario's model outputs first: the layers of the link may shade them
+    if (h.wfo) {   // a workflow's result (js/flow_map.js): the steps of the link are run again on the published files, before the layers of the link, which may shade it
+      try { await ecFlowLib(); await FlowMap.restore(safeDecode(h.wfo)); }
+      catch (e) { const msg = T('The workflow of this link could not be run, so its result is not on the map: {error}', { error: (e && e.message) || String(e) }); setTimeout(() => toast(msg, 15000), 4000); }   // after the messages of the page's own loading, and long enough to read
+    }
     if (h.ix) { try { await ecScripts([CX_JS]); } catch { /* offline: the link opens without its composite */ } }
     if (h.ix && Core.composite) ecIxApply(Core.composite.decode(safeDecode(h.ix), k => k !== IX && !!EC.V[k]), false);   // the composite first: the layers of the link may shade it
     if (h.e) { ecRestore(safeDecode(h.e), h.ey, h.eb); $('#ecBase').value = String(EC.base); if (EC.year != null) { $('#ecYear').value = String(EC.year); $('#ecRange').value = EC.year; } }
@@ -788,7 +799,7 @@ function econInit() {
   $('#econLegend').addEventListener('change', e => { const s = e.target.closest('[data-ecwithin]'); if (s) ecWithinPick(s.value); });   // docked in the On the map panel, whose clicks never reach the document (core/activelayers.js)
   const fromLink = !(window.ECON && window.ECON.shell) || !!window.ECON.fromLink;   // loaded for the link the page opened with, not later by another tab's need
   EC.pending = window.ECON && window.ECON.shell && window.ECON.opened ? window.ECON.opened : parseHash();   // the address the page opened with (js/econ_shell.js read it before the map rewrote it)
-  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : '', EC.within ? 'gw=1' : '', EC.mapBy ? 'mb=' + EC.mapBy : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : '', EC.pending.gw ? 'gw=' + EC.pending.gw : '', EC.pending.mb ? 'mb=' + EC.pending.mb : ''].filter(Boolean), region: ecRegionChanged };
+  window.ECON = { api: ecApi, claims: ecClaims, held: () => (EC.step ? EC.step.groups.flatMap(g => g.lines || []) : []), loadLevel: ecLoadLevel, loadLevelFile: ecLoadLevelFile, encode: () => EC.ready ? ecEncode() : (EC.pending.e ? safeDecode(EC.pending.e) : ''), extra: () => EC.ready ? [EC.year != null ? 'ey=' + EC.year : '', EC.base !== 2014 ? 'eb=' + EC.base : '', EC.ix ? 'ix=' + encodeURIComponent(Core.composite.encode(EC.ix)) : '', EC.scenario ? 'sc=' + encodeURIComponent(EC.scenario.id) : '', EC.flow && EC.layers.some(l => EC.flow.keys.includes(l.key)) ? 'wfo=' + EC.flow.token : '', EC.side ? 'sv=1' : '', EC.side && EC.sideSw ? 'sw=' + EC.sideSw : '', EC.within ? 'gw=1' : '', EC.mapBy ? 'mb=' + EC.mapBy : ''].filter(Boolean) : [EC.pending.ey ? 'ey=' + EC.pending.ey : '', EC.pending.eb ? 'eb=' + EC.pending.eb : '', EC.pending.ix ? 'ix=' + EC.pending.ix : '', EC.pending.sc ? 'sc=' + EC.pending.sc : '', EC.pending.wfo ? 'wfo=' + EC.pending.wfo : '', EC.pending.sv ? 'sv=' + EC.pending.sv : '', EC.pending.sw ? 'sw=' + EC.pending.sw : '', EC.pending.gw ? 'gw=' + EC.pending.gw : '', EC.pending.mb ? 'mb=' + EC.pending.mb : ''].filter(Boolean), region: ecRegionChanged };
   if (fromLink && (EC.pending.e || EC.pending.ix || EC.pending.sc || EC.pending.wb || EC.pending.wc)) { showTab('economy', { open: false }); }
   else if (typeof SHADE_DS !== 'undefined' && Core.viewstate.has(SHADE_DS, EC.pending.s)) {   // an old link of the retired shading menu (app.js SHADE_DS, decision 81 (d)): its dataset, shaded
     const [key, norm = 'value'] = SHADE_DS[EC.pending.s];

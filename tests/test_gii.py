@@ -284,12 +284,13 @@ class KeylessMethods(unittest.TestCase):
         self.assertIsNone(gii.knowledge_share(o))
         self.assertEqual(gii.ISCO_1_3, ("11", "13", "15", "17", "19", "21", "23", "25", "27", "29"))
 
-    def test_bls_gets_a_descriptive_user_agent(self):
+    def test_bls_gets_the_contact_address_alone(self):
+        # download.bls.gov answers 403 to any User-Agent that is not a bare email address (checked 2026-12-17)
         old = os.environ.pop("FRESHNESS_CONTACT", None)
         try:
             self.assertIn("Foundation for Puerto Rico", gii.bls_headers()["User-Agent"])
-            os.environ["FRESHNESS_CONTACT"] = "role-mailbox"
-            self.assertTrue(gii.bls_headers()["User-Agent"].endswith(" contact: role-mailbox"))
+            os.environ["FRESHNESS_CONTACT"] = " data@example.org "
+            self.assertEqual(gii.bls_headers()["User-Agent"], "data@example.org")
         finally:
             os.environ.pop("FRESHNESS_CONTACT", None)
             if old is not None:

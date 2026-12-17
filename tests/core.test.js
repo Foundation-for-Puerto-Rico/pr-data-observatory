@@ -533,13 +533,13 @@ const FAIR_SWITCH = {
     '54', '55', '56', '61', '62', '71', '72', '81'].map(n => 'jobs_naics_' + n)].map(k => [k, 'shareJobs'])),
   ...Object.fromEntries(['households', 'vacant_units', 'seasonal_units', 'other_vacant_units', 'census_vacant_units', 'fema_ia_households', 'ph_units', 'lihtc_units', 'lihtc_li_units',
     'chas_severe_hh', 'en_bill250_n', 'nfip_policies', 'nfip_claims'].map(k => [k, 'perHU'])),
-  ...Object.fromEntries(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'street_intersections', 'bld_n',
+  ...Object.fromEntries(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'ch_land_km2', 'street_intersections', 'bld_n',
     'fire_n', 'fire_n_12m', 'traffic_main_km'].map(k => [k, 'perkm2'])),
 };
 test('fair denominators (decision 132, step 3): exactly the reviewed counts start elsewhere than per 1,000 residents, and the share of the whole is right', async () => {
   const datasets = core('datasets'), X = engine.create();
   await datasets.load(X, (p) => Promise.resolve(readData(p.replace(/^data\//, ''))), readData('municipalities.json'), 2026);
-  assert.strictEqual(Object.keys(FAIR_SWITCH).length, 69);
+  assert.strictEqual(Object.keys(FAIR_SWITCH).length, 70);
   const old = (v) => v.denom ? 'shareArea' : v.residents ? 'perkm2' : v.type === 'count' ? 'per1000' : v.type === 'total$' ? 'perCapita' : 'value', moved = {};
   for (const v of Object.values(X.V)) { const n = normalize.defaultNorm(v, 'fill'); if (n !== old(v)) moved[v.key] = n; assert.ok(normalize.options(v).some(o => o[0] === n), `${v.key}: starts with a view it offers`); }
   assert.deepStrictEqual(moved, FAIR_SWITCH);
@@ -819,13 +819,19 @@ test('reliability: a survey share of exactly 100% with no margin is flagged; any
   assert.deepStrictEqual(at('q', { norm: 'value' }).n, [], 'a series that is not a survey has no margins to miss');
   assert.ok(reliability.cautions(Y.V.s).some(c => c.kind === 'noMargin') && !reliability.cautions(Y.V.q).some(c => c.kind === 'noMargin'));
 });
-test('reliability: the municipios with no margin in the published survey series are counted in the legend and not hatched', () => {
-  const X = realEngine(), { L, ev } = layerOf(X, 'bachelors_pct', { norm: 'value' }), v = X.V.bachelors_pct;
+test('reliability: the municipios with no margin in the published survey series are counted in the legend and not hatched', { skip: !haveData('population_series.json') }, () => {
+  const X = realEngine(); adapters.seriesFile(X, readData('population_series.json'), { dict: 'population.', group: 'Population · ' });
+  const { L, ev } = layerOf(X, 'acs_female_pct', { norm: 'value' }), v = X.V.acs_female_pct;
   const want = v.years[ev.y].slice(0, 78).filter((x, i) => x != null && v.moe[ev.y][i] == null).length;
   assert.ok(want > 0);
   const html = stackLegend.blocks(X, [L], { 1: ev }, false).join('');
   assert.ok(html.includes(`<div class="el-note">${want} values have no margin of error, so they are not marked</div>`), html.slice(-400));
   assert.strictEqual(X.reliability(L, ev).n.whole, 0);
+  for (const k of ['bachelors_pct', 'acs_no_hs_pct']) {   // their total is fixed too, but the part that was surveyed has a margin (housing_series.fixed_total)
+    const b = layerOf(X, k, { norm: 'value' });
+    assert.strictEqual(X.reliability(b.L, b.ev).n.bare, 0, k);
+    assert.ok(!/no margin of error/.test(stackLegend.blocks(X, [b.L], { 1: b.ev }, false).join('')), k);
+  }
 });
 /** The legend of the barrio map (js/econ_level.js) for layer L of engine X: the page's script run with a stand-in for Leaflet. The tooltip of each barrio is kept in `tips`. */
 async function barrioLegend(X, L, tips = {}) {

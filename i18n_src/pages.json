@@ -72,6 +72,15 @@
             "economy.js"
           ]
         },
+        "flowmap": {
+          "scopes": [
+            "flowmap"
+          ],
+          "scripts": [
+            "ws_flows.js",
+            "flow_map.js"
+          ]
+        },
         "scenarios": {
           "scopes": [
             "scenarios"
@@ -148,6 +157,7 @@
             "points"
           ],
           "scripts": [
+            "core/area.js",
             "points.js"
           ]
         },
@@ -573,6 +583,14 @@
         "access"
       ],
       "modules": {
+        "comparebrief": {
+          "scopes": [
+            "comparebrief"
+          ],
+          "scripts": [
+            "compare_brief.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -1128,6 +1146,33 @@
         }
       }
     },
+    "act60": {
+      "file": "act60.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "act60",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "inflation": {
       "file": "inflation.html",
       "scopes": [
@@ -1591,6 +1636,7 @@
       "scopes": [
         "common",
         "workspace_pages",
+        "wsflowmap",
         "workflows",
         "chat"
       ],

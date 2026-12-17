@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/health_conditions.css?v=1">
-<link rel="stylesheet" href="css/electricity_bill.css?v=1">
+<link rel="stylesheet" href="css/electricity_bill.css?v=2">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=113" data-page="electricitybill"></script>
 </head>
@@ -69,6 +69,7 @@
     <div class="note"><b>Subsidies (SUBA).</b> SUBA-HH pays for the discounts to people: life-preserving equipment, the flat rate of public housing, the fuel subsidy and municipal street lighting. SUBA-NHH pays for the other discounts: churches and social welfare organizations, farms, hotels, rural aqueducts and small businesses in town centers.</div>
     <div class="note"><b>Energy efficiency (EE).</b> The energy efficiency programs the Energy Bureau approves.</div>
     <div class="note"><b>Pensions and provisional rate.</b> From September 2025 to June 2026, two provisional charges that the Energy Bureau set on July 31, 2025, while it decided the rate review: 1.9191¢ per kWh for the pensions of the Authority's retirees and 1.4931¢ for other costs. Since July 2026 those costs are in the base rate.</div>
+    <div class="note"><b>Refund (TUP).</b> From July 2019 to June 2020, 0.7771¢ per kWh came off the bill. From August 2016 to April 2019 customers had paid a provisional rate that collected $123 million more than the permanent rate allowed, and the Energy Bureau ordered the Authority to give it back.</div>
     <div class="note"><b>Fuel subsidy (FOS).</b> A credit, not a charge, for homes on a subsidized rate (people with disabilities, older adults and university students, the special residential rate and public housing) that use up to 500 kWh a month. The bills on this page leave it out, as the Energy Bureau's reference bills do.</div>
   </section>
 
@@ -78,7 +79,7 @@
     <div class="card pm-chart" id="ebHistory" data-t="skip"></div>
     <p class="pm-p" id="ebHistoryRead" data-t="skip" aria-live="polite"></p>
     <details class="hc-more"><summary>See the factors of each period</summary><div class="card pm-tablebox" id="ebPeriods" data-t="skip"></div>
-    <p class="pm-small">In cents per kWh. FOS is a credit for qualified homes only and is not in the bill. Where two periods overlap (a correction), the later order applies.</p></details>
+    <p class="pm-small">In cents per kWh. FOS is a credit for qualified homes only and is not in the bill. TUP is a refund, so it is below zero. Where a later order corrected a factor, the corrected one applies.</p></details>
   </section>
 
   <section class="block" id="average">
@@ -106,33 +107,33 @@
 
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>Limits</h2>
-    <div class="note"><b>The newest quarter.</b> The factors run to December 2026 (the Energy Bureau's order of September 30, 2026). The Bureau sets each quarter's factors near the end of the quarter before; they are copied from its order, and each one is checked against the order's text.</div>
-    <div class="note"><b>Before May 2019.</b> The table of factors starts in May 2019, so the bills of section 1 and 2 start then. EIA's averages start in 2015 and run to 2025.</div>
+    <div class="note"><b>The newest quarter.</b> The factors run to December 2026 (the Energy Bureau's order of September 30, 2026). The Bureau sets each quarter's factors near the end of the quarter before; a correction can change them before the quarter ends.</div>
+    <div class="note"><b>Before May 2019.</b> The orders with these factors start in May 2019, so the bills of section 1 and 2 start then. EIA's averages start in 2015 and run to 2025.</div>
     <div class="note"><b>Averages hide differences.</b> EIA's averages mix homes that use little with homes that run air conditioning all day, and every season: summer bills are higher. They include every subsidy and credit.</div>
     <div class="note"><b>Rounding.</b> The computed bill can differ by a cent from the one the Energy Bureau prints, because the factors are rounded to six decimals.</div>
   </section>
 
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>How it is computed</h2>
-    <div class="note"><b>The bill.</b> As the tariff book says: the customer charge, plus the energy charge for each kWh (for a home, one price for the first 425 kWh and another above them until June 2026), plus the kWh times the sum of the factors in force in the month: FCA, PPCA, CILTA, SUBA-HH, SUBA-NHH, EE and, from September 2025 to June 2026, the pension and provisional charges. Where two periods cover a month, the factors of the later order apply.</div>
+    <div class="note"><b>The bill.</b> As the tariff book says: the customer charge, plus the energy charge for each kWh (for a home, one price for the first 425 kWh and another above them until June 2026), plus the kWh times the sum of the factors in force in the month: FCA, PPCA, CILTA, SUBA-HH, SUBA-NHH, EE, from September 2025 to June 2026 the pension and provisional charges, and from July 2019 to June 2020 the refund (TUP), which is below zero. Where two orders set the same factor for a month, the later order applies.</div>
     <div class="note"><b>Checked against the orders.</b> The page's bill matches, to the cent, the 800 kWh home bill and the 1,200 kWh small business bill that the Energy Bureau's orders print for each quarter from October 2025 to December 2026, and the home bill of August 2023 to December 2023. Earlier quarters use the same tariff book and formula.</div>
     <div class="note"><b>The averages.</b> For each year and sector, EIA's revenue from sales divided by its number of customers and by 12 (the bill) and its sales in kWh divided the same way (the use). The price is EIA's average: revenue divided by sales.</div>
-    <div class="note"><b>More detail.</b> The code is electricity_bill.py and js/electricity_bill_page.js in the project repository; the factors and the base rates are kept by hand in energy_src/electricity_factors.csv and energy_src/electricity_base_rates.csv, each row with its source.</div>
+    <div class="note"><b>More detail.</b> The code is electricity_bill.py and js/electricity_bill_page.js in the project repository; the factors are read from the Energy Bureau's orders by electricity_orders.py, and the base rates are kept by hand in energy_src/electricity_base_rates.csv, each row with its source.</div>
   </section>
 
   <section class="block" id="sources">
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
-    <div class="note"><b>Factors.</b> Puerto Rico Energy Bureau, quarterly and annual orders on the factors of the adjustment clauses (case NEPR-MI-2020-0001), as LUMA tabulates them in its table of factors. Public documents.</div>
+    <div class="note"><b>Factors.</b> Puerto Rico Energy Bureau, quarterly and annual orders on the factors of the adjustment clauses (cases NEPR-MI-2020-0001 and, for 2019, CEPR-AP-2015-0001), and its order of July 31, 2025 on the pension and provisional charges (case NEPR-AP-2023-0003). Public documents.</div>
     <div class="note"><b>Base rates.</b> The Electric Power Authority's tariff book of 2019 (revised by the Energy Bureau's order of May 17, 2019 and approved by its order of May 28, 2019) and LUMA's tariff book for FY2027; the Energy Bureau's final order on electricity rates of April 15, 2026 (case NEPR-AP-2023-0003) and its executive summary. Public documents.</div>
     <div class="note"><b>Averages and prices.</b> US Energy Information Administration (EIA), Electric Power Annual, tables 12.1 to 12.4 (Puerto Rico) and 2.4 (United States); Europe Brent spot price, monthly. Works of the US Government, in the public domain.</div>
     <div class="note"><b>Data file.</b> data/electricity_bill.json (electricity_bill.py).</div>
     <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: What we pay for electricity, PR Data Observatory, factors to December 2026. Data: Puerto Rico Energy Bureau; US Energy Information Administration.</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=52"></script>
+<script src="js/core/knowledge.js?v=53"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
-<script src="js/electricity_bill_page.js?v=2"></script>
-<script src="js/chatboot.js?v=111"></script>
+<script src="js/electricity_bill_page.js?v=3"></script>
+<script src="js/chatboot.js?v=114"></script>
 </body>
 </html>
