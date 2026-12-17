@@ -2695,8 +2695,8 @@
       ]
      },
      "issued": "2026-11-18",
-     "modified": "2026-11-18",
-     "version": "1",
+     "modified": "2026-12-17",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2718,7 +2718,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/essentials_barrio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 43466,
+       "byteSize": 43661,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2748,8 +2748,8 @@
       ]
      },
      "issued": "2026-11-18",
-     "modified": "2026-12-11",
-     "version": "3",
+     "modified": "2026-12-17",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2771,7 +2771,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/essentials_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 16222,
+       "byteSize": 16505,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3011,8 +3011,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-12-16",
-     "version": "6",
+     "modified": "2026-12-17",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -3035,7 +3035,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/facility_exposure_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 24553,
+       "byteSize": 24676,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3049,8 +3049,8 @@
       "es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes)"
      },
      "description": {
-      "en": "Hazard flags of the facility points (for their pop-ups). 257 records and 3 fields.",
-      "es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes). 257 registros y 3 campos."
+      "en": "Hazard flags of the facility points (for their pop-ups). 102 records and 3 fields.",
+      "es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes). 102 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -3063,8 +3063,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-11-16",
-     "version": "1",
+     "modified": "2026-12-17",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3080,7 +3080,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/facility_hazards.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 7143,
+       "byteSize": 3256,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3110,8 +3110,8 @@
       ]
      },
      "issued": "2026-10-17",
-     "modified": "2026-11-25",
-     "version": "6",
+     "modified": "2026-12-17",
+     "version": "7",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2026",
@@ -3132,7 +3132,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/facility_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 10711,
+       "byteSize": 12224,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -5295,12 +5295,12 @@
      "@type": "dcat:Dataset",
      "identifier": "libraries",
      "title": {
-      "en": "Public libraries (USAC E-Rate), points",
-      "es": "Bibliotecas públicas (USAC E-Rate), puntos"
+      "en": "Public libraries (USAC E-Rate; location from Overture Maps), points",
+      "es": "Bibliotecas públicas (USAC E-Rate; ubicación de Overture Maps), puntos"
      },
      "description": {
-      "en": "Public libraries (USAC E-Rate), points. 1,099 records and 4 fields.",
-      "es": "Bibliotecas públicas (USAC E-Rate), puntos. 1,099 registros y 4 campos."
+      "en": "Public libraries (USAC E-Rate; location from Overture Maps), points. 66 records and 7 fields.",
+      "es": "Bibliotecas públicas (USAC E-Rate; ubicación de Overture Maps), puntos. 66 registros y 7 campos."
      },
      "keyword": {
       "en": [
@@ -5311,20 +5311,22 @@
       ]
      },
      "issued": "2026-10-17",
-     "modified": "2026-12-13",
-     "version": "3",
+     "modified": "2026-12-17",
+     "version": "4",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
-      "https://observatory.foundationpr.org/dictionary.html#src-usac_erate"
+      "https://observatory.foundationpr.org/dictionary.html#src-usac_erate",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
      ],
      "distribution": [
       {
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/libraries.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 221678,
+       "byteSize": 19089,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
